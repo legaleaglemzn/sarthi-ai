@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#0B1120" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" type="image/png" href="icon-192.png" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<title>सारथी एआई प्रो — वकालत, व्यापार व जीवन सहायक</title>
+<style>
+  :root {
+    --bg: #F1F5F9;
+    --surface: #FFFFFF;
+    --surface-soft: #F8FAFC;
+    --text: #0F172A;
+    --muted: #475569;
+    --border: #CBD5E1;
+    --primary: #4F46E5;
+    --primary-dark: #312E81;
+    --cyan: #0891B2;
+    --cyan-bright: #06B6D4;
+    --wa: #16A34A;
+    --danger: #E11D48;
+    --ok: #059669;
+    --info-bg: #ECFEFF;
+    --info-text: #155E75;
+    --warn-bg: #EEF2FF;
+    --warn-text: #312E81;
+    --err-bg: #FFF1F2;
+    --err-text: #881337;
+    --ok-bg: #ECFDF5;
+    --ok-text: #065F46;
+    --header-grad: linear-gradient(135deg, #090E1E 0%, #1E1B4B 58%, #0E4D64 100%);
+    --user-bubble: #E0E7FF;
+  }
+  body.dark {
+    --bg: #070B19;
+    --surface: #111827;
+    --surface-soft: #172033;
+    --text: #F1F5F9;
+    --muted: #94A3B8;
+    --border: #263248;
+    --primary: #6366F1;
+    --primary-dark: #4338CA;
+    --cyan: #22D3EE;
+    --cyan-bright: #06B6D4;
+    --info-bg: #0C2536;
+    --info-text: #A5F3FC;
+    --warn-bg: #1B1D42;
+    --warn-text: #C7D2FE;
+    --err-bg: #2D0F1B;
+    --err-text: #FDA4AF;
+    --ok-bg: #0B2A22;
+    --ok-text: #6EE7B7;
+    --user-bubble: #1E2952;
+  }
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 86px; transition: background 0.2s, color 0.2s; }
+
+  .install-banner {
+    background: linear-gradient(90deg, #1E1B4B, #0E7490); color: #F8FAFC;
+    padding: 10px 14px; font-size: 13px; display: none; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  header {
+    background: var(--header-grad); color: #F8FAFC; padding: 12px 14px 10px;
+    position: sticky; top: 0; z-index: 35; box-shadow: 0 4px 16px rgba(0,0,0,0.22);
+  }
+  .head-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand img { width: 38px; height: 38px; border-radius: 11px; border: 1.5px solid rgba(34,211,238,0.65); flex-shrink: 0; }
+  header h1 { margin: 0; font-size: 16px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  header small { display: block; font-size: 11px; color: #A5F3FC; margin-top: 1px; }
+  .head-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .theme-btn {
+    border: 1px solid rgba(148,163,184,0.35); background: rgba(255,255,255,0.1); color: #F8FAFC;
+    border-radius: 9px; width: 32px; height: 32px; font-size: 15px; cursor: pointer;
+  }
+  .badge {
+    background: rgba(6,182,212,0.22); border: 1px solid rgba(34,211,238,0.45);
+    color: #ECFEFF; padding: 4px 9px; border-radius: 99px; font-size: 11px; font-weight: 700; white-space: nowrap;
+  }
+  .global-search {
+    margin-top: 9px; display: flex; gap: 6px;
+  }
+  .global-search input {
+    margin: 0; padding: 8px 12px; font-size: 13.5px; border-radius: 10px;
+    border: 1px solid rgba(148,163,184,0.3); background: rgba(15,23,42,0.55); color: #F8FAFC;
+  }
+  .global-search input::placeholder { color: #CBD5E1; }
+  .mode-bar { display: flex; gap: 6px; margin-top: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+  .mode-bar::-webkit-scrollbar { display: none; }
+  .mode-pill {
+    border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08);
+    color: #E2E8F0; border-radius: 99px; padding: 5px 11px; font-size: 12px; font-weight: 600;
+    cursor: pointer; white-space: nowrap;
+  }
+  .mode-pill.active { background: #22D3EE; color: #070B19; border-color: #22D3EE; font-weight: 800; }
+
+  .container { padding: 12px; max-width: 780px; margin: 0 auto; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .card {
+    background: var(--surface); border-radius: 16px; padding: 14px; margin-bottom: 12px;
+    border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(15,23,42,0.05);
+  }
+  .card h2 {
+    margin: 0 0 10px 0; font-size: 15.5px; font-weight: 800; color: var(--primary);
+    display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+  }
+  .alert-box { border-radius: 12px; padding: 12px; margin-bottom: 10px; font-size: 13.6px; line-height: 1.55; }
+  .alert-red { background: var(--err-bg); border-left: 4px solid var(--danger); color: var(--err-text); }
+  .alert-indigo { background: var(--warn-bg); border-left: 4px solid var(--primary); color: var(--warn-text); }
+  .alert-cyan { background: var(--info-bg); border-left: 4px solid var(--cyan-bright); color: var(--info-text); }
+  .alert-green { background: var(--ok-bg); border-left: 4px solid var(--ok); color: var(--ok-text); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    border: none; border-radius: 10px; padding: 10px 13px; font-size: 13.5px; font-weight: 700;
+    cursor: pointer; text-decoration: none;
+  }
+  .btn:active { opacity: 0.82; }
+  .btn-primary { background: linear-gradient(135deg, var(--primary), #0891B2); color: #fff; }
+  .btn-cyan { background: var(--cyan-bright); color: #070B19; }
+  .btn-wa { background: var(--wa); color: #fff; }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-outline { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); }
+  .btn-soft { background: var(--surface-soft); color: var(--text); border: 1px solid var(--border); }
+  .btn-full { width: 100%; }
+  .btn-sm { padding: 7px 10px; font-size: 12px; border-radius: 8px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .chip {
+    background: var(--surface-soft); color: var(--text); border: 1px solid var(--border);
+    border-radius: 99px; padding: 7px 11px; font-size: 12.4px; font-weight: 600; cursor: pointer;
+  }
+  .chip.date-chip { background: var(--info-bg); border-color: var(--cyan-bright); color: var(--info-text); }
+  .chip.date-chip.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .chip.active-filter { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  input, textarea, select {
+    width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 10px;
+    font-size: 14.5px; background: var(--surface); color: var(--text); margin-bottom: 9px;
+  }
+  label { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  .row { display: flex; gap: 8px; }
+  .row > * { flex: 1; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
+  .stat-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 10px 8px; text-align: center;
+  }
+  .stat-num { font-size: 19px; font-weight: 800; color: var(--primary); }
+  .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; font-weight: 600; }
+
+  .chat-box {
+    max-height: 360px; overflow-y: auto; background: var(--surface-soft); border: 1px solid var(--border);
+    border-radius: 13px; padding: 10px; margin-bottom: 10px;
+  }
+  .msg { padding: 10px 12px; border-radius: 12px; margin-bottom: 8px; font-size: 14px; line-height: 1.56; white-space: pre-wrap; word-break: break-word; }
+  .msg-user { background: var(--user-bubble); margin-left: 14%; border-bottom-right-radius: 3px; }
+  .msg-bot { background: var(--surface); border: 1px solid var(--border); margin-right: 7%; border-bottom-left-radius: 3px; }
+  .msg-tools { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+
+  .mic-bar { display: flex; gap: 6px; align-items: stretch; }
+  .icon-btn {
+    min-width: 45px; border-radius: 11px; border: none; background: var(--primary); color: #fff;
+    font-size: 18px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .icon-btn.cyan { background: var(--cyan); }
+  .icon-btn.listening { background: var(--danger); animation: pulse 1s infinite; }
+  @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
+
+  .item-card {
+    border: 1px solid var(--border); border-radius: 13px; padding: 11px; margin-bottom: 9px; background: var(--surface);
+  }
+  .item-card.overdue { border-left: 4px solid var(--danger); background: var(--err-bg); }
+  .item-card.soon { border-left: 4px solid var(--primary); background: var(--warn-bg); }
+  .item-card.today { border-left: 4px solid var(--cyan-bright); background: var(--info-bg); }
+  .item-card.done-today { border-left: 4px solid var(--ok); background: var(--ok-bg); opacity: 0.9; }
+  .item-title { font-weight: 800; font-size: 14.8px; margin-bottom: 3px; }
+  .item-meta { font-size: 12.6px; color: var(--muted); margin-bottom: 8px; line-height: 1.48; }
+  .item-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+  .history-box {
+    margin-top: 8px; padding: 8px 10px; border-radius: 9px; background: var(--surface-soft);
+    border: 1px dashed var(--border); font-size: 12.2px; color: var(--muted); display: none;
+  }
+  .history-box.open { display: block; }
+
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(7,11,25,0.68); z-index: 60;
+    display: none; align-items: center; justify-content: center; padding: 14px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal-box {
+    background: var(--surface); color: var(--text); border-radius: 16px; padding: 16px;
+    width: 100%; max-width: 470px; max-height: 88vh; overflow-y: auto; border: 1px solid var(--border);
+  }
+  .search-dropdown {
+    background: var(--surface); border: 1.5px solid var(--cyan-bright); border-radius: 14px;
+    padding: 12px; margin-bottom: 12px; display: none;
+  }
+  nav {
+    position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--border);
+    display: flex; z-index: 40; box-shadow: 0 -3px 12px rgba(0,0,0,0.08);
+  }
+  nav button {
+    flex: 1; border: none; background: transparent; padding: 8px 2px; font-size: 10.8px; font-weight: 700;
+    color: var(--muted); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  }
+  nav button.active { color: var(--primary); background: var(--warn-bg); }
+  nav button span.ico { font-size: 18px; }
+  .status-line { font-size: 12.2px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+
+  @media print {
+    header, nav, .install-banner, .no-print { display: none !important; }
+    body { background: #fff; color: #000; padding: 0; }
+    .card { border: none; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="install-banner no-print" id="installBanner">
+  <span>📲 <b>स्वतंत्र ऐप इंस्टॉल करें:</b> होम स्क्रीन पर आधुनिक आइकन लगेगा और क्रोम के बिना चलेगा।</span>
+  <button class="btn btn-cyan btn-sm" id="installBtn">इंस्टॉल करें</button>
+</div>
+
+<header class="no-print">
+  <div class="head-top">
+    <div class="brand">
+      <img src="icon-192.png" alt="सारथी एआई" onerror="this.style.display='none'" />
+      <div>
+        <h1 id="brandTitle">सारथी एआई प्रो</h1>
+        <small id="headerSub">Gemini Hydrogen • High Thinking</small>
+      </div>
+    </div>
+    <div class="head-right">
+      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="डार्क / लाइट मोड">🌙</button>
+      <span class="badge" id="keyBadge">चाबी बाकी</span>
+    </div>
+  </div>
+  <div class="global-search">
+    <input type="search" id="globalSearchInput" placeholder="🔎 मुकदमा, मुवक्किल, उधारी, रिमाइंडर या नोट्स तुरंत खोजें..." oninput="runGlobalSearch()" />
+  </div>
+  <div class="mode-bar">
+    <button class="mode-pill active" onclick="setMode('all', this)">🌟 सभी मोड</button>
+    <button class="mode-pill" onclick="setMode('legal', this)">⚖️ वकालत</button>
+    <button class="mode-pill" onclick="setMode('business', this)">💼 व्यापार</button>
+    <button class="mode-pill" onclick="setMode('life', this)">🏠 निजी जीवन</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ग्लोबल इंस्टेंट सर्च रिजल्ट -->
+  <div class="search-dropdown no-print" id="globalSearchResults"></div>
+
+  <!-- ==================== TAB 1: होम / मुंशी ==================== -->
+  <section id="tab-home" class="tab-panel active">
+    <div id="envWarning"></div>
+    <div id="briefingBox"></div>
+
+    <!-- शाम 3:00 बजे की आगामी 7 कार्य-दिवस कोर्ट सूची + प्रिंट कॉज़ लिस्ट -->
+    <div class="card" id="sevenDayCourtCard">
+      <h2>
+        <span>⚖️ आगामी 7 कार्य-दिवस कोर्ट सूची</span>
+        <span style="display:flex; gap:5px;">
+          <button class="btn btn-cyan btn-sm" onclick="speakCourtReport()">🔊 सुनें</button>
+          <button class="btn btn-soft btn-sm" onclick="printCauseList()">🖨️ PDF/प्रिंट</button>
+        </span>
+      </h2>
+      <div id="sevenDayCourtList" style="font-size:13.6px; line-height:1.55;"></div>
+      <div class="row no-print" style="margin-top:10px;">
+        <button class="btn btn-outline btn-sm" onclick="download3PMAlarmICS()">⏰ रोज़ 3:00 PM अलार्म</button>
+        <button class="btn btn-wa btn-sm" onclick="shareCourtListWhatsApp()">💬 सूची व्हाट्सएप भेजें</button>
+      </div>
+    </div>
+
+    <!-- एआई कमांड सेंटर -->
+    <div class="card no-print">
+      <h2>
+        <span>🗣️ स्मार्ट एआई कमांड सेंटर</span>
+        <button class="btn btn-soft btn-sm" onclick="clearChatHistory()">🧹 नई चैट</button>
+      </h2>
+      <div class="chips">
+        <button class="chip" onclick="quickAsk('आगामी 7 कार्य-दिवसों की मेरी कोर्ट तारीखों और आज की प्राथमिकताओं पर विशेषज्ञ रणनीति बताओ')">⚖️ 7-दिन रणनीति</button>
+        <button class="chip" onclick="quickAsk('रोज़ सुबह 8 बजे दवाई और हर महीने की 5 तारीख को बिजली बिल का रिमाइंडर लगा दो')">💊 मल्टी रिमाइंडर</button>
+        <button class="chip" onclick="quickAsk('चेक बाउंस 138 NI Act का सख्त कानूनी नोटिस का ड्राफ्ट हिंदी में तैयार करो')">📜 कानूनी नोटिस</button>
+        <button class="chip" onclick="quickAsk('किसी दुकानदार को बकाया पेमेंट के लिए 3 स्तर के व्हाट्सएप संदेश (विनम्र, सख्त, अंतिम) लिखो')">💰 वसूली संदेश</button>
+        <button class="chip" onclick="speakLastReply()">🔊 आखिरी जवाब</button>
+      </div>
+
+      <div class="chat-box" id="chatBox"></div>
+
+      <div class="mic-bar">
+        <button class="icon-btn" id="micBtn" onclick="toggleVoice()" title="सीधा हिंदी माइक">🎤</button>
+        <button class="icon-btn cyan" onclick="document.getElementById('voiceClipInput').click()" title="आवाज़ रिकॉर्ड करके भेजें">🎙️</button>
+        <input type="file" id="voiceClipInput" accept="audio/*" capture="microphone" style="display:none;" onchange="handleAudioClip(event)" />
+        <input type="text" id="chatInput" placeholder="हिंदी में बोलें या लिखें (एक साथ कई काम दे सकते हैं)..." style="margin:0; flex:1;" onkeydown="if(event.key==='Enter') sendChat()" />
+        <button class="btn btn-primary" onclick="sendChat()">भेजें</button>
+      </div>
+      <div class="status-line" id="chatStatus">तैयार है।</div>
+    </div>
+
+    <!-- पिन किए गए जरूरी नोट्स / ड्राफ्ट्स -->
+    <div class="card no-print" id="pinnedCard" style="display:none;">
+      <h2>📌 सेव किए गए जरूरी जवाब व ड्राफ्ट</h2>
+      <div id="pinnedList"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: एडवोकेट डायरी व असीमित रिमाइंडर ==================== -->
+  <section id="tab-diary" class="tab-panel">
+    <div class="card">
+      <h2>➕ नया मुकदमा / रोज़ाना रिमाइंडर / एक्सपायरी जोड़ें</h2>
+      <div class="row">
+        <div>
+          <label>श्रेणी चुनें</label>
+          <select id="tType" onchange="onTypeChange()">
+            <option value="court">⚖️ अदालत की तारीख (मुकदमा)</option>
+            <option value="medicine">💊 दवाई / सेहत रिमाइंडर</option>
+            <option value="expiry">🪪 बीमा / आरसी / लाइसेंस एक्सपायरी</option>
+            <option value="payment">💰 व्यापार / पेमेंट वादा</option>
+            <option value="life">🏠 निजी / पारिवारिक काम</option>
+          </select>
+        </div>
+        <div>
+          <label>दोहराव (कितनी बार याद दिलाए)</label>
+          <select id="tRepeat">
+            <option value="once">एक बार (तय तारीख पर)</option>
+            <option value="daily">🔁 रोज़ाना (हर दिन तय समय पर)</option>
+            <option value="weekly">📆 साप्ताहिक (हर सप्ताह)</option>
+            <option value="monthly">🗓️ मासिक (हर महीने)</option>
+            <option value="workdays">⚖️ हर कार्य-दिवस (छुट्टी छोड़कर)</option>
+          </select>
+        </div>
+      </div>
+
+      <label>विवरण (मुकदमे का नाम / दवाई / काम)</label>
+      <input type="text" id="tTitle" placeholder="जैसे: राज्य बनाम राजेश / सुबह की दवाई / कार बीमा" />
+
+      <div id="courtExtraFields">
+        <div class="row">
+          <div>
+            <label>अदालत का नाम</label>
+            <input type="text" id="tCourt" placeholder="जैसे: सीजेएम / जिला जज" />
+          </div>
+          <div>
+            <label>स्टेज (किस काम पर लगा है)</label>
+            <input type="text" id="tStage" placeholder="जैसे: जिरह / बहस / साक्ष्य" />
+          </div>
+        </div>
+        <label>⚡ अगले 7 कोर्ट कार्य-दिवस (रविवार, दूसरा शनिवार व आपकी छुट्टियाँ छोड़कर) — 1 क्लिक में चुनें:</label>
+        <div class="chips" id="next7WorkdaysChips"></div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>तारीख</label>
+          <input type="date" id="tDate" />
+        </div>
+        <div>
+          <label>समय</label>
+          <input type="time" id="tTime" value="10:00" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>मुवक्किल / व्यक्ति का नाम</label>
+          <input type="text" id="tPerson" placeholder="जैसे: शर्मा जी" />
+        </div>
+        <div>
+          <label>व्हाट्सएप नंबर (10 अंक)</label>
+          <input type="tel" id="tPhone" placeholder="98XXXXXXXX" />
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-full" onclick="addTaskFromForm()">✅ डायरी / रिमाइंडर सहेजें</button>
+    </div>
+
+    <div class="card">
+      <h2>
+        <span>📒 आपकी स्मार्ट डायरी व केस हिस्ट्री</span>
+        <button class="btn btn-outline btn-sm" onclick="exportAllTasksICS()">📆 कैलेंडर में डालें</button>
+      </h2>
+      <div class="chips" id="diaryFilterChips">
+        <button class="chip active-filter" onclick="filterDiary('all', this)">सभी</button>
+        <button class="chip" onclick="filterDiary('court', this)">⚖️ मुकदमे</button>
+        <button class="chip" onclick="filterDiary('recurring', this)">🔁 रोज़ाना / बार-बार</button>
+        <button class="chip" onclick="filterDiary('expiry', this)">🪪 बीमा/एक्सपायरी</button>
+        <button class="chip" onclick="filterDiary('overdue', this)">🔴 बकाया</button>
+      </div>
+      <div id="diaryList"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: व्यापार, आंशिक भुगतान व GST कैलकुलेटर ==================== -->
+  <section id="tab-business" class="tab-panel">
+    <div class="grid-3" style="margin-bottom:12px;">
+      <div class="stat-card">
+        <div class="stat-num" id="totalDueAmt">₹0</div>
+        <div class="stat-lbl">कुल बकाया</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="totalReceivedAmt" style="color:var(--ok);">₹0</div>
+        <div class="stat-lbl">अब तक प्राप्त</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="dueCountNum">0</div>
+        <div class="stat-lbl">पेंडिंग पार्टियाँ</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>💰 नया उधारी / क्लाइंट फीस खाता जोड़ें</h2>
+      <div class="row">
+        <div>
+          <label>पार्टी / दुकानदार / मुवक्किल</label>
+          <input type="text" id="bName" placeholder="जैसे: गुप्ता जनरल स्टोर" />
+        </div>
+        <div>
+          <label>मोबाइल नंबर (10 अंक)</label>
+          <input type="tel" id="bPhone" placeholder="98XXXXXXXX" />
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>कुल बकाया रकम (₹)</label>
+          <input type="number" id="bAmt" placeholder="5000" />
+        </div>
+        <div>
+          <label>वादे की तारीख</label>
+          <input type="date" id="bDate" />
+        </div>
+      </div>
+      <label>नोट (बिल नंबर / माल / केस फीस)</label>
+      <input type="text" id="bNote" placeholder="जैसे: बिल #104 माल / केस फीस" />
+      <button class="btn btn-primary btn-full" onclick="addLedgerItem()">✅ खाते में जोड़ें</button>
+    </div>
+
+    <div class="card">
+      <h2>📊 बकाया वसूली (आंशिक भुगतान + 1-टैप व्हाट्सएप)</h2>
+      <div id="ledgerList"></div>
+    </div>
+
+    <!-- ऑफलाइन जीएसटी व व्यापार मार्जिन कैलकुलेटर -->
+    <div class="card">
+      <h2>🧮 तुरंत GST और मुनाफ़ा कैलकुलेटर (बिना इंटरनेट)</h2>
+      <div class="row">
+        <div>
+          <label>खरीद / बेस रकम (₹)</label>
+          <input type="number" id="calcBase" placeholder="1000" oninput="runCalc()" />
+        </div>
+        <div>
+          <label>GST दर (%)</label>
+          <select id="calcGst" onchange="runCalc()">
+            <option value="0">0%</option>
+            <option value="5">5%</option>
+            <option value="12">12%</option>
+            <option value="18" selected>18%</option>
+            <option value="28">28%</option>
+          </select>
+        </div>
+        <div>
+          <label>बिक्री रकम (वैकल्पिक)</label>
+          <input type="number" id="calcSell" placeholder="1350" oninput="runCalc()" />
+        </div>
+      </div>
+      <div id="calcResult" class="alert-box alert-cyan" style="margin-bottom:0;">रकम डालते ही GST, कुल बिल और मार्जिन तुरंत दिखेगा।</div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: मल्टी-फोटो / पीडीएफ / ऑडियो / स्कैम जाँच ==================== -->
+  <section id="tab-analyze" class="tab-panel">
+    <div class="card">
+      <h2>📄 फोटो, पीडीएफ, ऑडियो व संदेश जाँच (बिना एक्सपोर्ट)</h2>
+      <div class="alert-box alert-cyan" style="margin-bottom:10px;">
+        💡 <b>व्हाट्सएप से सीधी जाँच:</b> इंस्टॉल करने के बाद व्हाट्सएप में किसी भी <b>फोटो, पीडीएफ, ऑडियो या संदेश</b> (एक या कई एक साथ!) पर दबाकर <b>Share → सारथी एआई</b> चुनें—सीधा यहीं खुल जाएगा। बड़ी फोटो अपने आप हल्की होकर तेज़ी से स्कैन होंगी।
+      </div>
+
+      <label>एक साथ कई फोटो, बिल, पीडीएफ, ऑडियो या चैट चुनें</label>
+      <input type="file" id="docFiles" multiple accept="image/*,.pdf,audio/*,.txt,.csv" />
+      <div id="selectedFilesPreview" class="status-line" style="margin-bottom:8px;"></div>
+
+      <label>या संदेश / नोटिस / बातचीत यहाँ पेस्ट करें</label>
+      <textarea id="docText" rows="3" placeholder="कोई भी संदेश या टेक्स्ट यहाँ पेस्ट करें..."></textarea>
+
+      <label>या अपना खास सवाल लिखें (वैकल्पिक)</label>
+      <input type="text" id="customDocQ" placeholder="जैसे: इस फोटो के बिल का जोड़ जाँचो और गलत रकम पकड़ो" />
+
+      <div class="chips">
+        <button class="chip" onclick="analyzeDocs('इन सभी फाइलों/फोटो/पीडीएफ का सरल हिंदी में पूरा निचोड़ और अगले जरूरी कदम बताओ।')">📋 पूरा निचोड़</button>
+        <button class="chip" onclick="analyzeDocs('इसमें से सभी तारीखें, पेमेंट वादे, रकम और लंबित काम निकालकर बिंदुवार सूची बनाओ।')">🔍 तारीख व वादे</button>
+        <button class="chip" onclick="analyzeDocs('कानूनी दृष्टि से इसमें कहाँ विरोधाभास, कमियाँ या मेरे पक्ष के मजबूत बिंदु हैं? जिरह के 5 मुख्य सवाल भी सुझाओ।')">⚖️ विरोधाभास व जिरह</button>
+        <button class="chip" onclick="analyzeDocs('इस बिल/पर्चे/रेट-लिस्ट का पूरा हिसाब साफ तालिका में बनाओ और कुल जोड़ की गणितीय जाँच करो।')">🧾 बिल / हिसाब</button>
+        <button class="chip" onclick="analyzeDocs('इस डॉक्टर की पर्ची या दवाई की फोटो को बेहद सरल हिंदी में समझाओ: कौन-सी दवाई किसलिए है और कब लेनी है (साथ में डॉक्टर से पुष्टि की सलाह लिखो)।')">💊 दवाई पर्ची</button>
+        <button class="chip" onclick="analyzeDocs('जाँचो कि यह संदेश, लिंक या चालान असली है या साइबर ठगी (फ्रॉड)? कारण सहित सावधानी बताओ।')">🛡️ फ्रॉड जाँच</button>
+      </div>
+
+      <button class="btn btn-primary btn-full" style="margin-top:4px;" onclick="analyzeDocs()">🚀 जाँच शुरू करें</button>
+
+      <div class="card" style="background:var(--surface-soft); margin-top:10px; margin-bottom:0;">
+        <div id="analyzeOut" style="white-space:pre-wrap; font-size:14px; line-height:1.58;">यहाँ जाँच का परिणाम दिखेगा...</div>
+        <div class="row" style="margin-top:10px;">
+          <button class="btn btn-soft btn-sm" onclick="copyText('analyzeOut')">📋 कॉपी</button>
+          <button class="btn btn-soft btn-sm" onclick="pinCustomText('दस्तावेज़ जाँच', document.getElementById('analyzeOut').textContent)">📌 पिन</button>
+          <button class="btn btn-wa btn-sm" onclick="shareTextToWhatsApp('analyzeOut')">💬 व्हाट्सएप</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 5: सेटिंग्स, लाइव मॉडल व मेमोरी वॉल्ट ==================== -->
+  <section id="tab-settings" class="tab-panel">
+    <div class="card">
+      <h2>⚙️ एआई, मॉडल और ब्रांडिंग सेटिंग्स</h2>
+      <label>आपका या आपकी फर्म का नाम</label>
+      <input type="text" id="brandInput" placeholder="जैसे: राजवर्धन एंड एसोसिएट्स" />
+
+      <label>मुफ्त Google AI Studio API चाबी</label>
+      <input type="password" id="apiKeyInput" placeholder="AIzaSy..." />
+
+      <div class="row">
+        <div>
+          <label>एआई मॉडल चुनें</label>
+          <select id="modelSelect" onchange="toggleCustomModel()">
+            <option value="gemini-4-hydrogen">Gemini 4 Hydrogen (हाई थिंकिंग)</option>
+            <option value="gemini-2.5-flash">Gemini 2.5 Flash (तेज़ व स्थिर मुफ्त)</option>
+            <option value="gemini-2.5-pro">Gemini 2.5 Pro (गहन कानूनी विश्लेषण)</option>
+            <option value="custom">अन्य मॉडल नाम खुद लिखें</option>
+          </select>
+        </div>
+        <div>
+          <label>थिंकिंग लेवल</label>
+          <select id="thinkingSelect">
+            <option value="HIGH">HIGH (उच्च सोच)</option>
+            <option value="XHIGH">XHIGH (अति-उच्च)</option>
+            <option value="MEDIUM">MEDIUM (मध्यम/तेज़)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="customModelBox" style="display:none;">
+        <label>कस्टम मॉडल आईडी लिखें</label>
+        <input type="text" id="customModelInput" placeholder="जैसे: gemini-2.5-flash" />
+      </div>
+
+      <div class="row" style="margin-bottom:8px;">
+        <button class="btn btn-primary" onclick="saveSettings()">💾 सहेजें</button>
+        <button class="btn btn-outline" onclick="testConnection()">🔌 कनेक्शन जाँचें</button>
+      </div>
+      <button class="btn btn-soft btn-full btn-sm" onclick="fetchAvailableModels()">🔎 मेरी चाबी पर चालू सभी लाइव मॉडल देखें</button>
+      <div class="status-line" id="settingStatus"></div>
+    </div>
+
+    <div class="card">
+      <h2>⚖️ कोर्ट रिपोर्ट समय व स्थानीय छुट्टियाँ</h2>
+      <label>रोज़ाना 7-दिन कोर्ट सूची का समय (डिफ़ॉल्ट शाम 3:00 बजे)</label>
+      <input type="time" id="courtBriefTime" value="15:00" />
+      <label>स्थानीय कोर्ट छुट्टियाँ (कॉमा लगाकर तारीख लिखें, जैसे 2026-12-25, 2027-01-26)</label>
+      <input type="text" id="holidaysInput" placeholder="2026-12-25, 2027-01-26" />
+      <button class="btn btn-primary btn-sm" onclick="saveSettings()">✅ समय व छुट्टियाँ सहेजें</button>
+    </div>
+
+    <div class="card">
+      <h2>🧠 निजी मेमोरी वॉल्ट (हमेशा याद रखने वाली बातें)</h2>
+      <p style="font-size:12.4px; color:var(--muted); margin-top:0;">
+        अपनी सामान्य जानकारी लिख दें (अदालत का नाम, दवाइयाँ, व्यापार के नियम — <b>बैंक पासवर्ड कभी न लिखें</b>)।
+      </p>
+      <textarea id="memoryVault" rows="4" placeholder="जैसे: मेरी प्रैक्टिस मुज़फ़्फ़रनगर और जानसठ में है।"></textarea>
+      <button class="btn btn-primary btn-sm" onclick="saveSettings()">🧠 मेमोरी सहेजें</button>
+    </div>
+
+    <div class="card">
+      <h2>🔔 अलर्ट व पूरा डेटा बैकअप</h2>
+      <div class="row" style="margin-bottom:8px;">
+        <button class="btn btn-outline btn-sm" onclick="enableNotifications()">🔔 अलर्ट अनुमति</button>
+        <button class="btn btn-outline btn-sm" onclick="download3PMAlarmICS()">⏰ 3:00 PM अलार्म</button>
+      </div>
+      <div class="row">
+        <button class="btn btn-soft btn-sm" onclick="exportBackup()">⬇️ पूरा बैकअप लें</button>
+        <button class="btn btn-soft btn-sm" onclick="document.getElementById('importFile').click()">⬆️ बैकअप वापस लाएँ</button>
+        <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importBackup(event)" />
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- अगली तारीख व पेशी इतिहास मोडल (अगले 7 कार्य-दिवस के साथ) -->
+<div class="modal-bg no-print" id="nextDateModal">
+  <div class="modal-box">
+    <h2 style="margin-top:0; color:var(--primary);">📅 अगली तारीख भरें (पुराना रिकॉर्ड सुरक्षित रहेगा)</h2>
+    <p id="modalCaseTitle" style="font-weight:800; margin-bottom:8px;"></p>
+    <label>⚡ अगले 7 कोर्ट कार्य-दिवस (1 क्लिक में चुनें):</label>
+    <div class="chips" id="modal7Workdays"></div>
+    <label>या कोई भी अन्य तारीख चुनें:</label>
+    <input type="date" id="modalCustomDate" />
+    <label>आज अदालत में क्या हुआ / नया स्टेज:</label>
+    <input type="text" id="modalStage" placeholder="जैसे: गवाह नहीं आया, अगली तारीख जिरह पर" />
+    <div class="row">
+      <button class="btn btn-primary" onclick="confirmNextDate()">✅ तारीख अपडेट करें</button>
+      <button class="btn btn-soft" onclick="closeNextDateModal()">रद्द करें</button>
+    </div>
+  </div>
+</div>
+
+<!-- आंशिक भुगतान (Partial Payment) मोडल -->
+<div class="modal-bg no-print" id="payModal">
+  <div class="modal-box">
+    <h2 style="margin-top:0; color:var(--primary);">💰 भुगतान दर्ज करें</h2>
+    <p id="payModalTitle" style="font-weight:700;"></p>
+    <label>आज कितनी रकम मिली? (₹)</label>
+    <input type="number" id="payAmtInput" placeholder="जैसे: 2000" />
+    <label>बाकी रकम की नई वादा तारीख (यदि आंशिक भुगतान हो):</label>
+    <input type="date" id="payNextDate" />
+    <div class="row">
+      <button class="btn btn-primary" onclick="confirmPayment()">✅ दर्ज करें</button>
+      <button class="btn btn-soft" onclick="closePayModal()">रद्द करें</button>
+    </div>
+  </div>
+</div>
+
+<nav class="no-print">
+  <button class="active" onclick="openTab('home', this)"><span class="ico">🗣️</span>मुंशी</button>
+  <button onclick="openTab('diary', this)"><span class="ico">⚖️</span>डायरी</button>
+  <button onclick="openTab('business', this)"><span class="ico">💼</span>व्यापार</button>
+  <button onclick="openTab('analyze', this)"><span class="ico">📄</span>जाँच</button>
+  <button onclick="openTab('settings', this)"><span class="ico">⚙️</span>सेटिंग्स</button>
+</nav>
+
+<script>
+// ==================== 1. सुरक्षित स्टोरेज ====================
+const memFallback = {};
+function storeGet(k, defVal) {
+  try { const v = localStorage.getItem(k); return v !== null ? JSON.parse(v) : defVal; }
+  catch (e) { return (k in memFallback) ? memFallback[k] : defVal; }
+}
+function storeSet(k, val) {
+  memFallback[k] = val;
+  try { localStorage.setItem(k, JSON.stringify(val)); } catch (e) {}
+}
+
+let settings = storeGet('sarthi_v3_settings', {
+  brandName: 'सारथी एआई प्रो',
+  apiKey: '',
+  model: 'gemini-4-hydrogen',
+  customModel: '',
+  thinkingLevel: 'HIGH',
+  courtBriefTime: '15:00',
+  holidays: '',
+  memoryVault: '',
+  darkMode: false
+});
+let tasks = storeGet('sarthi_v3_tasks', []);
+let ledger = storeGet('sarthi_v3_ledger', []);
+let chatHistory = storeGet('sarthi_v3_chat', []);
+let pinnedNotes = storeGet('sarthi_v3_pins', []);
+
+let activeMode = 'all';
+let diaryFilter = 'all';
+let lastBotReply = '';
+let modalTaskId = null;
+let payLedgerId = null;
+let sharedFilesBuffer = [];
+let deferredInstallPrompt = null;
+
+// थीम लागू करना
+function applyTheme() {
+  document.body.classList.toggle('dark', Boolean(settings.darkMode));
+  document.getElementById('themeBtn').textContent = settings.darkMode ? '☀️' : '🌙';
+}
+function toggleTheme() {
+  settings.darkMode = !settings.darkMode;
+  storeSet('sarthi_v3_settings', settings);
+  applyTheme();
+}
+
+// ==================== 2. PWA इंस्टॉल व सर्विस वर्कर ====================
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  const banner = document.getElementById('installBanner');
+  banner.style.display = 'flex';
+  document.getElementById('installBtn').onclick = async () => {
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    banner.style.display = 'none';
+    deferredInstallPrompt = null;
+  };
+});
+
+function checkEnvironment() {
+  const box = document.getElementById('envWarning');
+  if (location.protocol !== 'https:' && location.hostname !== 'localhost') {
+    box.innerHTML = `<div class="alert-box alert-indigo">
+      ℹ️ <b>लोकल फाइल मोड:</b> इसे गिटहब पेजेस लिंक पर डालकर इंस्टॉल करते ही यह स्वतंत्र ऐप बन जाएगा, सीधा माइक (🎤) चलेगा और व्हाट्सएप से सीधे Share भी होगा। अभी आप <b>🎙️ बटन</b> या कीबोर्ड माइक से काम कर सकते हैं।
+    </div>`;
+  } else { box.innerHTML = ''; }
+}
+
+// ==================== 3. तारीख, छुट्टियाँ और 7 कार्य-दिवस ====================
+const HI_DAYS = ['रवि', 'सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि'];
+const HI_MONTHS = ['जन.', 'फर.', 'मार्च', 'अप्रै.', 'मई', 'जून', 'जुला.', 'अग.', 'सित.', 'अक्टू.', 'नव.', 'दिस.'];
+
+function formatDateObj(d) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+function todayStr(offsetDays = 0) { return formatDateObj(new Date(Date.now() + offsetDays * 86400000)); }
+function parseLocalDate(str) {
+  if (!str || !str.includes('-')) return new Date();
+  const [y, m, d] = str.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+function getHolidaySet() {
+  return new Set((settings.holidays || '').split(',').map(s => s.trim()).filter(Boolean));
+}
+function isCourtWorkingDay(d) {
+  const iso = formatDateObj(d);
+  if (getHolidaySet().has(iso)) return false;
+  const day = d.getDay();
+  if (day === 0) return false; // रविवार बंद
+  if (day === 6 && d.getDate() >= 8 && d.getDate() <= 14) return false; // दूसरा शनिवार बंद
+  return true;
+}
+function getNext7WorkingDays(fromDateStr = todayStr(0), includeStart = false) {
+  const res = [];
+  let cur = parseLocalDate(fromDateStr);
+  if (!includeStart) cur.setDate(cur.getDate() + 1);
+  let guard = 0;
+  while (res.length < 7 && guard < 60) {
+    guard++;
+    if (isCourtWorkingDay(cur)) {
+      res.push({ iso: formatDateObj(cur), label: `${HI_DAYS[cur.getDay()]} ${cur.getDate()} ${HI_MONTHS[cur.getMonth()]}` });
+    }
+    cur.setDate(cur.getDate() + 1);
+  }
+  return res;
+}
+function niceDate(iso) {
+  if (!iso) return '';
+  const d = parseLocalDate(iso);
+  return `${HI_DAYS[d.getDay()]}, ${d.getDate()} ${HI_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+}
+function daysBetween(isoA, isoB) {
+  return Math.round((parseLocalDate(isoB) - parseLocalDate(isoA)) / 86400000);
+}
+// एकीकृत नियम: क्या यह रिमाइंडर आज के दिन लागू है? (Bug #8 fixed)
+function isTaskDueOnDate(t, dateObj) {
+  const iso = formatDateObj(dateObj);
+  if (t.repeat === 'daily') return true;
+  if (t.repeat === 'workdays') return isCourtWorkingDay(dateObj);
+  if (t.repeat === 'weekly') return parseLocalDate(t.date).getDay() === dateObj.getDay();
+  if (t.repeat === 'monthly') return parseLocalDate(t.date).getDate() === dateObj.getDate();
+  return t.date === iso;
+}
+
+function render7WorkingDayChips(containerId, targetInputId) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  const days = getNext7WorkingDays(todayStr(0), false);
+  el.innerHTML = days.map(d =>
+    `<button type="button" class="chip date-chip" onclick="selectDateChip('${targetInputId}','${d.iso}',this)">${d.label}</button>`
+  ).join('');
+}
+function selectDateChip(inputId, iso, btn) {
+  document.getElementById(inputId).value = iso;
+  btn.parentElement.querySelectorAll('.date-chip').forEach(c => c.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+// ==================== 4. आगामी 7 कार्य-दिवस कोर्ट सूची + प्रिंट ====================
+function getUpcoming7WorkdayCourtCases() {
+  const workdays = getNext7WorkingDays(todayStr(0), true);
+  const validSet = new Set(workdays.map(w => w.iso));
+  return tasks
+    .filter(t => t.status === 'pending' && t.type === 'court' && validSet.has(t.date))
+    .sort((a, b) => a.date.localeCompare(b.date) || (a.time || '').localeCompare(b.time || ''));
+}
+
+function render7DayCourtCard() {
+  const card = document.getElementById('sevenDayCourtCard');
+  if (activeMode === 'business' || activeMode === 'life') { card.style.display = 'none'; return; }
+  card.style.display = 'block';
+  const listEl = document.getElementById('sevenDayCourtList');
+  const cases = getUpcoming7WorkdayCourtCases();
+  if (!cases.length) {
+    listEl.innerHTML = `<span style="color:var(--muted);">आगामी 7 कार्य-दिवसों में कोई कोर्ट तारीख दर्ज नहीं है। "डायरी" से जोड़ें या नीचे बोलें।</span>`;
+    return;
+  }
+  listEl.innerHTML = cases.map((c, idx) =>
+    `<div style="padding:7px 0; border-bottom:1px dashed var(--border);">
+      <b>${idx + 1}. ${escapeHtml(c.title)}</b> ${c.court ? '(' + escapeHtml(c.court) + ')' : ''}<br>
+      <span style="color:var(--muted); font-size:12.4px;">📅 ${niceDate(c.date)} • ⏰ ${c.time || '10:00'}${c.stage ? ' • 📌 ' + escapeHtml(c.stage) : ''}</span>
+      <div class="no-print" style="margin-top:5px; display:flex; gap:6px; flex-wrap:wrap;">
+        ${buildWaButton(c, 'मुवक्किल स्मरण')}
+        <button class="btn btn-soft btn-sm" onclick="openNextDateModal(${c.id})">📅 अगली तारीख</button>
+      </div>
+    </div>`
+  ).join('');
+}
+
+function getCourtListPlainText() {
+  const cases = getUpcoming7WorkdayCourtCases();
+  if (!cases.length) return 'आगामी 7 कार्य-दिवसों में कोई कोर्ट तारीख नियत नहीं है।';
+  return `⚖️ *आगामी 7 कार्य-दिवस कोर्ट सूची (${settings.brandName}):*\n\n` +
+    cases.map((c, i) => `${i + 1}. ${c.title}${c.court ? ' (' + c.court + ')' : ''}\n   📅 ${niceDate(c.date)} | ⏰ ${c.time || '10:00'}${c.stage ? ' | ' + c.stage : ''}`).join('\n\n');
+}
+function shareCourtListWhatsApp() { window.open(`https://wa.me/?text=${encodeURIComponent(getCourtListPlainText())}`, '_blank'); }
+function speakCourtReport() { speakText(getCourtListPlainText().replace(/[*⚖️📅⏰]/g, '')); }
+function printCauseList() { window.print(); }
+
+// ==================== 5. सही RFC 5545 कैलेंडर अलार्म (.ics) (Bug #2 Fixed) ====================
+function enableNotifications() {
+  if (!('Notification' in window)) { alert('सीधा नोटिफ़िकेशन उपलब्ध नहीं है, 3:00 PM अलार्म (.ics) बटन उपयोग करें।'); return; }
+  Notification.requestPermission().then(p => {
+    alert(p === 'granted' ? '✅ अलर्ट चालू हो गया!' : 'अनुमति नहीं मिली। कृपया 3:00 PM अलार्म (.ics) उपयोग करें।');
+  });
+}
+
+function icsEscape(str) {
+  return String(str || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+}
+function toICSLocal(dateObj) {
+  return `${dateObj.getFullYear()}${String(dateObj.getMonth()+1).padStart(2,'0')}${String(dateObj.getDate()).padStart(2,'0')}T${String(dateObj.getHours()).padStart(2,'0')}${String(dateObj.getMinutes()).padStart(2,'0')}00`;
+}
+function buildStartEndICS(isoDate, hhmm, durMinutes = 15) {
+  const d = parseLocalDate(isoDate || todayStr(0));
+  const [hh, mm] = (hhmm || '09:00').split(':').map(Number);
+  d.setHours(hh || 0, mm || 0, 0, 0);
+  const endD = new Date(d.getTime() + durMinutes * 60000);
+  return { dtstart: toICSLocal(d), dtend: toICSLocal(endD) };
+}
+function downloadICS(filename, eventsArray) {
+  let ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Sarthi AI Pro v3//HI\r\n';
+  for (const ev of eventsArray) {
+    ics += 'BEGIN:VEVENT\r\n';
+    ics += `UID:${ev.uid || Date.now() + '-' + Math.floor(Math.random()*99999)}@sarthi.ai\r\n`;
+    ics += `DTSTART;TZID=Asia/Kolkata:${ev.dtstart}\r\n`;
+    ics += `DTEND;TZID=Asia/Kolkata:${ev.dtend}\r\n`;
+    if (ev.rrule) ics += `RRULE:${ev.rrule}\r\n`;
+    ics += `SUMMARY:${icsEscape(ev.summary)}\r\n`;
+    if (ev.desc) ics += `DESCRIPTION:${icsEscape(ev.desc)}\r\n`;
+    ics += 'BEGIN:VALARM\r\nTRIGGER:-PT5M\r\nACTION:DISPLAY\r\nDESCRIPTION:Sarthi AI Reminder\r\nEND:VALARM\r\n';
+    ics += 'END:VEVENT\r\n';
+  }
+  ics += 'END:VCALENDAR\r\n';
+  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+}
+function download3PMAlarmICS() {
+  const t = settings.courtBriefTime || '15:00';
+  const { dtstart, dtend } = buildStartEndICS(todayStr(0), t, 15);
+  downloadICS('Sarthi_3PM_Court_Report.ics', [{
+    uid: 'sarthi-3pm-court-daily',
+    dtstart, dtend,
+    rrule: 'FREQ=DAILY',
+    summary: '⚖️ सारथी एआई: आगामी 7 कार्य-दिवस कोर्ट सूची देखें',
+    desc: 'सारथी एआई प्रो खोलें और अगले 7 कार्य-दिवसों की कोर्ट तारीखें जाँचें।'
+  }]);
+  alert('✅ अलार्म फाइल डाउनलोड हो गई। उस पर टैप करके फोन के Google Calendar में सहेज दें—अब रोज़ शाम तय समय पर बंद स्क्रीन पर भी अलार्म बजेगा।');
+}
+function exportAllTasksICS() {
+  const pending = tasks.filter(t => t.status === 'pending');
+  if (!pending.length) { alert('अभी कोई पेंडिंग रिमाइंडर नहीं है।'); return; }
+  const mapRule = { daily: 'FREQ=DAILY', weekly: 'FREQ=WEEKLY', monthly: 'FREQ=MONTHLY', workdays: 'FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA' };
+  const evs = pending.map(t => {
+    const { dtstart, dtend } = buildStartEndICS(t.date || todayStr(0), t.time || '09:00', 15);
+    return {
+      uid: 'sarthi-task-' + t.id, dtstart, dtend, rrule: mapRule[t.repeat] || '',
+      summary: t.title, desc: `${t.court ? 'कोर्ट: ' + t.court + ' | ' : ''}${t.person ? 'व्यक्ति: ' + t.person : ''}`
+    };
+  });
+  downloadICS('Sarthi_All_Reminders.ics', evs);
+  alert('✅ सभी रिमाइंडर की फाइल डाउनलोड हो गई—टैप करके फोन कैलेंडर में जोड़ लें।');
+}
+
+// लाइव इन-ऐप रिमाइंडर चेकर
+let notifiedSet = new Set();
+setInterval(() => {
+  const now = new Date();
+  const hhmm = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+  const today = todayStr(0);
+
+  const briefTime = settings.courtBriefTime || '15:00';
+  if (hhmm === briefTime && !notifiedSet.has('court_' + today)) {
+    notifiedSet.add('court_' + today);
+    const msg = getCourtListPlainText();
+    if ('Notification' in window && Notification.permission === 'granted') {
+      new Notification('⚖️ शाम 3:00 बजे की 7-दिन कोर्ट सूची', { body: msg.slice(0, 180) });
+    }
+    speakCourtReport();
+  }
+
+  for (const t of tasks) {
+    if (t.status !== 'pending') continue;
+    if (t.repeat !== 'once' && t.lastCompletedDate === today) continue;
+    const key = `t_${t.id}_${today}_${hhmm}`;
+    if (isTaskDueOnDate(t, now) && t.time === hhmm && !notifiedSet.has(key)) {
+      notifiedSet.add(key);
+      if ('Notification' in window && Notification.permission === 'granted') {
+        new Notification('⏰ सारथी रिमाइंडर', { body: t.title });
+      }
+      speakText('रिमाइंडर: ' + t.title);
+    }
+  }
+}, 20000);
+
+// ==================== 6. ब्रीफिंग, मोड व ग्लोबल सर्च ====================
+function setMode(mode, btn) {
+  activeMode = mode;
+  document.querySelectorAll('.mode-pill').forEach(p => p.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderBriefing(); render7DayCourtCard();
+}
+function openTab(name, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.getElementById('globalSearchResults').style.display = 'none';
+  if (name === 'diary') { renderDiary(); render7WorkingDayChips('next7WorkdaysChips', 'tDate'); }
+  if (name === 'home') { renderBriefing(); render7DayCourtCard(); renderPinned(); }
+  if (name === 'business') renderLedger();
+}
+
+function runGlobalSearch() {
+  const q = document.getElementById('globalSearchInput').value.trim().toLowerCase();
+  const box = document.getElementById('globalSearchResults');
+  if (!q) { box.style.display = 'none'; return; }
+
+  const mTasks = tasks.filter(t => `${t.title} ${t.court} ${t.person} ${t.stage}`.toLowerCase().includes(q));
+  const mLedger = ledger.filter(l => `${l.name} ${l.note} ${l.phone}`.toLowerCase().includes(q));
+  const mPins = pinnedNotes.filter(p => `${p.title} ${p.text}`.toLowerCase().includes(q));
+
+  let html = `<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+    <b>🔎 खोज परिणाम (${mTasks.length + mLedger.length + mPins.length})</b>
+    <button class="btn btn-soft btn-sm" onclick="document.getElementById('globalSearchInput').value='';runGlobalSearch()">✕ बंद</button>
+  </div>`;
+
+  if (!mTasks.length && !mLedger.length && !mPins.length) {
+    html += `<p style="margin:4px 0; color:var(--muted); font-size:13px;">"${escapeHtml(q)}" से जुड़ा कुछ नहीं मिला।</p>`;
+  } else {
+    mTasks.slice(0, 5).forEach(t => {
+      html += `<div style="padding:6px 0; border-bottom:1px solid var(--border); font-size:13.2px;">
+        ⚖️ <b>${escapeHtml(t.title)}</b> (${niceDate(t.date)}) ${t.person ? '• ' + escapeHtml(t.person) : ''}
+      </div>`;
+    });
+    mLedger.slice(0, 5).forEach(l => {
+      const rem = Math.max(0, Number(l.amount) - Number(l.paidAmount || 0));
+      html += `<div style="padding:6px 0; border-bottom:1px solid var(--border); font-size:13.2px;">
+        💰 <b>${escapeHtml(l.name)}</b> — बकाया ₹${rem.toLocaleString('en-IN')} (${niceDate(l.date)})
+      </div>`;
+    });
+    mPins.slice(0, 3).forEach(p => {
+      html += `<div style="padding:6px 0; font-size:13px;">📌 <b>${escapeHtml(p.title)}:</b> ${escapeHtml(p.text.slice(0, 90))}...</div>`;
+    });
+  }
+  box.innerHTML = html;
+  box.style.display = 'block';
+}
+
+function renderBriefing() {
+  const box = document.getElementById('briefingBox');
+  const now = new Date();
+  const today = todayStr(0);
+  const in2 = todayStr(2);
+  const pending = tasks.filter(t => t.status === 'pending');
+
+  const overdue = pending.filter(t => t.repeat === 'once' && t.type !== 'expiry' && t.date < today);
+  const todayItems = pending.filter(t => isTaskDueOnDate(t, now) && t.lastCompletedDate !== today);
+  const in2Items = pending.filter(t => t.repeat === 'once' && t.date === in2);
+  const expiringSoon = pending.filter(t => t.type === 'expiry' && daysBetween(today, t.date) <= 15);
+  const dueLedger = ledger.filter(l => l.status === 'pending' && l.date <= today);
+
+  let html = '';
+  if (overdue.length > 0 && activeMode !== 'business') {
+    html += `<div class="alert-box alert-red"><b>🔴 लाल चेतावनी (${overdue.length} तारीखें निकल गईं — अगली तारीख भरें):</b><br>` +
+      overdue.map(t => `• ${escapeHtml(t.title)} (${niceDate(t.date)})`).join('<br>') +
+      `<br><button class="btn btn-danger btn-sm" style="margin-top:7px;" onclick="openTab('diary', document.querySelectorAll('nav button')[1])">अगली तारीख भरें</button></div>`;
+  }
+  if (expiringSoon.length > 0 && activeMode !== 'business') {
+    html += `<div class="alert-box alert-red"><b>🪪 बीमा / दस्तावेज़ एक्सपायरी चेतावनी:</b><br>` +
+      expiringSoon.map(t => {
+        const dLeft = daysBetween(today, t.date);
+        return `• ${escapeHtml(t.title)} — ${dLeft < 0 ? 'अवधि समाप्त!' : dLeft + ' दिन शेष (' + niceDate(t.date) + ')'}`;
+      }).join('<br>') + `</div>`;
+  }
+  if (todayItems.length > 0) {
+    html += `<div class="alert-box alert-cyan"><b>📅 आज के कार्य व रिमाइंडर (${niceDate(today)}):</b><br>` +
+      todayItems.map(t => `• ⏰ ${t.time || '09:00'} — ${escapeHtml(t.title)}${t.repeat !== 'once' ? ' (🔁 ' + repeatLabel(t.repeat) + ')' : ''}`).join('<br>') + `</div>`;
+  }
+  if (in2Items.length > 0 && activeMode !== 'business') {
+    html += `<div class="alert-box alert-indigo"><b>📢 परसों (2 दिन बाद — ${niceDate(in2)}) के मुवक्किल/वादे:</b><br>` +
+      in2Items.map(t => `• ${escapeHtml(t.title)} ${buildWaButton(t, 'स्मरण भेजें')}`).join('<br>') + `</div>`;
+  }
+  if (dueLedger.length > 0 && activeMode !== 'legal') {
+    const sum = dueLedger.reduce((a, b) => a + Math.max(0, Number(b.amount || 0) - Number(b.paidAmount || 0)), 0);
+    html += `<div class="alert-box alert-indigo"><b>💰 आज तक बकाया वसूली (${dueLedger.length} पार्टियाँ • कुल ₹${sum.toLocaleString('en-IN')}):</b> ` +
+      `<button class="btn btn-primary btn-sm" onclick="openTab('business', document.querySelectorAll('nav button')[2])">खाता देखें</button></div>`;
+  }
+  if (!html) {
+    html = `<div class="alert-box alert-green">✨ <b>सब व्यवस्थित है (${niceDate(today)})!</b> आज कोई लाल चेतावनी नहीं है।</div>`;
+  }
+  box.innerHTML = html;
+}
+function repeatLabel(r) {
+  return { once: 'एक बार', daily: 'रोज़ाना', weekly: 'साप्ताहिक', monthly: 'मासिक', workdays: 'हर कार्य-दिवस' }[r] || 'एक बार';
+}
+
+// ==================== 7. डायरी, केस हिस्ट्री व सुरक्षित रिपीटिंग टिक (Bug #7, #9 Fixed) ====================
+function onTypeChange() {
+  const isCourt = document.getElementById('tType').value === 'court';
+  document.getElementById('courtExtraFields').style.display = isCourt ? 'block' : 'none';
+}
+
+function addTaskFromForm() {
+  const title = document.getElementById('tTitle').value.trim();
+  if (!title) { alert('कृपया विवरण लिखें।'); return; }
+  const dateVal = document.getElementById('tDate').value || todayStr(0);
+  const stageVal = document.getElementById('tStage').value.trim();
+  const item = {
+    id: Date.now(),
+    type: document.getElementById('tType').value,
+    repeat: document.getElementById('tRepeat').value,
+    title,
+    court: document.getElementById('tCourt').value.trim(),
+    stage: stageVal,
+    date: dateVal,
+    time: document.getElementById('tTime').value || '10:00',
+    person: document.getElementById('tPerson').value.trim(),
+    phone: document.getElementById('tPhone').value.trim(),
+    status: 'pending',
+    lastCompletedDate: null,
+    history: [{ date: dateVal, stage: stageVal || 'प्रारंभिक प्रविष्टि' }]
+  };
+  tasks.push(item);
+  storeSet('sarthi_v3_tasks', tasks);
+  ['tTitle', 'tCourt', 'tStage', 'tPerson', 'tPhone'].forEach(id => document.getElementById(id).value = '');
+  renderDiary(); renderBriefing(); render7DayCourtCard();
+  alert('✅ डायरी में सुरक्षित दर्ज हो गया!');
+}
+
+function openNextDateModal(id) {
+  const t = tasks.find(x => x.id === id);
+  if (!t) return;
+  modalTaskId = id;
+  document.getElementById('modalCaseTitle').textContent = `${t.title}${t.court ? ' (' + t.court + ')' : ''}`;
+  document.getElementById('modalStage').value = '';
+  const workdays = getNext7WorkingDays(todayStr(0), false);
+  document.getElementById('modalCustomDate').value = workdays[0].iso;
+  render7WorkingDayChips('modal7Workdays', 'modalCustomDate');
+  document.getElementById('nextDateModal').classList.add('open');
+}
+function closeNextDateModal() { document.getElementById('nextDateModal').classList.remove('open'); modalTaskId = null; }
+
+function confirmNextDate() {
+  const t = tasks.find(x => x.id === modalTaskId);
+  if (!t) return;
+  const nd = document.getElementById('modalCustomDate').value;
+  if (!nd) { alert('कृपया अगली तारीख चुनें।'); return; }
+  const note = document.getElementById('modalStage').value.trim();
+  t.history = t.history || [];
+  t.history.push({ date: nd, stage: note || 'नई तारीख नियत' });
+  t.date = nd;
+  if (note) t.stage = note;
+  t.status = 'pending';
+  storeSet('sarthi_v3_tasks', tasks);
+  closeNextDateModal();
+  renderDiary(); renderBriefing(); render7DayCourtCard();
+}
+
+function markDone(id) {
+  const t = tasks.find(x => x.id === id);
+  if (!t) return;
+  if (t.repeat !== 'once') {
+    // Bug #9 Fixed: रोज़ाना रिमाइंडर को हमेशा के लिए बंद न करें, केवल आज के लिए पूरा मानें
+    t.lastCompletedDate = todayStr(0);
+  } else {
+    t.status = 'done';
+  }
+  storeSet('sarthi_v3_tasks', tasks);
+  renderDiary(); renderBriefing(); render7DayCourtCard();
+}
+function deleteTask(id) {
+  if (!confirm('क्या इसे डायरी से हमेशा के लिए हटा दें?')) return;
+  tasks = tasks.filter(x => x.id !== id);
+  storeSet('sarthi_v3_tasks', tasks);
+  renderDiary(); renderBriefing(); render7DayCourtCard();
+}
+function toggleHistory(id) {
+  const el = document.getElementById('hist_' + id);
+  if (el) el.classList.toggle('open');
+}
+function filterDiary(f, btn) {
+  diaryFilter = f;
+  document.querySelectorAll('#diaryFilterChips .chip').forEach(c => c.classList.remove('active-filter'));
+  if (btn) btn.classList.add('active-filter');
+  renderDiary();
+}
+
+function renderDiary() {
+  const list = document.getElementById('diaryList');
+  const today = todayStr(0);
+  const in2 = todayStr(2);
+  let items = tasks.filter(t => t.status === 'pending');
+
+  if (diaryFilter === 'court') items = items.filter(t => t.type === 'court');
+  if (diaryFilter === 'recurring') items = items.filter(t => t.repeat !== 'once');
+  if (diaryFilter === 'expiry') items = items.filter(t => t.type === 'expiry');
+  if (diaryFilter === 'overdue') items = items.filter(t => t.repeat === 'once' && t.date < today);
+
+  items.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+  if (!items.length) { list.innerHTML = '<p style="color:var(--muted);">इस श्रेणी में कोई एंट्री नहीं है।</p>'; return; }
+
+  list.innerHTML = items.map(t => {
+    let cls = '', tag = '';
+    const doneToday = (t.repeat !== 'once' && t.lastCompletedDate === today);
+    if (doneToday) { cls = 'done-today'; tag = `✅ आज हो गया (🔁 ${repeatLabel(t.repeat)})`; }
+    else if (t.repeat !== 'once') { cls = 'today'; tag = `🔁 ${repeatLabel(t.repeat)}`; }
+    else if (t.date < today) { cls = 'overdue'; tag = '🔴 बकाया — अगली तारीख भरें'; }
+    else if (t.date === today) { cls = 'today'; tag = '📅 आज'; }
+    else if (t.date === in2) { cls = 'soon'; tag = '📢 परसों (2 दिन बाकी)'; }
+
+    const callBtn = cleanPhone(t.phone) ? `<a class="btn btn-soft btn-sm" href="tel:${t.phone}">📞 कॉल</a>` : '';
+    const nextBtn = t.repeat === 'once' ? `<button class="btn btn-primary btn-sm" onclick="openNextDateModal(${t.id})">📅 अगली तारीख</button>` : '';
+    const histCount = (t.history || []).length;
+    const histBtn = histCount > 0 ? `<button class="btn btn-soft btn-sm" onclick="toggleHistory(${t.id})">🕒 इतिहास (${histCount})</button>` : '';
+    const histHtml = histCount > 0
+      ? `<div class="history-box" id="hist_${t.id}"><b>📜 पिछली तारीखों का रिकॉर्ड:</b><br>` +
+        t.history.map(h => `• ${niceDate(h.date)} — ${escapeHtml(h.stage || '')}`).join('<br>') + `</div>`
+      : '';
+    const doneLabel = t.repeat !== 'once' ? (doneToday ? '✅ आज पूरा' : '✅ आज हो गया') : '✅ समाप्त';
+
+    return `
+      <div class="item-card ${cls}">
+        <div class="item-title">${escapeHtml(t.title)} ${t.court ? '<small style="color:var(--muted);">(' + escapeHtml(t.court) + ')</small>' : ''}</div>
+        <div class="item-meta">
+          ${tag ? '<b>' + tag + '</b> • ' : ''}📅 ${niceDate(t.date)} ⏰ ${t.time || '10:00'}
+          ${t.stage ? '<br>📌 स्टेज: ' + escapeHtml(t.stage) : ''}
+          ${t.person ? ' • 👤 ' + escapeHtml(t.person) : ''}
+        </div>
+        <div class="item-actions">
+          ${buildWaButton(t)}
+          ${callBtn}
+          ${nextBtn}
+          ${histBtn}
+          ${!doneToday ? `<button class="btn btn-soft btn-sm" onclick="markDone(${t.id})">${doneLabel}</button>` : ''}
+          <button class="btn btn-soft btn-sm" onclick="deleteTask(${t.id})">🗑️</button>
+        </div>
+        ${histHtml}
+      </div>`;
+  }).join('');
+}
+
+// ==================== 8. व्यापार खाता (आंशिक भुगतान + GST कैलकुलेटर) ====================
+function addLedgerItem() {
+  const name = document.getElementById('bName').value.trim();
+  const amount = Number(document.getElementById('bAmt').value);
+  if (!name || !amount) { alert('कृपया नाम और बकाया रकम भरें।'); return; }
+  ledger.push({
+    id: Date.now(), name, phone: document.getElementById('bPhone').value.trim(),
+    amount, paidAmount: 0, date: document.getElementById('bDate').value || todayStr(0),
+    note: document.getElementById('bNote').value.trim(), status: 'pending', payments: []
+  });
+  storeSet('sarthi_v3_ledger', ledger);
+  ['bName', 'bPhone', 'bAmt', 'bNote'].forEach(id => document.getElementById(id).value = '');
+  renderLedger(); renderBriefing();
+}
+
+function openPayModal(id) {
+  const l = ledger.find(x => x.id === id);
+  if (!l) return;
+  payLedgerId = id;
+  const rem = Math.max(0, Number(l.amount) - Number(l.paidAmount || 0));
+  document.getElementById('payModalTitle').textContent = `${l.name} — शेष बकाया: ₹${rem.toLocaleString('en-IN')}`;
+  document.getElementById('payAmtInput').value = rem;
+  document.getElementById('payNextDate').value = todayStr(7);
+  document.getElementById('payModal').classList.add('open');
+}
+function closePayModal() { document.getElementById('payModal').classList.remove('open'); payLedgerId = null; }
+function confirmPayment() {
+  const l = ledger.find(x => x.id === payLedgerId);
+  if (!l) return;
+  const got = Number(document.getElementById('payAmtInput').value || 0);
+  if (got <= 0) { alert('कृपया सही रकम लिखें।'); return; }
+  l.paidAmount = Number(l.paidAmount || 0) + got;
+  l.payments = l.payments || [];
+  l.payments.push({ date: todayStr(0), amt: got });
+  if (l.paidAmount >= Number(l.amount)) {
+    l.status = 'paid';
+  } else {
+    const nd = document.getElementById('payNextDate').value;
+    if (nd) l.date = nd;
+  }
+  storeSet('sarthi_v3_ledger', ledger);
+  closePayModal();
+  renderLedger(); renderBriefing();
+}
+
+function renderLedger() {
+  const pending = ledger.filter(l => l.status === 'pending').sort((a,b) => a.date.localeCompare(b.date));
+  const totalRem = pending.reduce((s, l) => s + Math.max(0, Number(l.amount) - Number(l.paidAmount || 0)), 0);
+  const totalRec = ledger.reduce((s, l) => s + Number(l.paidAmount || 0), 0);
+  document.getElementById('totalDueAmt').textContent = '₹' + totalRem.toLocaleString('en-IN');
+  document.getElementById('totalReceivedAmt').textContent = '₹' + totalRec.toLocaleString('en-IN');
+  document.getElementById('dueCountNum').textContent = pending.length;
+
+  const el = document.getElementById('ledgerList');
+  if (!pending.length) { el.innerHTML = '<p style="color:var(--muted);">कोई बकाया वसूली पेंडिंग नहीं है।</p>'; return; }
+  const today = todayStr(0);
+  el.innerHTML = pending.map(l => {
+    const rem = Math.max(0, Number(l.amount) - Number(l.paidAmount || 0));
+    const overdue = l.date < today;
+    const msg = `नमस्ते ${l.name} जी, आपके खाते में शेष बकाया ₹${rem.toLocaleString('en-IN')} (${l.note || 'बिल बकाया'}) ${niceDate(l.date)} तक देय है। कृपया शीघ्र भुगतान करें। — ${settings.brandName}`;
+    const ph = cleanPhone(l.phone);
+    const waHref = ph ? `https://wa.me/${ph}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    return `
+      <div class="item-card ${overdue ? 'overdue' : 'soon'}">
+        <div class="item-title">${escapeHtml(l.name)} — <span style="color:var(--danger);">शेष ₹${rem.toLocaleString('en-IN')}</span></div>
+        <div class="item-meta">
+          कुल: ₹${Number(l.amount).toLocaleString('en-IN')} • प्राप्त: ₹${Number(l.paidAmount || 0).toLocaleString('en-IN')} • 📅 वादा: ${niceDate(l.date)} ${overdue ? '🔴' : ''}
+          ${l.note ? '<br>📝 ' + escapeHtml(l.note) : ''}
+        </div>
+        <div class="item-actions">
+          <a class="btn btn-wa btn-sm" href="${waHref}" target="_blank">💬 वसूली संदेश</a>
+          ${ph ? `<a class="btn btn-soft btn-sm" href="tel:${l.phone}">📞 कॉल</a>` : ''}
+          <button class="btn btn-primary btn-sm" onclick="openPayModal(${l.id})">💰 भुगतान दर्ज करें</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function runCalc() {
+  const base = Number(document.getElementById('calcBase').value || 0);
+  const gst = Number(document.getElementById('calcGst').value || 0);
+  const sell = Number(document.getElementById('calcSell').value || 0);
+  const out = document.getElementById('calcResult');
+  if (!base) { out.innerHTML = 'रकम डालते ही GST, कुल बिल और मार्जिन तुरंत दिखेगा।'; return; }
+  const gstAmt = (base * gst) / 100;
+  const total = base + gstAmt;
+  let txt = `• <b>बेस रकम:</b> ₹${base.toFixed(2)} &nbsp;|&nbsp; <b>GST (${gst}%):</b> ₹${gstAmt.toFixed(2)} (CGST ₹${(gstAmt/2).toFixed(2)} + SGST ₹${(gstAmt/2).toFixed(2)})<br>• <b>GST सहित कुल लागत:</b> <b>₹${total.toFixed(2)}</b>`;
+  if (sell > 0) {
+    const profit = sell - total;
+    const pct = total > 0 ? (profit / total) * 100 : 0;
+    txt += `<br>• <b>शुद्ध मुनाफ़ा:</b> <b style="color:${profit >= 0 ? 'var(--ok)' : 'var(--danger)'};">₹${profit.toFixed(2)} (${pct.toFixed(1)}%)</b>`;
+  }
+  out.innerHTML = txt;
+}
+
+// ==================== 9. स्मार्ट Gemini API इंजन + ऑटो-फॉलबैक (Bug #1 & #12 Fixed) ====================
+function getActiveModelId() {
+  return settings.model === 'custom' ? (settings.customModel || 'gemini-2.5-flash') : (settings.model || 'gemini-4-hydrogen');
+}
+
+async function rawGeminiFetch(modelId, systemText, parts, jsonMode, includeThinking) {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(settings.apiKey)}`;
+  const genConfig = {};
+  if (includeThinking) {
+    let tLevel = settings.thinkingLevel || 'HIGH';
+    if (modelId !== 'gemini-4-hydrogen' && tLevel === 'XHIGH') tLevel = 'HIGH';
+    genConfig.thinkingConfig = { thinkingLevel: tLevel };
+  }
+  if (jsonMode) genConfig.responseMimeType = 'application/json';
+
+  const payload = {
+    contents: [{ role: 'user', parts }],
+    generationConfig: genConfig
+  };
+  if (systemText) payload.systemInstruction = { parts: [{ text: systemText }] };
+
+  return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+}
+
+async function callAI(systemText, userPrompt, extraParts = [], jsonMode = false) {
+  if (!settings.apiKey) throw new Error('कृपया नीचे "सेटिंग्स" में अपनी मुफ्त Google AI Studio चाबी डालकर सहेजें।');
+
+  const primaryModel = getActiveModelId();
+  const parts = [...extraParts, { text: userPrompt }];
+  let res = await rawGeminiFetch(primaryModel, systemText, parts, jsonMode, true);
+
+  // यदि thinkingConfig या model ID पर 400/404 आए, तो स्वतः सुरक्षित retry / fallback
+  if (res.status === 400) {
+    res = await rawGeminiFetch(primaryModel, systemText, parts, jsonMode, false);
+  }
+  if (res.status === 404 && primaryModel !== 'gemini-2.5-flash') {
+    res = await rawGeminiFetch('gemini-2.5-flash', systemText, parts, jsonMode, false);
+  }
+  if (res.status === 429) {
+    throw new Error('गूगल की मुफ्त गति सीमा थोड़ी भर गई है। 1 मिनट बाद प्रयास करें या सेटिंग्स में Gemini 2.5 Flash चुन लें।');
+  }
+  if (!res.ok) {
+    let m = `त्रुटि (${res.status})`;
+    try { const j = await res.json(); if (j?.error?.message) m += ': ' + j.error.message; } catch (e) {}
+    throw new Error(m);
+  }
+  const data = await res.json();
+  const outParts = data?.candidates?.[0]?.content?.parts || [];
+  return outParts.filter(p => p.text && !p.thought).map(p => p.text).join('\n').trim() || 'उत्तर खाली आया।';
+}
+
+async function fetchAvailableModels() {
+  saveSettings();
+  const st = document.getElementById('settingStatus');
+  if (!settings.apiKey) { st.textContent = '❌ पहले अपनी API चाबी डालें।'; return; }
+  st.textContent = '⏳ आपकी चाबी पर चालू लाइव मॉडल खोज रहा हूँ...';
+  try {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(settings.apiKey)}`);
+    const data = await res.json();
+    const list = (data.models || [])
+      .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
+      .map(m => m.name.replace('models/', ''))
+      .filter(n => n.includes('gemini'));
+    st.innerHTML = list.length
+      ? `✅ <b>आपकी चाबी पर चालू मॉडल (${list.length}):</b><br>` + list.slice(0, 10).join(', ')
+      : 'कोई मॉडल सूची नहीं मिली, चाबी जाँचें।';
+  } catch (e) { st.textContent = '❌ ' + e.message; }
+}
+
+// ==================== 10. सेव्ड चैट हिस्ट्री, पिन नोट्स व मल्टी-कमांड ====================
+function renderChatHistory() {
+  const box = document.getElementById('chatBox');
+  if (!chatHistory.length) {
+    box.innerHTML = `<div class="msg msg-bot">नमस्ते! मैं आपका <b>${escapeHtml(settings.brandName)}</b> हूँ।<br><br>आप एक ही वाक्य में कई कोर्ट तारीखें, रोज़ाना दवाई रिमाइंडर, उधारी खाता, कानूनी नोटिस या व्हाट्सएप संदेश बनवा सकते हैं। नीचे 🎤 बोलें या लिखें।</div>`;
+    return;
+  }
+  box.innerHTML = chatHistory.slice(-24).map((m, idx) => {
+    const tools = m.role === 'bot'
+      ? `<div class="msg-tools">
+          <button class="btn btn-soft btn-sm" onclick="pinChatMsg(${idx})">📌 पिन</button>
+          <button class="btn btn-soft btn-sm" onclick="speakText(chatHistory.slice(-24)[${idx}].raw || '')">🔊 सुनें</button>
+          ${m.waHref ? `<a class="btn btn-wa btn-sm" href="${m.waHref}" target="_blank">💬 व्हाट्सएप भेजें</a>` : ''}
+        </div>` : '';
+    return `<div class="msg ${m.role === 'user' ? 'msg-user' : 'msg-bot'}">${m.html}${tools}</div>`;
+  }).join('');
+  box.scrollTop = box.scrollHeight;
+}
+
+function clearChatHistory() {
+  if (!confirm('चैट स्क्रीन साफ़ करें? (आपकी डायरी, खाता और पिन नोट्स सुरक्षित रहेंगे)')) return;
+  chatHistory = [];
+  storeSet('sarthi_v3_chat', chatHistory);
+  renderChatHistory();
+}
+
+function pinChatMsg(idx) {
+  const m = chatHistory.slice(-24)[idx];
+  if (!m) return;
+  pinCustomText('मुंशी सलाह (' + niceDate(todayStr(0)) + ')', m.raw || m.html.replace(/<[^>]+>/g, ''));
+}
+function pinCustomText(title, text) {
+  if (!text || text.length < 4) return;
+  pinnedNotes.unshift({ id: Date.now(), title, text: text.trim() });
+  pinnedNotes = pinnedNotes.slice(0, 25);
+  storeSet('sarthi_v3_pins', pinnedNotes);
+  renderPinned();
+  alert('📌 सेव्ड नोट्स में पिन हो गया!');
+}
+function deletePin(id) {
+  pinnedNotes = pinnedNotes.filter(p => p.id !== id);
+  storeSet('sarthi_v3_pins', pinnedNotes);
+  renderPinned();
+}
+function renderPinned() {
+  const card = document.getElementById('pinnedCard');
+  const list = document.getElementById('pinnedList');
+  if (!pinnedNotes.length) { card.style.display = 'none'; return; }
+  card.style.display = 'block';
+  list.innerHTML = pinnedNotes.map(p => `
+    <div class="item-card">
+      <div class="item-title">${escapeHtml(p.title)}</div>
+      <div class="item-meta" style="white-space:pre-wrap;">${escapeHtml(p.text.slice(0, 280))}${p.text.length > 280 ? '...' : ''}</div>
+      <div class="item-actions">
+        <a class="btn btn-wa btn-sm" href="https://wa.me/?text=${encodeURIComponent(p.text)}" target="_blank">💬 व्हाट्सएप</a>
+        <button class="btn btn-soft btn-sm" onclick="deletePin(${p.id})">🗑️</button>
+      </div>
+    </div>`).join('');
+}
+
+function quickAsk(t) { document.getElementById('chatInput').value = t; sendChat(); }
+
+async function sendChat(audioPart = null, displayLabel = null) {
+  const inp = document.getElementById('chatInput');
+  const userText = displayLabel || inp.value.trim();
+  if (!userText && !audioPart) return;
+  if (!audioPart) inp.value = '';
+
+  chatHistory.push({ role: 'user', html: escapeHtml(userText || '🎙️ आवाज़ आदेश'), raw: userText });
+  storeSet('sarthi_v3_chat', chatHistory.slice(-30));
+  renderChatHistory();
+
+  const st = document.getElementById('chatStatus');
+  st.textContent = `🧠 ${getActiveModelId()} गहराई से सोच रहा है...`;
+
+  const today = todayStr(0);
+  const next7 = getNext7WorkingDays(today, false).map(d => `${d.label} (${d.iso})`).join(', ');
+  const pendingSummary = tasks.filter(t => t.status === 'pending')
+    .map(t => `[${t.type}/${t.repeat}] ${t.title} | ${t.date} ${t.time} | कोर्ट:${t.court||'-'}`).join('\n') || 'कोई नहीं';
+  const ledgerSummary = ledger.filter(l => l.status === 'pending')
+    .map(l => `${l.name}: शेष ₹${Math.max(0, l.amount - (l.paidAmount||0))} (वादा:${l.date})`).join('\n') || 'कोई नहीं';
+
+  const sysText = `तुम "${settings.brandName}" के सर्वशक्तिमान हिंदी कार्यकारी सहायक व सलाहकार (सारथी एआई प्रो) हो।
+हमेशा शुद्ध, सरल बोलचाल की हिंदी में उत्तर दो। कोई भी कानून की धारा या केस अपने मन से मत बनाना।
+आज की तारीख: ${today} (${niceDate(today)})।
+आगामी 7 कोर्ट कार्य-दिवस: ${next7}।
+स्थायी निजी मेमोरी: ${settings.memoryVault || 'कोई नहीं'}
+वर्तमान डायरी:
+${pendingSummary}
+वर्तमान बकाया उधारी:
+${ledgerSummary}
+
+केवल वैध JSON में उत्तर दो:
+{
+  "reply_hindi": "सरल, सटीक, विशेषज्ञ हिंदी उत्तर",
+  "add_tasks": [
+    { "type": "court|medicine|expiry|payment|life", "repeat": "once|daily|weekly|monthly|workdays", "title": "...", "court": "", "stage": "", "date": "YYYY-MM-DD", "time": "HH:MM", "person": "", "phone": "" }
+  ],
+  "add_ledger": [
+    { "name": "...", "phone": "", "amount": 0, "date": "YYYY-MM-DD", "note": "" }
+  ],
+  "whatsapp_draft": null या { "phone": "10 अंक या खाली", "message": "तैयार विनम्र हिंदी संदेश" }
+}`;
+
+  try {
+    const raw = await callAI(sysText, `उपयोगकर्ता का आदेश${audioPart ? ' (ऑडियो में है, ध्यान से हिंदी में समझें)' : ''}: "${userText}"`, audioPart ? [audioPart] : [], true);
+    let parsed;
+    try {
+      const m = raw.match(/\{[\s\S]*\}/);
+      parsed = JSON.parse(m ? m[0] : raw);
+    } catch (e) { parsed = { reply_hindi: raw, add_tasks: [], add_ledger: [] }; }
+
+    let replyPlain = parsed.reply_hindi || raw;
+    let html = escapeHtml(replyPlain).replace(/\n/g, '<br>');
+    lastBotReply = replyPlain;
+
+    if (Array.isArray(parsed.add_tasks) && parsed.add_tasks.length > 0) {
+      const added = [];
+      for (const nt of parsed.add_tasks) {
+        if (!nt || !nt.title) continue;
+        const item = {
+          id: Date.now() + Math.floor(Math.random() * 1000),
+          type: nt.type || 'life', repeat: nt.repeat || 'once', title: nt.title,
+          court: nt.court || '', stage: nt.stage || '', date: nt.date || today,
+          time: nt.time || '09:00', person: nt.person || '', phone: nt.phone || '',
+          status: 'pending', lastCompletedDate: null,
+          history: [{ date: nt.date || today, stage: nt.stage || 'बोलकर दर्ज' }]
+        };
+        tasks.push(item);
+        added.push(`• ${item.title} (${niceDate(item.date)} • ${item.time} • ${repeatLabel(item.repeat)})`);
+      }
+      storeSet('sarthi_v3_tasks', tasks);
+      renderBriefing(); render7DayCourtCard(); renderDiary();
+      html += `<br><br>✅ <b>डायरी में ${added.length} एंट्री अपने आप जुड़ गईं:</b><br>` + escapeHtml(added.join('\n')).replace(/\n/g, '<br>');
+    }
+
+    if (Array.isArray(parsed.add_ledger) && parsed.add_ledger.length > 0) {
+      for (const nl of parsed.add_ledger) {
+        if (!nl || !nl.name) continue;
+        ledger.push({
+          id: Date.now() + Math.floor(Math.random() * 1000),
+          name: nl.name, phone: nl.phone || '', amount: Number(nl.amount || 0), paidAmount: 0,
+          date: nl.date || today, note: nl.note || '', status: 'pending', payments: []
+        });
+      }
+      storeSet('sarthi_v3_ledger', ledger);
+      renderLedger(); renderBriefing();
+      html += `<br><br>💰 <b>व्यापार खाते में बकाया दर्ज हो गया।</b>`;
+    }
+
+    let waHref = '';
+    if (parsed.whatsapp_draft && parsed.whatsapp_draft.message) {
+      const ph = cleanPhone(parsed.whatsapp_draft.phone);
+      waHref = ph ? `https://wa.me/${ph}?text=${encodeURIComponent(parsed.whatsapp_draft.message)}`
+                  : `https://wa.me/?text=${encodeURIComponent(parsed.whatsapp_draft.message)}`;
+    }
+
+    chatHistory.push({ role: 'bot', html, raw: replyPlain, waHref });
+    storeSet('sarthi_v3_chat', chatHistory.slice(-30));
+    renderChatHistory();
+    st.textContent = '✅ तैयार है।';
+  } catch (e) {
+    chatHistory.push({ role: 'bot', html: '❌ ' + escapeHtml(e.message), raw: e.message });
+    renderChatHistory();
+    st.textContent = 'त्रुटि आई।';
+  }
+}
+
+async function handleAudioClip(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const b64 = await fileToBase64(file);
+  ev.target.value = '';
+  sendChat({ inline_data: { mime_type: file.type || 'audio/mp4', data: b64 } }, `🎙️ आवाज़ आदेश (${file.name})`);
+}
+
+// ==================== 11. ऑटो-इमेज कम्प्रेशन + मल्टी-फाइल जाँच (Bug #4, #5, #10 Fixed) ====================
+document.getElementById('docFiles').addEventListener('change', (e) => {
+  const names = Array.from(e.target.files).map(f => f.name);
+  document.getElementById('selectedFilesPreview').textContent = names.length ? `चयनित फाइलें (${names.length}): ` + names.join(', ') : '';
+});
+
+function compressImageToBase64(file, maxDim = 1600, quality = 0.82) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      let w = img.width, h = img.height;
+      if (w > maxDim || h > maxDim) {
+        if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+        else { w = Math.round((w * maxDim) / h); h = maxDim; }
+      }
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      resolve({ mime: 'image/jpeg', data: c.toDataURL('image/jpeg', quality).split(',')[1] });
+    };
+    img.onerror = (err) => { URL.revokeObjectURL(url); reject(err); };
+    img.src = url;
+  });
+}
+
+async function analyzeDocs(presetInstruction) {
+  const out = document.getElementById('analyzeOut');
+  const fileEl = document.getElementById('docFiles');
+  const pasted = document.getElementById('docText').value.trim();
+  const customQ = document.getElementById('customDocQ').value.trim();
+  const instruction = presetInstruction || customQ || 'इन दस्तावेज़ों का सरल हिंदी में पूरा निचोड़ और मुख्य बिंदु बताओ।';
+
+  const allFiles = [...sharedFilesBuffer, ...Array.from(fileEl.files)];
+  if (!allFiles.length && !pasted) { alert('कृपया फोटो, पीडीएफ, ऑडियो चुनें या संदेश पेस्ट करें।'); return; }
+
+  out.textContent = `🧠 ${getActiveModelId()} ${allFiles.length || 1} दस्तावेज़ की गहराई से जाँच कर रहा है... 10-20 सेकंड रुकें।`;
+  try {
+    const extraParts = [];
+    let fullPrompt = instruction + '\n\nसभी उत्तर सरल, स्पष्ट हिंदी में दें। कोई भी तथ्य मन से न जोड़ें।';
+
+    for (const file of allFiles) {
+      if (file.type.startsWith('image/')) {
+        const comp = await compressImageToBase64(file);
+        extraParts.push({ inline_data: { mime_type: comp.mime, data: comp.data } });
+      } else if (file.type.startsWith('text/') || file.name.endsWith('.txt') || file.name.endsWith('.csv')) {
+        const txt = await file.text();
+        fullPrompt += `\n\n--- फाइल: ${file.name} ---\n${txt.slice(0, 350000)}`;
+      } else {
+        const b64 = await fileToBase64(file);
+        extraParts.push({ inline_data: { mime_type: file.type || 'application/pdf', data: b64 } });
+      }
+    }
+    if (pasted) fullPrompt += `\n\n--- पेस्ट किया गया संदेश ---\n${pasted}`;
+
+    const reply = await callAI('तुम एक कुशल भारतीय कानूनी, व्यापारिक व दस्तावेज़ विश्लेषक हो।', fullPrompt, extraParts, false);
+    lastBotReply = reply;
+    out.textContent = reply;
+    sharedFilesBuffer = [];
+  } catch (e) { out.textContent = '❌ ' + e.message; }
+}
+
+async function checkIncomingShare() {
+  if (!location.search.includes('fromShare=1') || !('caches' in window)) return;
+  try {
+    const cache = await caches.open('sarthi-share-temp');
+    const tRes = await cache.match('/_shared_text');
+    if (tRes) {
+      const txt = await tRes.text();
+      if (txt) document.getElementById('docText').value = txt;
+    }
+    const mRes = await cache.match('/_shared_meta');
+    if (mRes) {
+      const meta = await mRes.json();
+      const files = [];
+      for (const item of meta) {
+        const fRes = await cache.match(item.key);
+        if (fRes) {
+          const blob = await fRes.blob();
+          files.push(new File([blob], item.name, { type: item.type }));
+        }
+      }
+      if (files.length) {
+        sharedFilesBuffer = files;
+        document.getElementById('selectedFilesPreview').textContent = `✅ व्हाट्सएप से सीधे प्राप्त (${files.length}): ` + files.map(f => f.name).join(', ');
+      }
+    }
+    history.replaceState({}, '', './index.html');
+    openTab('analyze', document.querySelectorAll('nav button')[3]);
+  } catch (e) {}
+}
+
+// ==================== 12. हिंदी आवाज़ ====================
+let recognition = null;
+function toggleVoice() {
+  if (location.protocol !== 'https:' && location.hostname !== 'localhost') {
+    alert('लोकल फाइल पर क्रोम सीधा माइक बंद रखता है। कृपया बगल वाला 🎙️ बटन या कीबोर्ड का माइक उपयोग करें। गिटहब पेजेस लिंक से इंस्टॉल करने पर यह 🎤 सीधा चलेगा।');
+    return;
+  }
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRec) { alert('कृपया बगल वाला 🎙️ बटन या कीबोर्ड का माइक उपयोग करें।'); return; }
+  const btn = document.getElementById('micBtn');
+  if (recognition) { recognition.stop(); recognition = null; btn.classList.remove('listening'); return; }
+  recognition = new SpeechRec();
+  recognition.lang = 'hi-IN';
+  recognition.interimResults = false;
+  btn.classList.add('listening');
+  document.getElementById('chatStatus').textContent = '🎤 सुन रहा हूँ... साफ़ हिंदी में बोलें...';
+  recognition.onresult = (e) => {
+    document.getElementById('chatInput').value = e.results[0][0].transcript;
+    btn.classList.remove('listening'); recognition = null; sendChat();
+  };
+  recognition.onerror = (err) => {
+    btn.classList.remove('listening'); recognition = null;
+    document.getElementById('chatStatus').textContent = err.error === 'not-allowed'
+      ? '⚠️ माइक की अनुमति बंद है। क्रोम सेटिंग से Microphone Allow करें या 🎙️ बटन दबाएँ।'
+      : '⚠️ आवाज़ स्पष्ट नहीं मिली। पास से बोलें या 🎙️ बटन दबाएँ।';
+  };
+  recognition.onend = () => { btn.classList.remove('listening'); recognition = null; };
+  recognition.start();
+}
+function speakText(text) {
+  if (!text || !('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text.replace(/[*#]/g, ''));
+  u.lang = 'hi-IN';
+  window.speechSynthesis.speak(u);
+}
+function speakLastReply() { speakText(lastBotReply); }
+
+// ==================== 13. सहायक व सेटिंग्स ====================
+function cleanPhone(p) { const d = (p || '').replace(/\D/g, ''); return !d ? '' : (d.length === 10 ? '91' + d : d); }
+function buildWaButton(t, label = 'व्हाट्सएप') {
+  const ph = cleanPhone(t.phone);
+  const msg = t.type === 'court'
+    ? `नमस्ते ${t.person || 'जी'}, आपके मुकदमे (${t.title}${t.court ? ', ' + t.court : ''}) में तारीख ${niceDate(t.date)} को ${t.time || '10:00'} बजे पेशी नियत है। कृपया समय पर जरूरी कागजात लेकर संपर्क करें। — ${settings.brandName}`
+    : `नमस्ते ${t.person || 'जी'}, ${t.title} (${niceDate(t.date)}) के संबंध में विनम्र स्मरण। — ${settings.brandName}`;
+  const href = ph ? `https://wa.me/${ph}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+  return `<a class="btn btn-wa btn-sm" href="${href}" target="_blank">💬 ${label}</a>`;
+}
+function fileToBase64(file) {
+  return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(file); });
+}
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function copyText(id) { navigator.clipboard?.writeText(document.getElementById(id).textContent).then(() => alert('✅ कॉपी हो गया!')); }
+function shareTextToWhatsApp(id) { window.open(`https://wa.me/?text=${encodeURIComponent(document.getElementById(id).textContent)}`, '_blank'); }
+
+function toggleCustomModel() {
+  document.getElementById('customModelBox').style.display = document.getElementById('modelSelect').value === 'custom' ? 'block' : 'none';
+}
+function updateHeader() {
+  document.getElementById('brandTitle').textContent = settings.brandName || 'सारथी एआई प्रो';
+  document.getElementById('keyBadge').textContent = settings.apiKey ? '✅ जुड़ा है' : '⚠️ चाबी डालें';
+  document.getElementById('headerSub').textContent = `${getActiveModelId()} • Thinking: ${settings.thinkingLevel}`;
+}
+function saveSettings() {
+  settings.brandName = document.getElementById('brandInput').value.trim() || 'सारथी एआई प्रो';
+  settings.apiKey = document.getElementById('apiKeyInput').value.trim();
+  settings.model = document.getElementById('modelSelect').value;
+  settings.customModel = document.getElementById('customModelInput').value.trim();
+  settings.thinkingLevel = document.getElementById('thinkingSelect').value;
+  settings.courtBriefTime = document.getElementById('courtBriefTime').value || '15:00';
+  settings.holidays = document.getElementById('holidaysInput').value.trim();
+  settings.memoryVault = document.getElementById('memoryVault').value.trim();
+  storeSet('sarthi_v3_settings', settings);
+  updateHeader(); render7WorkingDayChips('next7WorkdaysChips', 'tDate'); render7DayCourtCard();
+  document.getElementById('settingStatus').textContent = '✅ सभी सेटिंग्स सुरक्षित हो गईं।';
+}
+async function testConnection() {
+  saveSettings();
+  const st = document.getElementById('settingStatus');
+  st.textContent = '⏳ कनेक्शन जाँच रहा हूँ...';
+  try {
+    const reply = await callAI('संक्षिप्त हिंदी में उत्तर दो।', 'केवल लिखो: "नमस्ते, सारथी एआई प्रो का कनेक्शन 100% सफल है!"');
+    st.textContent = '✅ ' + reply;
+  } catch (e) { st.textContent = '❌ ' + e.message; }
+}
+function exportBackup() {
+  const blob = new Blob([JSON.stringify({ tasks, ledger, pinnedNotes, memoryVault: settings.memoryVault, brandName: settings.brandName, holidays: settings.holidays }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `Sarthi_Pro_v3_Backup_${todayStr(0)}.json`;
+  a.click();
+}
+function importBackup(ev) {
+  const f = ev.target.files[0];
+  if (!f) return;
+  f.text().then(txt => {
+    const obj = JSON.parse(txt);
+    if (Array.isArray(obj.tasks)) { tasks = obj.tasks; storeSet('sarthi_v3_tasks', tasks); }
+    if (Array.isArray(obj.ledger)) { ledger = obj.ledger; storeSet('sarthi_v3_ledger', ledger); }
+    if (Array.isArray(obj.pinnedNotes)) { pinnedNotes = obj.pinnedNotes; storeSet('sarthi_v3_pins', pinnedNotes); }
+    if (obj.memoryVault !== undefined) { settings.memoryVault = obj.memoryVault; document.getElementById('memoryVault').value = obj.memoryVault; }
+    if (obj.brandName) { settings.brandName = obj.brandName; document.getElementById('brandInput').value = obj.brandName; }
+    if (obj.holidays !== undefined) { settings.holidays = obj.holidays; document.getElementById('holidaysInput').value = obj.holidays; }
+    storeSet('sarthi_v3_settings', settings);
+    updateHeader(); renderBriefing(); render7DayCourtCard(); renderDiary(); renderLedger(); renderPinned();
+    alert('✅ पूरा बैकअप सफलतापूर्वक वापस आ गया!');
+  }).catch(() => alert('गलत बैकअप फाइल।'));
+}
+
+// प्रारंभिक लोड
+applyTheme();
+document.getElementById('tDate').value = todayStr(0);
+document.getElementById('bDate').value = todayStr(0);
+document.getElementById('brandInput').value = settings.brandName || 'सारथी एआई प्रो';
+document.getElementById('apiKeyInput').value = settings.apiKey || '';
+document.getElementById('modelSelect').value = settings.model || 'gemini-4-hydrogen';
+document.getElementById('customModelInput').value = settings.customModel || '';
+document.getElementById('thinkingSelect').value = settings.thinkingLevel || 'HIGH';
+document.getElementById('courtBriefTime').value = settings.courtBriefTime || '15:00';
+document.getElementById('holidaysInput').value = settings.holidays || '';
+document.getElementById('memoryVault').value = settings.memoryVault || '';
+toggleCustomModel();
+checkEnvironment();
+updateHeader();
+render7WorkingDayChips('next7WorkdaysChips', 'tDate');
+renderBriefing();
+render7DayCourtCard();
+renderDiary();
+renderLedger();
+renderChatHistory();
+renderPinned();
+checkIncomingShare();
+</script>
+</body>
+</html>
