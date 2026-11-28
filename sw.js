@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sarthi-ai-pro-v3';
+const CACHE_NAME = 'asr-ejunior-v5';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -10,22 +10,33 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME && k !== 'sarthi-share-temp').map((k) => caches.delete(k)))
+      Promise.all(keys.filter((k) => k !== CACHE_NAME && k !== 'asr-share-temp').map((k) => caches.delete(k)))
     ).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  e.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+      for (const client of list) {
+        if ('focus' in client) return client.focus();
+      }
+      if (clients.openWindow) return clients.openWindow('./index.html');
+    })
   );
 });
 
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
 
-  // Handle Multi-file WhatsApp Share -> Sarthi AI directly
   if (e.request.method === 'POST' && url.searchParams.get('shared') === '1') {
     e.respondWith((async () => {
       try {
         const formData = await e.request.formData();
         const sharedText = [formData.get('title'), formData.get('text'), formData.get('url')].filter(Boolean).join('\n');
         const files = formData.getAll('media').filter((f) => f && typeof f.arrayBuffer === 'function');
-        const cache = await caches.open('sarthi-share-temp');
+        const cache = await caches.open('asr-share-temp');
         const oldKeys = await cache.keys();
         await Promise.all(oldKeys.map((k) => cache.delete(k)));
 
@@ -44,7 +55,6 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // Only cache same-origin GET requests; Network-First so GitHub updates show instantly!
   if (e.request.method !== 'GET' || url.origin !== self.location.origin) return;
   e.respondWith(
     fetch(e.request)

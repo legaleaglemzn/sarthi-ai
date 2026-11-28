@@ -1,14 +1,14 @@
 {
-  "name": "सारथी एआई प्रो — वकालत, व्यापार व जीवन सहायक",
-  "short_name": "सारथी एआई",
-  "description": "Gemini Hydrogen से संचालित आधुनिक हिंदी कार्यकारी सुपर-ऐप",
+  "name": "ASR E-Junior — Smart Legal & Chamber Assistant",
+  "short_name": "ASR E-Junior",
+  "description": "Smart Advocate Chamber Utility by ASR — Case Diary, Separate Fees & Expenses, Bare Acts Hindi PDFs, 2027 Allahabad HC Calendar & E-Junior AI",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0B1120",
-  "theme_color": "#0B1120",
-  "lang": "hi",
+  "background_color": "#F4F9F8",
+  "theme_color": "#0D9488",
+  "lang": "en-IN",
   "icons": [
     {
       "src": "icon-192.png",
