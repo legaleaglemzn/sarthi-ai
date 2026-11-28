@@ -1,13 +1,13 @@
 {
-  "name": "ASR E-Junior — Smart Legal & Chamber Assistant",
-  "short_name": "ASR E-Junior",
-  "description": "Smart Advocate Chamber Utility by ASR — Case Diary, Separate Fees & Expenses, Bare Acts Hindi PDFs, 2027 Allahabad HC Calendar & E-Junior AI",
+  "name": "ASR Smart Junior — Creation Of Rajvardhan And Associates",
+  "short_name": "ASR Smart Junior",
+  "description": "Smart Chamber & Legal Utility — Creation Of Rajvardhan And Associates",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F4F9F8",
-  "theme_color": "#0D9488",
+  "background_color": "#F8FAFC",
+  "theme_color": "#FFFFFF",
   "lang": "en-IN",
   "icons": [
     {
