@@ -11,19 +11,19 @@
 <link rel="apple-touch-icon" href="icon-192.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..700&family=Manrope:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&family=Manrope:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 <style>
   :root {
     --font-scale: 1;
-    --bg: #F6F8FB;
+    --bg: #F5F7FA;
     --surface: #FFFFFF;
     --surface-soft: #F1F5F9;
     --text: #0F172A;
-    --muted: #55657A;
+    --muted: #526377;
     --border: #E2E8F0;
-    --primary: #0F766E;
-    --primary-soft: #E6F7F5;
+    --primary: #0D9488;
+    --primary-soft: #E6F8F6;
     --primary-2: #2563EB;
     --accent: #4F46E5;
     --wa: #16A34A;
@@ -32,42 +32,42 @@
     --info-bg: #EFF6FF;
     --info-text: #1E40AF;
     --warn-bg: #F5F3FF;
-    --warn-text: #5B21B6;
+    --warn-text: #4C1D95;
     --err-bg: #FEF2F2;
     --err-text: #991B1B;
     --ok-bg: #ECFDF5;
     --ok-text: #065F46;
     --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
-    --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.07);
+    --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.08);
     --user-bubble: #E0F2FE;
   }
-  body.theme-blue {
+  body.theme-sapphire {
     --bg: #F5F8FF;
     --surface: #FFFFFF;
-    --surface-soft: #EEF2FF;
+    --surface-soft: #EEF3FF;
     --primary: #2563EB;
     --primary-soft: #EFF6FF;
     --primary-2: #0891B2;
     --accent: #6D28D9;
   }
   body.theme-dark {
-    --bg: #12151B;
-    --surface: #1B2028;
-    --surface-soft: #242A35;
+    --bg: #13161C;
+    --surface: #1C2029;
+    --surface-soft: #252B37;
     --text: #F1F5F9;
-    --muted: #9BA6B8;
-    --border: #2F3746;
+    --muted: #9BA7B9;
+    --border: #313949;
     --primary: #2DD4BF;
-    --primary-soft: #143233;
+    --primary-soft: #153334;
     --primary-2: #60A5FA;
     --accent: #A78BFA;
     --info-bg: #16263F;
     --info-text: #93C5FD;
     --warn-bg: #251F3E;
     --warn-text: #DDD6FE;
-    --err-bg: #36181E;
+    --err-bg: #36181F;
     --err-text: #FCA5A5;
-    --ok-bg: #122D23;
+    --ok-bg: #122E24;
     --ok-text: #6EE7B7;
     --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
     --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.36);
@@ -90,33 +90,33 @@
   }
 
   .install-banner {
-    background: linear-gradient(90deg, #0F766E, #2563EB); color: #fff;
+    background: linear-gradient(90deg, #0D9488, #2563EB); color: #fff;
     padding: 12px 18px; font-size: 0.9rem; display: none; align-items: center; justify-content: space-between; gap: 12px;
   }
 
-  /* Clean Microsoft/Google Style Light Airy Top Header */
+  /* Enterprise Google/Microsoft Clean White Sticky Header */
   header {
     background: var(--surface); color: var(--text);
     padding: 14px 18px 14px; border-bottom: 1px solid var(--border);
     position: sticky; top: 0; z-index: 35;
     box-shadow: 0 2px 14px rgba(15, 23, 42, 0.04);
   }
-  .head-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .head-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
   .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
   .brand img {
     width: 44px; height: 44px; border-radius: 13px; flex-shrink: 0;
-    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.18);
+    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.18);
   }
   .brand-title { margin: 0; font-size: 1.18rem; font-weight: 800; color: var(--text); line-height: 1.2; }
-  .brand-sub { display: block; font-size: 0.76rem; color: var(--primary); font-weight: 700; margin-top: 2px; }
-  .head-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+  .brand-sub { display: block; font-size: 0.75rem; color: var(--primary); font-weight: 700; margin-top: 2px; }
+  .head-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
   .top-icon-btn {
     border: 1px solid var(--border); background: var(--surface-soft); color: var(--text);
     border-radius: 11px; height: 38px; padding: 0 11px; font-size: 0.84rem; font-weight: 700;
     cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
   }
 
-  /* Unified Top Smart Command & Search Bar (Google/Copilot Style) */
+  /* Unified Top Smart Search & Command Bar */
   .omni-wrap {
     margin-top: 13px; display: flex; align-items: center; gap: 6px;
     background: var(--surface-soft); border: 1.5px solid var(--border);
@@ -124,7 +124,7 @@
   }
   .omni-wrap:focus-within {
     border-color: var(--primary); background: var(--surface);
-    box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.1);
+    box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.1);
   }
   .omni-wrap input {
     border: none; background: transparent; margin: 0; padding: 8px 4px;
@@ -132,14 +132,14 @@
   }
   .omni-wrap input:focus { outline: none; }
   .omni-btn {
-    border: none; border-radius: 11px; height: 40px; padding: 0 13px;
+    border: none; border-radius: 11px; height: 40px; padding: 0 14px;
     font-size: 0.88rem; font-weight: 700; cursor: pointer; display: inline-flex;
     align-items: center; justify-content: center; gap: 5px; flex-shrink: 0;
   }
   .omni-mic { background: transparent; color: var(--primary); font-size: 1.15rem; padding: 0 9px; }
   .omni-mic.recording { background: var(--danger); color: #fff; animation: pulse 1s infinite; }
-  .omni-ask { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff; }
-  body.theme-dark .omni-ask { color: #081C1B; }
+  .omni-go { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff; }
+  body.theme-dark .omni-go { color: #071C1B; }
   @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.07); } 100% { transform: scale(1); } }
 
   .container { padding: 18px 16px 26px; max-width: 820px; margin: 0 auto; }
@@ -147,7 +147,7 @@
   .tab-panel.active { display: block; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
-  /* Spacious Open Cards (Generous Whitespace) */
+  /* Spacious Open Enterprise Cards */
   .card {
     background: var(--surface); border-radius: 22px; padding: 22px 20px; margin-bottom: 18px;
     border: 1px solid var(--border); box-shadow: var(--shadow-sm);
@@ -159,19 +159,19 @@
   .card-head h2 { margin: 0; font-size: 1.14rem; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 8px; }
   .sub-note { font-size: 0.9rem; color: var(--muted); line-height: 1.62; margin: 0 0 14px 0; }
 
-  /* Clean Executive KPI Grid */
+  /* Executive KPI Grid */
   .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 18px; }
   .kpi-box {
     background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
     padding: 18px; box-shadow: var(--shadow-sm); cursor: pointer;
-    transition: transform 0.12s, border-color 0.15s;
+    transition: transform 0.12s;
   }
   .kpi-box:active { transform: scale(0.98); }
   .kpi-label { font-size: 0.85rem; font-weight: 700; color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between; }
-  .kpi-val { font-size: 1.65rem; font-weight: 800; color: var(--primary); line-height: 1.15; }
+  .kpi-val { font-size: 1.62rem; font-weight: 800; color: var(--primary); line-height: 1.15; }
   .kpi-sub { font-size: 0.82rem; color: var(--muted); margin-top: 6px; font-weight: 500; }
 
-  /* Quick Action Tiles on Home */
+  /* Clean 4-Action Quick Shortcuts */
   .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
   .q-tile {
     background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
@@ -187,7 +187,6 @@
   .alert-teal { background: var(--primary-soft); border-left: 4px solid var(--primary); color: var(--text); }
   .alert-green { background: var(--ok-bg); border-left: 4px solid var(--ok); color: var(--ok-text); }
 
-  /* Buttons */
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     border: none; border-radius: 13px; padding: 12px 17px; font-size: 0.94rem; font-weight: 700;
@@ -195,7 +194,7 @@
   }
   .btn:active { transform: scale(0.98); opacity: 0.88; }
   .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff; }
-  body.theme-dark .btn-primary { color: #081C1B; }
+  body.theme-dark .btn-primary { color: #071C1B; }
   .btn-accent { background: var(--accent); color: #fff; }
   .btn-wa { background: var(--wa); color: #fff; }
   .btn-danger { background: var(--danger); color: #fff; }
@@ -210,7 +209,7 @@
   }
   .seg-btn {
     flex: 1; border: none; background: transparent; color: var(--muted);
-    padding: 11px 8px; border-radius: 11px; font-size: 0.89rem; font-weight: 700; cursor: pointer;
+    padding: 11px 6px; border-radius: 11px; font-size: 0.86rem; font-weight: 700; cursor: pointer;
   }
   .seg-btn.active { background: var(--surface); color: var(--primary); box-shadow: 0 2px 8px rgba(15,23,42,0.08); }
 
@@ -220,7 +219,7 @@
     border-radius: 99px; padding: 8px 14px; font-size: 0.86rem; font-weight: 600; cursor: pointer;
   }
   .chip.active-filter, .chip.date-chip.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
-  body.theme-dark .chip.active-filter, body.theme-dark .chip.date-chip.selected { color: #081C1B; }
+  body.theme-dark .chip.active-filter, body.theme-dark .chip.date-chip.selected { color: #071C1B; }
   .chip.date-chip { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
 
   input, textarea, select {
@@ -248,7 +247,26 @@
   }
   .history-box.open { display: block; }
 
-  /* Full-Screen Dedicated Smart Junior Chat Sheet */
+  /* Checklist Grid inside Case Readiness Modal */
+  .check-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 13px 15px; border-radius: 14px; border: 1.5px solid var(--border);
+    background: var(--surface-soft); margin-bottom: 9px; cursor: pointer; font-weight: 700; font-size: 0.94rem;
+  }
+  .check-item.checked { background: var(--ok-bg); border-color: var(--ok); color: var(--ok-text); }
+
+  /* Digital Visiting Card */
+  .visiting-card {
+    background: linear-gradient(135deg, #0F2942 0%, #0D6E6E 62%, #1E3A8A 100%);
+    color: #FFFFFF; border-radius: 22px; padding: 22px; position: relative; overflow: hidden;
+    box-shadow: 0 14px 32px rgba(15, 41, 66, 0.25);
+  }
+  .vc-tag { font-size: 0.72rem; letter-spacing: 1.6px; text-transform: uppercase; opacity: 0.85; font-weight: 700; }
+  .vc-name { font-size: 1.32rem; font-weight: 800; margin: 6px 0 2px; font-family: 'Manrope', sans-serif; }
+  .vc-firm { font-size: 0.92rem; color: #99F6E4; font-weight: 700; margin-bottom: 12px; }
+  .vc-line { font-size: 0.86rem; opacity: 0.94; margin-bottom: 5px; }
+
+  /* Full-Screen Smart Junior Assistant Sheet */
   .chat-sheet-bg {
     position: fixed; inset: 0; background: rgba(15, 23, 42, 0.52); z-index: 75;
     display: none; align-items: flex-end; justify-content: center; backdrop-filter: blur(4px);
@@ -261,19 +279,14 @@
   }
   .chat-sheet-head {
     padding: 16px 18px; border-bottom: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    background: var(--surface);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--surface);
   }
-  .chat-messages {
-    flex: 1; overflow-y: auto; padding: 16px; background: var(--bg);
-  }
+  .chat-messages { flex: 1; overflow-y: auto; padding: 16px; background: var(--bg); }
   .msg { padding: 13px 16px; border-radius: 18px; margin-bottom: 12px; font-size: 0.97rem; line-height: 1.66; white-space: pre-wrap; word-break: break-word; }
   .msg-user { background: var(--user-bubble); margin-left: 14%; border-bottom-right-radius: 5px; }
   .msg-bot { background: var(--surface); border: 1px solid var(--border); margin-right: 6%; border-bottom-left-radius: 5px; box-shadow: var(--shadow-sm); }
   .msg-tools { display: flex; gap: 7px; margin-top: 10px; flex-wrap: wrap; }
-  .chat-footer {
-    padding: 12px 14px 16px; border-top: 1px solid var(--border); background: var(--surface);
-  }
+  .chat-footer { padding: 12px 14px 16px; border-top: 1px solid var(--border); background: var(--surface); }
 
   /* Calendar 2027 Grid */
   .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px; }
@@ -303,15 +316,8 @@
   }
   .habit-pill.done { background: var(--ok-bg); border-color: var(--ok); color: var(--ok-text); }
 
-  /* 7-Day Full View Day Block */
-  .day-row-block {
-    border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; margin-bottom: 12px;
-    background: var(--surface);
-  }
-  .day-row-head {
-    display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
-    padding-bottom: 7px; border-bottom: 1px solid var(--border);
-  }
+  .day-row-block { border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; background: var(--surface); }
+  .day-row-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding-bottom: 7px; border-bottom: 1px solid var(--border); }
 
   .modal-bg {
     position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 80;
@@ -336,9 +342,7 @@
     font-size: 0.9rem; font-weight: 700; z-index: 98; display: none;
     box-shadow: 0 8px 26px rgba(0,0,0,0.28); max-width: 92vw; text-align: center;
   }
-  .footer-brand {
-    text-align: center; font-size: 0.8rem; color: var(--muted); padding: 10px 0 4px; font-weight: 600;
-  }
+  .footer-brand { text-align: center; font-size: 0.8rem; color: var(--muted); padding: 10px 0 4px; font-weight: 600; }
 
   nav {
     position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--border);
@@ -356,7 +360,11 @@
     background: var(--primary-soft); color: var(--primary);
   }
   .pill-tag.saved { background: var(--ok-bg); color: var(--ok-text); }
-  .status-line { font-size: 0.85rem; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+  .status-line { font-size: 0.85rem; color: var(--muted); margin-top: 8px; line-height: 1.55; }
+  .diag-box {
+    background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px; font-size: 0.84rem; margin-top: 10px; line-height: 1.55; display: none;
+  }
 
   @media print {
     header, nav, .install-banner, .no-print { display: none !important; }
@@ -371,7 +379,7 @@
 
 <div class="install-banner no-print" id="installBanner">
   <span>📲 <b>Install ASR Smart Junior:</b> Add standalone app on Home Screen.</span>
-  <button class="btn btn-soft btn-sm" style="color:#0F766E; background:#fff;" id="installBtn">Install</button>
+  <button class="btn btn-soft btn-sm" style="color:#0D9488; background:#fff;" id="installBtn">Install</button>
 </div>
 
 <header class="no-print">
@@ -384,29 +392,27 @@
       </div>
     </div>
     <div class="head-right">
-      <button class="top-icon-btn" id="fontBtn" onclick="cycleFontSize()" title="Font Size">A+</button>
-      <button class="top-icon-btn" id="themeBtn" onclick="cycleTheme()" title="Theme">🌿</button>
-      <button class="top-icon-btn" onclick="openChatSheet()" title="Open Smart Junior Assistant">✨</button>
+      <button class="top-icon-btn" id="fontBtn" onclick="cycleFontSize()" title="Font Size">A</button>
+      <button class="top-icon-btn" id="themeBtn" onclick="cycleTheme()" title="Switch Theme">🌿</button>
+      <button class="top-icon-btn" onclick="openChatSheet()" title="Smart Assistant">💬</button>
     </div>
   </div>
 
-  <!-- UNIFIED TOP SEARCH + SMART JUNIOR COMMAND BAR -->
+  <!-- UNIFIED TOP SMART SEARCH & COMMAND BAR (ZERO AI SPARKLES) -->
   <div class="omni-wrap">
-    <input type="text" id="omniInput" placeholder="Search cases/acts or ask Smart Junior..." oninput="runOmniSearch()" onkeydown="if(event.key==='Enter') askFromOmni()" />
+    <input type="text" id="omniInput" placeholder="Search cases, acts or type a command..." oninput="runOmniSearch()" onkeydown="if(event.key==='Enter') askFromOmni()" />
     <button class="omni-btn omni-mic" id="omniMicBtn" onclick="toggleVoiceRecorder('omni')" title="Voice Command">🎙️</button>
-    <button class="omni-btn omni-ask" onclick="askFromOmni()">Ask ✨</button>
+    <button class="omni-btn omni-go" onclick="askFromOmni()">Run ▶</button>
   </div>
 </header>
 
 <div class="container">
 
-  <!-- LIVE INSTANT SEARCH DROPDOWN -->
   <div class="search-dropdown no-print" id="globalSearchResults"></div>
 
   <!-- ==================== TAB 1: CLEAN SPACIOUS HOME ==================== -->
   <section id="tab-home" class="tab-panel active">
 
-    <!-- Executive KPI Overview -->
     <div class="kpi-grid no-print">
       <div class="kpi-box" onclick="open7DayViewModal()">
         <div class="kpi-label"><span>⚖️ Next 7 Working Days</span><span>👁️</span></div>
@@ -420,18 +426,18 @@
       </div>
     </div>
 
-    <!-- Clean 4-Action Shortcut Row -->
+    <!-- Clean 4-Action Enterprise Quick Row -->
     <div class="quick-grid no-print">
       <button class="q-tile" onclick="openAddTaskModal('court')"><span>⚖️</span>Add Case</button>
       <button class="q-tile" onclick="jumpToAccounts('fees')"><span>💰</span>Add Fee</button>
       <button class="q-tile" onclick="jumpToAccounts('expenses')"><span>🧾</span>Add Exp.</button>
-      <button class="q-tile" onclick="openFileScanModal()"><span>📄</span>Scan Doc</button>
+      <button class="q-tile" onclick="openDirectoryModal()"><span>👥</span>Directory</button>
     </div>
 
     <div id="todayCourtStatusBox"></div>
     <div id="briefingBox"></div>
 
-    <!-- 7-WORKING-DAY CAUSE LIST CARD WITH PROMINENT VIEW BUTTON (ZERO LISTEN BUTTONS) -->
+    <!-- 7-WORKING-DAY CAUSE LIST CARD WITH PROMINENT VIEW -->
     <div class="card" id="sevenDayCourtCard">
       <div class="card-head">
         <h2>⚖️ Next 7 Working Days Cause List</h2>
@@ -447,16 +453,25 @@
     <!-- Daily Reminders & Routine -->
     <div class="card no-print">
       <div class="card-head">
-        <h2>⏰ Daily Reminders</h2>
+        <h2>⏰ Daily Reminders & Routine</h2>
         <button class="btn btn-soft btn-sm" onclick="openAddTaskModal('medicine')">+ Add</button>
       </div>
       <div class="habit-grid" id="dailyHabitsList"></div>
     </div>
 
+    <!-- Quick Chamber Utilities Bar (Document Scan + Digital Visiting Card) -->
+    <div class="card no-print">
+      <div class="card-head"><h2>🏛️ Quick Chamber Tools</h2></div>
+      <div class="row">
+        <button class="btn btn-soft btn-sm" onclick="openFileScanModal()">📄 Scan Doc / PDF</button>
+        <button class="btn btn-soft btn-sm" onclick="openVisitingCardModal()">🪪 Visiting Card</button>
+      </div>
+    </div>
+
     <div class="footer-brand">Creation Of Rajvardhan And Associates</div>
   </section>
 
-  <!-- ==================== TAB 2: CASES & ADVOCATE DIARY ==================== -->
+  <!-- ==================== TAB 2: CASES, READINESS CHECKLIST & eCOURTS ==================== -->
   <section id="tab-cases" class="tab-panel">
     <div class="card">
       <div class="card-head">
@@ -470,7 +485,7 @@
         <button class="chip active-filter" onclick="filterDiary('all', this)">All Active</button>
         <button class="chip" onclick="filterDiary('court', this)">⚖️ Cases</button>
         <button class="chip" onclick="filterDiary('overdue', this)">🔴 Overdue</button>
-        <button class="chip" onclick="filterDiary('recurring', this)">🔁 Daily/Repeat</button>
+        <button class="chip" onclick="filterDiary('recurring', this)">🔁 Daily</button>
         <button class="chip" onclick="filterDiary('expiry', this)">🪪 Expiry</button>
         <button class="chip" onclick="filterDiary('done', this)">✅ Completed</button>
       </div>
@@ -479,7 +494,7 @@
     <div class="footer-brand">Creation Of Rajvardhan And Associates</div>
   </section>
 
-  <!-- ==================== TAB 3: SEPARATE CLIENT FEES & DATE-WISE EXPENSES ==================== -->
+  <!-- ==================== TAB 3: SEPARATE FEES, DATE-WISE EXPENSES, ANALYTICS & CSV EXPORT ==================== -->
   <section id="tab-accounts" class="tab-panel">
     <div id="lastReceiptBox"></div>
 
@@ -498,9 +513,10 @@
 
     <div class="card">
       <div class="seg-bar">
-        <button class="seg-btn active" id="segFeesBtn" onclick="switchAccountSub('fees', this)">⚖️ Client Fees</button>
-        <button class="seg-btn" id="segExpBtn" onclick="switchAccountSub('expenses', this)">🧾 Case Expenses</button>
+        <button class="seg-btn active" id="segFeesBtn" onclick="switchAccountSub('fees', this)">⚖️ Fees</button>
+        <button class="seg-btn" id="segExpBtn" onclick="switchAccountSub('expenses', this)">🧾 Expenses</button>
         <button class="seg-btn" id="segStmtBtn" onclick="switchAccountSub('statement', this)">📄 Statement</button>
+        <button class="seg-btn" id="segAnalyticsBtn" onclick="switchAccountSub('analytics', this)">📊 Report</button>
       </div>
 
       <!-- PART A: SEPARATE CLIENT FEES -->
@@ -537,7 +553,7 @@
         <div id="feeListBox"></div>
       </div>
 
-      <!-- PART B: SEPARATE DATE-WISE CASE EXPENSES (हाजिरी माफी, ड्राफ्टिंग शुल्क, अन्य खाली बॉक्स) -->
+      <!-- PART B: SEPARATE DATE-WISE CASE EXPENSES -->
       <div id="acc-sub-expenses" style="display:none;">
         <div class="card-head"><h2>🧾 Record Case Expense (तिथिवार खर्चा)</h2></div>
         <label>Client / Case Name</label>
@@ -584,19 +600,30 @@
         <select id="stmtClientSelect" onchange="renderClientStatement()"></select>
         <div id="stmtOutputBox"></div>
         <div class="row no-print" style="margin-top:14px;">
-          <button class="btn btn-wa btn-sm" onclick="shareStatementWhatsApp()">💬 Send on WhatsApp</button>
+          <button class="btn btn-wa btn-sm" onclick="shareStatementWhatsApp()">💬 Send WhatsApp</button>
           <button class="btn btn-outline btn-sm" onclick="window.print()">🖨️ Print / PDF</button>
         </div>
       </div>
+
+      <!-- PART D: NEW VISUAL FINANCE ANALYTICS & 1-TAP EXCEL/CSV EXPORT FOR CA/ITR -->
+      <div id="acc-sub-analytics" style="display:none;">
+        <div class="card-head">
+          <h2>📊 Chamber Financial Overview</h2>
+          <button class="btn btn-primary btn-sm" onclick="exportAccountsCSV()">📥 Export Excel (CSV)</button>
+        </div>
+        <p class="sub-note">Visual summary of your Chamber Fees & Case Expenses. Tap <b>Export Excel (CSV)</b> to share complete date-wise records with your CA for ITR.</p>
+        <div id="financeChartBox" style="margin-bottom:14px;"></div>
+        <div id="financeMonthlyTable"></div>
+      </div>
     </div>
 
-    <!-- Offline Limitation & Interest Calculators -->
+    <!-- Offline Court Calculators: Limitation + Exact Age/Duration + Simple Interest -->
     <div class="card no-print">
-      <div class="card-head"><h2>🧮 Offline Limitation & Interest Calculator</h2></div>
+      <div class="card-head"><h2>🧮 Offline Court & Chamber Calculators</h2></div>
       <div class="row">
-        <div><label>Order / Start Date</label><input type="date" id="limDate" oninput="runLimCalc()" /></div>
+        <div><label>Order / Start Date (Limitation)</label><input type="date" id="limDate" oninput="runLimCalc()" /></div>
         <div>
-          <label>Limitation Period</label>
+          <label>Period</label>
           <select id="limDays" onchange="runLimCalc()">
             <option value="30">30 Days</option>
             <option value="45">45 Days</option>
@@ -607,34 +634,40 @@
           </select>
         </div>
       </div>
-      <div id="limOut" class="alert-box alert-teal">Select a date to calculate limitation expiry.</div>
+      <div id="limOut" class="alert-box alert-teal">Select date for exact limitation deadline.</div>
 
+      <label style="margin-top:8px;">🎂 Exact Age / Date-to-Date Duration (Juvenile / POCSO / Service Matters)</label>
       <div class="row">
+        <div><label>From Date (DOB / Start)</label><input type="date" id="ageFrom" oninput="runAgeCalc()" /></div>
+        <div><label>To Date (Incident / Today)</label><input type="date" id="ageTo" oninput="runAgeCalc()" /></div>
+      </div>
+      <div id="ageOut" class="alert-box alert-green">Select both dates to calculate exact Years, Months & Days.</div>
+
+      <div class="row" style="margin-top:8px;">
         <div><label>Principal (₹)</label><input type="number" id="intAmt" placeholder="50000" oninput="runIntCalc()" /></div>
         <div><label>Rate % p.a.</label><input type="number" id="intRate" value="12" oninput="runIntCalc()" /></div>
         <div><label>Months</label><input type="number" id="intMonths" value="6" oninput="runIntCalc()" /></div>
       </div>
-      <div id="intOut" class="alert-box alert-violet" style="margin-bottom:0;">Enter principal for instant interest calculation.</div>
+      <div id="intOut" class="alert-box alert-violet" style="margin-bottom:0;">Enter principal for simple interest calculation.</div>
     </div>
     <div class="footer-brand">Creation Of Rajvardhan And Associates</div>
   </section>
 
-  <!-- ==================== TAB 4: BARE ACTS (WORKING BROWSER HINDI PDF LINKS) & 2027 HC CALENDAR ==================== -->
+  <!-- ==================== TAB 4: BARE ACTS (HINDI PDFs) & 2027 HC CALENDAR ==================== -->
   <section id="tab-library" class="tab-panel">
     <div class="card">
       <div class="seg-bar">
-        <button class="seg-btn active" onclick="switchLibrarySub('acts', this)">📚 Bare Acts (Hindi)</button>
+        <button class="seg-btn active" onclick="switchLibrarySub('acts', this)">📚 Bare Acts</button>
         <button class="seg-btn" onclick="switchLibrarySub('sections', this)">🔄 IPC↔BNS</button>
-        <button class="seg-btn" onclick="switchLibrarySub('cal2027', this)">📅 2027 Calendar</button>
+        <button class="seg-btn" onclick="switchLibrarySub('cal2027', this)">📅 2027 Cal</button>
       </div>
 
-      <!-- SUB A: 18 MAJOR BARE ACTS (100% WORKING CHROME LINKS + OFFLINE PDF LOCKER) -->
       <div id="lib-sub-acts">
         <div class="card-head">
           <h2>📚 Major Civil & Criminal Acts (Hindi PDF)</h2>
           <button class="btn btn-soft btn-sm" onclick="openCustomActModal()">+ Custom</button>
         </div>
-        <p class="sub-note">Tap <b>"🌐 Open Hindi PDF in Browser"</b> — opens directly in Chrome with Govt. official Hindi PDF download at top. Once downloaded, tap <b>"📥 Save Offline"</b> to open without internet inside court!</p>
+        <p class="sub-note">Tap <b>"🌐 Open Hindi PDF in Browser"</b> to open official Hindi PDF directly in Chrome. Tap <b>"📥 Save Offline"</b> once to open without internet inside court.</p>
         <input type="search" id="actSearchInput" placeholder="🔎 Search BNS, BNSS, BSA, IPC, CrPC, CPC, TPA, SRA, NI Act..." oninput="renderBareActs()" />
         <div class="chips" id="actCatChips">
           <button class="chip active-filter" onclick="filterActs('all', this)">All (18)</button>
@@ -645,35 +678,27 @@
         <div id="bareActsList"></div>
       </div>
 
-      <!-- SUB B: IPC <-> BNS / CrPC <-> BNSS / IEA <-> BSA QUICK LOOKUP -->
       <div id="lib-sub-sections" style="display:none;">
         <div class="card-head"><h2>🔄 Section Reference (Old ↔ New Laws)</h2></div>
         <input type="search" id="secSearchInput" placeholder="🔎 Search section (e.g., 302, 420, 438, 154, 65B, bail)..." oninput="renderSectionTable()" />
-        <div style="overflow-x:auto;">
-          <table class="clean-table" id="secRefTable"></table>
-        </div>
+        <div style="overflow-x:auto;"><table class="clean-table" id="secRefTable"></table></div>
       </div>
 
-      <!-- SUB C: 2027 ALLAHABAD HIGH COURT CALENDAR -->
       <div id="lib-sub-cal2027" style="display:none;">
         <div class="card-head">
           <h2>📅 2027 Allahabad High Court Calendar (District Courts, UP)</h2>
           <button class="btn btn-soft btn-sm" onclick="openLocalHolidayModal()">+ Local Holiday</button>
         </div>
-
         <div class="alert-box alert-red">
           ⚠️ <b>Disclaimer / अस्वीकरण:</b> अंतिम समय में माननीय इलाहाबाद उच्च न्यायालय द्वारा छुट्टियों में परिवर्तन किया जा सकता है (विशेषकर चाँद दिखने पर आधारित पर्व एवं जिला स्तर के स्थानीय अवकाश)। इसलिए ताज़ा आधिकारिक जानकारी संबंधित जिला एवं सत्र न्यायालय से अवश्य प्राप्त करें।
         </div>
-
         <div class="row" style="align-items:center; margin-bottom:8px;">
           <button class="btn btn-soft btn-sm" style="flex:0;" onclick="changeCalMonth(-1)">◀ Prev</button>
           <select id="calMonthSelect" style="margin:0; text-align:center; font-weight:700;" onchange="render2027Calendar()"></select>
           <button class="btn btn-soft btn-sm" style="flex:0;" onclick="changeCalMonth(1)">Next ▶</button>
         </div>
-
         <div class="cal-grid" id="cal2027Grid"></div>
         <div id="calSelectedDayInfo" style="margin-top:14px;"></div>
-
         <hr style="border:none; border-top:1px solid var(--border); margin:18px 0;" />
         <div class="card-head"><h2>📌 Holidays in Selected Month (2027)</h2></div>
         <div id="calMonthHolidayList"></div>
@@ -682,20 +707,20 @@
     <div class="footer-brand">Creation Of Rajvardhan And Associates</div>
   </section>
 
-  <!-- ==================== TAB 5: ADMIN SETTINGS (PIN PROTECTED) ==================== -->
+  <!-- ==================== TAB 5: UNBREAKABLE DUAL-ENGINE ADMIN SETTINGS ==================== -->
   <section id="tab-settings" class="tab-panel">
 
     <div class="card">
       <div class="card-head">
-        <h2>🔐 Admin Configuration</h2>
+        <h2>🔐 Admin Engine & Connection Hub</h2>
         <span id="lockBadge" class="pill-tag">🔓 Unlocked</span>
       </div>
-      <p class="sub-note">Lock your backend key & engine configuration with a 4-digit Admin PIN so nobody can tamper with it.</p>
+      <p class="sub-note">Built with a <b>3-Layer Unbreakable Engine</b>: Instant Offline Commands + Primary Google Engine (with 1-Tap Auto-Fix & 503 Retry) + Optional 100% Free Groq Backup Engine.</p>
 
       <div id="lockedSettingsView" style="display:none;">
-        <div class="alert-box alert-teal">🛡️ <b>Admin configuration is hidden and protected by PIN.</b></div>
+        <div class="alert-box alert-teal">🛡️ <b>Admin configuration is hidden and locked with PIN.</b></div>
         <div class="row">
-          <input type="password" id="unlockPinInput" maxlength="6" placeholder="Enter 4-digit Admin PIN" style="margin:0;" />
+          <input type="password" id="unlockPinInput" maxlength="6" placeholder="Enter Admin PIN" style="margin:0;" />
           <button class="btn btn-primary" onclick="unlockAdminSettings()">🔓 Unlock</button>
         </div>
       </div>
@@ -704,43 +729,59 @@
         <label>App Display Title</label>
         <input type="text" id="brandInput" placeholder="ASR Smart Junior" />
 
-        <label>Service Access Key (API Key)</label>
-        <input type="password" id="apiKeyInput" placeholder="Enter Key..." />
+        <label>Active Cloud Mode</label>
+        <select id="providerSelect" onchange="saveSettings()">
+          <option value="auto">Auto Smart Failover (Primary → Free Backup → Local Offline)</option>
+          <option value="google">Primary Key Only (Google)</option>
+          <option value="groq">Backup Key Only (Groq Free Ultra-Fast)</option>
+        </select>
+
+        <label>1. Primary Access Key (Google AI Studio)</label>
+        <input type="password" id="apiKeyInput" placeholder="AIzaSy..." />
 
         <div class="row">
           <div>
-            <label>Active Engine Model</label>
+            <label>Primary Model</label>
             <select id="modelSelect" onchange="toggleCustomModel()">
-              <option value="gemini-2.5-flash">gemini-2.5-flash (Recommended Free)</option>
-              <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (High Quota Free)</option>
+              <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+              <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
+              <option value="gemini-2.0-flash">gemini-2.0-flash</option>
               <option value="gemini-2.5-pro">gemini-2.5-pro</option>
-              <option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
-              <option value="custom">Custom Engine ID</option>
+              <option value="custom">Custom Model ID</option>
             </select>
           </div>
           <div>
-            <label>Reasoning Mode</label>
+            <label>Mode</label>
             <select id="thinkingSelect">
-              <option value="AUTO">Balanced (Recommended)</option>
-              <option value="HIGH">High Reasoning</option>
-              <option value="OFF">Fast (No Thinking)</option>
+              <option value="OFF">Fast & Reliable (Recommended)</option>
+              <option value="HIGH">Deep Reasoning</option>
             </select>
           </div>
         </div>
         <div id="customModelBox" style="display:none;">
-          <label>Custom Engine ID</label>
-          <input type="text" id="customModelInput" placeholder="e.g., gemini-2.5-flash" />
+          <label>Custom Model ID</label>
+          <input type="text" id="customModelInput" placeholder="Exact model ID" />
         </div>
 
-        <div class="row" style="margin-bottom:9px;">
-          <button class="btn btn-primary" onclick="saveSettings()">💾 Save</button>
-          <button class="btn btn-outline" onclick="testConnection()">🔌 Verify Connection</button>
+        <button class="btn btn-primary btn-full" style="margin-bottom:9px;" onclick="autoFindWorkingModel()">⚡ 1-Tap Auto-Find & Connect Working Model</button>
+
+        <div class="row" style="margin-bottom:10px;">
+          <button class="btn btn-soft btn-sm" onclick="saveSettings()">💾 Save</button>
+          <button class="btn btn-outline btn-sm" onclick="testConnection()">🔌 Verify Selected</button>
         </div>
-        <button class="btn btn-soft btn-full btn-sm" onclick="fetchAvailableModels(true)">🔄 Load Live Engines Available on My Key</button>
-        <div class="status-line" id="settingStatus"></div>
+
+        <div id="diagBox" class="diag-box"></div>
 
         <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
-        <label>Set 4-Digit Admin PIN to Hide Key</label>
+        <label>2. Optional 100% Free Backup Key — Groq (Zero 503 Errors!)</label>
+        <p class="sub-note" style="margin-bottom:8px;">Get a 100% free key in 30 sec from <b>console.groq.com</b> (no card needed, 14,400 free requests/day). If Google ever gives 503/busy, Smart Junior switches to Groq automatically!</p>
+        <div class="row">
+          <input type="password" id="groqKeyInput" placeholder="gsk_..." style="margin:0; flex:1.5;" />
+          <button class="btn btn-outline btn-sm" onclick="testGroqConnection()">🔌 Test Groq</button>
+        </div>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+        <label>Lock All Keys with 4-Digit Admin PIN</label>
         <div class="row">
           <input type="password" id="setPinInput" maxlength="6" placeholder="e.g., 2468" style="margin:0;" />
           <button class="btn btn-accent" onclick="lockAdminSettings()">🔒 Lock</button>
@@ -749,24 +790,25 @@
     </div>
 
     <div class="card">
-      <div class="card-head"><h2>⚙️ Display, Reminders & Backup</h2></div>
+      <div class="card-head"><h2>🪪 Chamber Card, Display & Backup</h2></div>
       <div class="row">
-        <div>
-          <label>Daily Cause List Time (Default 5:00 PM)</label>
-          <input type="time" id="courtBriefTime" value="17:00" />
-        </div>
+        <div><label>Advocate Name</label><input type="text" id="vcAdvName" placeholder="Adv. Ankur S. Rajvardhan" /></div>
+        <div><label>Chamber Phone</label><input type="tel" id="vcPhone" placeholder="98XXXXXXXX" /></div>
+      </div>
+      <label>Chamber Address & Practice Areas</label>
+      <input type="text" id="vcAddr" placeholder="District & Sessions Court, Muzaffarnagar & Jansath • Criminal, Civil & Revenue" />
+      <div class="row">
+        <div><label>Daily Cause List Time</label><input type="time" id="courtBriefTime" value="17:00" /></div>
         <div>
           <label>Font Size</label>
           <select id="fontSizeSelect" onchange="setFontSize(this.value)">
-            <option value="1">Comfortable (Default)</option>
+            <option value="1">Standard</option>
             <option value="1.1">Large</option>
             <option value="1.2">Extra Large</option>
           </select>
         </div>
       </div>
-      <label>Chamber Notes (Never enter bank passwords)</label>
-      <textarea id="memoryVault" rows="3" placeholder="e.g., Rajvardhan & Associates — Muzaffarnagar & Jansath"></textarea>
-      <button class="btn btn-primary btn-sm" onclick="saveGeneralSettings()">✅ Save Preferences</button>
+      <button class="btn btn-primary btn-sm" onclick="saveGeneralSettings()">✅ Save Chamber Profile</button>
 
       <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
       <div class="row" style="margin-bottom:10px;">
@@ -774,7 +816,7 @@
         <button class="btn btn-outline btn-sm" onclick="openDailyCourtInGoogleCal()">📆 5:00 PM Alarm</button>
       </div>
       <div class="row">
-        <button class="btn btn-soft btn-sm" onclick="exportBackup()">⬇️ Export Backup</button>
+        <button class="btn btn-soft btn-sm" onclick="exportBackup()">⬇️ Full JSON Backup</button>
         <button class="btn btn-soft btn-sm" onclick="document.getElementById('importFile').click()">⬆️ Restore Backup</button>
         <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importBackup(event)" />
       </div>
@@ -784,13 +826,13 @@
 
 </div>
 
-<!-- ==================== FULL-SCREEN SMART JUNIOR CHAT SHEET ==================== -->
+<!-- ==================== FULL-SCREEN SMART JUNIOR COMMAND SHEET ==================== -->
 <div class="chat-sheet-bg no-print" id="chatSheetBg">
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.08rem;">✨ ASR Smart Junior</div>
-        <div style="font-size:0.76rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
+        <div style="font-weight:800; font-size:1.08rem;">💬 ASR Smart Junior</div>
+        <div style="font-size:0.75rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
         <button class="btn btn-soft btn-sm" onclick="clearChatHistory()">🧹 Clear</button>
@@ -800,16 +842,17 @@
     <div class="chat-messages" id="chatBox"></div>
     <div class="chat-footer">
       <div class="chips" style="margin-top:0; margin-bottom:8px;">
-        <button class="chip" onclick="quickChat('Summarize my next 7 working days cases and pending fees/expenses.')">📋 Today's Brief</button>
-        <button class="chip" onclick="quickChat('Set a daily reminder for morning medicine at 8:00 AM.')">💊 Daily Reminder</button>
-        <button class="chip" onclick="quickChat('Draft a polite WhatsApp reminder for my client about upcoming hearing.')">💬 Client Msg</button>
+        <button class="chip" onclick="quickChat('Show my next 7 working days cause list')">⚖️ 7-Day List</button>
+        <button class="chip" onclick="quickChat('Remind me to take medicine at 8:00 AM daily')">💊 Daily Reminder</button>
+        <button class="chip" onclick="quickChat('Show pending fees and expenses summary')">💰 Fees Summary</button>
+        <button class="chip" onclick="quickChat('IPC 420')">🔄 IPC 420 → BNS</button>
       </div>
       <div style="display:flex; gap:7px; align-items:stretch;">
-        <button class="omni-btn omni-mic" style="border:1px solid var(--border); background:var(--surface-soft);" id="sheetMicBtn" onclick="toggleVoiceRecorder('sheet')" title="Record Voice">🎙️</button>
-        <input type="text" id="sheetChatInput" placeholder="Type or speak your command..." style="margin:0; flex:1;" onkeydown="if(event.key==='Enter') sendFromSheet()" />
+        <button class="omni-btn omni-mic" style="border:1px solid var(--border); background:var(--surface-soft);" id="sheetMicBtn" onclick="toggleVoiceRecorder('sheet')" title="Voice Command">🎙️</button>
+        <input type="text" id="sheetChatInput" placeholder="Type command (works offline & online)..." style="margin:0; flex:1;" onkeydown="if(event.key==='Enter') sendFromSheet()" />
         <button class="btn btn-primary btn-sm" style="padding:0 16px;" onclick="sendFromSheet()">Send</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">Ready.</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">Ready (Instant Local + Cloud Engine Active).</div>
     </div>
   </div>
 </div>
@@ -830,14 +873,67 @@
   </div>
 </div>
 
-<!-- ==================== QUICK FILE / PHOTO / PDF SCAN MODAL ==================== -->
+<!-- ==================== COURTROOM FILE READINESS CHECKLIST MODAL (NEW!) ==================== -->
+<div class="modal-bg no-print" id="readinessModal">
+  <div class="modal-box">
+    <div class="card-head">
+      <h2>✅ Courtroom File Readiness Checklist</h2>
+      <button class="btn btn-soft btn-sm" onclick="closeModal('readinessModal')">✕ Close</button>
+    </div>
+    <p id="readinessCaseTitle" style="font-weight:800; margin:0 0 12px 0;"></p>
+    <div id="readinessItemsBox"></div>
+  </div>
+</div>
+
+<!-- ==================== CHAMBER CONTACTS & COURT DIRECTORY MODAL (NEW!) ==================== -->
+<div class="modal-bg no-print" id="directoryModal">
+  <div class="modal-box" style="max-height:92vh;">
+    <div class="card-head">
+      <h2>👥 Chamber & Court Directory</h2>
+      <button class="btn btn-soft btn-sm" onclick="closeModal('directoryModal')">✕ Close</button>
+    </div>
+    <input type="search" id="dirSearchInput" placeholder="🔎 Search Peshkar, Clerk, Client, Advocate..." oninput="renderDirectory()" />
+    <div class="row">
+      <div><input type="text" id="dirName" placeholder="Name (e.g., Peshkar CJM)" /></div>
+      <div>
+        <select id="dirRole">
+          <option value="Court Staff">Court Staff / Peshkar</option>
+          <option value="Advocate">Advocate</option>
+          <option value="Client">Client</option>
+          <option value="Clerk / Typist">Clerk / Typist</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div><input type="tel" id="dirPhone" placeholder="10-digit Mobile" /></div>
+      <div style="flex:0.7;"><button class="btn btn-primary btn-full" style="height:46px;" onclick="addDirContact()">+ Save</button></div>
+    </div>
+    <div id="directoryListBox" style="margin-top:10px;"></div>
+  </div>
+</div>
+
+<!-- ==================== DIGITAL CHAMBER VISITING CARD MODAL (NEW!) ==================== -->
+<div class="modal-bg no-print" id="visitingCardModal">
+  <div class="modal-box">
+    <div class="card-head">
+      <h2>🪪 Digital Chamber Visiting Card</h2>
+      <button class="btn btn-soft btn-sm" onclick="closeModal('visitingCardModal')">✕ Close</button>
+    </div>
+    <div id="visitingCardPreview"></div>
+    <div class="row" style="margin-top:14px;">
+      <button class="btn btn-wa btn-sm" onclick="shareVisitingCardWA()">💬 Share on WhatsApp</button>
+      <button class="btn btn-soft btn-sm" onclick="closeModal('visitingCardModal'); openTab('settings', document.querySelectorAll('nav button')[4])">✏️ Edit Details</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== FILE / PHOTO / PDF SCAN MODAL ==================== -->
 <div class="modal-bg no-print" id="fileScanModal">
   <div class="modal-box">
     <div class="card-head">
       <h2>📄 File / Photo / PDF Reader</h2>
       <button class="btn btn-soft btn-sm" onclick="closeModal('fileScanModal')">✕ Close</button>
     </div>
-    <p class="sub-note">Select files or <b>Share from WhatsApp → ASR Smart Junior</b> to extract dates, amounts & summary.</p>
     <input type="file" id="docFiles" multiple accept="image/*,.pdf,audio/*,.txt,.csv" />
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
       <div id="selectedFilesPreview" class="status-line" style="margin:0;"></div>
@@ -845,8 +941,8 @@
     </div>
     <textarea id="docText" rows="3" placeholder="Or paste any message / order text here..."></textarea>
     <div class="chips">
-      <button class="chip" onclick="analyzeDocs('Summarize this document clearly in simple English and Hindi bullet points with key dates and action items.')">📋 Summary</button>
-      <button class="chip" onclick="analyzeDocs('Extract all dates, amounts, names, and pending promises into a clean table.')">🔍 Extract Dates & Amounts</button>
+      <button class="chip" onclick="analyzeDocs('Summarize this document clearly in English and Hindi bullet points with key dates and action items.')">📋 Summary</button>
+      <button class="chip" onclick="analyzeDocs('Extract all dates, amounts, names, and pending promises into a clean table.')">🔍 Dates & Amounts</button>
       <button class="chip" onclick="analyzeDocs('Check if this message, link, or challan looks genuine or a cyber fraud scam. Explain clearly.')">🛡️ Fraud Check</button>
     </div>
     <div class="card" style="background:var(--surface-soft); margin-top:10px; margin-bottom:0; box-shadow:none; padding:14px;">
@@ -859,13 +955,10 @@
   </div>
 </div>
 
-<!-- ==================== ADD / EDIT / NEXT DATE / FEE / DOCS MODALS ==================== -->
+<!-- ==================== CASE / REMINDER / FEE / DOCS MODALS ==================== -->
 <div class="modal-bg no-print" id="addTaskModal">
   <div class="modal-box">
-    <div class="card-head">
-      <h2>➕ Add Case / Reminder</h2>
-      <button class="btn btn-soft btn-sm" onclick="closeModal('addTaskModal')">✕</button>
-    </div>
+    <div class="card-head"><h2>➕ Add Case / Reminder</h2><button class="btn btn-soft btn-sm" onclick="closeModal('addTaskModal')">✕</button></div>
     <div class="row">
       <div>
         <label>Category</label>
@@ -889,11 +982,10 @@
     </div>
     <label>Title</label>
     <input type="text" id="tTitle" placeholder="e.g., State vs Ramesh / Morning Medicine" />
-
     <div id="courtExtraFields">
       <div class="row">
         <div><label>Court Name</label><input type="text" id="tCourt" placeholder="e.g., CJM / ADJ-4" /></div>
-        <div><label>Case No. / CNR</label><input type="text" id="tCaseNo" placeholder="e.g., ST 412/2026" /></div>
+        <div><label>Case No. / 16-Digit CNR</label><input type="text" id="tCaseNo" placeholder="e.g., UPMZ010012342026" /></div>
       </div>
       <div class="row">
         <div><label>Section / P.S.</label><input type="text" id="tSection" placeholder="e.g., 103 BNS" /></div>
@@ -906,13 +998,11 @@
       <label>⚡ Quick Date Shortcuts (Next 7 Working Days or +15/+30 Days):</label>
       <div class="chips" id="next7WorkdaysChips"></div>
     </div>
-
     <div class="row">
       <div><label>📅 Next Hearing / Task Date</label><input type="date" id="tDate" oninput="checkDateHolidayBanner('tDate','tDateHolidayWarn')" /></div>
       <div><label>⏰ Time</label><input type="time" id="tTime" value="10:00" /></div>
     </div>
     <div id="tDateHolidayWarn"></div>
-
     <div class="row">
       <div><label>Client / Person Name</label><input type="text" id="tPerson" placeholder="e.g., Sharma Ji" /></div>
       <div><label>WhatsApp Number</label><input type="tel" id="tPhone" placeholder="98XXXXXXXX" /></div>
@@ -923,10 +1013,7 @@
 
 <div class="modal-bg no-print" id="nextDateModal">
   <div class="modal-box">
-    <div class="card-head">
-      <h2>📅 Update Next Hearing Date</h2>
-      <button class="btn btn-soft btn-sm" onclick="closeModal('nextDateModal')">✕</button>
-    </div>
+    <div class="card-head"><h2>📅 Update Next Hearing Date</h2><button class="btn btn-soft btn-sm" onclick="closeModal('nextDateModal')">✕</button></div>
     <p id="modalCaseTitle" style="font-weight:800; margin:0 0 8px 0;"></p>
     <label>⚡ Quick Next Working Days:</label>
     <div class="chips" id="modal7Workdays"></div>
@@ -941,10 +1028,7 @@
 
 <div class="modal-bg no-print" id="editTaskModal">
   <div class="modal-box">
-    <div class="card-head">
-      <h2>✏️ Edit Entry</h2>
-      <button class="btn btn-soft btn-sm" onclick="closeModal('editTaskModal')">✕</button>
-    </div>
+    <div class="card-head"><h2>✏️ Edit Entry</h2><button class="btn btn-soft btn-sm" onclick="closeModal('editTaskModal')">✕</button></div>
     <label>Title</label><input type="text" id="edTitle" />
     <div class="row">
       <div><label>Date</label><input type="date" id="edDate" oninput="checkDateHolidayBanner('edDate','edHolidayWarn')" /></div>
@@ -953,39 +1037,33 @@
     <div id="edHolidayWarn"></div>
     <div class="row">
       <div><label>Court</label><input type="text" id="edCourt" /></div>
-      <div><label>Stage</label><input type="text" id="edStage" /></div>
+      <div><label>Case No. / CNR</label><input type="text" id="edCaseNo" /></div>
     </div>
     <div class="row">
+      <div><label>Stage</label><input type="text" id="edStage" /></div>
       <div><label>Client</label><input type="text" id="edPerson" /></div>
-      <div><label>WhatsApp</label><input type="tel" id="edPhone" /></div>
     </div>
+    <label>WhatsApp</label><input type="tel" id="edPhone" />
     <button class="btn btn-primary btn-full" onclick="saveEditTask()">💾 Save Changes</button>
   </div>
 </div>
 
 <div class="modal-bg no-print" id="feePayModal">
   <div class="modal-box">
-    <div class="card-head">
-      <h2>💰 Record Fee Installment</h2>
-      <button class="btn btn-soft btn-sm" onclick="closeModal('feePayModal')">✕</button>
-    </div>
+    <div class="card-head"><h2>💰 Record Fee Installment</h2><button class="btn btn-soft btn-sm" onclick="closeModal('feePayModal')">✕</button></div>
     <p id="feePayTitle" style="font-weight:700; margin-top:0;"></p>
     <div class="row">
       <div><label>Amount Received (₹)</label><input type="number" id="feePayAmt" /></div>
       <div><label>📅 Date (Auto Today • Editable)</label><input type="date" id="feePayDate" /></div>
     </div>
-    <label>Mode / Note</label>
-    <input type="text" id="feePayNote" placeholder="e.g., UPI / 2nd Installment" />
+    <label>Mode / Note</label><input type="text" id="feePayNote" placeholder="e.g., UPI / 2nd Installment" />
     <button class="btn btn-primary btn-full" onclick="confirmFeeInstallment()">✅ Record & Generate Receipt</button>
   </div>
 </div>
 
 <div class="modal-bg no-print" id="caseDocsModal">
   <div class="modal-box">
-    <div class="card-head">
-      <h2>📂 Case Offline Files Locker</h2>
-      <button class="btn btn-soft btn-sm" onclick="closeModal('caseDocsModal')">✕</button>
-    </div>
+    <div class="card-head"><h2>📂 Case Offline Files Locker</h2><button class="btn btn-soft btn-sm" onclick="closeModal('caseDocsModal')">✕</button></div>
     <p id="caseDocsTitle" style="font-weight:800; margin-top:0;"></p>
     <input type="file" id="caseDocUpload" accept="image/*,.pdf" onchange="saveCaseDocOffline(event)" />
     <div id="caseDocsList"></div>
@@ -994,29 +1072,18 @@
 
 <div class="modal-bg no-print" id="customActModal">
   <div class="modal-box">
-    <div class="card-head">
-      <h2>➕ Add Custom Bare Act</h2>
-      <button class="btn btn-soft btn-sm" onclick="closeModal('customActModal')">✕</button>
-    </div>
+    <div class="card-head"><h2>➕ Add Custom Bare Act</h2><button class="btn btn-soft btn-sm" onclick="closeModal('customActModal')">✕</button></div>
     <label>Act Name</label><input type="text" id="cActName" placeholder="e.g., POCSO Act / UP Gangsters Act" />
     <label>Category</label>
-    <select id="cActCat">
-      <option value="criminal">Criminal</option>
-      <option value="civil">Civil</option>
-      <option value="special">Special & UP</option>
-    </select>
-    <label>Attach Hindi PDF (Optional)</label>
-    <input type="file" id="cActPdf" accept="application/pdf,.pdf" />
+    <select id="cActCat"><option value="criminal">Criminal</option><option value="civil">Civil</option><option value="special">Special & UP</option></select>
+    <label>Attach Hindi PDF (Optional)</label><input type="file" id="cActPdf" accept="application/pdf,.pdf" />
     <button class="btn btn-primary btn-full" onclick="saveCustomAct()">✅ Save Act</button>
   </div>
 </div>
 
 <div class="modal-bg no-print" id="localHolidayModal">
   <div class="modal-box">
-    <div class="card-head">
-      <h2>➕ Add Local District Holiday</h2>
-      <button class="btn btn-soft btn-sm" onclick="closeModal('localHolidayModal')">✕</button>
-    </div>
+    <div class="card-head"><h2>➕ Add Local District Holiday</h2><button class="btn btn-soft btn-sm" onclick="closeModal('localHolidayModal')">✕</button></div>
     <label>📅 Date</label><input type="date" id="locHolDate" value="2027-01-15" />
     <label>Holiday Name</label><input type="text" id="locHolName" placeholder="e.g., Local District Judge Holiday" />
     <button class="btn btn-primary btn-full" onclick="saveLocalHoliday()">✅ Add to 2027 Calendar</button>
@@ -1059,28 +1126,34 @@ function storeSet(k, val) {
 
 let settings = storeGet('sarthi_v3_settings', {
   brandName: 'ASR Smart Junior',
+  provider: 'auto',
   apiKey: '',
+  groqKey: '',
   model: 'gemini-2.5-flash',
   customModel: '',
-  thinkingLevel: 'AUTO',
+  thinkingLevel: 'OFF',
   courtBriefTime: '17:00',
-  memoryVault: '',
+  vcAdvName: 'Adv. Ankur S. Rajvardhan',
+  vcPhone: '',
+  vcAddr: 'District & Sessions Court, Muzaffarnagar & Jansath • Criminal, Civil & Revenue',
   theme: 'mint',
   fontScale: '1',
   adminPin: '',
   isLocked: false,
   discoveredModels: []
 });
-if (!settings.brandName || settings.brandName.includes('E-Junior') || settings.brandName.includes('सारथी')) {
-  settings.brandName = 'ASR Smart Junior';
-}
+if (!settings.brandName || settings.brandName.includes('E-Junior') || settings.brandName.includes('सारथी')) settings.brandName = 'ASR Smart Junior';
+if (!settings.provider) settings.provider = 'auto';
 if (!settings.fontScale) settings.fontScale = '1';
+if (!settings.vcAdvName) settings.vcAdvName = 'Adv. Ankur S. Rajvardhan';
+if (!settings.vcAddr) settings.vcAddr = 'District & Sessions Court, Muzaffarnagar & Jansath • Criminal, Civil & Revenue';
 
 let tasks = storeGet('sarthi_v3_tasks', []);
 let feeLedger = storeGet('asr_v5_fees', []);
 let expenseLedger = storeGet('asr_v5_expenses', []);
 let customActs = storeGet('asr_v5_custom_acts', []);
 let localHolidays = storeGet('asr_v5_local_holidays', {});
+let chamberDirectory = storeGet('asr_v7_directory', []);
 let chatHistory = storeGet('sarthi_v3_chat', []);
 
 const oldLedger = storeGet('sarthi_v3_ledger', []);
@@ -1094,14 +1167,12 @@ if (feeLedger.length === 0 && oldLedger.length > 0) {
   storeSet('asr_v5_fees', feeLedger);
 }
 
-let activeTab = 'home';
-let diaryFilter = 'all';
-let actCategoryFilter = 'all';
-let modalTaskId = null, editTaskId = null, activeFeePayId = null, activeCaseDocsId = null, pendingBareActId = null;
+let activeTab = 'home', diaryFilter = 'all', actCategoryFilter = 'all';
+let modalTaskId = null, editTaskId = null, activeFeePayId = null, activeCaseDocsId = null, pendingBareActId = null, readinessCaseId = null;
 let sharedFilesBuffer = [], deferredInstallPrompt = null, savedPdfIds = new Set();
 let calMonth = 0, selectedCalIso = '2027-01-26';
 
-// ==================== 2. INDEXEDDB OFFLINE PDF & FILES LOCKER ====================
+// ==================== 2. INDEXEDDB OFFLINE VAULT ====================
 let vaultDB = null;
 function openVaultDB() {
   return new Promise((resolve) => {
@@ -1128,7 +1199,7 @@ const HC_2027_HOLIDAYS = {
   '2027-01-26': 'Republic Day (गणतंत्र दिवस)',
   '2027-02-11': 'Basant Panchami* (बसंत पंचमी)',
   '2027-03-06': 'Maha Shivaratri* (महाशिवरात्रि)',
-  '2027-03-10': 'Eid-ul-Fitr* (ईद-उल-फ़ित्र — चाँद पर निर्भर)',
+  '2027-03-10': 'Eid-ul-Fitr* (ईद-उल-फ़ित्र)',
   '2027-03-21': 'Holika Dahan* (होलिका दहन)',
   '2027-03-22': 'Holi / Dhulendi* (होली अवकाश)',
   '2027-03-26': 'Good Friday (गुड फ्राइडे)',
@@ -1179,14 +1250,14 @@ function checkDateHolidayBanner(inputId, warnBoxId) {
   } else { box.innerHTML = ''; }
 }
 
-// ==================== 4. 18 MAJOR CIVIL & CRIMINAL BARE ACTS (100% WORKING CHROME LINKS) ====================
+// ==================== 4. 18 MAJOR BARE ACTS + IPC↔BNS CONVERTER ====================
 const MAJOR_BARE_ACTS = [
-  { id: 'bns_2023', cat: 'criminal', en: 'Bharatiya Nyaya Sanhita (BNS), 2023', hi: 'भारतीय न्याय संहिता, 2023', q: 'Bharatiya Nyaya Sanhita 2023 Hindi PDF official indiacode legislative' },
+  { id: 'bns_2023', cat: 'criminal', en: 'Bharatiya Nyaya Sanhita (BNS), 2023', hi: 'भारतीय न्याय संहिता, 2023', q: 'Bharatiya Nyaya Sanhita 2023 Hindi PDF official indiacode' },
   { id: 'bnss_2023', cat: 'criminal', en: 'Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023', hi: 'भारतीय नागरिक सुरक्षा संहिता, 2023', q: 'Bharatiya Nagarik Suraksha Sanhita 2023 Hindi PDF official indiacode' },
   { id: 'bsa_2023', cat: 'criminal', en: 'Bharatiya Sakshya Adhiniyam (BSA), 2023', hi: 'भारतीय साक्ष्य अधिनियम, 2023', q: 'Bharatiya Sakshya Adhiniyam 2023 Hindi PDF official indiacode' },
-  { id: 'ipc_1860', cat: 'criminal', en: 'Indian Penal Code (IPC), 1860', hi: 'भारतीय दंड संहिता, 1860', q: 'Indian Penal Code 1860 Hindi PDF official indiacode legislative' },
+  { id: 'ipc_1860', cat: 'criminal', en: 'Indian Penal Code (IPC), 1860', hi: 'भारतीय दंड संहिता, 1860', q: 'Indian Penal Code 1860 Hindi PDF official indiacode' },
   { id: 'crpc_1973', cat: 'criminal', en: 'Code of Criminal Procedure (CrPC), 1973', hi: 'दंड प्रक्रिया संहिता, 1973', q: 'Code of Criminal Procedure 1973 Hindi PDF official indiacode' },
-  { id: 'iea_1872', cat: 'criminal', en: 'Indian Evidence Act, 1872', hi: 'भारतीय साक्ष्य अधिनियम, 1872', q: 'Indian Evidence Act 1872 Hindi PDF official indiacode legislative' },
+  { id: 'iea_1872', cat: 'criminal', en: 'Indian Evidence Act, 1872', hi: 'भारतीय साक्ष्य अधिनियम, 1872', q: 'Indian Evidence Act 1872 Hindi PDF official indiacode' },
   { id: 'cpc_1908', cat: 'civil', en: 'Code of Civil Procedure (CPC), 1908', hi: 'सिविल प्रक्रिया संहिता, 1908', q: 'Code of Civil Procedure 1908 Hindi PDF official indiacode' },
   { id: 'tpa_1882', cat: 'civil', en: 'Transfer of Property Act (TPA), 1882', hi: 'संपत्ति अंतरण अधिनियम, 1882', q: 'Transfer of Property Act 1882 Hindi PDF official indiacode' },
   { id: 'sra_1963', cat: 'civil', en: 'Specific Relief Act (SRA), 1963', hi: 'विनिर्दिष्ट अनुतोष अधिनियम, 1963', q: 'Specific Relief Act 1963 Hindi PDF official indiacode' },
@@ -1245,6 +1316,15 @@ const SECTION_CONVERTER = [
   ['IEA 137/138', 'BSA 142/143', 'Examination-in-Chief & Cross']
 ];
 
+const READINESS_STEPS = [
+  { k: 'vakalatnama', label: 'Vakalatnama / Memo Filed (वकालतनामा)' },
+  { k: 'plaint_fir', label: 'FIR / Plaint / Charge Sheet Copy Ready' },
+  { k: 'order_copy', label: 'Bail / Stay / Previous Order Copy' },
+  { k: 'ws_reply', label: 'Written Statement / Objection / Reply Filed' },
+  { k: 'witness', label: 'Witness List & Summons Checked' },
+  { k: 'exhibits', label: 'Original Exhibits / 65B-63 BSA Certificate' }
+];
+
 // ==================== 5. UI, THEMES, FONTS & EXIT GUARD ====================
 function showToast(msg) {
   const box = document.getElementById('toastBox');
@@ -1253,17 +1333,17 @@ function showToast(msg) {
   window._toastTimer = setTimeout(() => { box.style.display = 'none'; }, 3100);
 }
 function applyTheme() {
-  document.body.classList.remove('theme-blue', 'theme-dark');
+  document.body.classList.remove('theme-sapphire', 'theme-dark');
   const btn = document.getElementById('themeBtn');
-  if (settings.theme === 'blue') { document.body.classList.add('theme-blue'); btn.textContent = '💎'; }
+  if (settings.theme === 'sapphire') { document.body.classList.add('theme-sapphire'); btn.textContent = '💎'; }
   else if (settings.theme === 'dark') { document.body.classList.add('theme-dark'); btn.textContent = '🌙'; }
   else { btn.textContent = '🌿'; }
 }
 function cycleTheme() {
-  const order = ['mint', 'blue', 'dark'];
+  const order = ['mint', 'sapphire', 'dark'];
   const next = order[(order.indexOf(settings.theme || 'mint') + 1) % order.length];
   settings.theme = next; storeSet('sarthi_v3_settings', settings); applyTheme();
-  showToast(next === 'mint' ? '🌿 Fresh Mint Theme' : next === 'blue' ? '💎 Clean Google Blue Theme' : '🌙 Soft Charcoal Dark Theme');
+  showToast(next === 'mint' ? '🌿 Fresh Mint Theme' : next === 'sapphire' ? '💎 Royal Sapphire Theme' : '🌙 Soft Slate Dark Theme');
 }
 function applyFontSize() {
   document.documentElement.style.setProperty('--font-scale', settings.fontScale || '1');
@@ -1288,7 +1368,7 @@ window.addEventListener('popstate', () => {
 function stayInApp() { document.getElementById('exitConfirmModal').classList.remove('open'); pushBackGuard(); }
 function confirmExitApp() { allowRealExit = true; document.getElementById('exitConfirmModal').classList.remove('open'); history.go(-2); setTimeout(() => window.close(), 150); }
 
-// ==================== 6. PWA SERVICE WORKER & NOTIFICATIONS ====================
+// ==================== 6. PWA & NOTIFICATIONS ====================
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   navigator.serviceWorker.register('./sw.js').catch(() => {});
 }
@@ -1332,16 +1412,16 @@ async function fireSystemNotification(title, body) {
   showToast(`🔔 ${title}: ${body}`); return false;
 }
 async function testPhoneNotification() {
-  if (!('Notification' in window)) { showToast('Use Google Calendar Alarm button for lock-screen alerts.'); return; }
+  if (!('Notification' in window)) { showToast('Use Google Calendar Alarm for lock-screen alerts.'); return; }
   let perm = Notification.permission;
   if (perm !== 'granted') perm = await Notification.requestPermission();
   if (perm === 'granted') {
     await fireSystemNotification('🔔 ASR Smart Junior Alert', 'Notifications are working properly!');
-    showToast('✅ Notification sent to your status bar!');
-  } else { showToast('⚠️ Please allow notifications in phone settings.'); }
+    showToast('✅ Test notification sent!');
+  } else { showToast('⚠️ Allow notifications in phone settings.'); }
 }
 
-// ==================== 7. DATE & 7 WORKING DAYS ENGINE ====================
+// ==================== 7. DATE & 7 WORKING DAYS ====================
 const EN_DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const EN_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const FULL_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -1388,7 +1468,6 @@ function selectDateChip(inputId, iso, btn, warnBoxId) {
   if (warnBoxId) checkDateHolidayBanner(inputId, warnBoxId);
 }
 
-// Google Calendar 1-Tap Alarm
 function toGCalDT(d) { return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}T${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}00`; }
 function openGoogleCalendarDirect(title, isoDate, hhmm, repeatCode, details) {
   const d = parseLocalDate(isoDate || todayStr(0));
@@ -1400,7 +1479,7 @@ function openGoogleCalendarDirect(title, isoDate, hhmm, repeatCode, details) {
   window.open(url, '_blank');
 }
 function openDailyCourtInGoogleCal() {
-  openGoogleCalendarDirect('⚖️ ASR Smart Junior: Review Next 7 Working Days Cause List', todayStr(0), settings.courtBriefTime || '17:00', 'daily', 'Creation Of Rajvardhan And Associates — Open ASR Smart Junior to check upcoming hearings.');
+  openGoogleCalendarDirect('⚖️ ASR Smart Junior: Review Next 7 Working Days Cause List', todayStr(0), settings.courtBriefTime || '17:00', 'daily', 'Creation Of Rajvardhan And Associates');
 }
 function addTaskToGoogleCal(id) {
   const t = tasks.find(x => x.id === id); if (!t) return;
@@ -1411,8 +1490,7 @@ let notifiedSet = new Set();
 function checkDueRemindersNow() {
   const now = new Date();
   const hhmm = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
-  const today = todayStr(0);
-  const nowMins = now.getHours() * 60 + now.getMinutes();
+  const today = todayStr(0), nowMins = now.getHours() * 60 + now.getMinutes();
 
   const briefTime = settings.courtBriefTime || '17:00';
   if (hhmm === briefTime && !notifiedSet.has('court_' + today)) {
@@ -1435,7 +1513,7 @@ function checkDueRemindersNow() {
 setInterval(checkDueRemindersNow, 15000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) checkDueRemindersNow(); });
 
-// ==================== 8. NAVIGATION, OMNI BAR & DEDICATED CHAT SHEET ====================
+// ==================== 8. NAVIGATION, OMNI BAR & SMART SHEET ====================
 function openModal(id) { document.getElementById(id).classList.add('open'); pushBackGuard(); }
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 function openFileScanModal() { openModal('fileScanModal'); }
@@ -1467,27 +1545,18 @@ function openChatSheet() {
   pushBackGuard();
 }
 function closeChatSheet() { document.getElementById('chatSheetBg').classList.remove('open'); }
-
 function askFromOmni() {
   const txt = document.getElementById('omniInput').value.trim();
   document.getElementById('omniInput').value = '';
   document.getElementById('globalSearchResults').style.display = 'none';
   openChatSheet();
-  if (txt) {
-    document.getElementById('sheetChatInput').value = txt;
-    sendFromSheet();
-  }
+  if (txt) { document.getElementById('sheetChatInput').value = txt; sendFromSheet(); }
 }
-function quickChat(text) {
-  document.getElementById('sheetChatInput').value = text;
-  sendFromSheet();
-}
+function quickChat(text) { document.getElementById('sheetChatInput').value = text; sendFromSheet(); }
 function sendFromSheet() {
-  const inp = document.getElementById('sheetChatInput');
-  const txt = inp.value.trim();
+  const inp = document.getElementById('sheetChatInput'), txt = inp.value.trim();
   if (!txt) return;
-  inp.value = '';
-  sendChat(null, txt);
+  inp.value = ''; sendChat(null, txt);
 }
 
 function runOmniSearch() {
@@ -1501,21 +1570,20 @@ function runOmniSearch() {
 
   let html = `<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
     <b style="font-size:0.9rem;">🔎 Instant Matches (${mTasks.length + mFees.length + mExps.length + mActs.length})</b>
-    <button class="btn btn-primary btn-sm" onclick="askFromOmni()">Ask Smart Junior ✨</button>
+    <button class="btn btn-primary btn-sm" onclick="askFromOmni()">Run Command ▶</button>
   </div>`;
   if (!(mTasks.length + mFees.length + mExps.length + mActs.length)) {
-    html += `<p class="sub-note" style="margin:0;">No local match — tap <b>Ask Smart Junior ✨</b> to give this as a command or question.</p>`;
+    html += `<p class="sub-note" style="margin:0;">Tap <b>Run Command ▶</b> to execute this directly with Smart Junior.</p>`;
   } else {
     mTasks.slice(0, 4).forEach(t => html += `<div style="padding:7px 0; border-bottom:1px solid var(--border); cursor:pointer;" onclick="openTab('cases',document.querySelectorAll('nav button')[1])">⚖️ <b>${escapeHtml(t.title)}</b> (${niceDate(t.date)})</div>`);
     mFees.slice(0, 3).forEach(f => html += `<div style="padding:7px 0; border-bottom:1px solid var(--border); cursor:pointer;" onclick="jumpToAccounts('fees')">💰 Fee: <b>${escapeHtml(f.client)}</b> — Due ₹${Math.max(0, f.totalFee - f.receivedFee).toLocaleString('en-IN')}</div>`);
     mExps.slice(0, 3).forEach(e => html += `<div style="padding:7px 0; border-bottom:1px solid var(--border); cursor:pointer;" onclick="jumpToAccounts('expenses')">🧾 Exp: <b>${escapeHtml(e.head)}</b> (₹${e.amount}) — ${escapeHtml(e.client)}</div>`);
     mActs.slice(0, 3).forEach(a => html += `<div style="padding:7px 0; cursor:pointer;" onclick="openTab('library',document.querySelectorAll('nav button')[3])">📚 Bare Act: <b>${escapeHtml(a.en)}</b></div>`);
   }
-  box.innerHTML = html;
-  box.style.display = 'block';
+  box.innerHTML = html; box.style.display = 'block';
 }
 
-// ==================== 9. 7-WORKING-DAY CAUSE LIST (PREVIEW + FULL VIEW MODAL) ====================
+// ==================== 9. 7-WORKING-DAY CAUSE LIST VIEW ====================
 function getUpcoming7WorkdayCourtCases() {
   const workdays = getNext7WorkingDays(todayStr(0), true);
   const validSet = new Set(workdays.map(w => w.iso));
@@ -1527,38 +1595,30 @@ function getUpcoming7WorkdayCourtCases() {
 function render7DayCourtPreview() {
   const btnEl = document.getElementById('dailyCourtCalBtn');
   if (btnEl) btnEl.textContent = `📆 ${formatTime12(settings.courtBriefTime || '17:00')} Alarm`;
-
   const cases = getUpcoming7WorkdayCourtCases();
   const box = document.getElementById('sevenDayCourtPreview');
   if (!cases.length) {
     const workdays = getNext7WorkingDays(todayStr(0), true);
-    box.innerHTML = `<div class="sub-note" style="margin:0;">
-      No hearings scheduled between <b>${workdays[0].label}</b> and <b>${workdays[workdays.length - 1].label}</b>.<br>
-      Tap <b>👁️ View Full List</b> to see the day-by-day 7 working days schedule or tap <b>Add Case</b>.
-    </div>`;
+    box.innerHTML = `<div class="sub-note" style="margin:0;">No hearings scheduled between <b>${workdays[0].label}</b> and <b>${workdays[workdays.length - 1].label}</b>. Tap <b>👁️ View Full List</b> to see the day-by-day schedule.</div>`;
     return;
   }
   box.innerHTML = cases.slice(0, 4).map((c, idx) => `
     <div style="padding:10px 0; border-bottom:1px dashed var(--border);">
       <b>${idx + 1}. ${escapeHtml(c.title)}</b> ${c.court ? '(' + escapeHtml(c.court) + ')' : ''}<br>
       <span style="color:var(--muted); font-size:0.86rem;">📅 ${niceDate(c.date)} • ⏰ ${formatTime12(c.time || '10:00')}${c.stage ? ' • ' + escapeHtml(c.stage) : ''}</span>
-    </div>`).join('') + (cases.length > 4 ? `<div style="margin-top:8px; font-size:0.85rem; color:var(--primary); font-weight:700;">+ ${cases.length - 4} more hearings — tap 👁️ View Full List</div>` : '');
+    </div>`).join('') + (cases.length > 4 ? `<div style="margin-top:8px; font-size:0.85rem; color:var(--primary); font-weight:700;">+ ${cases.length - 4} more — tap 👁️ View Full List</div>` : '');
 }
 
 function open7DayViewModal() {
-  const workdays = getNext7WorkingDays(todayStr(0), true);
-  const body = document.getElementById('sevenDayFullViewBody');
-  const today = todayStr(0);
-
-  let html = workdays.map((wd, idx) => {
-    const dayCases = tasks.filter(t => t.status === 'pending' && t.type === 'court' && t.date === wd.iso)
-      .sort((a, b) => (a.time || '').localeCompare(b.time || ''));
+  const workdays = getNext7WorkingDays(todayStr(0), true), today = todayStr(0);
+  document.getElementById('sevenDayFullViewBody').innerHTML = workdays.map((wd, idx) => {
+    const dayCases = tasks.filter(t => t.status === 'pending' && t.type === 'court' && t.date === wd.iso).sort((a, b) => (a.time || '').localeCompare(b.time || ''));
     const dayTag = wd.iso === today ? '<span class="pill-tag saved">TODAY</span>' : `<span class="pill-tag">Day ${idx + 1}</span>`;
     const listHtml = dayCases.length
       ? dayCases.map(c => `
           <div style="padding:8px 0; border-top:1px dashed var(--border);">
             <b>⚖️ ${escapeHtml(c.title)}</b> ${c.court ? '(' + escapeHtml(c.court) + ')' : ''}<br>
-            <span style="font-size:0.85rem; color:var(--muted);">⏰ ${formatTime12(c.time || '10:00')}${c.caseNo ? ' • ' + escapeHtml(c.caseNo) : ''}${c.stage ? ' • Stage: ' + escapeHtml(c.stage) : ''}${c.person ? ' • 👤 ' + escapeHtml(c.person) : ''}</span>
+            <span style="font-size:0.85rem; color:var(--muted);">⏰ ${formatTime12(c.time || '10:00')}${c.caseNo ? ' • ' + escapeHtml(c.caseNo) : ''}${c.stage ? ' • Stage: ' + escapeHtml(c.stage) : ''}</span>
             <div style="margin-top:7px; display:flex; gap:7px; flex-wrap:wrap;">
               ${buildWaButton(c, 'WhatsApp Client')}
               <button class="btn btn-soft btn-sm" onclick="closeModal('sevenDayViewModal'); openNextDateModal(${c.id})">📅 Next Date</button>
@@ -1568,13 +1628,8 @@ function open7DayViewModal() {
           <span>No court hearing listed</span>
           <button class="btn btn-soft btn-sm" onclick="closeModal('sevenDayViewModal'); openAddTaskModal('court','${wd.iso}')">+ Add</button>
         </div>`;
-    return `<div class="day-row-block">
-      <div class="day-row-head"><b>📅 ${niceDate(wd.iso)}</b>${dayTag}</div>
-      ${listHtml}
-    </div>`;
+    return `<div class="day-row-block"><div class="day-row-head"><b>📅 ${niceDate(wd.iso)}</b>${dayTag}</div>${listHtml}</div>`;
   }).join('');
-
-  body.innerHTML = html;
   openModal('sevenDayViewModal');
 }
 
@@ -1586,7 +1641,100 @@ function getCourtListPlainText() {
 }
 function shareCourtListWhatsApp() { window.open(`https://wa.me/?text=${encodeURIComponent(getCourtListPlainText())}`, '_blank'); }
 
-// ==================== 10. DASHBOARD & DAILY HABITS ====================
+// ==================== 10. NEW FEATURES: DIRECTORY, VISITING CARD, READINESS, eCOURTS ====================
+function openDirectoryModal() { renderDirectory(); openModal('directoryModal'); }
+function addDirContact() {
+  const name = document.getElementById('dirName').value.trim();
+  const role = document.getElementById('dirRole').value;
+  const phone = document.getElementById('dirPhone').value.trim();
+  if (!name || !phone) { showToast('Enter Name & Phone.'); return; }
+  chamberDirectory.unshift({ id: Date.now(), name, role, phone });
+  storeSet('asr_v7_directory', chamberDirectory);
+  document.getElementById('dirName').value = ''; document.getElementById('dirPhone').value = '';
+  renderDirectory(); showToast('✅ Contact saved to Chamber Directory!');
+}
+function deleteDirContact(id) { chamberDirectory = chamberDirectory.filter(c => c.id !== id); storeSet('asr_v7_directory', chamberDirectory); renderDirectory(); }
+function renderDirectory() {
+  const q = (document.getElementById('dirSearchInput').value || '').trim().toLowerCase();
+  // Merge saved directory + clients & opposite counsels from Cases automatically!
+  const autoList = [];
+  const seen = new Set(chamberDirectory.map(c => cleanPhone(c.phone)));
+  tasks.forEach(t => {
+    if (t.person && t.phone && !seen.has(cleanPhone(t.phone))) { seen.add(cleanPhone(t.phone)); autoList.push({ id: 'auto_c_' + t.id, name: t.person, role: 'Client (From Case)', phone: t.phone, isAuto: true }); }
+    if (t.oppName && t.oppPhone && !seen.has(cleanPhone(t.oppPhone))) { seen.add(cleanPhone(t.oppPhone)); autoList.push({ id: 'auto_o_' + t.id, name: t.oppName, role: 'Opp. Counsel', phone: t.oppPhone, isAuto: true }); }
+  });
+  const combined = [...chamberDirectory, ...autoList].filter(c => !q || `${c.name} ${c.role} ${c.phone}`.toLowerCase().includes(q));
+  const box = document.getElementById('directoryListBox');
+  if (!combined.length) { box.innerHTML = '<p class="sub-note">No contacts yet. Add Peshkar, Clerk, Typist or Advocate numbers above.</p>'; return; }
+  box.innerHTML = combined.map(c => {
+    const ph = cleanPhone(c.phone);
+    return `<div class="item-card" style="padding:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div class="item-title" style="margin:0; font-size:0.98rem;">${escapeHtml(c.name)}</div>
+        <span class="pill-tag">${escapeHtml(c.role)}</span>
+      </div>
+      <div class="item-meta" style="margin:4px 0 8px;">📞 ${escapeHtml(c.phone)}</div>
+      <div class="item-actions">
+        <a class="btn btn-primary btn-sm" href="tel:${c.phone}">📞 Call</a>
+        <a class="btn btn-wa btn-sm" href="https://wa.me/${ph}" target="_blank">💬 WhatsApp</a>
+        ${!c.isAuto ? `<button class="btn btn-soft btn-sm" onclick="deleteDirContact(${c.id})">🗑️</button>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openVisitingCardModal() {
+  document.getElementById('visitingCardPreview').innerHTML = `
+    <div class="visiting-card">
+      <div class="vc-tag">Advocate & Legal Consultants</div>
+      <div class="vc-name">${escapeHtml(settings.vcAdvName || 'Adv. Ankur S. Rajvardhan')}</div>
+      <div class="vc-firm">Rajvardhan And Associates</div>
+      <div class="vc-line">🏛️ ${escapeHtml(settings.vcAddr || 'District & Sessions Court, Muzaffarnagar & Jansath')}</div>
+      ${settings.vcPhone ? `<div class="vc-line">📞 ${escapeHtml(settings.vcPhone)}</div>` : ''}
+      <div style="margin-top:14px; font-size:0.75rem; opacity:0.8; border-top:1px solid rgba(255,255,255,0.2); padding-top:8px;">ASR Smart Junior • Creation Of Rajvardhan And Associates</div>
+    </div>`;
+  openModal('visitingCardModal');
+}
+function shareVisitingCardWA() {
+  const txt = `*${settings.vcAdvName || 'Adv. Ankur S. Rajvardhan'}*\n*Rajvardhan And Associates*\n🏛️ ${settings.vcAddr || 'District & Sessions Court, Muzaffarnagar & Jansath'}${settings.vcPhone ? `\n📞 ${settings.vcPhone}` : ''}\n\n_Shared via ASR Smart Junior_`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
+}
+
+function openReadinessModal(caseId) {
+  const t = tasks.find(x => x.id === caseId); if (!t) return;
+  readinessCaseId = caseId;
+  t.readiness = t.readiness || {};
+  document.getElementById('readinessCaseTitle').textContent = `⚖️ ${t.title}`;
+  renderReadinessItems();
+  openModal('readinessModal');
+}
+function toggleReadinessItem(key) {
+  const t = tasks.find(x => x.id === readinessCaseId); if (!t) return;
+  t.readiness = t.readiness || {};
+  t.readiness[key] = !t.readiness[key];
+  storeSet('sarthi_v3_tasks', tasks);
+  renderReadinessItems(); renderDiary();
+}
+function renderReadinessItems() {
+  const t = tasks.find(x => x.id === readinessCaseId); if (!t) return;
+  const r = t.readiness || {};
+  document.getElementById('readinessItemsBox').innerHTML = READINESS_STEPS.map(s => {
+    const done = Boolean(r[s.k]);
+    return `<div class="check-item ${done ? 'checked' : ''}" onclick="toggleReadinessItem('${s.k}')">
+      <span>${done ? '✅' : '⬜'} ${s.label}</span>
+      <span>${done ? 'Ready' : 'Pending'}</span>
+    </div>`;
+  }).join('');
+}
+
+function openECourtsCNR(caseNo) {
+  const clean = String(caseNo || '').replace(/\s+/g, '').trim();
+  if (clean && navigator.clipboard) navigator.clipboard.writeText(clean).catch(() => {});
+  showToast(clean ? `📋 Copied "${clean}"! Paste in eCourts portal.` : 'Opening eCourts Services portal...');
+  window.open('https://services.ecourts.gov.in/ecourtindia_v6/', '_blank', 'noopener');
+}
+
+// ==================== 11. DASHBOARD & CASES ====================
 function getAccountTotals() {
   const feeRec = feeLedger.reduce((s, f) => s + Number(f.receivedFee || 0), 0);
   const feeDue = feeLedger.reduce((s, f) => s + Math.max(0, Number(f.totalFee || 0) - Number(f.receivedFee || 0)), 0);
@@ -1594,10 +1742,8 @@ function getAccountTotals() {
   const expRec = expenseLedger.filter(e => e.status === 'paid').reduce((s, e) => s + Number(e.amount || 0), 0);
   return { feeRec, feeDue, expDue, expRec, grandDue: feeDue + expDue };
 }
-
 function renderDashboard() {
-  const today = todayStr(0);
-  const cases7 = getUpcoming7WorkdayCourtCases();
+  const today = todayStr(0), cases7 = getUpcoming7WorkdayCourtCases();
   const overdueCnt = tasks.filter(t => t.status === 'pending' && t.repeat === 'once' && t.type !== 'expiry' && t.date < today).length;
   document.getElementById('kpiCourt7').textContent = cases7.length;
   document.getElementById('kpiOverdueSub').textContent = overdueCnt > 0 ? `🔴 ${overdueCnt} Overdue` : '✅ All Up to Date';
@@ -1610,66 +1756,42 @@ function renderDashboard() {
   document.getElementById('todayCourtStatusBox').innerHTML = (hInfo && hInfo.isHoliday)
     ? `<div class="alert-box alert-violet">📅 <b>Today (${niceDate(today)}):</b> ${escapeHtml(hInfo.reason)}</div>` : '';
 
-  const habitsEl = document.getElementById('dailyHabitsList');
-  const now = new Date();
+  const habitsEl = document.getElementById('dailyHabitsList'), now = new Date();
   const dailyItems = tasks.filter(t => t.status === 'pending' && (t.type === 'medicine' || t.repeat !== 'once') && isTaskDueOnDate(t, now));
   habitsEl.innerHTML = dailyItems.length
-    ? dailyItems.map(t => {
-        const done = t.lastCompletedDate === today;
-        return `<button class="habit-pill ${done ? 'done' : ''}" onclick="toggleDailyHabit(${t.id})">${done ? '✅' : '⭕'} ${escapeHtml(t.title)} (${formatTime12(t.time)})</button>`;
-      }).join('')
-    : `<span style="font-size:0.88rem; color:var(--muted);">No daily reminders set. Tap "+ Add" to add one.</span>`;
+    ? dailyItems.map(t => `<button class="habit-pill ${t.lastCompletedDate === today ? 'done' : ''}" onclick="toggleDailyHabit(${t.id})">${t.lastCompletedDate === today ? '✅' : '⭕'} ${escapeHtml(t.title)} (${formatTime12(t.time)})</button>`).join('')
+    : `<span style="font-size:0.88rem; color:var(--muted);">No daily reminders yet. Tap "+ Add".</span>`;
 }
-
 function toggleDailyHabit(id) {
   const t = tasks.find(x => x.id === id); if (!t) return;
-  const today = todayStr(0);
-  t.lastCompletedDate = (t.lastCompletedDate === today) ? null : today;
-  storeSet('sarthi_v3_tasks', tasks);
-  renderDashboard(); renderDiary();
+  const today = todayStr(0); t.lastCompletedDate = (t.lastCompletedDate === today) ? null : today;
+  storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDiary();
 }
-
 function renderBriefing() {
-  const box = document.getElementById('briefingBox');
-  const today = todayStr(0), in2 = todayStr(2);
+  const box = document.getElementById('briefingBox'), today = todayStr(0), in2 = todayStr(2);
   const pending = tasks.filter(t => t.status === 'pending');
   const overdue = pending.filter(t => t.repeat === 'once' && t.type !== 'expiry' && t.date < today);
   const in2Items = pending.filter(t => t.repeat === 'once' && t.date === in2);
   const expiring = pending.filter(t => t.type === 'expiry' && daysBetween(today, t.date) <= 15);
-
   let html = '';
-  if (overdue.length) {
-    html += `<div class="alert-box alert-red"><b>🔴 Overdue Dates (${overdue.length}) — Update Next Date:</b><br>` +
-      overdue.map(t => `• ${escapeHtml(t.title)} (${niceDate(t.date)})`).join('<br>') +
-      `<br><button class="btn btn-danger btn-sm" style="margin-top:9px;" onclick="openTab('cases', document.querySelectorAll('nav button')[1])">Update Now</button></div>`;
-  }
-  if (expiring.length) {
-    html += `<div class="alert-box alert-red"><b>🪪 Upcoming Renewals / Expiry:</b><br>` +
-      expiring.map(t => `• ${escapeHtml(t.title)} — ${daysBetween(today, t.date)} days left`).join('<br>') + `</div>`;
-  }
-  if (in2Items.length) {
-    html += `<div class="alert-box alert-violet"><b>📢 Hearing in 2 Days (${niceDate(in2)}):</b><br>` +
-      in2Items.map(t => `• ${escapeHtml(t.title)} ${buildWaButton(t, 'WhatsApp Client')}`).join('<br>') + `</div>`;
-  }
+  if (overdue.length) html += `<div class="alert-box alert-red"><b>🔴 Overdue Dates (${overdue.length}):</b><br>` + overdue.map(t => `• ${escapeHtml(t.title)} (${niceDate(t.date)})`).join('<br>') + `<br><button class="btn btn-danger btn-sm" style="margin-top:9px;" onclick="openTab('cases', document.querySelectorAll('nav button')[1])">Update Date</button></div>`;
+  if (expiring.length) html += `<div class="alert-box alert-red"><b>🪪 Upcoming Expiry:</b><br>` + expiring.map(t => `• ${escapeHtml(t.title)} — ${daysBetween(today, t.date)} days left`).join('<br>') + `</div>`;
+  if (in2Items.length) html += `<div class="alert-box alert-violet"><b>📢 Hearing in 2 Days (${niceDate(in2)}):</b><br>` + in2Items.map(t => `• ${escapeHtml(t.title)} ${buildWaButton(t, 'WhatsApp Client')}`).join('<br>') + `</div>`;
   box.innerHTML = html;
 }
 
-// ==================== 11. CASES & DIARY + PER-CASE OFFLINE DOCS ====================
 function openAddTaskModal(defaultType = 'court', presetDate = null) {
   document.getElementById('tType').value = defaultType;
   document.getElementById('tRepeat').value = defaultType === 'medicine' ? 'daily' : 'once';
   document.getElementById('tDate').value = presetDate || todayStr(0);
   document.getElementById('tDateHolidayWarn').innerHTML = '';
-  onTypeChange();
-  render7WorkingDayChips('next7WorkdaysChips', 'tDate', 'tDateHolidayWarn');
+  onTypeChange(); render7WorkingDayChips('next7WorkdaysChips', 'tDate', 'tDateHolidayWarn');
   openModal('addTaskModal');
 }
 function onTypeChange() { document.getElementById('courtExtraFields').style.display = document.getElementById('tType').value === 'court' ? 'block' : 'none'; }
 function addTaskFromForm() {
-  const title = document.getElementById('tTitle').value.trim();
-  if (!title) { showToast('Please enter a title.'); return; }
-  const dateVal = document.getElementById('tDate').value || todayStr(0);
-  const stageVal = document.getElementById('tStage').value.trim();
+  const title = document.getElementById('tTitle').value.trim(); if (!title) { showToast('Enter title.'); return; }
+  const dateVal = document.getElementById('tDate').value || todayStr(0), stageVal = document.getElementById('tStage').value.trim();
   tasks.push({
     id: Date.now(), type: document.getElementById('tType').value, repeat: document.getElementById('tRepeat').value,
     title, court: document.getElementById('tCourt').value.trim(), caseNo: document.getElementById('tCaseNo').value.trim(),
@@ -1677,7 +1799,7 @@ function addTaskFromForm() {
     oppName: document.getElementById('tOppName').value.trim(), oppPhone: document.getElementById('tOppPhone').value.trim(),
     date: dateVal, time: document.getElementById('tTime').value || '10:00',
     person: document.getElementById('tPerson').value.trim(), phone: document.getElementById('tPhone').value.trim(),
-    status: 'pending', lastCompletedDate: null, history: [{ date: dateVal, stage: stageVal || 'Initial Entry' }]
+    status: 'pending', lastCompletedDate: null, readiness: {}, history: [{ date: dateVal, stage: stageVal || 'Initial Entry' }]
   });
   storeSet('sarthi_v3_tasks', tasks);
   ['tTitle', 'tCourt', 'tCaseNo', 'tSection', 'tStage', 'tOppName', 'tOppPhone', 'tPerson', 'tPhone'].forEach(id => document.getElementById(id).value = '');
@@ -1692,6 +1814,7 @@ function openEditTaskModal(id) {
   document.getElementById('edDate').value = t.date || todayStr(0);
   document.getElementById('edTime').value = t.time || '10:00';
   document.getElementById('edCourt').value = t.court || '';
+  document.getElementById('edCaseNo').value = t.caseNo || '';
   document.getElementById('edStage').value = t.stage || '';
   document.getElementById('edPerson').value = t.person || '';
   document.getElementById('edPhone').value = t.phone || '';
@@ -1704,13 +1827,12 @@ function saveEditTask() {
   t.date = document.getElementById('edDate').value || t.date;
   t.time = document.getElementById('edTime').value || t.time;
   t.court = document.getElementById('edCourt').value.trim();
+  t.caseNo = document.getElementById('edCaseNo').value.trim();
   t.stage = document.getElementById('edStage').value.trim();
   t.person = document.getElementById('edPerson').value.trim();
   t.phone = document.getElementById('edPhone').value.trim();
-  storeSet('sarthi_v3_tasks', tasks);
-  closeModal('editTaskModal');
-  renderDashboard(); renderDiary(); renderBriefing(); render7DayCourtPreview();
-  showToast('✅ Updated!');
+  storeSet('sarthi_v3_tasks', tasks); closeModal('editTaskModal');
+  renderDashboard(); renderDiary(); renderBriefing(); render7DayCourtPreview(); showToast('✅ Updated!');
 }
 function openNextDateModal(id) {
   const t = tasks.find(x => x.id === id); if (!t) return;
@@ -1727,27 +1849,20 @@ function confirmNextDate() {
   const t = tasks.find(x => x.id === modalTaskId); if (!t) return;
   const nd = document.getElementById('modalCustomDate').value; if (!nd) return;
   const note = document.getElementById('modalStage').value.trim();
-  t.history = t.history || [];
-  t.history.push({ date: nd, stage: note || 'Next Date Fixed' });
+  t.history = t.history || []; t.history.push({ date: nd, stage: note || 'Next Date Fixed' });
   t.date = nd; if (note) t.stage = note; t.status = 'pending';
-  storeSet('sarthi_v3_tasks', tasks);
-  closeModal('nextDateModal');
-  renderDashboard(); renderDiary(); renderBriefing(); render7DayCourtPreview();
-  showToast('📅 Next date updated!');
+  storeSet('sarthi_v3_tasks', tasks); closeModal('nextDateModal');
+  renderDashboard(); renderDiary(); renderBriefing(); render7DayCourtPreview(); showToast('📅 Next date updated!');
 }
 function markDone(id) {
   const t = tasks.find(x => x.id === id); if (!t) return;
   if (t.repeat !== 'once') t.lastCompletedDate = todayStr(0); else t.status = 'done';
-  storeSet('sarthi_v3_tasks', tasks);
-  renderDashboard(); renderDiary(); renderBriefing(); render7DayCourtPreview();
-  showToast('✅ Marked complete.');
+  storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDiary(); renderBriefing(); render7DayCourtPreview();
 }
 function restoreTask(id) {
   const t = tasks.find(x => x.id === id); if (!t) return;
   t.status = 'pending'; t.lastCompletedDate = null;
-  storeSet('sarthi_v3_tasks', tasks);
-  renderDashboard(); renderDiary(); renderBriefing(); render7DayCourtPreview();
-  showToast('↩️ Restored.');
+  storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDiary(); renderBriefing(); render7DayCourtPreview();
 }
 function deleteTask(id) {
   if (!confirm('Delete permanently?')) return;
@@ -1755,44 +1870,29 @@ function deleteTask(id) {
   renderDashboard(); renderDiary(); renderBriefing(); render7DayCourtPreview();
 }
 function toggleHistory(id) { const el = document.getElementById('hist_' + id); if (el) el.classList.toggle('open'); }
-function filterDiary(f, btn) {
-  diaryFilter = f;
-  document.querySelectorAll('#diaryFilterChips .chip').forEach(c => c.classList.remove('active-filter'));
-  if (btn) btn.classList.add('active-filter');
-  renderDiary();
-}
+function filterDiary(f, btn) { diaryFilter = f; document.querySelectorAll('#diaryFilterChips .chip').forEach(c => c.classList.remove('active-filter')); if (btn) btn.classList.add('active-filter'); renderDiary(); }
 
 async function openCaseDocsModal(caseId) {
   const t = tasks.find(x => x.id === caseId); if (!t) return;
-  activeCaseDocsId = caseId;
-  document.getElementById('caseDocsTitle').textContent = `⚖️ ${t.title}`;
-  document.getElementById('caseDocUpload').value = '';
-  await renderCaseDocsList();
-  openModal('caseDocsModal');
+  activeCaseDocsId = caseId; document.getElementById('caseDocsTitle').textContent = `⚖️ ${t.title}`;
+  document.getElementById('caseDocUpload').value = ''; await renderCaseDocsList(); openModal('caseDocsModal');
 }
 async function saveCaseDocOffline(ev) {
   const file = ev.target.files[0]; if (!file || !activeCaseDocsId) return;
   const ok = await dbPut('case_docs', { docId: `${activeCaseDocsId}_${Date.now()}`, caseId: activeCaseDocsId, name: file.name, type: file.type, date: todayStr(0), blob: file });
-  ev.target.value = '';
-  if (ok) { showToast('✅ Saved offline!'); renderCaseDocsList(); }
+  ev.target.value = ''; if (ok) { showToast('✅ Saved offline!'); renderCaseDocsList(); }
 }
 async function renderCaseDocsList() {
-  const all = await dbGetAll('case_docs');
-  const mine = all.filter(d => d.caseId === activeCaseDocsId);
-  const el = document.getElementById('caseDocsList');
-  if (!mine.length) { el.innerHTML = '<p class="sub-note">No files attached yet.</p>'; return; }
-  el.innerHTML = mine.map(d => `<div class="item-card" style="padding:12px;"><div class="item-title" style="font-size:0.95rem;">📄 ${escapeHtml(d.name)}</div><div class="item-actions"><button class="btn btn-primary btn-sm" onclick="openStoredBlob('case_docs','${d.docId}')">👁️ Open</button><button class="btn btn-soft btn-sm" onclick="deleteCaseDoc('${d.docId}')">🗑️</button></div></div>`).join('');
+  const mine = (await dbGetAll('case_docs')).filter(d => d.caseId === activeCaseDocsId);
+  document.getElementById('caseDocsList').innerHTML = mine.length
+    ? mine.map(d => `<div class="item-card" style="padding:12px;"><div class="item-title" style="font-size:0.94rem;">📄 ${escapeHtml(d.name)}</div><div class="item-actions"><button class="btn btn-primary btn-sm" onclick="openStoredBlob('case_docs','${d.docId}')">👁️ Open</button><button class="btn btn-soft btn-sm" onclick="deleteCaseDoc('${d.docId}')">🗑️</button></div></div>`).join('')
+    : '<p class="sub-note">No files attached yet.</p>';
 }
 async function deleteCaseDoc(docId) { await dbDelete('case_docs', docId); renderCaseDocsList(); }
-async function openStoredBlob(storeName, key) {
-  const rec = await dbGet(storeName, key);
-  if (!rec || !rec.blob) { showToast('File not found.'); return; }
-  window.open(URL.createObjectURL(rec.blob), '_blank');
-}
+async function openStoredBlob(s, k) { const rec = await dbGet(s, k); if (!rec || !rec.blob) { showToast('File not found.'); return; } window.open(URL.createObjectURL(rec.blob), '_blank'); }
 
 function renderDiary() {
-  const list = document.getElementById('diaryList');
-  const today = todayStr(0), in2 = todayStr(2);
+  const list = document.getElementById('diaryList'), today = todayStr(0), in2 = todayStr(2);
   let items = diaryFilter === 'done' ? tasks.filter(t => t.status === 'done') : tasks.filter(t => t.status === 'pending');
   if (diaryFilter === 'court') items = items.filter(t => t.type === 'court');
   if (diaryFilter === 'recurring') items = items.filter(t => t.repeat !== 'once');
@@ -1803,8 +1903,7 @@ function renderDiary() {
 
   list.innerHTML = items.map(t => {
     let cls = '', tag = '';
-    const isArc = t.status === 'done';
-    const doneToday = (!isArc && t.repeat !== 'once' && t.lastCompletedDate === today);
+    const isArc = t.status === 'done', doneToday = (!isArc && t.repeat !== 'once' && t.lastCompletedDate === today);
     if (isArc) { cls = 'done-today'; tag = '✅ Completed'; }
     else if (doneToday) { cls = 'done-today'; tag = `✅ Done Today (${t.repeat})`; }
     else if (t.repeat !== 'once') { cls = 'today'; tag = `🔁 ${t.repeat.toUpperCase()}`; }
@@ -1814,27 +1913,32 @@ function renderDiary() {
 
     const hInfo = getHolidayInfo(t.date);
     const holBadge = (!isArc && t.type === 'court' && hInfo && hInfo.isHoliday) ? `<br><span style="color:var(--danger); font-weight:700;">⚠️ Holiday: ${escapeHtml(hInfo.reason)}</span>` : '';
-    const oppInfo = t.oppName ? `<br>👔 Opp. Counsel: ${escapeHtml(t.oppName)} ${cleanPhone(t.oppPhone) ? `<a href="tel:${t.oppPhone}" style="color:var(--primary); font-weight:700;">(📞 Call)</a>` : ''}` : '';
+    const readyCount = Object.values(t.readiness || {}).filter(Boolean).length;
+    const readyPill = t.type === 'court' ? `<span class="pill-tag ${readyCount === 6 ? 'saved' : ''}">${readyCount}/6 Ready</span>` : '';
     const histCount = (t.history || []).length;
     const histHtml = histCount ? `<div class="history-box" id="hist_${t.id}"><b>📜 Proceeding History:</b><br>` + t.history.map(h => `• ${niceDate(h.date)} — ${escapeHtml(h.stage || '')}`).join('<br>') + `</div>` : '';
 
     return `<div class="item-card ${cls}">
-      <div class="item-title">${escapeHtml(t.title)} ${t.court ? '<small style="color:var(--muted);">(' + escapeHtml(t.court) + ')</small>' : ''}</div>
-      <div class="item-meta">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+        <div class="item-title" style="margin:0;">${escapeHtml(t.title)} ${t.court ? '<small style="color:var(--muted);">(' + escapeHtml(t.court) + ')</small>' : ''}</div>
+        ${readyPill}
+      </div>
+      <div class="item-meta" style="margin-top:5px;">
         ${tag ? '<b>' + tag + '</b> • ' : ''}📅 ${niceDate(t.date)} ⏰ ${formatTime12(t.time || '10:00')}
-        ${t.caseNo ? '<br>🔢 Case No: ' + escapeHtml(t.caseNo) : ''}${t.section ? ' • Sec: ' + escapeHtml(t.section) : ''}
+        ${t.caseNo ? '<br>🔢 Case/CNR: ' + escapeHtml(t.caseNo) : ''}${t.section ? ' • Sec: ' + escapeHtml(t.section) : ''}
         ${t.stage ? '<br>📌 Stage: ' + escapeHtml(t.stage) : ''}${t.person ? ' • 👤 ' + escapeHtml(t.person) : ''}
-        ${oppInfo}${holBadge}
+        ${holBadge}
       </div>
       <div class="item-actions">
         ${!isArc ? buildWaButton(t, 'WhatsApp') : ''}
-        ${cleanPhone(t.phone) ? `<a class="btn btn-soft btn-sm" href="tel:${t.phone}">📞 Call</a>` : ''}
         ${(!isArc && t.repeat === 'once') ? `<button class="btn btn-primary btn-sm" onclick="openNextDateModal(${t.id})">📅 Next Date</button>` : ''}
+        ${t.type === 'court' ? `<button class="btn btn-soft btn-sm" onclick="openReadinessModal(${t.id})">✅ Checklist</button>` : ''}
+        ${t.type === 'court' && t.caseNo ? `<button class="btn btn-soft btn-sm" onclick="openECourtsCNR('${escapeHtml(t.caseNo).replace(/'/g, '')}')">🏛️ eCourts</button>` : ''}
         ${!isArc ? `<button class="btn btn-outline btn-sm" onclick="addTaskToGoogleCal(${t.id})">📆 Alarm</button>` : ''}
         ${t.type === 'court' ? `<button class="btn btn-soft btn-sm" onclick="openCaseDocsModal(${t.id})">📂 Files</button>` : ''}
         ${histCount ? `<button class="btn btn-soft btn-sm" onclick="toggleHistory(${t.id})">🕒 (${histCount})</button>` : ''}
         <button class="btn btn-soft btn-sm" onclick="openEditTaskModal(${t.id})">✏️</button>
-        ${isArc ? `<button class="btn btn-primary btn-sm" onclick="restoreTask(${t.id})">↩️ Restore</button>` : (!doneToday ? `<button class="btn btn-soft btn-sm" onclick="markDone(${t.id})">✅ Done</button>` : '')}
+        ${isArc ? `<button class="btn btn-primary btn-sm" onclick="restoreTask(${t.id})">↩️</button>` : (!doneToday ? `<button class="btn btn-soft btn-sm" onclick="markDone(${t.id})">✅</button>` : '')}
         <button class="btn btn-soft btn-sm" onclick="deleteTask(${t.id})">🗑️</button>
       </div>
       ${histHtml}
@@ -1842,12 +1946,13 @@ function renderDiary() {
   }).join('');
 }
 
-// ==================== 12. SEPARATE CLIENT FEES & DATE-WISE CASE EXPENSES ====================
+// ==================== 12. FEES, EXPENSES, ANALYTICS SVG CHART & CSV EXPORT ====================
 function switchAccountSub(sub, btn) {
-  ['fees', 'expenses', 'statement'].forEach(s => document.getElementById('acc-sub-' + s).style.display = s === sub ? 'block' : 'none');
+  ['fees', 'expenses', 'statement', 'analytics'].forEach(s => document.getElementById('acc-sub-' + s).style.display = s === sub ? 'block' : 'none');
   btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   if (sub === 'statement') renderClientStatement();
+  if (sub === 'analytics') renderFinanceAnalytics();
 }
 function refreshClientSuggestions() {
   const names = new Set();
@@ -1870,46 +1975,34 @@ function renderAccountsAll() {
 }
 function addFeeEntry() {
   const client = document.getElementById('feeClient').value.trim();
-  const totalFee = Number(document.getElementById('feeTotal').value || 0);
-  const receivedFee = Number(document.getElementById('feePaid').value || 0);
-  const date = document.getElementById('feeDate').value || todayStr(0);
-  const mode = document.getElementById('feeMode').value;
-  const note = document.getElementById('feeNote').value.trim();
-  const phone = document.getElementById('feePhone').value.trim();
-  if (!client || (!totalFee && !receivedFee)) { showToast('Enter Client Name and Fee Amount.'); return; }
+  const totalFee = Number(document.getElementById('feeTotal').value || 0), receivedFee = Number(document.getElementById('feePaid').value || 0);
+  const date = document.getElementById('feeDate').value || todayStr(0), mode = document.getElementById('feeMode').value;
+  const note = document.getElementById('feeNote').value.trim(), phone = document.getElementById('feePhone').value.trim();
+  if (!client || (!totalFee && !receivedFee)) { showToast('Enter Client & Fee Amount.'); return; }
   const finalTotal = totalFee || receivedFee;
-  feeLedger.unshift({
-    id: Date.now(), client, phone, totalFee: finalTotal, receivedFee, date, mode, note,
-    payments: receivedFee > 0 ? [{ date, amt: receivedFee, mode, note: note || 'Fee Received' }] : []
-  });
+  feeLedger.unshift({ id: Date.now(), client, phone, totalFee: finalTotal, receivedFee, date, mode, note, payments: receivedFee > 0 ? [{ date, amt: receivedFee, mode, note: note || 'Fee Received' }] : [] });
   storeSet('asr_v5_fees', feeLedger);
   ['feeClient', 'feePhone', 'feeTotal', 'feePaid', 'feeNote'].forEach(id => document.getElementById(id).value = '');
   document.getElementById('feeDate').value = todayStr(0);
   renderAccountsAll(); renderDashboard(); refreshClientSuggestions();
   if (receivedFee > 0) showReceiptBanner(client, phone, receivedFee, Math.max(0, finalTotal - receivedFee), 'Professional Fee', date);
-  else showToast('✅ Fee entry saved!');
+  else showToast('✅ Fee saved!');
 }
 function openFeePayModal(id) {
   const f = feeLedger.find(x => x.id === id); if (!f) return;
   activeFeePayId = id;
-  const due = Math.max(0, Number(f.totalFee) - Number(f.receivedFee));
-  document.getElementById('feePayTitle').textContent = `${f.client} — Pending Fee: ₹${due.toLocaleString('en-IN')}`;
-  document.getElementById('feePayAmt').value = due;
-  document.getElementById('feePayDate').value = todayStr(0);
-  document.getElementById('feePayNote').value = '';
+  document.getElementById('feePayTitle').textContent = `${f.client} — Pending Fee: ₹${Math.max(0, f.totalFee - f.receivedFee).toLocaleString('en-IN')}`;
+  document.getElementById('feePayAmt').value = Math.max(0, f.totalFee - f.receivedFee);
+  document.getElementById('feePayDate').value = todayStr(0); document.getElementById('feePayNote').value = '';
   openModal('feePayModal');
 }
 function confirmFeeInstallment() {
   const f = feeLedger.find(x => x.id === activeFeePayId); if (!f) return;
-  const amt = Number(document.getElementById('feePayAmt').value || 0);
-  const dt = document.getElementById('feePayDate').value || todayStr(0);
-  const note = document.getElementById('feePayNote').value.trim() || 'Installment';
+  const amt = Number(document.getElementById('feePayAmt').value || 0), dt = document.getElementById('feePayDate').value || todayStr(0), note = document.getElementById('feePayNote').value.trim() || 'Installment';
   if (amt <= 0) { showToast('Enter valid amount.'); return; }
-  f.receivedFee = Number(f.receivedFee || 0) + amt;
-  f.payments = f.payments || []; f.payments.push({ date: dt, amt, mode: 'Cash/UPI', note });
-  storeSet('asr_v5_fees', feeLedger);
-  closeModal('feePayModal'); renderAccountsAll(); renderDashboard();
-  showReceiptBanner(f.client, f.phone, amt, Math.max(0, Number(f.totalFee) - f.receivedFee), 'Professional Fee', dt);
+  f.receivedFee = Number(f.receivedFee || 0) + amt; f.payments = f.payments || []; f.payments.push({ date: dt, amt, mode: 'Cash/UPI', note });
+  storeSet('asr_v5_fees', feeLedger); closeModal('feePayModal'); renderAccountsAll(); renderDashboard();
+  showReceiptBanner(f.client, f.phone, amt, Math.max(0, f.totalFee - f.receivedFee), 'Professional Fee', dt);
 }
 function deleteFeeEntry(id) { if (!confirm('Delete fee record?')) return; feeLedger = feeLedger.filter(x => x.id !== id); storeSet('asr_v5_fees', feeLedger); renderAccountsAll(); renderDashboard(); }
 function renderFeeList() {
@@ -1918,8 +2011,7 @@ function renderFeeList() {
   box.innerHTML = feeLedger.map(f => {
     const due = Math.max(0, Number(f.totalFee) - Number(f.receivedFee)), paid = due === 0;
     const msg = `Namaste ${f.client} Ji, Professional Fee Summary: Agreed ₹${Number(f.totalFee).toLocaleString('en-IN')}, Received ₹${Number(f.receivedFee).toLocaleString('en-IN')}, Balance Due ₹${due.toLocaleString('en-IN')}. — Rajvardhan And Associates`;
-    const ph = cleanPhone(f.phone);
-    const waHref = ph ? `https://wa.me/${ph}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    const ph = cleanPhone(f.phone), waHref = ph ? `https://wa.me/${ph}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
     const payHist = (f.payments || []).map(p => `• ${niceDate(p.date)}: ₹${Number(p.amt).toLocaleString('en-IN')} (${escapeHtml(p.note || '')})`).join('<br>');
     return `<div class="item-card ${paid ? 'done-today' : 'soon'}">
       <div class="item-title">${escapeHtml(f.client)} — <span style="color:${paid ? 'var(--ok)' : 'var(--danger)'};">${paid ? '✅ Settled' : 'Due ₹' + due.toLocaleString('en-IN')}</span></div>
@@ -1934,36 +2026,22 @@ function renderFeeList() {
   }).join('');
 }
 
-function pickExpType(label, btn) {
-  document.querySelectorAll('#expPresetChips .chip').forEach(c => c.classList.remove('active-filter'));
-  if (btn) btn.classList.add('active-filter');
-  const inp = document.getElementById('expHead'); inp.value = label; if (!label) inp.focus();
-}
+function pickExpType(label, btn) { document.querySelectorAll('#expPresetChips .chip').forEach(c => c.classList.remove('active-filter')); if (btn) btn.classList.add('active-filter'); const inp = document.getElementById('expHead'); inp.value = label; if (!label) inp.focus(); }
 function addExpenseEntry() {
-  const client = document.getElementById('expClient').value.trim();
-  const head = document.getElementById('expHead').value.trim();
-  const amount = Number(document.getElementById('expAmt').value || 0);
-  const date = document.getElementById('expDate').value || todayStr(0);
-  const status = document.getElementById('expStatus').value;
-  const phone = document.getElementById('expPhone').value.trim();
+  const client = document.getElementById('expClient').value.trim(), head = document.getElementById('expHead').value.trim();
+  const amount = Number(document.getElementById('expAmt').value || 0), date = document.getElementById('expDate').value || todayStr(0);
+  const status = document.getElementById('expStatus').value, phone = document.getElementById('expPhone').value.trim();
   if (!client || !head || !amount) { showToast('Enter Client, Expense Detail & Amount.'); return; }
   expenseLedger.unshift({ id: Date.now(), client, phone, head, amount, date, status });
-  storeSet('asr_v5_expenses', expenseLedger);
-  document.getElementById('expAmt').value = ''; document.getElementById('expDate').value = todayStr(0);
-  renderAccountsAll(); renderDashboard(); refreshClientSuggestions();
-  showToast(`✅ Expense "${head}" (₹${amount}) saved for ${niceDate(date)}!`);
+  storeSet('asr_v5_expenses', expenseLedger); document.getElementById('expAmt').value = ''; document.getElementById('expDate').value = todayStr(0);
+  renderAccountsAll(); renderDashboard(); refreshClientSuggestions(); showToast(`✅ Expense "${head}" saved!`);
 }
-function toggleExpenseStatus(id) {
-  const e = expenseLedger.find(x => x.id === id); if (!e) return;
-  e.status = e.status === 'paid' ? 'due' : 'paid'; storeSet('asr_v5_expenses', expenseLedger);
-  renderAccountsAll(); renderDashboard();
-}
+function toggleExpenseStatus(id) { const e = expenseLedger.find(x => x.id === id); if (!e) return; e.status = e.status === 'paid' ? 'due' : 'paid'; storeSet('asr_v5_expenses', expenseLedger); renderAccountsAll(); renderDashboard(); }
 function deleteExpenseEntry(id) { if (!confirm('Delete expense?')) return; expenseLedger = expenseLedger.filter(x => x.id !== id); storeSet('asr_v5_expenses', expenseLedger); renderAccountsAll(); renderDashboard(); }
 function renderExpenseList() {
   const box = document.getElementById('expenseListBox');
   if (!expenseLedger.length) { box.innerHTML = '<p class="sub-note">No case expenses logged yet.</p>'; return; }
-  const sorted = [...expenseLedger].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-  box.innerHTML = sorted.map(e => {
+  box.innerHTML = [...expenseLedger].sort((a, b) => (b.date || '').localeCompare(a.date || '')).map(e => {
     const isPaid = e.status === 'paid';
     return `<div class="item-card ${isPaid ? 'done-today' : 'overdue'}">
       <div class="item-title">${escapeHtml(e.head)} — <span style="color:${isPaid ? 'var(--ok)' : 'var(--danger)'};">₹${Number(e.amount).toLocaleString('en-IN')}</span></div>
@@ -1978,20 +2056,13 @@ function renderExpenseList() {
 
 let latestStatementText = '';
 function renderClientStatement() {
-  const client = document.getElementById('stmtClientSelect').value;
-  const out = document.getElementById('stmtOutputBox');
+  const client = document.getElementById('stmtClientSelect').value, out = document.getElementById('stmtOutputBox');
   if (!client) { out.innerHTML = '<p class="sub-note">Select a Client / Case above.</p>'; latestStatementText = ''; return; }
   const myFees = feeLedger.filter(f => f.client.toLowerCase() === client.toLowerCase());
   const myExps = expenseLedger.filter(e => e.client.toLowerCase() === client.toLowerCase()).sort((a, b) => a.date.localeCompare(b.date));
-  const feeTotal = myFees.reduce((s, f) => s + Number(f.totalFee || 0), 0);
-  const feeRec = myFees.reduce((s, f) => s + Number(f.receivedFee || 0), 0);
-  const feeDue = Math.max(0, feeTotal - feeRec);
-  const expTotal = myExps.reduce((s, e) => s + Number(e.amount || 0), 0);
-  const expPaid = myExps.filter(e => e.status === 'paid').reduce((s, e) => s + Number(e.amount || 0), 0);
-  const expDue = expTotal - expPaid, netBalance = feeDue + expDue;
-
-  const feeRows = myFees.flatMap(f => (f.payments && f.payments.length) ? f.payments : [{ date: f.date, amt: f.receivedFee, note: f.note || 'Fee' }])
-    .map(p => `<tr><td>${niceDate(p.date)}</td><td>${escapeHtml(p.note || 'Fee')}</td><td>₹${Number(p.amt || 0).toLocaleString('en-IN')}</td></tr>`).join('') || '<tr><td colspan="3">No fee payments</td></tr>';
+  const feeTotal = myFees.reduce((s, f) => s + Number(f.totalFee || 0), 0), feeRec = myFees.reduce((s, f) => s + Number(f.receivedFee || 0), 0), feeDue = Math.max(0, feeTotal - feeRec);
+  const expTotal = myExps.reduce((s, e) => s + Number(e.amount || 0), 0), expPaid = myExps.filter(e => e.status === 'paid').reduce((s, e) => s + Number(e.amount || 0), 0), expDue = expTotal - expPaid, netBalance = feeDue + expDue;
+  const feeRows = myFees.flatMap(f => (f.payments && f.payments.length) ? f.payments : [{ date: f.date, amt: f.receivedFee, note: f.note || 'Fee' }]).map(p => `<tr><td>${niceDate(p.date)}</td><td>${escapeHtml(p.note || 'Fee')}</td><td>₹${Number(p.amt || 0).toLocaleString('en-IN')}</td></tr>`).join('') || '<tr><td colspan="3">No fee payments</td></tr>';
   const expRows = myExps.map(e => `<tr><td>${niceDate(e.date)}</td><td>${escapeHtml(e.head)} (${e.status === 'paid' ? 'Paid' : 'Due'})</td><td>₹${Number(e.amount).toLocaleString('en-IN')}</td></tr>`).join('') || '<tr><td colspan="3">No expenses</td></tr>';
 
   out.innerHTML = `<div style="border:1.5px solid var(--border); border-radius:16px; padding:16px; background:var(--surface);">
@@ -2007,42 +2078,68 @@ function renderClientStatement() {
     <div style="font-size:0.88rem; margin:6px 0 12px;">Total Expenses: <b>₹${expTotal.toLocaleString('en-IN')}</b> | Recovered: <b>₹${expPaid.toLocaleString('en-IN')}</b> | Expense Due: <b style="color:var(--danger);">₹${expDue.toLocaleString('en-IN')}</b></div>
     <div class="alert-box alert-teal" style="margin:0; text-align:right; font-size:1.04rem;"><b>Net Balance Payable: ₹${netBalance.toLocaleString('en-IN')}</b></div>
   </div>`;
-
   const expText = myExps.map(e => `• ${niceDate(e.date)} - ${e.head}: ₹${e.amount} (${e.status === 'paid' ? 'Paid' : 'Due'})`).join('\n') || 'None';
   latestStatementText = `*Rajvardhan And Associates*\n📄 Account Statement: *${client}*\nDate: ${niceDate(todayStr(0))}\n\n*A. Professional Fees:*\nAgreed: ₹${feeTotal} | Paid: ₹${feeRec} | *Fee Due: ₹${feeDue}*\n\n*B. Case Expenses:*\n${expText}\n*Expense Due: ₹${expDue}*\n\n*Net Balance Due: ₹${netBalance}*`;
 }
 function shareStatementWhatsApp() { if (!latestStatementText) { showToast('Select a client first.'); return; } window.open(`https://wa.me/?text=${encodeURIComponent(latestStatementText)}`, '_blank'); }
+
+// Visual SVG Finance Analytics Chart + CSV Export for CA / ITR
+function renderFinanceAnalytics() {
+  const tot = getAccountTotals();
+  const maxVal = Math.max(tot.feeRec, tot.feeDue, tot.expRec, tot.expDue, 100);
+  const bars = [
+    { label: 'Fees Rec.', val: tot.feeRec, color: '#059669' },
+    { label: 'Fees Due', val: tot.feeDue, color: '#DC2626' },
+    { label: 'Exp Rec.', val: tot.expRec, color: '#0D9488' },
+    { label: 'Exp Due', val: tot.expDue, color: '#4F46E5' }
+  ];
+  const svgBars = bars.map((b, i) => {
+    const h = Math.max(6, Math.round((b.val / maxVal) * 115));
+    const x = 22 + i * 82, y = 135 - h;
+    return `<rect x="${x}" y="${y}" width="48" height="${h}" rx="8" fill="${b.color}"/>
+      <text x="${x + 24}" y="${y - 6}" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">₹${b.val >= 1000 ? (b.val/1000).toFixed(1)+'k' : b.val}</text>
+      <text x="${x + 24}" y="156" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">${b.label}</text>`;
+  }).join('');
+  document.getElementById('financeChartBox').innerHTML = `<div style="background:var(--surface-soft); border-radius:16px; padding:12px; border:1px solid var(--border);"><svg viewBox="0 0 360 170" style="width:100%; height:auto; display:block;">${svgBars}</svg></div>`;
+  document.getElementById('financeMonthlyTable').innerHTML = `<table class="clean-table">
+    <tr><th>Category</th><th>Collected / Paid</th><th>Pending Due</th></tr>
+    <tr><td><b>Professional Fees</b></td><td style="color:var(--ok);">₹${tot.feeRec.toLocaleString('en-IN')}</td><td style="color:var(--danger);">₹${tot.feeDue.toLocaleString('en-IN')}</td></tr>
+    <tr><td><b>Case Expenses</b></td><td style="color:var(--ok);">₹${tot.expRec.toLocaleString('en-IN')}</td><td style="color:var(--danger);">₹${tot.expDue.toLocaleString('en-IN')}</td></tr>
+  </table>`;
+}
+
+function exportAccountsCSV() {
+  const rows = [['Type', 'Date', 'Client/Case', 'Particulars', 'Total/Amount', 'Received', 'Balance/Status']];
+  feeLedger.forEach(f => rows.push(['FEE', f.date, f.client, f.note || 'Professional Fee', f.totalFee, f.receivedFee, Math.max(0, f.totalFee - f.receivedFee)]));
+  expenseLedger.forEach(e => rows.push(['EXPENSE', e.date, e.client, e.head, e.amount, e.status === 'paid' ? e.amount : 0, e.status.toUpperCase()]));
+  const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Rajvardhan_Associates_Accounts_${todayStr(0)}.csv`; a.click();
+  showToast('📥 Excel/CSV downloaded for CA / ITR!');
+}
+
 function showReceiptBanner(client, phone, got, due, label, dt) {
   const msg = `Thank you ${client} Ji! Received ₹${Number(got).toLocaleString('en-IN')} on ${niceDate(dt)} towards ${label}. Balance: ₹${Number(due).toLocaleString('en-IN')}. — Rajvardhan And Associates`;
-  const ph = cleanPhone(phone);
-  const href = ph ? `https://wa.me/${ph}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+  const ph = cleanPhone(phone), href = ph ? `https://wa.me/${ph}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
   document.getElementById('lastReceiptBox').innerHTML = `<div class="alert-box alert-green">✅ <b>₹${Number(got).toLocaleString('en-IN')} Recorded!</b> (Balance: ₹${Number(due).toLocaleString('en-IN')})<div style="margin-top:8px; display:flex; gap:7px;"><a class="btn btn-wa btn-sm" href="${href}" target="_blank">💬 WhatsApp Receipt</a><button class="btn btn-soft btn-sm" onclick="document.getElementById('lastReceiptBox').innerHTML=''">✕</button></div></div>`;
 }
 
-// ==================== 13. BARE ACTS (100% WORKING CHROME LINKS) + 2027 HC CALENDAR ====================
+// ==================== 13. BARE ACTS + 2027 CALENDAR + AGE/LIMITATION CALCULATORS ====================
 function switchLibrarySub(sub, btn) {
   ['acts', 'sections', 'cal2027'].forEach(s => document.getElementById('lib-sub-' + s).style.display = s === sub ? 'block' : 'none');
-  btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
+  btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active');
   if (sub === 'cal2027') render2027Calendar();
 }
 async function refreshSavedPdfIds() { savedPdfIds = new Set((await dbGetAll('bare_acts')).map(x => x.id)); }
 function filterActs(cat, btn) { actCategoryFilter = cat; document.querySelectorAll('#actCatChips .chip').forEach(c => c.classList.remove('active-filter')); if (btn) btn.classList.add('active-filter'); renderBareActs(); }
-
 async function renderBareActs() {
   await refreshSavedPdfIds();
   const q = (document.getElementById('actSearchInput').value || '').trim().toLowerCase();
-  const allActs = [...MAJOR_BARE_ACTS, ...customActs].filter(a => {
-    if (actCategoryFilter !== 'all' && a.cat !== actCategoryFilter) return false;
-    if (q && !`${a.en} ${a.hi}`.toLowerCase().includes(q)) return false;
-    return true;
-  });
+  const allActs = [...MAJOR_BARE_ACTS, ...customActs].filter(a => (actCategoryFilter === 'all' || a.cat === actCategoryFilter) && (!q || `${a.en} ${a.hi}`.toLowerCase().includes(q)));
   const box = document.getElementById('bareActsList');
   if (!allActs.length) { box.innerHTML = '<p class="sub-note">No matching act found.</p>'; return; }
-
   box.innerHTML = allActs.map(a => {
     const isSaved = savedPdfIds.has(a.id);
-    // 100% reliable browser URL that NEVER hangs or fails on Indian mobile networks
     const browserUrl = `https://www.google.com/search?q=${encodeURIComponent(a.q || (a.en + ' Hindi PDF'))}`;
     return `<div class="item-card ${isSaved ? 'done-today' : ''}">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
@@ -2052,11 +2149,8 @@ async function renderBareActs() {
       <div class="item-meta" style="margin-top:4px;">${escapeHtml(a.hi)}</div>
       <div class="item-actions">
         ${isSaved
-          ? `<button class="btn btn-primary btn-sm" onclick="openStoredBlob('bare_acts','${a.id}')">📖 Open Offline PDF</button>
-             <button class="btn btn-soft btn-sm" onclick="triggerActPdfAttach('${a.id}')">🔄 Replace</button>`
-          : `<a class="btn btn-primary btn-sm" href="${browserUrl}" target="_blank" rel="noopener noreferrer">🌐 Open Hindi PDF in Browser</a>
-             <button class="btn btn-soft btn-sm" onclick="triggerActPdfAttach('${a.id}')">📥 Save Offline</button>`
-        }
+          ? `<button class="btn btn-primary btn-sm" onclick="openStoredBlob('bare_acts','${a.id}')">📖 Open Offline PDF</button><button class="btn btn-soft btn-sm" onclick="triggerActPdfAttach('${a.id}')">🔄 Replace</button>`
+          : `<a class="btn btn-primary btn-sm" href="${browserUrl}" target="_blank" rel="noopener noreferrer">🌐 Open Hindi PDF in Browser</a><button class="btn btn-soft btn-sm" onclick="triggerActPdfAttach('${a.id}')">📥 Save Offline</button>`}
       </div>
     </div>`;
   }).join('');
@@ -2065,17 +2159,14 @@ function triggerActPdfAttach(actId) { pendingBareActId = actId; document.getElem
 async function handleBareActPdfUpload(ev) {
   const file = ev.target.files[0]; if (!file || !pendingBareActId) return;
   const ok = await dbPut('bare_acts', { id: pendingBareActId, name: file.name, blob: file, savedAt: todayStr(0) });
-  ev.target.value = '';
-  if (ok) { showToast('✅ Hindi Bare Act PDF saved offline!'); renderBareActs(); }
+  ev.target.value = ''; if (ok) { showToast('✅ Hindi Bare Act PDF saved offline!'); renderBareActs(); }
 }
 function openCustomActModal() { openModal('customActModal'); }
 async function saveCustomAct() {
   const name = document.getElementById('cActName').value.trim(), cat = document.getElementById('cActCat').value, file = document.getElementById('cActPdf').files[0];
   if (!name) { showToast('Enter Act Name.'); return; }
-  const id = 'cust_' + Date.now();
-  customActs.unshift({ id, cat, en: name, hi: 'Custom Bare Act', q: name + ' Hindi PDF' });
-  storeSet('asr_v5_custom_acts', customActs);
-  if (file) await dbPut('bare_acts', { id, name: file.name, blob: file, savedAt: todayStr(0) });
+  const id = 'cust_' + Date.now(); customActs.unshift({ id, cat, en: name, hi: 'Custom Bare Act', q: name + ' Hindi PDF' });
+  storeSet('asr_v5_custom_acts', customActs); if (file) await dbPut('bare_acts', { id, name: file.name, blob: file, savedAt: todayStr(0) });
   document.getElementById('cActName').value = ''; document.getElementById('cActPdf').value = '';
   closeModal('customActModal'); renderBareActs(); showToast('✅ Custom Act added!');
 }
@@ -2086,44 +2177,32 @@ function renderSectionTable() {
     (rows.length ? rows.map(r => `<tr><td><b>${r[0]}</b></td><td><b style="color:var(--primary);">${r[1]}</b></td><td>${r[2]}</td></tr>`).join('') : `<tr><td colspan="3">No match found.</td></tr>`);
 }
 
-function initCalMonthSelect() {
-  const sel = document.getElementById('calMonthSelect');
-  sel.innerHTML = FULL_MONTHS.map((m, i) => `<option value="${i}">${m} 2027</option>`).join('');
-  sel.value = calMonth;
-}
+function initCalMonthSelect() { const sel = document.getElementById('calMonthSelect'); sel.innerHTML = FULL_MONTHS.map((m, i) => `<option value="${i}">${m} 2027</option>`).join(''); sel.value = calMonth; }
 function changeCalMonth(delta) { calMonth = Math.max(0, Math.min(11, calMonth + delta)); document.getElementById('calMonthSelect').value = calMonth; render2027Calendar(); }
 function render2027Calendar() {
   calMonth = Number(document.getElementById('calMonthSelect').value || 0);
-  const grid = document.getElementById('cal2027Grid');
-  const firstDow = new Date(2027, calMonth, 1).getDay(), daysInMonth = new Date(2027, calMonth + 1, 0).getDate();
+  const grid = document.getElementById('cal2027Grid'), firstDow = new Date(2027, calMonth, 1).getDay(), daysInMonth = new Date(2027, calMonth + 1, 0).getDate();
   const caseDatesSet = new Set(tasks.filter(t => t.status === 'pending' && t.type === 'court').map(t => t.date)), today = todayStr(0);
-
   let html = EN_DAYS.map(d => `<div class="cal-dow">${d}</div>`).join('');
   for (let i = 0; i < firstDow; i++) html += `<div class="cal-cell empty"></div>`;
   const monthHolidays = [];
   for (let day = 1; day <= daysInMonth; day++) {
-    const iso = `2027-${String(calMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-    const dObj = new Date(2027, calMonth, day), dow = dObj.getDay();
+    const iso = `2027-${String(calMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`, dObj = new Date(2027, calMonth, day), dow = dObj.getDay();
     const isSat2 = (dow === 6 && day >= 8 && day <= 14), hasGaz = Boolean(HC_2027_HOLIDAYS[iso] || localHolidays[iso]);
     let cls = hasGaz ? 'holiday' : (dow === 0 ? 'sunday' : (isSat2 ? 'sat2' : ''));
-    if (iso === today) cls += ' today-cell';
-    if (iso === selectedCalIso) cls += ' selected-cell';
+    if (iso === today) cls += ' today-cell'; if (iso === selectedCalIso) cls += ' selected-cell';
     if (hasGaz || isSat2) monthHolidays.push({ iso, label: localHolidays[iso] ? `Local: ${localHolidays[iso]}` : (HC_2027_HOLIDAYS[iso] || 'Second Saturday (द्वितीय शनिवार)') });
     html += `<div class="cal-cell ${cls}" onclick="selectCalDay('${iso}')">${day}${caseDatesSet.has(iso) ? '<span class="cal-dot"></span>' : ''}</div>`;
   }
   grid.innerHTML = html;
   selectCalDay(selectedCalIso.startsWith(`2027-${String(calMonth + 1).padStart(2, '0')}`) ? selectedCalIso : `2027-${String(calMonth + 1).padStart(2, '0')}-01`, false);
-
   let mHtml = calMonth === 5 ? `<div class="alert-box alert-violet">☀️ <b>June Summer Vacation:</b> Civil Courts closed; Criminal Courts remain open.</div>` : '';
-  mHtml += monthHolidays.length
-    ? monthHolidays.map(h => `<div style="padding:8px 0; border-bottom:1px dashed var(--border); font-size:0.9rem;">📅 <b>${niceDate(h.iso)}</b> — ${escapeHtml(h.label)}</div>`).join('')
-    : '<p class="sub-note">Only Sundays are holidays this month.</p>';
+  mHtml += monthHolidays.length ? monthHolidays.map(h => `<div style="padding:8px 0; border-bottom:1px dashed var(--border); font-size:0.9rem;">📅 <b>${niceDate(h.iso)}</b> — ${escapeHtml(h.label)}</div>`).join('') : '<p class="sub-note">Only Sundays are holidays this month.</p>';
   document.getElementById('calMonthHolidayList').innerHTML = mHtml;
 }
 function selectCalDay(iso, rerender = true) {
   selectedCalIso = iso; if (rerender) render2027Calendar();
-  const info = getHolidayInfo(iso);
-  const dayCases = tasks.filter(t => t.status === 'pending' && t.type === 'court' && t.date === iso);
+  const info = getHolidayInfo(iso), dayCases = tasks.filter(t => t.status === 'pending' && t.type === 'court' && t.date === iso);
   document.getElementById('calSelectedDayInfo').innerHTML = (info && info.isHoliday)
     ? `<div class="alert-box alert-red" style="margin-bottom:0;"><b>🔴 Court Holiday — ${niceDate(iso)}</b><br>${escapeHtml(info.reason)}</div>`
     : `<div class="alert-box alert-green" style="margin-bottom:0;"><b>🟢 Court Working Day — ${niceDate(iso)}</b>${info && info.summerCivilNote ? '<br>' + escapeHtml(info.summerCivilNote) : ''}${dayCases.length ? '<br>⚖️ Cases: ' + dayCases.map(c => escapeHtml(c.title)).join(', ') : '<br>No cases listed on this date.'}</div>`;
@@ -2132,8 +2211,7 @@ function openLocalHolidayModal() { document.getElementById('locHolDate').value =
 function saveLocalHoliday() {
   const dt = document.getElementById('locHolDate').value, nm = document.getElementById('locHolName').value.trim();
   if (!dt || !nm) { showToast('Enter date and holiday name.'); return; }
-  localHolidays[dt] = nm; storeSet('asr_v5_local_holidays', localHolidays);
-  closeModal('localHolidayModal'); render2027Calendar(); renderDashboard(); showToast('✅ Local Holiday added!');
+  localHolidays[dt] = nm; storeSet('asr_v5_local_holidays', localHolidays); closeModal('localHolidayModal'); render2027Calendar(); renderDashboard(); showToast('✅ Local Holiday added!');
 }
 
 function runLimCalc() {
@@ -2142,119 +2220,289 @@ function runLimCalc() {
   const endIso = formatDateObj(new Date(parseLocalDate(dStr).getTime() + days * 86400000)), left = daysBetween(todayStr(0), endIso);
   document.getElementById('limOut').innerHTML = `• <b>Last Limitation Date:</b> <b>${niceDate(endIso)}</b><br>• <b>Status:</b> ${left < 0 ? `<b style="color:var(--danger);">Expired ${Math.abs(left)} days ago!</b>` : `<b style="color:var(--ok);">${left} days remaining</b>`}`;
 }
+function runAgeCalc() {
+  const f = document.getElementById('ageFrom').value, t = document.getElementById('ageTo').value;
+  if (!f || !t) return;
+  const d1 = parseLocalDate(f), d2 = parseLocalDate(t);
+  if (d2 < d1) { document.getElementById('ageOut').innerHTML = '⚠️ "To Date" must be after "From Date".'; return; }
+  let yrs = d2.getFullYear() - d1.getFullYear(), mos = d2.getMonth() - d1.getMonth(), dys = d2.getDate() - d1.getDate();
+  if (dys < 0) { mos--; dys += new Date(d2.getFullYear(), d2.getMonth(), 0).getDate(); }
+  if (mos < 0) { yrs--; mos += 12; }
+  const totalDays = daysBetween(f, t);
+  document.getElementById('ageOut').innerHTML = `<b>Exact Duration / Age:</b> <b>${yrs} Years, ${mos} Months, ${dys} Days</b> (Total: ${totalDays.toLocaleString('en-IN')} days)`;
+}
 function runIntCalc() {
   const p = Number(document.getElementById('intAmt').value || 0), r = Number(document.getElementById('intRate').value || 0), m = Number(document.getElementById('intMonths').value || 0);
-  if (!p) { document.getElementById('intOut').textContent = 'Enter principal for instant interest calculation.'; return; }
+  if (!p) { document.getElementById('intOut').textContent = 'Enter principal for simple interest calculation.'; return; }
   const interest = (p * r * (m / 12)) / 100;
   document.getElementById('intOut').innerHTML = `Principal: ₹${p.toLocaleString('en-IN')} | Interest (${m}m @ ${r}%): <b>₹${interest.toFixed(2)}</b><br>Total Payable: <b>₹${(p + interest).toLocaleString('en-IN', {maximumFractionDigits:2})}</b>`;
 }
 
-// ==================== 14. 100% BULLETPROOF ENGINE (ZERO JSON-MODE 400 / ZERO DOCS URL DUMPS) ====================
-function getActiveModelId() { return settings.model === 'custom' ? (settings.customModel || 'gemini-2.5-flash') : (settings.model || 'gemini-2.5-flash'); }
-function cleanApiKey(k) { return String(k || '').replace(/\s+/g, '').trim(); }
+// ==================== 14. 3-LAYER UNBREAKABLE CONNECTION ENGINE ====================
+// LAYER 1: INSTANT LOCAL OFFLINE COMMAND ENGINE (0ms, ZERO API, NEVER FAILS!)
+function tryLocalCommand(text) {
+  const raw = (text || '').trim();
+  const low = raw.toLowerCase();
 
-async function rawEngineFetch(modelId, combinedText, extraParts, useThinking) {
-  const key = cleanApiKey(settings.apiKey);
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(key)}`;
-  const genConfig = {};
-  if (useThinking && settings.thinkingLevel === 'HIGH') {
-    if (modelId.includes('2.5')) genConfig.thinkingConfig = { thinkingBudget: 2048 };
-    else if (modelId.includes('hydrogen') || modelId.includes('neon') || modelId.includes('3') || modelId.includes('4')) genConfig.thinkingConfig = { thinkingLevel: 'HIGH' };
-  }
-  const parts = [...(extraParts || []), { text: combinedText }];
-  const bodyObj = { contents: [{ role: 'user', parts }] };
-  if (Object.keys(genConfig).length > 0) bodyObj.generationConfig = genConfig;
-  return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(bodyObj) });
-}
-
-function humanizeApiError(status, rawMsg) {
-  const low = String(rawMsg || '').toLowerCase();
-  if (status === 401 || status === 403 || low.includes('api key')) return 'API Key is invalid or restricted. Please verify your key in Admin Settings.';
-  if (status === 429 || low.includes('quota') || low.includes('rate')) return 'Free quota limit temporarily reached on the selected model. Please wait 30 seconds or choose "gemini-2.5-flash" in Settings.';
-  if (status === 404 || low.includes('not found')) return 'Selected model ID is not enabled on your key. Tap "Load Live Engines" in Settings and choose an active model.';
-  return `Service error (${status}). Please verify your internet connection and selected model in Settings.`;
-}
-
-async function callAI(systemText, userPrompt, extraParts = [], strictPrimaryOnly = false) {
-  const key = cleanApiKey(settings.apiKey);
-  if (!key) throw new Error('Please enter your Service Access Key in Settings first.');
-
-  const primary = getActiveModelId();
-  // Safe free-tier fallback chain (avoid rate-limited pro models in auto-fallback)
-  const safeFallbacks = (settings.discoveredModels || []).filter(m => m.includes('flash') && !m.includes('exp')).slice(0, 2);
-  const chain = strictPrimaryOnly ? [primary] : [...new Set([primary, ...safeFallbacks, 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'])];
-  const combinedPrompt = `${systemText}\n\n---\nUSER REQUEST:\n${userPrompt}`;
-
-  let lastStatus = 0, lastRaw = '';
-  for (const modelId of chain) {
-    try {
-      let res = await rawEngineFetch(modelId, combinedPrompt, extraParts, settings.thinkingLevel === 'HIGH');
-      if (res.status === 400) {
-        // Retry immediately without thinkingConfig
-        res = await rawEngineFetch(modelId, combinedPrompt, extraParts, false);
-      }
-      if (res.ok) {
-        const data = await res.json();
-        const outParts = data?.candidates?.[0]?.content?.parts || [];
-        const txt = outParts.filter(p => p.text && !p.thought).map(p => p.text).join('\n').trim();
-        if (txt) {
-          window._lastUsedModel = modelId;
-          return txt;
-        }
-      }
-      lastStatus = res.status;
-      try { const j = await res.json(); lastRaw = j?.error?.message || ''; } catch (e) { lastRaw = ''; }
-      if (res.status === 401 || res.status === 403) throw new Error(humanizeApiError(res.status, lastRaw));
-      if (!strictPrimaryOnly && (res.status === 404 || res.status === 429 || res.status === 503 || res.status === 400)) continue;
-      throw new Error(humanizeApiError(res.status, lastRaw));
-    } catch (err) {
-      if (err.message.includes('API Key') || err.message.includes('quota') || err.message.includes('Service error') || err.message.includes('not enabled')) throw err;
-      throw new Error('Network connection blocked. Please check mobile data or turn off Private DNS.');
+  // 1. IPC / CrPC / IEA / BNS / BNSS / BSA instant lookup
+  const secMatch = low.match(/\b(ipc|bns|crpc|bnss|iea|bsa)\s*(\d+[a-z]?)\b/i);
+  if (secMatch && raw.length < 40) {
+    const key = (secMatch[1] + ' ' + secMatch[2]).toLowerCase();
+    const hits = SECTION_CONVERTER.filter(r => `${r[0]} ${r[1]}`.toLowerCase().includes(key));
+    if (hits.length) {
+      return { handled: true, reply: '🔄 Instant Section Reference (Offline):\n\n' + hits.map(h => `• ${h[0]}  ⇄  ${h[1]}\n  ${h[2]}`).join('\n\n') };
     }
   }
-  throw new Error(humanizeApiError(lastStatus, lastRaw));
+
+  // 2. Show 7-working-day cause list
+  if ((low.includes('7') || low.includes('cause list') || low.includes('तारीख') || low.includes('सूची')) && (low.includes('show') || low.includes('list') || low.includes('दिखा') || low.includes('बता'))) {
+    const cases = getUpcoming7WorkdayCourtCases();
+    if (!cases.length) return { handled: true, reply: '⚖️ No court hearings are scheduled in the next 7 working days.' };
+    return { handled: true, reply: '⚖️ Next 7 Working Days Cause List:\n\n' + cases.map((c, i) => `${i + 1}. ${c.title} (${c.court || 'Court'})\n   📅 ${niceDate(c.date)} at ${formatTime12(c.time)}`).join('\n\n') };
+  }
+
+  // 3. Pending Fees & Expenses Summary
+  if ((low.includes('fee') || low.includes('फीस') || low.includes('expense') || low.includes('खर्चा') || low.includes('बकाया')) && (low.includes('show') || low.includes('summary') || low.includes('total') || low.includes('दिखा') || low.includes('बता'))) {
+    const tot = getAccountTotals();
+    return { handled: true, reply: `💰 Chamber Accounts Summary (Live):\n• Professional Fees Received: ₹${tot.feeRec.toLocaleString('en-IN')}\n• Professional Fees Due: ₹${tot.feeDue.toLocaleString('en-IN')}\n• Case Expenses Recovered: ₹${tot.expRec.toLocaleString('en-IN')}\n• Case Expenses Due: ₹${tot.expDue.toLocaleString('en-IN')}\n\nNet Total Due: ₹${tot.grandDue.toLocaleString('en-IN')}` };
+  }
+
+  // 4. Instant Add Reminder ("Remind me to take medicine at 8:00 AM daily" / "कल सुबह 9 बजे दवाई का रिमाइंडर लगाओ")
+  if (/(remind|रिमाइंडर|याद दिला|अलार्म|medicine|दवाई)/i.test(raw) && !low.includes('show') && !low.includes('list')) {
+    const isDaily = /(daily|every day|रोज|रोज़|प्रतिदिन|हर दिन)/i.test(raw);
+    const isTomorrow = /(tomorrow|कल)/i.test(raw);
+    const timeM = raw.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm|बजे)?/i);
+    let hh = 9, mm = 0;
+    if (timeM) {
+      hh = parseInt(timeM[1], 10);
+      mm = parseInt(timeM[2] || '0', 10);
+      const mer = (timeM[3] || '').toLowerCase();
+      if (mer === 'pm' && hh < 12) hh += 12;
+      if (mer === 'am' && hh === 12) hh = 0;
+      if (!mer && /(शाम|evening|रात|night)/i.test(raw) && hh < 12) hh += 12;
+    }
+    const timeStr = `${String(Math.min(23, hh)).padStart(2, '0')}:${String(Math.min(59, mm)).padStart(2, '0')}`;
+    const dateVal = isTomorrow ? todayStr(1) : todayStr(0);
+    const typeVal = /(medicine|tablet|दवा|दवाई)/i.test(raw) ? 'medicine' : 'life';
+    let cleanTitle = raw.replace(/(remind me to|set a|add a|daily|reminder for|reminder|रिमाइंडर लगाओ|रिमाइंडर|याद दिलाओ|रोज़|रोज|कल|at \d{1,2}(:\d{2})?\s*(am|pm)?|\d{1,2}(:\d{2})?\s*बजे)/gi, '').replace(/\s+/g, ' ').trim();
+    if (!cleanTitle || cleanTitle.length < 2) cleanTitle = typeVal === 'medicine' ? 'Medicine Reminder' : raw;
+
+    tasks.push({
+      id: Date.now(), type: typeVal, repeat: isDaily ? 'daily' : 'once',
+      title: cleanTitle, court: '', stage: '', date: dateVal, time: timeStr,
+      person: '', phone: '', status: 'pending', lastCompletedDate: null,
+      history: [{ date: dateVal, stage: 'Added via Instant Command' }]
+    });
+    storeSet('sarthi_v3_tasks', tasks);
+    renderDashboard(); renderBriefing(); renderDiary();
+    return { handled: true, reply: `✅ Reminder Saved Instantly!\n• Task: ${cleanTitle}\n• Date: ${niceDate(dateVal)}\n• Time: ${formatTime12(timeStr)}${isDaily ? ' (Daily)' : ''}\n\nTip: Tap 📆 Alarm in Cases/Diary to also lock it into Google Calendar.` };
+  }
+  return { handled: false };
+}
+
+// LAYER 2 & 3: GOOGLE AUTO-RETRY + FREE GROQ BACKUP ENGINE
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+function getActiveModelId() { return settings.model === 'custom' ? (settings.customModel || 'gemini-2.5-flash') : (settings.model || 'gemini-2.5-flash'); }
+function cleanKey(k) { return String(k || '').replace(/\s+/g, '').trim(); }
+
+async function pingGoogleModel(modelId, textPrompt, extraParts = [], allowThinking = false) {
+  const key = cleanKey(settings.apiKey);
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(key)}`;
+  const body = { contents: [{ role: 'user', parts: [...(extraParts || []), { text: textPrompt }] }] };
+  if (allowThinking && settings.thinkingLevel === 'HIGH' && modelId.includes('2.5')) {
+    body.generationConfig = { thinkingConfig: { thinkingBudget: 2048 } };
+  }
+  const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  let errMsg = '';
+  if (!res.ok) {
+    try { const j = await res.json(); errMsg = j?.error?.message || ''; } catch (e) {}
+    return { ok: false, status: res.status, errMsg };
+  }
+  const data = await res.json();
+  const outParts = data?.candidates?.[0]?.content?.parts || [];
+  const txt = outParts.filter(p => p.text && !p.thought).map(p => p.text).join('\n').trim();
+  return { ok: true, status: 200, text: txt || 'OK' };
+}
+
+async function callGroqCloud(systemText, userPrompt) {
+  const gKey = cleanKey(settings.groqKey);
+  if (!gKey) return { ok: false, status: 0, errMsg: 'No Groq backup key configured.' };
+  const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${gKey}` },
+    body: JSON.stringify({
+      model: 'llama-3.3-70b-versatile',
+      messages: [
+        { role: 'system', content: systemText },
+        { role: 'user', content: userPrompt }
+      ],
+      temperature: 0.25
+    })
+  });
+  if (!res.ok) {
+    let em = ''; try { const j = await res.json(); em = j?.error?.message || ''; } catch (e) {}
+    return { ok: false, status: res.status, errMsg: em };
+  }
+  const data = await res.json();
+  const txt = data?.choices?.[0]?.message?.content?.trim() || '';
+  return { ok: true, status: 200, text: txt };
+}
+
+async function callCloudAI(systemText, userPrompt, extraParts = []) {
+  const mode = settings.provider || 'auto';
+  const combined = `${systemText}\n\n---\nUSER:\n${userPrompt}`;
+  const hasMedia = extraParts && extraParts.length > 0;
+  let diagErrors = [];
+
+  // 1. If user chose Groq-only (and no PDF/image media), call Groq first
+  if (mode === 'groq' && !hasMedia) {
+    const gr = await callGroqCloud(systemText, userPrompt);
+    if (gr.ok) { window._lastEngine = 'Groq Backup (Llama-3.3-70B)'; return gr.text; }
+    throw new Error(`Groq Backup failed (${gr.status}): ${gr.errMsg}`);
+  }
+
+  // 2. Try Google Primary Key with smart 503 retry + live model fallback
+  if (cleanKey(settings.apiKey) && mode !== 'groq') {
+    const primary = getActiveModelId();
+    const liveFlash = (settings.discoveredModels || []).filter(m => m.includes('flash') && !m.includes('exp')).slice(0, 3);
+    const candidates = [...new Set([primary, ...liveFlash, 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'])];
+
+    for (const mId of candidates) {
+      let r = await pingGoogleModel(mId, combined, extraParts, settings.thinkingLevel === 'HIGH');
+      // On 400, immediately retry without thinkingConfig
+      if (!r.ok && r.status === 400) r = await pingGoogleModel(mId, combined, extraParts, false);
+      // On 503 (overloaded), wait 1.2s and retry once cleanly
+      if (!r.ok && r.status === 503) { await sleep(1200); r = await pingGoogleModel(mId, combined, extraParts, false); }
+      if (r.ok) { window._lastEngine = mId; return r.text; }
+      diagErrors.push(`${mId} → HTTP ${r.status}`);
+      if (r.status === 401 || r.status === 403) break; // Invalid key
+    }
+  }
+
+  // 3. Auto-Failover to Free Groq Backup if configured!
+  if (cleanKey(settings.groqKey) && !hasMedia) {
+    const gr = await callGroqCloud(systemText, userPrompt);
+    if (gr.ok) { window._lastEngine = 'Groq Backup (Auto-Failover)'; return gr.text; }
+    diagErrors.push(`Groq → HTTP ${gr.status}`);
+  }
+
+  throw new Error(`Cloud temporarily busy (${diagErrors.join(', ') || 'No key configured'}). Tap Settings → "⚡ 1-Tap Auto-Find Working Model" or add a free Groq backup key (console.groq.com).`);
+}
+
+// 1-TAP AUTO-FIND & LOCK WORKING MODEL (DIAGNOSTIC + FIXER!)
+async function autoFindWorkingModel() {
+  saveSettings();
+  const diag = document.getElementById('diagBox');
+  diag.style.display = 'block';
+  const key = cleanKey(settings.apiKey);
+  if (!key) { diag.innerHTML = '❌ Please paste your Google AI Studio API Key above first.'; return; }
+
+  diag.innerHTML = '⏳ Step 1/2: Fetching all live models enabled on your key...';
+  let liveList = [];
+  try {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
+    if (!res.ok) {
+      let em = ''; try { const j = await res.json(); em = j?.error?.message || ''; } catch (e) {}
+      diag.innerHTML = `❌ <b>Key Check Failed (HTTP ${res.status}):</b> ${escapeHtml(em || 'Invalid API Key or Network Blocked')}<br>👉 Create a fresh free key at <b>aistudio.google.com</b> or add a free <b>Groq</b> key below.`;
+      return;
+    }
+    const data = await res.json();
+    liveList = (data.models || [])
+      .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
+      .map(m => m.name.replace('models/', ''))
+      .filter(n => n.includes('gemini') && !n.includes('embedding') && !n.includes('tts') && !n.includes('image') && !n.includes('vision'));
+  } catch (e) {
+    diag.innerHTML = `❌ <b>Network Blocked:</b> ${escapeHtml(e.message)}<br>👉 Turn off Private DNS / Ad-blocker or switch between Wi-Fi and 5G.`;
+    return;
+  }
+
+  if (!liveList.length) { diag.innerHTML = '❌ No text models returned on this key.'; return; }
+  settings.discoveredModels = liveList;
+  populateModelDropdown(liveList);
+
+  // Prioritize fast, stable free-tier models first
+  const preferred = [
+    ...liveList.filter(m => m === 'gemini-2.5-flash'),
+    ...liveList.filter(m => m === 'gemini-2.5-flash-lite'),
+    ...liveList.filter(m => m === 'gemini-2.0-flash'),
+    ...liveList.filter(m => m.includes('flash') && !m.includes('exp')),
+    ...liveList
+  ];
+  const toTest = [...new Set(preferred)].slice(0, 6);
+  let logLines = [`✅ Found <b>${liveList.length}</b> models on your key. Step 2/2: Testing live response...`];
+  diag.innerHTML = logLines.join('<br>');
+
+  for (const mId of toTest) {
+    let r = await pingGoogleModel(mId, 'Reply with OK', [], false);
+    if (!r.ok && r.status === 503) { await sleep(1000); r = await pingGoogleModel(mId, 'Reply with OK', [], false); }
+    if (r.ok) {
+      settings.model = mId;
+      settings.thinkingLevel = 'OFF';
+      storeSet('sarthi_v3_settings', settings);
+      document.getElementById('modelSelect').value = mId;
+      document.getElementById('thinkingSelect').value = 'OFF';
+      toggleCustomModel();
+      logLines.push(`✅ <b>${mId}</b> → WORKING! Auto-selected & saved.`);
+      diag.innerHTML = logLines.join('<br>');
+      showToast(`✅ Connected cleanly to ${mId}!`);
+      return;
+    } else {
+      logLines.push(`• ${mId} → HTTP ${r.status} (${escapeHtml((r.errMsg || '').slice(0, 80))})`);
+      diag.innerHTML = logLines.join('<br>');
+    }
+  }
+  logLines.push(`<br>⚠️ <b>Google servers returned busy/quota on all tested models right now.</b><br>👉 Best Permanent Fix: Add a 100% free <b>Groq Key</b> below (30 sec from console.groq.com) — it gives 14,400 free requests/day with zero 503 errors!`);
+  diag.innerHTML = logLines.join('<br>');
+}
+
+async function testConnection() {
+  saveSettings();
+  const diag = document.getElementById('diagBox');
+  diag.style.display = 'block';
+  const mId = getActiveModelId();
+  diag.innerHTML = `⏳ Verifying <b>${escapeHtml(mId)}</b>...`;
+  let r = await pingGoogleModel(mId, 'Reply OK', [], false);
+  if (!r.ok && r.status === 503) { await sleep(1200); r = await pingGoogleModel(mId, 'Reply OK', [], false); }
+  if (r.ok) {
+    diag.innerHTML = `✅ <b>${escapeHtml(mId)} Connected & Ready!</b>`;
+    showToast('✅ Connected!');
+  } else {
+    diag.innerHTML = `❌ <b>${escapeHtml(mId)} returned HTTP ${r.status}:</b> ${escapeHtml(r.errMsg || 'Unavailable')}<br>👉 Tap <b>⚡ 1-Tap Auto-Find Working Model</b> above to automatically switch to a working model.`;
+  }
+}
+
+async function testGroqConnection() {
+  saveSettings();
+  const diag = document.getElementById('diagBox');
+  diag.style.display = 'block';
+  diag.innerHTML = '⏳ Testing Groq Free Backup Engine...';
+  const gr = await callGroqCloud('Reply in 3 words.', 'Confirm connected.');
+  if (gr.ok) {
+    diag.innerHTML = `✅ <b>Groq Free Backup Connected!</b> (${escapeHtml(gr.text)}) — Your app now has zero-downtime failover.`;
+    showToast('✅ Groq Backup Active!');
+  } else {
+    diag.innerHTML = `❌ <b>Groq Error (${gr.status}):</b> ${escapeHtml(gr.errMsg)}`;
+  }
 }
 
 function populateModelDropdown(modelList) {
   const sel = document.getElementById('modelSelect');
   const current = settings.model || 'gemini-2.5-flash';
-  const merged = [...new Set([...(modelList || []), 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.5-pro', 'gemini-4-hydrogen'])];
-  sel.innerHTML = merged.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('') + `<option value="custom">Custom Engine ID</option>`;
+  const merged = [...new Set([...(modelList || []), 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash', 'gemini-2.5-pro'])];
+  sel.innerHTML = merged.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('') + `<option value="custom">Custom Model ID</option>`;
   sel.value = merged.includes(current) ? current : 'custom';
   toggleCustomModel();
 }
 
-async function fetchAvailableModels(showMsg = true) {
-  const key = cleanApiKey(document.getElementById('apiKeyInput').value || settings.apiKey);
-  const st = document.getElementById('settingStatus');
-  if (!key) { if (showMsg) st.textContent = '❌ Enter your key first.'; return; }
-  if (showMsg) st.textContent = '⏳ Checking live models enabled on your key...';
-  try {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
-    if (!res.ok) throw new Error(humanizeApiError(res.status, ''));
-    const data = await res.json();
-    const list = (data.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
-      .map(m => m.name.replace('models/', '')).filter(n => n.includes('gemini') && !n.includes('embedding') && !n.includes('tts') && !n.includes('image'));
-    if (list.length) {
-      settings.discoveredModels = list; storeSet('sarthi_v3_settings', settings); populateModelDropdown(list);
-      if (showMsg) st.innerHTML = `✅ <b>${list.length} live engines loaded!</b> Select one above (recommended: <b>gemini-2.5-flash</b>) and tap Verify Connection.`;
-    }
-  } catch (e) { if (showMsg) st.textContent = '❌ ' + e.message; }
-}
-
-// ==================== 15. SMART JUNIOR CHAT (NATURAL TEXT + OPTIONAL ACTION BLOCK — NEVER FAILS!) ====================
+// ==================== 15. SMART JUNIOR CHAT (LOCAL INSTANT + CLOUD DUAL-ENGINE) ====================
 function renderChatHistory() {
   const box = document.getElementById('chatBox');
   if (!chatHistory.length) {
-    box.innerHTML = `<div class="msg msg-bot">Welcome to <b>ASR Smart Junior</b>!<br><br>Type or tap 🎙️ to:<br>• Add court dates & daily reminders<br>• Log separate <b>Client Fees</b> or <b>Case Expenses</b><br>• Check your 7-working-day cause list & 2027 Court Holidays.</div>`;
+    box.innerHTML = `<div class="msg msg-bot">Welcome to <b>ASR Smart Junior</b>!<br><br>Commands work <b>instantly offline</b> AND via cloud:<br>• <i>"Remind me to take medicine at 8 AM daily"</i><br>• <i>"Show my next 7 working days cause list"</i><br>• <i>"Show pending fees and expenses summary"</i><br>• <i>"IPC 420"</i> or <i>"CrPC 438"</i></div>`;
     return;
   }
-  box.innerHTML = chatHistory.slice(-24).map((m) => {
-    const tools = (m.role === 'bot' && (m.waHref || m.fallbackAddTitle))
-      ? `<div class="msg-tools">
-          ${m.waHref ? `<a class="btn btn-wa btn-sm" href="${m.waHref}" target="_blank">💬 Send WhatsApp</a>` : ''}
-          ${m.fallbackAddTitle ? `<button class="btn btn-primary btn-sm" onclick="closeChatSheet(); openAddTaskModal('medicine'); document.getElementById('tTitle').value='${escapeHtml(m.fallbackAddTitle).replace(/'/g, '')}';">➕ Add Reminder Directly</button>` : ''}
-        </div>` : '';
+  box.innerHTML = chatHistory.slice(-24).map(m => {
+    const tools = (m.role === 'bot' && m.waHref) ? `<div class="msg-tools"><a class="btn btn-wa btn-sm" href="${m.waHref}" target="_blank">💬 Send WhatsApp</a></div>` : '';
     return `<div class="msg ${m.role === 'user' ? 'msg-user' : 'msg-bot'}">${m.html}${tools}</div>`;
   }).join('');
   box.scrollTop = box.scrollHeight;
@@ -2270,123 +2518,86 @@ async function sendChat(audioPart = null, displayLabel = null) {
   renderChatHistory();
 
   const st = document.getElementById('chatStatus');
-  st.textContent = '⏳ Smart Junior is working...';
 
-  const today = todayStr(0);
-  const tot = getAccountTotals();
-  const pendingSummary = tasks.filter(t => t.status === 'pending')
-    .map(t => `[${t.type}/${t.repeat}] ${t.title} | ${t.date} ${t.time} | Court:${t.court||'-'}`).join('\n') || 'None';
+  // STEP 1: TRY INSTANT LOCAL OFFLINE ENGINE FIRST (0ms, ZERO ERRORS!)
+  if (!audioPart) {
+    const localRes = tryLocalCommand(userText);
+    if (localRes.handled) {
+      chatHistory.push({ role: 'bot', html: escapeHtml(localRes.reply).replace(/\n/g, '<br>') });
+      storeSet('sarthi_v3_chat', chatHistory.slice(-24));
+      renderChatHistory();
+      st.textContent = '✅ Executed instantly (Offline Engine).';
+      return;
+    }
+  }
 
-  const sysText = `You are "ASR Smart Junior" (Creation Of Rajvardhan And Associates), an English-primary (with clean Hindi where helpful) smart chamber utility assistant.
-Today: ${today} (${niceDate(today)}).
-Chamber Notes: ${settings.memoryVault || 'None'}.
-Active Diary:\n${pendingSummary}
-Pending Fees: ₹${tot.feeDue} | Pending Expenses: ₹${tot.expDue}.
-
-Reply clearly and concisely in plain text.
-ONLY IF the user asks to add a reminder/case, record a fee, record an expense, or draft a WhatsApp message, append this exact block at the very end of your reply:
+  // STEP 2: CLOUD DUAL-ENGINE (GOOGLE AUTO-RETRY → GROQ FREE BACKUP)
+  st.textContent = '⏳ Processing...';
+  const today = todayStr(0), tot = getAccountTotals();
+  const pendingSummary = tasks.filter(t => t.status === 'pending').map(t => `[${t.type}/${t.repeat}] ${t.title} | ${t.date} ${t.time}`).join('\n') || 'None';
+  const sysText = `You are "ASR Smart Junior" (Creation Of Rajvardhan And Associates), an English-primary (with clean Hindi terms) advocate chamber utility assistant.
+Today: ${today} (${niceDate(today)}). Active Diary:\n${pendingSummary}\nPending Fees: ₹${tot.feeDue} | Pending Expenses: ₹${tot.expDue}.
+Reply cleanly and concisely. ONLY if the user asks to add a reminder/case, fee, expense, or WhatsApp message, append at the end:
 <<<ACTION>>>
 {"add_tasks":[{"type":"court|medicine|expiry|life","repeat":"once|daily|weekly|monthly|workdays","title":"...","court":"","stage":"","date":"YYYY-MM-DD","time":"HH:MM","person":"","phone":""}],"add_fees":[],"add_expenses":[],"whatsapp_draft":null}
-<<<END>>>
-If no database action is needed, do NOT include <<<ACTION>>>.`;
+<<<END>>>`;
 
   try {
-    const raw = await callAI(sysText, audioPart ? 'Listen to the attached voice command and execute it.' : userText, audioPart ? [audioPart] : [], false);
-
-    // Extract optional <<<ACTION>>> block safely
-    let displayTxt = raw;
-    let actionObj = null;
+    const raw = await callCloudAI(sysText, audioPart ? 'Listen to the attached voice command and respond/execute.' : userText, audioPart ? [audioPart] : []);
+    let displayTxt = raw, actionObj = null;
     const match = raw.match(/<<<ACTION>>>([\s\S]*?)<<<END>>>/);
     if (match) {
       displayTxt = raw.replace(match[0], '').trim();
-      try {
-        const cleaned = match[1].replace(/```json|```/gi, '').trim();
-        actionObj = JSON.parse(cleaned);
-      } catch (e) {}
+      try { actionObj = JSON.parse(match[1].replace(/```json|```/gi, '').trim()); } catch (e) {}
     }
-
-    let html = escapeHtml(displayTxt || 'Done!').replace(/\n/g, '<br>');
-    let waHref = '';
-
+    let html = escapeHtml(displayTxt || 'Done!').replace(/\n/g, '<br>'), waHref = '';
     if (actionObj) {
       if (Array.isArray(actionObj.add_tasks) && actionObj.add_tasks.length) {
-        const addedNames = [];
+        const names = [];
         for (const nt of actionObj.add_tasks) {
           if (!nt || !nt.title) continue;
-          tasks.push({
-            id: Date.now() + Math.floor(Math.random()*999), type: nt.type || 'life', repeat: nt.repeat || 'once',
-            title: nt.title, court: nt.court || '', stage: nt.stage || '', date: nt.date || today,
-            time: nt.time || '09:00', person: nt.person || '', phone: nt.phone || '',
-            status: 'pending', lastCompletedDate: null, history: [{ date: nt.date || today, stage: nt.stage || 'Added via Smart Junior' }]
-          });
-          addedNames.push(`• ${nt.title} (${niceDate(nt.date || today)}, ${formatTime12(nt.time || '09:00')})`);
+          tasks.push({ id: Date.now() + Math.floor(Math.random()*999), type: nt.type || 'life', repeat: nt.repeat || 'once', title: nt.title, court: nt.court || '', stage: nt.stage || '', date: nt.date || today, time: nt.time || '09:00', person: nt.person || '', phone: nt.phone || '', status: 'pending', lastCompletedDate: null, readiness: {}, history: [{ date: nt.date || today, stage: nt.stage || 'Added via Smart Junior' }] });
+          names.push(`• ${nt.title} (${niceDate(nt.date || today)}, ${formatTime12(nt.time || '09:00')})`);
         }
-        if (addedNames.length) {
-          storeSet('sarthi_v3_tasks', tasks);
-          renderDashboard(); renderBriefing(); render7DayCourtPreview(); renderDiary();
-          html += `<br><br>✅ <b>Added to Diary:</b><br>` + escapeHtml(addedNames.join('\n')).replace(/\n/g, '<br>');
-        }
+        if (names.length) { storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderBriefing(); render7DayCourtPreview(); renderDiary(); html += `<br><br>✅ <b>Added to Diary:</b><br>` + escapeHtml(names.join('\n')).replace(/\n/g, '<br>'); }
       }
       if (Array.isArray(actionObj.add_fees) && actionObj.add_fees.length) {
         for (const nf of actionObj.add_fees) {
           if (!nf || !nf.client) continue;
-          feeLedger.unshift({
-            id: Date.now() + Math.floor(Math.random()*999), client: nf.client, phone: nf.phone || '',
-            totalFee: Number(nf.totalFee || nf.receivedFee || 0), receivedFee: Number(nf.receivedFee || 0),
-            date: nf.date || today, mode: nf.mode || 'Cash', note: nf.note || 'Via Smart Junior',
-            payments: Number(nf.receivedFee || 0) > 0 ? [{ date: nf.date || today, amt: Number(nf.receivedFee), mode: nf.mode || 'Cash', note: nf.note || '' }] : []
-          });
+          feeLedger.unshift({ id: Date.now() + Math.floor(Math.random()*999), client: nf.client, phone: nf.phone || '', totalFee: Number(nf.totalFee || nf.receivedFee || 0), receivedFee: Number(nf.receivedFee || 0), date: nf.date || today, mode: nf.mode || 'Cash', note: nf.note || 'Via Smart Junior', payments: Number(nf.receivedFee || 0) > 0 ? [{ date: nf.date || today, amt: Number(nf.receivedFee), mode: 'Cash', note: '' }] : [] });
         }
-        storeSet('asr_v5_fees', feeLedger); renderAccountsAll(); renderDashboard();
-        html += `<br><br>⚖️ <b>Saved in Client Fees Ledger.</b>`;
+        storeSet('asr_v5_fees', feeLedger); renderAccountsAll(); renderDashboard(); html += `<br><br>⚖️ <b>Saved in Fees Ledger.</b>`;
       }
       if (Array.isArray(actionObj.add_expenses) && actionObj.add_expenses.length) {
         for (const ne of actionObj.add_expenses) {
           if (!ne || !ne.client || !ne.amount) continue;
-          expenseLedger.unshift({
-            id: Date.now() + Math.floor(Math.random()*999), client: ne.client, phone: '',
-            head: ne.head || 'Case Expense', amount: Number(ne.amount), date: ne.date || today, status: ne.status || 'due'
-          });
+          expenseLedger.unshift({ id: Date.now() + Math.floor(Math.random()*999), client: ne.client, phone: '', head: ne.head || 'Case Expense', amount: Number(ne.amount), date: ne.date || today, status: ne.status || 'due' });
         }
-        storeSet('asr_v5_expenses', expenseLedger); renderAccountsAll(); renderDashboard();
-        html += `<br><br>🧾 <b>Saved in Case Expenses Ledger.</b>`;
+        storeSet('asr_v5_expenses', expenseLedger); renderAccountsAll(); renderDashboard(); html += `<br><br>🧾 <b>Saved in Expenses Ledger.</b>`;
       }
       if (actionObj.whatsapp_draft && actionObj.whatsapp_draft.message) {
         const ph = cleanPhone(actionObj.whatsapp_draft.phone);
         waHref = ph ? `https://wa.me/${ph}?text=${encodeURIComponent(actionObj.whatsapp_draft.message)}` : `https://wa.me/?text=${encodeURIComponent(actionObj.whatsapp_draft.message)}`;
       }
     }
-
     chatHistory.push({ role: 'bot', html, waHref });
-    storeSet('sarthi_v3_chat', chatHistory.slice(-24));
-    renderChatHistory();
+    storeSet('sarthi_v3_chat', chatHistory.slice(-24)); renderChatHistory();
     st.textContent = '✅ Ready.';
   } catch (e) {
-    const looksLikeReminder = /remind|रिमाइंडर|दवाई|तारीख|याद|case|मुकदमा/i.test(userText);
-    chatHistory.push({
-      role: 'bot',
-      html: '⚠️ ' + escapeHtml(e.message),
-      fallbackAddTitle: looksLikeReminder ? userText.slice(0, 60) : ''
-    });
-    renderChatHistory();
-    st.textContent = 'Connection notice — see message above.';
+    chatHistory.push({ role: 'bot', html: '⚠️ ' + escapeHtml(e.message) });
+    renderChatHistory(); st.textContent = 'Check Admin Settings.';
   }
 }
 
-// Voice Recorder (works from both Omni Bar & Chat Sheet)
-let mediaRecorder = null, audioChunks = [], activeStream = null, activeMicOrigin = null;
+// Voice Recorder
+let mediaRecorder = null, audioChunks = [], activeStream = null;
 async function toggleVoiceRecorder(origin) {
   const btn = document.getElementById(origin === 'omni' ? 'omniMicBtn' : 'sheetMicBtn');
-  const st = document.getElementById('chatStatus');
-
   if (mediaRecorder && mediaRecorder.state === 'recording') {
-    mediaRecorder.stop();
-    document.querySelectorAll('.omni-mic').forEach(b => { b.classList.remove('recording'); b.textContent = '🎙️'; });
-    openChatSheet();
-    st.textContent = '⏳ Processing voice command...';
-    return;
+    mediaRecorder.stop(); document.querySelectorAll('.omni-mic').forEach(b => { b.classList.remove('recording'); b.textContent = '🎙️'; });
+    openChatSheet(); return;
   }
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { showToast('Please use your keyboard mic.'); return; }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { showToast('Use keyboard mic.'); return; }
   try {
     activeStream = await navigator.mediaDevices.getUserMedia({ audio: true });
     audioChunks = [];
@@ -2396,18 +2607,16 @@ async function toggleVoiceRecorder(origin) {
     mediaRecorder.onstop = async () => {
       try { activeStream.getTracks().forEach(tr => tr.stop()); } catch (e) {}
       const b64 = await fileToBase64(new Blob(audioChunks, { type: mime }));
-      openChatSheet();
-      sendChat({ inline_data: { mime_type: mime, data: b64 } }, '🎙️ Voice Command');
+      openChatSheet(); sendChat({ inline_data: { mime_type: mime, data: b64 } }, '🎙️ Voice Command');
     };
-    mediaRecorder.start();
-    btn.classList.add('recording'); btn.textContent = '⏹️';
+    mediaRecorder.start(); btn.classList.add('recording'); btn.textContent = '⏹️';
     showToast('🔴 Recording... Tap ⏹️ when done.');
   } catch (err) {
-    showToast('⚠️ Mic blocked by screen overlay/settings. Allow Mic in Chrome Site Settings or use keyboard mic.');
+    showToast('⚠️ Allow Microphone in Chrome Site Settings or use keyboard mic.');
   }
 }
 
-// File / Photo / WhatsApp Share Scanner
+// File / Photo Scanner
 function updateFilesPreview() {
   const fileEl = document.getElementById('docFiles');
   const names = [...sharedFilesBuffer.map(f => f.name), ...Array.from(fileEl.files).map(f => f.name)];
@@ -2416,10 +2625,9 @@ function updateFilesPreview() {
 }
 document.getElementById('docFiles').addEventListener('change', updateFilesPreview);
 function clearSelectedDocs() { document.getElementById('docFiles').value = ''; sharedFilesBuffer = []; updateFilesPreview(); }
-
 function compressImageToBase64(file, maxDim = 1600, quality = 0.82) {
   return new Promise((resolve, reject) => {
-    const img = new Image(); const url = URL.createObjectURL(file);
+    const img = new Image(), url = URL.createObjectURL(file);
     img.onload = () => {
       let w = img.width, h = img.height;
       if (w > maxDim || h > maxDim) { if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; } else { w = Math.round(w * maxDim / h); h = maxDim; } }
@@ -2427,8 +2635,7 @@ function compressImageToBase64(file, maxDim = 1600, quality = 0.82) {
       c.getContext('2d').drawImage(img, 0, 0, w, h); URL.revokeObjectURL(url);
       resolve({ mime: 'image/jpeg', data: c.toDataURL('image/jpeg', quality).split(',')[1] });
     };
-    img.onerror = (err) => { URL.revokeObjectURL(url); reject(err); };
-    img.src = url;
+    img.onerror = (err) => { URL.revokeObjectURL(url); reject(err); }; img.src = url;
   });
 }
 async function analyzeDocs(instruction) {
@@ -2445,7 +2652,7 @@ async function analyzeDocs(instruction) {
       else extraParts.push({ inline_data: { mime_type: file.type || 'application/pdf', data: await fileToBase64(file) } });
     }
     if (pasted) fullPrompt += `\n\n--- Pasted Text ---\n${pasted}`;
-    out.textContent = await callAI('You are ASR Smart Junior, a concise bilingual document reader.', fullPrompt, extraParts, false);
+    out.textContent = await callCloudAI('You are ASR Smart Junior, a concise bilingual document reader.', fullPrompt, extraParts);
   } catch (e) { out.textContent = '⚠️ ' + e.message; }
 }
 async function checkIncomingShare() {
@@ -2455,12 +2662,11 @@ async function checkIncomingShare() {
     const tRes = await cache.match('/_shared_text'); if (tRes) { const txt = await tRes.text(); if (txt) document.getElementById('docText').value = txt; }
     const mRes = await cache.match('/_shared_meta');
     if (mRes) {
-      const meta = await mRes.json(); const files = [];
+      const meta = await mRes.json(), files = [];
       for (const item of meta) { const fRes = await cache.match(item.key); if (fRes) files.push(new File([await fRes.blob()], item.name, { type: item.type })); }
       if (files.length) { sharedFilesBuffer = files; updateFilesPreview(); }
     }
-    history.replaceState({}, '', './index.html');
-    openFileScanModal();
+    history.replaceState({}, '', './index.html'); openFileScanModal();
   } catch (e) {}
 }
 
@@ -2476,8 +2682,7 @@ function lockAdminSettings() {
   const pin = document.getElementById('setPinInput').value.trim();
   if (pin.length < 4) { showToast('Enter at least a 4-digit PIN.'); return; }
   settings.adminPin = pin; settings.isLocked = true; storeSet('sarthi_v3_settings', settings);
-  document.getElementById('setPinInput').value = ''; renderLockState();
-  showToast('🔒 Configuration locked with Admin PIN!');
+  document.getElementById('setPinInput').value = ''; renderLockState(); showToast('🔒 Keys locked with Admin PIN!');
 }
 function unlockAdminSettings() {
   if (document.getElementById('unlockPinInput').value.trim() === settings.adminPin) {
@@ -2489,30 +2694,21 @@ function toggleCustomModel() { document.getElementById('customModelBox').style.d
 function updateHeader() { document.getElementById('brandTitle').textContent = settings.brandName || 'ASR Smart Junior'; }
 function saveSettings() {
   settings.brandName = document.getElementById('brandInput').value.trim() || 'ASR Smart Junior';
-  settings.apiKey = cleanApiKey(document.getElementById('apiKeyInput').value);
+  settings.provider = document.getElementById('providerSelect').value;
+  settings.apiKey = cleanKey(document.getElementById('apiKeyInput').value);
+  settings.groqKey = cleanKey(document.getElementById('groqKeyInput').value);
   settings.model = document.getElementById('modelSelect').value;
   settings.customModel = document.getElementById('customModelInput').value.trim();
   settings.thinkingLevel = document.getElementById('thinkingSelect').value;
   storeSet('sarthi_v3_settings', settings); updateHeader();
-  document.getElementById('settingStatus').textContent = '✅ Settings saved.';
-  showToast('✅ Saved!');
+  showToast('✅ Settings saved!');
 }
 function saveGeneralSettings() {
+  settings.vcAdvName = document.getElementById('vcAdvName').value.trim() || 'Adv. Ankur S. Rajvardhan';
+  settings.vcPhone = document.getElementById('vcPhone').value.trim();
+  settings.vcAddr = document.getElementById('vcAddr').value.trim();
   settings.courtBriefTime = document.getElementById('courtBriefTime').value || '17:00';
-  settings.memoryVault = document.getElementById('memoryVault').value.trim();
-  storeSet('sarthi_v3_settings', settings); render7DayCourtPreview(); showToast('✅ Preferences saved!');
-}
-async function testConnection() {
-  saveSettings();
-  const st = document.getElementById('settingStatus');
-  const chosen = getActiveModelId();
-  st.textContent = `⏳ Testing exact model "${chosen}"...`;
-  try {
-    const reply = await callAI('Reply in 5 words.', 'Confirm ASR Smart Junior is connected.', [], true);
-    st.innerHTML = `✅ <b>Exact Model "${chosen}" Verified!</b> ${escapeHtml(reply)}`;
-  } catch (e) {
-    st.innerHTML = `❌ <b>Model "${chosen}" failed:</b> ${escapeHtml(e.message)}<br>👉 Tip: Tap <b>Load Live Engines</b> below and choose <b>gemini-2.5-flash</b>.`;
-  }
+  storeSet('sarthi_v3_settings', settings); render7DayCourtPreview(); showToast('✅ Chamber Profile saved!');
 }
 
 function cleanPhone(p) { const d = (p || '').replace(/\D/g, ''); return !d ? '' : (d.length === 10 ? '91' + d : d); }
@@ -2530,7 +2726,7 @@ function copyText(id) { navigator.clipboard?.writeText(document.getElementById(i
 function shareTextToWhatsApp(id) { window.open(`https://wa.me/?text=${encodeURIComponent(document.getElementById(id).textContent)}`, '_blank'); }
 
 function exportBackup() {
-  const blob = new Blob([JSON.stringify({ tasks, feeLedger, expenseLedger, customActs, localHolidays, memoryVault: settings.memoryVault, brandName: settings.brandName }, null, 2)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify({ tasks, feeLedger, expenseLedger, customActs, localHolidays, chamberDirectory, vcAdvName: settings.vcAdvName, vcPhone: settings.vcPhone, vcAddr: settings.vcAddr }, null, 2)], { type: 'application/json' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `ASR_Smart_Junior_Backup_${todayStr(0)}.json`; a.click();
   showToast('⬇️ Backup downloaded.');
 }
@@ -2542,10 +2738,8 @@ function importBackup(ev) {
     if (Array.isArray(obj.feeLedger)) { feeLedger = obj.feeLedger; storeSet('asr_v5_fees', feeLedger); }
     if (Array.isArray(obj.expenseLedger)) { expenseLedger = obj.expenseLedger; storeSet('asr_v5_expenses', expenseLedger); }
     if (Array.isArray(obj.customActs)) { customActs = obj.customActs; storeSet('asr_v5_custom_acts', customActs); }
+    if (Array.isArray(obj.chamberDirectory)) { chamberDirectory = obj.chamberDirectory; storeSet('asr_v7_directory', chamberDirectory); }
     if (obj.localHolidays) { localHolidays = obj.localHolidays; storeSet('asr_v5_local_holidays', localHolidays); }
-    if (obj.memoryVault !== undefined) { settings.memoryVault = obj.memoryVault; document.getElementById('memoryVault').value = obj.memoryVault; }
-    if (obj.brandName) { settings.brandName = obj.brandName; document.getElementById('brandInput').value = obj.brandName; }
-    storeSet('sarthi_v3_settings', settings);
     updateHeader(); renderDashboard(); renderBriefing(); render7DayCourtPreview(); renderDiary(); renderAccountsAll(); renderBareActs(); render2027Calendar();
     showToast('✅ Backup restored!');
   }).catch(() => showToast('❌ Invalid backup file.'));
@@ -2559,12 +2753,17 @@ populateModelDropdown(settings.discoveredModels || []);
 document.getElementById('feeDate').value = todayStr(0);
 document.getElementById('expDate').value = todayStr(0);
 document.getElementById('limDate').value = todayStr(0);
+document.getElementById('ageTo').value = todayStr(0);
 document.getElementById('brandInput').value = settings.brandName || 'ASR Smart Junior';
+document.getElementById('providerSelect').value = settings.provider || 'auto';
 document.getElementById('apiKeyInput').value = settings.apiKey || '';
+document.getElementById('groqKeyInput').value = settings.groqKey || '';
 document.getElementById('customModelInput').value = settings.customModel || '';
-document.getElementById('thinkingSelect').value = settings.thinkingLevel || 'AUTO';
+document.getElementById('thinkingSelect').value = settings.thinkingLevel || 'OFF';
 document.getElementById('courtBriefTime').value = settings.courtBriefTime || '17:00';
-document.getElementById('memoryVault').value = settings.memoryVault || '';
+document.getElementById('vcAdvName').value = settings.vcAdvName || 'Adv. Ankur S. Rajvardhan';
+document.getElementById('vcPhone').value = settings.vcPhone || '';
+document.getElementById('vcAddr').value = settings.vcAddr || '';
 toggleCustomModel();
 renderLockState();
 updateHeader();
