@@ -1,16 +1,14 @@
 /* ==========================================================================
-   ASR SMART JUNIOR — CORE ENGINE (v9.0)
+   ASR SMART JUNIOR — CORE ENGINE (v10.0)
    Creation Of Rajvardhan And Associates
-   - 5 Curated Themes (2 Light + 3 Dark)
-   - Maha-Premium Editorial Case Cards (Mini Calendar Badge + 2:00 PM Soft Coral Alert)
-   - Smart Client Dropdown + Miscellaneous Entry (Fees & Case Expenses)
-   - 4 Distinct Luxury Visiting Cards + HD 1600x920 PNG Image Download
-   - Phone Reminder Notifications + Gentle WebAudio Sound Engine (Chime / Temple Bell)
-   - 1-Second Real-Time Streaming Dual-Engine (Google gemini-flash-latest + Groq Auto-Discover)
-   - Bulk 50-100 Case Voice/Text Dictation Parser
+   - Dual-Layer Phone Drop-Down Notification Engine (app.js + sw.js + IndexedDB)
+   - Realistic Gentle Temple Bell (मंदिर की हल्की मधुर घंटी) & Executive Chime
+   - Exact Second-Level Scheduling + Interactive Tray Buttons (Done / Snooze 10m)
+   - Auto Permission Request on Every Reminder + 5-Sec Background Drop-Down Test
+   - 5 Curated Themes • Maha-Premium Case Cards • Client Dropdown + Misc • 4 Visiting Cards
    ========================================================================== */
 
-// ==================== 1. CRISP SVG ICON HELPER (ZERO CHEESY EMOJIS) ====================
+// ==================== 1. CRISP SVG ICON HELPER ====================
 const SVG = {
   cal: '<svg class="ico-svg sm" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4"/><path d="M8 2.5v4"/><path d="M3 10h18"/></svg>',
   clock: '<svg class="ico-svg sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',
@@ -64,7 +62,7 @@ let settings = storeGet('sarthi_v3_settings', {
   vcPhone: '',
   vcAddr: 'District & Sessions Court, Muzaffarnagar & Jansath',
   vcDesign: 1,
-  reminderSound: 'chime',
+  reminderSound: 'bell',
   theme: 'ivory',
   fontScale: '1',
   adminPin: '',
@@ -72,7 +70,6 @@ let settings = storeGet('sarthi_v3_settings', {
   discoveredModels: []
 });
 
-// Auto-upgrade legacy/deprecated settings cleanly without losing any keys or user data
 if (['gemini-2.0-flash', 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-4-hydrogen'].includes(settings.model)) {
   settings.model = 'gemini-flash-latest';
 }
@@ -89,7 +86,7 @@ if (!settings.vcAdvName) settings.vcAdvName = 'Adv. Ankur S. Rajvardhan';
 if (!settings.vcRole) settings.vcRole = 'Advocate • Criminal, Civil & Revenue Law';
 if (!settings.vcAddr) settings.vcAddr = 'District & Sessions Court, Muzaffarnagar & Jansath';
 if (!settings.vcDesign) settings.vcDesign = 1;
-if (!settings.reminderSound) settings.reminderSound = 'chime';
+if (!settings.reminderSound || settings.reminderSound === 'chime') settings.reminderSound = 'bell';
 storeSet('sarthi_v3_settings', settings);
 
 let tasks = storeGet('sarthi_v3_tasks', []);
@@ -101,23 +98,26 @@ let localHolidays = storeGet('asr_v5_local_holidays', {});
 let chamberDirectory = storeGet('asr_v7_directory', []);
 let chatHistory = storeGet('sarthi_v3_chat', []);
 let waSentMap = storeGet('asr_v8_wa_sent', {});
+let notifiedHistory = storeGet('asr_v10_notified', {});
 
 let activeTab = 'home', diaryFilter = 'all', actCategoryFilter = 'all';
 let modalTaskId = null, editTaskId = null, activeFeePayId = null, activeCaseDocsId = null, pendingBareActId = null;
 let sharedFilesBuffer = [], deferredInstallPrompt = null, savedPdfIds = new Set(), bulkParsedCases = [];
 let calMonth = 0, selectedCalIso = '2027-01-26';
+let pageTimers = [];
 
-// ==================== 3. INDEXEDDB OFFLINE VAULT ====================
+// ==================== 3. INDEXEDDB OFFLINE VAULT (v2 WITH REMINDERS SYNC) ====================
 let vaultDB = null;
 function openVaultDB() {
   return new Promise((resolve) => {
     if (vaultDB) { resolve(vaultDB); return; }
     if (!('indexedDB' in window)) { resolve(null); return; }
-    const req = indexedDB.open('ASR_EJunior_Vault', 1);
+    const req = indexedDB.open('ASR_EJunior_Vault', 2);
     req.onupgradeneeded = (e) => {
       const db = e.target.result;
       if (!db.objectStoreNames.contains('bare_acts')) db.createObjectStore('bare_acts', { keyPath: 'id' });
       if (!db.objectStoreNames.contains('case_docs')) db.createObjectStore('case_docs', { keyPath: 'docId' });
+      if (!db.objectStoreNames.contains('reminders_sync')) db.createObjectStore('reminders_sync', { keyPath: 'key' });
     };
     req.onsuccess = (e) => { vaultDB = e.target.result; resolve(vaultDB); };
     req.onerror = () => resolve(null);
@@ -185,7 +185,6 @@ function checkDateHolidayBanner(inputId, warnBoxId) {
   } else { box.innerHTML = ''; }
 }
 
-// 2:00 PM Same-Day Pending Date Demand Rule
 function isDateUpdatePending(t) {
   if (!t || t.status !== 'pending' || t.repeat !== 'once' || t.type === 'expiry') return false;
   const today = todayStr(0);
@@ -274,7 +273,7 @@ function showToast(msg) {
   box.textContent = msg;
   box.style.display = 'block';
   clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => { box.style.display = 'none'; }, 3100);
+  window._toastTimer = setTimeout(() => { box.style.display = 'none'; }, 3500);
 }
 
 function applyTheme() {
@@ -295,7 +294,6 @@ function setTheme(themeKey) {
   applyTheme();
   showToast('Theme: ' + THEME_META[themeKey].label);
 }
-
 function openThemeModal() { applyTheme(); openModal('themeModal'); }
 
 function applyFontSize() {
@@ -321,10 +319,37 @@ window.addEventListener('popstate', () => {
 function stayInApp() { document.getElementById('exitConfirmModal').classList.remove('open'); pushBackGuard(); }
 function confirmExitApp() { allowRealExit = true; document.getElementById('exitConfirmModal').classList.remove('open'); history.go(-2); setTimeout(() => window.close(), 150); }
 
-// ==================== 7. PWA, PHONE NOTIFICATIONS & GENTLE REMINDER SOUND ENGINE ====================
+// ==================== 7. REAL ANDROID DROP-DOWN NOTIFICATION & TEMPLE BELL ENGINE ====================
+let swRegPromise = null;
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  navigator.serviceWorker.register('./sw.js').catch(() => {});
+  swRegPromise = navigator.serviceWorker.register('./sw.js').then(async (reg) => {
+    // Register Periodic Background Sync if browser supports it
+    try {
+      if ('periodicSync' in reg) {
+        const st = await navigator.permissions.query({ name: 'periodic-background-sync' });
+        if (st.state === 'granted') {
+          await reg.periodicSync.register('asr-reminder-check', { minInterval: 15 * 60 * 1000 });
+        }
+      }
+    } catch (e) {}
+    return reg;
+  }).catch(() => null);
+
+  // Listen for SW messages (Play Temple Bell or Mark Task Done from Tray Action)
+  navigator.serviceWorker.addEventListener('message', (ev) => {
+    const data = ev.data || {};
+    if (data.type === 'REMINDER_FIRED') {
+      playReminderSound();
+      if (data.tagKey) {
+        notifiedHistory[data.tagKey] = true;
+        storeSet('asr_v10_notified', notifiedHistory);
+      }
+    } else if (data.type === 'MARK_TASK_DONE' && data.taskId) {
+      markDone(Number(data.taskId));
+    }
+  });
 }
+
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault(); deferredInstallPrompt = e;
   document.getElementById('installBanner').style.display = 'flex';
@@ -334,7 +359,7 @@ window.addEventListener('beforeinstallprompt', (e) => {
   };
 });
 
-// Pre-warm WebAudio context on first touch so reminder sound plays smoothly without browser block
+// Pre-warm WebAudio context on first user interaction
 let sharedAudioCtx = null;
 function unlockAudioEngine() {
   try {
@@ -346,8 +371,9 @@ function unlockAudioEngine() {
 }
 window.addEventListener('pointerdown', unlockAudioEngine, { once: true });
 
+// Authentic Soothing Temple Bell (मंदिर की हल्की मधुर घंटी) & Soft Executive Chime
 function playReminderSound(forceType = null) {
-  const mode = forceType || settings.reminderSound || 'chime';
+  const mode = forceType || settings.reminderSound || 'bell';
   if (mode === 'mute') return;
   try {
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -356,21 +382,8 @@ function playReminderSound(forceType = null) {
     if (ctx.state === 'suspended') ctx.resume();
     const now = ctx.currentTime;
 
-    if (mode === 'bell') {
-      // Gentle resonant temple bell (soft harmonics, soothing decay)
-      [528, 1056, 1584].forEach((freq, idx) => {
-        const osc = ctx.createOscillator(), gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, now);
-        const amp = idx === 0 ? 0.14 : (idx === 1 ? 0.05 : 0.025);
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(amp, now + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.45);
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(now); osc.stop(now + 1.5);
-      });
-    } else {
-      // Soft Executive Chime (pleasant 4-note rising chord)
+    if (mode === 'chime') {
+      // Soft Executive 4-Note Chime
       [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
         const osc = ctx.createOscillator(), gain = ctx.createGain();
         osc.type = 'triangle';
@@ -378,59 +391,210 @@ function playReminderSound(forceType = null) {
         osc.frequency.setValueAtTime(freq, t0);
         gain.gain.setValueAtTime(0.001, t0);
         gain.gain.linearRampToValueAtTime(0.11, t0 + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0008, t0 + 0.45);
+        gain.gain.exponentialRampToValueAtTime(0.0008, t0 + 0.55);
         osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(t0); osc.stop(t0 + 0.48);
+        osc.start(t0); osc.stop(t0 + 0.6);
+      });
+    } else {
+      // Realistic Gentle Brass Temple Bell (मंदिर की हल्की मधुर घंटी — 2 soft strikes)
+      const strikes = [0, 0.72];
+      const partials = [
+        { ratio: 1.0,  amp: 0.16, decay: 2.2 },
+        { ratio: 2.0,  amp: 0.08, decay: 1.6 },
+        { ratio: 2.76, amp: 0.045, decay: 1.2 },
+        { ratio: 4.07, amp: 0.022, decay: 0.8 }
+      ];
+      const baseFreq = 587.33; // D5 warm brass resonance
+      strikes.forEach((offset, sIdx) => {
+        const t0 = now + offset;
+        const scale = sIdx === 0 ? 1 : 0.65;
+        partials.forEach((p) => {
+          const osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(baseFreq * p.ratio, t0);
+          gain.gain.setValueAtTime(0.0005, t0);
+          gain.gain.linearRampToValueAtTime(p.amp * scale, t0 + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0004, t0 + p.decay);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(t0); osc.stop(t0 + p.decay + 0.05);
+        });
       });
     }
   } catch (e) {}
 }
 
-async function fireSystemNotification(title, body) {
+// Always ensure notification permission when user adds a reminder!
+async function ensureNotificationPermission(silent = false) {
+  unlockAudioEngine();
+  if (!('Notification' in window)) return 'unsupported';
+  if (Notification.permission === 'granted') return 'granted';
+  if (Notification.permission === 'denied') {
+    if (!silent) showToast('Chrome Settings → Notifications में जाकर ASR Smart Junior को Allow करें।');
+    return 'denied';
+  }
+  try {
+    const res = await Notification.requestPermission();
+    if (res === 'granted' && !silent) showToast('Phone Notifications enabled!');
+    else if (res === 'denied' && !silent) showToast('Notifications blocked — allow in Chrome Site Settings.');
+    return res;
+  } catch (e) { return 'default'; }
+}
+
+// Sync all reminders to IndexedDB + Service Worker AND schedule exact local timers
+async function syncRemindersToSW() {
+  try {
+    await dbPut('reminders_sync', { key: 'tasks', value: tasks });
+    await dbPut('reminders_sync', { key: 'settings', value: { courtBriefTime: settings.courtBriefTime || '17:00', reminderSound: settings.reminderSound || 'bell' } });
+    if ('serviceWorker' in navigator) {
+      const reg = await navigator.serviceWorker.ready;
+      const target = reg.active || navigator.serviceWorker.controller;
+      if (target) {
+        target.postMessage({
+          type: 'SYNC_REMINDERS',
+          tasks,
+          settings: { courtBriefTime: settings.courtBriefTime || '17:00', reminderSound: settings.reminderSound || 'bell' }
+        });
+      }
+    }
+  } catch (e) {}
+  scheduleExactPageTimers();
+}
+
+async function fireSystemNotification(title, body, taskId = null, tagKey = null) {
   playReminderSound();
-  if (navigator.vibrate) { try { navigator.vibrate([180, 90, 180]); } catch (e) {} }
+  if (navigator.vibrate) { try { navigator.vibrate([200, 90, 200, 90, 260]); } catch (e) {} }
+
+  if (tagKey) {
+    notifiedHistory[tagKey] = true;
+    storeSet('asr_v10_notified', notifiedHistory);
+  }
+
   try {
     if ('Notification' in window && Notification.permission === 'granted') {
       if ('serviceWorker' in navigator) {
         const reg = await navigator.serviceWorker.ready;
+        if (reg && reg.active) {
+          reg.active.postMessage({ type: 'SHOW_NOW', title, body, taskId, tag: tagKey || ('asr-' + Date.now()) });
+          return true;
+        }
         if (reg && reg.showNotification) {
           await reg.showNotification(title, {
-            body,
-            icon: 'icon-192.png',
-            badge: 'icon-192.png',
-            vibrate: [180, 90, 180],
-            tag: 'asr-rem-' + Date.now(),
-            renotify: true,
+            body, icon: './icon-192.png', badge: './icon-192.png',
+            vibrate: [200, 90, 200], tag: tagKey || ('asr-' + Date.now()),
+            renotify: true, requireInteraction: true,
             silent: settings.reminderSound === 'mute'
           });
           return true;
         }
       }
-      new Notification(title, { body, icon: 'icon-192.png' });
+      new Notification(title, { body, icon: './icon-192.png' });
       return true;
     }
   } catch (e) {}
-  showToast(`${title}: ${body}`);
   return false;
 }
 
+// Upgraded Test Alert & Sound: plays Temple Bell + sends immediate drop-down notification + 5-sec delayed background test!
 async function testPhoneNotification() {
   unlockAudioEngine();
-  if (!('Notification' in window)) {
-    playReminderSound();
-    showToast('Sound tested! Lock-screen alerts work best via Calendar Alarm.');
+  const perm = await ensureNotificationPermission(false);
+  playReminderSound();
+
+  if (perm !== 'granted') {
+    showToast('फोन के Chrome → Site Settings → Notifications में जाकर Allow करें!');
     return;
   }
-  let perm = Notification.permission;
-  if (perm !== 'granted') perm = await Notification.requestPermission();
-  if (perm === 'granted') {
-    await fireSystemNotification('ASR Smart Junior Reminder', 'आपका रिमाइंडर नोटिफिकेशन और मधुर ध्वनि बिल्कुल सही काम कर रही है।');
-    showToast('Notification & gentle sound sent!');
-  } else {
-    playReminderSound();
-    showToast('Allow Notifications in Chrome Site Settings for lock-screen banner.');
+
+  // 1. Immediate notification in phone's top drop-down tray
+  await fireSystemNotification(
+    'ASR Smart Junior — Temple Bell Active',
+    'यह नोटिफिकेशन आपके फोन के ड्रॉप-डाउन मेनू में आ गया है। 5 सेकंड बाद एक और बैकग्राउंड टेस्ट आएगा।',
+    null,
+    'asr-test-now-' + Date.now()
+  );
+
+  // 2. Also schedule a 5-second delayed notification directly inside sw.js so user can minimize app & test!
+  try {
+    if ('serviceWorker' in navigator) {
+      const reg = await navigator.serviceWorker.ready;
+      if (reg && reg.active) {
+        reg.active.postMessage({ type: 'TEST_DELAYED', delayMs: 5000 });
+        showToast('घंटी बजी! अब 5 सेकंड के लिए ऐप मिनिमाइज़ करें — ड्रॉप-डाउन में टेस्ट आएगा।');
+        return;
+      }
+    }
+  } catch (e) {}
+  showToast('Notification sent to phone drop-down menu!');
+}
+
+// Exact millisecond foreground scheduler (backup to sw.js, shares same tagKey so zero duplicates)
+function scheduleExactPageTimers() {
+  pageTimers.forEach((id) => clearTimeout(id));
+  pageTimers = [];
+
+  const now = new Date();
+  const today = todayStr(0);
+  const nowMs = now.getTime();
+
+  for (const t of tasks) {
+    if (!t || t.status !== 'pending') continue;
+    if (t.repeat !== 'once' && t.lastCompletedDate === today) continue;
+    if (!isTaskDueOnDate(t, now)) continue;
+
+    const [th, tm] = (t.time || '09:00').split(':').map(Number);
+    const target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), th || 0, tm || 0, 0, 0);
+    const diffMs = target.getTime() - nowMs;
+    const key = `t_${t.id}_${today}_${t.time || '09:00'}`;
+    if (notifiedHistory[key]) continue;
+
+    const subtitle = t.court
+      ? `${t.title} (${t.court}) — ${formatTime12(t.time || '09:00')}`
+      : `${t.title} — ${formatTime12(t.time || '09:00')}`;
+
+    if (diffMs <= 1500 && diffMs >= -30 * 60 * 1000) {
+      fireSystemNotification('ASR Smart Junior Reminder', subtitle, t.id, key);
+    } else if (diffMs > 1500 && diffMs <= 6 * 60 * 60 * 1000) {
+      const tid = setTimeout(() => {
+        if (notifiedHistory[key]) return;
+        const fresh = tasks.find(x => x.id === t.id);
+        if (!fresh || fresh.status !== 'pending') return;
+        fireSystemNotification('ASR Smart Junior Reminder', subtitle, t.id, key);
+      }, diffMs);
+      pageTimers.push(tid);
+    }
   }
 }
+
+function checkDueRemindersNow() {
+  const now = new Date();
+  const hhmm = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+  const today = todayStr(0);
+
+  if (hhmm === '14:00' && !notifiedHistory['2pm_' + today]) {
+    renderDashboard(); renderDemandAndQueues(); renderDiary();
+    const pendingCnt = tasks.filter(isDateUpdatePending).length;
+    if (pendingCnt > 0) fireSystemNotification('2:00 PM Pending Court Dates', `${pendingCnt} मुकदमे की अगली तारीख भरना बाकी है।`, null, '2pm_' + today);
+  }
+
+  const briefTime = settings.courtBriefTime || '17:00';
+  if (hhmm === briefTime && !notifiedHistory['brief_' + today]) {
+    fireSystemNotification(`${formatTime12(briefTime)} Cause List`, getCourtListPlainText().slice(0, 180), null, 'brief_' + today);
+  }
+
+  scheduleExactPageTimers();
+  try {
+    if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+      navigator.serviceWorker.controller.postMessage({ type: 'HEARTBEAT_CHECK' });
+    }
+  } catch (e) {}
+}
+
+setInterval(checkDueRemindersNow, 15000);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) {
+    renderDashboard(); renderDemandAndQueues(); checkDueRemindersNow();
+  }
+});
 
 // ==================== 8. DATE & 7 WORKING DAYS HELPERS ====================
 const EN_DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -490,45 +654,6 @@ function openGoogleCalendarDirect(title, isoDate, hhmm, repeatCode, details) {
 function openDailyCourtInGoogleCal() { openGoogleCalendarDirect('ASR Smart Junior: Review Next 7 Working Days Schedule', todayStr(0), settings.courtBriefTime || '17:00', 'daily', 'Creation Of Rajvardhan And Associates'); }
 function open2PMAlarmInGoogleCal() { openGoogleCalendarDirect('ASR Smart Junior: 2:00 PM — आज की कोर्ट तारीखें अपडेट करें', todayStr(0), '14:00', 'daily', 'आज के मुकदमों की अगली तारीख ASR Smart Junior में दर्ज करें।'); }
 function addTaskToGoogleCal(id) { const t = tasks.find(x => x.id === id); if (!t) return; openGoogleCalendarDirect(t.title, t.date, t.time || '10:00', t.repeat, `${t.court ? 'Court: ' + t.court + ' | ' : ''}${t.person ? 'Client: ' + t.person : ''}`); }
-
-// Automatic Reminder Notification + 2:00 PM Pending-Date Poller (every 15 seconds)
-let notifiedSet = new Set();
-function checkDueRemindersNow() {
-  const now = new Date();
-  const hhmm = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
-  const today = todayStr(0), nowMins = now.getHours() * 60 + now.getMinutes();
-
-  if (hhmm === '14:00' && !notifiedSet.has('2pm_' + today)) {
-    notifiedSet.add('2pm_' + today);
-    renderDashboard(); renderDemandAndQueues(); renderDiary();
-    const pendingCnt = tasks.filter(isDateUpdatePending).length;
-    if (pendingCnt > 0) fireSystemNotification('2:00 PM Pending Dates', `${pendingCnt} मुकदमे की अगली तारीख भरना बाकी है।`);
-  }
-
-  const briefTime = settings.courtBriefTime || '17:00';
-  if (hhmm === briefTime && !notifiedSet.has('court_' + today)) {
-    notifiedSet.add('court_' + today);
-    fireSystemNotification(`${formatTime12(briefTime)} Cause List`, getCourtListPlainText().slice(0, 180));
-  }
-
-  for (const t of tasks) {
-    if (t.status !== 'pending') continue;
-    if (t.repeat !== 'once' && t.lastCompletedDate === today) continue;
-    if (!isTaskDueOnDate(t, now)) continue;
-    const [th, tm] = (t.time || '09:00').split(':').map(Number);
-    const taskMins = (th || 0) * 60 + (tm || 0);
-    const key = `t_${t.id}_${today}`;
-    if (nowMins >= taskMins && nowMins <= taskMins + 10 && !notifiedSet.has(key)) {
-      notifiedSet.add(key);
-      const subtitle = t.court ? `${t.title} (${t.court}) — ${formatTime12(t.time || '09:00')}` : `${t.title} (${formatTime12(t.time || '09:00')})`;
-      fireSystemNotification('ASR Smart Junior Reminder', subtitle);
-    }
-  }
-}
-setInterval(checkDueRemindersNow, 15000);
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) { renderDashboard(); renderDemandAndQueues(); checkDueRemindersNow(); }
-});
 
 // ==================== 9. NAVIGATION, OMNI BAR & SMART SHEET ====================
 function openModal(id) { document.getElementById(id).classList.add('open'); pushBackGuard(); }
@@ -691,8 +816,9 @@ function renderBulkPreview() {
     <button class="btn btn-primary btn-full" onclick="saveAllBulkCases()">Save All ${bulkParsedCases.length} Cases in 1 Click</button>`;
 }
 function removeBulkRow(idx) { bulkParsedCases.splice(idx, 1); renderBulkPreview(); }
-function saveAllBulkCases() {
+async function saveAllBulkCases() {
   if (!bulkParsedCases.length) return;
+  await ensureNotificationPermission(true);
   const nowId = Date.now();
   bulkParsedCases.forEach((c, idx) => {
     const dt = /^\d{4}-\d{2}-\d{2}$/.test(c.date || '') ? c.date : todayStr(0);
@@ -710,6 +836,7 @@ function saveAllBulkCases() {
   document.getElementById('bulkRawText').value = '';
   closeModal('bulkCaseModal');
   renderDashboard(); renderDemandAndQueues(); render7DayCourtPreview(); renderDiary(); refreshClientDropdowns();
+  syncRemindersToSW();
   showToast(`${cnt} मुकदमे एक साथ डायरी में सहेजे गए!`);
 }
 
@@ -852,7 +979,7 @@ function renderDashboard() {
 function toggleDailyHabit(id) {
   const t = tasks.find(x => x.id === id); if (!t) return;
   const today = todayStr(0); t.lastCompletedDate = (t.lastCompletedDate === today) ? null : today;
-  storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDiary();
+  storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDiary(); syncRemindersToSW();
 }
 
 function openAddTaskModal(defaultType = 'court', presetDate = null) {
@@ -865,15 +992,17 @@ function openAddTaskModal(defaultType = 'court', presetDate = null) {
 }
 function onTypeChange() { document.getElementById('courtExtraFields').style.display = document.getElementById('tType').value === 'court' ? 'block' : 'none'; }
 
-function addTaskFromForm() {
+async function addTaskFromForm() {
   const title = document.getElementById('tTitle').value.trim(); if (!title) { showToast('Enter title.'); return; }
+  const perm = await ensureNotificationPermission(false);
   const dateVal = document.getElementById('tDate').value || todayStr(0), stageVal = document.getElementById('tStage').value.trim();
+  const timeVal = document.getElementById('tTime').value || '10:00';
   tasks.push({
     id: Date.now(), type: document.getElementById('tType').value, repeat: document.getElementById('tRepeat').value,
     title, court: document.getElementById('tCourt').value.trim(), caseNo: document.getElementById('tCaseNo').value.trim(),
     section: document.getElementById('tSection').value.trim(), stage: stageVal,
     oppName: document.getElementById('tOppName').value.trim(), oppPhone: document.getElementById('tOppPhone').value.trim(),
-    date: dateVal, time: document.getElementById('tTime').value || '10:00',
+    date: dateVal, time: timeVal,
     person: document.getElementById('tPerson').value.trim(), phone: document.getElementById('tPhone').value.trim(),
     status: 'pending', lastCompletedDate: null, history: [{ date: dateVal, stage: stageVal || 'Initial Entry' }]
   });
@@ -881,7 +1010,8 @@ function addTaskFromForm() {
   ['tTitle', 'tCourt', 'tCaseNo', 'tSection', 'tStage', 'tOppName', 'tOppPhone', 'tPerson', 'tPhone'].forEach(id => document.getElementById(id).value = '');
   closeModal('addTaskModal');
   renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview(); refreshClientDropdowns();
-  showToast('Saved to Advocate Diary!');
+  await syncRemindersToSW();
+  showToast(perm === 'granted' ? `Saved! Phone notification scheduled for ${formatTime12(timeVal)}.` : 'Saved! Enable Notifications in Chrome Settings for tray alerts.');
 }
 
 function openEditTaskModal(id) {
@@ -910,7 +1040,7 @@ function saveEditTask() {
   t.phone = document.getElementById('edPhone').value.trim();
   storeSet('sarthi_v3_tasks', tasks); closeModal('editTaskModal');
   renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview(); refreshClientDropdowns();
-  showToast('Entry updated!');
+  syncRemindersToSW(); showToast('Entry updated!');
 }
 function openNextDateModal(id) {
   const t = tasks.find(x => x.id === id); if (!t) return;
@@ -930,11 +1060,12 @@ function confirmNextDate() {
   t.history = t.history || []; t.history.push({ date: nd, stage: note || 'Next Date Fixed' });
   t.date = nd; if (note) t.stage = note; t.status = 'pending';
   storeSet('sarthi_v3_tasks', tasks); closeModal('nextDateModal');
-  renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview(); showToast('अगली तारीख अपडेट हो गई!');
+  renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview(); syncRemindersToSW();
+  showToast('अगली तारीख अपडेट हो गई!');
 }
-function markDone(id) { const t = tasks.find(x => x.id === id); if (!t) return; if (t.repeat !== 'once') t.lastCompletedDate = todayStr(0); else t.status = 'done'; storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview(); }
-function restoreTask(id) { const t = tasks.find(x => x.id === id); if (!t) return; t.status = 'pending'; t.lastCompletedDate = null; storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview(); }
-function deleteTask(id) { if (!confirm('Delete permanently?')) return; tasks = tasks.filter(x => x.id !== id); storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview(); refreshClientDropdowns(); }
+function markDone(id) { const t = tasks.find(x => x.id === id); if (!t) return; if (t.repeat !== 'once') t.lastCompletedDate = todayStr(0); else t.status = 'done'; storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview(); syncRemindersToSW(); }
+function restoreTask(id) { const t = tasks.find(x => x.id === id); if (!t) return; t.status = 'pending'; t.lastCompletedDate = null; storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview(); syncRemindersToSW(); }
+function deleteTask(id) { if (!confirm('Delete permanently?')) return; tasks = tasks.filter(x => x.id !== id); storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview(); refreshClientDropdowns(); syncRemindersToSW(); }
 function toggleMorePanel(id) { const el = document.getElementById('more_' + id); if (el) el.classList.toggle('open'); }
 function toggleHistory(id) { const el = document.getElementById('hist_' + id); if (el) el.classList.toggle('open'); }
 function filterDiary(f, btn) { diaryFilter = f; document.querySelectorAll('#diaryFilterChips .chip').forEach(c => c.classList.remove('active-filter')); if (btn) btn.classList.add('active-filter'); renderDiary(); }
@@ -951,7 +1082,6 @@ async function renderCaseDocsList() { const mine = (await dbGetAll('case_docs'))
 async function deleteCaseDoc(docId) { await dbDelete('case_docs', docId); renderCaseDocsList(); }
 async function openStoredBlob(s, k) { const rec = await dbGet(s, k); if (!rec || !rec.blob) { showToast('File not found.'); return; } window.open(URL.createObjectURL(rec.blob), '_blank'); }
 
-// MAHA-PREMIUM CASE CARDS RENDERER
 function renderDiary() {
   const list = document.getElementById('diaryList'), today = todayStr(0), in2 = todayStr(2);
   let items = diaryFilter === 'done' ? tasks.filter(t => t.status === 'done') : tasks.filter(t => t.status === 'pending');
@@ -1012,7 +1142,7 @@ function renderDiary() {
       </div>
 
       <div class="more-panel" id="more_${t.id}">
-        ${!isArc ? `<button class="btn btn-outline btn-sm" onclick="addTaskToGoogleCal(${t.id})">${SVG.bell} Alarm</button>` : ''}
+        ${!isArc ? `<button class="btn btn-outline btn-sm" onclick="addTaskToGoogleCal(${t.id})">${SVG.bell} Calendar Alarm</button>` : ''}
         ${t.type === 'court' ? `<button class="btn btn-soft btn-sm" onclick="openCaseDocsModal(${t.id})">${SVG.folder} Files</button>` : ''}
         ${t.type === 'court' && t.caseNo ? `<button class="btn btn-soft btn-sm" onclick="openECourtsCNR('${escapeHtml(t.caseNo).replace(/'/g, '')}')">${SVG.globe} eCourts</button>` : ''}
         ${histCount ? `<button class="btn btn-soft btn-sm" onclick="toggleHistory(${t.id})">${SVG.history} History (${histCount})</button>` : ''}
@@ -1083,50 +1213,26 @@ function renderVisitingCardPreview() {
   if (activeVcDesign === 1) {
     box.innerHTML = `<div class="vc-card vc-1">
       <div class="vc-top"><span class="vc-firm">Rajvardhan &amp; Associates</span><span class="vc-monogram">ASR</span></div>
-      <div>
-        <div class="vc-name">${adv}</div>
-        <div class="vc-role">${role}</div>
-      </div>
-      <div>
-        <div class="vc-row">${SVG.pin} <span>${addr}</span></div>
-        ${phone ? `<div class="vc-row">${SVG.phone} <span>${phone}</span></div>` : ''}
-      </div>
+      <div><div class="vc-name">${adv}</div><div class="vc-role">${role}</div></div>
+      <div><div class="vc-row">${SVG.pin} <span>${addr}</span></div>${phone ? `<div class="vc-row">${SVG.phone} <span>${phone}</span></div>` : ''}</div>
     </div>`;
   } else if (activeVcDesign === 2) {
     box.innerHTML = `<div class="vc-card vc-2">
       <div class="vc-top"><span class="vc-firm">Rajvardhan And Associates</span><span class="vc-monogram">EST. LAW</span></div>
-      <div>
-        <div class="vc-name">${adv}</div>
-        <div class="vc-role">${role}</div>
-      </div>
-      <div class="vc-contact-box">
-        <div class="vc-row">${SVG.pin} <span>${addr}</span></div>
-        ${phone ? `<div class="vc-row">${SVG.phone} <span>${phone}</span></div>` : ''}
-      </div>
+      <div><div class="vc-name">${adv}</div><div class="vc-role">${role}</div></div>
+      <div class="vc-contact-box"><div class="vc-row">${SVG.pin} <span>${addr}</span></div>${phone ? `<div class="vc-row">${SVG.phone} <span>${phone}</span></div>` : ''}</div>
     </div>`;
   } else if (activeVcDesign === 3) {
     box.innerHTML = `<div class="vc-card vc-3">
       <div class="vc-top"><span class="vc-monogram">ASR</span><span class="vc-firm">Rajvardhan<br>&amp; Associates</span></div>
-      <div>
-        <div class="vc-name">${adv}</div>
-        <div class="vc-role">${role}</div>
-      </div>
-      <div>
-        <div class="vc-row">${SVG.pin} <span>${addr}</span></div>
-        ${phone ? `<div class="vc-row">${SVG.phone} <span>${phone}</span></div>` : ''}
-      </div>
+      <div><div class="vc-name">${adv}</div><div class="vc-role">${role}</div></div>
+      <div><div class="vc-row">${SVG.pin} <span>${addr}</span></div>${phone ? `<div class="vc-row">${SVG.phone} <span>${phone}</span></div>` : ''}</div>
     </div>`;
   } else {
     box.innerHTML = `<div class="vc-card vc-4">
       <div class="vc-top"><span class="vc-monogram">ASR</span><span class="vc-firm">Rajvardhan And Associates</span></div>
-      <div>
-        <div class="vc-name">${adv}</div>
-        <div class="vc-role">${role}</div>
-      </div>
-      <div>
-        <div class="vc-row">${SVG.pin} <span>${addr}</span></div>
-        ${phone ? `<div class="vc-row">${SVG.phone} <span>${phone}</span></div>` : ''}
-      </div>
+      <div><div class="vc-name">${adv}</div><div class="vc-role">${role}</div></div>
+      <div><div class="vc-row">${SVG.pin} <span>${addr}</span></div>${phone ? `<div class="vc-row">${SVG.phone} <span>${phone}</span></div>` : ''}</div>
     </div>`;
   }
 }
@@ -1168,35 +1274,22 @@ function downloadVisitingCardPNG() {
     ctx.fillStyle = bar; ctx.fillRect(0, 0, W, 24);
   }
 
-  ctx.fillStyle = st.accent;
-  ctx.font = `700 34px ${st.font}`;
-  ctx.fillText('RAJVARDHAN & ASSOCIATES', 96, 150);
-
-  ctx.fillStyle = st.name;
-  ctx.font = `700 78px ${st.font}`;
-  ctx.fillText(adv, 96, 365);
-
-  ctx.fillStyle = st.accent;
-  ctx.font = '600 34px sans-serif';
-  ctx.fillText(role.toUpperCase(), 96, 435);
+  ctx.fillStyle = st.accent; ctx.font = `700 34px ${st.font}`; ctx.fillText('RAJVARDHAN & ASSOCIATES', 96, 150);
+  ctx.fillStyle = st.name; ctx.font = `700 78px ${st.font}`; ctx.fillText(adv, 96, 365);
+  ctx.fillStyle = st.accent; ctx.font = '600 34px sans-serif'; ctx.fillText(role.toUpperCase(), 96, 435);
 
   ctx.strokeStyle = st.border; ctx.globalAlpha = 0.35; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(96, 515); ctx.lineTo(W - 96, 515); ctx.stroke();
-  ctx.globalAlpha = 1;
+  ctx.beginPath(); ctx.moveTo(96, 515); ctx.lineTo(W - 96, 515); ctx.stroke(); ctx.globalAlpha = 1;
 
-  ctx.fillStyle = st.text;
-  ctx.font = '500 34px sans-serif';
+  ctx.fillStyle = st.text; ctx.font = '500 34px sans-serif';
   ctx.fillText('Chamber: ' + addr.slice(0, 72), 96, 610);
   if (phone) ctx.fillText('Contact:  ' + phone, 96, 680);
 
-  ctx.fillStyle = st.accent; ctx.globalAlpha = 0.8;
-  ctx.font = '700 26px sans-serif';
+  ctx.fillStyle = st.accent; ctx.globalAlpha = 0.8; ctx.font = '700 26px sans-serif';
   ctx.fillText('ASR SMART JUNIOR  •  CREATION OF RAJVARDHAN AND ASSOCIATES', 96, H - 84);
 
-  const a = document.createElement('a');
-  a.href = c.toDataURL('image/png');
-  a.download = `Rajvardhan_Visiting_Card_Design_${activeVcDesign}.png`;
-  a.click();
+  const a = document.createElement('a'); a.href = c.toDataURL('image/png');
+  a.download = `Rajvardhan_Visiting_Card_Design_${activeVcDesign}.png`; a.click();
   showToast('HD Visiting Card PNG saved to Downloads!');
 }
 
@@ -1210,12 +1303,7 @@ function switchAccountSub(sub, btn) {
 
 function getClientPhoneLookup() {
   const map = {};
-  tasks.forEach(t => {
-    if (t.phone) {
-      if (t.person) map[t.person.toLowerCase()] = t.phone;
-      if (t.title) map[t.title.toLowerCase()] = t.phone;
-    }
-  });
+  tasks.forEach(t => { if (t.phone) { if (t.person) map[t.person.toLowerCase()] = t.phone; if (t.title) map[t.title.toLowerCase()] = t.phone; } });
   feeLedger.forEach(f => { if (f.client && f.phone) map[f.client.toLowerCase()] = f.phone; });
   expenseLedger.forEach(e => { if (e.client && e.phone) map[e.client.toLowerCase()] = e.phone; });
   chamberDirectory.forEach(c => { if (c.name && c.phone) map[c.name.toLowerCase()] = c.phone; });
@@ -1236,7 +1324,7 @@ function getAllSavedClientNames() {
 
 function refreshClientDropdowns() {
   const arr = getAllSavedClientNames();
-  const buildOptions = (prevVal) => {
+  const buildOptions = () => {
     let html = `<option value="">-- Select Saved Client / Case --</option>`;
     arr.forEach(n => { html += `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`; });
     html += `<option value="__MISC__">Miscellaneous / फुटकर कार्य (प्रार्थना पत्र, नोटिस, सलाह आदि)</option>`;
@@ -1245,22 +1333,16 @@ function refreshClientDropdowns() {
   };
 
   ['feeClientSelect', 'expClientSelect'].forEach(selId => {
-    const sel = document.getElementById(selId);
-    if (!sel) return;
-    const prev = sel.value;
-    sel.innerHTML = buildOptions(prev);
+    const sel = document.getElementById(selId); if (!sel) return;
+    const prev = sel.value; sel.innerHTML = buildOptions();
     if ([...arr, '__MISC__', '__NEW__'].includes(prev)) sel.value = prev;
   });
 
   const stmtSel = document.getElementById('stmtClientSelect');
   if (stmtSel) {
-    const prevS = stmtSel.value;
-    const stmtNames = [...arr];
-    if (feeLedger.some(f => f.client === 'Miscellaneous') || expenseLedger.some(e => e.client === 'Miscellaneous')) {
-      stmtNames.push('Miscellaneous');
-    }
-    stmtSel.innerHTML = `<option value="">-- Select Client / Case --</option>` +
-      stmtNames.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+    const prevS = stmtSel.value, stmtNames = [...arr];
+    if (feeLedger.some(f => f.client === 'Miscellaneous') || expenseLedger.some(e => e.client === 'Miscellaneous')) stmtNames.push('Miscellaneous');
+    stmtSel.innerHTML = `<option value="">-- Select Client / Case --</option>` + stmtNames.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
     if (stmtNames.includes(prevS)) stmtSel.value = prevS;
   }
 }
@@ -1270,10 +1352,8 @@ function onFeeClientSelectChange() {
   document.getElementById('feeMiscBox').classList.toggle('open', val === '__MISC__');
   document.getElementById('feeNewClientBox').style.display = val === '__NEW__' ? 'block' : 'none';
   document.getElementById('feePaidLabel').textContent = val === '__MISC__' ? 'Received Fee — प्राप्त फीस (मैन्युअल भरें ₹)' : 'Received Now (प्राप्त फीस ₹)';
-
   if (val && val !== '__MISC__' && val !== '__NEW__') {
-    const ph = getClientPhoneLookup()[val.toLowerCase()];
-    if (ph) document.getElementById('feePhone').value = ph;
+    const ph = getClientPhoneLookup()[val.toLowerCase()]; if (ph) document.getElementById('feePhone').value = ph;
   }
 }
 
@@ -1281,10 +1361,8 @@ function onExpClientSelectChange() {
   const val = document.getElementById('expClientSelect').value;
   document.getElementById('expMiscBox').classList.toggle('open', val === '__MISC__');
   document.getElementById('expNewClientBox').style.display = val === '__NEW__' ? 'block' : 'none';
-
   if (val && val !== '__MISC__' && val !== '__NEW__') {
-    const ph = getClientPhoneLookup()[val.toLowerCase()];
-    if (ph) document.getElementById('expPhone').value = ph;
+    const ph = getClientPhoneLookup()[val.toLowerCase()]; if (ph) document.getElementById('expPhone').value = ph;
   }
 }
 
@@ -1305,25 +1383,19 @@ function addFeeEntry() {
     const desc = document.getElementById('feeMiscDesc').value.trim();
     const person = document.getElementById('feeMiscPerson').value.trim();
     if (!desc && !person) { showToast('Miscellaneous में कार्य / प्रार्थना पत्र का विवरण लिखें।'); return; }
-    client = 'Miscellaneous';
-    miscDetail = [desc, person].filter(Boolean).join(' — ');
+    client = 'Miscellaneous'; miscDetail = [desc, person].filter(Boolean).join(' — ');
     if (!note) note = miscDetail;
   } else if (selVal === '__NEW__') {
     client = document.getElementById('feeClientNew').value.trim();
     if (!client) { showToast('नए क्लाइंट या केस का नाम लिखें।'); return; }
-  } else if (selVal) {
-    client = selVal;
-  } else {
-    showToast('पहले ड्रॉपडाउन से क्लाइंट या Miscellaneous चुनें।');
-    return;
-  }
+  } else if (selVal) { client = selVal; }
+  else { showToast('पहले ड्रॉपडाउन से क्लाइंट या Miscellaneous चुनें।'); return; }
 
   const totalFee = Number(document.getElementById('feeTotal').value || 0);
   const receivedFee = Number(document.getElementById('feePaid').value || 0);
   const date = document.getElementById('feeDate').value || todayStr(0);
   const mode = document.getElementById('feeMode').value;
   const phone = document.getElementById('feePhone').value.trim();
-
   if (!totalFee && !receivedFee) { showToast('प्राप्त फीस या कुल फीस की राशि भरें।'); return; }
   const finalTotal = totalFee > 0 ? totalFee : receivedFee;
 
@@ -1391,7 +1463,6 @@ function pickExpType(label, btn) { document.querySelectorAll('#expPresetChips .c
 function addExpenseEntry() {
   const selVal = document.getElementById('expClientSelect').value;
   let client = '', miscDetail = '';
-
   if (selVal === '__MISC__') {
     miscDetail = document.getElementById('expMiscDesc').value.trim();
     if (!miscDetail) { showToast('Miscellaneous कार्य / व्यक्ति का नाम लिखें।'); return; }
@@ -1399,12 +1470,8 @@ function addExpenseEntry() {
   } else if (selVal === '__NEW__') {
     client = document.getElementById('expClientNew').value.trim();
     if (!client) { showToast('नए क्लाइंट या केस का नाम लिखें।'); return; }
-  } else if (selVal) {
-    client = selVal;
-  } else {
-    showToast('पहले ड्रॉपडाउन से क्लाइंट या Miscellaneous चुनें।');
-    return;
-  }
+  } else if (selVal) { client = selVal; }
+  else { showToast('पहले ड्रॉपडाउन से क्लाइंट या Miscellaneous चुनें।'); return; }
 
   const head = document.getElementById('expHead').value.trim();
   const amount = Number(document.getElementById('expAmt').value || 0);
@@ -1416,9 +1483,7 @@ function addExpenseEntry() {
   expenseLedger.unshift({ id: Date.now(), client, miscDetail, phone, head, amount, date, status });
   storeSet('asr_v5_expenses', expenseLedger);
 
-  ['expClientNew', 'expMiscDesc', 'expAmt', 'expPhone'].forEach(id => {
-    const el = document.getElementById(id); if (el) el.value = '';
-  });
+  ['expClientNew', 'expMiscDesc', 'expAmt', 'expPhone'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
   document.getElementById('expDate').value = todayStr(0);
   document.getElementById('expClientSelect').value = '';
   onExpClientSelectChange();
@@ -1804,8 +1869,8 @@ function populateGroqDropdown(list) {
   sel.value = (list || []).includes(cur) ? cur : 'auto';
 }
 
-// ==================== 18. INSTANT LOCAL + STREAMING CHAT ====================
-function tryLocalCommand(text) {
+// ==================== 18. SMART INSTANT LOCAL (SUPPORTS "2 मिनट बाद", "7 बजकर 5 मिनट") + STREAMING CHAT ====================
+async function tryLocalCommand(text) {
   const raw = (text || '').trim(), low = raw.toLowerCase();
   const secMatch = low.match(/\b(ipc|bns|crpc|bnss|iea|bsa)\s*(\d+[a-z]?)\b/i);
   if (secMatch && raw.length < 40) {
@@ -1822,23 +1887,68 @@ function tryLocalCommand(text) {
     const tot = getAccountTotals();
     return { handled: true, reply: `चैंबर खाता सारांश:\n• प्राप्त फीस: ₹${tot.feeRec.toLocaleString('en-IN')}\n• बकाया फीस: ₹${tot.feeDue.toLocaleString('en-IN')}\n• प्राप्त खर्चा: ₹${tot.expRec.toLocaleString('en-IN')}\n• बकाया खर्चा: ₹${tot.expDue.toLocaleString('en-IN')}\n\nकुल बकाया: ₹${tot.grandDue.toLocaleString('en-IN')}` };
   }
-  if (/(remind|रिमाइंडर|याद दिला|अलार्म|दवाई)/i.test(raw) && !low.includes('show') && !low.includes('दिखा') && raw.length < 130) {
-    const isDaily = /(daily|every day|रोज|रोज़|प्रतिदिन|हर दिन)/i.test(raw), isTmrw = /(tomorrow|कल)/i.test(raw);
-    const timeM = raw.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm|बजे)?/i);
-    let hh = 9, mm = 0;
-    if (timeM) {
-      hh = parseInt(timeM[1], 10); mm = parseInt(timeM[2] || '0', 10);
-      const mer = (timeM[3] || '').toLowerCase();
-      if (mer === 'pm' && hh < 12) hh += 12; if (mer === 'am' && hh === 12) hh = 0;
-      if (!mer && /(शाम|evening|रात|night)/i.test(raw) && hh < 12) hh += 12;
+  if (/(remind|रिमाइंडर|याद दिला|अलार्म|दवाई)/i.test(raw) && !low.includes('show') && !low.includes('दिखा') && raw.length < 150) {
+    const perm = await ensureNotificationPermission(true);
+    const isDaily = /(daily|every day|रोज|रोज़|प्रतिदिन|हर दिन)/i.test(raw);
+    const isTmrw = /(tomorrow|कल)/i.test(raw);
+
+    let dateVal = isTmrw ? todayStr(1) : todayStr(0);
+    let timeStr = '';
+
+    // Support relative time: "2 मिनट बाद" / "in 5 minutes" / "5 min baad"
+    const relMinM = raw.match(/(?:in\s+)?(\d{1,3})\s*(?:minutes?|mins?|मिनट)\s*(?:बाद|baad|later)?/i);
+    // Support Hindi "7 बजकर 15 मिनट"
+    const hiTimeM = raw.match(/(\d{1,2})\s*बजकर\s*(\d{1,2})\s*मिनट/i);
+    // Support standard "7:15 pm" / "8 बजे" / "19:30"
+    const stdTimeM = raw.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm|बजे)?/i);
+
+    if (relMinM && /(बाद|baad|later|in\s+\d+)/i.test(raw)) {
+      const minsAdd = Math.max(1, parseInt(relMinM[1], 10));
+      const dt = new Date(Date.now() + minsAdd * 60000);
+      dateVal = formatDateObj(dt);
+      timeStr = `${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
+    } else if (hiTimeM) {
+      let hh = parseInt(hiTimeM[1], 10), mm = parseInt(hiTimeM[2], 10);
+      if (/(शाम|evening|रात|night|दोपहर|pm)/i.test(raw) && hh < 12) hh += 12;
+      timeStr = `${String(Math.min(23, hh)).padStart(2, '0')}:${String(Math.min(59, mm)).padStart(2, '0')}`;
+    } else if (stdTimeM) {
+      let hh = parseInt(stdTimeM[1], 10), mm = parseInt(stdTimeM[2] || '0', 10);
+      const mer = (stdTimeM[3] || '').toLowerCase();
+      if (mer === 'pm' && hh < 12) hh += 12;
+      if (mer === 'am' && hh === 12) hh = 0;
+      if (!mer && /(शाम|evening|रात|night|दोपहर)/i.test(raw) && hh < 12) hh += 12;
+      timeStr = `${String(Math.min(23, hh)).padStart(2, '0')}:${String(Math.min(59, mm)).padStart(2, '0')}`;
+    } else {
+      const dt = new Date(Date.now() + 5 * 60000);
+      timeStr = `${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
     }
-    const timeStr = `${String(Math.min(23, hh)).padStart(2, '0')}:${String(Math.min(59, mm)).padStart(2, '0')}`;
-    const dateVal = isTmrw ? todayStr(1) : todayStr(0), typeVal = /(medicine|tablet|दवा|दवाई)/i.test(raw) ? 'medicine' : 'life';
-    let cleanTitle = raw.replace(/(remind me to|set a|add a|daily|reminder for|reminder|रिमाइंडर लगाओ|रिमाइंडर लगा दो|रिमाइंडर|याद दिलाओ|रोज़|रोज|कल|आज अभी|शाम|सुबह|का|की|at \d{1,2}(:\d{2})?\s*(am|pm)?|\d{1,2}(:\d{2})?\s*बजे)/gi, '').replace(/\s+/g, ' ').trim();
-    if (!cleanTitle || cleanTitle.length < 2) cleanTitle = typeVal === 'medicine' ? 'दवाई खानी है' : raw;
-    tasks.push({ id: Date.now(), type: typeVal, repeat: isDaily ? 'daily' : 'once', title: cleanTitle, court: '', stage: '', date: dateVal, time: timeStr, person: '', phone: '', status: 'pending', lastCompletedDate: null, history: [{ date: dateVal, stage: 'Instant Reminder' }] });
-    storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDemandAndQueues(); renderDiary();
-    return { handled: true, reply: `रिमाइंडर तुरंत लग गया!\n• कार्य: ${cleanTitle}\n• तारीख: ${niceDate(dateVal)}\n• समय: ${formatTime12(timeStr)}${isDaily ? ' (रोज़ाना)' : ''}\nसमय होने पर फोन नोटिफिकेशन और हल्की ध्वनि बजेगी।` };
+
+    const typeVal = /(medicine|tablet|दवा|दवाई)/i.test(raw) ? 'medicine' : 'life';
+    let cleanTitle = raw
+      .replace(/(remind me to|set a|add a|daily|reminder for|reminder|रिमाइंडर लगाओ|रिमाइंडर लगा दो|रिमाइंडर|याद दिलाओ|रोज़|रोज|कल|आज अभी|शाम|सुबह|दोपहर|रात|का|की|in\s+\d+\s*(?:minutes?|mins?)|\d+\s*मिनट\s*बाद|\d{1,2}\s*बजकर\s*\d{1,2}\s*मिनट|at\s*\d{1,2}(:\d{2})?\s*(am|pm)?|\d{1,2}(:\d{2})?\s*(am|pm|बजे)?)/gi, '')
+      .replace(/\s+/g, ' ').trim();
+    if (!cleanTitle || cleanTitle.length < 2) cleanTitle = typeVal === 'medicine' ? 'दवाई खानी है' : 'Important Reminder';
+
+    const newId = Date.now();
+    tasks.push({
+      id: newId, type: typeVal, repeat: isDaily ? 'daily' : 'once',
+      title: cleanTitle, court: '', stage: '', date: dateVal, time: timeStr,
+      person: '', phone: '', status: 'pending', lastCompletedDate: null,
+      history: [{ date: dateVal, stage: 'Instant Reminder' }]
+    });
+    storeSet('sarthi_v3_tasks', tasks);
+    renderDashboard(); renderDemandAndQueues(); renderDiary();
+    await syncRemindersToSW();
+
+    const statusLine = perm === 'granted'
+      ? 'फोन ड्रॉप-डाउन नोटिफिकेशन + मंदिर की घंटी सेट हो गई है।'
+      : 'कृपया नीचे "Enable Notifications" दबाकर फोन नोटिफिकेशन की अनुमति दें।';
+    return {
+      handled: true,
+      taskId: newId,
+      needPerm: perm !== 'granted',
+      reply: `रिमाइंडर सहेजा गया!\n• कार्य: ${cleanTitle}\n• तारीख: ${niceDate(dateVal)}\n• समय: ${formatTime12(timeStr)}${isDaily ? ' (रोज़ाना)' : ''}\n• स्थिति: ${statusLine}`
+    };
   }
   return { handled: false };
 }
@@ -1846,12 +1956,15 @@ function tryLocalCommand(text) {
 function renderChatHistory() {
   const box = document.getElementById('chatBox');
   if (!chatHistory.length) {
-    box.innerHTML = `<div class="msg msg-bot">नमस्ते! मैं <b>ASR Smart Junior</b> हूँ।<br><br>आप हिंदी या English में तुरंत काम करवा सकते हैं:<br>• <i>"रोज़ सुबह 8 बजे दवाई का रिमाइंडर लगाओ"</i><br>• <i>"आगामी 7 दिन की कोर्ट सूची दिखाओ"</i><br>• <i>"बकाया फीस और खर्चे का हिसाब बताओ"</i></div>`;
+    box.innerHTML = `<div class="msg msg-bot">नमस्ते! मैं <b>ASR Smart Junior</b> हूँ।<br><br>आप हिंदी या English में तुरंत काम करवा सकते हैं:<br>• <i>"2 मिनट बाद दवाई का रिमाइंडर लगाओ"</i><br>• <i>"आगामी 7 दिन की कोर्ट सूची दिखाओ"</i><br>• <i>"बकाया फीस और खर्चे का हिसाब बताओ"</i></div>`;
     return;
   }
   box.innerHTML = chatHistory.slice(-24).map(m => {
-    const tools = (m.role === 'bot' && m.waHref) ? `<div class="msg-tools"><a class="btn btn-wa btn-sm" href="${m.waHref}" target="_blank">${SVG.wa} Send WhatsApp</a></div>` : '';
-    return `<div class="msg ${m.role === 'user' ? 'msg-user' : 'msg-bot'}">${m.html}${tools}</div>`;
+    let tools = '';
+    if (m.role === 'bot' && m.waHref) tools += `<a class="btn btn-wa btn-sm" href="${m.waHref}" target="_blank">${SVG.wa} Send WhatsApp</a>`;
+    if (m.role === 'bot' && m.taskId) tools += `<button class="btn btn-outline btn-sm" onclick="addTaskToGoogleCal(${m.taskId})">${SVG.bell} Lock-Screen Alarm</button>`;
+    if (m.role === 'bot' && m.needPerm) tools += `<button class="btn btn-primary btn-sm" onclick="testPhoneNotification()">Enable Notifications</button>`;
+    return `<div class="msg ${m.role === 'user' ? 'msg-user' : 'msg-bot'}">${m.html}${tools ? `<div class="msg-tools">${tools}</div>` : ''}</div>`;
   }).join('');
   box.scrollTop = box.scrollHeight;
 }
@@ -1867,11 +1980,16 @@ async function sendChat(audioPart = null, displayLabel = null) {
 
   const st = document.getElementById('chatStatus');
   if (!audioPart) {
-    const localRes = tryLocalCommand(userText);
+    const localRes = await tryLocalCommand(userText);
     if (localRes.handled) {
-      chatHistory.push({ role: 'bot', html: escapeHtml(localRes.reply).replace(/\n/g, '<br>') });
+      chatHistory.push({
+        role: 'bot',
+        html: escapeHtml(localRes.reply).replace(/\n/g, '<br>'),
+        taskId: localRes.taskId || null,
+        needPerm: Boolean(localRes.needPerm)
+      });
       storeSet('sarthi_v3_chat', chatHistory.slice(-24)); renderChatHistory();
-      st.textContent = '0 सेकंड (तुरंत पूरा हुआ)।'; return;
+      st.textContent = 'तुरंत पूरा हुआ (Notification Synced)।'; return;
     }
   }
 
@@ -1905,16 +2023,24 @@ Keep replies sharp and direct. ONLY if adding a task/case, fee, expense or Whats
       displayTxt = raw.replace(match[0], '').trim();
       try { actionObj = JSON.parse(match[1].replace(/```json|```/gi, '').trim()); } catch (e) {}
     }
-    let html = escapeHtml(displayTxt || 'Done!').replace(/\n/g, '<br>'), waHref = '';
+    let html = escapeHtml(displayTxt || 'Done!').replace(/\n/g, '<br>'), waHref = '', addedTaskId = null;
     if (actionObj) {
       if (Array.isArray(actionObj.add_tasks) && actionObj.add_tasks.length) {
+        await ensureNotificationPermission(true);
         const names = [];
         for (const nt of actionObj.add_tasks) {
           if (!nt || !nt.title) continue;
-          tasks.push({ id: Date.now() + Math.floor(Math.random()*999), type: nt.type || 'life', repeat: nt.repeat || 'once', title: nt.title, court: nt.court || '', stage: nt.stage || '', date: nt.date || today, time: nt.time || '09:00', person: nt.person || '', phone: nt.phone || '', status: 'pending', lastCompletedDate: null, history: [{ date: nt.date || today, stage: nt.stage || 'Via Smart Junior' }] });
+          const nid = Date.now() + Math.floor(Math.random()*999);
+          addedTaskId = nid;
+          tasks.push({ id: nid, type: nt.type || 'life', repeat: nt.repeat || 'once', title: nt.title, court: nt.court || '', stage: nt.stage || '', date: nt.date || today, time: nt.time || '09:00', person: nt.person || '', phone: nt.phone || '', status: 'pending', lastCompletedDate: null, history: [{ date: nt.date || today, stage: nt.stage || 'Via Smart Junior' }] });
           names.push(`• ${nt.title} (${niceDate(nt.date || today)})`);
         }
-        if (names.length) { storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDemandAndQueues(); render7DayCourtPreview(); renderDiary(); refreshClientDropdowns(); html += `<br><br><b>डायरी में दर्ज:</b><br>` + escapeHtml(names.join('\n')).replace(/\n/g, '<br>'); }
+        if (names.length) {
+          storeSet('sarthi_v3_tasks', tasks);
+          renderDashboard(); renderDemandAndQueues(); render7DayCourtPreview(); renderDiary(); refreshClientDropdowns();
+          await syncRemindersToSW();
+          html += `<br><br><b>डायरी में दर्ज (नोटिफिकेशन सेट):</b><br>` + escapeHtml(names.join('\n')).replace(/\n/g, '<br>');
+        }
       }
       if (Array.isArray(actionObj.add_fees) && actionObj.add_fees.length) {
         for (const nf of actionObj.add_fees) {
@@ -1935,7 +2061,7 @@ Keep replies sharp and direct. ONLY if adding a task/case, fee, expense or Whats
         waHref = ph ? `https://wa.me/${ph}?text=${encodeURIComponent(actionObj.whatsapp_draft.message)}` : `https://wa.me/?text=${encodeURIComponent(actionObj.whatsapp_draft.message)}`;
       }
     }
-    chatHistory.push({ role: 'bot', html, waHref });
+    chatHistory.push({ role: 'bot', html, waHref, taskId: addedTaskId });
     storeSet('sarthi_v3_chat', chatHistory.slice(-24)); renderChatHistory();
     st.textContent = 'तैयार है।';
   } catch (e) {
@@ -2061,10 +2187,11 @@ function saveGeneralSettings() {
   settings.vcPhone = document.getElementById('vcPhone').value.trim();
   settings.vcAddr = document.getElementById('vcAddr').value.trim();
   settings.courtBriefTime = document.getElementById('courtBriefTime').value || '17:00';
-  settings.reminderSound = document.getElementById('reminderSoundSelect').value || 'chime';
+  settings.reminderSound = document.getElementById('reminderSoundSelect').value || 'bell';
   storeSet('sarthi_v3_settings', settings);
   render7DayCourtPreview();
-  showToast('Chamber Profile & Sound saved!');
+  syncRemindersToSW();
+  showToast('Chamber Profile & Bell Sound saved!');
 }
 
 function cleanPhone(p) { const d = (p || '').replace(/\D/g, ''); return !d ? '' : (d.length === 10 ? '91' + d : d); }
@@ -2099,7 +2226,7 @@ function importBackup(ev) {
     if (Array.isArray(obj.chamberDirectory)) { chamberDirectory = obj.chamberDirectory; storeSet('asr_v7_directory', chamberDirectory); }
     if (obj.localHolidays) { localHolidays = obj.localHolidays; storeSet('asr_v5_local_holidays', localHolidays); }
     updateHeader(); refreshClientDropdowns(); renderDashboard(); renderDemandAndQueues(); render7DayCourtPreview(); renderDiary(); renderAccountsAll(); renderBareActs(); render2027Calendar();
-    showToast('Backup restored!');
+    syncRemindersToSW(); showToast('Backup restored!');
   }).catch(() => showToast('Invalid backup file.'));
 }
 
@@ -2124,7 +2251,7 @@ document.getElementById('vcAdvName').value = settings.vcAdvName || 'Adv. Ankur S
 document.getElementById('vcRole').value = settings.vcRole || 'Advocate • Criminal, Civil & Revenue Law';
 document.getElementById('vcPhone').value = settings.vcPhone || '';
 document.getElementById('vcAddr').value = settings.vcAddr || '';
-document.getElementById('reminderSoundSelect').value = settings.reminderSound || 'chime';
+document.getElementById('reminderSoundSelect').value = settings.reminderSound || 'bell';
 toggleCustomModel();
 renderLockState();
 updateHeader();
@@ -2139,3 +2266,4 @@ renderSectionTable();
 render2027Calendar();
 runLimCalc();
 checkIncomingShare();
+syncRemindersToSW();
