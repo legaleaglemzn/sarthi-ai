@@ -1,17 +1,27 @@
-const CACHE_NAME = 'asr-smart-junior-v8';
-const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
+const CACHE_NAME = 'asr-smart-junior-v9';
+const ASSETS = [
+  './',
+  './index.html',
+  './style.css',
+  './app.js',
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png'
+];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(ASSETS))
+      .then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME && k !== 'asr-share-temp').map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME && k !== 'asr-share-temp').map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
 });
 
@@ -30,6 +40,7 @@ self.addEventListener('notificationclick', (e) => {
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
 
+  // Android Share Target (WhatsApp / Gallery / PDF Share -> ASR Smart Junior)
   if (e.request.method === 'POST' && url.searchParams.get('shared') === '1') {
     e.respondWith((async () => {
       try {
@@ -56,6 +67,8 @@ self.addEventListener('fetch', (e) => {
   }
 
   if (e.request.method !== 'GET' || url.origin !== self.location.origin) return;
+
+  // Network-first so GitHub Pages updates reflect immediately, offline fallback to Cache
   e.respondWith(
     fetch(e.request)
       .then((res) => {

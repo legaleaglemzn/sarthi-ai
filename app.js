@@ -1,0 +1,2141 @@
+/* ==========================================================================
+   ASR SMART JUNIOR — CORE ENGINE (v9.0)
+   Creation Of Rajvardhan And Associates
+   - 5 Curated Themes (2 Light + 3 Dark)
+   - Maha-Premium Editorial Case Cards (Mini Calendar Badge + 2:00 PM Soft Coral Alert)
+   - Smart Client Dropdown + Miscellaneous Entry (Fees & Case Expenses)
+   - 4 Distinct Luxury Visiting Cards + HD 1600x920 PNG Image Download
+   - Phone Reminder Notifications + Gentle WebAudio Sound Engine (Chime / Temple Bell)
+   - 1-Second Real-Time Streaming Dual-Engine (Google gemini-flash-latest + Groq Auto-Discover)
+   - Bulk 50-100 Case Voice/Text Dictation Parser
+   ========================================================================== */
+
+// ==================== 1. CRISP SVG ICON HELPER (ZERO CHEESY EMOJIS) ====================
+const SVG = {
+  cal: '<svg class="ico-svg sm" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4"/><path d="M8 2.5v4"/><path d="M3 10h18"/></svg>',
+  clock: '<svg class="ico-svg sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',
+  wa: '<svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.55L3 21l1.95-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>',
+  phone: '<svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+  pin: '<svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+  court: '<svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M8 21h8"/><path d="M5 7l-2.5 6a3 3 0 0 0 5 0L5 7z"/><path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7z"/></svg>',
+  user: '<svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+  bell: '<svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>',
+  folder: '<svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>',
+  edit: '<svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',
+  check: '<svg class="ico-svg sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>',
+  trash: '<svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-14"/></svg>',
+  more: '<svg class="ico-svg sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/><circle cx="5" cy="12" r="1.5"/></svg>',
+  globe: '<svg class="ico-svg sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13 13 0 0 1 0 18"/><path d="M12 3a13 13 0 0 0 0 18"/></svg>',
+  download: '<svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>',
+  book: '<svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg>',
+  wallet: '<svg class="ico-svg sm" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M16 12h5.5"/></svg>',
+  history: '<svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>',
+  mic: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 10.5a7 7 0 0 0 14 0"/><path d="M12 17.5V21.5"/><path d="M8.5 21.5h7"/></svg>',
+  stop: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>'
+};
+
+// ==================== 2. SAFE STORAGE & SEAMLESS DATA MIGRATION ====================
+const memFallback = {};
+function storeGet(k, defVal) {
+  try {
+    const v = localStorage.getItem(k);
+    return v !== null ? JSON.parse(v) : defVal;
+  } catch (e) {
+    return (k in memFallback) ? memFallback[k] : defVal;
+  }
+}
+function storeSet(k, val) {
+  memFallback[k] = val;
+  try { localStorage.setItem(k, JSON.stringify(val)); } catch (e) {}
+}
+
+let settings = storeGet('sarthi_v3_settings', {
+  brandName: 'ASR Smart Junior',
+  provider: 'auto',
+  apiKey: '',
+  groqKey: '',
+  model: 'gemini-flash-latest',
+  customModel: '',
+  groqModel: 'auto',
+  groqDiscovered: [],
+  courtBriefTime: '17:00',
+  vcAdvName: 'Adv. Ankur S. Rajvardhan',
+  vcRole: 'Advocate • Criminal, Civil & Revenue Law',
+  vcPhone: '',
+  vcAddr: 'District & Sessions Court, Muzaffarnagar & Jansath',
+  vcDesign: 1,
+  reminderSound: 'chime',
+  theme: 'ivory',
+  fontScale: '1',
+  adminPin: '',
+  isLocked: false,
+  discoveredModels: []
+});
+
+// Auto-upgrade legacy/deprecated settings cleanly without losing any keys or user data
+if (['gemini-2.0-flash', 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-4-hydrogen'].includes(settings.model)) {
+  settings.model = 'gemini-flash-latest';
+}
+if (!settings.brandName || settings.brandName.includes('E-Junior') || settings.brandName.includes('सारथी')) {
+  settings.brandName = 'ASR Smart Junior';
+}
+if (!['ivory', 'jade', 'obsidian', 'emerald', 'velvet'].includes(settings.theme)) {
+  settings.theme = settings.theme === 'dark' ? 'obsidian' : 'ivory';
+}
+if (!settings.provider) settings.provider = 'auto';
+if (!settings.groqModel) settings.groqModel = 'auto';
+if (!settings.fontScale) settings.fontScale = '1';
+if (!settings.vcAdvName) settings.vcAdvName = 'Adv. Ankur S. Rajvardhan';
+if (!settings.vcRole) settings.vcRole = 'Advocate • Criminal, Civil & Revenue Law';
+if (!settings.vcAddr) settings.vcAddr = 'District & Sessions Court, Muzaffarnagar & Jansath';
+if (!settings.vcDesign) settings.vcDesign = 1;
+if (!settings.reminderSound) settings.reminderSound = 'chime';
+storeSet('sarthi_v3_settings', settings);
+
+let tasks = storeGet('sarthi_v3_tasks', []);
+let feeLedger = storeGet('asr_v5_fees', []);
+let expenseLedger = storeGet('asr_v5_expenses', []);
+let cashbook = storeGet('asr_v8_cashbook', []);
+let customActs = storeGet('asr_v5_custom_acts', []);
+let localHolidays = storeGet('asr_v5_local_holidays', {});
+let chamberDirectory = storeGet('asr_v7_directory', []);
+let chatHistory = storeGet('sarthi_v3_chat', []);
+let waSentMap = storeGet('asr_v8_wa_sent', {});
+
+let activeTab = 'home', diaryFilter = 'all', actCategoryFilter = 'all';
+let modalTaskId = null, editTaskId = null, activeFeePayId = null, activeCaseDocsId = null, pendingBareActId = null;
+let sharedFilesBuffer = [], deferredInstallPrompt = null, savedPdfIds = new Set(), bulkParsedCases = [];
+let calMonth = 0, selectedCalIso = '2027-01-26';
+
+// ==================== 3. INDEXEDDB OFFLINE VAULT ====================
+let vaultDB = null;
+function openVaultDB() {
+  return new Promise((resolve) => {
+    if (vaultDB) { resolve(vaultDB); return; }
+    if (!('indexedDB' in window)) { resolve(null); return; }
+    const req = indexedDB.open('ASR_EJunior_Vault', 1);
+    req.onupgradeneeded = (e) => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains('bare_acts')) db.createObjectStore('bare_acts', { keyPath: 'id' });
+      if (!db.objectStoreNames.contains('case_docs')) db.createObjectStore('case_docs', { keyPath: 'docId' });
+    };
+    req.onsuccess = (e) => { vaultDB = e.target.result; resolve(vaultDB); };
+    req.onerror = () => resolve(null);
+  });
+}
+async function dbPut(s, o) { const db = await openVaultDB(); if (!db) return false; return new Promise(r => { const tx = db.transaction(s, 'readwrite'); tx.objectStore(s).put(o); tx.oncomplete = () => r(true); tx.onerror = () => r(false); }); }
+async function dbGet(s, k) { const db = await openVaultDB(); if (!db) return null; return new Promise(r => { const req = db.transaction(s, 'readonly').objectStore(s).get(k); req.onsuccess = () => r(req.result || null); req.onerror = () => r(null); }); }
+async function dbGetAll(s) { const db = await openVaultDB(); if (!db) return []; return new Promise(r => { const req = db.transaction(s, 'readonly').objectStore(s).getAll(); req.onsuccess = () => r(req.result || []); req.onerror = () => r([]); }); }
+async function dbDelete(s, k) { const db = await openVaultDB(); if (!db) return false; return new Promise(r => { const tx = db.transaction(s, 'readwrite'); tx.objectStore(s).delete(k); tx.oncomplete = () => r(true); tx.onerror = () => r(false); }); }
+
+// ==================== 4. 2027 ALLAHABAD HIGH COURT HOLIDAY CALENDAR ====================
+const HC_2027_HOLIDAYS = {
+  '2027-01-14': 'Makar Sankranti (मकर संक्रांति)',
+  '2027-01-26': 'Republic Day (गणतंत्र दिवस)',
+  '2027-02-11': 'Basant Panchami* (बसंत पंचमी)',
+  '2027-03-06': 'Maha Shivaratri* (महाशिवरात्रि)',
+  '2027-03-10': 'Eid-ul-Fitr* (ईद-उल-फ़ित्र)',
+  '2027-03-21': 'Holika Dahan* (होलिका दहन)',
+  '2027-03-22': 'Holi / Dhulendi* (होली अवकाश)',
+  '2027-03-26': 'Good Friday (गुड फ्राइडे)',
+  '2027-04-14': 'Dr. B.R. Ambedkar Jayanti (अंबेडकर जयंती)',
+  '2027-04-15': 'Ram Navami* (राम नवमी)',
+  '2027-04-19': 'Mahavir Jayanti* (महावीर जयंती)',
+  '2027-05-17': 'Eid-ul-Zuha / Bakrid* (ईद-उल-अज़हा)',
+  '2027-05-20': 'Buddha Purnima* (बुद्ध पूर्णिमा)',
+  '2027-06-16': 'Muharram* (मोहर्रम)',
+  '2027-08-15': 'Independence Day (स्वतंत्रता दिवस)',
+  '2027-08-17': 'Raksha Bandhan* (रक्षाबंधन)',
+  '2027-08-25': 'Shri Krishna Janmashtami* (जन्माष्टमी)',
+  '2027-10-02': 'Mahatma Gandhi Jayanti (गांधी जयंती)',
+  '2027-10-09': 'Mahanavami / 2nd Sat* (महानवमी)',
+  '2027-10-10': 'Vijayadashami / Dussehra* (विजयादशमी)',
+  '2027-10-28': 'Narak Chaturdashi* (छोटी दीपावली)',
+  '2027-10-29': 'Deepawali* (दीपावली)',
+  '2027-10-30': 'Govardhan Puja* (गोवर्धन पूजा)',
+  '2027-10-31': 'Bhai Dooj* (भाई दूज)',
+  '2027-11-14': 'Guru Nanak Jayanti* (गुरु नानक जयंती)',
+  '2027-12-25': 'Christmas Day (क्रिसमस)'
+};
+
+function getHolidayInfo(isoDate) {
+  if (!isoDate) return null;
+  const d = parseLocalDate(isoDate);
+  const reasons = [];
+  if (localHolidays[isoDate]) reasons.push(`Local Holiday: ${localHolidays[isoDate]}`);
+  if (HC_2027_HOLIDAYS[isoDate]) reasons.push(HC_2027_HOLIDAYS[isoDate]);
+  if (d.getDay() === 0) reasons.push('Sunday (रविवार)');
+  if (d.getDay() === 6 && d.getDate() >= 8 && d.getDate() <= 14) reasons.push('Second Saturday (द्वितीय शनिवार)');
+  if (reasons.length) return { isHoliday: true, reason: reasons.join(' • ') };
+  if (d.getFullYear() === 2027 && d.getMonth() === 5) return { isHoliday: false, summerCivilNote: 'June Civil Court Summer Vacation (Criminal Courts Open)' };
+  return null;
+}
+function isCourtWorkingDay(d) { const info = getHolidayInfo(formatDateObj(d)); return !(info && info.isHoliday); }
+function checkDateHolidayBanner(inputId, warnBoxId) {
+  const iso = document.getElementById(inputId).value, box = document.getElementById(warnBoxId);
+  if (!box) return;
+  const info = getHolidayInfo(iso);
+  if (info && info.isHoliday) {
+    box.innerHTML = `<div class="alert-box alert-red" style="padding:10px 13px; font-size:0.86rem;">
+      <b>Court Holiday (${niceDate(iso)}):</b> ${escapeHtml(info.reason)}<br>
+      <small>अस्वीकरण: अंतिम समय में माननीय उच्च न्यायालय द्वारा परिवर्तन संभव है—ताज़ा पुष्टि न्यायालय से करें।</small>
+    </div>`;
+  } else if (info && info.summerCivilNote) {
+    box.innerHTML = `<div class="alert-box alert-violet" style="padding:9px 13px; font-size:0.86rem;">${escapeHtml(info.summerCivilNote)}</div>`;
+  } else { box.innerHTML = ''; }
+}
+
+// 2:00 PM Same-Day Pending Date Demand Rule
+function isDateUpdatePending(t) {
+  if (!t || t.status !== 'pending' || t.repeat !== 'once' || t.type === 'expiry') return false;
+  const today = todayStr(0);
+  if (t.date < today) return true;
+  if (t.date === today && new Date().getHours() >= 14) return true;
+  return false;
+}
+
+// ==================== 5. 18 MAJOR BARE ACTS + IPC↔BNS ====================
+const MAJOR_BARE_ACTS = [
+  { id: 'bns_2023', cat: 'criminal', en: 'Bharatiya Nyaya Sanhita (BNS), 2023', hi: 'भारतीय न्याय संहिता, 2023', q: 'Bharatiya Nyaya Sanhita 2023 Hindi PDF official indiacode' },
+  { id: 'bnss_2023', cat: 'criminal', en: 'Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023', hi: 'भारतीय नागरिक सुरक्षा संहिता, 2023', q: 'Bharatiya Nagarik Suraksha Sanhita 2023 Hindi PDF official indiacode' },
+  { id: 'bsa_2023', cat: 'criminal', en: 'Bharatiya Sakshya Adhiniyam (BSA), 2023', hi: 'भारतीय साक्ष्य अधिनियम, 2023', q: 'Bharatiya Sakshya Adhiniyam 2023 Hindi PDF official indiacode' },
+  { id: 'ipc_1860', cat: 'criminal', en: 'Indian Penal Code (IPC), 1860', hi: 'भारतीय दंड संहिता, 1860', q: 'Indian Penal Code 1860 Hindi PDF official indiacode' },
+  { id: 'crpc_1973', cat: 'criminal', en: 'Code of Criminal Procedure (CrPC), 1973', hi: 'दंड प्रक्रिया संहिता, 1973', q: 'Code of Criminal Procedure 1973 Hindi PDF official indiacode' },
+  { id: 'iea_1872', cat: 'criminal', en: 'Indian Evidence Act, 1872', hi: 'भारतीय साक्ष्य अधिनियम, 1872', q: 'Indian Evidence Act 1872 Hindi PDF official indiacode' },
+  { id: 'cpc_1908', cat: 'civil', en: 'Code of Civil Procedure (CPC), 1908', hi: 'सिविल प्रक्रिया संहिता, 1908', q: 'Code of Civil Procedure 1908 Hindi PDF official indiacode' },
+  { id: 'tpa_1882', cat: 'civil', en: 'Transfer of Property Act (TPA), 1882', hi: 'संपत्ति अंतरण अधिनियम, 1882', q: 'Transfer of Property Act 1882 Hindi PDF official indiacode' },
+  { id: 'sra_1963', cat: 'civil', en: 'Specific Relief Act (SRA), 1963', hi: 'विनिर्दिष्ट अनुतोष अधिनियम, 1963', q: 'Specific Relief Act 1963 Hindi PDF official indiacode' },
+  { id: 'ica_1872', cat: 'civil', en: 'Indian Contract Act, 1872', hi: 'भारतीय संविदा अधिनियम, 1872', q: 'Indian Contract Act 1872 Hindi PDF official indiacode' },
+  { id: 'lim_1963', cat: 'civil', en: 'Limitation Act, 1963', hi: 'परिसीमा अधिनियम, 1963', q: 'Limitation Act 1963 Hindi PDF official indiacode' },
+  { id: 'hma_1955', cat: 'civil', en: 'Hindu Marriage Act, 1955', hi: 'हिंदू विवाह अधिनियम, 1955', q: 'Hindu Marriage Act 1955 Hindi PDF official indiacode' },
+  { id: 'ni_1881', cat: 'special', en: 'Negotiable Instruments Act, 1881', hi: 'परक्राम्य लिखत अधिनियम, 1881', q: 'Negotiable Instruments Act 1881 Hindi PDF official indiacode' },
+  { id: 'ndps_1985', cat: 'special', en: 'NDPS Act, 1985', hi: 'स्वापक औषधि एवं मनःप्रभावी पदार्थ अधिनियम, 1985', q: 'NDPS Act 1985 Hindi PDF official indiacode' },
+  { id: 'arms_1959', cat: 'special', en: 'Arms Act, 1959', hi: 'आयुध अधिनियम, 1959', q: 'Arms Act 1959 Hindi PDF official indiacode' },
+  { id: 'dv_2005', cat: 'special', en: 'Domestic Violence Act, 2005', hi: 'घरेलू हिंसा से महिला संरक्षण अधिनियम, 2005', q: 'Protection of Women from Domestic Violence Act 2005 Hindi PDF indiacode' },
+  { id: 'mv_1988', cat: 'special', en: 'Motor Vehicles Act, 1988', hi: 'मोटर यान अधिनियम, 1988', q: 'Motor Vehicles Act 1988 Hindi PDF official indiacode' },
+  { id: 'uprc_2006', cat: 'special', en: 'UP Revenue Code, 2006', hi: 'उत्तर प्रदेश राजस्व संहिता, 2006', q: 'Uttar Pradesh Revenue Code 2006 Hindi PDF official' }
+];
+
+const SECTION_CONVERTER = [
+  ['IPC 302', 'BNS 103', 'Punishment for Murder (हत्या का दंड)'],
+  ['IPC 304', 'BNS 105', 'Culpable Homicide not amounting to Murder'],
+  ['IPC 304A', 'BNS 106', 'Causing Death by Negligence'],
+  ['IPC 304B', 'BNS 80', 'Dowry Death (दहेज मृत्यु)'],
+  ['IPC 306', 'BNS 108', 'Abetment of Suicide'],
+  ['IPC 307', 'BNS 109', 'Attempt to Murder (हत्या का प्रयास)'],
+  ['IPC 323', 'BNS 115(2)', 'Voluntarily Causing Hurt'],
+  ['IPC 325', 'BNS 117(2)', 'Voluntarily Causing Grievous Hurt'],
+  ['IPC 354', 'BNS 74', 'Outraging Modesty of Woman'],
+  ['IPC 376', 'BNS 64', 'Punishment for Rape'],
+  ['IPC 379', 'BNS 303(2)', 'Theft (चोरी)'],
+  ['IPC 392', 'BNS 309(4)', 'Robbery (लूट)'],
+  ['IPC 395', 'BNS 310(2)', 'Dacoity (डकैती)'],
+  ['IPC 406', 'BNS 316(2)', 'Criminal Breach of Trust'],
+  ['IPC 420', 'BNS 318(4)', 'Cheating (धोखाधड़ी)'],
+  ['IPC 467/468', 'BNS 338/336(3)', 'Forgery (कूट रचना)'],
+  ['IPC 498A', 'BNS 85 & 86', 'Cruelty by Husband/Relatives'],
+  ['IPC 504', 'BNS 352', 'Intentional Insult'],
+  ['IPC 506', 'BNS 351', 'Criminal Intimidation'],
+  ['IPC 34', 'BNS 3(5)', 'Common Intention'],
+  ['IPC 120B', 'BNS 61(2)', 'Criminal Conspiracy'],
+  ['CrPC 41A', 'BNSS 35(3)', 'Notice of Appearance before Police'],
+  ['CrPC 125', 'BNSS 144', 'Maintenance (भरण-पोषण)'],
+  ['CrPC 154', 'BNSS 173', 'FIR in Cognizable Cases'],
+  ['CrPC 156(3)', 'BNSS 175(3)', 'Magistrate Order for Investigation'],
+  ['CrPC 161', 'BNSS 180', 'Police Statement of Witnesses'],
+  ['CrPC 164', 'BNSS 183', 'Magistrate Statement / Confession'],
+  ['CrPC 167', 'BNSS 187', 'Remand & Default Bail'],
+  ['CrPC 173', 'BNSS 193', 'Charge Sheet / Police Report'],
+  ['CrPC 200', 'BNSS 223', 'Examination of Complainant'],
+  ['CrPC 313', 'BNSS 351', 'Examination of Accused'],
+  ['CrPC 319', 'BNSS 358', 'Additional Accused Summoning'],
+  ['CrPC 437', 'BNSS 480', 'Bail by Magistrate'],
+  ['CrPC 438', 'BNSS 482', 'Anticipatory Bail (अग्रिम जमानत)'],
+  ['CrPC 439', 'BNSS 483', 'Bail by Sessions / High Court'],
+  ['CrPC 482', 'BNSS 528', 'Inherent Powers of High Court'],
+  ['IEA 25/26/27', 'BSA 23', 'Confession to Police & Discovery'],
+  ['IEA 32', 'BSA 26', 'Dying Declaration'],
+  ['IEA 45', 'BSA 39', 'Opinion of Experts'],
+  ['IEA 65B', 'BSA 63', 'Electronic Evidence Certificate'],
+  ['IEA 137/138', 'BSA 142/143', 'Examination-in-Chief & Cross']
+];
+
+// ==================== 6. FIVE CURATED THEMES, FONT SIZE & BACK GUARD ====================
+const THEME_META = {
+  ivory:    { label: 'Sunlit Ivory & Amber (Light)', bar: '#F9F6F0' },
+  jade:     { label: 'Morning Jade & Champagne (Light)', bar: '#F2F7F4' },
+  obsidian: { label: 'Warm Obsidian & Amber (Dark)', bar: '#111110' },
+  emerald:  { label: 'Deep Forest Emerald (Dark)', bar: '#0C1411' },
+  velvet:   { label: 'Velvet Plum & Peach (Dark)', bar: '#14101A' }
+};
+
+function showToast(msg) {
+  const box = document.getElementById('toastBox');
+  box.textContent = msg;
+  box.style.display = 'block';
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => { box.style.display = 'none'; }, 3100);
+}
+
+function applyTheme() {
+  const t = settings.theme || 'ivory';
+  document.body.classList.remove('theme-jade', 'theme-obsidian', 'theme-emerald', 'theme-velvet');
+  if (t !== 'ivory') document.body.classList.add('theme-' + t);
+  const metaEl = document.querySelector('meta[name="theme-color"]');
+  if (metaEl && THEME_META[t]) metaEl.setAttribute('content', THEME_META[t].bar);
+  document.querySelectorAll('.theme-swatch').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-theme') === t);
+  });
+}
+
+function setTheme(themeKey) {
+  if (!THEME_META[themeKey]) return;
+  settings.theme = themeKey;
+  storeSet('sarthi_v3_settings', settings);
+  applyTheme();
+  showToast('Theme: ' + THEME_META[themeKey].label);
+}
+
+function openThemeModal() { applyTheme(); openModal('themeModal'); }
+
+function applyFontSize() {
+  document.documentElement.style.setProperty('--font-scale', settings.fontScale || '1');
+  const sel = document.getElementById('fontSizeSelect'); if (sel) sel.value = settings.fontScale || '1';
+  const btn = document.getElementById('fontBtn');
+  if (btn) btn.textContent = settings.fontScale === '1.2' ? 'A++' : settings.fontScale === '1.1' ? 'A+' : 'A';
+}
+function setFontSize(val) { settings.fontScale = val; storeSet('sarthi_v3_settings', settings); applyFontSize(); showToast('Font size updated.'); }
+function cycleFontSize() { const o = ['1', '1.1', '1.2']; setFontSize(o[(o.indexOf(settings.fontScale || '1') + 1) % o.length]); }
+
+let allowRealExit = false;
+function pushBackGuard() { try { history.pushState({ asrGuard: Date.now() }, ''); } catch (e) {} }
+window.addEventListener('load', () => pushBackGuard());
+window.addEventListener('popstate', () => {
+  if (allowRealExit) return;
+  if (document.getElementById('chatSheetBg').classList.contains('open')) { closeChatSheet(); pushBackGuard(); return; }
+  const openM = document.querySelector('.modal-bg.open');
+  if (openM && openM.id !== 'exitConfirmModal') { openM.classList.remove('open'); pushBackGuard(); return; }
+  if (activeTab !== 'home') { openTab('home', document.querySelectorAll('nav button')[0]); pushBackGuard(); return; }
+  document.getElementById('exitConfirmModal').classList.add('open');
+});
+function stayInApp() { document.getElementById('exitConfirmModal').classList.remove('open'); pushBackGuard(); }
+function confirmExitApp() { allowRealExit = true; document.getElementById('exitConfirmModal').classList.remove('open'); history.go(-2); setTimeout(() => window.close(), 150); }
+
+// ==================== 7. PWA, PHONE NOTIFICATIONS & GENTLE REMINDER SOUND ENGINE ====================
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault(); deferredInstallPrompt = e;
+  document.getElementById('installBanner').style.display = 'flex';
+  document.getElementById('installBtn').onclick = async () => {
+    deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice;
+    document.getElementById('installBanner').style.display = 'none'; deferredInstallPrompt = null;
+  };
+});
+
+// Pre-warm WebAudio context on first touch so reminder sound plays smoothly without browser block
+let sharedAudioCtx = null;
+function unlockAudioEngine() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!sharedAudioCtx) sharedAudioCtx = new AC();
+    if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume();
+  } catch (e) {}
+}
+window.addEventListener('pointerdown', unlockAudioEngine, { once: true });
+
+function playReminderSound(forceType = null) {
+  const mode = forceType || settings.reminderSound || 'chime';
+  if (mode === 'mute') return;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    const ctx = sharedAudioCtx || new AC();
+    if (ctx.state === 'suspended') ctx.resume();
+    const now = ctx.currentTime;
+
+    if (mode === 'bell') {
+      // Gentle resonant temple bell (soft harmonics, soothing decay)
+      [528, 1056, 1584].forEach((freq, idx) => {
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        const amp = idx === 0 ? 0.14 : (idx === 1 ? 0.05 : 0.025);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(amp, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.45);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now); osc.stop(now + 1.5);
+      });
+    } else {
+      // Soft Executive Chime (pleasant 4-note rising chord)
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = 'triangle';
+        const t0 = now + i * 0.13;
+        osc.frequency.setValueAtTime(freq, t0);
+        gain.gain.setValueAtTime(0.001, t0);
+        gain.gain.linearRampToValueAtTime(0.11, t0 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0008, t0 + 0.45);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(t0); osc.stop(t0 + 0.48);
+      });
+    }
+  } catch (e) {}
+}
+
+async function fireSystemNotification(title, body) {
+  playReminderSound();
+  if (navigator.vibrate) { try { navigator.vibrate([180, 90, 180]); } catch (e) {} }
+  try {
+    if ('Notification' in window && Notification.permission === 'granted') {
+      if ('serviceWorker' in navigator) {
+        const reg = await navigator.serviceWorker.ready;
+        if (reg && reg.showNotification) {
+          await reg.showNotification(title, {
+            body,
+            icon: 'icon-192.png',
+            badge: 'icon-192.png',
+            vibrate: [180, 90, 180],
+            tag: 'asr-rem-' + Date.now(),
+            renotify: true,
+            silent: settings.reminderSound === 'mute'
+          });
+          return true;
+        }
+      }
+      new Notification(title, { body, icon: 'icon-192.png' });
+      return true;
+    }
+  } catch (e) {}
+  showToast(`${title}: ${body}`);
+  return false;
+}
+
+async function testPhoneNotification() {
+  unlockAudioEngine();
+  if (!('Notification' in window)) {
+    playReminderSound();
+    showToast('Sound tested! Lock-screen alerts work best via Calendar Alarm.');
+    return;
+  }
+  let perm = Notification.permission;
+  if (perm !== 'granted') perm = await Notification.requestPermission();
+  if (perm === 'granted') {
+    await fireSystemNotification('ASR Smart Junior Reminder', 'आपका रिमाइंडर नोटिफिकेशन और मधुर ध्वनि बिल्कुल सही काम कर रही है।');
+    showToast('Notification & gentle sound sent!');
+  } else {
+    playReminderSound();
+    showToast('Allow Notifications in Chrome Site Settings for lock-screen banner.');
+  }
+}
+
+// ==================== 8. DATE & 7 WORKING DAYS HELPERS ====================
+const EN_DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const EN_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const FULL_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+function formatDateObj(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+function todayStr(offsetDays = 0) { return formatDateObj(new Date(Date.now() + offsetDays * 86400000)); }
+function parseLocalDate(str) { if (!str || !str.includes('-')) return new Date(); const [y, m, d] = str.split('-').map(Number); return new Date(y, m - 1, d); }
+function formatTime12(hhmm) { if (!hhmm || !hhmm.includes(':')) return '5:00 PM'; const [h, m] = hhmm.split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h >= 12 ? 'PM' : 'AM'}`; }
+function niceDate(iso) { if (!iso) return ''; const d = parseLocalDate(iso); return `${EN_DAYS[d.getDay()]}, ${d.getDate()} ${EN_MONTHS[d.getMonth()]} ${d.getFullYear()}`; }
+function daysBetween(a, b) { return Math.round((parseLocalDate(b) - parseLocalDate(a)) / 86400000); }
+
+function getNext7WorkingDays(fromDateStr = todayStr(0), includeStart = false) {
+  const res = []; let cur = parseLocalDate(fromDateStr);
+  if (!includeStart) cur.setDate(cur.getDate() + 1);
+  let guard = 0;
+  while (res.length < 7 && guard < 60) {
+    guard++;
+    if (isCourtWorkingDay(cur)) res.push({ iso: formatDateObj(cur), label: `${EN_DAYS[cur.getDay()]} ${cur.getDate()} ${EN_MONTHS[cur.getMonth()]}` });
+    cur.setDate(cur.getDate() + 1);
+  }
+  return res;
+}
+function isTaskDueOnDate(t, dateObj) {
+  const iso = formatDateObj(dateObj);
+  if (t.repeat === 'daily') return true;
+  if (t.repeat === 'workdays') return isCourtWorkingDay(dateObj);
+  if (t.repeat === 'weekly') return parseLocalDate(t.date).getDay() === dateObj.getDay();
+  if (t.repeat === 'monthly') return parseLocalDate(t.date).getDate() === dateObj.getDate();
+  return t.date === iso;
+}
+function render7WorkingDayChips(containerId, targetInputId, warnBoxId) {
+  const el = document.getElementById(containerId); if (!el) return;
+  const days = getNext7WorkingDays(todayStr(0), false);
+  el.innerHTML = days.map(d => `<button type="button" class="chip date-chip" onclick="selectDateChip('${targetInputId}','${d.iso}',this,'${warnBoxId}')">${d.label}</button>`).join('') +
+    `<button type="button" class="chip" onclick="selectDateChip('${targetInputId}','${todayStr(15)}',this,'${warnBoxId}')">+15 Days</button>` +
+    `<button type="button" class="chip" onclick="selectDateChip('${targetInputId}','${todayStr(30)}',this,'${warnBoxId}')">+30 Days</button>`;
+}
+function selectDateChip(inputId, iso, btn, warnBoxId) {
+  document.getElementById(inputId).value = iso;
+  btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+  btn.classList.add('selected');
+  if (warnBoxId) checkDateHolidayBanner(inputId, warnBoxId);
+}
+
+function toGCalDT(d) { return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}T${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}00`; }
+function openGoogleCalendarDirect(title, isoDate, hhmm, repeatCode, details) {
+  const d = parseLocalDate(isoDate || todayStr(0));
+  const [hh, mm] = (hhmm || '10:00').split(':').map(Number); d.setHours(hh || 0, mm || 0, 0, 0);
+  const endD = new Date(d.getTime() + 15 * 60000);
+  const mapRule = { daily: 'RRULE:FREQ=DAILY', weekly: 'RRULE:FREQ=WEEKLY', monthly: 'RRULE:FREQ=MONTHLY', workdays: 'RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA' };
+  let url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${toGCalDT(d)}/${toGCalDT(endD)}&ctz=Asia/Kolkata&details=${encodeURIComponent(details || '')}`;
+  if (mapRule[repeatCode]) url += `&recur=${encodeURIComponent(mapRule[repeatCode])}`;
+  window.open(url, '_blank');
+}
+function openDailyCourtInGoogleCal() { openGoogleCalendarDirect('ASR Smart Junior: Review Next 7 Working Days Schedule', todayStr(0), settings.courtBriefTime || '17:00', 'daily', 'Creation Of Rajvardhan And Associates'); }
+function open2PMAlarmInGoogleCal() { openGoogleCalendarDirect('ASR Smart Junior: 2:00 PM — आज की कोर्ट तारीखें अपडेट करें', todayStr(0), '14:00', 'daily', 'आज के मुकदमों की अगली तारीख ASR Smart Junior में दर्ज करें।'); }
+function addTaskToGoogleCal(id) { const t = tasks.find(x => x.id === id); if (!t) return; openGoogleCalendarDirect(t.title, t.date, t.time || '10:00', t.repeat, `${t.court ? 'Court: ' + t.court + ' | ' : ''}${t.person ? 'Client: ' + t.person : ''}`); }
+
+// Automatic Reminder Notification + 2:00 PM Pending-Date Poller (every 15 seconds)
+let notifiedSet = new Set();
+function checkDueRemindersNow() {
+  const now = new Date();
+  const hhmm = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+  const today = todayStr(0), nowMins = now.getHours() * 60 + now.getMinutes();
+
+  if (hhmm === '14:00' && !notifiedSet.has('2pm_' + today)) {
+    notifiedSet.add('2pm_' + today);
+    renderDashboard(); renderDemandAndQueues(); renderDiary();
+    const pendingCnt = tasks.filter(isDateUpdatePending).length;
+    if (pendingCnt > 0) fireSystemNotification('2:00 PM Pending Dates', `${pendingCnt} मुकदमे की अगली तारीख भरना बाकी है।`);
+  }
+
+  const briefTime = settings.courtBriefTime || '17:00';
+  if (hhmm === briefTime && !notifiedSet.has('court_' + today)) {
+    notifiedSet.add('court_' + today);
+    fireSystemNotification(`${formatTime12(briefTime)} Cause List`, getCourtListPlainText().slice(0, 180));
+  }
+
+  for (const t of tasks) {
+    if (t.status !== 'pending') continue;
+    if (t.repeat !== 'once' && t.lastCompletedDate === today) continue;
+    if (!isTaskDueOnDate(t, now)) continue;
+    const [th, tm] = (t.time || '09:00').split(':').map(Number);
+    const taskMins = (th || 0) * 60 + (tm || 0);
+    const key = `t_${t.id}_${today}`;
+    if (nowMins >= taskMins && nowMins <= taskMins + 10 && !notifiedSet.has(key)) {
+      notifiedSet.add(key);
+      const subtitle = t.court ? `${t.title} (${t.court}) — ${formatTime12(t.time || '09:00')}` : `${t.title} (${formatTime12(t.time || '09:00')})`;
+      fireSystemNotification('ASR Smart Junior Reminder', subtitle);
+    }
+  }
+}
+setInterval(checkDueRemindersNow, 15000);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) { renderDashboard(); renderDemandAndQueues(); checkDueRemindersNow(); }
+});
+
+// ==================== 9. NAVIGATION, OMNI BAR & SMART SHEET ====================
+function openModal(id) { document.getElementById(id).classList.add('open'); pushBackGuard(); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function openFileScanModal() { openModal('fileScanModal'); }
+
+function openTab(name, btn) {
+  activeTab = name;
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.getElementById('globalSearchResults').style.display = 'none';
+  if (name === 'home') { renderDashboard(); renderDemandAndQueues(); render7DayCourtPreview(); }
+  if (name === 'cases') renderDiary();
+  if (name === 'accounts') { refreshClientDropdowns(); renderAccountsAll(); }
+  if (name === 'library') { renderBareActs(); renderSectionTable(); render2027Calendar(); }
+  if (name === 'settings') { applyTheme(); renderLockState(); }
+}
+
+function jumpToAccounts(sub) {
+  openTab('accounts', document.querySelectorAll('nav button')[2]);
+  const map = { fees: 'segFeesBtn', expenses: 'segExpBtn', income: 'segIncBtn', statement: 'segStmtBtn' };
+  switchAccountSub(sub, document.getElementById(map[sub] || 'segFeesBtn'));
+}
+
+function openChatSheet() { document.getElementById('globalSearchResults').style.display = 'none'; document.getElementById('chatSheetBg').classList.add('open'); renderChatHistory(); pushBackGuard(); }
+function closeChatSheet() { document.getElementById('chatSheetBg').classList.remove('open'); }
+function askFromOmni() {
+  const txt = document.getElementById('omniInput').value.trim();
+  document.getElementById('omniInput').value = '';
+  document.getElementById('globalSearchResults').style.display = 'none';
+  openChatSheet();
+  if (txt) { document.getElementById('sheetChatInput').value = txt; sendFromSheet(); }
+}
+function quickChat(text) { document.getElementById('sheetChatInput').value = text; sendFromSheet(); }
+function sendFromSheet() { const inp = document.getElementById('sheetChatInput'), txt = inp.value.trim(); if (!txt) return; inp.value = ''; sendChat(null, txt); }
+
+function runOmniSearch() {
+  const q = document.getElementById('omniInput').value.trim().toLowerCase();
+  const box = document.getElementById('globalSearchResults');
+  if (!q) { box.style.display = 'none'; return; }
+  const mTasks = tasks.filter(t => `${t.title} ${t.court} ${t.person} ${t.caseNo}`.toLowerCase().includes(q));
+  const mFees = feeLedger.filter(f => `${f.client} ${f.note} ${f.miscDetail || ''}`.toLowerCase().includes(q));
+  const mExps = expenseLedger.filter(e => `${e.client} ${e.head} ${e.miscDetail || ''}`.toLowerCase().includes(q));
+  const mActs = [...MAJOR_BARE_ACTS, ...customActs].filter(a => `${a.en} ${a.hi}`.toLowerCase().includes(q));
+
+  const total = mTasks.length + mFees.length + mExps.length + mActs.length;
+  let html = `<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+    <b style="font-size:0.88rem;">Matches (${total})</b>
+    <button class="btn btn-primary btn-sm" onclick="askFromOmni()">Ask Smart Junior</button>
+  </div>`;
+  if (!total) {
+    html += `<p class="sub-note" style="margin:0;">Tap <b>Ask Smart Junior</b> to run this command directly.</p>`;
+  } else {
+    mTasks.slice(0, 4).forEach(t => html += `<div style="padding:7px 0; border-bottom:1px solid var(--border); cursor:pointer;" onclick="openTab('cases',document.querySelectorAll('nav button')[1])"><b>${escapeHtml(t.title)}</b> <small style="color:var(--muted);">(${niceDate(t.date)})</small></div>`);
+    mFees.slice(0, 3).forEach(f => html += `<div style="padding:7px 0; border-bottom:1px solid var(--border); cursor:pointer;" onclick="jumpToAccounts('fees')">Fee: <b>${escapeHtml(f.client)}</b> — Due ₹${Math.max(0, f.totalFee - f.receivedFee).toLocaleString('en-IN')}</div>`);
+    mExps.slice(0, 3).forEach(e => html += `<div style="padding:7px 0; border-bottom:1px solid var(--border); cursor:pointer;" onclick="jumpToAccounts('expenses')">Exp: <b>${escapeHtml(e.head)}</b> (₹${e.amount})</div>`);
+    mActs.slice(0, 3).forEach(a => html += `<div style="padding:7px 0; cursor:pointer;" onclick="openTab('library',document.querySelectorAll('nav button')[3])">Act: <b>${escapeHtml(a.en)}</b></div>`);
+  }
+  box.innerHTML = html; box.style.display = 'block';
+}
+
+// ==================== 10. BULK 50–100 CASE DICTATION PARSER ====================
+function openBulkModal() {
+  document.getElementById('bulkStatus').textContent = '';
+  document.getElementById('bulkPreviewArea').innerHTML = '';
+  openModal('bulkCaseModal');
+}
+
+function offlineFallbackParseBulk(rawText) {
+  const lines = rawText.split(/\n+|(?=\b\d+\s*[\.\)])/).map(s => s.trim()).filter(s => s.length > 4);
+  const today = todayStr(0);
+  return lines.map(line => {
+    const cleanLine = line.replace(/^\d+\s*[\.\)\-:]\s*/, '').trim();
+    const phoneM = cleanLine.match(/\b[6-9]\d{9}\b/);
+    const isoM = cleanLine.match(/\b(202\d-\d{2}-\d{2})\b/);
+    const dmyM = cleanLine.match(/\b(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](202\d|\d{2})\b/);
+    let dt = today;
+    if (isoM) dt = isoM[1];
+    else if (dmyM) {
+      const y = dmyM[3].length === 2 ? '20' + dmyM[3] : dmyM[3];
+      dt = `${y}-${String(dmyM[2]).padStart(2,'0')}-${String(dmyM[1]).padStart(2,'0')}`;
+    }
+    const parts = cleanLine.split(/[,|—–]+/).map(s => s.trim()).filter(Boolean);
+    return {
+      title: (parts[0] || cleanLine).slice(0, 75),
+      court: parts[1] || '',
+      date: dt,
+      stage: parts[2] || '',
+      person: parts[3] ? parts[3].replace(/\b[6-9]\d{9}\b/, '').trim() : '',
+      phone: phoneM ? phoneM[0] : ''
+    };
+  });
+}
+
+async function parseBulkCases() {
+  const raw = document.getElementById('bulkRawText').value.trim();
+  const st = document.getElementById('bulkStatus');
+  if (!raw) { showToast('पहले बोलकर या पेस्ट करके मुकदमों की सूची डालें।'); return; }
+
+  const btn = document.getElementById('bulkParseBtn');
+  btn.disabled = true;
+  st.textContent = 'सभी मुकदमों को अलग-अलग छाँटा जा रहा है...';
+
+  const today = todayStr(0);
+  const sys = `You are a fast legal data extractor. Today is ${today}.
+Extract ALL court cases mentioned in the user's Hindi/Hinglish/English dictation into a pure JSON array ONLY (no markdown fences, no prose):
+[{"title":"Case Name","court":"Court Name","date":"YYYY-MM-DD","stage":"Stage e.g. जिरह/बहस/साक्ष्य/आदेश","person":"Client Name","phone":"10-digit phone or empty"}]
+If year is omitted, pick the upcoming date from ${today}. Return ONLY the JSON array.`;
+
+  try {
+    const chunks = [];
+    if (raw.length <= 3200) chunks.push(raw);
+    else {
+      const lines = raw.split(/\n+/);
+      let buf = '';
+      for (const ln of lines) {
+        if ((buf + '\n' + ln).length > 3000 && buf) { chunks.push(buf); buf = ln; }
+        else buf = buf ? (buf + '\n' + ln) : ln;
+      }
+      if (buf) chunks.push(buf);
+    }
+
+    let extracted = [];
+    for (let i = 0; i < chunks.length; i++) {
+      if (chunks.length > 1) st.textContent = `बैच ${i + 1}/${chunks.length} प्रोसेस हो रहा है...`;
+      const out = await callCloudFast(sys, chunks[i], [], null);
+      const arrM = out.match(/\[[\s\S]*\]/);
+      if (arrM) {
+        const parsed = JSON.parse(arrM[0]);
+        if (Array.isArray(parsed)) extracted.push(...parsed);
+      }
+    }
+    if (!extracted.length) extracted = offlineFallbackParseBulk(raw);
+    bulkParsedCases = extracted.filter(c => c && c.title);
+    st.textContent = `कुल ${bulkParsedCases.length} मुकदमे सफलतापूर्वक अलग-अलग पहचाने गए! नीचे जाँचकर 1 क्लिक में सेव करें।`;
+  } catch (e) {
+    bulkParsedCases = offlineFallbackParseBulk(raw);
+    st.textContent = `ऑफलाइन इंजन से ${bulkParsedCases.length} मुकदमे पहचाने गए (जाँचकर 1 क्लिक में सेव करें)।`;
+  } finally {
+    btn.disabled = false;
+  }
+  renderBulkPreview();
+}
+
+function renderBulkPreview() {
+  const area = document.getElementById('bulkPreviewArea');
+  if (!bulkParsedCases.length) { area.innerHTML = ''; return; }
+  const rows = bulkParsedCases.map((c, i) => `
+    <tr>
+      <td><b>${i + 1}. ${escapeHtml(c.title)}</b><br><small style="color:var(--muted);">${escapeHtml(c.court || '-')} ${c.person ? '• ' + escapeHtml(c.person) : ''} ${c.phone ? '(' + escapeHtml(c.phone) + ')' : ''}</small></td>
+      <td><b>${escapeHtml(c.date || todayStr(0))}</b><br><small>${escapeHtml(c.stage || '-')}</small></td>
+      <td style="width:40px;"><button class="btn btn-soft btn-sm" style="padding:4px 8px; min-height:30px;" onclick="removeBulkRow(${i})">×</button></td>
+    </tr>`).join('');
+  area.innerHTML = `
+    <div style="overflow-x:auto; max-height:280px; overflow-y:auto; margin-bottom:12px;">
+      <table class="clean-table"><tr><th>Case / Court / Client</th><th>Date / Stage</th><th></th></tr>${rows}</table>
+    </div>
+    <button class="btn btn-primary btn-full" onclick="saveAllBulkCases()">Save All ${bulkParsedCases.length} Cases in 1 Click</button>`;
+}
+function removeBulkRow(idx) { bulkParsedCases.splice(idx, 1); renderBulkPreview(); }
+function saveAllBulkCases() {
+  if (!bulkParsedCases.length) return;
+  const nowId = Date.now();
+  bulkParsedCases.forEach((c, idx) => {
+    const dt = /^\d{4}-\d{2}-\d{2}$/.test(c.date || '') ? c.date : todayStr(0);
+    tasks.push({
+      id: nowId + idx, type: 'court', repeat: 'once',
+      title: c.title, court: c.court || '', caseNo: '', section: '', stage: c.stage || '',
+      oppName: '', oppPhone: '', date: dt, time: '10:00',
+      person: c.person || '', phone: c.phone || '', status: 'pending', lastCompletedDate: null,
+      history: [{ date: dt, stage: c.stage || 'Bulk Entry' }]
+    });
+  });
+  storeSet('sarthi_v3_tasks', tasks);
+  const cnt = bulkParsedCases.length;
+  bulkParsedCases = [];
+  document.getElementById('bulkRawText').value = '';
+  closeModal('bulkCaseModal');
+  renderDashboard(); renderDemandAndQueues(); render7DayCourtPreview(); renderDiary(); refreshClientDropdowns();
+  showToast(`${cnt} मुकदमे एक साथ डायरी में सहेजे गए!`);
+}
+
+// ==================== 11. PENDING DEMAND (2:00 PM SOFT CORAL) + 2-DAY WA QUEUE + 7-DAY SCHEDULE ====================
+function renderDemandAndQueues() {
+  const demandBox = document.getElementById('pendingDemandBox');
+  const queueBox = document.getElementById('twoDayQueueBox');
+  const today = todayStr(0), in2 = todayStr(2);
+
+  const demandCases = tasks.filter(isDateUpdatePending).sort((a, b) => a.date.localeCompare(b.date));
+  if (demandCases.length) {
+    demandBox.innerHTML = `<div class="alert-box alert-red">
+      <div style="font-weight:800; margin-bottom:8px;">Pending Date Demand — ${demandCases.length} फाइलों की अगली तारीख भरना बाकी है</div>
+      ${demandCases.map(t => `
+        <div style="padding:9px 0; border-top:1px dashed var(--err-border); display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <div><b>${escapeHtml(t.title)}</b><br><small>${niceDate(t.date)}${t.date === today ? ' (2:00 PM+ आज की तारीख)' : ' (पुरानी छूटी तारीख)'}</small></div>
+          <button class="btn btn-danger btn-sm" onclick="openNextDateModal(${t.id})">${SVG.cal} तारीख भरें</button>
+        </div>`).join('')}
+    </div>`;
+  } else { demandBox.innerHTML = ''; }
+
+  const dueIn2 = tasks.filter(t => t.status === 'pending' && t.repeat === 'once' && t.date === in2);
+  if (dueIn2.length) {
+    queueBox.innerHTML = `<div class="alert-box alert-violet">
+      <div style="font-weight:800; margin-bottom:8px;">2-Day Prior Client WhatsApp Queue (${niceDate(in2)})</div>
+      ${dueIn2.map(t => {
+        const sentKey = `${t.id}_${in2}`;
+        const sent = Boolean(waSentMap[sentKey]);
+        return `<div style="padding:9px 0; border-top:1px dashed var(--warn-border); display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <div><b>${escapeHtml(t.title)}</b><br><small>${escapeHtml(t.person || 'Client')} ${sent ? '• Sent' : ''}</small></div>
+          ${buildWaButton(t, sent ? 'Resend' : 'Send Now', sentKey)}
+        </div>`;
+      }).join('')}
+    </div>`;
+  } else { queueBox.innerHTML = ''; }
+}
+
+function markWaSent(sentKey) {
+  if (!sentKey) return;
+  waSentMap[sentKey] = true;
+  storeSet('asr_v8_wa_sent', waSentMap);
+  setTimeout(renderDemandAndQueues, 500);
+}
+
+function getUpcoming7WorkdayCourtCases() {
+  const workdays = getNext7WorkingDays(todayStr(0), true);
+  const validSet = new Set(workdays.map(w => w.iso));
+  return tasks.filter(t => t.status === 'pending' && t.type === 'court' && validSet.has(t.date))
+    .sort((a, b) => a.date.localeCompare(b.date) || (a.time || '').localeCompare(b.time || ''));
+}
+
+function render7DayCourtPreview() {
+  const btnEl = document.getElementById('dailyCourtCalBtn');
+  if (btnEl) btnEl.innerHTML = `${SVG.bell} ${formatTime12(settings.courtBriefTime || '17:00')} Alarm`;
+  const cases = getUpcoming7WorkdayCourtCases(), box = document.getElementById('sevenDayCourtPreview');
+  if (!cases.length) {
+    const w = getNext7WorkingDays(todayStr(0), true);
+    box.innerHTML = `<div class="sub-note" style="margin:0;">No hearings listed from <b>${w[0].label}</b> to <b>${w[w.length-1].label}</b>. Tap <b>View Full List</b> or <b>Bulk Cases</b>.</div>`;
+    return;
+  }
+  box.innerHTML = cases.slice(0, 4).map((c) => {
+    const dObj = parseLocalDate(c.date);
+    return `<div style="display:flex; gap:12px; align-items:center; padding:10px 0; border-bottom:1px dashed var(--border);">
+      <div class="case-date-badge" style="width:48px; min-width:48px; padding:5px 3px;">
+        <div class="day-mon">${EN_MONTHS[dObj.getMonth()]}</div>
+        <div class="day-num" style="font-size:1.15rem;">${dObj.getDate()}</div>
+        <div class="day-wk">${EN_DAYS[dObj.getDay()]}</div>
+      </div>
+      <div style="min-width:0; flex:1;">
+        <div style="font-weight:800; color:var(--text-strong);">${escapeHtml(c.title)}</div>
+        <div style="font-size:0.83rem; color:var(--muted);">${c.court ? escapeHtml(c.court) + ' • ' : ''}${formatTime12(c.time || '10:00')}${c.stage ? ' • ' + escapeHtml(c.stage) : ''}</div>
+      </div>
+    </div>`;
+  }).join('') + (cases.length > 4 ? `<div style="margin-top:9px; font-size:0.84rem; color:var(--primary); font-weight:700;">+ ${cases.length - 4} more hearings — tap View Full List</div>` : '');
+}
+
+function open7DayViewModal() {
+  const workdays = getNext7WorkingDays(todayStr(0), true), today = todayStr(0);
+  document.getElementById('sevenDayFullViewBody').innerHTML = workdays.map((wd, idx) => {
+    const dayCases = tasks.filter(t => t.status === 'pending' && t.type === 'court' && t.date === wd.iso).sort((a, b) => (a.time || '').localeCompare(b.time || ''));
+    const dayTag = wd.iso === today ? '<span class="pill-tag saved">TODAY</span>' : `<span class="pill-tag">Day ${idx + 1}</span>`;
+    const listHtml = dayCases.length
+      ? dayCases.map(c => `
+          <div style="padding:9px 0; border-top:1px dashed var(--border);">
+            <b>${escapeHtml(c.title)}</b> ${c.court ? '<span class="meta-pill court-pill" style="margin-left:4px;">' + escapeHtml(c.court) + '</span>' : ''}<br>
+            <span style="font-size:0.84rem; color:var(--muted);">${formatTime12(c.time || '10:00')}${c.stage ? ' • Stage: ' + escapeHtml(c.stage) : ''}</span>
+            <div style="margin-top:7px; display:flex; gap:7px; flex-wrap:wrap;">
+              ${buildWaButton(c, 'WhatsApp')}
+              <button class="btn btn-soft btn-sm" onclick="closeModal('sevenDayViewModal'); openNextDateModal(${c.id})">${SVG.cal} Next Date</button>
+            </div>
+          </div>`).join('')
+      : `<div style="font-size:0.85rem; color:var(--muted); display:flex; justify-content:space-between; align-items:center;">
+          <span>No hearing listed</span>
+          <button class="btn btn-soft btn-sm" onclick="closeModal('sevenDayViewModal'); openAddTaskModal('court','${wd.iso}')">+ Add</button>
+        </div>`;
+    return `<div class="day-row-block"><div class="day-row-head"><b>${niceDate(wd.iso)}</b>${dayTag}</div>${listHtml}</div>`;
+  }).join('');
+  openModal('sevenDayViewModal');
+}
+
+function getCourtListPlainText() {
+  const cases = getUpcoming7WorkdayCourtCases();
+  if (!cases.length) return 'No court hearings scheduled in the next 7 working days.';
+  return `*Next 7 Working Days Schedule*\n_Creation Of Rajvardhan And Associates_\n\n` +
+    cases.map((c, i) => `${i + 1}. ${c.title}${c.court ? ' (' + c.court + ')' : ''}\n   Date: ${niceDate(c.date)} | ${formatTime12(c.time || '10:00')}${c.stage ? ' | ' + c.stage : ''}`).join('\n\n');
+}
+function shareCourtListWhatsApp() { window.open(`https://wa.me/?text=${encodeURIComponent(getCourtListPlainText())}`, '_blank'); }
+
+// ==================== 12. DASHBOARD & MAHA-PREMIUM CASE CARDS ====================
+function getAccountTotals() {
+  const feeRec = feeLedger.reduce((s, f) => s + Number(f.receivedFee || 0), 0);
+  const feeDue = feeLedger.reduce((s, f) => s + Math.max(0, Number(f.totalFee || 0) - Number(f.receivedFee || 0)), 0);
+  const expDue = expenseLedger.filter(e => e.status === 'due').reduce((s, e) => s + Number(e.amount || 0), 0);
+  const expRec = expenseLedger.filter(e => e.status === 'paid').reduce((s, e) => s + Number(e.amount || 0), 0);
+  return { feeRec, feeDue, expDue, expRec, grandDue: feeDue + expDue };
+}
+
+function renderDashboard() {
+  const today = todayStr(0), cases7 = getUpcoming7WorkdayCourtCases();
+  const demandCnt = tasks.filter(isDateUpdatePending).length;
+  document.getElementById('kpiCourt7').textContent = cases7.length;
+  document.getElementById('kpiOverdueSub').textContent = demandCnt > 0 ? `${demandCnt} Date Pending` : 'All Dates Updated';
+  document.getElementById('kpiOverdueSub').style.color = demandCnt > 0 ? 'var(--danger)' : 'var(--ok)';
+
+  const tot = getAccountTotals();
+  document.getElementById('kpiDueAmt').textContent = '₹' + tot.grandDue.toLocaleString('en-IN');
+  document.getElementById('kpiDueSub').textContent = `Fee ₹${tot.feeDue.toLocaleString('en-IN')} • Exp ₹${tot.expDue.toLocaleString('en-IN')}`;
+
+  const hInfo = getHolidayInfo(today);
+  document.getElementById('todayCourtStatusBox').innerHTML = (hInfo && hInfo.isHoliday)
+    ? `<div class="alert-box alert-violet"><b>Today (${niceDate(today)}):</b> ${escapeHtml(hInfo.reason)}</div>` : '';
+
+  const habitsEl = document.getElementById('dailyHabitsList'), now = new Date();
+  const dailyItems = tasks.filter(t => t.status === 'pending' && (t.type === 'medicine' || t.repeat !== 'once') && isTaskDueOnDate(t, now));
+  habitsEl.innerHTML = dailyItems.length
+    ? dailyItems.map(t => `<button class="habit-pill ${t.lastCompletedDate === today ? 'done' : ''}" onclick="toggleDailyHabit(${t.id})">${t.lastCompletedDate === today ? SVG.check : SVG.clock} ${escapeHtml(t.title)} (${formatTime12(t.time)})</button>`).join('')
+    : `<span style="font-size:0.86rem; color:var(--muted);">No daily reminders yet. Tap "+ Add".</span>`;
+}
+
+function toggleDailyHabit(id) {
+  const t = tasks.find(x => x.id === id); if (!t) return;
+  const today = todayStr(0); t.lastCompletedDate = (t.lastCompletedDate === today) ? null : today;
+  storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDiary();
+}
+
+function openAddTaskModal(defaultType = 'court', presetDate = null) {
+  document.getElementById('tType').value = defaultType;
+  document.getElementById('tRepeat').value = defaultType === 'medicine' ? 'daily' : 'once';
+  document.getElementById('tDate').value = presetDate || todayStr(0);
+  document.getElementById('tDateHolidayWarn').innerHTML = '';
+  onTypeChange(); render7WorkingDayChips('next7WorkdaysChips', 'tDate', 'tDateHolidayWarn');
+  openModal('addTaskModal');
+}
+function onTypeChange() { document.getElementById('courtExtraFields').style.display = document.getElementById('tType').value === 'court' ? 'block' : 'none'; }
+
+function addTaskFromForm() {
+  const title = document.getElementById('tTitle').value.trim(); if (!title) { showToast('Enter title.'); return; }
+  const dateVal = document.getElementById('tDate').value || todayStr(0), stageVal = document.getElementById('tStage').value.trim();
+  tasks.push({
+    id: Date.now(), type: document.getElementById('tType').value, repeat: document.getElementById('tRepeat').value,
+    title, court: document.getElementById('tCourt').value.trim(), caseNo: document.getElementById('tCaseNo').value.trim(),
+    section: document.getElementById('tSection').value.trim(), stage: stageVal,
+    oppName: document.getElementById('tOppName').value.trim(), oppPhone: document.getElementById('tOppPhone').value.trim(),
+    date: dateVal, time: document.getElementById('tTime').value || '10:00',
+    person: document.getElementById('tPerson').value.trim(), phone: document.getElementById('tPhone').value.trim(),
+    status: 'pending', lastCompletedDate: null, history: [{ date: dateVal, stage: stageVal || 'Initial Entry' }]
+  });
+  storeSet('sarthi_v3_tasks', tasks);
+  ['tTitle', 'tCourt', 'tCaseNo', 'tSection', 'tStage', 'tOppName', 'tOppPhone', 'tPerson', 'tPhone'].forEach(id => document.getElementById(id).value = '');
+  closeModal('addTaskModal');
+  renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview(); refreshClientDropdowns();
+  showToast('Saved to Advocate Diary!');
+}
+
+function openEditTaskModal(id) {
+  const t = tasks.find(x => x.id === id); if (!t) return;
+  editTaskId = id;
+  document.getElementById('edTitle').value = t.title || '';
+  document.getElementById('edDate').value = t.date || todayStr(0);
+  document.getElementById('edTime').value = t.time || '10:00';
+  document.getElementById('edCourt').value = t.court || '';
+  document.getElementById('edCaseNo').value = t.caseNo || '';
+  document.getElementById('edStage').value = t.stage || '';
+  document.getElementById('edPerson').value = t.person || '';
+  document.getElementById('edPhone').value = t.phone || '';
+  checkDateHolidayBanner('edDate', 'edHolidayWarn');
+  openModal('editTaskModal');
+}
+function saveEditTask() {
+  const t = tasks.find(x => x.id === editTaskId); if (!t) return;
+  t.title = document.getElementById('edTitle').value.trim() || t.title;
+  t.date = document.getElementById('edDate').value || t.date;
+  t.time = document.getElementById('edTime').value || t.time;
+  t.court = document.getElementById('edCourt').value.trim();
+  t.caseNo = document.getElementById('edCaseNo').value.trim();
+  t.stage = document.getElementById('edStage').value.trim();
+  t.person = document.getElementById('edPerson').value.trim();
+  t.phone = document.getElementById('edPhone').value.trim();
+  storeSet('sarthi_v3_tasks', tasks); closeModal('editTaskModal');
+  renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview(); refreshClientDropdowns();
+  showToast('Entry updated!');
+}
+function openNextDateModal(id) {
+  const t = tasks.find(x => x.id === id); if (!t) return;
+  modalTaskId = id;
+  document.getElementById('modalCaseTitle').textContent = `${t.title}${t.court ? ' (' + t.court + ')' : ''}`;
+  document.getElementById('modalStage').value = '';
+  const workdays = getNext7WorkingDays(todayStr(0), false);
+  document.getElementById('modalCustomDate').value = workdays[0].iso;
+  document.getElementById('modalHolidayWarn').innerHTML = '';
+  render7WorkingDayChips('modal7Workdays', 'modalCustomDate', 'modalHolidayWarn');
+  openModal('nextDateModal');
+}
+function confirmNextDate() {
+  const t = tasks.find(x => x.id === modalTaskId); if (!t) return;
+  const nd = document.getElementById('modalCustomDate').value; if (!nd) return;
+  const note = document.getElementById('modalStage').value.trim();
+  t.history = t.history || []; t.history.push({ date: nd, stage: note || 'Next Date Fixed' });
+  t.date = nd; if (note) t.stage = note; t.status = 'pending';
+  storeSet('sarthi_v3_tasks', tasks); closeModal('nextDateModal');
+  renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview(); showToast('अगली तारीख अपडेट हो गई!');
+}
+function markDone(id) { const t = tasks.find(x => x.id === id); if (!t) return; if (t.repeat !== 'once') t.lastCompletedDate = todayStr(0); else t.status = 'done'; storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview(); }
+function restoreTask(id) { const t = tasks.find(x => x.id === id); if (!t) return; t.status = 'pending'; t.lastCompletedDate = null; storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview(); }
+function deleteTask(id) { if (!confirm('Delete permanently?')) return; tasks = tasks.filter(x => x.id !== id); storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview(); refreshClientDropdowns(); }
+function toggleMorePanel(id) { const el = document.getElementById('more_' + id); if (el) el.classList.toggle('open'); }
+function toggleHistory(id) { const el = document.getElementById('hist_' + id); if (el) el.classList.toggle('open'); }
+function filterDiary(f, btn) { diaryFilter = f; document.querySelectorAll('#diaryFilterChips .chip').forEach(c => c.classList.remove('active-filter')); if (btn) btn.classList.add('active-filter'); renderDiary(); }
+
+function openECourtsCNR(caseNo) {
+  const clean = String(caseNo || '').replace(/\s+/g, '').trim();
+  if (clean && navigator.clipboard) navigator.clipboard.writeText(clean).catch(() => {});
+  showToast(clean ? `Copied "${clean}"! Paste in eCourts.` : 'Opening eCourts...');
+  window.open('https://services.ecourts.gov.in/ecourtindia_v6/', '_blank', 'noopener');
+}
+async function openCaseDocsModal(caseId) { const t = tasks.find(x => x.id === caseId); if (!t) return; activeCaseDocsId = caseId; document.getElementById('caseDocsTitle').textContent = t.title; document.getElementById('caseDocUpload').value = ''; await renderCaseDocsList(); openModal('caseDocsModal'); }
+async function saveCaseDocOffline(ev) { const file = ev.target.files[0]; if (!file || !activeCaseDocsId) return; const ok = await dbPut('case_docs', { docId: `${activeCaseDocsId}_${Date.now()}`, caseId: activeCaseDocsId, name: file.name, type: file.type, date: todayStr(0), blob: file }); ev.target.value = ''; if (ok) { showToast('Saved offline!'); renderCaseDocsList(); } }
+async function renderCaseDocsList() { const mine = (await dbGetAll('case_docs')).filter(d => d.caseId === activeCaseDocsId); document.getElementById('caseDocsList').innerHTML = mine.length ? mine.map(d => `<div class="item-card" style="padding:12px;"><div class="item-title" style="font-size:0.92rem;">${escapeHtml(d.name)}</div><div class="item-actions"><button class="btn btn-primary btn-sm" onclick="openStoredBlob('case_docs','${d.docId}')">Open</button><button class="btn btn-soft btn-sm" onclick="deleteCaseDoc('${d.docId}')">${SVG.trash}</button></div></div>`).join('') : '<p class="sub-note">No files attached yet.</p>'; }
+async function deleteCaseDoc(docId) { await dbDelete('case_docs', docId); renderCaseDocsList(); }
+async function openStoredBlob(s, k) { const rec = await dbGet(s, k); if (!rec || !rec.blob) { showToast('File not found.'); return; } window.open(URL.createObjectURL(rec.blob), '_blank'); }
+
+// MAHA-PREMIUM CASE CARDS RENDERER
+function renderDiary() {
+  const list = document.getElementById('diaryList'), today = todayStr(0), in2 = todayStr(2);
+  let items = diaryFilter === 'done' ? tasks.filter(t => t.status === 'done') : tasks.filter(t => t.status === 'pending');
+  if (diaryFilter === 'demand') items = items.filter(isDateUpdatePending);
+  if (diaryFilter === 'court') items = items.filter(t => t.type === 'court');
+  if (diaryFilter === 'recurring') items = items.filter(t => t.repeat !== 'once');
+  items.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+  if (!items.length) { list.innerHTML = '<p class="sub-note">No entries in this view.</p>'; return; }
+
+  list.innerHTML = items.map(t => {
+    const isArc = t.status === 'done', doneToday = (!isArc && t.repeat !== 'once' && t.lastCompletedDate === today);
+    const pendingRed = isDateUpdatePending(t);
+    let cls = '', badgeHtml = '';
+    if (isArc) { cls = 'done-today'; badgeHtml = '<span class="pill-tag saved">Completed</span>'; }
+    else if (doneToday) { cls = 'done-today'; badgeHtml = '<span class="pill-tag saved">Done Today</span>'; }
+    else if (pendingRed) { cls = 'demand-red'; badgeHtml = '<span class="pill-tag red">तारीख भरें</span>'; }
+    else if (t.repeat !== 'once') { cls = 'today'; badgeHtml = `<span class="pill-tag">${escapeHtml(t.repeat)}</span>`; }
+    else if (t.date === today) { cls = 'today'; badgeHtml = '<span class="pill-tag">Today</span>'; }
+    else if (t.date === in2) { cls = 'soon'; badgeHtml = '<span class="pill-tag">In 2 Days</span>'; }
+
+    const dObj = parseLocalDate(t.date || today);
+    const hInfo = getHolidayInfo(t.date);
+    const holBadge = (!isArc && t.type === 'court' && hInfo && hInfo.isHoliday)
+      ? `<div style="color:var(--danger); font-weight:700; font-size:0.82rem; margin-top:4px;">Court Holiday: ${escapeHtml(hInfo.reason)}</div>` : '';
+
+    const pills = [];
+    if (t.court) pills.push(`<span class="meta-pill court-pill">${SVG.court} ${escapeHtml(t.court)}</span>`);
+    if (t.stage) pills.push(`<span class="meta-pill stage-pill">${escapeHtml(t.stage)}</span>`);
+    if (t.caseNo) pills.push(`<span class="meta-pill">${escapeHtml(t.caseNo)}</span>`);
+    if (t.section) pills.push(`<span class="meta-pill">${escapeHtml(t.section)}</span>`);
+    pills.push(`<span class="meta-pill">${SVG.clock} ${formatTime12(t.time || '10:00')}</span>`);
+    if (t.person) pills.push(`<span class="meta-pill">${SVG.user} ${escapeHtml(t.person)}</span>`);
+
+    const histCount = (t.history || []).length;
+    const histHtml = histCount ? `<div class="history-box" id="hist_${t.id}"><b>Proceeding History:</b><br>` + t.history.map(h => `• ${niceDate(h.date)} — ${escapeHtml(h.stage || '')}`).join('<br>') + `</div>` : '';
+
+    return `<div class="case-card ${cls}">
+      <div class="case-layout">
+        <div class="case-date-badge">
+          <div class="day-mon">${EN_MONTHS[dObj.getMonth()]}</div>
+          <div class="day-num">${dObj.getDate()}</div>
+          <div class="day-wk">${EN_DAYS[dObj.getDay()]}</div>
+        </div>
+        <div class="case-body">
+          <div class="case-top-row">
+            <div class="case-title">${escapeHtml(t.title)}</div>
+            ${badgeHtml}
+          </div>
+          <div class="case-pills">${pills.join('')}</div>
+          ${holBadge}
+        </div>
+      </div>
+
+      <div class="case-dock">
+        ${(!isArc && t.repeat === 'once') ? `<button class="btn ${pendingRed ? 'btn-danger' : 'btn-primary'} btn-sm" onclick="openNextDateModal(${t.id})">${SVG.cal} Next Date</button>` : ''}
+        ${!isArc ? buildWaButton(t, 'WhatsApp') : ''}
+        <button class="btn btn-soft btn-sm" onclick="toggleMorePanel(${t.id})">${SVG.more} More</button>
+      </div>
+
+      <div class="more-panel" id="more_${t.id}">
+        ${!isArc ? `<button class="btn btn-outline btn-sm" onclick="addTaskToGoogleCal(${t.id})">${SVG.bell} Alarm</button>` : ''}
+        ${t.type === 'court' ? `<button class="btn btn-soft btn-sm" onclick="openCaseDocsModal(${t.id})">${SVG.folder} Files</button>` : ''}
+        ${t.type === 'court' && t.caseNo ? `<button class="btn btn-soft btn-sm" onclick="openECourtsCNR('${escapeHtml(t.caseNo).replace(/'/g, '')}')">${SVG.globe} eCourts</button>` : ''}
+        ${histCount ? `<button class="btn btn-soft btn-sm" onclick="toggleHistory(${t.id})">${SVG.history} History (${histCount})</button>` : ''}
+        <button class="btn btn-soft btn-sm" onclick="openEditTaskModal(${t.id})">${SVG.edit} Edit</button>
+        ${isArc ? `<button class="btn btn-primary btn-sm" onclick="restoreTask(${t.id})">Restore</button>` : (!doneToday ? `<button class="btn btn-soft btn-sm" onclick="markDone(${t.id})">${SVG.check} Done</button>` : '')}
+        <button class="btn btn-soft btn-sm" onclick="deleteTask(${t.id})">${SVG.trash}</button>
+      </div>
+      ${histHtml}
+    </div>`;
+  }).join('');
+}
+
+// ==================== 13. CHAMBER DIRECTORY ====================
+function openDirectoryModal() { renderDirectory(); openModal('directoryModal'); }
+function addDirContact() {
+  const name = document.getElementById('dirName').value.trim(), role = document.getElementById('dirRole').value, phone = document.getElementById('dirPhone').value.trim();
+  if (!name || !phone) { showToast('Enter Name & Phone.'); return; }
+  chamberDirectory.unshift({ id: Date.now(), name, role, phone }); storeSet('asr_v7_directory', chamberDirectory);
+  document.getElementById('dirName').value = ''; document.getElementById('dirPhone').value = '';
+  renderDirectory(); refreshClientDropdowns(); showToast('Contact saved!');
+}
+function deleteDirContact(id) { chamberDirectory = chamberDirectory.filter(c => c.id !== id); storeSet('asr_v7_directory', chamberDirectory); renderDirectory(); }
+function renderDirectory() {
+  const q = (document.getElementById('dirSearchInput').value || '').trim().toLowerCase();
+  const autoList = [], seen = new Set(chamberDirectory.map(c => cleanPhone(c.phone)));
+  tasks.forEach(t => {
+    if (t.person && t.phone && !seen.has(cleanPhone(t.phone))) { seen.add(cleanPhone(t.phone)); autoList.push({ id: 'ac_' + t.id, name: t.person, role: 'Client', phone: t.phone, isAuto: true }); }
+    if (t.oppName && t.oppPhone && !seen.has(cleanPhone(t.oppPhone))) { seen.add(cleanPhone(t.oppPhone)); autoList.push({ id: 'ao_' + t.id, name: t.oppName, role: 'Opp. Counsel', phone: t.oppPhone, isAuto: true }); }
+  });
+  const combined = [...chamberDirectory, ...autoList].filter(c => !q || `${c.name} ${c.role} ${c.phone}`.toLowerCase().includes(q));
+  document.getElementById('directoryListBox').innerHTML = combined.length ? combined.map(c => `
+    <div class="item-card" style="padding:13px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;"><b>${escapeHtml(c.name)}</b><span class="pill-tag">${escapeHtml(c.role)}</span></div>
+      <div class="item-meta" style="margin:5px 0 8px;">${SVG.phone} ${escapeHtml(c.phone)}</div>
+      <div class="item-actions" style="border-top:none; padding-top:0; margin-top:4px;">
+        <a class="btn btn-primary btn-sm" href="tel:${c.phone}">${SVG.phone} Call</a>
+        <a class="btn btn-wa btn-sm" href="https://wa.me/${cleanPhone(c.phone)}" target="_blank">${SVG.wa} WhatsApp</a>
+        ${!c.isAuto ? `<button class="btn btn-soft btn-sm" onclick="deleteDirContact(${c.id})">${SVG.trash}</button>` : ''}
+      </div>
+    </div>`).join('') : '<p class="sub-note">No contacts yet.</p>';
+}
+
+// ==================== 14. FOUR LUXURY VISITING CARDS + HD PNG DOWNLOAD ====================
+let activeVcDesign = Number(settings.vcDesign || 1);
+
+function openVisitingCardModal() {
+  selectVisitingCard(activeVcDesign || 1);
+  openModal('visitingCardModal');
+}
+
+function selectVisitingCard(num) {
+  activeVcDesign = num;
+  settings.vcDesign = num;
+  storeSet('sarthi_v3_settings', settings);
+  document.querySelectorAll('#vcSwitcher .vc-tab').forEach(btn => {
+    btn.classList.toggle('active', Number(btn.getAttribute('data-vc')) === num);
+  });
+  renderVisitingCardPreview();
+}
+
+function renderVisitingCardPreview() {
+  const adv = escapeHtml(settings.vcAdvName || 'Adv. Ankur S. Rajvardhan');
+  const role = escapeHtml(settings.vcRole || 'Advocate • Criminal, Civil & Revenue Law');
+  const addr = escapeHtml(settings.vcAddr || 'District & Sessions Court, Muzaffarnagar & Jansath');
+  const phone = escapeHtml(settings.vcPhone || '');
+  const box = document.getElementById('visitingCardPreview');
+
+  if (activeVcDesign === 1) {
+    box.innerHTML = `<div class="vc-card vc-1">
+      <div class="vc-top"><span class="vc-firm">Rajvardhan &amp; Associates</span><span class="vc-monogram">ASR</span></div>
+      <div>
+        <div class="vc-name">${adv}</div>
+        <div class="vc-role">${role}</div>
+      </div>
+      <div>
+        <div class="vc-row">${SVG.pin} <span>${addr}</span></div>
+        ${phone ? `<div class="vc-row">${SVG.phone} <span>${phone}</span></div>` : ''}
+      </div>
+    </div>`;
+  } else if (activeVcDesign === 2) {
+    box.innerHTML = `<div class="vc-card vc-2">
+      <div class="vc-top"><span class="vc-firm">Rajvardhan And Associates</span><span class="vc-monogram">EST. LAW</span></div>
+      <div>
+        <div class="vc-name">${adv}</div>
+        <div class="vc-role">${role}</div>
+      </div>
+      <div class="vc-contact-box">
+        <div class="vc-row">${SVG.pin} <span>${addr}</span></div>
+        ${phone ? `<div class="vc-row">${SVG.phone} <span>${phone}</span></div>` : ''}
+      </div>
+    </div>`;
+  } else if (activeVcDesign === 3) {
+    box.innerHTML = `<div class="vc-card vc-3">
+      <div class="vc-top"><span class="vc-monogram">ASR</span><span class="vc-firm">Rajvardhan<br>&amp; Associates</span></div>
+      <div>
+        <div class="vc-name">${adv}</div>
+        <div class="vc-role">${role}</div>
+      </div>
+      <div>
+        <div class="vc-row">${SVG.pin} <span>${addr}</span></div>
+        ${phone ? `<div class="vc-row">${SVG.phone} <span>${phone}</span></div>` : ''}
+      </div>
+    </div>`;
+  } else {
+    box.innerHTML = `<div class="vc-card vc-4">
+      <div class="vc-top"><span class="vc-monogram">ASR</span><span class="vc-firm">Rajvardhan And Associates</span></div>
+      <div>
+        <div class="vc-name">${adv}</div>
+        <div class="vc-role">${role}</div>
+      </div>
+      <div>
+        <div class="vc-row">${SVG.pin} <span>${addr}</span></div>
+        ${phone ? `<div class="vc-row">${SVG.phone} <span>${phone}</span></div>` : ''}
+      </div>
+    </div>`;
+  }
+}
+
+function shareVisitingCardWA() {
+  const txt = `*${settings.vcAdvName || 'Adv. Ankur S. Rajvardhan'}*\n_${settings.vcRole || 'Advocate • Criminal, Civil & Revenue Law'}_\n*Rajvardhan And Associates*\nAddress: ${settings.vcAddr || 'District & Sessions Court, Muzaffarnagar & Jansath'}${settings.vcPhone ? `\nPhone: ${settings.vcPhone}` : ''}`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
+}
+
+function downloadVisitingCardPNG() {
+  const W = 1600, H = 920;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const ctx = c.getContext('2d');
+  const adv = settings.vcAdvName || 'Adv. Ankur S. Rajvardhan';
+  const role = settings.vcRole || 'Advocate • Criminal, Civil & Revenue Law';
+  const addr = settings.vcAddr || 'District & Sessions Court, Muzaffarnagar & Jansath';
+  const phone = settings.vcPhone || '';
+
+  const themes = {
+    1: { bg1: '#FFFDF8', bg2: '#F6ECDA', border: '#C99A52', accent: '#9A5B13', name: '#1C140E', text: '#3D3127', font: 'Georgia, serif' },
+    2: { bg1: '#151412', bg2: '#25211B', border: '#F5B841', accent: '#F5B841', name: '#FFFFFF', text: '#E5DFD3', font: 'Georgia, serif' },
+    3: { bg1: '#0A2E26', bg2: '#0F4D3F', border: '#5EEAD4', accent: '#6EE7B7', name: '#FFFFFF', text: '#DCFCE7', font: 'sans-serif' },
+    4: { bg1: '#FFFFFF', bg2: '#F8F9FA', border: '#141417', accent: '#C26D0A', name: '#09090B', text: '#3F3F46', font: 'sans-serif' }
+  };
+  const st = themes[activeVcDesign] || themes[1];
+
+  const grad = ctx.createLinearGradient(0, 0, W, H);
+  grad.addColorStop(0, st.bg1); grad.addColorStop(1, st.bg2);
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+
+  if (activeVcDesign === 1) {
+    ctx.strokeStyle = st.border; ctx.lineWidth = 4; ctx.strokeRect(36, 36, W - 72, H - 72);
+  } else if (activeVcDesign === 2) {
+    ctx.fillStyle = st.accent; ctx.fillRect(0, 0, 26, H);
+    ctx.fillStyle = 'rgba(245,184,65,0.07)'; ctx.font = 'bold 340px Georgia, serif'; ctx.fillText('ASR', W - 720, H - 60);
+  } else if (activeVcDesign === 4) {
+    const bar = ctx.createLinearGradient(0, 0, W, 0);
+    bar.addColorStop(0, '#D97706'); bar.addColorStop(0.5, '#0F766E'); bar.addColorStop(1, '#7048E8');
+    ctx.fillStyle = bar; ctx.fillRect(0, 0, W, 24);
+  }
+
+  ctx.fillStyle = st.accent;
+  ctx.font = `700 34px ${st.font}`;
+  ctx.fillText('RAJVARDHAN & ASSOCIATES', 96, 150);
+
+  ctx.fillStyle = st.name;
+  ctx.font = `700 78px ${st.font}`;
+  ctx.fillText(adv, 96, 365);
+
+  ctx.fillStyle = st.accent;
+  ctx.font = '600 34px sans-serif';
+  ctx.fillText(role.toUpperCase(), 96, 435);
+
+  ctx.strokeStyle = st.border; ctx.globalAlpha = 0.35; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(96, 515); ctx.lineTo(W - 96, 515); ctx.stroke();
+  ctx.globalAlpha = 1;
+
+  ctx.fillStyle = st.text;
+  ctx.font = '500 34px sans-serif';
+  ctx.fillText('Chamber: ' + addr.slice(0, 72), 96, 610);
+  if (phone) ctx.fillText('Contact:  ' + phone, 96, 680);
+
+  ctx.fillStyle = st.accent; ctx.globalAlpha = 0.8;
+  ctx.font = '700 26px sans-serif';
+  ctx.fillText('ASR SMART JUNIOR  •  CREATION OF RAJVARDHAN AND ASSOCIATES', 96, H - 84);
+
+  const a = document.createElement('a');
+  a.href = c.toDataURL('image/png');
+  a.download = `Rajvardhan_Visiting_Card_Design_${activeVcDesign}.png`;
+  a.click();
+  showToast('HD Visiting Card PNG saved to Downloads!');
+}
+
+// ==================== 15. CLIENT DROPDOWN + MISCELLANEOUS (FEES, CASE EXPENSES & CASHBOOK) ====================
+function switchAccountSub(sub, btn) {
+  ['fees', 'expenses', 'income', 'statement'].forEach(s => document.getElementById('acc-sub-' + s).style.display = s === sub ? 'block' : 'none');
+  btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active');
+  if (sub === 'statement') renderClientStatement();
+  if (sub === 'income') renderCashbook();
+}
+
+function getClientPhoneLookup() {
+  const map = {};
+  tasks.forEach(t => {
+    if (t.phone) {
+      if (t.person) map[t.person.toLowerCase()] = t.phone;
+      if (t.title) map[t.title.toLowerCase()] = t.phone;
+    }
+  });
+  feeLedger.forEach(f => { if (f.client && f.phone) map[f.client.toLowerCase()] = f.phone; });
+  expenseLedger.forEach(e => { if (e.client && e.phone) map[e.client.toLowerCase()] = e.phone; });
+  chamberDirectory.forEach(c => { if (c.name && c.phone) map[c.name.toLowerCase()] = c.phone; });
+  return map;
+}
+
+function getAllSavedClientNames() {
+  const names = new Set();
+  tasks.forEach(t => {
+    if (t.person && t.person.trim()) names.add(t.person.trim());
+    if (t.type === 'court' && t.title && t.title.trim()) names.add(t.title.trim());
+  });
+  feeLedger.forEach(f => { if (f.client && f.client !== 'Miscellaneous') names.add(f.client.trim()); });
+  expenseLedger.forEach(e => { if (e.client && e.client !== 'Miscellaneous') names.add(e.client.trim()); });
+  chamberDirectory.forEach(c => { if (c.role === 'Client' && c.name) names.add(c.name.trim()); });
+  return [...names].filter(Boolean).sort((a, b) => a.localeCompare(b));
+}
+
+function refreshClientDropdowns() {
+  const arr = getAllSavedClientNames();
+  const buildOptions = (prevVal) => {
+    let html = `<option value="">-- Select Saved Client / Case --</option>`;
+    arr.forEach(n => { html += `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`; });
+    html += `<option value="__MISC__">Miscellaneous / फुटकर कार्य (प्रार्थना पत्र, नोटिस, सलाह आदि)</option>`;
+    html += `<option value="__NEW__">+ नया क्लाइंट / केस नाम लिखें...</option>`;
+    return html;
+  };
+
+  ['feeClientSelect', 'expClientSelect'].forEach(selId => {
+    const sel = document.getElementById(selId);
+    if (!sel) return;
+    const prev = sel.value;
+    sel.innerHTML = buildOptions(prev);
+    if ([...arr, '__MISC__', '__NEW__'].includes(prev)) sel.value = prev;
+  });
+
+  const stmtSel = document.getElementById('stmtClientSelect');
+  if (stmtSel) {
+    const prevS = stmtSel.value;
+    const stmtNames = [...arr];
+    if (feeLedger.some(f => f.client === 'Miscellaneous') || expenseLedger.some(e => e.client === 'Miscellaneous')) {
+      stmtNames.push('Miscellaneous');
+    }
+    stmtSel.innerHTML = `<option value="">-- Select Client / Case --</option>` +
+      stmtNames.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+    if (stmtNames.includes(prevS)) stmtSel.value = prevS;
+  }
+}
+
+function onFeeClientSelectChange() {
+  const val = document.getElementById('feeClientSelect').value;
+  document.getElementById('feeMiscBox').classList.toggle('open', val === '__MISC__');
+  document.getElementById('feeNewClientBox').style.display = val === '__NEW__' ? 'block' : 'none';
+  document.getElementById('feePaidLabel').textContent = val === '__MISC__' ? 'Received Fee — प्राप्त फीस (मैन्युअल भरें ₹)' : 'Received Now (प्राप्त फीस ₹)';
+
+  if (val && val !== '__MISC__' && val !== '__NEW__') {
+    const ph = getClientPhoneLookup()[val.toLowerCase()];
+    if (ph) document.getElementById('feePhone').value = ph;
+  }
+}
+
+function onExpClientSelectChange() {
+  const val = document.getElementById('expClientSelect').value;
+  document.getElementById('expMiscBox').classList.toggle('open', val === '__MISC__');
+  document.getElementById('expNewClientBox').style.display = val === '__NEW__' ? 'block' : 'none';
+
+  if (val && val !== '__MISC__' && val !== '__NEW__') {
+    const ph = getClientPhoneLookup()[val.toLowerCase()];
+    if (ph) document.getElementById('expPhone').value = ph;
+  }
+}
+
+function renderAccountsAll() {
+  const tot = getAccountTotals();
+  document.getElementById('statFeePending').textContent = `₹${tot.feeDue.toLocaleString('en-IN')} Due`;
+  document.getElementById('statFeeRec').textContent = `Received: ₹${tot.feeRec.toLocaleString('en-IN')}`;
+  document.getElementById('statExpDue').textContent = `₹${tot.expDue.toLocaleString('en-IN')} Due`;
+  document.getElementById('statExpRec').textContent = `Recovered: ₹${tot.expRec.toLocaleString('en-IN')}`;
+  renderFeeList(); renderExpenseList(); renderCashbook();
+}
+
+function addFeeEntry() {
+  const selVal = document.getElementById('feeClientSelect').value;
+  let client = '', miscDetail = '', note = document.getElementById('feeNote').value.trim();
+
+  if (selVal === '__MISC__') {
+    const desc = document.getElementById('feeMiscDesc').value.trim();
+    const person = document.getElementById('feeMiscPerson').value.trim();
+    if (!desc && !person) { showToast('Miscellaneous में कार्य / प्रार्थना पत्र का विवरण लिखें।'); return; }
+    client = 'Miscellaneous';
+    miscDetail = [desc, person].filter(Boolean).join(' — ');
+    if (!note) note = miscDetail;
+  } else if (selVal === '__NEW__') {
+    client = document.getElementById('feeClientNew').value.trim();
+    if (!client) { showToast('नए क्लाइंट या केस का नाम लिखें।'); return; }
+  } else if (selVal) {
+    client = selVal;
+  } else {
+    showToast('पहले ड्रॉपडाउन से क्लाइंट या Miscellaneous चुनें।');
+    return;
+  }
+
+  const totalFee = Number(document.getElementById('feeTotal').value || 0);
+  const receivedFee = Number(document.getElementById('feePaid').value || 0);
+  const date = document.getElementById('feeDate').value || todayStr(0);
+  const mode = document.getElementById('feeMode').value;
+  const phone = document.getElementById('feePhone').value.trim();
+
+  if (!totalFee && !receivedFee) { showToast('प्राप्त फीस या कुल फीस की राशि भरें।'); return; }
+  const finalTotal = totalFee > 0 ? totalFee : receivedFee;
+
+  feeLedger.unshift({
+    id: Date.now(), client, miscDetail, phone, totalFee: finalTotal, receivedFee, date, mode, note,
+    payments: receivedFee > 0 ? [{ date, amt: receivedFee, mode, note: note || 'Fee Received' }] : []
+  });
+  storeSet('asr_v5_fees', feeLedger);
+
+  ['feeClientNew', 'feeMiscDesc', 'feeMiscPerson', 'feePhone', 'feeTotal', 'feePaid', 'feeNote'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.value = '';
+  });
+  document.getElementById('feeDate').value = todayStr(0);
+  document.getElementById('feeClientSelect').value = '';
+  onFeeClientSelectChange();
+
+  renderAccountsAll(); renderDashboard(); refreshClientDropdowns();
+  if (receivedFee > 0) showReceiptBanner(miscDetail || client, phone, receivedFee, Math.max(0, finalTotal - receivedFee), 'Professional Fee', date);
+  else showToast('Fee entry saved!');
+}
+
+function openFeePayModal(id) {
+  const f = feeLedger.find(x => x.id === id); if (!f) return; activeFeePayId = id;
+  const due = Math.max(0, f.totalFee - f.receivedFee);
+  document.getElementById('feePayTitle').textContent = `${f.miscDetail || f.client} — Pending Fee: ₹${due.toLocaleString('en-IN')}`;
+  document.getElementById('feePayAmt').value = due; document.getElementById('feePayDate').value = todayStr(0); document.getElementById('feePayNote').value = '';
+  openModal('feePayModal');
+}
+function confirmFeeInstallment() {
+  const f = feeLedger.find(x => x.id === activeFeePayId); if (!f) return;
+  const amt = Number(document.getElementById('feePayAmt').value || 0), dt = document.getElementById('feePayDate').value || todayStr(0), note = document.getElementById('feePayNote').value.trim() || 'Installment';
+  if (amt <= 0) { showToast('Enter valid amount.'); return; }
+  f.receivedFee = Number(f.receivedFee || 0) + amt; f.payments = f.payments || []; f.payments.push({ date: dt, amt, mode: 'Cash/UPI', note });
+  storeSet('asr_v5_fees', feeLedger); closeModal('feePayModal'); renderAccountsAll(); renderDashboard();
+  showReceiptBanner(f.miscDetail || f.client, f.phone, amt, Math.max(0, f.totalFee - f.receivedFee), 'Professional Fee', dt);
+}
+function deleteFeeEntry(id) { if (!confirm('Delete fee record?')) return; feeLedger = feeLedger.filter(x => x.id !== id); storeSet('asr_v5_fees', feeLedger); renderAccountsAll(); renderDashboard(); refreshClientDropdowns(); }
+
+function renderFeeList() {
+  const box = document.getElementById('feeListBox');
+  if (!feeLedger.length) { box.innerHTML = '<p class="sub-note">No fee records yet.</p>'; return; }
+  box.innerHTML = feeLedger.map(f => {
+    const due = Math.max(0, Number(f.totalFee) - Number(f.receivedFee)), paid = due === 0;
+    const displayClient = f.client === 'Miscellaneous' ? `Miscellaneous${f.miscDetail ? ' — ' + f.miscDetail : ''}` : f.client;
+    const msg = `Namaste ${displayClient}, Professional Fee Summary: Agreed ₹${Number(f.totalFee).toLocaleString('en-IN')}, Received ₹${Number(f.receivedFee).toLocaleString('en-IN')}, Balance Due ₹${due.toLocaleString('en-IN')}. — Rajvardhan And Associates`;
+    const ph = cleanPhone(f.phone), waHref = ph ? `https://wa.me/${ph}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    const payHist = (f.payments || []).map(p => `• ${niceDate(p.date)}: ₹${Number(p.amt).toLocaleString('en-IN')} (${escapeHtml(p.note || '')})`).join('<br>');
+    return `<div class="item-card ${paid ? 'done-today' : 'soon'}">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+        <div class="item-title" style="margin:0;">${escapeHtml(displayClient)}</div>
+        <span class="pill-tag ${paid ? 'saved' : 'red'}">${paid ? 'Settled' : 'Due ₹' + due.toLocaleString('en-IN')}</span>
+      </div>
+      <div class="item-meta" style="margin-top:6px;">Agreed: ₹${Number(f.totalFee).toLocaleString('en-IN')} • Received: ₹${Number(f.receivedFee).toLocaleString('en-IN')} • ${niceDate(f.date)}${payHist ? '<br>' + payHist : ''}</div>
+      <div class="item-actions">
+        ${!paid ? `<button class="btn btn-primary btn-sm" onclick="openFeePayModal(${f.id})">${SVG.wallet} + Receive</button>` : ''}
+        <a class="btn btn-wa btn-sm" href="${waHref}" target="_blank">${SVG.wa} WhatsApp</a>
+        <button class="btn btn-soft btn-sm" onclick="deleteFeeEntry(${f.id})">${SVG.trash}</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function pickExpType(label, btn) { document.querySelectorAll('#expPresetChips .chip').forEach(c => c.classList.remove('active-filter')); if (btn) btn.classList.add('active-filter'); const inp = document.getElementById('expHead'); inp.value = label; if (!label) inp.focus(); }
+
+function addExpenseEntry() {
+  const selVal = document.getElementById('expClientSelect').value;
+  let client = '', miscDetail = '';
+
+  if (selVal === '__MISC__') {
+    miscDetail = document.getElementById('expMiscDesc').value.trim();
+    if (!miscDetail) { showToast('Miscellaneous कार्य / व्यक्ति का नाम लिखें।'); return; }
+    client = 'Miscellaneous';
+  } else if (selVal === '__NEW__') {
+    client = document.getElementById('expClientNew').value.trim();
+    if (!client) { showToast('नए क्लाइंट या केस का नाम लिखें।'); return; }
+  } else if (selVal) {
+    client = selVal;
+  } else {
+    showToast('पहले ड्रॉपडाउन से क्लाइंट या Miscellaneous चुनें।');
+    return;
+  }
+
+  const head = document.getElementById('expHead').value.trim();
+  const amount = Number(document.getElementById('expAmt').value || 0);
+  const date = document.getElementById('expDate').value || todayStr(0);
+  const status = document.getElementById('expStatus').value;
+  const phone = document.getElementById('expPhone').value.trim();
+  if (!head || !amount) { showToast('खर्चे का विवरण और राशि भरें।'); return; }
+
+  expenseLedger.unshift({ id: Date.now(), client, miscDetail, phone, head, amount, date, status });
+  storeSet('asr_v5_expenses', expenseLedger);
+
+  ['expClientNew', 'expMiscDesc', 'expAmt', 'expPhone'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.value = '';
+  });
+  document.getElementById('expDate').value = todayStr(0);
+  document.getElementById('expClientSelect').value = '';
+  onExpClientSelectChange();
+
+  renderAccountsAll(); renderDashboard(); refreshClientDropdowns();
+  showToast(`Expense "${head}" saved!`);
+}
+
+function toggleExpenseStatus(id) { const e = expenseLedger.find(x => x.id === id); if (!e) return; e.status = e.status === 'paid' ? 'due' : 'paid'; storeSet('asr_v5_expenses', expenseLedger); renderAccountsAll(); renderDashboard(); }
+function deleteExpenseEntry(id) { if (!confirm('Delete expense?')) return; expenseLedger = expenseLedger.filter(x => x.id !== id); storeSet('asr_v5_expenses', expenseLedger); renderAccountsAll(); renderDashboard(); refreshClientDropdowns(); }
+
+function renderExpenseList() {
+  const box = document.getElementById('expenseListBox');
+  if (!expenseLedger.length) { box.innerHTML = '<p class="sub-note">No case expenses logged yet.</p>'; return; }
+  box.innerHTML = [...expenseLedger].sort((a, b) => (b.date || '').localeCompare(a.date || '')).map(e => {
+    const isPaid = e.status === 'paid';
+    const who = e.client === 'Miscellaneous' ? `Miscellaneous${e.miscDetail ? ' — ' + e.miscDetail : ''}` : e.client;
+    return `<div class="item-card ${isPaid ? 'done-today' : 'demand-red'}">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <div class="item-title" style="margin:0;">${escapeHtml(e.head)}</div>
+        <b style="color:${isPaid ? 'var(--ok)' : 'var(--danger)'};">₹${Number(e.amount).toLocaleString('en-IN')}</b>
+      </div>
+      <div class="item-meta" style="margin-top:5px;"><b>${escapeHtml(who)}</b> • ${niceDate(e.date)} • ${isPaid ? 'Paid' : 'Due from Client'}</div>
+      <div class="item-actions">
+        <button class="btn btn-soft btn-sm" onclick="toggleExpenseStatus(${e.id})">${isPaid ? 'Mark Due' : 'Mark Paid'}</button>
+        <button class="btn btn-soft btn-sm" onclick="deleteExpenseEntry(${e.id})">${SVG.trash}</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function addCashbookEntry() {
+  const type = document.getElementById('cbType').value, date = document.getElementById('cbDate').value || todayStr(0);
+  const title = document.getElementById('cbTitle').value.trim(), amount = Number(document.getElementById('cbAmt').value || 0);
+  if (!title || !amount) { showToast('Enter details and amount.'); return; }
+  cashbook.unshift({ id: Date.now(), type, date, title, amount });
+  storeSet('asr_v8_cashbook', cashbook);
+  document.getElementById('cbTitle').value = ''; document.getElementById('cbAmt').value = '';
+  renderCashbook(); showToast('Recorded in Chamber Cashbook!');
+}
+function deleteCashbook(id) { cashbook = cashbook.filter(x => x.id !== id); storeSet('asr_v8_cashbook', cashbook); renderCashbook(); }
+function renderCashbook() {
+  const feeIn = feeLedger.reduce((s, f) => s + Number(f.receivedFee || 0), 0);
+  const cbIn = cashbook.filter(c => c.type === 'in').reduce((s, c) => s + Number(c.amount || 0), 0);
+  const cbOut = cashbook.filter(c => c.type === 'out').reduce((s, c) => s + Number(c.amount || 0), 0);
+  document.getElementById('cbTotalIn').textContent = '₹' + (feeIn + cbIn).toLocaleString('en-IN');
+  document.getElementById('cbTotalOut').textContent = '₹' + cbOut.toLocaleString('en-IN');
+  const box = document.getElementById('cashbookListBox');
+  if (!cashbook.length) { box.innerHTML = '<p class="sub-note">No chamber cashbook entries yet. (Received client & miscellaneous fees are included in Total Income automatically.)</p>'; return; }
+  box.innerHTML = cashbook.map(c => `<div class="item-card ${c.type === 'in' ? 'done-today' : 'demand-red'}" style="padding:13px;">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <b>${c.type === 'in' ? '+' : '−'} ${escapeHtml(c.title)}</b>
+      <b style="color:${c.type === 'in' ? 'var(--ok)' : 'var(--danger)'};">₹${Number(c.amount).toLocaleString('en-IN')}</b>
+    </div>
+    <div class="item-meta" style="margin:4px 0 6px;">${niceDate(c.date)}</div>
+    <button class="btn btn-soft btn-sm" onclick="deleteCashbook(${c.id})">${SVG.trash}</button>
+  </div>`).join('');
+}
+
+let latestStatementText = '';
+function renderClientStatement() {
+  const client = document.getElementById('stmtClientSelect').value, out = document.getElementById('stmtOutputBox');
+  if (!client) { out.innerHTML = '<p class="sub-note">Select a Client / Case / Miscellaneous above.</p>'; latestStatementText = ''; return; }
+  const myFees = feeLedger.filter(f => f.client.toLowerCase() === client.toLowerCase());
+  const myExps = expenseLedger.filter(e => e.client.toLowerCase() === client.toLowerCase()).sort((a, b) => a.date.localeCompare(b.date));
+  const feeTotal = myFees.reduce((s, f) => s + Number(f.totalFee || 0), 0), feeRec = myFees.reduce((s, f) => s + Number(f.receivedFee || 0), 0), feeDue = Math.max(0, feeTotal - feeRec);
+  const expTotal = myExps.reduce((s, e) => s + Number(e.amount || 0), 0), expPaid = myExps.filter(e => e.status === 'paid').reduce((s, e) => s + Number(e.amount || 0), 0), expDue = expTotal - expPaid, netBalance = feeDue + expDue;
+  const feeRows = myFees.flatMap(f => (f.payments && f.payments.length) ? f.payments.map(p => ({ ...p, detail: f.miscDetail || p.note || 'Fee' })) : [{ date: f.date, amt: f.receivedFee, detail: f.miscDetail || f.note || 'Fee' }])
+    .map(p => `<tr><td>${niceDate(p.date)}</td><td>${escapeHtml(p.detail)}</td><td>₹${Number(p.amt || 0).toLocaleString('en-IN')}</td></tr>`).join('') || '<tr><td colspan="3">No fee payments</td></tr>';
+  const expRows = myExps.map(e => `<tr><td>${niceDate(e.date)}</td><td>${escapeHtml(e.head)}${e.miscDetail ? ' — ' + escapeHtml(e.miscDetail) : ''} (${e.status === 'paid' ? 'Paid' : 'Due'})</td><td>₹${Number(e.amount).toLocaleString('en-IN')}</td></tr>`).join('') || '<tr><td colspan="3">No expenses</td></tr>';
+
+  out.innerHTML = `<div style="border:1.5px solid var(--border); border-radius:18px; padding:16px; background:var(--surface);">
+    <div style="display:flex; justify-content:space-between; border-bottom:2px solid var(--primary); padding-bottom:8px; margin-bottom:10px;">
+      <div><b style="color:var(--primary); font-size:1.05rem;">Rajvardhan And Associates</b><br><small>Statement: ${escapeHtml(client)}</small></div>
+      <div style="text-align:right; font-size:0.82rem;">${niceDate(todayStr(0))}</div>
+    </div>
+    <h3 style="margin:8px 0 4px; font-size:0.94rem;">Part A: Professional Fees (फीस)</h3>
+    <table class="clean-table"><tr><th>Date</th><th>Particulars</th><th>Received</th></tr>${feeRows}</table>
+    <div style="font-size:0.86rem; margin:6px 0 12px;">Agreed: <b>₹${feeTotal.toLocaleString('en-IN')}</b> | Received: <b>₹${feeRec.toLocaleString('en-IN')}</b> | Fee Due: <b style="color:var(--danger);">₹${feeDue.toLocaleString('en-IN')}</b></div>
+    <h3 style="margin:8px 0 4px; font-size:0.94rem;">Part B: Case Expenses (तिथिवार खर्चा)</h3>
+    <table class="clean-table"><tr><th>Date</th><th>Expense Detail</th><th>Amount</th></tr>${expRows}</table>
+    <div style="font-size:0.86rem; margin:6px 0 12px;">Total Expenses: <b>₹${expTotal.toLocaleString('en-IN')}</b> | Recovered: <b>₹${expPaid.toLocaleString('en-IN')}</b> | Expense Due: <b style="color:var(--danger);">₹${expDue.toLocaleString('en-IN')}</b></div>
+    <div class="alert-box alert-blue" style="margin:0; text-align:right; font-size:1.02rem;"><b>Net Balance Payable: ₹${netBalance.toLocaleString('en-IN')}</b></div>
+  </div>`;
+
+  const expText = myExps.map(e => `• ${niceDate(e.date)} - ${e.head}: ₹${e.amount} (${e.status === 'paid' ? 'Paid' : 'Due'})`).join('\n') || 'None';
+  latestStatementText = `*Rajvardhan And Associates*\nAccount Statement: *${client}*\nDate: ${niceDate(todayStr(0))}\n\n*A. Professional Fees:*\nAgreed: ₹${feeTotal} | Paid: ₹${feeRec} | *Fee Due: ₹${feeDue}*\n\n*B. Case Expenses:*\n${expText}\n*Expense Due: ₹${expDue}*\n\n*Net Balance Due: ₹${netBalance}*`;
+}
+function shareStatementWhatsApp() { if (!latestStatementText) { showToast('Select a client first.'); return; } window.open(`https://wa.me/?text=${encodeURIComponent(latestStatementText)}`, '_blank'); }
+function showReceiptBanner(client, phone, got, due, label, dt) {
+  const msg = `Thank you ${client}! Received ₹${Number(got).toLocaleString('en-IN')} on ${niceDate(dt)} towards ${label}. Balance: ₹${Number(due).toLocaleString('en-IN')}. — Rajvardhan And Associates`;
+  const ph = cleanPhone(phone), href = ph ? `https://wa.me/${ph}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+  document.getElementById('lastReceiptBox').innerHTML = `<div class="alert-box alert-green"><b>₹${Number(got).toLocaleString('en-IN')} Recorded!</b> (Balance: ₹${Number(due).toLocaleString('en-IN')})<div style="margin-top:8px; display:flex; gap:7px;"><a class="btn btn-wa btn-sm" href="${href}" target="_blank">${SVG.wa} WhatsApp Receipt</a><button class="btn btn-soft btn-sm" onclick="document.getElementById('lastReceiptBox').innerHTML=''">Dismiss</button></div></div>`;
+}
+
+// ==================== 16. BARE ACTS + 2027 HC CALENDAR + CALCULATORS ====================
+function switchLibrarySub(sub, btn) { ['acts', 'sections', 'cal2027'].forEach(s => document.getElementById('lib-sub-' + s).style.display = s === sub ? 'block' : 'none'); btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); if (sub === 'cal2027') render2027Calendar(); }
+async function refreshSavedPdfIds() { savedPdfIds = new Set((await dbGetAll('bare_acts')).map(x => x.id)); }
+function filterActs(cat, btn) { actCategoryFilter = cat; document.querySelectorAll('#actCatChips .chip').forEach(c => c.classList.remove('active-filter')); if (btn) btn.classList.add('active-filter'); renderBareActs(); }
+async function renderBareActs() {
+  await refreshSavedPdfIds();
+  const q = (document.getElementById('actSearchInput').value || '').trim().toLowerCase();
+  const allActs = [...MAJOR_BARE_ACTS, ...customActs].filter(a => (actCategoryFilter === 'all' || a.cat === actCategoryFilter) && (!q || `${a.en} ${a.hi}`.toLowerCase().includes(q)));
+  const box = document.getElementById('bareActsList');
+  if (!allActs.length) { box.innerHTML = '<p class="sub-note">No matching act found.</p>'; return; }
+  box.innerHTML = allActs.map(a => {
+    const isSaved = savedPdfIds.has(a.id), browserUrl = `https://www.google.com/search?q=${encodeURIComponent(a.q || (a.en + ' Hindi PDF'))}`;
+    return `<div class="item-card ${isSaved ? 'done-today' : ''}">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+        <div class="item-title" style="margin:0;">${escapeHtml(a.en)}</div>
+        <span class="pill-tag ${isSaved ? 'saved' : ''}">${isSaved ? 'Offline PDF' : a.cat.toUpperCase()}</span>
+      </div>
+      <div class="item-meta" style="margin-top:4px;">${escapeHtml(a.hi)}</div>
+      <div class="item-actions">
+        ${isSaved
+          ? `<button class="btn btn-primary btn-sm" onclick="openStoredBlob('bare_acts','${a.id}')">${SVG.book} Open Offline PDF</button><button class="btn btn-soft btn-sm" onclick="triggerActPdfAttach('${a.id}')">Replace</button>`
+          : `<a class="btn btn-primary btn-sm" href="${browserUrl}" target="_blank" rel="noopener noreferrer">${SVG.globe} Open Hindi PDF in Browser</a><button class="btn btn-soft btn-sm" onclick="triggerActPdfAttach('${a.id}')">${SVG.download} Save Offline</button>`}
+      </div>
+    </div>`;
+  }).join('');
+}
+function triggerActPdfAttach(actId) { pendingBareActId = actId; document.getElementById('bareActPdfInput').click(); }
+async function handleBareActPdfUpload(ev) { const file = ev.target.files[0]; if (!file || !pendingBareActId) return; const ok = await dbPut('bare_acts', { id: pendingBareActId, name: file.name, blob: file, savedAt: todayStr(0) }); ev.target.value = ''; if (ok) { showToast('Hindi Bare Act PDF saved offline!'); renderBareActs(); } }
+function openCustomActModal() { openModal('customActModal'); }
+async function saveCustomAct() {
+  const name = document.getElementById('cActName').value.trim(), cat = document.getElementById('cActCat').value, file = document.getElementById('cActPdf').files[0];
+  if (!name) { showToast('Enter Act Name.'); return; }
+  const id = 'cust_' + Date.now(); customActs.unshift({ id, cat, en: name, hi: 'Custom Bare Act', q: name + ' Hindi PDF' });
+  storeSet('asr_v5_custom_acts', customActs); if (file) await dbPut('bare_acts', { id, name: file.name, blob: file, savedAt: todayStr(0) });
+  document.getElementById('cActName').value = ''; document.getElementById('cActPdf').value = ''; closeModal('customActModal'); renderBareActs(); showToast('Custom Act added!');
+}
+function renderSectionTable() {
+  const q = (document.getElementById('secSearchInput').value || '').trim().toLowerCase();
+  const rows = SECTION_CONVERTER.filter(r => !q || `${r[0]} ${r[1]} ${r[2]}`.toLowerCase().includes(q));
+  document.getElementById('secRefTable').innerHTML = `<tr><th>Old Law</th><th>New Law (2023)</th><th>Subject</th></tr>` +
+    (rows.length ? rows.map(r => `<tr><td><b>${r[0]}</b></td><td><b style="color:var(--primary);">${r[1]}</b></td><td>${r[2]}</td></tr>`).join('') : `<tr><td colspan="3">No match found.</td></tr>`);
+}
+
+function initCalMonthSelect() { const sel = document.getElementById('calMonthSelect'); sel.innerHTML = FULL_MONTHS.map((m, i) => `<option value="${i}">${m} 2027</option>`).join(''); sel.value = calMonth; }
+function changeCalMonth(delta) { calMonth = Math.max(0, Math.min(11, calMonth + delta)); document.getElementById('calMonthSelect').value = calMonth; render2027Calendar(); }
+function render2027Calendar() {
+  calMonth = Number(document.getElementById('calMonthSelect').value || 0);
+  const grid = document.getElementById('cal2027Grid'), firstDow = new Date(2027, calMonth, 1).getDay(), daysInMonth = new Date(2027, calMonth + 1, 0).getDate();
+  const caseDatesSet = new Set(tasks.filter(t => t.status === 'pending' && t.type === 'court').map(t => t.date)), today = todayStr(0);
+  let html = EN_DAYS.map(d => `<div class="cal-dow">${d}</div>`).join('');
+  for (let i = 0; i < firstDow; i++) html += `<div class="cal-cell empty"></div>`;
+  const monthHolidays = [];
+  for (let day = 1; day <= daysInMonth; day++) {
+    const iso = `2027-${String(calMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`, dObj = new Date(2027, calMonth, day), dow = dObj.getDay();
+    const isSat2 = (dow === 6 && day >= 8 && day <= 14), hasGaz = Boolean(HC_2027_HOLIDAYS[iso] || localHolidays[iso]);
+    let cls = hasGaz ? 'holiday' : (dow === 0 ? 'sunday' : (isSat2 ? 'sat2' : ''));
+    if (iso === today) cls += ' today-cell'; if (iso === selectedCalIso) cls += ' selected-cell';
+    if (hasGaz || isSat2) monthHolidays.push({ iso, label: localHolidays[iso] ? `Local: ${localHolidays[iso]}` : (HC_2027_HOLIDAYS[iso] || 'Second Saturday (द्वितीय शनिवार)') });
+    html += `<div class="cal-cell ${cls}" onclick="selectCalDay('${iso}')">${day}${caseDatesSet.has(iso) ? '<span class="cal-dot"></span>' : ''}</div>`;
+  }
+  grid.innerHTML = html;
+  selectCalDay(selectedCalIso.startsWith(`2027-${String(calMonth + 1).padStart(2, '0')}`) ? selectedCalIso : `2027-${String(calMonth + 1).padStart(2, '0')}-01`, false);
+  let mHtml = calMonth === 5 ? `<div class="alert-box alert-violet"><b>June Summer Vacation:</b> Civil Courts closed; Criminal Courts remain open.</div>` : '';
+  mHtml += monthHolidays.length ? monthHolidays.map(h => `<div style="padding:8px 0; border-bottom:1px dashed var(--border); font-size:0.9rem;"><b>${niceDate(h.iso)}</b> — ${escapeHtml(h.label)}</div>`).join('') : '<p class="sub-note">Only Sundays are holidays this month.</p>';
+  document.getElementById('calMonthHolidayList').innerHTML = mHtml;
+}
+function selectCalDay(iso, rerender = true) {
+  selectedCalIso = iso; if (rerender) render2027Calendar();
+  const info = getHolidayInfo(iso), dayCases = tasks.filter(t => t.status === 'pending' && t.type === 'court' && t.date === iso);
+  document.getElementById('calSelectedDayInfo').innerHTML = (info && info.isHoliday)
+    ? `<div class="alert-box alert-red" style="margin-bottom:0;"><b>Court Holiday — ${niceDate(iso)}</b><br>${escapeHtml(info.reason)}</div>`
+    : `<div class="alert-box alert-green" style="margin-bottom:0;"><b>Court Working Day — ${niceDate(iso)}</b>${info && info.summerCivilNote ? '<br>' + escapeHtml(info.summerCivilNote) : ''}${dayCases.length ? '<br>Cases: ' + dayCases.map(c => escapeHtml(c.title)).join(', ') : '<br>No cases listed on this date.'}</div>`;
+}
+function openLocalHolidayModal() { document.getElementById('locHolDate').value = selectedCalIso || '2027-01-15'; document.getElementById('locHolName').value = ''; openModal('localHolidayModal'); }
+function saveLocalHoliday() { const dt = document.getElementById('locHolDate').value, nm = document.getElementById('locHolName').value.trim(); if (!dt || !nm) { showToast('Enter date and name.'); return; } localHolidays[dt] = nm; storeSet('asr_v5_local_holidays', localHolidays); closeModal('localHolidayModal'); render2027Calendar(); renderDashboard(); showToast('Local Holiday added!'); }
+
+function runLimCalc() { const dStr = document.getElementById('limDate').value, days = Number(document.getElementById('limDays').value || 90); if (!dStr) return; const endIso = formatDateObj(new Date(parseLocalDate(dStr).getTime() + days * 86400000)), left = daysBetween(todayStr(0), endIso); document.getElementById('limOut').innerHTML = `• <b>Last Limitation Date:</b> <b>${niceDate(endIso)}</b><br>• <b>Status:</b> ${left < 0 ? `<b style="color:var(--danger);">Expired ${Math.abs(left)} days ago</b>` : `<b style="color:var(--ok);">${left} days remaining</b>`}`; }
+function runAgeCalc() {
+  const f = document.getElementById('ageFrom').value, t = document.getElementById('ageTo').value; if (!f || !t) return;
+  const d1 = parseLocalDate(f), d2 = parseLocalDate(t); if (d2 < d1) { document.getElementById('ageOut').innerHTML = '"To Date" must be after "From Date".'; return; }
+  let yrs = d2.getFullYear() - d1.getFullYear(), mos = d2.getMonth() - d1.getMonth(), dys = d2.getDate() - d1.getDate();
+  if (dys < 0) { mos--; dys += new Date(d2.getFullYear(), d2.getMonth(), 0).getDate(); }
+  if (mos < 0) { yrs--; mos += 12; }
+  document.getElementById('ageOut').innerHTML = `<b>Exact Duration / Age:</b> <b>${yrs} Years, ${mos} Months, ${dys} Days</b> (Total: ${daysBetween(f, t).toLocaleString('en-IN')} days)`;
+}
+function runIntCalc() { const p = Number(document.getElementById('intAmt').value || 0), r = Number(document.getElementById('intRate').value || 0), m = Number(document.getElementById('intMonths').value || 0); if (!p) { document.getElementById('intOut').textContent = 'Enter principal for simple interest.'; return; } const i = (p * r * (m / 12)) / 100; document.getElementById('intOut').innerHTML = `Principal: ₹${p.toLocaleString('en-IN')} | Interest: <b>₹${i.toFixed(2)}</b><br>Total: <b>₹${(p + i).toLocaleString('en-IN', {maximumFractionDigits:2})}</b>`; }
+
+// ==================== 17. LIGHTNING-FAST STREAMING DUAL-ENGINE ====================
+function getActiveGoogleModel() { return settings.model === 'custom' ? (settings.customModel || 'gemini-flash-latest') : (settings.model || 'gemini-flash-latest'); }
+function cleanKey(k) { return String(k || '').replace(/\s+/g, '').trim(); }
+
+async function fetchWithTimeout(url, options = {}, timeoutMs = 14000) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, { ...options, signal: ctrl.signal });
+    clearTimeout(timer); return res;
+  } catch (e) {
+    clearTimeout(timer);
+    if (e.name === 'AbortError') throw new Error('TIMEOUT');
+    throw e;
+  }
+}
+
+async function streamGoogleModel(modelId, combinedText, extraParts, onChunk) {
+  const key = cleanKey(settings.apiKey);
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(key)}`;
+  const body = { contents: [{ role: 'user', parts: [...(extraParts || []), { text: combinedText }] }] };
+  const res = await fetchWithTimeout(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }, 14000);
+  if (!res.ok) {
+    let em = ''; try { const j = await res.json(); em = j?.error?.message || ''; } catch (e) {}
+    return { ok: false, status: res.status, errMsg: em };
+  }
+  const reader = res.body.getReader(), decoder = new TextDecoder('utf-8');
+  let full = '', buf = '';
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buf += decoder.decode(value, { stream: true });
+    const lines = buf.split('\n'); buf = lines.pop();
+    for (const ln of lines) {
+      if (!ln.startsWith('data:')) continue;
+      const payload = ln.slice(5).trim();
+      if (!payload || payload === '[DONE]') continue;
+      try {
+        const parts = JSON.parse(payload)?.candidates?.[0]?.content?.parts || [];
+        for (const p of parts) { if (p.text && !p.thought) { full += p.text; if (onChunk) onChunk(full); } }
+      } catch (e) {}
+    }
+  }
+  return { ok: Boolean(full.trim()), status: 200, text: full.trim() };
+}
+
+async function discoverLiveGroqModels(gKey) {
+  const res = await fetchWithTimeout('https://api.groq.com/openai/v1/models', { headers: { 'Authorization': `Bearer ${gKey}` } }, 10000);
+  if (!res.ok) {
+    let em = ''; try { const j = await res.json(); em = j?.error?.message || ''; } catch (e) {}
+    throw new Error(`Groq Key Error (${res.status}): ${em}`);
+  }
+  const data = await res.json();
+  const ids = (data.data || []).map(m => m.id).filter(id => !/whisper|guard|tts|playai|audio|vision|prompt-guard|safeguard/i.test(id));
+  return [...new Set([...ids.filter(i => i.includes('llama-3.1-8b-instant')), ...ids.filter(i => /gpt-oss|llama-4|qwen/i.test(i)), ...ids])];
+}
+
+async function streamGroqCloud(systemText, userPrompt, onChunk) {
+  const gKey = cleanKey(settings.groqKey);
+  if (!gKey) return { ok: false, status: 0, errMsg: 'No Groq key.' };
+  let modelId = settings.groqModel;
+  if (!modelId || modelId === 'auto') {
+    const live = (settings.groqDiscovered && settings.groqDiscovered.length) ? settings.groqDiscovered : await discoverLiveGroqModels(gKey);
+    if (!live.length) return { ok: false, status: 404, errMsg: 'No active chat models on Groq key.' };
+    settings.groqDiscovered = live; settings.groqModel = live[0]; modelId = live[0];
+    storeSet('sarthi_v3_settings', settings); populateGroqDropdown(live);
+  }
+  const res = await fetchWithTimeout('https://api.groq.com/openai/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${gKey}` },
+    body: JSON.stringify({ model: modelId, stream: true, temperature: 0.25, messages: [{ role: 'system', content: systemText }, { role: 'user', content: userPrompt }] })
+  }, 14000);
+  if (!res.ok) {
+    let em = ''; try { const j = await res.json(); em = j?.error?.message || ''; } catch (e) {}
+    return { ok: false, status: res.status, errMsg: em };
+  }
+  const reader = res.body.getReader(), decoder = new TextDecoder('utf-8');
+  let full = '', buf = '';
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buf += decoder.decode(value, { stream: true });
+    const lines = buf.split('\n'); buf = lines.pop();
+    for (const ln of lines) {
+      if (!ln.startsWith('data:')) continue;
+      const p = ln.slice(5).trim();
+      if (!p || p === '[DONE]') continue;
+      try { const delta = JSON.parse(p)?.choices?.[0]?.delta?.content; if (delta) { full += delta; if (onChunk) onChunk(full); } } catch (e) {}
+    }
+  }
+  return { ok: Boolean(full.trim()), status: 200, text: full.trim() };
+}
+
+async function callCloudFast(systemText, userPrompt, extraParts = [], onChunk = null) {
+  const mode = settings.provider || 'auto';
+  const combined = `${systemText}\n\n---\nUSER:\n${userPrompt}`;
+  const hasMedia = extraParts && extraParts.length > 0;
+  let errs = [];
+
+  if (mode === 'groq' && !hasMedia) {
+    const gr = await streamGroqCloud(systemText, userPrompt, onChunk);
+    if (gr.ok) return gr.text;
+    throw new Error(`Groq Error (${gr.status}): ${gr.errMsg}`);
+  }
+  if (cleanKey(settings.apiKey) && mode !== 'groq') {
+    const primary = getActiveGoogleModel();
+    const liveFast = (settings.discoveredModels || []).filter(m => /flash-latest|3\.8-flash|flash-lite/i.test(m)).slice(0, 2);
+    const chain = [...new Set([primary, 'gemini-flash-latest', ...liveFast])];
+    for (const mId of chain) {
+      try {
+        const r = await streamGoogleModel(mId, combined, extraParts, onChunk);
+        if (r.ok) { window._lastEngine = mId; return r.text; }
+        errs.push(`${mId} (${r.status})`);
+        if (r.status === 401 || r.status === 403) break;
+      } catch (e) { errs.push(`${mId} (${e.message})`); }
+    }
+  }
+  if (cleanKey(settings.groqKey) && !hasMedia) {
+    try {
+      const gr = await streamGroqCloud(systemText, userPrompt, onChunk);
+      if (gr.ok) { window._lastEngine = 'Groq'; return gr.text; }
+      errs.push(`Groq (${gr.status})`);
+    } catch (e) { errs.push(`Groq (${e.message})`); }
+  }
+  throw new Error(`Connection busy (${errs.join(', ') || 'No key saved'}). Settings में जाकर "1-Tap Auto-Connect" दबाएँ।`);
+}
+
+async function autoFindGoogleModel() {
+  saveSettings();
+  const diag = document.getElementById('diagBox'); diag.style.display = 'block';
+  const key = cleanKey(settings.apiKey);
+  if (!key) { diag.innerHTML = 'पहले अपनी Primary Key ऊपर पेस्ट करें।'; return; }
+  diag.innerHTML = 'आपकी चाबी पर चालू सबसे तेज़ मॉडल खोजा जा रहा है...';
+  try {
+    const res = await fetchWithTimeout(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`, {}, 10000);
+    if (!res.ok) throw new Error(`Key rejected (HTTP ${res.status})`);
+    const data = await res.json();
+    const live = (data.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
+      .map(m => m.name.replace('models/', '')).filter(n => n.includes('gemini') && !/embedding|tts|image|vision|audio/i.test(n));
+    settings.discoveredModels = live; populateModelDropdown(live);
+    const priority = [...live.filter(m => m === 'gemini-flash-latest'), ...live.filter(m => m === 'gemini-3.8-flash'), ...live.filter(m => m.includes('flash-latest')), ...live.filter(m => m.includes('flash') && !m.includes('2.0') && !m.includes('exp')), ...live];
+    const toTest = [...new Set(priority)].slice(0, 5);
+    let logs = [`${live.length} मॉडल मिले। लाइव जाँच शुरू...`]; diag.innerHTML = logs.join('<br>');
+    for (const mId of toTest) {
+      const r = await streamGoogleModel(mId, 'Reply with OK', [], null);
+      if (r.ok) {
+        settings.model = mId; storeSet('sarthi_v3_settings', settings);
+        document.getElementById('modelSelect').value = mId; toggleCustomModel();
+        logs.push(`<b style="color:var(--ok);">${mId} → Connected & Saved!</b>`);
+        diag.innerHTML = logs.join('<br>'); showToast(`Connected: ${mId}`); return;
+      } else { logs.push(`• ${mId} → HTTP ${r.status}`); diag.innerHTML = logs.join('<br>'); }
+    }
+    logs.push('Google अभी व्यस्त है — नीचे Groq Auto-Connect आज़माएँ।'); diag.innerHTML = logs.join('<br>');
+  } catch (e) { diag.innerHTML = escapeHtml(e.message); }
+}
+
+async function testGoogleSelected() {
+  saveSettings();
+  const diag = document.getElementById('diagBox'); diag.style.display = 'block';
+  const mId = getActiveGoogleModel();
+  diag.innerHTML = `Checking <b>${escapeHtml(mId)}</b>...`;
+  try {
+    const r = await streamGoogleModel(mId, 'Reply with OK', [], null);
+    diag.innerHTML = r.ok ? `<b style="color:var(--ok);">${escapeHtml(mId)} Connected & Fast!</b>` : `HTTP ${r.status}: ${escapeHtml(r.errMsg)}`;
+  } catch (e) { diag.innerHTML = escapeHtml(e.message); }
+}
+
+async function autoFindGroqModel() {
+  saveSettings();
+  const diag = document.getElementById('diagBox'); diag.style.display = 'block';
+  const gKey = cleanKey(settings.groqKey);
+  if (!gKey) { diag.innerHTML = 'पहले Groq Key (gsk_...) पेस्ट करें।'; return; }
+  diag.innerHTML = 'आपकी Groq चाबी पर चालू लाइव मॉडल खोजा जा रहा है...';
+  try {
+    const live = await discoverLiveGroqModels(gKey);
+    if (!live.length) throw new Error('No active chat models found on this Groq key.');
+    settings.groqDiscovered = live; populateGroqDropdown(live);
+    let logs = [`Groq पर ${live.length} मॉडल मिले। जाँच जारी...`];
+    for (const mId of live.slice(0, 4)) {
+      settings.groqModel = mId;
+      const r = await streamGroqCloud('Reply OK.', 'Say OK', null);
+      if (r.ok) {
+        storeSet('sarthi_v3_settings', settings); document.getElementById('groqModelSelect').value = mId;
+        logs.push(`<b style="color:var(--ok);">${mId} → 1-Sec Speed Active & Saved!</b>`);
+        diag.innerHTML = logs.join('<br>'); showToast(`Groq Active: ${mId}`); return;
+      } else { logs.push(`• ${mId} → HTTP ${r.status}`); diag.innerHTML = logs.join('<br>'); }
+    }
+    diag.innerHTML = logs.join('<br>') + '<br>कोई भी Groq मॉडल जवाब नहीं दे सका।';
+  } catch (e) { diag.innerHTML = escapeHtml(e.message); }
+}
+
+function populateModelDropdown(list) {
+  const sel = document.getElementById('modelSelect'), cur = settings.model || 'gemini-flash-latest';
+  const merged = [...new Set(['gemini-flash-latest', 'gemini-3.8-flash', ...(list || [])])];
+  sel.innerHTML = merged.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('') + `<option value="custom">Custom Model ID</option>`;
+  sel.value = merged.includes(cur) ? cur : 'custom'; toggleCustomModel();
+}
+function populateGroqDropdown(list) {
+  const sel = document.getElementById('groqModelSelect'), cur = settings.groqModel || 'auto';
+  sel.innerHTML = `<option value="auto">Auto-Detect Live Groq Model</option>` + (list || []).map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
+  sel.value = (list || []).includes(cur) ? cur : 'auto';
+}
+
+// ==================== 18. INSTANT LOCAL + STREAMING CHAT ====================
+function tryLocalCommand(text) {
+  const raw = (text || '').trim(), low = raw.toLowerCase();
+  const secMatch = low.match(/\b(ipc|bns|crpc|bnss|iea|bsa)\s*(\d+[a-z]?)\b/i);
+  if (secMatch && raw.length < 40) {
+    const key = (secMatch[1] + ' ' + secMatch[2]).toLowerCase();
+    const hits = SECTION_CONVERTER.filter(r => `${r[0]} ${r[1]}`.toLowerCase().includes(key));
+    if (hits.length) return { handled: true, reply: 'धारा संदर्भ (Instant):\n\n' + hits.map(h => `• ${h[0]}  ⇄  ${h[1]}\n  ${h[2]}`).join('\n\n') };
+  }
+  if ((low.includes('7') || low.includes('cause list') || low.includes('सूची')) && (low.includes('show') || low.includes('list') || low.includes('दिखा') || low.includes('बता'))) {
+    const cases = getUpcoming7WorkdayCourtCases();
+    if (!cases.length) return { handled: true, reply: 'आगामी 7 कार्य-दिवसों में अभी कोई कोर्ट तारीख दर्ज नहीं है।' };
+    return { handled: true, reply: 'आगामी 7 कार्य-दिवस कोर्ट सूची:\n\n' + cases.map((c, i) => `${i + 1}. ${c.title} (${c.court || 'Court'})\n   ${niceDate(c.date)} • ${formatTime12(c.time)}`).join('\n\n') };
+  }
+  if ((low.includes('fee') || low.includes('फीस') || low.includes('expense') || low.includes('खर्च') || low.includes('हिसाब')) && (low.includes('show') || low.includes('summary') || low.includes('दिखा') || low.includes('बता'))) {
+    const tot = getAccountTotals();
+    return { handled: true, reply: `चैंबर खाता सारांश:\n• प्राप्त फीस: ₹${tot.feeRec.toLocaleString('en-IN')}\n• बकाया फीस: ₹${tot.feeDue.toLocaleString('en-IN')}\n• प्राप्त खर्चा: ₹${tot.expRec.toLocaleString('en-IN')}\n• बकाया खर्चा: ₹${tot.expDue.toLocaleString('en-IN')}\n\nकुल बकाया: ₹${tot.grandDue.toLocaleString('en-IN')}` };
+  }
+  if (/(remind|रिमाइंडर|याद दिला|अलार्म|दवाई)/i.test(raw) && !low.includes('show') && !low.includes('दिखा') && raw.length < 130) {
+    const isDaily = /(daily|every day|रोज|रोज़|प्रतिदिन|हर दिन)/i.test(raw), isTmrw = /(tomorrow|कल)/i.test(raw);
+    const timeM = raw.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm|बजे)?/i);
+    let hh = 9, mm = 0;
+    if (timeM) {
+      hh = parseInt(timeM[1], 10); mm = parseInt(timeM[2] || '0', 10);
+      const mer = (timeM[3] || '').toLowerCase();
+      if (mer === 'pm' && hh < 12) hh += 12; if (mer === 'am' && hh === 12) hh = 0;
+      if (!mer && /(शाम|evening|रात|night)/i.test(raw) && hh < 12) hh += 12;
+    }
+    const timeStr = `${String(Math.min(23, hh)).padStart(2, '0')}:${String(Math.min(59, mm)).padStart(2, '0')}`;
+    const dateVal = isTmrw ? todayStr(1) : todayStr(0), typeVal = /(medicine|tablet|दवा|दवाई)/i.test(raw) ? 'medicine' : 'life';
+    let cleanTitle = raw.replace(/(remind me to|set a|add a|daily|reminder for|reminder|रिमाइंडर लगाओ|रिमाइंडर लगा दो|रिमाइंडर|याद दिलाओ|रोज़|रोज|कल|आज अभी|शाम|सुबह|का|की|at \d{1,2}(:\d{2})?\s*(am|pm)?|\d{1,2}(:\d{2})?\s*बजे)/gi, '').replace(/\s+/g, ' ').trim();
+    if (!cleanTitle || cleanTitle.length < 2) cleanTitle = typeVal === 'medicine' ? 'दवाई खानी है' : raw;
+    tasks.push({ id: Date.now(), type: typeVal, repeat: isDaily ? 'daily' : 'once', title: cleanTitle, court: '', stage: '', date: dateVal, time: timeStr, person: '', phone: '', status: 'pending', lastCompletedDate: null, history: [{ date: dateVal, stage: 'Instant Reminder' }] });
+    storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDemandAndQueues(); renderDiary();
+    return { handled: true, reply: `रिमाइंडर तुरंत लग गया!\n• कार्य: ${cleanTitle}\n• तारीख: ${niceDate(dateVal)}\n• समय: ${formatTime12(timeStr)}${isDaily ? ' (रोज़ाना)' : ''}\nसमय होने पर फोन नोटिफिकेशन और हल्की ध्वनि बजेगी।` };
+  }
+  return { handled: false };
+}
+
+function renderChatHistory() {
+  const box = document.getElementById('chatBox');
+  if (!chatHistory.length) {
+    box.innerHTML = `<div class="msg msg-bot">नमस्ते! मैं <b>ASR Smart Junior</b> हूँ।<br><br>आप हिंदी या English में तुरंत काम करवा सकते हैं:<br>• <i>"रोज़ सुबह 8 बजे दवाई का रिमाइंडर लगाओ"</i><br>• <i>"आगामी 7 दिन की कोर्ट सूची दिखाओ"</i><br>• <i>"बकाया फीस और खर्चे का हिसाब बताओ"</i></div>`;
+    return;
+  }
+  box.innerHTML = chatHistory.slice(-24).map(m => {
+    const tools = (m.role === 'bot' && m.waHref) ? `<div class="msg-tools"><a class="btn btn-wa btn-sm" href="${m.waHref}" target="_blank">${SVG.wa} Send WhatsApp</a></div>` : '';
+    return `<div class="msg ${m.role === 'user' ? 'msg-user' : 'msg-bot'}">${m.html}${tools}</div>`;
+  }).join('');
+  box.scrollTop = box.scrollHeight;
+}
+function clearChatHistory() { if (!confirm('Clear conversation?')) return; chatHistory = []; storeSet('sarthi_v3_chat', chatHistory); renderChatHistory(); }
+
+async function sendChat(audioPart = null, displayLabel = null) {
+  const userText = (displayLabel || '').trim();
+  if (!userText && !audioPart) return;
+
+  chatHistory.push({ role: 'user', html: escapeHtml(userText || 'Voice Command') });
+  storeSet('sarthi_v3_chat', chatHistory.slice(-24));
+  renderChatHistory();
+
+  const st = document.getElementById('chatStatus');
+  if (!audioPart) {
+    const localRes = tryLocalCommand(userText);
+    if (localRes.handled) {
+      chatHistory.push({ role: 'bot', html: escapeHtml(localRes.reply).replace(/\n/g, '<br>') });
+      storeSet('sarthi_v3_chat', chatHistory.slice(-24)); renderChatHistory();
+      st.textContent = '0 सेकंड (तुरंत पूरा हुआ)।'; return;
+    }
+  }
+
+  const box = document.getElementById('chatBox');
+  const liveDiv = document.createElement('div');
+  liveDiv.className = 'msg msg-bot'; liveDiv.textContent = '...';
+  box.appendChild(liveDiv); box.scrollTop = box.scrollHeight;
+  st.textContent = 'जवाब आ रहा है...';
+
+  const today = todayStr(0), tot = getAccountTotals();
+  const isHindiInput = /[\u0900-\u097F]/.test(userText);
+  const pendingSummary = tasks.filter(t => t.status === 'pending').map(t => `[${t.type}/${t.repeat}] ${t.title} | ${t.date} ${t.time}`).join('\n') || 'None';
+  const sysText = `You are "ASR Smart Junior" (Creation Of Rajvardhan And Associates), a fast advocate chamber assistant.
+STRICT LANGUAGE RULE: ${isHindiInput ? 'User wrote in Hindi (Devanagari). Reply 100% in natural, clear Hindi (Devanagari).' : 'Mirror the user language clearly.'}
+Today: ${today} (${niceDate(today)}).
+Active Diary:\n${pendingSummary}\nPending Fees: ₹${tot.feeDue} | Pending Expenses: ₹${tot.expDue}.
+Keep replies sharp and direct. ONLY if adding a task/case, fee, expense or WhatsApp draft, append at the very end:
+<<<ACTION>>>
+{"add_tasks":[{"type":"court|medicine|expiry|life","repeat":"once|daily|weekly|monthly|workdays","title":"...","court":"","stage":"","date":"YYYY-MM-DD","time":"HH:MM","person":"","phone":""}],"add_fees":[],"add_expenses":[],"whatsapp_draft":null}
+<<<END>>>`;
+
+  try {
+    const raw = await callCloudFast(sysText, audioPart ? 'Listen to the attached voice command and reply in the same language.' : userText, audioPart ? [audioPart] : [], (partial) => {
+      const visible = partial.split('<<<ACTION>>>')[0].trim();
+      if (visible) { liveDiv.textContent = visible; box.scrollTop = box.scrollHeight; }
+    });
+
+    let displayTxt = raw, actionObj = null;
+    const match = raw.match(/<<<ACTION>>>([\s\S]*?)<<<END>>>/);
+    if (match) {
+      displayTxt = raw.replace(match[0], '').trim();
+      try { actionObj = JSON.parse(match[1].replace(/```json|```/gi, '').trim()); } catch (e) {}
+    }
+    let html = escapeHtml(displayTxt || 'Done!').replace(/\n/g, '<br>'), waHref = '';
+    if (actionObj) {
+      if (Array.isArray(actionObj.add_tasks) && actionObj.add_tasks.length) {
+        const names = [];
+        for (const nt of actionObj.add_tasks) {
+          if (!nt || !nt.title) continue;
+          tasks.push({ id: Date.now() + Math.floor(Math.random()*999), type: nt.type || 'life', repeat: nt.repeat || 'once', title: nt.title, court: nt.court || '', stage: nt.stage || '', date: nt.date || today, time: nt.time || '09:00', person: nt.person || '', phone: nt.phone || '', status: 'pending', lastCompletedDate: null, history: [{ date: nt.date || today, stage: nt.stage || 'Via Smart Junior' }] });
+          names.push(`• ${nt.title} (${niceDate(nt.date || today)})`);
+        }
+        if (names.length) { storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDemandAndQueues(); render7DayCourtPreview(); renderDiary(); refreshClientDropdowns(); html += `<br><br><b>डायरी में दर्ज:</b><br>` + escapeHtml(names.join('\n')).replace(/\n/g, '<br>'); }
+      }
+      if (Array.isArray(actionObj.add_fees) && actionObj.add_fees.length) {
+        for (const nf of actionObj.add_fees) {
+          if (!nf || !nf.client) continue;
+          feeLedger.unshift({ id: Date.now() + Math.floor(Math.random()*999), client: nf.client, miscDetail: '', phone: nf.phone || '', totalFee: Number(nf.totalFee || nf.receivedFee || 0), receivedFee: Number(nf.receivedFee || 0), date: nf.date || today, mode: 'Cash', note: nf.note || '', payments: Number(nf.receivedFee || 0) > 0 ? [{ date: nf.date || today, amt: Number(nf.receivedFee), mode: 'Cash', note: '' }] : [] });
+        }
+        storeSet('asr_v5_fees', feeLedger); renderAccountsAll(); renderDashboard(); refreshClientDropdowns(); html += `<br><br><b>फीस खाते में दर्ज।</b>`;
+      }
+      if (Array.isArray(actionObj.add_expenses) && actionObj.add_expenses.length) {
+        for (const ne of actionObj.add_expenses) {
+          if (!ne || !ne.client || !ne.amount) continue;
+          expenseLedger.unshift({ id: Date.now() + Math.floor(Math.random()*999), client: ne.client, miscDetail: '', phone: '', head: ne.head || 'Case Expense', amount: Number(ne.amount), date: ne.date || today, status: ne.status || 'due' });
+        }
+        storeSet('asr_v5_expenses', expenseLedger); renderAccountsAll(); renderDashboard(); refreshClientDropdowns(); html += `<br><br><b>खर्चा खाते में दर्ज।</b>`;
+      }
+      if (actionObj.whatsapp_draft && actionObj.whatsapp_draft.message) {
+        const ph = cleanPhone(actionObj.whatsapp_draft.phone);
+        waHref = ph ? `https://wa.me/${ph}?text=${encodeURIComponent(actionObj.whatsapp_draft.message)}` : `https://wa.me/?text=${encodeURIComponent(actionObj.whatsapp_draft.message)}`;
+      }
+    }
+    chatHistory.push({ role: 'bot', html, waHref });
+    storeSet('sarthi_v3_chat', chatHistory.slice(-24)); renderChatHistory();
+    st.textContent = 'तैयार है।';
+  } catch (e) {
+    liveDiv.remove();
+    chatHistory.push({ role: 'bot', html: escapeHtml(e.message) });
+    renderChatHistory(); st.textContent = 'Settings में कनेक्शन जाँचें।';
+  }
+}
+
+// Voice Recorder + Doc Scan
+let mediaRecorder = null, audioChunks = [], activeStream = null;
+async function toggleVoiceRecorder(origin) {
+  const btn = document.getElementById(origin === 'omni' ? 'omniMicBtn' : 'sheetMicBtn');
+  if (mediaRecorder && mediaRecorder.state === 'recording') {
+    mediaRecorder.stop(); document.querySelectorAll('.omni-mic').forEach(b => { b.classList.remove('recording'); b.innerHTML = SVG.mic; });
+    openChatSheet(); return;
+  }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { showToast('Use keyboard mic.'); return; }
+  try {
+    activeStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    audioChunks = [];
+    const mime = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : 'audio/mp4';
+    mediaRecorder = new MediaRecorder(activeStream, { mimeType: mime });
+    mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) audioChunks.push(e.data); };
+    mediaRecorder.onstop = async () => {
+      try { activeStream.getTracks().forEach(tr => tr.stop()); } catch (e) {}
+      const b64 = await fileToBase64(new Blob(audioChunks, { type: mime }));
+      openChatSheet(); sendChat({ inline_data: { mime_type: mime, data: b64 } }, 'Voice Command');
+    };
+    mediaRecorder.start(); btn.classList.add('recording'); btn.innerHTML = SVG.stop;
+    showToast('Recording... Tap again to send.');
+  } catch (err) { showToast('Allow Mic in Chrome Site Settings or use keyboard mic.'); }
+}
+
+function updateFilesPreview() {
+  const fileEl = document.getElementById('docFiles');
+  const names = [...sharedFilesBuffer.map(f => f.name), ...Array.from(fileEl.files).map(f => f.name)];
+  document.getElementById('selectedFilesPreview').textContent = names.length ? `Selected (${names.length}): ` + names.join(', ') : '';
+  document.getElementById('clearFilesBtn').style.display = names.length ? 'inline-flex' : 'none';
+}
+document.getElementById('docFiles').addEventListener('change', updateFilesPreview);
+function clearSelectedDocs() { document.getElementById('docFiles').value = ''; sharedFilesBuffer = []; updateFilesPreview(); }
+function compressImageToBase64(file, maxDim = 1600, quality = 0.82) {
+  return new Promise((resolve, reject) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      let w = img.width, h = img.height;
+      if (w > maxDim || h > maxDim) { if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; } else { w = Math.round(w * maxDim / h); h = maxDim; } }
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h); URL.revokeObjectURL(url);
+      resolve({ mime: 'image/jpeg', data: c.toDataURL('image/jpeg', quality).split(',')[1] });
+    };
+    img.onerror = (err) => { URL.revokeObjectURL(url); reject(err); }; img.src = url;
+  });
+}
+async function analyzeDocs(instruction) {
+  const out = document.getElementById('analyzeOut'), fileEl = document.getElementById('docFiles'), pasted = document.getElementById('docText').value.trim();
+  const allFiles = [...sharedFilesBuffer, ...Array.from(fileEl.files)];
+  if (!allFiles.length && !pasted) { showToast('Select a photo/PDF or paste text first.'); return; }
+  for (const f of allFiles) { if (!f.type.startsWith('image/') && !f.type.startsWith('text/') && f.size > 15 * 1024 * 1024) { out.textContent = `File "${f.name}" is over 15 MB.`; return; } }
+  out.textContent = 'Reading document...';
+  try {
+    const extraParts = []; let fullPrompt = instruction;
+    for (const file of allFiles) {
+      if (file.type.startsWith('image/')) { const comp = await compressImageToBase64(file); extraParts.push({ inline_data: { mime_type: comp.mime, data: comp.data } }); }
+      else if (file.type.startsWith('text/') || file.name.endsWith('.txt') || file.name.endsWith('.csv')) fullPrompt += `\n\n--- File: ${file.name} ---\n${(await file.text()).slice(0, 350000)}`;
+      else extraParts.push({ inline_data: { mime_type: file.type || 'application/pdf', data: await fileToBase64(file) } });
+    }
+    if (pasted) fullPrompt += `\n\n--- Pasted Text ---\n${pasted}`;
+    out.textContent = await callCloudFast('You are ASR Smart Junior, a concise bilingual document reader.', fullPrompt, extraParts, (p) => { out.textContent = p; });
+  } catch (e) { out.textContent = e.message; }
+}
+async function checkIncomingShare() {
+  if (!location.search.includes('fromShare=1') || !('caches' in window)) return;
+  try {
+    const cache = await caches.open('asr-share-temp');
+    const tRes = await cache.match('/_shared_text'); if (tRes) { const txt = await tRes.text(); if (txt) document.getElementById('docText').value = txt; }
+    const mRes = await cache.match('/_shared_meta');
+    if (mRes) {
+      const meta = await mRes.json(), files = [];
+      for (const item of meta) { const fRes = await cache.match(item.key); if (fRes) files.push(new File([await fRes.blob()], item.name, { type: item.type })); }
+      if (files.length) { sharedFilesBuffer = files; updateFilesPreview(); }
+    }
+    history.replaceState({}, '', './index.html'); openFileScanModal();
+  } catch (e) {}
+}
+
+// ==================== 19. SETTINGS, PIN LOCK & BACKUP ====================
+function renderLockState() {
+  const locked = Boolean(settings.isLocked && settings.adminPin);
+  document.getElementById('lockedSettingsView').style.display = locked ? 'block' : 'none';
+  document.getElementById('unlockedSettingsView').style.display = locked ? 'none' : 'block';
+  document.getElementById('lockBadge').textContent = locked ? 'Locked' : 'Unlocked';
+}
+function lockAdminSettings() {
+  saveSettings();
+  const pin = document.getElementById('setPinInput').value.trim();
+  if (pin.length < 4) { showToast('Enter at least a 4-digit PIN.'); return; }
+  settings.adminPin = pin; settings.isLocked = true; storeSet('sarthi_v3_settings', settings);
+  document.getElementById('setPinInput').value = ''; renderLockState(); showToast('Keys locked with PIN!');
+}
+function unlockAdminSettings() {
+  if (document.getElementById('unlockPinInput').value.trim() === settings.adminPin) {
+    settings.isLocked = false; storeSet('sarthi_v3_settings', settings);
+    document.getElementById('unlockPinInput').value = ''; renderLockState(); showToast('Unlocked.');
+  } else { showToast('Incorrect PIN!'); }
+}
+function toggleCustomModel() { document.getElementById('customModelBox').style.display = document.getElementById('modelSelect').value === 'custom' ? 'block' : 'none'; }
+function updateHeader() { document.getElementById('brandTitle').textContent = settings.brandName || 'ASR Smart Junior'; }
+function saveSettings() {
+  settings.brandName = document.getElementById('brandInput').value.trim() || 'ASR Smart Junior';
+  settings.provider = document.getElementById('providerSelect').value;
+  settings.apiKey = cleanKey(document.getElementById('apiKeyInput').value);
+  settings.groqKey = cleanKey(document.getElementById('groqKeyInput').value);
+  settings.model = document.getElementById('modelSelect').value;
+  settings.customModel = document.getElementById('customModelInput').value.trim();
+  settings.groqModel = document.getElementById('groqModelSelect').value || 'auto';
+  storeSet('sarthi_v3_settings', settings); updateHeader(); showToast('Settings saved!');
+}
+function saveGeneralSettings() {
+  settings.vcAdvName = document.getElementById('vcAdvName').value.trim() || 'Adv. Ankur S. Rajvardhan';
+  settings.vcRole = document.getElementById('vcRole').value.trim() || 'Advocate • Criminal, Civil & Revenue Law';
+  settings.vcPhone = document.getElementById('vcPhone').value.trim();
+  settings.vcAddr = document.getElementById('vcAddr').value.trim();
+  settings.courtBriefTime = document.getElementById('courtBriefTime').value || '17:00';
+  settings.reminderSound = document.getElementById('reminderSoundSelect').value || 'chime';
+  storeSet('sarthi_v3_settings', settings);
+  render7DayCourtPreview();
+  showToast('Chamber Profile & Sound saved!');
+}
+
+function cleanPhone(p) { const d = (p || '').replace(/\D/g, ''); return !d ? '' : (d.length === 10 ? '91' + d : d); }
+function buildWaButton(t, label = 'WhatsApp', sentKey = '') {
+  const ph = cleanPhone(t.phone);
+  const msg = t.type === 'court'
+    ? `नमस्ते ${t.person || 'जी'}, आपके मुकदमे (${t.title}${t.court ? ', ' + t.court : ''}) में तारीख ${niceDate(t.date)} को ${formatTime12(t.time || '10:00')} बजे पेशी नियत है। कृपया समय पर संपर्क करें। — Rajvardhan And Associates`
+    : `नमस्ते ${t.person || 'जी'}, ${t.title} (${niceDate(t.date)}) के संबंध में विनम्र स्मरण। — Rajvardhan And Associates`;
+  const href = ph ? `https://wa.me/${ph}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+  const clickAttr = sentKey ? `onclick="markWaSent('${sentKey}')"` : '';
+  return `<a class="btn btn-wa btn-sm" href="${href}" target="_blank" ${clickAttr}>${SVG.wa} ${label}</a>`;
+}
+function fileToBase64(file) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(file); }); }
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function copyText(id) { navigator.clipboard?.writeText(document.getElementById(id).textContent).then(() => showToast('Copied!')); }
+function shareTextToWhatsApp(id) { window.open(`https://wa.me/?text=${encodeURIComponent(document.getElementById(id).textContent)}`, '_blank'); }
+
+function exportBackup() {
+  const blob = new Blob([JSON.stringify({ tasks, feeLedger, expenseLedger, cashbook, customActs, localHolidays, chamberDirectory }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `ASR_Smart_Junior_Backup_${todayStr(0)}.json`; a.click();
+  showToast('Backup downloaded.');
+}
+function importBackup(ev) {
+  const f = ev.target.files[0]; if (!f) return;
+  f.text().then(txt => {
+    const obj = JSON.parse(txt);
+    if (Array.isArray(obj.tasks)) { tasks = obj.tasks; storeSet('sarthi_v3_tasks', tasks); }
+    if (Array.isArray(obj.feeLedger)) { feeLedger = obj.feeLedger; storeSet('asr_v5_fees', feeLedger); }
+    if (Array.isArray(obj.expenseLedger)) { expenseLedger = obj.expenseLedger; storeSet('asr_v5_expenses', expenseLedger); }
+    if (Array.isArray(obj.cashbook)) { cashbook = obj.cashbook; storeSet('asr_v8_cashbook', cashbook); }
+    if (Array.isArray(obj.customActs)) { customActs = obj.customActs; storeSet('asr_v5_custom_acts', customActs); }
+    if (Array.isArray(obj.chamberDirectory)) { chamberDirectory = obj.chamberDirectory; storeSet('asr_v7_directory', chamberDirectory); }
+    if (obj.localHolidays) { localHolidays = obj.localHolidays; storeSet('asr_v5_local_holidays', localHolidays); }
+    updateHeader(); refreshClientDropdowns(); renderDashboard(); renderDemandAndQueues(); render7DayCourtPreview(); renderDiary(); renderAccountsAll(); renderBareActs(); render2027Calendar();
+    showToast('Backup restored!');
+  }).catch(() => showToast('Invalid backup file.'));
+}
+
+// ==================== 20. INITIALIZATION ====================
+applyTheme();
+applyFontSize();
+initCalMonthSelect();
+populateModelDropdown(settings.discoveredModels || []);
+populateGroqDropdown(settings.groqDiscovered || []);
+document.getElementById('feeDate').value = todayStr(0);
+document.getElementById('expDate').value = todayStr(0);
+document.getElementById('cbDate').value = todayStr(0);
+document.getElementById('limDate').value = todayStr(0);
+document.getElementById('ageTo').value = todayStr(0);
+document.getElementById('brandInput').value = settings.brandName || 'ASR Smart Junior';
+document.getElementById('providerSelect').value = settings.provider || 'auto';
+document.getElementById('apiKeyInput').value = settings.apiKey || '';
+document.getElementById('groqKeyInput').value = settings.groqKey || '';
+document.getElementById('customModelInput').value = settings.customModel || '';
+document.getElementById('courtBriefTime').value = settings.courtBriefTime || '17:00';
+document.getElementById('vcAdvName').value = settings.vcAdvName || 'Adv. Ankur S. Rajvardhan';
+document.getElementById('vcRole').value = settings.vcRole || 'Advocate • Criminal, Civil & Revenue Law';
+document.getElementById('vcPhone').value = settings.vcPhone || '';
+document.getElementById('vcAddr').value = settings.vcAddr || '';
+document.getElementById('reminderSoundSelect').value = settings.reminderSound || 'chime';
+toggleCustomModel();
+renderLockState();
+updateHeader();
+refreshClientDropdowns();
+renderDashboard();
+renderDemandAndQueues();
+render7DayCourtPreview();
+renderDiary();
+renderAccountsAll();
+renderBareActs();
+renderSectionTable();
+render2027Calendar();
+runLimCalc();
+checkIncomingShare();
