@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v11.0 — STEP A + B)
+   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v12.0 — STEP A + B)
    Creation Of Rajvardhan And Associates
    - Step A: 3D Tilt/Gyro, 180° 3D Flip Visiting Cards (4 Designs + vCard QR),
              Soft Haptics, UPI QR in Statements, 1-Tap Court Drafts & Vakalatnama,
@@ -125,7 +125,7 @@ let activeTab = 'home', diaryFilter = 'all', actCategoryFilter = 'all';
 let modalTaskId = null, editTaskId = null, activeFeePayId = null, activeCaseDocsId = null, pendingBareActId = null;
 let sharedFilesBuffer = [], deferredInstallPrompt = null, savedPdfIds = new Set(), bulkParsedCases = [];
 let calMonth = 0, selectedCalIso = '2027-01-26', pageTimers = [];
-let activeDraftType = 'haziri', activeClientShareCaseId = null;
+let activeClientShareCaseId = null;
 
 // ==================== 3. INDEXEDDB VAULT (v2) ====================
 let vaultDB = null;
@@ -318,20 +318,40 @@ function cycleFontSize() { hapticTap(8); const o = ['1', '1.1', '1.2']; setFontS
 
 // Subtle 3D Pointer Tilt on KPI Cards
 function init3DTilt() {
-  document.querySelectorAll('.tilt-3d').forEach(card => {
-    card.addEventListener('pointermove', (e) => {
-      const r = card.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width;
-      const py = (e.clientY - r.top) / r.height;
-      const rx = (0.5 - py) * 10;
-      const ry = (px - 0.5) * 10;
-      card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
-      card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
-      card.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
-    });
-    card.addEventListener('pointerleave', () => { card.style.transform = ''; });
-    card.addEventListener('pointerup', () => { card.style.transform = ''; });
+  const cards = document.querySelectorAll('.tilt-3d');
+  const applyTilt = (card, clientX, clientY) => {
+    const r = card.getBoundingClientRect();
+    const px = Math.max(0, Math.min(1, (clientX - r.left) / Math.max(1, r.width)));
+    const py = Math.max(0, Math.min(1, (clientY - r.top) / Math.max(1, r.height)));
+    const rx = (0.5 - py) * 14;
+    const ry = (px - 0.5) * 14;
+    card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+    card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+    card.style.transform = `perspective(800px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px) scale(1.015)`;
+  };
+  cards.forEach(card => {
+    card.addEventListener('pointermove', (e) => applyTilt(card, e.clientX, e.clientY));
+    card.addEventListener('touchmove', (e) => {
+      if (e.touches && e.touches[0]) applyTilt(card, e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    const reset = () => { card.style.transform = ''; };
+    card.addEventListener('pointerleave', reset);
+    card.addEventListener('pointerup', reset);
+    card.addEventListener('touchend', reset);
   });
+
+  if (window.DeviceOrientationEvent) {
+    window.addEventListener('deviceorientation', (ev) => {
+      if (ev.gamma === null || ev.beta === null) return;
+      const gx = Math.max(-10, Math.min(10, ev.gamma * 0.25));
+      const gy = Math.max(-10, Math.min(10, (ev.beta - 45) * 0.18));
+      cards.forEach(card => {
+        if (!card.matches(':active')) {
+          card.style.transform = `perspective(900px) rotateX(${(-gy).toFixed(1)}deg) rotateY(${gx.toFixed(1)}deg)`;
+        }
+      });
+    }, { passive: true });
+  }
 }
 
 let allowRealExit = false;
@@ -574,18 +594,23 @@ function buildClientPayloadForCase(t) {
   const token = ensureCaseShareToken(t);
   const matchNames = new Set([t.title, t.person].filter(Boolean).map(x => x.trim().toLowerCase()));
   const myFees = feeLedger.filter(f => f.client && matchNames.has(f.client.trim().toLowerCase()));
-  const myExps = expenseLedger.filter(e => e.client && matchNames.has(e.client.trim().toLowerCase()));
 
+  // STRICT CLIENT PRIVACY: ONLY Professional Fees (Total, Paid, Balance Due) — ZERO Case Expenses!
   const feeTotal = myFees.reduce((s, f) => s + Number(f.totalFee || 0), 0);
   const feeRec = myFees.reduce((s, f) => s + Number(f.receivedFee || 0), 0);
   const feeDue = Math.max(0, feeTotal - feeRec);
-  const expDue = myExps.filter(e => e.status === 'due').reduce((s, e) => s + Number(e.amount || 0), 0);
+  const feePayments = myFees.flatMap(f =>
+    (f.payments && f.payments.length)
+      ? f.payments.map(p => ({ date: p.date, amt: Number(p.amt || 0), mode: p.mode || 'Cash' }))
+      : (Number(f.receivedFee || 0) > 0 ? [{ date: f.date, amt: Number(f.receivedFee), mode: f.mode || 'Cash' }] : [])
+  ).slice(-10);
 
   return {
     token,
     pin: t.clientPin || '',
     firm: 'Rajvardhan & Associates',
     advName: settings.vcAdvName || 'Adv. Ankur S. Rajvardhan',
+    advRole: settings.vcRole || 'Advocate • Criminal, Civil & Revenue Law',
     advPhone: settings.vcPhone || '',
     advAddr: settings.vcAddr || 'District & Sessions Court, Muzaffarnagar & Jansath',
     upi: settings.vcUpi || '',
@@ -598,7 +623,10 @@ function buildClientPayloadForCase(t) {
     time: t.time || '10:00',
     person: t.person || '',
     history: (t.history || []).slice(-15),
-    feeTotal, feeRec, feeDue, expDue,
+    feeTotal,
+    feeRec,
+    feeDue,
+    feePayments,
     updatedAt: new Date().toISOString()
   };
 }
@@ -609,7 +637,7 @@ function encodeBase64Utf8(str) {
   return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 
-async function autoSyncToCloud(changedCaseId = null) {
+async function autoSyncToCloud(changedCaseId = null, changedClientName = null) {
   if (!isCloudConfigured()) return;
   try {
     const chId = settings.fbChamberId.trim().replace(/[^a-zA-Z0-9_-]/g, '');
@@ -620,6 +648,14 @@ async function autoSyncToCloud(changedCaseId = null) {
     if (changedCaseId) {
       const c = tasks.find(x => x.id === changedCaseId);
       if (c && c.type === 'court') {
+        const payload = buildClientPayloadForCase(c);
+        await firestoreSetJson('client_cases', payload.token, payload);
+      }
+    }
+    if (changedClientName) {
+      const low = changedClientName.trim().toLowerCase();
+      const matchingCases = tasks.filter(t => t.type === 'court' && ((t.person || '').trim().toLowerCase() === low || (t.title || '').trim().toLowerCase() === low));
+      for (const c of matchingCases) {
         const payload = buildClientPayloadForCase(c);
         await firestoreSetJson('client_cases', payload.token, payload);
       }
@@ -755,52 +791,6 @@ function copyClientShareLink() {
 function previewClientApp() {
   const link = document.getElementById('csLinkInput').value;
   if (link) window.open(link, '_blank');
-}
-
-// ==================== 9. 1-TAP COURT APPLICATION & VAKALATNAMA GENERATOR (STEP A) ====================
-function openCourtDraftModal(caseId = null) {
-  hapticTap(10);
-  const sel = document.getElementById('draftCaseSelect');
-  const courtCases = tasks.filter(t => t.type === 'court');
-  sel.innerHTML = `<option value="">-- Blank / Manual Draft --</option>` +
-    courtCases.map(c => `<option value="${c.id}">${escapeHtml(c.title)} ${c.court ? '(' + escapeHtml(c.court) + ')' : ''}</option>`).join('');
-  if (caseId) sel.value = String(caseId);
-  else if (courtCases.length) sel.value = String(courtCases[0].id);
-  generateCourtDraft();
-  openModal('courtDraftModal');
-}
-
-function setDraftType(type, btn) {
-  hapticTap(8);
-  activeDraftType = type;
-  document.querySelectorAll('#draftTypeChips .chip').forEach(c => c.classList.remove('active-filter'));
-  if (btn) btn.classList.add('active-filter');
-  generateCourtDraft();
-}
-
-function generateCourtDraft() {
-  const cid = Number(document.getElementById('draftCaseSelect').value || 0);
-  const c = tasks.find(x => x.id === cid) || {};
-  const court = c.court || '[न्यायालय का नाम, जैसे: मुख्य न्यायिक मजिस्ट्रेट, मुजफ्फरनगर]';
-  const title = c.title || '[वादी/राज्य बनाम प्रतिवादी/अभियुक्त]';
-  const caseNo = c.caseNo || '[वाद / मु०अ०सं० ......../2026]';
-  const sec = c.section || '[धारा ........]';
-  const client = c.person || '[मुवक्किल का नाम]';
-  const adv = settings.vcAdvName || 'Adv. Ankur S. Rajvardhan';
-  const addr = settings.vcAddr || 'District & Sessions Court, Muzaffarnagar & Jansath';
-  const dt = niceDate(todayStr(0));
-
-  let txt = '';
-  if (activeDraftType === 'haziri') {
-    txt = `न्यायालय श्रीमान ${court}\n\nवाद / मुकदमा संख्या: ${caseNo}\n${title}\nअन्तर्गत धारा: ${sec}\n\nविषय: व्यक्तिगत उपस्थिति से छूट (हाजिरी माफी) हेतु प्रार्थना पत्र।\n\nमहोदय,\n\nसविनय निवेदन है कि उपरोक्त मुकदमे में आज दिनांक ${dt} नियत है। प्रार्थी / पक्षकार ${client} आज अपरिहार्य व्यक्तिगत/पारिवारिक कारणों से माननीय न्यायालय के समक्ष व्यक्तिगत रूप से उपस्थित होने में असमर्थ है। प्रार्थी की अनुपस्थिति जानबूझकर नहीं है तथा आज उसके अधिवक्ता न्यायालय में उपस्थित हैं।\n\nअतः माननीय न्यायालय से विनम्र प्रार्थना है कि न्यायहित में आज दिनांक ${dt} के लिए प्रार्थी ${client} की व्यक्तिगत हाजिरी माफ करते हुए अधिवक्ता के माध्यम से उपस्थिति स्वीकार करने की कृपा करें।\n\nदिनांक: ${dt}\n\nप्रार्थी\n${client}\nद्वारा अधिवक्ता:\n${adv}\nRajvardhan & Associates\n${addr}`;
-  } else if (activeDraftType === 'adjourn') {
-    txt = `न्यायालय श्रीमान ${court}\n\nवाद / मुकदमा संख्या: ${caseNo}\n${title}\nअन्तर्गत धारा: ${sec}\n\nविषय: अग्रिम तिथि (स्थगन / Adjournment) प्रदान करने हेतु प्रार्थना पत्र।\n\nमहोदय,\n\nसविनय निवेदन है कि उपरोक्त वाद आज माननीय न्यायालय के समक्ष ${c.stage || 'सुनवाई'} हेतु नियत है। प्रार्थी के अधिवक्ता आवश्यक व्यावसायिक/व्यक्तिगत व्यस्तता एवं अभिलेख तैयारी हेतु आज बहस/कार्यवाही करने में असमर्थ हैं।\n\nअतः माननीय न्यायालय से विनम्र प्रार्थना है कि न्यायहित में आज की कार्यवाही स्थगित करते हुए कोई अन्य सुगम अग्रिम तिथि नियत करने की महती कृपा करें।\n\nदिनांक: ${dt}\n\nप्रार्थी\n${client}\nद्वारा अधिवक्ता:\n${adv}\nRajvardhan & Associates`;
-  } else if (activeDraftType === 'nakal') {
-    txt = `न्यायालय श्रीमान ${court}\n\nप्रमाणित प्रतिलिपि (नकल) हेतु प्रार्थना पत्र\n\nवाद / मुकदमा संख्या: ${caseNo}\nशीर्षक: ${title}\nधारा: ${sec}\nनिर्णय / आदेश की तिथि: [तिथि लिखें]\n\nमहोदय,\n\nसविनय निवेदन है कि प्रार्थी को उपरोक्त वाद में पारित आदेश / निर्णय / अभिलेख [विवरण लिखें] की प्रमाणित प्रतिलिपि की नितान्त आवश्यकता है। प्रार्थी नियमानुसार आवश्यक नकल शुल्क व स्टाम्प जमा करने को तैयार है।\n\nअतः निवेदन है कि उक्त अभिलेख की प्रमाणित प्रतिलिपि शीघ्र (Urgent / Ordinary) प्रदान करने का आदेश पारित करने की कृपा करें।\n\nदिनांक: ${dt}\n\nप्रार्थी / अधिवक्ता\n${adv}\n(वास्ते ${client})\nRajvardhan & Associates`;
-  } else {
-    txt = `IN THE COURT OF ${court}\n\nVAKALATNAMA / MEMO OF APPEARANCE\n\nCase No.: ${caseNo}\nTitle: ${title}\nUnder Section: ${sec}\n\nKNOW ALL to whom these presents shall come that I/We, ${client}, the undersigned party in the above-noted case, do hereby appoint and retain:\n\n${adv}\nRajvardhan & Associates\n${addr}\n\nto be my/our Advocate(s) in the above-noted matter, to appear, act, plead, file applications/replies, compromise, withdraw, obtain certified copies, and take all lawful steps necessary for the proper conduct of the case.\n\nExecuted on this ${dt}.\n\nAccepted:\n${adv}\n(Advocate)\n\nSignature / Thumb Impression of Client:\n_______________________\n(${client})`;
-  }
-  document.getElementById('courtDraftOutput').textContent = txt;
 }
 
 // ==================== 10. DATE & 7 WORKING DAYS ====================
@@ -1184,7 +1174,6 @@ function renderDiary() {
         <button class="btn btn-soft btn-sm" onclick="toggleMorePanel(${t.id})">${SVG.more} More</button>
       </div>
       <div class="more-panel" id="more_${t.id}">
-        ${t.type === 'court' ? `<button class="btn btn-soft btn-sm" onclick="openCourtDraftModal(${t.id})">${SVG.file} Drafts</button>` : ''}
         ${!isArc ? `<button class="btn btn-outline btn-sm" onclick="addTaskToGoogleCal(${t.id})">${SVG.bell} Alarm</button>` : ''}
         ${t.type === 'court' ? `<button class="btn btn-soft btn-sm" onclick="openCaseDocsModal(${t.id})">${SVG.folder} Files</button>` : ''}
         ${t.type === 'court' && t.caseNo ? `<button class="btn btn-soft btn-sm" onclick="openECourtsCNR('${escapeHtml(t.caseNo).replace(/'/g, '')}')">${SVG.globe} eCourts</button>` : ''}
@@ -1374,7 +1363,7 @@ function addFeeEntry() {
   storeSet('asr_v5_fees', feeLedger);
   ['feeClientNew', 'feeMiscDesc', 'feeMiscPerson', 'feePhone', 'feeTotal', 'feePaid', 'feeNote'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
   document.getElementById('feeDate').value = todayStr(0); document.getElementById('feeClientSelect').value = ''; onFeeClientSelectChange();
-  renderAccountsAll(); renderDashboard(); refreshClientDropdowns(); autoSyncToCloud();
+  renderAccountsAll(); renderDashboard(); refreshClientDropdowns(); autoSyncToCloud(null, client);
   if (receivedFee > 0) showReceiptBanner(miscDetail || client, phone, receivedFee, Math.max(0, finalTotal - receivedFee), 'Professional Fee', date); else showToast('Fee entry saved!');
 }
 function openFeePayModal(id) {
@@ -1390,7 +1379,7 @@ function confirmFeeInstallment() {
   if (amt <= 0) { showToast('Enter valid amount.'); return; }
   hapticTap(14);
   f.receivedFee = Number(f.receivedFee || 0) + amt; f.payments = f.payments || []; f.payments.push({ date: dt, amt, mode: 'Cash/UPI', note });
-  storeSet('asr_v5_fees', feeLedger); closeModal('feePayModal'); renderAccountsAll(); renderDashboard(); autoSyncToCloud();
+  storeSet('asr_v5_fees', feeLedger); closeModal('feePayModal'); renderAccountsAll(); renderDashboard(); autoSyncToCloud(null, f.client);
   showReceiptBanner(f.miscDetail || f.client, f.phone, amt, Math.max(0, f.totalFee - f.receivedFee), 'Professional Fee', dt);
 }
 function deleteFeeEntry(id) { if (!confirm('Delete fee record?')) return; feeLedger = feeLedger.filter(x => x.id !== id); storeSet('asr_v5_fees', feeLedger); renderAccountsAll(); renderDashboard(); refreshClientDropdowns(); autoSyncToCloud(); }

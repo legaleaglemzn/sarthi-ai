@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ASR SMART JUNIOR — WORLD-CLASS 3D ENTERPRISE DESIGN SYSTEM (v11.0)
+   ASR SMART JUNIOR — WORLD-CLASS 3D ENTERPRISE DESIGN SYSTEM (v12.0)
    Creation Of Rajvardhan And Associates
    - 5 Curated Themes (2 Positive Light + 3 Luxury Dark)
    - Subtle GPU Liquid Aurora Moving Ambient Background
@@ -15,8 +15,8 @@
 :root {
   --font-scale: 1;
   --bg: #F9F6F0;
-  --orb-1: rgba(245, 158, 11, 0.14);
-  --orb-2: rgba(15, 118, 110, 0.10);
+  --orb-1: rgba(245, 158, 11, 0.30);
+  --orb-2: rgba(15, 118, 110, 0.22);
   --surface: #FFFFFF;
   --surface-elevated: #FFFDF9;
   --surface-soft: #F3EFE6;
@@ -60,8 +60,8 @@
 
 body.theme-jade {
   --bg: #F2F7F4;
-  --orb-1: rgba(16, 185, 129, 0.15);
-  --orb-2: rgba(217, 119, 6, 0.10);
+  --orb-1: rgba(16, 185, 129, 0.30);
+  --orb-2: rgba(217, 119, 6, 0.22);
   --surface: #FFFFFF;
   --surface-elevated: #FAFDFB;
   --surface-soft: #E8F2EC;
@@ -95,8 +95,8 @@ body.theme-jade {
 
 body.theme-obsidian {
   --bg: #111110;
-  --orb-1: rgba(242, 169, 59, 0.14);
-  --orb-2: rgba(52, 211, 153, 0.08);
+  --orb-1: rgba(242, 169, 59, 0.28);
+  --orb-2: rgba(52, 211, 153, 0.20);
   --surface: #1B1A18;
   --surface-elevated: #23211E;
   --surface-soft: #272521;
@@ -134,8 +134,8 @@ body.theme-obsidian {
 
 body.theme-emerald {
   --bg: #0C1411;
-  --orb-1: rgba(45, 212, 163, 0.15);
-  --orb-2: rgba(244, 185, 66, 0.10);
+  --orb-1: rgba(45, 212, 163, 0.28);
+  --orb-2: rgba(244, 185, 66, 0.22);
   --surface: #14201B;
   --surface-elevated: #1A2923;
   --surface-soft: #1E3029;
@@ -173,8 +173,8 @@ body.theme-emerald {
 
 body.theme-velvet {
   --bg: #14101A;
-  --orb-1: rgba(183, 148, 246, 0.16);
-  --orb-2: rgba(246, 162, 94, 0.11);
+  --orb-1: rgba(183, 148, 246, 0.30);
+  --orb-2: rgba(246, 162, 94, 0.22);
   --surface: #1E1826;
   --surface-elevated: #261F30;
   --surface-soft: #2B2336;
@@ -653,18 +653,7 @@ label { display: block; font-size: 0.84rem; font-weight: 700; color: var(--muted
 }
 .upi-qr-wrap canvas, .upi-qr-wrap img { width: 108px; height: 108px; display: block; }
 
-.draft-paper {
-  background: #FFFFFF;
-  color: #111111;
-  border: 1.5px solid var(--border-strong);
-  border-radius: 14px;
-  padding: 18px 16px;
-  font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', serif;
-  font-size: 0.94rem;
-  line-height: 1.75;
-  white-space: pre-wrap;
-  min-height: 260px;
-}
+
 
 .client-share-qr {
   background: #FFFFFF;
@@ -751,5 +740,39 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
   body { background: #FFFFFF !important; color: #000000 !important; padding: 0; }
   .card, .modal-box { border: none; box-shadow: none; padding: 0; max-height: none; overflow: visible; }
   .modal-bg.open { position: static; background: #fff; display: block; }
-  .draft-paper { border: none; padding: 12mm; font-size: 13pt; }
+  
+}
+
+/* Enhanced 3rd Aurora Orb & 3D Floating Sheen for Mobile Visibility */
+.aurora-orb.o3 {
+  width: 260px;
+  height: 260px;
+  top: 42%;
+  left: 58%;
+  background: var(--orb-1);
+  animation: driftOrb3 15s ease-in-out infinite alternate;
+}
+@keyframes driftOrb3 {
+  0% { transform: translate3d(0, 0, 0) scale(0.95); }
+  100% { transform: translate3d(-75px, 50px, 0) scale(1.22); }
+}
+
+/* Continuous subtle luxury metallic sweep on 3D KPI cards so 3D depth is visibly felt on mobile */
+.kpi-box.tilt-3d {
+  box-shadow: 0 10px 26px rgba(28, 25, 23, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+.kpi-box .kpi-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.26) 48%, transparent 72%);
+  transform: translateX(-120%);
+  animation: kpiGlint 6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes kpiGlint {
+  0%, 68% { transform: translateX(-130%); }
+  100% { transform: translateX(140%); }
+}
+.q-tile {
+  box-shadow: 0 6px 16px rgba(28, 25, 23, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
