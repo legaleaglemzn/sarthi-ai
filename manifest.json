@@ -1,12 +1,12 @@
 {
   "name": "ASR Smart Junior — Creation Of Rajvardhan And Associates",
   "short_name": "ASR Smart Junior",
-  "description": "Enterprise Advocate Chamber Management Suite — Creation Of Rajvardhan And Associates",
+  "description": "Smart Advocate Chamber Suite — Creation Of Rajvardhan And Associates",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F8FAFC",
+  "background_color": "#F7F8FC",
   "theme_color": "#FFFFFF",
   "lang": "en-IN",
   "icons": [
