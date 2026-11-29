@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asr-smart-junior-v16';
+const CACHE_NAME = 'asr-smart-junior-v17';
 const ASSETS = [
   './',
   './index.html',

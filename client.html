@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<meta name="theme-color" content="#0D1014" />
+<meta name="theme-color" content="#070B14" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <link rel="manifest" href="client-manifest.json" />
@@ -11,170 +11,857 @@
 <link rel="apple-touch-icon" href="icon-192.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-<title>Rajvardhan &amp; Associates — VIP Live Case Tracker</title>
+<title>राजवर्धन एंड एसोसिएट्स — अधिकृत VIP केस पोर्टल</title>
 <style>
   :root {
-    --bg: #0D1014;
-    --surface: rgba(24, 27, 34, 0.84);
-    --soft: rgba(255, 255, 255, 0.05);
-    --text: #F5F2EB;
-    --muted: #A7A298;
-    --border: rgba(255, 255, 255, 0.11);
-    --gold: #F2B544;
-    --gold-grad: linear-gradient(135deg, #D98A1B 0%, #F7C760 100%);
-    --green-grad: linear-gradient(135deg, #064E3B 0%, #059669 55%, #047857 100%);
-    --red-grad: linear-gradient(135deg, #5C1620 0%, #A92736 55%, #7F1D2B 100%);
+    --bg-deep: #060913;
+    --bg-mid: #0C1324;
+    --surface: rgba(15, 22, 38, 0.84);
+    --surface-hi: rgba(22, 32, 54, 0.90);
+    --soft: rgba(255, 255, 255, 0.045);
+    --text: #F6F2E9;
+    --muted: #A9B2C4;
+    --border: rgba(245, 196, 94, 0.18);
+    --border-soft: rgba(255, 255, 255, 0.10);
+
+    --gold-1: #FFF1C1;
+    --gold-2: #F5C45E;
+    --gold-3: #C98A22;
+    --gold-4: #8A580B;
+    --gold-grad: linear-gradient(135deg, #B87B16 0%, #F7CE70 48%, #D4952A 100%);
+    --gold-metallic: linear-gradient(145deg, #FFF0BF 0%, #F2BE54 35%, #B87714 75%, #FCE09B 100%);
+
+    --green-plaque: linear-gradient(145deg, #042F25 0%, #065F46 42%, #059669 78%, #044636 100%);
+    --red-plaque: linear-gradient(145deg, #3D0B14 0%, #7F1526 45%, #B02135 78%, #4F0E19 100%);
     --wa: #16A34A;
   }
 
-  * { box-sizing: border-box; font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif; -webkit-tap-highlight-color: transparent; }
-  body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 48px; line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
-
-  #bg3dCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none; }
-  .ambient-glow {
-    position: fixed; inset: 0; z-index: -1; pointer-events: none;
-    background:
-      radial-gradient(circle at 15% 10%, rgba(242, 181, 68, 0.14), transparent 45%),
-      radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.12), transparent 45%);
+  * {
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+    -webkit-tap-highlight-color: transparent;
   }
 
-  .install-bar { background: var(--gold-grad); color: #161108; padding: 11px 16px; display: none; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.85rem; font-weight: 800; }
+  body {
+    margin: 0;
+    background: radial-gradient(ellipse at 20% 0%, #111D38 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
+    color: var(--text);
+    padding-bottom: 54px;
+    line-height: 1.62;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  /* RAZOR-SHARP HIGH-DPI STARFIELD CANVAS */
+  #sharpStarCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .royal-vignette {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(245, 196, 94, 0.08), transparent 40%),
+      radial-gradient(circle at 88% 85%, rgba(16, 185, 129, 0.08), transparent 42%);
+  }
+
+  .install-bar {
+    position: relative;
+    z-index: 40;
+    background: var(--gold-grad);
+    color: #161005;
+    padding: 11px 16px;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.84rem;
+    font-weight: 800;
+  }
 
   header {
-    background: rgba(15, 18, 24, 0.82); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--border); padding: 14px 18px; position: sticky; top: 0; z-index: 30;
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: rgba(8, 13, 25, 0.86);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border-bottom: 1px solid rgba(245, 196, 94, 0.25);
+    padding: 13px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 35;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
   }
-  .brand { display: flex; align-items: center; gap: 12px; }
-  .brand img { width: 42px; height: 42px; border-radius: 13px; border: 1px solid rgba(242,181,68,0.45); box-shadow: 0 4px 16px rgba(242,181,68,0.22); }
-  .brand h1 { margin: 0; font-family: 'Cinzel', 'Sora', serif; font-size: 1rem; font-weight: 700; color: #FFFFFF; letter-spacing: 0.04em; line-height: 1.2; }
-  .brand span { display: block; font-size: 0.7rem; color: var(--gold); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-top: 2px; }
+  .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .brand-crest {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #1E170B, #0D0F18);
+    border: 1.5px solid rgba(245, 196, 94, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 0 18px rgba(245, 196, 94, 0.22), inset 0 1px 0 rgba(255, 241, 193, 0.45);
+  }
+  .brand h1 {
+    margin: 0;
+    font-family: 'Cinzel', 'Sora', serif;
+    font-size: 0.96rem;
+    font-weight: 800;
+    background: var(--gold-metallic);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+  }
+  .brand span {
+    display: block;
+    font-size: 0.69rem;
+    color: #DCE3F2;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-top: 2px;
+  }
 
   .live-pill {
-    display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 99px;
-    font-size: 0.72rem; font-weight: 800; background: rgba(16, 185, 129, 0.16); color: #6EE7B7;
-    border: 1px solid rgba(16, 185, 129, 0.35);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 99px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    background: rgba(16, 185, 129, 0.16);
+    color: #6EE7B7;
+    border: 1px solid rgba(52, 211, 153, 0.45);
+    flex-shrink: 0;
   }
-  .dot { width: 7px; height: 7px; border-radius: 50%; background: #34D399; box-shadow: 0 0 8px #34D399; animation: pulseDot 1.6s infinite; }
-  @keyframes pulseDot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: 0.45; } }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #34D399;
+    box-shadow: 0 0 8px #34D399;
+    animation: pulseDot 1.6s infinite;
+  }
+  @keyframes pulseDot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.38); opacity: 0.45; } }
 
-  .wrap { max-width: 660px; margin: 0 auto; padding: 18px 15px; }
+  .wrap {
+    position: relative;
+    z-index: 2;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 16px 14px 20px;
+  }
 
-  /* 3D HERO HEARING DATE CARD — GREEN (UPCOMING) vs RED (PASSED) */
-  .hero-stage { perspective: 1100px; margin-bottom: 18px; }
-  .hero-3d {
-    border-radius: 26px; padding: 24px 22px; position: relative; overflow: hidden;
-    transform-style: preserve-3d; transition: transform 0.2s ease-out, box-shadow 0.25s;
-    border: 1px solid rgba(255, 255, 255, 0.22);
+  /* VIP PRIVILEGE RIBBON */
+  .privilege-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 14px;
+    margin-bottom: 14px;
+    border-radius: 14px;
+    background: linear-gradient(90deg, rgba(245, 196, 94, 0.14) 0%, rgba(15, 22, 38, 0.85) 60%, rgba(245, 196, 94, 0.10) 100%);
+    border: 1px solid rgba(245, 196, 94, 0.34);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--gold-1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
   }
-  .hero-3d.state-green {
-    background: var(--green-grad);
-    box-shadow: 0 20px 46px rgba(16, 185, 129, 0.28), inset 0 1px 0 rgba(255,255,255,0.32);
+  .privilege-tag {
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: rgba(245, 196, 94, 0.18);
+    border: 1px solid rgba(245, 196, 94, 0.45);
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+    color: var(--gold-2);
+    white-space: nowrap;
   }
-  .hero-3d.state-red {
-    background: var(--red-grad);
-    box-shadow: 0 20px 46px rgba(224, 82, 96, 0.30), inset 0 1px 0 rgba(255,255,255,0.28);
-  }
-  .hero-sheen {
-    position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(120deg, transparent 20%, rgba(255,255,255,0.22) 48%, transparent 74%);
-    transform: translateX(-120%); animation: heroSweep 5s ease-in-out infinite;
-  }
-  @keyframes heroSweep { 0%, 65% { transform: translateX(-130%); } 100% { transform: translateX(140%); } }
 
-  .status-badge {
-    display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 99px;
-    font-size: 0.74rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
-    background: rgba(0, 0, 0, 0.24); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.25);
+  /* =========================================================================
+     SOVEREIGN ROYAL TAMRA-PATRA (ताम्रपत्र) 3D HERO HEARING PLAQUE
+     ========================================================================= */
+  .plaque-stage { perspective: 1300px; margin-bottom: 18px; }
+  .hero-plaque {
+    border-radius: 28px;
+    padding: 22px 20px 20px;
+    position: relative;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    transition: transform 0.22s ease-out, box-shadow 0.25s;
+    border: 2px solid rgba(245, 196, 94, 0.62);
   }
-  .hero-date-big { font-family: 'Sora', sans-serif; font-size: 1.82rem; font-weight: 800; color: #FFFFFF; margin: 12px 0 4px; line-height: 1.18; text-shadow: 0 4px 16px rgba(0,0,0,0.25); }
-  .hero-sub { font-size: 0.92rem; color: rgba(255,255,255,0.92); font-weight: 600; }
+  .hero-plaque.state-green {
+    background: var(--green-plaque);
+    box-shadow:
+      0 26px 56px rgba(4, 95, 70, 0.42),
+      0 0 0 1px rgba(255, 241, 193, 0.18),
+      inset 0 2px 0 rgba(255, 241, 193, 0.42),
+      inset 0 -3px 18px rgba(0, 0, 0, 0.42);
+  }
+  .hero-plaque.state-red {
+    background: var(--red-plaque);
+    box-shadow:
+      0 26px 56px rgba(155, 24, 42, 0.45),
+      0 0 0 1px rgba(255, 241, 193, 0.18),
+      inset 0 2px 0 rgba(255, 241, 193, 0.36),
+      inset 0 -3px 18px rgba(0, 0, 0, 0.45);
+  }
 
-  .cd-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 16px; }
-  .cd-box { background: rgba(0, 0, 0, 0.24); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.18); border-radius: 15px; padding: 10px 6px; text-align: center; }
-  .cd-num { font-family: 'Sora', sans-serif; font-size: 1.38rem; font-weight: 800; color: #FFFFFF; line-height: 1.1; }
-  .cd-lbl { font-size: 0.7rem; color: rgba(255,255,255,0.82); font-weight: 700; text-transform: uppercase; margin-top: 3px; }
+  /* Ornate Inner Etched Royal Frame (Tamra-Patra Border) */
+  .plaque-inner-frame {
+    position: absolute;
+    inset: 9px;
+    border: 1px solid rgba(245, 196, 94, 0.42);
+    border-radius: 20px;
+    pointer-events: none;
+  }
+  .plaque-corner {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-color: var(--gold-2);
+    border-style: solid;
+    pointer-events: none;
+    opacity: 0.9;
+  }
+  .pc-tl { top: 14px; left: 14px; border-width: 2.5px 0 0 2.5px; border-top-left-radius: 7px; }
+  .pc-tr { top: 14px; right: 14px; border-width: 2.5px 2.5px 0 0; border-top-right-radius: 7px; }
+  .pc-bl { bottom: 14px; left: 14px; border-width: 0 0 2.5px 2.5px; border-bottom-left-radius: 7px; }
+  .pc-br { bottom: 14px; right: 14px; border-width: 0 2.5px 2.5px 0; border-bottom-right-radius: 7px; }
+
+  .plaque-sheen {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(118deg, transparent 22%, rgba(255, 244, 206, 0.24) 48%, transparent 72%);
+    transform: translateX(-130%);
+    animation: royalSweep 5.2s ease-in-out infinite;
+  }
+  @keyframes royalSweep { 0%, 64% { transform: translateX(-135%); } 100% { transform: translateX(145%); } }
+
+  .plaque-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    position: relative;
+    z-index: 2;
+    margin-bottom: 12px;
+  }
+  .plaque-seal-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 12px;
+    border-radius: 99px;
+    background: rgba(6, 10, 18, 0.42);
+    border: 1px solid rgba(245, 196, 94, 0.55);
+    color: var(--gold-1);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+  }
+  .seal-emblem-mini {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #FFF2C6 0%, #E0A332 55%, #845208 100%);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 1px 2px #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 2px solid rgba(255, 245, 210, 0.75);
+  }
+
+  .plaque-kicker {
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--gold-1);
+    text-transform: uppercase;
+    opacity: 0.92;
+  }
+  .plaque-date-big {
+    font-family: 'Sora', 'Noto Sans Devanagari', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    margin: 4px 0 5px;
+    line-height: 1.15;
+    text-shadow: 0 2px 0 rgba(0,0,0,0.35), 0 6px 20px rgba(0, 0, 0, 0.42);
+  }
+  .plaque-sub-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .plaque-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 9px;
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: #FFFFFF;
+  }
+
+  /* 4-Tile Live Digital Chronometer (Days : Hours : Mins : Secs) */
+  .cd-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .cd-tile {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0.50) 100%);
+    border: 1px solid rgba(245, 196, 94, 0.38);
+    border-radius: 15px;
+    padding: 10px 4px;
+    text-align: center;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+  .cd-num {
+    font-family: 'Sora', sans-serif;
+    font-size: 1.32rem;
+    font-weight: 800;
+    color: var(--gold-1);
+    line-height: 1.1;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  }
+  .cd-lbl {
+    font-size: 0.66rem;
+    color: rgba(255, 255, 255, 0.86);
+    font-weight: 700;
+    margin-top: 3px;
+  }
 
   .passed-alert-strip {
-    margin-top: 14px; padding: 11px 13px; border-radius: 14px;
-    background: rgba(0, 0, 0, 0.28); border: 1px solid rgba(255,255,255,0.22);
-    font-size: 0.85rem; color: #FFE4E6; font-weight: 600; line-height: 1.5;
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 15px;
+    background: rgba(0, 0, 0, 0.34);
+    border: 1px solid rgba(245, 196, 94, 0.42);
+    font-size: 0.85rem;
+    color: #FFE8EC;
+    font-weight: 600;
+    line-height: 1.56;
   }
 
+  .plaque-footer-seal {
+    margin-top: 14px;
+    padding-top: 11px;
+    border-top: 1px dashed rgba(245, 196, 94, 0.38);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.72rem;
+    color: var(--gold-1);
+    font-weight: 700;
+  }
+
+  /* =========================================================================
+     GLASS LUXURY CARDS & CASE MILESTONE STEPPER
+     ========================================================================= */
   .card {
-    background: var(--surface); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-    border: 1px solid var(--border); border-radius: 24px; padding: 20px; margin-bottom: 16px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    background: var(--surface);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 20px 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    position: relative;
   }
-  .card-title { margin: 0 0 12px; font-family: 'Sora', sans-serif; font-size: 1.02rem; font-weight: 800; color: #FFFFFF; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .meta-item { background: var(--soft); border: 1px solid var(--border); border-radius: 15px; padding: 12px 13px; }
-  .meta-lbl { font-size: 0.7rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-  .meta-val { font-size: 0.94rem; font-weight: 800; color: #FFFFFF; margin-top: 3px; }
+  .card-title {
+    margin: 0 0 13px;
+    font-family: 'Sora', 'Noto Sans Devanagari', sans-serif;
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .gold-badge {
+    font-size: 0.69rem;
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: rgba(245, 196, 94, 0.14);
+    border: 1px solid rgba(245, 196, 94, 0.42);
+    color: var(--gold-2);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
 
+  .meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .meta-item {
+    background: var(--soft);
+    border: 1px solid var(--border-soft);
+    border-radius: 15px;
+    padding: 11px 13px;
+  }
+  .meta-lbl { font-size: 0.69rem; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; }
+  .meta-val { font-size: 0.93rem; font-weight: 800; color: #FFFFFF; margin-top: 3px; }
+
+  /* 6-Step Case Progress Milestone Bar */
+  .milestone-track {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 5px;
+    margin: 12px 0 8px;
+  }
+  .ms-step {
+    text-align: center;
+    padding: 8px 3px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.64rem;
+    font-weight: 700;
+    color: var(--muted);
+    line-height: 1.25;
+  }
+  .ms-step.done {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: rgba(52, 211, 153, 0.42);
+    color: #A7F3D0;
+  }
+  .ms-step.current {
+    background: linear-gradient(145deg, rgba(245, 196, 94, 0.25), rgba(184, 123, 22, 0.18));
+    border: 1.5px solid var(--gold-2);
+    color: var(--gold-1);
+    box-shadow: 0 0 14px rgba(245, 196, 94, 0.24);
+  }
+  .stage-explain-box {
+    margin-top: 10px;
+    padding: 12px 14px;
+    border-radius: 15px;
+    background: rgba(245, 196, 94, 0.08);
+    border-left: 3.5px solid var(--gold-2);
+    font-size: 0.84rem;
+    color: #EAE4D9;
+    line-height: 1.58;
+  }
+
+  /* Fees-Only Block */
   .fee-3grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 12px; }
-  .fee-box { background: var(--soft); border: 1px solid var(--border); border-radius: 15px; padding: 12px 8px; text-align: center; }
+  .fee-box {
+    background: var(--soft);
+    border: 1px solid var(--border-soft);
+    border-radius: 15px;
+    padding: 12px 8px;
+    text-align: center;
+  }
   .fee-box .f-lbl { font-size: 0.7rem; color: var(--muted); font-weight: 700; }
   .fee-box .f-val { font-family: 'Sora', sans-serif; font-size: 1.08rem; font-weight: 800; margin-top: 4px; color: #FFFFFF; }
-  .prog-track { height: 9px; border-radius: 99px; background: rgba(255,255,255,0.09); overflow: hidden; margin-bottom: 8px; }
-  .prog-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #10B981, #34D399); transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+  .prog-track { height: 9px; border-radius: 99px; background: rgba(255, 255, 255, 0.09); overflow: hidden; margin-bottom: 8px; }
+  .prog-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #059669, #34D399, #F5C45E); transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
 
-  .upi-box { margin-top: 14px; padding: 15px; border-radius: 18px; background: rgba(242, 181, 68, 0.08); border: 1.5px dashed rgba(242, 181, 68, 0.45); display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-  .qr-frame { background: #FFFFFF; padding: 7px; border-radius: 14px; width: 120px; height: 120px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 8px 20px rgba(0,0,0,0.28); }
-  .qr-frame img { width: 104px; height: 104px; display: block; border-radius: 6px; }
-
-  .timeline-item { padding: 10px 0 12px 18px; border-left: 2px solid rgba(242, 181, 68, 0.45); position: relative; }
-  .timeline-item::before { content: ''; position: absolute; left: -6px; top: 15px; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px rgba(242,181,68,0.7); }
-
-  .adv-flip-stage { perspective: 1200px; cursor: pointer; margin-bottom: 16px; }
-  .adv-flipper { position: relative; min-height: 220px; transform-style: preserve-3d; transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1); }
-  .adv-flip-stage.flipped .adv-flipper { transform: rotateY(180deg); }
-  .adv-face {
-    position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
-    border-radius: 24px; padding: 22px; overflow: hidden;
-    background: linear-gradient(135deg, #171512 0%, #272119 60%, #13110E 100%);
-    border: 1.5px solid rgba(242, 181, 68, 0.42); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48);
-    display: flex; flex-direction: column; justify-content: space-between;
+  .upi-box {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 18px;
+    background: rgba(245, 196, 94, 0.08);
+    border: 1.5px dashed rgba(245, 196, 94, 0.48);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
   }
-  .adv-face.back { transform: rotateY(180deg); }
-  .adv-face::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--gold-grad); }
+  .qr-frame {
+    background: #FFFFFF;
+    padding: 6px;
+    border-radius: 13px;
+    width: 112px;
+    height: 112px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+    border: 2px solid rgba(245, 196, 94, 0.7);
+  }
+  .qr-frame img { width: 96px; height: 96px; display: block; border-radius: 5px; }
 
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: none; border-radius: 13px; padding: 11px 15px; font-size: 0.88rem; font-weight: 700; cursor: pointer; text-decoration: none; min-height: 44px; transition: transform 0.12s; }
-  .btn:active { transform: scale(0.96); }
-  .btn-gold { background: var(--gold-grad); color: #161108; }
-  .btn-wa { background: var(--wa); color: #FFFFFF; }
-  .btn-glass { background: rgba(255,255,255,0.08); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.16); }
-  .row { display: flex; gap: 10px; flex-wrap: wrap; }
-  .row > * { flex: 1; }
+  /* Timeline */
+  .timeline-item {
+    padding: 9px 0 12px 18px;
+    border-left: 2px solid rgba(245, 196, 94, 0.45);
+    position: relative;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: 14px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gold-2);
+    box-shadow: 0 0 10px rgba(245, 196, 94, 0.8);
+  }
 
-  .checklist-row { display: flex; align-items: flex-start; gap: 9px; padding: 7px 0; font-size: 0.86rem; color: #E2DDD3; border-bottom: 1px dashed var(--border); }
+  /* Directives / Checklist */
+  .checklist-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    font-size: 0.88rem;
+    color: #F0ECE3;
+    border-bottom: 1px dashed rgba(245, 196, 94, 0.22);
+    line-height: 1.55;
+  }
   .checklist-row:last-child { border-bottom: none; }
-  .chk-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); margin-top: 7px; flex-shrink: 0; }
+  .chk-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    background: rgba(245, 196, 94, 0.16);
+    border: 1px solid rgba(245, 196, 94, 0.45);
+    color: var(--gold-2);
+    font-size: 0.75rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
 
-  .update-banner { background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(16, 185, 129, 0.5); color: #A7F3D0; border-radius: 16px; padding: 13px 15px; margin-bottom: 14px; font-weight: 700; display: none; }
-  .pin-box { max-width: 380px; margin: 40px auto; text-align: center; }
-  input { width: 100%; padding: 13px 15px; border: 1.5px solid var(--border); border-radius: 13px; font-size: 1.1rem; margin: 12px 0 14px; text-align: center; letter-spacing: 0.3em; font-weight: 800; background: rgba(255,255,255,0.06); color: #FFFFFF; }
-  .foot { text-align: center; font-size: 0.76rem; color: var(--muted); margin-top: 20px; font-weight: 600; letter-spacing: 0.03em; }
+  /* Sovereign Assurance Box (Subtle High-Authority Trust & Privilege) */
+  .assurance-card {
+    background: linear-gradient(145deg, rgba(28, 22, 12, 0.92) 0%, rgba(14, 21, 36, 0.92) 100%);
+    border: 1.5px solid rgba(245, 196, 94, 0.48);
+    border-radius: 24px;
+    padding: 20px 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 241, 193, 0.24);
+  }
+  .assurance-quote {
+    font-size: 0.89rem;
+    color: #F5EFE2;
+    line-height: 1.68;
+    margin: 0 0 10px;
+  }
+  .assurance-note {
+    font-size: 0.78rem;
+    color: var(--gold-2);
+    font-weight: 700;
+    padding-top: 9px;
+    border-top: 1px dashed rgba(245, 196, 94, 0.30);
+  }
+
+  /* =========================================================================
+     WORLD-CLASS 3D EMBOSSED DOUBLE-SIDED ADVOCATE VISITING CARD
+     Front: Hindi + World-Class Embossed Gold Advocate Emblem + Front QR Code
+     Back:  English + Royal Seal + Full Office & Court Address
+     ========================================================================= */
+  .vc3d-wrapper { margin-bottom: 16px; }
+  .vc3d-stage {
+    perspective: 1400px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .vc3d-flipper {
+    position: relative;
+    min-height: 278px;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .vc3d-stage.flipped .vc3d-flipper { transform: rotateY(180deg); }
+
+  .vc3d-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 24px;
+    padding: 20px 18px 18px;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 85% 15%, rgba(245, 196, 94, 0.18), transparent 48%),
+      linear-gradient(135deg, #10131C 0%, #1C1A15 48%, #0C0F18 100%);
+    border: 2px solid rgba(245, 196, 94, 0.62);
+    box-shadow:
+      0 22px 48px rgba(0, 0, 0, 0.58),
+      inset 0 2px 1px rgba(255, 241, 193, 0.42),
+      inset 0 -3px 12px rgba(0, 0, 0, 0.65);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .vc3d-face.back { transform: rotateY(180deg); }
+
+  /* Metallic Gold Embossed Left Bar & Inner Filigree Border */
+  .vc3d-face::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 7px;
+    background: var(--gold-metallic);
+    box-shadow: 2px 0 12px rgba(245, 196, 94, 0.38);
+  }
+  .vc3d-face::after {
+    content: '';
+    position: absolute;
+    inset: 8px 8px 8px 14px;
+    border: 1px solid rgba(245, 196, 94, 0.25);
+    border-radius: 17px;
+    pointer-events: none;
+  }
+  .vc3d-sheen {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 22%, rgba(255, 244, 210, 0.16) 48%, transparent 72%);
+    transform: translateX(-130%);
+    animation: royalSweep 6s ease-in-out infinite;
+  }
+
+  .emboss-gold-title {
+    background: linear-gradient(180deg, #FFF6D6 0%, #F5C45E 48%, #B57614 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.85));
+  }
+  .emboss-white-name {
+    color: #FFFFFF;
+    text-shadow: 0 2px 0 rgba(0, 0, 0, 0.85), 0 4px 12px rgba(245, 196, 94, 0.22);
+  }
+
+  .vc-front-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-left: 8px;
+    position: relative;
+    z-index: 2;
+  }
+  .vc-logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .vc-logo-medal {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, #FFF2C2 0%, #D99626 58%, #6E4204 100%);
+    border: 2px solid #FFF2C2;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55), inset 0 2px 3px rgba(255, 255, 255, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .vc-front-mid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-left: 8px;
+    margin: 10px 0;
+    position: relative;
+    z-index: 2;
+  }
+  .vc-front-qr {
+    background: #FFFFFF;
+    padding: 5px;
+    border-radius: 12px;
+    width: 96px;
+    height: 96px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 2px solid var(--gold-2);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+  }
+  .vc-front-qr img { width: 82px; height: 82px; display: block; border-radius: 4px; }
+
+  .vc-front-bot {
+    padding: 8px 0 0 8px;
+    border-top: 1px solid rgba(245, 196, 94, 0.25);
+    font-size: 0.77rem;
+    color: #EAE4D9;
+    line-height: 1.48;
+    position: relative;
+    z-index: 2;
+  }
+
+  .flip-pill-btn {
+    padding: 4px 10px;
+    border-radius: 99px;
+    background: rgba(245, 196, 94, 0.16);
+    border: 1px solid rgba(245, 196, 94, 0.48);
+    color: var(--gold-1);
+    font-size: 0.67rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .vc-hint-line {
+    text-align: center;
+    font-size: 0.74rem;
+    color: var(--gold-2);
+    font-weight: 700;
+    margin-top: 8px;
+    opacity: 0.9;
+  }
+
+  /* Office Address Card */
+  .office-box {
+    background: rgba(245, 196, 94, 0.06);
+    border: 1px solid rgba(245, 196, 94, 0.30);
+    border-radius: 16px;
+    padding: 13px 14px;
+    margin-bottom: 10px;
+    font-size: 0.86rem;
+    color: #F3EFE6;
+    line-height: 1.56;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: none;
+    border-radius: 13px;
+    padding: 11px 14px;
+    font-size: 0.86rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: none;
+    min-height: 44px;
+    transition: transform 0.12s, box-shadow 0.15s;
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn-gold {
+    background: var(--gold-grad);
+    color: #161005;
+    box-shadow: 0 6px 18px rgba(245, 196, 94, 0.25);
+  }
+  .btn-wa {
+    background: var(--wa);
+    color: #FFFFFF;
+    box-shadow: 0 6px 18px rgba(22, 163, 74, 0.28);
+  }
+  .btn-glass {
+    background: rgba(255, 255, 255, 0.09);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.20);
+  }
+  .btn-outline-gold {
+    background: rgba(245, 196, 94, 0.10);
+    color: var(--gold-1);
+    border: 1.5px solid rgba(245, 196, 94, 0.48);
+  }
+  .row { display: flex; gap: 9px; flex-wrap: wrap; }
+  .row > * { flex: 1; min-width: 135px; }
+
+  .update-banner {
+    background: rgba(16, 185, 129, 0.20);
+    border: 1px solid rgba(52, 211, 153, 0.55);
+    color: #A7F3D0;
+    border-radius: 16px;
+    padding: 13px 15px;
+    margin-bottom: 14px;
+    font-weight: 700;
+    display: none;
+  }
+  .pin-box { max-width: 390px; margin: 40px auto; text-align: center; }
+  input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1.5px solid rgba(245, 196, 94, 0.35);
+    border-radius: 13px;
+    font-size: 1.15rem;
+    margin: 12px 0 14px;
+    text-align: center;
+    letter-spacing: 0.32em;
+    font-weight: 800;
+    background: rgba(255, 255, 255, 0.06);
+    color: #FFFFFF;
+  }
+  .foot {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 22px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+
+  @media print {
+    #sharpStarCanvas, .royal-vignette, .install-bar, .no-print { display: none !important; }
+    body { background: #FFFFFF !important; color: #111111 !important; }
+    .card, .hero-plaque, .assurance-card { break-inside: avoid; box-shadow: none !important; }
+  }
 </style>
 </head>
 <body>
 
-<canvas id="bg3dCanvas"></canvas>
-<div class="ambient-glow"></div>
+<canvas id="sharpStarCanvas"></canvas>
+<div class="royal-vignette"></div>
 
-<div class="install-bar" id="cInstallBar">
-  <span>अपने फोन में VIP Case Tracker ऐप इंस्टॉल करें</span>
-  <button class="btn" style="background:#161108; color:#F7C760; min-height:34px; padding:6px 14px; font-size:0.8rem;" id="cInstallBtn">Install</button>
+<div class="install-bar no-print" id="cInstallBar">
+  <span>अपने फोन में VIP केस पोर्टल ऐप इंस्टॉल करें</span>
+  <button class="btn" style="background:#161005; color:#F7CE70; min-height:34px; padding:6px 14px; font-size:0.8rem;" id="cInstallBtn">Install</button>
 </div>
 
 <header>
   <div class="brand">
-    <img src="icon-192.png" alt="Logo" onerror="this.style.display='none'" />
+    <div class="brand-crest" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 48 48" fill="none">
+        <defs>
+          <linearGradient id="hdrGold" x1="0" y1="0" x2="48" y2="48">
+            <stop offset="0%" stop-color="#FFF2C2"/>
+            <stop offset="50%" stop-color="#F5C45E"/>
+            <stop offset="100%" stop-color="#B87714"/>
+          </linearGradient>
+        </defs>
+        <path d="M24 4L40 10.5V22.5C40 33.2 33 41.2 24 44.5C15 41.2 8 33.2 8 22.5V10.5L24 4Z" stroke="url(#hdrGold)" stroke-width="2.6" fill="rgba(245,196,94,0.10)"/>
+        <path d="M24 12V34M16 17H32M19 34H29" stroke="url(#hdrGold)" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M16 17L12.5 25.5C14.6 27.6 17.4 27.6 19.5 25.5L16 17Z" stroke="url(#hdrGold)" stroke-width="2" fill="rgba(245,196,94,0.22)"/>
+        <path d="M32 17L28.5 25.5C30.6 27.6 33.4 27.6 35.5 25.5L32 17Z" stroke="url(#hdrGold)" stroke-width="2" fill="rgba(245,196,94,0.22)"/>
+      </svg>
+    </div>
     <div>
       <h1 id="cFirmName">RAJVARDHAN &amp; ASSOCIATES</h1>
-      <span>VIP Live Case Portal</span>
+      <span>अधिकृत विधिक केस पोर्टल • VIP DESK</span>
     </div>
   </div>
   <div class="live-pill"><span class="dot"></span><span id="cSyncText">Live</span></div>
@@ -185,7 +872,7 @@
 
   <div class="card pin-box" id="cPinView" style="display:none;">
     <h2 style="margin:0 0 6px; font-family:'Sora',sans-serif;">प्राइवेट केस लॉक (PIN)</h2>
-    <p style="font-size:0.88rem; color:var(--muted); margin:0;">अपने अधिवक्ता द्वारा दिया गया 4-अंकीय सुरक्षा पिन दर्ज करें:</p>
+    <p style="font-size:0.88rem; color:var(--muted); margin:0;">अपने अधिवक्ता महोदय द्वारा दिया गया 4-अंकीय सुरक्षा पिन दर्ज करें:</p>
     <input type="password" id="cPinInput" maxlength="6" placeholder="••••" onkeydown="if(event.key==='Enter') verifyClientPin()" />
     <button class="btn btn-gold" style="width:100%;" onclick="verifyClientPin()">मेरा केस खोलें</button>
     <div id="cPinErr" style="color:#FDA4AF; font-size:0.84rem; margin-top:10px; font-weight:700;"></div>
@@ -195,56 +882,137 @@
 
   <div class="card" id="cEmptyView" style="display:none; text-align:center;">
     <h2 style="font-family:'Sora',sans-serif;">कोई केस लिंक नहीं मिला</h2>
-    <p style="color:var(--muted); font-size:0.9rem;">कृपया अपने अधिवक्ता द्वारा WhatsApp पर भेजा गया व्यक्तिगत केस ट्रैकर लिंक खोलें।</p>
+    <p style="color:var(--muted); font-size:0.9rem;">कृपया अपने अधिवक्ता महोदय द्वारा WhatsApp पर भेजा गया व्यक्तिगत केस ट्रैकर लिंक खोलें।</p>
   </div>
 
-  <div class="foot">Creation Of Rajvardhan And Associates • VIP Digital Legal Desk</div>
+  <div class="foot">राजवर्धन एंड एसोसिएट्स • 28, गुरु नानक मार्केट, मेन बाज़ार, जानसठ, जिला मुज़फ्फरनगर (उ.प्र.)</div>
 </div>
 
 <script>
-// ==================== 1. 60FPS 3D FLOATING GLASS PARTICLES BACKGROUND ====================
-(function start3DAmbientCanvas() {
-  const canvas = document.getElementById('bg3dCanvas');
+// ==================== 1. RAZOR-SHARP HIGH-DPI ROTATING 4-POINT STARFIELD ====================
+(function startSharpStarfield() {
+  const canvas = document.getElementById('sharpStarCanvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
-  let W = 0, H = 0;
-  function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
-  resize(); window.addEventListener('resize', resize);
+  let W = 0, H = 0, dpr = 1;
 
-  const nodes = Array.from({ length: 28 }, (_, i) => ({
-    x: Math.random() * W, y: Math.random() * H, z: 0.3 + Math.random() * 0.9,
-    vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
-    r: 1.8 + Math.random() * 3.2, gold: i % 2 === 0
-  }));
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 3);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = Math.floor(W * dpr);
+    canvas.height = Math.floor(H * dpr);
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // Crisp rotating 4-point diamond stars + sharp pinpoint stars (ZERO blurry halos!)
+  const stars = Array.from({ length: 42 }, (_, i) => {
+    const isDiamond = i < 16;
+    const palette = ['#FFF4CC', '#F5C45E', '#FFFFFF', '#6EE7B7'];
+    return {
+      x: Math.random() * W,
+      y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.24,
+      vy: (Math.random() - 0.5) * 0.24,
+      size: isDiamond ? (3.2 + Math.random() * 3.8) : (0.9 + Math.random() * 1.4),
+      rot: Math.random() * Math.PI * 2,
+      vRot: (Math.random() - 0.5) * 0.018,
+      twinkle: Math.random() * Math.PI * 2,
+      vTwinkle: 0.02 + Math.random() * 0.03,
+      color: palette[i % palette.length],
+      isDiamond
+    };
+  });
+
+  function drawSharpDiamondStar(x, y, outerR, rot, color, alpha) {
+    const innerR = outerR * 0.22;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    for (let k = 0; k < 8; k++) {
+      const r = (k % 2 === 0) ? outerR : innerR;
+      const a = (k * Math.PI) / 4;
+      const px = Math.cos(a) * r;
+      const py = Math.sin(a) * r;
+      if (k === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.fill();
+
+    // Ultra-crisp pinpoint core
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath();
+    ctx.arc(0, 0, Math.max(0.7, outerR * 0.16), 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
 
   function frame() {
+    if (document.hidden) { setTimeout(() => requestAnimationFrame(frame), 400); return; }
     ctx.clearRect(0, 0, W, H);
-    for (let i = 0; i < nodes.length; i++) {
-      const a = nodes[i];
-      a.x += a.vx * a.z; a.y += a.vy * a.z;
-      if (a.x < -20) a.x = W + 20; if (a.x > W + 20) a.x = -20;
-      if (a.y < -20) a.y = H + 20; if (a.y > H + 20) a.y = -20;
 
-      for (let j = i + 1; j < nodes.length; j++) {
-        const b = nodes[j], dist = Math.hypot(a.x - b.x, a.y - b.y);
-        if (dist < 135) {
-          ctx.strokeStyle = `rgba(242, 181, 68, ${(1 - dist / 135) * 0.14})`;
-          ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    // Subtle crisp constellation hairlines between nearby diamond stars
+    for (let i = 0; i < 16; i++) {
+      const a = stars[i];
+      for (let j = i + 1; j < 16; j++) {
+        const b = stars[j];
+        const dist = Math.hypot(a.x - b.x, a.y - b.y);
+        if (dist < 145) {
+          ctx.strokeStyle = `rgba(245, 196, 94, ${((1 - dist / 145) * 0.14).toFixed(3)})`;
+          ctx.lineWidth = 0.7;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
         }
       }
-      const gr = ctx.createRadialGradient(a.x, a.y, 0, a.x, a.y, a.r * 3.2);
-      gr.addColorStop(0, a.gold ? 'rgba(247, 199, 96, 0.72)' : 'rgba(52, 211, 153, 0.65)');
-      gr.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(a.x, a.y, a.r * 3.2, 0, Math.PI * 2); ctx.fill();
+    }
+
+    for (let i = 0; i < stars.length; i++) {
+      const s = stars[i];
+      s.x += s.vx;
+      s.y += s.vy;
+      s.rot += s.vRot;
+      s.twinkle += s.vTwinkle;
+      if (s.x < -12) s.x = W + 12;
+      if (s.x > W + 12) s.x = -12;
+      if (s.y < -12) s.y = H + 12;
+      if (s.y > H + 12) s.y = -12;
+
+      const alpha = 0.45 + 0.52 * (0.5 + 0.5 * Math.sin(s.twinkle));
+      if (s.isDiamond) {
+        drawSharpDiamondStar(s.x, s.y, s.size, s.rot, s.color, alpha);
+      } else {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = s.color;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
     }
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
 })();
 
-// ==================== 2. CLIENT PORTAL CORE LOGIC ====================
+// ==================== 2. CLIENT PORTAL CONSTANTS & HELPERS ====================
 const EN_DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const HI_DAYS = ['रविवार', 'सोमवार', 'मंगलवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार'];
 const EN_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const HI_MONTHS = ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'];
+
+const JANSATH_OFFICE_HI = '28, गुरु नानक मार्केट, मेन बाज़ार, जानसठ, जिला मुज़फ्फरनगर, उत्तर प्रदेश';
+const JANSATH_OFFICE_EN = '28, Guru Nanak Market, Main Bazar, Jansath, Dist. Muzaffarnagar (U.P.)';
 
 let clientData = null, cloudParams = null, pinVerified = false, deferredInstall = null, cdInterval = null;
 
@@ -264,7 +1032,8 @@ function esc(s) { return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;',
 function fmtIso(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
 function parseD(iso) { if (!iso || !iso.includes('-')) return new Date(); const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); }
 function niceD(iso) { if (!iso) return '-'; const d = parseD(iso); return `${EN_DAYS[d.getDay()]}, ${d.getDate()} ${EN_MONTHS[d.getMonth()]} ${d.getFullYear()}`; }
-function fmt12(hhmm) { if (!hhmm || !hhmm.includes(':')) return '10:00 AM'; const [h, m] = hhmm.split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2,'0')} ${h >= 12 ? 'PM' : 'AM'}`; }
+function niceHindiD(iso) { if (!iso) return '-'; const d = parseD(iso); return `${d.getDate()} ${HI_MONTHS[d.getMonth()]} ${d.getFullYear()} (${HI_DAYS[d.getDay()]})`; }
+function fmt12(hhmm) { if (!hhmm || !hhmm.includes(':')) return '10:30 AM'; const [h, m] = hhmm.split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2,'0')} ${h >= 12 ? 'PM' : 'AM'}`; }
 function cleanPh(p) { const d = (p || '').replace(/\D/g, ''); return !d ? '' : (d.length === 10 ? '91' + d : d); }
 
 function renderQR(el, text) {
@@ -296,11 +1065,11 @@ function decodeBase64Utf8(b64) {
 function toGCalDT(d) { return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}T${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}00`; }
 function addHearingToClientCalendar() {
   if (!clientData) return;
-  const d = parseD(clientData.date), [hh, mm] = (clientData.time || '10:00').split(':').map(Number);
-  d.setHours(hh || 10, mm || 0, 0, 0);
+  const d = parseD(clientData.date);
+  d.setHours(10, 30, 0, 0);
   const endD = new Date(d.getTime() + 60 * 60000);
-  const title = `Court Hearing: ${clientData.title} (${clientData.court || 'Court'})`;
-  const details = `Stage: ${clientData.stage || 'Hearing'} | Advocate: ${clientData.advName || 'Rajvardhan & Associates'}`;
+  const title = `न्यायालय पेशी: ${clientData.title} (${clientData.court || 'Court'})`;
+  const details = `स्तर: ${clientData.stage || 'पेशी'} | चैंबर पहुँचने का समय: 10:30 बजे सुबह | कार्यालय: ${JANSATH_OFFICE_HI}`;
   window.open(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${toGCalDT(d)}/${toGCalDT(endD)}&ctz=Asia/Kolkata&details=${encodeURIComponent(details)}`, '_blank');
 }
 
@@ -308,23 +1077,56 @@ function openCourtMaps() {
   const q = `${clientData?.court || ''} ${clientData?.advAddr || 'District Court Muzaffarnagar'}`.trim();
   window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`, '_blank');
 }
+function openOfficeMaps() {
+  window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('28 Guru Nanak Market Main Bazar Jansath Muzaffarnagar Uttar Pradesh')}`, '_blank');
+}
+function requestAppointmentWA() {
+  if (!clientData) return;
+  const ph = cleanPh(clientData.advPhone);
+  const msg = `सादर नमस्ते अधिवक्ता महोदय,\n\nमैं ${clientData.person || 'आपका मुवक्किल'} (मुकदमा: ${clientData.title}) आपसे विधिक परामर्श / चैंबर भेंट हेतु उपयुक्त समय का निवेदन करना चाहता हूँ। कृपया मिलने का समय बताने की कृपा करें।`;
+  window.open(ph ? `https://wa.me/${ph}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+// Smart Stage Milestone & Hindi Legal Explainer
+function analyzeCaseStage(stageText) {
+  const s = String(stageText || '').toLowerCase();
+  if (/निर्णय|आदेश|order|judgment|decree|final order|फैसला/.test(s)) {
+    return { step: 5, meaning: 'आपका मुकदमा अंतिम निर्णय / आदेश के महत्वपूर्ण चरण पर है। अधिवक्ता महोदय द्वारा समस्त विधिक तर्क माननीय न्यायालय के समक्ष रखे जा चुके हैं।' };
+  }
+  if (/बहस|argument|अंतिम|final|313|351/.test(s)) {
+    return { step: 4, meaning: 'मुकदमा निर्णायक बहस / बयान के उच्च चरण पर है। इस स्तर पर अधिवक्ता महोदय द्वारा पत्रावली एवं विधिक नज़ीरों के आधार पर मज़बूत पक्ष प्रस्तुत किया जाता है।' };
+  }
+  if (/जिरह|साक्ष्य|गवाह|cross|evidence|pw|dw|बयान/.test(s)) {
+    return { step: 3, meaning: 'यह मुकदमे का सबसे निर्णायक साक्ष्य एवं जिरह चरण है। अधिवक्ता महोदय की सूक्ष्म विधिक रणनीति और जिरह ही केस की दिशा तय करती है।' };
+  }
+  if (/आरोप|चार्ज|charge|जवाब|ws|written|issues|वाद बिंदु|आपत्ति|जमानत|bail/.test(s)) {
+    return { step: 2, meaning: 'वर्तमान में पत्रावली पर जवाब / आरोप / जमानत संबंधी आवश्यक विधिक कार्यवाही चल रही है। अधिवक्ता महोदय द्वारा सशक्त विधिक प्रारूपण के साथ पैरवी की जा रही है।' };
+  }
+  if (/समन|नोटिस|summon|notice|वारंट|warrant|हाजिरी|appearance|तामीला/.test(s)) {
+    return { step: 1, meaning: 'माननीय न्यायालय से पक्षकारों की उपस्थिति / समन तामीला का प्रारंभिक चरण प्रगति पर है।' };
+  }
+  return { step: 0, meaning: 'आपका मुकदमा माननीय न्यायालय में विधिवत पंजीकृत एवं अधिवक्ता महोदय की प्रत्यक्ष विधिक निगरानी में सक्रिय है।' };
+}
 
 function attachHero3DTilt() {
   const card = document.getElementById('hero3dCard');
   if (!card) return;
   const move = (cx, cy) => {
     const r = card.getBoundingClientRect();
-    const px = Math.max(0, Math.min(1, (cx - r.left) / r.width)), py = Math.max(0, Math.min(1, (cy - r.top) / r.height));
-    card.style.transform = `rotateX(${((0.5 - py) * 12).toFixed(2)}deg) rotateY(${((px - 0.5) * 12).toFixed(2)}deg)`;
+    const px = Math.max(0, Math.min(1, (cx - r.left) / r.width));
+    const py = Math.max(0, Math.min(1, (cy - r.top) / r.height));
+    card.style.transform = `rotateX(${((0.5 - py) * 11).toFixed(2)}deg) rotateY(${((px - 0.5) * 11).toFixed(2)}deg)`;
   };
   card.addEventListener('pointermove', e => move(e.clientX, e.clientY));
   card.addEventListener('touchmove', e => { if (e.touches[0]) move(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
   const reset = () => { card.style.transform = ''; };
-  card.addEventListener('pointerleave', reset); card.addEventListener('touchend', reset);
+  card.addEventListener('pointerleave', reset);
+  card.addEventListener('touchend', reset);
   if (window.DeviceOrientationEvent) {
     window.addEventListener('deviceorientation', (ev) => {
       if (ev.gamma === null || ev.beta === null) return;
-      const gx = Math.max(-9, Math.min(9, ev.gamma * 0.24)), gy = Math.max(-9, Math.min(9, (ev.beta - 45) * 0.18));
+      const gx = Math.max(-8, Math.min(8, ev.gamma * 0.22));
+      const gy = Math.max(-8, Math.min(8, (ev.beta - 45) * 0.16));
       card.style.transform = `rotateX(${(-gy).toFixed(1)}deg) rotateY(${gx.toFixed(1)}deg)`;
     }, { passive: true });
   }
@@ -361,10 +1163,10 @@ async function fetchLiveCloudCase(isPoll = false) {
     if (isPoll && prevDate && (prevDate !== fresh.date || prevStage !== fresh.stage || prevFeeDue !== fresh.feeDue)) {
       playBellTone();
       const ban = document.getElementById('cUpdateBanner');
-      ban.textContent = `अधिवक्ता द्वारा नया अपडेट प्राप्त: अगली तिथि ${niceD(fresh.date)}${fresh.stage ? ' (' + fresh.stage + ')' : ''}`;
+      ban.textContent = `अधिवक्ता महोदय द्वारा नया अपडेट प्राप्त: अगली तिथि ${niceHindiD(fresh.date)}${fresh.stage ? ' (' + fresh.stage + ')' : ''}`;
       ban.style.display = 'block';
       if ('Notification' in window && Notification.permission === 'granted') {
-        new Notification('केस अपडेट — Rajvardhan & Associates', { body: `${fresh.title} — अगली तिथि: ${niceD(fresh.date)}`, icon: './icon-192.png' });
+        new Notification('केस अपडेट — राजवर्धन एंड एसोसिएट्स', { body: `${fresh.title} — अगली तिथि: ${niceHindiD(fresh.date)}`, icon: './icon-192.png' });
       }
     }
     showCaseOrPin();
@@ -401,15 +1203,27 @@ function showCaseOrPin() {
 
 function updateLiveCountdown() {
   if (!clientData) return;
-  const dEl = document.getElementById('cdDays'), hEl = document.getElementById('cdHours'), mEl = document.getElementById('cdMins');
+  const dEl = document.getElementById('cdDays'), hEl = document.getElementById('cdHours'), mEl = document.getElementById('cdMins'), sEl = document.getElementById('cdSecs');
   if (!dEl) return;
-  const target = parseD(clientData.date), [hh, mm] = (clientData.time || '10:00').split(':').map(Number);
-  target.setHours(hh || 10, mm || 0, 0, 0);
+  const target = parseD(clientData.date);
+  target.setHours(10, 30, 0, 0);
   const diff = Math.max(0, target.getTime() - Date.now());
   dEl.textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
   hEl.textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
   mEl.textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+  if (sEl) sEl.textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
 }
+
+// World-class Embossed Advocate Emblem SVG (Scales + Shield + Laurel)
+const ROYAL_ADV_EMBLEM_SVG = `
+<svg width="32" height="32" viewBox="0 0 64 64" fill="none">
+  <path d="M32 5L52 13V29C52 43.2 43.2 53.6 32 58C20.8 53.6 12 43.2 12 29V13L32 5Z" fill="#17120A" stroke="#FFF4CC" stroke-width="2.6"/>
+  <path d="M32 14V45M20 22H44M25 45H39" stroke="#F7CE70" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="32" cy="14" r="2.6" fill="#FFF4CC"/>
+  <path d="M20 22L15.5 33.5C18.2 36.2 21.8 36.2 24.5 33.5L20 22Z" stroke="#F7CE70" stroke-width="2.2" fill="rgba(247,206,112,0.28)"/>
+  <path d="M44 22L39.5 33.5C42.2 36.2 45.8 36.2 48.5 33.5L44 22Z" stroke="#F7CE70" stroke-width="2.2" fill="rgba(247,206,112,0.28)"/>
+  <path d="M22 49C25 51.5 28.5 52.8 32 53.2C35.5 52.8 39 51.5 42 49" stroke="#FFF4CC" stroke-width="1.8" stroke-linecap="round"/>
+</svg>`;
 
 function renderClientPortal() {
   const d = clientData, view = document.getElementById('cMainView');
@@ -417,66 +1231,115 @@ function renderClientPortal() {
 
   const passed = isHearingPassed(d.date);
   const heroCls = passed ? 'state-red' : 'state-green';
-  const badgeText = passed ? 'तारीख गुजर चुकी है • नया अपडेट प्रतीक्षित' : 'अगली तारीख सुनिश्चित (Next Date Confirmed)';
+  const badgeText = passed ? 'तिथि पूर्ण • अगली तिथि प्रतीक्षित' : 'अधिकृत नियत तिथि • सक्रिय एवं सुरक्षित';
+  const stageInfo = analyzeCaseStage(d.stage);
 
-  // STRICT FEES ONLY (Total Fee, Paid Fee, Pending Fee) — ZERO Expenses!
+  // STRICT FEES ONLY (Total Fee, Paid Fee, Pending Fee) — ZERO Case Expenses!
   const feeTotal = Number(d.feeTotal || 0);
   const feeRec = Number(d.feeRec || 0);
   const feeDue = Math.max(0, Number(d.feeDue !== undefined ? d.feeDue : (feeTotal - feeRec)));
   const paidPct = feeTotal > 0 ? Math.min(100, Math.round((feeRec / feeTotal) * 100)) : (feeRec > 0 ? 100 : 0);
 
   const upiUri = (d.upi && feeDue > 0)
-    ? `upi://pay?pa=${encodeURIComponent(d.upi)}&pn=${encodeURIComponent(d.advName || 'Rajvardhan And Associates')}&am=${feeDue}&cu=INR&tn=${encodeURIComponent('Legal Fee - ' + (d.title || 'Case'))}`
+    ? `upi://pay?pa=${encodeURIComponent(d.upi)}&pn=${encodeURIComponent(d.advName || 'Rajvardhan And Associates')}&am=${feeDue}&cu=INR&tn=${encodeURIComponent('Case Fee - ' + (d.title || 'Case'))}`
     : '';
 
   const feePayHistHtml = (d.feePayments && d.feePayments.length)
-    ? `<div style="margin-top:12px; padding-top:10px; border-top:1px dashed var(--border); font-size:0.83rem; color:var(--muted);">
-        <div style="font-weight:800; color:#fff; margin-bottom:5px;">दी गई फीस का विवरण:</div>
-        ${d.feePayments.map(p => `• ${niceD(p.date)} — <b style="color:#6EE7B7;">₹${Number(p.amt || 0).toLocaleString('en-IN')}</b> (${esc(p.mode || 'Cash')})`).join('<br>')}
+    ? `<div style="margin-top:12px; padding-top:10px; border-top:1px dashed rgba(245,196,94,0.28); font-size:0.83rem; color:var(--muted);">
+        <div style="font-weight:800; color:var(--gold-1); margin-bottom:5px;">दी गई फीस का विवरण:</div>
+        ${d.feePayments.map(p => `• ${niceHindiD(p.date)} — <b style="color:#6EE7B7;">₹${Number(p.amt || 0).toLocaleString('en-IN')}</b> (${esc(p.mode || 'Cash')})`).join('<br>')}
       </div>` : '';
 
   const histHtml = (d.history || []).slice().reverse().map(h =>
-    `<div class="timeline-item"><b style="color:#FFFFFF;">${niceD(h.date)}</b><br><span style="color:var(--muted); font-size:0.88rem;">${esc(h.stage || 'कार्यवाही दर्ज')}</span></div>`
+    `<div class="timeline-item"><b style="color:#FFFFFF;">${niceHindiD(h.date)}</b><br><span style="color:var(--muted); font-size:0.86rem;">${esc(h.stage || 'कार्यवाही दर्ज')}</span></div>`
   ).join('') || '<p style="color:var(--muted); font-size:0.86rem;">अभी कोई पिछला विवरण नहीं।</p>';
 
   const ph = cleanPh(d.advPhone);
-  const waMsg = `नमस्ते ${d.advName || 'अधिवक्ता जी'}, मेरे मुकदमे (${d.title}) की आगामी पेशी के संबंध में बात करनी थी।`;
+  const waMsg = `सादर नमस्ते अधिवक्ता महोदय, मेरे मुकदमे (${d.title}) की आगामी पेशी के संबंध में निवेदन करना था।`;
+
+  const advNameEn = d.advName || 'Adv. Ankur S. Rajvardhan';
+  const advNameHi = /ankur|rajvardhan/i.test(advNameEn) ? 'अंकुर एस. राजवर्धन' : advNameEn;
+  const updatedStr = d.updatedAt ? niceD(d.updatedAt.slice(0, 10)) : niceD(fmtIso(new Date()));
+
+  const stepsLabels = ['दाखिला', 'समन / नोटिस', 'जवाब / आरोप', 'साक्ष्य व जिरह', 'अंतिम बहस', 'निर्णय'];
+  const milestoneHtml = stepsLabels.map((lbl, idx) => {
+    const cls = idx < stageInfo.step ? 'done' : (idx === stageInfo.step ? 'current' : '');
+    return `<div class="ms-step ${cls}">${lbl}</div>`;
+  }).join('');
 
   view.innerHTML = `
-    <div class="hero-stage">
-      <div class="hero-3d ${heroCls}" id="hero3dCard">
-        <div class="hero-sheen"></div>
-        <div class="status-badge">${badgeText}</div>
-        <div class="hero-date-big">${niceD(d.date)}</div>
-        <div class="hero-sub">समय: ${fmt12(d.time || '10:00')}${d.stage ? ' • स्तर: ' + esc(d.stage) : ''}</div>
+    <!-- PRIVILEGED DOSSIER RIBBON -->
+    <div class="privilege-strip">
+      <span>विशेषाधिकार प्राप्त विधिक फ़ाइल • प्रत्यक्ष निगरानी: अधिवक्ता महोदय</span>
+      <span class="privilege-tag">VIP DOSSIER</span>
+    </div>
+
+    <!-- 1. SOVEREIGN ROYAL TAMRA-PATRA (ताम्रपत्र) 3D HERO HEARING PLAQUE -->
+    <div class="plaque-stage">
+      <div class="hero-plaque ${heroCls}" id="hero3dCard">
+        <div class="plaque-inner-frame"></div>
+        <span class="plaque-corner pc-tl"></span>
+        <span class="plaque-corner pc-tr"></span>
+        <span class="plaque-corner pc-bl"></span>
+        <span class="plaque-corner pc-br"></span>
+        <div class="plaque-sheen"></div>
+
+        <div class="plaque-top">
+          <span class="plaque-seal-pill">✦ ${badgeText}</span>
+          <div class="seal-emblem-mini" title="अधिकृत विधिक मुहर">${ROYAL_ADV_EMBLEM_SVG}</div>
+        </div>
+
+        <div style="position:relative; z-index:2;">
+          <div class="plaque-kicker">माननीय न्यायालय में नियत अगली तिथि</div>
+          <div class="plaque-date-big">${niceHindiD(d.date)}</div>
+          <div class="plaque-sub-meta">
+            <span class="plaque-chip">चैंबर समय: 10:30 बजे सुबह</span>
+            ${d.court ? `<span class="plaque-chip">न्यायालय: ${esc(d.court)}</span>` : ''}
+            ${d.stage ? `<span class="plaque-chip">स्तर: ${esc(d.stage)}</span>` : ''}
+          </div>
+        </div>
 
         ${passed
-          ? `<div class="passed-alert-strip">यह तिथि पूरी हो चुकी है। माननीय न्यायालय से अगली तारीख प्राप्त होते ही आपके अधिवक्ता इसे अपडेट करेंगे और यह कार्ड अपने आप <b>हरे रंग</b> में बदल जाएगा।</div>`
-          : `<div class="cd-row">
-              <div class="cd-box"><div class="cd-num" id="cdDays">--</div><div class="cd-lbl">दिन (Days)</div></div>
-              <div class="cd-box"><div class="cd-num" id="cdHours">--</div><div class="cd-lbl">घंटे (Hrs)</div></div>
-              <div class="cd-box"><div class="cd-num" id="cdMins">--</div><div class="cd-lbl">मिनट (Min)</div></div>
+          ? `<div class="passed-alert-strip" style="position:relative; z-index:2;">यह तिथि पूर्ण हो चुकी है। माननीय न्यायालय से अगली तारीख प्राप्त होते ही आपके <b>अधिवक्ता महोदय</b> इसे अपडेट करेंगे और यह ताम्रपत्र डैशबोर्ड अपने आप <b>शाही हरे रंग</b> में बदल जाएगा।</div>`
+          : `<div class="cd-grid-4" style="position:relative; z-index:2;">
+              <div class="cd-tile"><div class="cd-num" id="cdDays">--</div><div class="cd-lbl">दिन</div></div>
+              <div class="cd-tile"><div class="cd-num" id="cdHours">--</div><div class="cd-lbl">घंटे</div></div>
+              <div class="cd-tile"><div class="cd-num" id="cdMins">--</div><div class="cd-lbl">मिनट</div></div>
+              <div class="cd-tile"><div class="cd-num" id="cdSecs">--</div><div class="cd-lbl">सेकंड</div></div>
             </div>
-            <div class="row" style="margin-top:14px;">
-              <button class="btn btn-glass" style="min-height:38px; padding:7px 12px; font-size:0.8rem;" onclick="addHearingToClientCalendar()">कैलेंडर में सेव करें</button>
-              <button class="btn btn-glass" style="min-height:38px; padding:7px 12px; font-size:0.8rem;" onclick="openCourtMaps()">कोर्ट का रास्ता (Maps)</button>
+            <div class="row no-print" style="margin-top:14px; position:relative; z-index:2;">
+              <button class="btn btn-gold" style="min-height:40px; padding:8px 12px; font-size:0.8rem;" onclick="addHearingToClientCalendar()">कैलेंडर रिमाइंडर सेव करें</button>
+              <button class="btn btn-glass" style="min-height:40px; padding:8px 12px; font-size:0.8rem;" onclick="openCourtMaps()">न्यायालय का रास्ता (Maps)</button>
             </div>`}
+
+        <div class="plaque-footer-seal" style="position:relative; z-index:2;">
+          <span>डिजिटल सत्यापित अभिलेख • राजवर्धन एंड एसोसिएट्स</span>
+          <span>अद्यतन: ${updatedStr}</span>
+        </div>
       </div>
     </div>
 
+    <!-- 2. CASE DOSSIER & 6-STAGE PROGRESS MILESTONE -->
     <div class="card">
-      <div class="card-title"><span>मुकदमे का विवरण</span><span style="font-size:0.74rem; color:var(--gold); font-weight:700;">VERIFIED FILE</span></div>
-      <div style="font-family:'Sora',sans-serif; font-size:1.14rem; font-weight:800; color:#FFFFFF; margin-bottom:12px;">${esc(d.title)}</div>
+      <div class="card-title"><span>मुकदमे का अधिकृत विवरण</span><span class="gold-badge">VERIFIED DOSSIER</span></div>
+      <div style="font-family:'Sora','Noto Sans Devanagari',sans-serif; font-size:1.15rem; font-weight:800; color:#FFFFFF; margin-bottom:12px;">${esc(d.title)}</div>
       <div class="meta-grid">
-        <div class="meta-item"><div class="meta-lbl">न्यायालय (Court)</div><div class="meta-val">${esc(d.court || '-')}</div></div>
-        <div class="meta-item"><div class="meta-lbl">केस नंबर / CNR</div><div class="meta-val">${esc(d.caseNo || '-')}</div></div>
-        <div class="meta-item"><div class="meta-lbl">धारा (Section)</div><div class="meta-val">${esc(d.section || '-')}</div></div>
-        <div class="meta-item"><div class="meta-lbl">पक्षकार (Client)</div><div class="meta-val">${esc(d.person || '-')}</div></div>
+        <div class="meta-item"><div class="meta-lbl">माननीय न्यायालय</div><div class="meta-val">${esc(d.court || '-')}</div></div>
+        <div class="meta-item"><div class="meta-lbl">मुकदमा संख्या / CNR</div><div class="meta-val">${esc(d.caseNo || '-')}</div></div>
+        <div class="meta-item"><div class="meta-lbl">संबंधित धारा</div><div class="meta-val">${esc(d.section || '-')}</div></div>
+        <div class="meta-item"><div class="meta-lbl">पक्षकार का नाम</div><div class="meta-val">${esc(d.person || '-')}</div></div>
+      </div>
+
+      <div style="margin-top:14px; font-size:0.78rem; font-weight:800; color:var(--gold-2);">मुकदमे की प्रगति यात्रा (Case Progress)</div>
+      <div class="milestone-track">${milestoneHtml}</div>
+      <div class="stage-explain-box">
+        <b style="color:var(--gold-1);">वर्तमान स्तर (${esc(d.stage || 'प्रगति पर')}):</b> ${stageInfo.meaning}
       </div>
     </div>
 
+    <!-- 3. STRICT FEES-ONLY SUMMARY — "मुकदमे की फीस का विवरण" (ZERO EXPENSES!) -->
     <div class="card">
-      <div class="card-title"><span>अधिवक्ता फीस विवरण (Fee Summary)</span><span style="font-size:0.78rem; color:#6EE7B7;">${paidPct}% Paid</span></div>
+      <div class="card-title"><span>मुकदमे की फीस का विवरण</span><span class="gold-badge" style="color:#6EE7B7; border-color:rgba(52,211,153,0.45); background:rgba(16,185,129,0.14);">${paidPct}% जमा</span></div>
       <div class="fee-3grid">
         <div class="fee-box"><div class="f-lbl">तय कुल फीस</div><div class="f-val">₹${feeTotal.toLocaleString('en-IN')}</div></div>
         <div class="fee-box"><div class="f-lbl">दी गई फीस</div><div class="f-val" style="color:#6EE7B7;">₹${feeRec.toLocaleString('en-IN')}</div></div>
@@ -488,67 +1351,148 @@ function renderClientPortal() {
         <div class="upi-box">
           <div class="qr-frame" id="clientUpiQr"></div>
           <div style="flex:1; min-width:170px;">
-            <div style="font-weight:800; font-size:0.95rem; color:#FFFFFF;">बकाया फीस ऑनलाइन UPI से जमा करें</div>
-            <div style="font-size:0.82rem; color:var(--muted); margin:3px 0 10px;">UPI ID: <b style="color:var(--gold);">${esc(d.upi)}</b></div>
-            <a class="btn btn-gold" style="width:100%; min-height:40px; padding:8px 14px;" href="${upiUri}">Pay ₹${feeDue.toLocaleString('en-IN')} via UPI</a>
+            <div style="font-weight:800; font-size:0.94rem; color:#FFFFFF;">बकाया फीस ऑनलाइन UPI से जमा करें</div>
+            <div style="font-size:0.81rem; color:var(--muted); margin:3px 0 10px;">UPI ID: <b style="color:var(--gold-2);">${esc(d.upi)}</b></div>
+            <a class="btn btn-gold" style="width:100%; min-height:40px; padding:8px 14px;" href="${upiUri}">₹${feeDue.toLocaleString('en-IN')} UPI से जमा करें</a>
           </div>
         </div>` : ''}
     </div>
 
+    <!-- 4. नियत तिथि पर न्यायालय आने के ज़रूरी निर्देश (EXACT REQUESTED WORDING) -->
+    <div class="card">
+      <div class="card-title"><span>नियत तिथि पर न्यायालय आने के ज़रूरी निर्देश</span><span class="gold-badge">अनिवार्य पालन</span></div>
+      <div class="checklist-row"><span class="chk-num">1</span><span>चैंबर पर पहुँचने का समय <b>10:30 बजे सुबह</b> है।</span></div>
+      <div class="checklist-row"><span class="chk-num">2</span><span>न्यायालय आते समय अपना <b>मूल आधार कार्ड</b> और मुकदमे से संबंधित आवश्यक कागजात साथ लाना न भूलें।</span></div>
+      <div class="checklist-row"><span class="chk-num">3</span><span>तारीख से एक दिन पहले अपने <b>अधिवक्ता महोदय</b> से समय व उपस्थिति की पुष्टि अवश्य कर लें।</span></div>
+    </div>
+
+    <!-- 5. CASE PROCEEDING TIMELINE -->
     <div class="card">
       <div class="card-title"><span>कार्यवाही का इतिहास (Case Timeline)</span></div>
       ${histHtml}
     </div>
 
-    <div class="card">
-      <div class="card-title"><span>पेशी से पहले ज़रूरी निर्देश</span></div>
-      <div class="checklist-row"><span class="chk-dot"></span><span>तारीख से एक दिन पहले अपने अधिवक्ता से समय व उपस्थिति की पुष्टि अवश्य कर लें।</span></div>
-      <div class="checklist-row"><span class="chk-dot"></span><span>न्यायालय आते समय अपना मूल पहचान पत्र एवं केस से संबंधित आवश्यक कागजात साथ लाएँ।</span></div>
-      <div class="checklist-row"><span class="chk-dot"></span><span>निर्धारित समय से कम से कम 30 मिनट पहले चैंबर पर पहुँचें।</span></div>
+    <!-- 6. SOVEREIGN LEGAL PROTECTION & PRIVILEGED ASSURANCE (SUBTLE AUTHORITY) -->
+    <div class="assurance-card">
+      <div class="card-title" style="margin-bottom:9px;">
+        <span class="emboss-gold-title" style="font-size:1.02rem;">✦ विधिक संरक्षण एवं प्रत्यक्ष निगरानी</span>
+        <span class="gold-badge">PRIORITY DESK</span>
+      </div>
+      <p class="assurance-quote">आपका मुकदमा प्रत्यक्ष रूप से <b>अधिवक्ता महोदय</b> के व्यक्तिगत विधिक मार्गदर्शन एवं सतत निगरानी में संचालित है। माननीय न्यायालय में प्रत्येक तिथि पर सटीक विधिक तैयारी, अभिलेखों का सूक्ष्म परीक्षण एवं आपके अधिकारों की सशक्त रक्षा इस चैंबर की सर्वोच्च प्रतिबद्धता है।</p>
+      <div class="assurance-note">परामर्श अथवा चैंबर पर व्यक्तिगत भेंट हेतु कृपया पूर्व समय-निर्धारण (Appointment) के साथ ही पधारें।</div>
     </div>
 
-    <div class="adv-flip-stage" id="advFlipStage" onclick="this.classList.toggle('flipped')">
-      <div class="adv-flipper">
-        <div class="adv-face">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span style="font-family:'Cinzel',serif; font-size:0.78rem; color:var(--gold); letter-spacing:0.14em; font-weight:700;">RAJVARDHAN &amp; ASSOCIATES</span>
-            <span style="font-size:0.7rem; padding:4px 10px; border-radius:99px; background:rgba(242,181,68,0.16); color:var(--gold); font-weight:700;">TAP TO FLIP 3D</span>
-          </div>
-          <div>
-            <div style="font-family:'Playfair Display',serif; font-size:1.52rem; font-weight:700; color:#FFFFFF;">${esc(d.advName || 'Adv. Ankur S. Rajvardhan')}</div>
-            <div style="font-size:0.78rem; color:#C9C1B2; margin-top:3px;">${esc(d.advRole || 'Advocate • Criminal, Civil & Revenue Law')}</div>
-          </div>
-          <div style="font-size:0.82rem; color:#EAE4D9; border-top:1px solid rgba(255,255,255,0.12); padding-top:10px;">
-            ${esc(d.advAddr || 'District & Sessions Court, Muzaffarnagar & Jansath')}
-          </div>
-        </div>
-        <div class="adv-face back">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:14px; height:100%;">
-            <div style="flex:1;">
-              <div style="font-size:0.74rem; color:var(--gold); font-weight:800; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:6px;">Scan to Save Advocate</div>
-              <div style="font-weight:800; font-size:1rem; margin-bottom:6px;">${esc(d.advName || 'Adv. Ankur S. Rajvardhan')}</div>
-              <div style="font-size:0.8rem; color:#C9C1B2;">${d.advPhone ? 'Phone: ' + esc(d.advPhone) : 'Rajvardhan & Associates'}</div>
+    <!-- 7. WORLD-CLASS 3D EMBOSSED DOUBLE-SIDED ADVOCATE VISITING CARD
+            FRONT: HINDI + ROYAL ADVOCATE EMBLEM + FRONT QR CODE
+            BACK:  ENGLISH + ROYAL SEAL + OFFICE & COURT DETAILS -->
+    <div class="vc3d-wrapper">
+      <div class="vc3d-stage" id="advFlipStage" onclick="this.classList.toggle('flipped')">
+        <div class="vc3d-flipper">
+
+          <!-- FRONT FACE (HINDI + WORLD-CLASS LOGO + FRONT QR) -->
+          <div class="vc3d-face front">
+            <div class="vc3d-sheen"></div>
+            <div class="vc-front-top">
+              <div class="vc-logo-wrap">
+                <div class="vc-logo-medal">${ROYAL_ADV_EMBLEM_SVG}</div>
+                <div>
+                  <div class="emboss-gold-title" style="font-size:0.95rem; font-weight:800; letter-spacing:0.03em; line-height:1.2;">राजवर्धन एंड एसोसिएट्स</div>
+                  <div style="font-size:0.68rem; color:#D4C9B4; font-weight:700; margin-top:2px;">अधिकृत विधि चैंबर • मुज़फ्फरनगर</div>
+                </div>
+              </div>
+              <span class="flip-pill-btn">English (पीछे) ↻</span>
             </div>
-            <div class="qr-frame" style="width:112px; height:112px;" id="advContactQr"></div>
+
+            <div class="vc-front-mid">
+              <div style="flex:1; min-width:0;">
+                <div style="font-size:0.72rem; color:var(--gold-2); font-weight:800; letter-spacing:0.05em;">अधिवक्ता महोदय</div>
+                <div class="emboss-white-name" style="font-size:1.34rem; font-weight:800; line-height:1.22; margin-top:2px;">${esc(advNameHi)}</div>
+                <div style="font-size:0.76rem; color:#D5CCB8; font-weight:600; margin-top:5px; line-height:1.4;">आपराधिक, दीवानी एवं राजस्व विधि विशेषज्ञ</div>
+                ${d.advPhone ? `<div style="font-size:0.8rem; color:var(--gold-1); font-weight:800; margin-top:7px;">मो.: ${esc(d.advPhone)}</div>` : ''}
+              </div>
+              <div style="text-align:center;">
+                <div class="vc-front-qr" id="advContactQrFront"></div>
+                <div style="font-size:0.63rem; color:var(--gold-2); font-weight:800; margin-top:4px;">स्कैन कर नंबर सेव करें</div>
+              </div>
+            </div>
+
+            <div class="vc-front-bot">
+              <b style="color:var(--gold-2);">कार्यालय:</b> ${JANSATH_OFFICE_HI}
+            </div>
           </div>
+
+          <!-- BACK FACE (ENGLISH ROYAL EMBOSSED EDITION) -->
+          <div class="vc3d-face back">
+            <div class="vc3d-sheen"></div>
+            <div class="vc-front-top">
+              <div class="vc-logo-wrap">
+                <div class="vc-logo-medal">${ROYAL_ADV_EMBLEM_SVG}</div>
+                <div>
+                  <div class="emboss-gold-title" style="font-family:'Cinzel',serif; font-size:0.9rem; font-weight:800; letter-spacing:0.1em;">RAJVARDHAN &amp; ASSOCIATES</div>
+                  <div style="font-size:0.66rem; color:#D4C9B4; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;">Sovereign Legal Chambers</div>
+                </div>
+              </div>
+              <span class="flip-pill-btn">हिंदी (आगे) ↻</span>
+            </div>
+
+            <div style="padding-left:8px; margin:12px 0; position:relative; z-index:2;">
+              <div style="font-family:'Playfair Display',serif; font-size:1.42rem; font-weight:700;" class="emboss-white-name">${esc(advNameEn)}</div>
+              <div style="font-size:0.76rem; color:var(--gold-2); font-weight:700; letter-spacing:0.06em; text-transform:uppercase; margin-top:4px;">${esc(d.advRole || 'Criminal, Civil & Revenue Law Specialist')}</div>
+              <div style="font-size:0.8rem; color:#E5DFD2; margin-top:10px; line-height:1.5;">
+                <b>Jansath Office:</b> ${JANSATH_OFFICE_EN}<br>
+                <b>Courts:</b> ${esc(d.advAddr || 'District & Sessions Court, Muzaffarnagar & Jansath')}
+              </div>
+            </div>
+
+            <div class="vc-front-bot" style="display:flex; justify-content:space-between; align-items:center;">
+              <span>${d.advPhone ? 'Direct: ' + esc(d.advPhone) : 'By Prior Appointment Only'}</span>
+              <span style="color:var(--gold-2); font-weight:800; letter-spacing:0.06em;">VERIFIED CHAMBER</span>
+            </div>
+          </div>
+
         </div>
+      </div>
+      <div class="vc-hint-line no-print">✦ 3D एम्बॉस्ड कार्ड पर टैप करें — आगे हिंदी (QR सहित) और पीछे English देखें ✦</div>
+    </div>
+
+    <!-- 8. JANSATH OFFICE & CHAMBER ADDRESS + DIRECT NAVIGATION -->
+    <div class="card">
+      <div class="card-title"><span>जानसठ कार्यालय एवं चैंबर का पता</span><span class="gold-badge">OFFICE LOCATION</span></div>
+      <div class="office-box">
+        <b style="color:var(--gold-2);">मुख्य कार्यालय (जानसठ):</b><br>
+        ${JANSATH_OFFICE_HI}
+      </div>
+      <div class="office-box" style="margin-bottom:12px;">
+        <b style="color:var(--gold-2);">न्यायालय चैंबर:</b><br>
+        ${esc(d.advAddr || 'जिला एवं सत्र न्यायालय, मुज़फ्फरनगर एवं जानसठ')}
+      </div>
+      <div class="row no-print">
+        <button class="btn btn-outline-gold" onclick="openOfficeMaps()">जानसठ ऑफिस का रास्ता (Maps)</button>
+        <button class="btn btn-glass" onclick="requestAppointmentWA()">भेंट हेतु समय माँगें</button>
       </div>
     </div>
 
-    <div class="row" style="margin-bottom:10px;">
-      ${ph ? `<a class="btn btn-gold" href="tel:${esc(d.advPhone)}">अधिवक्ता को कॉल करें</a>` : ''}
-      <a class="btn btn-wa" href="${ph ? `https://wa.me/${ph}?text=${encodeURIComponent(waMsg)}` : `https://wa.me/?text=${encodeURIComponent(waMsg)}`}" target="_blank">WhatsApp अधिवक्ता</a>
+    <!-- 9. DIRECT CONTACT & REFRESH ACTION DOCK -->
+    <div class="row no-print" style="margin-bottom:10px;">
+      ${ph ? `<a class="btn btn-gold" href="tel:${esc(d.advPhone)}">अधिवक्ता महोदय को कॉल करें</a>` : ''}
+      <a class="btn btn-wa" href="${ph ? `https://wa.me/${ph}?text=${encodeURIComponent(waMsg)}` : `https://wa.me/?text=${encodeURIComponent(waMsg)}`}" target="_blank">WhatsApp — अधिवक्ता महोदय</a>
     </div>
-    ${cloudParams ? `<button class="btn btn-glass" style="width:100%;" onclick="fetchLiveCloudCase(true)">ताज़ा अपडेट जाँचें (Refresh Live)</button>` : ''}
+    <div class="row no-print">
+      ${cloudParams ? `<button class="btn btn-glass" onclick="fetchLiveCloudCase(true)">ताज़ा अपडेट जाँचें (Refresh)</button>` : ''}
+      <button class="btn btn-glass" onclick="window.print()">अभिलेख प्रिंट / PDF सेव करें</button>
+    </div>
   `;
 
   if (upiUri) renderQR(document.getElementById('clientUpiQr'), upiUri);
-  const vcard = `BEGIN:VCARD\nVERSION:3.0\nFN:${d.advName || 'Adv. Ankur S. Rajvardhan'}\nORG:Rajvardhan And Associates\n${d.advPhone ? `TEL;TYPE=CELL:${d.advPhone}\n` : ''}ADR;TYPE=WORK:;;${d.advAddr || 'Muzaffarnagar'};;;;\nEND:VCARD`;
-  renderQR(document.getElementById('advContactQr'), vcard);
+  const vcard = `BEGIN:VCARD\nVERSION:3.0\nFN:${advNameEn}\nORG:Rajvardhan And Associates\n${d.advPhone ? `TEL;TYPE=CELL:${d.advPhone}\n` : ''}ADR;TYPE=WORK:;;${JANSATH_OFFICE_EN};;;;\nEND:VCARD`;
+  renderQR(document.getElementById('advContactQrFront'), vcard);
 
   attachHero3DTilt();
   clearInterval(cdInterval);
-  if (!passed) { updateLiveCountdown(); cdInterval = setInterval(updateLiveCountdown, 30000); }
+  if (!passed) {
+    updateLiveCountdown();
+    cdInterval = setInterval(updateLiveCountdown, 1000);
+  }
 }
 
 (function initClientApp() {
