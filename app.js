@@ -1,10 +1,10 @@
 /* ==========================================================================
-   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v12.0 — STEP A + B)
+   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v14.0 — STEP A + B)
    Creation Of Rajvardhan And Associates
    - Step A: 3D Tilt/Gyro, 180° 3D Flip Visiting Cards (4 Designs + vCard QR),
              Soft Haptics, UPI QR in Statements, 1-Tap Court Drafts & Vakalatnama,
              Sec. 4 Limitation Act Holiday-Aware Calculator
-   - Step B: Live Firebase Firestore REST Sync (Mobile <-> Laptop + Instant
+   - Step B: 100% Free GitHub Gist Live Sync (Zero Cost, Zero Card) (Mobile <-> Laptop + Instant
              Auto-Updating Client Companion PWA `client.html` + Zero-Config Snapshot)
    - Preserves: 5 Themes, Temple Bell + SW Tray Alerts, Client Dropdown + Misc,
                 Bulk 50-100 Case Dictation, 2:00 PM Coral Alert, 1-Sec Streaming AI
@@ -88,9 +88,9 @@ let settings = storeGet('sarthi_v3_settings', {
   adminPin: '',
   isLocked: false,
   discoveredModels: [],
-  fbProjectId: '',
-  fbApiKey: '',
-  fbChamberId: 'rajvardhan-mzn'
+  ghToken: '',
+  ghUsername: '',
+  ghChamberGistId: ''
 });
 
 if (['gemini-2.0-flash', 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-4-hydrogen'].includes(settings.model)) settings.model = 'gemini-flash-latest';
@@ -104,10 +104,10 @@ if (!settings.vcRole) settings.vcRole = 'Advocate • Criminal, Civil & Revenue 
 if (!settings.vcAddr) settings.vcAddr = 'District & Sessions Court, Muzaffarnagar & Jansath';
 if (!settings.vcDesign) settings.vcDesign = 1;
 if (!settings.reminderSound) settings.reminderSound = 'bell';
-if (!settings.fbChamberId) settings.fbChamberId = 'rajvardhan-mzn';
 if (typeof settings.vcUpi !== 'string') settings.vcUpi = '';
-if (typeof settings.fbProjectId !== 'string') settings.fbProjectId = '';
-if (typeof settings.fbApiKey !== 'string') settings.fbApiKey = '';
+if (typeof settings.ghToken !== 'string') settings.ghToken = '';
+if (typeof settings.ghUsername !== 'string') settings.ghUsername = '';
+if (typeof settings.ghChamberGistId !== 'string') settings.ghChamberGistId = '';
 storeSet('sarthi_v3_settings', settings);
 
 let tasks = storeGet('sarthi_v3_tasks', []);
@@ -536,62 +536,96 @@ function checkDueRemindersNow() {
 setInterval(checkDueRemindersNow, 15000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { renderDashboard(); renderDemandAndQueues(); checkDueRemindersNow(); } });
 
-// ==================== 8. STEP B: LIVE FIREBASE FIRESTORE SYNC & CLIENT COMPANION APP ====================
-function isCloudConfigured() { return Boolean((settings.fbProjectId || '').trim() && (settings.fbChamberId || '').trim()); }
+// ==================== 8. 100% FREE GITHUB GIST LIVE SYNC & CLIENT AUTO-UPDATE ====================
+const CHAMBER_GIST_FILE = 'asr_smart_junior_chamber_db.json';
+const CLIENT_GIST_FILE = 'case.json';
+
+function isCloudConfigured() {
+  return Boolean(cleanKey(settings.ghToken));
+}
 
 function updateCloudBadge(ok = null) {
   const badge = document.getElementById('cloudStatusBadge'), dot = document.getElementById('headerCloudDot');
   const live = ok !== null ? ok : isCloudConfigured();
-  if (badge) { badge.textContent = live ? 'Cloud Live' : 'Local Mode'; badge.className = 'pill-tag ' + (live ? 'saved' : ''); }
+  if (badge) {
+    badge.textContent = live ? (settings.ghUsername ? `GitHub Live (@${settings.ghUsername})` : 'GitHub Live') : 'Local Mode';
+    badge.className = 'pill-tag ' + (live ? 'saved' : '');
+  }
   if (dot) dot.classList.toggle('live', live);
 }
 
-function firestoreDocUrl(collectionPath, docId) {
-  const p = encodeURIComponent((settings.fbProjectId || '').trim());
-  const k = (settings.fbApiKey || '').trim();
-  const keyQ = k ? `?key=${encodeURIComponent(k)}` : '';
-  return `https://firestore.googleapis.com/v1/projects/${p}/databases/(default)/documents/${collectionPath}/${encodeURIComponent(docId)}${keyQ}`;
+function ghHeaders() {
+  return {
+    'Authorization': `Bearer ${cleanKey(settings.ghToken)}`,
+    'Accept': 'application/vnd.github+json',
+    'Content-Type': 'application/json'
+  };
 }
 
-async function firestoreSetJson(collectionPath, docId, obj) {
-  const url = firestoreDocUrl(collectionPath, docId);
-  const res = await fetch(url, {
-    method: 'PATCH',
-    headers: { 'Content-Type': 'application/json' },
+async function ghApiFetch(url, options = {}) {
+  const res = await fetchWithTimeout(url, { ...options, headers: { ...ghHeaders(), ...(options.headers || {}) } }, 15000);
+  if (!res.ok) {
+    let em = '';
+    try { const j = await res.json(); em = j?.message || ''; } catch (e) {}
+    if (res.status === 401) throw new Error('GitHub टोकन गलत या एक्सपायर है — कृपया नया टोकन पेस्ट करें।');
+    if (res.status === 403 || res.status === 404) throw new Error(`GitHub अनुमति त्रुटि (${res.status}): सुनिश्चित करें कि टोकन बनाते समय "gist" बॉक्स टिक किया गया था। ${em}`);
+    throw new Error(`GitHub Error (${res.status}): ${em}`);
+  }
+  return res.json();
+}
+
+function buildChamberSnapshotObj() {
+  return {
+    version: 13,
+    updatedAt: new Date().toISOString(),
+    tasks, feeLedger, expenseLedger, cashbook, customActs, localHolidays, chamberDirectory,
+    vcAdvName: settings.vcAdvName, vcRole: settings.vcRole, vcPhone: settings.vcPhone, vcUpi: settings.vcUpi, vcAddr: settings.vcAddr
+  };
+}
+
+async function findExistingChamberGistId() {
+  if (settings.ghChamberGistId) {
+    try {
+      const g = await ghApiFetch(`https://api.github.com/gists/${encodeURIComponent(settings.ghChamberGistId)}`);
+      if (g && g.files && g.files[CHAMBER_GIST_FILE]) return g.id;
+    } catch (e) {}
+  }
+  const list = await ghApiFetch('https://api.github.com/gists?per_page=100');
+  if (Array.isArray(list)) {
+    const match = list.find(g => g && g.files && g.files[CHAMBER_GIST_FILE]);
+    if (match && match.id) {
+      settings.ghChamberGistId = match.id;
+      storeSet('sarthi_v3_settings', settings);
+      return match.id;
+    }
+  }
+  return '';
+}
+
+async function saveChamberToGitHub() {
+  const content = JSON.stringify(buildChamberSnapshotObj());
+  let gid = await findExistingChamberGistId();
+  if (gid) {
+    await ghApiFetch(`https://api.github.com/gists/${encodeURIComponent(gid)}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ files: { [CHAMBER_GIST_FILE]: { content } } })
+    });
+    return gid;
+  }
+  const created = await ghApiFetch('https://api.github.com/gists', {
+    method: 'POST',
     body: JSON.stringify({
-      fields: {
-        payload: { stringValue: JSON.stringify(obj) },
-        updatedAt: { stringValue: new Date().toISOString() }
-      }
+      description: 'ASR Smart Junior — Private Chamber Database (Rajvardhan And Associates)',
+      public: false,
+      files: { [CHAMBER_GIST_FILE]: { content } }
     })
   });
-  if (!res.ok) {
-    let em = ''; try { const j = await res.json(); em = j?.error?.message || ''; } catch (e) {}
-    throw new Error(`HTTP ${res.status}: ${em || 'Check Firebase Project ID & Firestore Rules'}`);
-  }
-  return true;
-}
-
-async function firestoreGetJson(collectionPath, docId) {
-  const url = firestoreDocUrl(collectionPath, docId);
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const doc = await res.json();
-  const raw = doc?.fields?.payload?.stringValue;
-  return raw ? JSON.parse(raw) : null;
-}
-
-function ensureCaseShareToken(t) {
-  if (!t.shareToken) {
-    const rnd = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
-    t.shareToken = 'c_' + rnd;
-    storeSet('sarthi_v3_tasks', tasks);
-  }
-  return t.shareToken;
+  settings.ghChamberGistId = created.id;
+  storeSet('sarthi_v3_settings', settings);
+  return created.id;
 }
 
 function buildClientPayloadForCase(t) {
-  const token = ensureCaseShareToken(t);
   const matchNames = new Set([t.title, t.person].filter(Boolean).map(x => x.trim().toLowerCase()));
   const myFees = feeLedger.filter(f => f.client && matchNames.has(f.client.trim().toLowerCase()));
 
@@ -606,7 +640,7 @@ function buildClientPayloadForCase(t) {
   ).slice(-10);
 
   return {
-    token,
+    token: t.clientGistId || ('c_' + t.id),
     pin: t.clientPin || '',
     firm: 'Rajvardhan & Associates',
     advName: settings.vcAdvName || 'Adv. Ankur S. Rajvardhan',
@@ -631,82 +665,120 @@ function buildClientPayloadForCase(t) {
   };
 }
 
+async function publishCaseGistToGitHub(t, createIfMissing = false) {
+  if (!isCloudConfigured() || !t) return '';
+  const payload = buildClientPayloadForCase(t);
+  const content = JSON.stringify(payload);
+
+  if (t.clientGistId) {
+    try {
+      await ghApiFetch(`https://api.github.com/gists/${encodeURIComponent(t.clientGistId)}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ files: { [CLIENT_GIST_FILE]: { content } } })
+      });
+      return t.clientGistId;
+    } catch (e) {
+      if (!createIfMissing) throw e;
+    }
+  }
+  if (!createIfMissing) return '';
+
+  const created = await ghApiFetch('https://api.github.com/gists', {
+    method: 'POST',
+    body: JSON.stringify({
+      description: `Live Case Tracker — ${t.title || 'Case'} (Rajvardhan & Associates)`,
+      public: false,
+      files: { [CLIENT_GIST_FILE]: { content } }
+    })
+  });
+  t.clientGistId = created.id;
+  storeSet('sarthi_v3_tasks', tasks);
+  return created.id;
+}
+
 function encodeBase64Utf8(str) {
   const bytes = new TextEncoder().encode(str);
   let bin = ''; bytes.forEach(b => { bin += String.fromCharCode(b); });
   return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 
-async function autoSyncToCloud(changedCaseId = null, changedClientName = null) {
+let _cloudSyncQueue = Promise.resolve();
+function autoSyncToCloud(changedCaseId = null, changedClientName = null) {
   if (!isCloudConfigured()) return;
-  try {
-    const chId = settings.fbChamberId.trim().replace(/[^a-zA-Z0-9_-]/g, '');
-    await firestoreSetJson('chambers', chId, {
-      tasks, feeLedger, expenseLedger, cashbook, customActs, localHolidays, chamberDirectory,
-      vcAdvName: settings.vcAdvName, vcRole: settings.vcRole, vcPhone: settings.vcPhone, vcUpi: settings.vcUpi, vcAddr: settings.vcAddr
-    });
-    if (changedCaseId) {
-      const c = tasks.find(x => x.id === changedCaseId);
-      if (c && c.type === 'court') {
-        const payload = buildClientPayloadForCase(c);
-        await firestoreSetJson('client_cases', payload.token, payload);
+  _cloudSyncQueue = _cloudSyncQueue.then(async () => {
+    try {
+      if (changedCaseId) {
+        const c = tasks.find(x => x.id === changedCaseId);
+        if (c && c.type === 'court' && c.clientGistId) {
+          await publishCaseGistToGitHub(c, false);
+        }
       }
-    }
-    if (changedClientName) {
-      const low = changedClientName.trim().toLowerCase();
-      const matchingCases = tasks.filter(t => t.type === 'court' && ((t.person || '').trim().toLowerCase() === low || (t.title || '').trim().toLowerCase() === low));
-      for (const c of matchingCases) {
-        const payload = buildClientPayloadForCase(c);
-        await firestoreSetJson('client_cases', payload.token, payload);
+      if (changedClientName) {
+        const low = changedClientName.trim().toLowerCase();
+        const matchingCases = tasks.filter(t => t.type === 'court' && t.clientGistId && ((t.person || '').trim().toLowerCase() === low || (t.title || '').trim().toLowerCase() === low));
+        for (const c of matchingCases) {
+          await publishCaseGistToGitHub(c, false);
+        }
       }
-    }
-    updateCloudBadge(true);
-  } catch (e) {}
+      await saveChamberToGitHub();
+      updateCloudBadge(true);
+    } catch (e) {}
+  });
 }
 
 async function connectAndSyncCloud() {
   hapticTap(15);
-  settings.fbProjectId = document.getElementById('fbProjectId').value.trim();
-  settings.fbChamberId = document.getElementById('fbChamberId').value.trim() || 'rajvardhan-mzn';
-  settings.fbApiKey = cleanKey(document.getElementById('fbApiKey').value);
+  settings.ghToken = cleanKey(document.getElementById('ghTokenInput').value);
   storeSet('sarthi_v3_settings', settings);
 
   const diag = document.getElementById('cloudDiagBox'); diag.style.display = 'block';
-  if (!settings.fbProjectId) { diag.innerHTML = 'कृपया Firebase Project ID भरें।'; return; }
-  diag.innerHTML = 'Firebase Cloud से जुड़ रहा है और सारा डेटा सिंक हो रहा है...';
+  if (!settings.ghToken) { diag.innerHTML = 'कृपया ऊपर अपना GitHub Token (<code>ghp_...</code>) पेस्ट करें।'; return; }
+  diag.innerHTML = 'आपके GitHub खाते की जाँच हो रही है और सारा डेटा सिंक किया जा रहा है...';
+
   try {
-    const chId = settings.fbChamberId.replace(/[^a-zA-Z0-9_-]/g, '');
-    await firestoreSetJson('chambers', chId, {
-      tasks, feeLedger, expenseLedger, cashbook, customActs, localHolidays, chamberDirectory,
-      vcAdvName: settings.vcAdvName, vcRole: settings.vcRole, vcPhone: settings.vcPhone, vcUpi: settings.vcUpi, vcAddr: settings.vcAddr
-    });
-    // Also publish all existing court cases so their client links become live immediately!
-    const courtCases = tasks.filter(t => t.type === 'court');
-    for (const c of courtCases.slice(0, 25)) {
-      const p = buildClientPayloadForCase(c);
-      await firestoreSetJson('client_cases', p.token, p);
+    const user = await ghApiFetch('https://api.github.com/user');
+    settings.ghUsername = user.login || '';
+    storeSet('sarthi_v3_settings', settings);
+
+    await saveChamberToGitHub();
+
+    const sharedCases = tasks.filter(t => t.type === 'court' && t.clientGistId);
+    for (const c of sharedCases) {
+      await publishCaseGistToGitHub(c, false);
     }
+
     updateCloudBadge(true);
-    diag.innerHTML = `<b style="color:var(--ok);">Cloud Live Connected!</b> चैंबर डेटा व ${courtCases.length} केस क्लाउड पर सिंक हो गए। अब तारीख बदलते ही क्लाइंट के ऐप में अपने आप अपडेट होगा।`;
-    showToast('Cloud Sync Active!');
+    diag.innerHTML = `<b style="color:var(--ok);">100% मुफ़्त GitHub Live Sync चालू हो गया!</b><br>खाता: <b>@${escapeHtml(settings.ghUsername)}</b> • सारा चैंबर डेटा व ${sharedCases.length} लाइव क्लाइंट पोर्टल अपडेट हो गए। अब आप जैसे ही अगली तारीख या फीस बदलेंगे, क्लाइंट के फोन में अपने आप अपडेट हो जाएगी।`;
+    showToast(`GitHub Live Active (@${settings.ghUsername})!`);
   } catch (e) {
     updateCloudBadge(false);
-    diag.innerHTML = `<b style="color:var(--danger);">Sync Error:</b> ${escapeHtml(e.message)}<br><small>सुनिश्चित करें कि Firebase Console → Firestore Database में Database बनाया गया हो।</small>`;
+    diag.innerHTML = `<b style="color:var(--danger);">कनेक्शन त्रुटि:</b> ${escapeHtml(e.message)}`;
   }
 }
 
 async function pullFromCloud() {
-  settings.fbProjectId = document.getElementById('fbProjectId').value.trim();
-  settings.fbChamberId = document.getElementById('fbChamberId').value.trim() || 'rajvardhan-mzn';
-  settings.fbApiKey = cleanKey(document.getElementById('fbApiKey').value);
+  settings.ghToken = cleanKey(document.getElementById('ghTokenInput').value);
   storeSet('sarthi_v3_settings', settings);
+
   const diag = document.getElementById('cloudDiagBox'); diag.style.display = 'block';
-  if (!settings.fbProjectId) { diag.innerHTML = 'पहले Firebase Project ID भरें।'; return; }
-  diag.innerHTML = 'क्लाउड से ताज़ा डेटा लाया जा रहा है...';
+  if (!settings.ghToken) { diag.innerHTML = 'पहले अपना GitHub Token पेस्ट करें।'; return; }
+  diag.innerHTML = 'आपके GitHub से ताज़ा चैंबर डेटा लाया जा रहा है...';
+
   try {
-    const chId = settings.fbChamberId.replace(/[^a-zA-Z0-9_-]/g, '');
-    const obj = await firestoreGetJson('chambers', chId);
-    if (!obj) { diag.innerHTML = 'इस Chamber Code पर अभी कोई क्लाउड डेटा नहीं मिला।'; return; }
+    const user = await ghApiFetch('https://api.github.com/user');
+    settings.ghUsername = user.login || '';
+    const gid = await findExistingChamberGistId();
+    if (!gid) { diag.innerHTML = 'इस GitHub खाते पर अभी कोई सिंक किया हुआ चैंबर डेटा नहीं मिला। पहले मुख्य फोन से "Connect & Sync Now" दबाएँ।'; return; }
+
+    const gist = await ghApiFetch(`https://api.github.com/gists/${encodeURIComponent(gid)}`);
+    const fObj = gist?.files?.[CHAMBER_GIST_FILE];
+    if (!fObj) { diag.innerHTML = 'चैंबर डेटा फाइल नहीं मिली।'; return; }
+    let rawTxt = fObj.content || '';
+    if (fObj.truncated && fObj.raw_url) {
+      const rRes = await fetchWithTimeout(fObj.raw_url, {}, 15000);
+      rawTxt = await rRes.text();
+    }
+    const obj = JSON.parse(rawTxt);
     if (Array.isArray(obj.tasks)) { tasks = obj.tasks; storeSet('sarthi_v3_tasks', tasks); }
     if (Array.isArray(obj.feeLedger)) { feeLedger = obj.feeLedger; storeSet('asr_v5_fees', feeLedger); }
     if (Array.isArray(obj.expenseLedger)) { expenseLedger = obj.expenseLedger; storeSet('asr_v5_expenses', expenseLedger); }
@@ -714,27 +786,37 @@ async function pullFromCloud() {
     if (Array.isArray(obj.customActs)) { customActs = obj.customActs; storeSet('asr_v5_custom_acts', customActs); }
     if (Array.isArray(obj.chamberDirectory)) { chamberDirectory = obj.chamberDirectory; storeSet('asr_v7_directory', chamberDirectory); }
     if (obj.localHolidays) { localHolidays = obj.localHolidays; storeSet('asr_v5_local_holidays', localHolidays); }
+    if (obj.vcAdvName) settings.vcAdvName = obj.vcAdvName;
+    if (obj.vcPhone) settings.vcPhone = obj.vcPhone;
+    if (obj.vcUpi) settings.vcUpi = obj.vcUpi;
+    if (obj.vcAddr) settings.vcAddr = obj.vcAddr;
+    storeSet('sarthi_v3_settings', settings);
+
     refreshClientDropdowns(); renderDashboard(); renderDemandAndQueues(); render7DayCourtPreview(); renderDiary(); renderAccountsAll(); renderBareActs(); render2027Calendar();
     syncRemindersToSW(); updateCloudBadge(true);
-    diag.innerHTML = '<b style="color:var(--ok);">क्लाउड से सारा डेटा इस डिवाइस पर आ गया!</b>';
-    showToast('Synced from Cloud!');
-  } catch (e) { diag.innerHTML = `<b style="color:var(--danger);">Pull Failed:</b> ${escapeHtml(e.message)}`; }
+    diag.innerHTML = `<b style="color:var(--ok);">सारा डेटा GitHub (@${escapeHtml(settings.ghUsername)}) से इस डिवाइस पर आ गया!</b>`;
+    showToast('Pulled from GitHub!');
+  } catch (e) {
+    diag.innerHTML = `<b style="color:var(--danger);">Pull Failed:</b> ${escapeHtml(e.message)}`;
+  }
 }
 
 function getBaseSiteUrl() {
   return location.href.split('?')[0].split('#')[0].replace(/index\.html$/i, '');
 }
 
-function openClientShareModal(caseId) {
+async function openClientShareModal(caseId) {
   const t = tasks.find(x => x.id === caseId); if (!t) return;
   hapticTap(10);
   activeClientShareCaseId = caseId;
-  ensureCaseShareToken(t);
   document.getElementById('csCaseName').textContent = `${t.title}${t.court ? ' (' + t.court + ')' : ''}`;
   document.getElementById('csPinInput').value = t.clientPin || '';
   rebuildClientShareLink();
   openModal('clientShareModal');
-  if (isCloudConfigured()) publishSingleCaseToCloud(true);
+
+  if (isCloudConfigured()) {
+    await publishSingleCaseToCloud(true);
+  }
 }
 
 function rebuildClientShareLink() {
@@ -747,15 +829,17 @@ function rebuildClientShareLink() {
   let url = '';
   const ban = document.getElementById('csModeBanner');
 
-  if (isCloudConfigured()) {
-    const p = encodeURIComponent(settings.fbProjectId.trim());
-    const k = settings.fbApiKey.trim() ? `&k=${encodeURIComponent(settings.fbApiKey.trim())}` : '';
-    url = `${base}client.html?p=${p}${k}&t=${encodeURIComponent(payload.token)}`;
-    ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Live Auto-Update Mode Active:</b> आप जैसे ही तारीख या फीस बदलेंगे, क्लाइंट के इंस्टॉल ऐप में अपने आप अपडेट हो जाएगी।</div>`;
+  if (isCloudConfigured() && t.clientGistId) {
+    url = `${base}client.html?g=${encodeURIComponent(t.clientGistId)}`;
+    ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>100% Free GitHub Live Auto-Update Active:</b> आप जैसे ही अपने ऐप में तारीख या फीस बदलेंगे, क्लाइंट के फोन वाले ऐप में अपने आप अपडेट हो जाएगी।</div>`;
+  } else if (isCloudConfigured()) {
+    const snap = encodeBase64Utf8(JSON.stringify(payload));
+    url = `${base}client.html#snap=${encodeURIComponent(snap)}`;
+    ban.innerHTML = `<div class="alert-box alert-blue" style="padding:10px 13px; font-size:0.84rem;"><b>GitHub Live लिंक तैयार हो रहा है...</b> (यदि न बदले तो ऊपर "Update Live Now" दबाएँ)</div>`;
   } else {
     const snap = encodeBase64Utf8(JSON.stringify(payload));
     url = `${base}client.html#snap=${encodeURIComponent(snap)}`;
-    ban.innerHTML = `<div class="alert-box alert-violet" style="padding:10px 13px; font-size:0.84rem;"><b>Instant Mode Active:</b> यह लिंक अभी तुरंत काम करेगा। ऑटोमेटिक लाइव अपडेट के लिए Settings में मुफ़्त Firebase Project ID जोड़ें।</div>`;
+    ban.innerHTML = `<div class="alert-box alert-violet" style="padding:10px 13px; font-size:0.84rem;"><b>Instant Mode Active:</b> यह लिंक अभी तुरंत काम करेगा। ऑटोमेटिक लाइव अपडेट के लिए Settings में अपना मुफ़्त GitHub Token डालें।</div>`;
   }
 
   document.getElementById('csLinkInput').value = url;
@@ -764,23 +848,38 @@ function rebuildClientShareLink() {
 
 async function publishSingleCaseToCloud(silent = false) {
   const t = tasks.find(x => x.id === activeClientShareCaseId); if (!t) return;
-  rebuildClientShareLink();
+  t.clientPin = document.getElementById('csPinInput').value.trim();
+  storeSet('sarthi_v3_tasks', tasks);
+
   if (!isCloudConfigured()) {
-    if (!silent) showToast('Auto-Update के लिए Settings में Firebase Project ID जोड़ें।');
+    rebuildClientShareLink();
+    if (!silent) showToast('ऑटो-अपडेट के लिए Settings में अपना मुफ़्त GitHub Token डालें।');
     return;
   }
   try {
-    const payload = buildClientPayloadForCase(t);
-    await firestoreSetJson('client_cases', payload.token, payload);
-    if (!silent) showToast('Client App पर लाइव अपडेट हो गया!');
-  } catch (e) { if (!silent) showToast('Cloud Error: ' + e.message); }
+    await publishCaseGistToGitHub(t, true);
+    await saveChamberToGitHub();
+    rebuildClientShareLink();
+    if (!silent) showToast('GitHub Live क्लाइंट पोर्टल अपडेट हो गया!');
+  } catch (e) {
+    rebuildClientShareLink();
+    if (!silent) showToast(e.message);
+  }
 }
 
 function sendClientLinkWA() {
   const t = tasks.find(x => x.id === activeClientShareCaseId); if (!t) return;
   const link = document.getElementById('csLinkInput').value;
-  const pinLine = t.clientPin ? `\nPrivate PIN: *${t.clientPin}*` : '';
-  const msg = `नमस्ते ${t.person || 'जी'},\n\nअपने मुकदमे (*${t.title}*) की अगली तारीख, कार्यवाही इतिहास और फीस विवरण लाइव देखने के लिए नीचे दिए लिंक को खोलकर अपने फोन में इंस्टॉल कर लें:\n\n${link}${pinLine}\n\n— *${settings.vcAdvName || 'Adv. Ankur S. Rajvardhan'}*\nRajvardhan & Associates`;
+  const pinLine = t.clientPin ? `
+Private PIN: *${t.clientPin}*` : '';
+  const msg = `नमस्ते ${t.person || 'जी'},
+
+अपने मुकदमे (*${t.title}*) की अगली तारीख, कार्यवाही इतिहास और फीस विवरण लाइव देखने के लिए नीचे दिए लिंक को खोलकर अपने फोन में इंस्टॉल कर लें:
+
+${link}${pinLine}
+
+— *${settings.vcAdvName || 'Adv. Ankur S. Rajvardhan'}*
+Rajvardhan & Associates`;
   const ph = cleanPhone(t.phone);
   window.open(ph ? `https://wa.me/${ph}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
 }
@@ -1895,9 +1994,7 @@ document.getElementById('vcPhone').value = settings.vcPhone || '';
 document.getElementById('vcUpi').value = settings.vcUpi || '';
 document.getElementById('vcAddr').value = settings.vcAddr || '';
 document.getElementById('reminderSoundSelect').value = settings.reminderSound || 'bell';
-document.getElementById('fbProjectId').value = settings.fbProjectId || '';
-document.getElementById('fbChamberId').value = settings.fbChamberId || 'rajvardhan-mzn';
-document.getElementById('fbApiKey').value = settings.fbApiKey || '';
+document.getElementById('ghTokenInput').value = settings.ghToken || '';
 toggleCustomModel();
 renderLockState();
 updateHeader();
@@ -1914,3 +2011,74 @@ render2027Calendar();
 runLimCalc();
 checkIncomingShare();
 syncRemindersToSW();
+
+// ==================== 21. 60FPS 3D FLOATING PARTICLES CANVAS (ADAPTS TO ALL 5 THEMES) ====================
+(function startAdvocate3DCanvas() {
+  const canvas = document.getElementById('advBg3dCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W = 0, H = 0;
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const THEME_PARTICLES = {
+    ivory:    { a: 'rgba(194, 109, 10, 0.55)', b: 'rgba(15, 118, 110, 0.45)', line: 'rgba(194, 109, 10, ' },
+    jade:     { a: 'rgba(11, 122, 88, 0.55)',  b: 'rgba(199, 119, 16, 0.45)', line: 'rgba(11, 122, 88, ' },
+    obsidian: { a: 'rgba(242, 169, 59, 0.72)', b: 'rgba(52, 211, 153, 0.62)', line: 'rgba(242, 169, 59, ' },
+    emerald:  { a: 'rgba(45, 212, 163, 0.72)', b: 'rgba(244, 185, 66, 0.62)', line: 'rgba(45, 212, 163, ' },
+    velvet:   { a: 'rgba(183, 148, 246, 0.75)',b: 'rgba(246, 162, 94, 0.65)', line: 'rgba(183, 148, 246, ' }
+  };
+
+  const nodes = Array.from({ length: 30 }, (_, i) => ({
+    x: Math.random() * W,
+    y: Math.random() * H,
+    z: 0.45 + Math.random() * 0.85,
+    vx: (Math.random() - 0.5) * 0.55,
+    vy: (Math.random() - 0.5) * 0.55,
+    r: 2.2 + Math.random() * 3.6,
+    alt: i % 2 === 0
+  }));
+
+  function frame() {
+    if (document.hidden) { setTimeout(() => requestAnimationFrame(frame), 400); return; }
+    ctx.clearRect(0, 0, W, H);
+    const pal = THEME_PARTICLES[(settings && settings.theme) || 'ivory'] || THEME_PARTICLES.ivory;
+
+    for (let i = 0; i < nodes.length; i++) {
+      const p = nodes[i];
+      p.x += p.vx * p.z;
+      p.y += p.vy * p.z;
+      if (p.x < -25) p.x = W + 25;
+      if (p.x > W + 25) p.x = -25;
+      if (p.y < -25) p.y = H + 25;
+      if (p.y > H + 25) p.y = -25;
+
+      for (let j = i + 1; j < nodes.length; j++) {
+        const q = nodes[j];
+        const dist = Math.hypot(p.x - q.x, p.y - q.y);
+        if (dist < 130) {
+          ctx.strokeStyle = `${pal.line}${((1 - dist / 130) * 0.22).toFixed(3)})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+          ctx.stroke();
+        }
+      }
+
+      const gr = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3.4);
+      gr.addColorStop(0, p.alt ? pal.a : pal.b);
+      gr.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = gr;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r * 3.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();

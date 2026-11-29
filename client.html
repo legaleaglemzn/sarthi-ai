@@ -340,17 +340,22 @@ function isHearingPassed(isoDate) {
 }
 
 async function fetchLiveCloudCase(isPoll = false) {
-  if (!cloudParams || !cloudParams.p || !cloudParams.t) return;
-  const keyQ = cloudParams.k ? `?key=${encodeURIComponent(cloudParams.k)}` : '';
-  const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(cloudParams.p)}/databases/(default)/documents/client_cases/${encodeURIComponent(cloudParams.t)}${keyQ}`;
+  if (!cloudParams || !cloudParams.g) return;
+  const url = `https://api.github.com/gists/${encodeURIComponent(cloudParams.g)}`;
   try {
-    const res = await fetch(url); if (!res.ok) throw new Error('HTTP ' + res.status);
-    const rawJson = (await res.json())?.fields?.payload?.stringValue; if (!rawJson) return;
-    const fresh = JSON.parse(rawJson);
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const gist = await res.json();
+    const files = gist && gist.files ? gist.files : {};
+    const fileObj = files['case.json'] || Object.values(files)[0];
+    if (!fileObj || !fileObj.content) return;
+    const fresh = JSON.parse(fileObj.content);
 
-    const prevDate = clientData ? clientData.date : null, prevStage = clientData ? clientData.stage : null, prevFeeDue = clientData ? clientData.feeDue : null;
+    const prevDate = clientData ? clientData.date : null;
+    const prevStage = clientData ? clientData.stage : null;
+    const prevFeeDue = clientData ? clientData.feeDue : null;
     clientData = fresh;
-    try { localStorage.setItem('asr_client_last_' + cloudParams.t, JSON.stringify(fresh)); } catch (e) {}
+    try { localStorage.setItem('asr_client_last_' + cloudParams.g, JSON.stringify(fresh)); } catch (e) {}
 
     document.getElementById('cSyncText').textContent = 'Live Synced';
     if (isPoll && prevDate && (prevDate !== fresh.date || prevStage !== fresh.stage || prevFeeDue !== fresh.feeDue)) {
@@ -366,7 +371,7 @@ async function fetchLiveCloudCase(isPoll = false) {
   } catch (e) {
     document.getElementById('cSyncText').textContent = 'Saved Cache';
     if (!clientData) {
-      try { const cached = localStorage.getItem('asr_client_last_' + cloudParams.t); if (cached) { clientData = JSON.parse(cached); showCaseOrPin(); } } catch (e2) {}
+      try { const cached = localStorage.getItem('asr_client_last_' + cloudParams.g); if (cached) { clientData = JSON.parse(cached); showCaseOrPin(); } } catch (e2) {}
     }
   }
 }
@@ -548,12 +553,13 @@ function renderClientPortal() {
 
 (function initClientApp() {
   const qs = new URLSearchParams(location.search);
-  const p = qs.get('p'), k = qs.get('k') || '', t = qs.get('t');
-  if (p && t) {
-    cloudParams = { p, k, t };
+  const g = qs.get('g');
+  if (g) {
+    cloudParams = { g };
     try { localStorage.setItem('asr_client_last_url', location.href); } catch (e) {}
     fetchLiveCloudCase(false);
-    setInterval(() => fetchLiveCloudCase(true), 25000);
+    setInterval(() => { if (!document.hidden) fetchLiveCloudCase(true); }, 75000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) fetchLiveCloudCase(true); });
     if ('Notification' in window && Notification.permission === 'default') {
       window.addEventListener('pointerdown', () => Notification.requestPermission().catch(() => {}), { once: true });
     }
@@ -569,7 +575,7 @@ function renderClientPortal() {
   }
   try {
     const lastUrl = localStorage.getItem('asr_client_last_url');
-    if (lastUrl && lastUrl.includes('?p=')) { location.replace(lastUrl); return; }
+    if (lastUrl && lastUrl.includes('?g=')) { location.replace(lastUrl); return; }
     const lastSnap = localStorage.getItem('asr_client_last_snap');
     if (lastSnap) { clientData = JSON.parse(lastSnap); document.getElementById('cSyncText').textContent = 'Saved'; showCaseOrPin(); return; }
   } catch (e) {}
