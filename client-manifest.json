@@ -1,0 +1,26 @@
+{
+  "name": "Rajvardhan & Associates — Live Case Tracker",
+  "short_name": "Case Tracker",
+  "description": "Live Court Hearing Dates, Proceedings & Account Summary — Creation Of Rajvardhan And Associates",
+  "start_url": "./client.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F9F6F0",
+  "theme_color": "#C26D0A",
+  "lang": "hi-IN",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

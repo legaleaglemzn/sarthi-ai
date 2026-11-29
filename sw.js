@@ -1,10 +1,12 @@
-const CACHE_NAME = 'asr-smart-junior-v10';
+const CACHE_NAME = 'asr-smart-junior-v11';
 const ASSETS = [
   './',
   './index.html',
   './style.css',
   './app.js',
   './manifest.json',
+  './client.html',
+  './client-manifest.json',
   './icon-192.png',
   './icon-512.png'
 ];
@@ -17,7 +19,6 @@ let swSettings = { courtBriefTime: '17:00', reminderSound: 'bell' };
 let swNotifiedKeys = new Set();
 let swTimers = [];
 
-// ==================== INDEXEDDB HELPER INSIDE SERVICE WORKER ====================
 function openSwDB() {
   return new Promise((resolve) => {
     try {
@@ -30,28 +31,22 @@ function openSwDB() {
       };
       req.onsuccess = (e) => resolve(e.target.result);
       req.onerror = () => resolve(null);
-    } catch (err) {
-      resolve(null);
-    }
+    } catch (err) { resolve(null); }
   });
 }
 
 async function swDbGet(key) {
-  const db = await openSwDB();
-  if (!db) return null;
+  const db = await openSwDB(); if (!db) return null;
   return new Promise((resolve) => {
     try {
-      const tx = db.transaction('reminders_sync', 'readonly');
-      const req = tx.objectStore('reminders_sync').get(key);
+      const req = db.transaction('reminders_sync', 'readonly').objectStore('reminders_sync').get(key);
       req.onsuccess = () => resolve(req.result ? req.result.value : null);
       req.onerror = () => resolve(null);
     } catch (e) { resolve(null); }
   });
 }
-
 async function swDbPut(key, value) {
-  const db = await openSwDB();
-  if (!db) return false;
+  const db = await openSwDB(); if (!db) return false;
   return new Promise((resolve) => {
     try {
       const tx = db.transaction('reminders_sync', 'readwrite');
@@ -62,20 +57,9 @@ async function swDbPut(key, value) {
   });
 }
 
-// ==================== DATE & REMINDER MATCHING HELPERS ====================
-function fmtDate(d) {
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-}
-function parseIso(str) {
-  if (!str || !str.includes('-')) return new Date();
-  const [y, m, d] = str.split('-').map(Number);
-  return new Date(y, m - 1, d);
-}
-function fmtTime12(hhmm) {
-  if (!hhmm || !hhmm.includes(':')) return '9:00 AM';
-  const [h, m] = hhmm.split(':').map(Number);
-  return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h >= 12 ? 'PM' : 'AM'}`;
-}
+function fmtDate(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+function parseIso(str) { if (!str || !str.includes('-')) return new Date(); const [y, m, d] = str.split('-').map(Number); return new Date(y, m - 1, d); }
+function fmtTime12(hhmm) { if (!hhmm || !hhmm.includes(':')) return '9:00 AM'; const [h, m] = hhmm.split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h >= 12 ? 'PM' : 'AM'}`; }
 function isTaskDueToday(t, now) {
   const iso = fmtDate(now);
   if (t.repeat === 'daily') return true;
@@ -99,7 +83,6 @@ async function markNotified(key) {
   await swDbPut('notified', [...swNotifiedKeys].slice(-200));
 }
 
-// ==================== SHOW ANDROID TRAY NOTIFICATION + TRIGGER BELL ====================
 async function showTrayNotification(title, body, taskId = null, tagKey = null) {
   const isSilent = swSettings.reminderSound === 'mute';
   const opts = {
@@ -117,58 +100,37 @@ async function showTrayNotification(title, body, taskId = null, tagKey = null) {
       { action: 'snooze', title: 'Snooze 10m' }
     ] : []
   };
+  try { await self.registration.showNotification(title, opts); }
+  catch (e) { delete opts.actions; try { await self.registration.showNotification(title, opts); } catch (e2) {} }
 
-  try {
-    await self.registration.showNotification(title, opts);
-  } catch (e) {
-    // Fallback without actions if browser restricts actions
-    delete opts.actions;
-    try { await self.registration.showNotification(title, opts); } catch (e2) {}
-  }
-
-  // Notify any active/minimized app tab to chime the Gentle Temple Bell sound
   try {
     const list = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-    for (const c of list) {
-      c.postMessage({ type: 'REMINDER_FIRED', title, body, taskId, tagKey });
-    }
+    for (const c of list) c.postMessage({ type: 'REMINDER_FIRED', title, body, taskId, tagKey });
   } catch (e) {}
 }
 
-// ==================== CHECK DUE & SCHEDULE UPCOMING REMINDERS ====================
 async function checkAndScheduleReminders() {
   await hydrateSwState();
   swTimers.forEach((id) => clearTimeout(id));
   swTimers = [];
 
-  const now = new Date();
-  const today = fmtDate(now);
-  const nowMs = now.getTime();
-  const nowMins = now.getHours() * 60 + now.getMinutes();
+  const now = new Date(), today = fmtDate(now), nowMs = now.getTime(), nowMins = now.getHours() * 60 + now.getMinutes();
 
-  // 1. Check & schedule each pending task
   for (const t of swTasks) {
     if (!t || t.status !== 'pending') continue;
     if (t.repeat !== 'once' && t.lastCompletedDate === today) continue;
     if (!isTaskDueToday(t, now)) continue;
-
     const [th, tm] = (t.time || '09:00').split(':').map(Number);
     const target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), th || 0, tm || 0, 0, 0);
     const diffMs = target.getTime() - nowMs;
     const key = `t_${t.id}_${today}_${t.time || '09:00'}`;
-
     if (swNotifiedKeys.has(key)) continue;
 
-    const labelBody = t.court
-      ? `${t.title} (${t.court}) — ${fmtTime12(t.time || '09:00')}`
-      : `${t.title} — ${fmtTime12(t.time || '09:00')}`;
-
-    // If due right now or missed within last 30 minutes -> fire immediately!
+    const labelBody = t.court ? `${t.title} (${t.court}) — ${fmtTime12(t.time || '09:00')}` : `${t.title} — ${fmtTime12(t.time || '09:00')}`;
     if (diffMs <= 1500 && diffMs >= -30 * 60 * 1000) {
       await markNotified(key);
       await showTrayNotification('ASR Smart Junior Reminder', labelBody, t.id, key);
     } else if (diffMs > 1500 && diffMs <= 60 * 60 * 1000) {
-      // Exact millisecond timer inside SW for anything due within next 60 minutes
       const timerId = setTimeout(async () => {
         await hydrateSwState();
         if (swNotifiedKeys.has(key)) return;
@@ -181,7 +143,6 @@ async function checkAndScheduleReminders() {
     }
   }
 
-  // 2. Daily 2:00 PM Pending-Date Check
   if (nowMins >= 840 && nowMins <= 870 && !swNotifiedKeys.has('2pm_' + today)) {
     const pendingCount = swTasks.filter((t) => t.status === 'pending' && t.repeat === 'once' && t.type !== 'expiry' && t.date <= today).length;
     if (pendingCount > 0) {
@@ -190,7 +151,6 @@ async function checkAndScheduleReminders() {
     }
   }
 
-  // 3. Daily Cause List Briefing Time
   const [bh, bm] = (swSettings.courtBriefTime || '17:00').split(':').map(Number);
   const briefMins = (bh || 17) * 60 + (bm || 0);
   if (nowMins >= briefMins && nowMins <= briefMins + 20 && !swNotifiedKeys.has('brief_' + today)) {
@@ -199,11 +159,8 @@ async function checkAndScheduleReminders() {
   }
 }
 
-// ==================== LIFECYCLE EVENTS ====================
 self.addEventListener('install', (e) => {
-  e.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
-  );
+  e.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
@@ -215,10 +172,8 @@ self.addEventListener('activate', (e) => {
   );
 });
 
-// ==================== MESSAGES FROM APP.JS ====================
 self.addEventListener('message', (e) => {
   const msg = e.data || {};
-
   if (msg.type === 'SYNC_REMINDERS') {
     e.waitUntil((async () => {
       if (Array.isArray(msg.tasks)) { swTasks = msg.tasks; await swDbPut('tasks', swTasks); }
@@ -227,48 +182,31 @@ self.addEventListener('message', (e) => {
     })());
     return;
   }
-
   if (msg.type === 'SHOW_NOW') {
     e.waitUntil(showTrayNotification(msg.title || 'ASR Smart Junior', msg.body || '', msg.taskId || null, msg.tag || null));
     return;
   }
-
   if (msg.type === 'TEST_DELAYED') {
     const delayMs = Math.min(30000, Math.max(2000, Number(msg.delayMs || 5000)));
     e.waitUntil(new Promise((resolve) => {
       setTimeout(async () => {
-        await showTrayNotification(
-          'ASR Smart Junior — Background Test',
-          'बधाई हो! फोन के ड्रॉप-डाउन नोटिफिकेशन मेनू में रिमाइंडर सही तरह से आ गया है।',
-          null,
-          'asr-test-' + Date.now()
-        );
+        await showTrayNotification('ASR Smart Junior — Background Test', 'फोन के ड्रॉप-डाउन नोटिफिकेशन मेनू में रिमाइंडर सही तरह से आ गया है।', null, 'asr-test-' + Date.now());
         resolve();
       }, delayMs);
     }));
     return;
   }
-
-  if (msg.type === 'HEARTBEAT_CHECK') {
-    e.waitUntil(checkAndScheduleReminders());
-  }
+  if (msg.type === 'HEARTBEAT_CHECK') { e.waitUntil(checkAndScheduleReminders()); }
 });
 
-// Periodic Background Sync (when supported by Chrome Android)
 self.addEventListener('periodicsync', (e) => {
-  if (e.tag === 'asr-reminder-check') {
-    e.waitUntil(checkAndScheduleReminders());
-  }
+  if (e.tag === 'asr-reminder-check') e.waitUntil(checkAndScheduleReminders());
 });
 
-// ==================== NOTIFICATION TRAY CLICK & ACTION BUTTONS ====================
 self.addEventListener('notificationclick', (e) => {
-  const action = e.action;
-  const data = e.notification.data || {};
+  const action = e.action, data = e.notification.data || {};
   e.notification.close();
-
   if (action === 'snooze' && data.taskId) {
-    // Reschedule 10 minutes later directly from the drop-down notification!
     e.waitUntil(new Promise((resolve) => {
       setTimeout(async () => {
         await showTrayNotification('Snoozed Reminder (10 Min)', data.body || data.title, data.taskId, 'snooze-' + Date.now());
@@ -277,26 +215,19 @@ self.addEventListener('notificationclick', (e) => {
     }));
     return;
   }
-
   e.waitUntil((async () => {
     const list = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     if (action === 'done' && data.taskId) {
-      for (const c of list) {
-        c.postMessage({ type: 'MARK_TASK_DONE', taskId: data.taskId });
-      }
+      for (const c of list) c.postMessage({ type: 'MARK_TASK_DONE', taskId: data.taskId });
       return;
     }
-    for (const client of list) {
-      if ('focus' in client) return client.focus();
-    }
-    if (self.clients.openWindow) return self.clients.openWindow('./index.html');
+    for (const client of list) { if ('focus' in client) return client.focus(); }
+    if (self.clients.openWindow) return self.clients.openWindow(data.url || './index.html');
   })());
 });
 
-// ==================== FETCH + SHARE TARGET ====================
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
-
   if (e.request.method === 'POST' && url.searchParams.get('shared') === '1') {
     e.respondWith((async () => {
       try {
@@ -306,12 +237,10 @@ self.addEventListener('fetch', (e) => {
         const cache = await caches.open('asr-share-temp');
         const oldKeys = await cache.keys();
         await Promise.all(oldKeys.map((k) => cache.delete(k)));
-
         await cache.put('/_shared_text', new Response(sharedText || ''));
         const meta = [];
         for (let i = 0; i < files.length; i++) {
-          const f = files[i];
-          const key = `/_shared_file_${i}`;
+          const f = files[i], key = `/_shared_file_${i}`;
           meta.push({ key, name: f.name || `shared_${i + 1}`, type: f.type || 'application/octet-stream' });
           await cache.put(key, new Response(f, { headers: { 'Content-Type': f.type || 'application/octet-stream' } }));
         }
@@ -321,18 +250,14 @@ self.addEventListener('fetch', (e) => {
     })());
     return;
   }
-
   if (e.request.method !== 'GET' || url.origin !== self.location.origin) return;
-
   e.respondWith(
-    fetch(e.request)
-      .then((res) => {
-        if (res && res.status === 200) {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(e.request, copy));
-        }
-        return res;
-      })
-      .catch(() => caches.match(e.request))
+    fetch(e.request).then((res) => {
+      if (res && res.status === 200) {
+        const copy = res.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(e.request, copy));
+      }
+      return res;
+    }).catch(() => caches.match(e.request))
   );
 });

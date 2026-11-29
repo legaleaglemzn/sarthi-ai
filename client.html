@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="hi-IN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#C26D0A" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<link rel="manifest" href="client-manifest.json" />
+<link rel="icon" type="image/png" href="icon-192.png" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<title>Rajvardhan &amp; Associates — Live Case Tracker</title>
+<style>
+  :root {
+    --bg: #F9F6F0;
+    --surface: #FFFFFF;
+    --soft: #F3EFE6;
+    --text: #1C1917;
+    --muted: #665E54;
+    --border: #E7E0D3;
+    --primary: #C26D0A;
+    --primary-grad: linear-gradient(135deg, #C26D0A 0%, #E69524 100%);
+    --primary-soft: #FEF4E4;
+    --ok: #0E8A5E;
+    --ok-bg: #ECF9F3;
+    --danger: #D1525E;
+    --err-bg: #FDF2F3;
+    --wa: #169C46;
+  }
+  * { box-sizing: border-box; font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 42px; line-height: 1.6; }
+  .aurora { position: fixed; inset: 0; pointer-events: none; z-index: -1; background: radial-gradient(circle at 12% 0%, rgba(245,158,11,0.12), transparent 45%), radial-gradient(circle at 90% 15%, rgba(15,118,110,0.08), transparent 42%); }
+  .install-bar { background: var(--primary-grad); color: #fff; padding: 11px 16px; display: none; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.86rem; font-weight: 700; }
+  header { background: rgba(255,253,249,0.9); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); padding: 14px 18px; position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .brand { display: flex; align-items: center; gap: 11px; }
+  .brand img { width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--border); }
+  .brand h1 { margin: 0; font-family: 'Sora', sans-serif; font-size: 1.06rem; font-weight: 800; line-height: 1.2; }
+  .brand span { display: block; font-size: 0.72rem; color: var(--primary); font-weight: 700; }
+  .live-pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 99px; font-size: 0.72rem; font-weight: 800; background: var(--ok-bg); color: var(--ok); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); animation: blink 1.8s infinite; }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  .wrap { max-width: 640px; margin: 0 auto; padding: 18px 15px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 20px; margin-bottom: 16px; box-shadow: 0 6px 20px rgba(28,25,23,0.05); }
+  .hero-date { background: linear-gradient(135deg, #1B1A18 0%, #2A241B 100%); color: #FFF8EB; border-radius: 22px; padding: 22px; margin-bottom: 16px; position: relative; overflow: hidden; box-shadow: 0 16px 34px rgba(28,25,23,0.18); }
+  .hero-date::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--primary-grad); }
+  .hero-tag { font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: #F5B841; font-weight: 800; }
+  .hero-big { font-family: 'Sora', sans-serif; font-size: 1.72rem; font-weight: 800; margin: 6px 0 4px; line-height: 1.2; }
+  .hero-sub { font-size: 0.9rem; color: #D7CFC0; }
+  .countdown-pill { display: inline-block; margin-top: 10px; padding: 5px 12px; border-radius: 99px; background: rgba(245,184,65,0.18); color: #FBD38D; font-size: 0.8rem; font-weight: 700; border: 1px solid rgba(245,184,65,0.35); }
+
+  .meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+  .meta-item { background: var(--soft); border: 1px solid var(--border); border-radius: 14px; padding: 11px 13px; }
+  .meta-lbl { font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+  .meta-val { font-size: 0.94rem; font-weight: 800; margin-top: 2px; }
+
+  .timeline-item { padding: 10px 0 10px 16px; border-left: 2.5px solid var(--primary); position: relative; }
+  .timeline-item::before { content: ''; position: absolute; left: -6px; top: 15px; width: 10px; height: 10px; border-radius: 50%; background: var(--primary); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: none; border-radius: 13px; padding: 12px 16px; font-size: 0.9rem; font-weight: 700; cursor: pointer; text-decoration: none; min-height: 44px; }
+  .btn-primary { background: var(--primary-grad); color: #fff; }
+  .btn-wa { background: var(--wa); color: #fff; }
+  .btn-soft { background: var(--soft); color: var(--text); border: 1px solid var(--border); }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .row > * { flex: 1; }
+
+  .upi-box { margin-top: 12px; padding: 14px; border-radius: 16px; background: var(--soft); border: 1.5px dashed var(--primary); display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .qr-frame { background: #fff; padding: 7px; border-radius: 12px; width: 120px; height: 120px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); flex-shrink: 0; }
+  .qr-frame img, .qr-frame canvas { width: 104px; height: 104px; display: block; }
+
+  .update-banner { background: var(--ok-bg); border: 1px solid #A7F3D0; border-left: 4px solid var(--ok); color: #065F46; border-radius: 16px; padding: 13px 15px; margin-bottom: 14px; font-weight: 700; display: none; }
+  .pin-box { max-width: 380px; margin: 40px auto; text-align: center; }
+  input { width: 100%; padding: 13px 15px; border: 1.5px solid var(--border); border-radius: 13px; font-size: 1rem; margin: 10px 0 14px; text-align: center; letter-spacing: 0.25em; font-weight: 800; }
+  .foot { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 18px; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="aurora"></div>
+
+<div class="install-bar" id="cInstallBar">
+  <span>अपने फोन में Case Tracker इंस्टॉल करें</span>
+  <button class="btn btn-soft" style="min-height:34px; padding:6px 12px; font-size:0.8rem;" id="cInstallBtn">Install</button>
+</div>
+
+<header>
+  <div class="brand">
+    <img src="icon-192.png" alt="Logo" onerror="this.style.display='none'" />
+    <div>
+      <h1 id="cFirmName">Rajvardhan &amp; Associates</h1>
+      <span>Live Case Tracker • Client Portal</span>
+    </div>
+  </div>
+  <div class="live-pill" id="cSyncPill"><span class="dot"></span><span id="cSyncText">Live</span></div>
+</header>
+
+<div class="wrap">
+  <div class="update-banner" id="cUpdateBanner"></div>
+
+  <!-- PIN Lock View -->
+  <div class="card pin-box" id="cPinView" style="display:none;">
+    <h2 style="margin:0 0 6px;">प्राइवेट केस लॉक (PIN)</h2>
+    <p style="font-size:0.88rem; color:var(--muted); margin:0;">अपने अधिवक्ता द्वारा दिया गया 4-अंकीय पिन दर्ज करें:</p>
+    <input type="password" id="cPinInput" maxlength="6" placeholder="••••" onkeydown="if(event.key==='Enter') verifyClientPin()" />
+    <button class="btn btn-primary" style="width:100%;" onclick="verifyClientPin()">केस खोलें</button>
+    <div id="cPinErr" style="color:var(--danger); font-size:0.84rem; margin-top:8px; font-weight:700;"></div>
+  </div>
+
+  <!-- Main Case Content -->
+  <div id="cMainView" style="display:none;"></div>
+
+  <!-- Empty / Invalid Link View -->
+  <div class="card" id="cEmptyView" style="display:none; text-align:center;">
+    <h2>कोई केस लिंक नहीं मिला</h2>
+    <p style="color:var(--muted); font-size:0.9rem;">कृपया अपने अधिवक्ता द्वारा WhatsApp पर भेजा गया व्यक्तिगत केस ट्रैकर लिंक खोलें।</p>
+  </div>
+
+  <div class="foot">Powered by ASR Smart Junior • Creation Of Rajvardhan And Associates</div>
+</div>
+
+<script>
+const EN_DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const EN_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+let clientData = null;
+let cloudParams = null;
+let pinVerified = false;
+let deferredInstall = null;
+
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault(); deferredInstall = e;
+  document.getElementById('cInstallBar').style.display = 'flex';
+  document.getElementById('cInstallBtn').onclick = async () => {
+    deferredInstall.prompt(); await deferredInstall.userChoice;
+    document.getElementById('cInstallBar').style.display = 'none';
+  };
+});
+
+function esc(s) { return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function parseD(iso) { if (!iso || !iso.includes('-')) return new Date(); const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); }
+function niceD(iso) { if (!iso) return '-'; const d = parseD(iso); return `${EN_DAYS[d.getDay()]}, ${d.getDate()} ${EN_MONTHS[d.getMonth()]} ${d.getFullYear()}`; }
+function fmt12(hhmm) { if (!hhmm || !hhmm.includes(':')) return '10:00 AM'; const [h, m] = hhmm.split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2,'0')} ${h >= 12 ? 'PM' : 'AM'}`; }
+function cleanPh(p) { const d = (p || '').replace(/\D/g, ''); return !d ? '' : (d.length === 10 ? '91' + d : d); }
+
+function renderQR(el, text) {
+  if (!el || !text) return;
+  try {
+    if (typeof window.qrcode === 'function') {
+      const qr = window.qrcode(0, 'M');
+      qr.addData(text); qr.make();
+      el.innerHTML = qr.createImgTag(4, 2);
+      return;
+    }
+  } catch (e) {}
+  el.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=4&data=${encodeURIComponent(text)}" alt="QR" />`;
+}
+
+function playUpdateChime() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    const ctx = new AC();
+    [587.33, 880].forEach((f, i) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.12, ctx.currentTime + i * 0.16);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.16 + 0.6);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(ctx.currentTime + i * 0.16); o.stop(ctx.currentTime + i * 0.16 + 0.65);
+    });
+  } catch (e) {}
+}
+
+function decodeBase64Utf8(b64) {
+  const bin = atob(b64.replace(/-/g, '+').replace(/_/g, '/'));
+  const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
+async function fetchLiveCloudCase(isPoll = false) {
+  if (!cloudParams || !cloudParams.p || !cloudParams.t) return;
+  const keyQ = cloudParams.k ? `?key=${encodeURIComponent(cloudParams.k)}` : '';
+  const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(cloudParams.p)}/databases/(default)/documents/client_cases/${encodeURIComponent(cloudParams.t)}${keyQ}`;
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const doc = await res.json();
+    const rawJson = doc?.fields?.payload?.stringValue;
+    if (!rawJson) return;
+    const fresh = JSON.parse(rawJson);
+
+    const prevDate = clientData ? clientData.date : null;
+    const prevStage = clientData ? clientData.stage : null;
+    clientData = fresh;
+    try { localStorage.setItem('asr_client_last_' + cloudParams.t, JSON.stringify(fresh)); } catch (e) {}
+
+    document.getElementById('cSyncText').textContent = 'Live Synced';
+    if (isPoll && prevDate && (prevDate !== fresh.date || prevStage !== fresh.stage)) {
+      playUpdateChime();
+      const ban = document.getElementById('cUpdateBanner');
+      ban.textContent = `नई तारीख अपडेट हुई: ${niceD(fresh.date)}${fresh.stage ? ' (' + fresh.stage + ')' : ''}`;
+      ban.style.display = 'block';
+      if ('Notification' in window && Notification.permission === 'granted') {
+        new Notification('अगली तारीख अपडेट हुई!', { body: `${fresh.title} — ${niceD(fresh.date)} (${fresh.stage || ''})`, icon: './icon-192.png' });
+      }
+    }
+    showCaseOrPin();
+  } catch (e) {
+    document.getElementById('cSyncText').textContent = 'Offline Cache';
+    if (!clientData) {
+      try {
+        const cached = localStorage.getItem('asr_client_last_' + cloudParams.t);
+        if (cached) { clientData = JSON.parse(cached); showCaseOrPin(); }
+      } catch (e2) {}
+    }
+  }
+}
+
+function verifyClientPin() {
+  const entered = document.getElementById('cPinInput').value.trim();
+  if (entered === String(clientData.pin || '').trim()) {
+    pinVerified = true;
+    try { sessionStorage.setItem('asr_cpin_' + (clientData.token || 'snap'), entered); } catch (e) {}
+    document.getElementById('cPinView').style.display = 'none';
+    renderClientPortal();
+  } else {
+    document.getElementById('cPinErr').textContent = 'गलत पिन! कृपया अधिवक्ता द्वारा दिया गया सही पिन डालें।';
+  }
+}
+
+function showCaseOrPin() {
+  if (!clientData) { document.getElementById('cEmptyView').style.display = 'block'; return; }
+  document.getElementById('cEmptyView').style.display = 'none';
+  if (clientData.firm) document.getElementById('cFirmName').textContent = clientData.firm;
+
+  if (clientData.pin && !pinVerified) {
+    let saved = '';
+    try { saved = sessionStorage.getItem('asr_cpin_' + (clientData.token || 'snap')) || ''; } catch (e) {}
+    if (saved === String(clientData.pin)) { pinVerified = true; renderClientPortal(); }
+    else { document.getElementById('cPinView').style.display = 'block'; document.getElementById('cMainView').style.display = 'none'; }
+  } else {
+    renderClientPortal();
+  }
+}
+
+function renderClientPortal() {
+  const d = clientData;
+  const view = document.getElementById('cMainView');
+  view.style.display = 'block';
+
+  const now = new Date(); now.setHours(0,0,0,0);
+  const diffDays = Math.round((parseD(d.date) - now) / 86400000);
+  const countText = diffDays > 0 ? `पेशी में ${diffDays} दिन शेष` : (diffDays === 0 ? 'आज पेशी है!' : 'अगली तारीख अपडेट की प्रतीक्षा');
+
+  const histHtml = (d.history || []).slice().reverse().map(h =>
+    `<div class="timeline-item"><b>${niceD(h.date)}</b><br><span style="color:var(--muted); font-size:0.88rem;">${esc(h.stage || 'Proceeding Updated')}</span></div>`
+  ).join('') || '<p style="color:var(--muted); font-size:0.88rem;">अभी कोई पिछला विवरण नहीं।</p>';
+
+  const netDue = Number(d.feeDue || 0) + Number(d.expDue || 0);
+  const upiUri = (d.upi && netDue > 0)
+    ? `upi://pay?pa=${encodeURIComponent(d.upi)}&pn=${encodeURIComponent(d.advName || 'Rajvardhan And Associates')}&am=${netDue}&cu=INR&tn=${encodeURIComponent('Legal Fee - ' + (d.title || 'Case'))}`
+    : '';
+
+  const ph = cleanPh(d.advPhone);
+  const waMsg = `नमस्ते ${d.advName || 'अधिवक्ता जी'}, मेरे केस (${d.title}) के संबंध में जानकारी लेनी थी।`;
+
+  view.innerHTML = `
+    <div class="hero-date">
+      <div class="hero-tag">अगली नियत तारीख (Next Hearing Date)</div>
+      <div class="hero-big">${niceD(d.date)}</div>
+      <div class="hero-sub">समय: ${fmt12(d.time || '10:00')}${d.stage ? ' • स्तर: ' + esc(d.stage) : ''}</div>
+      <span class="countdown-pill">${countText}</span>
+    </div>
+
+    <div class="card">
+      <div style="font-size:0.74rem; color:var(--primary); font-weight:800; text-transform:uppercase;">मुकदमे का विवरण</div>
+      <h2 style="margin:4px 0 8px; font-family:'Sora',sans-serif; font-size:1.18rem;">${esc(d.title)}</h2>
+      <div class="meta-grid">
+        <div class="meta-item"><div class="meta-lbl">न्यायालय (Court)</div><div class="meta-val">${esc(d.court || '-')}</div></div>
+        <div class="meta-item"><div class="meta-lbl">केस नंबर / CNR</div><div class="meta-val">${esc(d.caseNo || '-')}</div></div>
+        <div class="meta-item"><div class="meta-lbl">धारा (Section)</div><div class="meta-val">${esc(d.section || '-')}</div></div>
+        <div class="meta-item"><div class="meta-lbl">मुवक्किल (Client)</div><div class="meta-val">${esc(d.person || '-')}</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 10px;">तारीखों का इतिहास (Proceeding Timeline)</h3>
+      ${histHtml}
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 10px;">फीस एवं खर्चा विवरण (Account Summary)</h3>
+      <div class="meta-grid">
+        <div class="meta-item"><div class="meta-lbl">तय / प्राप्त फीस</div><div class="meta-val">₹${Number(d.feeRec || 0).toLocaleString('en-IN')} / ₹${Number(d.feeTotal || 0).toLocaleString('en-IN')}</div></div>
+        <div class="meta-item"><div class="meta-lbl">बकाया फीस + खर्चा</div><div class="meta-val" style="color:${netDue > 0 ? 'var(--danger)' : 'var(--ok)'};">₹${netDue.toLocaleString('en-IN')}</div></div>
+      </div>
+      ${upiUri ? `
+        <div class="upi-box">
+          <div class="qr-frame" id="clientUpiQr"></div>
+          <div style="flex:1; min-width:170px;">
+            <div style="font-weight:800; font-size:0.95rem;">सीधे UPI से भुगतान करें</div>
+            <div style="font-size:0.82rem; color:var(--muted); margin:3px 0 10px;">UPI ID: <b>${esc(d.upi)}</b></div>
+            <a class="btn btn-primary" style="width:100%; min-height:40px; padding:8px 14px;" href="${upiUri}">Pay ₹${netDue.toLocaleString('en-IN')} via UPI</a>
+          </div>
+        </div>` : ''}
+    </div>
+
+    <div class="card">
+      <div style="font-weight:800; font-size:1rem;">${esc(d.advName || 'Adv. Ankur S. Rajvardhan')}</div>
+      <div style="font-size:0.84rem; color:var(--muted); margin:3px 0 12px;">${esc(d.advAddr || 'District & Sessions Court, Muzaffarnagar & Jansath')}</div>
+      <div class="row">
+        ${ph ? `<a class="btn btn-primary" href="tel:${esc(d.advPhone)}">कॉल करें</a>` : ''}
+        <a class="btn btn-wa" href="${ph ? `https://wa.me/${ph}?text=${encodeURIComponent(waMsg)}` : `https://wa.me/?text=${encodeURIComponent(waMsg)}`}" target="_blank">WhatsApp अधिवक्ता</a>
+      </div>
+      ${cloudParams ? `<button class="btn btn-soft" style="width:100%; margin-top:10px;" onclick="fetchLiveCloudCase(true)">ताज़ा अपडेट जाँचें (Refresh Live)</button>` : ''}
+    </div>
+  `;
+
+  if (upiUri) renderQR(document.getElementById('clientUpiQr'), upiUri);
+}
+
+// Initialize Client App from URL (?p=...&t=... OR #snap=...)
+(function initClientApp() {
+  const qs = new URLSearchParams(location.search);
+  const p = qs.get('p'), k = qs.get('k') || '', t = qs.get('t');
+
+  if (p && t) {
+    cloudParams = { p, k, t };
+    try { localStorage.setItem('asr_client_last_url', location.href); } catch (e) {}
+    fetchLiveCloudCase(false);
+    setInterval(() => fetchLiveCloudCase(true), 30000);
+    if ('Notification' in window && Notification.permission === 'default') {
+      window.addEventListener('pointerdown', () => Notification.requestPermission().catch(() => {}), { once: true });
+    }
+    return;
+  }
+
+  if (location.hash && location.hash.startsWith('#snap=')) {
+    try {
+      const b64 = decodeURIComponent(location.hash.slice(6));
+      clientData = JSON.parse(decodeBase64Utf8(b64));
+      document.getElementById('cSyncText').textContent = 'Snapshot';
+      try { localStorage.setItem('asr_client_last_snap', JSON.stringify(clientData)); } catch (e) {}
+      showCaseOrPin();
+      return;
+    } catch (e) {}
+  }
+
+  // Reopen last saved case when launched from Home Screen icon
+  try {
+    const lastUrl = localStorage.getItem('asr_client_last_url');
+    if (lastUrl && lastUrl.includes('?p=')) { location.replace(lastUrl); return; }
+    const lastSnap = localStorage.getItem('asr_client_last_snap');
+    if (lastSnap) { clientData = JSON.parse(lastSnap); document.getElementById('cSyncText').textContent = 'Saved'; showCaseOrPin(); return; }
+  } catch (e) {}
+
+  document.getElementById('cEmptyView').style.display = 'block';
+})();
+</script>
+</body>
+</html>
