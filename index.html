@@ -9,13 +9,14 @@
 <link rel="manifest" href="manifest.json" />
 <link rel="icon" type="image/png" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-192.png" />
-<link rel="stylesheet" href="style.css?v=12" />
+<link rel="stylesheet" href="style.css?v=14" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
 <body>
 
-<!-- Subtle GPU Liquid Aurora Moving Ambient Background -->
+<!-- 60fps 3D Floating Particles & Liquid Aurora Background -->
+<canvas id="advBg3dCanvas" class="no-print" aria-hidden="true"></canvas>
 <div class="aurora-bg no-print" aria-hidden="true">
   <div class="aurora-orb o1"></div>
   <div class="aurora-orb o2"></div>
@@ -420,26 +421,16 @@
       </div>
     </div>
 
-    <!-- STEP B: FREE REAL-TIME CLOUD SYNC & LIVE CLIENT APP (FIREBASE FIRESTORE) -->
+    <!-- 100% FREE GITHUB LIVE SYNC & CLIENT AUTO-UPDATE (ZERO COST, ZERO CARD) -->
     <div class="card">
       <div class="card-head">
-        <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg> Live Cloud Sync &amp; Client Auto-Update (Step B)</h2>
+        <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg> Free GitHub Live Sync (100% मुफ़्त)</h2>
         <span id="cloudStatusBadge" class="pill-tag">Local Mode</span>
       </div>
-      <p class="sub-note">मुफ़्त Google Firebase प्रोजेक्ट जोड़ते ही आपके फोन व लैपटॉप का डेटा ऑटोमेटिक सिंक होगा और तारीख बदलते ही <b>क्लाइंट के ऐप (`client.html`)</b> में 1 सेकंड में अपने आप अपडेट हो जाएगी।</p>
+      <p class="sub-note">बिना किसी पेड साइट या कार्ड के — बस अपने <b>GitHub Account</b> का मुफ़्त टोकन (केवल <code>gist</code> अनुमति वाला) एक बार डालें। तारीख या फीस बदलते ही क्लाइंट के 3D ऐप में 1–2 सेकंड में अपने आप अपडेट होगी और मोबाइल-लैपटॉप भी सिंक रहेंगे।</p>
 
-      <div class="row">
-        <div>
-          <label>Firebase Project ID (e.g., asr-smart-junior)</label>
-          <input type="text" id="fbProjectId" placeholder="console.firebase.google.com से Project ID" />
-        </div>
-        <div>
-          <label>Chamber Sync Code (Mobile + Laptop)</label>
-          <input type="text" id="fbChamberId" placeholder="e.g., rajvardhan-mzn" />
-        </div>
-      </div>
-      <label>Firebase Web API Key (Optional if rules open / Recommended)</label>
-      <input type="password" id="fbApiKey" placeholder="AIzaSy..." />
+      <label>GitHub Personal Access Token (केवल "gist" टिक किया हुआ टोकन)</label>
+      <input type="password" id="ghTokenInput" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" />
 
       <div class="row" style="margin-bottom:8px;">
         <button class="btn btn-primary btn-sm" onclick="connectAndSyncCloud()"><svg class="ico-svg sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Connect &amp; Sync Now</button>
@@ -888,6 +879,6 @@
   <button onclick="openTab('settings', this)"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
 </nav>
 
-<script src="app.js?v=12"></script>
+<script src="app.js?v=14"></script>
 </body>
 </html>
