@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.json" />
 <link rel="icon" type="image/png" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-192.png" />
-<link rel="stylesheet" href="style.css?v=14" />
+<link rel="stylesheet" href="style.css?v=16" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -122,7 +122,7 @@
         <button class="btn btn-primary btn-sm" onclick="openVisitingCardModal()"><svg class="ico-svg" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.8-1.6 2-2.2 3-2.2s2.2.6 3 2.2"/><path d="M14 9.5h4.5"/><path d="M14 13.5h3.5"/></svg> 3D Flip Cards</button>
         <button class="btn btn-soft btn-sm" onclick="openFileScanModal()"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M14 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8.5z"/><path d="M14 2.5v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg> Scan Doc / PDF</button>
       </div>
-      <button class="btn btn-outline btn-full btn-sm" onclick="openTab('settings', document.querySelectorAll('nav button')[4])"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg> Live Cloud &amp; Client Auto-Sync Settings</button>
+      <button class="btn btn-outline btn-full btn-sm" onclick="openTab('settings', document.querySelectorAll('nav button')[4])"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg> Chamber Cloud &amp; System Settings</button>
     </div>
 
     <div class="footer-brand">Creation Of Rajvardhan And Associates</div>
@@ -421,51 +421,53 @@
       </div>
     </div>
 
-    <!-- 100% FREE GITHUB LIVE SYNC & CLIENT AUTO-UPDATE (ZERO COST, ZERO CARD) -->
+    <!-- Unified PIN-Protected Admin Cloud & System Vault -->
     <div class="card">
       <div class="card-head">
-        <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg> Free GitHub Live Sync (100% मुफ़्त)</h2>
-        <span id="cloudStatusBadge" class="pill-tag">Local Mode</span>
-      </div>
-      <p class="sub-note">बिना किसी पेड साइट या कार्ड के — बस अपने <b>GitHub Account</b> का मुफ़्त टोकन (केवल <code>gist</code> अनुमति वाला) एक बार डालें। तारीख या फीस बदलते ही क्लाइंट के 3D ऐप में 1–2 सेकंड में अपने आप अपडेट होगी और मोबाइल-लैपटॉप भी सिंक रहेंगे।</p>
-
-      <label>GitHub Personal Access Token (केवल "gist" टिक किया हुआ टोकन)</label>
-      <input type="password" id="ghTokenInput" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" />
-
-      <div class="row" style="margin-bottom:8px;">
-        <button class="btn btn-primary btn-sm" onclick="connectAndSyncCloud()"><svg class="ico-svg sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Connect &amp; Sync Now</button>
-        <button class="btn btn-outline btn-sm" onclick="pullFromCloud()"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg> Pull to Device</button>
-      </div>
-      <div id="cloudDiagBox" class="diag-box"></div>
-    </div>
-
-    <!-- Admin AI Connection Hub -->
-    <div class="card">
-      <div class="card-head">
-        <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5l8 3.5v6c0 5.2-3.4 9.2-8 10.5-4.6-1.3-8-5.3-8-10.5V6l8-3.5z"/></svg> Admin Assistant Connection Hub</h2>
+        <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5l8 3.5v6c0 5.2-3.4 9.2-8 10.5-4.6-1.3-8-5.3-8-10.5V6l8-3.5z"/></svg> Admin Cloud &amp; System Vault</h2>
         <span id="lockBadge" class="pill-tag">Unlocked</span>
       </div>
+
       <div id="lockedSettingsView" style="display:none;">
-        <div class="alert-box alert-blue"><b>Admin configuration is hidden and locked with PIN.</b></div>
+        <div class="alert-box alert-blue"><b>Cloud Sync &amp; System configuration are securely hidden and locked with Admin PIN.</b></div>
         <div class="row">
-          <input type="password" id="unlockPinInput" maxlength="6" placeholder="Enter Admin PIN" style="margin:0;" />
+          <input type="password" id="unlockPinInput" maxlength="6" placeholder="Enter Admin PIN" style="margin:0;" onkeydown="if(event.key==='Enter') unlockAdminSettings()" />
           <button class="btn btn-primary" onclick="unlockAdminSettings()">Unlock</button>
         </div>
       </div>
 
       <div id="unlockedSettingsView">
+        <!-- PART 1: CHAMBER CLOUD SYNC (PROTECTED UNDER SAME ADMIN PIN) -->
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+          <b style="font-size:0.95rem; color:var(--text-strong); display:inline-flex; align-items:center; gap:6px;"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg> Chamber Cloud Sync &amp; Live Portal</b>
+          <span id="cloudStatusBadge" class="pill-tag">Local Mode</span>
+        </div>
+        <p class="sub-note" style="margin-bottom:10px;">अपना सुरक्षित Cloud Sync Token एक बार दर्ज करें। तारीख या फीस अपडेट होते ही क्लाइंट के VIP पोर्टल और आपके अन्य डिवाइस पर तुरंत सिंक हो जाएगा।</p>
+
+        <label>Chamber Cloud Sync Token</label>
+        <input type="password" id="ghTokenInput" placeholder="Enter encrypted cloud sync token..." />
+
+        <div class="row" style="margin-bottom:8px;">
+          <button class="btn btn-primary btn-sm" onclick="connectAndSyncCloud()"><svg class="ico-svg sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Connect &amp; Sync Now</button>
+          <button class="btn btn-outline btn-sm" onclick="pullFromCloud()"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg> Pull to Device</button>
+        </div>
+        <div id="cloudDiagBox" class="diag-box"></div>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:18px 0;" />
+
+        <!-- PART 2: ASSISTANT ENGINE KEYS (PROTECTED UNDER SAME ADMIN PIN) -->
         <label>App Display Title</label>
         <input type="text" id="brandInput" placeholder="ASR Smart Junior" />
 
         <label>Active Engine Priority</label>
         <select id="providerSelect" onchange="saveSettings()">
-          <option value="auto">Smart Auto-Failover (Primary → Groq Backup)</option>
-          <option value="google">Primary Key Only</option>
-          <option value="groq">Groq Ultra-Fast Only (1-Sec Speed)</option>
+          <option value="auto">Smart Auto-Failover (Primary → Secondary Backup)</option>
+          <option value="google">Primary Engine Only</option>
+          <option value="groq">Ultra-Fast Engine Only (1-Sec Speed)</option>
         </select>
 
-        <label>1. Primary Access Key (Google AI Studio)</label>
-        <input type="password" id="apiKeyInput" placeholder="AIzaSy..." />
+        <label>1. Primary Engine Access Key</label>
+        <input type="password" id="apiKeyInput" placeholder="Enter primary key..." />
 
         <label>Primary Model (Recommended: gemini-flash-latest)</label>
         <select id="modelSelect" onchange="toggleCustomModel()">
@@ -478,29 +480,29 @@
           <input type="text" id="customModelInput" placeholder="e.g., gemini-flash-latest" />
         </div>
 
-        <button class="btn btn-primary btn-full" style="margin-bottom:9px;" onclick="autoFindGoogleModel()"><svg class="ico-svg sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> 1-Tap Auto-Connect Working Google Model</button>
+        <button class="btn btn-primary btn-full" style="margin-bottom:9px;" onclick="autoFindGoogleModel()"><svg class="ico-svg sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> 1-Tap Auto-Connect Primary Engine</button>
         <div class="row" style="margin-bottom:10px;">
           <button class="btn btn-soft btn-sm" onclick="saveSettings()"><svg class="ico-svg sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Save</button>
           <button class="btn btn-outline btn-sm" onclick="testGoogleSelected()">Verify Selected</button>
         </div>
 
         <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
-        <label>2. Optional Free Backup Key — Groq (Auto-Detects Active Model)</label>
-        <input type="password" id="groqKeyInput" placeholder="gsk_..." />
+        <label>2. Secondary Backup Key (High-Speed Failover)</label>
+        <input type="password" id="groqKeyInput" placeholder="Enter backup key..." />
         <div class="row" style="margin-bottom:8px;">
           <select id="groqModelSelect" style="margin:0; flex:1.3;" onchange="saveSettings()">
-            <option value="auto">Auto-Detect Live Groq Model</option>
+            <option value="auto">Auto-Detect Fast Backup Model</option>
           </select>
-          <button class="btn btn-accent btn-sm" onclick="autoFindGroqModel()"><svg class="ico-svg sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Auto-Connect Groq</button>
+          <button class="btn btn-accent btn-sm" onclick="autoFindGroqModel()"><svg class="ico-svg sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Auto-Connect Backup</button>
         </div>
 
         <div id="diagBox" class="diag-box"></div>
 
         <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
-        <label>Lock Keys with 4-Digit Admin PIN</label>
+        <label>Lock Cloud Sync &amp; All Keys with Admin PIN</label>
         <div class="row">
-          <input type="password" id="setPinInput" maxlength="6" placeholder="e.g., 2468" style="margin:0;" />
-          <button class="btn btn-outline" onclick="lockAdminSettings()"><svg class="ico-svg sm" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Lock</button>
+          <input type="password" id="setPinInput" maxlength="6" placeholder="4-digit PIN (e.g., 2468)" style="margin:0;" />
+          <button class="btn btn-outline" onclick="lockAdminSettings()"><svg class="ico-svg sm" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Lock All</button>
         </div>
       </div>
     </div>
@@ -879,6 +881,6 @@
   <button onclick="openTab('settings', this)"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
 </nav>
 
-<script src="app.js?v=14"></script>
+<script src="app.js?v=16"></script>
 </body>
 </html>

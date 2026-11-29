@@ -1,9 +1,9 @@
-const CACHE_NAME = 'asr-smart-junior-v14';
+const CACHE_NAME = 'asr-smart-junior-v16';
 const ASSETS = [
   './',
   './index.html',
-  './style.css?v=14',
-  './app.js?v=14',
+  './style.css?v=16',
+  './app.js?v=16',
   './manifest.json',
   './client.html',
   './client-manifest.json',
@@ -252,7 +252,7 @@ self.addEventListener('fetch', (e) => {
   }
   if (e.request.method !== 'GET' || url.origin !== self.location.origin) return;
   e.respondWith(
-    fetch(e.request).then((res) => {
+    fetch(e.request, { cache: 'no-store' }).then((res) => {
       if (res && res.status === 200) {
         const copy = res.clone();
         caches.open(CACHE_NAME).then((cache) => cache.put(e.request, copy));

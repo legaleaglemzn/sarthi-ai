@@ -1,10 +1,10 @@
 /* ==========================================================================
-   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v14.0 — STEP A + B)
+   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v16.0 — STEP A + B)
    Creation Of Rajvardhan And Associates
    - Step A: 3D Tilt/Gyro, 180° 3D Flip Visiting Cards (4 Designs + vCard QR),
              Soft Haptics, UPI QR in Statements, 1-Tap Court Drafts & Vakalatnama,
              Sec. 4 Limitation Act Holiday-Aware Calculator
-   - Step B: 100% Free GitHub Gist Live Sync (Zero Cost, Zero Card) (Mobile <-> Laptop + Instant
+   - Step B: Chamber Encrypted Cloud Sync Engine (Mobile <-> Laptop + Instant
              Auto-Updating Client Companion PWA `client.html` + Zero-Config Snapshot)
    - Preserves: 5 Themes, Temple Bell + SW Tray Alerts, Client Dropdown + Misc,
                 Bulk 50-100 Case Dictation, 2:00 PM Coral Alert, 1-Sec Streaming AI
@@ -370,7 +370,14 @@ function confirmExitApp() { allowRealExit = true; document.getElementById('exitC
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  navigator.serviceWorker.register('./sw.js').then(async (reg) => {
+  let _swRefreshing = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (_swRefreshing) return;
+    _swRefreshing = true;
+    location.reload();
+  });
+  navigator.serviceWorker.register('./sw.js?v=16', { updateViaCache: 'none' }).then(async (reg) => {
+    try { reg.update(); } catch (e) {}
     try {
       if ('periodicSync' in reg) {
         const st = await navigator.permissions.query({ name: 'periodic-background-sync' });
@@ -536,7 +543,7 @@ function checkDueRemindersNow() {
 setInterval(checkDueRemindersNow, 15000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { renderDashboard(); renderDemandAndQueues(); checkDueRemindersNow(); } });
 
-// ==================== 8. 100% FREE GITHUB GIST LIVE SYNC & CLIENT AUTO-UPDATE ====================
+// ==================== 8. CHAMBER CLOUD SYNC & LIVE CLIENT AUTO-UPDATE ====================
 const CHAMBER_GIST_FILE = 'asr_smart_junior_chamber_db.json';
 const CLIENT_GIST_FILE = 'case.json';
 
@@ -548,7 +555,7 @@ function updateCloudBadge(ok = null) {
   const badge = document.getElementById('cloudStatusBadge'), dot = document.getElementById('headerCloudDot');
   const live = ok !== null ? ok : isCloudConfigured();
   if (badge) {
-    badge.textContent = live ? (settings.ghUsername ? `GitHub Live (@${settings.ghUsername})` : 'GitHub Live') : 'Local Mode';
+    badge.textContent = live ? 'Cloud Active' : 'Local Mode';
     badge.className = 'pill-tag ' + (live ? 'saved' : '');
   }
   if (dot) dot.classList.toggle('live', live);
@@ -567,9 +574,9 @@ async function ghApiFetch(url, options = {}) {
   if (!res.ok) {
     let em = '';
     try { const j = await res.json(); em = j?.message || ''; } catch (e) {}
-    if (res.status === 401) throw new Error('GitHub टोकन गलत या एक्सपायर है — कृपया नया टोकन पेस्ट करें।');
-    if (res.status === 403 || res.status === 404) throw new Error(`GitHub अनुमति त्रुटि (${res.status}): सुनिश्चित करें कि टोकन बनाते समय "gist" बॉक्स टिक किया गया था। ${em}`);
-    throw new Error(`GitHub Error (${res.status}): ${em}`);
+    if (res.status === 401) throw new Error('Cloud Sync Token गलत या एक्सपायर है — कृपया सही टोकन पेस्ट करें।');
+    if (res.status === 403 || res.status === 404) throw new Error(`Cloud Sync अनुमति त्रुटि (${res.status}): कृपया टोकन की अनुमति जाँचें। ${em}`);
+    throw new Error(`Cloud Sync Error (${res.status}): ${em}`);
   }
   return res.json();
 }
@@ -732,8 +739,8 @@ async function connectAndSyncCloud() {
   storeSet('sarthi_v3_settings', settings);
 
   const diag = document.getElementById('cloudDiagBox'); diag.style.display = 'block';
-  if (!settings.ghToken) { diag.innerHTML = 'कृपया ऊपर अपना GitHub Token (<code>ghp_...</code>) पेस्ट करें।'; return; }
-  diag.innerHTML = 'आपके GitHub खाते की जाँच हो रही है और सारा डेटा सिंक किया जा रहा है...';
+  if (!settings.ghToken) { diag.innerHTML = 'कृपया ऊपर अपना Cloud Sync Token पेस्ट करें।'; return; }
+  diag.innerHTML = 'क्लाउड सर्वर से कनेक्ट किया जा रहा है और सारा डेटा सिंक हो रहा है...';
 
   try {
     const user = await ghApiFetch('https://api.github.com/user');
@@ -748,8 +755,8 @@ async function connectAndSyncCloud() {
     }
 
     updateCloudBadge(true);
-    diag.innerHTML = `<b style="color:var(--ok);">100% मुफ़्त GitHub Live Sync चालू हो गया!</b><br>खाता: <b>@${escapeHtml(settings.ghUsername)}</b> • सारा चैंबर डेटा व ${sharedCases.length} लाइव क्लाइंट पोर्टल अपडेट हो गए। अब आप जैसे ही अगली तारीख या फीस बदलेंगे, क्लाइंट के फोन में अपने आप अपडेट हो जाएगी।`;
-    showToast(`GitHub Live Active (@${settings.ghUsername})!`);
+    diag.innerHTML = `<b style="color:var(--ok);">Chamber Cloud Sync चालू हो गया!</b><br>सारा चैंबर डेटा व ${sharedCases.length} लाइव क्लाइंट पोर्टल सिंक हो गए। अब अगली तारीख या फीस बदलते ही क्लाइंट के VIP पोर्टल में अपने आप अपडेट हो जाएगी।`;
+    showToast('Chamber Cloud Sync Active!');
   } catch (e) {
     updateCloudBadge(false);
     diag.innerHTML = `<b style="color:var(--danger);">कनेक्शन त्रुटि:</b> ${escapeHtml(e.message)}`;
@@ -761,14 +768,14 @@ async function pullFromCloud() {
   storeSet('sarthi_v3_settings', settings);
 
   const diag = document.getElementById('cloudDiagBox'); diag.style.display = 'block';
-  if (!settings.ghToken) { diag.innerHTML = 'पहले अपना GitHub Token पेस्ट करें।'; return; }
-  diag.innerHTML = 'आपके GitHub से ताज़ा चैंबर डेटा लाया जा रहा है...';
+  if (!settings.ghToken) { diag.innerHTML = 'पहले अपना Cloud Sync Token पेस्ट करें।'; return; }
+  diag.innerHTML = 'क्लाउड से ताज़ा चैंबर डेटा लाया जा रहा है...';
 
   try {
     const user = await ghApiFetch('https://api.github.com/user');
     settings.ghUsername = user.login || '';
     const gid = await findExistingChamberGistId();
-    if (!gid) { diag.innerHTML = 'इस GitHub खाते पर अभी कोई सिंक किया हुआ चैंबर डेटा नहीं मिला। पहले मुख्य फोन से "Connect & Sync Now" दबाएँ।'; return; }
+    if (!gid) { diag.innerHTML = 'क्लाउड पर अभी कोई सिंक किया हुआ चैंबर डेटा नहीं मिला। पहले मुख्य डिवाइस से "Connect & Sync Now" दबाएँ।'; return; }
 
     const gist = await ghApiFetch(`https://api.github.com/gists/${encodeURIComponent(gid)}`);
     const fObj = gist?.files?.[CHAMBER_GIST_FILE];
@@ -794,8 +801,8 @@ async function pullFromCloud() {
 
     refreshClientDropdowns(); renderDashboard(); renderDemandAndQueues(); render7DayCourtPreview(); renderDiary(); renderAccountsAll(); renderBareActs(); render2027Calendar();
     syncRemindersToSW(); updateCloudBadge(true);
-    diag.innerHTML = `<b style="color:var(--ok);">सारा डेटा GitHub (@${escapeHtml(settings.ghUsername)}) से इस डिवाइस पर आ गया!</b>`;
-    showToast('Pulled from GitHub!');
+    diag.innerHTML = `<b style="color:var(--ok);">क्लाउड से सारा चैंबर डेटा इस डिवाइस पर आ गया!</b>`;
+    showToast('Cloud Data Synced to Device!');
   } catch (e) {
     diag.innerHTML = `<b style="color:var(--danger);">Pull Failed:</b> ${escapeHtml(e.message)}`;
   }
@@ -831,15 +838,15 @@ function rebuildClientShareLink() {
 
   if (isCloudConfigured() && t.clientGistId) {
     url = `${base}client.html?g=${encodeURIComponent(t.clientGistId)}`;
-    ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>100% Free GitHub Live Auto-Update Active:</b> आप जैसे ही अपने ऐप में तारीख या फीस बदलेंगे, क्लाइंट के फोन वाले ऐप में अपने आप अपडेट हो जाएगी।</div>`;
+    ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Live Cloud Auto-Update Active:</b> आप जैसे ही अपने ऐप में तारीख या फीस बदलेंगे, क्लाइंट के फोन वाले ऐप में अपने आप अपडेट हो जाएगी।</div>`;
   } else if (isCloudConfigured()) {
     const snap = encodeBase64Utf8(JSON.stringify(payload));
     url = `${base}client.html#snap=${encodeURIComponent(snap)}`;
-    ban.innerHTML = `<div class="alert-box alert-blue" style="padding:10px 13px; font-size:0.84rem;"><b>GitHub Live लिंक तैयार हो रहा है...</b> (यदि न बदले तो ऊपर "Update Live Now" दबाएँ)</div>`;
+    ban.innerHTML = `<div class="alert-box alert-blue" style="padding:10px 13px; font-size:0.84rem;"><b>Live लिंक तैयार हो रहा है...</b> (यदि न बदले तो ऊपर "Update Live Now" दबाएँ)</div>`;
   } else {
     const snap = encodeBase64Utf8(JSON.stringify(payload));
     url = `${base}client.html#snap=${encodeURIComponent(snap)}`;
-    ban.innerHTML = `<div class="alert-box alert-violet" style="padding:10px 13px; font-size:0.84rem;"><b>Instant Mode Active:</b> यह लिंक अभी तुरंत काम करेगा। ऑटोमेटिक लाइव अपडेट के लिए Settings में अपना मुफ़्त GitHub Token डालें।</div>`;
+    ban.innerHTML = `<div class="alert-box alert-violet" style="padding:10px 13px; font-size:0.84rem;"><b>Instant Mode Active:</b> यह लिंक अभी तुरंत काम करेगा। ऑटोमेटिक लाइव अपडेट के लिए Admin Vault में Cloud Sync चालू करें।</div>`;
   }
 
   document.getElementById('csLinkInput').value = url;
@@ -853,14 +860,14 @@ async function publishSingleCaseToCloud(silent = false) {
 
   if (!isCloudConfigured()) {
     rebuildClientShareLink();
-    if (!silent) showToast('ऑटो-अपडेट के लिए Settings में अपना मुफ़्त GitHub Token डालें।');
+    if (!silent) showToast('ऑटो-अपडेट के लिए Admin Vault में Cloud Sync चालू करें।');
     return;
   }
   try {
     await publishCaseGistToGitHub(t, true);
     await saveChamberToGitHub();
     rebuildClientShareLink();
-    if (!silent) showToast('GitHub Live क्लाइंट पोर्टल अपडेट हो गया!');
+    if (!silent) showToast('लाइव क्लाइंट पोर्टल अपडेट हो गया!');
   } catch (e) {
     rebuildClientShareLink();
     if (!silent) showToast(e.message);
@@ -1910,7 +1917,7 @@ async function checkIncomingShare() {
 
 // ==================== 19. SETTINGS, LOCK & BACKUP ====================
 function renderLockState() { const locked = Boolean(settings.isLocked && settings.adminPin); document.getElementById('lockedSettingsView').style.display = locked ? 'block' : 'none'; document.getElementById('unlockedSettingsView').style.display = locked ? 'none' : 'block'; document.getElementById('lockBadge').textContent = locked ? 'Locked' : 'Unlocked'; }
-function lockAdminSettings() { saveSettings(); const pin = document.getElementById('setPinInput').value.trim(); if (pin.length < 4) { showToast('Enter at least a 4-digit PIN.'); return; } settings.adminPin = pin; settings.isLocked = true; storeSet('sarthi_v3_settings', settings); document.getElementById('setPinInput').value = ''; renderLockState(); showToast('Keys locked!'); }
+function lockAdminSettings() { saveSettings(); const typed = document.getElementById('setPinInput').value.trim(); const pin = typed || settings.adminPin || ''; if (pin.length < 4) { showToast('Enter at least a 4-digit PIN.'); return; } settings.adminPin = pin; settings.isLocked = true; storeSet('sarthi_v3_settings', settings); document.getElementById('setPinInput').value = ''; renderLockState(); showToast('Cloud Sync & Admin Keys locked!'); }
 function unlockAdminSettings() { if (document.getElementById('unlockPinInput').value.trim() === settings.adminPin) { settings.isLocked = false; storeSet('sarthi_v3_settings', settings); document.getElementById('unlockPinInput').value = ''; renderLockState(); showToast('Unlocked.'); } else { showToast('Incorrect PIN!'); } }
 function toggleCustomModel() { document.getElementById('customModelBox').style.display = document.getElementById('modelSelect').value === 'custom' ? 'block' : 'none'; }
 function updateHeader() { document.getElementById('brandTitle').textContent = settings.brandName || 'ASR Smart Junior'; }
@@ -1919,6 +1926,7 @@ function saveSettings() {
   settings.provider = document.getElementById('providerSelect').value;
   settings.apiKey = cleanKey(document.getElementById('apiKeyInput').value);
   settings.groqKey = cleanKey(document.getElementById('groqKeyInput').value);
+  const ghEl = document.getElementById('ghTokenInput'); if (ghEl) settings.ghToken = cleanKey(ghEl.value);
   settings.model = document.getElementById('modelSelect').value;
   settings.customModel = document.getElementById('customModelInput').value.trim();
   settings.groqModel = document.getElementById('groqModelSelect').value || 'auto';
