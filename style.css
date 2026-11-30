@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ASR SMART JUNIOR — WORLD-CLASS 3D ENTERPRISE DESIGN SYSTEM (v20.0)
+   ASR SMART JUNIOR — WORLD-CLASS 3D ENTERPRISE DESIGN SYSTEM (v21.0)
    Creation Of Rajvardhan And Associates
    - 5 Curated Themes (2 Positive Light + 3 Luxury Dark)
    - Subtle GPU Liquid Aurora Moving Ambient Background
@@ -909,4 +909,110 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
   height: 18px;
   margin: 0;
   flex-shrink: 0;
+}
+
+/* ==========================================================================
+   v21.0 QUANTUM CHAMBER OS — NEXT-GEN SPATIAL GLASS, TELEMETRY & FEE BADGES
+   ========================================================================== */
+.cmd-telemetry-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  border-radius: 18px;
+  background: var(--surface);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  font-size: 0.78rem;
+  font-weight: 700;
+  flex-wrap: wrap;
+}
+.tel-clock {
+  font-family: 'Sora', monospace;
+  font-weight: 800;
+  color: var(--text-strong);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.tel-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 10px var(--ok);
+  animation: telBeat 1.8s infinite;
+}
+@keyframes telBeat { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.4); opacity: 0.45; } }
+
+.tel-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.tel-chip {
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.71rem;
+  font-weight: 800;
+}
+.tel-chip.live {
+  background: var(--ok-bg);
+  color: var(--ok-text);
+  border-color: transparent;
+}
+
+/* Enhanced Spatial Glass Depth for Cards & KPIs */
+.card {
+  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.kpi-box {
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.q-tile {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-xs), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+
+/* Live Fee Summary Pill right inside Case Cards */
+.fee-case-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 9px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  margin-top: 2px;
+  cursor: pointer;
+}
+.fee-case-pill.due {
+  background: var(--err-bg);
+  color: var(--danger);
+  border: 1px solid var(--err-border);
+}
+.fee-case-pill.paid {
+  background: var(--ok-bg);
+  color: var(--ok-text);
+  border: 1px solid transparent;
+}
+.fee-case-pill.none {
+  background: var(--surface-soft);
+  color: var(--muted);
+  border: 1px dashed var(--border-strong);
+}
+
+/* Elevated Modal Spatial Surface */
+.modal-box {
+  box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }

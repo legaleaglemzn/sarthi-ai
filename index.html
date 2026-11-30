@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.json" />
 <link rel="icon" type="image/png" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-192.png" />
-<link rel="stylesheet" href="style.css?v=20" />
+<link rel="stylesheet" href="style.css?v=21" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -60,6 +60,15 @@
 
   <!-- ==================== TAB 1: EXECUTIVE HOME ==================== -->
   <section id="tab-home" class="tab-panel active">
+
+    <div class="cmd-telemetry-bar no-print">
+      <div class="tel-clock"><span class="tel-pulse"></span><span id="liveChamberClock">--:--</span></div>
+      <div class="tel-pills">
+        <span class="tel-chip" id="telPortalsCount">Portals: 0</span>
+        <span class="tel-chip" id="telSyncState">Local</span>
+        <button type="button" class="btn btn-soft btn-sm" style="min-height:28px; padding:3px 9px; font-size:0.71rem;" onclick="forceSyncAllPortalsNow()">Sync All</button>
+      </div>
+    </div>
 
     <div class="kpi-grid no-print">
       <div class="kpi-box tilt-3d" onclick="open7DayViewModal()">
@@ -903,6 +912,43 @@
   </div>
 </div>
 
+<div class="modal-bg no-print" id="editFeeModal">
+  <div class="modal-box">
+    <div class="card-head"><h2><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> Edit Fee &amp; Live Sync Client</h2><button class="btn btn-soft btn-sm" onclick="closeModal('editFeeModal')"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg></button></div>
+    <p id="edFeeTitle" style="font-weight:800; margin:0 0 8px 0;"></p>
+    <label>Link to Exact Court Case (ताकि क्लाइंट पोर्टल पर तुरंत अपडेट हो)</label>
+    <select id="edFeeCaseSelect"></select>
+    <div class="row">
+      <div><label>Agreed Total Fee (तय कुल फीस ₹)</label><input type="number" id="edFeeTotal" /></div>
+      <div><label>Total Received Fee (कुल प्राप्त फीस ₹)</label><input type="number" id="edFeeRec" /></div>
+    </div>
+    <div class="row">
+      <div><label>Payment Mode</label><select id="edFeeMode"><option value="Cash">Cash</option><option value="UPI">UPI / GPay / PhonePe</option><option value="Bank Transfer">Bank Transfer</option><option value="Cheque">Cheque</option></select></div>
+      <div><label>WhatsApp Phone</label><input type="tel" id="edFeePhone" /></div>
+    </div>
+    <label>Note / Stage</label><input type="text" id="edFeeNote" />
+    <button class="btn btn-primary btn-full" onclick="saveEditFee()"><svg class="ico-svg sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Save &amp; Push Live to Client Portal</button>
+  </div>
+</div>
+
+<div class="modal-bg no-print" id="caseFeeQuickModal">
+  <div class="modal-box">
+    <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M16 12h5.5"/><circle cx="16.5" cy="12" r="1"/></svg> Live Case Fee Update</h2><button class="btn btn-soft btn-sm" onclick="closeModal('caseFeeQuickModal')"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg></button></div>
+    <p id="cfqTitle" style="font-weight:800; margin:0 0 6px 0;"></p>
+    <div id="cfqCurrentSummary" class="alert-box alert-blue" style="padding:10px 13px; font-size:0.86rem; margin-bottom:12px;"></div>
+    <div class="row">
+      <div><label>Agreed Total Fee (तय कुल फीस ₹)</label><input type="number" id="cfqTotal" placeholder="e.g., 25000" /></div>
+      <div><label>New Payment Received Today (आज प्राप्त ₹)</label><input type="number" id="cfqAddPaid" placeholder="e.g., 5000 (या 0)" /></div>
+    </div>
+    <div class="row">
+      <div><label>Payment Mode</label><select id="cfqMode"><option value="Cash">Cash</option><option value="UPI">UPI / GPay / PhonePe</option><option value="Bank Transfer">Bank Transfer</option><option value="Cheque">Cheque</option></select></div>
+      <div><label>Date</label><input type="date" id="cfqDate" /></div>
+    </div>
+    <label>Note (Optional)</label><input type="text" id="cfqNote" placeholder="e.g., 2nd Installment / Bail Fee" />
+    <button class="btn btn-primary btn-full" id="cfqSaveBtn" onclick="saveQuickCaseFee()"><svg class="ico-svg sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Update Fee &amp; Sync Client Instantly</button>
+  </div>
+</div>
+
 <div class="modal-bg no-print" id="caseDocsModal">
   <div class="modal-box">
     <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg> Case Offline Files Locker</h2><button class="btn btn-soft btn-sm" onclick="closeModal('caseDocsModal')"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg></button></div>
@@ -954,6 +1000,6 @@
   <button onclick="openTab('settings', this)"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
 </nav>
 
-<script src="app.js?v=20"></script>
+<script src="app.js?v=21"></script>
 </body>
 </html>

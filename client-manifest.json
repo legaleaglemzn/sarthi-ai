@@ -1,13 +1,13 @@
 {
   "name": "Rajvardhan & Associates — VIP Case Portal",
   "short_name": "Case Portal",
-  "description": "Authorized Encrypted Live Case Tracker & Official Chamber Desk — Rajvardhan And Associates",
-  "start_url": "./client.html?v=20",
+  "description": "Authorized Encrypted Live Case Portal & Sovereign Legal Desk — Rajvardhan And Associates",
+  "start_url": "./client.html?v=21",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#060812",
-  "theme_color": "#0F172A",
+  "background_color": "#030610",
+  "theme_color": "#081229",
   "lang": "hi-IN",
   "icons": [
     {

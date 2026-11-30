@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v20.0 — STEP A + B)
+   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v21.0 — STEP A + B)
    Creation Of Rajvardhan And Associates
    - Step A: 3D Tilt/Gyro, 180° 3D Flip Visiting Cards (4 Designs + vCard QR),
              Soft Haptics, UPI QR in Statements, 1-Tap Court Drafts & Vakalatnama,
@@ -125,7 +125,7 @@ let activeTab = 'home', diaryFilter = 'all', actCategoryFilter = 'all';
 let modalTaskId = null, editTaskId = null, activeFeePayId = null, activeCaseDocsId = null, pendingBareActId = null;
 let sharedFilesBuffer = [], deferredInstallPrompt = null, savedPdfIds = new Set(), bulkParsedCases = [];
 let calMonth = 0, selectedCalIso = '2027-01-26', pageTimers = [];
-let activeClientShareCaseId = null, clientShareMode = 'single', activeOfficialMsgCaseId = null, portfolioDirty = false, _pfDebounce = null;
+let activeClientShareCaseId = null, clientShareMode = 'single', activeOfficialMsgCaseId = null, portfolioDirty = false, _pfDebounce = null, editFeeId = null, quickCaseFeeId = null;
 let clientPortfolios = storeGet('asr_v18_portfolios', {});
 let ntfyLastTsMap = storeGet('asr_v18_ntfy_ts', {});
 
@@ -378,7 +378,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     _swRefreshing = true;
     location.reload();
   });
-  navigator.serviceWorker.register('./sw.js?v=20', { updateViaCache: 'none' }).then(async (reg) => {
+  navigator.serviceWorker.register('./sw.js?v=21', { updateViaCache: 'none' }).then(async (reg) => {
     try { reg.update(); } catch (e) {}
     try {
       if ('periodicSync' in reg) {
@@ -708,17 +708,32 @@ async function saveChamberToGitHub() {
   return created.id;
 }
 
-async function buildClientCaseItem(t, overrideEncKey = null) {
-  ensureCaseSecurityKeys(t);
-  const matchNames = new Set([t.title, t.person].filter(Boolean).map(x => x.trim().toLowerCase()));
-  const casePh = cleanPhone(t.phone);
-  const myFees = feeLedger.filter(f => {
-    if (f.client && matchNames.has(f.client.trim().toLowerCase())) return true;
-    if (casePh && casePh.length >= 10 && cleanPhone(f.phone) === casePh) return true;
+
+// ==================== 8A. DETERMINISTIC CASE-TO-FEE LINKING & LIVE SYNC ====================
+function normalizeMatchStr(s) {
+  return String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+}
+
+function getFeesForCase(t) {
+  if (!t) return [];
+  const tId = Number(t.id);
+  const tTitle = normalizeMatchStr(t.title);
+  const tPerson = normalizeMatchStr(t.person);
+  const tPh = cleanPhone(t.phone);
+  return feeLedger.filter(f => {
+    if (!f) return false;
+    // 1. If fee is explicitly linked to a specific caseId, honor that exact link!
+    if (f.caseId) return Number(f.caseId) === tId;
+    // 2. Otherwise match by exact title or client person name or phone
+    const fc = normalizeMatchStr(f.client);
+    if (fc && ((tTitle && fc === tTitle) || (tPerson && fc === tPerson))) return true;
+    if (tPh && tPh.length >= 10 && cleanPhone(f.phone) === tPh) return true;
     return false;
   });
+}
 
-  // STRICT CLIENT PRIVACY: ONLY Professional Fees (Total, Paid, Balance Due) — ZERO Case Expenses!
+function getFeeSummaryForCase(t) {
+  const myFees = getFeesForCase(t);
   const feeTotal = myFees.reduce((s, f) => s + Number(f.totalFee || 0), 0);
   const feeRec = myFees.reduce((s, f) => s + Number(f.receivedFee || 0), 0);
   const feeDue = Math.max(0, feeTotal - feeRec);
@@ -726,7 +741,120 @@ async function buildClientCaseItem(t, overrideEncKey = null) {
     (f.payments && f.payments.length)
       ? f.payments.map(p => ({ date: p.date, amt: Number(p.amt || 0), mode: p.mode || 'Cash' }))
       : (Number(f.receivedFee || 0) > 0 ? [{ date: f.date, amt: Number(f.receivedFee), mode: f.mode || 'Cash' }] : [])
-  ).slice(-10);
+  ).slice(-12);
+  return { myFees, feeTotal, feeRec, feeDue, feePayments };
+}
+
+function findCasesMatchingFee(caseId, clientName, phone) {
+  const matched = new Map();
+  if (caseId) {
+    const exact = tasks.find(x => Number(x.id) === Number(caseId) && x.type === 'court');
+    if (exact) matched.set(exact.id, exact);
+  }
+  const low = normalizeMatchStr(clientName);
+  const ph = cleanPhone(phone);
+  for (const t of tasks) {
+    if (t.type !== 'court') continue;
+    const tt = normalizeMatchStr(t.title), tp = normalizeMatchStr(t.person);
+    if (low && ((tt && (tt === low || tt.includes(low) || low.includes(tt))) || (tp && (tp === low || tp.includes(low) || low.includes(tp))))) {
+      matched.set(t.id, t);
+    } else if (ph && ph.length >= 10 && cleanPhone(t.phone) === ph) {
+      matched.set(t.id, t);
+    }
+  }
+  return [...matched.values()];
+}
+
+// INSTANT LIVE FEE PUSH TO ALL MATCHING CASE GISTS + MULTI-CASE PORTFOLIOS + CLIENT DROP-DOWN NOTIFICATION!
+async function syncFeeUpdateToClients(caseId = null, clientName = null, phone = null) {
+  const telSync = document.getElementById('telSyncState');
+  if (!isCloudConfigured()) {
+    if (telSync) { telSync.textContent = 'Local Only'; telSync.className = 'tel-chip'; }
+    showToast('फीस सेव हुई! क्लाइंट पोर्टल पर लाइव अपडेट हेतु Settings → Admin Vault में Cloud Sync चालू करें।');
+    return;
+  }
+  if (telSync) { telSync.textContent = 'Syncing Fees...'; telSync.className = 'tel-chip'; }
+  const matchedCases = findCasesMatchingFee(caseId, clientName, phone);
+  let syncedCount = 0;
+
+  try {
+    // 1. Update every matching single case gist + fire instant encrypted fee_update push with live amounts!
+    for (const c of matchedCases) {
+      ensureCaseSecurityKeys(c);
+      const sum = getFeeSummaryForCase(c);
+      const feeEvt = {
+        type: 'fee_update',
+        caseId: String(c.id),
+        caseTitle: c.title,
+        feeTotal: sum.feeTotal,
+        feeRec: sum.feeRec,
+        feeDue: sum.feeDue,
+        feePayments: sum.feePayments,
+        at: new Date().toISOString()
+      };
+      if (c.clientGistId) {
+        await publishCaseGistToGitHub(c, false);
+        syncedCount++;
+      }
+      await pushEncryptedSignalToClient(c.channelId, c.encKey, feeEvt);
+      await syncPortfoliosContainingCase(c.id, feeEvt);
+    }
+
+    // 2. Safety net: if no exact case matched (e.g., renamed client or deleted fee), refresh all live shared gists & portfolios!
+    if (!matchedCases.length) {
+      for (const c of tasks.filter(x => x.type === 'court' && x.clientGistId)) {
+        await publishCaseGistToGitHub(c, false);
+        syncedCount++;
+      }
+      for (const [pKey, pf] of Object.entries(clientPortfolios || {})) {
+        if (pf && pf.gistId && Array.isArray(pf.caseIds) && pf.caseIds.length) {
+          await publishPortfolioToGitHub(pKey, pf.caseIds, pf.pin || '', false);
+          await pushEncryptedSignalToClient(pf.channelId, pf.encKey, { type: 'refresh', at: new Date().toISOString() });
+        }
+      }
+    }
+
+    await saveChamberToGitHub();
+    updateCloudBadge(true);
+    updateTelemetryStrip();
+    showToast(`✔ फीस अपडेट + क्लाइंट पोर्टल लाइव सिंक हो गया!`);
+  } catch (e) {
+    if (telSync) { telSync.textContent = 'Sync Retry'; telSync.className = 'tel-chip'; }
+    showToast('फीस लोकल सेव हुई — क्लाउड सिंक त्रुटि: ' + e.message);
+  }
+}
+
+async function forceSyncAllPortalsNow() {
+  if (!isCloudConfigured()) { showToast('पहले Settings → Admin Vault में Cloud Sync Token कनेक्ट करें।'); return; }
+  showToast('सभी लाइव क्लाइंट पोर्टल सिंक किए जा रहे हैं...');
+  try {
+    await saveChamberToGitHub();
+    let cnt = 0;
+    for (const c of tasks.filter(x => x.type === 'court' && x.clientGistId)) {
+      await publishCaseGistToGitHub(c, false);
+      const sum = getFeeSummaryForCase(c);
+      await pushEncryptedSignalToClient(c.channelId, c.encKey, { type: 'fee_update', caseId: String(c.id), caseTitle: c.title, feeTotal: sum.feeTotal, feeRec: sum.feeRec, feeDue: sum.feeDue, feePayments: sum.feePayments, at: new Date().toISOString() });
+      cnt++;
+    }
+    for (const [pKey, pf] of Object.entries(clientPortfolios || {})) {
+      if (pf && pf.gistId && Array.isArray(pf.caseIds) && pf.caseIds.length) {
+        await publishPortfolioToGitHub(pKey, pf.caseIds, pf.pin || '', false);
+        await pushEncryptedSignalToClient(pf.channelId, pf.encKey, { type: 'refresh', at: new Date().toISOString() });
+        cnt++;
+      }
+    }
+    updateCloudBadge(true);
+    updateTelemetryStrip();
+    showToast(`✔ ${cnt} लाइव पोर्टल व चैंबर डेटा सफलतापूर्वक सिंक हो गए!`);
+  } catch (e) {
+    showToast('Sync Error: ' + e.message);
+  }
+}
+
+async function buildClientCaseItem(t, overrideEncKey = null) {
+  ensureCaseSecurityKeys(t);
+  // STRICT CLIENT PRIVACY: ONLY Professional Fees (Total, Paid, Balance Due) — ZERO Case Expenses!
+  const { feeTotal, feeRec, feeDue, feePayments } = getFeeSummaryForCase(t);
 
   const encKeyToUse = overrideEncKey || t.encKey;
   const encMsgs = await e2eEncryptObj((t.officialMessages || []).slice(-40), encKeyToUse);
@@ -1151,7 +1279,8 @@ async function rebuildClientShareLink() {
     const pf = clientPortfolios[pKey];
     const selIds = getSelectedPortfolioCaseIds(t);
     if (isCloudConfigured() && pf && pf.gistId) {
-      url = `${base}client.html?v=20&p=${encodeURIComponent(pf.gistId)}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
+      url = `${base}client.html?v=21&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Strict Multi-Case Portal (${selIds.length} केस):</b> क्लाइंट को <b>केवल ऊपर टिक किए हुए ${selIds.length} मुकदमे</b> ही दिखेंगे—कोई अन्य केस नहीं।</div>`;
     } else {
       const items = [];
@@ -1160,17 +1289,18 @@ async function rebuildClientShareLink() {
         if (cObj) items.push(await buildClientCaseItem(cObj));
       }
       const snap = encodeBase64Utf8(JSON.stringify({ isPortfolio: true, pin: t.clientPin || '', firm: 'Rajvardhan & Associates', advName: settings.vcAdvName, advRole: settings.vcRole, advPhone: settings.vcPhone, advAddr: settings.vcAddr, upi: (settings.vcUpi || '').trim(), cases: items }));
-      url = `${base}client.html?v=20#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=21#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-violet" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Link (${selIds.length} केस):</b> ${isCloudConfigured() ? 'लाइव पोर्टल सेव हो रहा है...' : 'ऑटो-अपडेट हेतु Admin Vault में Cloud Sync चालू करें।'}</div>`;
     }
   } else {
     if (isCloudConfigured() && t.clientGistId) {
-      url = `${base}client.html?v=20&g=${encodeURIComponent(t.clientGistId)}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
+      url = `${base}client.html?v=21&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> केवल यही एक केस (${escapeHtml(t.title)}) क्लाइंट व सभी 5–10 मुलजिमों को लाइव दिखेगा।</div>`;
     } else {
       const payload = await buildClientCaseItem(t);
       const snap = encodeBase64Utf8(JSON.stringify(payload));
-      url = `${base}client.html?v=20#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=21#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-blue" style="padding:10px 13px; font-size:0.84rem;"><b>${isCloudConfigured() ? 'Live लिंक तैयार हो रहा है...' : 'Instant Mode Active (Single Case)'}</b></div>`;
     }
   }
@@ -1984,18 +2114,27 @@ function renderDiary() {
     if (t.crimeNo) pills.push(`<span class="meta-pill">Cr: ${escapeHtml(t.crimeNo)}</span>`);
     pills.push(`<span class="meta-pill">${SVG.clock} ${formatTime12(t.time || '10:00')}</span>`);
     if (t.person) pills.push(`<span class="meta-pill">${SVG.user} ${escapeHtml(t.person)}</span>`);
+    let feePillHtml = '';
+    if (t.type === 'court') {
+      const fSum = getFeeSummaryForCase(t);
+      if (fSum.feeTotal > 0 || fSum.feeRec > 0) {
+        feePillHtml = `<div class="fee-case-pill ${fSum.feeDue > 0 ? 'due' : 'paid'}" onclick="openQuickCaseFeeModal(${t.id})">${SVG.wallet} फीस: ₹${fSum.feeRec.toLocaleString('en-IN')} / ₹${fSum.feeTotal.toLocaleString('en-IN')} ${fSum.feeDue > 0 ? `(बकाया ₹${fSum.feeDue.toLocaleString('en-IN')})` : '(पूर्ण जमा)'}</div>`;
+      } else {
+        feePillHtml = `<div class="fee-case-pill none" onclick="openQuickCaseFeeModal(${t.id})">${SVG.wallet} + फीस दर्ज करें</div>`;
+      }
+    }
     const histCount = (t.history || []).length;
     const histHtml = histCount ? `<div class="history-box" id="hist_${t.id}"><b>Proceeding History:</b><br>` + t.history.map(h => `• ${niceDate(h.date)} — ${escapeHtml(h.stage || '')}`).join('<br>') + `</div>` : '';
 
     return `<div class="case-card ${cls}">
       <div class="case-layout">
         <div class="case-date-badge"><div class="day-mon">${EN_MONTHS[dObj.getMonth()]}</div><div class="day-num">${dObj.getDate()}</div><div class="day-wk">${EN_DAYS[dObj.getDay()]}</div></div>
-        <div class="case-body"><div class="case-top-row"><div class="case-title">${escapeHtml(t.title)}</div>${badgeHtml}</div><div class="case-pills">${pills.join('')}</div>${holBadge}</div>
+        <div class="case-body"><div class="case-top-row"><div class="case-title">${escapeHtml(t.title)}</div>${badgeHtml}</div><div class="case-pills">${pills.join('')}</div>${feePillHtml}${holBadge}</div>
       </div>
       <div class="case-dock">
         ${(!isArc && t.repeat === 'once') ? `<button class="btn ${pendingRed ? 'btn-danger' : 'btn-primary'} btn-sm" onclick="openNextDateModal(${t.id})">${SVG.cal} Next Date</button>` : ''}
         ${!isArc ? buildWaButton(t, 'WhatsApp') : ''}
-        ${t.type === 'court' ? `<button class="btn btn-outline btn-sm" onclick="openClientShareModal(${t.id})">${SVG.phoneApp} Client App</button><button class="btn btn-soft btn-sm" onclick="openOfficialMsgModal(${t.id})">${SVG.bell} Notice${Number(t.unreadClientMsgs || 0) > 0 ? `<span class="unread-dot-badge">${t.unreadClientMsgs}</span>` : ''}</button>` : ''}
+        ${t.type === 'court' ? `<button class="btn btn-soft btn-sm" onclick="openQuickCaseFeeModal(${t.id})">${SVG.wallet} Fee</button><button class="btn btn-outline btn-sm" onclick="openClientShareModal(${t.id})">${SVG.phoneApp} Client App</button><button class="btn btn-soft btn-sm" onclick="openOfficialMsgModal(${t.id})">${SVG.bell} Notice${Number(t.unreadClientMsgs || 0) > 0 ? `<span class="unread-dot-badge">${t.unreadClientMsgs}</span>` : ''}</button>` : ''}
         <button class="btn btn-soft btn-sm" onclick="toggleMorePanel(${t.id})">${SVG.more} More</button>
       </div>
       <div class="more-panel" id="more_${t.id}">
@@ -2168,29 +2307,135 @@ function renderAccountsAll() {
   document.getElementById('statExpRec').textContent = `Recovered: ₹${tot.expRec.toLocaleString('en-IN')}`;
   renderFeeList(); renderExpenseList(); renderCashbook();
 }
-function addFeeEntry() {
+function openQuickCaseFeeModal(caseId) {
+  const t = tasks.find(x => x.id === caseId); if (!t) return;
+  hapticTap(10);
+  quickCaseFeeId = caseId;
+  const sum = getFeeSummaryForCase(t);
+  document.getElementById('cfqTitle').textContent = `${t.title}${t.court ? ' (' + t.court + ')' : ''}`;
+  document.getElementById('cfqCurrentSummary').innerHTML = `<b>वर्तमान फीस स्थिति:</b> तय ₹${sum.feeTotal.toLocaleString('en-IN')} • जमा <b style="color:var(--ok);">₹${sum.feeRec.toLocaleString('en-IN')}</b> • बकाया <b style="color:var(--danger);">₹${sum.feeDue.toLocaleString('en-IN')}</b>`;
+  document.getElementById('cfqTotal').value = sum.feeTotal > 0 ? sum.feeTotal : '';
+  document.getElementById('cfqAddPaid').value = '';
+  document.getElementById('cfqMode').value = 'UPI';
+  document.getElementById('cfqDate').value = todayStr(0);
+  document.getElementById('cfqNote').value = '';
+  openModal('caseFeeQuickModal');
+}
+
+async function saveQuickCaseFee() {
+  const t = tasks.find(x => x.id === quickCaseFeeId); if (!t) return;
+  const newTotal = Number(document.getElementById('cfqTotal').value || 0);
+  const addPaid = Number(document.getElementById('cfqAddPaid').value || 0);
+  const mode = document.getElementById('cfqMode').value || 'Cash';
+  const dt = document.getElementById('cfqDate').value || todayStr(0);
+  const note = document.getElementById('cfqNote').value.trim() || 'Case Fee Update';
+
+  if (newTotal <= 0 && addPaid <= 0) { showToast('तय कुल फीस या प्राप्त राशि भरें।'); return; }
+  hapticTap(15);
+
+  const existing = getFeesForCase(t);
+  if (existing.length) {
+    const primary = existing[0];
+    primary.caseId = t.id;
+    const otherTotals = existing.slice(1).reduce((s, f) => s + Number(f.totalFee || 0), 0);
+    if (newTotal > 0) primary.totalFee = Math.max(0, newTotal - otherTotals);
+    if (addPaid > 0) {
+      primary.receivedFee = Number(primary.receivedFee || 0) + addPaid;
+      primary.payments = primary.payments || [];
+      primary.payments.push({ date: dt, amt: addPaid, mode, note });
+    }
+    if (!primary.phone && t.phone) primary.phone = t.phone;
+  } else {
+    feeLedger.unshift({
+      id: Date.now(),
+      caseId: t.id,
+      client: t.title,
+      miscDetail: '',
+      phone: t.phone || '',
+      totalFee: newTotal > 0 ? newTotal : addPaid,
+      receivedFee: addPaid,
+      date: dt,
+      mode,
+      note,
+      payments: addPaid > 0 ? [{ date: dt, amt: addPaid, mode, note }] : []
+    });
+  }
+
+  storeSet('asr_v5_fees', feeLedger);
+  closeModal('caseFeeQuickModal');
+  renderAccountsAll(); renderDashboard(); renderDiary(); refreshClientDropdowns();
+  await syncFeeUpdateToClients(t.id, t.title, t.phone);
+}
+
+function openEditFeeModal(id) {
+  const f = feeLedger.find(x => x.id === id); if (!f) return;
+  hapticTap(10);
+  editFeeId = id;
+  document.getElementById('edFeeTitle').textContent = f.miscDetail || f.client;
+  const sel = document.getElementById('edFeeCaseSelect');
+  const courtCases = tasks.filter(x => x.type === 'court');
+  sel.innerHTML = `<option value="">-- Name/Phone से ऑटो-लिंक --</option>` +
+    courtCases.map(c => `<option value="${c.id}" ${Number(f.caseId) === c.id ? 'selected' : ''}>${escapeHtml(c.title)}${c.person ? ' (' + escapeHtml(c.person) + ')' : ''}</option>`).join('');
+  document.getElementById('edFeeTotal').value = Number(f.totalFee || 0);
+  document.getElementById('edFeeRec').value = Number(f.receivedFee || 0);
+  document.getElementById('edFeeMode').value = f.mode || 'Cash';
+  document.getElementById('edFeePhone').value = f.phone || '';
+  document.getElementById('edFeeNote').value = f.note || '';
+  openModal('editFeeModal');
+}
+
+async function saveEditFee() {
+  const f = feeLedger.find(x => x.id === editFeeId); if (!f) return;
+  hapticTap(14);
+  const oldRec = Number(f.receivedFee || 0);
+  const newTotal = Number(document.getElementById('edFeeTotal').value || 0);
+  const newRec = Number(document.getElementById('edFeeRec').value || 0);
+  const linkedCaseVal = document.getElementById('edFeeCaseSelect').value;
+  f.caseId = linkedCaseVal ? Number(linkedCaseVal) : null;
+  f.totalFee = newTotal;
+  f.receivedFee = newRec;
+  f.mode = document.getElementById('edFeeMode').value || 'Cash';
+  f.phone = document.getElementById('edFeePhone').value.trim();
+  f.note = document.getElementById('edFeeNote').value.trim();
+  if (newRec > oldRec) {
+    f.payments = f.payments || [];
+    f.payments.push({ date: todayStr(0), amt: newRec - oldRec, mode: f.mode, note: f.note || 'Updated Payment' });
+  }
+  storeSet('asr_v5_fees', feeLedger);
+  closeModal('editFeeModal');
+  renderAccountsAll(); renderDashboard(); renderDiary();
+  await syncFeeUpdateToClients(f.caseId, f.client, f.phone);
+}
+
+async function addFeeEntry() {
   const selVal = document.getElementById('feeClientSelect').value;
-  let client = '', miscDetail = '', note = document.getElementById('feeNote').value.trim();
+  let client = '', miscDetail = '', linkedCaseId = null, note = document.getElementById('feeNote').value.trim();
   if (selVal === '__MISC__') {
     const desc = document.getElementById('feeMiscDesc').value.trim(), person = document.getElementById('feeMiscPerson').value.trim();
     if (!desc && !person) { showToast('Miscellaneous कार्य का विवरण लिखें।'); return; }
     client = 'Miscellaneous'; miscDetail = [desc, person].filter(Boolean).join(' — '); if (!note) note = miscDetail;
   } else if (selVal === '__NEW__') {
     client = document.getElementById('feeClientNew').value.trim(); if (!client) { showToast('नए क्लाइंट का नाम लिखें।'); return; }
-  } else if (selVal) { client = selVal; } else { showToast('पहले क्लाइंट या Miscellaneous चुनें।'); return; }
+  } else if (selVal) {
+    client = selVal;
+    const matchedC = tasks.find(x => x.type === 'court' && (normalizeMatchStr(x.title) === normalizeMatchStr(selVal) || normalizeMatchStr(x.person) === normalizeMatchStr(selVal)));
+    if (matchedC) linkedCaseId = matchedC.id;
+  } else { showToast('पहले क्लाइंट या Miscellaneous चुनें।'); return; }
 
   const totalFee = Number(document.getElementById('feeTotal').value || 0), receivedFee = Number(document.getElementById('feePaid').value || 0);
   const date = document.getElementById('feeDate').value || todayStr(0), mode = document.getElementById('feeMode').value, phone = document.getElementById('feePhone').value.trim();
   if (!totalFee && !receivedFee) { showToast('राशि भरें।'); return; }
   hapticTap(14);
   const finalTotal = totalFee > 0 ? totalFee : receivedFee;
-  feeLedger.unshift({ id: Date.now(), client, miscDetail, phone, totalFee: finalTotal, receivedFee, date, mode, note, payments: receivedFee > 0 ? [{ date, amt: receivedFee, mode, note: note || 'Fee Received' }] : [] });
+  feeLedger.unshift({ id: Date.now(), caseId: linkedCaseId, client, miscDetail, phone, totalFee: finalTotal, receivedFee, date, mode, note, payments: receivedFee > 0 ? [{ date, amt: receivedFee, mode, note: note || 'Fee Received' }] : [] });
   storeSet('asr_v5_fees', feeLedger);
   ['feeClientNew', 'feeMiscDesc', 'feeMiscPerson', 'feePhone', 'feeTotal', 'feePaid', 'feeNote'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
   document.getElementById('feeDate').value = todayStr(0); document.getElementById('feeClientSelect').value = ''; onFeeClientSelectChange();
-  renderAccountsAll(); renderDashboard(); refreshClientDropdowns(); autoSyncToCloud(null, client);
-  if (receivedFee > 0) showReceiptBanner(miscDetail || client, phone, receivedFee, Math.max(0, finalTotal - receivedFee), 'Professional Fee', date); else showToast('Fee entry saved!');
+  renderAccountsAll(); renderDashboard(); renderDiary(); refreshClientDropdowns();
+  if (receivedFee > 0) showReceiptBanner(miscDetail || client, phone, receivedFee, Math.max(0, finalTotal - receivedFee), 'Professional Fee', date);
+  await syncFeeUpdateToClients(linkedCaseId, client, phone);
 }
+
 function openFeePayModal(id) {
   const f = feeLedger.find(x => x.id === id); if (!f) return; activeFeePayId = id;
   const due = Math.max(0, f.totalFee - f.receivedFee);
@@ -2198,16 +2443,27 @@ function openFeePayModal(id) {
   document.getElementById('feePayAmt').value = due; document.getElementById('feePayDate').value = todayStr(0); document.getElementById('feePayNote').value = '';
   openModal('feePayModal');
 }
-function confirmFeeInstallment() {
+
+async function confirmFeeInstallment() {
   const f = feeLedger.find(x => x.id === activeFeePayId); if (!f) return;
   const amt = Number(document.getElementById('feePayAmt').value || 0), dt = document.getElementById('feePayDate').value || todayStr(0), note = document.getElementById('feePayNote').value.trim() || 'Installment';
   if (amt <= 0) { showToast('Enter valid amount.'); return; }
   hapticTap(14);
   f.receivedFee = Number(f.receivedFee || 0) + amt; f.payments = f.payments || []; f.payments.push({ date: dt, amt, mode: 'Cash/UPI', note });
-  storeSet('asr_v5_fees', feeLedger); closeModal('feePayModal'); renderAccountsAll(); renderDashboard(); autoSyncToCloud(null, f.client);
+  storeSet('asr_v5_fees', feeLedger); closeModal('feePayModal'); renderAccountsAll(); renderDashboard(); renderDiary();
   showReceiptBanner(f.miscDetail || f.client, f.phone, amt, Math.max(0, f.totalFee - f.receivedFee), 'Professional Fee', dt);
+  await syncFeeUpdateToClients(f.caseId, f.client, f.phone);
 }
-function deleteFeeEntry(id) { if (!confirm('Delete fee record?')) return; feeLedger = feeLedger.filter(x => x.id !== id); storeSet('asr_v5_fees', feeLedger); renderAccountsAll(); renderDashboard(); refreshClientDropdowns(); autoSyncToCloud(); }
+
+async function deleteFeeEntry(id) {
+  if (!confirm('Delete fee record?')) return;
+  const old = feeLedger.find(x => x.id === id);
+  feeLedger = feeLedger.filter(x => x.id !== id);
+  storeSet('asr_v5_fees', feeLedger);
+  renderAccountsAll(); renderDashboard(); renderDiary(); refreshClientDropdowns();
+  await syncFeeUpdateToClients(old ? old.caseId : null, old ? old.client : null, old ? old.phone : null);
+}
+
 function renderFeeList() {
   const box = document.getElementById('feeListBox');
   if (!feeLedger.length) { box.innerHTML = '<p class="sub-note">No fee records yet.</p>'; return; }
@@ -2217,7 +2473,7 @@ function renderFeeList() {
     const msg = `*अधिकृत फीस विवरण — राजवर्धन एंड एसोसिएट्स*\nपक्षकार: ${displayClient}\nतय कुल फीस: ₹${Number(f.totalFee).toLocaleString('en-IN')} | प्राप्त फीस: ₹${Number(f.receivedFee).toLocaleString('en-IN')} | *बकाया फीस: ₹${due.toLocaleString('en-IN')}*\nकृपया बकाया फीस समय पर जमा कराना सुनिश्चित करें।`;
     const ph = cleanPhone(f.phone), waHref = ph ? `https://wa.me/${ph}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
     const payHist = (f.payments || []).map(p => `• ${niceDate(p.date)}: ₹${Number(p.amt).toLocaleString('en-IN')} (${escapeHtml(p.note || '')})`).join('<br>');
-    return `<div class="item-card ${paid ? 'done-today' : 'soon'}"><div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;"><div class="item-title" style="margin:0;">${escapeHtml(displayClient)}</div><span class="pill-tag ${paid ? 'saved' : 'red'}">${paid ? 'Settled' : 'Due ₹' + due.toLocaleString('en-IN')}</span></div><div class="item-meta" style="margin-top:6px;">Agreed: ₹${Number(f.totalFee).toLocaleString('en-IN')} • Received: ₹${Number(f.receivedFee).toLocaleString('en-IN')} • ${niceDate(f.date)}${payHist ? '<br>' + payHist : ''}</div><div class="item-actions">${!paid ? `<button class="btn btn-primary btn-sm" onclick="openFeePayModal(${f.id})">${SVG.wallet} + Receive</button>` : ''}<a class="btn btn-wa btn-sm" href="${waHref}" target="_blank">${SVG.wa} WhatsApp</a><button class="btn btn-soft btn-sm" onclick="deleteFeeEntry(${f.id})">${SVG.trash}</button></div></div>`;
+    return `<div class="item-card ${paid ? 'done-today' : 'soon'}"><div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;"><div class="item-title" style="margin:0;">${escapeHtml(displayClient)}</div><span class="pill-tag ${paid ? 'saved' : 'red'}">${paid ? 'Settled' : 'Due ₹' + due.toLocaleString('en-IN')}</span></div><div class="item-meta" style="margin-top:6px;">Agreed: ₹${Number(f.totalFee).toLocaleString('en-IN')} • Received: ₹${Number(f.receivedFee).toLocaleString('en-IN')} • ${niceDate(f.date)}${payHist ? '<br>' + payHist : ''}</div><div class="item-actions">${!paid ? `<button class="btn btn-primary btn-sm" onclick="openFeePayModal(${f.id})">${SVG.wallet} + Receive</button>` : ''}<button class="btn btn-soft btn-sm" onclick="openEditFeeModal(${f.id})">${SVG.edit} Edit</button><a class="btn btn-wa btn-sm" href="${waHref}" target="_blank">${SVG.wa} WhatsApp</a><button class="btn btn-soft btn-sm" onclick="deleteFeeEntry(${f.id})">${SVG.trash}</button></div></div>`;
   }).join('');
 }
 
@@ -2624,7 +2880,7 @@ ONLY when the user asks to add/update a case, record a fee/expense, send an offi
       }
       if (Array.isArray(actionObj.add_fees) && actionObj.add_fees.length) {
         for (const nf of actionObj.add_fees) { if (!nf || !nf.client) continue; feeLedger.unshift({ id: Date.now() + Math.floor(Math.random()*999), client: nf.client, miscDetail: '', phone: nf.phone || '', totalFee: Number(nf.totalFee || nf.receivedFee || 0), receivedFee: Number(nf.receivedFee || 0), date: nf.date || today, mode: 'Cash', note: nf.note || '', payments: Number(nf.receivedFee || 0) > 0 ? [{ date: nf.date || today, amt: Number(nf.receivedFee), mode: 'Cash', note: '' }] : [] }); }
-        storeSet('asr_v5_fees', feeLedger); renderAccountsAll(); renderDashboard(); refreshClientDropdowns(); autoSyncToCloud(); html += `<br><br><b>फीस खाते में दर्ज।</b>`;
+        storeSet('asr_v5_fees', feeLedger); renderAccountsAll(); renderDashboard(); renderDiary(); refreshClientDropdowns(); for (const nf of actionObj.add_fees) { if (nf && nf.client) syncFeeUpdateToClients(null, nf.client, nf.phone || ''); } html += `<br><br><b>फीस खाते में दर्ज + क्लाइंट पोर्टल लाइव सिंक।</b>`;
       }
       if (Array.isArray(actionObj.add_expenses) && actionObj.add_expenses.length) {
         for (const ne of actionObj.add_expenses) { if (!ne || !ne.client || !ne.amount) continue; expenseLedger.unshift({ id: Date.now() + Math.floor(Math.random()*999), client: ne.client, miscDetail: '', phone: '', head: ne.head || 'Case Expense', amount: Number(ne.amount), date: ne.date || today, status: ne.status || 'due' }); }
@@ -2788,7 +3044,31 @@ document.getElementById('ghTokenInput').value = settings.ghToken || '';
 toggleCustomModel();
 renderLockState();
 updateHeader();
+
+function updateTelemetryStrip() {
+  const clk = document.getElementById('liveChamberClock');
+  if (clk) {
+    const now = new Date();
+    const hh = now.getHours(), mm = String(now.getMinutes()).padStart(2, '0'), ss = String(now.getSeconds()).padStart(2, '0');
+    clk.textContent = `${EN_DAYS[now.getDay()]}, ${now.getDate()} ${EN_MONTHS[now.getMonth()]} • ${hh % 12 || 12}:${mm}:${ss} ${hh >= 12 ? 'PM' : 'AM'}`;
+  }
+  const pCnt = document.getElementById('telPortalsCount');
+  if (pCnt) {
+    const liveSingle = tasks.filter(t => t.type === 'court' && t.clientGistId).length;
+    const livePf = Object.values(clientPortfolios || {}).filter(p => p && p.gistId).length;
+    pCnt.textContent = `Live Portals: ${liveSingle + livePf}`;
+  }
+  const sEl = document.getElementById('telSyncState');
+  if (sEl) {
+    const live = isCloudConfigured();
+    sEl.textContent = live ? 'Cloud Live' : 'Local Only';
+    sEl.className = 'tel-chip' + (live ? ' live' : '');
+  }
+}
+setInterval(updateTelemetryStrip, 1000);
+
 updateCloudBadge();
+updateTelemetryStrip();
 refreshClientDropdowns();
 renderDashboard();
 renderClientInboxBanner();
