@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v19.0 — STEP A + B)
+   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v20.0 — STEP A + B)
    Creation Of Rajvardhan And Associates
    - Step A: 3D Tilt/Gyro, 180° 3D Flip Visiting Cards (4 Designs + vCard QR),
              Soft Haptics, UPI QR in Statements, 1-Tap Court Drafts & Vakalatnama,
@@ -378,7 +378,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     _swRefreshing = true;
     location.reload();
   });
-  navigator.serviceWorker.register('./sw.js?v=19', { updateViaCache: 'none' }).then(async (reg) => {
+  navigator.serviceWorker.register('./sw.js?v=20', { updateViaCache: 'none' }).then(async (reg) => {
     try { reg.update(); } catch (e) {}
     try {
       if ('periodicSync' in reg) {
@@ -747,6 +747,8 @@ async function buildClientCaseItem(t, overrideEncKey = null) {
     court: t.court || '',
     caseNo: t.caseNo || '',
     section: t.section || '',
+    policeStation: t.policeStation || '',
+    crimeNo: t.crimeNo || '',
     stage: t.stage || '',
     date: t.date || '',
     time: t.time || '10:30',
@@ -1051,18 +1053,26 @@ async function openClientShareModal(caseId) {
 function renderPortfolioPicker(t) {
   const box = document.getElementById('csPortfolioPicker');
   if (!box) return;
-  // STRICT: Tick ONLY explicitly saved portfolio IDs for THIS case; otherwise tick ONLY the current case t.id!
+  // STRICT: Always include current case t at position #1 + ONLY explicitly ticked cases!
   const savedIds = Array.isArray(t.savedPortfolioIds)
     ? t.savedPortfolioIds.map(Number).filter(id => tasks.some(x => x.id === id))
     : [];
   const checkedSet = new Set(savedIds.length ? savedIds : [t.id]);
+  checkedSet.add(Number(t.id));
 
-  const allCourt = tasks.filter(x => x.type === 'court' && x.status === 'pending');
+  // Put primary case t FIRST so Case 1 is ALWAYS listed first and NEVER omitted!
+  const otherCourt = tasks.filter(x => x.type === 'court' && x.id !== t.id && x.status === 'pending');
+  const orderedList = [t, ...otherCourt];
+
+  const selectedNamesHtml = orderedList.filter(c => checkedSet.has(c.id))
+    .map((c, i) => `${i + 1}. ${escapeHtml(c.title)}`).join(' &nbsp;|&nbsp; ');
+
   box.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:7px;">
       <label style="margin:0;">केवल चुने हुए केस (<span id="csTickedCount">${checkedSet.size}</span>) — अन्य कोई केस नहीं दिखेगा:</label>
       <button type="button" class="btn btn-soft btn-sm" style="padding:4px 9px; min-height:28px; font-size:0.74rem;" onclick="resetPortfolioToCurrentCase()">केवल यही 1 केस</button>
-    </div>` +
-    allCourt.map(c => `<label class="portfolio-case-chk"><input type="checkbox" class="pf-chk" value="${c.id}" ${checkedSet.has(c.id) ? 'checked' : ''} onchange="onPortfolioCheckboxChange()" /><span>${escapeHtml(c.title)}${c.section ? ' <small style="color:var(--primary);">(u/s ' + escapeHtml(c.section) + ')</small>' : ''}</span></label>`).join('');
+    </div>
+    <div id="csSelectedSummary" style="font-size:0.77rem; padding:7px 10px; border-radius:10px; background:var(--primary-soft); color:var(--primary); font-weight:700; margin-bottom:8px;">पोर्टल में दिखेंगे: ${selectedNamesHtml}</div>` +
+    orderedList.map((c, idx) => `<label class="portfolio-case-chk"><input type="checkbox" class="pf-chk" value="${c.id}" ${checkedSet.has(c.id) ? 'checked' : ''} onchange="onPortfolioCheckboxChange()" /><span>${idx === 0 ? '<b style="color:var(--primary);">[मुख्य केस #1]</b> ' : ''}${escapeHtml(c.title)}${c.section ? ' <small style="color:var(--primary);">(u/s ' + escapeHtml(c.section) + ')</small>' : ''}${c.policeStation ? ' <small style="color:var(--muted);">• ' + escapeHtml(c.policeStation) + '</small>' : ''}</span></label>`).join('');
 }
 
 function resetPortfolioToCurrentCase() {
@@ -1075,7 +1085,13 @@ function resetPortfolioToCurrentCase() {
 
 function getSelectedPortfolioCaseIds(t) {
   const chks = Array.from(document.querySelectorAll('#csPortfolioPicker .pf-chk:checked')).map(el => Number(el.value));
-  return chks.length ? [...new Set(chks)] : [t.id];
+  const unique = [...new Set(chks)];
+  if (!unique.length) return [Number(t.id)];
+  // Keep primary case first if ticked
+  if (unique.includes(Number(t.id))) {
+    return [Number(t.id), ...unique.filter(id => id !== Number(t.id))];
+  }
+  return unique;
 }
 
 function onPortfolioCheckboxChange() {
@@ -1086,6 +1102,8 @@ function onPortfolioCheckboxChange() {
 
   const cntEl = document.getElementById('csTickedCount');
   if (cntEl) cntEl.textContent = String(selIds.length);
+  const sumEl = document.getElementById('csSelectedSummary');
+  if (sumEl) sumEl.innerHTML = 'पोर्टल में दिखेंगे: ' + selIds.map((cid, i) => { const co = tasks.find(x => x.id === cid); return `${i + 1}. ${escapeHtml(co ? co.title : '')}`; }).join(' &nbsp;|&nbsp; ');
   portfolioDirty = true;
 
   const st = document.getElementById('csSyncStatus');
@@ -1133,7 +1151,7 @@ async function rebuildClientShareLink() {
     const pf = clientPortfolios[pKey];
     const selIds = getSelectedPortfolioCaseIds(t);
     if (isCloudConfigured() && pf && pf.gistId) {
-      url = `${base}client.html?v=19&p=${encodeURIComponent(pf.gistId)}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      url = `${base}client.html?v=20&p=${encodeURIComponent(pf.gistId)}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Strict Multi-Case Portal (${selIds.length} केस):</b> क्लाइंट को <b>केवल ऊपर टिक किए हुए ${selIds.length} मुकदमे</b> ही दिखेंगे—कोई अन्य केस नहीं।</div>`;
     } else {
       const items = [];
@@ -1142,17 +1160,17 @@ async function rebuildClientShareLink() {
         if (cObj) items.push(await buildClientCaseItem(cObj));
       }
       const snap = encodeBase64Utf8(JSON.stringify({ isPortfolio: true, pin: t.clientPin || '', firm: 'Rajvardhan & Associates', advName: settings.vcAdvName, advRole: settings.vcRole, advPhone: settings.vcPhone, advAddr: settings.vcAddr, upi: (settings.vcUpi || '').trim(), cases: items }));
-      url = `${base}client.html?v=19#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=20#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-violet" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Link (${selIds.length} केस):</b> ${isCloudConfigured() ? 'लाइव पोर्टल सेव हो रहा है...' : 'ऑटो-अपडेट हेतु Admin Vault में Cloud Sync चालू करें।'}</div>`;
     }
   } else {
     if (isCloudConfigured() && t.clientGistId) {
-      url = `${base}client.html?v=19&g=${encodeURIComponent(t.clientGistId)}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      url = `${base}client.html?v=20&g=${encodeURIComponent(t.clientGistId)}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> केवल यही एक केस (${escapeHtml(t.title)}) क्लाइंट व सभी 5–10 मुलजिमों को लाइव दिखेगा।</div>`;
     } else {
       const payload = await buildClientCaseItem(t);
       const snap = encodeBase64Utf8(JSON.stringify(payload));
-      url = `${base}client.html?v=19#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=20#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-blue" style="padding:10px 13px; font-size:0.84rem;"><b>${isCloudConfigured() ? 'Live लिंक तैयार हो रहा है...' : 'Instant Mode Active (Single Case)'}</b></div>`;
     }
   }
@@ -1544,7 +1562,7 @@ function runOmniSearch() {
   const q = document.getElementById('omniInput').value.trim().toLowerCase();
   const box = document.getElementById('globalSearchResults');
   if (!q) { box.style.display = 'none'; return; }
-  const mTasks = tasks.filter(t => `${t.title} ${t.court} ${t.person} ${t.caseNo} ${t.phone || ''}`.toLowerCase().includes(q));
+  const mTasks = tasks.filter(t => `${t.title} ${t.court} ${t.person} ${t.caseNo} ${t.section || ''} ${t.policeStation || ''} ${t.crimeNo || ''} ${t.phone || ''}`.toLowerCase().includes(q));
   const mFees = feeLedger.filter(f => `${f.client} ${f.note} ${f.miscDetail || ''}`.toLowerCase().includes(q));
   const mExps = expenseLedger.filter(e => `${e.client} ${e.head} ${e.miscDetail || ''}`.toLowerCase().includes(q));
   const mActs = [...MAJOR_BARE_ACTS, ...customActs].filter(a => `${a.en} ${a.hi}`.toLowerCase().includes(q));
@@ -1634,7 +1652,7 @@ Examples:
 - "क्लाइंट सुरेश" -> "Suresh"
 
 Extract EVERY case from the attached diary photo(s) and/or text into a PURE JSON array ONLY (no markdown, no explanation):
-[{"title":"State vs Ramlal","court":"CJM","caseNo":"ST 412/2026","section":"302 IPC / 103 BNS","date":"YYYY-MM-DD","stage":"Evidence","person":"Ramlal","phone":"9812345678","coParties":""}]`;
+[{"title":"State vs Ramlal","court":"CJM","caseNo":"ST 412/2026","section":"302 IPC / 103 BNS","policeStation":"PS Jansath","crimeNo":"142/2025","date":"YYYY-MM-DD","stage":"Evidence","person":"Ramlal","phone":"9812345678","coParties":""}]`;
 
   try {
     let extracted = [];
@@ -1671,6 +1689,8 @@ Extract EVERY case from the attached diary photo(s) and/or text into a PURE JSON
       court: String(c.court || '').trim(),
       caseNo: String(c.caseNo || '').trim(),
       section: String(c.section || '').trim(),
+      policeStation: String(c.policeStation || '').trim(),
+      crimeNo: String(c.crimeNo || '').trim(),
       date: /^\d{4}-\d{2}-\d{2}$/.test(c.date || '') ? c.date : today,
       stage: String(c.stage || '').trim(),
       person: String(c.person || '').trim(),
@@ -1716,10 +1736,12 @@ function renderBulkPreview() {
       <input class="bulk-edit-inp" value="${escapeHtml(c.title)}" placeholder="Case Title (English)" oninput="updateBulkField(${i},'title',this.value)" />
       <input class="bulk-edit-inp" value="${escapeHtml(c.court)}" placeholder="Court" oninput="updateBulkField(${i},'court',this.value)" />
       <input class="bulk-edit-inp" value="${escapeHtml(c.section || '')}" placeholder="Under Section (e.g. 302 IPC)" oninput="updateBulkField(${i},'section',this.value)" />
+      <input class="bulk-edit-inp" value="${escapeHtml(c.policeStation || '')}" placeholder="Police Station (e.g. PS Jansath)" oninput="updateBulkField(${i},'policeStation',this.value)" />
     </td>
     <td>
       <input type="date" class="bulk-edit-inp" value="${escapeHtml(c.date || todayStr(0))}" oninput="updateBulkField(${i},'date',this.value)" />
       <input class="bulk-edit-inp" value="${escapeHtml(c.stage || '')}" placeholder="Stage" oninput="updateBulkField(${i},'stage',this.value)" />
+      <input class="bulk-edit-inp" value="${escapeHtml(c.crimeNo || '')}" placeholder="Crime No. (e.g. 142/2025)" oninput="updateBulkField(${i},'crimeNo',this.value)" />
       <input class="bulk-edit-inp" value="${escapeHtml(c.person || '')}" placeholder="Client Name" oninput="updateBulkField(${i},'person',this.value)" />
     </td>
     <td style="width:36px; vertical-align:top;"><button class="btn btn-soft btn-sm" style="padding:4px 8px; min-height:30px;" onclick="removeBulkRow(${i})">×</button></td>
@@ -1742,6 +1764,8 @@ async function saveAllBulkCases() {
       court: c.court || '',
       caseNo: c.caseNo || '',
       section: c.section || '',
+      policeStation: c.policeStation || '',
+      crimeNo: c.crimeNo || '',
       stage: c.stage || '',
       coParties: c.coParties || '',
       oppName: '',
@@ -1849,11 +1873,11 @@ async function addTaskFromForm() {
   hapticTap(15); const perm = await ensureNotificationPermission(false);
   const dateVal = document.getElementById('tDate').value || todayStr(0), stageVal = document.getElementById('tStage').value.trim(), timeVal = document.getElementById('tTime').value || '10:00';
   const newId = Date.now();
-  const newObj = { id: newId, type: document.getElementById('tType').value, repeat: document.getElementById('tRepeat').value, title, court: document.getElementById('tCourt').value.trim(), caseNo: document.getElementById('tCaseNo').value.trim(), section: document.getElementById('tSection').value.trim(), stage: stageVal, coParties: (document.getElementById('tCoParties')?.value || '').trim(), oppName: document.getElementById('tOppName').value.trim(), oppPhone: document.getElementById('tOppPhone').value.trim(), date: dateVal, time: timeVal, person: document.getElementById('tPerson').value.trim(), phone: document.getElementById('tPhone').value.trim(), status: 'pending', lastCompletedDate: null, officialMessages: [], history: [{ date: dateVal, stage: stageVal || 'Initial Entry' }] };
+  const newObj = { id: newId, type: document.getElementById('tType').value, repeat: document.getElementById('tRepeat').value, title, court: document.getElementById('tCourt').value.trim(), caseNo: document.getElementById('tCaseNo').value.trim(), section: document.getElementById('tSection').value.trim(), policeStation: (document.getElementById('tPoliceStation')?.value || '').trim(), crimeNo: (document.getElementById('tCrimeNo')?.value || '').trim(), stage: stageVal, coParties: (document.getElementById('tCoParties')?.value || '').trim(), oppName: document.getElementById('tOppName').value.trim(), oppPhone: document.getElementById('tOppPhone').value.trim(), date: dateVal, time: timeVal, person: document.getElementById('tPerson').value.trim(), phone: document.getElementById('tPhone').value.trim(), status: 'pending', lastCompletedDate: null, officialMessages: [], history: [{ date: dateVal, stage: stageVal || 'Initial Entry' }] };
   ensureCaseSecurityKeys(newObj);
   tasks.push(newObj);
   storeSet('sarthi_v3_tasks', tasks);
-  ['tTitle', 'tCourt', 'tCaseNo', 'tSection', 'tStage', 'tCoParties', 'tOppName', 'tOppPhone', 'tPerson', 'tPhone'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  ['tTitle', 'tCourt', 'tCaseNo', 'tSection', 'tPoliceStation', 'tCrimeNo', 'tStage', 'tCoParties', 'tOppName', 'tOppPhone', 'tPerson', 'tPhone'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
   closeModal('addTaskModal');
   renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview(); refreshClientDropdowns();
   await syncRemindersToSW(); autoSyncToCloud(newId);
@@ -1862,7 +1886,7 @@ async function addTaskFromForm() {
 function openEditTaskModal(id) {
   const t = tasks.find(x => x.id === id); if (!t) return; editTaskId = id;
   document.getElementById('edTitle').value = t.title || ''; document.getElementById('edDate').value = t.date || todayStr(0); document.getElementById('edTime').value = t.time || '10:30';
-  document.getElementById('edCourt').value = t.court || ''; document.getElementById('edCaseNo').value = t.caseNo || ''; document.getElementById('edSection').value = t.section || '';
+  document.getElementById('edCourt').value = t.court || ''; document.getElementById('edCaseNo').value = t.caseNo || ''; document.getElementById('edSection').value = t.section || ''; document.getElementById('edPoliceStation').value = t.policeStation || ''; document.getElementById('edCrimeNo').value = t.crimeNo || '';
   document.getElementById('edStage').value = t.stage || ''; document.getElementById('edPerson').value = t.person || ''; document.getElementById('edPhone').value = t.phone || '';
   document.getElementById('edCoParties').value = t.coParties || '';
   checkDateHolidayBanner('edDate', 'edHolidayWarn'); openModal('editTaskModal');
@@ -1873,7 +1897,7 @@ function saveEditTask() {
   ensureCaseSecurityKeys(t);
   const oldDate = t.date;
   t.title = document.getElementById('edTitle').value.trim() || t.title; t.date = document.getElementById('edDate').value || t.date; t.time = document.getElementById('edTime').value || t.time;
-  t.court = document.getElementById('edCourt').value.trim(); t.caseNo = document.getElementById('edCaseNo').value.trim(); t.section = document.getElementById('edSection').value.trim();
+  t.court = document.getElementById('edCourt').value.trim(); t.caseNo = document.getElementById('edCaseNo').value.trim(); t.section = document.getElementById('edSection').value.trim(); t.policeStation = document.getElementById('edPoliceStation').value.trim(); t.crimeNo = document.getElementById('edCrimeNo').value.trim();
   t.stage = document.getElementById('edStage').value.trim(); t.person = document.getElementById('edPerson').value.trim(); t.phone = document.getElementById('edPhone').value.trim();
   t.coParties = document.getElementById('edCoParties').value.trim();
   storeSet('sarthi_v3_tasks', tasks); closeModal('editTaskModal');
@@ -1888,6 +1912,8 @@ function openNextDateModal(id) {
   document.getElementById('modalCaseTitle').textContent = `${t.title}${t.court ? ' (' + t.court + ')' : ''}`;
   document.getElementById('modalStage').value = '';
   document.getElementById('modalSection').value = t.section || '';
+  document.getElementById('modalPoliceStation').value = t.policeStation || '';
+  document.getElementById('modalCrimeNo').value = t.crimeNo || '';
   document.getElementById('modalCustomDate').value = getNext7WorkingDays(todayStr(0), false)[0].iso;
   document.getElementById('modalHolidayWarn').innerHTML = '';
   render7WorkingDayChips('modal7Workdays', 'modalCustomDate', 'modalHolidayWarn'); openModal('nextDateModal');
@@ -1899,8 +1925,10 @@ function confirmNextDate() {
   ensureCaseSecurityKeys(t);
   const note = document.getElementById('modalStage').value.trim();
   const sec = document.getElementById('modalSection').value.trim();
+  const ps = document.getElementById('modalPoliceStation').value.trim();
+  const cr = document.getElementById('modalCrimeNo').value.trim();
   t.history = t.history || []; t.history.push({ date: nd, stage: note || 'Next Date Fixed' });
-  t.date = nd; if (note) t.stage = note; if (sec) t.section = sec; t.status = 'pending';
+  t.date = nd; if (note) t.stage = note; if (sec) t.section = sec; if (ps) t.policeStation = ps; if (cr) t.crimeNo = cr; t.status = 'pending';
   storeSet('sarthi_v3_tasks', tasks); closeModal('nextDateModal');
   renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview();
   syncRemindersToSW();
@@ -1952,6 +1980,8 @@ function renderDiary() {
     if (t.stage) pills.push(`<span class="meta-pill stage-pill">${escapeHtml(t.stage)}</span>`);
     if (t.caseNo) pills.push(`<span class="meta-pill">${escapeHtml(t.caseNo)}</span>`);
     if (t.section) pills.push(`<span class="meta-pill" style="color:var(--primary); font-weight:800;">u/s ${escapeHtml(t.section)}</span>`);
+    if (t.policeStation) pills.push(`<span class="meta-pill">PS: ${escapeHtml(t.policeStation)}</span>`);
+    if (t.crimeNo) pills.push(`<span class="meta-pill">Cr: ${escapeHtml(t.crimeNo)}</span>`);
     pills.push(`<span class="meta-pill">${SVG.clock} ${formatTime12(t.time || '10:00')}</span>`);
     if (t.person) pills.push(`<span class="meta-pill">${SVG.user} ${escapeHtml(t.person)}</span>`);
     const histCount = (t.history || []).length;
@@ -2529,7 +2559,7 @@ async function sendChat(audioPart = null, displayLabel = null) {
   liveDiv.className = 'msg msg-bot'; liveDiv.textContent = '...'; box.appendChild(liveDiv); box.scrollTop = box.scrollHeight; st.textContent = 'जवाब आ रहा है...';
   const today = todayStr(0), tot = getAccountTotals(), isHindiInput = /[\u0900-\u097F]/.test(userText);
   const pendingSummary = tasks.filter(t => t.status === 'pending').slice(0, 60).map(t =>
-    `[ID:${t.id} | ${t.type}] ${t.title} | Court:${t.court || '-'} | CaseNo:${t.caseNo || '-'} | Sec:${t.section || '-'} | Stage:${t.stage || '-'} | Date:${t.date} | Client:${t.person || '-'} (${t.phone || '-'})`
+    `[ID:${t.id} | ${t.type}] ${t.title} | Court:${t.court || '-'} | CaseNo:${t.caseNo || '-'} | Sec:${t.section || '-'} | PS:${t.policeStation || '-'} | Cr:${t.crimeNo || '-'} | Stage:${t.stage || '-'} | Date:${t.date} | Client:${t.person || '-'} (${t.phone || '-'})`
   ).join('\n') || 'None';
   const sysText = `You are "ASR Smart Junior", an ultra-sharp, authoritative Senior Legal Chamber AI Assistant for Adv. Ankur S. Rajvardhan (Rajvardhan & Associates, District & Sessions Court Muzaffarnagar & Jansath, UP).
 CORE RULES:
@@ -2543,7 +2573,7 @@ ${pendingSummary}
 Pending Fees: ₹${tot.feeDue} | Pending Expenses: ₹${tot.expDue}.
 ONLY when the user asks to add/update a case, record a fee/expense, send an official client notice, or draft a WhatsApp message, append at the very end:
 <<<ACTION>>>
-{"add_tasks":[{"type":"court|medicine|expiry|life","repeat":"once|daily|weekly|monthly|workdays","title":"English Case Title","court":"English Court","caseNo":"","section":"e.g. 302 IPC / 103 BNS","stage":"English Stage","date":"YYYY-MM-DD","time":"10:30","person":"English Client Name","phone":""}],"update_cases":[{"id":0,"title_match":"","date":"YYYY-MM-DD","stage":"","section":"","court":""}],"send_notices":[{"case_id":0,"title_match":"","text":"Official notice text"}],"add_fees":[],"add_expenses":[],"whatsapp_draft":null}
+{"add_tasks":[{"type":"court|medicine|expiry|life","repeat":"once|daily|weekly|monthly|workdays","title":"English Case Title","court":"English Court","caseNo":"","section":"e.g. 302 IPC / 103 BNS","policeStation":"e.g. PS Jansath","crimeNo":"e.g. 142/2025","stage":"English Stage","date":"YYYY-MM-DD","time":"10:30","person":"English Client Name","phone":""}],"update_cases":[{"id":0,"title_match":"","date":"YYYY-MM-DD","stage":"","section":"","policeStation":"","crimeNo":"","court":""}],"send_notices":[{"case_id":0,"title_match":"","text":"Official notice text"}],"add_fees":[],"add_expenses":[],"whatsapp_draft":null}
 <<<END>>>`;
 
   try {
@@ -2557,7 +2587,7 @@ ONLY when the user asks to add/update a case, record a fee/expense, send an offi
     if (actionObj) {
       if (Array.isArray(actionObj.add_tasks) && actionObj.add_tasks.length) {
         await ensureNotificationPermission(true); const names = [];
-        for (const nt of actionObj.add_tasks) { if (!nt || !nt.title) continue; const nid = Date.now() + Math.floor(Math.random()*999); addedTaskId = nid; const ntObj = { id: nid, type: nt.type || 'life', repeat: nt.repeat || 'once', title: nt.title, court: nt.court || '', caseNo: nt.caseNo || '', section: nt.section || '', stage: nt.stage || '', date: nt.date || today, time: nt.time || '10:30', person: nt.person || '', phone: nt.phone || '', status: 'pending', lastCompletedDate: null, officialMessages: [], history: [{ date: nt.date || today, stage: nt.stage || 'Via Smart Junior' }] }; ensureCaseSecurityKeys(ntObj); tasks.push(ntObj); names.push(`• ${nt.title} (${niceDate(nt.date || today)})`); }
+        for (const nt of actionObj.add_tasks) { if (!nt || !nt.title) continue; const nid = Date.now() + Math.floor(Math.random()*999); addedTaskId = nid; const ntObj = { id: nid, type: nt.type || 'life', repeat: nt.repeat || 'once', title: nt.title, court: nt.court || '', caseNo: nt.caseNo || '', section: nt.section || '', policeStation: nt.policeStation || '', crimeNo: nt.crimeNo || '', stage: nt.stage || '', date: nt.date || today, time: nt.time || '10:30', person: nt.person || '', phone: nt.phone || '', status: 'pending', lastCompletedDate: null, officialMessages: [], history: [{ date: nt.date || today, stage: nt.stage || 'Via Smart Junior' }] }; ensureCaseSecurityKeys(ntObj); tasks.push(ntObj); names.push(`• ${nt.title} (${niceDate(nt.date || today)})`); }
         if (names.length) { storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDemandAndQueues(); render7DayCourtPreview(); renderDiary(); refreshClientDropdowns(); await syncRemindersToSW(); autoSyncToCloud(addedTaskId); html += `<br><br><b>डायरी में दर्ज (English):</b><br>` + escapeHtml(names.join('\n')).replace(/\n/g, '<br>'); }
       }
       if (Array.isArray(actionObj.update_cases) && actionObj.update_cases.length) {
@@ -2569,6 +2599,8 @@ ONLY when the user asks to add/update a case, record a fee/expense, send an offi
           if (uc.date && /^\d{4}-\d{2}-\d{2}$/.test(uc.date)) { target.history = target.history || []; target.history.push({ date: uc.date, stage: uc.stage || 'Updated via AI' }); target.date = uc.date; }
           if (uc.stage) target.stage = uc.stage;
           if (uc.section) target.section = uc.section;
+          if (uc.policeStation) target.policeStation = uc.policeStation;
+          if (uc.crimeNo) target.crimeNo = uc.crimeNo;
           if (uc.court) target.court = uc.court;
           ups.push(`• ${target.title} (${niceDate(target.date)}${target.section ? ', u/s ' + target.section : ''})`);
           autoSyncToCloud(target.id, null, { type: 'date_update', caseTitle: target.title, date: target.date, stage: target.stage || '', at: new Date().toISOString() });

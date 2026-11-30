@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<meta name="theme-color" content="#16143D" />
+<meta name="theme-color" content="#060812" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <link rel="manifest" href="client-manifest.json" />
@@ -15,39 +15,37 @@
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>राजवर्धन एंड एसोसिएट्स — अधिकृत VIP केस पोर्टल</title>
 <style>
-  @property --rim-angle {
+  @property --beam-rot {
     syntax: '<angle>';
     initial-value: 0deg;
     inherits: false;
   }
 
   :root {
-    /* IMPERIAL ROYAL INDIGO-AMETHYST & FROSTED PEARL-SILVER PALETTE (ZERO AI GOLD!) */
-    --bg-top: #1B1344;
-    --bg-mid: #101133;
-    --bg-deep: #091326;
-    --surface: rgba(24, 24, 58, 0.78);
-    --surface-hi: rgba(34, 32, 78, 0.88);
-    --soft: rgba(255, 255, 255, 0.055);
+    /* WORLD-CLASS CARBON-TITANIUM, COBALT-SAPPHIRE & FROSTED PEARL ARCHITECTURE (ZERO AI GOLD!) */
+    --bg-0: #05070E;
+    --bg-1: #0B1020;
+    --surface: rgba(16, 22, 39, 0.86);
+    --surface-2: rgba(23, 31, 56, 0.92);
+    --surface-soft: rgba(255, 255, 255, 0.045);
     --text: #F8FAFC;
-    --muted: #B6C0DC;
-    --border: rgba(196, 181, 253, 0.24);
-    --border-hi: rgba(224, 231, 255, 0.42);
+    --muted: #9BA7C0;
+    --border: rgba(148, 163, 184, 0.22);
+    --border-hi: rgba(226, 232, 240, 0.38);
 
-    --indigo-1: #818CF8;
-    --indigo-2: #6366F1;
-    --cyan-1: #22D3EE;
-    --mint-1: #34D399;
-    --pearl-1: #FFFFFF;
-    --pearl-2: #E2E8F0;
-
-    --royal-grad: linear-gradient(135deg, #4338CA 0%, #6366F1 50%, #0EA5E9 100%);
-    --pearl-grad: linear-gradient(135deg, #FFFFFF 0%, #E0E7FF 52%, #C7D2FE 100%);
-    --pearl-text: linear-gradient(180deg, #FFFFFF 0%, #E0E7FF 56%, #A5B4FC 100%);
-
-    --emerald-plaque: linear-gradient(142deg, #022C22 0%, #047857 48%, #0E7490 100%);
-    --crimson-plaque: linear-gradient(142deg, #3B0719 0%, #9F1239 48%, #BE123C 100%);
+    --cobalt: #3B82F6;
+    --indigo: #4F46E5;
+    --cyan: #06B6D4;
+    --cyan-soft: #67E8F9;
+    --emerald: #10B981;
+    --emerald-hi: #34D399;
+    --crimson: #E11D48;
+    --crimson-hi: #FB7185;
     --wa: #16A34A;
+
+    --brand-grad: linear-gradient(135deg, #2563EB 0%, #4F46E5 50%, #06B6D4 100%);
+    --titanium-grad: linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 52%, #CBD5E1 100%);
+    --titanium-text: linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 58%, #94A3B8 100%);
   }
 
   * {
@@ -56,21 +54,23 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  html { scroll-behavior: smooth; }
+
   body {
     margin: 0;
     background:
-      radial-gradient(ellipse at 18% 0%, #2B1D6E 0%, transparent 48%),
-      radial-gradient(ellipse at 86% 24%, #0E3B59 0%, transparent 45%),
-      linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 46%, var(--bg-deep) 100%);
+      radial-gradient(ellipse at 14% 0%, rgba(37, 99, 235, 0.20) 0%, transparent 46%),
+      radial-gradient(ellipse at 88% 18%, rgba(6, 182, 212, 0.14) 0%, transparent 44%),
+      linear-gradient(175deg, var(--bg-1) 0%, var(--bg-0) 60%);
     color: var(--text);
-    padding-bottom: 62px;
-    line-height: 1.62;
+    padding-bottom: 68px;
+    line-height: 1.60;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     min-height: 100vh;
   }
 
-  /* RAZOR-SHARP HIGH-DPI DIAMOND STARFIELD */
+  /* RAZOR-SHARP HIGH-DPI ROTATING DIAMOND STARFIELD */
   #sharpStarCanvas {
     position: fixed;
     inset: 0;
@@ -82,52 +82,54 @@
 
   .install-bar {
     position: relative;
-    z-index: 40;
-    background: var(--royal-grad);
+    z-index: 45;
+    background: var(--brand-grad);
     color: #FFFFFF;
     padding: 11px 16px;
     display: none;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    font-size: 0.84rem;
+    font-size: 0.83rem;
     font-weight: 800;
   }
 
   header {
-    background: rgba(14, 13, 42, 0.86);
+    background: rgba(7, 10, 20, 0.90);
     backdrop-filter: blur(22px);
     -webkit-backdrop-filter: blur(22px);
-    border-bottom: 1px solid rgba(196, 181, 253, 0.25);
-    padding: 13px 16px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+    padding: 12px 15px 10px;
     position: sticky;
     top: 0;
-    z-index: 35;
+    z-index: 40;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.52);
+  }
+  .hdr-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    box-shadow: 0 10px 30px rgba(4, 5, 22, 0.50);
   }
-  .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .brand-crest {
-    width: 44px;
-    height: 44px;
-    border-radius: 14px;
-    background: linear-gradient(145deg, #312E81, #131130);
-    border: 1.5px solid rgba(199, 210, 254, 0.55);
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #1E293B, #090D1A);
+    border: 1.5px solid rgba(226, 232, 240, 0.50);
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    box-shadow: 0 0 20px rgba(99, 102, 241, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    box-shadow: 0 0 18px rgba(37, 99, 235, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
   }
   .brand h1 {
     margin: 0;
     font-family: 'Cinzel', 'Sora', serif;
-    font-size: 0.96rem;
+    font-size: 0.94rem;
     font-weight: 800;
-    background: var(--pearl-text);
+    background: var(--titanium-text);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     letter-spacing: 0.06em;
@@ -135,8 +137,8 @@
   }
   .brand span {
     display: block;
-    font-size: 0.69rem;
-    color: var(--cyan-1);
+    font-size: 0.67rem;
+    color: var(--cyan-soft);
     font-weight: 700;
     letter-spacing: 0.05em;
     margin-top: 2px;
@@ -146,13 +148,13 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 5px 11px;
+    padding: 5px 10px;
     border-radius: 99px;
-    font-size: 0.7rem;
+    font-size: 0.69rem;
     font-weight: 800;
-    background: rgba(16, 185, 129, 0.18);
+    background: rgba(16, 185, 129, 0.16);
     color: #6EE7B7;
-    border: 1px solid rgba(52, 211, 153, 0.48);
+    border: 1px solid rgba(52, 211, 153, 0.45);
     flex-shrink: 0;
   }
   .dot {
@@ -165,15 +167,38 @@
   }
   @keyframes pulseDot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.38); opacity: 0.45; } }
 
+  /* STICKY QUICK-JUMP FLAGSHIP NAV BAR */
+  .quick-nav {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    margin-top: 10px;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .quick-nav::-webkit-scrollbar { display: none; }
+  .qnav-pill {
+    flex: 0 0 auto;
+    padding: 6px 11px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    color: #E2E8F0;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .qnav-pill:active { background: var(--brand-grad); color: #FFFFFF; }
+
   .wrap {
     position: relative;
     z-index: 2;
-    max-width: 680px;
+    max-width: 700px;
     margin: 0 auto;
     padding: 15px 14px 20px;
   }
 
-  /* NOTIFICATION PROMPT BAR */
   .notif-bar {
     display: none;
     align-items: center;
@@ -182,63 +207,13 @@
     padding: 10px 14px;
     margin-bottom: 12px;
     border-radius: 15px;
-    background: rgba(79, 70, 229, 0.24);
-    border: 1px solid rgba(165, 180, 252, 0.45);
-    font-size: 0.8rem;
+    background: rgba(37, 99, 235, 0.20);
+    border: 1px solid rgba(59, 130, 246, 0.48);
+    font-size: 0.79rem;
     font-weight: 700;
-    color: #E0E7FF;
+    color: #DBEAFE;
   }
 
-  /* MULTI-CASE PORTFOLIO SWITCHER BAR */
-  .portfolio-bar {
-    margin-bottom: 14px;
-    padding: 12px 13px;
-    border-radius: 18px;
-    background: var(--surface-hi);
-    border: 1px solid rgba(129, 140, 248, 0.45);
-    box-shadow: 0 12px 28px rgba(4, 5, 22, 0.42);
-  }
-  .portfolio-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.76rem;
-    font-weight: 800;
-    color: #C7D2FE;
-    margin-bottom: 9px;
-  }
-  .portfolio-tabs {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding-bottom: 4px;
-  }
-  .pf-tab {
-    flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 8px 13px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    background: rgba(255, 255, 255, 0.05);
-    color: #E0E7FF;
-    font-size: 0.8rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.16s;
-  }
-  .pf-tab.active {
-    background: var(--royal-grad);
-    border-color: rgba(255, 255, 255, 0.42);
-    color: #FFFFFF;
-    box-shadow: 0 5px 16px rgba(79, 70, 229, 0.45);
-  }
-  .st-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-  .st-dot.green { background: #34D399; box-shadow: 0 0 8px #34D399; }
-  .st-dot.red { background: #FB7185; box-shadow: 0 0 8px #FB7185; }
-
-  /* VIP PRIVILEGE RIBBON */
   .privilege-strip {
     display: flex;
     align-items: center;
@@ -247,234 +222,363 @@
     padding: 9px 14px;
     margin-bottom: 14px;
     border-radius: 14px;
-    background: linear-gradient(90deg, rgba(99, 102, 241, 0.24) 0%, rgba(24, 24, 58, 0.88) 65%, rgba(34, 211, 238, 0.16) 100%);
-    border: 1px solid rgba(196, 181, 253, 0.34);
-    font-size: 0.76rem;
+    background: linear-gradient(90deg, rgba(37, 99, 235, 0.22) 0%, rgba(16, 22, 39, 0.90) 65%, rgba(6, 182, 212, 0.16) 100%);
+    border: 1px solid rgba(148, 163, 184, 0.30);
+    font-size: 0.75rem;
     font-weight: 700;
-    color: #E0E7FF;
+    color: #E2E8F0;
   }
   .privilege-tag {
     padding: 3px 9px;
     border-radius: 99px;
-    background: rgba(34, 211, 238, 0.18);
-    border: 1px solid rgba(34, 211, 238, 0.48);
-    font-size: 0.67rem;
+    background: rgba(6, 182, 212, 0.18);
+    border: 1px solid rgba(103, 232, 249, 0.48);
+    font-size: 0.66rem;
     letter-spacing: 0.05em;
     color: #CFFAFE;
     white-space: nowrap;
   }
 
   /* =========================================================================
-     NEXT-GEN FUTURISTIC SOVEREIGN HEARING PLAQUE (आधुनिक रॉयल ताम्रपत्र डैशबोर्ड)
-     - 100% Straight & Architectural (Zero Crooked Tilt!)
-     - Animated Prismatic Conic Rim + Live SVG Countdown Ring + Chronometer
+     ALL REGISTERED CASES EXECUTIVE DECK (CASE #1, CASE #2... ALL FULL SPECS VISIBLE!)
      ========================================================================= */
-  .plaque-rim {
-    padding: 2.5px;
-    border-radius: 28px;
+  .all-cases-deck {
+    background: var(--surface-2);
+    border: 1.5px solid rgba(59, 130, 246, 0.42);
+    border-radius: 24px;
+    padding: 16px 15px 12px;
     margin-bottom: 18px;
-    background: conic-gradient(from var(--rim-angle), #38BDF8, #818CF8, #34D399, #E0E7FF, #38BDF8);
-    animation: spinRim 6s linear infinite;
-    box-shadow: 0 24px 56px rgba(4, 6, 26, 0.56);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.44);
   }
-  .plaque-rim.state-red {
-    background: conic-gradient(from var(--rim-angle), #FB7185, #F43F5E, #C084FC, #FFE4E6, #FB7185);
-  }
-  @keyframes spinRim { to { --rim-angle: 360deg; } }
-
-  .hearing-pass {
-    border-radius: 25.5px;
-    padding: 20px 18px 18px;
-    position: relative;
-    overflow: hidden;
-  }
-  .hearing-pass.state-green {
-    background: var(--emerald-plaque);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -20px 40px rgba(0, 0, 0, 0.25);
-  }
-  .hearing-pass.state-red {
-    background: var(--crimson-plaque);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), inset 0 -20px 40px rgba(0, 0, 0, 0.28);
-  }
-  .pass-grid-bg {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.10;
-    background-image:
-      linear-gradient(rgba(255,255,255,0.4) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.4) 1px, transparent 1px);
-    background-size: 26px 26px;
-  }
-  .pass-sheen {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.16) 49%, transparent 72%);
-    transform: translateX(-130%);
-    animation: sleekSweep 5.5s ease-in-out infinite;
-  }
-  @keyframes sleekSweep { 0%, 66% { transform: translateX(-135%); } 100% { transform: translateX(145%); } }
-
-  .pass-top {
+  .deck-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 14px;
-    position: relative;
-    z-index: 2;
+    gap: 8px;
+    margin-bottom: 12px;
   }
-  .pass-status-pill {
+  .deck-title {
+    font-family: 'Sora', 'Noto Sans Devanagari', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #FFFFFF;
+  }
+  .deck-case-card {
+    border-radius: 18px;
+    padding: 14px 14px;
+    margin-bottom: 10px;
+    background: rgba(9, 13, 27, 0.72);
+    border: 1.5px solid rgba(148, 163, 184, 0.24);
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .deck-case-card:last-child { margin-bottom: 0; }
+  .deck-case-card.active {
+    background: linear-gradient(145deg, rgba(37, 99, 235, 0.22), rgba(6, 182, 212, 0.10));
+    border: 1.8px solid #38BDF8;
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25), 0 10px 24px rgba(0, 0, 0, 0.36);
+  }
+  .deck-case-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .case-num-badge {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 5px 12px;
+    padding: 3px 10px;
     border-radius: 99px;
-    background: rgba(6, 10, 26, 0.42);
-    border: 1px solid rgba(255, 255, 255, 0.30);
-    color: #FFFFFF;
-    font-size: 0.72rem;
+    font-size: 0.70rem;
     font-weight: 800;
-    letter-spacing: 0.03em;
+    background: rgba(59, 130, 246, 0.22);
+    color: #BFDBFE;
+    border: 1px solid rgba(59, 130, 246, 0.45);
   }
-  .pass-auth-tag {
-    font-family: 'Sora', sans-serif;
-    font-size: 0.66rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    padding: 4px 9px;
-    border-radius: 9px;
-    background: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(255, 255, 255, 0.30);
+  .deck-case-card.active .case-num-badge {
+    background: var(--brand-grad);
     color: #FFFFFF;
+    border-color: transparent;
+  }
+  .deck-status-pill {
+    font-size: 0.69rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 99px;
+  }
+  .deck-status-pill.green { background: rgba(16, 185, 129, 0.20); color: #6EE7B7; border: 1px solid rgba(52, 211, 153, 0.45); }
+  .deck-status-pill.red { background: rgba(225, 29, 72, 0.22); color: #FDA4AF; border: 1px solid rgba(251, 113, 133, 0.48); }
+  .deck-case-name {
+    font-family: 'Sora', 'Noto Sans Devanagari', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .deck-specs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+  .deck-spec {
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-radius: 10px;
+    padding: 6px 9px;
+    font-size: 0.75rem;
+    line-height: 1.35;
+  }
+  .deck-spec span { display: block; color: var(--muted); font-size: 0.65rem; font-weight: 700; }
+  .deck-spec b { color: #F8FAFC; font-weight: 800; }
+
+  /* =========================================================================
+     BRAND-NEW ARCHITECTURAL SOVEREIGN HEARING COMMAND CENTER (आधुनिक ताम्रपत्र डैशबोर्ड)
+     - 100% Straight, Zero Old Green Rectangle Clone!
+     - Prismatic Animated Rim + Dual-Panel Titanium Calendar Leaf + Radial Gauge + Case Title
+     ========================================================================= */
+  .command-rim {
+    padding: 2px;
+    border-radius: 28px;
+    margin-bottom: 18px;
+    background: conic-gradient(from var(--beam-rot), #10B981, #06B6D4, #3B82F6, #E2E8F0, #10B981);
+    animation: spinBeam 7s linear infinite;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58);
+  }
+  .command-rim.state-red {
+    background: conic-gradient(from var(--beam-rot), #E11D48, #FB7185, #818CF8, #FFE4E6, #E11D48);
+  }
+  @keyframes spinBeam { to { --beam-rot: 360deg; } }
+
+  .command-center {
+    border-radius: 26px;
+    background: linear-gradient(165deg, #10192E 0%, #090E1C 58%, #070B16 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 20px 18px 18px;
+  }
+  .command-center::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 130px;
+    pointer-events: none;
+  }
+  .command-center.state-green::before {
+    background: radial-gradient(ellipse at 50% 0%, rgba(16, 185, 129, 0.34) 0%, transparent 72%);
+  }
+  .command-center.state-red::before {
+    background: radial-gradient(ellipse at 50% 0%, rgba(225, 29, 72, 0.36) 0%, transparent 72%);
   }
 
-  .pass-hero-split {
+  .cmd-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 14px;
+    gap: 8px;
     position: relative;
     z-index: 2;
+    margin-bottom: 12px;
   }
-  .pass-kicker {
-    font-size: 0.74rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    color: rgba(255, 255, 255, 0.86);
-    text-transform: uppercase;
-  }
-  .pass-date-big {
-    font-family: 'Sora', 'Noto Sans Devanagari', sans-serif;
-    font-size: 1.78rem;
-    font-weight: 800;
-    color: #FFFFFF;
-    margin: 4px 0 6px;
-    line-height: 1.18;
-    letter-spacing: -0.015em;
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.32);
-  }
-  .gauge-box {
-    width: 78px;
-    height: 78px;
-    position: relative;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .gauge-box svg { transform: rotate(-90deg); width: 78px; height: 78px; }
-  .gauge-center {
-    position: absolute;
-    text-align: center;
-    line-height: 1.05;
-  }
-  .gauge-num { font-family: 'Sora', sans-serif; font-size: 1.24rem; font-weight: 800; color: #FFFFFF; }
-  .gauge-sub { font-size: 0.6rem; font-weight: 700; color: rgba(255,255,255,0.85); }
-
-  .pass-meta-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    margin-top: 10px;
-    position: relative;
-    z-index: 2;
-  }
-  .pass-chip {
+  .cmd-status-badge {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    padding: 5px 10px;
-    border-radius: 10px;
-    background: rgba(6, 10, 26, 0.36);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    font-size: 0.77rem;
-    font-weight: 700;
-    color: #FFFFFF;
+    gap: 7px;
+    padding: 5px 12px;
+    border-radius: 99px;
+    font-size: 0.72rem;
+    font-weight: 800;
+  }
+  .cmd-status-badge.green {
+    background: rgba(16, 185, 129, 0.22);
+    border: 1px solid rgba(52, 211, 153, 0.60);
+    color: #A7F3D0;
+  }
+  .cmd-status-badge.red {
+    background: rgba(225, 29, 72, 0.24);
+    border: 1px solid rgba(251, 113, 133, 0.60);
+    color: #FFE4E6;
+  }
+  .cmd-serial {
+    font-family: 'Sora', monospace;
+    font-size: 0.66rem;
+    font-weight: 800;
+    color: var(--muted);
+    padding: 4px 9px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(148, 163, 184, 0.24);
   }
 
-  .cd-grid-4 {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    margin-top: 15px;
+  /* CASE TITLE BANNER RIGHT INSIDE HERO COMMAND CENTER */
+  .cmd-case-banner {
     position: relative;
     z-index: 2;
+    padding: 11px 13px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(226, 232, 240, 0.16);
+    margin-bottom: 14px;
   }
-  .cd-tile {
-    background: linear-gradient(180deg, rgba(6, 10, 26, 0.38) 0%, rgba(6, 10, 26, 0.56) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.26);
-    border-radius: 15px;
-    padding: 10px 4px;
-    text-align: center;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20);
+  .cmd-case-kicker {
+    font-size: 0.69rem;
+    font-weight: 800;
+    color: var(--cyan-soft);
+    letter-spacing: 0.05em;
   }
-  .cd-num {
-    font-family: 'Sora', sans-serif;
-    font-size: 1.32rem;
+  .cmd-case-title {
+    font-family: 'Sora', 'Noto Sans Devanagari', sans-serif;
+    font-size: 1.20rem;
     font-weight: 800;
     color: #FFFFFF;
-    line-height: 1.1;
-  }
-  .cd-lbl {
-    font-size: 0.66rem;
-    color: rgba(255, 255, 255, 0.86);
-    font-weight: 700;
-    margin-top: 3px;
+    margin: 2px 0 0;
+    line-height: 1.26;
   }
 
-  .passed-alert-strip {
-    margin-top: 14px;
-    padding: 12px 14px;
-    border-radius: 14px;
-    background: rgba(6, 10, 26, 0.40);
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    font-size: 0.85rem;
-    color: #FFE4E6;
-    font-weight: 600;
-    line-height: 1.56;
+  /* SPLIT ARCHITECTURAL DATE LEAF + LIVE RADIAL CHRONOMETER */
+  .cmd-date-split {
+    display: grid;
+    grid-template-columns: 122px 1fr;
+    gap: 12px;
+    align-items: stretch;
     position: relative;
     z-index: 2;
   }
+  .cal-leaf {
+    border-radius: 20px;
+    overflow: hidden;
+    background: #FFFFFF;
+    color: #090E1C;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+  }
+  .cal-leaf-top {
+    padding: 7px 6px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: 0.04em;
+  }
+  .cal-leaf-top.green { background: linear-gradient(135deg, #059669, #0D9488); }
+  .cal-leaf-top.red { background: linear-gradient(135deg, #BE123C, #E11D48); }
+  .cal-leaf-day {
+    font-family: 'Sora', sans-serif;
+    font-size: 2.55rem;
+    font-weight: 800;
+    line-height: 1;
+    padding: 10px 4px 4px;
+    color: #090E1C;
+  }
+  .cal-leaf-bot {
+    padding: 6px 6px 10px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: #334155;
+    border-top: 1px dashed #CBD5E1;
+  }
 
-  .pass-footer {
-    margin-top: 14px;
-    padding-top: 10px;
-    border-top: 1px dashed rgba(255, 255, 255, 0.28);
+  .chrono-pod {
+    border-radius: 20px;
+    padding: 12px 13px;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(226, 232, 240, 0.18);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .chrono-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    font-size: 0.71rem;
-    color: rgba(255, 255, 255, 0.88);
+  }
+  .chrono-label { font-size: 0.72rem; font-weight: 800; color: var(--muted); }
+  .chrono-time-pill {
+    font-size: 0.70rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 8px;
+    background: rgba(37, 99, 235, 0.24);
+    color: #DBEAFE;
+    border: 1px solid rgba(59, 130, 246, 0.45);
+  }
+  .cd-mini-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin: 10px 0 8px;
+  }
+  .cd-mini {
+    background: rgba(5, 7, 14, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.26);
+    border-radius: 12px;
+    padding: 8px 2px;
+    text-align: center;
+  }
+  .cd-mini-num { font-family: 'Sora', sans-serif; font-size: 1.15rem; font-weight: 800; color: #FFFFFF; line-height: 1.05; }
+  .cd-mini-lbl { font-size: 0.60rem; color: var(--cyan-soft); font-weight: 700; margin-top: 2px; }
+
+  /* 6-SPEC LEGAL STRIP DIRECTLY INSIDE COMMAND CENTER */
+  .cmd-legal-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    margin-top: 13px;
+    position: relative;
+    z-index: 2;
+  }
+  .cmd-spec-box {
+    background: rgba(255, 255, 255, 0.048);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 12px;
+    padding: 8px 9px;
+  }
+  .cmd-spec-lbl { font-size: 0.63rem; color: var(--muted); font-weight: 700; }
+  .cmd-spec-val { font-size: 0.80rem; color: #FFFFFF; font-weight: 800; margin-top: 2px; word-break: break-word; }
+
+  .cmd-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    margin-top: 13px;
+    position: relative;
+    z-index: 2;
+  }
+  .cmd-btn {
+    padding: 9px 6px;
+    border-radius: 12px;
+    border: 1px solid rgba(226, 232, 240, 0.24);
+    background: rgba(255, 255, 255, 0.08);
+    color: #FFFFFF;
+    font-size: 0.74rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+  }
+  .cmd-btn.primary { background: var(--titanium-grad); color: #090E1C; border-color: transparent; }
+
+  .cmd-footer {
+    margin-top: 13px;
+    padding-top: 9px;
+    border-top: 1px dashed rgba(148, 163, 184, 0.26);
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.69rem;
+    color: var(--muted);
     font-weight: 700;
     position: relative;
     z-index: 2;
   }
 
   /* =========================================================================
-     GLASS LUXURY CARDS, MILESTONES & OFFICIAL ENCRYPTED MESSAGE DESK
+     BENTO LUXURY CARDS, INTERACTIVE CHECKLIST, LEGAL GUIDE & MESSAGING
      ========================================================================= */
   .card {
     background: var(--surface);
@@ -484,7 +588,7 @@
     border-radius: 24px;
     padding: 20px 18px;
     margin-bottom: 16px;
-    box-shadow: 0 14px 36px rgba(4, 6, 26, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.11);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.10);
     position: relative;
   }
   .card-title {
@@ -499,25 +603,25 @@
     gap: 8px;
   }
   .royal-badge {
-    font-size: 0.68rem;
+    font-size: 0.67rem;
     padding: 3px 9px;
     border-radius: 99px;
-    background: rgba(99, 102, 241, 0.20);
-    border: 1px solid rgba(165, 180, 252, 0.46);
-    color: #E0E7FF;
+    background: rgba(37, 99, 235, 0.20);
+    border: 1px solid rgba(96, 165, 250, 0.45);
+    color: #DBEAFE;
     font-weight: 800;
     letter-spacing: 0.04em;
   }
 
-  .meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
   .meta-item {
-    background: var(--soft);
-    border: 1px solid rgba(196, 181, 253, 0.16);
-    border-radius: 15px;
-    padding: 11px 13px;
+    background: var(--surface-soft);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 14px;
+    padding: 10px 12px;
   }
-  .meta-lbl { font-size: 0.69rem; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; }
-  .meta-val { font-size: 0.93rem; font-weight: 800; color: #FFFFFF; margin-top: 3px; word-break: break-word; }
+  .meta-lbl { font-size: 0.68rem; font-weight: 700; color: var(--muted); }
+  .meta-val { font-size: 0.91rem; font-weight: 800; color: #FFFFFF; margin-top: 2px; word-break: break-word; }
 
   .milestone-track {
     display: grid;
@@ -528,37 +632,92 @@
   .ms-step {
     text-align: center;
     padding: 8px 3px;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.045);
-    border: 1px solid rgba(196, 181, 253, 0.14);
-    font-size: 0.63rem;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    font-size: 0.62rem;
     font-weight: 700;
     color: var(--muted);
     line-height: 1.25;
   }
-  .ms-step.done {
-    background: rgba(16, 185, 129, 0.18);
-    border-color: rgba(52, 211, 153, 0.45);
-    color: #A7F3D0;
-  }
-  .ms-step.current {
-    background: rgba(99, 102, 241, 0.30);
-    border: 1.5px solid var(--cyan-1);
-    color: #FFFFFF;
-    box-shadow: 0 0 14px rgba(34, 211, 238, 0.28);
-  }
+  .ms-step.done { background: rgba(16, 185, 129, 0.18); border-color: rgba(52, 211, 153, 0.45); color: #A7F3D0; }
+  .ms-step.current { background: rgba(37, 99, 235, 0.28); border: 1.5px solid var(--cyan-soft); color: #FFFFFF; box-shadow: 0 0 12px rgba(6, 182, 212, 0.28); }
   .stage-explain-box {
     margin-top: 10px;
     padding: 12px 14px;
-    border-radius: 15px;
-    background: rgba(99, 102, 241, 0.12);
-    border-left: 3.5px solid var(--cyan-1);
+    border-radius: 14px;
+    background: rgba(37, 99, 235, 0.12);
+    border-left: 3.5px solid var(--cyan);
     font-size: 0.84rem;
-    color: #E0E7FF;
+    color: #E2E8F0;
     line-height: 1.58;
   }
 
-  /* OFFICIAL ENCRYPTED TWO-WAY MESSAGE DESK */
+  /* INTERACTIVE COURT-DAY PREPARATION CHECKLIST */
+  .prep-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    margin-bottom: 8px;
+    cursor: pointer;
+    font-size: 0.86rem;
+    color: #F1F5F9;
+    transition: all 0.16s;
+  }
+  .prep-item.checked {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: rgba(52, 211, 153, 0.48);
+    color: #D1FAE5;
+  }
+  .prep-box {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    border: 2px solid #64748B;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+  .prep-item.checked .prep-box {
+    background: #10B981;
+    border-color: #10B981;
+    color: #FFFFFF;
+  }
+
+  /* LEGAL GUIDE ACCORDION */
+  details.legal-acc {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 14px;
+    padding: 10px 13px;
+    margin-bottom: 8px;
+  }
+  details.legal-acc summary {
+    font-weight: 800;
+    font-size: 0.86rem;
+    color: #E2E8F0;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  details.legal-acc p {
+    margin: 8px 0 2px;
+    font-size: 0.83rem;
+    color: var(--muted);
+    line-height: 1.56;
+  }
+
+  /* ENCRYPTED MESSAGING DESK */
   .enc-banner {
     display: flex;
     align-items: flex-start;
@@ -574,7 +733,7 @@
     line-height: 1.5;
   }
   .party-id-bar {
-    background: rgba(255, 255, 255, 0.045);
+    background: rgba(255, 255, 255, 0.04);
     border: 1px solid var(--border);
     border-radius: 14px;
     padding: 10px 12px;
@@ -586,88 +745,42 @@
     border-radius: 99px;
     border: 1px solid var(--border);
     background: rgba(255, 255, 255, 0.06);
-    color: #E0E7FF;
+    color: #E2E8F0;
     font-size: 0.75rem;
     font-weight: 700;
     cursor: pointer;
   }
-  .party-chip.active {
-    background: var(--royal-grad);
-    border-color: rgba(255, 255, 255, 0.45);
-    color: #FFFFFF;
-  }
+  .party-chip.active { background: var(--brand-grad); border-color: rgba(255,255,255,0.45); color: #FFFFFF; }
   .enc-thread {
     max-height: 310px;
     overflow-y: auto;
     padding: 10px;
     border-radius: 16px;
-    background: rgba(9, 10, 30, 0.54);
+    background: rgba(5, 7, 14, 0.56);
     border: 1px solid var(--border);
     margin-bottom: 12px;
   }
-  .cmsg {
-    padding: 11px 13px;
-    border-radius: 15px;
-    margin-bottom: 10px;
-    font-size: 0.87rem;
-    line-height: 1.56;
-  }
-  .cmsg.adv {
-    background: rgba(79, 70, 229, 0.22);
-    border: 1px solid rgba(129, 140, 248, 0.48);
-    margin-right: 6%;
-  }
-  .cmsg.cli {
-    background: rgba(16, 185, 129, 0.16);
-    border: 1px solid rgba(52, 211, 153, 0.40);
-    margin-left: 10%;
-  }
-  .cmsg-head {
-    font-size: 0.72rem;
-    font-weight: 800;
-    margin-bottom: 4px;
-    display: flex;
-    justify-content: space-between;
-    gap: 6px;
-  }
-  .ack-btn {
-    margin-top: 8px;
-    padding: 6px 11px;
-    border-radius: 10px;
-    border: 1px solid rgba(52, 211, 153, 0.58);
-    background: rgba(16, 185, 129, 0.20);
-    color: #A7F3D0;
-    font-size: 0.75rem;
-    font-weight: 800;
-    cursor: pointer;
-  }
-  .ack-done {
-    margin-top: 7px;
-    font-size: 0.72rem;
-    color: #6EE7B7;
-    font-weight: 700;
-  }
+  .cmsg { padding: 11px 13px; border-radius: 15px; margin-bottom: 10px; font-size: 0.87rem; line-height: 1.56; }
+  .cmsg.adv { background: rgba(37, 99, 235, 0.18); border: 1px solid rgba(96, 165, 250, 0.45); margin-right: 6%; }
+  .cmsg.cli { background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(52, 211, 153, 0.40); margin-left: 10%; }
+  .cmsg-head { font-size: 0.72rem; font-weight: 800; margin-bottom: 4px; display: flex; justify-content: space-between; gap: 6px; }
+  .ack-btn { margin-top: 8px; padding: 6px 11px; border-radius: 10px; border: 1px solid rgba(52,211,153,0.58); background: rgba(16,185,129,0.20); color: #A7F3D0; font-size: 0.75rem; font-weight: 800; cursor: pointer; }
+  .ack-done { margin-top: 7px; font-size: 0.72rem; color: #6EE7B7; font-weight: 700; }
 
-  /* Fees-Only Block + Guaranteed Payment QR */
+  /* FEES & GUARANTEED UPI QR */
   .fee-3grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 12px; }
-  .fee-box {
-    background: var(--soft);
-    border: 1px solid rgba(196, 181, 253, 0.16);
-    border-radius: 15px;
-    padding: 12px 8px;
-    text-align: center;
-  }
-  .fee-box .f-lbl { font-size: 0.7rem; color: var(--muted); font-weight: 700; }
+  .fee-box { background: var(--surface-soft); border: 1px solid rgba(148,163,184,0.16); border-radius: 15px; padding: 12px 8px; text-align: center; }
+  .fee-box .f-lbl { font-size: 0.70rem; color: var(--muted); font-weight: 700; }
   .fee-box .f-val { font-family: 'Sora', sans-serif; font-size: 1.08rem; font-weight: 800; margin-top: 4px; color: #FFFFFF; }
-  .prog-track { height: 9px; border-radius: 99px; background: rgba(255, 255, 255, 0.10); overflow: hidden; margin-bottom: 8px; }
-  .prog-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #10B981, #22D3EE, #818CF8); transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+  .prog-track { height: 9px; border-radius: 99px; background: rgba(255,255,255,0.10); overflow: hidden; margin-bottom: 8px; }
+  .prog-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #10B981, #06B6D4, #3B82F6); transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
 
   .upi-box {
     margin-top: 14px;
     padding: 15px;
     border-radius: 18px;
-    background: linear-gradient(135deg, rgba(79, 70, 229, 0.18), rgba(14, 165, 233, 0.12));
-    border: 1.5px dashed rgba(129, 140, 248, 0.58);
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.16), rgba(6, 182, 212, 0.12));
+    border: 1.5px dashed rgba(96, 165, 250, 0.56);
     display: flex;
     align-items: center;
     gap: 14px;
@@ -677,329 +790,99 @@
     background: #FFFFFF;
     padding: 7px;
     border-radius: 14px;
-    width: 126px;
-    height: 126px;
+    width: 128px;
+    height: 128px;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.40);
-    border: 2px solid #E0E7FF;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+    border: 2px solid #E2E8F0;
   }
-  .qr-frame img, .qr-frame svg { width: 110px; height: 110px; display: block; border-radius: 4px; }
+  .qr-frame img, .qr-frame svg { width: 112px; height: 112px; display: block; border-radius: 4px; }
 
-  .timeline-item {
-    padding: 9px 0 12px 18px;
-    border-left: 2px solid rgba(129, 140, 248, 0.55);
-    position: relative;
-  }
-  .timeline-item::before {
-    content: '';
-    position: absolute;
-    left: -6px;
-    top: 14px;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--cyan-1);
-    box-shadow: 0 0 10px rgba(34, 211, 238, 0.85);
-  }
+  .timeline-item { padding: 9px 0 12px 18px; border-left: 2px solid rgba(59, 130, 246, 0.55); position: relative; }
+  .timeline-item::before { content: ''; position: absolute; left: -6px; top: 14px; width: 10px; height: 10px; border-radius: 50%; background: var(--cyan-soft); box-shadow: 0 0 10px rgba(6,182,212,0.85); }
 
-  .checklist-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 10px 0;
-    font-size: 0.88rem;
-    color: #F1F5F9;
-    border-bottom: 1px dashed rgba(196, 181, 253, 0.24);
-    line-height: 1.55;
-  }
+  .checklist-row { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; font-size: 0.88rem; color: #F1F5F9; border-bottom: 1px dashed rgba(148,163,184,0.24); line-height: 1.55; }
   .checklist-row:last-child { border-bottom: none; }
-  .chk-num {
-    width: 24px;
-    height: 24px;
-    border-radius: 8px;
-    background: rgba(99, 102, 241, 0.24);
-    border: 1px solid rgba(165, 180, 252, 0.50);
-    color: #E0E7FF;
-    font-size: 0.75rem;
-    font-weight: 800;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    margin-top: 2px;
-  }
+  .chk-num { width: 24px; height: 24px; border-radius: 8px; background: rgba(37,99,235,0.24); border: 1px solid rgba(96,165,250,0.48); color: #DBEAFE; font-size: 0.75rem; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
 
   .assurance-card {
-    background: linear-gradient(145deg, rgba(30, 27, 75, 0.92) 0%, rgba(15, 23, 52, 0.90) 100%);
-    border: 1.5px solid rgba(165, 180, 252, 0.42);
+    background: linear-gradient(145deg, rgba(16, 24, 48, 0.94) 0%, rgba(12, 18, 36, 0.92) 100%);
+    border: 1.5px solid rgba(148, 163, 184, 0.36);
     border-radius: 24px;
     padding: 20px 18px;
     margin-bottom: 16px;
-    box-shadow: 0 16px 38px rgba(4, 6, 26, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
   }
   .assurance-quote { font-size: 0.89rem; color: #F1F5F9; line-height: 1.68; margin: 0 0 10px; }
-  .assurance-note {
-    font-size: 0.78rem;
-    color: #CFFAFE;
-    font-weight: 700;
-    padding-top: 9px;
-    border-top: 1px dashed rgba(196, 181, 253, 0.30);
-  }
+  .assurance-note { font-size: 0.78rem; color: var(--cyan-soft); font-weight: 700; padding-top: 9px; border-top: 1px dashed rgba(148,163,184,0.30); }
 
   /* =========================================================================
-     WORLD-CLASS 3D EMBOSSED ROYAL INDIGO-PLATINUM VISITING CARD
-     Front: Hindi + Brushed Platinum Embossed Emblem + Front QR Code
-     Back:  English + Sovereign Chamber Details
+     WORLD-CLASS 3D EMBOSSED TITANIUM-SAPPHIRE ADVOCATE VISITING CARD
+     Front: Hindi + World-Class Embossed Emblem + Front Contact QR
+     Back:  English Sovereign Chamber Edition
      ========================================================================= */
   .vc3d-wrapper { margin-bottom: 16px; }
   .vc3d-stage { perspective: 1400px; cursor: pointer; user-select: none; }
-  .vc3d-flipper {
-    position: relative;
-    min-height: 282px;
-    transform-style: preserve-3d;
-    transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
-  }
+  .vc3d-flipper { position: relative; min-height: 282px; transform-style: preserve-3d; transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1); }
   .vc3d-stage.flipped .vc3d-flipper { transform: rotateY(180deg); }
-
   .vc3d-face {
-    position: absolute;
-    inset: 0;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-    border-radius: 24px;
-    padding: 20px 18px 18px;
-    overflow: hidden;
+    position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    border-radius: 24px; padding: 20px 18px 18px; overflow: hidden;
     background:
-      radial-gradient(circle at 86% 16%, rgba(99, 102, 241, 0.28), transparent 50%),
-      radial-gradient(circle at 12% 90%, rgba(34, 211, 238, 0.16), transparent 48%),
-      linear-gradient(135deg, #131135 0%, #1F1D52 52%, #0D1630 100%);
-    border: 1.8px solid rgba(199, 210, 254, 0.52);
-    box-shadow:
-      0 22px 48px rgba(4, 6, 26, 0.62),
-      inset 0 2px 1px rgba(255, 255, 255, 0.38),
-      inset 0 -3px 12px rgba(0, 0, 0, 0.55);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+      radial-gradient(circle at 86% 16%, rgba(37, 99, 235, 0.28), transparent 50%),
+      radial-gradient(circle at 12% 90%, rgba(6, 182, 212, 0.16), transparent 48%),
+      linear-gradient(135deg, #090E1C 0%, #15223E 52%, #080D19 100%);
+    border: 1.8px solid rgba(226, 232, 240, 0.50);
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.62), inset 0 2px 1px rgba(255, 255, 255, 0.36), inset 0 -3px 12px rgba(0, 0, 0, 0.58);
+    display: flex; flex-direction: column; justify-content: space-between;
   }
   .vc3d-face.back { transform: rotateY(180deg); }
-  .vc3d-face::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 7px;
-    background: linear-gradient(180deg, #FFFFFF 0%, #818CF8 52%, #22D3EE 100%);
-  }
-  .vc3d-face::after {
-    content: '';
-    position: absolute;
-    inset: 8px 8px 8px 14px;
-    border: 1px solid rgba(224, 231, 255, 0.20);
-    border-radius: 17px;
-    pointer-events: none;
-  }
-  .vc3d-sheen {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.15) 48%, transparent 72%);
-    transform: translateX(-130%);
-    animation: sleekSweep 6.2s ease-in-out infinite;
-  }
-
-  .emboss-plat-title {
-    background: var(--pearl-text);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.85));
-  }
-  .emboss-white-name {
-    color: #FFFFFF;
-    text-shadow: 0 2px 0 rgba(0, 0, 0, 0.82), 0 4px 14px rgba(129, 140, 248, 0.35);
-  }
-
-  .vc-front-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding-left: 8px;
-    position: relative;
-    z-index: 2;
-  }
+  .vc3d-face::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 7px; background: linear-gradient(180deg, #FFFFFF 0%, #3B82F6 52%, #06B6D4 100%); }
+  .vc3d-face::after { content: ''; position: absolute; inset: 8px 8px 8px 14px; border: 1px solid rgba(226, 232, 240, 0.20); border-radius: 17px; pointer-events: none; }
+  .emboss-plat-title { background: var(--titanium-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.85)); }
+  .emboss-white-name { color: #FFFFFF; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.82), 0 4px 14px rgba(59, 130, 246, 0.32); }
+  .vc-front-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-left: 8px; position: relative; z-index: 2; }
   .vc-logo-wrap { display: flex; align-items: center; gap: 10px; }
-  .vc-logo-medal {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 30% 25%, #FFFFFF 0%, #C7D2FE 46%, #4338CA 100%);
-    border: 2px solid #FFFFFF;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55), inset 0 2px 3px rgba(255, 255, 255, 0.88);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-  .vc-front-mid {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding-left: 8px;
-    margin: 10px 0;
-    position: relative;
-    z-index: 2;
-  }
-  .vc-front-qr {
-    background: #FFFFFF;
-    padding: 5px;
-    border-radius: 12px;
-    width: 98px;
-    height: 98px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    border: 2px solid #C7D2FE;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
-  }
+  .vc-logo-medal { width: 50px; height: 50px; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #FFFFFF 0%, #CBD5E1 46%, #1E40AF 100%); border: 2px solid #FFFFFF; box-shadow: 0 6px 16px rgba(0,0,0,0.55), inset 0 2px 3px rgba(255,255,255,0.88); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .vc-front-mid { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-left: 8px; margin: 10px 0; position: relative; z-index: 2; }
+  .vc-front-qr { background: #FFFFFF; padding: 5px; border-radius: 12px; width: 98px; height: 98px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 2px solid #CBD5E1; box-shadow: 0 8px 20px rgba(0,0,0,0.55); }
   .vc-front-qr img, .vc-front-qr svg { width: 84px; height: 84px; display: block; border-radius: 4px; }
-  .vc-front-bot {
-    padding: 8px 0 0 8px;
-    border-top: 1px solid rgba(224, 231, 255, 0.22);
-    font-size: 0.77rem;
-    color: #E0E7FF;
-    line-height: 1.48;
-    position: relative;
-    z-index: 2;
-  }
-  .flip-pill-btn {
-    padding: 4px 10px;
-    border-radius: 99px;
-    background: rgba(34, 211, 238, 0.18);
-    border: 1px solid rgba(34, 211, 238, 0.48);
-    color: #CFFAFE;
-    font-size: 0.67rem;
-    font-weight: 800;
-    white-space: nowrap;
-  }
-  .vc-hint-line {
-    text-align: center;
-    font-size: 0.74rem;
-    color: #A5B4FC;
-    font-weight: 700;
-    margin-top: 8px;
-  }
+  .vc-front-bot { padding: 8px 0 0 8px; border-top: 1px solid rgba(226,232,240,0.22); font-size: 0.77rem; color: #E2E8F0; line-height: 1.48; position: relative; z-index: 2; }
+  .flip-pill-btn { padding: 4px 10px; border-radius: 99px; background: rgba(6,182,212,0.18); border: 1px solid rgba(103,232,249,0.48); color: #CFFAFE; font-size: 0.67rem; font-weight: 800; white-space: nowrap; }
+  .vc-hint-line { text-align: center; font-size: 0.74rem; color: var(--muted); font-weight: 700; margin-top: 8px; }
 
-  .office-box {
-    background: rgba(255, 255, 255, 0.045);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 13px 14px;
-    margin-bottom: 10px;
-    font-size: 0.86rem;
-    color: #F1F5F9;
-    line-height: 1.56;
-  }
+  .office-box { background: rgba(255,255,255,0.045); border: 1px solid var(--border); border-radius: 16px; padding: 13px 14px; margin-bottom: 10px; font-size: 0.86rem; color: #F1F5F9; line-height: 1.56; }
 
-  /* Buttons & Inputs */
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    border: none;
-    border-radius: 13px;
-    padding: 11px 14px;
-    font-size: 0.86rem;
-    font-weight: 800;
-    cursor: pointer;
-    text-decoration: none;
-    min-height: 44px;
-    transition: transform 0.12s, box-shadow 0.15s;
-  }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: none; border-radius: 13px; padding: 11px 14px; font-size: 0.86rem; font-weight: 800; cursor: pointer; text-decoration: none; min-height: 44px; transition: transform 0.12s, box-shadow 0.15s; }
   .btn:active { transform: scale(0.96); }
-  .btn-royal {
-    background: var(--royal-grad);
-    color: #FFFFFF;
-    box-shadow: 0 6px 20px rgba(79, 70, 229, 0.42);
-  }
-  .btn-pearl {
-    background: var(--pearl-grad);
-    color: #131135;
-    box-shadow: 0 6px 18px rgba(224, 231, 255, 0.25);
-  }
-  .btn-wa {
-    background: var(--wa);
-    color: #FFFFFF;
-    box-shadow: 0 6px 18px rgba(22, 163, 74, 0.28);
-  }
-  .btn-glass {
-    background: rgba(255, 255, 255, 0.10);
-    color: #FFFFFF;
-    border: 1px solid rgba(224, 231, 255, 0.24);
-  }
+  .btn-royal { background: var(--brand-grad); color: #FFFFFF; box-shadow: 0 6px 20px rgba(37, 99, 235, 0.40); }
+  .btn-pearl { background: var(--titanium-grad); color: #090E1C; box-shadow: 0 6px 18px rgba(226, 232, 240, 0.25); }
+  .btn-wa { background: var(--wa); color: #FFFFFF; box-shadow: 0 6px 18px rgba(22, 163, 74, 0.28); }
+  .btn-glass { background: rgba(255,255,255,0.09); color: #FFFFFF; border: 1px solid rgba(226,232,240,0.24); }
   .row { display: flex; gap: 9px; flex-wrap: wrap; }
   .row > * { flex: 1; min-width: 130px; }
 
-  .update-banner {
-    background: rgba(16, 185, 129, 0.22);
-    border: 1px solid rgba(52, 211, 153, 0.58);
-    color: #A7F3D0;
-    border-radius: 16px;
-    padding: 13px 15px;
-    margin-bottom: 14px;
-    font-weight: 700;
-    display: none;
-  }
+  .update-banner { background: rgba(16,185,129,0.22); border: 1px solid rgba(52,211,153,0.58); color: #A7F3D0; border-radius: 16px; padding: 13px 15px; margin-bottom: 14px; font-weight: 700; display: none; }
   .pin-box { max-width: 390px; margin: 40px auto; text-align: center; }
-  input, textarea {
-    width: 100%;
-    padding: 11px 14px;
-    border: 1.5px solid rgba(196, 181, 253, 0.34);
-    border-radius: 13px;
-    font-size: 0.92rem;
-    margin: 6px 0 10px;
-    background: rgba(255, 255, 255, 0.06);
-    color: #FFFFFF;
-  }
-  input:focus, textarea:focus { outline: none; border-color: var(--cyan-1); }
+  input, textarea { width: 100%; padding: 11px 14px; border: 1.5px solid rgba(148,163,184,0.34); border-radius: 13px; font-size: 0.92rem; margin: 6px 0 10px; background: rgba(255,255,255,0.06); color: #FFFFFF; }
+  input:focus, textarea:focus { outline: none; border-color: var(--cyan-soft); }
   #cPinInput { font-size: 1.15rem; text-align: center; letter-spacing: 0.32em; font-weight: 800; }
 
-  .toast-mini {
-    position: fixed;
-    bottom: 22px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #FFFFFF;
-    color: #131135;
-    padding: 10px 18px;
-    border-radius: 99px;
-    font-size: 0.82rem;
-    font-weight: 800;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
-    z-index: 90;
-    display: none;
-  }
+  .toast-mini { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: #FFFFFF; color: #090E1C; padding: 10px 18px; border-radius: 99px; font-size: 0.82rem; font-weight: 800; box-shadow: 0 12px 30px rgba(0,0,0,0.45); z-index: 90; display: none; }
+  .foot { text-align: center; font-size: 0.75rem; color: var(--muted); margin-top: 22px; font-weight: 600; letter-spacing: 0.03em; }
 
-  .foot {
-    text-align: center;
-    font-size: 0.75rem;
-    color: var(--muted);
-    margin-top: 22px;
-    font-weight: 600;
-    letter-spacing: 0.03em;
+  @media (max-width: 420px) {
+    .cmd-date-split { grid-template-columns: 104px 1fr; }
+    .cal-leaf-day { font-size: 2.15rem; }
+    .cmd-legal-strip { grid-template-columns: repeat(2, 1fr); }
   }
-
   @media print {
-    #sharpStarCanvas, .install-bar, .notif-bar, .no-print { display: none !important; }
+    #sharpStarCanvas, .install-bar, .notif-bar, .quick-nav, .no-print { display: none !important; }
     body { background: #FFFFFF !important; color: #111111 !important; }
-    .card, .plaque-rim, .hearing-pass, .assurance-card { break-inside: avoid; box-shadow: none !important; }
+    .card, .command-rim, .command-center, .all-cases-deck, .assurance-card { break-inside: avoid; box-shadow: none !important; }
   }
 </style>
 </head>
@@ -1014,34 +897,44 @@
 </div>
 
 <header>
-  <div class="brand">
-    <div class="brand-crest" aria-hidden="true">
-      <svg width="26" height="26" viewBox="0 0 48 48" fill="none">
-        <defs>
-          <linearGradient id="hdrPearl" x1="0" y1="0" x2="48" y2="48">
-            <stop offset="0%" stop-color="#FFFFFF"/>
-            <stop offset="52%" stop-color="#C7D2FE"/>
-            <stop offset="100%" stop-color="#22D3EE"/>
-          </linearGradient>
-        </defs>
-        <path d="M24 4L40 10.5V22.5C40 33.2 33 41.2 24 44.5C15 41.2 8 33.2 8 22.5V10.5L24 4Z" stroke="url(#hdrPearl)" stroke-width="2.6" fill="rgba(99,102,241,0.16)"/>
-        <path d="M24 12V34M16 17H32M19 34H29" stroke="url(#hdrPearl)" stroke-width="2.4" stroke-linecap="round"/>
-        <path d="M16 17L12.5 25.5C14.6 27.6 17.4 27.6 19.5 25.5L16 17Z" stroke="url(#hdrPearl)" stroke-width="2" fill="rgba(34,211,238,0.22)"/>
-        <path d="M32 17L28.5 25.5C30.6 27.6 33.4 27.6 35.5 25.5L32 17Z" stroke="url(#hdrPearl)" stroke-width="2" fill="rgba(34,211,238,0.22)"/>
-      </svg>
+  <div class="hdr-top">
+    <div class="brand">
+      <div class="brand-crest" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 48 48" fill="none">
+          <defs>
+            <linearGradient id="hdrTit" x1="0" y1="0" x2="48" y2="48">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="52%" stop-color="#CBD5E1"/>
+              <stop offset="100%" stop-color="#38BDF8"/>
+            </linearGradient>
+          </defs>
+          <path d="M24 4L40 10.5V22.5C40 33.2 33 41.2 24 44.5C15 41.2 8 33.2 8 22.5V10.5L24 4Z" stroke="url(#hdrTit)" stroke-width="2.6" fill="rgba(37,99,235,0.16)"/>
+          <path d="M24 12V34M16 17H32M19 34H29" stroke="url(#hdrTit)" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M16 17L12.5 25.5C14.6 27.6 17.4 27.6 19.5 25.5L16 17Z" stroke="url(#hdrTit)" stroke-width="2" fill="rgba(56,189,248,0.22)"/>
+          <path d="M32 17L28.5 25.5C30.6 27.6 33.4 27.6 35.5 25.5L32 17Z" stroke="url(#hdrTit)" stroke-width="2" fill="rgba(56,189,248,0.22)"/>
+        </svg>
+      </div>
+      <div>
+        <h1 id="cFirmName">RAJVARDHAN &amp; ASSOCIATES</h1>
+        <span>अधिकृत विधिक केस पोर्टल • VIP DESK</span>
+      </div>
     </div>
-    <div>
-      <h1 id="cFirmName">RAJVARDHAN &amp; ASSOCIATES</h1>
-      <span>अधिकृत विधिक केस पोर्टल • VIP DESK</span>
-    </div>
+    <div class="live-pill"><span class="dot"></span><span id="cSyncText">Live</span></div>
   </div>
-  <div class="live-pill"><span class="dot"></span><span id="cSyncText">Live</span></div>
+  <nav class="quick-nav no-print" id="cQuickNav" style="display:none;">
+    <a class="qnav-pill" href="#sec-dashboard">तारीख डैशबोर्ड</a>
+    <a class="qnav-pill" href="#sec-cases-deck">मुकदमे का विवरण</a>
+    <a class="qnav-pill" href="#sec-messages">गुप्त संदेश</a>
+    <a class="qnav-pill" href="#sec-fees">फीस व QR</a>
+    <a class="qnav-pill" href="#sec-prep">पेशी तैयारी</a>
+    <a class="qnav-pill" href="#sec-card">चैंबर कार्ड</a>
+  </nav>
 </header>
 
 <div class="wrap">
   <div class="notif-bar no-print" id="cNotifBar">
     <span>तारीख अपडेट व आधिकारिक संदेश फोन नोटिफिकेशन में पाने हेतु अलर्ट चालू करें</span>
-    <button class="btn btn-royal" style="min-height:34px; padding:6px 12px; font-size:0.75rem; flex:0 0 auto;" onclick="enableClientNotifications()">अलर्ट चालू करें</button>
+    <button class="btn btn-royal" style="min-height:34px; padding:6px 12px; font-size:0.74rem; flex:0 0 auto;" onclick="enableClientNotifications()">अलर्ट चालू करें</button>
   </div>
 
   <div class="update-banner" id="cUpdateBanner"></div>
@@ -1074,12 +967,9 @@
 
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 3);
-    W = window.innerWidth;
-    H = window.innerHeight;
-    canvas.width = Math.floor(W * dpr);
-    canvas.height = Math.floor(H * dpr);
-    canvas.style.width = W + 'px';
-    canvas.style.height = H + 'px';
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.floor(W * dpr); canvas.height = Math.floor(H * dpr);
+    canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   resize();
@@ -1087,79 +977,52 @@
 
   const stars = Array.from({ length: 48 }, (_, i) => {
     const isDiamond = i < 18;
-    const palette = ['#FFFFFF', '#E0E7FF', '#67E8F9', '#A5B4FC'];
+    const palette = ['#FFFFFF', '#E2E8F0', '#67E8F9', '#93C5FD'];
     return {
-      x: Math.random() * W,
-      y: Math.random() * H,
-      vx: (Math.random() - 0.5) * 0.22,
-      vy: (Math.random() - 0.5) * 0.22,
+      x: Math.random() * W, y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.22, vy: (Math.random() - 0.5) * 0.22,
       size: isDiamond ? (3.3 + Math.random() * 3.8) : (0.9 + Math.random() * 1.3),
-      rot: Math.random() * Math.PI * 2,
-      vRot: (Math.random() - 0.5) * 0.017,
-      twinkle: Math.random() * Math.PI * 2,
-      vTwinkle: 0.02 + Math.random() * 0.03,
-      color: palette[i % palette.length],
-      isDiamond
+      rot: Math.random() * Math.PI * 2, vRot: (Math.random() - 0.5) * 0.017,
+      twinkle: Math.random() * Math.PI * 2, vTwinkle: 0.02 + Math.random() * 0.03,
+      color: palette[i % palette.length], isDiamond
     };
   });
 
   function drawSharpDiamondStar(x, y, outerR, rot, color, alpha) {
     const innerR = outerR * 0.19;
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(rot);
-    ctx.globalAlpha = alpha;
-    ctx.fillStyle = color;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.globalAlpha = alpha; ctx.fillStyle = color;
     ctx.beginPath();
     for (let k = 0; k < 8; k++) {
-      const r = (k % 2 === 0) ? outerR : innerR;
-      const a = (k * Math.PI) / 4;
-      const px = Math.cos(a) * r;
-      const py = Math.sin(a) * r;
-      if (k === 0) ctx.moveTo(px, py);
-      else ctx.lineTo(px, py);
+      const r = (k % 2 === 0) ? outerR : innerR, a = (k * Math.PI) / 4;
+      if (k === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+      else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
     }
-    ctx.closePath();
-    ctx.fill();
-    ctx.fillStyle = '#FFFFFF';
-    ctx.beginPath();
-    ctx.arc(0, 0, Math.max(0.75, outerR * 0.16), 0, Math.PI * 2);
-    ctx.fill();
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(0, 0, Math.max(0.75, outerR * 0.16), 0, Math.PI * 2); ctx.fill();
     ctx.restore();
   }
 
   function frame() {
     if (document.hidden) { setTimeout(() => requestAnimationFrame(frame), 400); return; }
     ctx.clearRect(0, 0, W, H);
-
     for (let i = 0; i < 18; i++) {
       const a = stars[i];
       for (let j = i + 1; j < 18; j++) {
-        const b = stars[j];
-        const dist = Math.hypot(a.x - b.x, a.y - b.y);
+        const b = stars[j], dist = Math.hypot(a.x - b.x, a.y - b.y);
         if (dist < 145) {
-          ctx.strokeStyle = `rgba(165, 180, 252, ${((1 - dist / 145) * 0.16).toFixed(3)})`;
-          ctx.lineWidth = 0.7;
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(b.x, b.y);
-          ctx.stroke();
+          ctx.strokeStyle = `rgba(147, 197, 253, ${((1 - dist / 145) * 0.15).toFixed(3)})`;
+          ctx.lineWidth = 0.7; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
         }
       }
     }
-
     for (let i = 0; i < stars.length; i++) {
       const s = stars[i];
       s.x += s.vx; s.y += s.vy; s.rot += s.vRot; s.twinkle += s.vTwinkle;
       if (s.x < -12) s.x = W + 12; if (s.x > W + 12) s.x = -12;
       if (s.y < -12) s.y = H + 12; if (s.y > H + 12) s.y = -12;
-
       const alpha = 0.50 + 0.48 * (0.5 + 0.5 * Math.sin(s.twinkle));
       if (s.isDiamond) drawSharpDiamondStar(s.x, s.y, s.size, s.rot, s.color, alpha);
-      else {
-        ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = s.color;
-        ctx.beginPath(); ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-      }
+      else { ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = s.color; ctx.beginPath(); ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
     }
     requestAnimationFrame(frame);
   }
@@ -1222,29 +1085,19 @@ const HI_MONTHS = ['जनवरी', 'फ़रवरी', 'मार्च', '
 const JANSATH_OFFICE_HI = '28, गुरु नानक मार्केट, मेन बाज़ार, जानसठ, जिला मुज़फ्फरनगर, उत्तर प्रदेश';
 const JANSATH_OFFICE_EN = '28, Guru Nanak Market, Main Bazar, Jansath, Dist. Muzaffarnagar (U.P.)';
 
-let portalRoot = null;
-let activeCaseIdx = 0;
-let cloudParams = null;
-let pinVerified = false;
-let deferredInstall = null;
-let cdInterval = null;
-let sseSource = null;
-let decryptedMsgsCache = {};
-let localPendingMsgs = {};
-let localReadIds = {};
-let pendingQrQueue = [];
+let portalRoot = null, activeCaseIdx = 0, cloudParams = null, pinVerified = false;
+let deferredInstall = null, cdInterval = null, sseSource = null;
+let decryptedMsgsCache = {}, localPendingMsgs = {}, localReadIds = {}, pendingQrQueue = [], prepStateMap = {};
 
 try { localReadIds = JSON.parse(localStorage.getItem('asr_v18_read_ids') || '{}'); } catch (e) {}
+try { prepStateMap = JSON.parse(localStorage.getItem('asr_v20_prep_checks') || '{}'); } catch (e) {}
 
-// AUTO-UPDATE SERVICE WORKER SO OLD CACHED GOLDEN UI IS IMMEDIATELY WIPED!
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   let _cSwReloaded = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (_cSwReloaded) return;
-    _cSwReloaded = true;
-    location.reload();
+    if (_cSwReloaded) return; _cSwReloaded = true; location.reload();
   });
-  navigator.serviceWorker.register('./sw.js?v=19', { updateViaCache: 'none' })
+  navigator.serviceWorker.register('./sw.js?v=20', { updateViaCache: 'none' })
     .then(reg => { try { reg.update(); } catch (e) {} })
     .catch(() => {});
 }
@@ -1264,17 +1117,11 @@ function showClientToast(msg) {
   clearTimeout(window._cToastTm);
   window._cToastTm = setTimeout(() => { t.style.display = 'none'; }, 2600);
 }
-
-function copyUpiId(upi) {
-  if (!upi) return;
-  navigator.clipboard?.writeText(upi).then(() => showClientToast('UPI ID कॉपी हो गई: ' + upi));
-}
+function copyUpiId(upi) { if (upi) navigator.clipboard?.writeText(upi).then(() => showClientToast('UPI ID कॉपी हो गई: ' + upi)); }
 
 function updateNotifPromptBar() {
-  const bar = document.getElementById('cNotifBar');
-  if (!bar) return;
-  if ('Notification' in window && Notification.permission === 'default') bar.style.display = 'flex';
-  else bar.style.display = 'none';
+  const bar = document.getElementById('cNotifBar'); if (!bar) return;
+  bar.style.display = ('Notification' in window && Notification.permission === 'default') ? 'flex' : 'none';
 }
 
 async function enableClientNotifications() {
@@ -1314,27 +1161,21 @@ function niceHindiD(iso) { if (!iso) return '-'; const d = parseD(iso); return `
 function fmtStamp(iso) {
   if (!iso) return '';
   try {
-    const d = new Date(iso);
-    const h = d.getHours(), m = String(d.getMinutes()).padStart(2, '0');
+    const d = new Date(iso); const h = d.getHours(), m = String(d.getMinutes()).padStart(2, '0');
     return `${d.getDate()} ${HI_MONTHS[d.getMonth()]}, ${h % 12 || 12}:${m} ${h >= 12 ? 'PM' : 'AM'}`;
   } catch (e) { return ''; }
 }
 function cleanPh(p) { const d = (p || '').replace(/\D/g, ''); return !d ? '' : (d.length === 10 ? '91' + d : d); }
 
-// TRIPLE-LAYER BULLETPROOF QR RENDERER (INLINE SVG -> QRSERVER -> QUICKCHART)
 function renderQR(el, text) {
   if (!el || !text) return;
   try {
     if (typeof window.qrcode === 'function') {
-      const qr = window.qrcode(0, 'M');
-      qr.addData(text);
-      qr.make();
+      const qr = window.qrcode(0, 'M'); qr.addData(text); qr.make();
       el.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
       return;
     }
   } catch (e) {}
-
-  // Immediate dual-CDN fallback + auto-upgrade to offline SVG once deferred qrcode.min.js finishes loading!
   const url1 = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=${encodeURIComponent(text)}`;
   const url2 = `https://quickchart.io/qr?size=240&margin=2&text=${encodeURIComponent(text)}`;
   el.innerHTML = `<img src="${url1}" alt="Payment QR" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${url2}';}" />`;
@@ -1344,10 +1185,7 @@ function renderQR(el, text) {
 window.addEventListener('load', () => {
   if (typeof window.qrcode === 'function' && pendingQrQueue.length) {
     const q = [...pendingQrQueue]; pendingQrQueue = [];
-    q.forEach(item => {
-      const el = document.getElementById(item.id);
-      if (el) renderQR(el, item.text);
-    });
+    q.forEach(item => { const el = document.getElementById(item.id); if (el) renderQR(el, item.text); });
   }
 });
 
@@ -1405,26 +1243,60 @@ function addHearingToClientCalendar() {
   const d = parseD(c.date); d.setHours(10, 30, 0, 0);
   const endD = new Date(d.getTime() + 60 * 60000);
   const title = `न्यायालय पेशी: ${c.title} (${c.court || 'Court'})`;
-  const details = `धारा: ${c.section || '-'} | स्तर: ${c.stage || 'पेशी'} | चैंबर समय: 10:30 बजे सुबह | कार्यालय: Rajvardhan & Associates, Jansath`;
+  const details = `धारा: ${c.section || '-'} | थाना: ${c.policeStation || '-'} | अपराध सं.: ${c.crimeNo || '-'} | स्तर: ${c.stage || 'पेशी'} | चैंबर समय: 10:30 बजे सुबह`;
   window.open(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${toGCalDT(d)}/${toGCalDT(endD)}&ctz=Asia/Kolkata&details=${encodeURIComponent(details)}`, '_blank');
 }
-
 function openCourtMaps() {
   const c = getActiveCase();
   const q = `${c?.court || ''} ${c?.advAddr || 'District Court Muzaffarnagar'}`.trim();
   window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`, '_blank');
 }
-
 function openOfficeMaps() {
   window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Rajvardhan & Associates, Jansath, Muzaffarnagar')}`, '_blank');
 }
-
+function openECourtsCheck() {
+  const c = getActiveCase();
+  const num = String(c?.caseNo || '').trim();
+  if (num) navigator.clipboard?.writeText(num).catch(() => {});
+  showClientToast(num ? `मुकदमा नं. (${num}) कॉपी हुआ — eCourts पर पेस्ट करें` : 'eCourts पोर्टल खुल रहा है...');
+  window.open('https://services.ecourts.gov.in/ecourtindia_v6/', '_blank', 'noopener');
+}
+function copyCaseDossierText() {
+  const c = getActiveCase(); if (!c) return;
+  const txt = `मुकदमा: ${c.title}\nन्यायालय: ${c.court || '-'}\nमुकदमा संख्या: ${c.caseNo || '-'}\nसंबंधित धारा: ${c.section || '-'}\nथाना: ${c.policeStation || '-'}\nअपराध संख्या: ${c.crimeNo || '-'}\nअगली नियत तिथि: ${niceHindiD(c.date)} (चैंबर समय: 10:30 बजे सुबह)\nस्तर: ${c.stage || '-'}\n— राजवर्धन एंड एसोसिएट्स`;
+  navigator.clipboard?.writeText(txt).then(() => showClientToast('केस विवरण कॉपी हो गया!'));
+}
 function requestAppointmentWA() {
   const c = getActiveCase(); if (!c) return;
   const ph = cleanPh(c.advPhone);
   const me = getSavedPartyName(c) || 'पक्षकार';
   const msg = `सादर नमस्ते अधिवक्ता महोदय,\n\nमैं ${me} (मुकदमा: ${c.title}) आपसे विधिक परामर्श / चैंबर भेंट हेतु उपयुक्त समय का निवेदन करना चाहता हूँ। कृपया मिलने का समय बताने की कृपा करें।`;
   window.open(ph ? `https://wa.me/${ph}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+function togglePrepCheck(idx) {
+  const c = getActiveCase(); if (!c) return;
+  const key = `${c.caseId || '0'}_${c.date || '0'}_${idx}`;
+  prepStateMap[key] = !prepStateMap[key];
+  try { localStorage.setItem('asr_v20_prep_checks', JSON.stringify(prepStateMap)); } catch (e) {}
+  renderPrepChecklist(c);
+}
+function renderPrepChecklist(c) {
+  const box = document.getElementById('cliPrepBox'), pctEl = document.getElementById('cliPrepPct');
+  if (!box) return;
+  const items = [
+    'चैंबर पर पहुँचने का समय <b>10:30 बजे सुबह</b> सुनिश्चित कर लिया है',
+    'अपना <b>मूल आधार कार्ड</b> साथ रख लिया है',
+    'मुकदमे से संबंधित सभी आवश्यक कागजात फाइल में रख लिए हैं',
+    'तारीख से एक दिन पूर्व अपने <b>अधिवक्ता महोदय</b> से पुष्टि कर ली है'
+  ];
+  let done = 0;
+  box.innerHTML = items.map((lbl, idx) => {
+    const key = `${c.caseId || '0'}_${c.date || '0'}_${idx}`, chk = Boolean(prepStateMap[key]);
+    if (chk) done++;
+    return `<div class="prep-item ${chk ? 'checked' : ''}" onclick="togglePrepCheck(${idx})"><div class="prep-box">${chk ? '✓' : ''}</div><div>${lbl}</div></div>`;
+  }).join('');
+  if (pctEl) pctEl.textContent = `${Math.round((done / items.length) * 100)}% तैयार`;
 }
 
 function analyzeCaseStage(stageText) {
@@ -1467,9 +1339,7 @@ async function hydrateDecryptedMessages() {
       if (Array.isArray(dec)) msgs = dec;
     }
     const pending = localPendingMsgs[cid] || [];
-    for (const pm of pending) {
-      if (!msgs.some(m => m.id === pm.id)) msgs.push(pm);
-    }
+    for (const pm of pending) { if (!msgs.some(m => m.id === pm.id)) msgs.push(pm); }
     decryptedMsgsCache[cid] = msgs;
   }
 }
@@ -1569,29 +1439,15 @@ async function sendClientEncryptedMsg() {
   const btn = document.getElementById('cliMsgSendBtn');
   if (btn) { btn.disabled = true; btn.textContent = 'एन्क्रिप्ट करके भेजा जा रहा है...'; }
 
-  const msgObj = {
-    id: 'cm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-    type: 'client_msg',
-    from: 'client',
-    sender,
-    text,
-    at: new Date().toISOString()
-  };
-
+  const msgObj = { id: 'cm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), type: 'client_msg', from: 'client', sender, text, at: new Date().toISOString() };
   try {
     const cipher = await e2eEncryptObj(msgObj, creds.encKey);
-    const res = await fetch(`${RELAY_BASE}/${encodeURIComponent(creds.channelId + '_a')}`, {
-      method: 'POST',
-      body: cipher
-    });
+    const res = await fetch(`${RELAY_BASE}/${encodeURIComponent(creds.channelId + '_a')}`, { method: 'POST', body: cipher });
     if (!res.ok) throw new Error('Relay HTTP ' + res.status);
 
     const cid = String(c.caseId || c.token || '0');
-    localPendingMsgs[cid] = localPendingMsgs[cid] || [];
-    localPendingMsgs[cid].push(msgObj);
-    decryptedMsgsCache[cid] = decryptedMsgsCache[cid] || [];
-    decryptedMsgsCache[cid].push(msgObj);
-
+    localPendingMsgs[cid] = localPendingMsgs[cid] || []; localPendingMsgs[cid].push(msgObj);
+    decryptedMsgsCache[cid] = decryptedMsgsCache[cid] || []; decryptedMsgsCache[cid].push(msgObj);
     inp.value = '';
     renderEncryptedThreadForCase(c);
     const st = document.getElementById('cliMsgStatus');
@@ -1623,8 +1479,7 @@ async function confirmNoticeRead(msgId) {
 }
 
 function renderEncryptedThreadForCase(c) {
-  const box = document.getElementById('cliEncThread');
-  if (!box) return;
+  const box = document.getElementById('cliEncThread'); if (!box) return;
   const cid = String(c.caseId || c.token || '0');
   const msgs = decryptedMsgsCache[cid] || [];
   if (!msgs.length) {
@@ -1642,7 +1497,7 @@ function renderEncryptedThreadForCase(c) {
       : `<div class="ack-done" style="color:#CFFAFE;">🔒 एन्क्रिप्टेड • अधिवक्ता महोदय को प्रेषित</div>`;
     return `<div class="cmsg ${isAdv ? 'adv' : 'cli'}">
       <div class="cmsg-head">
-        <span style="color:${isAdv ? '#E0E7FF' : '#6EE7B7'};">${isAdv ? 'अधिवक्ता महोदय (आधिकारिक सूचना)' : esc(m.sender || 'आपका संदेश')}</span>
+        <span style="color:${isAdv ? '#DBEAFE' : '#6EE7B7'};">${isAdv ? 'अधिवक्ता महोदय (आधिकारिक सूचना)' : esc(m.sender || 'आपका संदेश')}</span>
         <span style="color:var(--muted); font-weight:600;">${fmtStamp(m.at)}</span>
       </div>
       <div>${esc(m.text).replace(/\n/g, '<br>')}</div>
@@ -1679,29 +1534,29 @@ function showCaseOrPin() {
 function selectPortfolioCase(idx) {
   activeCaseIdx = idx;
   renderClientPortal();
+  const el = document.getElementById('sec-dashboard');
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function updateLiveCountdown() {
   const c = getActiveCase(); if (!c) return;
-  const dEl = document.getElementById('cdDays'), hEl = document.getElementById('cdHours'), mEl = document.getElementById('cdMins'), sEl = document.getElementById('cdSecs'), gNum = document.getElementById('gaugeDaysNum');
+  const dEl = document.getElementById('cdDays'), hEl = document.getElementById('cdHours'), mEl = document.getElementById('cdMins'), sEl = document.getElementById('cdSecs');
   if (!dEl) return;
   const target = parseD(c.date); target.setHours(10, 30, 0, 0);
   const diff = Math.max(0, target.getTime() - Date.now());
-  const days = Math.floor(diff / 86400000);
-  dEl.textContent = String(days).padStart(2, '0');
+  dEl.textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
   hEl.textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
   mEl.textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
   if (sEl) sEl.textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
-  if (gNum) gNum.textContent = String(days);
 }
 
 const ROYAL_EMBLEM_SVG = `
 <svg width="31" height="31" viewBox="0 0 64 64" fill="none">
-  <path d="M32 5L52 13V29C52 43.2 43.2 53.6 32 58C20.8 53.6 12 43.2 12 29V13L32 5Z" fill="#131135" stroke="#FFFFFF" stroke-width="2.6"/>
-  <path d="M32 14V45M20 22H44M25 45H39" stroke="#E0E7FF" stroke-width="2.8" stroke-linecap="round"/>
-  <circle cx="32" cy="14" r="2.6" fill="#22D3EE"/>
-  <path d="M20 22L15.5 33.5C18.2 36.2 21.8 36.2 24.5 33.5L20 22Z" stroke="#E0E7FF" stroke-width="2.2" fill="rgba(34,211,238,0.28)"/>
-  <path d="M44 22L39.5 33.5C42.2 36.2 45.8 36.2 48.5 33.5L44 22Z" stroke="#E0E7FF" stroke-width="2.2" fill="rgba(34,211,238,0.28)"/>
+  <path d="M32 5L52 13V29C52 43.2 43.2 53.6 32 58C20.8 53.6 12 43.2 12 29V13L32 5Z" fill="#090E1C" stroke="#FFFFFF" stroke-width="2.6"/>
+  <path d="M32 14V45M20 22H44M25 45H39" stroke="#E2E8F0" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="32" cy="14" r="2.6" fill="#06B6D4"/>
+  <path d="M20 22L15.5 33.5C18.2 36.2 21.8 36.2 24.5 33.5L20 22Z" stroke="#E2E8F0" stroke-width="2.2" fill="rgba(6,182,212,0.28)"/>
+  <path d="M44 22L39.5 33.5C42.2 36.2 45.8 36.2 48.5 33.5L44 22Z" stroke="#E2E8F0" stroke-width="2.2" fill="rgba(6,182,212,0.28)"/>
   <path d="M22 49C25 51.5 28.5 52.8 32 53.2C35.5 52.8 39 51.5 42 49" stroke="#CFFAFE" stroke-width="1.8" stroke-linecap="round"/>
 </svg>`;
 
@@ -1711,38 +1566,45 @@ function renderClientPortal() {
   if (!d) return;
   const view = document.getElementById('cMainView');
   view.style.display = 'block';
+  const qNav = document.getElementById('cQuickNav'); if (qNav) qNav.style.display = 'flex';
   updateNotifPromptBar();
 
   const passed = isHearingPassed(d.date);
   const heroCls = passed ? 'state-red' : 'state-green';
+  const colorKey = passed ? 'red' : 'green';
   const badgeText = passed ? 'तिथि पूर्ण • अगली तिथि प्रतीक्षित' : 'अधिकृत नियत तिथि • सक्रिय एवं सुरक्षित';
   const stageInfo = analyzeCaseStage(d.stage);
+  const dObj = parseD(d.date);
+  const serialId = 'ASR-' + String(d.caseId || '2026').slice(-5);
 
-  // Days gauge stroke calculation (out of 30-day cycle)
-  const targetMs = parseD(d.date).setHours(10, 30, 0, 0);
-  const remDays = Math.max(0, Math.floor((targetMs - Date.now()) / 86400000));
-  const circ = 2 * Math.PI * 32;
-  const pctRing = passed ? 1 : Math.max(0.08, Math.min(1, 1 - (Math.min(remDays, 30) / 30)));
-  const dashOffset = (circ * (1 - pctRing)).toFixed(1);
-
-  // MULTI-CASE PORTFOLIO BAR (STRICTLY ONLY CASES EXPLICITLY INCLUDED IN THIS PORTAL!)
-  let portfolioBarHtml = '';
+  // FULL ALL-CASES EXECUTIVE DECK (WHEN >1 CASE: CASE #1, CASE #2... ALL FULL DETAILS VISIBLE TOGETHER!)
+  let allCasesDeckHtml = '';
   if (allCases.length > 1) {
     const grandDue = allCases.reduce((s, c) => s + Math.max(0, Number(c.feeDue || 0)), 0);
-    portfolioBarHtml = `<div class="portfolio-bar">
-      <div class="portfolio-head">
-        <span>आपके अधिकृत मुकदमे (${allCases.length}) — केस चुनें:</span>
-        <span>कुल बकाया फीस: ₹${grandDue.toLocaleString('en-IN')}</span>
+    allCasesDeckHtml = `<div class="all-cases-deck" id="sec-cases-deck">
+      <div class="deck-head">
+        <div class="deck-title">आपके सभी अधिकृत मुकदमे (${allCases.length})</div>
+        <span class="royal-badge">कुल बकाया फीस: ₹${grandDue.toLocaleString('en-IN')}</span>
       </div>
-      <div class="portfolio-tabs">
-        ${allCases.map((c, idx) => {
-          const isP = isHearingPassed(c.date);
-          return `<button class="pf-tab ${idx === activeCaseIdx ? 'active' : ''}" onclick="selectPortfolioCase(${idx})">
-            <span class="st-dot ${isP ? 'red' : 'green'}"></span>
-            <span>${esc(c.title)}</span>
-          </button>`;
-        }).join('')}
-      </div>
+      ${allCases.map((c, idx) => {
+        const isP = isHearingPassed(c.date);
+        const isAct = idx === activeCaseIdx;
+        return `<div class="deck-case-card ${isAct ? 'active' : ''}" onclick="selectPortfolioCase(${idx})">
+          <div class="deck-case-top">
+            <span class="case-num-badge">मुकदमा #${idx + 1} ${isAct ? '• ✔ चयनित' : '• देखने हेतु टैप करें'}</span>
+            <span class="deck-status-pill ${isP ? 'red' : 'green'}">${isP ? 'तिथि पूर्ण' : niceHindiD(c.date)}</span>
+          </div>
+          <div class="deck-case-name">${esc(c.title || ('मुकदमा #' + (idx + 1)))}</div>
+          <div class="deck-specs-grid">
+            <div class="deck-spec"><span>माननीय न्यायालय</span><b>${esc(c.court || '-')}</b></div>
+            <div class="deck-spec"><span>मुकदमा संख्या / CNR</span><b>${esc(c.caseNo || '-')}</b></div>
+            <div class="deck-spec"><span>संबंधित धारा</span><b style="color:#67E8F9;">${esc(c.section || 'पत्रावली अनुसार')}</b></div>
+            <div class="deck-spec"><span>थाना (Police Station)</span><b>${esc(c.policeStation || '-')}</b></div>
+            <div class="deck-spec"><span>अपराध संख्या (Crime No.)</span><b>${esc(c.crimeNo || '-')}</b></div>
+            <div class="deck-spec"><span>वर्तमान स्तर</span><b>${esc(c.stage || 'प्रगति पर')}</b></div>
+          </div>
+        </div>`;
+      }).join('')}
     </div>`;
   }
 
@@ -1752,7 +1614,6 @@ function renderClientPortal() {
   const feeDue = Math.max(0, Number(d.feeDue !== undefined ? d.feeDue : (feeTotal - feeRec)));
   const paidPct = feeTotal > 0 ? Math.min(100, Math.round((feeRec / feeTotal) * 100)) : (feeRec > 0 ? 100 : 0);
 
-  // GUARANTEED PAYMENT QR WHENEVER UPI ID IS PRESENT (EXACT AMOUNT IF DUE > 0, OPEN AMOUNT IF DUE === 0!)
   const upiId = String(d.upi || portalRoot?.upi || '').trim();
   const upiUri = upiId
     ? (feeDue > 0
@@ -1761,8 +1622,8 @@ function renderClientPortal() {
     : '';
 
   const feePayHistHtml = (d.feePayments && d.feePayments.length)
-    ? `<div style="margin-top:12px; padding-top:10px; border-top:1px dashed rgba(196,181,253,0.28); font-size:0.83rem; color:var(--muted);">
-        <div style="font-weight:800; color:#E0E7FF; margin-bottom:5px;">दी गई फीस का विवरण:</div>
+    ? `<div style="margin-top:12px; padding-top:10px; border-top:1px dashed rgba(148,163,184,0.28); font-size:0.83rem; color:var(--muted);">
+        <div style="font-weight:800; color:#E2E8F0; margin-bottom:5px;">दी गई फीस का विवरण:</div>
         ${d.feePayments.map(p => `• ${niceHindiD(p.date)} — <b style="color:#6EE7B7;">₹${Number(p.amt || 0).toLocaleString('en-IN')}</b> (${esc(p.mode || 'Cash')})`).join('<br>')}
       </div>` : '';
 
@@ -1790,81 +1651,96 @@ function renderClientPortal() {
     : '';
 
   view.innerHTML = `
-    ${portfolioBarHtml}
-
     <div class="privilege-strip">
       <span>विशेषाधिकार प्राप्त विधिक फ़ाइल • प्रत्यक्ष निगरानी: अधिवक्ता महोदय</span>
       <span class="privilege-tag">VIP DOSSIER</span>
     </div>
 
-    <!-- 1. NEXT-GEN FUTURISTIC SOVEREIGN HEARING PLAQUE (PRISMATIC RIM + LIVE GAUGE + CHRONOMETER) -->
-    <div class="plaque-rim ${heroCls}">
-      <div class="hearing-pass ${heroCls}">
-        <div class="pass-grid-bg"></div>
-        <div class="pass-sheen"></div>
+    <!-- ALL CASES EXECUTIVE DECK (CASE #1, CASE #2... ALL FULL DETAILS VISIBLE TOGETHER!) -->
+    ${allCasesDeckHtml}
 
-        <div class="pass-top">
-          <span class="pass-status-pill">● ${badgeText}</span>
-          <span class="pass-auth-tag">ASR VERIFIED</span>
+    <!-- 1. NEXT-GEN ARCHITECTURAL SOVEREIGN HEARING COMMAND CENTER (आधुनिक डिजिटल ताम्रपत्र) -->
+    <div class="command-rim ${heroCls}" id="sec-dashboard">
+      <div class="command-center ${heroCls}">
+        <div class="cmd-top">
+          <span class="cmd-status-badge ${colorKey}">● ${badgeText}</span>
+          <span class="cmd-serial">${esc(serialId)}</span>
         </div>
 
-        <div class="pass-hero-split">
-          <div style="min-width:0; flex:1;">
-            <div class="pass-kicker">माननीय न्यायालय में नियत अगली तिथि</div>
-            <div class="pass-date-big">${niceHindiD(d.date)}</div>
+        <!-- PROMINENT CASE TITLE RIGHT INSIDE HERO DASHBOARD (NEVER MISSING!) -->
+        <div class="cmd-case-banner">
+          <div class="cmd-case-kicker">${allCases.length > 1 ? `चयनित मुकदमा #${activeCaseIdx + 1} / ${allCases.length}` : 'अधिकृत सक्रिय मुकदमा'}</div>
+          <div class="cmd-case-title">${esc(d.title || 'मुकदमा विवरण')}</div>
+        </div>
+
+        <!-- SPLIT ARCHITECTURAL CALENDAR LEAF + LIVE DIGITAL CHRONOMETER -->
+        <div class="cmd-date-split">
+          <div class="cal-leaf">
+            <div class="cal-leaf-top ${colorKey}">${HI_MONTHS[dObj.getMonth()]} ${dObj.getFullYear()}</div>
+            <div class="cal-leaf-day">${dObj.getDate()}</div>
+            <div class="cal-leaf-bot">${HI_DAYS[dObj.getDay()]}</div>
           </div>
-          <div class="gauge-box">
-            <svg viewBox="0 0 76 76">
-              <circle cx="38" cy="38" r="32" fill="none" stroke="rgba(255,255,255,0.20)" stroke-width="5.5"/>
-              <circle cx="38" cy="38" r="32" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dashOffset}"/>
-            </svg>
-            <div class="gauge-center">
-              <div class="gauge-num" id="gaugeDaysNum">${passed ? '✔' : remDays}</div>
-              <div class="gauge-sub">${passed ? 'पूर्ण' : 'दिन शेष'}</div>
+
+          <div class="chrono-pod">
+            <div class="chrono-head">
+              <span class="chrono-label">${passed ? 'तिथि स्थिति' : 'पेशी में शेष समय'}</span>
+              <span class="chrono-time-pill">चैंबर: 10:30 AM</span>
             </div>
+
+            ${passed
+              ? `<div style="font-size:0.80rem; color:#FFE4E6; font-weight:700; line-height:1.5; margin:6px 0;">यह तिथि पूर्ण हो चुकी है। माननीय न्यायालय से अगली तारीख प्राप्त होते ही <b>अधिवक्ता महोदय</b> इसे अपडेट करेंगे और यह डैशबोर्ड पुनः हरे रंग में सक्रिय हो जाएगा।</div>`
+              : `<div class="cd-mini-grid">
+                  <div class="cd-mini"><div class="cd-mini-num" id="cdDays">--</div><div class="cd-mini-lbl">दिन</div></div>
+                  <div class="cd-mini"><div class="cd-mini-num" id="cdHours">--</div><div class="cd-mini-lbl">घंटे</div></div>
+                  <div class="cd-mini"><div class="cd-mini-num" id="cdMins">--</div><div class="cd-mini-lbl">मिनट</div></div>
+                  <div class="cd-mini"><div class="cd-mini-num" id="cdSecs">--</div><div class="cd-mini-lbl">सेकंड</div></div>
+                </div>`}
+
+            <div style="font-size:0.74rem; color:#CBD5E1; font-weight:700;">अगली तिथि: <b style="color:#FFFFFF;">${niceHindiD(d.date)}</b></div>
           </div>
         </div>
 
-        <div class="pass-meta-row">
-          <span class="pass-chip">चैंबर समय: 10:30 बजे सुबह</span>
-          ${d.court ? `<span class="pass-chip">न्यायालय: ${esc(d.court)}</span>` : ''}
-          ${d.section ? `<span class="pass-chip">धारा: ${esc(d.section)}</span>` : ''}
-          ${d.stage ? `<span class="pass-chip">स्तर: ${esc(d.stage)}</span>` : ''}
+        <!-- FULL 6-SPEC LEGAL STRIP DIRECTLY ON THE COMMAND CENTER -->
+        <div class="cmd-legal-strip">
+          <div class="cmd-spec-box"><div class="cmd-spec-lbl">माननीय न्यायालय</div><div class="cmd-spec-val">${esc(d.court || '-')}</div></div>
+          <div class="cmd-spec-box"><div class="cmd-spec-lbl">मुकदमा संख्या / CNR</div><div class="cmd-spec-val">${esc(d.caseNo || '-')}</div></div>
+          <div class="cmd-spec-box"><div class="cmd-spec-lbl">संबंधित धारा</div><div class="cmd-spec-val" style="color:#67E8F9;">${esc(d.section || 'पत्रावली अनुसार')}</div></div>
+          <div class="cmd-spec-box"><div class="cmd-spec-lbl">थाना (Police Station)</div><div class="cmd-spec-val">${esc(d.policeStation || '-')}</div></div>
+          <div class="cmd-spec-box"><div class="cmd-spec-lbl">अपराध संख्या</div><div class="cmd-spec-val">${esc(d.crimeNo || '-')}</div></div>
+          <div class="cmd-spec-box"><div class="cmd-spec-lbl">वर्तमान स्तर</div><div class="cmd-spec-val">${esc(d.stage || 'प्रगति पर')}</div></div>
         </div>
 
-        ${passed
-          ? `<div class="passed-alert-strip">यह तिथि पूर्ण हो चुकी है। माननीय न्यायालय से अगली तारीख प्राप्त होते ही आपके <b>अधिवक्ता महोदय</b> इसे अपडेट करेंगे और यह डैशबोर्ड अपने आप <b>शाही हरे रंग</b> में बदल जाएगा।</div>`
-          : `<div class="cd-grid-4">
-              <div class="cd-tile"><div class="cd-num" id="cdDays">--</div><div class="cd-lbl">दिन</div></div>
-              <div class="cd-tile"><div class="cd-num" id="cdHours">--</div><div class="cd-lbl">घंटे</div></div>
-              <div class="cd-tile"><div class="cd-num" id="cdMins">--</div><div class="cd-lbl">मिनट</div></div>
-              <div class="cd-tile"><div class="cd-num" id="cdSecs">--</div><div class="cd-lbl">सेकंड</div></div>
-            </div>
-            <div class="row no-print" style="margin-top:14px; position:relative; z-index:2;">
-              <button class="btn btn-pearl" style="min-height:40px; padding:8px 12px; font-size:0.8rem;" onclick="addHearingToClientCalendar()">कैलेंडर रिमाइंडर सेव करें</button>
-              <button class="btn btn-glass" style="min-height:40px; padding:8px 12px; font-size:0.8rem;" onclick="openCourtMaps()">न्यायालय का रास्ता (Maps)</button>
-            </div>`}
+        <div class="cmd-actions no-print">
+          <button class="cmd-btn primary" onclick="addHearingToClientCalendar()">रिमाइंडर सेव</button>
+          <button class="cmd-btn" onclick="openCourtMaps()">न्यायालय रास्ता</button>
+          <button class="cmd-btn" onclick="openECourtsCheck()">eCourts जाँचें</button>
+        </div>
 
-        <div class="pass-footer">
+        <div class="cmd-footer">
           <span>डिजिटल सत्यापित अभिलेख • राजवर्धन एंड एसोसिएट्स</span>
           <span>अद्यतन: ${updatedStr}</span>
         </div>
       </div>
     </div>
 
-    <!-- 2. CASE DOSSIER, UNDER SECTION & 6-STAGE PROGRESS TRACKER -->
-    <div class="card">
-      <div class="card-title"><span>मुकदमे का अधिकृत विवरण</span><span class="royal-badge">VERIFIED DOSSIER</span></div>
-      <div style="font-family:'Sora','Noto Sans Devanagari',sans-serif; font-size:1.15rem; font-weight:800; color:#FFFFFF; margin-bottom:12px;">${esc(d.title)}</div>
+    <!-- 2. FULL CASE DOSSIER & 6-STAGE PROGRESS JOURNEY -->
+    <div class="card" ${allCases.length <= 1 ? 'id="sec-cases-deck"' : ''}>
+      <div class="card-title"><span>मुकदमे का पूर्ण विवरण एवं प्रगति</span><span class="royal-badge">VERIFIED DOSSIER</span></div>
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:11px;">
+        <div style="font-family:'Sora','Noto Sans Devanagari',sans-serif; font-size:1.12rem; font-weight:800; color:#FFFFFF;">${esc(d.title)}</div>
+        <button class="btn btn-glass no-print" style="min-height:32px; padding:4px 10px; font-size:0.72rem;" onclick="copyCaseDossierText()">कॉपी करें</button>
+      </div>
       <div class="meta-grid">
         <div class="meta-item"><div class="meta-lbl">माननीय न्यायालय</div><div class="meta-val">${esc(d.court || '-')}</div></div>
         <div class="meta-item"><div class="meta-lbl">मुकदमा संख्या / CNR</div><div class="meta-val">${esc(d.caseNo || '-')}</div></div>
-        <div class="meta-item"><div class="meta-lbl">संबंधित धारा (Under Section)</div><div class="meta-val" style="color:#CFFAFE;">${esc(d.section || 'पत्रावली अनुसार')}</div></div>
+        <div class="meta-item"><div class="meta-lbl">संबंधित धारा (Under Section)</div><div class="meta-val" style="color:#67E8F9;">${esc(d.section || 'पत्रावली अनुसार')}</div></div>
+        <div class="meta-item"><div class="meta-lbl">थाना (Police Station)</div><div class="meta-val">${esc(d.policeStation || '-')}</div></div>
+        <div class="meta-item"><div class="meta-lbl">अपराध संख्या (Crime No.)</div><div class="meta-val">${esc(d.crimeNo || '-')}</div></div>
         <div class="meta-item"><div class="meta-lbl">पक्षकार का नाम</div><div class="meta-val">${esc(d.person || '-')}</div></div>
       </div>
-      ${partyOptions.length > 1 ? `<div style="margin-top:10px; font-size:0.8rem; color:var(--muted);"><b style="color:#E0E7FF;">मुकदमे के सभी पक्षकार / सह-अभियुक्त:</b> ${partyOptions.map(esc).join(', ')}</div>` : ''}
+      ${partyOptions.length > 1 ? `<div style="margin-top:10px; font-size:0.80rem; color:var(--muted);"><b style="color:#E2E8F0;">मुकदमे के सभी पक्षकार / सह-अभियुक्त:</b> ${partyOptions.map(esc).join(', ')}</div>` : ''}
 
-      <div style="margin-top:14px; font-size:0.78rem; font-weight:800; color:var(--cyan-1);">मुकदमे की प्रगति यात्रा (Case Progress)</div>
+      <div style="margin-top:14px; font-size:0.78rem; font-weight:800; color:var(--cyan-soft);">मुकदमे की प्रगति यात्रा (6-Stage Legal Tracker)</div>
       <div class="milestone-track">${milestoneHtml}</div>
       <div class="stage-explain-box">
         <b style="color:#FFFFFF;">वर्तमान स्तर (${esc(d.stage || 'प्रगति पर')}):</b> ${stageInfo.meaning}
@@ -1872,7 +1748,7 @@ function renderClientPortal() {
     </div>
 
     <!-- 3. TWO-WAY END-TO-END ENCRYPTED OFFICIAL NOTICE & CLIENT MESSAGING DESK -->
-    <div class="card">
+    <div class="card" id="sec-messages">
       <div class="card-title"><span>अधिवक्ता महोदय से गुप्त आधिकारिक संदेश</span><span class="royal-badge" style="color:#6EE7B7; border-color:rgba(52,211,153,0.45); background:rgba(16,185,129,0.14);">AES-256 गुप्त</span></div>
       <div class="enc-banner">
         <span>🔒</span>
@@ -1895,7 +1771,7 @@ function renderClientPortal() {
     </div>
 
     <!-- 4. STRICT FEES-ONLY SUMMARY + GUARANTEED UPI PAYMENT QR (ZERO EXPENSES!) -->
-    <div class="card">
+    <div class="card" id="sec-fees">
       <div class="card-title"><span>मुकदमे की फीस का विवरण</span><span class="royal-badge" style="color:#6EE7B7; border-color:rgba(52,211,153,0.45); background:rgba(16,185,129,0.14);">${paidPct}% जमा</span></div>
       <div class="fee-3grid">
         <div class="fee-box"><div class="f-lbl">तय कुल फीस</div><div class="f-val">₹${feeTotal.toLocaleString('en-IN')}</div></div>
@@ -1918,12 +1794,17 @@ function renderClientPortal() {
         </div>` : `<div style="margin-top:10px; font-size:0.8rem; color:var(--muted);">ऑनलाइन फीस जमा करने हेतु चैंबर UPI विवरण शीघ्र उपलब्ध होगा।</div>`}
     </div>
 
-    <!-- 5. नियत तिथि पर न्यायालय आने के ज़रूरी निर्देश (EXACT REQUESTED WORDING) -->
-    <div class="card">
-      <div class="card-title"><span>नियत तिथि पर न्यायालय आने के ज़रूरी निर्देश</span><span class="royal-badge">अनिवार्य पालन</span></div>
+    <!-- 5. नियत तिथि पर न्यायालय आने के ज़रूरी निर्देश + INTERACTIVE COURT-DAY READINESS CHECKLIST -->
+    <div class="card" id="sec-prep">
+      <div class="card-title"><span>नियत तिथि पर न्यायालय आने के ज़रूरी निर्देश</span><span class="royal-badge" id="cliPrepPct">0% तैयार</span></div>
       <div class="checklist-row"><span class="chk-num">1</span><span>चैंबर पर पहुँचने का समय <b>10:30 बजे सुबह</b> है।</span></div>
       <div class="checklist-row"><span class="chk-num">2</span><span>न्यायालय आते समय अपना <b>मूल आधार कार्ड</b> और मुकदमे से संबंधित आवश्यक कागजात साथ लाना न भूलें।</span></div>
       <div class="checklist-row"><span class="chk-num">3</span><span>तारीख से एक दिन पहले अपने <b>अधिवक्ता महोदय</b> से समय व उपस्थिति की पुष्टि अवश्य कर लें।</span></div>
+
+      <div class="no-print" style="margin-top:14px; padding-top:12px; border-top:1px dashed rgba(148,163,184,0.26);">
+        <div style="font-size:0.78rem; font-weight:800; color:var(--cyan-soft); margin-bottom:8px;">पेशी के दिन घर से निकलने से पहले टिक करके तैयारी जाँचें:</div>
+        <div id="cliPrepBox"></div>
+      </div>
     </div>
 
     <!-- 6. CASE PROCEEDING TIMELINE -->
@@ -1932,7 +1813,16 @@ function renderClientPortal() {
       ${histHtml}
     </div>
 
-    <!-- 7. SOVEREIGN LEGAL PROTECTION & PRIVILEGED ASSURANCE -->
+    <!-- 7. VALUE-ADDED CLIENT LEGAL GUIDE (अधिवक्ता महोदय द्वारा संकलित) -->
+    <div class="card no-print">
+      <div class="card-title"><span>कानूनी प्रक्रिया मार्गदर्शिका</span><span class="royal-badge">CLIENT GUIDE</span></div>
+      <details class="legal-acc"><summary>जिरह (Cross-Examination) क्या होती है? <span>▾</span></summary><p>जिरह में आपके अधिवक्ता महोदय विपक्षी गवाह के बयानों की सच्चाई व विरोधाभासों को माननीय न्यायालय के समक्ष उजागर करते हैं। यह मुकदमे का अत्यंत निर्णायक चरण होता है।</p></details>
+      <details class="legal-acc"><summary>साक्ष्य (Evidence) व दस्तावेज़ का महत्व <span>▾</span></summary><p>मुकदमे में केवल वही तथ्य मान्य होते हैं जो विधिसम्मत साक्ष्य व प्रमाणित दस्तावेज़ों से सिद्ध किए जाएँ। अतः समस्त मूल अभिलेख समय पर अधिवक्ता महोदय के चैंबर में उपलब्ध कराएँ।</p></details>
+      <details class="legal-acc"><summary>हाजिरी माफी (Personal Exemption) कब लगती है? <span>▾</span></summary><p>अपरिहार्य बीमारी या गंभीर परिस्थिति में माननीय न्यायालय से एक दिन की उपस्थिति से छूट हेतु अधिवक्ता महोदय के माध्यम से प्रार्थना-पत्र प्रस्तुत किया जाता है—इसके लिए एक दिन पूर्व सूचित करना अनिवार्य है।</p></details>
+      <details class="legal-acc"><summary>जमानत व मुचलका (Bail Bond) की शर्तें <span>▾</span></summary><p>जमानत के उपरांत प्रत्येक नियत तिथि पर माननीय न्यायालय में समय से उपस्थित होना आवश्यक है; अनुपस्थिति से गैर-जमानती वारंट (NBW) जारी होने का जोखिम रहता है।</p></details>
+    </div>
+
+    <!-- 8. SOVEREIGN LEGAL PROTECTION & PRIVILEGED ASSURANCE -->
     <div class="assurance-card">
       <div class="card-title" style="margin-bottom:9px;">
         <span class="emboss-plat-title" style="font-size:1.02rem;">✦ विधिक संरक्षण एवं प्रत्यक्ष निगरानी</span>
@@ -1942,19 +1832,18 @@ function renderClientPortal() {
       <div class="assurance-note">परामर्श अथवा चैंबर पर व्यक्तिगत भेंट हेतु कृपया पूर्व समय-निर्धारण (Appointment) के साथ ही पधारें।</div>
     </div>
 
-    <!-- 8. WORLD-CLASS 3D EMBOSSED ROYAL INDIGO-PLATINUM VISITING CARD (FRONT: HINDI + QR, BACK: ENGLISH) -->
-    <div class="vc3d-wrapper">
+    <!-- 9. WORLD-CLASS 3D EMBOSSED TITANIUM-SAPPHIRE VISITING CARD (FRONT: HINDI + QR, BACK: ENGLISH) -->
+    <div class="vc3d-wrapper" id="sec-card">
       <div class="vc3d-stage" id="advFlipStage" onclick="this.classList.toggle('flipped')">
         <div class="vc3d-flipper">
 
           <div class="vc3d-face front">
-            <div class="vc3d-sheen"></div>
             <div class="vc-front-top">
               <div class="vc-logo-wrap">
                 <div class="vc-logo-medal">${ROYAL_EMBLEM_SVG}</div>
                 <div>
                   <div class="emboss-plat-title" style="font-size:0.95rem; font-weight:800; letter-spacing:0.03em; line-height:1.2;">राजवर्धन एंड एसोसिएट्स</div>
-                  <div style="font-size:0.68rem; color:#C7D2FE; font-weight:700; margin-top:2px;">अधिकृत विधि चैंबर • मुज़फ्फरनगर</div>
+                  <div style="font-size:0.68rem; color:#CBD5E1; font-weight:700; margin-top:2px;">अधिकृत विधि चैंबर • मुज़फ्फरनगर</div>
                 </div>
               </div>
               <span class="flip-pill-btn">English (पीछे) ↻</span>
@@ -1962,9 +1851,9 @@ function renderClientPortal() {
 
             <div class="vc-front-mid">
               <div style="flex:1; min-width:0;">
-                <div style="font-size:0.72rem; color:#22D3EE; font-weight:800; letter-spacing:0.05em;">अधिवक्ता महोदय</div>
+                <div style="font-size:0.72rem; color:#67E8F9; font-weight:800; letter-spacing:0.05em;">अधिवक्ता महोदय</div>
                 <div class="emboss-white-name" style="font-size:1.34rem; font-weight:800; line-height:1.22; margin-top:2px;">${esc(advNameHi)}</div>
-                <div style="font-size:0.76rem; color:#E0E7FF; font-weight:600; margin-top:5px; line-height:1.4;">आपराधिक, दीवानी एवं राजस्व विधि विशेषज्ञ</div>
+                <div style="font-size:0.76rem; color:#E2E8F0; font-weight:600; margin-top:5px; line-height:1.4;">आपराधिक, दीवानी एवं राजस्व विधि विशेषज्ञ</div>
                 ${d.advPhone ? `<div style="font-size:0.8rem; color:#FFFFFF; font-weight:800; margin-top:7px;">मो.: ${esc(d.advPhone)}</div>` : ''}
               </div>
               <div style="text-align:center;">
@@ -1979,13 +1868,12 @@ function renderClientPortal() {
           </div>
 
           <div class="vc3d-face back">
-            <div class="vc3d-sheen"></div>
             <div class="vc-front-top">
               <div class="vc-logo-wrap">
                 <div class="vc-logo-medal">${ROYAL_EMBLEM_SVG}</div>
                 <div>
                   <div class="emboss-plat-title" style="font-family:'Cinzel',serif; font-size:0.9rem; font-weight:800; letter-spacing:0.1em;">RAJVARDHAN &amp; ASSOCIATES</div>
-                  <div style="font-size:0.66rem; color:#C7D2FE; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;">Sovereign Legal Chambers</div>
+                  <div style="font-size:0.66rem; color:#CBD5E1; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;">Sovereign Legal Chambers</div>
                 </div>
               </div>
               <span class="flip-pill-btn">हिंदी (आगे) ↻</span>
@@ -1993,8 +1881,8 @@ function renderClientPortal() {
 
             <div style="padding-left:8px; margin:12px 0; position:relative; z-index:2;">
               <div style="font-family:'Playfair Display',serif; font-size:1.42rem; font-weight:700;" class="emboss-white-name">${esc(advNameEn)}</div>
-              <div style="font-size:0.76rem; color:#22D3EE; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; margin-top:4px;">${esc(d.advRole || 'Criminal, Civil & Revenue Law Specialist')}</div>
-              <div style="font-size:0.8rem; color:#E0E7FF; margin-top:10px; line-height:1.5;">
+              <div style="font-size:0.76rem; color:#67E8F9; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; margin-top:4px;">${esc(d.advRole || 'Criminal, Civil & Revenue Law Specialist')}</div>
+              <div style="font-size:0.8rem; color:#E2E8F0; margin-top:10px; line-height:1.5;">
                 <b>Jansath Office:</b> ${JANSATH_OFFICE_EN}<br>
                 <b>Courts:</b> ${esc(d.advAddr || 'District & Sessions Court, Muzaffarnagar & Jansath')}
               </div>
@@ -2011,7 +1899,7 @@ function renderClientPortal() {
       <div class="vc-hint-line no-print">✦ 3D एम्बॉस्ड कार्ड पर टैप करें — आगे हिंदी (QR सहित) और पीछे English देखें ✦</div>
     </div>
 
-    <!-- 9. JANSATH OFFICE & CHAMBER LOCATION -->
+    <!-- 10. JANSATH OFFICE & CHAMBER LOCATION -->
     <div class="card">
       <div class="card-title"><span>जानसठ कार्यालय एवं चैंबर का पता</span><span class="royal-badge">OFFICE LOCATION</span></div>
       <div class="office-box">
@@ -2028,14 +1916,14 @@ function renderClientPortal() {
       </div>
     </div>
 
-    <!-- 10. DIRECT CONTACT, REFRESH & PRINT DOCK -->
+    <!-- 11. DIRECT CONTACT, REFRESH & PRINT DOCK -->
     <div class="row no-print" style="margin-bottom:10px;">
       ${ph ? `<a class="btn btn-pearl" href="tel:${esc(d.advPhone)}">अधिवक्ता महोदय को कॉल करें</a>` : ''}
       <a class="btn btn-wa" href="${ph ? `https://wa.me/${ph}?text=${encodeURIComponent(waMsg)}` : `https://wa.me/?text=${encodeURIComponent(waMsg)}`}" target="_blank">WhatsApp — अधिवक्ता महोदय</a>
     </div>
     <div class="row no-print">
       ${cloudParams ? `<button class="btn btn-glass" onclick="fetchLiveCloudCase(true)">ताज़ा अपडेट जाँचें (Refresh)</button>` : ''}
-      <button class="btn btn-glass" onclick="window.print()">अभिलेख प्रिंट / PDF सेव करें</button>
+      <button class="btn btn-glass" onclick="window.print()">आधिकारिक पेशी पर्ची प्रिंट / PDF</button>
     </div>
   `;
 
@@ -2044,6 +1932,7 @@ function renderClientPortal() {
   const vcard = `BEGIN:VCARD\nVERSION:3.0\nFN:${advNameEn}\nORG:Rajvardhan And Associates\n${d.advPhone ? `TEL;TYPE=CELL:${d.advPhone}\n` : ''}ADR;TYPE=WORK:;;${JANSATH_OFFICE_EN};;;;\nEND:VCARD`;
   renderQR(document.getElementById('advContactQrFront'), vcard);
   renderEncryptedThreadForCase(d);
+  renderPrepChecklist(d);
 
   clearInterval(cdInterval);
   if (!passed) { updateLiveCountdown(); cdInterval = setInterval(updateLiveCountdown, 1000); }
@@ -2059,7 +1948,7 @@ function renderClientPortal() {
 
   if (p || g) {
     cloudParams = { mode: p ? 'portfolio' : 'single', gistId: p || g, channelId: c, encKey };
-    try { localStorage.setItem('asr_client_last_url_v19', location.href); } catch (e) {}
+    try { localStorage.setItem('asr_client_last_url_v20', location.href); } catch (e) {}
     await fetchLiveCloudCase(false);
     connectRealTimePushStream();
     setInterval(() => { if (!document.hidden) fetchLiveCloudCase(true); }, 45000);
@@ -2071,16 +1960,16 @@ function renderClientPortal() {
     try {
       portalRoot = JSON.parse(decodeBase64Utf8(decodeURIComponent(hashStr.slice(6))));
       document.getElementById('cSyncText').textContent = 'Snapshot';
-      try { localStorage.setItem('asr_client_last_snap_v19', JSON.stringify(portalRoot)); } catch (e) {}
+      try { localStorage.setItem('asr_client_last_snap_v20', JSON.stringify(portalRoot)); } catch (e) {}
       await hydrateDecryptedMessages();
       showCaseOrPin(); return;
     } catch (e) {}
   }
 
   try {
-    const lastUrl = localStorage.getItem('asr_client_last_url_v19') || localStorage.getItem('asr_client_last_url_v18');
+    const lastUrl = localStorage.getItem('asr_client_last_url_v20') || localStorage.getItem('asr_client_last_url_v19') || localStorage.getItem('asr_client_last_url_v18');
     if (lastUrl && (lastUrl.includes('?g=') || lastUrl.includes('?p='))) { location.replace(lastUrl); return; }
-    const lastSnap = localStorage.getItem('asr_client_last_snap_v19') || localStorage.getItem('asr_client_last_snap_v18');
+    const lastSnap = localStorage.getItem('asr_client_last_snap_v20') || localStorage.getItem('asr_client_last_snap_v19') || localStorage.getItem('asr_client_last_snap_v18');
     if (lastSnap) { portalRoot = JSON.parse(lastSnap); document.getElementById('cSyncText').textContent = 'Saved'; await hydrateDecryptedMessages(); showCaseOrPin(); return; }
   } catch (e) {}
   document.getElementById('cEmptyView').style.display = 'block';

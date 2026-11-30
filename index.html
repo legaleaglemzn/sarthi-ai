@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.json" />
 <link rel="icon" type="image/png" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-192.png" />
-<link rel="stylesheet" href="style.css?v=19" />
+<link rel="stylesheet" href="style.css?v=20" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -809,7 +809,11 @@
       </div>
       <div class="row">
         <div><label>Under Section / संबंधित धारा</label><input type="text" id="tSection" placeholder="e.g., 302 IPC / 103 BNS / 138 NI" /></div>
-        <div><label>Stage (स्तर)</label><input type="text" id="tStage" placeholder="e.g., जिरह / बहस / साक्ष्य" /></div>
+        <div><label>Stage (स्तर)</label><input type="text" id="tStage" placeholder="e.g., Cross / Evidence / Arguments" /></div>
+      </div>
+      <div class="row">
+        <div><label>Police Station / थाना</label><input type="text" id="tPoliceStation" placeholder="e.g., PS Jansath / Civil Lines" /></div>
+        <div><label>Crime No. / अपराध संख्या</label><input type="text" id="tCrimeNo" placeholder="e.g., 142/2025" /></div>
       </div>
       <div class="row">
         <div><label>Co-Accused / अन्य पक्षकार (5–10 नाम, कॉमा से)</label><input type="text" id="tCoParties" placeholder="e.g., Ramesh, Suresh, Mukesh..." /></div>
@@ -847,6 +851,10 @@
       <div><label>Next Stage (नया स्तर):</label><input type="text" id="modalStage" placeholder="e.g., Cross / Evidence / Argument" /></div>
       <div><label>Under Section (धारा):</label><input type="text" id="modalSection" placeholder="e.g., 302 IPC / 103 BNS" /></div>
     </div>
+    <div class="row">
+      <div><label>Police Station (थाना):</label><input type="text" id="modalPoliceStation" placeholder="e.g., PS Jansath" /></div>
+      <div><label>Crime No. (अपराध संख्या):</label><input type="text" id="modalCrimeNo" placeholder="e.g., 142/2025" /></div>
+    </div>
     <button class="btn btn-primary btn-full" onclick="confirmNextDate()"><svg class="ico-svg sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Update Date &amp; Auto-Sync Client</button>
   </div>
 </div>
@@ -867,6 +875,10 @@
     <div class="row">
       <div><label>Under Section / संबंधित धारा</label><input type="text" id="edSection" placeholder="e.g., 302 IPC / 103 BNS / 138 NI Act" /></div>
       <div><label>Stage</label><input type="text" id="edStage" /></div>
+    </div>
+    <div class="row">
+      <div><label>Police Station / थाना</label><input type="text" id="edPoliceStation" placeholder="e.g., PS Jansath / Civil Lines" /></div>
+      <div><label>Crime No. / अपराध संख्या</label><input type="text" id="edCrimeNo" placeholder="e.g., 142/2025" /></div>
     </div>
     <div class="row">
       <div><label>Primary Client</label><input type="text" id="edPerson" /></div>
@@ -942,6 +954,6 @@
   <button onclick="openTab('settings', this)"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
 </nav>
 
-<script src="app.js?v=19"></script>
+<script src="app.js?v=20"></script>
 </body>
 </html>
