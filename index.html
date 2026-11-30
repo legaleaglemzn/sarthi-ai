@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.json" />
 <link rel="icon" type="image/png" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-192.png" />
-<link rel="stylesheet" href="style.css?v=18" />
+<link rel="stylesheet" href="style.css?v=19" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -621,21 +621,26 @@
       <button type="button" class="seg-btn" id="csModePortfolioBtn" onclick="setClientShareMode('portfolio')">सभी केस एक साथ (Multi-Case)</button>
     </div>
 
-    <div id="csPortfolioPicker" style="display:none; margin-bottom:12px;"></div>
-
-    <div class="alert-box alert-info" style="padding:9px 12px; font-size:0.8rem; margin-bottom:12px;">
-      <b>Multi-Accused Support:</b> यदि इस केस में 5–10 मुलजिम या पक्षकार हैं, तो यही एक लिंक सबको भेज दें — सभी अपने फोन में इंस्टॉल करके एक साथ लाइव अपडेट व संदेश देख सकेंगे।
-    </div>
+    <div id="csPortfolioPicker" style="display:none; margin-bottom:10px;"></div>
+    <div id="csSyncStatus" class="status-line" style="margin:0 0 10px 0; font-weight:700;"></div>
 
     <div class="row">
       <div>
-        <label>4-Digit Client Privacy PIN (Optional)</label>
-        <input type="text" id="csPinInput" maxlength="6" placeholder="e.g., 1234" oninput="rebuildClientShareLink()" />
+        <label>Chamber UPI ID (क्लाइंट पेमेंट QR हेतु)</label>
+        <input type="text" id="csUpiInput" placeholder="e.g., 98xxxx@ybl / ankur@okaxis" onchange="onShareUpiChange()" />
       </div>
-      <div style="display:flex; align-items:flex-end; padding-bottom:13px;">
-        <button class="btn btn-outline btn-full btn-sm" style="height:46px;" onclick="publishSingleCaseToCloud()"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg> Update Live Now</button>
+      <div>
+        <label>4-Digit Privacy PIN (Optional)</label>
+        <input type="text" id="csPinInput" maxlength="6" placeholder="e.g., 1234" oninput="onSharePinChange()" />
       </div>
     </div>
+    <div id="csUpiWarn"></div>
+
+    <div class="alert-box alert-info" style="padding:9px 12px; font-size:0.79rem; margin-bottom:10px;">
+      <b>Multi-Accused Support:</b> यदि इस केस में 5–10 मुलजिम या पक्षकार हैं, तो यही एक लिंक सबको भेज दें — सभी अपने फोन में इंस्टॉल करके एक साथ लाइव अपडेट व संदेश देख सकेंगे।
+    </div>
+
+    <button class="btn btn-outline btn-full btn-sm" style="margin-bottom:10px;" onclick="publishSingleCaseToCloud(false)"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg> Update Live Now (चुने हुए केस व UPI सिंक करें)</button>
 
     <div class="client-share-qr" id="csQrBox"></div>
     <input type="text" id="csLinkInput" readonly style="font-size:0.8rem;" />
@@ -937,6 +942,6 @@
   <button onclick="openTab('settings', this)"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
 </nav>
 
-<script src="app.js?v=18"></script>
+<script src="app.js?v=19"></script>
 </body>
 </html>

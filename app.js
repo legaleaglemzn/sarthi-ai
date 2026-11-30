@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v18.0 — STEP A + B)
+   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v19.0 — STEP A + B)
    Creation Of Rajvardhan And Associates
    - Step A: 3D Tilt/Gyro, 180° 3D Flip Visiting Cards (4 Designs + vCard QR),
              Soft Haptics, UPI QR in Statements, 1-Tap Court Drafts & Vakalatnama,
@@ -125,7 +125,7 @@ let activeTab = 'home', diaryFilter = 'all', actCategoryFilter = 'all';
 let modalTaskId = null, editTaskId = null, activeFeePayId = null, activeCaseDocsId = null, pendingBareActId = null;
 let sharedFilesBuffer = [], deferredInstallPrompt = null, savedPdfIds = new Set(), bulkParsedCases = [];
 let calMonth = 0, selectedCalIso = '2027-01-26', pageTimers = [];
-let activeClientShareCaseId = null, clientShareMode = 'single', activeOfficialMsgCaseId = null;
+let activeClientShareCaseId = null, clientShareMode = 'single', activeOfficialMsgCaseId = null, portfolioDirty = false, _pfDebounce = null;
 let clientPortfolios = storeGet('asr_v18_portfolios', {});
 let ntfyLastTsMap = storeGet('asr_v18_ntfy_ts', {});
 
@@ -378,7 +378,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     _swRefreshing = true;
     location.reload();
   });
-  navigator.serviceWorker.register('./sw.js?v=18', { updateViaCache: 'none' }).then(async (reg) => {
+  navigator.serviceWorker.register('./sw.js?v=19', { updateViaCache: 'none' }).then(async (reg) => {
     try { reg.update(); } catch (e) {}
     try {
       if ('periodicSync' in reg) {
@@ -711,7 +711,12 @@ async function saveChamberToGitHub() {
 async function buildClientCaseItem(t, overrideEncKey = null) {
   ensureCaseSecurityKeys(t);
   const matchNames = new Set([t.title, t.person].filter(Boolean).map(x => x.trim().toLowerCase()));
-  const myFees = feeLedger.filter(f => f.client && matchNames.has(f.client.trim().toLowerCase()));
+  const casePh = cleanPhone(t.phone);
+  const myFees = feeLedger.filter(f => {
+    if (f.client && matchNames.has(f.client.trim().toLowerCase())) return true;
+    if (casePh && casePh.length >= 10 && cleanPhone(f.phone) === casePh) return true;
+    return false;
+  });
 
   // STRICT CLIENT PRIVACY: ONLY Professional Fees (Total, Paid, Balance Due) — ZERO Case Expenses!
   const feeTotal = myFees.reduce((s, f) => s + Number(f.totalFee || 0), 0);
@@ -789,32 +794,20 @@ async function publishCaseGistToGitHub(t, createIfMissing = false) {
   return created.id;
 }
 
-// MULTI-CASE PORTFOLIO PUBLISHER (1 Client -> Multiple Cases in ONE App!)
+// MULTI-CASE PORTFOLIO PUBLISHER (STRICTLY ISOLATED PER CASE — ONLY TICKED CASES EVER INCLUDED!)
 function getPortfolioKeyForCase(t) {
-  const ph = cleanPhone(t.phone);
-  if (ph) return 'ph_' + ph;
-  const p = (t.person || t.title || 'client').trim().toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, '_');
-  return 'nm_' + p;
-}
-function getRelatedCasesForClient(t) {
-  const ph = cleanPhone(t.phone);
-  const nm = (t.person || '').trim().toLowerCase();
-  return tasks.filter(x => {
-    if (x.type !== 'court') return false;
-    if (x.id === t.id) return true;
-    if (ph && cleanPhone(x.phone) === ph) return true;
-    if (nm && nm.length >= 2 && (x.person || '').trim().toLowerCase() === nm) return true;
-    return false;
-  });
+  return 'casepf_' + String(t.id);
 }
 
 async function publishPortfolioToGitHub(pKey, caseIds, pin = '', createIfMissing = false) {
   if (!isCloudConfigured()) return '';
-  let pf = clientPortfolios[pKey] || { gistId: '', encKey: randomHex(32), channelId: 'asrv18pf_' + randomHex(16), caseIds: [] };
-  if (Array.isArray(caseIds) && caseIds.length) pf.caseIds = [...new Set(caseIds.map(Number))];
+  let pf = clientPortfolios[pKey] || { gistId: '', encKey: randomHex(32), channelId: 'asrv19pf_' + randomHex(16), caseIds: [] };
+  // STRICT REPLACEMENT: NEVER merge old IDs — ONLY the exact ticked IDs passed in!
+  const exactIds = [...new Set((caseIds || []).map(Number).filter(id => tasks.some(x => x.id === id)))];
+  if (!exactIds.length) return '';
+  pf.caseIds = exactIds;
   pf.pin = pin !== undefined ? pin : (pf.pin || '');
-  const matchedCases = pf.caseIds.map(id => tasks.find(x => x.id === id)).filter(Boolean);
-  if (!matchedCases.length) return '';
+  const matchedCases = exactIds.map(id => tasks.find(x => x.id === id)).filter(Boolean);
 
   const items = [];
   for (const c of matchedCases) {
@@ -833,7 +826,7 @@ async function publishPortfolioToGitHub(pKey, caseIds, pin = '', createIfMissing
     advRole: settings.vcRole || 'Criminal, Civil & Revenue Law Specialist',
     advPhone: settings.vcPhone || '',
     advAddr: settings.vcAddr || 'District & Sessions Court, Muzaffarnagar & Jansath',
-    upi: settings.vcUpi || '',
+    upi: (settings.vcUpi || '').trim(),
     channelId: pf.channelId,
     cases: items,
     updatedAt: new Date().toISOString()
@@ -936,7 +929,9 @@ async function connectAndSyncCloud() {
       await publishCaseGistToGitHub(c, false);
     }
     for (const [pKey, pf] of Object.entries(clientPortfolios || {})) {
-      if (pf && pf.gistId) await publishPortfolioToGitHub(pKey, pf.caseIds, pf.pin || '', false);
+      if (pf && pf.gistId && Array.isArray(pf.caseIds) && pf.caseIds.length) {
+        await publishPortfolioToGitHub(pKey, pf.caseIds, pf.pin || '', false);
+      }
     }
 
     updateCloudBadge(true);
@@ -998,15 +993,52 @@ function getBaseSiteUrl() {
   return location.href.split('?')[0].split('#')[0].replace(/index\.html$/i, '');
 }
 
+function updateShareUpiWarning() {
+  const box = document.getElementById('csUpiWarn');
+  if (!box) return;
+  const upi = (document.getElementById('csUpiInput')?.value || settings.vcUpi || '').trim();
+  if (!upi) {
+    box.innerHTML = `<div class="alert-box alert-red" style="padding:8px 12px; font-size:0.79rem; margin-bottom:10px;"><b>UPI ID खाली है!</b> ऊपर अपनी UPI ID (जैसे <code>98xxxx@ybl</code>) भर दें तभी क्लाइंट पोर्टल में स्कैन होने वाला पेमेंट QR कोड दिखाई देगा।</div>`;
+  } else {
+    box.innerHTML = '';
+  }
+}
+
+function onShareUpiChange() {
+  const val = (document.getElementById('csUpiInput')?.value || '').trim();
+  settings.vcUpi = val;
+  storeSet('sarthi_v3_settings', settings);
+  const sEl = document.getElementById('vcUpi'); if (sEl) sEl.value = val;
+  updateShareUpiWarning();
+  portfolioDirty = true;
+  scheduleShareAutoPublish();
+}
+
+function onSharePinChange() {
+  portfolioDirty = true;
+  rebuildClientShareLink();
+  scheduleShareAutoPublish();
+}
+
 async function openClientShareModal(caseId) {
   const t = tasks.find(x => x.id === caseId); if (!t) return;
   hapticTap(10);
   ensureCaseSecurityKeys(t);
   activeClientShareCaseId = caseId;
-  const related = getRelatedCasesForClient(t);
-  clientShareMode = related.length > 1 ? 'portfolio' : 'single';
+  portfolioDirty = false;
+
+  // NEVER auto-guess unrelated cases! Only restore explicitly saved custom portfolio IDs for THIS case.
+  const validSaved = Array.isArray(t.savedPortfolioIds)
+    ? [...new Set(t.savedPortfolioIds.map(Number).filter(id => tasks.some(x => x.id === id)))]
+    : [];
+  clientShareMode = validSaved.length > 1 ? 'portfolio' : 'single';
+
   document.getElementById('csCaseName').textContent = `${t.title}${t.court ? ' (' + t.court + ')' : ''}${t.section ? ' • u/s ' + t.section : ''}`;
   document.getElementById('csPinInput').value = t.clientPin || '';
+  const upiInp = document.getElementById('csUpiInput');
+  if (upiInp) upiInp.value = settings.vcUpi || '';
+  updateShareUpiWarning();
+
   renderPortfolioPicker(t);
   setClientShareMode(clientShareMode, true);
   openModal('clientShareModal');
@@ -1019,17 +1051,56 @@ async function openClientShareModal(caseId) {
 function renderPortfolioPicker(t) {
   const box = document.getElementById('csPortfolioPicker');
   if (!box) return;
-  const pKey = getPortfolioKeyForCase(t);
-  const existingIds = new Set((clientPortfolios[pKey]?.caseIds) || getRelatedCasesForClient(t).map(x => x.id));
-  existingIds.add(t.id);
+  // STRICT: Tick ONLY explicitly saved portfolio IDs for THIS case; otherwise tick ONLY the current case t.id!
+  const savedIds = Array.isArray(t.savedPortfolioIds)
+    ? t.savedPortfolioIds.map(Number).filter(id => tasks.some(x => x.id === id))
+    : [];
+  const checkedSet = new Set(savedIds.length ? savedIds : [t.id]);
+
   const allCourt = tasks.filter(x => x.type === 'court' && x.status === 'pending');
-  box.innerHTML = `<label style="margin-bottom:6px;">इस क्लाइंट के पोर्टल में कौन-से मुकदमे एक साथ दिखें (चुनें):</label>` +
-    allCourt.map(c => `<label class="portfolio-case-chk"><input type="checkbox" class="pf-chk" value="${c.id}" ${existingIds.has(c.id) ? 'checked' : ''} onchange="rebuildClientShareLink()" /><span>${escapeHtml(c.title)}${c.section ? ' <small style="color:var(--primary);">(u/s ' + escapeHtml(c.section) + ')</small>' : ''}</span></label>`).join('');
+  box.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:7px;">
+      <label style="margin:0;">केवल चुने हुए केस (<span id="csTickedCount">${checkedSet.size}</span>) — अन्य कोई केस नहीं दिखेगा:</label>
+      <button type="button" class="btn btn-soft btn-sm" style="padding:4px 9px; min-height:28px; font-size:0.74rem;" onclick="resetPortfolioToCurrentCase()">केवल यही 1 केस</button>
+    </div>` +
+    allCourt.map(c => `<label class="portfolio-case-chk"><input type="checkbox" class="pf-chk" value="${c.id}" ${checkedSet.has(c.id) ? 'checked' : ''} onchange="onPortfolioCheckboxChange()" /><span>${escapeHtml(c.title)}${c.section ? ' <small style="color:var(--primary);">(u/s ' + escapeHtml(c.section) + ')</small>' : ''}</span></label>`).join('');
+}
+
+function resetPortfolioToCurrentCase() {
+  const t = tasks.find(x => x.id === activeClientShareCaseId); if (!t) return;
+  document.querySelectorAll('#csPortfolioPicker .pf-chk').forEach(el => {
+    el.checked = (Number(el.value) === Number(t.id));
+  });
+  onPortfolioCheckboxChange();
 }
 
 function getSelectedPortfolioCaseIds(t) {
   const chks = Array.from(document.querySelectorAll('#csPortfolioPicker .pf-chk:checked')).map(el => Number(el.value));
-  return chks.length ? chks : [t.id];
+  return chks.length ? [...new Set(chks)] : [t.id];
+}
+
+function onPortfolioCheckboxChange() {
+  const t = tasks.find(x => x.id === activeClientShareCaseId); if (!t) return;
+  const selIds = getSelectedPortfolioCaseIds(t);
+  t.savedPortfolioIds = selIds;
+  storeSet('sarthi_v3_tasks', tasks);
+
+  const cntEl = document.getElementById('csTickedCount');
+  if (cntEl) cntEl.textContent = String(selIds.length);
+  portfolioDirty = true;
+
+  const st = document.getElementById('csSyncStatus');
+  if (st) st.textContent = isCloudConfigured()
+    ? `केवल ${selIds.length} चुने हुए केस लाइव अपडेट किए जा रहे हैं...`
+    : `केवल ${selIds.length} चुने हुए केस लिंक में तैयार।`;
+
+  rebuildClientShareLink();
+  scheduleShareAutoPublish();
+}
+
+function scheduleShareAutoPublish() {
+  clearTimeout(_pfDebounce);
+  if (!isCloudConfigured()) return;
+  _pfDebounce = setTimeout(() => { publishSingleCaseToCloud(true); }, 350);
 }
 
 function setClientShareMode(mode, skipPublish = false) {
@@ -1037,14 +1108,20 @@ function setClientShareMode(mode, skipPublish = false) {
   document.getElementById('csModeSingleBtn').classList.toggle('active', mode === 'single');
   document.getElementById('csModePortfolioBtn').classList.toggle('active', mode === 'portfolio');
   document.getElementById('csPortfolioPicker').style.display = mode === 'portfolio' ? 'block' : 'none';
+  if (!skipPublish) portfolioDirty = true;
   rebuildClientShareLink();
-  if (!skipPublish && isCloudConfigured()) publishSingleCaseToCloud(true);
+  if (!skipPublish && isCloudConfigured()) scheduleShareAutoPublish();
 }
 
 async function rebuildClientShareLink() {
   const t = tasks.find(x => x.id === activeClientShareCaseId); if (!t) return;
   ensureCaseSecurityKeys(t);
   t.clientPin = document.getElementById('csPinInput').value.trim();
+  const upiInp = document.getElementById('csUpiInput');
+  if (upiInp) {
+    settings.vcUpi = upiInp.value.trim();
+    storeSet('sarthi_v3_settings', settings);
+  }
   storeSet('sarthi_v3_tasks', tasks);
 
   const base = getBaseSiteUrl();
@@ -1056,32 +1133,27 @@ async function rebuildClientShareLink() {
     const pf = clientPortfolios[pKey];
     const selIds = getSelectedPortfolioCaseIds(t);
     if (isCloudConfigured() && pf && pf.gistId) {
-      url = `${base}client.html?p=${encodeURIComponent(pf.gistId)}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
-      ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portfolio Active (${selIds.length} Cases):</b> क्लाइंट के सभी चुने हुए मुकदमे एक ही ऐप में दिखेंगे और तारीख/फीस/संदेश अपने आप अपडेट होंगे।</div>`;
+      url = `${base}client.html?v=19&p=${encodeURIComponent(pf.gistId)}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Strict Multi-Case Portal (${selIds.length} केस):</b> क्लाइंट को <b>केवल ऊपर टिक किए हुए ${selIds.length} मुकदमे</b> ही दिखेंगे—कोई अन्य केस नहीं।</div>`;
     } else {
       const items = [];
       for (const cid of selIds) {
         const cObj = tasks.find(x => x.id === cid);
         if (cObj) items.push(await buildClientCaseItem(cObj));
       }
-      const snap = encodeBase64Utf8(JSON.stringify({ isPortfolio: true, pin: t.clientPin || '', firm: 'Rajvardhan & Associates', advName: settings.vcAdvName, advRole: settings.vcRole, advPhone: settings.vcPhone, advAddr: settings.vcAddr, upi: settings.vcUpi, cases: items }));
-      url = `${base}client.html#snap=${encodeURIComponent(snap)}`;
-      ban.innerHTML = `<div class="alert-box alert-violet" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Link:</b> ${isCloudConfigured() ? 'लाइव पोर्टफोलियो तैयार करने हेतु "Update Live Now" दबाएँ।' : 'लाइव ऑटो-अपडेट के लिए Admin Vault में Cloud Sync चालू करें।'}</div>`;
+      const snap = encodeBase64Utf8(JSON.stringify({ isPortfolio: true, pin: t.clientPin || '', firm: 'Rajvardhan & Associates', advName: settings.vcAdvName, advRole: settings.vcRole, advPhone: settings.vcPhone, advAddr: settings.vcAddr, upi: (settings.vcUpi || '').trim(), cases: items }));
+      url = `${base}client.html?v=19#snap=${encodeURIComponent(snap)}`;
+      ban.innerHTML = `<div class="alert-box alert-violet" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Link (${selIds.length} केस):</b> ${isCloudConfigured() ? 'लाइव पोर्टल सेव हो रहा है...' : 'ऑटो-अपडेट हेतु Admin Vault में Cloud Sync चालू करें।'}</div>`;
     }
   } else {
     if (isCloudConfigured() && t.clientGistId) {
-      url = `${base}client.html?g=${encodeURIComponent(t.clientGistId)}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
-      ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Live Cloud Auto-Update &amp; Encrypted Chat Active:</b> तारीख, धारा, फीस या आधिकारिक संदेश बदलते ही क्लाइंट (व सभी 5–10 मुलजिमों) के फोन में तुरंत अपडेट व नोटिफिकेशन पहुँचेगा।</div>`;
-    } else if (isCloudConfigured()) {
-      const payload = await buildClientCaseItem(t);
-      const snap = encodeBase64Utf8(JSON.stringify(payload));
-      url = `${base}client.html#snap=${encodeURIComponent(snap)}`;
-      ban.innerHTML = `<div class="alert-box alert-blue" style="padding:10px 13px; font-size:0.84rem;"><b>Live लिंक तैयार हो रहा है...</b> (यदि न बदले तो "Update Live Now" दबाएँ)</div>`;
+      url = `${base}client.html?v=19&g=${encodeURIComponent(t.clientGistId)}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> केवल यही एक केस (${escapeHtml(t.title)}) क्लाइंट व सभी 5–10 मुलजिमों को लाइव दिखेगा।</div>`;
     } else {
       const payload = await buildClientCaseItem(t);
       const snap = encodeBase64Utf8(JSON.stringify(payload));
-      url = `${base}client.html#snap=${encodeURIComponent(snap)}`;
-      ban.innerHTML = `<div class="alert-box alert-violet" style="padding:10px 13px; font-size:0.84rem;"><b>Instant Mode Active:</b> ऑटोमेटिक लाइव अपडेट के लिए Admin Vault में Cloud Sync चालू करें।</div>`;
+      url = `${base}client.html?v=19#snap=${encodeURIComponent(snap)}`;
+      ban.innerHTML = `<div class="alert-box alert-blue" style="padding:10px 13px; font-size:0.84rem;"><b>${isCloudConfigured() ? 'Live लिंक तैयार हो रहा है...' : 'Instant Mode Active (Single Case)'}</b></div>`;
     }
   }
 
@@ -1093,43 +1165,72 @@ async function publishSingleCaseToCloud(silent = false) {
   const t = tasks.find(x => x.id === activeClientShareCaseId); if (!t) return;
   ensureCaseSecurityKeys(t);
   t.clientPin = document.getElementById('csPinInput').value.trim();
+  const upiInp = document.getElementById('csUpiInput');
+  if (upiInp) {
+    settings.vcUpi = upiInp.value.trim();
+    const sEl = document.getElementById('vcUpi'); if (sEl) sEl.value = settings.vcUpi;
+    storeSet('sarthi_v3_settings', settings);
+  }
+  const st = document.getElementById('csSyncStatus');
+  if (clientShareMode === 'portfolio') {
+    t.savedPortfolioIds = getSelectedPortfolioCaseIds(t);
+  }
   storeSet('sarthi_v3_tasks', tasks);
 
   if (!isCloudConfigured()) {
+    portfolioDirty = false;
     await rebuildClientShareLink();
     if (!silent) showToast('ऑटो-अपडेट के लिए Admin Vault में Cloud Sync चालू करें।');
     return;
   }
+  if (st) st.textContent = 'लाइव पोर्टल पर सटीक डेटा अपलोड हो रहा है...';
   try {
     await publishCaseGistToGitHub(t, true);
     if (clientShareMode === 'portfolio') {
       const pKey = getPortfolioKeyForCase(t);
       const selIds = getSelectedPortfolioCaseIds(t);
       await publishPortfolioToGitHub(pKey, selIds, t.clientPin || '', true);
+      if (st) st.textContent = `✔ लाइव सेव: केवल ${selIds.length} चुने हुए मुकदमे${settings.vcUpi ? ' + UPI QR (' + settings.vcUpi + ')' : ''}`;
+    } else {
+      if (st) st.textContent = `✔ लाइव सेव: केवल यह 1 मुकदमा${settings.vcUpi ? ' + UPI QR (' + settings.vcUpi + ')' : ''}`;
     }
     await saveChamberToGitHub();
+    portfolioDirty = false;
     await rebuildClientShareLink();
     if (!silent) showToast('लाइव क्लाइंट पोर्टल अपडेट हो गया!');
   } catch (e) {
+    if (st) st.textContent = 'सिंक त्रुटि: ' + e.message;
     await rebuildClientShareLink();
     if (!silent) showToast(e.message);
   }
 }
 
-function sendClientLinkWA() {
+async function ensureSharePublishedBeforeAction() {
+  clearTimeout(_pfDebounce);
+  if (portfolioDirty && isCloudConfigured()) {
+    await publishSingleCaseToCloud(true);
+  } else {
+    await rebuildClientShareLink();
+  }
+}
+
+async function sendClientLinkWA() {
   const t = tasks.find(x => x.id === activeClientShareCaseId); if (!t) return;
+  await ensureSharePublishedBeforeAction();
   const link = document.getElementById('csLinkInput').value;
   const pinLine = t.clientPin ? `\nसुरक्षा पिन (Private PIN): *${t.clientPin}*` : '';
-  const multiNote = clientShareMode === 'portfolio' ? 'आपके सभी मुकदमों' : `आपके मुकदमे (*${t.title}*)`;
+  const multiNote = clientShareMode === 'portfolio' ? 'आपके चुने हुए मुकदमों' : `आपके मुकदमे (*${t.title}*)`;
   const msg = `*अधिकृत डिजिटल केस पोर्टल — राजवर्धन एंड एसोसिएट्स*\nपक्षकार: ${t.person || 'संबंधित पक्षकार'}\n\n${multiNote} की लाइव नियत तिथि, संबंधित धारा, कार्यवाही इतिहास, फीस विवरण एवं गुप्त आधिकारिक सूचना हेतु आपका निजी पोर्टल लिंक नीचे दिया जा रहा है। इसे खोलकर अपने फोन में इंस्टॉल कर लें (मुकदमे के अन्य पक्षकार / सह-अभियुक्त भी यही लिंक इंस्टॉल कर सकते हैं):\n\n${link}${pinLine}\n\n— *कार्यालय: राजवर्धन एंड एसोसिएट्स*\n28, गुरु नानक मार्केट, मेन बाज़ार, जानसठ, जिला मुज़फ्फरनगर (उ.प्र.)`;
   const ph = cleanPhone(t.phone);
   window.open(ph ? `https://wa.me/${ph}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
 }
-function copyClientShareLink() {
+async function copyClientShareLink() {
+  await ensureSharePublishedBeforeAction();
   const link = document.getElementById('csLinkInput').value;
   navigator.clipboard?.writeText(link).then(() => showToast('Client Portal Link Copied!'));
 }
-function previewClientApp() {
+async function previewClientApp() {
+  await ensureSharePublishedBeforeAction();
   const link = document.getElementById('csLinkInput').value;
   if (link) window.open(link, '_blank');
 }
@@ -2565,6 +2666,22 @@ function saveSettings() {
   settings.groqModel = document.getElementById('groqModelSelect').value || 'auto';
   storeSet('sarthi_v3_settings', settings); updateHeader(); showToast('Settings saved!');
 }
+
+async function syncAllPortalsAfterProfileUpdate() {
+  if (!isCloudConfigured()) return;
+  try {
+    for (const c of tasks.filter(x => x.type === 'court' && x.clientGistId)) {
+      await publishCaseGistToGitHub(c, false);
+    }
+    for (const [pKey, pf] of Object.entries(clientPortfolios || {})) {
+      if (pf && pf.gistId && Array.isArray(pf.caseIds) && pf.caseIds.length) {
+        await publishPortfolioToGitHub(pKey, pf.caseIds, pf.pin || '', false);
+      }
+    }
+    await saveChamberToGitHub();
+  } catch (e) {}
+}
+
 function saveGeneralSettings() {
   hapticTap(12);
   settings.vcAdvName = document.getElementById('vcAdvName').value.trim() || 'Adv. Ankur S. Rajvardhan';
@@ -2575,7 +2692,7 @@ function saveGeneralSettings() {
   settings.courtBriefTime = document.getElementById('courtBriefTime').value || '17:00';
   settings.reminderSound = document.getElementById('reminderSoundSelect').value || 'bell';
   storeSet('sarthi_v3_settings', settings);
-  render7DayCourtPreview(); syncRemindersToSW(); autoSyncToCloud();
+  render7DayCourtPreview(); syncRemindersToSW(); syncAllPortalsAfterProfileUpdate();
   showToast('Chamber Profile, UPI QR & Bell Sound saved!');
 }
 
