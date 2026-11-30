@@ -1,13 +1,13 @@
 {
-  "name": "Rajvardhan & Associates — Live Case Tracker",
-  "short_name": "Case Tracker",
-  "description": "Live Court Hearing Dates, Proceedings & Account Summary — Creation Of Rajvardhan And Associates",
+  "name": "Rajvardhan & Associates — VIP Case Portal",
+  "short_name": "Case Portal",
+  "description": "Authorized Encrypted Live Case Tracker & Official Chamber Desk — Rajvardhan And Associates",
   "start_url": "./client.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F9F6F0",
-  "theme_color": "#C26D0A",
+  "background_color": "#060A15",
+  "theme_color": "#0F172A",
   "lang": "hi-IN",
   "icons": [
     {

@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.json" />
 <link rel="icon" type="image/png" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-192.png" />
-<link rel="stylesheet" href="style.css?v=16" />
+<link rel="stylesheet" href="style.css?v=18" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -92,6 +92,7 @@
     </div>
 
     <div id="todayCourtStatusBox"></div>
+    <div id="clientInboxBanner"></div>
     <div id="pendingDemandBox"></div>
     <div id="twoDayQueueBox"></div>
 
@@ -605,15 +606,26 @@
   </div>
 </div>
 
-<!-- ==================== SHARE CLIENT COMPANION APP MODAL (STEP B) ==================== -->
+<!-- ==================== SHARE CLIENT COMPANION APP MODAL (MULTI-CASE & MULTI-PARTY) ==================== -->
 <div class="modal-bg no-print" id="clientShareModal">
   <div class="modal-box">
     <div class="card-head">
-      <h2><svg class="ico-svg sm" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg> Share Live Client Case Tracker</h2>
+      <h2><svg class="ico-svg sm" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg> Share Live Client Case Portal</h2>
       <button class="btn btn-soft btn-sm" onclick="closeModal('clientShareModal')"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg> Close</button>
     </div>
     <p id="csCaseName" style="font-weight:800; margin:0 0 6px 0;"></p>
     <div id="csModeBanner"></div>
+
+    <div class="seg-bar" style="margin-bottom:12px;">
+      <button type="button" class="seg-btn active" id="csModeSingleBtn" onclick="setClientShareMode('single')">केवल यह केस (Single)</button>
+      <button type="button" class="seg-btn" id="csModePortfolioBtn" onclick="setClientShareMode('portfolio')">सभी केस एक साथ (Multi-Case)</button>
+    </div>
+
+    <div id="csPortfolioPicker" style="display:none; margin-bottom:12px;"></div>
+
+    <div class="alert-box alert-info" style="padding:9px 12px; font-size:0.8rem; margin-bottom:12px;">
+      <b>Multi-Accused Support:</b> यदि इस केस में 5–10 मुलजिम या पक्षकार हैं, तो यही एक लिंक सबको भेज दें — सभी अपने फोन में इंस्टॉल करके एक साथ लाइव अपडेट व संदेश देख सकेंगे।
+    </div>
 
     <div class="row">
       <div>
@@ -636,18 +648,51 @@
   </div>
 </div>
 
-<!-- ==================== BULK 50–100 CASE DICTATION MODAL ==================== -->
+<!-- ==================== OFFICIAL ENCRYPTED MESSAGE & READ-PROOF MODAL ==================== -->
+<div class="modal-bg no-print" id="officialMsgModal">
+  <div class="modal-box" style="max-height:94vh;">
+    <div class="card-head">
+      <h2><svg class="ico-svg" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Official Encrypted Notice &amp; Inbox</h2>
+      <button class="btn btn-soft btn-sm" onclick="closeModal('officialMsgModal')"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg> Close</button>
+    </div>
+    <p id="omCaseTitle" style="font-weight:800; margin:0 0 6px 0;"></p>
+    <div class="alert-box alert-green" style="padding:9px 12px; font-size:0.8rem; margin-bottom:10px;">
+      <b>AES-256 End-to-End Encrypted Record:</b> आपका भेजा हर आधिकारिक संदेश टाइमस्टैम्प और Read-Proof सहित केवल इस केस के क्लाइंट / मुलजिमों को दिखेगा।
+    </div>
+
+    <div class="official-thread" id="omThreadBox"></div>
+
+    <label>Quick Professional Chamber Notice Templates:</label>
+    <div class="chips" style="margin-top:4px; margin-bottom:10px;">
+      <button type="button" class="chip" onclick="fillOfficialTemplate('आगामी नियत तिथि पर सुबह 10:30 बजे मूल आधार कार्ड एवं मुकदमे के समस्त आवश्यक कागजात सहित चैंबर पर अनिवार्य रूप से उपस्थित हों।')">10:30 AM उपस्थिति</button>
+      <button type="button" class="chip" onclick="fillOfficialTemplate('मुकदमे की बकाया फीस नियत तिथि से पूर्व चैंबर पर अथवा UPI के माध्यम से जमा कराना सुनिश्चित करें।')">बकाया फीस सूचना</button>
+      <button type="button" class="chip" onclick="fillOfficialTemplate('जमानत / साक्ष्य हेतु आवश्यक दस्तावेज़ व गवाह का विवरण तत्काल चैंबर पर उपलब्ध कराएँ।')">दस्तावेज़ / गवाह माँग</button>
+      <button type="button" class="chip" onclick="fillOfficialTemplate('मुकदमे के संबंध में महत्वपूर्ण विधिक चर्चा हेतु चैंबर पर व्यक्तिगत भेंट का समय निर्धारित कर लें।')">परामर्श हेतु भेंट</button>
+    </div>
+
+    <textarea id="omInput" rows="3" placeholder="क्लाइंट को आधिकारिक निर्देश / सूचना लिखें..."></textarea>
+    <div class="row">
+      <button class="btn btn-primary" id="omSendBtn" onclick="sendOfficialNoticeToClient()"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg> Send Official Notice</button>
+      <button class="btn btn-soft" style="flex:0.55;" onclick="copyOfficialMsgProof()">Copy Proof</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== BULK 50–100 CASE & DIARY PHOTO OCR MODAL (ENGLISH) ==================== -->
 <div class="modal-bg no-print" id="bulkCaseModal">
   <div class="modal-box" style="max-height:94vh;">
     <div class="card-head">
-      <h2><svg class="ico-svg" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg> Bulk Case Entry (एक साथ 50–100 केस भरें)</h2>
+      <h2><svg class="ico-svg" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg> Bulk Entry &amp; Diary Photo OCR (English)</h2>
       <button class="btn btn-soft btn-sm" onclick="closeModal('bulkCaseModal')"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg> Close</button>
     </div>
-    <p class="sub-note">अपने कीबोर्ड के माइक (Voice Typing) से बोलकर या पेस्ट करके सारे केस एक साथ डालें — जैसे: <i>"1. रामलाल बनाम श्यामलाल, सीजेएम कोर्ट, 4 दिसंबर, जिरह, क्लाइंट रामलाल 9812345678..."</i></p>
-    <textarea id="bulkRawText" rows="6" placeholder="यहाँ बोलकर या पेस्ट करके अपने 10, 50 या 100 मुकदमों की सूची एक साथ डालें..."></textarea>
+    <p class="sub-note">अपनी केस डायरी के <b>फोटो अपलोड करें</b> या बोलकर/पेस्ट करके केस डालें — AI सभी केस (Title, Court, Section, Stage, Client) को साफ़ <b>English</b> में भर देगा ताकि सर्च करना बेहद आसान हो।</p>
+    <label>Upload Diary Page Photo(s) (Optional — Handwritten / Printed):</label>
+    <input type="file" id="bulkPhotoFiles" multiple accept="image/*" />
+    <label>Or Paste / Dictate Cases List:</label>
+    <textarea id="bulkRawText" rows="4" placeholder="1. State vs Ramlal, CJM, u/s 302 IPC, 12 Dec, Cross, Client Ramlal 9812345678..."></textarea>
     <div class="row" style="margin-bottom:10px;">
-      <button class="btn btn-primary" id="bulkParseBtn" onclick="parseBulkCases()"><svg class="ico-svg sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Extract All Cases</button>
-      <button class="btn btn-soft" style="flex:0.4;" onclick="document.getElementById('bulkRawText').value=''; document.getElementById('bulkPreviewArea').innerHTML='';">Clear</button>
+      <button class="btn btn-primary" id="bulkParseBtn" onclick="parseBulkCases()"><svg class="ico-svg sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Extract Cases in English</button>
+      <button class="btn btn-soft" style="flex:0.4;" onclick="clearBulkModalInputs()">Clear</button>
     </div>
     <div id="bulkStatus" class="status-line"></div>
     <div id="bulkPreviewArea" style="margin-top:10px;"></div>
@@ -728,7 +773,8 @@
     </div>
     <textarea id="docText" rows="3" placeholder="Or paste any message / order text here..."></textarea>
     <div class="chips">
-      <button class="chip" onclick="analyzeDocs('Summarize this document clearly in Hindi & English bullet points with key dates and action items.')">Summary</button>
+      <button class="chip active-filter" onclick="extractDiaryFromScanModal()">Diary Photo → Save Cases (English)</button>
+      <button class="chip" onclick="analyzeDocs('Summarize this document clearly in English & Hindi bullet points with key dates, sections, and action items.')">Summary</button>
       <button class="chip" onclick="analyzeDocs('Extract all dates, amounts, names, and pending promises into a clean table.')">Dates &amp; Amounts</button>
       <button class="chip" onclick="analyzeDocs('Check if this message, link, or challan looks genuine or a cyber fraud scam. Explain clearly in Hindi.')">Fraud Check</button>
     </div>
@@ -757,8 +803,11 @@
         <div><label>Case No. / 16-Digit CNR</label><input type="text" id="tCaseNo" placeholder="e.g., ST 412/2026" /></div>
       </div>
       <div class="row">
-        <div><label>Section / P.S.</label><input type="text" id="tSection" placeholder="e.g., 103 BNS" /></div>
+        <div><label>Under Section / संबंधित धारा</label><input type="text" id="tSection" placeholder="e.g., 302 IPC / 103 BNS / 138 NI" /></div>
         <div><label>Stage (स्तर)</label><input type="text" id="tStage" placeholder="e.g., जिरह / बहस / साक्ष्य" /></div>
+      </div>
+      <div class="row">
+        <div><label>Co-Accused / अन्य पक्षकार (5–10 नाम, कॉमा से)</label><input type="text" id="tCoParties" placeholder="e.g., Ramesh, Suresh, Mukesh..." /></div>
       </div>
       <div class="row">
         <div><label>Opposite Counsel</label><input type="text" id="tOppName" placeholder="Adv. Name (Optional)" /></div>
@@ -789,8 +838,10 @@
     <label>Next Date from Court:</label>
     <input type="date" id="modalCustomDate" oninput="checkDateHolidayBanner('modalCustomDate','modalHolidayWarn')" />
     <div id="modalHolidayWarn"></div>
-    <label>Proceeding Note / Next Stage (नया स्तर):</label>
-    <input type="text" id="modalStage" placeholder="e.g., जिरह / साक्ष्य / आदेश" />
+    <div class="row">
+      <div><label>Next Stage (नया स्तर):</label><input type="text" id="modalStage" placeholder="e.g., Cross / Evidence / Argument" /></div>
+      <div><label>Under Section (धारा):</label><input type="text" id="modalSection" placeholder="e.g., 302 IPC / 103 BNS" /></div>
+    </div>
     <button class="btn btn-primary btn-full" onclick="confirmNextDate()"><svg class="ico-svg sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Update Date &amp; Auto-Sync Client</button>
   </div>
 </div>
@@ -809,10 +860,15 @@
       <div><label>Case No. / CNR</label><input type="text" id="edCaseNo" /></div>
     </div>
     <div class="row">
+      <div><label>Under Section / संबंधित धारा</label><input type="text" id="edSection" placeholder="e.g., 302 IPC / 103 BNS / 138 NI Act" /></div>
       <div><label>Stage</label><input type="text" id="edStage" /></div>
-      <div><label>Client</label><input type="text" id="edPerson" /></div>
     </div>
-    <label>WhatsApp</label><input type="tel" id="edPhone" />
+    <div class="row">
+      <div><label>Primary Client</label><input type="text" id="edPerson" /></div>
+      <div><label>WhatsApp</label><input type="tel" id="edPhone" /></div>
+    </div>
+    <label>Co-Accused / अन्य पक्षकार (Optional — Multi-Party)</label>
+    <input type="text" id="edCoParties" placeholder="e.g., Ramesh, Suresh, Mukesh..." />
     <button class="btn btn-primary btn-full" onclick="saveEditTask()"><svg class="ico-svg sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Save Changes</button>
   </div>
 </div>
@@ -881,6 +937,6 @@
   <button onclick="openTab('settings', this)"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
 </nav>
 
-<script src="app.js?v=16"></script>
+<script src="app.js?v=18"></script>
 </body>
 </html>

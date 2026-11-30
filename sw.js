@@ -1,9 +1,9 @@
-const CACHE_NAME = 'asr-smart-junior-v17';
+const CACHE_NAME = 'asr-smart-junior-v18';
 const ASSETS = [
   './',
   './index.html',
-  './style.css?v=16',
-  './app.js?v=16',
+  './style.css?v=18',
+  './app.js?v=18',
   './manifest.json',
   './client.html',
   './client-manifest.json',
@@ -83,7 +83,7 @@ async function markNotified(key) {
   await swDbPut('notified', [...swNotifiedKeys].slice(-200));
 }
 
-async function showTrayNotification(title, body, taskId = null, tagKey = null) {
+async function showTrayNotification(title, body, taskId = null, tagKey = null, targetUrl = './index.html') {
   const isSilent = swSettings.reminderSound === 'mute';
   const opts = {
     body: body || 'ASR Smart Junior Reminder',
@@ -94,7 +94,7 @@ async function showTrayNotification(title, body, taskId = null, tagKey = null) {
     renotify: true,
     requireInteraction: true,
     silent: isSilent,
-    data: { taskId, title, body, url: './index.html' },
+    data: { taskId, title, body, url: targetUrl || './index.html' },
     actions: taskId ? [
       { action: 'done', title: 'Done (पूरा)' },
       { action: 'snooze', title: 'Snooze 10m' }
@@ -183,7 +183,7 @@ self.addEventListener('message', (e) => {
     return;
   }
   if (msg.type === 'SHOW_NOW') {
-    e.waitUntil(showTrayNotification(msg.title || 'ASR Smart Junior', msg.body || '', msg.taskId || null, msg.tag || null));
+    e.waitUntil(showTrayNotification(msg.title || 'ASR Smart Junior', msg.body || '', msg.taskId || null, msg.tag || null, msg.url || './index.html'));
     return;
   }
   if (msg.type === 'TEST_DELAYED') {

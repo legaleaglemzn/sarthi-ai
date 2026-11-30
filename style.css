@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ASR SMART JUNIOR — WORLD-CLASS 3D ENTERPRISE DESIGN SYSTEM (v14.0)
+   ASR SMART JUNIOR — WORLD-CLASS 3D ENTERPRISE DESIGN SYSTEM (v18.0)
    Creation Of Rajvardhan And Associates
    - 5 Curated Themes (2 Positive Light + 3 Luxury Dark)
    - Subtle GPU Liquid Aurora Moving Ambient Background
@@ -810,4 +810,103 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 .kpi-box .kpi-sheen {
   background: linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.42) 48%, transparent 74%);
   animation: kpiGlint 4.2s ease-in-out infinite;
+}
+
+/* v18 Official Encrypted Messaging Thread, Unread Badges & Bulk Photo OCR */
+.unread-dot-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: var(--danger);
+  color: #FFFFFF;
+  font-size: 0.7rem;
+  font-weight: 800;
+  margin-left: 4px;
+}
+.official-thread {
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+.omsg {
+  padding: 11px 13px;
+  border-radius: 15px;
+  margin-bottom: 10px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+.omsg.adv {
+  background: var(--primary-soft);
+  border: 1px solid var(--border-strong);
+  margin-left: 10%;
+}
+.omsg.cli {
+  background: var(--surface);
+  border: 1.5px solid var(--accent);
+  margin-right: 10%;
+}
+.omsg-meta {
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-weight: 700;
+  margin-top: 6px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.read-proof-line {
+  margin-top: 5px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--ok-bg);
+  color: var(--ok-text);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.read-proof-pending {
+  margin-top: 5px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--warn-bg);
+  color: var(--warn-text);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.bulk-edit-inp {
+  width: 100%;
+  padding: 6px 8px;
+  font-size: 0.8rem;
+  margin-bottom: 4px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+.portfolio-case-chk {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  margin-bottom: 7px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.portfolio-case-chk input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex-shrink: 0;
 }
