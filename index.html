@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.json" />
 <link rel="icon" type="image/png" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-192.png" />
-<link rel="stylesheet" href="style.css?v=21" />
+<link rel="stylesheet" href="style.css?v=22" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -41,16 +41,18 @@
       </div>
     </div>
     <div class="head-right">
+      <button class="ai-launch-pill" onclick="openChatSheet()" title="Dedicated AI Legal Assistant">✦ AI Junior</button>
       <button class="top-pill" id="fontBtn" onclick="cycleFontSize()" title="Font Size">A</button>
       <button class="top-pill" id="themeBtn" onclick="openThemeModal()" title="5 Curated Themes"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0 0 19 2 2 0 0 0 2-2 1.8 1.8 0 0 0-.45-1.2 1.8 1.8 0 0 1 1.35-3h2.1A4.5 4.5 0 0 0 21.5 11C21.5 6.2 17.2 2.5 12 2.5z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="11.5" cy="7.5" r="1"/><circle cx="16" cy="9.5" r="1"/></svg></button>
-      <button class="top-pill" onclick="openChatSheet()" title="Smart Assistant"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.55L3 21l1.95-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></button>
     </div>
   </div>
 
-  <div class="omni-bar">
-    <input type="text" id="omniInput" placeholder="Search cases, acts or command in Hindi / English..." oninput="runOmniSearch()" onkeydown="if(event.key==='Enter') askFromOmni()" />
-    <button class="omni-btn omni-mic" id="omniMicBtn" onclick="toggleVoiceRecorder('omni')" title="Voice Command"><svg class="ico-svg" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 10.5a7 7 0 0 0 14 0"/><path d="M12 17.5V21.5"/><path d="M8.5 21.5h7"/></svg></button>
-    <button class="omni-btn omni-run" onclick="askFromOmni()">Run <svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+  <!-- 100% PURE CASE & RECORD SEARCH BAR (COMPLETELY SEPARATE FROM AI!) -->
+  <div class="pure-search-bar">
+    <svg class="ico-svg sm" style="color:var(--muted);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="M20 20l-3.8-3.8"/></svg>
+    <input type="search" id="globalSearchInput" placeholder="मुकदमा, पक्षकार, मुलजिम, धारा, थाना, अपराध सं. या कोर्ट खोजें..." oninput="runPureGlobalSearch()" onkeydown="if(event.key==='Enter') executeGlobalSearchJump()" />
+    <button type="button" class="search-clear-btn" id="globalSearchClear" onclick="clearGlobalSearch()" title="Clear">×</button>
+    <button type="button" class="omni-btn omni-run" onclick="executeGlobalSearchJump()">खोजें</button>
   </div>
 </header>
 
@@ -100,6 +102,18 @@
       </button>
     </div>
 
+    <!-- DEDICATED AI ASSISTANT LAUNCHER STRIP (SEPARATE FROM SEARCH!) -->
+    <div class="ai-banner-strip no-print">
+      <div style="min-width:0; flex:1;">
+        <div style="font-weight:800; font-size:0.9rem; color:var(--text-strong);">✦ AI Smart Junior (वॉइस व कानूनी सहायक)</div>
+        <div style="font-size:0.76rem; color:var(--muted);">बोलकर तारीख बदलें, कानूनी सलाह लें या केस दर्ज करें — सर्च से बिल्कुल अलग</div>
+      </div>
+      <div style="display:flex; gap:6px; flex-shrink:0;">
+        <button class="omni-btn omni-mic" style="border:1px solid var(--border); background:var(--surface);" id="omniMicBtn" onclick="toggleVoiceRecorder('omni')" title="Voice Command"><svg class="ico-svg" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 10.5a7 7 0 0 0 14 0"/><path d="M12 17.5V21.5"/><path d="M8.5 21.5h7"/></svg></button>
+        <button class="btn btn-primary btn-sm" onclick="openChatSheet()">AI खोलें</button>
+      </div>
+    </div>
+
     <div id="todayCourtStatusBox"></div>
     <div id="clientInboxBanner"></div>
     <div id="pendingDemandBox"></div>
@@ -132,7 +146,10 @@
         <button class="btn btn-primary btn-sm" onclick="openVisitingCardModal()"><svg class="ico-svg" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.8-1.6 2-2.2 3-2.2s2.2.6 3 2.2"/><path d="M14 9.5h4.5"/><path d="M14 13.5h3.5"/></svg> 3D Flip Cards</button>
         <button class="btn btn-soft btn-sm" onclick="openFileScanModal()"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M14 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8.5z"/><path d="M14 2.5v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg> Scan Doc / PDF</button>
       </div>
-      <button class="btn btn-outline btn-full btn-sm" onclick="openTab('settings', document.querySelectorAll('nav button')[4])"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg> Chamber Cloud &amp; System Settings</button>
+      <div class="row">
+        <button class="btn btn-accent btn-sm" onclick="openPortfolioManagerModal()"><svg class="ico-svg sm" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg> Multi-Case Portfolios (3–7+)</button>
+        <button class="btn btn-outline btn-sm" onclick="openTab('settings', document.querySelectorAll('nav button')[4])"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg> Cloud &amp; Settings</button>
+      </div>
     </div>
 
     <div class="footer-brand">Creation Of Rajvardhan And Associates</div>
@@ -143,12 +160,21 @@
     <div class="card">
       <div class="card-head">
         <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M8 21h8"/><path d="M5 7l-2.5 6a3 3 0 0 0 5 0L5 7z"/><path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7z"/></svg> Cases &amp; Advocate Diary</h2>
-        <div style="display:flex; gap:7px; flex-wrap:wrap;">
-          <button class="btn btn-outline btn-sm" onclick="openBulkModal()"><svg class="ico-svg" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg> Bulk Entry</button>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-accent btn-sm" onclick="openPortfolioManagerModal()">Multi-Case</button>
+          <button class="btn btn-outline btn-sm" onclick="openBulkModal()">Bulk OCR</button>
           <button class="btn btn-primary btn-sm" onclick="openAddTaskModal('court')"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg> Add Case</button>
         </div>
       </div>
-      <p class="sub-note">हर केस पर <b>Client App</b> से क्लाइंट को उसका निजी लाइव 3D ट्रैकर लिंक भेजें — तारीख बदलते ही क्लाइंट के फोन में अपने आप अपडेट होगी।</p>
+
+      <!-- DEDICATED INSTANT SEARCH INSIDE CASES TAB (ZERO IRRELEVANT RESULTS!) -->
+      <div class="diary-search-wrap">
+        <svg class="ico-svg sm" style="color:var(--muted);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="M20 20l-3.8-3.8"/></svg>
+        <input type="search" id="diarySearchInput" placeholder="इस डायरी में मुकदमा, मुलजिम, धारा, थाना, अपराध सं. या कोर्ट खोजें..." oninput="onDiarySearchInput()" />
+        <button type="button" class="search-clear-btn" id="diarySearchClear" onclick="clearDiarySearch()" title="Clear">×</button>
+      </div>
+      <div id="diaryFocusBanner"></div>
+
       <div class="chips" id="diaryFilterChips">
         <button class="chip active-filter" onclick="filterDiary('all', this)">All Active</button>
         <button class="chip" onclick="filterDiary('demand', this)">Date Pending</button>
@@ -626,11 +652,12 @@
     <div id="csModeBanner"></div>
 
     <div class="seg-bar" style="margin-bottom:12px;">
-      <button type="button" class="seg-btn active" id="csModeSingleBtn" onclick="setClientShareMode('single')">केवल यह केस (Single)</button>
-      <button type="button" class="seg-btn" id="csModePortfolioBtn" onclick="setClientShareMode('portfolio')">सभी केस एक साथ (Multi-Case)</button>
+      <button type="button" class="seg-btn active" id="csModeSingleBtn" onclick="setClientShareMode('single')">1 केस (15–20+ मुलजिम भी)</button>
+      <button type="button" class="seg-btn" id="csModePortfolioBtn" onclick="setClientShareMode('portfolio')">मल्टी-केस पोर्टफोलियो (3–7+ केस)</button>
     </div>
 
     <div id="csPortfolioPicker" style="display:none; margin-bottom:10px;"></div>
+    <div id="csAccusedBanner" style="margin-bottom:10px;"></div>
     <div id="csSyncStatus" class="status-line" style="margin:0 0 10px 0; font-weight:700;"></div>
 
     <div class="row">
@@ -645,20 +672,40 @@
     </div>
     <div id="csUpiWarn"></div>
 
-    <div class="alert-box alert-info" style="padding:9px 12px; font-size:0.79rem; margin-bottom:10px;">
-      <b>Multi-Accused Support:</b> यदि इस केस में 5–10 मुलजिम या पक्षकार हैं, तो यही एक लिंक सबको भेज दें — सभी अपने फोन में इंस्टॉल करके एक साथ लाइव अपडेट व संदेश देख सकेंगे।
-    </div>
-
-    <button class="btn btn-outline btn-full btn-sm" style="margin-bottom:10px;" onclick="publishSingleCaseToCloud(false)"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg> Update Live Now (चुने हुए केस व UPI सिंक करें)</button>
+    <button class="btn btn-outline btn-full btn-sm" style="margin-bottom:10px;" onclick="publishSingleCaseToCloud(false)"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg> Update Live Now (सभी चुने केस व UPI सिंक करें)</button>
 
     <div class="client-share-qr" id="csQrBox"></div>
     <input type="text" id="csLinkInput" readonly style="font-size:0.8rem;" />
 
-    <div class="row">
-      <button class="btn btn-wa btn-sm" onclick="sendClientLinkWA()"><svg class="ico-svg sm" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98"/><path d="M15.41 6.51l-6.82 3.98"/></svg> Send on WhatsApp</button>
-      <button class="btn btn-soft btn-sm" onclick="copyClientShareLink()"><svg class="ico-svg sm" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy Link</button>
-      <button class="btn btn-primary btn-sm" onclick="previewClientApp()"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg> Preview</button>
+    <div class="row" style="margin-bottom:8px;">
+      <button class="btn btn-wa btn-sm" onclick="sendClientLinkWA()">WhatsApp (व्यक्तिगत)</button>
+      <button class="btn btn-accent btn-sm" onclick="sendGroupAccusedLinkWA()">WhatsApp ग्रुप (15–20+ मुलजिम)</button>
     </div>
+    <div class="row">
+      <button class="btn btn-soft btn-sm" onclick="copyClientShareLink()">Copy Link</button>
+      <button class="btn btn-primary btn-sm" onclick="previewClientApp()">Preview Portal</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== DEDICATED MULTI-CASE PORTFOLIO MANAGER (3, 4, 5, 7+ CASES) ==================== -->
+<div class="modal-bg no-print" id="portfolioManagerModal">
+  <div class="modal-box" style="max-height:92vh;">
+    <div class="card-head">
+      <h2><svg class="ico-svg" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg> Multi-Case Client Portfolios (3–7+ केस)</h2>
+      <button class="btn btn-soft btn-sm" onclick="closeModal('portfolioManagerModal')"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg> Close</button>
+    </div>
+    <p class="sub-note">यदि किसी एक व्यक्ति या परिवार के <b>2, 3, 4, 5 या 7 मुकदमे</b> चल रहे हैं, तो यहाँ से उनके सभी मुकदमों का <b>एक ही लाइव पोर्टल लिंक</b> बनाएं और मैनेज करें।</p>
+    <div id="pmCreateBox" style="margin-bottom:14px;">
+      <label>नया मल्टी-केस पोर्टफोलियो बनाने हेतु कोई एक मुख्य केस चुनें:</label>
+      <div class="row">
+        <select id="pmQuickCaseSelect" style="margin:0;"></select>
+        <button class="btn btn-primary btn-sm" style="flex:0.65;" onclick="launchPortfolioBuilderFromManager()">+ बनाएं / एडिट करें</button>
+      </div>
+    </div>
+    <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;" />
+    <div class="card-head" style="margin-bottom:8px;"><h2 style="font-size:0.96rem;">सक्रिय मल्टी-केस पोर्टफोलियो</h2></div>
+    <div id="pmListBox"></div>
   </div>
 </div>
 
@@ -825,7 +872,7 @@
         <div><label>Crime No. / अपराध संख्या</label><input type="text" id="tCrimeNo" placeholder="e.g., 142/2025" /></div>
       </div>
       <div class="row">
-        <div><label>Co-Accused / अन्य पक्षकार (5–10 नाम, कॉमा से)</label><input type="text" id="tCoParties" placeholder="e.g., Ramesh, Suresh, Mukesh..." /></div>
+        <div><label>All Co-Accused / सह-अभियुक्त (15–20+ नाम कॉमा या नई लाइन से लिखें)</label><textarea id="tCoParties" rows="2" placeholder="e.g., Ramesh, Suresh, Mukesh, Sonu, Monu, Dinesh... (जितने चाहें उतने मुलजिम लिखें)"></textarea></div>
       </div>
       <div class="row">
         <div><label>Opposite Counsel</label><input type="text" id="tOppName" placeholder="Adv. Name (Optional)" /></div>
@@ -893,8 +940,8 @@
       <div><label>Primary Client</label><input type="text" id="edPerson" /></div>
       <div><label>WhatsApp</label><input type="tel" id="edPhone" /></div>
     </div>
-    <label>Co-Accused / अन्य पक्षकार (Optional — Multi-Party)</label>
-    <input type="text" id="edCoParties" placeholder="e.g., Ramesh, Suresh, Mukesh..." />
+    <label>All Co-Accused / सह-अभियुक्त (15–20+ नाम कॉमा या नई लाइन से लिखें)</label>
+    <textarea id="edCoParties" rows="2" placeholder="e.g., Ramesh, Suresh, Mukesh, Sonu, Monu... (15–20+ सभी मुलजिमों के नाम)"></textarea>
     <button class="btn btn-primary btn-full" onclick="saveEditTask()"><svg class="ico-svg sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Save Changes</button>
   </div>
 </div>
@@ -1000,6 +1047,6 @@
   <button onclick="openTab('settings', this)"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
 </nav>
 
-<script src="app.js?v=21"></script>
+<script src="app.js?v=22"></script>
 </body>
 </html>

@@ -26,12 +26,12 @@
     --bg-0: #02050D;
     --bg-1: #071024;
     --surface: rgba(12, 19, 38, 0.80);
-    --surface-2: rgba(18, 28, 54, 0.88);
+    --surface-2: rgba(18, 28, 54, 0.90);
     --surface-soft: rgba(255, 255, 255, 0.048);
     --text: #F8FAFC;
     --muted: #98A6C2;
     --border: rgba(148, 163, 184, 0.22);
-    --border-hi: rgba(226, 232, 240, 0.42);
+    --border-hi: rgba(226, 232, 240, 0.44);
 
     --cobalt: #2563EB;
     --electric: #38BDF8;
@@ -58,9 +58,9 @@
   body {
     margin: 0;
     background:
-      radial-gradient(ellipse at 18% 0%, rgba(37, 99, 235, 0.24) 0%, transparent 45%),
+      radial-gradient(ellipse at 18% 0%, rgba(37, 99, 235, 0.25) 0%, transparent 45%),
       radial-gradient(ellipse at 86% 22%, rgba(6, 182, 212, 0.16) 0%, transparent 44%),
-      radial-gradient(ellipse at 50% 95%, rgba(16, 185, 129, 0.10) 0%, transparent 45%),
+      radial-gradient(ellipse at 50% 95%, rgba(16, 185, 129, 0.11) 0%, transparent 45%),
       linear-gradient(178deg, var(--bg-1) 0%, var(--bg-0) 62%);
     color: var(--text);
     padding-bottom: 96px;
@@ -70,203 +70,142 @@
     min-height: 100vh;
   }
 
-  /* RAZOR-SHARP HIGH-DPI 3D PARALLAX STARFIELD & ORBITAL CONSTELLATIONS */
-  #sharpStarCanvas {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    pointer-events: none;
-  }
+  #sharpStarCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 
   .install-bar {
-    position: relative;
-    z-index: 48;
-    background: var(--brand-grad);
-    color: #FFFFFF;
-    padding: 11px 16px;
-    display: none;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    font-size: 0.83rem;
-    font-weight: 800;
+    position: relative; z-index: 48; background: var(--brand-grad); color: #FFFFFF;
+    padding: 11px 16px; display: none; align-items: center; justify-content: space-between; gap: 10px;
+    font-size: 0.83rem; font-weight: 800;
   }
 
-  /* HOLOGRAPHIC FLOATING GLASS HEADER */
   header {
-    background: rgba(5, 9, 20, 0.86);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
+    background: rgba(5, 9, 20, 0.88);
+    backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
     border-bottom: 1px solid rgba(148, 163, 184, 0.22);
-    padding: 12px 15px;
-    position: sticky;
-    top: 0;
-    z-index: 42;
+    padding: 12px 15px; position: sticky; top: 0; z-index: 42;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.54);
   }
   .hdr-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
   .brand-crest {
-    width: 44px;
-    height: 44px;
-    border-radius: 14px;
+    width: 44px; height: 44px; border-radius: 14px;
     background: linear-gradient(145deg, #1E293B, #060A16);
     border: 1.5px solid rgba(226, 232, 240, 0.52);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     box-shadow: 0 0 22px rgba(56, 189, 248, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.50);
   }
   .brand h1 {
-    margin: 0;
-    font-family: 'Cinzel', 'Sora', serif;
-    font-size: 0.95rem;
-    font-weight: 800;
-    background: var(--titanium-text);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    letter-spacing: 0.06em;
-    line-height: 1.2;
+    margin: 0; font-family: 'Cinzel', 'Sora', serif; font-size: 0.95rem; font-weight: 800;
+    background: var(--titanium-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: 0.06em; line-height: 1.2;
   }
-  .brand span {
-    display: block;
-    font-size: 0.67rem;
-    color: var(--cyan);
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    margin-top: 2px;
-  }
+  .brand span { display: block; font-size: 0.67rem; color: var(--cyan); font-weight: 700; letter-spacing: 0.06em; margin-top: 2px; }
 
   .live-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 11px;
-    border-radius: 99px;
-    font-size: 0.69rem;
-    font-weight: 800;
-    background: rgba(16, 185, 129, 0.16);
-    color: #6EE7B7;
-    border: 1px solid rgba(52, 211, 153, 0.48);
-    flex-shrink: 0;
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 99px;
+    font-size: 0.69rem; font-weight: 800; background: rgba(16, 185, 129, 0.16); color: #6EE7B7;
+    border: 1px solid rgba(52, 211, 153, 0.48); flex-shrink: 0;
   }
-  .dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #34D399;
-    box-shadow: 0 0 9px #34D399;
-    animation: pulseDot 1.6s infinite;
-  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #34D399; box-shadow: 0 0 9px #34D399; animation: pulseDot 1.6s infinite; }
   @keyframes pulseDot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.42); opacity: 0.42; } }
 
-  .wrap {
-    position: relative;
-    z-index: 2;
-    max-width: 700px;
-    margin: 0 auto;
-    padding: 14px 14px 20px;
-  }
+  .wrap { position: relative; z-index: 2; max-width: 700px; margin: 0 auto; padding: 14px 14px 20px; }
 
   .notif-bar {
-    display: none;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 10px 14px;
-    margin-bottom: 12px;
-    border-radius: 15px;
-    background: rgba(37, 99, 235, 0.22);
-    border: 1px solid rgba(56, 189, 248, 0.48);
-    font-size: 0.79rem;
-    font-weight: 700;
-    color: #E0F2FE;
+    display: none; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 14px; margin-bottom: 12px; border-radius: 15px;
+    background: rgba(37, 99, 235, 0.22); border: 1px solid rgba(56, 189, 248, 0.48);
+    font-size: 0.79rem; font-weight: 700; color: #E0F2FE;
   }
 
   .privilege-strip {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 9px 14px;
-    margin-bottom: 14px;
-    border-radius: 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 9px 14px; margin-bottom: 12px; border-radius: 14px;
     background: linear-gradient(90deg, rgba(37, 99, 235, 0.24) 0%, rgba(12, 19, 38, 0.90) 65%, rgba(6, 182, 212, 0.18) 100%);
-    border: 1px solid rgba(148, 163, 184, 0.30);
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: #E2E8F0;
+    border: 1px solid rgba(148, 163, 184, 0.30); font-size: 0.75rem; font-weight: 700; color: #E2E8F0;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
   }
   .privilege-tag {
-    padding: 3px 9px;
-    border-radius: 99px;
-    background: rgba(34, 211, 238, 0.18);
-    border: 1px solid rgba(34, 211, 238, 0.50);
-    font-size: 0.66rem;
-    letter-spacing: 0.05em;
-    color: #CFFAFE;
-    white-space: nowrap;
+    padding: 3px 9px; border-radius: 99px; background: rgba(34, 211, 238, 0.18);
+    border: 1px solid rgba(34, 211, 238, 0.50); font-size: 0.66rem; letter-spacing: 0.05em; color: #CFFAFE; white-space: nowrap;
+  }
+
+  /* 15-20+ ACCUSED MULTI-PARTY IDENTITY BAR */
+  .accused-id-card {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(12, 19, 38, 0.90) 100%);
+    border: 1.5px solid rgba(52, 211, 153, 0.44);
+    border-radius: 20px;
+    padding: 13px 14px;
+    margin-bottom: 14px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+  }
+  .accused-id-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .accused-roster-wrap {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px;
+    max-height: 145px; overflow-y: auto; padding: 2px 0;
   }
 
   /* =========================================================================
-     ALL REGISTERED CASES EXECUTIVE DECK (CASE #1, CASE #2... ALL FULL SPECS + FEES!)
+     MULTI-CASE PORTFOLIO COMMAND HUB (3, 4, 5, 7+ CASES IN ONE PLACE!)
      ========================================================================= */
   .all-cases-deck {
     background: var(--surface-2);
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
-    border: 1.5px solid rgba(56, 189, 248, 0.40);
-    border-radius: 24px;
-    padding: 16px 15px 12px;
-    margin-bottom: 18px;
+    backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+    border: 1.5px solid rgba(56, 189, 248, 0.42);
+    border-radius: 24px; padding: 16px 15px 14px; margin-bottom: 18px;
     box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.14);
   }
-  .deck-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+  .deck-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
   .deck-title { font-family: 'Sora', 'Noto Sans Devanagari', sans-serif; font-size: 0.96rem; font-weight: 800; color: #FFFFFF; }
+  .pf-kpi-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 12px;
+  }
+  .pf-kpi {
+    background: rgba(3, 6, 16, 0.65); border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 13px; padding: 8px 7px; text-align: center;
+  }
+  .pf-kpi span { display: block; font-size: 0.63rem; color: var(--muted); font-weight: 700; }
+  .pf-kpi b { font-family: 'Sora', 'Noto Sans Devanagari', sans-serif; font-size: 0.88rem; color: #FFFFFF; font-weight: 800; }
+
+  .pf-pill-rail {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 8px;
+    scrollbar-width: none;
+  }
+  .pf-pill-rail::-webkit-scrollbar { display: none; }
+  .pf-rail-btn {
+    flex: 0 0 auto; padding: 6px 12px; border-radius: 99px;
+    border: 1px solid rgba(148, 163, 184, 0.28); background: rgba(255, 255, 255, 0.06);
+    color: #CBD5E1; font-size: 0.74rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .pf-rail-btn.active { background: var(--brand-grad); color: #FFFFFF; border-color: transparent; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45); }
+
   .deck-case-card {
-    border-radius: 18px;
-    padding: 14px;
-    margin-bottom: 10px;
-    background: rgba(5, 9, 22, 0.78);
-    border: 1.5px solid rgba(148, 163, 184, 0.22);
-    cursor: pointer;
-    transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    border-radius: 18px; padding: 13px 14px; margin-bottom: 10px;
+    background: rgba(5, 9, 22, 0.80); border: 1.5px solid rgba(148, 163, 184, 0.22);
+    cursor: pointer; transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .deck-case-card:last-child { margin-bottom: 0; }
   .deck-case-card.active {
-    background: linear-gradient(145deg, rgba(37, 99, 235, 0.24), rgba(6, 182, 212, 0.12));
-    border: 1.8px solid #38BDF8;
-    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.28), 0 12px 26px rgba(0, 0, 0, 0.40);
+    background: linear-gradient(145deg, rgba(37, 99, 235, 0.26), rgba(6, 182, 212, 0.14));
+    border: 1.8px solid #38BDF8; box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.28), 0 12px 26px rgba(0, 0, 0, 0.40);
   }
   .deck-case-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-  .case-num-badge {
-    display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 99px;
-    font-size: 0.70rem; font-weight: 800; background: rgba(59, 130, 246, 0.22); color: #BFDBFE;
-    border: 1px solid rgba(59, 130, 246, 0.45);
-  }
+  .case-num-badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 99px; font-size: 0.70rem; font-weight: 800; background: rgba(59, 130, 246, 0.22); color: #BFDBFE; border: 1px solid rgba(59, 130, 246, 0.45); }
   .deck-case-card.active .case-num-badge { background: var(--brand-grad); color: #FFFFFF; border-color: transparent; }
   .deck-status-pill { font-size: 0.69rem; font-weight: 800; padding: 3px 9px; border-radius: 99px; }
   .deck-status-pill.green { background: rgba(16, 185, 129, 0.20); color: #6EE7B7; border: 1px solid rgba(52, 211, 153, 0.48); }
   .deck-status-pill.red { background: rgba(225, 29, 72, 0.22); color: #FDA4AF; border: 1px solid rgba(251, 113, 133, 0.48); }
-  .deck-case-name { font-family: 'Sora', 'Noto Sans Devanagari', sans-serif; font-size: 1.06rem; font-weight: 800; color: #FFFFFF; margin-bottom: 8px; line-height: 1.3; }
+  .deck-case-name { font-family: 'Sora', 'Noto Sans Devanagari', sans-serif; font-size: 1.05rem; font-weight: 800; color: #FFFFFF; margin-bottom: 8px; line-height: 1.3; }
   .deck-specs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
   .deck-spec { background: rgba(255, 255, 255, 0.048); border: 1px solid rgba(148, 163, 184, 0.14); border-radius: 10px; padding: 6px 9px; font-size: 0.75rem; line-height: 1.35; }
   .deck-spec span { display: block; color: var(--muted); font-size: 0.65rem; font-weight: 700; }
   .deck-spec b { color: #F8FAFC; font-weight: 800; }
 
   /* =========================================================================
-     QUANTUM SOVEREIGN HEARING COMMAND CENTER (50,000-YR FUTURISTIC ताम्रपत्र)
-     - Prismatic Animated Energy Rim + Micro-Matrix + Titanium Calendar Monolith
-     - Orbital SVG Countdown Ring + Live Digital Chronometer + 6-Spec Telemetry
+     QUANTUM SOVEREIGN HEARING COMMAND CENTER (डिजिटल ताम्रपत्र)
      ========================================================================= */
   .command-rim {
-    padding: 2.5px;
-    border-radius: 30px;
-    margin-bottom: 18px;
+    padding: 2.5px; border-radius: 30px; margin-bottom: 18px;
     background: conic-gradient(from var(--beam-rot), #10B981, #22D3EE, #3B82F6, #FFFFFF, #10B981);
     animation: spinBeam 6.5s linear infinite;
     box-shadow: 0 28px 66px rgba(0, 0, 0, 0.64), 0 0 40px rgba(16, 185, 129, 0.14);
@@ -278,41 +217,21 @@
   @keyframes spinBeam { to { --beam-rot: 360deg; } }
 
   .command-center {
-    border-radius: 27.5px;
-    background: linear-gradient(162deg, #0E1932 0%, #070D1D 56%, #040711 100%);
-    position: relative;
-    overflow: hidden;
-    padding: 20px 18px 18px;
+    border-radius: 27.5px; background: linear-gradient(162deg, #0E1932 0%, #070D1D 56%, #040711 100%);
+    position: relative; overflow: hidden; padding: 20px 18px 18px;
   }
-  .command-center::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0; height: 155px;
-    pointer-events: none;
-  }
-  .command-center.state-green::before {
-    background: radial-gradient(ellipse at 50% 0%, rgba(16, 185, 129, 0.36) 0%, transparent 74%);
-  }
-  .command-center.state-red::before {
-    background: radial-gradient(ellipse at 50% 0%, rgba(225, 29, 72, 0.38) 0%, transparent 74%);
-  }
+  .command-center::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 155px; pointer-events: none; }
+  .command-center.state-green::before { background: radial-gradient(ellipse at 50% 0%, rgba(16, 185, 129, 0.36) 0%, transparent 74%); }
+  .command-center.state-red::before { background: radial-gradient(ellipse at 50% 0%, rgba(225, 29, 72, 0.38) 0%, transparent 74%); }
   .holo-grid {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.08;
-    background-image:
-      linear-gradient(rgba(148, 163, 184, 0.6) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(148, 163, 184, 0.6) 1px, transparent 1px);
+    position: absolute; inset: 0; pointer-events: none; opacity: 0.08;
+    background-image: linear-gradient(rgba(148, 163, 184, 0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(148, 163, 184, 0.6) 1px, transparent 1px);
     background-size: 28px 28px;
   }
   .holo-scanline {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
+    position: absolute; inset: 0; pointer-events: none;
     background: linear-gradient(115deg, transparent 24%, rgba(255, 255, 255, 0.10) 49%, transparent 72%);
-    transform: translateX(-135%);
-    animation: holoSweep 5.8s ease-in-out infinite;
+    transform: translateX(-135%); animation: holoSweep 5.8s ease-in-out infinite;
   }
   @keyframes holoSweep { 0%, 62% { transform: translateX(-135%); } 100% { transform: translateX(145%); } }
 
@@ -323,43 +242,29 @@
   .cmd-serial { font-family: 'Sora', monospace; font-size: 0.66rem; font-weight: 800; color: var(--cyan-pale); padding: 4px 9px; border-radius: 9px; background: rgba(34, 211, 238, 0.10); border: 1px solid rgba(34, 211, 238, 0.34); }
 
   .cmd-case-banner {
-    position: relative; z-index: 2;
-    padding: 12px 14px; border-radius: 17px;
+    position: relative; z-index: 2; padding: 12px 14px; border-radius: 17px;
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025));
-    border: 1px solid rgba(226, 232, 240, 0.20);
-    margin-bottom: 14px;
+    border: 1px solid rgba(226, 232, 240, 0.20); margin-bottom: 14px;
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
   .cmd-case-kicker { font-size: 0.69rem; font-weight: 800; color: var(--cyan); letter-spacing: 0.05em; }
   .cmd-case-title { font-family: 'Sora', 'Noto Sans Devanagari', sans-serif; font-size: 1.22rem; font-weight: 800; color: #FFFFFF; margin: 2px 0 0; line-height: 1.25; }
 
-  .orbit-gauge {
-    width: 66px; height: 66px; position: relative; flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center;
-  }
+  .orbit-gauge { width: 66px; height: 66px; position: relative; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
   .orbit-gauge svg { transform: rotate(-90deg); width: 66px; height: 66px; }
   .orbit-center { position: absolute; text-align: center; line-height: 1.05; }
   .orbit-num { font-family: 'Sora', sans-serif; font-size: 1.08rem; font-weight: 800; color: #FFFFFF; }
   .orbit-sub { font-size: 0.56rem; font-weight: 800; color: var(--cyan-pale); }
 
   .cmd-date-split { display: grid; grid-template-columns: 118px 1fr; gap: 12px; align-items: stretch; position: relative; z-index: 2; }
-  .cal-leaf {
-    border-radius: 20px; overflow: hidden; background: #FFFFFF; color: #050814; text-align: center;
-    display: flex; flex-direction: column; justify-content: space-between;
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48), inset 0 1px 0 #FFFFFF;
-  }
+  .cal-leaf { border-radius: 20px; overflow: hidden; background: #FFFFFF; color: #050814; text-align: center; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48), inset 0 1px 0 #FFFFFF; }
   .cal-leaf-top { padding: 7px 6px; font-size: 0.74rem; font-weight: 800; color: #FFFFFF; letter-spacing: 0.04em; }
   .cal-leaf-top.green { background: linear-gradient(135deg, #047857, #0D9488); }
   .cal-leaf-top.red { background: linear-gradient(135deg, #BE123C, #E11D48); }
   .cal-leaf-day { font-family: 'Sora', sans-serif; font-size: 2.55rem; font-weight: 800; line-height: 1; padding: 10px 4px 4px; color: #050814; }
   .cal-leaf-bot { padding: 6px 6px 10px; font-size: 0.74rem; font-weight: 800; color: #334155; border-top: 1px dashed #CBD5E1; }
 
-  .chrono-pod {
-    border-radius: 20px; padding: 12px 13px;
-    background: rgba(255, 255, 255, 0.052);
-    border: 1px solid rgba(226, 232, 240, 0.18);
-    display: flex; flex-direction: column; justify-content: space-between;
-  }
+  .chrono-pod { border-radius: 20px; padding: 12px 13px; background: rgba(255, 255, 255, 0.052); border: 1px solid rgba(226, 232, 240, 0.18); display: flex; flex-direction: column; justify-content: space-between; }
   .chrono-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
   .chrono-label { font-size: 0.72rem; font-weight: 800; color: var(--muted); }
   .chrono-time-pill { font-size: 0.69rem; font-weight: 800; padding: 3px 8px; border-radius: 8px; background: rgba(37, 99, 235, 0.26); color: #DBEAFE; border: 1px solid rgba(56, 189, 248, 0.45); }
@@ -373,34 +278,22 @@
   .cmd-spec-lbl { font-size: 0.63rem; color: var(--muted); font-weight: 700; }
   .cmd-spec-val { font-size: 0.80rem; color: #FFFFFF; font-weight: 800; margin-top: 2px; word-break: break-word; }
 
-  .cmd-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 13px; position: relative; z-index: 2; }
-  .cmd-btn { padding: 9px 6px; border-radius: 12px; border: 1px solid rgba(226, 232, 240, 0.24); background: rgba(255, 255, 255, 0.08); color: #FFFFFF; font-size: 0.74rem; font-weight: 800; cursor: pointer; text-align: center; transition: transform 0.12s; }
+  .cmd-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-top: 13px; position: relative; z-index: 2; }
+  .cmd-btn { padding: 9px 7px; border-radius: 12px; border: 1px solid rgba(226, 232, 240, 0.24); background: rgba(255, 255, 255, 0.08); color: #FFFFFF; font-size: 0.75rem; font-weight: 800; cursor: pointer; text-align: center; transition: transform 0.12s; }
   .cmd-btn:active { transform: scale(0.95); }
   .cmd-btn.primary { background: var(--titanium-grad); color: #050814; border-color: transparent; }
+  .cmd-btn.voice { background: rgba(34, 211, 238, 0.18); border-color: rgba(34, 211, 238, 0.52); color: #CFFAFE; }
 
   .cmd-footer { margin-top: 13px; padding-top: 9px; border-top: 1px dashed rgba(148, 163, 184, 0.26); display: flex; justify-content: space-between; font-size: 0.69rem; color: var(--muted); font-weight: 700; position: relative; z-index: 2; }
 
-  /* =========================================================================
-     SPATIAL GLASS CARDS, QUANTUM FEES VAULT, CHECKLIST & LEGAL GUIDE
-     ========================================================================= */
+  /* SPATIAL GLASS CARDS */
   .card {
-    background: var(--surface);
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
-    border: 1px solid var(--border);
-    border-radius: 24px;
-    padding: 20px 18px;
-    margin-bottom: 16px;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    position: relative;
+    background: var(--surface); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+    border: 1px solid var(--border); border-radius: 24px; padding: 20px 18px; margin-bottom: 16px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.12); position: relative;
   }
-  .card.flash-sync {
-    animation: syncGlow 1.8s ease;
-  }
-  @keyframes syncGlow {
-    0% { border-color: #34D399; box-shadow: 0 0 32px rgba(52, 211, 153, 0.55); }
-    100% { border-color: var(--border); }
-  }
+  .card.flash-sync { animation: syncGlow 1.8s ease; }
+  @keyframes syncGlow { 0% { border-color: #34D399; box-shadow: 0 0 32px rgba(52, 211, 153, 0.55); } 100% { border-color: var(--border); } }
   .card-title { margin: 0 0 13px; font-family: 'Sora', 'Noto Sans Devanagari', sans-serif; font-size: 1.02rem; font-weight: 800; color: #FFFFFF; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .royal-badge { font-size: 0.67rem; padding: 3px 9px; border-radius: 99px; background: rgba(37, 99, 235, 0.22); border: 1px solid rgba(56, 189, 248, 0.48); color: #E0F2FE; font-weight: 800; letter-spacing: 0.04em; }
 
@@ -426,7 +319,7 @@
 
   .enc-banner { display: flex; align-items: flex-start; gap: 9px; padding: 10px 13px; border-radius: 14px; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.42); font-size: 0.78rem; color: #A7F3D0; font-weight: 700; margin-bottom: 12px; line-height: 1.5; }
   .party-id-bar { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; }
-  .party-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .party-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; max-height: 120px; overflow-y: auto; }
   .party-chip { padding: 5px 10px; border-radius: 99px; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.06); color: #E2E8F0; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
   .party-chip.active { background: var(--brand-grad); border-color: rgba(255,255,255,0.45); color: #FFFFFF; }
   .enc-thread { max-height: 310px; overflow-y: auto; padding: 10px; border-radius: 16px; background: rgba(3, 6, 16, 0.62); border: 1px solid var(--border); margin-bottom: 12px; }
@@ -437,7 +330,6 @@
   .ack-btn { margin-top: 8px; padding: 6px 11px; border-radius: 10px; border: 1px solid rgba(52,211,153,0.58); background: rgba(16,185,129,0.20); color: #A7F3D0; font-size: 0.75rem; font-weight: 800; cursor: pointer; }
   .ack-done { margin-top: 7px; font-size: 0.72rem; color: #6EE7B7; font-weight: 700; }
 
-  /* FEES & QUANTUM UPI QR */
   .fee-3grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 12px; }
   .fee-box { background: var(--surface-soft); border: 1px solid rgba(148,163,184,0.18); border-radius: 15px; padding: 12px 8px; text-align: center; }
   .fee-box .f-lbl { font-size: 0.70rem; color: var(--muted); font-weight: 700; }
@@ -445,17 +337,8 @@
   .prog-track { height: 9px; border-radius: 99px; background: rgba(255,255,255,0.10); overflow: hidden; margin-bottom: 8px; }
   .prog-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #10B981, #22D3EE, #3B82F6); transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
 
-  .upi-box {
-    margin-top: 14px; padding: 15px; border-radius: 18px;
-    background: linear-gradient(135deg, rgba(37, 99, 235, 0.18), rgba(6, 182, 212, 0.14));
-    border: 1.5px dashed rgba(56, 189, 248, 0.58);
-    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
-  }
-  .qr-frame {
-    background: #FFFFFF; padding: 7px; border-radius: 14px; width: 128px; height: 128px;
-    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.44); border: 2px solid #E2E8F0;
-  }
+  .upi-box { margin-top: 14px; padding: 15px; border-radius: 18px; background: linear-gradient(135deg, rgba(37, 99, 235, 0.18), rgba(6, 182, 212, 0.14)); border: 1.5px dashed rgba(56, 189, 248, 0.58); display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .qr-frame { background: #FFFFFF; padding: 7px; border-radius: 14px; width: 128px; height: 128px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.44); border: 2px solid #E2E8F0; }
   .qr-frame img, .qr-frame svg { width: 112px; height: 112px; display: block; border-radius: 4px; }
 
   .timeline-item { padding: 9px 0 12px 18px; border-left: 2px solid rgba(56, 189, 248, 0.55); position: relative; }
@@ -465,30 +348,15 @@
   .checklist-row:last-child { border-bottom: none; }
   .chk-num { width: 24px; height: 24px; border-radius: 8px; background: rgba(37,99,235,0.24); border: 1px solid rgba(56,189,248,0.48); color: #E0F2FE; font-size: 0.75rem; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
 
-  .assurance-card {
-    background: linear-gradient(145deg, rgba(15, 25, 52, 0.94) 0%, rgba(9, 15, 32, 0.92) 100%);
-    border: 1.5px solid rgba(148, 163, 184, 0.36); border-radius: 24px; padding: 20px 18px; margin-bottom: 16px;
-    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-  }
+  .assurance-card { background: linear-gradient(145deg, rgba(15, 25, 52, 0.94) 0%, rgba(9, 15, 32, 0.92) 100%); border: 1.5px solid rgba(148, 163, 184, 0.36); border-radius: 24px; padding: 20px 18px; margin-bottom: 16px; box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16); }
   .assurance-quote { font-size: 0.89rem; color: #F1F5F9; line-height: 1.68; margin: 0 0 10px; }
   .assurance-note { font-size: 0.78rem; color: var(--cyan-pale); font-weight: 700; padding-top: 9px; border-top: 1px dashed rgba(148,163,184,0.30); }
 
-  /* WORLD-CLASS 3D EMBOSSED TITANIUM-SAPPHIRE ADVOCATE VISITING CARD */
   .vc3d-wrapper { margin-bottom: 16px; }
   .vc3d-stage { perspective: 1400px; cursor: pointer; user-select: none; }
   .vc3d-flipper { position: relative; min-height: 282px; transform-style: preserve-3d; transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1); }
   .vc3d-stage.flipped .vc3d-flipper { transform: rotateY(180deg); }
-  .vc3d-face {
-    position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
-    border-radius: 24px; padding: 20px 18px 18px; overflow: hidden;
-    background:
-      radial-gradient(circle at 86% 16%, rgba(37, 99, 235, 0.30), transparent 50%),
-      radial-gradient(circle at 12% 90%, rgba(6, 182, 212, 0.18), transparent 48%),
-      linear-gradient(135deg, #070C19 0%, #152342 52%, #060B17 100%);
-    border: 1.8px solid rgba(226, 232, 240, 0.52);
-    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.64), inset 0 2px 1px rgba(255, 255, 255, 0.38), inset 0 -3px 12px rgba(0, 0, 0, 0.58);
-    display: flex; flex-direction: column; justify-content: space-between;
-  }
+  .vc3d-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 24px; padding: 20px 18px 18px; overflow: hidden; background: radial-gradient(circle at 86% 16%, rgba(37, 99, 235, 0.30), transparent 50%), radial-gradient(circle at 12% 90%, rgba(6, 182, 212, 0.18), transparent 48%), linear-gradient(135deg, #070C19 0%, #152342 52%, #060B17 100%); border: 1.8px solid rgba(226, 232, 240, 0.52); box-shadow: 0 22px 48px rgba(0, 0, 0, 0.64), inset 0 2px 1px rgba(255, 255, 255, 0.38), inset 0 -3px 12px rgba(0, 0, 0, 0.58); display: flex; flex-direction: column; justify-content: space-between; }
   .vc3d-face.back { transform: rotateY(180deg); }
   .vc3d-face::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 7px; background: linear-gradient(180deg, #FFFFFF 0%, #3B82F6 52%, #22D3EE 100%); }
   .vc3d-face::after { content: ''; position: absolute; inset: 8px 8px 8px 14px; border: 1px solid rgba(226, 232, 240, 0.20); border-radius: 17px; pointer-events: none; }
@@ -515,44 +383,16 @@
   .row { display: flex; gap: 9px; flex-wrap: wrap; }
   .row > * { flex: 1; min-width: 130px; }
 
-  /* FLOATING VISION-OS STYLE BOTTOM GLASS DOCK */
   .bottom-dock {
-    position: fixed;
-    bottom: 12px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: calc(100% - 24px);
-    max-width: 560px;
-    background: rgba(8, 13, 28, 0.90);
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
-    border: 1px solid rgba(148, 163, 184, 0.28);
-    border-radius: 22px;
-    padding: 6px;
-    display: none;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 4px;
-    z-index: 44;
+    position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+    width: calc(100% - 24px); max-width: 560px; background: rgba(8, 13, 28, 0.92);
+    backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgba(148, 163, 184, 0.28); border-radius: 22px; padding: 6px;
+    display: none; grid-template-columns: repeat(5, 1fr); gap: 4px; z-index: 44;
     box-shadow: 0 18px 42px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.14);
   }
-  .dock-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    padding: 7px 2px;
-    border-radius: 15px;
-    color: #94A3B8;
-    text-decoration: none;
-    font-size: 0.66rem;
-    font-weight: 800;
-    transition: all 0.16s;
-  }
-  .dock-item:active, .dock-item.hi {
-    background: rgba(37, 99, 235, 0.24);
-    color: #FFFFFF;
-  }
+  .dock-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 7px 2px; border-radius: 15px; color: #94A3B8; text-decoration: none; font-size: 0.66rem; font-weight: 800; transition: all 0.16s; }
+  .dock-item:active, .dock-item.hi { background: rgba(37, 99, 235, 0.24); color: #FFFFFF; }
   .dock-svg { width: 17px; height: 17px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 
   .update-banner { background: rgba(16,185,129,0.22); border: 1px solid rgba(52,211,153,0.58); color: #A7F3D0; border-radius: 16px; padding: 13px 15px; margin-bottom: 14px; font-weight: 700; display: none; }
@@ -639,7 +479,6 @@
   <div class="foot">राजवर्धन एंड एसोसिएट्स • 28, गुरु नानक मार्केट, मेन बाज़ार, जानसठ, जिला मुज़फ्फरनगर (उ.प्र.)</div>
 </div>
 
-<!-- FLOATING NATIVE-APP GLASS BOTTOM DOCK -->
 <nav class="bottom-dock no-print" id="cBottomDock">
   <a class="dock-item hi" href="#sec-dashboard"><svg class="dock-svg" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg><span>डैशबोर्ड</span></a>
   <a class="dock-item" href="#sec-cases-deck"><svg class="dock-svg" viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M8 21h8"/></svg><span>मुकदमा</span></a>
@@ -649,7 +488,7 @@
 </nav>
 
 <script>
-// ==================== 1. RAZOR-SHARP HIGH-DPI 3D PARALLAX STARFIELD & ORBITAL CONSTELLATIONS ====================
+// ==================== 1. RAZOR-SHARP HIGH-DPI 3D PARALLAX STARFIELD ====================
 (function startSharpStarfield() {
   const canvas = document.getElementById('sharpStarCanvas');
   if (!canvas) return;
@@ -777,7 +616,7 @@ const JANSATH_OFFICE_HI = '28, गुरु नानक मार्केट, 
 const JANSATH_OFFICE_EN = '28, Guru Nanak Market, Main Bazar, Jansath, Dist. Muzaffarnagar (U.P.)';
 
 let portalRoot = null, activeCaseIdx = 0, cloudParams = null, pinVerified = false;
-let deferredInstall = null, cdInterval = null, sseSource = null;
+let deferredInstall = null, cdInterval = null, sseSource = null, showAccusedPicker = false;
 let decryptedMsgsCache = {}, localPendingMsgs = {}, localReadIds = {}, pendingQrQueue = [], prepStateMap = {};
 
 try { localReadIds = JSON.parse(localStorage.getItem('asr_v18_read_ids') || '{}'); } catch (e) {}
@@ -788,7 +627,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (_cSwReloaded) return; _cSwReloaded = true; location.reload();
   });
-  navigator.serviceWorker.register('./sw.js?v=21', { updateViaCache: 'none' })
+  navigator.serviceWorker.register('./sw.js?v=22', { updateViaCache: 'none' })
     .then(reg => { try { reg.update(); } catch (e) {} })
     .catch(() => {});
 }
@@ -917,15 +756,40 @@ async function getCaseCryptoCredentials(c) {
 
 function getSavedPartyName(c) {
   const saved = localStorage.getItem('asr_v18_party_name_' + (c.caseId || c.token || 'def'));
-  return saved || c.person || '';
+  return saved || '';
 }
-function savePartyName(name) {
+function savePartyName(name, closePicker = false) {
   const c = getActiveCase(); if (!c) return;
   const clean = String(name || '').trim();
   try { localStorage.setItem('asr_v18_party_name_' + (c.caseId || c.token || 'def'), clean); } catch (e) {}
+  if (closePicker) {
+    showAccusedPicker = false;
+    renderClientPortal();
+    showClientToast('आपकी पहचान सेव हो गई: ' + clean);
+    return;
+  }
   const inp = document.getElementById('partyNameInput');
   if (inp && inp.value !== clean) inp.value = clean;
   document.querySelectorAll('.party-chip').forEach(ch => ch.classList.toggle('active', ch.textContent.trim() === clean));
+}
+function toggleAccusedIdentityPicker() {
+  showAccusedPicker = !showAccusedPicker;
+  renderClientPortal();
+}
+
+// 1-TAP HINDI VOICE BRIEF READ-ALOUD (HUGE VALUE ADDITION FOR RURAL & ELDERLY CLIENTS!)
+function speakCaseBriefHindi() {
+  const c = getActiveCase(); if (!c) return;
+  if (!('speechSynthesis' in window)) { showClientToast('इस ब्राउज़र में वॉइस सुविधा उपलब्ध नहीं है।'); return; }
+  try {
+    window.speechSynthesis.cancel();
+    const due = Math.max(0, Number(c.feeDue !== undefined ? c.feeDue : (Number(c.feeTotal || 0) - Number(c.feeRec || 0))));
+    const speechText = `राजवर्धन एंड एसोसिएट्स अधिकृत केस सूचना। आपका मुकदमा ${c.title} है। माननीय न्यायालय ${c.court || 'संबंधित न्यायालय'}। संबंधित धारा ${c.section || 'पत्रावली अनुसार'}। अगली नियत तिथि ${niceHindiD(c.date)} है। चैंबर पर पहुँचने का समय सुबह दस बजकर तीस मिनट है। अपना मूल आधार कार्ड और आवश्यक कागजात साथ लाना न भूलें।${due > 0 ? ` आपकी शेष बकाया फीस ${due} रुपये है।` : ''}`;
+    const u = new SpeechSynthesisUtterance(speechText);
+    u.lang = 'hi-IN'; u.rate = 0.94;
+    window.speechSynthesis.speak(u);
+    showClientToast('🔊 केस विवरण सुनाया जा रहा है...');
+  } catch (e) {}
 }
 
 function toGCalDT(d) { return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}T${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}00`; }
@@ -960,7 +824,7 @@ function copyCaseDossierText() {
 function requestAppointmentWA() {
   const c = getActiveCase(); if (!c) return;
   const ph = cleanPh(c.advPhone);
-  const me = getSavedPartyName(c) || 'पक्षकार';
+  const me = getSavedPartyName(c) || c.person || 'पक्षकार';
   const msg = `सादर नमस्ते अधिवक्ता महोदय,\n\nमैं ${me} (मुकदमा: ${c.title}) आपसे विधिक परामर्श / चैंबर भेंट हेतु उपयुक्त समय का निवेदन करना चाहता हूँ। कृपया मिलने का समय बताने की कृपा करें।`;
   window.open(ph ? `https://wa.me/${ph}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
 }
@@ -992,21 +856,11 @@ function renderPrepChecklist(c) {
 
 function analyzeCaseStage(stageText) {
   const s = String(stageText || '').toLowerCase();
-  if (/निर्णय|आदेश|order|judgment|decree|final order|फैसला/.test(s)) {
-    return { step: 5, meaning: 'आपका मुकदमा अंतिम निर्णय / आदेश के महत्वपूर्ण चरण पर है। अधिवक्ता महोदय द्वारा समस्त विधिक तर्क माननीय न्यायालय के समक्ष रखे जा चुके हैं।' };
-  }
-  if (/बहस|argument|अंतिम|final|313|351/.test(s)) {
-    return { step: 4, meaning: 'मुकदमा निर्णायक बहस / बयान के उच्च चरण पर है। इस स्तर पर अधिवक्ता महोदय द्वारा पत्रावली एवं विधिक नज़ीरों के आधार पर मज़बूत पक्ष प्रस्तुत किया जाता है।' };
-  }
-  if (/जिरह|साक्ष्य|गवाह|cross|evidence|pw|dw|बयान/.test(s)) {
-    return { step: 3, meaning: 'यह मुकदमे का सबसे निर्णायक साक्ष्य एवं जिरह चरण है। अधिवक्ता महोदय की सूक्ष्म विधिक रणनीति और जिरह ही केस की दिशा तय करती है।' };
-  }
-  if (/आरोप|चार्ज|charge|जवाब|ws|written|issues|वाद बिंदु|आपत्ति|जमानत|bail/.test(s)) {
-    return { step: 2, meaning: 'वर्तमान में पत्रावली पर जवाब / आरोप / जमानत संबंधी आवश्यक विधिक कार्यवाही चल रही है। अधिवक्ता महोदय द्वारा सशक्त विधिक प्रारूपण के साथ पैरवी की जा रही है।' };
-  }
-  if (/समन|नोटिस|summon|notice|वारंट|warrant|हाजिरी|appearance|तामीला/.test(s)) {
-    return { step: 1, meaning: 'माननीय न्यायालय से पक्षकारों की उपस्थिति / समन तामीला का प्रारंभिक चरण प्रगति पर है।' };
-  }
+  if (/निर्णय|आदेश|order|judgment|decree|final order|फैसला/.test(s)) return { step: 5, meaning: 'आपका मुकदमा अंतिम निर्णय / आदेश के महत्वपूर्ण चरण पर है। अधिवक्ता महोदय द्वारा समस्त विधिक तर्क माननीय न्यायालय के समक्ष रखे जा चुके हैं।' };
+  if (/बहस|argument|अंतिम|final|313|351/.test(s)) return { step: 4, meaning: 'मुकदमा निर्णायक बहस / बयान के उच्च चरण पर है। इस स्तर पर अधिवक्ता महोदय द्वारा पत्रावली एवं विधिक नज़ीरों के आधार पर मज़बूत पक्ष प्रस्तुत किया जाता है।' };
+  if (/जिरह|साक्ष्य|गवाह|cross|evidence|pw|dw|बयान/.test(s)) return { step: 3, meaning: 'यह मुकदमे का सबसे निर्णायक साक्ष्य एवं जिरह चरण है। अधिवक्ता महोदय की सूक्ष्म विधिक रणनीति और जिरह ही केस की दिशा तय करती है।' };
+  if (/आरोप|चार्ज|charge|जवाब|ws|written|issues|वाद बिंदु|आपत्ति|जमानत|bail/.test(s)) return { step: 2, meaning: 'वर्तमान में पत्रावली पर जवाब / आरोप / जमानत संबंधी आवश्यक विधिक कार्यवाही चल रही है। अधिवक्ता महोदय द्वारा सशक्त विधिक प्रारूपण के साथ पैरवी की जा रही है।' };
+  if (/समन|नोटिस|summon|notice|वारंट|warrant|हाजिरी|appearance|तामीला/.test(s)) return { step: 1, meaning: 'माननीय न्यायालय से पक्षकारों की उपस्थिति / समन तामीला का प्रारंभिक चरण प्रगति पर है।' };
   return { step: 0, meaning: 'आपका मुकदमा माननीय न्यायालय में विधिवत पंजीकृत एवं अधिवक्ता महोदय की प्रत्यक्ष विधिक निगरानी में सक्रिय है।' };
 }
 
@@ -1041,7 +895,6 @@ async function fetchLiveCloudCase(isPoll = false) {
   const fname = cloudParams.mode === 'portfolio' ? 'portfolio.json' : 'case.json';
   let fresh = null;
 
-  // 1. PRIMARY: Zero-Rate-Limit Raw Gist CDN (NO 60/hr GitHub API limit!)
   if (cloudParams.user) {
     try {
       const rawUrl = `https://gist.githubusercontent.com/${encodeURIComponent(cloudParams.user)}/${encodeURIComponent(cloudParams.gistId)}/raw/${fname}?t=${ts}`;
@@ -1050,7 +903,6 @@ async function fetchLiveCloudCase(isPoll = false) {
     } catch (e) {}
   }
 
-  // 2. FALLBACK: GitHub Gist API with cache-buster timestamp
   if (!fresh) {
     try {
       const apiUrl = `https://api.github.com/gists/${encodeURIComponent(cloudParams.gistId)}?t=${ts}`;
@@ -1111,7 +963,6 @@ async function fetchLiveCloudCase(isPoll = false) {
   }
 }
 
-// INSTANT 0.5-SECOND REAL-TIME ENCRYPTED PUSH RECEIVER (DATE + FEE + OFFICIAL NOTICE!)
 function connectRealTimePushStream() {
   if (!cloudParams || !cloudParams.channelId || !cloudParams.encKey) return;
   try {
@@ -1125,7 +976,6 @@ function connectRealTimePushStream() {
         if (!data) return;
 
         if (data.type === 'fee_update') {
-          // INSTANTLY PATCH FEES IN LIVE MEMORY SO CLIENT SEES UPDATED FEES IN 0.5 SECONDS!
           const list = getAllCases();
           const target = list.find(c => String(c.caseId) === String(data.caseId)) || list[0];
           if (target) {
@@ -1145,11 +995,19 @@ function connectRealTimePushStream() {
           await showClientTrayNotification(`फीस अपडेट — ${data.caseTitle || 'मुकदमा'}`, `दी गई फीस: ₹${Number(data.feeRec || 0).toLocaleString('en-IN')} • शेष बकाया: ₹${Number(data.feeDue || 0).toLocaleString('en-IN')}`, 'push_fee_' + Date.now());
           setTimeout(() => fetchLiveCloudCase(false), 2500);
         } else if (data.type === 'date_update') {
+          const list = getAllCases();
+          const target = list.find(c => String(c.title) === String(data.caseTitle)) || list[0];
+          if (target && data.date) {
+            target.date = data.date;
+            if (data.stage) target.stage = data.stage;
+            target.updatedAt = data.at || new Date().toISOString();
+            renderClientPortal();
+          }
           const ban = document.getElementById('cUpdateBanner');
           ban.textContent = `नई नियत तिथि (${data.caseTitle || ''}): ${niceHindiD(data.date)}`;
           ban.style.display = 'block';
           await showClientTrayNotification(`नई तारीख नियत — ${data.caseTitle || 'मुकदमा'}`, `अगली तिथि: ${niceHindiD(data.date)} • चैंबर समय: 10:30 बजे सुबह`, 'push_dt_' + Date.now());
-          fetchLiveCloudCase(false);
+          setTimeout(() => fetchLiveCloudCase(false), 2500);
         } else if (data.type === 'notice' && data.msg) {
           const ban = document.getElementById('cUpdateBanner');
           ban.textContent = `अधिवक्ता महोदय का नया गुप्त आधिकारिक संदेश (${data.caseTitle || ''}): ${data.msg.text}`;
@@ -1231,13 +1089,13 @@ function renderEncryptedThreadForCase(c) {
     box.innerHTML = '<div style="text-align:center; color:var(--muted); font-size:0.83rem; padding:10px 4px;">अभी कोई आधिकारिक सूचना दर्ज नहीं है। आप नीचे से अधिवक्ता महोदय को गुप्त संदेश भेज सकते हैं।</div>';
     return;
   }
-  const me = getSavedPartyName(c);
+  const me = getSavedPartyName(c) || c.person || '';
   box.innerHTML = msgs.map(m => {
     const isAdv = m.from === 'advocate';
     const alreadyRead = Boolean(localReadIds[m.id] || (Array.isArray(m.readBy) && m.readBy.some(r => r.name === me)));
     const ackHtml = isAdv
       ? (alreadyRead
-          ? `<div class="ack-done">✔ आपके द्वारा पढ़ी व स्वीकार की गई (अधिवक्ता महोदय को पुष्टि प्राप्त)</div>`
+          ? `<div class="ack-done">✔ आपके द्वारा (${esc(me || 'पक्षकार')}) पढ़ी व स्वीकार की गई (अधिवक्ता महोदय को पुष्टि प्राप्त)</div>`
           : `<button class="ack-btn" onclick="confirmNoticeRead('${esc(m.id)}')">✔ मैंने सूचना पढ़ व समझ ली (पुष्टि भेजें)</button>`)
       : `<div class="ack-done" style="color:#CFFAFE;">🔒 एन्क्रिप्टेड • अधिवक्ता महोदय को प्रेषित</div>`;
     return `<div class="cmsg ${isAdv ? 'adv' : 'cli'}">
@@ -1330,15 +1188,51 @@ function renderClientPortal() {
   const pctRing = passed ? 1 : Math.max(0.10, Math.min(1, 1 - (Math.min(remDays, 30) / 30)));
   const dashOffset = (circ * (1 - pctRing)).toFixed(1);
 
-  // FULL ALL-CASES EXECUTIVE DECK (CASE #1, CASE #2... ALL FULL SPECS + FEE STATUS!)
+  const partyOptions = [...new Set([d.person, ...(Array.isArray(d.coParties) ? d.coParties : [])].filter(Boolean))];
+  const savedMe = getSavedPartyName(d);
+  const myPartyName = savedMe || d.person || '';
+
+  // 15-20+ ACCUSED / MULTI-PARTY IDENTITY BAR (WHEN >1 ACCUSED ON THIS CASE!)
+  let accusedIdentityHtml = '';
+  if (partyOptions.length > 1) {
+    const needPick = !savedMe || showAccusedPicker;
+    accusedIdentityHtml = `<div class="accused-id-card no-print">
+      <div class="accused-id-top">
+        <div>
+          <div style="font-size:0.72rem; font-weight:800; color:#6EE7B7;">साझा केस पोर्टल • कुल ${partyOptions.length} पक्षकार / मुलजिम</div>
+          <div style="font-size:0.87rem; font-weight:800; color:#FFFFFF; margin-top:2px;">${savedMe ? `इस मोबाइल पर चयनित पहचान: ${esc(savedMe)}` : 'अपनी पहचान चुनें (सभी 15–20+ मुलजिम एक ही लिंक पर अपना नाम चुनें)'}</div>
+        </div>
+        <button type="button" class="btn btn-glass" style="min-height:32px; padding:4px 10px; font-size:0.73rem;" onclick="toggleAccusedIdentityPicker()">${needPick ? 'छिपाएँ' : 'पहचान बदलें'}</button>
+      </div>
+      ${needPick ? `<div class="accused-roster-wrap">
+        ${partyOptions.map((p, idx) => `<button type="button" class="party-chip ${p === savedMe ? 'active' : ''}" onclick="savePartyName('${esc(p).replace(/'/g, '')}', true)">${idx + 1}. ${esc(p)}</button>`).join('')}
+      </div>` : ''}
+    </div>`;
+  }
+
+  // MULTI-CASE PORTFOLIO COMMAND HUB (3, 4, 5, 7+ CASES IN ONE UNIFIED SPACE!)
   let allCasesDeckHtml = '';
   if (allCases.length > 1) {
-    const grandDue = allCases.reduce((s, c) => s + Math.max(0, Number(c.feeDue || 0)), 0);
+    const grandDue = allCases.reduce((s, c) => s + Math.max(0, Number(c.feeDue !== undefined ? c.feeDue : (Number(c.feeTotal || 0) - Number(c.feeRec || 0)))), 0);
+    const upcomingSorted = allCases.filter(c => !isHearingPassed(c.date)).sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+    const nextUp = upcomingSorted[0] || allCases[0];
+
     allCasesDeckHtml = `<div class="all-cases-deck" id="sec-cases-deck">
       <div class="deck-head">
-        <div class="deck-title">आपके सभी अधिकृत मुकदमे (${allCases.length})</div>
-        <span class="royal-badge">कुल बकाया फीस: ₹${grandDue.toLocaleString('en-IN')}</span>
+        <div class="deck-title">आपके सभी अधिकृत मुकदमे (${allCases.length} केस एक जगह)</div>
+        <span class="royal-badge">MULTI-CASE HUB</span>
       </div>
+      <div class="pf-kpi-strip">
+        <div class="pf-kpi"><span>कुल मुकदमे</span><b>${allCases.length} केस</b></div>
+        <div class="pf-kpi"><span>अगली नज़दीकी पेशी</span><b style="color:#6EE7B7;">${nextUp && nextUp.date ? `${parseD(nextUp.date).getDate()} ${HI_MONTHS[parseD(nextUp.date).getMonth()]}` : '-'}</b></div>
+        <div class="pf-kpi"><span>कुल बकाया फीस</span><b style="color:${grandDue > 0 ? '#FDA4AF' : '#6EE7B7'};">₹${grandDue.toLocaleString('en-IN')}</b></div>
+      </div>
+
+      <!-- 1-TAP HORIZONTAL CASE SWITCHER RAIL FOR 3, 4, 5, 7+ CASES -->
+      <div class="pf-pill-rail no-print">
+        ${allCases.map((c, idx) => `<button type="button" class="pf-rail-btn ${idx === activeCaseIdx ? 'active' : ''}" onclick="selectPortfolioCase(${idx})">#${idx + 1} ${esc((c.title || 'केस').slice(0, 22))}</button>`).join('')}
+      </div>
+
       ${allCases.map((c, idx) => {
         const isP = isHearingPassed(c.date);
         const isAct = idx === activeCaseIdx;
@@ -1386,7 +1280,6 @@ function renderClientPortal() {
   ).join('') || '<p style="color:var(--muted); font-size:0.86rem;">अभी कोई पिछला विवरण नहीं।</p>';
 
   const ph = cleanPh(d.advPhone);
-  const myPartyName = getSavedPartyName(d);
   const waMsg = `सादर नमस्ते अधिवक्ता महोदय, मैं ${myPartyName || 'आपका मुवक्किल'} मेरे मुकदमे (${d.title}) की आगामी पेशी के संबंध में निवेदन करना चाहता हूँ।`;
 
   const advNameEn = d.advName || 'Adv. Ankur S. Rajvardhan';
@@ -1399,7 +1292,6 @@ function renderClientPortal() {
     return `<div class="ms-step ${cls}">${lbl}</div>`;
   }).join('');
 
-  const partyOptions = [...new Set([d.person, ...(Array.isArray(d.coParties) ? d.coParties : [])].filter(Boolean))];
   const partyChipsHtml = partyOptions.length > 1
     ? `<div class="party-chips">${partyOptions.map(p => `<button type="button" class="party-chip ${p === myPartyName ? 'active' : ''}" onclick="savePartyName('${esc(p).replace(/'/g, '')}')">${esc(p)}</button>`).join('')}</div>`
     : '';
@@ -1410,6 +1302,7 @@ function renderClientPortal() {
       <span class="privilege-tag">VIP DOSSIER</span>
     </div>
 
+    ${accusedIdentityHtml}
     ${allCasesDeckHtml}
 
     <!-- 1. QUANTUM SOVEREIGN HEARING COMMAND CENTER (डिजिटल ताम्रपत्र) -->
@@ -1476,6 +1369,7 @@ function renderClientPortal() {
         </div>
 
         <div class="cmd-actions no-print">
+          <button class="cmd-btn voice" onclick="speakCaseBriefHindi()">🔊 केस विवरण सुनें</button>
           <button class="cmd-btn primary" onclick="addHearingToClientCalendar()">रिमाइंडर सेव</button>
           <button class="cmd-btn" onclick="openCourtMaps()">न्यायालय रास्ता</button>
           <button class="cmd-btn" onclick="openECourtsCheck()">eCourts जाँचें</button>
@@ -1488,7 +1382,7 @@ function renderClientPortal() {
       </div>
     </div>
 
-    <!-- 2. FULL CASE DOSSIER & 6-STAGE PROGRESS JOURNEY -->
+    <!-- 2. FULL CASE DOSSIER, ALL 15-20+ ACCUSED ROSTER & 6-STAGE PROGRESS -->
     <div class="card" ${allCases.length <= 1 ? 'id="sec-cases-deck"' : ''}>
       <div class="card-title"><span>मुकदमे का पूर्ण विवरण एवं प्रगति</span><span class="royal-badge">VERIFIED DOSSIER</span></div>
       <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:11px;">
@@ -1501,9 +1395,12 @@ function renderClientPortal() {
         <div class="meta-item"><div class="meta-lbl">संबंधित धारा (Under Section)</div><div class="meta-val" style="color:#67E8F9;">${esc(d.section || 'पत्रावली अनुसार')}</div></div>
         <div class="meta-item"><div class="meta-lbl">थाना (Police Station)</div><div class="meta-val">${esc(d.policeStation || '-')}</div></div>
         <div class="meta-item"><div class="meta-lbl">अपराध संख्या (Crime No.)</div><div class="meta-val">${esc(d.crimeNo || '-')}</div></div>
-        <div class="meta-item"><div class="meta-lbl">पक्षकार का नाम</div><div class="meta-val">${esc(d.person || '-')}</div></div>
+        <div class="meta-item"><div class="meta-lbl">मुख्य पक्षकार</div><div class="meta-val">${esc(d.person || '-')}</div></div>
       </div>
-      ${partyOptions.length > 1 ? `<div style="margin-top:10px; font-size:0.80rem; color:var(--muted);"><b style="color:#E2E8F0;">मुकदमे के सभी पक्षकार / सह-अभियुक्त:</b> ${partyOptions.map(esc).join(', ')}</div>` : ''}
+      ${partyOptions.length > 1 ? `<details class="legal-acc" style="margin-top:10px;" ${partyOptions.length <= 8 ? 'open' : ''}>
+        <summary>मुकदमे के सभी पंजीकृत पक्षकार / सह-अभियुक्त (${partyOptions.length}) <span>▾</span></summary>
+        <p>${partyOptions.map((p, i) => `<b>${i + 1}.</b> ${esc(p)}`).join(' &nbsp;•&nbsp; ')}</p>
+      </details>` : ''}
 
       <div style="margin-top:14px; font-size:0.78rem; font-weight:800; color:var(--cyan);">मुकदमे की प्रगति यात्रा (6-Stage Legal Tracker)</div>
       <div class="milestone-track">${milestoneHtml}</div>
@@ -1523,7 +1420,7 @@ function renderClientPortal() {
       <div class="enc-thread" id="cliEncThread"></div>
 
       <div class="party-id-bar no-print">
-        <div style="font-size:0.75rem; font-weight:800; color:#CFFAFE;">अपना नाम दर्ज करें / चुनें (ताकि अधिवक्ता महोदय जान सकें किस पक्षकार ने संदेश भेजा):</div>
+        <div style="font-size:0.75rem; font-weight:800; color:#CFFAFE;">अपना नाम दर्ज करें / चुनें (ताकि अधिवक्ता महोदय जान सकें किस पक्षकार / मुलजिम ने संदेश भेजा):</div>
         ${partyChipsHtml}
         <input type="text" id="partyNameInput" value="${esc(myPartyName)}" placeholder="अपना नाम लिखें (जैसे: रमेश / सुरेश)" onchange="savePartyName(this.value)" style="margin:7px 0 0; padding:8px 11px; font-size:0.86rem;" />
       </div>
@@ -1597,7 +1494,7 @@ function renderClientPortal() {
       <div class="assurance-note">परामर्श अथवा चैंबर पर व्यक्तिगत भेंट हेतु कृपया पूर्व समय-निर्धारण (Appointment) के साथ ही पधारें।</div>
     </div>
 
-    <!-- 9. WORLD-CLASS 3D EMBOSSED TITANIUM-SAPPHIRE VISITING CARD (FRONT: HINDI + QR, BACK: ENGLISH) -->
+    <!-- 9. WORLD-CLASS 3D EMBOSSED TITANIUM-SAPPHIRE VISITING CARD -->
     <div class="vc3d-wrapper" id="sec-card">
       <div class="vc3d-stage" id="advFlipStage" onclick="this.classList.toggle('flipped')">
         <div class="vc3d-flipper">
@@ -1713,10 +1610,9 @@ function renderClientPortal() {
 
   if (p || g) {
     cloudParams = { mode: p ? 'portfolio' : 'single', gistId: p || g, user: u, channelId: c, encKey };
-    try { localStorage.setItem('asr_client_last_url_v21', location.href); } catch (e) {}
+    try { localStorage.setItem('asr_client_last_url_v22', location.href); } catch (e) {}
     await fetchLiveCloudCase(false);
     connectRealTimePushStream();
-    // Poll every 2 minutes via zero-rate-limit raw CDN; real-time SSE delivers updates in 0.5s!
     setInterval(() => { if (!document.hidden) fetchLiveCloudCase(true); }, 120000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) fetchLiveCloudCase(true); });
     return;
@@ -1726,16 +1622,16 @@ function renderClientPortal() {
     try {
       portalRoot = JSON.parse(decodeBase64Utf8(decodeURIComponent(hashStr.slice(6))));
       document.getElementById('cSyncText').textContent = 'Snapshot';
-      try { localStorage.setItem('asr_client_last_snap_v21', JSON.stringify(portalRoot)); } catch (e) {}
+      try { localStorage.setItem('asr_client_last_snap_v22', JSON.stringify(portalRoot)); } catch (e) {}
       await hydrateDecryptedMessages();
       showCaseOrPin(); return;
     } catch (e) {}
   }
 
   try {
-    const lastUrl = localStorage.getItem('asr_client_last_url_v21') || localStorage.getItem('asr_client_last_url_v20') || localStorage.getItem('asr_client_last_url_v19');
+    const lastUrl = localStorage.getItem('asr_client_last_url_v22') || localStorage.getItem('asr_client_last_url_v21') || localStorage.getItem('asr_client_last_url_v20');
     if (lastUrl && (lastUrl.includes('?g=') || lastUrl.includes('?p='))) { location.replace(lastUrl); return; }
-    const lastSnap = localStorage.getItem('asr_client_last_snap_v21') || localStorage.getItem('asr_client_last_snap_v20');
+    const lastSnap = localStorage.getItem('asr_client_last_snap_v22') || localStorage.getItem('asr_client_last_snap_v21');
     if (lastSnap) { portalRoot = JSON.parse(lastSnap); document.getElementById('cSyncText').textContent = 'Saved'; await hydrateDecryptedMessages(); showCaseOrPin(); return; }
   } catch (e) {}
   document.getElementById('cEmptyView').style.display = 'block';

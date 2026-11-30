@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v21.0 — STEP A + B)
+   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v22.0 — STEP A + B)
    Creation Of Rajvardhan And Associates
    - Step A: 3D Tilt/Gyro, 180° 3D Flip Visiting Cards (4 Designs + vCard QR),
              Soft Haptics, UPI QR in Statements, 1-Tap Court Drafts & Vakalatnama,
@@ -121,7 +121,7 @@ let chatHistory = storeGet('sarthi_v3_chat', []);
 let waSentMap = storeGet('asr_v8_wa_sent', {});
 let notifiedHistory = storeGet('asr_v10_notified', {});
 
-let activeTab = 'home', diaryFilter = 'all', actCategoryFilter = 'all';
+let activeTab = 'home', diaryFilter = 'all', actCategoryFilter = 'all', diarySearchQuery = '', focusedCaseId = null;
 let modalTaskId = null, editTaskId = null, activeFeePayId = null, activeCaseDocsId = null, pendingBareActId = null;
 let sharedFilesBuffer = [], deferredInstallPrompt = null, savedPdfIds = new Set(), bulkParsedCases = [];
 let calMonth = 0, selectedCalIso = '2027-01-26', pageTimers = [];
@@ -378,7 +378,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     _swRefreshing = true;
     location.reload();
   });
-  navigator.serviceWorker.register('./sw.js?v=21', { updateViaCache: 'none' }).then(async (reg) => {
+  navigator.serviceWorker.register('./sw.js?v=22', { updateViaCache: 'none' }).then(async (reg) => {
     try { reg.update(); } catch (e) {}
     try {
       if ('periodicSync' in reg) {
@@ -924,20 +924,57 @@ async function publishCaseGistToGitHub(t, createIfMissing = false) {
   return created.id;
 }
 
-// MULTI-CASE PORTFOLIO PUBLISHER (STRICTLY ISOLATED PER CASE — ONLY TICKED CASES EVER INCLUDED!)
+// MULTI-CASE PORTFOLIO PUBLISHER (SUPPORTS 3, 4, 5, 7+ CASES SHARED SEAMLESSLY ACROSS EVERY LINKED CASE!)
+function getCasePartiesList(t) {
+  if (!t) return [];
+  const raw = [t.person, ...(String(t.coParties || '').split(/[,;\n|]+/))].map(s => String(s || '').trim()).filter(Boolean);
+  const seen = new Set(), out = [];
+  for (const name of raw) {
+    const low = name.toLowerCase();
+    if (!seen.has(low)) { seen.add(low); out.push(name); }
+  }
+  return out;
+}
+
+function findExistingPortfolioKeyForCase(caseId) {
+  const cid = Number(caseId);
+  const t = tasks.find(x => x.id === cid);
+  if (t && t.portfolioKey && clientPortfolios[t.portfolioKey] && Array.isArray(clientPortfolios[t.portfolioKey].caseIds) && clientPortfolios[t.portfolioKey].caseIds.includes(cid)) {
+    return t.portfolioKey;
+  }
+  for (const [k, pf] of Object.entries(clientPortfolios || {})) {
+    if (pf && Array.isArray(pf.caseIds) && pf.caseIds.includes(cid)) return k;
+  }
+  return 'casepf_' + String(cid);
+}
+
 function getPortfolioKeyForCase(t) {
-  return 'casepf_' + String(t.id);
+  return findExistingPortfolioKeyForCase(t.id);
+}
+
+function syncPortfolioMembershipAcrossTasks(pKey, exactIds) {
+  const idSet = new Set(exactIds.map(Number));
+  tasks.forEach(x => {
+    if (idSet.has(x.id)) {
+      x.portfolioKey = pKey;
+      x.savedPortfolioIds = [...exactIds];
+    } else if (x.portfolioKey === pKey) {
+      x.portfolioKey = '';
+      x.savedPortfolioIds = [x.id];
+    }
+  });
+  storeSet('sarthi_v3_tasks', tasks);
 }
 
 async function publishPortfolioToGitHub(pKey, caseIds, pin = '', createIfMissing = false) {
   if (!isCloudConfigured()) return '';
-  let pf = clientPortfolios[pKey] || { gistId: '', encKey: randomHex(32), channelId: 'asrv19pf_' + randomHex(16), caseIds: [] };
-  // STRICT REPLACEMENT: NEVER merge old IDs — ONLY the exact ticked IDs passed in!
+  let pf = clientPortfolios[pKey] || { gistId: '', encKey: randomHex(32), channelId: 'asrv22pf_' + randomHex(16), caseIds: [] };
   const exactIds = [...new Set((caseIds || []).map(Number).filter(id => tasks.some(x => x.id === id)))];
   if (!exactIds.length) return '';
   pf.caseIds = exactIds;
   pf.pin = pin !== undefined ? pin : (pf.pin || '');
   const matchedCases = exactIds.map(id => tasks.find(x => x.id === id)).filter(Boolean);
+  pf.label = matchedCases[0]?.person || matchedCases[0]?.title || 'Client Portfolio';
 
   const items = [];
   for (const c of matchedCases) {
@@ -971,6 +1008,7 @@ async function publishPortfolioToGitHub(pKey, caseIds, pin = '', createIfMissing
       });
       clientPortfolios[pKey] = pf;
       storeSet('asr_v18_portfolios', clientPortfolios);
+      syncPortfolioMembershipAcrossTasks(pKey, exactIds);
       return pf.gistId;
     } catch (e) { if (!createIfMissing) throw e; }
   }
@@ -979,7 +1017,7 @@ async function publishPortfolioToGitHub(pKey, caseIds, pin = '', createIfMissing
   const created = await ghApiFetch('https://api.github.com/gists', {
     method: 'POST',
     body: JSON.stringify({
-      description: 'Client Multi-Case Portal (Rajvardhan & Associates)',
+      description: `Client Multi-Case Portal (${exactIds.length} Cases) — Rajvardhan & Associates`,
       public: false,
       files: { [PORTFOLIO_GIST_FILE]: { content } }
     })
@@ -987,6 +1025,7 @@ async function publishPortfolioToGitHub(pKey, caseIds, pin = '', createIfMissing
   pf.gistId = created.id;
   clientPortfolios[pKey] = pf;
   storeSet('asr_v18_portfolios', clientPortfolios);
+  syncPortfolioMembershipAcrossTasks(pKey, exactIds);
   return created.id;
 }
 
@@ -1150,26 +1189,49 @@ function onSharePinChange() {
   scheduleShareAutoPublish();
 }
 
-async function openClientShareModal(caseId) {
+function renderShareAccusedBanner(t) {
+  const box = document.getElementById('csAccusedBanner');
+  if (!box || !t) return;
+  const parties = getCasePartiesList(t);
+  if (parties.length > 1) {
+    box.innerHTML = `<div class="alert-box alert-blue" style="padding:10px 12px; font-size:0.8rem; margin:0;">
+      <b>15–20+ मुलजिम / सह-अभियुक्त सपोर्ट (${parties.length} पक्षकार दर्ज):</b> ${escapeHtml(parties.slice(0, 8).join(', '))}${parties.length > 8 ? ` + ${parties.length - 8} अन्य` : ''}<br>
+      <small>यही <b>1 लिंक</b> सभी ${parties.length} मुलजिमों को (या उनके WhatsApp ग्रुप में) भेजें — हर मुलजिम अपने फोन में अपना नाम चुनकर लाइव तारीख व नोटिस देख व पढ़ सकेगा।</small>
+    </div>`;
+  } else {
+    box.innerHTML = `<div class="alert-box alert-blue" style="padding:9px 12px; font-size:0.79rem; margin:0;">
+      <b>Multi-Accused Support (15–20+ मुलजिम):</b> यदि इस केस में 15–20 मुलजिम हैं, तो <b>Edit Case</b> में सभी के नाम डाल दें और यही <b>1 लिंक</b> सबके WhatsApp ग्रुप में भेज दें।
+    </div>`;
+  }
+}
+
+async function openClientShareModal(caseId, forceMode = null) {
   const t = tasks.find(x => x.id === caseId); if (!t) return;
   hapticTap(10);
   ensureCaseSecurityKeys(t);
   activeClientShareCaseId = caseId;
   portfolioDirty = false;
 
-  // NEVER auto-guess unrelated cases! Only restore explicitly saved custom portfolio IDs for THIS case.
-  const validSaved = Array.isArray(t.savedPortfolioIds)
-    ? [...new Set(t.savedPortfolioIds.map(Number).filter(id => tasks.some(x => x.id === id)))]
+  const pKey = findExistingPortfolioKeyForCase(caseId);
+  const pf = clientPortfolios[pKey];
+  const pfIds = (pf && Array.isArray(pf.caseIds))
+    ? pf.caseIds.map(Number).filter(id => tasks.some(x => x.id === id))
     : [];
-  clientShareMode = validSaved.length > 1 ? 'portfolio' : 'single';
+  const validSaved = pfIds.length > 1
+    ? [...new Set(pfIds)]
+    : (Array.isArray(t.savedPortfolioIds) ? [...new Set(t.savedPortfolioIds.map(Number).filter(id => tasks.some(x => x.id === id)))] : []);
+
+  if (forceMode === 'portfolio' || forceMode === 'single') clientShareMode = forceMode;
+  else clientShareMode = validSaved.length > 1 ? 'portfolio' : 'single';
 
   document.getElementById('csCaseName').textContent = `${t.title}${t.court ? ' (' + t.court + ')' : ''}${t.section ? ' • u/s ' + t.section : ''}`;
-  document.getElementById('csPinInput').value = t.clientPin || '';
+  document.getElementById('csPinInput').value = (clientShareMode === 'portfolio' && pf && pf.pin) ? pf.pin : (t.clientPin || '');
   const upiInp = document.getElementById('csUpiInput');
   if (upiInp) upiInp.value = settings.vcUpi || '';
   updateShareUpiWarning();
+  renderShareAccusedBanner(t);
 
-  renderPortfolioPicker(t);
+  renderPortfolioPicker(t, validSaved);
   setClientShareMode(clientShareMode, true);
   openModal('clientShareModal');
 
@@ -1178,29 +1240,63 @@ async function openClientShareModal(caseId) {
   }
 }
 
-function renderPortfolioPicker(t) {
+function renderPortfolioPicker(t, preselectedIds = null) {
   const box = document.getElementById('csPortfolioPicker');
   if (!box) return;
-  // STRICT: Always include current case t at position #1 + ONLY explicitly ticked cases!
-  const savedIds = Array.isArray(t.savedPortfolioIds)
-    ? t.savedPortfolioIds.map(Number).filter(id => tasks.some(x => x.id === id))
-    : [];
+  const savedIds = Array.isArray(preselectedIds) && preselectedIds.length
+    ? preselectedIds.map(Number).filter(id => tasks.some(x => x.id === id))
+    : (Array.isArray(t.savedPortfolioIds) ? t.savedPortfolioIds.map(Number).filter(id => tasks.some(x => x.id === id)) : []);
   const checkedSet = new Set(savedIds.length ? savedIds : [t.id]);
   checkedSet.add(Number(t.id));
 
-  // Put primary case t FIRST so Case 1 is ALWAYS listed first and NEVER omitted!
-  const otherCourt = tasks.filter(x => x.type === 'court' && x.id !== t.id && x.status === 'pending');
-  const orderedList = [t, ...otherCourt];
+  // Include ALL court cases (Pending first, then Completed) so client's 3, 4, 5, 7+ cases are ALL selectable!
+  const otherPending = tasks.filter(x => x.type === 'court' && x.id !== t.id && x.status === 'pending');
+  const otherDone = tasks.filter(x => x.type === 'court' && x.id !== t.id && x.status === 'done');
+  const orderedList = [t, ...otherPending, ...otherDone];
 
   const selectedNamesHtml = orderedList.filter(c => checkedSet.has(c.id))
     .map((c, i) => `${i + 1}. ${escapeHtml(c.title)}`).join(' &nbsp;|&nbsp; ');
 
-  box.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:7px;">
-      <label style="margin:0;">केवल चुने हुए केस (<span id="csTickedCount">${checkedSet.size}</span>) — अन्य कोई केस नहीं दिखेगा:</label>
-      <button type="button" class="btn btn-soft btn-sm" style="padding:4px 9px; min-height:28px; font-size:0.74rem;" onclick="resetPortfolioToCurrentCase()">केवल यही 1 केस</button>
+  box.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:7px;">
+      <label style="margin:0;">चुने गए मुकदमे (<span id="csTickedCount">${checkedSet.size}</span>) — 3, 4, 5, 7+ कितने भी चुनें:</label>
+      <div style="display:flex; gap:5px;">
+        <button type="button" class="btn btn-primary btn-sm" style="padding:4px 9px; min-height:28px; font-size:0.72rem;" onclick="selectSameClientCasesInPicker()">इस क्लाइंट के सभी चुनें</button>
+        <button type="button" class="btn btn-soft btn-sm" style="padding:4px 9px; min-height:28px; font-size:0.72rem;" onclick="resetPortfolioToCurrentCase()">केवल 1 केस</button>
+      </div>
     </div>
-    <div id="csSelectedSummary" style="font-size:0.77rem; padding:7px 10px; border-radius:10px; background:var(--primary-soft); color:var(--primary); font-weight:700; margin-bottom:8px;">पोर्टल में दिखेंगे: ${selectedNamesHtml}</div>` +
-    orderedList.map((c, idx) => `<label class="portfolio-case-chk"><input type="checkbox" class="pf-chk" value="${c.id}" ${checkedSet.has(c.id) ? 'checked' : ''} onchange="onPortfolioCheckboxChange()" /><span>${idx === 0 ? '<b style="color:var(--primary);">[मुख्य केस #1]</b> ' : ''}${escapeHtml(c.title)}${c.section ? ' <small style="color:var(--primary);">(u/s ' + escapeHtml(c.section) + ')</small>' : ''}${c.policeStation ? ' <small style="color:var(--muted);">• ' + escapeHtml(c.policeStation) + '</small>' : ''}</span></label>`).join('');
+    <input type="search" id="csPickerSearch" placeholder="पोर्टफोलियो में जोड़ने के लिए केस या क्लाइंट खोजें..." oninput="filterPortfolioPicker()" style="padding:8px 11px; font-size:0.84rem; margin-bottom:8px;" />
+    <div id="csSelectedSummary" style="font-size:0.77rem; padding:7px 10px; border-radius:10px; background:var(--primary-soft); color:var(--primary); font-weight:700; margin-bottom:8px; line-height:1.45;">पोर्टल में दिखेंगे (${checkedSet.size}): ${selectedNamesHtml}</div>
+    <div class="pf-scroll-list" id="csPickerListWrap">` +
+    orderedList.map((c, idx) => {
+      const searchData = escapeHtml(`${c.title} ${c.person || ''} ${c.court || ''} ${c.section || ''} ${c.policeStation || ''} ${c.crimeNo || ''} ${c.phone || ''}`.toLowerCase());
+      return `<label class="portfolio-case-chk" data-search="${searchData}"><input type="checkbox" class="pf-chk" value="${c.id}" ${checkedSet.has(c.id) ? 'checked' : ''} onchange="onPortfolioCheckboxChange()" /><span>${idx === 0 ? '<b style="color:var(--primary);">[मुख्य केस #1]</b> ' : ''}${escapeHtml(c.title)}${c.person ? ' <small style="color:var(--muted);">(' + escapeHtml(c.person) + ')</small>' : ''}${c.section ? ' <small style="color:var(--primary);">• u/s ' + escapeHtml(c.section) + '</small>' : ''}${c.status === 'done' ? ' <small style="color:var(--ok);">[Decided]</small>' : ''}</span></label>`;
+    }).join('') + `</div>`;
+}
+
+function filterPortfolioPicker() {
+  const q = (document.getElementById('csPickerSearch')?.value || '').trim().toLowerCase();
+  const toks = q ? q.split(/\s+/).filter(Boolean) : [];
+  document.querySelectorAll('#csPickerListWrap .portfolio-case-chk').forEach(el => {
+    const hay = el.getAttribute('data-search') || '';
+    const match = !toks.length || toks.every(tk => hay.includes(tk));
+    el.style.display = match ? 'flex' : 'none';
+  });
+}
+
+function selectSameClientCasesInPicker() {
+  const t = tasks.find(x => x.id === activeClientShareCaseId); if (!t) return;
+  const pName = normalizeMatchStr(t.person), pPh = cleanPhone(t.phone);
+  let matched = 0;
+  document.querySelectorAll('#csPortfolioPicker .pf-chk').forEach(el => {
+    const c = tasks.find(x => x.id === Number(el.value));
+    if (!c) return;
+    const sameId = c.id === t.id;
+    const samePerson = pName && pName.length >= 2 && (normalizeMatchStr(c.person) === pName || normalizeMatchStr(c.title).includes(pName));
+    const samePh = pPh && pPh.length >= 10 && cleanPhone(c.phone) === pPh;
+    if (sameId || samePerson || samePh) { el.checked = true; matched++; }
+  });
+  onPortfolioCheckboxChange();
+  showToast(matched > 1 ? `इस क्लाइंट के ${matched} मुकदमे एक साथ चुन लिए गए!` : 'समान नाम/फोन वाला अन्य केस नहीं मिला — नीचे से मैन्युअल टिक कर सकते हैं।');
 }
 
 function resetPortfolioToCurrentCase() {
@@ -1215,7 +1311,6 @@ function getSelectedPortfolioCaseIds(t) {
   const chks = Array.from(document.querySelectorAll('#csPortfolioPicker .pf-chk:checked')).map(el => Number(el.value));
   const unique = [...new Set(chks)];
   if (!unique.length) return [Number(t.id)];
-  // Keep primary case first if ticked
   if (unique.includes(Number(t.id))) {
     return [Number(t.id), ...unique.filter(id => id !== Number(t.id))];
   }
@@ -1231,13 +1326,13 @@ function onPortfolioCheckboxChange() {
   const cntEl = document.getElementById('csTickedCount');
   if (cntEl) cntEl.textContent = String(selIds.length);
   const sumEl = document.getElementById('csSelectedSummary');
-  if (sumEl) sumEl.innerHTML = 'पोर्टल में दिखेंगे: ' + selIds.map((cid, i) => { const co = tasks.find(x => x.id === cid); return `${i + 1}. ${escapeHtml(co ? co.title : '')}`; }).join(' &nbsp;|&nbsp; ');
+  if (sumEl) sumEl.innerHTML = `पोर्टल में दिखेंगे (${selIds.length}): ` + selIds.map((cid, i) => { const co = tasks.find(x => x.id === cid); return `${i + 1}. ${escapeHtml(co ? co.title : '')}`; }).join(' &nbsp;|&nbsp; ');
   portfolioDirty = true;
 
   const st = document.getElementById('csSyncStatus');
   if (st) st.textContent = isCloudConfigured()
-    ? `केवल ${selIds.length} चुने हुए केस लाइव अपडेट किए जा रहे हैं...`
-    : `केवल ${selIds.length} चुने हुए केस लिंक में तैयार।`;
+    ? `केवल ${selIds.length} चुने हुए मुकदमे लाइव अपडेट किए जा रहे हैं...`
+    : `केवल ${selIds.length} चुने हुए मुकदमे लिंक में तैयार।`;
 
   rebuildClientShareLink();
   scheduleShareAutoPublish();
@@ -1280,8 +1375,8 @@ async function rebuildClientShareLink() {
     const selIds = getSelectedPortfolioCaseIds(t);
     if (isCloudConfigured() && pf && pf.gistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=21&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
-      ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Strict Multi-Case Portal (${selIds.length} केस):</b> क्लाइंट को <b>केवल ऊपर टिक किए हुए ${selIds.length} मुकदमे</b> ही दिखेंगे—कोई अन्य केस नहीं।</div>`;
+      url = `${base}client.html?v=22&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portal (${selIds.length} मुकदमे एक जगह):</b> क्लाइंट को एक ही लिंक में अपने सभी <b>${selIds.length} चुने हुए मुकदमे</b> (तारीख, धारा, थाना, अपराध सं. व फीस सहित) लाइव दिखेंगे।</div>`;
     } else {
       const items = [];
       for (const cid of selIds) {
@@ -1289,18 +1384,19 @@ async function rebuildClientShareLink() {
         if (cObj) items.push(await buildClientCaseItem(cObj));
       }
       const snap = encodeBase64Utf8(JSON.stringify({ isPortfolio: true, pin: t.clientPin || '', firm: 'Rajvardhan & Associates', advName: settings.vcAdvName, advRole: settings.vcRole, advPhone: settings.vcPhone, advAddr: settings.vcAddr, upi: (settings.vcUpi || '').trim(), cases: items }));
-      url = `${base}client.html?v=21#snap=${encodeURIComponent(snap)}`;
-      ban.innerHTML = `<div class="alert-box alert-violet" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Link (${selIds.length} केस):</b> ${isCloudConfigured() ? 'लाइव पोर्टल सेव हो रहा है...' : 'ऑटो-अपडेट हेतु Admin Vault में Cloud Sync चालू करें।'}</div>`;
+      url = `${base}client.html?v=22#snap=${encodeURIComponent(snap)}`;
+      ban.innerHTML = `<div class="alert-box alert-violet" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Link (${selIds.length} मुकदमे):</b> ${isCloudConfigured() ? 'लाइव पोर्टल सेव हो रहा है...' : 'ऑटो-अपडेट हेतु Settings → Admin Vault में Cloud Sync चालू करें।'}</div>`;
     }
   } else {
+    const pCnt = getCasePartiesList(t).length;
     if (isCloudConfigured() && t.clientGistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=21&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
-      ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> केवल यही एक केस (${escapeHtml(t.title)}) क्लाइंट व सभी 5–10 मुलजिमों को लाइव दिखेगा।</div>`;
+      url = `${base}client.html?v=22&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>`;
     } else {
       const payload = await buildClientCaseItem(t);
       const snap = encodeBase64Utf8(JSON.stringify(payload));
-      url = `${base}client.html?v=21#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=22#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-blue" style="padding:10px 13px; font-size:0.84rem;"><b>${isCloudConfigured() ? 'Live लिंक तैयार हो रहा है...' : 'Instant Mode Active (Single Case)'}</b></div>`;
     }
   }
@@ -1338,13 +1434,14 @@ async function publishSingleCaseToCloud(silent = false) {
       const pKey = getPortfolioKeyForCase(t);
       const selIds = getSelectedPortfolioCaseIds(t);
       await publishPortfolioToGitHub(pKey, selIds, t.clientPin || '', true);
-      if (st) st.textContent = `✔ लाइव सेव: केवल ${selIds.length} चुने हुए मुकदमे${settings.vcUpi ? ' + UPI QR (' + settings.vcUpi + ')' : ''}`;
+      if (st) st.textContent = `✔ लाइव सेव: सभी ${selIds.length} चुने हुए मुकदमे एक साथ${settings.vcUpi ? ' + UPI QR (' + settings.vcUpi + ')' : ''}`;
     } else {
-      if (st) st.textContent = `✔ लाइव सेव: केवल यह 1 मुकदमा${settings.vcUpi ? ' + UPI QR (' + settings.vcUpi + ')' : ''}`;
+      if (st) st.textContent = `✔ लाइव सेव: यह मुकदमा तैयार${settings.vcUpi ? ' + UPI QR (' + settings.vcUpi + ')' : ''}`;
     }
     await saveChamberToGitHub();
     portfolioDirty = false;
     await rebuildClientShareLink();
+    updateTelemetryStrip();
     if (!silent) showToast('लाइव क्लाइंट पोर्टल अपडेट हो गया!');
   } catch (e) {
     if (st) st.textContent = 'सिंक त्रुटि: ' + e.message;
@@ -1367,11 +1464,23 @@ async function sendClientLinkWA() {
   await ensureSharePublishedBeforeAction();
   const link = document.getElementById('csLinkInput').value;
   const pinLine = t.clientPin ? `\nसुरक्षा पिन (Private PIN): *${t.clientPin}*` : '';
-  const multiNote = clientShareMode === 'portfolio' ? 'आपके चुने हुए मुकदमों' : `आपके मुकदमे (*${t.title}*)`;
-  const msg = `*अधिकृत डिजिटल केस पोर्टल — राजवर्धन एंड एसोसिएट्स*\nपक्षकार: ${t.person || 'संबंधित पक्षकार'}\n\n${multiNote} की लाइव नियत तिथि, संबंधित धारा, कार्यवाही इतिहास, फीस विवरण एवं गुप्त आधिकारिक सूचना हेतु आपका निजी पोर्टल लिंक नीचे दिया जा रहा है। इसे खोलकर अपने फोन में इंस्टॉल कर लें (मुकदमे के अन्य पक्षकार / सह-अभियुक्त भी यही लिंक इंस्टॉल कर सकते हैं):\n\n${link}${pinLine}\n\n— *कार्यालय: राजवर्धन एंड एसोसिएट्स*\n28, गुरु नानक मार्केट, मेन बाज़ार, जानसठ, जिला मुज़फ्फरनगर (उ.प्र.)`;
+  const selCnt = clientShareMode === 'portfolio' ? getSelectedPortfolioCaseIds(t).length : 1;
+  const multiNote = clientShareMode === 'portfolio' ? `आपके सभी ${selCnt} मुकदमों` : `आपके मुकदमे (*${t.title}*)`;
+  const msg = `*अधिकृत डिजिटल केस पोर्टल — राजवर्धन एंड एसोसिएट्स*\nपक्षकार: ${t.person || 'संबंधित पक्षकार'}\n\n${multiNote} की लाइव नियत तिथि, संबंधित धारा, थाना, अपराध संख्या, कार्यवाही इतिहास, फीस विवरण एवं गुप्त आधिकारिक सूचना हेतु आपका निजी पोर्टल लिंक नीचे दिया जा रहा है। इसे खोलकर अपने फोन में इंस्टॉल कर लें:\n\n${link}${pinLine}\n\n— *कार्यालय: राजवर्धन एंड एसोसिएट्स*\n28, गुरु नानक मार्केट, मेन बाज़ार, जानसठ, जिला मुज़फ्फरनगर (उ.प्र.)`;
   const ph = cleanPhone(t.phone);
   window.open(ph ? `https://wa.me/${ph}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
 }
+
+async function sendGroupAccusedLinkWA() {
+  const t = tasks.find(x => x.id === activeClientShareCaseId); if (!t) return;
+  await ensureSharePublishedBeforeAction();
+  const link = document.getElementById('csLinkInput').value;
+  const parties = getCasePartiesList(t);
+  const pinLine = t.clientPin ? `\nसुरक्षा पिन (PIN): *${t.clientPin}*` : '';
+  const msg = `*अधिकृत सामूहिक केस पोर्टल सूचना — राजवर्धन एंड एसोसिएट्स*\nमुकदमा: *${t.title}*${t.court ? ` (${t.court})` : ''}${t.section ? ` • धारा: ${t.section}` : ''}\n\nइस मुकदमे के सभी पक्षकार / सह-अभियुक्त (${parties.length > 1 ? parties.length + ' पक्षकार' : 'सभी मुलजिम'}) नीचे दिए गए *एक ही आधिकारिक लिंक* को अपने-अपने मोबाइल में खोलकर इंस्टॉल कर लें और पोर्टल के ऊपर अपना नाम चुन लें।\n\nअगली तारीख, चैंबर निर्देश एवं आधिकारिक सूचनाएँ सभी पक्षकारों को एक साथ लाइव प्राप्त होंगी:\n\n${link}${pinLine}\n\n— *कार्यालय: राजवर्धन एंड एसोसिएट्स*\n28, गुरु नानक मार्केट, मेन बाज़ार, जानसठ, जिला मुज़फ्फरनगर (उ.प्र.)`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
 async function copyClientShareLink() {
   await ensureSharePublishedBeforeAction();
   const link = document.getElementById('csLinkInput').value;
@@ -1381,6 +1490,68 @@ async function previewClientApp() {
   await ensureSharePublishedBeforeAction();
   const link = document.getElementById('csLinkInput').value;
   if (link) window.open(link, '_blank');
+}
+
+// DEDICATED MULTI-CASE PORTFOLIO MANAGER (3, 4, 5, 7+ CASES IN ONE VIEW!)
+function openPortfolioManagerModal() {
+  hapticTap(10);
+  const courtCases = tasks.filter(x => x.type === 'court');
+  const sel = document.getElementById('pmQuickCaseSelect');
+  if (sel) {
+    sel.innerHTML = courtCases.length
+      ? courtCases.map(c => `<option value="${c.id}">${escapeHtml(c.title)}${c.person ? ' (' + escapeHtml(c.person) + ')' : ''}</option>`).join('')
+      : '<option value="">पहले Cases टैब में मुकदमे दर्ज करें</option>';
+  }
+  renderPortfolioManagerList();
+  openModal('portfolioManagerModal');
+}
+
+function launchPortfolioBuilderFromManager() {
+  const sel = document.getElementById('pmQuickCaseSelect');
+  const cid = Number(sel && sel.value ? sel.value : 0);
+  if (!cid) { showToast('पहले कोई केस चुनें।'); return; }
+  closeModal('portfolioManagerModal');
+  openClientShareModal(cid, 'portfolio');
+}
+
+function renderPortfolioManagerList() {
+  const box = document.getElementById('pmListBox'); if (!box) return;
+  const entries = Object.entries(clientPortfolios || {}).filter(([k, pf]) => pf && Array.isArray(pf.caseIds) && pf.caseIds.length > 0);
+  if (!entries.length) {
+    box.innerHTML = '<p class="sub-note">अभी कोई मल्टी-केस पोर्टफोलियो नहीं बना है। ऊपर कोई मुख्य केस चुनकर <b>+ बनाएं / एडिट करें</b> दबाएँ और उस व्यक्ति के 3, 4, 5 या 7 मुकदमे टिक कर दें।</p>';
+    return;
+  }
+  const base = getBaseSiteUrl();
+  const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
+  box.innerHTML = entries.map(([pKey, pf]) => {
+    const validCases = pf.caseIds.map(id => tasks.find(x => x.id === Number(id))).filter(Boolean);
+    if (!validCases.length) return '';
+    const firstId = validCases[0].id;
+    const liveUrl = pf.gistId ? `${base}client.html?v=22&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
+    return `<div class="item-card today" style="padding:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+        <b>${escapeHtml(pf.label || validCases[0].person || validCases[0].title)}</b>
+        <span class="pill-tag saved">${validCases.length} मुकदमे एक लिंक में</span>
+      </div>
+      <div class="item-meta" style="margin-bottom:8px;">${validCases.map((c, i) => `${i + 1}. <b>${escapeHtml(c.title)}</b> (${niceDate(c.date)})`).join('<br>')}</div>
+      <div class="item-actions" style="margin-top:6px; padding-top:8px;">
+        <button class="btn btn-primary btn-sm" onclick="closeModal('portfolioManagerModal'); openClientShareModal(${firstId}, 'portfolio')">Edit / Add Cases</button>
+        ${liveUrl ? `<button class="btn btn-outline btn-sm" onclick="window.open('${liveUrl}','_blank')">Preview</button><button class="btn btn-soft btn-sm" onclick="navigator.clipboard?.writeText('${liveUrl}').then(()=>showToast('Multi-Case Link Copied!'))">Copy Link</button>` : ''}
+        <button class="btn btn-soft btn-sm" onclick="deleteSavedPortfolio('${escapeHtml(pKey)}')">${SVG.trash}</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function deleteSavedPortfolio(pKey) {
+  if (!confirm('इस मल्टी-केस पोर्टफोलियो लिंक को सूची से हटाएँ? (आपके केस सुरक्षित रहेंगे)')) return;
+  delete clientPortfolios[pKey];
+  storeSet('asr_v18_portfolios', clientPortfolios);
+  tasks.forEach(x => { if (x.portfolioKey === pKey) { x.portfolioKey = ''; x.savedPortfolioIds = [x.id]; } });
+  storeSet('sarthi_v3_tasks', tasks);
+  renderPortfolioManagerList();
+  autoSyncToCloud();
+  showToast('Portfolio removed.');
 }
 
 // ==================== 8B. TWO-WAY OFFICIAL ENCRYPTED MESSAGING & READ-RECEIPT ENGINE ====================
@@ -1419,17 +1590,31 @@ function renderOfficialThread(t) {
   if (!box) return;
   const msgs = t.officialMessages || [];
   if (!msgs.length) {
-    box.innerHTML = '<p class="sub-note" style="margin:0; text-align:center;">अभी कोई आधिकारिक संदेश नहीं। नीचे से क्लाइंट को प्रथम आधिकारिक सूचना भेजें।</p>';
+    box.innerHTML = '<p class="sub-note" style="margin:0; text-align:center;">अभी कोई आधिकारिक संदेश नहीं। नीचे से क्लाइंट / सभी मुलजिमों को प्रथम आधिकारिक सूचना भेजें।</p>';
     return;
   }
+  const allParties = getCasePartiesList(t);
   box.innerHTML = msgs.map(m => {
     const isAdv = m.from === 'advocate';
     const readList = Array.isArray(m.readBy) ? m.readBy : [];
-    const proofHtml = isAdv
-      ? (readList.length
+    let proofHtml = '';
+    if (isAdv) {
+      const readNamesLow = new Set(readList.map(r => normalizeMatchStr(r.name)));
+      const unreadParties = allParties.filter(p => !readNamesLow.has(normalizeMatchStr(p)));
+      if (allParties.length > 1) {
+        const readStr = readList.length
+          ? `<div class="read-proof-line">✔ पढ़ा (${readList.length}/${allParties.length} पक्षकार): ${readList.map(r => `${escapeHtml(r.name || 'Party')} (${fmtShortStamp(r.at)})`).join(' • ')}</div>`
+          : '';
+        const pendStr = unreadParties.length
+          ? `<div class="read-proof-pending">⏳ पढ़ना शेष (${unreadParties.length}): ${escapeHtml(unreadParties.slice(0, 10).join(', '))}${unreadParties.length > 10 ? ` + ${unreadParties.length - 10} अन्य` : ''}</div>`
+          : '';
+        proofHtml = readStr + pendStr;
+      } else {
+        proofHtml = readList.length
           ? `<div class="read-proof-line">✔ पढ़ा व स्वीकार किया: ${readList.map(r => `${escapeHtml(r.name || 'Client')} (${fmtShortStamp(r.at)})`).join(' • ')}</div>`
-          : `<div class="read-proof-pending">⏳ क्लाइंट द्वारा पढ़ा जाना शेष (Sent)</div>`)
-      : '';
+          : `<div class="read-proof-pending">⏳ क्लाइंट द्वारा पढ़ा जाना शेष (Sent)</div>`;
+      }
+    }
     return `<div class="omsg ${isAdv ? 'adv' : 'cli'}">
       <div style="font-size:0.74rem; font-weight:800; color:${isAdv ? 'var(--primary)' : 'var(--accent)'}; margin-bottom:3px;">${isAdv ? 'अधिवक्ता महोदय (आधिकारिक सूचना)' : 'क्लाइंट / पक्षकार: ' + escapeHtml(m.sender || t.person || 'Client')}</div>
       <div>${escapeHtml(m.text).replace(/\n/g, '<br>')}</div>
@@ -1678,39 +1863,166 @@ function jumpToAccounts(sub) {
 
 function openChatSheet() { document.getElementById('globalSearchResults').style.display = 'none'; document.getElementById('chatSheetBg').classList.add('open'); renderChatHistory(); pushBackGuard(); }
 function closeChatSheet() { document.getElementById('chatSheetBg').classList.remove('open'); }
-function askFromOmni() {
-  const txt = document.getElementById('omniInput').value.trim();
-  document.getElementById('omniInput').value = '';
-  document.getElementById('globalSearchResults').style.display = 'none';
-  openChatSheet();
-  if (txt) { document.getElementById('sheetChatInput').value = txt; sendFromSheet(); }
-}
 function quickChat(text) { document.getElementById('sheetChatInput').value = text; sendFromSheet(); }
 function sendFromSheet() { const inp = document.getElementById('sheetChatInput'), txt = inp.value.trim(); if (!txt) return; inp.value = ''; sendChat(null, txt); }
 
-function runOmniSearch() {
-  const q = document.getElementById('omniInput').value.trim().toLowerCase();
-  const box = document.getElementById('globalSearchResults');
-  if (!q) { box.style.display = 'none'; return; }
-  const mTasks = tasks.filter(t => `${t.title} ${t.court} ${t.person} ${t.caseNo} ${t.section || ''} ${t.policeStation || ''} ${t.crimeNo || ''} ${t.phone || ''}`.toLowerCase().includes(q));
-  const mFees = feeLedger.filter(f => `${f.client} ${f.note} ${f.miscDetail || ''}`.toLowerCase().includes(q));
-  const mExps = expenseLedger.filter(e => `${e.client} ${e.head} ${e.miscDetail || ''}`.toLowerCase().includes(q));
-  const mActs = [...MAJOR_BARE_ACTS, ...customActs].filter(a => `${a.en} ${a.hi}`.toLowerCase().includes(q));
+// ==================== 11B. PURE MULTI-TOKEN RANKED SMART SEARCH ENGINE (ZERO AI MIXUP, ZERO NOISE!) ====================
+function cleanSearchTokenStr(s) {
+  return String(s || '').toLowerCase().replace(/[.,\/\-_:;()]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
 
-  const total = mTasks.length + mFees.length + mExps.length + mActs.length;
-  let html = `<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-    <b style="font-size:0.88rem;">Matches (${total})</b>
-    <button class="btn btn-primary btn-sm" onclick="askFromOmni()">Ask Smart Junior</button>
-  </div>`;
-  if (!total) {
-    html += `<p class="sub-note" style="margin:0;">Tap <b>Ask Smart Junior</b> to run this command directly.</p>`;
-  } else {
-    mTasks.slice(0, 4).forEach(t => html += `<div style="padding:7px 0; border-bottom:1px solid var(--border); cursor:pointer;" onclick="openTab('cases',document.querySelectorAll('nav button')[1])"><b>${escapeHtml(t.title)}</b> <small style="color:var(--muted);">(${niceDate(t.date)})</small></div>`);
-    mFees.slice(0, 3).forEach(f => html += `<div style="padding:7px 0; border-bottom:1px solid var(--border); cursor:pointer;" onclick="jumpToAccounts('fees')">Fee: <b>${escapeHtml(f.client)}</b> — Due ₹${Math.max(0, f.totalFee - f.receivedFee).toLocaleString('en-IN')}</div>`);
-    mExps.slice(0, 3).forEach(e => html += `<div style="padding:7px 0; border-bottom:1px solid var(--border); cursor:pointer;" onclick="jumpToAccounts('expenses')">Exp: <b>${escapeHtml(e.head)}</b> (₹${e.amount})</div>`);
-    mActs.slice(0, 3).forEach(a => html += `<div style="padding:7px 0; cursor:pointer;" onclick="openTab('library',document.querySelectorAll('nav button')[3])">Act: <b>${escapeHtml(a.en)}</b></div>`);
+function scoreTaskSearch(t, rawQuery) {
+  const qClean = cleanSearchTokenStr(rawQuery);
+  if (!qClean) return 0;
+  const tokens = qClean.split(' ').filter(Boolean);
+  if (!tokens.length) return 0;
+
+  const title = cleanSearchTokenStr(t.title);
+  const person = cleanSearchTokenStr(t.person);
+  const coParties = cleanSearchTokenStr(t.coParties);
+  const caseNo = cleanSearchTokenStr(t.caseNo);
+  const court = cleanSearchTokenStr(t.court);
+  const section = cleanSearchTokenStr(t.section);
+  const ps = cleanSearchTokenStr(t.policeStation);
+  const crimeNo = cleanSearchTokenStr(t.crimeNo);
+  const phone = cleanSearchTokenStr(t.phone);
+  const stage = cleanSearchTokenStr(t.stage);
+  const combined = `${title} ${person} ${coParties} ${caseNo} ${court} ${section} ${ps} ${crimeNo} ${phone} ${stage}`;
+
+  // STRICT AND LOGIC: Every single word typed MUST appear — eliminates 25-30 irrelevant junk hits!
+  if (!tokens.every(tok => combined.includes(tok))) return 0;
+
+  let score = 10;
+  if (title === qClean || caseNo === qClean) score += 100;
+  else if (title.startsWith(qClean) || person.startsWith(qClean)) score += 60;
+  else if (title.includes(qClean)) score += 45;
+  if (person.includes(qClean)) score += 35;
+  if (coParties.includes(qClean)) score += 30;
+  if (caseNo.includes(qClean) || crimeNo.includes(qClean)) score += 40;
+  if (section.includes(qClean) || ps.includes(qClean)) score += 25;
+  if (t.status === 'pending') score += 5;
+  return score;
+}
+
+function clearGlobalSearch() {
+  const inp = document.getElementById('globalSearchInput');
+  if (inp) inp.value = '';
+  const clr = document.getElementById('globalSearchClear');
+  if (clr) clr.classList.remove('show');
+  const box = document.getElementById('globalSearchResults');
+  if (box) box.style.display = 'none';
+}
+
+function focusSingleCaseInDiary(caseId) {
+  hapticTap(10);
+  clearGlobalSearch();
+  focusedCaseId = Number(caseId);
+  diarySearchQuery = '';
+  const dInp = document.getElementById('diarySearchInput'); if (dInp) dInp.value = '';
+  const dClr = document.getElementById('diarySearchClear'); if (dClr) dClr.classList.remove('show');
+  const t = tasks.find(x => x.id === focusedCaseId);
+  diaryFilter = (t && t.status === 'done') ? 'done' : 'all';
+  document.querySelectorAll('#diaryFilterChips .chip').forEach((c, idx) => c.classList.toggle('active-filter', (diaryFilter === 'done' && idx === 4) || (diaryFilter === 'all' && idx === 0)));
+  openTab('cases', document.querySelectorAll('nav button')[1]);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function clearDiaryFocus() {
+  focusedCaseId = null;
+  diarySearchQuery = '';
+  const dInp = document.getElementById('diarySearchInput'); if (dInp) dInp.value = '';
+  const dClr = document.getElementById('diarySearchClear'); if (dClr) dClr.classList.remove('show');
+  renderDiary();
+}
+
+function onDiarySearchInput() {
+  const inp = document.getElementById('diarySearchInput');
+  diarySearchQuery = (inp ? inp.value : '').trim();
+  focusedCaseId = null;
+  const clr = document.getElementById('diarySearchClear');
+  if (clr) clr.classList.toggle('show', Boolean(diarySearchQuery));
+  renderDiary();
+}
+
+function clearDiarySearch() {
+  clearDiaryFocus();
+}
+
+function executeGlobalSearchJump() {
+  const raw = (document.getElementById('globalSearchInput')?.value || '').trim();
+  if (!raw) { clearGlobalSearch(); return; }
+  const scoredTasks = tasks.map(t => ({ t, s: scoreTaskSearch(t, raw) })).filter(x => x.s > 0).sort((a, b) => b.s - a.s);
+  if (scoredTasks.length === 1) {
+    focusSingleCaseInDiary(scoredTasks[0].t.id);
+    return;
   }
-  box.innerHTML = html; box.style.display = 'block';
+  if (scoredTasks.length > 1) {
+    clearGlobalSearch();
+    focusedCaseId = null;
+    diarySearchQuery = raw;
+    diaryFilter = 'all';
+    const dInp = document.getElementById('diarySearchInput'); if (dInp) dInp.value = raw;
+    const dClr = document.getElementById('diarySearchClear'); if (dClr) dClr.classList.add('show');
+    openTab('cases', document.querySelectorAll('nav button')[1]);
+    return;
+  }
+  runPureGlobalSearch();
+}
+
+function runPureGlobalSearch() {
+  const raw = (document.getElementById('globalSearchInput')?.value || '').trim();
+  const clr = document.getElementById('globalSearchClear');
+  if (clr) clr.classList.toggle('show', Boolean(raw));
+  const box = document.getElementById('globalSearchResults');
+  if (!raw) { box.style.display = 'none'; return; }
+
+  const qClean = cleanSearchTokenStr(raw);
+  const toks = qClean.split(' ').filter(Boolean);
+
+  const mTasks = tasks.map(t => ({ t, s: scoreTaskSearch(t, raw) })).filter(x => x.s > 0).sort((a, b) => b.s - a.s).map(x => x.t);
+  const mFees = feeLedger.filter(f => { const h = cleanSearchTokenStr(`${f.client} ${f.note} ${f.miscDetail || ''} ${f.phone || ''}`); return toks.every(tk => h.includes(tk)); });
+  const mActs = [...MAJOR_BARE_ACTS, ...customActs].filter(a => { const h = cleanSearchTokenStr(`${a.en} ${a.hi}`); return toks.every(tk => h.includes(tk)); });
+
+  const total = mTasks.length + mFees.length + mActs.length;
+  let html = `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+    <b style="font-size:0.86rem;">सटीक सर्च परिणाम (${total})</b>
+    <button type="button" class="btn btn-soft btn-sm" style="min-height:28px; padding:3px 9px; font-size:0.74rem;" onclick="clearGlobalSearch()">बंद करें</button>
+  </div>`;
+
+  if (!total) {
+    html += `<p class="sub-note" style="margin:0;">"<b>${escapeHtml(raw)}</b>" से मिलता कोई मुकदमा या रिकॉर्ड नहीं मिला। कृपया नाम, धारा, थाना या अपराध संख्या की स्पेलिंग जाँचें।</p>`;
+  } else {
+    if (mTasks.length) {
+      html += `<div style="font-size:0.74rem; font-weight:800; color:var(--primary); margin-bottom:4px;">मुकदमे (${mTasks.length})</div>`;
+      mTasks.slice(0, 8).forEach(t => {
+        const meta = [t.court, t.section ? 'u/s ' + t.section : '', t.policeStation ? 'PS: ' + t.policeStation : '', t.crimeNo ? 'Cr: ' + t.crimeNo : '', niceDate(t.date)].filter(Boolean).join(' • ');
+        html += `<div class="search-hit-row">
+          <div style="min-width:0; flex:1; cursor:pointer;" onclick="focusSingleCaseInDiary(${t.id})">
+            <div style="font-weight:800; color:var(--text-strong); font-size:0.9rem;">${escapeHtml(t.title)}</div>
+            <div style="font-size:0.76rem; color:var(--muted);">${escapeHtml(meta)}</div>
+          </div>
+          <div style="display:flex; gap:5px; flex-shrink:0;">
+            <button type="button" class="btn btn-primary btn-sm" style="min-height:30px; padding:4px 9px; font-size:0.74rem;" onclick="focusSingleCaseInDiary(${t.id})">खोलें</button>
+            ${t.type === 'court' ? `<button type="button" class="btn btn-outline btn-sm" style="min-height:30px; padding:4px 8px; font-size:0.73rem;" onclick="clearGlobalSearch(); openClientShareModal(${t.id})">Portal</button>` : ''}
+          </div>
+        </div>`;
+      });
+    }
+    if (mFees.length) {
+      html += `<div style="font-size:0.74rem; font-weight:800; color:var(--accent); margin:8px 0 4px;">फीस खाते (${mFees.length})</div>`;
+      mFees.slice(0, 3).forEach(f => {
+        html += `<div style="padding:6px 0; border-bottom:1px dashed var(--border); cursor:pointer; font-size:0.84rem;" onclick="clearGlobalSearch(); jumpToAccounts('fees')"><b>${escapeHtml(f.miscDetail || f.client)}</b> — Due ₹${Math.max(0, Number(f.totalFee) - Number(f.receivedFee)).toLocaleString('en-IN')}</div>`;
+      });
+    }
+    if (mActs.length) {
+      html += `<div style="font-size:0.74rem; font-weight:800; color:var(--muted); margin:8px 0 4px;">Bare Acts (${mActs.length})</div>`;
+      mActs.slice(0, 3).forEach(a => {
+        html += `<div style="padding:6px 0; cursor:pointer; font-size:0.84rem;" onclick="clearGlobalSearch(); openTab('library',document.querySelectorAll('nav button')[3])">Act: <b>${escapeHtml(a.en)}</b></div>`;
+      });
+    }
+  }
+  box.innerHTML = html;
+  box.style.display = 'block';
 }
 
 // ==================== 12. BULK 50–100 CASE & DIARY PHOTO OCR PARSER (100% ENGLISH SEARCHABLE) ====================
@@ -2085,13 +2397,28 @@ async function deleteCaseDoc(docId) { await dbDelete('case_docs', docId); render
 async function openStoredBlob(s, k) { const rec = await dbGet(s, k); if (!rec || !rec.blob) { showToast('File not found.'); return; } window.open(URL.createObjectURL(rec.blob), '_blank'); }
 
 function renderDiary() {
-  const list = document.getElementById('diaryList'), today = todayStr(0), in2 = todayStr(2);
-  let items = diaryFilter === 'done' ? tasks.filter(t => t.status === 'done') : tasks.filter(t => t.status === 'pending');
-  if (diaryFilter === 'demand') items = items.filter(isDateUpdatePending);
-  if (diaryFilter === 'court') items = items.filter(t => t.type === 'court');
-  if (diaryFilter === 'recurring') items = items.filter(t => t.repeat !== 'once');
-  items.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
-  if (!items.length) { list.innerHTML = '<p class="sub-note">No entries in this view.</p>'; return; }
+  const list = document.getElementById('diaryList'), focusBanner = document.getElementById('diaryFocusBanner'), today = todayStr(0), in2 = todayStr(2);
+  let items = [];
+
+  if (focusedCaseId) {
+    items = tasks.filter(t => t.id === focusedCaseId);
+    if (focusBanner) {
+      focusBanner.innerHTML = `<div class="focus-filter-banner"><span>केवल चयनित मुकदमा दिख रहा है</span><button type="button" class="btn btn-primary btn-sm" style="min-height:30px; padding:4px 10px; font-size:0.75rem;" onclick="clearDiaryFocus()">सभी केस देखें</button></div>`;
+    }
+  } else if (diarySearchQuery) {
+    items = tasks.map(t => ({ t, s: scoreTaskSearch(t, diarySearchQuery) })).filter(x => x.s > 0).sort((a, b) => b.s - a.s).map(x => x.t);
+    if (focusBanner) {
+      focusBanner.innerHTML = `<div class="focus-filter-banner"><span>सर्च "<b>${escapeHtml(diarySearchQuery)}</b>" के सटीक परिणाम: ${items.length}</span><button type="button" class="btn btn-soft btn-sm" style="min-height:30px; padding:4px 10px; font-size:0.75rem;" onclick="clearDiarySearch()">सर्च हटाएँ</button></div>`;
+    }
+  } else {
+    if (focusBanner) focusBanner.innerHTML = '';
+    items = diaryFilter === 'done' ? tasks.filter(t => t.status === 'done') : tasks.filter(t => t.status === 'pending');
+    if (diaryFilter === 'demand') items = items.filter(isDateUpdatePending);
+    if (diaryFilter === 'court') items = items.filter(t => t.type === 'court');
+    if (diaryFilter === 'recurring') items = items.filter(t => t.repeat !== 'once');
+    items.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+  }
+  if (!items.length) { list.innerHTML = '<p class="sub-note">इस खोज / फ़िल्टर में कोई मुकदमा नहीं मिला।</p>'; return; }
 
   list.innerHTML = items.map(t => {
     const isArc = t.status === 'done', doneToday = (!isArc && t.repeat !== 'once' && t.lastCompletedDate === today), pendingRed = isDateUpdatePending(t);
@@ -2114,6 +2441,9 @@ function renderDiary() {
     if (t.crimeNo) pills.push(`<span class="meta-pill">Cr: ${escapeHtml(t.crimeNo)}</span>`);
     pills.push(`<span class="meta-pill">${SVG.clock} ${formatTime12(t.time || '10:00')}</span>`);
     if (t.person) pills.push(`<span class="meta-pill">${SVG.user} ${escapeHtml(t.person)}</span>`);
+    const partyList = getCasePartiesList(t);
+    if (partyList.length > 1) pills.push(`<span class="accused-roster-pill">${partyList.length} पक्षकार / मुलजिम</span>`);
+    if (t.portfolioKey && clientPortfolios[t.portfolioKey] && (clientPortfolios[t.portfolioKey].caseIds || []).length > 1) pills.push(`<span class="meta-pill court-pill">Multi-Case (${clientPortfolios[t.portfolioKey].caseIds.length})</span>`);
     let feePillHtml = '';
     if (t.type === 'court') {
       const fSum = getFeeSummaryForCase(t);
@@ -2275,9 +2605,20 @@ function getAllSavedClientNames() {
   return [...names].filter(Boolean).sort((a, b) => a.localeCompare(b));
 }
 function refreshClientDropdowns() {
+  const courtCases = tasks.filter(t => t.type === 'court');
   const arr = getAllSavedClientNames();
-  const buildOptions = () => `<option value="">-- Select Saved Client / Case --</option>` + arr.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('') + `<option value="__MISC__">Miscellaneous / फुटकर कार्य (प्रार्थना पत्र, नोटिस, सलाह आदि)</option><option value="__NEW__">+ नया क्लाइंट / केस नाम लिखें...</option>`;
-  ['feeClientSelect', 'expClientSelect'].forEach(selId => { const sel = document.getElementById(selId); if (!sel) return; const prev = sel.value; sel.innerHTML = buildOptions(); if ([...arr, '__MISC__', '__NEW__'].includes(prev)) sel.value = prev; });
+  const buildFeeOptions = () =>
+    `<option value="">-- Select Exact Case or Client --</option>` +
+    (courtCases.length ? `<optgroup label="Court Cases (सीधे क्लाइंट पोर्टल से सिंक)">` + courtCases.map(c => `<option value="CASEID:${c.id}">${escapeHtml(c.title)}${c.person ? ' — ' + escapeHtml(c.person) : ''}</option>`).join('') + `</optgroup>` : '') +
+    `<optgroup label="Saved Clients">` + arr.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('') + `</optgroup>` +
+    `<option value="__MISC__">Miscellaneous / फुटकर कार्य (प्रार्थना पत्र, नोटिस, सलाह आदि)</option><option value="__NEW__">+ नया क्लाइंट / केस नाम लिखें...</option>`;
+
+  ['feeClientSelect', 'expClientSelect'].forEach(selId => {
+    const sel = document.getElementById(selId); if (!sel) return;
+    const prev = sel.value;
+    sel.innerHTML = buildFeeOptions();
+    if (prev && Array.from(sel.options).some(o => o.value === prev)) sel.value = prev;
+  });
   const stmtSel = document.getElementById('stmtClientSelect');
   if (stmtSel) {
     const prevS = stmtSel.value, stmtNames = [...arr];
@@ -2291,13 +2632,13 @@ function onFeeClientSelectChange() {
   document.getElementById('feeMiscBox').classList.toggle('open', val === '__MISC__');
   document.getElementById('feeNewClientBox').style.display = val === '__NEW__' ? 'block' : 'none';
   document.getElementById('feePaidLabel').textContent = val === '__MISC__' ? 'Received Fee — प्राप्त फीस (मैन्युअल भरें ₹)' : 'Received Now (प्राप्त फीस ₹)';
-  if (val && val !== '__MISC__' && val !== '__NEW__') { const ph = getClientPhoneLookup()[val.toLowerCase()]; if (ph) document.getElementById('feePhone').value = ph; }
+  if (val && val.startsWith('CASEID:')) { const c = tasks.find(x => x.id === Number(val.slice(7))); if (c && c.phone) document.getElementById('feePhone').value = c.phone; } else if (val && val !== '__MISC__' && val !== '__NEW__') { const ph = getClientPhoneLookup()[val.toLowerCase()]; if (ph) document.getElementById('feePhone').value = ph; }
 }
 function onExpClientSelectChange() {
   const val = document.getElementById('expClientSelect').value;
   document.getElementById('expMiscBox').classList.toggle('open', val === '__MISC__');
   document.getElementById('expNewClientBox').style.display = val === '__NEW__' ? 'block' : 'none';
-  if (val && val !== '__MISC__' && val !== '__NEW__') { const ph = getClientPhoneLookup()[val.toLowerCase()]; if (ph) document.getElementById('expPhone').value = ph; }
+  if (val && val.startsWith('CASEID:')) { const c = tasks.find(x => x.id === Number(val.slice(7))); if (c && c.phone) document.getElementById('expPhone').value = c.phone; } else if (val && val !== '__MISC__' && val !== '__NEW__') { const ph = getClientPhoneLookup()[val.toLowerCase()]; if (ph) document.getElementById('expPhone').value = ph; }
 }
 function renderAccountsAll() {
   const tot = getAccountTotals();
@@ -2416,6 +2757,10 @@ async function addFeeEntry() {
     client = 'Miscellaneous'; miscDetail = [desc, person].filter(Boolean).join(' — '); if (!note) note = miscDetail;
   } else if (selVal === '__NEW__') {
     client = document.getElementById('feeClientNew').value.trim(); if (!client) { showToast('नए क्लाइंट का नाम लिखें।'); return; }
+  } else if (selVal && selVal.startsWith('CASEID:')) {
+    const matchedC = tasks.find(x => x.id === Number(selVal.slice(7)));
+    if (matchedC) { client = matchedC.title; linkedCaseId = matchedC.id; }
+    else { client = selVal; }
   } else if (selVal) {
     client = selVal;
     const matchedC = tasks.find(x => x.type === 'court' && (normalizeMatchStr(x.title) === normalizeMatchStr(selVal) || normalizeMatchStr(x.person) === normalizeMatchStr(selVal)));
@@ -2482,6 +2827,7 @@ function addExpenseEntry() {
   const selVal = document.getElementById('expClientSelect').value; let client = '', miscDetail = '';
   if (selVal === '__MISC__') { miscDetail = document.getElementById('expMiscDesc').value.trim(); if (!miscDetail) { showToast('Miscellaneous कार्य का नाम लिखें।'); return; } client = 'Miscellaneous'; }
   else if (selVal === '__NEW__') { client = document.getElementById('expClientNew').value.trim(); if (!client) { showToast('नए क्लाइंट का नाम लिखें।'); return; } }
+  else if (selVal && selVal.startsWith('CASEID:')) { const mc = tasks.find(x => x.id === Number(selVal.slice(7))); client = mc ? mc.title : selVal; }
   else if (selVal) { client = selVal; } else { showToast('पहले क्लाइंट या Miscellaneous चुनें।'); return; }
   const head = document.getElementById('expHead').value.trim(), amount = Number(document.getElementById('expAmt').value || 0), date = document.getElementById('expDate').value || todayStr(0), status = document.getElementById('expStatus').value, phone = document.getElementById('expPhone').value.trim();
   if (!head || !amount) { showToast('खर्चे का विवरण और राशि भरें।'); return; }
