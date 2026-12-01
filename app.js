@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v22.0 — STEP A + B)
+   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v23.0 — STEP A + B)
    Creation Of Rajvardhan And Associates
    - Step A: 3D Tilt/Gyro, 180° 3D Flip Visiting Cards (4 Designs + vCard QR),
              Soft Haptics, UPI QR in Statements, 1-Tap Court Drafts & Vakalatnama,
@@ -378,7 +378,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     _swRefreshing = true;
     location.reload();
   });
-  navigator.serviceWorker.register('./sw.js?v=22', { updateViaCache: 'none' }).then(async (reg) => {
+  navigator.serviceWorker.register('./sw.js?v=23', { updateViaCache: 'none' }).then(async (reg) => {
     try { reg.update(); } catch (e) {}
     try {
       if ('periodicSync' in reg) {
@@ -1375,7 +1375,7 @@ async function rebuildClientShareLink() {
     const selIds = getSelectedPortfolioCaseIds(t);
     if (isCloudConfigured() && pf && pf.gistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=22&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      url = `${base}client.html?v=23&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portal (${selIds.length} मुकदमे एक जगह):</b> क्लाइंट को एक ही लिंक में अपने सभी <b>${selIds.length} चुने हुए मुकदमे</b> (तारीख, धारा, थाना, अपराध सं. व फीस सहित) लाइव दिखेंगे।</div>`;
     } else {
       const items = [];
@@ -1384,19 +1384,19 @@ async function rebuildClientShareLink() {
         if (cObj) items.push(await buildClientCaseItem(cObj));
       }
       const snap = encodeBase64Utf8(JSON.stringify({ isPortfolio: true, pin: t.clientPin || '', firm: 'Rajvardhan & Associates', advName: settings.vcAdvName, advRole: settings.vcRole, advPhone: settings.vcPhone, advAddr: settings.vcAddr, upi: (settings.vcUpi || '').trim(), cases: items }));
-      url = `${base}client.html?v=22#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=23#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-violet" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Link (${selIds.length} मुकदमे):</b> ${isCloudConfigured() ? 'लाइव पोर्टल सेव हो रहा है...' : 'ऑटो-अपडेट हेतु Settings → Admin Vault में Cloud Sync चालू करें।'}</div>`;
     }
   } else {
     const pCnt = getCasePartiesList(t).length;
     if (isCloudConfigured() && t.clientGistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=22&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      url = `${base}client.html?v=23&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>`;
     } else {
       const payload = await buildClientCaseItem(t);
       const snap = encodeBase64Utf8(JSON.stringify(payload));
-      url = `${base}client.html?v=22#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=23#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-blue" style="padding:10px 13px; font-size:0.84rem;"><b>${isCloudConfigured() ? 'Live लिंक तैयार हो रहा है...' : 'Instant Mode Active (Single Case)'}</b></div>`;
     }
   }
@@ -1527,7 +1527,7 @@ function renderPortfolioManagerList() {
     const validCases = pf.caseIds.map(id => tasks.find(x => x.id === Number(id))).filter(Boolean);
     if (!validCases.length) return '';
     const firstId = validCases[0].id;
-    const liveUrl = pf.gistId ? `${base}client.html?v=22&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
+    const liveUrl = pf.gistId ? `${base}client.html?v=23&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
     return `<div class="item-card today" style="padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
         <b>${escapeHtml(pf.label || validCases[0].person || validCases[0].title)}</b>
@@ -1744,6 +1744,34 @@ async function pollSingleCaseInbox(t) {
             changed = true;
           }
         }
+      } else if (data.type === 'portal_install' && data.at) {
+        t.clientStats = t.clientStats || { installs: [], views: [] };
+        t.clientStats.installs = Array.isArray(t.clientStats.installs) ? t.clientStats.installs : [];
+        const evId = data.id || ('inst_' + data.at);
+        if (!t.clientStats.installs.some(x => x.id === evId)) {
+          t.clientStats.installs.unshift({
+            id: evId,
+            party: data.party || t.person || 'Client',
+            at: data.at,
+            device: data.device || 'Mobile PWA'
+          });
+          t.clientStats.installs = t.clientStats.installs.slice(0, 40);
+          changed = true;
+        }
+      } else if (data.type === 'portal_view' && data.at) {
+        t.clientStats = t.clientStats || { installs: [], views: [] };
+        t.clientStats.views = Array.isArray(t.clientStats.views) ? t.clientStats.views : [];
+        const evId = data.id || ('vw_' + data.at);
+        if (!t.clientStats.views.some(x => x.id === evId)) {
+          t.clientStats.views.unshift({
+            id: evId,
+            party: data.party || t.person || 'Client',
+            at: data.at,
+            mode: data.mode || 'Browser'
+          });
+          t.clientStats.views = t.clientStats.views.slice(0, 80);
+          changed = true;
+        }
       }
     }
     if (maxTs > 0) {
@@ -1753,7 +1781,9 @@ async function pollSingleCaseInbox(t) {
     if (changed) {
       storeSet('sarthi_v3_tasks', tasks);
       renderClientInboxBanner();
+      renderDashboard();
       renderDiary();
+      if (document.getElementById('clientStatsModal')?.classList.contains('open')) renderClientStatsModal();
       if (activeOfficialMsgCaseId === t.id) renderOfficialThread(t);
       autoSyncToCloud(t.id);
     }
@@ -1775,7 +1805,146 @@ async function pollAllClientInboxes() {
 }
 setInterval(pollAllClientInboxes, 20000);
 
+// ==================== 8C. CLIENT PORTAL STATISTICS (INSTALL + VIEW DATE/DAY/TIME) ====================
+let statsFilterCaseId = null;
+
+function getClientStatsOverview() {
+  const courtCases = tasks.filter(t => t.type === 'court');
+  let installedCases = 0, totalInstalls = 0, totalViews = 0;
+  for (const c of courtCases) {
+    const st = c.clientStats || { installs: [], views: [] };
+    const ic = Array.isArray(st.installs) ? st.installs.length : 0;
+    const vc = Array.isArray(st.views) ? st.views.length : 0;
+    if (ic > 0) installedCases++;
+    totalInstalls += ic;
+    totalViews += vc;
+  }
+  return { installedCases, totalInstalls, totalViews };
+}
+
+function openClientStatsModal(caseId = null) {
+  hapticTap(10);
+  statsFilterCaseId = caseId ? Number(caseId) : null;
+  const sInp = document.getElementById('statsSearchInput');
+  if (sInp) {
+    if (statsFilterCaseId) {
+      const c = tasks.find(x => x.id === statsFilterCaseId);
+      sInp.value = c ? c.title : '';
+    } else {
+      sInp.value = '';
+    }
+  }
+  renderClientStatsModal();
+  openModal('clientStatsModal');
+  pollAllClientInboxes().then(() => renderClientStatsModal());
+}
+
+async function refreshClientStatsNow() {
+  showToast('क्लाइंट एक्टिविटी अपडेट की जा रही है...');
+  await pollAllClientInboxes();
+  renderDashboard();
+  renderClientStatsModal();
+  showToast('स्टैटिस्टिक्स अपडेट हो गई!');
+}
+
+function renderClientStatsModal() {
+  const kpiBox = document.getElementById('csStatsTopKpis');
+  const listBox = document.getElementById('clientStatsListBox');
+  if (!kpiBox || !listBox) return;
+
+  const ov = getClientStatsOverview();
+  kpiBox.innerHTML = `
+    <div class="stat-mini-box"><span>ऐप इंस्टॉल (App Installed)</span><b style="color:var(--ok); font-size:1.1rem;">${ov.totalInstalls} बार (${ov.installedCases} केस)</b></div>
+    <div class="stat-mini-box"><span>कुल पोर्टल विज़िट (Date Viewed)</span><b style="color:var(--primary); font-size:1.1rem;">${ov.totalViews} बार</b></div>`;
+
+  const q = (document.getElementById('statsSearchInput')?.value || '').trim().toLowerCase();
+  let courtCases = tasks.filter(t => t.type === 'court');
+  if (q) {
+    courtCases = courtCases.filter(c => `${c.title} ${c.person || ''} ${c.coParties || ''} ${c.court || ''}`.toLowerCase().includes(q));
+  }
+
+  // Sort: cases with most recent install/view activity FIRST!
+  courtCases.sort((a, b) => {
+    const aLast = (a.clientStats?.views?.[0]?.at || a.clientStats?.installs?.[0]?.at || '');
+    const bLast = (b.clientStats?.views?.[0]?.at || b.clientStats?.installs?.[0]?.at || '');
+    return bLast.localeCompare(aLast);
+  });
+
+  if (!courtCases.length) {
+    listBox.innerHTML = '<p class="sub-note">कोई मुकदमा नहीं मिला।</p>';
+    return;
+  }
+
+  listBox.innerHTML = courtCases.map(c => {
+    const st = c.clientStats || { installs: [], views: [] };
+    const installs = Array.isArray(st.installs) ? st.installs : [];
+    const views = Array.isArray(st.views) ? st.views : [];
+    const firstInstall = installs.length ? installs[installs.length - 1] : null;
+    const lastView = views.length ? views[0] : null;
+
+    const installBadge = installs.length
+      ? `<span class="pill-tag saved">✔ ऐप इंस्टॉल (${installs.length})</span>`
+      : `<span class="pill-tag">अभी इंस्टॉल नहीं</span>`;
+
+    const installsHtml = installs.length
+      ? installs.slice(0, 8).map(ev => `<div class="stat-log-row"><span><b>${escapeHtml(ev.party || 'Client')}</b> (${escapeHtml(ev.device || 'PWA')})</span><span style="color:var(--ok); font-weight:700;">${fmtStatsDateTime(ev.at)}</span></div>`).join('')
+      : '<div style="font-size:0.79rem; color:var(--muted);">क्लाइंट ने अभी फोन पर ऐप इंस्टॉल नहीं किया है।</div>';
+
+    const viewsHtml = views.length
+      ? views.slice(0, 15).map(ev => `<div class="stat-log-row"><span><b>${escapeHtml(ev.party || 'Client')}</b> • ${escapeHtml(ev.mode || 'Browser')}</span><span style="color:var(--primary); font-weight:700;">${fmtStatsDateTime(ev.at)}</span></div>`).join('')
+      : '<div style="font-size:0.79rem; color:var(--muted);">अभी तक पोर्टल खुलने का कोई रिकॉर्ड नहीं।</div>';
+
+    return `<div class="stat-client-card">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+        <div>
+          <div style="font-weight:800; font-size:0.96rem; color:var(--text-strong);">${escapeHtml(c.title)}</div>
+          <div style="font-size:0.77rem; color:var(--muted);">${escapeHtml(c.person || 'Client')}${c.court ? ' • ' + escapeHtml(c.court) : ''}</div>
+        </div>
+        ${installBadge}
+      </div>
+
+      <div class="stat-grid-2">
+        <div class="stat-mini-box">
+          <span>ऐप इंस्टॉल (तारीख / दिन / समय)</span>
+          <b style="color:${firstInstall ? 'var(--ok)' : 'var(--muted)'};">${firstInstall ? fmtStatsDateTime(firstInstall.at) : 'अभी नहीं'}</b>
+        </div>
+        <div class="stat-mini-box">
+          <span>आखिरी बार तारीख देखी (${views.length} बार)</span>
+          <b style="color:${lastView ? 'var(--primary)' : 'var(--muted)'};">${lastView ? fmtStatsDateTime(lastView.at) : 'अभी नहीं देखा'}</b>
+        </div>
+      </div>
+
+      <details style="margin-top:6px;">
+        <summary style="font-size:0.79rem; font-weight:800; color:var(--primary); cursor:pointer;">पूरा समय-वार लॉग देखें (${installs.length} इंस्टॉल • ${views.length} विज़िट) ▾</summary>
+        <div style="margin-top:8px; padding-top:8px; border-top:1px dashed var(--border);">
+          <div style="font-size:0.73rem; font-weight:800; color:var(--ok); margin-bottom:4px;">ऐप इंस्टॉल रिकॉर्ड:</div>
+          ${installsHtml}
+          <div style="font-size:0.73rem; font-weight:800; color:var(--primary); margin:10px 0 4px;">तारीख / पोर्टल देखने का रिकॉर्ड:</div>
+          ${viewsHtml}
+        </div>
+      </details>
+    </div>`;
+  }).join('');
+}
+
+
 // ==================== 10. DATE & 7 WORKING DAYS ====================
+const HI_DAYS_APP = ['रविवार', 'सोमवार', 'मंगलवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार'];
+const HI_MONTHS_APP = ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'];
+function niceHindiFullDate(iso) {
+  if (!iso) return '';
+  const d = parseLocalDate(iso);
+  return `${HI_DAYS_APP[d.getDay()]}, ${d.getDate()} ${HI_MONTHS_APP[d.getMonth()]} ${d.getFullYear()}`;
+}
+function fmtStatsDateTime(iso) {
+  if (!iso) return '-';
+  try {
+    const d = new Date(iso);
+    const h = d.getHours(), m = String(d.getMinutes()).padStart(2, '0');
+    const t12 = `${h % 12 || 12}:${m} ${h >= 12 ? 'PM' : 'AM'}`;
+    return `${d.getDate()} ${EN_MONTHS[d.getMonth()]} ${d.getFullYear()} (${HI_DAYS_APP[d.getDay()]}) • ${t12}`;
+  } catch (e) { return String(iso); }
+}
 const EN_DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const EN_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const FULL_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -1852,7 +2021,7 @@ function openTab(name, btn) {
   if (name === 'cases') renderDiary();
   if (name === 'accounts') { refreshClientDropdowns(); renderAccountsAll(); }
   if (name === 'library') { renderBareActs(); renderSectionTable(); render2027Calendar(); }
-  if (name === 'settings') { applyTheme(); renderLockState(); updateCloudBadge(); }
+  if (name === 'settings') { applyTheme(); renderLockState(); updateCloudBadge(); renderBackupStatus(); }
 }
 
 function jumpToAccounts(sub) {
@@ -2251,29 +2420,148 @@ function getUpcoming7WorkdayCourtCases() {
   const validSet = new Set(getNext7WorkingDays(todayStr(0), true).map(w => w.iso));
   return tasks.filter(t => t.status === 'pending' && t.type === 'court' && validSet.has(t.date)).sort((a, b) => a.date.localeCompare(b.date) || (a.time || '').localeCompare(b.time || ''));
 }
-function render7DayCourtPreview() {
-  const btnEl = document.getElementById('dailyCourtCalBtn'); if (btnEl) btnEl.innerHTML = `${SVG.bell} ${formatTime12(settings.courtBriefTime || '17:00')} Alarm`;
-  const cases = getUpcoming7WorkdayCourtCases(), box = document.getElementById('sevenDayCourtPreview');
-  if (!cases.length) { const w = getNext7WorkingDays(todayStr(0), true); box.innerHTML = `<div class="sub-note" style="margin:0;">No hearings listed from <b>${w[0].label}</b> to <b>${w[w.length-1].label}</b>.</div>`; return; }
-  box.innerHTML = cases.slice(0, 4).map((c) => {
-    const dObj = parseLocalDate(c.date);
-    return `<div style="display:flex; gap:12px; align-items:center; padding:10px 0; border-bottom:1px dashed var(--border);"><div class="case-date-badge" style="width:48px; min-width:48px; padding:5px 3px;"><div class="day-mon">${EN_MONTHS[dObj.getMonth()]}</div><div class="day-num" style="font-size:1.15rem;">${dObj.getDate()}</div><div class="day-wk">${EN_DAYS[dObj.getDay()]}</div></div><div style="min-width:0; flex:1;"><div style="font-weight:800; color:var(--text-strong);">${escapeHtml(c.title)}</div><div style="font-size:0.83rem; color:var(--muted);">${c.court ? escapeHtml(c.court) + ' • ' : ''}${formatTime12(c.time || '10:00')}${c.stage ? ' • ' + escapeHtml(c.stage) : ''}</div></div></div>`;
-  }).join('') + (cases.length > 4 ? `<div style="margin-top:9px; font-size:0.84rem; color:var(--primary); font-weight:700;">+ ${cases.length - 4} more hearings — tap View Full List</div>` : '');
+function renderTodayCauseList() {
+  const today = todayStr(0);
+  const subEl = document.getElementById('todayDateSubtitle');
+  if (subEl) subEl.textContent = `${niceHindiFullDate(today)} • ${niceDate(today)}`;
+
+  const body = document.getElementById('todayCauseListBody');
+  if (!body) return;
+
+  const todayCases = tasks
+    .filter(t => t.status === 'pending' && t.type === 'court' && t.date === today)
+    .sort((a, b) => (a.time || '').localeCompare(b.time || ''));
+
+  if (!todayCases.length) {
+    body.innerHTML = `<div style="padding:14px 12px; border-radius:14px; background:var(--surface-soft); border:1px dashed var(--border); text-align:center;">
+      <div style="font-weight:800; color:var(--text-strong); font-size:0.92rem;">आज (${niceDate(today)}) कोई न्यायालय पेशी दर्ज नहीं है।</div>
+      <div style="font-size:0.8rem; color:var(--muted); margin-top:3px;">नीचे आने वाले 7 दिनों की तिथिवार सूची देखें या ऊपर "+ Add" से नया केस जोड़ें।</div>
+    </div>`;
+    return;
+  }
+
+  const past2pm = new Date().getHours() >= 14;
+  body.innerHTML = todayCases.map((c, idx) => {
+    const metaParts = [
+      c.court ? escapeHtml(c.court) : '',
+      c.section ? `u/s ${escapeHtml(c.section)}` : '',
+      c.policeStation ? `PS: ${escapeHtml(c.policeStation)}` : '',
+      c.crimeNo ? `Cr: ${escapeHtml(c.crimeNo)}` : '',
+      c.stage ? escapeHtml(c.stage) : '',
+      formatTime12(c.time || '10:30')
+    ].filter(Boolean).join(' • ');
+
+    return `<div class="today-case-row ${past2pm ? 'past2pm' : ''}">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+        <div style="min-width:0; flex:1; cursor:pointer;" onclick="focusSingleCaseInDiary(${c.id})">
+          <div style="font-weight:800; font-size:0.98rem; color:var(--text-strong);">${idx + 1}. ${escapeHtml(c.title)}</div>
+          <div style="font-size:0.8rem; color:var(--muted); margin-top:2px; line-height:1.45;">${metaParts}</div>
+          ${c.person ? `<div style="font-size:0.78rem; color:var(--primary); font-weight:700; margin-top:2px;">पक्षकार: ${escapeHtml(c.person)}</div>` : ''}
+        </div>
+        <span class="pill-tag ${past2pm ? 'red' : 'saved'}">${past2pm ? 'तारीख भरें' : 'आज पेशी'}</span>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:9px;">
+        <button class="btn ${past2pm ? 'btn-danger' : 'btn-primary'} btn-sm" onclick="openNextDateModal(${c.id})">${SVG.cal} Next Date</button>
+        ${buildWaButton(c, 'WhatsApp')}
+        <button class="btn btn-outline btn-sm" onclick="openClientShareModal(${c.id})">${SVG.phoneApp} Portal</button>
+      </div>
+    </div>`;
+  }).join('');
 }
+
+function shareTodayListWhatsApp() {
+  const today = todayStr(0);
+  const todayCases = tasks.filter(t => t.status === 'pending' && t.type === 'court' && t.date === today);
+  const txt = todayCases.length
+    ? `*आज की कोर्ट सूची (${niceHindiFullDate(today)})*\n_Rajvardhan And Associates_\n\n` + todayCases.map((c, i) => `${i + 1}. ${c.title}${c.court ? ' (' + c.court + ')' : ''}${c.section ? ' • u/s ' + c.section : ''}${c.stage ? ' • ' + c.stage : ''}`).join('\n')
+    : `आज (${niceHindiFullDate(today)}) कोई कोर्ट पेशी दर्ज नहीं है।`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
+}
+
+function getNext7CalendarDaysIso() {
+  const arr = [];
+  for (let i = 1; i <= 7; i++) arr.push(todayStr(i));
+  return arr;
+}
+
+function render7DayCourtPreview() {
+  const btnEl = document.getElementById('dailyCourtCalBtn');
+  if (btnEl) btnEl.innerHTML = `${SVG.bell} ${formatTime12(settings.courtBriefTime || '17:00')} Alarm`;
+
+  const box = document.getElementById('sevenDayCourtPreview');
+  if (!box) return;
+
+  const daysIso = getNext7CalendarDaysIso();
+  const rangeSub = document.getElementById('sevenDayRangeSub');
+  if (rangeSub) rangeSub.textContent = `${niceDate(daysIso[0])}  →  ${niceDate(daysIso[daysIso.length - 1])}`;
+
+  let totalUpcoming = 0;
+  const blocksHtml = daysIso.map((iso) => {
+    const dayCases = tasks
+      .filter(t => t.status === 'pending' && t.type === 'court' && t.date === iso)
+      .sort((a, b) => (a.time || '').localeCompare(b.time || ''));
+    totalUpcoming += dayCases.length;
+    const hInfo = getHolidayInfo(iso);
+    const isHol = Boolean(hInfo && hInfo.isHoliday);
+
+    const statusBadge = dayCases.length
+      ? `<span class="pill-tag saved">${dayCases.length} मुकदमे</span>`
+      : (isHol ? `<span class="pill-tag red">अवकाश</span>` : `<span class="pill-tag" style="opacity:0.7;">0 केस</span>`);
+
+    const bodyHtml = dayCases.length
+      ? dayCases.map(c => `<div class="day-mini-case">
+          <div style="min-width:0; flex:1; cursor:pointer;" onclick="focusSingleCaseInDiary(${c.id})">
+            <div style="font-weight:800; font-size:0.9rem; color:var(--text-strong);">${escapeHtml(c.title)}</div>
+            <div style="font-size:0.77rem; color:var(--muted);">${[c.court, c.section ? 'u/s ' + c.section : '', c.stage, formatTime12(c.time || '10:30')].filter(Boolean).map(escapeHtml).join(' • ')}</div>
+          </div>
+          <div style="display:flex; gap:5px; flex-shrink:0;">
+            ${buildWaButton(c, 'WA')}
+            <button class="btn btn-soft btn-sm" style="padding:4px 8px; min-height:30px; font-size:0.73rem;" onclick="openNextDateModal(${c.id})">Date</button>
+          </div>
+        </div>`).join('')
+      : `<div style="font-size:0.8rem; color:var(--muted); display:flex; justify-content:space-between; align-items:center;">
+          <span>${isHol ? escapeHtml(hInfo.reason) : 'इस तिथि पर कोई पेशी दर्ज नहीं'}</span>
+          ${!isHol ? `<button class="btn btn-soft btn-sm" style="min-height:28px; padding:3px 9px; font-size:0.73rem;" onclick="openAddTaskModal('court','${iso}')">+ Add</button>` : ''}
+        </div>`;
+
+    return `<div class="day-group-block">
+      <div class="day-group-hdr">
+        <span>${niceHindiFullDate(iso)}</span>
+        ${statusBadge}
+      </div>
+      <div class="day-group-body">${bodyHtml}</div>
+    </div>`;
+  }).join('');
+
+  box.innerHTML = totalUpcoming > 0
+    ? blocksHtml
+    : `<div class="sub-note" style="margin-bottom:10px;">आने वाले 7 दिनों में अभी कोई पेशी दर्ज नहीं है — किसी भी तिथि पर सीधे "+ Add" से मुकदमा जोड़ें:</div>` + blocksHtml;
+}
+
 function open7DayViewModal() {
-  const workdays = getNext7WorkingDays(todayStr(0), true), today = todayStr(0);
-  document.getElementById('sevenDayFullViewBody').innerHTML = workdays.map((wd, idx) => {
-    const dayCases = tasks.filter(t => t.status === 'pending' && t.type === 'court' && t.date === wd.iso).sort((a, b) => (a.time || '').localeCompare(b.time || ''));
-    const dayTag = wd.iso === today ? '<span class="pill-tag saved">TODAY</span>' : `<span class="pill-tag">Day ${idx + 1}</span>`;
-    const listHtml = dayCases.length ? dayCases.map(c => `<div style="padding:9px 0; border-top:1px dashed var(--border);"><b>${escapeHtml(c.title)}</b> ${c.court ? '<span class="meta-pill court-pill" style="margin-left:4px;">' + escapeHtml(c.court) + '</span>' : ''}<br><span style="font-size:0.84rem; color:var(--muted);">${formatTime12(c.time || '10:00')}${c.stage ? ' • Stage: ' + escapeHtml(c.stage) : ''}</span><div style="margin-top:7px; display:flex; gap:7px; flex-wrap:wrap;">${buildWaButton(c, 'WhatsApp')}<button class="btn btn-soft btn-sm" onclick="closeModal('sevenDayViewModal'); openNextDateModal(${c.id})">${SVG.cal} Next Date</button></div></div>`).join('') : `<div style="font-size:0.85rem; color:var(--muted); display:flex; justify-content:space-between; align-items:center;"><span>No hearing listed</span><button class="btn btn-soft btn-sm" onclick="closeModal('sevenDayViewModal'); openAddTaskModal('court','${wd.iso}')">+ Add</button></div>`;
-    return `<div class="day-row-block"><div class="day-row-head"><b>${niceDate(wd.iso)}</b>${dayTag}</div>${listHtml}</div>`;
+  const daysIso = [todayStr(0), ...getNext7CalendarDaysIso()];
+  const today = todayStr(0);
+  document.getElementById('sevenDayFullViewBody').innerHTML = daysIso.map((iso, idx) => {
+    const dayCases = tasks.filter(t => t.status === 'pending' && t.type === 'court' && t.date === iso).sort((a, b) => (a.time || '').localeCompare(b.time || ''));
+    const hInfo = getHolidayInfo(iso);
+    const dayTag = iso === today ? '<span class="pill-tag saved">आज (TODAY)</span>' : (hInfo && hInfo.isHoliday ? '<span class="pill-tag red">Holiday</span>' : `<span class="pill-tag">Day +${idx}</span>`);
+    const listHtml = dayCases.length ? dayCases.map(c => `<div style="padding:9px 0; border-top:1px dashed var(--border);"><b>${escapeHtml(c.title)}</b> ${c.court ? '<span class="meta-pill court-pill" style="margin-left:4px;">' + escapeHtml(c.court) + '</span>' : ''}<br><span style="font-size:0.84rem; color:var(--muted);">${formatTime12(c.time || '10:30')}${c.section ? ' • u/s ' + escapeHtml(c.section) : ''}${c.stage ? ' • Stage: ' + escapeHtml(c.stage) : ''}</span><div style="margin-top:7px; display:flex; gap:7px; flex-wrap:wrap;">${buildWaButton(c, 'WhatsApp')}<button class="btn btn-soft btn-sm" onclick="closeModal('sevenDayViewModal'); openNextDateModal(${c.id})">${SVG.cal} Next Date</button></div></div>`).join('') : `<div style="font-size:0.85rem; color:var(--muted); display:flex; justify-content:space-between; align-items:center;"><span>${hInfo && hInfo.isHoliday ? escapeHtml(hInfo.reason) : 'No hearing listed'}</span><button class="btn btn-soft btn-sm" onclick="closeModal('sevenDayViewModal'); openAddTaskModal('court','${iso}')">+ Add</button></div>`;
+    return `<div class="day-row-block"><div class="day-row-head"><b>${niceHindiFullDate(iso)}</b>${dayTag}</div>${listHtml}</div>`;
   }).join('');
   openModal('sevenDayViewModal');
 }
+
 function getCourtListPlainText() {
-  const cases = getUpcoming7WorkdayCourtCases();
-  if (!cases.length) return 'No court hearings scheduled in the next 7 working days.';
-  return `*Next 7 Working Days Schedule*\n_Creation Of Rajvardhan And Associates_\n\n` + cases.map((c, i) => `${i + 1}. ${c.title}${c.court ? ' (' + c.court + ')' : ''}\n   Date: ${niceDate(c.date)} | ${formatTime12(c.time || '10:00')}${c.stage ? ' | ' + c.stage : ''}`).join('\n\n');
+  const daysIso = [todayStr(0), ...getNext7CalendarDaysIso()];
+  const lines = [];
+  for (const iso of daysIso) {
+    const dc = tasks.filter(t => t.status === 'pending' && t.type === 'court' && t.date === iso);
+    if (!dc.length) continue;
+    lines.push(`*${niceHindiFullDate(iso)}:*`);
+    dc.forEach((c, i) => lines.push(`  ${i + 1}. ${c.title}${c.court ? ' (' + c.court + ')' : ''}${c.section ? ' • u/s ' + c.section : ''}${c.stage ? ' • ' + c.stage : ''}`));
+  }
+  if (!lines.length) return 'आने वाले 7 दिनों में कोई कोर्ट पेशी दर्ज नहीं है।';
+  return `*आगामी 7 दिनों की तिथिवार कोर्ट सूची*\n_Creation Of Rajvardhan And Associates_\n\n` + lines.join('\n');
 }
 function shareCourtListWhatsApp() { window.open(`https://wa.me/?text=${encodeURIComponent(getCourtListPlainText())}`, '_blank'); }
 
@@ -2284,16 +2572,31 @@ function getAccountTotals() {
   const expRec = expenseLedger.filter(e => e.status === 'paid').reduce((s, e) => s + Number(e.amount || 0), 0);
   return { feeRec, feeDue, expDue, expRec, grandDue: feeDue + expDue };
 }
+
 function renderDashboard() {
-  const today = todayStr(0), cases7 = getUpcoming7WorkdayCourtCases(), demandCnt = tasks.filter(isDateUpdatePending).length;
-  document.getElementById('kpiCourt7').textContent = cases7.length;
-  document.getElementById('kpiOverdueSub').textContent = demandCnt > 0 ? `${demandCnt} Date Pending` : 'All Dates Updated';
-  document.getElementById('kpiOverdueSub').style.color = demandCnt > 0 ? 'var(--danger)' : 'var(--ok)';
-  const tot = getAccountTotals();
-  document.getElementById('kpiDueAmt').textContent = '₹' + tot.grandDue.toLocaleString('en-IN');
-  document.getElementById('kpiDueSub').textContent = `Fee ₹${tot.feeDue.toLocaleString('en-IN')} • Exp ₹${tot.expDue.toLocaleString('en-IN')}`;
+  const today = todayStr(0);
+  const todayCourtCnt = tasks.filter(t => t.status === 'pending' && t.type === 'court' && t.date === today).length;
+  const demandCnt = tasks.filter(isDateUpdatePending).length;
+
+  const kToday = document.getElementById('kpiTodayCount');
+  if (kToday) kToday.textContent = String(todayCourtCnt);
+  const kSub = document.getElementById('kpiOverdueSub');
+  if (kSub) {
+    kSub.textContent = demandCnt > 0 ? `${demandCnt} तारीख भरना बाकी` : 'सभी तारीखें अपडेटेड';
+    kSub.style.color = demandCnt > 0 ? 'var(--danger)' : 'var(--ok)';
+  }
+
+  const ov = getClientStatsOverview();
+  const kInst = document.getElementById('kpiStatsInstalled');
+  if (kInst) kInst.textContent = `${ov.totalInstalls} / ${ov.totalViews}`;
+  const kViewsSub = document.getElementById('kpiStatsViewsSub');
+  if (kViewsSub) kViewsSub.textContent = `${ov.installedCases} इंस्टॉल • ${ov.totalViews} बार देखा गया`;
+
   const hInfo = getHolidayInfo(today);
-  document.getElementById('todayCourtStatusBox').innerHTML = (hInfo && hInfo.isHoliday) ? `<div class="alert-box alert-violet"><b>Today (${niceDate(today)}):</b> ${escapeHtml(hInfo.reason)}</div>` : '';
+  document.getElementById('todayCourtStatusBox').innerHTML = (hInfo && hInfo.isHoliday) ? `<div class="alert-box alert-violet"><b>आज (${niceHindiFullDate(today)}):</b> ${escapeHtml(hInfo.reason)}</div>` : '';
+
+  renderTodayCauseList();
+
   const habitsEl = document.getElementById('dailyHabitsList'), now = new Date();
   const dailyItems = tasks.filter(t => t.status === 'pending' && (t.type === 'medicine' || t.repeat !== 'once') && isTaskDueOnDate(t, now));
   habitsEl.innerHTML = dailyItems.length ? dailyItems.map(t => `<button class="habit-pill ${t.lastCompletedDate === today ? 'done' : ''}" onclick="toggleDailyHabit(${t.id})">${t.lastCompletedDate === today ? SVG.check : SVG.clock} ${escapeHtml(t.title)} (${formatTime12(t.time)})</button>`).join('') : `<span style="font-size:0.86rem; color:var(--muted);">No daily reminders yet. Tap "+ Add".</span>`;
@@ -2453,13 +2756,23 @@ function renderDiary() {
         feePillHtml = `<div class="fee-case-pill none" onclick="openQuickCaseFeeModal(${t.id})">${SVG.wallet} + फीस दर्ज करें</div>`;
       }
     }
+    let statsPillHtml = '';
+    if (t.type === 'court') {
+      const st = t.clientStats || { installs: [], views: [] };
+      const iCnt = Array.isArray(st.installs) ? st.installs.length : 0;
+      const vCnt = Array.isArray(st.views) ? st.views.length : 0;
+      const lastV = vCnt ? st.views[0] : null;
+      if (iCnt > 0 || vCnt > 0) {
+        statsPillHtml = `<div class="stats-pill-inline" style="margin-left:6px;" onclick="openClientStatsModal(${t.id})">${iCnt ? '✔ इंस्टॉल' : 'देखा'} • ${lastV ? fmtStatsDateTime(lastV.at) : (iCnt + ' इंस्टॉल')}</div>`;
+      }
+    }
     const histCount = (t.history || []).length;
     const histHtml = histCount ? `<div class="history-box" id="hist_${t.id}"><b>Proceeding History:</b><br>` + t.history.map(h => `• ${niceDate(h.date)} — ${escapeHtml(h.stage || '')}`).join('<br>') + `</div>` : '';
 
     return `<div class="case-card ${cls}">
       <div class="case-layout">
         <div class="case-date-badge"><div class="day-mon">${EN_MONTHS[dObj.getMonth()]}</div><div class="day-num">${dObj.getDate()}</div><div class="day-wk">${EN_DAYS[dObj.getDay()]}</div></div>
-        <div class="case-body"><div class="case-top-row"><div class="case-title">${escapeHtml(t.title)}</div>${badgeHtml}</div><div class="case-pills">${pills.join('')}</div>${feePillHtml}${holBadge}</div>
+        <div class="case-body"><div class="case-top-row"><div class="case-title">${escapeHtml(t.title)}</div>${badgeHtml}</div><div class="case-pills">${pills.join('')}</div>${feePillHtml}${statsPillHtml}${holBadge}</div>
       </div>
       <div class="case-dock">
         ${(!isArc && t.repeat === 'once') ? `<button class="btn ${pendingRed ? 'btn-danger' : 'btn-primary'} btn-sm" onclick="openNextDateModal(${t.id})">${SVG.cal} Next Date</button>` : ''}
@@ -2472,6 +2785,7 @@ function renderDiary() {
         ${t.type === 'court' ? `<button class="btn btn-soft btn-sm" onclick="openCaseDocsModal(${t.id})">${SVG.folder} Files</button>` : ''}
         ${t.type === 'court' && t.caseNo ? `<button class="btn btn-soft btn-sm" onclick="openECourtsCNR('${escapeHtml(t.caseNo).replace(/'/g, '')}')">${SVG.globe} eCourts</button>` : ''}
         ${histCount ? `<button class="btn btn-soft btn-sm" onclick="toggleHistory(${t.id})">${SVG.history} History (${histCount})</button>` : ''}
+        ${t.type === 'court' ? `<button class="btn btn-soft btn-sm" onclick="openClientStatsModal(${t.id})">Stats</button>` : ''}
         <button class="btn btn-soft btn-sm" onclick="openEditTaskModal(${t.id})">${SVG.edit} Edit</button>
         ${isArc ? `<button class="btn btn-primary btn-sm" onclick="restoreTask(${t.id})">Restore</button>` : (!doneToday ? `<button class="btn btn-soft btn-sm" onclick="markDone(${t.id})">${SVG.check} Done</button>` : '')}
         <button class="btn btn-soft btn-sm" onclick="deleteTask(${t.id})">${SVG.trash}</button>
@@ -3342,10 +3656,19 @@ function escapeHtml(s) { return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;'
 function copyText(id) { hapticTap(8); navigator.clipboard?.writeText(document.getElementById(id).textContent).then(() => showToast('Copied!')); }
 function shareTextToWhatsApp(id) { window.open(`https://wa.me/?text=${encodeURIComponent(document.getElementById(id).textContent)}`, '_blank'); }
 
+function renderBackupStatus() {
+  const box = document.getElementById('backupStatusBox'); if (!box) return;
+  const cloudOk = isCloudConfigured();
+  const lastBk = settings.lastBackupAt ? fmtStatsDateTime(settings.lastBackupAt) : 'अभी तक लोकल JSON बैकअप नहीं लिया गया';
+  box.innerHTML = `<b>डेटा सुरक्षा व बैकअप स्थिति:</b><br>• क्लाउड (Private GitHub Gist + Revision History): <b style="color:${cloudOk ? 'var(--ok)' : 'var(--danger)'};">${cloudOk ? 'सक्रिय (Auto-Sync)' : 'बंद (Local Only)'}</b><br>• अंतिम लोकल JSON बैकअप: <b>${escapeHtml(lastBk)}</b>`;
+}
 function exportBackup() {
-  const blob = new Blob([JSON.stringify({ tasks, feeLedger, expenseLedger, cashbook, customActs, localHolidays, chamberDirectory }, null, 2)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify({ tasks, feeLedger, expenseLedger, cashbook, customActs, localHolidays, chamberDirectory, clientPortfolios }, null, 2)], { type: 'application/json' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `ASR_Smart_Junior_Backup_${todayStr(0)}.json`; a.click();
-  showToast('Backup downloaded.');
+  settings.lastBackupAt = new Date().toISOString();
+  storeSet('sarthi_v3_settings', settings);
+  renderBackupStatus();
+  showToast('पूरा सुरक्षित JSON Backup डाउनलोड हो गया!');
 }
 function importBackup(ev) {
   const f = ev.target.files[0]; if (!f) return;
@@ -3415,6 +3738,7 @@ setInterval(updateTelemetryStrip, 1000);
 
 updateCloudBadge();
 updateTelemetryStrip();
+renderBackupStatus();
 refreshClientDropdowns();
 renderDashboard();
 renderClientInboxBanner();

@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.json" />
 <link rel="icon" type="image/png" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-192.png" />
-<link rel="stylesheet" href="style.css?v=22" />
+<link rel="stylesheet" href="style.css?v=23" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -72,83 +72,97 @@
       </div>
     </div>
 
+    <!-- CLEAN 2-KPI ROW (NO TOTAL FEES CLUTTER ON HOME — FEES STAY IN EACH CLIENT'S OWN SECTION!) -->
     <div class="kpi-grid no-print">
-      <div class="kpi-box tilt-3d" onclick="open7DayViewModal()">
+      <div class="kpi-box tilt-3d" onclick="document.getElementById('todayCauseListCard')?.scrollIntoView({behavior:'smooth'})">
         <span class="kpi-sheen"></span>
-        <div class="kpi-label"><span>Next 7 Working Days</span><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></div>
-        <div class="kpi-val" id="kpiCourt7">0</div>
-        <div class="kpi-sub" id="kpiOverdueSub">Date Pending: 0</div>
+        <div class="kpi-label"><span>आज की पेशियाँ (Today)</span><svg class="ico-svg sm" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg></div>
+        <div class="kpi-val" id="kpiTodayCount">0</div>
+        <div class="kpi-sub" id="kpiOverdueSub">All Dates Updated</div>
       </div>
-      <div class="kpi-box tilt-3d" onclick="openTab('accounts', document.querySelectorAll('nav button')[2])">
+      <div class="kpi-box tilt-3d" onclick="openClientStatsModal()">
         <span class="kpi-sheen"></span>
-        <div class="kpi-label"><span>Fees &amp; Exp Due</span><svg class="ico-svg sm" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
-        <div class="kpi-val" id="kpiDueAmt">₹0</div>
-        <div class="kpi-sub" id="kpiDueSub">Fee ₹0 • Exp ₹0</div>
+        <div class="kpi-label"><span>क्लाइंट स्टैटिस्टिक्स</span><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+        <div class="kpi-val" id="kpiStatsInstalled">0</div>
+        <div class="kpi-sub" id="kpiStatsViewsSub">ऐप इंस्टॉल • पोर्टल विज़िट देखें</div>
       </div>
     </div>
 
     <div class="quick-grid no-print">
-      <button class="q-tile highlight" onclick="openBulkModal()">
-        <span class="q-icon-badge"><svg class="ico-svg" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg></span>Bulk Cases
-      </button>
-      <button class="q-tile" onclick="openAddTaskModal('court')">
+      <button class="q-tile highlight" onclick="openAddTaskModal('court')">
         <span class="q-icon-badge"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M8 21h8"/><path d="M5 7l-2.5 6a3 3 0 0 0 5 0L5 7z"/><path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7z"/></svg></span>Add Case
       </button>
-      <button class="q-tile" onclick="jumpToAccounts('fees')">
-        <span class="q-icon-badge"><svg class="ico-svg" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M16 12h5.5"/><circle cx="16.5" cy="12" r="1"/></svg></span>Fees / Exp
+      <button class="q-tile" onclick="openBulkModal()">
+        <span class="q-icon-badge"><svg class="ico-svg" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg></span>Bulk OCR
+      </button>
+      <button class="q-tile" onclick="openClientStatsModal()">
+        <span class="q-icon-badge"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>Client Stats
       </button>
       <button class="q-tile" onclick="openDirectoryModal()">
         <span class="q-icon-badge"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>Directory
       </button>
     </div>
 
-    <!-- DEDICATED AI ASSISTANT LAUNCHER STRIP (SEPARATE FROM SEARCH!) -->
-    <div class="ai-banner-strip no-print">
-      <div style="min-width:0; flex:1;">
-        <div style="font-weight:800; font-size:0.9rem; color:var(--text-strong);">✦ AI Smart Junior (वॉइस व कानूनी सहायक)</div>
-        <div style="font-size:0.76rem; color:var(--muted);">बोलकर तारीख बदलें, कानूनी सलाह लें या केस दर्ज करें — सर्च से बिल्कुल अलग</div>
+    <div id="todayCourtStatusBox"></div>
+
+    <!-- 1. TODAY'S CAUSE LIST — ALWAYS VISIBLE RIGHT AT THE TOP OF HOME! -->
+    <div class="card today-hero-card" id="todayCauseListCard">
+      <div class="card-head">
+        <div>
+          <h2 style="margin-bottom:2px;"><svg class="ico-svg" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4"/><path d="M8 2.5v4"/><path d="M3 10h18"/></svg> आज की पेशियाँ (Today's List)</h2>
+          <div id="todayDateSubtitle" style="font-size:0.78rem; color:var(--primary); font-weight:700;"></div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-soft btn-sm" onclick="shareTodayListWhatsApp()">Share</button>
+          <button class="btn btn-primary btn-sm" onclick="openAddTaskModal('court')">+ Add</button>
+        </div>
       </div>
-      <div style="display:flex; gap:6px; flex-shrink:0;">
-        <button class="omni-btn omni-mic" style="border:1px solid var(--border); background:var(--surface);" id="omniMicBtn" onclick="toggleVoiceRecorder('omni')" title="Voice Command"><svg class="ico-svg" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 10.5a7 7 0 0 0 14 0"/><path d="M12 17.5V21.5"/><path d="M8.5 21.5h7"/></svg></button>
-        <button class="btn btn-primary btn-sm" onclick="openChatSheet()">AI खोलें</button>
-      </div>
+      <div id="todayCauseListBody"></div>
     </div>
 
-    <div id="todayCourtStatusBox"></div>
+    <!-- DYNAMIC ACTION ALERTS (ONLY RENDERED WHEN ACTUALLY PENDING — ZERO NOISE!) -->
     <div id="clientInboxBanner"></div>
     <div id="pendingDemandBox"></div>
     <div id="twoDayQueueBox"></div>
 
+    <!-- 2. UPCOMING 7 DAYS — CHRONOLOGICAL DATE-BY-DATE SCHEDULE! -->
     <div class="card" id="sevenDayCourtCard">
       <div class="card-head">
-        <h2><svg class="ico-svg" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4"/><path d="M8 2.5v4"/><path d="M3 10h18"/></svg> Next 7 Working Days Schedule</h2>
-        <button class="btn btn-primary btn-sm" onclick="open7DayViewModal()"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg> View Full List</button>
+        <div>
+          <h2 style="margin-bottom:2px;"><svg class="ico-svg" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4"/><path d="M8 2.5v4"/><path d="M3 10h18"/></svg> आने वाले 7 दिनों की तिथिवार सूची</h2>
+          <div id="sevenDayRangeSub" style="font-size:0.76rem; color:var(--muted); font-weight:700;"></div>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="open7DayViewModal()">Print / Full</button>
       </div>
-      <div id="sevenDayCourtPreview" style="font-size:0.94rem; line-height:1.62;"></div>
+      <div id="sevenDayCourtPreview"></div>
       <div class="row no-print" style="margin-top:14px;">
         <button class="btn btn-outline btn-sm" id="dailyCourtCalBtn" onclick="openDailyCourtInGoogleCal()"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> 5:00 PM Alarm</button>
-        <button class="btn btn-wa btn-sm" onclick="shareCourtListWhatsApp()"><svg class="ico-svg sm" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98"/><path d="M15.41 6.51l-6.82 3.98"/></svg> WhatsApp</button>
+        <button class="btn btn-wa btn-sm" onclick="shareCourtListWhatsApp()"><svg class="ico-svg sm" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98"/><path d="M15.41 6.51l-6.82 3.98"/></svg> 7-Day WhatsApp</button>
       </div>
     </div>
 
+    <!-- 3. DAILY ROUTINE & CLEAN CHAMBER TOOLS -->
     <div class="card no-print">
       <div class="card-head">
         <h2><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg> Daily Reminders &amp; Routine</h2>
-        <button class="btn btn-soft btn-sm" onclick="openAddTaskModal('medicine')"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg> Add</button>
+        <button class="btn btn-soft btn-sm" onclick="openAddTaskModal('medicine')">+ Add</button>
       </div>
       <div class="habit-grid" id="dailyHabitsList"></div>
     </div>
 
-    <!-- Quick Chamber Suite (3D Flip Visiting Cards + Doc Scan + Cloud Sync) -->
     <div class="card no-print">
-      <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5l8 3.5v6c0 5.2-3.4 9.2-8 10.5-4.6-1.3-8-5.3-8-10.5V6l8-3.5z"/></svg> Quick Chamber Suite</h2></div>
-      <div class="row" style="margin-bottom:10px;">
-        <button class="btn btn-primary btn-sm" onclick="openVisitingCardModal()"><svg class="ico-svg" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.8-1.6 2-2.2 3-2.2s2.2.6 3 2.2"/><path d="M14 9.5h4.5"/><path d="M14 13.5h3.5"/></svg> 3D Flip Cards</button>
-        <button class="btn btn-soft btn-sm" onclick="openFileScanModal()"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M14 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8.5z"/><path d="M14 2.5v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg> Scan Doc / PDF</button>
+      <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5l8 3.5v6c0 5.2-3.4 9.2-8 10.5-4.6-1.3-8-5.3-8-10.5V6l8-3.5z"/></svg> Chamber Tools</h2></div>
+      <div class="row" style="margin-bottom:9px;">
+        <button class="btn btn-accent btn-sm" onclick="openPortfolioManagerModal()">Multi-Case (3–7+)</button>
+        <button class="btn btn-primary btn-sm" onclick="openVisitingCardModal()">3D Flip Cards</button>
       </div>
       <div class="row">
-        <button class="btn btn-accent btn-sm" onclick="openPortfolioManagerModal()"><svg class="ico-svg sm" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg> Multi-Case Portfolios (3–7+)</button>
-        <button class="btn btn-outline btn-sm" onclick="openTab('settings', document.querySelectorAll('nav button')[4])"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg> Cloud &amp; Settings</button>
+        <button class="btn btn-soft btn-sm" onclick="openFileScanModal()">Scan Doc / PDF</button>
+        <button class="btn btn-outline btn-sm" onclick="openChatSheet()">✦ AI Smart Junior</button>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-top:11px; padding-top:10px; border-top:1px dashed var(--border);">
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">वॉइस आदेश से केस / तारीख अपडेट करें:</span>
+        <button class="omni-btn omni-mic" style="border:1px solid var(--border); background:var(--surface-soft); height:36px;" id="omniMicBtn" onclick="toggleVoiceRecorder('omni')" title="Voice Command"><svg class="ico-svg sm" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 10.5a7 7 0 0 0 14 0"/><path d="M12 17.5V21.5"/><path d="M8.5 21.5h7"/></svg> बोलें</button>
       </div>
     </div>
 
@@ -587,6 +601,7 @@
         <button class="btn btn-outline btn-sm" onclick="open2PMAlarmInGoogleCal()"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> Daily 2:00 PM Alarm</button>
         <button class="btn btn-outline btn-sm" onclick="openDailyCourtInGoogleCal()"><svg class="ico-svg" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4"/><path d="M8 2.5v4"/><path d="M3 10h18"/></svg> 5:00 PM Schedule Alarm</button>
       </div>
+      <div id="backupStatusBox" class="alert-box alert-blue" style="padding:10px 13px; font-size:0.82rem; margin-bottom:10px;"></div>
       <div class="row">
         <button class="btn btn-soft btn-sm" onclick="exportBackup()"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg> JSON Backup</button>
         <button class="btn btn-soft btn-sm" onclick="document.getElementById('importFile').click()"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 20h16"/></svg> Restore</button>
@@ -706,6 +721,25 @@
     <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;" />
     <div class="card-head" style="margin-bottom:8px;"><h2 style="font-size:0.96rem;">सक्रिय मल्टी-केस पोर्टफोलियो</h2></div>
     <div id="pmListBox"></div>
+  </div>
+</div>
+
+<!-- ==================== CLIENT APP INSTALL & VIEW STATISTICS MODAL ==================== -->
+<div class="modal-bg no-print" id="clientStatsModal">
+  <div class="modal-box" style="max-height:94vh;">
+    <div class="card-head">
+      <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg> क्लाइंट पोर्टल स्टैटिस्टिक्स</h2>
+      <div style="display:flex; gap:6px;">
+        <button class="btn btn-outline btn-sm" onclick="refreshClientStatsNow()">Refresh</button>
+        <button class="btn btn-soft btn-sm" onclick="closeModal('clientStatsModal')"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg> Close</button>
+      </div>
+    </div>
+    <p class="sub-note" style="margin-bottom:10px;">किस क्लाइंट / मुलजिम ने किस तारीख, दिन और कितने बजे <b>ऐप इंस्टॉल किया</b> और किस तारीख, दिन व समय पर <b>तारीख देखी (पोर्टल खोला)</b> — पूरा लाइव रिकॉर्ड।</p>
+
+    <div class="stat-grid-2" id="csStatsTopKpis"></div>
+
+    <input type="search" id="statsSearchInput" placeholder="क्लाइंट या मुकदमे का नाम खोजें..." oninput="renderClientStatsModal()" style="padding:9px 12px; font-size:0.86rem; margin-bottom:10px;" />
+    <div id="clientStatsListBox"></div>
   </div>
 </div>
 
@@ -1047,6 +1081,6 @@
   <button onclick="openTab('settings', this)"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
 </nav>
 
-<script src="app.js?v=22"></script>
+<script src="app.js?v=23"></script>
 </body>
 </html>
