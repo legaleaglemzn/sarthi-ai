@@ -6,10 +6,40 @@
 <meta name="theme-color" content="#F9F6F0" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
-<link rel="manifest" href="manifest.json" />
+<link id="mainAppManifestLink" rel="manifest" href="manifest.json" />
+<script>
+// DYNAMIC ASSOCIATE PWA MANIFEST: Installing from an Associate link bakes their exact URL so Home Screen launch ALWAYS stays in Associate Mode!
+(function injectDynamicAssocManifest() {
+  try {
+    if (location.search.indexOf('assoc=') === -1) return;
+    var baseHref = new URL('./', location.href).href;
+    var qs = new URLSearchParams(location.search);
+    var aid = qs.get('assoc') || 'associate';
+    var dynM = {
+      id: baseHref + 'index.html?assoc=' + aid,
+      name: 'Rajvardhan & Associates — Associate Desk',
+      short_name: 'Associate Desk',
+      description: 'Authorized Associate Advocate Chamber Desk — Rajvardhan And Associates',
+      start_url: location.href,
+      scope: baseHref,
+      display: 'standalone',
+      orientation: 'portrait',
+      background_color: '#F9F6F0',
+      theme_color: '#F9F6F0',
+      lang: 'hi-IN',
+      icons: [
+        { src: new URL('icon-192.png', location.href).href, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+        { src: new URL('icon-512.png', location.href).href, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+      ]
+    };
+    var lk = document.getElementById('mainAppManifestLink');
+    if (lk) lk.setAttribute('href', 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(dynM)));
+  } catch (e) {}
+})();
+</script>
 <link rel="icon" type="image/png" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-192.png" />
-<link rel="stylesheet" href="style.css?v=26" />
+<link rel="stylesheet" href="style.css?v=27" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -30,6 +60,22 @@
   <button class="btn btn-soft btn-sm" id="installBtn">Install</button>
 </div>
 
+<!-- ASSOCIATE LIVE SESSION BAR (ONLY SHOWN IN ASSOCIATE MODE) -->
+<div class="assoc-session-bar no-print" id="assocSessionBar">
+  <div style="min-width:0;">
+    <div id="assocBarTitle" style="font-size:0.86rem; line-height:1.2;">सहयोगी अधिवक्ता डेस्क (Associate Mode)</div>
+    <div id="assocBarSub" style="font-size:0.74rem; opacity:0.92; font-weight:700;">Live Permissions Active</div>
+  </div>
+  <div style="display:flex; gap:6px; flex-shrink:0;">
+    <button type="button" class="btn btn-soft btn-sm" style="min-height:30px; padding:4px 10px; font-size:0.75rem;" onclick="syncAssociateFromCloud(false)">↻ Sync</button>
+  </div>
+</div>
+
+<!-- ASSOCIATE PIN LOCK / INSTANT ACCESS REVOKED OVERLAY -->
+<div class="assoc-gate-overlay no-print" id="assocGateOverlay">
+  <div class="assoc-gate-card" id="assocGateCard"></div>
+</div>
+
 <!-- ==================== EXECUTIVE GLASS HEADER ==================== -->
 <header class="no-print">
   <div class="head-top">
@@ -41,14 +87,14 @@
       </div>
     </div>
     <div class="head-right">
-      <button class="ai-launch-pill" onclick="openChatSheet()" title="Dedicated AI Legal Assistant">✦ AI Junior</button>
+      <button class="ai-launch-pill" data-perm="act_use_ai" onclick="openChatSheet()" title="Dedicated AI Legal Assistant">✦ AI Junior</button>
       <button class="top-pill" id="fontBtn" onclick="cycleFontSize()" title="Font Size">A</button>
       <button class="top-pill" id="themeBtn" onclick="openThemeModal()" title="5 Curated Themes"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0 0 19 2 2 0 0 0 2-2 1.8 1.8 0 0 0-.45-1.2 1.8 1.8 0 0 1 1.35-3h2.1A4.5 4.5 0 0 0 21.5 11C21.5 6.2 17.2 2.5 12 2.5z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="11.5" cy="7.5" r="1"/><circle cx="16" cy="9.5" r="1"/></svg></button>
     </div>
   </div>
 
   <!-- 100% PURE CASE & RECORD SEARCH BAR (COMPLETELY SEPARATE FROM AI!) -->
-  <div class="pure-search-bar">
+  <div class="pure-search-bar" data-perm-any="view_cases,view_fees,view_library">
     <svg class="ico-svg sm" style="color:var(--muted);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="M20 20l-3.8-3.8"/></svg>
     <input type="search" id="globalSearchInput" placeholder="मुकदमा, पक्षकार, मुलजिम, धारा, थाना, अपराध सं. या कोर्ट खोजें..." oninput="runPureGlobalSearch()" onkeydown="if(event.key==='Enter') executeGlobalSearchJump()" />
     <button type="button" class="search-clear-btn" id="globalSearchClear" onclick="clearGlobalSearch()" title="Clear">×</button>
@@ -73,17 +119,18 @@
       <div class="tel-pills">
         <span class="tel-chip" id="telPortalsCount">Portals: 0</span>
         <span class="tel-chip" id="telSyncState">Local</span>
-        <button type="button" class="btn btn-soft btn-sm" style="min-height:28px; padding:3px 9px; font-size:0.71rem;" onclick="forceSyncAllPortalsNow()">Sync All</button>
+        <button type="button" class="btn btn-soft btn-sm principal-only" style="min-height:28px; padding:3px 9px; font-size:0.71rem;" onclick="forceSyncAllPortalsNow()">Sync All</button>
       </div>
     </div>
 
     <!-- HOME SCREEN TAB BAR: DASHBOARD | DEDICATED ALL-CLIENTS LIVE STATISTICS -->
     <div class="home-mode-bar no-print">
       <button type="button" class="home-mode-btn active" id="homeModeDashBtn" onclick="switchHomeSubView('dashboard')">🏠 आज का डैशबोर्ड</button>
-      <button type="button" class="home-mode-btn" id="homeModeStatsBtn" onclick="switchHomeSubView('stats')">📊 क्लाइंट स्टैटिस्टिक्स</button>
+      <button type="button" class="home-mode-btn" id="homeModeStatsBtn" data-perm="view_stats" onclick="switchHomeSubView('stats')">📊 क्लाइंट स्टैटिस्टिक्स</button>
     </div>
 
     <div id="home-view-dashboard">
+      <div id="assocDashRestrNote" class="assoc-restricted-box" style="display:none;">होम डैशबोर्ड देखने की अनुमति अभी बंद है। नीचे दिए गए अनुमत टैब का उपयोग करें।</div>
     <!-- CLEAN 2-KPI ROW (NO TOTAL FEES CLUTTER ON HOME — FEES STAY IN EACH CLIENT'S OWN SECTION!) -->
     <div class="kpi-grid no-print">
       <div class="kpi-box tilt-3d" onclick="document.getElementById('todayCauseListCard')?.scrollIntoView({behavior:'smooth'})">
@@ -92,7 +139,7 @@
         <div class="kpi-val" id="kpiTodayCount">0</div>
         <div class="kpi-sub" id="kpiOverdueSub">All Dates Updated</div>
       </div>
-      <div class="kpi-box tilt-3d" onclick="switchHomeSubView('stats')">
+      <div class="kpi-box tilt-3d" data-perm="view_stats" onclick="switchHomeSubView('stats')">
         <span class="kpi-sheen"></span>
         <div class="kpi-label"><span>क्लाइंट स्टैटिस्टिक्स</span><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
         <div class="kpi-val" id="kpiStatsInstalled">0</div>
@@ -101,16 +148,16 @@
     </div>
 
     <div class="quick-grid no-print">
-      <button class="q-tile highlight" onclick="openAddTaskModal('court')">
+      <button class="q-tile highlight" data-perm="act_add_case" onclick="openAddTaskModal('court')">
         <span class="q-icon-badge"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M8 21h8"/><path d="M5 7l-2.5 6a3 3 0 0 0 5 0L5 7z"/><path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7z"/></svg></span>Add Case
       </button>
-      <button class="q-tile" onclick="openBulkModal()">
+      <button class="q-tile" data-perm="act_add_case" onclick="openBulkModal()">
         <span class="q-icon-badge"><svg class="ico-svg" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg></span>Bulk OCR
       </button>
-      <button class="q-tile" onclick="switchHomeSubView('stats')">
+      <button class="q-tile" data-perm="view_stats" onclick="switchHomeSubView('stats')">
         <span class="q-icon-badge"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>Client Stats
       </button>
-      <button class="q-tile" onclick="openDirectoryModal()">
+      <button class="q-tile" data-perm="view_directory" onclick="openDirectoryModal()">
         <span class="q-icon-badge"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>Directory
       </button>
     </div>
@@ -130,7 +177,7 @@
             <button type="button" class="today-sort-btn" id="todaySortCourtBtn" onclick="setTodaySortMode('court')">कोर्ट-वार</button>
           </div>
           <button class="btn btn-soft btn-sm" onclick="shareTodayListWhatsApp()">Share</button>
-          <button class="btn btn-primary btn-sm" onclick="openAddTaskModal('court')">+ Add</button>
+          <button class="btn btn-primary btn-sm" data-perm="act_add_case" onclick="openAddTaskModal('court')">+ Add</button>
         </div>
       </div>
       <div id="todayCauseListBody"></div>
@@ -167,21 +214,24 @@
       <div class="habit-grid" id="dailyHabitsList"></div>
     </div>
 
-    <div class="card no-print">
+    <div class="card no-print" id="chamberToolsCard">
       <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5l8 3.5v6c0 5.2-3.4 9.2-8 10.5-4.6-1.3-8-5.3-8-10.5V6l8-3.5z"/></svg> Chamber Tools</h2></div>
+      <div class="principal-only" style="margin-bottom:9px;">
+        <button class="btn btn-primary btn-full btn-sm" onclick="openAssociateManagerModal()">👥 सहयोगी अधिवक्ता प्रबंधन (10+ Associate Advocates) <span id="assocCountBadge"></span></button>
+      </div>
       <div class="row" style="margin-bottom:9px;">
-        <button class="btn btn-accent btn-sm" onclick="openPortfolioManagerModal()">Multi-Case (3–7+)</button>
+        <button class="btn btn-accent btn-sm" data-perm="act_manage_portfolio" onclick="openPortfolioManagerModal()">Multi-Case (3–7+)</button>
         <button class="btn btn-primary btn-sm" onclick="openVisitingCardModal()">3D Flip Cards</button>
       </div>
       <div class="row" style="margin-bottom:9px;">
-        <button class="btn btn-soft btn-sm" onclick="openAnalyticsModal()">Monthly Analytics</button>
-        <button class="btn btn-soft btn-sm" onclick="openTrashModal()">Trash (30d) <span id="trashCntBadge"></span></button>
+        <button class="btn btn-soft btn-sm" data-perm="view_analytics" onclick="openAnalyticsModal()">Monthly Analytics</button>
+        <button class="btn btn-soft btn-sm" data-perm="act_delete_case" onclick="openTrashModal()">Trash (30d) <span id="trashCntBadge"></span></button>
       </div>
       <div class="row">
-        <button class="btn btn-soft btn-sm" onclick="openFileScanModal()">Scan Doc / PDF</button>
-        <button class="btn btn-outline btn-sm" onclick="openChatSheet()">✦ AI Smart Junior</button>
+        <button class="btn btn-soft btn-sm" data-perm="act_use_ai" onclick="openFileScanModal()">Scan Doc / PDF</button>
+        <button class="btn btn-outline btn-sm" data-perm="act_use_ai" onclick="openChatSheet()">✦ AI Smart Junior</button>
       </div>
-      <div style="display:flex; align-items:center; justify-content:space-between; margin-top:11px; padding-top:10px; border-top:1px dashed var(--border);">
+      <div data-perm="act_use_ai" style="display:flex; align-items:center; justify-content:space-between; margin-top:11px; padding-top:10px; border-top:1px dashed var(--border);">
         <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">वॉइस आदेश से केस / तारीख अपडेट करें:</span>
         <button class="omni-btn omni-mic" style="border:1px solid var(--border); background:var(--surface-soft); height:36px;" id="omniMicBtn" onclick="toggleVoiceRecorder('omni')" title="Voice Command"><svg class="ico-svg sm" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 10.5a7 7 0 0 0 14 0"/><path d="M12 17.5V21.5"/><path d="M8.5 21.5h7"/></svg> बोलें</button>
       </div>
@@ -227,9 +277,9 @@
       <div class="card-head">
         <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M8 21h8"/><path d="M5 7l-2.5 6a3 3 0 0 0 5 0L5 7z"/><path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7z"/></svg> Cases &amp; Advocate Diary</h2>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button class="btn btn-accent btn-sm" onclick="openPortfolioManagerModal()">Multi-Case</button>
-          <button class="btn btn-outline btn-sm" onclick="openBulkModal()">Bulk OCR</button>
-          <button class="btn btn-primary btn-sm" onclick="openAddTaskModal('court')"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg> Add Case</button>
+          <button class="btn btn-accent btn-sm" data-perm="act_manage_portfolio" onclick="openPortfolioManagerModal()">Multi-Case</button>
+          <button class="btn btn-outline btn-sm" data-perm="act_add_case" onclick="openBulkModal()">Bulk OCR</button>
+          <button class="btn btn-primary btn-sm" data-perm="act_add_case" onclick="openAddTaskModal('court')"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg> Add Case</button>
         </div>
       </div>
 
@@ -258,12 +308,12 @@
     <div id="lastReceiptBox"></div>
 
     <div class="kpi-grid">
-      <div class="kpi-box tilt-3d" style="padding:15px;">
+      <div class="kpi-box tilt-3d" data-perm="view_fees" style="padding:15px;">
         <div class="kpi-label"><span>Professional Fees</span><svg class="ico-svg sm" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M16 12h5.5"/><circle cx="16.5" cy="12" r="1"/></svg></div>
         <div class="kpi-val" id="statFeePending" style="font-size:1.38rem; color:var(--danger);">₹0 Due</div>
         <div class="kpi-sub" id="statFeeRec">Received: ₹0</div>
       </div>
-      <div class="kpi-box tilt-3d" style="padding:15px;">
+      <div class="kpi-box tilt-3d" data-perm="view_expenses" style="padding:15px;">
         <div class="kpi-label"><span>Case Expenses</span><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M5 2.5h14v19l-2.5-1.8L14 21.5l-2-1.8-2 1.8-2.5-1.8L5 21.5v-19z"/><path d="M8.5 8h7"/><path d="M8.5 12h7"/><path d="M8.5 16h4"/></svg></div>
         <div class="kpi-val" id="statExpDue" style="font-size:1.38rem; color:var(--primary);">₹0 Due</div>
         <div class="kpi-sub" id="statExpRec">Recovered: ₹0</div>
@@ -272,14 +322,15 @@
 
     <div class="card">
       <div class="seg-bar">
-        <button class="seg-btn active" id="segFeesBtn" onclick="switchAccountSub('fees', this)">Fees</button>
-        <button class="seg-btn" id="segExpBtn" onclick="switchAccountSub('expenses', this)">Expenses</button>
-        <button class="seg-btn" id="segIncBtn" onclick="switchAccountSub('income', this)">Chamber Cash</button>
-        <button class="seg-btn" id="segStmtBtn" onclick="switchAccountSub('statement', this)">Statement</button>
+        <button class="seg-btn active" id="segFeesBtn" data-perm="view_fees" onclick="switchAccountSub('fees', this)">Fees</button>
+        <button class="seg-btn" id="segExpBtn" data-perm="view_expenses" onclick="switchAccountSub('expenses', this)">Expenses</button>
+        <button class="seg-btn" id="segIncBtn" data-perm="view_cashbook" onclick="switchAccountSub('income', this)">Chamber Cash</button>
+        <button class="seg-btn" id="segStmtBtn" data-perm-any="view_fees,view_expenses" onclick="switchAccountSub('statement', this)">Statement</button>
       </div>
 
       <!-- PART A: RECORD CLIENT FEE -->
       <div id="acc-sub-fees">
+        <div id="feeAddFormWrap" data-perm="act_add_fee">
         <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M16 12h5.5"/><circle cx="16.5" cy="12" r="1"/></svg> Record Client Fee (फीस)</h2></div>
         <label>Select Client / Case (क्लाइंट चुनें या Miscellaneous चुनें)</label>
         <select id="feeClientSelect" onchange="onFeeClientSelectChange()">
@@ -329,6 +380,7 @@
         </div>
         <button class="btn btn-primary btn-full" onclick="addFeeEntry()"><svg class="ico-svg sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Save Fee Entry</button>
 
+        </div>
         <hr style="border:none; border-top:1px solid var(--border); margin:20px 0;" />
         <div class="card-head"><h2>Client Fee Ledger</h2></div>
         <div id="feeListBox"></div>
@@ -336,6 +388,7 @@
 
       <!-- PART B: RECORD CASE EXPENSE -->
       <div id="acc-sub-expenses" style="display:none;">
+        <div id="expAddFormWrap" data-perm="act_manage_expense">
         <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M5 2.5h14v19l-2.5-1.8L14 21.5l-2-1.8-2 1.8-2.5-1.8L5 21.5v-19z"/><path d="M8.5 8h7"/><path d="M8.5 12h7"/><path d="M8.5 16h4"/></svg> Record Case Expense (तिथिवार खर्चा)</h2></div>
         <label>Select Client / Case (क्लाइंट चुनें या Miscellaneous चुनें)</label>
         <select id="expClientSelect" onchange="onExpClientSelectChange()">
@@ -378,6 +431,7 @@
         </div>
         <button class="btn btn-primary btn-full" onclick="addExpenseEntry()"><svg class="ico-svg sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Save Expense Entry</button>
 
+        </div>
         <hr style="border:none; border-top:1px solid var(--border); margin:20px 0;" />
         <div class="card-head"><h2>Date-Wise Expense Ledger</h2></div>
         <div id="expenseListBox"></div>
@@ -391,6 +445,7 @@
           <div class="kpi-box" style="padding:13px;"><div class="kpi-label"><span>Total Income</span></div><div class="kpi-val" id="cbTotalIn" style="font-size:1.3rem; color:var(--ok);">₹0</div></div>
           <div class="kpi-box" style="padding:13px;"><div class="kpi-label"><span>Office Expenses</span></div><div class="kpi-val" id="cbTotalOut" style="font-size:1.3rem; color:var(--danger);">₹0</div></div>
         </div>
+        <div id="cbAddFormWrap" data-perm="act_manage_cashbook">
         <div class="row">
           <div><label>Entry Type</label><select id="cbType"><option value="in">Income Received (आमदनी)</option><option value="out">Office Expense (दफ़्तर खर्चा)</option></select></div>
           <div><label>Date</label><input type="date" id="cbDate" /></div>
@@ -400,6 +455,7 @@
           <div><label>Amount (₹)</label><input type="number" id="cbAmt" placeholder="1000" /></div>
         </div>
         <button class="btn btn-primary btn-full" onclick="addCashbookEntry()"><svg class="ico-svg sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Record Entry</button>
+        </div>
         <hr style="border:none; border-top:1px solid var(--border); margin:18px 0;" />
         <div id="cashbookListBox"></div>
       </div>
@@ -523,8 +579,32 @@
       </div>
     </div>
 
+    <!-- ASSOCIATE ADVOCATE SELF INFO CARD (VISIBLE ONLY TO ASSOCIATE ADVOCATES) -->
+    <div class="card assoc-only" id="assocSelfSettingsCard">
+      <div class="card-head">
+        <h2>👥 आपकी सहयोगी अधिवक्ता प्रोफ़ाइल</h2>
+        <span class="pill-tag saved" id="assocSelfStatusPill">Active</span>
+      </div>
+      <div id="assocSelfDetailsBox"></div>
+      <div class="row" style="margin-top:12px;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="syncAssociateFromCloud(false)">↻ Sync Latest Permissions</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="testPhoneNotification()">Test Bell &amp; Alert</button>
+      </div>
+      <button type="button" class="btn btn-danger btn-full btn-sm" style="margin-top:10px;" onclick="logoutAssociateSession()">लॉगआउट / सत्र समाप्त करें</button>
+    </div>
+
+    <!-- PRINCIPAL ASSOCIATE ADVOCATE MANAGER CARD (PRINCIPAL ONLY) -->
+    <div class="card principal-only" id="principalAssocCard">
+      <div class="card-head">
+        <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> सहयोगी अधिवक्ता प्रबंधन (10+ Associates)</h2>
+        <span class="pill-tag saved" id="settingsAssocCntPill">0 Active</span>
+      </div>
+      <p class="sub-note">10 से अधिक सहयोगी अधिवक्ता (Associate Advocates) जोड़ें, प्रत्येक के लिए 26 अधिकारों में से अपनी मर्ज़ी से टिक/अनटिक करें, उनके फोन पर ऐप इंस्टॉल कराएँ और जब चाहें 1 सेकंड में अधिकार बदलें या वापस लें।</p>
+      <button type="button" class="btn btn-primary btn-full" onclick="openAssociateManagerModal()">👥 सहयोगी अधिवक्ता जोड़ें / अधिकार नियंत्रित करें</button>
+    </div>
+
     <!-- Unified PIN-Protected Admin Cloud & System Vault -->
-    <div class="card">
+    <div class="card principal-only" id="principalVaultCard">
       <div class="card-head">
         <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5l8 3.5v6c0 5.2-3.4 9.2-8 10.5-4.6-1.3-8-5.3-8-10.5V6l8-3.5z"/></svg> Admin Cloud &amp; System Vault</h2>
         <span id="lockBadge" class="pill-tag">Unlocked</span>
@@ -610,7 +690,7 @@
     </div>
 
     <!-- Chamber Profile, UPI ID, Reminder Sound & Backup -->
-    <div class="card">
+    <div class="card principal-only" id="principalProfileCard">
       <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.8-1.6 2-2.2 3-2.2s2.2.6 3 2.2"/><path d="M14 9.5h4.5"/><path d="M14 13.5h3.5"/></svg> Chamber Card, UPI QR, Bell Sound &amp; Backup</h2></div>
       <div class="row">
         <div><label>Advocate Name</label><input type="text" id="vcAdvName" placeholder="Adv. Ankur S. Rajvardhan" /></div>
@@ -720,13 +800,14 @@
 
     <div class="seg-bar" style="margin-bottom:12px;">
       <button type="button" class="seg-btn active" id="csModeSingleBtn" onclick="setClientShareMode('single')">1 केस (15–20+ मुलजिम भी)</button>
-      <button type="button" class="seg-btn" id="csModePortfolioBtn" onclick="setClientShareMode('portfolio')">मल्टी-केस पोर्टफोलियो (3–7+ केस)</button>
+      <button type="button" class="seg-btn" id="csModePortfolioBtn" data-perm="act_manage_portfolio" onclick="setClientShareMode('portfolio')">मल्टी-केस पोर्टफोलियो (3–7+ केस)</button>
     </div>
 
     <div id="csPortfolioPicker" style="display:none; margin-bottom:10px;"></div>
     <div id="csAccusedBanner" style="margin-bottom:10px;"></div>
     <div id="csSyncStatus" class="status-line" style="margin:0 0 10px 0; font-weight:700;"></div>
 
+    <div class="principal-only">
     <div class="row">
       <div>
         <label>Chamber UPI ID (क्लाइंट पेमेंट QR हेतु)</label>
@@ -744,6 +825,7 @@
     </label>
 
     <button class="btn btn-outline btn-full btn-sm" style="margin-bottom:10px;" onclick="publishSingleCaseToCloud(false)"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg> Update Live Now (सभी चुने केस व UPI सिंक करें)</button>
+    </div>
 
     <div class="client-share-qr" id="csQrBox"></div>
     <input type="text" id="csLinkInput" readonly style="font-size:0.8rem;" />
@@ -813,6 +895,7 @@
 
     <div class="official-thread" id="omThreadBox"></div>
 
+    <div id="omComposerWrap" data-perm="act_send_notice">
     <label>Quick Professional Chamber Notice Templates:</label>
     <div class="chips" style="margin-top:4px; margin-bottom:10px;">
       <button type="button" class="chip" onclick="fillOfficialTemplate('आगामी नियत तिथि पर सुबह 10:30 बजे मूल आधार कार्ड एवं मुकदमे के समस्त आवश्यक कागजात सहित चैंबर पर अनिवार्य रूप से उपस्थित हों।')">10:30 AM उपस्थिति</button>
@@ -825,6 +908,7 @@
     <div class="row">
       <button class="btn btn-primary" id="omSendBtn" onclick="sendOfficialNoticeToClient()"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg> Send Official Notice</button>
       <button class="btn btn-soft" style="flex:0.55;" onclick="copyOfficialMsgProof()">Copy Proof</button>
+    </div>
     </div>
   </div>
 </div>
@@ -902,6 +986,7 @@
   <div class="modal-box" style="max-height:92vh;">
     <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Chamber &amp; Court Directory</h2><button class="btn btn-soft btn-sm" onclick="closeModal('directoryModal')"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg> Close</button></div>
     <input type="search" id="dirSearchInput" placeholder="Search Peshkar, Clerk, Client, Advocate..." oninput="renderDirectory()" />
+<div class="principal-only">
     <div class="row">
       <div><input type="text" id="dirName" placeholder="Name (e.g., Peshkar CJM)" /></div>
       <div><select id="dirRole"><option value="Court Staff">Court Staff / Peshkar</option><option value="Advocate">Advocate</option><option value="Client">Client</option><option value="Clerk / Typist">Clerk / Typist</option></select></div>
@@ -909,6 +994,7 @@
     <div class="row">
       <div><input type="tel" id="dirPhone" placeholder="10-digit Mobile" /></div>
       <div style="flex:0.7;"><button class="btn btn-primary btn-full" style="height:46px;" onclick="addDirContact()">+ Save</button></div>
+    </div>
     </div>
     <div id="directoryListBox" style="margin-top:10px;"></div>
   </div>
@@ -1110,7 +1196,7 @@
   <div class="modal-box">
     <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg> Case Offline Files Locker</h2><button class="btn btn-soft btn-sm" onclick="closeModal('caseDocsModal')"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg></button></div>
     <p id="caseDocsTitle" style="font-weight:800; margin-top:0;"></p>
-    <input type="file" id="caseDocUpload" accept="image/*,.pdf" onchange="saveCaseDocOffline(event)" />
+    <input type="file" id="caseDocUpload" data-perm="act_manage_files" accept="image/*,.pdf" onchange="saveCaseDocOffline(event)" />
     <div id="caseDocsList"></div>
   </div>
 </div>
@@ -1145,6 +1231,7 @@
     </div>
     <p id="witCaseTitle" style="font-weight:800; margin:0 0 8px 0;"></p>
     <div id="witProgressSummary" class="alert-box alert-blue" style="padding:9px 12px; font-size:0.83rem; margin-bottom:10px;"></div>
+    <div id="witAddFormWrap" data-perm="act_manage_witness">
     <div class="row">
       <div style="flex:0.55;">
         <label>Code</label>
@@ -1174,6 +1261,7 @@
       </div>
     </div>
     <button class="btn btn-primary btn-full btn-sm" style="margin-bottom:14px;" onclick="addWitnessToCase()">+ Add Witness</button>
+    </div>
     <div id="witnessListBox"></div>
   </div>
 </div>
@@ -1186,7 +1274,7 @@
       <button class="btn btn-soft btn-sm" onclick="closeVoiceNoteModal()"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg> Close</button>
     </div>
     <p id="vnCaseTitle" style="font-weight:800; margin:0 0 8px 0;"></p>
-    <div class="vn-rec-box">
+    <div class="vn-rec-box" data-perm="act_manage_files">
       <input type="text" id="vnLabelInput" placeholder="नोट का शीर्षक (वैकल्पिक, जैसे: कोर्ट से निकलते हुए मुख्य बात)" style="margin-bottom:8px; padding:9px 11px; font-size:0.86rem;" />
       <div class="vn-timer" id="vnTimerDisplay">00:00 / 00:45</div>
       <div style="font-size:0.78rem; color:var(--muted); margin-bottom:10px;">100% ऑफलाइन सेव होगा — बिना इंटरनेट भी कभी भी सुन सकते हैं।</div>
@@ -1224,6 +1312,93 @@
   </div>
 </div>
 
+
+<!-- ==================== ASSOCIATE ADVOCATE MANAGER MODAL (10+ ASSOCIATES) ==================== -->
+<div class="modal-bg no-print" id="associateManagerModal">
+  <div class="modal-box" style="max-height:94vh;">
+    <div class="card-head">
+      <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> सहयोगी अधिवक्ता (Associate Advocates)</h2>
+      <div style="display:flex; gap:6px;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="openAssociateEditorModal(null)">+ नया सहयोगी</button>
+        <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('associateManagerModal')">✕</button>
+      </div>
+    </div>
+    <div id="assocMgrCloudWarn"></div>
+    <p class="sub-note" style="margin-bottom:10px;">प्रत्येक सहयोगी अधिवक्ता के लिए अलग-अलग <b>26 अधिकार (12 देखने के + 14 काम करने के)</b> टिक/अनटिक करें। बदलाव करते ही <b>रियल-टाइम में</b> उनके फोन पर लागू हो जाएगा।</p>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; flex-wrap:wrap;">
+      <span class="pill-tag saved" id="assocMgrSlotPill">0 / 15 सहयोगी स्लॉट</span>
+      <button type="button" class="btn btn-outline btn-sm" onclick="syncAllAssociatesNow()">↻ सभी सहयोगियों को अभी सिंक करें</button>
+    </div>
+    <div id="associateListBox"></div>
+  </div>
+</div>
+
+<!-- ==================== ADD / EDIT ASSOCIATE & 26 GRANULAR PERMISSIONS MODAL ==================== -->
+<div class="modal-bg no-print" id="assocEditorModal">
+  <div class="modal-box" style="max-height:95vh;">
+    <div class="card-head">
+      <h2 id="assocEditorHeading">नया सहयोगी अधिवक्ता जोड़ें</h2>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('assocEditorModal')">✕ Close</button>
+    </div>
+    <div class="row">
+      <div><label>सहयोगी अधिवक्ता का नाम *</label><input type="text" id="aeName" placeholder="e.g., Adv. Rohit Sharma" /></div>
+      <div><label>पद / भूमिका (Designation)</label><input type="text" id="aeRole" placeholder="Associate Advocate" /></div>
+    </div>
+    <div class="row">
+      <div><label>WhatsApp मोबाइल नंबर</label><input type="tel" id="aePhone" placeholder="98XXXXXXXX" /></div>
+      <div><label>सुरक्षा PIN (वैकल्पिक — 4 अंक)</label><input type="text" id="aePin" maxlength="6" placeholder="e.g., 4321" /></div>
+    </div>
+
+    <label>त्वरित अधिकार प्रीसेट (Quick Presets — नीचे हर एक टिक बदल सकते हैं):</label>
+    <div class="chips" style="margin-top:2px; margin-bottom:12px;">
+      <button type="button" class="chip" onclick="applyAssocPreset('clerk')">सिर्फ़ तारीख व डायरी</button>
+      <button type="button" class="chip" onclick="applyAssocPreset('active')">सक्रिय सहयोगी (केस+तारीख+पोर्टल)</button>
+      <button type="button" class="chip" onclick="applyAssocPreset('senior')">सीनियर सहयोगी (फीस सहित)</button>
+      <button type="button" class="chip" onclick="applyAssocPreset('all')">सभी 26 टिक करें</button>
+      <button type="button" class="chip" onclick="applyAssocPreset('none')">सब हटाएँ (Blank)</button>
+    </div>
+
+    <div id="assocPermsCheckboxesArea"></div>
+
+    <div class="row" style="margin-top:12px;">
+      <button type="button" class="btn btn-primary" id="aeSaveBtn" onclick="saveAssociateFromEditor()">✔ सेव करें व तुरंत रियल-टाइम लागू करें</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SHARE & INSTALL ASSOCIATE APP MODAL ==================== -->
+<div class="modal-bg no-print" id="assocShareModal">
+  <div class="modal-box" style="max-height:92vh;">
+    <div class="card-head">
+      <h2>📲 सहयोगी के फोन में ऐप इंस्टॉल कराएँ</h2>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('assocShareModal')">✕ Close</button>
+    </div>
+    <p id="asAssocTitle" style="font-weight:800; margin:0 0 6px 0;"></p>
+    <div id="asSyncInfo" class="alert-box alert-green" style="padding:10px 12px; font-size:0.83rem; margin-bottom:10px;"></div>
+    <div class="client-share-qr" id="asQrBox"></div>
+    <input type="text" id="asLinkInput" readonly style="font-size:0.8rem;" />
+    <div class="row" style="margin-bottom:8px;">
+      <button type="button" class="btn btn-wa btn-sm" onclick="sendAssocInviteWA()">WhatsApp पर भेजें</button>
+      <button type="button" class="btn btn-soft btn-sm" onclick="copyAssocInviteLink()">लिंक कॉपी करें</button>
+    </div>
+    <div class="row">
+      <button type="button" class="btn btn-primary btn-sm" onclick="previewAssocDesk()">👁 अधिकार टेस्ट / प्रीव्यू खोलें</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ASSOCIATE ACTIVITY AUDIT LOG MODAL ==================== -->
+<div class="modal-bg no-print" id="assocAuditModal">
+  <div class="modal-box" style="max-height:92vh;">
+    <div class="card-head">
+      <h2 id="aaTitle">सहयोगी कार्य इतिहास (Audit Log)</h2>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('assocAuditModal')">✕ Close</button>
+    </div>
+    <p class="sub-note" style="margin-bottom:10px;">इस सहयोगी अधिवक्ता द्वारा किए गए हर बदलाव (तारीख, केस, फीस, नोटिस आदि) का सटीक समय-वार रिकॉर्ड:</p>
+    <div id="assocAuditListBox"></div>
+  </div>
+</div>
+
 <div class="modal-bg center no-print" id="exitConfirmModal">
   <div class="modal-box" style="text-align:center;">
     <div style="color:var(--primary); margin-bottom:8px;"><svg class="ico-svg lg" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M8 21h8"/><path d="M5 7l-2.5 6a3 3 0 0 0 5 0L5 7z"/><path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7z"/></svg></div>
@@ -1239,12 +1414,12 @@
 <!-- ==================== SLEEK FLOATING GLASS NAVIGATION ==================== -->
 <nav class="no-print">
   <button class="active" onclick="openTab('home', this)"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg><span>Home</span></button>
-  <button onclick="openTab('cases', this)"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M8 21h8"/><path d="M5 7l-2.5 6a3 3 0 0 0 5 0L5 7z"/><path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7z"/></svg><span>Cases</span></button>
-  <button onclick="openTab('accounts', this)"><svg class="ico-svg" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M16 12h5.5"/><circle cx="16.5" cy="12" r="1"/></svg><span>Fees &amp; Exp</span></button>
-  <button onclick="openTab('library', this)"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg><span>Acts &amp; Cal</span></button>
+  <button id="navBtnCases" data-perm="view_cases" onclick="openTab('cases', this)"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M8 21h8"/><path d="M5 7l-2.5 6a3 3 0 0 0 5 0L5 7z"/><path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7z"/></svg><span>Cases</span></button>
+  <button id="navBtnAccounts" data-perm-any="view_fees,view_expenses,view_cashbook" onclick="openTab('accounts', this)"><svg class="ico-svg" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M16 12h5.5"/><circle cx="16.5" cy="12" r="1"/></svg><span>Fees &amp; Exp</span></button>
+  <button id="navBtnLibrary" data-perm="view_library" onclick="openTab('library', this)"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg><span>Acts &amp; Cal</span></button>
   <button onclick="openTab('settings', this)"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
 </nav>
 
-<script src="app.js?v=26"></script>
+<script src="app.js?v=27"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v26.0 — STEP A + B)
+   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v27.0 — STEP A + B)
    Creation Of Rajvardhan And Associates
    - Step A: 3D Tilt/Gyro, 180° 3D Flip Visiting Cards (4 Designs + vCard QR),
              Soft Haptics, UPI QR in Statements, 1-Tap Court Drafts & Vakalatnama,
@@ -62,8 +62,11 @@ function storeGet(k, defVal) {
   catch (e) { return (k in memFallback) ? memFallback[k] : defVal; }
 }
 function storeSet(k, val) {
-  memFallback[k] = val;
-  try { localStorage.setItem(k, JSON.stringify(val)); } catch (e) {}
+  const safeKey = (typeof assocSession !== 'undefined' && assocSession && assocSession.isAssociate && k !== 'asr_v27_assoc_session_vault')
+    ? ('assoc_sb_' + (assocSession.assocId || 'tmp') + '_' + k)
+    : k;
+  memFallback[safeKey] = val;
+  try { localStorage.setItem(safeKey, JSON.stringify(val)); } catch (e) {}
 }
 
 let settings = storeGet('sarthi_v3_settings', {
@@ -131,6 +134,10 @@ let trashBin = storeGet('asr_v25_trash', []);
 let todaySortMode = storeGet('asr_v25_today_sort', 'time');
 let activeWitnessCaseId = null, activeVnCaseId = null, vnRecorder = null, vnStream = null, vnChunks = [], vnTimerInt = null, vnSeconds = 0;
 let homeSubView = 'dashboard', homeStatsFilter = 'all', advInboxSseList = [];
+let associates = storeGet('asr_v27_associates', []);
+let assocSession = null, assocSseSource = null, principalAssocSseList = [];
+let editingAssocId = null, sharingAssocId = null, assocCloudParams = null, assocPinUnlocked = false;
+let assocActionLastTsMap = storeGet('asr_v27_assoc_ts', {});
 let ntfyLastTsMap = storeGet('asr_v18_ntfy_ts', {});
 
 // ==================== 3. INDEXEDDB VAULT (v2) ====================
@@ -383,7 +390,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     _swRefreshing = true;
     location.reload();
   });
-  navigator.serviceWorker.register('./sw.js?v=26', { updateViaCache: 'none' }).then(async (reg) => {
+  navigator.serviceWorker.register('./sw.js?v=27', { updateViaCache: 'none' }).then(async (reg) => {
     try { reg.update(); } catch (e) {}
     try {
       if ('periodicSync' in reg) {
@@ -678,7 +685,7 @@ function buildChamberSnapshotObj() {
   return {
     version: 18,
     updatedAt: new Date().toISOString(),
-    tasks, feeLedger, expenseLedger, cashbook, customActs, localHolidays, chamberDirectory, clientPortfolios, trashBin,
+    tasks, feeLedger, expenseLedger, cashbook, customActs, localHolidays, chamberDirectory, clientPortfolios, trashBin, associates,
     vcAdvName: settings.vcAdvName, vcRole: settings.vcRole, vcPhone: settings.vcPhone, vcUpi: settings.vcUpi, vcAddr: settings.vcAddr
   };
 }
@@ -842,6 +849,7 @@ async function syncFeeUpdateToClients(caseId = null, clientName = null, phone = 
 }
 
 async function forceSyncAllPortalsNow() {
+  if (!requirePrincipalOnly()) return;
   if (!isCloudConfigured()) { showToast('पहले Settings → Admin Vault में Cloud Sync Token कनेक्ट करें।'); return; }
   showToast('सभी लाइव क्लाइंट पोर्टल सिंक किए जा रहे हैं...');
   try {
@@ -1094,11 +1102,13 @@ function autoSyncToCloud(changedCaseId = null, changedClientName = null, pushEve
       }
       await saveChamberToGitHub();
       updateCloudBadge(true);
+      scheduleSyncAllAssociates();
     } catch (e) {}
   });
 }
 
 async function connectAndSyncCloud() {
+  if (!requirePrincipalOnly()) return;
   hapticTap(15);
   settings.ghToken = cleanKey(document.getElementById('ghTokenInput').value);
   storeSet('sarthi_v3_settings', settings);
@@ -1134,6 +1144,7 @@ async function connectAndSyncCloud() {
 }
 
 async function pullFromCloud() {
+  if (!requirePrincipalOnly()) return;
   settings.ghToken = cleanKey(document.getElementById('ghTokenInput').value);
   storeSet('sarthi_v3_settings', settings);
 
@@ -1165,7 +1176,8 @@ async function pullFromCloud() {
     if (obj.localHolidays) { localHolidays = obj.localHolidays; storeSet('asr_v5_local_holidays', localHolidays); }
     if (obj.clientPortfolios) { clientPortfolios = obj.clientPortfolios; storeSet('asr_v18_portfolios', clientPortfolios); }
     if (Array.isArray(obj.trashBin)) { trashBin = obj.trashBin; storeSet('asr_v25_trash', trashBin); }
-    purgeExpiredTrash(); connectAdvocateLiveInboxStream();
+    if (Array.isArray(obj.associates)) { associates = obj.associates; storeSet('asr_v27_associates', associates); }
+    purgeExpiredTrash(); connectAdvocateLiveInboxStream(); connectPrincipalAssociateStream(); updateAssocCountBadge();
     if (obj.vcAdvName) settings.vcAdvName = obj.vcAdvName;
     if (obj.vcPhone) settings.vcPhone = obj.vcPhone;
     if (obj.vcUpi) settings.vcUpi = obj.vcUpi;
@@ -1240,6 +1252,7 @@ function renderShareAccusedBanner(t) {
 }
 
 async function openClientShareModal(caseId, forceMode = null) {
+  if (!requirePerm('act_share_portal')) return;
   const t = tasks.find(x => x.id === caseId); if (!t) return;
   hapticTap(10);
   ensureCaseSecurityKeys(t);
@@ -1381,6 +1394,7 @@ function scheduleShareAutoPublish() {
 }
 
 function setClientShareMode(mode, skipPublish = false) {
+  if (mode === 'portfolio' && !requirePerm('act_manage_portfolio')) return;
   clientShareMode = mode;
   document.getElementById('csModeSingleBtn').classList.toggle('active', mode === 'single');
   document.getElementById('csModePortfolioBtn').classList.toggle('active', mode === 'portfolio');
@@ -1405,13 +1419,23 @@ async function rebuildClientShareLink() {
   let url = '';
   const ban = document.getElementById('csModeBanner');
 
+  if (isAssociateMode()) {
+    const preUrl = (clientShareMode === 'portfolio' && t.portfolioShareUrl) ? t.portfolioShareUrl : (t.clientShareUrl || '');
+    if (preUrl) {
+      url = preUrl;
+      ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>अधिकृत लाइव क्लाइंट लिंक तैयार:</b> आप यह लाइव लिंक सीधे WhatsApp से क्लाइंट को भेज सकते हैं।</div>`;
+      document.getElementById('csLinkInput').value = url;
+      renderQrInto(document.getElementById('csQrBox'), url);
+      return;
+    }
+  }
   if (clientShareMode === 'portfolio') {
     const pKey = getPortfolioKeyForCase(t);
     const pf = clientPortfolios[pKey];
     const selIds = getSelectedPortfolioCaseIds(t);
     if (isCloudConfigured() && pf && pf.gistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=26&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      url = `${base}client.html?v=27&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portal (${selIds.length} मुकदमे एक जगह):</b> क्लाइंट को एक ही लिंक में अपने सभी <b>${selIds.length} चुने हुए मुकदमे</b> (तारीख, धारा, थाना, अपराध सं. व फीस सहित) लाइव दिखेंगे।</div>`;
     } else {
       const items = [];
@@ -1420,19 +1444,19 @@ async function rebuildClientShareLink() {
         if (cObj) items.push(await buildClientCaseItem(cObj));
       }
       const snap = encodeBase64Utf8(JSON.stringify({ isPortfolio: true, pin: t.clientPin || '', firm: 'Rajvardhan & Associates', advName: settings.vcAdvName, advRole: settings.vcRole, advPhone: settings.vcPhone, advAddr: settings.vcAddr, upi: (settings.vcUpi || '').trim(), cases: items }));
-      url = `${base}client.html?v=26#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=27#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-violet" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Link (${selIds.length} मुकदमे):</b> ${isCloudConfigured() ? 'लाइव पोर्टल सेव हो रहा है...' : 'ऑटो-अपडेट हेतु Settings → Admin Vault में Cloud Sync चालू करें।'}</div>`;
     }
   } else {
     const pCnt = getCasePartiesList(t).length;
     if (isCloudConfigured() && t.clientGistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=26&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      url = `${base}client.html?v=27&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>`;
     } else {
       const payload = await buildClientCaseItem(t);
       const snap = encodeBase64Utf8(JSON.stringify(payload));
-      url = `${base}client.html?v=26#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=27#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-blue" style="padding:10px 13px; font-size:0.84rem;"><b>${isCloudConfigured() ? 'Live लिंक तैयार हो रहा है...' : 'Instant Mode Active (Single Case)'}</b></div>`;
     }
   }
@@ -1530,6 +1554,7 @@ async function previewClientApp() {
 
 // DEDICATED MULTI-CASE PORTFOLIO MANAGER (3, 4, 5, 7+ CASES IN ONE VIEW!)
 function openPortfolioManagerModal() {
+  if (!requirePerm('act_manage_portfolio')) return;
   hapticTap(10);
   const courtCases = tasks.filter(x => x.type === 'court');
   const sel = document.getElementById('pmQuickCaseSelect');
@@ -1563,7 +1588,7 @@ function renderPortfolioManagerList() {
     const validCases = pf.caseIds.map(id => tasks.find(x => x.id === Number(id))).filter(Boolean);
     if (!validCases.length) return '';
     const firstId = validCases[0].id;
-    const liveUrl = pf.gistId ? `${base}client.html?v=26&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
+    const liveUrl = pf.gistId ? `${base}client.html?v=27&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
     return `<div class="item-card today" style="padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
         <b>${escapeHtml(pf.label || validCases[0].person || validCases[0].title)}</b>
@@ -1592,6 +1617,7 @@ function deleteSavedPortfolio(pKey) {
 
 // ==================== 8B. TWO-WAY OFFICIAL ENCRYPTED MESSAGING & READ-RECEIPT ENGINE ====================
 function openOfficialMsgModal(caseId) {
+  if (!requirePerm('view_messages')) return;
   const t = tasks.find(x => x.id === caseId); if (!t) return;
   hapticTap(10);
   ensureCaseSecurityKeys(t);
@@ -1662,6 +1688,7 @@ function renderOfficialThread(t) {
 }
 
 async function sendOfficialNoticeToClient() {
+  if (!requirePerm('act_send_notice')) return;
   const t = tasks.find(x => x.id === activeOfficialMsgCaseId); if (!t) return;
   const text = document.getElementById('omInput').value.trim();
   if (!text) { showToast('आधिकारिक संदेश लिखें।'); return; }
@@ -1696,6 +1723,7 @@ async function sendOfficialNoticeToClient() {
       caseTitle: t.title,
       msg: msgObj
     });
+    if (isAssociateMode()) { sendAssociateActionToPrincipal('act_send_notice', 'send_notice', { caseId: t.id, msgObj }, `${t.title} को आधिकारिक सूचना भेजी`); }
     showToast('गुप्त आधिकारिक सूचना क्लाइंट को भेज दी गई!');
   } catch (e) {
     showToast('Saved locally; sync retry pending.');
@@ -1718,6 +1746,7 @@ function copyOfficialMsgProof() {
 function renderClientInboxBanner() {
   const box = document.getElementById('clientInboxBanner');
   if (!box) return;
+  if (!hasPerm('view_messages')) { box.innerHTML = ''; return; }
   const unreadCases = tasks.filter(t => t.type === 'court' && Number(t.unreadClientMsgs || 0) > 0);
   if (!unreadCases.length) { box.innerHTML = ''; return; }
   box.innerHTML = `<div class="alert-box alert-green">
@@ -1969,6 +1998,7 @@ window.addEventListener('online', () => { pollAllClientInboxes(); connectAdvocat
 function renderClientActionBanner() {
   const box = document.getElementById('clientActionBanner');
   if (!box) return;
+  if (!hasPerm('view_messages')) { box.innerHTML = ''; return; }
   const rows = [];
 
   for (const c of tasks) {
@@ -1981,8 +2011,8 @@ function renderClientActionBanner() {
         <div style="font-weight:800; margin-bottom:4px;">📅 चैंबर भेंट अनुरोध — ${escapeHtml(c.title)}</div>
         <div style="font-size:0.84rem; margin-bottom:8px;"><b>${escapeHtml(a.party)}</b> • ${niceDate(a.date)} • <b>${escapeHtml(a.slot)}</b> (${escapeHtml(a.office)})${a.note ? '<br>कारण: ' + escapeHtml(a.note) : ''}</div>
         <div style="display:flex; gap:7px; flex-wrap:wrap;">
-          <button class="btn btn-primary btn-sm" onclick="respondClientAppt(${c.id},'${escapeHtml(a.id)}','approved')">✔ स्वीकृत करें</button>
-          <button class="btn btn-outline btn-sm" onclick="respondClientAppt(${c.id},'${escapeHtml(a.id)}','rescheduled')">नया समय सुझाएँ</button>
+          ${hasPerm('act_send_notice') ? `<button class="btn btn-primary btn-sm" onclick="respondClientAppt(${c.id},'${escapeHtml(a.id)}','approved')">✔ स्वीकृत करें</button>
+          <button class="btn btn-outline btn-sm" onclick="respondClientAppt(${c.id},'${escapeHtml(a.id)}','rescheduled')">नया समय सुझाएँ</button>` : '<small style="color:var(--muted);">(केवल देखने की अनुमति)</small>'}
         </div>
       </div>`);
     }
@@ -2020,11 +2050,13 @@ function renderClientActionBanner() {
 }
 
 function dismissRsvpAlert(caseId) {
+  if (!requirePerm('act_send_notice')) return;
   const c = tasks.find(x => x.id === caseId); if (!c || !c.attendanceRsvp) return;
   c.attendanceRsvp.seenByAdv = true;
   storeSet('sarthi_v3_tasks', tasks);
   renderClientActionBanner();
-  autoSyncToCloud(caseId);
+  if (isAssociateMode()) { sendAssociateActionToPrincipal('act_send_notice', 'dismiss_rsvp', { caseId }, `RSVP अलर्ट पूर्ण मार्क किया`); }
+  else { autoSyncToCloud(caseId); }
 }
 
 function markClientDocsSeen(caseId) {
@@ -2035,6 +2067,7 @@ function markClientDocsSeen(caseId) {
 }
 
 async function respondClientAppt(caseId, apptId, decision) {
+  if (!requirePerm('act_send_notice')) return;
   const c = tasks.find(x => x.id === caseId); if (!c) return;
   const ap = (c.apptRequests || []).find(a => a.id === apptId); if (!ap) return;
   let replyText = '';
@@ -2065,12 +2098,14 @@ async function respondClientAppt(caseId, apptId, decision) {
   renderClientActionBanner();
 
   const pushEvt = { type: 'appt_response', caseTitle: c.title, appt: ap, msg: msgObj, at: new Date().toISOString() };
-  autoSyncToCloud(c.id, null, pushEvt);
+  if (isAssociateMode()) { sendAssociateActionToPrincipal('act_send_notice', 'appt_response', { caseId: c.id, apptId, decision, replyText }, `${c.title} भेंट अनुरोध उत्तर: ${decision}`); }
+  else { autoSyncToCloud(c.id, null, pushEvt); }
   showToast(decision === 'approved' ? 'भेंट समय स्वीकृत व क्लाइंट को सूचित!' : 'नया समय क्लाइंट को भेज दिया गया!');
 }
 
 // ==================== 8E. WITNESS TRACKER (PW-1, PW-2, DW-1) ====================
 function openWitnessModal(caseId) {
+  if (!requirePerm('view_files_notes')) return;
   const c = tasks.find(x => x.id === caseId); if (!c) return;
   hapticTap(10);
   activeWitnessCaseId = caseId;
@@ -2082,6 +2117,7 @@ function openWitnessModal(caseId) {
 }
 
 function addWitnessToCase() {
+  if (!requirePerm('act_manage_witness')) return;
   const c = tasks.find(x => x.id === activeWitnessCaseId); if (!c) return;
   const code = document.getElementById('witCodeSelect').value;
   const name = document.getElementById('witNameInput').value.trim();
@@ -2094,11 +2130,14 @@ function addWitnessToCase() {
   storeSet('sarthi_v3_tasks', tasks);
   document.getElementById('witNameInput').value = '';
   document.getElementById('witNoteInput').value = '';
-  renderWitnessModal(); renderDiary(); autoSyncToCloud(c.id);
+  renderWitnessModal(); renderDiary();
+  if (isAssociateMode()) { sendAssociateActionToPrincipal('act_manage_witness', 'sync_witnesses', { caseId: c.id, witnesses: c.witnesses }, `${c.title} में गवाह जोड़ा: ${code} ${name}`); }
+  else { autoSyncToCloud(c.id); }
   showToast(`${code} (${name}) सूची में जुड़ गया!`);
 }
 
 function cycleWitnessStatus(witId) {
+  if (!requirePerm('act_manage_witness')) return;
   const c = tasks.find(x => x.id === activeWitnessCaseId); if (!c || !Array.isArray(c.witnesses)) return;
   const w = c.witnesses.find(x => x.id === witId); if (!w) return;
   const order = ['Pending', 'Chief Done', 'Cross Done', 'Hostile'];
@@ -2106,14 +2145,19 @@ function cycleWitnessStatus(witId) {
   w.updatedAt = todayStr(0);
   hapticTap(10);
   storeSet('sarthi_v3_tasks', tasks);
-  renderWitnessModal(); renderDiary(); autoSyncToCloud(c.id);
+  renderWitnessModal(); renderDiary();
+  if (isAssociateMode()) { sendAssociateActionToPrincipal('act_manage_witness', 'sync_witnesses', { caseId: c.id, witnesses: c.witnesses }, `${c.title} गवाह स्थिति बदली: ${w.code} -> ${w.status}`); }
+  else { autoSyncToCloud(c.id); }
 }
 
 function deleteWitness(witId) {
+  if (!requirePerm('act_manage_witness')) return;
   const c = tasks.find(x => x.id === activeWitnessCaseId); if (!c || !Array.isArray(c.witnesses)) return;
   c.witnesses = c.witnesses.filter(x => x.id !== witId);
   storeSet('sarthi_v3_tasks', tasks);
-  renderWitnessModal(); renderDiary(); autoSyncToCloud(c.id);
+  renderWitnessModal(); renderDiary();
+  if (isAssociateMode()) { sendAssociateActionToPrincipal('act_manage_witness', 'sync_witnesses', { caseId: c.id, witnesses: c.witnesses }, `${c.title} से गवाह हटाया`); }
+  else { autoSyncToCloud(c.id); }
 }
 
 function renderWitnessModal() {
@@ -2131,8 +2175,9 @@ function renderWitnessModal() {
         ${w.note ? `<div style="font-size:0.77rem; color:var(--muted); margin-top:2px;">${escapeHtml(w.note)}</div>` : ''}
       </div>
       <div style="display:flex; gap:5px; align-items:center; flex-shrink:0;">
-        <button type="button" class="btn ${isDone ? 'btn-primary' : 'btn-outline'} btn-sm" style="min-height:30px; padding:4px 9px; font-size:0.73rem;" onclick="cycleWitnessStatus('${escapeHtml(w.id)}')">${escapeHtml(w.status)}</button>
-        <button type="button" class="btn btn-soft btn-sm" style="min-height:30px; padding:4px 7px;" onclick="deleteWitness('${escapeHtml(w.id)}')">${SVG.trash}</button>
+        ${hasPerm('act_manage_witness')
+          ? `<button type="button" class="btn ${isDone ? 'btn-primary' : 'btn-outline'} btn-sm" style="min-height:30px; padding:4px 9px; font-size:0.73rem;" onclick="cycleWitnessStatus('${escapeHtml(w.id)}')">${escapeHtml(w.status)}</button><button type="button" class="btn btn-soft btn-sm" style="min-height:30px; padding:4px 7px;" onclick="deleteWitness('${escapeHtml(w.id)}')">${SVG.trash}</button>`
+          : `<span class="pill-tag ${isDone ? 'saved' : ''}">${escapeHtml(w.status)}</span>`}
       </div>
     </div>`;
   }).join('');
@@ -2140,6 +2185,7 @@ function renderWitnessModal() {
 
 // ==================== 8F. OFFLINE VOICE NOTES (30-45 SEC CHAMBER DICTATION IN INDEXEDDB) ====================
 async function openVoiceNoteModal(caseId) {
+  if (!requirePerm('view_files_notes')) return;
   const c = tasks.find(x => x.id === caseId); if (!c) return;
   hapticTap(10);
   activeVnCaseId = caseId;
@@ -2161,6 +2207,7 @@ function closeVoiceNoteModal() {
 }
 
 async function toggleCaseVoiceNoteRec() {
+  if (!requirePerm('act_manage_files')) return;
   const btn = document.getElementById('vnRecBtn'), timerEl = document.getElementById('vnTimerDisplay');
   if (vnRecorder && vnRecorder.state === 'recording') {
     vnRecorder.stop();
@@ -2219,7 +2266,7 @@ async function renderVoiceNotesList() {
     return `<div class="vn-item">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <div><b>${escapeHtml(v.label)}</b><br><small style="color:var(--muted);">${fmtStatsDateTime(v.date)} • ${v.duration || 0}s</small></div>
-        <button class="btn btn-soft btn-sm" onclick="deleteCaseVoiceNote('${escapeHtml(v.vnId)}')">${SVG.trash}</button>
+        ${hasPerm('act_manage_files') ? `<button class="btn btn-soft btn-sm" onclick="deleteCaseVoiceNote('${escapeHtml(v.vnId)}')">${SVG.trash}</button>` : ''}
       </div>
       <audio controls preload="none" src="${url}"></audio>
     </div>`;
@@ -2227,6 +2274,7 @@ async function renderVoiceNotesList() {
 }
 
 async function deleteCaseVoiceNote(vnId) {
+  if (!requirePerm('act_manage_files')) return;
   await dbDelete('voice_notes', vnId);
   await renderVoiceNotesList();
   showToast('Voice note deleted.');
@@ -2261,6 +2309,7 @@ function softDeleteToTrash(kind, obj) {
 }
 
 function openTrashModal() {
+  if (!requirePerm('act_delete_case')) return;
   hapticTap(10);
   purgeExpiredTrash();
   renderTrashModal();
@@ -2292,6 +2341,7 @@ function renderTrashModal() {
 }
 
 function restoreFromTrash(trashId) {
+  if (!requirePerm('act_delete_case')) return;
   const idx = trashBin.findIndex(x => x.trashId === trashId);
   if (idx === -1) return;
   const item = trashBin.splice(idx, 1)[0];
@@ -2321,6 +2371,7 @@ function permDeleteTrashItem(trashId) {
 }
 
 function emptyTrashBin() {
+  if (!requirePerm('act_delete_case')) return;
   if (!trashBin.length || !confirm('पूरा रिसाइकल बिन स्थायी रूप से खाली कर दें?')) return;
   trashBin = []; storeSet('asr_v25_trash', trashBin);
   updateTrashBadge(); renderTrashModal(); autoSyncToCloud();
@@ -2329,6 +2380,7 @@ function emptyTrashBin() {
 
 // ==================== 8H. MONTHLY CHAMBER PERFORMANCE ANALYTICS ====================
 function openAnalyticsModal() {
+  if (!requirePerm('view_analytics')) return;
   hapticTap(10);
   const picker = document.getElementById('analyticsMonthPicker');
   if (picker && !picker.value) picker.value = todayStr(0).slice(0, 7);
@@ -2417,6 +2469,7 @@ function isCasePortalShared(c) {
 }
 
 function switchHomeSubView(mode) {
+  if (mode === 'stats' && !requirePerm('view_stats')) return;
   hapticTap(10);
   homeSubView = (mode === 'stats') ? 'stats' : 'dashboard';
   const dEl = document.getElementById('home-view-dashboard');
@@ -2581,6 +2634,7 @@ function getClientStatsOverview() {
 }
 
 function openClientStatsModal(caseId = null) {
+  if (!requirePerm('view_stats')) return;
   hapticTap(10);
   statsFilterCaseId = caseId ? Number(caseId) : null;
   const sInp = document.getElementById('statsSearchInput');
@@ -2766,9 +2820,15 @@ function addTaskToGoogleCal(id) { const t = tasks.find(x => x.id === id); if (!t
 // ==================== 11. NAVIGATION, OMNI BAR & SMART SHEET ====================
 function openModal(id) { document.getElementById(id).classList.add('open'); pushBackGuard(); }
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-function openFileScanModal() { openModal('fileScanModal'); }
+function openFileScanModal() {
+  if (!requirePerm('act_use_ai')) return; openModal('fileScanModal'); }
 
 function openTab(name, btn) {
+  if (isAssociateMode()) {
+    if (name === 'cases' && !requirePerm('view_cases')) return;
+    if (name === 'accounts' && !(hasPerm('view_fees') || hasPerm('view_expenses') || hasPerm('view_cashbook'))) { requirePerm('view_fees'); return; }
+    if (name === 'library' && !requirePerm('view_library')) return;
+  }
   hapticTap(8);
   activeTab = name;
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
@@ -2780,7 +2840,9 @@ function openTab(name, btn) {
   if (name === 'cases') renderDiary();
   if (name === 'accounts') { refreshClientDropdowns(); renderAccountsAll(); }
   if (name === 'library') { renderBareActs(); renderSectionTable(); render2027Calendar(); }
-  if (name === 'settings') { applyTheme(); renderLockState(); updateCloudBadge(); renderBackupStatus(); }
+  if (name === 'settings') { applyTheme(); renderLockState(); updateCloudBadge(); renderBackupStatus(); updateAssocCountBadge(); renderAssociateSelfCard(); }
+  if (name === 'accounts' && isAssociateMode()) ensureValidAccountSubTab();
+  applyAssociateRBAC();
 }
 
 function jumpToAccounts(sub) {
@@ -2789,7 +2851,8 @@ function jumpToAccounts(sub) {
   switchAccountSub(sub, document.getElementById(map[sub] || 'segFeesBtn'));
 }
 
-function openChatSheet() { document.getElementById('globalSearchResults').style.display = 'none'; document.getElementById('chatSheetBg').classList.add('open'); renderChatHistory(); pushBackGuard(); }
+function openChatSheet() {
+  if (!requirePerm('act_use_ai')) return; document.getElementById('globalSearchResults').style.display = 'none'; document.getElementById('chatSheetBg').classList.add('open'); renderChatHistory(); pushBackGuard(); }
 function closeChatSheet() { document.getElementById('chatSheetBg').classList.remove('open'); }
 function quickChat(text) { document.getElementById('sheetChatInput').value = text; sendFromSheet(); }
 function sendFromSheet() { const inp = document.getElementById('sheetChatInput'), txt = inp.value.trim(); if (!txt) return; inp.value = ''; sendChat(null, txt); }
@@ -2842,6 +2905,7 @@ function clearGlobalSearch() {
 }
 
 function focusSingleCaseInDiary(caseId) {
+  if (!requirePerm('view_cases')) return;
   hapticTap(10);
   clearGlobalSearch();
   focusedCaseId = Number(caseId);
@@ -2907,9 +2971,9 @@ function runPureGlobalSearch() {
   const qClean = cleanSearchTokenStr(raw);
   const toks = qClean.split(' ').filter(Boolean);
 
-  const mTasks = tasks.map(t => ({ t, s: scoreTaskSearch(t, raw) })).filter(x => x.s > 0).sort((a, b) => b.s - a.s).map(x => x.t);
-  const mFees = feeLedger.filter(f => { const h = cleanSearchTokenStr(`${f.client} ${f.note} ${f.miscDetail || ''} ${f.phone || ''}`); return toks.every(tk => h.includes(tk)); });
-  const mActs = [...MAJOR_BARE_ACTS, ...customActs].filter(a => { const h = cleanSearchTokenStr(`${a.en} ${a.hi}`); return toks.every(tk => h.includes(tk)); });
+  const mTasks = hasPerm('view_cases') ? tasks.map(t => ({ t, s: scoreTaskSearch(t, raw) })).filter(x => x.s > 0).sort((a, b) => b.s - a.s).map(x => x.t) : [];
+  const mFees = hasPerm('view_fees') ? feeLedger.filter(f => { const h = cleanSearchTokenStr(`${f.client} ${f.note} ${f.miscDetail || ''} ${f.phone || ''}`); return toks.every(tk => h.includes(tk)); }) : [];
+  const mActs = hasPerm('view_library') ? [...MAJOR_BARE_ACTS, ...customActs].filter(a => { const h = cleanSearchTokenStr(`${a.en} ${a.hi}`); return toks.every(tk => h.includes(tk)); }) : [];
 
   const total = mTasks.length + mFees.length + mActs.length;
   let html = `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
@@ -2955,6 +3019,7 @@ function runPureGlobalSearch() {
 
 // ==================== 12. BULK 50–100 CASE & DIARY PHOTO OCR PARSER (100% ENGLISH SEARCHABLE) ====================
 function openBulkModal() {
+  if (!requirePerm('act_add_case')) return;
   document.getElementById('bulkStatus').textContent = '';
   document.getElementById('bulkPreviewArea').innerHTML = '';
   const phEl = document.getElementById('bulkPhotoFiles'); if (phEl) phEl.value = '';
@@ -3121,6 +3186,7 @@ function renderBulkPreview() {
 function removeBulkRow(idx) { bulkParsedCases.splice(idx, 1); renderBulkPreview(); }
 
 async function saveAllBulkCases() {
+  if (!requirePerm('act_add_case')) return;
   if (!bulkParsedCases.length) return;
   hapticTap(15); await ensureNotificationPermission(true);
   const nowId = Date.now();
@@ -3157,7 +3223,9 @@ async function saveAllBulkCases() {
   clearBulkModalInputs();
   closeModal('bulkCaseModal');
   renderDashboard(); renderDemandAndQueues(); render7DayCourtPreview(); renderDiary(); refreshClientDropdowns();
-  syncRemindersToSW(); autoSyncToCloud();
+  syncRemindersToSW();
+  if (isAssociateMode()) { sendAssociateActionToPrincipal('act_add_case', 'bulk_add_tasks', { items: tasks.slice(-cnt) }, `Bulk OCR से ${cnt} केस जोड़े`); }
+  else { autoSyncToCloud(); }
   showToast(`${cnt} मुकदमे English में सेव हो गए!`);
 }
 
@@ -3165,7 +3233,7 @@ async function saveAllBulkCases() {
 function renderDemandAndQueues() {
   const demandBox = document.getElementById('pendingDemandBox'), queueBox = document.getElementById('twoDayQueueBox'), today = todayStr(0), in2 = todayStr(2);
   const demandCases = tasks.filter(isDateUpdatePending).sort((a, b) => a.date.localeCompare(b.date));
-  demandBox.innerHTML = demandCases.length ? `<div class="alert-box alert-red"><div style="font-weight:800; margin-bottom:8px;">Pending Date Demand — ${demandCases.length} फाइलों की अगली तारीख भरना बाकी है</div>${demandCases.map(t => `<div style="padding:9px 0; border-top:1px dashed var(--err-border); display:flex; justify-content:space-between; align-items:center; gap:8px;"><div><b>${escapeHtml(t.title)}</b><br><small>${niceDate(t.date)}${t.date === today ? ' (2:00 PM+ आज की तारीख)' : ' (पुरानी छूटी तारीख)'}</small></div><button class="btn btn-danger btn-sm" onclick="openNextDateModal(${t.id})">${SVG.cal} तारीख भरें</button></div>`).join('')}</div>` : '';
+  demandBox.innerHTML = demandCases.length ? `<div class="alert-box alert-red"><div style="font-weight:800; margin-bottom:8px;">Pending Date Demand — ${demandCases.length} फाइलों की अगली तारीख भरना बाकी है</div>${demandCases.map(t => `<div style="padding:9px 0; border-top:1px dashed var(--err-border); display:flex; justify-content:space-between; align-items:center; gap:8px;"><div><b>${escapeHtml(t.title)}</b><br><small>${niceDate(t.date)}${t.date === today ? ' (2:00 PM+ आज की तारीख)' : ' (पुरानी छूटी तारीख)'}</small></div>${hasPerm('act_update_date') ? `<button class="btn btn-danger btn-sm" onclick="openNextDateModal(${t.id})">${SVG.cal} तारीख भरें</button>` : ''}</div>`).join('')}</div>` : '';
 
   const tmrw = todayStr(1);
   const dueTmrw = tasks.filter(t => t.status === 'pending' && t.repeat === 'once' && t.type === 'court' && t.date === tmrw);
@@ -3178,13 +3246,13 @@ function renderDemandAndQueues() {
       const rsvpHtml = (t.attendanceRsvp && t.attendanceRsvp.date === tmrw)
         ? (t.attendanceRsvp.status === 'absent' ? ' <span class="rsvp-pill absent">✖ हाजिरी माफी</span>' : ' <span class="rsvp-pill coming">✔ आ रहे हैं</span>')
         : '';
-      return `<div style="padding:8px 0; border-top:1px dashed var(--border); display:flex; justify-content:space-between; align-items:center; gap:8px;"><div><b>${escapeHtml(t.title)}</b>${rsvpHtml}<br><small>${escapeHtml(t.person || 'Client')}${t.court ? ' • ' + escapeHtml(t.court) : ''} ${sent ? '• ✔ Sent' : ''}</small></div>${buildWaButton(t, sent ? 'Resend' : 'Send Now', sentKey)}</div>`;
+      return `<div style="padding:8px 0; border-top:1px dashed var(--border); display:flex; justify-content:space-between; align-items:center; gap:8px;"><div><b>${escapeHtml(t.title)}</b>${rsvpHtml}<br><small>${escapeHtml(t.person || 'Client')}${t.court ? ' • ' + escapeHtml(t.court) : ''} ${sent ? '• ✔ Sent' : ''}</small></div>${hasPerm('act_share_portal') ? buildWaButton(t, sent ? 'Resend' : 'Send Now', sentKey) : ''}</div>`;
     }).join('')}</div>`;
   }
   if (dueIn2.length) {
     qHtml += `<div class="alert-box alert-violet"><div style="font-weight:800; margin-bottom:8px;">2-Day Prior Client WhatsApp Queue (${niceDate(in2)})</div>${dueIn2.map(t => {
       const sentKey = `${t.id}_${in2}`, sent = Boolean(waSentMap[sentKey]);
-      return `<div style="padding:9px 0; border-top:1px dashed var(--warn-border); display:flex; justify-content:space-between; align-items:center; gap:8px;"><div><b>${escapeHtml(t.title)}</b><br><small>${escapeHtml(t.person || 'Client')} ${sent ? '• Sent' : ''}</small></div>${buildWaButton(t, sent ? 'Resend' : 'Send Now', sentKey)}</div>`;
+      return `<div style="padding:9px 0; border-top:1px dashed var(--warn-border); display:flex; justify-content:space-between; align-items:center; gap:8px;"><div><b>${escapeHtml(t.title)}</b><br><small>${escapeHtml(t.person || 'Client')} ${sent ? '• Sent' : ''}</small></div>${hasPerm('act_share_portal') ? buildWaButton(t, sent ? 'Resend' : 'Send Now', sentKey) : ''}</div>`;
     }).join('')}</div>`;
   }
   queueBox.innerHTML = qHtml;
@@ -3228,10 +3296,10 @@ function buildTodayCaseRowHtml(c, idx, past2pm) {
       <span class="pill-tag ${past2pm ? 'red' : 'saved'}">${past2pm ? 'तारीख भरें' : 'आज पेशी'}</span>
     </div>
     <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:9px;">
-      <button class="btn ${past2pm ? 'btn-danger' : 'btn-primary'} btn-sm" onclick="openNextDateModal(${c.id})">${SVG.cal} Next Date</button>
-      ${buildWaButton(c, 'WhatsApp')}
-      <button class="btn btn-outline btn-sm" onclick="openClientShareModal(${c.id})">${SVG.phoneApp} Portal</button>
-      <button class="btn btn-soft btn-sm" onclick="openVoiceNoteModal(${c.id})">🎙 Note</button>
+      ${hasPerm('act_update_date') ? `<button class="btn ${past2pm ? 'btn-danger' : 'btn-primary'} btn-sm" onclick="openNextDateModal(${c.id})">${SVG.cal} Next Date</button>` : ''}
+      ${hasPerm('act_share_portal') ? buildWaButton(c, 'WhatsApp') : ''}
+      ${hasPerm('act_share_portal') ? `<button class="btn btn-outline btn-sm" onclick="openClientShareModal(${c.id})">${SVG.phoneApp} Portal</button>` : ''}
+      ${hasPerm('view_files_notes') ? `<button class="btn btn-soft btn-sm" onclick="openVoiceNoteModal(${c.id})">🎙 Note</button>` : ''}
     </div>
   </div>`;
 }
@@ -3327,13 +3395,13 @@ function render7DayCourtPreview() {
             <div style="font-size:0.77rem; color:var(--muted);">${[c.court, c.section ? 'u/s ' + c.section : '', c.stage, formatTime12(c.time || '10:30')].filter(Boolean).map(escapeHtml).join(' • ')}</div>
           </div>
           <div style="display:flex; gap:5px; flex-shrink:0;">
-            ${buildWaButton(c, 'WA')}
-            <button class="btn btn-soft btn-sm" style="padding:4px 8px; min-height:30px; font-size:0.73rem;" onclick="openNextDateModal(${c.id})">Date</button>
+            ${hasPerm('act_share_portal') ? buildWaButton(c, 'WA') : ''}
+            ${hasPerm('act_update_date') ? `<button class="btn btn-soft btn-sm" style="padding:4px 8px; min-height:30px; font-size:0.73rem;" onclick="openNextDateModal(${c.id})">Date</button>` : ''}
           </div>
         </div>`).join('')
       : `<div style="font-size:0.8rem; color:var(--muted); display:flex; justify-content:space-between; align-items:center;">
           <span>${isHol ? escapeHtml(hInfo.reason) : 'इस तिथि पर कोई पेशी दर्ज नहीं'}</span>
-          ${!isHol ? `<button class="btn btn-soft btn-sm" style="min-height:28px; padding:3px 9px; font-size:0.73rem;" onclick="openAddTaskModal('court','${iso}')">+ Add</button>` : ''}
+          ${(!isHol && hasPerm('act_add_case')) ? `<button class="btn btn-soft btn-sm" style="min-height:28px; padding:3px 9px; font-size:0.73rem;" onclick="openAddTaskModal('court','${iso}')">+ Add</button>` : ''}
         </div>`;
 
     return `<div class="day-group-block">
@@ -3416,6 +3484,7 @@ function renderDashboard() {
 function toggleDailyHabit(id) { hapticTap(10); const t = tasks.find(x => x.id === id); if (!t) return; const today = todayStr(0); t.lastCompletedDate = (t.lastCompletedDate === today) ? null : today; storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDiary(); syncRemindersToSW(); autoSyncToCloud(); }
 
 function openAddTaskModal(defaultType = 'court', presetDate = null) {
+  if (!requirePerm('act_add_case')) return;
   document.getElementById('tType').value = defaultType;
   document.getElementById('tRepeat').value = defaultType === 'medicine' ? 'daily' : 'once';
   document.getElementById('tDate').value = presetDate || todayStr(0);
@@ -3426,6 +3495,7 @@ function openAddTaskModal(defaultType = 'court', presetDate = null) {
 function onTypeChange() { const isC = document.getElementById('tType').value === 'court'; document.getElementById('courtExtraFields').style.display = isC ? 'block' : 'none'; const fEx = document.getElementById('courtFeeExtraAdd'); if (fEx) fEx.style.display = isC ? 'block' : 'none'; }
 
 async function addTaskFromForm() {
+  if (!requirePerm('act_add_case')) return;
   const title = document.getElementById('tTitle').value.trim(); if (!title) { showToast('Enter title.'); return; }
   hapticTap(15); const perm = await ensureNotificationPermission(false);
   const dateVal = document.getElementById('tDate').value || todayStr(0), stageVal = document.getElementById('tStage').value.trim(), timeVal = document.getElementById('tTime').value || '10:00';
@@ -3446,10 +3516,13 @@ async function addTaskFromForm() {
   connectAdvocateLiveInboxStream();
   closeModal('addTaskModal');
   renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview(); refreshClientDropdowns();
-  await syncRemindersToSW(); autoSyncToCloud(newId);
+  await syncRemindersToSW();
+  if (isAssociateMode()) { sendAssociateActionToPrincipal('act_add_case', 'add_task', { taskObj: newObj, initFeeTotal, initFeePaid }, `नया केस दर्ज किया: ${newObj.title}`); }
+  else { autoSyncToCloud(newId); }
   showToast(perm === 'granted' ? `Saved! Notification set for ${formatTime12(timeVal)}.` : 'Saved to Diary!');
 }
 function openEditTaskModal(id) {
+  if (!requirePerm('act_edit_case')) return;
   const t = tasks.find(x => x.id === id); if (!t) return; editTaskId = id;
   document.getElementById('edTitle').value = t.title || ''; document.getElementById('edDate').value = t.date || todayStr(0); document.getElementById('edTime').value = t.time || '10:30';
   document.getElementById('edCourt').value = t.court || ''; document.getElementById('edCaseNo').value = t.caseNo || ''; document.getElementById('edSection').value = t.section || ''; document.getElementById('edPoliceStation').value = t.policeStation || ''; document.getElementById('edCrimeNo').value = t.crimeNo || '';
@@ -3459,6 +3532,7 @@ function openEditTaskModal(id) {
   checkDateHolidayBanner('edDate', 'edHolidayWarn'); openModal('editTaskModal');
 }
 function saveEditTask() {
+  if (!requirePerm('act_edit_case')) return;
   const t = tasks.find(x => x.id === editTaskId); if (!t) return;
   hapticTap(12);
   ensureCaseSecurityKeys(t);
@@ -3472,10 +3546,12 @@ function saveEditTask() {
   renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview(); refreshClientDropdowns();
   syncRemindersToSW();
   const pushEvt = (oldDate !== t.date) ? { type: 'date_update', caseTitle: t.title, date: t.date, stage: t.stage || '', at: new Date().toISOString() } : { type: 'refresh', caseTitle: t.title, at: new Date().toISOString() };
-  autoSyncToCloud(t.id, null, pushEvt);
-  showToast('केस विवरण व धारा अपडेट + क्लाइंट पोर्टल सिंक!');
+  if (isAssociateMode()) { sendAssociateActionToPrincipal('act_edit_case', 'edit_task', { caseId: t.id, patch: { title: t.title, date: t.date, time: t.time, court: t.court, caseNo: t.caseNo, section: t.section, policeStation: t.policeStation, crimeNo: t.crimeNo, stage: t.stage, person: t.person, phone: t.phone, coParties: t.coParties, oppName: t.oppName, oppPhone: t.oppPhone, oppChamber: t.oppChamber, lastOrderSummary: t.lastOrderSummary } }, `केस एडिट किया: ${t.title}`); }
+  else { autoSyncToCloud(t.id, null, pushEvt); }
+  showToast('केस विवरण व धारा अपडेट + लाइव सिंक!');
 }
 function openNextDateModal(id) {
+  if (!requirePerm('act_update_date')) return;
   const t = tasks.find(x => x.id === id); if (!t) return; modalTaskId = id;
   document.getElementById('modalCaseTitle').textContent = `${t.title}${t.court ? ' (' + t.court + ')' : ''}`;
   document.getElementById('modalStage').value = '';
@@ -3488,6 +3564,7 @@ function openNextDateModal(id) {
   render7WorkingDayChips('modal7Workdays', 'modalCustomDate', 'modalHolidayWarn'); openModal('nextDateModal');
 }
 function confirmNextDate() {
+  if (!requirePerm('act_update_date')) return;
   const t = tasks.find(x => x.id === modalTaskId); if (!t) return;
   const nd = document.getElementById('modalCustomDate').value; if (!nd) return;
   hapticTap(15);
@@ -3503,12 +3580,25 @@ function confirmNextDate() {
   storeSet('sarthi_v3_tasks', tasks); closeModal('nextDateModal');
   renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview();
   syncRemindersToSW();
-  autoSyncToCloud(t.id, null, { type: 'date_update', caseTitle: t.title, date: nd, stage: t.stage || '', at: new Date().toISOString() });
+  if (isAssociateMode()) { sendAssociateActionToPrincipal('act_update_date', 'update_date', { caseId: t.id, date: nd, stage: note, section: sec, policeStation: ps, crimeNo: cr, orderSummary: ordSum }, `${t.title} की अगली तारीख ${niceDate(nd)} चढ़ाई`); }
+  else { autoSyncToCloud(t.id, null, { type: 'date_update', caseTitle: t.title, date: nd, stage: t.stage || '', at: new Date().toISOString() }); }
   showToast(isCloudConfigured() ? 'अगली तारीख अपडेट + क्लाइंट फोन पर लाइव नोटिफिकेशन भेजा गया!' : 'अगली तारीख अपडेट हो गई!');
 }
-function markDone(id) { hapticTap(10); const t = tasks.find(x => x.id === id); if (!t) return; if (t.repeat !== 'once') t.lastCompletedDate = todayStr(0); else { t.status = 'done'; t.completedMonth = todayStr(0).slice(0, 7); } storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview(); syncRemindersToSW(); autoSyncToCloud(id); }
-function restoreTask(id) { const t = tasks.find(x => x.id === id); if (!t) return; t.status = 'pending'; t.lastCompletedDate = null; storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview(); syncRemindersToSW(); autoSyncToCloud(id); }
-function deleteTask(id) { if (!confirm('इसे 30-दिन के Recycle Bin (Trash) में भेजें?')) return; const rm = tasks.find(x => x.id === id); if (rm) softDeleteToTrash('task', rm); tasks = tasks.filter(x => x.id !== id); storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview(); refreshClientDropdowns(); syncRemindersToSW(); autoSyncToCloud(); }
+function markDone(id) {
+  if (!requirePerm('act_edit_case')) return; hapticTap(10); const t = tasks.find(x => x.id === id); if (!t) return; if (t.repeat !== 'once') t.lastCompletedDate = todayStr(0); else { t.status = 'done'; t.completedMonth = todayStr(0).slice(0, 7); } storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview(); syncRemindersToSW();
+  if (isAssociateMode()) { sendAssociateActionToPrincipal('act_edit_case', 'task_status', { caseId: id, status: t.status, lastCompletedDate: t.lastCompletedDate }, `${t.title} को Done मार्क किया`); }
+  else { autoSyncToCloud(id); }
+}
+function restoreTask(id) {
+  if (!requirePerm('act_edit_case')) return; const t = tasks.find(x => x.id === id); if (!t) return; t.status = 'pending'; t.lastCompletedDate = null; storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview(); syncRemindersToSW();
+  if (isAssociateMode()) { sendAssociateActionToPrincipal('act_edit_case', 'task_status', { caseId: id, status: 'pending', lastCompletedDate: null }, `${t.title} को Restore किया`); }
+  else { autoSyncToCloud(id); }
+}
+function deleteTask(id) {
+  if (!requirePerm('act_delete_case')) return; if (!confirm('इसे 30-दिन के Recycle Bin (Trash) में भेजें?')) return; const rm = tasks.find(x => x.id === id); if (rm) softDeleteToTrash('task', rm); tasks = tasks.filter(x => x.id !== id); storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview(); refreshClientDropdowns(); syncRemindersToSW();
+  if (isAssociateMode() && rm) { sendAssociateActionToPrincipal('act_delete_case', 'delete_task', { caseId: id }, `केस डिलीट किया: ${rm.title}`); }
+  else { autoSyncToCloud(); }
+}
 function toggleMorePanel(id) { const el = document.getElementById('more_' + id); if (el) el.classList.toggle('open'); }
 function toggleHistory(id) { const el = document.getElementById('hist_' + id); if (el) el.classList.toggle('open'); }
 function filterDiary(f, btn) { hapticTap(8); diaryFilter = f; document.querySelectorAll('#diaryFilterChips .chip').forEach(c => c.classList.remove('active-filter')); if (btn) btn.classList.add('active-filter'); renderDiary(); }
@@ -3519,10 +3609,13 @@ function openECourtsCNR(caseNo) {
   showToast(clean ? `Copied "${clean}"! Paste in eCourts.` : 'Opening eCourts...');
   window.open('https://services.ecourts.gov.in/ecourtindia_v6/', '_blank', 'noopener');
 }
-async function openCaseDocsModal(caseId) { const t = tasks.find(x => x.id === caseId); if (!t) return; activeCaseDocsId = caseId; document.getElementById('caseDocsTitle').textContent = t.title; document.getElementById('caseDocUpload').value = ''; await renderCaseDocsList(); openModal('caseDocsModal'); }
-async function saveCaseDocOffline(ev) { const file = ev.target.files[0]; if (!file || !activeCaseDocsId) return; const ok = await dbPut('case_docs', { docId: `${activeCaseDocsId}_${Date.now()}`, caseId: activeCaseDocsId, name: file.name, type: file.type, date: todayStr(0), blob: file }); ev.target.value = ''; if (ok) { showToast('Saved offline!'); renderCaseDocsList(); } }
-async function renderCaseDocsList() { const mine = (await dbGetAll('case_docs')).filter(d => d.caseId === activeCaseDocsId); document.getElementById('caseDocsList').innerHTML = mine.length ? mine.map(d => `<div class="item-card" style="padding:12px;"><div class="item-title" style="font-size:0.92rem;">${escapeHtml(d.name)}</div><div class="item-actions"><button class="btn btn-primary btn-sm" onclick="openStoredBlob('case_docs','${d.docId}')">Open</button><button class="btn btn-soft btn-sm" onclick="deleteCaseDoc('${d.docId}')">${SVG.trash}</button></div></div>`).join('') : '<p class="sub-note">No files attached yet.</p>'; }
-async function deleteCaseDoc(docId) { await dbDelete('case_docs', docId); renderCaseDocsList(); }
+async function openCaseDocsModal(caseId) {
+  if (!requirePerm('view_files_notes')) return; const t = tasks.find(x => x.id === caseId); if (!t) return; activeCaseDocsId = caseId; document.getElementById('caseDocsTitle').textContent = t.title; document.getElementById('caseDocUpload').value = ''; await renderCaseDocsList(); openModal('caseDocsModal'); }
+async function saveCaseDocOffline(ev) {
+  if (!requirePerm('act_manage_files')) return; const file = ev.target.files[0]; if (!file || !activeCaseDocsId) return; const ok = await dbPut('case_docs', { docId: `${activeCaseDocsId}_${Date.now()}`, caseId: activeCaseDocsId, name: file.name, type: file.type, date: todayStr(0), blob: file }); ev.target.value = ''; if (ok) { showToast('Saved offline!'); renderCaseDocsList(); } }
+async function renderCaseDocsList() { const mine = (await dbGetAll('case_docs')).filter(d => d.caseId === activeCaseDocsId); document.getElementById('caseDocsList').innerHTML = mine.length ? mine.map(d => `<div class="item-card" style="padding:12px;"><div class="item-title" style="font-size:0.92rem;">${escapeHtml(d.name)}</div><div class="item-actions"><button class="btn btn-primary btn-sm" onclick="openStoredBlob('case_docs','${d.docId}')">Open</button>${hasPerm('act_manage_files') ? `<button class="btn btn-soft btn-sm" onclick="deleteCaseDoc('${d.docId}')">${SVG.trash}</button>` : ''}</div></div>`).join('') : '<p class="sub-note">No files attached yet.</p>'; }
+async function deleteCaseDoc(docId) {
+  if (!requirePerm('act_manage_files')) return; await dbDelete('case_docs', docId); renderCaseDocsList(); }
 async function openStoredBlob(s, k) { const rec = await dbGet(s, k); if (!rec || !rec.blob) { showToast('File not found.'); return; } window.open(URL.createObjectURL(rec.blob), '_blank'); }
 
 function renderDiary() {
@@ -3574,16 +3667,16 @@ function renderDiary() {
     if (partyList.length > 1) pills.push(`<span class="accused-roster-pill">${partyList.length} पक्षकार / मुलजिम</span>`);
     if (t.portfolioKey && clientPortfolios[t.portfolioKey] && (clientPortfolios[t.portfolioKey].caseIds || []).length > 1) pills.push(`<span class="meta-pill court-pill">Multi-Case (${clientPortfolios[t.portfolioKey].caseIds.length})</span>`);
     let feePillHtml = '';
-    if (t.type === 'court') {
+    if (t.type === 'court' && hasPerm('view_fees')) {
       const fSum = getFeeSummaryForCase(t);
       if (fSum.feeTotal > 0 || fSum.feeRec > 0) {
-        feePillHtml = `<div class="fee-case-pill ${fSum.feeDue > 0 ? 'due' : 'paid'}" onclick="openQuickCaseFeeModal(${t.id})">${SVG.wallet} फीस: ₹${fSum.feeRec.toLocaleString('en-IN')} / ₹${fSum.feeTotal.toLocaleString('en-IN')} ${fSum.feeDue > 0 ? `(बकाया ₹${fSum.feeDue.toLocaleString('en-IN')})` : '(पूर्ण जमा)'}</div>`;
+        feePillHtml = `<div class="fee-case-pill ${fSum.feeDue > 0 ? 'due' : 'paid'}" ${hasPerm('act_add_fee') ? `onclick="openQuickCaseFeeModal(${t.id})"` : ''}>${SVG.wallet} फीस: ₹${fSum.feeRec.toLocaleString('en-IN')} / ₹${fSum.feeTotal.toLocaleString('en-IN')} ${fSum.feeDue > 0 ? `(बकाया ₹${fSum.feeDue.toLocaleString('en-IN')})` : '(पूर्ण जमा)'}</div>`;
       } else {
-        feePillHtml = `<div class="fee-case-pill none" onclick="openQuickCaseFeeModal(${t.id})">${SVG.wallet} + फीस दर्ज करें</div>`;
+        feePillHtml = hasPerm('act_add_fee') ? `<div class="fee-case-pill none" onclick="openQuickCaseFeeModal(${t.id})">${SVG.wallet} + फीस दर्ज करें</div>` : '';
       }
     }
     let statsPillHtml = '';
-    if (t.type === 'court') {
+    if (t.type === 'court' && hasPerm('view_stats')) {
       const st = t.clientStats || { installs: [], views: [] };
       const iArr = Array.isArray(st.installs) ? st.installs : [];
       const vArr = Array.isArray(st.views) ? st.views : [];
@@ -3598,13 +3691,13 @@ function renderDiary() {
       const oppPh = cleanPhone(t.oppPhone);
       oppStripHtml = `<div class="opp-strip">
         <div><b>विपक्षी अधिवक्ता:</b> ${escapeHtml(t.oppName || 'Advocate')}${t.oppChamber ? ' • ' + escapeHtml(t.oppChamber) : ''}</div>
-        ${oppPh ? `<div style="display:flex; gap:5px;"><a class="btn btn-primary btn-sm" style="min-height:28px; padding:3px 8px; font-size:0.72rem;" href="tel:${escapeHtml(t.oppPhone)}">${SVG.phone} Call</a><a class="btn btn-wa btn-sm" style="min-height:28px; padding:3px 8px; font-size:0.72rem;" href="https://wa.me/${oppPh}" target="_blank">${SVG.wa} WA</a></div>` : ''}
+        ${(oppPh && hasPerm('view_client_phones')) ? `<div style="display:flex; gap:5px;"><a class="btn btn-primary btn-sm" style="min-height:28px; padding:3px 8px; font-size:0.72rem;" href="tel:${escapeHtml(t.oppPhone)}">${SVG.phone} Call</a><a class="btn btn-wa btn-sm" style="min-height:28px; padding:3px 8px; font-size:0.72rem;" href="https://wa.me/${oppPh}" target="_blank">${SVG.wa} WA</a></div>` : ''}
       </div>`;
     }
     const ordSumHtml = (t.type === 'court' && t.lastOrderSummary)
       ? `<div class="order-summary-strip"><b>अंतिम आदेश सारांश:</b> ${escapeHtml(t.lastOrderSummary)}</div>`
       : '';
-    const rsvpDiaryPill = (t.type === 'court' && t.attendanceRsvp)
+    const rsvpDiaryPill = (t.type === 'court' && t.attendanceRsvp && hasPerm('view_messages'))
       ? `<span class="rsvp-pill ${t.attendanceRsvp.status === 'absent' ? 'absent' : 'coming'}" style="margin-left:6px;">${t.attendanceRsvp.status === 'absent' ? '✖ हाजिरी माफी (RSVP)' : '✔ आ रहे हैं (RSVP)'}</span>`
       : '';
     const witCnt = Array.isArray(t.witnesses) ? t.witnesses.length : 0;
@@ -3620,20 +3713,20 @@ function renderDiary() {
         <div class="case-body"><div class="case-top-row"><div class="case-title">${escapeHtml(t.title)}</div>${badgeHtml}</div><div class="case-pills">${pills.join('')}</div>${feePillHtml}${statsPillHtml}${rsvpDiaryPill}${ordSumHtml}${oppStripHtml}${holBadge}</div>
       </div>
       <div class="case-dock">
-        ${(!isArc && t.repeat === 'once') ? `<button class="btn ${pendingRed ? 'btn-danger' : 'btn-primary'} btn-sm" onclick="openNextDateModal(${t.id})">${SVG.cal} Next Date</button>` : ''}
-        ${!isArc ? buildWaButton(t, 'WhatsApp') : ''}
-        ${t.type === 'court' ? `<button class="btn btn-soft btn-sm" onclick="openQuickCaseFeeModal(${t.id})">${SVG.wallet} Fee</button><button class="btn btn-outline btn-sm" onclick="openClientShareModal(${t.id})">${SVG.phoneApp} Client App</button><button class="btn btn-soft btn-sm" onclick="openOfficialMsgModal(${t.id})">${SVG.bell} Notice${Number(t.unreadClientMsgs || 0) > 0 ? `<span class="unread-dot-badge">${t.unreadClientMsgs}</span>` : ''}</button>` : ''}
+        ${(!isArc && t.repeat === 'once' && hasPerm('act_update_date')) ? `<button class="btn ${pendingRed ? 'btn-danger' : 'btn-primary'} btn-sm" onclick="openNextDateModal(${t.id})">${SVG.cal} Next Date</button>` : ''}
+        ${(!isArc && hasPerm('act_share_portal')) ? buildWaButton(t, 'WhatsApp') : ''}
+        ${t.type === 'court' ? `${hasPerm('act_add_fee') ? `<button class="btn btn-soft btn-sm" onclick="openQuickCaseFeeModal(${t.id})">${SVG.wallet} Fee</button>` : ''}${hasPerm('act_share_portal') ? `<button class="btn btn-outline btn-sm" onclick="openClientShareModal(${t.id})">${SVG.phoneApp} Client App</button>` : ''}${hasPerm('view_messages') ? `<button class="btn btn-soft btn-sm" onclick="openOfficialMsgModal(${t.id})">${SVG.bell} Notice${Number(t.unreadClientMsgs || 0) > 0 ? `<span class="unread-dot-badge">${t.unreadClientMsgs}</span>` : ''}</button>` : ''}` : ''}
         <button class="btn btn-soft btn-sm" onclick="toggleMorePanel(${t.id})">${SVG.more} More</button>
       </div>
       <div class="more-panel" id="more_${t.id}">
         ${!isArc ? `<button class="btn btn-outline btn-sm" onclick="addTaskToGoogleCal(${t.id})">${SVG.bell} Alarm</button>` : ''}
-        ${t.type === 'court' ? `<button class="btn btn-soft btn-sm" onclick="openCaseDocsModal(${t.id})">${SVG.folder} Files</button><button class="btn btn-soft btn-sm" onclick="openWitnessModal(${t.id})">Witnesses</button><button class="btn btn-soft btn-sm" onclick="openVoiceNoteModal(${t.id})">🎙 Voice Note</button>` : ''}
+        ${(t.type === 'court' && hasPerm('view_files_notes')) ? `<button class="btn btn-soft btn-sm" onclick="openCaseDocsModal(${t.id})">${SVG.folder} Files</button><button class="btn btn-soft btn-sm" onclick="openWitnessModal(${t.id})">Witnesses</button><button class="btn btn-soft btn-sm" onclick="openVoiceNoteModal(${t.id})">🎙 Voice Note</button>` : ''}
         ${t.type === 'court' && t.caseNo ? `<button class="btn btn-soft btn-sm" onclick="openECourtsCNR('${escapeHtml(t.caseNo).replace(/'/g, '')}')">${SVG.globe} eCourts</button>` : ''}
         ${histCount ? `<button class="btn btn-soft btn-sm" onclick="toggleHistory(${t.id})">${SVG.history} History (${histCount})</button>` : ''}
-        ${t.type === 'court' ? `<button class="btn btn-soft btn-sm" onclick="openClientStatsModal(${t.id})">Stats</button>` : ''}
-        <button class="btn btn-soft btn-sm" onclick="openEditTaskModal(${t.id})">${SVG.edit} Edit</button>
-        ${isArc ? `<button class="btn btn-primary btn-sm" onclick="restoreTask(${t.id})">Restore</button>` : (!doneToday ? `<button class="btn btn-soft btn-sm" onclick="markDone(${t.id})">${SVG.check} Done</button>` : '')}
-        <button class="btn btn-soft btn-sm" onclick="deleteTask(${t.id})">${SVG.trash}</button>
+        ${(t.type === 'court' && hasPerm('view_stats')) ? `<button class="btn btn-soft btn-sm" onclick="openClientStatsModal(${t.id})">Stats</button>` : ''}
+        ${hasPerm('act_edit_case') ? `<button class="btn btn-soft btn-sm" onclick="openEditTaskModal(${t.id})">${SVG.edit} Edit</button>` : ''}
+        ${hasPerm('act_edit_case') ? (isArc ? `<button class="btn btn-primary btn-sm" onclick="restoreTask(${t.id})">Restore</button>` : (!doneToday ? `<button class="btn btn-soft btn-sm" onclick="markDone(${t.id})">${SVG.check} Done</button>` : '')) : ''}
+        ${hasPerm('act_delete_case') ? `<button class="btn btn-soft btn-sm" onclick="deleteTask(${t.id})">${SVG.trash}</button>` : ''}
       </div>
       ${histHtml}
     </div>`;
@@ -3641,15 +3734,18 @@ function renderDiary() {
 }
 
 // ==================== 14. DIRECTORY & 3D 180° FLIP DOUBLE-SIDED VISITING CARDS ====================
-function openDirectoryModal() { renderDirectory(); openModal('directoryModal'); }
+function openDirectoryModal() {
+  if (!requirePerm('view_directory')) return; renderDirectory(); openModal('directoryModal'); }
 function addDirContact() {
+  if (!requirePrincipalOnly()) return;
   const name = document.getElementById('dirName').value.trim(), role = document.getElementById('dirRole').value, phone = document.getElementById('dirPhone').value.trim();
   if (!name || !phone) { showToast('Enter Name & Phone.'); return; }
   chamberDirectory.unshift({ id: Date.now(), name, role, phone }); storeSet('asr_v7_directory', chamberDirectory);
   document.getElementById('dirName').value = ''; document.getElementById('dirPhone').value = '';
   renderDirectory(); refreshClientDropdowns(); autoSyncToCloud(); showToast('Contact saved!');
 }
-function deleteDirContact(id) { chamberDirectory = chamberDirectory.filter(c => c.id !== id); storeSet('asr_v7_directory', chamberDirectory); renderDirectory(); autoSyncToCloud(); }
+function deleteDirContact(id) {
+  if (!requirePrincipalOnly()) return; chamberDirectory = chamberDirectory.filter(c => c.id !== id); storeSet('asr_v7_directory', chamberDirectory); renderDirectory(); autoSyncToCloud(); }
 function renderDirectory() {
   const q = (document.getElementById('dirSearchInput').value || '').trim().toLowerCase();
   const autoList = [], seen = new Set(chamberDirectory.map(c => cleanPhone(c.phone)));
@@ -3658,7 +3754,7 @@ function renderDirectory() {
     if (t.oppName && t.oppPhone && !seen.has(cleanPhone(t.oppPhone))) { seen.add(cleanPhone(t.oppPhone)); autoList.push({ id: 'ao_' + t.id, name: t.oppName, role: 'Opp. Counsel', phone: t.oppPhone, isAuto: true }); }
   });
   const combined = [...chamberDirectory, ...autoList].filter(c => !q || `${c.name} ${c.role} ${c.phone}`.toLowerCase().includes(q));
-  document.getElementById('directoryListBox').innerHTML = combined.length ? combined.map(c => `<div class="item-card" style="padding:13px;"><div style="display:flex; justify-content:space-between; align-items:center;"><b>${escapeHtml(c.name)}</b><span class="pill-tag">${escapeHtml(c.role)}</span></div><div class="item-meta" style="margin:5px 0 8px;">${SVG.phone} ${escapeHtml(c.phone)}</div><div class="item-actions" style="border-top:none; padding-top:0; margin-top:4px;"><a class="btn btn-primary btn-sm" href="tel:${c.phone}">${SVG.phone} Call</a><a class="btn btn-wa btn-sm" href="https://wa.me/${cleanPhone(c.phone)}" target="_blank">${SVG.wa} WhatsApp</a>${!c.isAuto ? `<button class="btn btn-soft btn-sm" onclick="deleteDirContact(${c.id})">${SVG.trash}</button>` : ''}</div></div>`).join('') : '<p class="sub-note">No contacts yet.</p>';
+  document.getElementById('directoryListBox').innerHTML = combined.length ? combined.map(c => `<div class="item-card" style="padding:13px;"><div style="display:flex; justify-content:space-between; align-items:center;"><b>${escapeHtml(c.name)}</b><span class="pill-tag">${escapeHtml(c.role)}</span></div>${hasPerm('view_client_phones') ? `<div class="item-meta" style="margin:5px 0 8px;">${SVG.phone} ${escapeHtml(c.phone)}</div><div class="item-actions" style="border-top:none; padding-top:0; margin-top:4px;"><a class="btn btn-primary btn-sm" href="tel:${c.phone}">${SVG.phone} Call</a><a class="btn btn-wa btn-sm" href="https://wa.me/${cleanPhone(c.phone)}" target="_blank">${SVG.wa} WhatsApp</a>${(!c.isAuto && !isAssociateMode()) ? `<button class="btn btn-soft btn-sm" onclick="deleteDirContact(${c.id})">${SVG.trash}</button>` : ''}</div>` : `<div class="item-meta" style="margin:5px 0 0;">(मोबाइल नंबर प्रतिबंधित)</div>`}</div>`).join('') : '<p class="sub-note">No contacts yet.</p>';
 }
 
 let activeVcDesign = Number(settings.vcDesign || 1);
@@ -3808,6 +3904,7 @@ function renderAccountsAll() {
   renderFeeList(); renderExpenseList(); renderCashbook();
 }
 function openQuickCaseFeeModal(caseId) {
+  if (!requirePerm('act_add_fee')) return;
   const t = tasks.find(x => x.id === caseId); if (!t) return;
   hapticTap(10);
   quickCaseFeeId = caseId;
@@ -3823,6 +3920,7 @@ function openQuickCaseFeeModal(caseId) {
 }
 
 async function saveQuickCaseFee() {
+  if (!requirePerm('act_add_fee')) return;
   const t = tasks.find(x => x.id === quickCaseFeeId); if (!t) return;
   const newTotal = Number(document.getElementById('cfqTotal').value || 0);
   const addPaid = Number(document.getElementById('cfqAddPaid').value || 0);
@@ -3864,10 +3962,12 @@ async function saveQuickCaseFee() {
   storeSet('asr_v5_fees', feeLedger);
   closeModal('caseFeeQuickModal');
   renderAccountsAll(); renderDashboard(); renderDiary(); refreshClientDropdowns();
-  await syncFeeUpdateToClients(t.id, t.title, t.phone);
+  if (isAssociateMode()) { sendAssociateActionToPrincipal('act_add_fee', 'quick_fee', { caseId: t.id, newTotal, addPaid, mode, dt, note }, `${t.title} की फीस अपडेट की (तय ₹${newTotal}, जमा +₹${addPaid})`); showToast('फीस प्रमुख अधिवक्ता को लाइव सिंक भेज दी गई!'); }
+  else { await syncFeeUpdateToClients(t.id, t.title, t.phone); }
 }
 
 function openEditFeeModal(id) {
+  if (!requirePerm('act_edit_fee')) return;
   const f = feeLedger.find(x => x.id === id); if (!f) return;
   hapticTap(10);
   editFeeId = id;
@@ -3885,6 +3985,7 @@ function openEditFeeModal(id) {
 }
 
 async function saveEditFee() {
+  if (!requirePerm('act_edit_fee')) return;
   const f = feeLedger.find(x => x.id === editFeeId); if (!f) return;
   hapticTap(14);
   const oldRec = Number(f.receivedFee || 0);
@@ -3904,10 +4005,12 @@ async function saveEditFee() {
   storeSet('asr_v5_fees', feeLedger);
   closeModal('editFeeModal');
   renderAccountsAll(); renderDashboard(); renderDiary();
-  await syncFeeUpdateToClients(f.caseId, f.client, f.phone);
+  if (isAssociateMode()) { sendAssociateActionToPrincipal('act_edit_fee', 'edit_fee', { feeId: f.id, patch: { caseId: f.caseId, totalFee: f.totalFee, receivedFee: f.receivedFee, mode: f.mode, phone: f.phone, note: f.note } }, `फीस एडिट की: ${f.client}`); showToast('फीस बदलाव लाइव सिंक हो गया!'); }
+  else { await syncFeeUpdateToClients(f.caseId, f.client, f.phone); }
 }
 
 async function addFeeEntry() {
+  if (!requirePerm('act_add_fee')) return;
   const selVal = document.getElementById('feeClientSelect').value;
   let client = '', miscDetail = '', linkedCaseId = null, note = document.getElementById('feeNote').value.trim();
   if (selVal === '__MISC__') {
@@ -3937,10 +4040,12 @@ async function addFeeEntry() {
   document.getElementById('feeDate').value = todayStr(0); document.getElementById('feeClientSelect').value = ''; onFeeClientSelectChange();
   renderAccountsAll(); renderDashboard(); renderDiary(); refreshClientDropdowns();
   if (receivedFee > 0) showReceiptBanner(miscDetail || client, phone, receivedFee, Math.max(0, finalTotal - receivedFee), 'Professional Fee', date);
-  await syncFeeUpdateToClients(linkedCaseId, client, phone);
+  if (isAssociateMode()) { sendAssociateActionToPrincipal('act_add_fee', 'add_fee', { entry: feeLedger[0] }, `नई फीस दर्ज की: ${client} (₹${receivedFee}/${finalTotal})`); showToast('फीस प्रमुख अधिवक्ता को लाइव सिंक भेज दी गई!'); }
+  else { await syncFeeUpdateToClients(linkedCaseId, client, phone); }
 }
 
 function openFeePayModal(id) {
+  if (!requirePerm('act_add_fee')) return;
   const f = feeLedger.find(x => x.id === id); if (!f) return; activeFeePayId = id;
   const due = Math.max(0, f.totalFee - f.receivedFee);
   document.getElementById('feePayTitle').textContent = `${f.miscDetail || f.client} — Pending Fee: ₹${due.toLocaleString('en-IN')}`;
@@ -3949,6 +4054,7 @@ function openFeePayModal(id) {
 }
 
 async function confirmFeeInstallment() {
+  if (!requirePerm('act_add_fee')) return;
   const f = feeLedger.find(x => x.id === activeFeePayId); if (!f) return;
   const amt = Number(document.getElementById('feePayAmt').value || 0), dt = document.getElementById('feePayDate').value || todayStr(0), note = document.getElementById('feePayNote').value.trim() || 'Installment';
   if (amt <= 0) { showToast('Enter valid amount.'); return; }
@@ -3956,17 +4062,20 @@ async function confirmFeeInstallment() {
   f.receivedFee = Number(f.receivedFee || 0) + amt; f.payments = f.payments || []; f.payments.push({ date: dt, amt, mode: 'Cash/UPI', note });
   storeSet('asr_v5_fees', feeLedger); closeModal('feePayModal'); renderAccountsAll(); renderDashboard(); renderDiary();
   showReceiptBanner(f.miscDetail || f.client, f.phone, amt, Math.max(0, f.totalFee - f.receivedFee), 'Professional Fee', dt);
-  await syncFeeUpdateToClients(f.caseId, f.client, f.phone);
+  if (isAssociateMode()) { sendAssociateActionToPrincipal('act_add_fee', 'fee_installment', { feeId: f.id, amt, dt, note }, `किश्त चढ़ाई: ${f.client} (₹${amt})`); showToast('किश्त प्रमुख अधिवक्ता को लाइव सिंक भेज दी गई!'); }
+  else { await syncFeeUpdateToClients(f.caseId, f.client, f.phone); }
 }
 
 async function deleteFeeEntry(id) {
+  if (!requirePerm('act_edit_fee')) return;
   if (!confirm('इस फीस एंट्री को 30-दिन के Recycle Bin (Trash) में भेजें?')) return;
   const old = feeLedger.find(x => x.id === id);
   if (old) softDeleteToTrash('fee', old);
   feeLedger = feeLedger.filter(x => x.id !== id);
   storeSet('asr_v5_fees', feeLedger);
   renderAccountsAll(); renderDashboard(); renderDiary(); refreshClientDropdowns();
-  await syncFeeUpdateToClients(old ? old.caseId : null, old ? old.client : null, old ? old.phone : null);
+  if (isAssociateMode() && old) { sendAssociateActionToPrincipal('act_edit_fee', 'delete_fee', { feeId: id }, `फीस डिलीट की: ${old.client}`); }
+  else { await syncFeeUpdateToClients(old ? old.caseId : null, old ? old.client : null, old ? old.phone : null); }
 }
 
 function renderFeeList() {
@@ -3978,12 +4087,13 @@ function renderFeeList() {
     const msg = `*अधिकृत फीस विवरण — राजवर्धन एंड एसोसिएट्स*\nपक्षकार: ${displayClient}\nतय कुल फीस: ₹${Number(f.totalFee).toLocaleString('en-IN')} | प्राप्त फीस: ₹${Number(f.receivedFee).toLocaleString('en-IN')} | *बकाया फीस: ₹${due.toLocaleString('en-IN')}*\nकृपया बकाया फीस समय पर जमा कराना सुनिश्चित करें।`;
     const ph = cleanPhone(f.phone), waHref = ph ? `https://wa.me/${ph}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
     const payHist = (f.payments || []).map(p => `• ${niceDate(p.date)}: ₹${Number(p.amt).toLocaleString('en-IN')} (${escapeHtml(p.note || '')})`).join('<br>');
-    return `<div class="item-card ${paid ? 'done-today' : 'soon'}"><div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;"><div class="item-title" style="margin:0;">${escapeHtml(displayClient)}</div><span class="pill-tag ${paid ? 'saved' : 'red'}">${paid ? 'Settled' : 'Due ₹' + due.toLocaleString('en-IN')}</span></div><div class="item-meta" style="margin-top:6px;">Agreed: ₹${Number(f.totalFee).toLocaleString('en-IN')} • Received: ₹${Number(f.receivedFee).toLocaleString('en-IN')} • ${niceDate(f.date)}${payHist ? '<br>' + payHist : ''}</div><div class="item-actions">${!paid ? `<button class="btn btn-primary btn-sm" onclick="openFeePayModal(${f.id})">${SVG.wallet} + Receive</button>` : ''}<button class="btn btn-soft btn-sm" onclick="openEditFeeModal(${f.id})">${SVG.edit} Edit</button><a class="btn btn-wa btn-sm" href="${waHref}" target="_blank">${SVG.wa} WhatsApp</a><button class="btn btn-soft btn-sm" onclick="deleteFeeEntry(${f.id})">${SVG.trash}</button></div></div>`;
+    return `<div class="item-card ${paid ? 'done-today' : 'soon'}"><div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;"><div class="item-title" style="margin:0;">${escapeHtml(displayClient)}</div><span class="pill-tag ${paid ? 'saved' : 'red'}">${paid ? 'Settled' : 'Due ₹' + due.toLocaleString('en-IN')}</span></div><div class="item-meta" style="margin-top:6px;">Agreed: ₹${Number(f.totalFee).toLocaleString('en-IN')} • Received: ₹${Number(f.receivedFee).toLocaleString('en-IN')} • ${niceDate(f.date)}${payHist ? '<br>' + payHist : ''}</div><div class="item-actions">${(!paid && hasPerm('act_add_fee')) ? `<button class="btn btn-primary btn-sm" onclick="openFeePayModal(${f.id})">${SVG.wallet} + Receive</button>` : ''}${hasPerm('act_edit_fee') ? `<button class="btn btn-soft btn-sm" onclick="openEditFeeModal(${f.id})">${SVG.edit} Edit</button>` : ''}${(hasPerm('act_share_portal') && hasPerm('view_client_phones')) ? `<a class="btn btn-wa btn-sm" href="${waHref}" target="_blank">${SVG.wa} WhatsApp</a>` : ''}${hasPerm('act_edit_fee') ? `<button class="btn btn-soft btn-sm" onclick="deleteFeeEntry(${f.id})">${SVG.trash}</button>` : ''}</div></div>`;
   }).join('');
 }
 
 function pickExpType(label, btn) { document.querySelectorAll('#expPresetChips .chip').forEach(c => c.classList.remove('active-filter')); if (btn) btn.classList.add('active-filter'); const inp = document.getElementById('expHead'); inp.value = label; if (!label) inp.focus(); }
 function addExpenseEntry() {
+  if (!requirePerm('act_manage_expense')) return;
   const selVal = document.getElementById('expClientSelect').value; let client = '', miscDetail = '';
   if (selVal === '__MISC__') { miscDetail = document.getElementById('expMiscDesc').value.trim(); if (!miscDetail) { showToast('Miscellaneous कार्य का नाम लिखें।'); return; } client = 'Miscellaneous'; }
   else if (selVal === '__NEW__') { client = document.getElementById('expClientNew').value.trim(); if (!client) { showToast('नए क्लाइंट का नाम लिखें।'); return; } }
@@ -3996,32 +4106,51 @@ function addExpenseEntry() {
   storeSet('asr_v5_expenses', expenseLedger);
   ['expClientNew', 'expMiscDesc', 'expAmt', 'expPhone'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
   document.getElementById('expDate').value = todayStr(0); document.getElementById('expClientSelect').value = ''; onExpClientSelectChange();
-  renderAccountsAll(); renderDashboard(); refreshClientDropdowns(); autoSyncToCloud(); showToast(`Expense "${head}" saved!`);
+  renderAccountsAll(); renderDashboard(); refreshClientDropdowns();
+  if (isAssociateMode()) { sendAssociateActionToPrincipal('act_manage_expense', 'add_expense', { entry: expenseLedger[0] }, `खर्चा दर्ज किया: ${head} (₹${amount})`); }
+  else { autoSyncToCloud(); }
+  showToast(`Expense "${head}" saved!`);
 }
-function toggleExpenseStatus(id) { const e = expenseLedger.find(x => x.id === id); if (!e) return; e.status = e.status === 'paid' ? 'due' : 'paid'; storeSet('asr_v5_expenses', expenseLedger); renderAccountsAll(); renderDashboard(); autoSyncToCloud(); }
-function deleteExpenseEntry(id) { if (!confirm('इस खर्चे को 30-दिन के Recycle Bin (Trash) में भेजें?')) return; const oldE = expenseLedger.find(x => x.id === id); if (oldE) softDeleteToTrash('expense', oldE); expenseLedger = expenseLedger.filter(x => x.id !== id); storeSet('asr_v5_expenses', expenseLedger); renderAccountsAll(); renderDashboard(); refreshClientDropdowns(); autoSyncToCloud(); }
+function toggleExpenseStatus(id) {
+  if (!requirePerm('act_manage_expense')) return; const e = expenseLedger.find(x => x.id === id); if (!e) return; e.status = e.status === 'paid' ? 'due' : 'paid'; storeSet('asr_v5_expenses', expenseLedger); renderAccountsAll(); renderDashboard();
+  if (isAssociateMode()) { sendAssociateActionToPrincipal('act_manage_expense', 'toggle_expense', { expId: id, status: e.status }, `खर्चा स्थिति बदली: ${e.head} -> ${e.status}`); }
+  else { autoSyncToCloud(); }
+}
+function deleteExpenseEntry(id) {
+  if (!requirePerm('act_manage_expense')) return; if (!confirm('इस खर्चे को 30-दिन के Recycle Bin (Trash) में भेजें?')) return; const oldE = expenseLedger.find(x => x.id === id); if (oldE) softDeleteToTrash('expense', oldE); expenseLedger = expenseLedger.filter(x => x.id !== id); storeSet('asr_v5_expenses', expenseLedger); renderAccountsAll(); renderDashboard(); refreshClientDropdowns();
+  if (isAssociateMode() && oldE) { sendAssociateActionToPrincipal('act_manage_expense', 'delete_expense', { expId: id }, `खर्चा डिलीट किया: ${oldE.head}`); }
+  else { autoSyncToCloud(); }
+}
 function renderExpenseList() {
   const box = document.getElementById('expenseListBox');
   if (!expenseLedger.length) { box.innerHTML = '<p class="sub-note">No case expenses logged yet.</p>'; return; }
   box.innerHTML = [...expenseLedger].sort((a, b) => (b.date || '').localeCompare(a.date || '')).map(e => {
     const isPaid = e.status === 'paid', who = e.client === 'Miscellaneous' ? `Miscellaneous${e.miscDetail ? ' — ' + e.miscDetail : ''}` : e.client;
-    return `<div class="item-card ${isPaid ? 'done-today' : 'demand-red'}"><div style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><div class="item-title" style="margin:0;">${escapeHtml(e.head)}</div><b style="color:${isPaid ? 'var(--ok)' : 'var(--danger)'};">₹${Number(e.amount).toLocaleString('en-IN')}</b></div><div class="item-meta" style="margin-top:5px;"><b>${escapeHtml(who)}</b> • ${niceDate(e.date)} • ${isPaid ? 'Paid' : 'Due from Client'}</div><div class="item-actions"><button class="btn btn-soft btn-sm" onclick="toggleExpenseStatus(${e.id})">${isPaid ? 'Mark Due' : 'Mark Paid'}</button><button class="btn btn-soft btn-sm" onclick="deleteExpenseEntry(${e.id})">${SVG.trash}</button></div></div>`;
+    return `<div class="item-card ${isPaid ? 'done-today' : 'demand-red'}"><div style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><div class="item-title" style="margin:0;">${escapeHtml(e.head)}</div><b style="color:${isPaid ? 'var(--ok)' : 'var(--danger)'};">₹${Number(e.amount).toLocaleString('en-IN')}</b></div><div class="item-meta" style="margin-top:5px;"><b>${escapeHtml(who)}</b> • ${niceDate(e.date)} • ${isPaid ? 'Paid' : 'Due from Client'}</div>${hasPerm('act_manage_expense') ? `<div class="item-actions"><button class="btn btn-soft btn-sm" onclick="toggleExpenseStatus(${e.id})">${isPaid ? 'Mark Due' : 'Mark Paid'}</button><button class="btn btn-soft btn-sm" onclick="deleteExpenseEntry(${e.id})">${SVG.trash}</button></div>` : ''}</div>`;
   }).join('');
 }
 function addCashbookEntry() {
+  if (!requirePerm('act_manage_cashbook')) return;
   const type = document.getElementById('cbType').value, date = document.getElementById('cbDate').value || todayStr(0), title = document.getElementById('cbTitle').value.trim(), amount = Number(document.getElementById('cbAmt').value || 0);
   if (!title || !amount) { showToast('Enter details and amount.'); return; }
   cashbook.unshift({ id: Date.now(), type, date, title, amount }); storeSet('asr_v8_cashbook', cashbook);
-  document.getElementById('cbTitle').value = ''; document.getElementById('cbAmt').value = ''; renderCashbook(); autoSyncToCloud(); showToast('Recorded in Chamber Cashbook!');
+  document.getElementById('cbTitle').value = ''; document.getElementById('cbAmt').value = ''; renderCashbook();
+  if (isAssociateMode()) { sendAssociateActionToPrincipal('act_manage_cashbook', 'add_cashbook', { entry: cashbook[0] }, `कैशबुक एंट्री: ${title} (₹${amount})`); }
+  else { autoSyncToCloud(); }
+  showToast('Recorded in Chamber Cashbook!');
 }
-function deleteCashbook(id) { cashbook = cashbook.filter(x => x.id !== id); storeSet('asr_v8_cashbook', cashbook); renderCashbook(); autoSyncToCloud(); }
+function deleteCashbook(id) {
+  if (!requirePerm('act_manage_cashbook')) return; cashbook = cashbook.filter(x => x.id !== id); storeSet('asr_v8_cashbook', cashbook); renderCashbook();
+  if (isAssociateMode()) { sendAssociateActionToPrincipal('act_manage_cashbook', 'delete_cashbook', { cbId: id }, `कैशबुक एंट्री हटाई`); }
+  else { autoSyncToCloud(); }
+}
 function renderCashbook() {
   const feeIn = feeLedger.reduce((s, f) => s + Number(f.receivedFee || 0), 0), cbIn = cashbook.filter(c => c.type === 'in').reduce((s, c) => s + Number(c.amount || 0), 0), cbOut = cashbook.filter(c => c.type === 'out').reduce((s, c) => s + Number(c.amount || 0), 0);
   document.getElementById('cbTotalIn').textContent = '₹' + (feeIn + cbIn).toLocaleString('en-IN');
   document.getElementById('cbTotalOut').textContent = '₹' + cbOut.toLocaleString('en-IN');
   const box = document.getElementById('cashbookListBox');
   if (!cashbook.length) { box.innerHTML = '<p class="sub-note">No chamber cashbook entries yet.</p>'; return; }
-  box.innerHTML = cashbook.map(c => `<div class="item-card ${c.type === 'in' ? 'done-today' : 'demand-red'}" style="padding:13px;"><div style="display:flex; justify-content:space-between; align-items:center;"><b>${c.type === 'in' ? '+' : '−'} ${escapeHtml(c.title)}</b><b style="color:${c.type === 'in' ? 'var(--ok)' : 'var(--danger)'};">₹${Number(c.amount).toLocaleString('en-IN')}</b></div><div class="item-meta" style="margin:4px 0 6px;">${niceDate(c.date)}</div><button class="btn btn-soft btn-sm" onclick="deleteCashbook(${c.id})">${SVG.trash}</button></div>`).join('');
+  box.innerHTML = cashbook.map(c => `<div class="item-card ${c.type === 'in' ? 'done-today' : 'demand-red'}" style="padding:13px;"><div style="display:flex; justify-content:space-between; align-items:center;"><b>${c.type === 'in' ? '+' : '−'} ${escapeHtml(c.title)}</b><b style="color:${c.type === 'in' ? 'var(--ok)' : 'var(--danger)'};">₹${Number(c.amount).toLocaleString('en-IN')}</b></div><div class="item-meta" style="margin:4px 0 6px;">${niceDate(c.date)}</div>${hasPerm('act_manage_cashbook') ? `<button class="btn btn-soft btn-sm" onclick="deleteCashbook(${c.id})">${SVG.trash}</button>` : ''}</div>`).join('');
 }
 
 let latestStatementText = '';
@@ -4046,12 +4175,12 @@ function renderClientStatement() {
       <div><b style="color:var(--primary); font-size:1.05rem;">Rajvardhan And Associates</b><br><small>Statement: ${escapeHtml(client)}</small></div>
       <div style="text-align:right; font-size:0.82rem;">${niceDate(todayStr(0))}</div>
     </div>
-    <h3 style="margin:8px 0 4px; font-size:0.94rem;">Part A: Professional Fees (फीस)</h3>
+    ${hasPerm('view_fees') ? `<h3 style="margin:8px 0 4px; font-size:0.94rem;">Part A: Professional Fees (फीस)</h3>
     <table class="clean-table"><tr><th>Date</th><th>Particulars</th><th>Received</th></tr>${feeRows}</table>
-    <div style="font-size:0.86rem; margin:6px 0 12px;">Agreed: <b>₹${feeTotal.toLocaleString('en-IN')}</b> | Received: <b>₹${feeRec.toLocaleString('en-IN')}</b> | Fee Due: <b style="color:var(--danger);">₹${feeDue.toLocaleString('en-IN')}</b></div>
-    <h3 style="margin:8px 0 4px; font-size:0.94rem;">Part B: Case Expenses (तिथिवार खर्चा)</h3>
+    <div style="font-size:0.86rem; margin:6px 0 12px;">Agreed: <b>₹${feeTotal.toLocaleString('en-IN')}</b> | Received: <b>₹${feeRec.toLocaleString('en-IN')}</b> | Fee Due: <b style="color:var(--danger);">₹${feeDue.toLocaleString('en-IN')}</b></div>` : ''}
+    ${hasPerm('view_expenses') ? `<h3 style="margin:8px 0 4px; font-size:0.94rem;">Part B: Case Expenses (तिथिवार खर्चा)</h3>
     <table class="clean-table"><tr><th>Date</th><th>Expense Detail</th><th>Amount</th></tr>${expRows}</table>
-    <div style="font-size:0.86rem; margin:6px 0 12px;">Total Expenses: <b>₹${expTotal.toLocaleString('en-IN')}</b> | Recovered: <b>₹${expPaid.toLocaleString('en-IN')}</b> | Expense Due: <b style="color:var(--danger);">₹${expDue.toLocaleString('en-IN')}</b></div>
+    <div style="font-size:0.86rem; margin:6px 0 12px;">Total Expenses: <b>₹${expTotal.toLocaleString('en-IN')}</b> | Recovered: <b>₹${expPaid.toLocaleString('en-IN')}</b> | Expense Due: <b style="color:var(--danger);">₹${expDue.toLocaleString('en-IN')}</b></div>` : ''}
     <div class="alert-box alert-blue" style="margin:0; text-align:right; font-size:1.02rem;"><b>Net Balance Payable: ₹${netBalance.toLocaleString('en-IN')}</b></div>
     ${upiUri ? `<div class="upi-pay-card">
       <div class="upi-qr-wrap" id="stmtUpiQr"></div>
@@ -4421,6 +4550,7 @@ function upsertFeeFromAI(feeObj, newlyCreatedCaseMap = null) {
 }
 
 async function sendChat(audioPart = null, displayLabel = null) {
+  if (!requirePerm('act_use_ai')) return;
   const userText = (displayLabel || '').trim(); if (!userText && !audioPart) return;
   chatHistory.push({ role: 'user', html: escapeHtml(userText || 'Voice Command') }); storeSet('sarthi_v3_chat', chatHistory.slice(-24)); renderChatHistory();
   const st = document.getElementById('chatStatus');
@@ -4468,7 +4598,7 @@ ONLY when the user asks to add/update a case, record/update a fee or expense, se
       const newlyCreatedCaseMap = new Map();
       const embeddedFeeItems = [];
 
-      if (Array.isArray(actionObj.add_tasks) && actionObj.add_tasks.length) {
+      if (Array.isArray(actionObj.add_tasks) && actionObj.add_tasks.length && hasPerm('act_add_case')) {
         await ensureNotificationPermission(true); const names = [];
         for (const nt of actionObj.add_tasks) {
           if (!nt || !nt.title) continue;
@@ -4496,7 +4626,7 @@ ONLY when the user asks to add/update a case, record/update a fee or expense, se
         if (names.length) { storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDemandAndQueues(); render7DayCourtPreview(); renderDiary(); refreshClientDropdowns(); await syncRemindersToSW(); autoSyncToCloud(addedTaskId); html += `<br><br><b>डायरी में दर्ज (English):</b><br>` + escapeHtml(names.join('\n')).replace(/\n/g, '<br>'); }
       }
 
-      if (Array.isArray(actionObj.update_cases) && actionObj.update_cases.length) {
+      if (Array.isArray(actionObj.update_cases) && actionObj.update_cases.length && hasPerm('act_update_date')) {
         const ups = [];
         for (const uc of actionObj.update_cases) {
           const target = tasks.find(x => (uc.id && x.id === Number(uc.id)) || (uc.title_match && x.title.toLowerCase().includes(String(uc.title_match).toLowerCase())));
@@ -4519,7 +4649,7 @@ ONLY when the user asks to add/update a case, record/update a fee or expense, se
         if (ups.length) { storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDemandAndQueues(); render7DayCourtPreview(); renderDiary(); await syncRemindersToSW(); html += `<br><br><b>केस अपडेट व क्लाइंट सिंक:</b><br>` + escapeHtml(ups.join('\n')).replace(/\n/g, '<br>'); }
       }
 
-      if (Array.isArray(actionObj.send_notices) && actionObj.send_notices.length) {
+      if (Array.isArray(actionObj.send_notices) && actionObj.send_notices.length && hasPerm('act_send_notice')) {
         const sentN = [];
         for (const sn of actionObj.send_notices) {
           if (!sn || !sn.text) continue;
@@ -4541,7 +4671,7 @@ ONLY when the user asks to add/update a case, record/update a fee or expense, se
         ...(Array.isArray(actionObj.update_fees) ? actionObj.update_fees : [])
       ];
       const feesToRun = explicitFees.length ? explicitFees : embeddedFeeItems;
-      if (feesToRun.length) {
+      if (feesToRun.length && hasPerm('act_add_fee')) {
         const feeResults = [];
         for (const nf of feesToRun) {
           const res = upsertFeeFromAI(nf, newlyCreatedCaseMap);
@@ -4558,7 +4688,7 @@ ONLY when the user asks to add/update a case, record/update a fee or expense, se
         }
       }
 
-      if (Array.isArray(actionObj.add_expenses) && actionObj.add_expenses.length) {
+      if (Array.isArray(actionObj.add_expenses) && actionObj.add_expenses.length && hasPerm('act_manage_expense')) {
         for (const ne of actionObj.add_expenses) { if (!ne || !ne.client || !ne.amount) continue; expenseLedger.unshift({ id: Date.now() + Math.floor(Math.random()*999), client: ne.client, miscDetail: '', phone: '', head: ne.head || 'Case Expense', amount: Number(ne.amount), date: ne.date || today, status: ne.status || 'due' }); }
         storeSet('asr_v5_expenses', expenseLedger); renderAccountsAll(); renderDashboard(); refreshClientDropdowns(); autoSyncToCloud(); html += `<br><br><b>खर्चा खाते में दर्ज।</b>`;
       }
@@ -4571,6 +4701,7 @@ ONLY when the user asks to add/update a case, record/update a fee or expense, se
 // Voice Recorder + Doc Scan
 let mediaRecorder = null, audioChunks = [], activeStream = null;
 async function toggleVoiceRecorder(origin) {
+  if (!requirePerm('act_use_ai')) return;
   const btn = document.getElementById(origin === 'omni' ? 'omniMicBtn' : 'sheetMicBtn');
   if (mediaRecorder && mediaRecorder.state === 'recording') { mediaRecorder.stop(); document.querySelectorAll('.omni-mic').forEach(b => { b.classList.remove('recording'); b.innerHTML = SVG.mic; }); openChatSheet(); return; }
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { showToast('Use keyboard mic.'); return; }
@@ -4615,11 +4746,13 @@ async function checkIncomingShare() {
 
 // ==================== 19. SETTINGS, LOCK & BACKUP ====================
 function renderLockState() { const locked = Boolean(settings.isLocked && settings.adminPin); document.getElementById('lockedSettingsView').style.display = locked ? 'block' : 'none'; document.getElementById('unlockedSettingsView').style.display = locked ? 'none' : 'block'; document.getElementById('lockBadge').textContent = locked ? 'Locked' : 'Unlocked'; }
-function lockAdminSettings() { saveSettings(); const typed = document.getElementById('setPinInput').value.trim(); const pin = typed || settings.adminPin || ''; if (pin.length < 4) { showToast('Enter at least a 4-digit PIN.'); return; } settings.adminPin = pin; settings.isLocked = true; storeSet('sarthi_v3_settings', settings); document.getElementById('setPinInput').value = ''; renderLockState(); showToast('Cloud Sync & Admin Keys locked!'); }
+function lockAdminSettings() {
+  if (!requirePrincipalOnly()) return; saveSettings(); const typed = document.getElementById('setPinInput').value.trim(); const pin = typed || settings.adminPin || ''; if (pin.length < 4) { showToast('Enter at least a 4-digit PIN.'); return; } settings.adminPin = pin; settings.isLocked = true; storeSet('sarthi_v3_settings', settings); document.getElementById('setPinInput').value = ''; renderLockState(); showToast('Cloud Sync & Admin Keys locked!'); }
 function unlockAdminSettings() { if (document.getElementById('unlockPinInput').value.trim() === settings.adminPin) { settings.isLocked = false; storeSet('sarthi_v3_settings', settings); document.getElementById('unlockPinInput').value = ''; renderLockState(); showToast('Unlocked.'); } else { showToast('Incorrect PIN!'); } }
 function toggleCustomModel() { document.getElementById('customModelBox').style.display = document.getElementById('modelSelect').value === 'custom' ? 'block' : 'none'; }
 function updateHeader() { document.getElementById('brandTitle').textContent = settings.brandName || 'ASR Smart Junior'; }
 function saveSettings() {
+  if (!requirePrincipalOnly()) return;
   settings.brandName = document.getElementById('brandInput').value.trim() || 'ASR Smart Junior';
   settings.provider = document.getElementById('providerSelect').value;
   settings.apiKey = cleanKey(document.getElementById('apiKeyInput').value);
@@ -4647,6 +4780,7 @@ async function syncAllPortalsAfterProfileUpdate() {
 }
 
 function saveGeneralSettings() {
+  if (!requirePrincipalOnly()) return;
   hapticTap(12);
   settings.vcAdvName = document.getElementById('vcAdvName').value.trim() || 'Adv. Ankur S. Rajvardhan';
   settings.vcRole = document.getElementById('vcRole').value.trim() || 'Advocate • Criminal, Civil & Revenue Law';
@@ -4679,7 +4813,8 @@ function renderBackupStatus() {
   box.innerHTML = `<b>डेटा सुरक्षा व बैकअप स्थिति:</b><br>• क्लाउड (Private GitHub Gist + Revision History): <b style="color:${cloudOk ? 'var(--ok)' : 'var(--danger)'};">${cloudOk ? 'सक्रिय (Auto-Sync)' : 'बंद (Local Only)'}</b><br>• अंतिम लोकल JSON बैकअप: <b>${escapeHtml(lastBk)}</b>`;
 }
 function exportBackup() {
-  const blob = new Blob([JSON.stringify({ tasks, feeLedger, expenseLedger, cashbook, customActs, localHolidays, chamberDirectory, clientPortfolios, trashBin }, null, 2)], { type: 'application/json' });
+  if (!requirePrincipalOnly()) return;
+  const blob = new Blob([JSON.stringify({ tasks, feeLedger, expenseLedger, cashbook, customActs, localHolidays, chamberDirectory, clientPortfolios, trashBin, associates }, null, 2)], { type: 'application/json' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `ASR_Smart_Junior_Backup_${todayStr(0)}.json`; a.click();
   settings.lastBackupAt = new Date().toISOString();
   storeSet('sarthi_v3_settings', settings);
@@ -4687,6 +4822,7 @@ function exportBackup() {
   showToast('पूरा सुरक्षित JSON Backup डाउनलोड हो गया!');
 }
 function importBackup(ev) {
+  if (!requirePrincipalOnly()) return;
   const f = ev.target.files[0]; if (!f) return;
   f.text().then(txt => {
     const obj = JSON.parse(txt);
@@ -4699,7 +4835,8 @@ function importBackup(ev) {
     if (obj.localHolidays) { localHolidays = obj.localHolidays; storeSet('asr_v5_local_holidays', localHolidays); }
     if (obj.clientPortfolios) { clientPortfolios = obj.clientPortfolios; storeSet('asr_v18_portfolios', clientPortfolios); }
     if (Array.isArray(obj.trashBin)) { trashBin = obj.trashBin; storeSet('asr_v25_trash', trashBin); }
-    purgeExpiredTrash(); connectAdvocateLiveInboxStream();
+    if (Array.isArray(obj.associates)) { associates = obj.associates; storeSet('asr_v27_associates', associates); }
+    purgeExpiredTrash(); connectAdvocateLiveInboxStream(); connectPrincipalAssociateStream(); updateAssocCountBadge();
     updateHeader(); refreshClientDropdowns(); renderDashboard(); renderDemandAndQueues(); render7DayCourtPreview(); renderDiary(); renderAccountsAll(); renderBareActs(); render2027Calendar();
     syncRemindersToSW(); autoSyncToCloud(); showToast('Backup restored!');
   }).catch(() => showToast('Invalid backup file.'));
@@ -4846,4 +4983,1254 @@ setTimeout(pollAllClientInboxes, 2000);
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
+})();
+
+
+// ============================================================================
+// 22. v27.0 ASSOCIATE ADVOCATE (सहयोगी अधिवक्ता) 100% GRANULAR RBAC & REAL-TIME ENGINE
+// ============================================================================
+const MAX_ASSOCIATES = 15;
+const ASSOC_GIST_FILE = 'associate.json';
+const ASSOC_SESSION_CACHE = 'asr-assoc-session-v1';
+const ASSOC_SESSION_KEY = '/_asr_assoc_session.json';
+
+// ALL 26 GRANULAR PERMISSIONS (12 VISIBILITY + 14 ACTION RIGHTS — 100% ENFORCED IN UI + LOGIC + CLOUD FILTER!)
+const ASSOC_PERMS_DEF = [
+  // --- A. क्या देख सकते हैं (12 VISIBILITY RIGHTS) ---
+  { key: 'view_dashboard',     group: 'view',   label: 'होम डैशबोर्ड व 7-दिन की सूची देखना',              desc: 'आज की पेशी सूची, आने वाले 7 दिन और 2:00 PM अलर्ट दिखेंगे।' },
+  { key: 'view_cases',         group: 'view',   label: 'केस डायरी और मुकदमों की सूची देखना',              desc: 'Cases टैब और सभी मुकदमों का विवरण, धारा, थाना व इतिहास दिखेंगे।' },
+  { key: 'view_client_phones', group: 'view',   label: 'क्लाइंट व विपक्षी के मोबाइल नंबर देखना',           desc: 'बंद रखने पर मोबाइल नंबर व सीधा कॉल/WA डेटा पूरी तरह छिपा रहेगा।' },
+  { key: 'view_fees',          group: 'view',   label: 'फीस का हिसाब (तय / जमा / बकाया) देखना',           desc: 'बंद रखने पर फीस डेटा सहयोगी के फोन में भेजा ही नहीं जाएगा।' },
+  { key: 'view_expenses',      group: 'view',   label: 'निजी केस खर्चा (हाजिरी माफी, नकल आदि) देखना',     desc: 'बंद रखने पर खर्चे का खाता पूरी तरह अदृश्य रहेगा।' },
+  { key: 'view_cashbook',      group: 'view',   label: 'चैंबर कैशबुक (दैनिक आमदनी / दफ़्तर खर्चा) देखना', desc: 'बंद रखने पर दफ़्तर की आमदनी व खर्चा पूरी तरह छिपा रहेगा।' },
+  { key: 'view_stats',         group: 'view',   label: 'क्लाइंट स्टैटिस्टिक्स (इंस्टॉल / विज़िट) देखना',   desc: 'होम का स्टैटिस्टिक्स टैब और केस कार्ड पर इंस्टॉल स्टेटस दिखेंगे।' },
+  { key: 'view_analytics',     group: 'view',   label: 'मासिक चैंबर एनालिटिक्स व ग्राफ़ देखना',            desc: 'मासिक केस व कोर्ट-वार कार्यभार रिपोर्ट दिखेंगी।' },
+  { key: 'view_messages',      group: 'view',   label: 'क्लाइंट के गुप्त संदेश, RSVP व भेंट अनुरोध देखना',  desc: 'बंद रखने पर गुप्त चैट व RSVP पूरी तरह छिपे रहेंगे।' },
+  { key: 'view_library',       group: 'view',   label: 'Bare Acts, IPC↔BNS व 2027 कैलेंडर देखना',         desc: 'Acts & Cal टैब और ऑफलाइन कैलकुलेटर उपलब्ध रहेंगे।' },
+  { key: 'view_directory',     group: 'view',   label: 'चैंबर व कोर्ट डायरेक्टरी देखना',                   desc: 'पेशकार, क्लर्क व अधिवक्ता डायरेक्टरी दिखेगी।' },
+  { key: 'view_files_notes',   group: 'view',   label: 'केस फाइल लॉकर, गवाह सूची व वॉइस नोट देखना',       desc: 'केस कार्ड पर Files, Witnesses और Voice Note दिखेंगे।' },
+
+  // --- B. क्या कार्य कर सकते हैं (14 ACTION RIGHTS) ---
+  { key: 'act_update_date',      group: 'action', label: 'अगली तारीख, स्तर व आदेश सारांश चढ़ाना (Next Date)', desc: 'तारीख अपडेट करते ही आपके मास्टर ऐप व क्लाइंट पोर्टल पर लाइव सिंक होगा।' },
+  { key: 'act_add_case',         group: 'action', label: 'नया मुकदमा जोड़ना (Add Case & Bulk OCR)',          desc: 'नया केस या डायरी फोटो OCR से केस दर्ज कर सकेंगे।' },
+  { key: 'act_edit_case',        group: 'action', label: 'पुराना मुकदमा एडिट करना (Edit / Done / Restore)',  desc: 'केस नाम, धारा, थाना, मुलजिम व स्टेटस बदल सकेंगे।' },
+  { key: 'act_delete_case',      group: 'action', label: 'मुकदमा डिलीट करना व Recycle Bin (Trash)',          desc: 'केस को Trash में भेजने व Restore करने का अधिकार।' },
+  { key: 'act_share_portal',     group: 'action', label: 'क्लाइंट पोर्टल लिंक व WhatsApp रिमाइंडर भेजना',    desc: 'क्लाइंट को लाइव पोर्टल लिंक, QR व तारीख का WhatsApp भेज सकेंगे।' },
+  { key: 'act_manage_portfolio', group: 'action', label: 'मल्टी-केस पोर्टफोलियो (3–7+ केस) मैनेज करना',      desc: 'Multi-Case पोर्टफोलियो व्यू और शेयरिंग।' },
+  { key: 'act_add_fee',          group: 'action', label: 'नई फीस दर्ज करना / किश्त चढ़ाना (+ Receive)',       desc: 'केस की फीस या नई किश्त दर्ज करके लाइव सिंक कर सकेंगे।' },
+  { key: 'act_edit_fee',         group: 'action', label: 'पुरानी फीस एडिट या डिलीट करना',                    desc: 'दर्ज की गई फीस में सुधार या हटाने का अधिकार।' },
+  { key: 'act_manage_expense',   group: 'action', label: 'केस खर्चा जोड़ना / Paid-Due / डिलीट करना',         desc: 'हाजिरी माफी, नकल आदि खर्चे दर्ज व अपडेट कर सकेंगे।' },
+  { key: 'act_manage_cashbook',  group: 'action', label: 'चैंबर कैशबुक में एंट्री जोड़ना / हटाना',           desc: 'दैनिक आमदनी व दफ़्तर खर्चा दर्ज कर सकेंगे।' },
+  { key: 'act_send_notice',      group: 'action', label: 'क्लाइंट को गुप्त नोटिस भेजना व भेंट उत्तर देना',     desc: 'आधिकारिक संदेश भेज सकेंगे व भेंट अनुरोध स्वीकृत कर सकेंगे।' },
+  { key: 'act_manage_witness',   group: 'action', label: 'गवाह (PW/DW/IO) जोड़ना व स्थिति बदलना',            desc: 'गवाह सूची में नाम जोड़ना व जिरह स्थिति अपडेट करना।' },
+  { key: 'act_manage_files',     group: 'action', label: 'केस फाइल अपलोड व ऑफलाइन वॉइस नोट रिकॉर्ड करना',    desc: 'केस लॉकर में फोटो/PDF सेव व वॉइस नोट रिकॉर्ड करना।' },
+  { key: 'act_use_ai',           group: 'action', label: 'AI Smart Junior चैट व Doc Scan उपयोग करना',        desc: 'AI चैट भी केवल उन्हीं अधिकारों तक सीमित रहेगी जो टिक किए हैं।' }
+];
+
+const ASSOC_PRESETS = {
+  clerk: {
+    view_dashboard: true, view_cases: true, view_client_phones: false, view_fees: false, view_expenses: false, view_cashbook: false,
+    view_stats: false, view_analytics: false, view_messages: false, view_library: true, view_directory: true, view_files_notes: false,
+    act_update_date: true, act_add_case: false, act_edit_case: false, act_delete_case: false, act_share_portal: true, act_manage_portfolio: false,
+    act_add_fee: false, act_edit_fee: false, act_manage_expense: false, act_manage_cashbook: false, act_send_notice: false, act_manage_witness: false, act_manage_files: false, act_use_ai: false
+  },
+  active: {
+    view_dashboard: true, view_cases: true, view_client_phones: true, view_fees: false, view_expenses: false, view_cashbook: false,
+    view_stats: true, view_analytics: false, view_messages: true, view_library: true, view_directory: true, view_files_notes: true,
+    act_update_date: true, act_add_case: true, act_edit_case: true, act_delete_case: false, act_share_portal: true, act_manage_portfolio: true,
+    act_add_fee: false, act_edit_fee: false, act_manage_expense: false, act_manage_cashbook: false, act_send_notice: true, act_manage_witness: true, act_manage_files: true, act_use_ai: false
+  },
+  senior: {
+    view_dashboard: true, view_cases: true, view_client_phones: true, view_fees: true, view_expenses: true, view_cashbook: false,
+    view_stats: true, view_analytics: true, view_messages: true, view_library: true, view_directory: true, view_files_notes: true,
+    act_update_date: true, act_add_case: true, act_edit_case: true, act_delete_case: false, act_share_portal: true, act_manage_portfolio: true,
+    act_add_fee: true, act_edit_fee: false, act_manage_expense: true, act_manage_cashbook: false, act_send_notice: true, act_manage_witness: true, act_manage_files: true, act_use_ai: true
+  }
+};
+
+function makeBlankPerms(val = false) {
+  const out = {};
+  ASSOC_PERMS_DEF.forEach(p => { out[p.key] = Boolean(val); });
+  return out;
+}
+
+function isAssociateMode() {
+  return Boolean(assocSession && assocSession.isAssociate);
+}
+
+function hasPerm(key) {
+  if (!isAssociateMode()) return true;
+  if (assocSession.revoked) return false;
+  return Boolean(assocSession.perms && assocSession.perms[key] === true);
+}
+
+function requirePerm(key, silent = false) {
+  if (hasPerm(key)) return true;
+  if (!silent) showToast('अधिकार प्रतिबंधित: प्रमुख अधिवक्ता महोदय ने आपको इस कार्य की अनुमति नहीं दी है।');
+  return false;
+}
+
+function requirePrincipalOnly(silent = false) {
+  if (!isAssociateMode()) return true;
+  if (!silent) showToast('यह सेटिंग केवल प्रमुख अधिवक्ता महोदय (Managing Partner) के लिए सुरक्षित है।');
+  return false;
+}
+
+function updateAssocCountBadge() {
+  const activeCnt = (associates || []).filter(a => a && a.active !== false).length;
+  const b1 = document.getElementById('assocCountBadge');
+  if (b1) b1.textContent = associates.length ? `(${activeCnt}/${associates.length})` : '';
+  const b2 = document.getElementById('settingsAssocCntPill');
+  if (b2) b2.textContent = `${activeCnt} Active / ${associates.length} Total`;
+}
+
+// ==================== 22A. PRINCIPAL-SIDE ASSOCIATE MANAGER UI ====================
+function openAssociateManagerModal() {
+  if (!requirePrincipalOnly()) return;
+  hapticTap(10);
+  renderAssociateManagerList();
+  openModal('associateManagerModal');
+  pollAllAssociateActions();
+}
+
+function renderAssociateManagerList() {
+  const warnBox = document.getElementById('assocMgrCloudWarn');
+  if (warnBox) {
+    warnBox.innerHTML = isCloudConfigured()
+      ? ''
+      : `<div class="alert-box alert-red" style="padding:10px 12px; font-size:0.83rem; margin-bottom:10px;"><b>Cloud Sync बंद है!</b> सहयोगी अधिवक्ता के फोन पर रियल-टाइम सिंक और तुरंत अधिकार बदलने के लिए पहले <b>Settings → Admin Cloud Vault</b> में अपना Cloud Sync Token कनेक्ट करें।</div>`;
+  }
+  const slotPill = document.getElementById('assocMgrSlotPill');
+  if (slotPill) slotPill.textContent = `${associates.length} / ${MAX_ASSOCIATES} सहयोगी अधिवक्ता`;
+
+  const box = document.getElementById('associateListBox');
+  if (!box) return;
+  if (!associates.length) {
+    box.innerHTML = `<div class="assoc-restricted-box">अभी कोई सहयोगी अधिवक्ता नहीं जोड़ा गया है।<br><small>ऊपर <b>+ नया सहयोगी</b> दबाकर 10+ सहयोगी अधिवक्ता बनाएँ और हर एक के अलग-अलग अधिकार तय करें।</small></div>`;
+    return;
+  }
+
+  box.innerHTML = associates.map((a, idx) => {
+    const isAct = a.active !== false;
+    const permKeys = ASSOC_PERMS_DEF.map(p => p.key);
+    const viewOn = ASSOC_PERMS_DEF.filter(p => p.group === 'view' && a.perms && a.perms[p.key]).length;
+    const actOn = ASSOC_PERMS_DEF.filter(p => p.group === 'action' && a.perms && a.perms[p.key]).length;
+    const logCnt = Array.isArray(a.activityLog) ? a.activityLog.length : 0;
+    const topAllowed = ASSOC_PERMS_DEF.filter(p => a.perms && a.perms[p.key]).slice(0, 6).map(p => `<span class="perm-chip-yes">✔ ${escapeHtml(p.label.split('(')[0].trim())}</span>`).join('');
+    const moreCnt = Math.max(0, (viewOn + actOn) - 6);
+
+    return `<div class="assoc-card ${isAct ? '' : 'suspended'}">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+        <div style="min-width:0;">
+          <div style="font-weight:800; font-size:0.98rem; color:var(--text-strong);">${idx + 1}. ${escapeHtml(a.name)}</div>
+          <div style="font-size:0.80rem; color:var(--muted);">${escapeHtml(a.designation || 'Associate Advocate')}${a.phone ? ' • ' + escapeHtml(a.phone) : ''}${a.pin ? ' • PIN Lock' : ''}</div>
+          <div style="font-size:0.77rem; color:var(--primary); font-weight:700; margin-top:2px;">अधिकार: ${viewOn}/12 देखना • ${actOn}/14 कार्य${a.lastSeenAt ? ' • आखिरी ऑनलाइन: ' + fmtShortStamp(a.lastSeenAt) : ''}</div>
+        </div>
+        <span class="pill-tag ${isAct ? 'saved' : 'red'}">${isAct ? '● Active' : '✖ Suspended'}</span>
+      </div>
+      <div class="assoc-perm-badge-grid">${topAllowed}${moreCnt > 0 ? `<span class="pill-tag">+${moreCnt} अन्य</span>` : ''}${viewOn + actOn === 0 ? '<span class="perm-chip-no">कोई अधिकार नहीं</span>' : ''}</div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:11px;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="openAssociateEditorModal('${escapeHtml(a.id)}')">⚙ अधिकार (26)</button>
+        <button type="button" class="btn btn-wa btn-sm" onclick="openAssocShareModal('${escapeHtml(a.id)}')">📲 इंस्टॉल लिंक</button>
+        <button type="button" class="btn ${isAct ? 'btn-danger' : 'btn-accent'} btn-sm" onclick="toggleAssociateStatus('${escapeHtml(a.id)}')">${isAct ? '⛔ रोकें (Revoke)' : '✔ चालू करें'}</button>
+        <button type="button" class="btn btn-soft btn-sm" onclick="openAssocAuditModal('${escapeHtml(a.id)}')">📋 लॉग (${logCnt})</button>
+        <button type="button" class="btn btn-soft btn-sm" onclick="deleteAssociate('${escapeHtml(a.id)}')">${SVG.trash}</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openAssociateEditorModal(assocId) {
+  if (!requirePrincipalOnly()) return;
+  if (!assocId && associates.length >= MAX_ASSOCIATES) {
+    showToast(`अधिकतम ${MAX_ASSOCIATES} सहयोगी अधिवक्ता जोड़े जा सकते हैं।`);
+    return;
+  }
+  editingAssocId = assocId || null;
+  const existing = assocId ? associates.find(a => a.id === assocId) : null;
+  document.getElementById('assocEditorHeading').textContent = existing ? `अधिकार संपादित करें — ${existing.name}` : `नया सहयोगी अधिवक्ता (#${associates.length + 1})`;
+  document.getElementById('aeName').value = existing ? (existing.name || '') : '';
+  document.getElementById('aeRole').value = existing ? (existing.designation || 'Associate Advocate') : 'Associate Advocate';
+  document.getElementById('aePhone').value = existing ? (existing.phone || '') : '';
+  document.getElementById('aePin').value = existing ? (existing.pin || '') : '';
+
+  const curPerms = existing ? { ...makeBlankPerms(false), ...(existing.perms || {}) } : { ...ASSOC_PRESETS.clerk };
+  renderAssocPermsCheckboxes(curPerms);
+  openModal('assocEditorModal');
+}
+
+function renderAssocPermsCheckboxes(permsObj) {
+  const area = document.getElementById('assocPermsCheckboxesArea');
+  if (!area) return;
+  const viewDefs = ASSOC_PERMS_DEF.filter(p => p.group === 'view');
+  const actDefs = ASSOC_PERMS_DEF.filter(p => p.group === 'action');
+
+  const renderGroup = (title, grpKey, list) => `
+    <div class="assoc-perm-group">
+      <div class="assoc-perm-group-title">
+        <span>${title}</span>
+        <span style="display:flex; gap:5px;">
+          <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.72rem;" onclick="toggleAssocPermGroup('${grpKey}', true)">सब टिक</button>
+          <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.72rem;" onclick="toggleAssocPermGroup('${grpKey}', false)">सब हटाएँ</button>
+        </span>
+      </div>
+      ${list.map(p => `<label class="assoc-perm-item">
+        <input type="checkbox" class="assoc-perm-chk" data-grp="${grpKey}" data-key="${p.key}" ${permsObj[p.key] ? 'checked' : ''} />
+        <div style="min-width:0; flex:1;">
+          <div class="assoc-perm-lbl">${escapeHtml(p.label)}</div>
+          <div class="assoc-perm-desc">${escapeHtml(p.desc)}</div>
+        </div>
+      </label>`).join('')}
+    </div>`;
+
+  area.innerHTML =
+    renderGroup('A. क्या-क्या देख सकते हैं (Visibility — 12 अधिकार)', 'view', viewDefs) +
+    renderGroup('B. क्या-क्या कार्य कर सकते हैं (Actions — 14 अधिकार)', 'action', actDefs);
+}
+
+function toggleAssocPermGroup(grpKey, checked) {
+  document.querySelectorAll(`.assoc-perm-chk[data-grp="${grpKey}"]`).forEach(el => { el.checked = checked; });
+}
+
+function applyAssocPreset(presetName) {
+  hapticTap(8);
+  let p = makeBlankPerms(false);
+  if (presetName === 'all') p = makeBlankPerms(true);
+  else if (presetName === 'none') p = makeBlankPerms(false);
+  else if (ASSOC_PRESETS[presetName]) p = { ...makeBlankPerms(false), ...ASSOC_PRESETS[presetName] };
+  renderAssocPermsCheckboxes(p);
+}
+
+function readPermsFromEditor() {
+  const perms = makeBlankPerms(false);
+  document.querySelectorAll('.assoc-perm-chk').forEach(el => {
+    const k = el.getAttribute('data-key');
+    if (k) perms[k] = Boolean(el.checked);
+  });
+  return perms;
+}
+
+async function saveAssociateFromEditor() {
+  if (!requirePrincipalOnly()) return;
+  const name = document.getElementById('aeName').value.trim();
+  if (!name) { showToast('सहयोगी अधिवक्ता का नाम लिखें।'); return; }
+  const designation = document.getElementById('aeRole').value.trim() || 'Associate Advocate';
+  const phone = document.getElementById('aePhone').value.trim();
+  const pin = document.getElementById('aePin').value.trim();
+  const perms = readPermsFromEditor();
+
+  hapticTap(14);
+  const btn = document.getElementById('aeSaveBtn');
+  if (btn) { btn.disabled = true; btn.textContent = 'सेव व रियल-टाइम सिंक हो रहा है...'; }
+
+  let assoc = editingAssocId ? associates.find(a => a.id === editingAssocId) : null;
+  if (assoc) {
+    assoc.name = name;
+    assoc.designation = designation;
+    assoc.phone = phone;
+    assoc.pin = pin;
+    assoc.perms = perms;
+    assoc.updatedAt = new Date().toISOString();
+  } else {
+    assoc = {
+      id: 'assoc_' + Date.now() + '_' + randomHex(4),
+      name,
+      designation,
+      phone,
+      pin,
+      active: true,
+      gistId: '',
+      channelId: 'asrv27a_' + randomHex(16),
+      encKey: randomHex(32),
+      perms,
+      activityLog: [],
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+      lastSeenAt: ''
+    };
+    associates.push(assoc);
+  }
+  storeSet('asr_v27_associates', associates);
+  updateAssocCountBadge();
+  renderAssociateManagerList();
+
+  try {
+    if (isCloudConfigured()) {
+      await publishAssociateToCloud(assoc, true);
+      await saveChamberToGitHub();
+      connectPrincipalAssociateStream();
+      showToast(`✔ ${assoc.name} के अधिकार सेव होकर रियल-टाइम में लागू हो गए!`);
+    } else {
+      showToast(`✔ ${assoc.name} सेव हो गए! रियल-टाइम सिंक हेतु Cloud Sync चालू करें।`);
+    }
+    closeModal('assocEditorModal');
+    if (!editingAssocId) openAssocShareModal(assoc.id);
+  } catch (e) {
+    showToast('सेव हुआ, पर क्लाउड सिंक में त्रुटि: ' + e.message);
+    closeModal('assocEditorModal');
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '✔ सेव करें व तुरंत रियल-टाइम लागू करें'; }
+  }
+}
+
+async function toggleAssociateStatus(assocId) {
+  if (!requirePrincipalOnly()) return;
+  const a = associates.find(x => x.id === assocId); if (!a) return;
+  a.active = (a.active === false) ? true : false;
+  a.updatedAt = new Date().toISOString();
+  storeSet('asr_v27_associates', associates);
+  updateAssocCountBadge();
+  renderAssociateManagerList();
+
+  try {
+    if (isCloudConfigured()) {
+      await publishAssociateToCloud(a, true);
+      await saveChamberToGitHub();
+      connectPrincipalAssociateStream();
+    }
+    showToast(a.active ? `✔ ${a.name} का एक्सेस पुनः चालू कर दिया गया!` : `⛔ ${a.name} का एक्सेस तुरंत रोक दिया गया (Revoked)!`);
+  } catch (e) {
+    showToast('सिंक त्रुटि: ' + e.message);
+  }
+}
+
+async function deleteAssociate(assocId) {
+  if (!requirePrincipalOnly()) return;
+  const a = associates.find(x => x.id === assocId); if (!a) return;
+  if (!confirm(`${a.name} को हटाकर उनका सारा एक्सेस तुरंत समाप्त कर दें?`)) return;
+  a.active = false;
+  try {
+    if (isCloudConfigured()) {
+      await publishAssociateToCloud(a, false);
+    }
+  } catch (e) {}
+  associates = associates.filter(x => x.id !== assocId);
+  storeSet('asr_v27_associates', associates);
+  updateAssocCountBadge();
+  renderAssociateManagerList();
+  connectPrincipalAssociateStream();
+  if (isCloudConfigured()) saveChamberToGitHub().catch(() => {});
+  showToast(`${a.name} का एक्सेस समाप्त कर हटा दिया गया।`);
+}
+
+function buildAssociateInviteUrl(assoc) {
+  const base = getBaseSiteUrl();
+  if (isCloudConfigured() && assoc.gistId) {
+    const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
+    return `${base}index.html?v=27&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`;
+  }
+  return '';
+}
+
+async function openAssocShareModal(assocId) {
+  if (!requirePrincipalOnly()) return;
+  const a = associates.find(x => x.id === assocId); if (!a) return;
+  sharingAssocId = assocId;
+  document.getElementById('asAssocTitle').textContent = `${a.name} (${a.designation || 'Associate Advocate'})`;
+  const info = document.getElementById('asSyncInfo');
+  openModal('assocShareModal');
+
+  if (isCloudConfigured()) {
+    info.innerHTML = 'सहयोगी के लिए एन्क्रिप्टेड लाइव पोर्टल तैयार हो रहा है...';
+    try {
+      await publishAssociateToCloud(a, true);
+      await saveChamberToGitHub();
+      const url = buildAssociateInviteUrl(a);
+      document.getElementById('asLinkInput').value = url;
+      renderQrInto(document.getElementById('asQrBox'), url);
+      info.innerHTML = `<b>✔ एन्क्रिप्टेड लाइव लिंक तैयार!</b> इस लिंक को ${escapeHtml(a.name)} को WhatsApp करें। वे इसे Chrome में खोलकर <b>Install</b> दबाएँगे तो ऐप उनके फोन में इंस्टॉल हो जाएगा।${a.pin ? `<br><b>सुरक्षा PIN:</b> ${escapeHtml(a.pin)}` : ''}`;
+    } catch (e) {
+      info.innerHTML = `<b style="color:var(--danger);">सिंक त्रुटि:</b> ${escapeHtml(e.message)}`;
+    }
+  } else {
+    document.getElementById('asLinkInput').value = '';
+    document.getElementById('asQrBox').innerHTML = '<div style="font-size:0.78rem; padding:10px; text-align:center; color:#64748B;">Cloud Sync आवश्यक</div>';
+    info.innerHTML = `<b style="color:var(--danger);">पहले Settings → Admin Cloud Vault में Cloud Sync Token कनेक्ट करें</b> ताकि सहयोगी के फोन पर रियल-टाइम सिंक और तुरंत अधिकार नियंत्रण काम कर सके।`;
+  }
+}
+
+function sendAssocInviteWA() {
+  const a = associates.find(x => x.id === sharingAssocId); if (!a) return;
+  const link = document.getElementById('asLinkInput').value;
+  if (!link) { showToast('पहले Cloud Sync चालू करके लाइव लिंक बनाएँ।'); return; }
+  const pinLine = a.pin ? `\nसुरक्षा पिन (PIN): *${a.pin}*` : '';
+  const msg = `*अधिकृत सहयोगी अधिवक्ता डेस्क — राजवर्धन एंड एसोसिएट्स*\nसहयोगी अधिवक्ता: *${a.name}*\n\nनीचे दिया गया आपका व्यक्तिगत चैंबर ऐप लिंक Chrome में खोलकर *Install* कर लें। आपके लिए निर्धारित किए गए सभी अधिकार इस ऐप में लाइव सक्रिय रहेंगे:\n\n${link}${pinLine}\n\n— *${settings.vcAdvName || 'Adv. Ankur S. Rajvardhan'}*`;
+  const ph = cleanPhone(a.phone);
+  window.open(ph ? `https://wa.me/${ph}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+}
+function copyAssocInviteLink() {
+  const link = document.getElementById('asLinkInput').value;
+  if (!link) { showToast('लिंक उपलब्ध नहीं है।'); return; }
+  navigator.clipboard?.writeText(link).then(() => showToast('Associate Install Link Copied!'));
+}
+function previewAssocDesk() {
+  const link = document.getElementById('asLinkInput').value;
+  if (!link) { showToast('पहले Cloud Sync चालू करें।'); return; }
+  window.open(link, '_blank');
+}
+
+function openAssocAuditModal(assocId) {
+  if (!requirePrincipalOnly()) return;
+  const a = associates.find(x => x.id === assocId); if (!a) return;
+  document.getElementById('aaTitle').textContent = `कार्य इतिहास — ${a.name}`;
+  const box = document.getElementById('assocAuditListBox');
+  const logs = Array.isArray(a.activityLog) ? a.activityLog : [];
+  if (!logs.length) {
+    box.innerHTML = '<p class="sub-note" style="text-align:center;">इस सहयोगी अधिवक्ता द्वारा अभी तक कोई बदलाव दर्ज नहीं किया गया है।</p>';
+  } else {
+    box.innerHTML = logs.map(lg => `<div class="assoc-audit-row ${lg.blocked ? 'blocked' : ''}">
+      <div style="display:flex; justify-content:space-between; gap:8px; font-weight:800;">
+        <span>${lg.blocked ? '⛔ अस्वीकृत (Blocked)' : '✔ स्वीकृत'} — ${escapeHtml(lg.summary || lg.actionType || '')}</span>
+        <span style="font-size:0.75rem; color:var(--muted); flex-shrink:0;">${fmtShortStamp(lg.at)}</span>
+      </div>
+      <div style="font-size:0.76rem; color:var(--muted); margin-top:2px;">अधिकार कुंजी: <code>${escapeHtml(lg.permKey || '-')}</code></div>
+    </div>`).join('');
+  }
+  openModal('assocAuditModal');
+}
+
+// ==================== 22B. ZERO-LEAK FILTERED PAYLOAD BUILDER (PRINCIPAL SIDE) ====================
+function buildAssociateFilteredPayload(assoc) {
+  if (!assoc || assoc.active === false) {
+    return {
+      isAssociatePayload: true,
+      version: 27,
+      revoked: true,
+      assocId: assoc ? assoc.id : '',
+      name: assoc ? assoc.name : '',
+      designation: assoc ? assoc.designation : '',
+      perms: makeBlankPerms(false),
+      updatedAt: new Date().toISOString()
+    };
+  }
+
+  const p = { ...makeBlankPerms(false), ...(assoc.perms || {}) };
+  const base = getBaseSiteUrl();
+  const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
+
+  // Strictly filter tasks based on visibility permissions
+  let filteredTasks = [];
+  if (p.view_cases || p.view_dashboard) {
+    const today = todayStr(0), max7 = todayStr(7);
+    const srcTasks = p.view_cases ? tasks : tasks.filter(t => t.status === 'pending' && t.date <= max7);
+    filteredTasks = srcTasks.map(t => {
+      const clone = { ...t };
+      // Strip sensitive/unpermitted fields BEFORE encrypting!
+      if (!p.view_client_phones) { clone.phone = ''; clone.oppPhone = ''; }
+      if (!p.view_stats) { delete clone.clientStats; }
+      if (!p.view_messages) { clone.officialMessages = []; delete clone.attendanceRsvp; delete clone.apptRequests; delete clone.recentClientDocs; clone.unreadClientMsgs = 0; }
+      if (!p.view_files_notes) { delete clone.witnesses; clone.voiceNoteCount = 0; }
+      // Attach pre-built live Client Portal URL ONLY if Associate has act_share_portal!
+      if (p.act_share_portal && t.type === 'court') {
+        if (t.clientGistId && t.channelId && t.encKey) {
+          clone.clientShareUrl = `${base}client.html?v=27&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+        }
+        if (p.act_manage_portfolio && t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
+          const pf = clientPortfolios[t.portfolioKey];
+          clone.portfolioShareUrl = `${base}client.html?v=27&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+        }
+      }
+      // Never expose internal client encryption key unless Associate is allowed to send/view messages or share portals!
+      if (!p.view_messages && !p.act_send_notice && !p.act_share_portal) {
+        delete clone.encKey;
+        delete clone.channelId;
+      }
+      return clone;
+    });
+  }
+
+  const filteredFees = p.view_fees
+    ? feeLedger.map(f => p.view_client_phones ? { ...f } : { ...f, phone: '' })
+    : [];
+  const filteredExps = p.view_expenses
+    ? expenseLedger.map(e => p.view_client_phones ? { ...e } : { ...e, phone: '' })
+    : [];
+  const filteredCash = p.view_cashbook ? cashbook.map(c => ({ ...c })) : [];
+  const filteredDir = p.view_directory
+    ? chamberDirectory.map(d => p.view_client_phones ? { ...d } : { ...d, phone: '' })
+    : [];
+  const filteredTrash = p.act_delete_case ? trashBin.map(x => ({ ...x })) : [];
+
+  return {
+    isAssociatePayload: true,
+    version: 27,
+    revoked: false,
+    assocId: assoc.id,
+    name: assoc.name,
+    designation: assoc.designation || 'Associate Advocate',
+    pin: assoc.pin || '',
+    perms: p,
+    firm: {
+      brandName: settings.brandName || 'ASR Smart Junior',
+      vcAdvName: settings.vcAdvName || 'Adv. Ankur S. Rajvardhan',
+      vcRole: settings.vcRole || '',
+      vcPhone: settings.vcPhone || '',
+      vcUpi: p.view_fees ? (settings.vcUpi || '') : '',
+      vcAddr: settings.vcAddr || '',
+      courtBriefTime: settings.courtBriefTime || '17:00'
+    },
+    tasks: filteredTasks,
+    feeLedger: filteredFees,
+    expenseLedger: filteredExps,
+    cashbook: filteredCash,
+    chamberDirectory: filteredDir,
+    customActs: p.view_library ? customActs : [],
+    localHolidays,
+    trashBin: filteredTrash,
+    // Include AI keys ONLY if Principal explicitly enabled act_use_ai for this Associate!
+    aiGrant: p.act_use_ai ? {
+      provider: settings.provider || 'auto',
+      apiKey: settings.apiKey || '',
+      groqKey: settings.groqKey || '',
+      model: settings.model || 'gemini-flash-latest',
+      groqModel: settings.groqModel || 'auto'
+    } : null,
+    updatedAt: new Date().toISOString()
+  };
+}
+
+async function publishAssociateToCloud(assoc, createIfMissing = false) {
+  if (!isCloudConfigured() || !assoc) return '';
+  const payload = buildAssociateFilteredPayload(assoc);
+  const cipher = await e2eEncryptObj(payload, assoc.encKey);
+
+  // 1. Save encrypted blob to Associate's dedicated Private Gist
+  let gid = assoc.gistId || '';
+  if (gid) {
+    try {
+      await ghApiFetch(`https://api.github.com/gists/${encodeURIComponent(gid)}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ files: { [ASSOC_GIST_FILE]: { content: cipher } } })
+      });
+    } catch (e) {
+      if (!createIfMissing) throw e;
+      gid = '';
+    }
+  }
+  if (!gid && createIfMissing) {
+    const created = await ghApiFetch('https://api.github.com/gists', {
+      method: 'POST',
+      body: JSON.stringify({
+        description: `ASR Associate Desk — ${assoc.name} (Encrypted)`,
+        public: false,
+        files: { [ASSOC_GIST_FILE]: { content: cipher } }
+      })
+    });
+    assoc.gistId = created.id;
+    gid = created.id;
+    storeSet('asr_v27_associates', associates);
+  }
+
+  // 2. Push INSTANT (<1 sec) Real-Time Signal over SSE to Associate's phone!
+  try {
+    const signalObj = {
+      type: payload.revoked ? 'assoc_revoke' : 'assoc_perms_sync',
+      revoked: Boolean(payload.revoked),
+      perms: payload.perms,
+      name: assoc.name,
+      designation: assoc.designation,
+      pin: assoc.pin || '',
+      updatedAt: payload.updatedAt
+    };
+    const sigCipher = await e2eEncryptObj(signalObj, assoc.encKey);
+    await fetch(`${RELAY_BASE}/${encodeURIComponent(assoc.channelId + '_s')}`, { method: 'POST', body: sigCipher });
+  } catch (e) {}
+  return gid;
+}
+
+let _assocSyncTimer = null;
+function scheduleSyncAllAssociates() {
+  if (isAssociateMode() || !isCloudConfigured() || !associates.length) return;
+  clearTimeout(_assocSyncTimer);
+  _assocSyncTimer = setTimeout(() => { syncAllAssociatesNow(true); }, 1800);
+}
+
+async function syncAllAssociatesNow(silent = false) {
+  if (isAssociateMode() || !isCloudConfigured()) return;
+  const targets = associates.filter(a => a && a.gistId);
+  if (!targets.length) { if (!silent) showToast('कोई लाइव सहयोगी अभी लिंक नहीं है।'); return; }
+  for (const a of targets) {
+    try { await publishAssociateToCloud(a, false); } catch (e) {}
+  }
+  if (!silent) showToast(`✔ सभी ${targets.length} सहयोगी अधिवक्ताओं को ताज़ा डेटा व अधिकार सिंक हो गए!`);
+}
+
+// ==================== 22C. PRINCIPAL RECEIVES & RE-VERIFIES ASSOCIATE ACTIONS IN REAL TIME ====================
+async function handleIncomingAssociateAction(assoc, packet) {
+  if (!assoc || !packet || packet.type !== 'assoc_action') return false;
+  assoc.lastSeenAt = packet.at || new Date().toISOString();
+  assoc.activityLog = Array.isArray(assoc.activityLog) ? assoc.activityLog : [];
+  if (packet.id && assoc.activityLog.some(l => l.id === packet.id)) return false;
+
+  // Handle online heartbeat cleanly without triggering audit log entry
+  if (packet.actionType === 'assoc_heartbeat') {
+    if (assoc.active !== false) { storeSet('asr_v27_associates', associates); }
+    return true;
+  }
+
+  // CRITICAL SERVER/PRINCIPAL-SIDE ZERO-TRUST PERMISSION RE-VERIFICATION!
+  const permKey = packet.permKey || '';
+  const isAuthorized = (assoc.active !== false) && Boolean(assoc.perms && assoc.perms[permKey] === true);
+  if (!isAuthorized) {
+    assoc.activityLog.unshift({
+      id: packet.id || ('blk_' + Date.now()),
+      actionType: packet.actionType,
+      permKey,
+      summary: `[अस्वीकृत] ${packet.summary || packet.actionType}`,
+      at: packet.at || new Date().toISOString(),
+      blocked: true
+    });
+    assoc.activityLog = assoc.activityLog.slice(0, 80);
+    storeSet('asr_v27_associates', associates);
+    publishAssociateToCloud(assoc, false).catch(() => {});
+    return false;
+  }
+
+  const d = packet.payload || {};
+  const atType = packet.actionType;
+  let syncedCaseId = null, feeSyncInfo = null;
+
+  if (atType === 'update_date') {
+    const t = tasks.find(x => x.id === Number(d.caseId));
+    if (t && d.date) {
+      t.history = t.history || [];
+      t.history.push({ date: d.date, stage: d.stage || `Next Date (by ${assoc.name})`, orderSummary: d.orderSummary || '' });
+      if (d.orderSummary) t.lastOrderSummary = d.orderSummary;
+      t.date = d.date;
+      if (d.stage) t.stage = d.stage;
+      if (d.section) t.section = d.section;
+      if (d.policeStation) t.policeStation = d.policeStation;
+      if (d.crimeNo) t.crimeNo = d.crimeNo;
+      t.status = 'pending';
+      storeSet('sarthi_v3_tasks', tasks);
+      syncedCaseId = t.id;
+      autoSyncToCloud(t.id, null, { type: 'date_update', caseTitle: t.title, date: d.date, stage: t.stage || '', at: new Date().toISOString() });
+    }
+  } else if (atType === 'add_task' && d.taskObj && d.taskObj.title) {
+    if (!tasks.some(x => x.id === d.taskObj.id)) {
+      const nt = { ...d.taskObj };
+      ensureCaseSecurityKeys(nt);
+      tasks.push(nt);
+      storeSet('sarthi_v3_tasks', tasks);
+      if (Number(d.initFeeTotal || 0) > 0 || Number(d.initFeePaid || 0) > 0) {
+        const ft = Number(d.initFeeTotal || 0) > 0 ? Number(d.initFeeTotal) : Number(d.initFeePaid);
+        const fp = Number(d.initFeePaid || 0);
+        feeLedger.unshift({ id: Date.now() + 2, caseId: nt.id, client: nt.title, miscDetail: '', phone: nt.phone || '', totalFee: ft, receivedFee: fp, date: todayStr(0), mode: 'Cash', note: `By ${assoc.name}`, payments: fp > 0 ? [{ date: todayStr(0), amt: fp, mode: 'Cash', note: `By ${assoc.name}` }] : [] });
+        storeSet('asr_v5_fees', feeLedger);
+      }
+      syncedCaseId = nt.id;
+      connectAdvocateLiveInboxStream();
+    }
+  } else if (atType === 'bulk_add_tasks' && Array.isArray(d.items)) {
+    for (const item of d.items) {
+      if (item && item.title && !tasks.some(x => x.id === item.id)) {
+        ensureCaseSecurityKeys(item);
+        tasks.push(item);
+      }
+    }
+    storeSet('sarthi_v3_tasks', tasks);
+    connectAdvocateLiveInboxStream();
+  } else if (atType === 'edit_task' && d.patch) {
+    const t = tasks.find(x => x.id === Number(d.caseId));
+    if (t) {
+      Object.assign(t, d.patch);
+      storeSet('sarthi_v3_tasks', tasks);
+      syncedCaseId = t.id;
+    }
+  } else if (atType === 'task_status') {
+    const t = tasks.find(x => x.id === Number(d.caseId));
+    if (t) {
+      t.status = d.status || 'pending';
+      t.lastCompletedDate = d.lastCompletedDate || null;
+      storeSet('sarthi_v3_tasks', tasks);
+      syncedCaseId = t.id;
+    }
+  } else if (atType === 'delete_task') {
+    const rm = tasks.find(x => x.id === Number(d.caseId));
+    if (rm) { softDeleteToTrash('task', rm); tasks = tasks.filter(x => x.id !== rm.id); storeSet('sarthi_v3_tasks', tasks); }
+  } else if (atType === 'quick_fee') {
+    const t = tasks.find(x => x.id === Number(d.caseId));
+    if (t) {
+      const existing = getFeesForCase(t);
+      const newTotal = Number(d.newTotal || 0), addPaid = Number(d.addPaid || 0), mode = d.mode || 'Cash', dt = d.dt || todayStr(0), note = (d.note || 'Fee Update') + ` (${assoc.name})`;
+      if (existing.length) {
+        const primary = existing[0]; primary.caseId = t.id;
+        if (newTotal > 0) primary.totalFee = newTotal;
+        if (addPaid > 0) { primary.receivedFee = Number(primary.receivedFee || 0) + addPaid; primary.payments = primary.payments || []; primary.payments.push({ date: dt, amt: addPaid, mode, note }); }
+      } else {
+        feeLedger.unshift({ id: Date.now(), caseId: t.id, client: t.title, miscDetail: '', phone: t.phone || '', totalFee: newTotal > 0 ? newTotal : addPaid, receivedFee: addPaid, date: dt, mode, note, payments: addPaid > 0 ? [{ date: dt, amt: addPaid, mode, note }] : [] });
+      }
+      storeSet('asr_v5_fees', feeLedger);
+      feeSyncInfo = { caseId: t.id, client: t.title, phone: t.phone };
+    }
+  } else if (atType === 'add_fee' && d.entry) {
+    if (!feeLedger.some(x => x.id === d.entry.id)) {
+      feeLedger.unshift(d.entry);
+      storeSet('asr_v5_fees', feeLedger);
+      feeSyncInfo = { caseId: d.entry.caseId, client: d.entry.client, phone: d.entry.phone };
+    }
+  } else if (atType === 'fee_installment') {
+    const f = feeLedger.find(x => x.id === Number(d.feeId));
+    if (f && Number(d.amt) > 0) {
+      f.receivedFee = Number(f.receivedFee || 0) + Number(d.amt);
+      f.payments = f.payments || [];
+      f.payments.push({ date: d.dt || todayStr(0), amt: Number(d.amt), mode: 'Cash/UPI', note: `${d.note || 'Installment'} (${assoc.name})` });
+      storeSet('asr_v5_fees', feeLedger);
+      feeSyncInfo = { caseId: f.caseId, client: f.client, phone: f.phone };
+    }
+  } else if (atType === 'edit_fee' && d.patch) {
+    const f = feeLedger.find(x => x.id === Number(d.feeId));
+    if (f) {
+      Object.assign(f, d.patch);
+      storeSet('asr_v5_fees', feeLedger);
+      feeSyncInfo = { caseId: f.caseId, client: f.client, phone: f.phone };
+    }
+  } else if (atType === 'delete_fee') {
+    const old = feeLedger.find(x => x.id === Number(d.feeId));
+    if (old) { softDeleteToTrash('fee', old); feeLedger = feeLedger.filter(x => x.id !== old.id); storeSet('asr_v5_fees', feeLedger); feeSyncInfo = { caseId: old.caseId, client: old.client, phone: old.phone }; }
+  } else if (atType === 'add_expense' && d.entry) {
+    if (!expenseLedger.some(x => x.id === d.entry.id)) { expenseLedger.unshift(d.entry); storeSet('asr_v5_expenses', expenseLedger); }
+  } else if (atType === 'toggle_expense') {
+    const e = expenseLedger.find(x => x.id === Number(d.expId));
+    if (e) { e.status = d.status || e.status; storeSet('asr_v5_expenses', expenseLedger); }
+  } else if (atType === 'delete_expense') {
+    const oe = expenseLedger.find(x => x.id === Number(d.expId));
+    if (oe) { softDeleteToTrash('expense', oe); expenseLedger = expenseLedger.filter(x => x.id !== oe.id); storeSet('asr_v5_expenses', expenseLedger); }
+  } else if (atType === 'add_cashbook' && d.entry) {
+    if (!cashbook.some(x => x.id === d.entry.id)) { cashbook.unshift(d.entry); storeSet('asr_v8_cashbook', cashbook); }
+  } else if (atType === 'delete_cashbook') {
+    cashbook = cashbook.filter(x => x.id !== Number(d.cbId)); storeSet('asr_v8_cashbook', cashbook);
+  } else if (atType === 'sync_witnesses' && Array.isArray(d.witnesses)) {
+    const t = tasks.find(x => x.id === Number(d.caseId));
+    if (t) { t.witnesses = d.witnesses; storeSet('sarthi_v3_tasks', tasks); syncedCaseId = t.id; }
+  } else if (atType === 'send_notice' && d.msgObj) {
+    const t = tasks.find(x => x.id === Number(d.caseId));
+    if (t) {
+      t.officialMessages = t.officialMessages || [];
+      if (!t.officialMessages.some(m => m.id === d.msgObj.id)) {
+        t.officialMessages.push(d.msgObj);
+        storeSet('sarthi_v3_tasks', tasks);
+        autoSyncToCloud(t.id, null, { type: 'notice', caseId: String(t.id), caseTitle: t.title, msg: d.msgObj });
+      }
+    }
+  } else if (atType === 'appt_response') {
+    const t = tasks.find(x => x.id === Number(d.caseId));
+    const ap = t && (t.apptRequests || []).find(x => x.id === d.apptId);
+    if (ap) { ap.status = d.decision; ap.replyText = d.replyText; ap.repliedAt = new Date().toISOString(); storeSet('sarthi_v3_tasks', tasks); syncedCaseId = t.id; }
+  } else if (atType === 'dismiss_rsvp') {
+    const t = tasks.find(x => x.id === Number(d.caseId));
+    if (t && t.attendanceRsvp) { t.attendanceRsvp.seenByAdv = true; storeSet('sarthi_v3_tasks', tasks); syncedCaseId = t.id; }
+  }
+
+  assoc.activityLog.unshift({
+    id: packet.id || ('act_' + Date.now()),
+    actionType: atType,
+    permKey,
+    summary: packet.summary || atType,
+    at: packet.at || new Date().toISOString(),
+    blocked: false
+  });
+  assoc.activityLog = assoc.activityLog.slice(0, 80);
+  storeSet('asr_v27_associates', associates);
+
+  // Refresh Principal UI & propagate live to Client Portals + Other Associates!
+  refreshClientDropdowns(); renderDashboard(); renderDemandAndQueues(); render7DayCourtPreview(); renderDiary(); renderAccountsAll(); renderClientActionBanner();
+  if (document.getElementById('associateManagerModal')?.classList.contains('open')) renderAssociateManagerList();
+  syncRemindersToSW();
+  if (feeSyncInfo) syncFeeUpdateToClients(feeSyncInfo.caseId, feeSyncInfo.client, feeSyncInfo.phone);
+  else autoSyncToCloud(syncedCaseId);
+
+  fireSystemNotification(`सहयोगी अपडेट — ${assoc.name}`, packet.summary || 'नया बदलाव सिंक हुआ', null, 'asact_' + (packet.id || Date.now()));
+  return true;
+}
+
+function connectPrincipalAssociateStream() {
+  if (isAssociateMode()) return;
+  try {
+    principalAssocSseList.forEach(es => { try { es.close(); } catch (e) {} });
+    principalAssocSseList = [];
+    const list = (associates || []).filter(a => a && a.channelId && a.encKey);
+    if (!list.length || typeof EventSource === 'undefined') return;
+
+    const topicMap = {}, topics = [];
+    list.forEach(a => { const top = a.channelId + '_p'; topicMap[top] = a; topics.push(top); });
+    const es = new EventSource(`${RELAY_BASE}/${topics.map(encodeURIComponent).join(',')}/sse`);
+    es.onmessage = async (ev) => {
+      try {
+        const row = JSON.parse(ev.data);
+        if (!row || row.event !== 'message' || !row.message || !row.topic) return;
+        const a = topicMap[row.topic]; if (!a) return;
+        if (row.time) { assocActionLastTsMap[a.id] = Math.max(Number(assocActionLastTsMap[a.id] || 0), Number(row.time) + 1); storeSet('asr_v27_assoc_ts', assocActionLastTsMap); }
+        const pkt = await e2eDecryptObj(row.message, a.encKey);
+        if (pkt) await handleIncomingAssociateAction(a, pkt);
+      } catch (e) {}
+    };
+    principalAssocSseList.push(es);
+  } catch (e) {}
+}
+
+async function pollAllAssociateActions() {
+  if (isAssociateMode()) return;
+  for (const a of (associates || [])) {
+    if (!a || !a.channelId || !a.encKey) continue;
+    const since = assocActionLastTsMap[a.id] ? String(assocActionLastTsMap[a.id]) : '24h';
+    try {
+      const res = await fetchWithTimeout(`${RELAY_BASE}/${encodeURIComponent(a.channelId + '_p')}/json?poll=1&since=${encodeURIComponent(since)}`, {}, 9000);
+      if (!res.ok) continue;
+      const txt = await res.text(); if (!txt.trim()) continue;
+      let maxTs = Number(assocActionLastTsMap[a.id] || 0);
+      for (const ln of txt.trim().split('\n')) {
+        let row = null; try { row = JSON.parse(ln); } catch (e) { continue; }
+        if (!row || row.event !== 'message' || !row.message) continue;
+        if (row.time && Number(row.time) > maxTs) maxTs = Number(row.time);
+        const pkt = await e2eDecryptObj(row.message, a.encKey);
+        if (pkt) await handleIncomingAssociateAction(a, pkt);
+      }
+      if (maxTs > 0) { assocActionLastTsMap[a.id] = maxTs + 1; storeSet('asr_v27_assoc_ts', assocActionLastTsMap); }
+    } catch (e) {}
+  }
+}
+
+// ==================== 22D. ASSOCIATE-SIDE SESSION VAULT, LIVE PERMISSION SYNC & RBAC ENGINE ====================
+async function sendAssociateActionToPrincipal(permKey, actionType, payload, summary) {
+  if (!isAssociateMode() || !assocCloudParams || !assocCloudParams.channelId || !assocCloudParams.encKey) return;
+  if (permKey && !hasPerm(permKey)) return;
+  try {
+    const packet = {
+      id: 'aa_' + Date.now() + '_' + randomHex(4),
+      type: 'assoc_action',
+      assocId: assocSession.assocId,
+      assocName: assocSession.name,
+      permKey,
+      actionType,
+      payload,
+      summary,
+      at: new Date().toISOString()
+    };
+    const cipher = await e2eEncryptObj(packet, assocCloudParams.encKey);
+    await fetch(`${RELAY_BASE}/${encodeURIComponent(assocCloudParams.channelId + '_p')}`, { method: 'POST', body: cipher });
+  } catch (e) {}
+}
+
+async function persistAssocSessionVault(cp, sessionMeta) {
+  // Never overwrite Principal's device vault when Principal clicks Preview in a new tab!
+  try { if (localStorage.getItem('asr_v27_principal_marker') === '1') return; } catch (e) {}
+  const rec = { cloudParams: cp, sessionMeta, savedAt: Date.now() };
+  storeSet('asr_v27_assoc_session_vault', rec);
+  try { await dbPut('reminders_sync', { key: 'assoc_vault', value: rec }); } catch (e) {}
+  try {
+    if ('caches' in window) {
+      const c = await caches.open(ASSOC_SESSION_CACHE);
+      await c.put(ASSOC_SESSION_KEY, new Response(JSON.stringify(rec), { headers: { 'Content-Type': 'application/json' } }));
+    }
+  } catch (e) {}
+  try {
+    if (cp && cp.gistId) document.cookie = `asr_assoc_cp=${encodeURIComponent(JSON.stringify(cp))}; max-age=31536000; path=/; SameSite=Lax`;
+  } catch (e) {}
+}
+
+async function restoreAssocSessionVault() {
+  const ls = storeGet('asr_v27_assoc_session_vault', null);
+  if (ls && ls.cloudParams && ls.cloudParams.gistId) return ls;
+  try {
+    const idbRec = await dbGet('reminders_sync', 'assoc_vault');
+    if (idbRec && idbRec.value && idbRec.value.cloudParams) return idbRec.value;
+  } catch (e) {}
+  try {
+    if ('caches' in window) {
+      const c = await caches.open(ASSOC_SESSION_CACHE);
+      const r = await c.match(ASSOC_SESSION_KEY);
+      if (r) { const j = await r.json(); if (j && j.cloudParams) return j; }
+    }
+  } catch (e) {}
+  try {
+    const m = document.cookie.match(/(?:^|;\s*)asr_assoc_cp=([^;]+)/);
+    if (m && m[1]) return { cloudParams: JSON.parse(decodeURIComponent(m[1])), sessionMeta: null };
+  } catch (e) {}
+  return null;
+}
+
+async function logoutAssociateSession() {
+  if (!confirm('इस सहयोगी अधिवक्ता सत्र से लॉगआउट करें?')) return;
+  try { if (assocSseSource) assocSseSource.close(); } catch (e) {}
+  try { localStorage.removeItem('asr_v27_assoc_session_vault'); } catch (e) {}
+  try { await dbDelete('reminders_sync', 'assoc_vault'); } catch (e) {}
+  try { if ('caches' in window) await caches.delete(ASSOC_SESSION_CACHE); } catch (e) {}
+  try { document.cookie = 'asr_assoc_cp=; max-age=0; path=/'; } catch (e) {}
+  location.href = getBaseSiteUrl() + 'index.html';
+}
+
+function showAssocGate(mode, title, msg) {
+  const ov = document.getElementById('assocGateOverlay'), card = document.getElementById('assocGateCard');
+  if (!ov || !card) return;
+  if (mode === 'pin') {
+    card.innerHTML = `
+      <div style="font-size:2rem; margin-bottom:8px;">🔒</div>
+      <h2 style="margin:0 0 6px;">${escapeHtml(title)}</h2>
+      <p class="sub-note" style="margin-bottom:12px;">${escapeHtml(msg)}</p>
+      <input type="password" id="assocPinGateInput" maxlength="6" placeholder="••••" style="text-align:center; font-size:1.25rem; letter-spacing:0.3em; font-weight:800;" onkeydown="if(event.key==='Enter') verifyAssocPinGate()" />
+      <button type="button" class="btn btn-primary btn-full" onclick="verifyAssocPinGate()">डेस्क खोलें</button>
+      <div id="assocPinGateErr" style="color:var(--danger); font-size:0.84rem; font-weight:700; margin-top:8px;"></div>`;
+  } else {
+    card.innerHTML = `
+      <div style="font-size:2.3rem; margin-bottom:8px;">⛔</div>
+      <h2 style="margin:0 0 8px; color:var(--danger);">${escapeHtml(title)}</h2>
+      <p class="sub-note" style="margin-bottom:14px;">${escapeHtml(msg)}</p>
+      <button type="button" class="btn btn-outline btn-full" onclick="syncAssociateFromCloud(false)">↻ पुनः जाँचें (Check Access)</button>`;
+  }
+  ov.classList.add('open');
+}
+
+function hideAssocGate() {
+  const ov = document.getElementById('assocGateOverlay');
+  if (ov) ov.classList.remove('open');
+}
+
+function verifyAssocPinGate() {
+  const val = (document.getElementById('assocPinGateInput')?.value || '').trim();
+  if (assocSession && val === String(assocSession.pin || '')) {
+    assocPinUnlocked = true;
+    try { sessionStorage.setItem('asr_apin_' + assocSession.assocId, val); } catch (e) {}
+    hideAssocGate();
+    applyAssociateRBAC();
+  } else {
+    const err = document.getElementById('assocPinGateErr');
+    if (err) err.textContent = 'गलत PIN! कृपया प्रमुख अधिवक्ता द्वारा दिया गया सही PIN दर्ज करें।';
+  }
+}
+
+function enforceDataWipeForUnpermitted() {
+  if (!isAssociateMode()) return;
+  if (!hasPerm('view_fees')) feeLedger = [];
+  if (!hasPerm('view_expenses')) expenseLedger = [];
+  if (!hasPerm('view_cashbook')) cashbook = [];
+  if (!hasPerm('view_directory')) chamberDirectory = [];
+  if (!hasPerm('view_cases') && !hasPerm('view_dashboard')) tasks = [];
+  if (!hasPerm('act_delete_case')) trashBin = [];
+  if (!hasPerm('act_use_ai')) { settings.apiKey = ''; settings.groqKey = ''; }
+}
+
+function ensureValidAccountSubTab() {
+  if (!isAssociateMode()) return;
+  const order = [
+    { key: 'view_fees', sub: 'fees', btn: 'segFeesBtn' },
+    { key: 'view_expenses', sub: 'expenses', btn: 'segExpBtn' },
+    { key: 'view_cashbook', sub: 'income', btn: 'segIncBtn' }
+  ];
+  const firstOk = order.find(x => hasPerm(x.key));
+  if (firstOk) {
+    const btn = document.getElementById(firstOk.btn);
+    if (btn) switchAccountSub(firstOk.sub, btn);
+  }
+}
+
+function renderAssociateSelfCard() {
+  if (!isAssociateMode()) return;
+  const box = document.getElementById('assocSelfDetailsBox');
+  if (!box) return;
+  const allowed = ASSOC_PERMS_DEF.filter(p => hasPerm(p.key));
+  const denied = ASSOC_PERMS_DEF.filter(p => !hasPerm(p.key));
+  box.innerHTML = `
+    <div style="font-weight:800; font-size:1.02rem; color:var(--text-strong);">${escapeHtml(assocSession.name)}</div>
+    <div style="font-size:0.83rem; color:var(--muted); margin-bottom:10px;">${escapeHtml(assocSession.designation || 'Associate Advocate')} • Rajvardhan &amp; Associates</div>
+    <div style="font-size:0.80rem; font-weight:800; color:var(--ok); margin-bottom:5px;">✔ सक्रिय अधिकार (${allowed.length} / 26):</div>
+    <div class="assoc-perm-badge-grid" style="margin-bottom:12px;">${allowed.map(p => `<span class="perm-chip-yes">✔ ${escapeHtml(p.label)}</span>`).join('') || '<span class="perm-chip-no">कोई अधिकार सक्रिय नहीं</span>'}</div>
+    <div style="font-size:0.80rem; font-weight:800; color:var(--danger); margin-bottom:5px;">✖ प्रतिबंधित अधिकार (${denied.length} / 26):</div>
+    <div class="assoc-perm-badge-grid">${denied.map(p => `<span class="perm-chip-no">✖ ${escapeHtml(p.label)}</span>`).join('')}</div>`;
+}
+
+// MASTER RBAC ENFORCER — RUNS ON STARTUP + EVERY REAL-TIME PERMISSION UPDATE (<1 SEC)!
+function applyAssociateRBAC() {
+  const isAssoc = isAssociateMode();
+  document.body.classList.toggle('assoc-mode', isAssoc);
+  if (!isAssoc) return;
+
+  // 1. Instant Kill-Switch Check!
+  if (assocSession.revoked) {
+    tasks = []; feeLedger = []; expenseLedger = []; cashbook = []; chamberDirectory = []; trashBin = [];
+    document.querySelectorAll('.modal-bg.open').forEach(m => m.classList.remove('open'));
+    closeChatSheet();
+    showAssocGate('revoked', 'एक्सेस स्थगित / समाप्त (Access Revoked)', 'प्रमुख अधिवक्ता महोदय द्वारा आपका सहयोगी अधिवक्ता एक्सेस रोक दिया गया है। पुनः एक्सेस हेतु चैंबर से संपर्क करें।');
+    return;
+  }
+
+  // 2. Optional PIN Gate Check
+  if (assocSession.pin && !assocPinUnlocked) {
+    let saved = ''; try { saved = sessionStorage.getItem('asr_apin_' + assocSession.assocId) || ''; } catch (e) {}
+    if (saved === String(assocSession.pin)) { assocPinUnlocked = true; hideAssocGate(); }
+    else { showAssocGate('pin', `सहयोगी लॉक — ${assocSession.name}`, 'कृपया अपना 4-अंकीय सुरक्षा PIN दर्ज करें:'); return; }
+  } else {
+    hideAssocGate();
+  }
+
+  // 3. Enforce In-Memory Data Wipe for any newly unchecked visibility rights
+  enforceDataWipeForUnpermitted();
+
+  // 4. Update Associate Top Bar
+  const tEl = document.getElementById('assocBarTitle'), sEl = document.getElementById('assocBarSub');
+  const activePermCnt = ASSOC_PERMS_DEF.filter(p => hasPerm(p.key)).length;
+  if (tEl) tEl.textContent = `👥 ${assocSession.name} (${assocSession.designation || 'Associate'})`;
+  if (sEl) sEl.textContent = `लाइव अधिकार सक्रिय: ${activePermCnt}/26 • Rajvardhan & Associates`;
+
+  // 5. Declarative DOM Enforcement for EVERY [data-perm] & [data-perm-any] element!
+  document.querySelectorAll('[data-perm]').forEach(el => {
+    const req = el.getAttribute('data-perm');
+    el.style.display = hasPerm(req) ? '' : 'none';
+  });
+  document.querySelectorAll('[data-perm-any]').forEach(el => {
+    const keys = (el.getAttribute('data-perm-any') || '').split(',').map(s => s.trim()).filter(Boolean);
+    el.style.display = keys.some(k => hasPerm(k)) ? '' : 'none';
+  });
+
+  // 6. Enforce Home Dashboard visibility (`view_dashboard`)
+  const dashWrap = document.getElementById('home-view-dashboard');
+  if (dashWrap) {
+    let restr = document.getElementById('assocDashRestrNote');
+    if (!hasPerm('view_dashboard')) {
+      Array.from(dashWrap.children).forEach(ch => { if (ch.id !== 'assocDashRestrNote') ch.style.display = 'none'; });
+      if (!restr) {
+        restr = document.createElement('div');
+        restr.id = 'assocDashRestrNote';
+        restr.className = 'assoc-restricted-box';
+        restr.innerHTML = 'होम डैशबोर्ड देखने की अनुमति अभी बंद है। नीचे दिए गए अनुमत टैब का उपयोग करें।';
+        dashWrap.prepend(restr);
+      }
+      restr.style.display = 'block';
+    } else {
+      Array.from(dashWrap.children).forEach(ch => {
+        if (ch.id === 'assocDashRestrNote') ch.style.display = 'none';
+        else if (!ch.hasAttribute('data-perm')) ch.style.display = '';
+      });
+    }
+  }
+
+  // 7. Close ANY open modal whose permission was just unticked in real-time!
+  const modalPermMap = {
+    nextDateModal: 'act_update_date',
+    addTaskModal: 'act_add_case',
+    bulkCaseModal: 'act_add_case',
+    editTaskModal: 'act_edit_case',
+    clientShareModal: 'act_share_portal',
+    portfolioManagerModal: 'act_manage_portfolio',
+    caseFeeQuickModal: 'act_add_fee',
+    feePayModal: 'act_add_fee',
+    editFeeModal: 'act_edit_fee',
+    officialMsgModal: 'view_messages',
+    witnessModal: 'view_files_notes',
+    voiceNoteModal: 'view_files_notes',
+    caseDocsModal: 'view_files_notes',
+    analyticsModal: 'view_analytics',
+    clientStatsModal: 'view_stats',
+    directoryModal: 'view_directory',
+    trashModal: 'act_delete_case',
+    fileScanModal: 'act_use_ai'
+  };
+  for (const [mId, pKey] of Object.entries(modalPermMap)) {
+    const mEl = document.getElementById(mId);
+    if (mEl && mEl.classList.contains('open') && !hasPerm(pKey)) mEl.classList.remove('open');
+  }
+  if (!hasPerm('act_use_ai')) closeChatSheet();
+  if (homeSubView === 'stats' && !hasPerm('view_stats')) switchHomeSubView('dashboard');
+
+  // 8. If current tab became unpermitted, immediately switch to a permitted tab!
+  const navBtns = document.querySelectorAll('nav button');
+  if (activeTab === 'home' && !hasPerm('view_dashboard') && !hasPerm('view_stats')) {
+    if (hasPerm('view_cases')) openTab('cases', navBtns[1]);
+    else if (hasPerm('view_fees') || hasPerm('view_expenses') || hasPerm('view_cashbook')) openTab('accounts', navBtns[2]);
+    else if (hasPerm('view_library')) openTab('library', navBtns[3]);
+  }
+  if (activeTab === 'cases' && !hasPerm('view_cases')) openTab('home', navBtns[0]);
+  if (activeTab === 'accounts' && !(hasPerm('view_fees') || hasPerm('view_expenses') || hasPerm('view_cashbook'))) openTab('home', navBtns[0]);
+  if (activeTab === 'library' && !hasPerm('view_library')) openTab('home', navBtns[0]);
+
+  renderAssociateSelfCard();
+}
+
+async function applyAssociatePayload(payload, showUpdatedToast = false) {
+  if (!payload || !payload.isAssociatePayload) return;
+  const prevPermsStr = assocSession ? JSON.stringify(assocSession.perms || {}) : '';
+
+  assocSession = {
+    isAssociate: true,
+    assocId: payload.assocId,
+    name: payload.name || 'Associate Advocate',
+    designation: payload.designation || 'Associate Advocate',
+    pin: payload.pin || '',
+    revoked: Boolean(payload.revoked),
+    perms: payload.perms || makeBlankPerms(false),
+    updatedAt: payload.updatedAt
+  };
+
+  if (payload.revoked) {
+    applyAssociateRBAC();
+    return;
+  }
+
+  // Hydrate strictly filtered data in memory (NEVER overwrite Principal's localStorage!)
+  tasks = Array.isArray(payload.tasks) ? payload.tasks : [];
+  feeLedger = Array.isArray(payload.feeLedger) ? payload.feeLedger : [];
+  expenseLedger = Array.isArray(payload.expenseLedger) ? payload.expenseLedger : [];
+  cashbook = Array.isArray(payload.cashbook) ? payload.cashbook : [];
+  chamberDirectory = Array.isArray(payload.chamberDirectory) ? payload.chamberDirectory : [];
+  customActs = Array.isArray(payload.customActs) ? payload.customActs : [];
+  localHolidays = payload.localHolidays || {};
+  trashBin = Array.isArray(payload.trashBin) ? payload.trashBin : [];
+
+  if (payload.firm) {
+    settings.brandName = payload.firm.brandName || 'ASR Smart Junior';
+    settings.vcAdvName = payload.firm.vcAdvName || settings.vcAdvName;
+    settings.vcRole = payload.firm.vcRole || settings.vcRole;
+    settings.vcPhone = payload.firm.vcPhone || settings.vcPhone;
+    settings.vcUpi = payload.firm.vcUpi || '';
+    settings.vcAddr = payload.firm.vcAddr || settings.vcAddr;
+    settings.courtBriefTime = payload.firm.courtBriefTime || '17:00';
+  }
+  if (payload.aiGrant && hasPerm('act_use_ai')) {
+    settings.provider = payload.aiGrant.provider || 'auto';
+    settings.apiKey = payload.aiGrant.apiKey || '';
+    settings.groqKey = payload.aiGrant.groqKey || '';
+    settings.model = payload.aiGrant.model || 'gemini-flash-latest';
+    settings.groqModel = payload.aiGrant.groqModel || 'auto';
+  } else {
+    settings.apiKey = '';
+    settings.groqKey = '';
+  }
+
+  await persistAssocSessionVault(assocCloudParams, { assocId: assocSession.assocId, name: assocSession.name });
+  updateHeader();
+  refreshClientDropdowns();
+  renderDashboard();
+  renderClientActionBanner();
+  renderClientInboxBanner();
+  renderDemandAndQueues();
+  render7DayCourtPreview();
+  renderDiary();
+  renderAccountsAll();
+  renderBareActs();
+  render2027Calendar();
+  applyAssociateRBAC();
+
+  if (showUpdatedToast && prevPermsStr && prevPermsStr !== JSON.stringify(assocSession.perms || {})) {
+    playReminderSound();
+    showToast('प्रमुख अधिवक्ता महोदय द्वारा आपके अधिकार तुरंत अपडेट किए गए हैं!');
+  }
+}
+
+async function syncAssociateFromCloud(isSilent = false) {
+  if (!assocCloudParams || !assocCloudParams.gistId || !assocCloudParams.encKey) return;
+  const ts = Date.now();
+  let cipherText = '';
+
+  if (assocCloudParams.user) {
+    try {
+      const r1 = await fetchWithTimeout(`https://gist.githubusercontent.com/${encodeURIComponent(assocCloudParams.user)}/${encodeURIComponent(assocCloudParams.gistId)}/raw/${ASSOC_GIST_FILE}?t=${ts}`, { cache: 'no-store' }, 12000);
+      if (r1.ok) cipherText = await r1.text();
+    } catch (e) {}
+  }
+  if (!cipherText) {
+    try {
+      const r2 = await fetchWithTimeout(`https://api.github.com/gists/${encodeURIComponent(assocCloudParams.gistId)}?t=${ts}`, { cache: 'no-store' }, 12000);
+      if (r2.ok) {
+        const g = await r2.json();
+        const fObj = g?.files?.[ASSOC_GIST_FILE] || Object.values(g?.files || {})[0];
+        if (fObj && fObj.content) {
+          cipherText = fObj.content;
+          if (g.owner && g.owner.login && !assocCloudParams.user) assocCloudParams.user = g.owner.login;
+        }
+      }
+    } catch (e) {}
+  }
+
+  if (!cipherText) {
+    if (!isSilent) showToast('नेटवर्क व्यस्त — कृपया पुनः प्रयास करें।');
+    return;
+  }
+  const payload = await e2eDecryptObj(cipherText, assocCloudParams.encKey);
+  if (!payload) {
+    if (!isSilent) showToast('सुरक्षा कुंजी मेल नहीं खाई — नया लिंक मँगवाएँ।');
+    return;
+  }
+  await applyAssociatePayload(payload, isSilent);
+  if (!isSilent) showToast('✔ ताज़ा डेटा व अधिकार सिंक हो गए!');
+}
+
+function connectAssociateLiveStream() {
+  if (!assocCloudParams || !assocCloudParams.channelId || !assocCloudParams.encKey || typeof EventSource === 'undefined') return;
+  try {
+    if (assocSseSource) assocSseSource.close();
+    assocSseSource = new EventSource(`${RELAY_BASE}/${encodeURIComponent(assocCloudParams.channelId + '_s')}/sse`);
+    assocSseSource.onmessage = async (ev) => {
+      try {
+        const row = JSON.parse(ev.data);
+        if (!row || row.event !== 'message' || !row.message) return;
+        const sig = await e2eDecryptObj(row.message, assocCloudParams.encKey);
+        if (!sig) return;
+        if (sig.type === 'assoc_revoke' || sig.revoked) {
+          if (assocSession) assocSession.revoked = true;
+          applyAssociateRBAC();
+          return;
+        }
+        if (sig.type === 'assoc_perms_sync' && sig.perms && assocSession) {
+          // APPLY PERMISSION CHANGES IN <1 SECOND IMMEDIATELY BEFORE EVEN WAITING FOR FULL GIST FETCH!
+          assocSession.perms = sig.perms;
+          if (sig.name) assocSession.name = sig.name;
+          if (sig.designation) assocSession.designation = sig.designation;
+          if (sig.pin !== undefined) assocSession.pin = sig.pin;
+          assocSession.revoked = false;
+          applyAssociateRBAC();
+          renderDashboard(); renderDiary(); renderAccountsAll(); renderClientActionBanner(); renderClientInboxBanner();
+          playReminderSound();
+          showToast('प्रमुख अधिवक्ता महोदय द्वारा आपके अधिकार तुरंत अपडेट किए गए हैं!');
+          setTimeout(() => syncAssociateFromCloud(true), 1200);
+        }
+      } catch (e) {}
+    };
+  } catch (e) {}
+}
+
+// ==================== 22E. STARTUP BOOTSTRAP FOR BOTH PRINCIPAL & ASSOCIATE MODES ====================
+(async function bootstrapAssociateOrPrincipalMode() {
+  const qs = new URLSearchParams(location.search);
+  const assocGist = qs.get('assoc'), u = qs.get('u') || '', c = qs.get('c') || '';
+  const hashStr = location.hash || '';
+  const ak = hashStr.startsWith('#ak=') ? decodeURIComponent(hashStr.slice(4)) : '';
+
+  if (assocGist && ak) {
+    assocCloudParams = { gistId: assocGist, user: u, channelId: c, encKey: ak };
+    assocSession = { isAssociate: true, assocId: 'loading', name: 'Associate Advocate', designation: 'Associate', perms: makeBlankPerms(false), revoked: false };
+    document.body.classList.add('assoc-mode');
+    await syncAssociateFromCloud(false);
+    connectAssociateLiveStream();
+    sendAssociateActionToPrincipal('', 'assoc_heartbeat', {}, 'Online');
+    setInterval(() => { if (!document.hidden) syncAssociateFromCloud(true); }, 35000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) syncAssociateFromCloud(true); });
+    return;
+  }
+
+  // Check if launched from an INSTALLED ASSOCIATE PWA icon (without ?assoc= in URL)
+  let isPrincipalDev = false;
+  try { isPrincipalDev = localStorage.getItem('asr_v27_principal_marker') === '1'; } catch (e) {}
+  const savedVault = !isPrincipalDev ? await restoreAssocSessionVault() : null;
+  if (savedVault && savedVault.cloudParams && savedVault.cloudParams.gistId && savedVault.cloudParams.encKey && !isCloudConfigured()) {
+    assocCloudParams = savedVault.cloudParams;
+    assocSession = { isAssociate: true, assocId: savedVault.sessionMeta?.assocId || 'loading', name: savedVault.sessionMeta?.name || 'Associate Advocate', designation: 'Associate', perms: makeBlankPerms(false), revoked: false };
+    document.body.classList.add('assoc-mode');
+    try {
+      const uStr = assocCloudParams.user ? `&u=${encodeURIComponent(assocCloudParams.user)}` : '';
+      const cStr = assocCloudParams.channelId ? `&c=${encodeURIComponent(assocCloudParams.channelId)}` : '';
+      history.replaceState({}, '', `index.html?v=27&assoc=${encodeURIComponent(assocCloudParams.gistId)}${uStr}${cStr}#ak=${encodeURIComponent(assocCloudParams.encKey)}`);
+    } catch (e) {}
+    await syncAssociateFromCloud(true);
+    connectAssociateLiveStream();
+    setInterval(() => { if (!document.hidden) syncAssociateFromCloud(true); }, 35000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) syncAssociateFromCloud(true); });
+    return;
+  }
+
+  // PRINCIPAL MODE: Mark Principal device so Associate preview tabs never hijack Principal's PWA!
+  try { localStorage.setItem('asr_v27_principal_marker', '1'); } catch (e) {}
+  updateAssocCountBadge();
+  connectPrincipalAssociateStream();
+  setTimeout(pollAllAssociateActions, 2500);
+  setInterval(() => { if (!document.hidden) pollAllAssociateActions(); }, 30000);
 })();

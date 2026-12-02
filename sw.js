@@ -1,9 +1,9 @@
-const CACHE_NAME = 'asr-smart-junior-v26';
+const CACHE_NAME = 'asr-smart-junior-v27';
 const ASSETS = [
   './',
   './index.html',
-  './style.css?v=26',
-  './app.js?v=26',
+  './style.css?v=27',
+  './app.js?v=27',
   './manifest.json',
   './client.html',
   './client-manifest.json',
@@ -167,7 +167,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME && k !== 'asr-share-temp' && k !== 'asr-client-session-v1').map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME && k !== 'asr-share-temp' && k !== 'asr-client-session-v1' && k !== 'asr-assoc-session-v1').map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
       .then(() => checkAndScheduleReminders())
   );
