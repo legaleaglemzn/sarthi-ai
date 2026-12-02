@@ -1,9 +1,9 @@
-const CACHE_NAME = 'asr-smart-junior-v23';
+const CACHE_NAME = 'asr-smart-junior-v25';
 const ASSETS = [
   './',
   './index.html',
-  './style.css?v=23',
-  './app.js?v=23',
+  './style.css?v=25',
+  './app.js?v=25',
   './manifest.json',
   './client.html',
   './client-manifest.json',
@@ -12,7 +12,7 @@ const ASSETS = [
 ];
 
 const DB_NAME = 'ASR_EJunior_Vault';
-const DB_VERSION = 2;
+const DB_VERSION = 3;
 
 let swTasks = [];
 let swSettings = { courtBriefTime: '17:00', reminderSound: 'bell' };
@@ -28,6 +28,7 @@ function openSwDB() {
         if (!db.objectStoreNames.contains('bare_acts')) db.createObjectStore('bare_acts', { keyPath: 'id' });
         if (!db.objectStoreNames.contains('case_docs')) db.createObjectStore('case_docs', { keyPath: 'docId' });
         if (!db.objectStoreNames.contains('reminders_sync')) db.createObjectStore('reminders_sync', { keyPath: 'key' });
+        if (!db.objectStoreNames.contains('voice_notes')) db.createObjectStore('voice_notes', { keyPath: 'vnId' });
       };
       req.onsuccess = (e) => resolve(e.target.result);
       req.onerror = () => resolve(null);

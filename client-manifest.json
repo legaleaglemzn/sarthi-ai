@@ -2,7 +2,7 @@
   "name": "Rajvardhan & Associates — VIP Case Portal",
   "short_name": "Case Portal",
   "description": "Authorized Encrypted Live Case Portal & Sovereign Legal Desk — Rajvardhan And Associates",
-  "start_url": "./client.html?v=23",
+  "start_url": "./client.html?v=25",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",

@@ -272,10 +272,10 @@
   .enc-banner { display: flex; align-items: flex-start; gap: 8px; padding: 9px 12px; border-radius: 13px; background: rgba(16, 185, 129, 0.13); border: 1px solid rgba(52, 211, 153, 0.38); font-size: 0.77rem; color: #A7F3D0; font-weight: 700; margin-bottom: 11px; line-height: 1.5; }
   .party-chip { padding: 5px 10px; border-radius: 99px; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.06); color: #E2E8F0; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
   .party-chip.active { background: var(--brand-grad); border-color: rgba(255,255,255,0.45); color: #FFFFFF; }
-  .enc-thread { max-height: 290px; overflow-y: auto; padding: 10px; border-radius: 15px; background: rgba(3, 6, 16, 0.60); border: 1px solid var(--border); margin-bottom: 11px; }
-  .cmsg { padding: 10px 12px; border-radius: 14px; margin-bottom: 9px; font-size: 0.86rem; line-height: 1.54; }
-  .cmsg.adv { background: rgba(37, 99, 235, 0.18); border: 1px solid rgba(96, 165, 250, 0.42); margin-right: 6%; }
-  .cmsg.cli { background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(52, 211, 153, 0.38); margin-left: 10%; }
+  .enc-thread { max-height: 310px; overflow-y: auto; padding: 12px 10px; border-radius: 16px; background: rgba(3, 6, 16, 0.62); border: 1px solid var(--border); margin-bottom: 11px; display: flex; flex-direction: column; gap: 10px; }
+  .cmsg { max-width: 80%; width: fit-content; min-width: 150px; padding: 10px 13px; border-radius: 17px; margin: 0; font-size: 0.86rem; line-height: 1.54; word-break: break-word; }
+  .cmsg.adv { align-self: flex-start; margin-right: auto; margin-left: 0; background: rgba(37, 99, 235, 0.20); border: 1px solid rgba(96, 165, 250, 0.44); border-bottom-left-radius: 4px; }
+  .cmsg.cli { align-self: flex-end; margin-left: auto; margin-right: 0; background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(52, 211, 153, 0.44); border-bottom-right-radius: 4px; }
   .cmsg-head { font-size: 0.71rem; font-weight: 800; margin-bottom: 4px; display: flex; justify-content: space-between; gap: 6px; }
   .ack-btn { margin-top: 7px; padding: 6px 11px; border-radius: 9px; border: 1px solid rgba(52,211,153,0.58); background: rgba(16,185,129,0.20); color: #A7F3D0; font-size: 0.74rem; font-weight: 800; cursor: pointer; }
   .ack-done { margin-top: 6px; font-size: 0.71rem; color: #6EE7B7; font-weight: 700; }
@@ -358,12 +358,69 @@
     body { background: #FFFFFF !important; color: #111111 !important; padding-bottom: 0; }
     .card, .command-rim, .command-center { break-inside: avoid; box-shadow: none !important; }
   }
+
+  .lang-pill {
+    padding: 5px 10px; border-radius: 99px; font-size: 0.72rem; font-weight: 800;
+    background: rgba(255, 255, 255, 0.10); color: #FFFFFF;
+    border: 1px solid rgba(226, 232, 240, 0.34); cursor: pointer; flex-shrink: 0;
+  }
+  .rsvp-card {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(37, 99, 235, 0.14));
+    border: 1.5px solid rgba(56, 189, 248, 0.44);
+    border-radius: 20px; padding: 15px 15px; margin-bottom: 15px;
+  }
+  .rsvp-card.urgent { border-color: #34D399; box-shadow: 0 0 22px rgba(16, 185, 129, 0.22); }
+  .order-card-box {
+    margin-top: 10px; padding: 12px 13px; border-radius: 14px;
+    background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(52, 211, 153, 0.38);
+    font-size: 0.85rem; color: #ECFDF5; line-height: 1.55;
+  }
+  .appt-status-box {
+    padding: 10px 12px; border-radius: 13px; margin-bottom: 10px;
+    font-size: 0.82rem; font-weight: 700; line-height: 1.5;
+  }
+  .appt-status-box.approved { background: rgba(16, 185, 129, 0.20); border: 1px solid rgba(52, 211, 153, 0.50); color: #A7F3D0; }
+  .appt-status-box.rescheduled { background: rgba(37, 99, 235, 0.22); border: 1px solid rgba(96, 165, 250, 0.50); color: #DBEAFE; }
+  .appt-status-box.pending { background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border); color: #E2E8F0; }
+
+  select.cli-sel {
+    width: 100%; padding: 10px 12px; border: 1.5px solid rgba(148,163,184,0.34);
+    border-radius: 13px; font-size: 0.88rem; margin: 5px 0 9px;
+    background: #0D1529; color: #FFFFFF;
+  }
+
+  /* OFFICIAL PRINTABLE PDF FEE RECEIPT OVERLAY */
+  .rcpt-overlay {
+    position: fixed; inset: 0; background: rgba(3, 6, 16, 0.86); z-index: 95;
+    display: none; align-items: center; justify-content: center; padding: 16px;
+    backdrop-filter: blur(8px); overflow-y: auto;
+  }
+  .rcpt-overlay.open { display: flex; }
+  .rcpt-paper {
+    background: #FFFFFF; color: #0F172A; width: 100%; max-width: 560px;
+    border-radius: 18px; padding: 24px 22px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  }
+  .rcpt-hdr { border-bottom: 2.5px solid #1D4ED8; padding-bottom: 12px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .rcpt-tbl { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.85rem; }
+  .rcpt-tbl th, .rcpt-tbl td { border: 1px solid #CBD5E1; padding: 8px 10px; text-align: left; }
+  .rcpt-tbl th { background: #EFF6FF; color: #1E3A8A; font-weight: 800; }
+
+  @media print {
+    body.printing-receipt > *:not(#rcptOverlay) { display: none !important; }
+    body.printing-receipt #rcptOverlay { position: static !important; background: #FFFFFF !important; padding: 0 !important; display: block !important; }
+    body.printing-receipt .rcpt-paper { box-shadow: none !important; max-width: 100% !important; padding: 12px !important; }
+  }
+
 </style>
 </head>
 <body>
 
 <canvas id="sharpStarCanvas"></canvas>
 <div class="toast-mini" id="cToast"></div>
+<div class="rcpt-overlay" id="rcptOverlay">
+  <div class="rcpt-paper" id="rcptPaperBody"></div>
+</div>
+
 
 <div class="install-bar no-print" id="cInstallBar">
   <span>अपने फोन में VIP केस पोर्टल ऐप इंस्टॉल करें</span>
@@ -393,7 +450,10 @@
         <span>अधिकृत विधिक केस पोर्टल • VIP DESK</span>
       </div>
     </div>
-    <div class="live-pill"><span class="dot"></span><span id="cSyncText">Live</span></div>
+    <div style="display:flex; align-items:center; gap:6px;">
+      <button type="button" class="lang-pill no-print" id="langToggleBtn" onclick="toggleClientLang()">EN</button>
+      <div class="live-pill"><span class="dot"></span><span id="cSyncText">Live</span></div>
+    </div>
   </div>
 </header>
 
@@ -683,7 +743,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (_cSwReloaded) return; _cSwReloaded = true; location.reload();
   });
-  navigator.serviceWorker.register('./sw.js?v=23', { updateViaCache: 'none' })
+  navigator.serviceWorker.register('./sw.js?v=25', { updateViaCache: 'none' })
     .then(reg => { try { reg.update(); } catch (e) {} })
     .catch(() => {});
 }
@@ -745,6 +805,296 @@ function logPortalVisitOnce() {
   viewLoggedThisSession = true;
   if (isStandaloneMode()) reportClientTelemetry('portal_install');
   reportClientTelemetry('portal_view');
+}
+
+
+// ==================== 4B. BILINGUAL (HINDI / ENGLISH) LANGUAGE ENGINE ====================
+let clientLang = 'hi';
+try { clientLang = localStorage.getItem('asr_cli_lang') || 'hi'; } catch (e) {}
+
+const I18N = {
+  hi: {
+    activeCase: 'आपका सक्रिय मुकदमा',
+    nextActive: 'अगली नियत तिथि • सक्रिय',
+    dateDone: 'तिथि पूर्ण • अगली तिथि प्रतीक्षित',
+    daysLeft: 'दिन शेष', doneWord: 'पूर्ण',
+    remTime: 'शेष समय', dateStatus: 'तिथि स्थिति', chamberTime: 'चैंबर: 10:30 AM',
+    days: 'दिन', hrs: 'घंटे', mins: 'मिनट', secs: 'सेकंड',
+    fixedDate: 'नियत तिथि:',
+    court: 'माननीय न्यायालय', caseNo: 'मुकदमा संख्या / CNR', section: 'संबंधित धारा',
+    ps: 'थाना (Police Station)', crimeNo: 'अपराध संख्या', stage: 'वर्तमान स्तर',
+    listen: '🔊 केस विवरण सुनें', saveCal: 'रिमाइंडर सेव करें', courtMap: 'न्यायालय रास्ता', ecourts: 'eCourts जाँचें',
+    directWatch: 'प्रत्यक्ष निगरानी: अधिवक्ता महोदय', updated: 'अद्यतन:',
+    rsvpTitle: 'कल / आगामी पेशी पर आपकी उपस्थिति (RSVP)',
+    rsvpSub: 'कृपया 1 टैप में अधिवक्ता महोदय को सूचित करें ताकि आवश्यकता होने पर समय रहते हाजिरी माफी लगाई जा सके:',
+    rsvpComing: '✔ मैं कोर्ट आ रहा हूँ', rsvpAbsent: '✖ नहीं आ पाऊँगा (हाजिरी माफी)',
+    rsvpReasonPh: 'यदि नहीं आ पाएँगे तो कारण लिखें (वैकल्पिक, जैसे: बीमारी / बाहर हूँ)',
+    progressTitle: 'मुकदमे की प्रगति एवं ऑर्डर-शीट सारांश',
+    lastOrderHdr: 'अंतिम तारीख का ऑर्डर-शीट सारांश:',
+    histAcc: 'पिछली तारीखों व आदेशों का इतिहास देखें',
+    feesTitle: 'मुकदमे की फीस का विवरण',
+    feeAgreed: 'तय कुल फीस', feePaid: 'दी गई फीस', feeDue: 'बकाया फीस',
+    downloadRcpt: '📄 आधिकारिक PDF फीस रसीद डाउनलोड करें',
+    msgTitle: 'अधिवक्ता महोदय से गुप्त आधिकारिक संदेश',
+    encNote: 'आपके संदेश पूर्णतः गुप्त एवं एन्क्रिप्टेड हैं — अधिवक्ता महोदय के अतिरिक्त कोई अन्य इन्हें नहीं देख सकता।',
+    sendMsgBtn: 'गुप्त आधिकारिक संदेश भेजें',
+    docUploadAcc: '📎 सुरक्षित कागज़ / फोटो सीधे अधिवक्ता महोदय के लॉकर में भेजें (AES-256)',
+    docUploadBtn: '🔒 एन्क्रिप्ट करके सुरक्षित भेजें',
+    apptAcc: '📅 चैंबर / कार्यालय भेंट समय स्लॉट अनुरोध भेजें',
+    apptBtn: 'भेंट समय अनुरोध भेजें',
+    instTitle: 'नियत तिथि पर न्यायालय आने के ज़रूरी निर्देश',
+    officeTitle: 'कार्यालय पता एवं संपर्क',
+    dockDate: 'तारीख', dockProg: 'प्रगति', dockFee: 'फीस व QR', dockMsg: 'संदेश', dockCard: 'चैंबर'
+  },
+  en: {
+    activeCase: 'YOUR ACTIVE CASE',
+    nextActive: 'NEXT HEARING • ACTIVE',
+    dateDone: 'DATE COMPLETED • NEXT AWAITED',
+    daysLeft: 'DAYS LEFT', doneWord: 'DONE',
+    remTime: 'TIME REMAINING', dateStatus: 'HEARING STATUS', chamberTime: 'Chamber: 10:30 AM',
+    days: 'Days', hrs: 'Hours', mins: 'Mins', secs: 'Secs',
+    fixedDate: 'Hearing Date:',
+    court: 'Honourable Court', caseNo: 'Case No. / CNR', section: 'Under Section',
+    ps: 'Police Station', crimeNo: 'Crime / FIR No.', stage: 'Current Stage',
+    listen: '🔊 Listen Case Brief', saveCal: 'Save Reminder', courtMap: 'Court Directions', ecourts: 'Check eCourts',
+    directWatch: 'Supervised by: Adv. Ankur S. Rajvardhan', updated: 'Updated:',
+    rsvpTitle: 'Hearing Attendance Confirmation (RSVP)',
+    rsvpSub: 'Inform your counsel in 1 tap whether you will attend court or need Personal Exemption (Haziri Mafi):',
+    rsvpComing: '✔ I Will Attend Court', rsvpAbsent: '✖ Cannot Attend (Exemption)',
+    rsvpReasonPh: 'Optional reason if unable to attend (e.g., medical / out of station)',
+    progressTitle: 'Case Progress & Order-Sheet Summary',
+    lastOrderHdr: 'Latest Court Order-Sheet Summary:',
+    histAcc: 'View Past Hearing Dates & Orders',
+    feesTitle: 'Case Fee Statement',
+    feeAgreed: 'Agreed Fee', feePaid: 'Paid Fee', feeDue: 'Balance Due',
+    downloadRcpt: '📄 Download Official PDF Fee Receipt',
+    msgTitle: 'Encrypted Official Messaging',
+    encNote: 'Messages are End-to-End AES-256 Encrypted — private between you and Rajvardhan & Associates.',
+    sendMsgBtn: 'Send Encrypted Message',
+    docUploadAcc: '📎 Send Encrypted Photo / Document to Case Locker (AES-256)',
+    docUploadBtn: '🔒 Encrypt & Upload Securely',
+    apptAcc: '📅 Request Chamber Appointment Slot',
+    apptBtn: 'Send Appointment Request',
+    instTitle: 'Important Court-Day Instructions',
+    officeTitle: 'Office Address & Direct Contact',
+    dockDate: 'Hearing', dockProg: 'Progress', dockFee: 'Fees & QR', dockMsg: 'Messages', dockCard: 'Chamber'
+  }
+};
+
+function T(key) {
+  return (I18N[clientLang] && I18N[clientLang][key]) || I18N.hi[key] || key;
+}
+
+function toggleClientLang() {
+  clientLang = (clientLang === 'hi') ? 'en' : 'hi';
+  try { localStorage.setItem('asr_cli_lang', clientLang); } catch (e) {}
+  updateLangButtonLabel();
+  renderClientPortal();
+  showClientToast(clientLang === 'en' ? 'Language switched to English' : 'भाषा हिंदी में बदल गई');
+}
+
+function updateLangButtonLabel() {
+  const b = document.getElementById('langToggleBtn');
+  if (b) b.textContent = clientLang === 'hi' ? 'EN' : 'हिंदी';
+}
+
+// ==================== 4C. ATTENDANCE RSVP (COMING / ABSENT) ====================
+async function sendAttendanceRSVP(status) {
+  const c = getActiveCase(); if (!c) return;
+  const reason = (document.getElementById('rsvpReasonInput')?.value || '').trim();
+  const who = (document.getElementById('partyNameInput')?.value || getSavedPartyName(c) || c.person || 'पक्षकार').trim();
+  const creds = await getCaseCryptoCredentials(c);
+  const ev = {
+    id: 'rsvp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+    type: 'attendance_rsvp',
+    hearingDate: c.date || '',
+    status: status === 'absent' ? 'absent' : 'coming',
+    reason,
+    party: who,
+    at: new Date().toISOString()
+  };
+  c.latestRsvp = { id: ev.id, date: ev.hearingDate, status: ev.status, reason, party: who, at: ev.at };
+  persistClientSessionVault(cloudParams, portalRoot);
+
+  if (creds.channelId && creds.encKey) {
+    try {
+      const cipher = await e2eEncryptObj(ev, creds.encKey);
+      await fetch(`${RELAY_BASE}/${encodeURIComponent(creds.channelId + '_a')}`, { method: 'POST', body: cipher });
+    } catch (e) {}
+  }
+  renderClientPortal();
+  showClientToast(status === 'absent'
+    ? (clientLang === 'en' ? 'Exemption request sent to Chamber!' : 'हाजिरी माफी की सूचना अधिवक्ता महोदय को भेज दी गई!')
+    : (clientLang === 'en' ? 'Attendance confirmed with Chamber!' : 'आपके आने की पुष्टि अधिवक्ता महोदय को भेज दी गई!'));
+}
+
+// ==================== 4D. CHAMBER APPOINTMENT SLOT REQUEST ====================
+async function submitAppointmentRequest() {
+  const c = getActiveCase(); if (!c) return;
+  const dt = document.getElementById('apptDateInput')?.value || fmtIso(new Date());
+  const slot = document.getElementById('apptSlotSelect')?.value || '4:00 PM – 6:00 PM';
+  const office = document.getElementById('apptOfficeSelect')?.value || 'जानसठ कार्यालय (Jansath Office)';
+  const note = (document.getElementById('apptNoteInput')?.value || '').trim();
+  const who = (document.getElementById('partyNameInput')?.value || getSavedPartyName(c) || c.person || 'पक्षकार').trim();
+  const creds = await getCaseCryptoCredentials(c);
+
+  const reqObj = {
+    id: 'ap_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+    type: 'appt_request',
+    date: dt, slot, office, note, party: who, status: 'pending', replyText: '',
+    at: new Date().toISOString()
+  };
+
+  if (!creds.channelId || !creds.encKey) {
+    requestAppointmentWA();
+    return;
+  }
+
+  const btn = document.getElementById('apptSendBtn');
+  if (btn) { btn.disabled = true; btn.textContent = '...'; }
+  try {
+    const cipher = await e2eEncryptObj(reqObj, creds.encKey);
+    const res = await fetch(`${RELAY_BASE}/${encodeURIComponent(creds.channelId + '_a')}`, { method: 'POST', body: cipher });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    c.latestAppt = reqObj;
+    persistClientSessionVault(cloudParams, portalRoot);
+    renderClientPortal();
+    showClientToast(clientLang === 'en' ? 'Appointment slot request sent!' : 'भेंट समय का अनुरोध अधिवक्ता महोदय को भेज दिया गया!');
+  } catch (e) {
+    showClientToast('नेटवर्क त्रुटि — कृपया पुनः प्रयास करें।');
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = T('apptBtn'); }
+  }
+}
+
+// ==================== 4E. ENCRYPTED CLIENT DOCUMENT / PHOTO UPLOAD ====================
+function compressClientPhoto(file, maxDim = 920, quality = 0.62) {
+  return new Promise((resolve, reject) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      let w = img.width, h = img.height;
+      if (w > maxDim || h > maxDim) {
+        if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+        else { w = Math.round(w * maxDim / h); h = maxDim; }
+      }
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      cv.getContext('2d').drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      resolve({ mime: 'image/jpeg', b64: cv.toDataURL('image/jpeg', quality).split(',')[1] });
+    };
+    img.onerror = (err) => { URL.revokeObjectURL(url); reject(err); };
+    img.src = url;
+  });
+}
+
+async function uploadEncryptedClientDoc() {
+  const c = getActiveCase(); if (!c) return;
+  const fInp = document.getElementById('cliDocFileInput');
+  const file = fInp && fInp.files ? fInp.files[0] : null;
+  const title = (document.getElementById('cliDocTitleInput')?.value || '').trim() || (file ? file.name : 'Document');
+  const st = document.getElementById('cliDocStatus');
+  if (!file) { showClientToast('पहले कोई फोटो या कागज़ चुनें।'); return; }
+
+  const creds = await getCaseCryptoCredentials(c);
+  if (!creds.channelId || !creds.encKey) { showClientToast('लाइव पोर्टल लिंक आवश्यक है।'); return; }
+
+  const btn = document.getElementById('cliDocUploadBtn');
+  if (btn) { btn.disabled = true; btn.textContent = 'एन्क्रिप्ट व अपलोड हो रहा है...'; }
+  if (st) st.textContent = 'फोटो को सुरक्षित AES-256 एन्क्रिप्ट किया जा रहा है...';
+
+  try {
+    const comp = await compressClientPhoto(file, 920, 0.62);
+    const who = (document.getElementById('partyNameInput')?.value || getSavedPartyName(c) || c.person || 'पक्षकार').trim();
+    const docPayload = {
+      id: 'cdoc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+      type: 'client_doc',
+      docTitle: title,
+      fileName: file.name || 'document.jpg',
+      party: who,
+      mime: comp.mime,
+      b64: comp.b64,
+      at: new Date().toISOString()
+    };
+    const cipher = await e2eEncryptObj(docPayload, creds.encKey);
+    const res = await fetch(`${RELAY_BASE}/${encodeURIComponent(creds.channelId + '_a')}`, { method: 'POST', body: cipher });
+    if (!res.ok) throw new Error('Relay HTTP ' + res.status);
+    fInp.value = '';
+    if (document.getElementById('cliDocTitleInput')) document.getElementById('cliDocTitleInput').value = '';
+    if (st) st.textContent = '✔ कागज़ सफलतापूर्वक एन्क्रिप्ट होकर सीधे अधिवक्ता महोदय के केस लॉकर में पहुँच गया!';
+    showClientToast('दस्तावेज़ सुरक्षित रूप से भेज दिया गया!');
+  } catch (e) {
+    if (st) st.textContent = 'अपलोड त्रुटि — कृपया छोटा/साफ़ फोटो चुनें और इंटरनेट जाँचें।';
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = T('docUploadBtn'); }
+  }
+}
+
+// ==================== 4F. OFFICIAL PRINTABLE PDF FEE RECEIPT (CLIENT SIDE) ====================
+function openOfficialFeeReceipt() {
+  const d = getActiveCase(); if (!d || d.hideFees) return;
+  const feeTotal = Number(d.feeTotal || 0);
+  const feeRec = Number(d.feeRec || 0);
+  const feeDue = Math.max(0, Number(d.feeDue !== undefined ? d.feeDue : (feeTotal - feeRec)));
+  const rcptNo = `RCPT-ASR-${String(d.caseId || '2026').slice(-5)}-${(d.feePayments || []).length || 1}`;
+  const party = getSavedPartyName(d) || d.person || 'Client';
+  const rows = (d.feePayments && d.feePayments.length)
+    ? d.feePayments.map((p, i) => `<tr><td>${i + 1}</td><td>${niceD(p.date)}</td><td>${esc(p.mode || 'Cash/UPI')}</td><td style="font-weight:800;">₹${Number(p.amt || 0).toLocaleString('en-IN')}</td></tr>`).join('')
+    : `<tr><td>1</td><td>${niceD(fmtIso(new Date()))}</td><td>Received</td><td style="font-weight:800;">₹${feeRec.toLocaleString('en-IN')}</td></tr>`;
+
+  document.getElementById('rcptPaperBody').innerHTML = `
+    <div class="rcpt-hdr">
+      <div>
+        <div style="font-family:'Cinzel',serif; font-size:1.15rem; font-weight:800; color:#0F172A;">RAJVARDHAN &amp; ASSOCIATES</div>
+        <div style="font-size:0.78rem; color:#1D4ED8; font-weight:700;">Advocates &amp; Legal Consultants • Muzaffarnagar &amp; Jansath</div>
+        <div style="font-size:0.74rem; color:#475569; margin-top:3px;">${JANSATH_OFFICE_EN}</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:0.72rem; font-weight:800; color:#1D4ED8;">OFFICIAL FEE RECEIPT</div>
+        <div style="font-family:'Sora',monospace; font-size:0.76rem; font-weight:800; margin-top:2px;">${esc(rcptNo)}</div>
+        <div style="font-size:0.72rem; color:#475569;">Date: ${niceD(fmtIso(new Date()))}</div>
+      </div>
+    </div>
+
+    <div style="font-size:0.86rem; line-height:1.65; margin-bottom:10px;">
+      <b>Received From (पक्षकार):</b> ${esc(party)}<br>
+      <b>Case Title (मुकदमा):</b> ${esc(d.title)}${d.court ? ` (${esc(d.court)})` : ''}${d.caseNo ? ` • Case No: ${esc(d.caseNo)}` : ''}<br>
+      <b>Under Section:</b> ${esc(d.section || 'As per record')}
+    </div>
+
+    <table class="rcpt-tbl">
+      <tr><th>#</th><th>Date</th><th>Mode</th><th>Amount Paid</th></tr>
+      ${rows}
+    </table>
+
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:12px 0; text-align:center;">
+      <div style="background:#F8FAFC; border:1px solid #CBD5E1; border-radius:10px; padding:8px;"><div style="font-size:0.7rem; color:#64748B;">Agreed Fee</div><b style="font-size:0.98rem;">₹${feeTotal.toLocaleString('en-IN')}</b></div>
+      <div style="background:#ECFDF5; border:1px solid #6EE7B7; border-radius:10px; padding:8px;"><div style="font-size:0.7rem; color:#047857;">Total Paid</div><b style="font-size:0.98rem; color:#047857;">₹${feeRec.toLocaleString('en-IN')}</b></div>
+      <div style="background:#FFF1F2; border:1px solid #FDA4AF; border-radius:10px; padding:8px;"><div style="font-size:0.7rem; color:#BE123C;">Balance Due</div><b style="font-size:0.98rem; color:#BE123C;">₹${feeDue.toLocaleString('en-IN')}</b></div>
+    </div>
+
+    <div style="font-size:0.74rem; color:#475569; border-top:1px dashed #CBD5E1; padding-top:10px; display:flex; justify-content:space-between; gap:8px;">
+      <span>Digitally Verified Chamber Record — No physical signature required.</span>
+      <b style="color:#0F172A;">${esc(d.advName || 'Adv. Ankur S. Rajvardhan')}</b>
+    </div>
+
+    <div class="row no-print" style="margin-top:16px;">
+      <button type="button" class="btn btn-royal" onclick="printOfficialFeeReceipt()">Print / Save PDF</button>
+      <button type="button" class="btn btn-glass" style="color:#0F172A; border-color:#CBD5E1;" onclick="closeOfficialFeeReceipt()">Close</button>
+    </div>`;
+  document.getElementById('rcptOverlay').classList.add('open');
+}
+
+function closeOfficialFeeReceipt() {
+  document.body.classList.remove('printing-receipt');
+  document.getElementById('rcptOverlay').classList.remove('open');
+}
+
+function printOfficialFeeReceipt() {
+  document.body.classList.add('printing-receipt');
+  setTimeout(() => {
+    window.print();
+    setTimeout(() => document.body.classList.remove('printing-receipt'), 800);
+  }, 80);
 }
 
 function showClientToast(msg) {
@@ -1108,6 +1458,19 @@ function connectRealTimePushStream() {
           ban.style.display = 'block';
           await showClientTrayNotification(`आधिकारिक सूचना — अधिवक्ता महोदय`, String(data.msg.text).slice(0, 130), 'push_msg_' + (data.msg.id || Date.now()));
           fetchLiveCloudCase(false);
+        } else if (data.type === 'appt_response' && data.appt) {
+          const list = getAllCases();
+          const target = list.find(c => String(c.title) === String(data.caseTitle)) || list[0];
+          if (target) {
+            target.latestAppt = data.appt;
+            persistClientSessionVault(cloudParams, portalRoot);
+            renderClientPortal();
+          }
+          const ban = document.getElementById('cUpdateBanner');
+          ban.textContent = `अधिवक्ता महोदय का भेंट समय उत्तर: ${data.appt.replyText || ''}`;
+          ban.style.display = 'block';
+          await showClientTrayNotification('भेंट समय उत्तर — अधिवक्ता महोदय', String(data.appt.replyText || '').slice(0, 130), 'ap_res_' + Date.now());
+          fetchLiveCloudCase(false);
         } else {
           fetchLiveCloudCase(false);
         }
@@ -1260,18 +1623,31 @@ const ROYAL_EMBLEM_SVG = `
 </svg>`;
 
 function renderClientPortal() {
+  updateLangButtonLabel();
   const allCases = getAllCases();
   const d = getActiveCase();
   if (!d) return;
   const view = document.getElementById('cMainView');
   view.style.display = 'block';
-  const dock = document.getElementById('cBottomDock'); if (dock) dock.style.display = 'grid';
+
+  const hideFees = Boolean(d.hideFees);
+  const dock = document.getElementById('cBottomDock');
+  if (dock) {
+    dock.style.display = 'grid';
+    dock.style.gridTemplateColumns = hideFees ? 'repeat(4, 1fr)' : 'repeat(5, 1fr)';
+    dock.innerHTML = `
+      <a class="dock-item hi" href="#sec-dashboard"><svg class="dock-svg" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg><span>${T('dockDate')}</span></a>
+      <a class="dock-item" href="#sec-progress"><svg class="dock-svg" viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M8 21h8"/></svg><span>${T('dockProg')}</span></a>
+      ${!hideFees ? `<a class="dock-item" href="#sec-fees"><svg class="dock-svg" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M16 12h5.5"/></svg><span>${T('dockFee')}</span></a>` : ''}
+      <a class="dock-item" href="#sec-messages"><svg class="dock-svg" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>${T('dockMsg')}</span></a>
+      <a class="dock-item" href="#sec-card"><svg class="dock-svg" viewBox="0 0 24 24"><path d="M12 2.5l8 3.5v6c0 5.2-3.4 9.2-8 10.5-4.6-1.3-8-5.3-8-10.5V6l8-3.5z"/></svg><span>${T('dockCard')}</span></a>`;
+  }
   updateNotifPromptBar();
 
   const passed = isHearingPassed(d.date);
   const heroCls = passed ? 'state-red' : 'state-green';
   const colorKey = passed ? 'red' : 'green';
-  const badgeText = passed ? 'तिथि पूर्ण • अगली तिथि प्रतीक्षित' : 'अगली नियत तिथि • सक्रिय';
+  const badgeText = passed ? T('dateDone') : T('nextActive');
   const stageInfo = analyzeCaseStage(d.stage);
   const dObj = parseD(d.date);
   const serialId = 'ASR-' + String(d.caseId || '2026').slice(-5);
@@ -1286,7 +1662,6 @@ function renderClientPortal() {
   const savedMe = getSavedPartyName(d);
   const myPartyName = savedMe || d.person || '';
 
-  // COMPACT MULTI-ACCUSED IDENTITY BAR (ZERO CLUTTER!)
   let accusedIdentityHtml = '';
   if (partyOptions.length > 1) {
     const needPick = !savedMe || showAccusedPicker;
@@ -1301,33 +1676,33 @@ function renderClientPortal() {
     </div>`;
   }
 
-  // CLEAN MULTI-CASE SWITCHER (SHOWS ALL 2-7+ CASES NEATLY WITHOUT BLOAT!)
   let multiCaseBarHtml = '';
   if (allCases.length > 1) {
-    const grandDue = allCases.reduce((s, c) => s + Math.max(0, Number(c.feeDue !== undefined ? c.feeDue : (Number(c.feeTotal || 0) - Number(c.feeRec || 0)))), 0);
+    const anyVisibleFees = allCases.some(c => !c.hideFees);
+    const grandDue = allCases.filter(c => !c.hideFees).reduce((s, c) => s + Math.max(0, Number(c.feeDue !== undefined ? c.feeDue : (Number(c.feeTotal || 0) - Number(c.feeRec || 0)))), 0);
     multiCaseBarHtml = `<div class="pf-bar">
       <div class="pf-bar-top">
-        <span style="font-size:0.90rem; font-weight:800; color:#FFFFFF;">आपके कुल मुकदमे: ${allCases.length}</span>
-        <span class="royal-badge">कुल बकाया फीस: ₹${grandDue.toLocaleString('en-IN')}</span>
+        <span style="font-size:0.90rem; font-weight:800; color:#FFFFFF;">${clientLang === 'en' ? 'Total Cases:' : 'आपके कुल मुकदमे:'} ${allCases.length}</span>
+        ${anyVisibleFees ? `<span class="royal-badge">${clientLang === 'en' ? 'Total Due:' : 'कुल बकाया फीस:'} ₹${grandDue.toLocaleString('en-IN')}</span>` : ''}
       </div>
       <div class="pf-pill-rail no-print">
-        ${allCases.map((c, idx) => `<button type="button" class="pf-rail-btn ${idx === activeCaseIdx ? 'active' : ''}" onclick="selectPortfolioCase(${idx})">#${idx + 1} ${esc((c.title || 'मुकदमा').slice(0, 24))}</button>`).join('')}
+        ${allCases.map((c, idx) => `<button type="button" class="pf-rail-btn ${idx === activeCaseIdx ? 'active' : ''}" onclick="selectPortfolioCase(${idx})">#${idx + 1} ${esc((c.title || 'Case').slice(0, 24))}</button>`).join('')}
       </div>
       <details class="clean-acc" style="margin-top:8px;">
-        <summary>सभी ${allCases.length} मुकदमों का संक्षिप्त विवरण एक साथ देखें <span>▾</span></summary>
+        <summary>${clientLang === 'en' ? `View All ${allCases.length} Cases Together` : `सभी ${allCases.length} मुकदमों का संक्षिप्त विवरण एक साथ देखें`} <span>▾</span></summary>
         ${allCases.map((c, idx) => {
           const isAct = idx === activeCaseIdx;
           const cDue = Math.max(0, Number(c.feeDue !== undefined ? c.feeDue : (Number(c.feeTotal || 0) - Number(c.feeRec || 0))));
           return `<div class="deck-case-card ${isAct ? 'active' : ''}" onclick="selectPortfolioCase(${idx})">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
               <b style="color:#FFFFFF; font-size:0.92rem;">${idx + 1}. ${esc(c.title)}</b>
-              <span style="font-size:0.72rem; font-weight:800; color:${isHearingPassed(c.date) ? '#FDA4AF' : '#6EE7B7'};">${niceHindiD(c.date)}</span>
+              <span style="font-size:0.72rem; font-weight:800; color:${isHearingPassed(c.date) ? '#FDA4AF' : '#6EE7B7'};">${clientLang === 'en' ? niceD(c.date) : niceHindiD(c.date)}</span>
             </div>
             <div class="deck-specs-grid">
-              <div class="deck-spec"><span>न्यायालय</span><b>${esc(c.court || '-')}</b></div>
-              <div class="deck-spec"><span>धारा</span><b style="color:#67E8F9;">${esc(c.section || '-')}</b></div>
-              <div class="deck-spec"><span>थाना / अपराध सं.</span><b>${esc(c.policeStation || '-')} ${c.crimeNo ? '• ' + esc(c.crimeNo) : ''}</b></div>
-              <div class="deck-spec"><span>फीस</span><b style="color:${cDue > 0 ? '#FDA4AF' : '#6EE7B7'};">${cDue > 0 ? 'बकाया ₹' + cDue.toLocaleString('en-IN') : '₹' + Number(c.feeRec || 0).toLocaleString('en-IN') + ' जमा'}</b></div>
+              <div class="deck-spec"><span>${T('court')}</span><b>${esc(c.court || '-')}</b></div>
+              <div class="deck-spec"><span>${T('section')}</span><b style="color:#67E8F9;">${esc(c.section || '-')}</b></div>
+              <div class="deck-spec"><span>${T('ps')}</span><b>${esc(c.policeStation || '-')} ${c.crimeNo ? '• ' + esc(c.crimeNo) : ''}</b></div>
+              ${!c.hideFees ? `<div class="deck-spec"><span>${T('feeDue')}</span><b style="color:${cDue > 0 ? '#FDA4AF' : '#6EE7B7'};">${cDue > 0 ? '₹' + cDue.toLocaleString('en-IN') : '₹' + Number(c.feeRec || 0).toLocaleString('en-IN') + ' Paid'}</b></div>` : `<div class="deck-spec"><span>${T('stage')}</span><b>${esc(c.stage || '-')}</b></div>`}
             </div>
           </div>`;
         }).join('')}
@@ -1335,7 +1710,31 @@ function renderClientPortal() {
     </div>`;
   }
 
-  // STRICT FEES ONLY — ZERO CASE EXPENSES!
+  // 1-DAY PRIOR / UPCOMING ATTENDANCE RSVP CARD
+  let rsvpHtml = '';
+  if (!passed) {
+    const curRsvp = (d.latestRsvp && (!d.latestRsvp.date || d.latestRsvp.date === d.date)) ? d.latestRsvp : null;
+    const isUrgent = remDays <= 2;
+    rsvpHtml = `<div class="rsvp-card ${isUrgent ? 'urgent' : ''} no-print">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:5px;">
+        <b style="font-size:0.91rem; color:#FFFFFF;">${T('rsvpTitle')}</b>
+        ${isUrgent ? `<span class="royal-badge" style="background:rgba(16,185,129,0.28); color:#A7F3D0;">${remDays === 0 ? 'TODAY' : (remDays === 1 ? 'कल पेशी' : remDays + ' दिन शेष')}</span>` : ''}
+      </div>
+      <div style="font-size:0.79rem; color:#CBD5E1; margin-bottom:9px;">${T('rsvpSub')}</div>
+      ${curRsvp ? `<div class="appt-status-box ${curRsvp.status === 'absent' ? 'rescheduled' : 'approved'}" style="margin-bottom:9px;">
+        ${curRsvp.status === 'absent'
+          ? `✖ आपकी सूचना दर्ज: नहीं आ पाएँगे (हाजिरी माफी हेतु)${curRsvp.reason ? ' — ' + esc(curRsvp.reason) : ''}`
+          : `✔ आपकी उपस्थिति पुष्टि दर्ज: मैं नियत तिथि (${clientLang === 'en' ? niceD(d.date) : niceHindiD(d.date)}) पर कोर्ट आ रहा हूँ।`}
+      </div>` : ''}
+      <input type="text" id="rsvpReasonInput" placeholder="${T('rsvpReasonPh')}" style="padding:8px 11px; font-size:0.82rem; margin:0 0 8px 0;" />
+      <div class="row" style="gap:8px;">
+        <button type="button" class="btn btn-wa" style="min-height:39px; font-size:0.81rem;" onclick="sendAttendanceRSVP('coming')">${T('rsvpComing')}</button>
+        <button type="button" class="btn btn-glass" style="min-height:39px; font-size:0.81rem; border-color:rgba(251,113,133,0.55); color:#FFE4E6;" onclick="sendAttendanceRSVP('absent')">${T('rsvpAbsent')}</button>
+      </div>
+    </div>`;
+  }
+
+  // STRICT FEES ONLY — COMPLETELY HIDDEN WHEN ADVOCATE ENABLES PRIVACY TOGGLE!
   const feeTotal = Number(d.feeTotal || 0);
   const feeRec = Number(d.feeRec || 0);
   const feeDue = Math.max(0, Number(d.feeDue !== undefined ? d.feeDue : (feeTotal - feeRec)));
@@ -1350,13 +1749,52 @@ function renderClientPortal() {
 
   const feePayHistHtml = (d.feePayments && d.feePayments.length)
     ? `<div style="margin-top:10px; padding-top:9px; border-top:1px dashed rgba(148,163,184,0.26); font-size:0.82rem; color:var(--muted);">
-        <div style="font-weight:800; color:#E2E8F0; margin-bottom:4px;">दी गई फीस का विवरण:</div>
-        ${d.feePayments.map(p => `• ${niceHindiD(p.date)} — <b style="color:#6EE7B7;">₹${Number(p.amt || 0).toLocaleString('en-IN')}</b> (${esc(p.mode || 'Cash')})`).join('<br>')}
+        <div style="font-weight:800; color:#E2E8F0; margin-bottom:4px;">${clientLang === 'en' ? 'Payment History:' : 'दी गई फीस का विवरण:'}</div>
+        ${d.feePayments.map(p => `• ${clientLang === 'en' ? niceD(p.date) : niceHindiD(p.date)} — <b style="color:#6EE7B7;">₹${Number(p.amt || 0).toLocaleString('en-IN')}</b> (${esc(p.mode || 'Cash')})`).join('<br>')}
       </div>` : '';
 
+  const feesCardHtml = hideFees ? '' : `
+    <div class="card" id="sec-fees">
+      <div class="card-title"><span>${T('feesTitle')}</span><span class="royal-badge" style="color:#6EE7B7; border-color:rgba(52,211,153,0.45); background:rgba(16,185,129,0.14);">${paidPct}% ${clientLang === 'en' ? 'Paid' : 'जमा'}</span></div>
+      <div class="fee-3grid">
+        <div class="fee-box"><div class="f-lbl">${T('feeAgreed')}</div><div class="f-val">₹${feeTotal.toLocaleString('en-IN')}</div></div>
+        <div class="fee-box"><div class="f-lbl">${T('feePaid')}</div><div class="f-val" style="color:#6EE7B7;">₹${feeRec.toLocaleString('en-IN')}</div></div>
+        <div class="fee-box"><div class="f-lbl">${T('feeDue')}</div><div class="f-val" style="color:${feeDue > 0 ? '#FDA4AF' : '#6EE7B7'};">₹${feeDue.toLocaleString('en-IN')}</div></div>
+      </div>
+      <div class="prog-track"><div class="prog-fill" style="width:${paidPct}%;"></div></div>
+      ${feePayHistHtml}
+      ${feeRec > 0 ? `<button type="button" class="btn btn-pearl no-print" style="width:100%; margin-top:11px; min-height:40px; font-size:0.82rem;" onclick="openOfficialFeeReceipt()">${T('downloadRcpt')}</button>` : ''}
+      ${upiUri ? `
+        <div class="upi-box">
+          <div class="qr-frame" id="clientUpiQr"></div>
+          <div style="flex:1; min-width:170px;">
+            <div style="font-weight:800; font-size:0.93rem; color:#FFFFFF;">${feeDue > 0 ? (clientLang === 'en' ? `Pay Balance Fee (₹${feeDue.toLocaleString('en-IN')}) via UPI` : `बकाया फीस (₹${feeDue.toLocaleString('en-IN')}) UPI से जमा करें`) : (clientLang === 'en' ? 'Pay Legal Fee via UPI' : 'फीस ऑनलाइन UPI से जमा करें')}</div>
+            <div style="font-size:0.80rem; color:var(--muted); margin:4px 0 9px;">UPI ID: <b style="color:#CFFAFE;">${esc(upiId)}</b></div>
+            <div class="row no-print" style="gap:7px;">
+              <a class="btn btn-royal" style="min-height:38px; padding:6px 12px; font-size:0.8rem;" href="${upiUri}">${feeDue > 0 ? `₹${feeDue.toLocaleString('en-IN')} Pay Now` : 'UPI Pay'}</a>
+              <button type="button" class="btn btn-glass" style="min-height:38px; padding:6px 10px; font-size:0.78rem; flex:0.65;" onclick="copyUpiId('${esc(upiId).replace(/'/g, '')}')">${clientLang === 'en' ? 'Copy' : 'कॉपी करें'}</button>
+            </div>
+          </div>
+        </div>` : `<div style="margin-top:8px; font-size:0.8rem; color:var(--muted);">ऑनलाइन फीस जमा करने हेतु चैंबर UPI विवरण शीघ्र उपलब्ध होगा।</div>`}
+    </div>`;
+
+  // ORDER-SHEET SUMMARY & HISTORY
+  const latestOrderTxt = d.lastOrderSummary || ((d.history || []).slice().reverse().find(h => h.orderSummary)?.orderSummary || '');
   const histHtml = (d.history || []).slice().reverse().map(h =>
-    `<div class="timeline-item"><b style="color:#FFFFFF;">${niceHindiD(h.date)}</b><br><span style="color:var(--muted); font-size:0.84rem;">${esc(h.stage || 'कार्यवाही दर्ज')}</span></div>`
+    `<div class="timeline-item"><b style="color:#FFFFFF;">${clientLang === 'en' ? niceD(h.date) : niceHindiD(h.date)}</b><br><span style="color:var(--muted); font-size:0.84rem;">${esc(h.stage || 'कार्यवाही दर्ज')}</span>${h.orderSummary ? `<div style="margin-top:4px; font-size:0.82rem; color:#A7F3D0;"><b>Order Summary:</b> ${esc(h.orderSummary)}</div>` : ''}</div>`
   ).join('') || '<p style="color:var(--muted); font-size:0.84rem;">अभी कोई पिछला विवरण नहीं।</p>';
+
+  // APPOINTMENT STATUS BANNER
+  let apptStatusHtml = '';
+  if (d.latestAppt) {
+    const ap = d.latestAppt;
+    const apCls = ap.status === 'approved' ? 'approved' : (ap.status === 'rescheduled' ? 'rescheduled' : 'pending');
+    const apLbl = ap.status === 'approved' ? '✔ भेंट समय स्वीकृत' : (ap.status === 'rescheduled' ? '↻ नया समय सुझाया गया' : '⏳ भेंट अनुरोध प्रतीक्षारत');
+    apptStatusHtml = `<div class="appt-status-box ${apCls}">
+      <div>${apLbl} • ${niceD(ap.date)} (${esc(ap.slot || '')})</div>
+      ${ap.replyText ? `<div style="margin-top:3px; font-weight:600;">${esc(ap.replyText)}</div>` : ''}
+    </div>`;
+  }
 
   const ph = cleanPh(d.advPhone);
   const waMsg = `सादर नमस्ते अधिवक्ता महोदय, मैं ${myPartyName || 'आपका मुवक्किल'} मेरे मुकदमे (${d.title}) की आगामी पेशी के संबंध में निवेदन करना चाहता हूँ।`;
@@ -1365,7 +1803,9 @@ function renderClientPortal() {
   const advNameHi = /ankur|rajvardhan/i.test(advNameEn) ? 'अंकुर एस. राजवर्धन' : advNameEn;
   const updatedStr = d.updatedAt ? niceD(d.updatedAt.slice(0, 10)) : niceD(fmtIso(new Date()));
 
-  const stepsLabels = ['दाखिला', 'समन / नोटिस', 'जवाब / आरोप', 'साक्ष्य व जिरह', 'अंतिम बहस', 'निर्णय'];
+  const stepsLabels = clientLang === 'en'
+    ? ['Filing', 'Summons', 'Charge/WS', 'Evidence', 'Arguments', 'Judgment']
+    : ['दाखिला', 'समन / नोटिस', 'जवाब / आरोप', 'साक्ष्य व जिरह', 'अंतिम बहस', 'निर्णय'];
   const milestoneHtml = stepsLabels.map((lbl, idx) => {
     const cls = idx < stageInfo.step ? 'done' : (idx === stageInfo.step ? 'current' : '');
     return `<div class="ms-step ${cls}">${lbl}</div>`;
@@ -1375,7 +1815,7 @@ function renderClientPortal() {
     ${accusedIdentityHtml}
     ${multiCaseBarHtml}
 
-    <!-- CARD 1: HERO DIGITAL HEARING DASHBOARD (CLEAN, COMPLETE, ZERO REPETITION!) -->
+    <!-- CARD 1: HERO DIGITAL HEARING DASHBOARD -->
     <div class="command-rim ${heroCls}" id="sec-dashboard">
       <div class="command-center ${heroCls}">
         <div class="cmd-top">
@@ -1385,8 +1825,8 @@ function renderClientPortal() {
 
         <div class="cmd-case-banner">
           <div style="min-width:0; flex:1;">
-            <div class="cmd-case-kicker">${allCases.length > 1 ? `मुकदमा #${activeCaseIdx + 1} / ${allCases.length}` : 'आपका सक्रिय मुकदमा'}</div>
-            <div class="cmd-case-title">${esc(d.title || 'मुकदमा विवरण')}</div>
+            <div class="cmd-case-kicker">${allCases.length > 1 ? `#${activeCaseIdx + 1} / ${allCases.length}` : T('activeCase')}</div>
+            <div class="cmd-case-title">${esc(d.title || 'Case Details')}</div>
           </div>
           <div class="orbit-gauge">
             <svg viewBox="0 0 64 64">
@@ -1395,69 +1835,75 @@ function renderClientPortal() {
             </svg>
             <div class="orbit-center">
               <div class="orbit-num" id="orbitDaysNum">${passed ? '✔' : remDays}</div>
-              <div class="orbit-sub">${passed ? 'पूर्ण' : 'दिन शेष'}</div>
+              <div class="orbit-sub">${passed ? T('doneWord') : T('daysLeft')}</div>
             </div>
           </div>
         </div>
 
         <div class="cmd-date-split">
           <div class="cal-leaf">
-            <div class="cal-leaf-top ${colorKey}">${HI_MONTHS[dObj.getMonth()]} ${dObj.getFullYear()}</div>
+            <div class="cal-leaf-top ${colorKey}">${clientLang === 'en' ? EN_MONTHS[dObj.getMonth()] : HI_MONTHS[dObj.getMonth()]} ${dObj.getFullYear()}</div>
             <div class="cal-leaf-day">${dObj.getDate()}</div>
-            <div class="cal-leaf-bot">${HI_DAYS[dObj.getDay()]}</div>
+            <div class="cal-leaf-bot">${clientLang === 'en' ? EN_DAYS[dObj.getDay()] : HI_DAYS[dObj.getDay()]}</div>
           </div>
 
           <div class="chrono-pod">
             <div class="chrono-head">
-              <span class="chrono-label">${passed ? 'तिथि स्थिति' : 'शेष समय'}</span>
-              <span class="chrono-time-pill">चैंबर: 10:30 AM</span>
+              <span class="chrono-label">${passed ? T('dateStatus') : T('remTime')}</span>
+              <span class="chrono-time-pill">${T('chamberTime')}</span>
             </div>
 
             ${passed
               ? `<div style="font-size:0.79rem; color:#FFE4E6; font-weight:700; line-height:1.48; margin:6px 0;">यह तिथि पूर्ण हो चुकी है। माननीय न्यायालय से अगली तारीख मिलते ही <b>अधिवक्ता महोदय</b> इसे अपडेट करेंगे।</div>`
               : `<div class="cd-mini-grid">
-                  <div class="cd-mini"><div class="cd-mini-num" id="cdDays">--</div><div class="cd-mini-lbl">दिन</div></div>
-                  <div class="cd-mini"><div class="cd-mini-num" id="cdHours">--</div><div class="cd-mini-lbl">घंटे</div></div>
-                  <div class="cd-mini"><div class="cd-mini-num" id="cdMins">--</div><div class="cd-mini-lbl">मिनट</div></div>
-                  <div class="cd-mini"><div class="cd-mini-num" id="cdSecs">--</div><div class="cd-mini-lbl">सेकंड</div></div>
+                  <div class="cd-mini"><div class="cd-mini-num" id="cdDays">--</div><div class="cd-mini-lbl">${T('days')}</div></div>
+                  <div class="cd-mini"><div class="cd-mini-num" id="cdHours">--</div><div class="cd-mini-lbl">${T('hrs')}</div></div>
+                  <div class="cd-mini"><div class="cd-mini-num" id="cdMins">--</div><div class="cd-mini-lbl">${T('mins')}</div></div>
+                  <div class="cd-mini"><div class="cd-mini-num" id="cdSecs">--</div><div class="cd-mini-lbl">${T('secs')}</div></div>
                 </div>`}
 
-            <div style="font-size:0.74rem; color:#CBD5E1; font-weight:700;">नियत तिथि: <b style="color:#FFFFFF;">${niceHindiD(d.date)}</b></div>
+            <div style="font-size:0.74rem; color:#CBD5E1; font-weight:700;">${T('fixedDate')} <b style="color:#FFFFFF;">${clientLang === 'en' ? niceD(d.date) : niceHindiD(d.date)}</b></div>
           </div>
         </div>
 
-        <!-- COMPLETE 6-FIELD LEGAL RECORD (SHOWN ONCE, CLEARLY!) -->
         <div class="cmd-legal-strip">
-          <div class="cmd-spec-box"><div class="cmd-spec-lbl">माननीय न्यायालय</div><div class="cmd-spec-val">${esc(d.court || '-')}</div></div>
-          <div class="cmd-spec-box"><div class="cmd-spec-lbl">मुकदमा संख्या / CNR</div><div class="cmd-spec-val">${esc(d.caseNo || '-')}</div></div>
-          <div class="cmd-spec-box"><div class="cmd-spec-lbl">संबंधित धारा</div><div class="cmd-spec-val" style="color:#67E8F9;">${esc(d.section || 'पत्रावली अनुसार')}</div></div>
-          <div class="cmd-spec-box"><div class="cmd-spec-lbl">थाना (Police Station)</div><div class="cmd-spec-val">${esc(d.policeStation || '-')}</div></div>
-          <div class="cmd-spec-box"><div class="cmd-spec-lbl">अपराध संख्या</div><div class="cmd-spec-val">${esc(d.crimeNo || '-')}</div></div>
-          <div class="cmd-spec-box"><div class="cmd-spec-lbl">वर्तमान स्तर</div><div class="cmd-spec-val">${esc(d.stage || 'प्रगति पर')}</div></div>
+          <div class="cmd-spec-box"><div class="cmd-spec-lbl">${T('court')}</div><div class="cmd-spec-val">${esc(d.court || '-')}</div></div>
+          <div class="cmd-spec-box"><div class="cmd-spec-lbl">${T('caseNo')}</div><div class="cmd-spec-val">${esc(d.caseNo || '-')}</div></div>
+          <div class="cmd-spec-box"><div class="cmd-spec-lbl">${T('section')}</div><div class="cmd-spec-val" style="color:#67E8F9;">${esc(d.section || 'पत्रावली अनुसार')}</div></div>
+          <div class="cmd-spec-box"><div class="cmd-spec-lbl">${T('ps')}</div><div class="cmd-spec-val">${esc(d.policeStation || '-')}</div></div>
+          <div class="cmd-spec-box"><div class="cmd-spec-lbl">${T('crimeNo')}</div><div class="cmd-spec-val">${esc(d.crimeNo || '-')}</div></div>
+          <div class="cmd-spec-box"><div class="cmd-spec-lbl">${T('stage')}</div><div class="cmd-spec-val">${esc(d.stage || 'प्रगति पर')}</div></div>
         </div>
 
         <div class="cmd-actions no-print">
-          <button class="cmd-btn voice" onclick="speakCaseBriefHindi()">🔊 केस विवरण सुनें</button>
-          <button class="cmd-btn primary" onclick="addHearingToClientCalendar()">रिमाइंडर सेव करें</button>
-          <button class="cmd-btn" onclick="openCourtMaps()">न्यायालय रास्ता</button>
-          <button class="cmd-btn" onclick="openECourtsCheck()">eCourts जाँचें</button>
+          <button class="cmd-btn voice" onclick="speakCaseBriefHindi()">${T('listen')}</button>
+          <button class="cmd-btn primary" onclick="addHearingToClientCalendar()">${T('saveCal')}</button>
+          <button class="cmd-btn" onclick="openCourtMaps()">${T('courtMap')}</button>
+          <button class="cmd-btn" onclick="openECourtsCheck()">${T('ecourts')}</button>
         </div>
 
         <div class="cmd-footer">
-          <span>प्रत्यक्ष निगरानी: अधिवक्ता महोदय</span>
-          <span>अद्यतन: ${updatedStr}</span>
+          <span>${T('directWatch')}</span>
+          <span>${T('updated')} ${updatedStr}</span>
         </div>
       </div>
     </div>
 
-    <!-- CARD 2: CASE PROGRESS & COLLAPSIBLE HISTORY / PARTY ROSTER -->
+    ${rsvpHtml}
+
+    <!-- CARD 2: CASE PROGRESS, ORDER-SHEET SUMMARY & HISTORY -->
     <div class="card" id="sec-progress">
-      <div class="card-title"><span>मुकदमे की प्रगति</span><span class="royal-badge">${esc(d.stage || 'सक्रिय')}</span></div>
+      <div class="card-title"><span>${T('progressTitle')}</span><span class="royal-badge">${esc(d.stage || 'सक्रिय')}</span></div>
       <div class="milestone-track">${milestoneHtml}</div>
       <div class="stage-explain-box">${stageInfo.meaning}</div>
 
+      ${latestOrderTxt ? `<div class="order-card-box">
+        <div style="font-size:0.74rem; font-weight:800; color:#6EE7B7; margin-bottom:3px;">📋 ${T('lastOrderHdr')}</div>
+        <div>${esc(latestOrderTxt)}</div>
+      </div>` : ''}
+
       <details class="clean-acc">
-        <summary>पिछली तारीखों का इतिहास देखें (${(d.history || []).length}) <span>▾</span></summary>
+        <summary>${T('histAcc')} (${(d.history || []).length}) <span>▾</span></summary>
         <div style="margin-top:10px;">${histHtml}</div>
       </details>
 
@@ -1467,36 +1913,14 @@ function renderClientPortal() {
       </details>` : ''}
     </div>
 
-    <!-- CARD 3: FEES ONLY + GUARANTEED UPI QR (ZERO EXPENSES!) -->
-    <div class="card" id="sec-fees">
-      <div class="card-title"><span>मुकदमे की फीस का विवरण</span><span class="royal-badge" style="color:#6EE7B7; border-color:rgba(52,211,153,0.45); background:rgba(16,185,129,0.14);">${paidPct}% जमा</span></div>
-      <div class="fee-3grid">
-        <div class="fee-box"><div class="f-lbl">तय कुल फीस</div><div class="f-val">₹${feeTotal.toLocaleString('en-IN')}</div></div>
-        <div class="fee-box"><div class="f-lbl">दी गई फीस</div><div class="f-val" style="color:#6EE7B7;">₹${feeRec.toLocaleString('en-IN')}</div></div>
-        <div class="fee-box"><div class="f-lbl">बकाया फीस</div><div class="f-val" style="color:${feeDue > 0 ? '#FDA4AF' : '#6EE7B7'};">₹${feeDue.toLocaleString('en-IN')}</div></div>
-      </div>
-      <div class="prog-track"><div class="prog-fill" style="width:${paidPct}%;"></div></div>
-      ${feePayHistHtml}
-      ${upiUri ? `
-        <div class="upi-box">
-          <div class="qr-frame" id="clientUpiQr"></div>
-          <div style="flex:1; min-width:170px;">
-            <div style="font-weight:800; font-size:0.93rem; color:#FFFFFF;">${feeDue > 0 ? `बकाया फीस (₹${feeDue.toLocaleString('en-IN')}) UPI से जमा करें` : 'फीस ऑनलाइन UPI से जमा करें'}</div>
-            <div style="font-size:0.80rem; color:var(--muted); margin:4px 0 9px;">UPI ID: <b style="color:#CFFAFE;">${esc(upiId)}</b></div>
-            <div class="row no-print" style="gap:7px;">
-              <a class="btn btn-royal" style="min-height:38px; padding:6px 12px; font-size:0.8rem;" href="${upiUri}">${feeDue > 0 ? `₹${feeDue.toLocaleString('en-IN')} Pay Now` : 'UPI भुगतान'}</a>
-              <button type="button" class="btn btn-glass" style="min-height:38px; padding:6px 10px; font-size:0.78rem; flex:0.65;" onclick="copyUpiId('${esc(upiId).replace(/'/g, '')}')">कॉपी करें</button>
-            </div>
-          </div>
-        </div>` : `<div style="margin-top:8px; font-size:0.8rem; color:var(--muted);">ऑनलाइन फीस जमा करने हेतु चैंबर UPI विवरण शीघ्र उपलब्ध होगा।</div>`}
-    </div>
+    ${feesCardHtml}
 
-    <!-- CARD 4: ENCRYPTED TWO-WAY OFFICIAL MESSAGING -->
+    <!-- CARD 4: ENCRYPTED TWO-WAY MESSAGING + SECURE DOC UPLOAD + APPOINTMENT SLOT REQUEST -->
     <div class="card" id="sec-messages">
-      <div class="card-title"><span>अधिवक्ता महोदय से गुप्त आधिकारिक संदेश</span><span class="royal-badge" style="color:#6EE7B7; border-color:rgba(52,211,153,0.45); background:rgba(16,185,129,0.14);">AES-256 गुप्त</span></div>
+      <div class="card-title"><span>${T('msgTitle')}</span><span class="royal-badge" style="color:#6EE7B7; border-color:rgba(52,211,153,0.45); background:rgba(16,185,129,0.14);">AES-256</span></div>
       <div class="enc-banner">
         <span>🔒</span>
-        <span>आपके संदेश पूर्णतः गुप्त एवं एन्क्रिप्टेड हैं — <b>अधिवक्ता महोदय</b> के अतिरिक्त कोई अन्य इन्हें नहीं देख सकता।</span>
+        <span>${T('encNote')}</span>
       </div>
 
       <div class="enc-thread" id="cliEncThread"></div>
@@ -1504,14 +1928,49 @@ function renderClientPortal() {
       <div class="no-print">
         <input type="text" id="partyNameInput" value="${esc(myPartyName)}" placeholder="आपका नाम (जैसे: रमेश / सुरेश)" onchange="savePartyName(this.value)" style="padding:8px 11px; font-size:0.84rem; margin-bottom:6px;" />
         <textarea id="cliMsgInput" rows="2" placeholder="अधिवक्ता महोदय के लिए गुप्त आधिकारिक संदेश लिखें..."></textarea>
-        <button class="btn btn-royal" id="cliMsgSendBtn" style="width:100%;" onclick="sendClientEncryptedMsg()">गुप्त आधिकारिक संदेश भेजें</button>
+        <button class="btn btn-royal" id="cliMsgSendBtn" style="width:100%;" onclick="sendClientEncryptedMsg()">${T('sendMsgBtn')}</button>
         <div id="cliMsgStatus" style="font-size:0.78rem; color:#6EE7B7; font-weight:700; margin-top:7px;"></div>
+
+        <!-- ENCRYPTED CLIENT PHOTO / DOC UPLOAD -->
+        <details class="clean-acc" style="margin-top:12px;">
+          <summary>${T('docUploadAcc')} <span>▾</span></summary>
+          <div style="margin-top:10px;">
+            <input type="text" id="cliDocTitleInput" placeholder="कागज़ का नाम (जैसे: समन, नोटिस, रसीद, आधार)" style="padding:8px 11px; font-size:0.83rem;" />
+            <input type="file" id="cliDocFileInput" accept="image/*" style="padding:8px; font-size:0.82rem;" />
+            <button type="button" class="btn btn-pearl" id="cliDocUploadBtn" style="width:100%; min-height:39px; font-size:0.82rem;" onclick="uploadEncryptedClientDoc()">${T('docUploadBtn')}</button>
+            <div id="cliDocStatus" style="font-size:0.77rem; color:#6EE7B7; font-weight:700; margin-top:6px;"></div>
+          </div>
+        </details>
+
+        <!-- CHAMBER APPOINTMENT SLOT REQUEST -->
+        <details class="clean-acc" style="margin-top:10px;" ${d.latestAppt ? 'open' : ''}>
+          <summary>${T('apptAcc')} <span>▾</span></summary>
+          <div style="margin-top:10px;">
+            ${apptStatusHtml}
+            <div class="row" style="gap:7px;">
+              <div><input type="date" id="apptDateInput" value="${fmtIso(new Date(Date.now() + 86400000))}" style="padding:8px 10px; font-size:0.83rem;" /></div>
+              <div>
+                <select id="apptSlotSelect" class="cli-sel">
+                  <option value="10:00 AM – 12:00 PM">10:00 AM – 12:00 PM</option>
+                  <option value="4:00 PM – 6:00 PM" selected>4:00 PM – 6:00 PM (शाम)</option>
+                  <option value="6:00 PM – 7:30 PM">6:00 PM – 7:30 PM</option>
+                </select>
+              </div>
+            </div>
+            <select id="apptOfficeSelect" class="cli-sel">
+              <option value="जानसठ कार्यालय (28, गुरु नानक मार्केट)">जानसठ कार्यालय (28, गुरु नानक मार्केट)</option>
+              <option value="मुज़फ्फरनगर न्यायालय चैंबर">मुज़फ्फरनगर न्यायालय चैंबर</option>
+            </select>
+            <input type="text" id="apptNoteInput" placeholder="भेंट का संक्षिप्त विषय (वैकल्पिक)" style="padding:8px 11px; font-size:0.83rem;" />
+            <button type="button" class="btn btn-royal" id="apptSendBtn" style="width:100%; min-height:39px; font-size:0.82rem;" onclick="submitAppointmentRequest()">${T('apptBtn')}</button>
+          </div>
+        </details>
       </div>
     </div>
 
-    <!-- CARD 5: COURT-DAY INSTRUCTIONS + INTERACTIVE CHECKLIST + COLLAPSIBLE LEGAL GUIDE -->
+    <!-- CARD 5: COURT-DAY INSTRUCTIONS + CHECKLIST + GUIDE -->
     <div class="card" id="sec-prep">
-      <div class="card-title"><span>नियत तिथि पर न्यायालय आने के ज़रूरी निर्देश</span><span class="royal-badge" id="cliPrepPct">0% तैयार</span></div>
+      <div class="card-title"><span>${T('instTitle')}</span><span class="royal-badge" id="cliPrepPct">0% तैयार</span></div>
       <div class="checklist-row"><span class="chk-num">1</span><span>चैंबर पर पहुँचने का समय <b>10:30 बजे सुबह</b> है।</span></div>
       <div class="checklist-row"><span class="chk-num">2</span><span>न्यायालय आते समय अपना <b>मूल आधार कार्ड</b> और मुकदमे से संबंधित आवश्यक कागजात साथ लाना न भूलें।</span></div>
       <div class="checklist-row"><span class="chk-num">3</span><span>तारीख से एक दिन पहले अपने <b>अधिवक्ता महोदय</b> से समय व उपस्थिति की पुष्टि अवश्य कर लें।</span></div>
@@ -1592,7 +2051,7 @@ function renderClientPortal() {
       </div>
 
       <div class="card">
-        <div class="card-title"><span>कार्यालय पता एवं संपर्क</span><span class="royal-badge">APPOINTMENT</span></div>
+        <div class="card-title"><span>${T('officeTitle')}</span><span class="royal-badge">APPOINTMENT</span></div>
         <div class="office-box">
           <b style="color:#CFFAFE;">जानसठ कार्यालय:</b> ${JANSATH_OFFICE_HI}<br>
           <b style="color:#CFFAFE;">न्यायालय चैंबर:</b> ${esc(d.advAddr || 'जिला एवं सत्र न्यायालय, मुज़फ्फरनगर एवं जानसठ')}
@@ -1616,7 +2075,7 @@ function renderClientPortal() {
   `;
 
   pendingQrQueue = [];
-  if (upiUri) renderQR(document.getElementById('clientUpiQr'), upiUri);
+  if (!hideFees && upiUri) renderQR(document.getElementById('clientUpiQr'), upiUri);
   const vcard = `BEGIN:VCARD\nVERSION:3.0\nFN:${advNameEn}\nORG:Rajvardhan And Associates\n${d.advPhone ? `TEL;TYPE=CELL:${d.advPhone}\n` : ''}ADR;TYPE=WORK:;;${JANSATH_OFFICE_EN};;;;\nEND:VCARD`;
   renderQR(document.getElementById('advContactQrFront'), vcard);
   renderEncryptedThreadForCase(d);
@@ -1673,7 +2132,7 @@ function renderClientPortal() {
         const uStr = cloudParams.user ? `&u=${encodeURIComponent(cloudParams.user)}` : '';
         const cStr = cloudParams.channelId ? `&c=${encodeURIComponent(cloudParams.channelId)}` : '';
         const kStr = cloudParams.encKey ? `#k=${encodeURIComponent(cloudParams.encKey)}` : '';
-        history.replaceState({}, '', `client.html?v=23&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
+        history.replaceState({}, '', `client.html?v=25&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
       } catch (e) {}
       await fetchLiveCloudCase(false);
       connectRealTimePushStream();

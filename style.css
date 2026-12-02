@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ASR SMART JUNIOR — WORLD-CLASS 3D ENTERPRISE DESIGN SYSTEM (v23.0)
+   ASR SMART JUNIOR — WORLD-CLASS 3D ENTERPRISE DESIGN SYSTEM (v25.0)
    Creation Of Rajvardhan And Associates
    - 5 Curated Themes (2 Positive Light + 3 Luxury Dark)
    - Subtle GPU Liquid Aurora Moving Ambient Background
@@ -691,10 +691,10 @@ label { display: block; font-size: 0.84rem; font-weight: 700; color: var(--muted
 .chat-sheet-bg.open { display: flex; }
 .chat-sheet { background: var(--surface-solid, var(--surface)); width: 100%; max-width: 780px; height: 92vh; border-radius: 26px 26px 0 0; display: flex; flex-direction: column; overflow: hidden; box-shadow: var(--shadow-lg); border-top: 1px solid var(--border); }
 .chat-sheet-head { padding: 16px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--surface); }
-.chat-messages { flex: 1; overflow-y: auto; padding: 16px; background: var(--bg); }
-.msg { padding: 13px 16px; border-radius: 18px; margin-bottom: 12px; font-size: 0.95rem; line-height: 1.65; white-space: pre-wrap; word-break: break-word; }
-.msg-user { background: var(--user-bubble); margin-left: 14%; border-bottom-right-radius: 5px; }
-.msg-bot { background: var(--surface); border: 1px solid var(--border); margin-right: 6%; border-bottom-left-radius: 5px; box-shadow: var(--shadow-xs); }
+.chat-messages { flex: 1; overflow-y: auto; padding: 16px; background: var(--bg); display: flex; flex-direction: column; gap: 10px; }
+.msg { max-width: 82%; width: fit-content; min-width: 110px; padding: 12px 15px; border-radius: 18px; margin: 0; font-size: 0.94rem; line-height: 1.62; white-space: pre-wrap; word-break: break-word; }
+.msg-user { align-self: flex-end; margin-left: auto; margin-right: 0; background: var(--user-bubble); border: 1px solid var(--border-strong); border-bottom-right-radius: 4px; }
+.msg-bot { align-self: flex-start; margin-right: auto; margin-left: 0; background: var(--surface); border: 1px solid var(--border); border-bottom-left-radius: 4px; box-shadow: var(--shadow-xs); }
 .msg-tools { display: flex; gap: 7px; margin-top: 10px; flex-wrap: wrap; }
 .chat-footer { padding: 12px 14px 16px; border-top: 1px solid var(--border); background: var(--surface); }
 
@@ -828,30 +828,43 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
   margin-left: 4px;
 }
 .official-thread {
-  max-height: 320px;
+  max-height: 340px;
   overflow-y: auto;
   padding: 12px;
   border-radius: 16px;
   background: var(--surface-soft);
   border: 1px solid var(--border);
   margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 .omsg {
-  padding: 11px 13px;
-  border-radius: 15px;
-  margin-bottom: 10px;
+  max-width: 80%;
+  width: fit-content;
+  min-width: 150px;
+  padding: 11px 14px;
+  border-radius: 18px;
+  margin: 0;
   font-size: 0.88rem;
   line-height: 1.55;
+  word-break: break-word;
 }
 .omsg.adv {
+  align-self: flex-end;
+  margin-left: auto;
+  margin-right: 0;
   background: var(--primary-soft);
   border: 1px solid var(--border-strong);
-  margin-left: 10%;
+  border-bottom-right-radius: 4px;
 }
 .omsg.cli {
+  align-self: flex-start;
+  margin-right: auto;
+  margin-left: 0;
   background: var(--surface);
   border: 1.5px solid var(--accent);
-  margin-right: 10%;
+  border-bottom-left-radius: 4px;
 }
 .omsg-meta {
   font-size: 0.72rem;
@@ -912,7 +925,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v23.0 QUANTUM CHAMBER OS — NEXT-GEN SPATIAL GLASS, TELEMETRY & FEE BADGES
+   v25.0 QUANTUM CHAMBER OS — NEXT-GEN SPATIAL GLASS, TELEMETRY & FEE BADGES
    ========================================================================== */
 .cmd-telemetry-bar {
   display: flex;
@@ -1018,7 +1031,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v23.0 SOVEREIGN QUANTUM OS — SEPARATED SEARCH vs AI, MULTI-CASE & 20-ACCUSED
+   v25.0 SOVEREIGN QUANTUM OS — SEPARATED SEARCH vs AI, MULTI-CASE & 20-ACCUSED
    ========================================================================== */
 .ai-launch-pill {
   border: none;
@@ -1162,7 +1175,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v23.0 CLARITY & ANALYTICS EDITION — CLEAN TODAY LIST, 7-DAY DATE GROUPS & STATS
+   v25.0 CLARITY & ANALYTICS EDITION — CLEAN TODAY LIST, 7-DAY DATE GROUPS & STATS
    ========================================================================== */
 .today-hero-card {
   border: 1.5px solid var(--primary);
@@ -1265,4 +1278,154 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
   background: var(--ok-bg);
   color: var(--ok-text);
   cursor: pointer;
+}
+
+/* ==========================================================================
+   v25.0 MASTER EDITION — VOICE NOTES, TRASH, WITNESSES, ANALYTICS & COURT SORT
+   ========================================================================== */
+.court-group-box {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface-soft);
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+.court-group-box:last-child { margin-bottom: 0; }
+.court-group-hdr {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 13px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.86rem;
+  font-weight: 800;
+  border-bottom: 1px solid var(--border);
+}
+.court-group-body { padding: 10px 12px; }
+
+.today-sort-toggle {
+  display: inline-flex;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 2px;
+  gap: 2px;
+}
+.today-sort-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.today-sort-btn.active {
+  background: var(--primary-grad);
+  color: var(--primary-ink);
+}
+
+.opp-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-radius: 11px;
+  background: var(--surface-soft);
+  border: 1px dashed var(--border-strong);
+  font-size: 0.77rem;
+}
+
+.order-summary-strip {
+  margin-top: 7px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  font-size: 0.79rem;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.rsvp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 8px;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+.rsvp-pill.coming { background: var(--ok-bg); color: var(--ok-text); }
+.rsvp-pill.absent { background: var(--err-bg); color: var(--danger); border: 1px solid var(--err-border); }
+
+.witness-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+.witness-row.done { background: var(--ok-bg); border-color: var(--ok); }
+
+.vn-rec-box {
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--surface-soft);
+  border: 1.5px dashed var(--primary);
+  text-align: center;
+  margin-bottom: 14px;
+}
+.vn-timer {
+  font-family: 'Sora', monospace;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin: 6px 0;
+}
+.vn-item {
+  padding: 11px 12px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  margin-bottom: 9px;
+}
+.vn-item audio { width: 100%; height: 36px; margin-top: 7px; }
+
+.analytics-bar-row { margin-bottom: 10px; }
+.analytics-bar-head { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px; }
+.analytics-bar-track { height: 10px; border-radius: 99px; background: var(--surface-soft); overflow: hidden; border: 1px solid var(--border); }
+.analytics-bar-fill { height: 100%; border-radius: 99px; background: var(--primary-grad); transition: width 0.5s ease; }
+
+.privacy-toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  margin-bottom: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--warn-text);
+  cursor: pointer;
+}
+.privacy-toggle-row input { width: 18px; height: 18px; margin: 0; flex-shrink: 0; }
+
+.trash-item-card {
+  padding: 12px 13px;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  margin-bottom: 9px;
 }

@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.json" />
 <link rel="icon" type="image/png" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-192.png" />
-<link rel="stylesheet" href="style.css?v=23" />
+<link rel="stylesheet" href="style.css?v=25" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -112,7 +112,11 @@
           <h2 style="margin-bottom:2px;"><svg class="ico-svg" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4"/><path d="M8 2.5v4"/><path d="M3 10h18"/></svg> आज की पेशियाँ (Today's List)</h2>
           <div id="todayDateSubtitle" style="font-size:0.78rem; color:var(--primary); font-weight:700;"></div>
         </div>
-        <div style="display:flex; gap:6px;">
+        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          <div class="today-sort-toggle no-print">
+            <button type="button" class="today-sort-btn active" id="todaySortTimeBtn" onclick="setTodaySortMode('time')">समय</button>
+            <button type="button" class="today-sort-btn" id="todaySortCourtBtn" onclick="setTodaySortMode('court')">कोर्ट-वार</button>
+          </div>
           <button class="btn btn-soft btn-sm" onclick="shareTodayListWhatsApp()">Share</button>
           <button class="btn btn-primary btn-sm" onclick="openAddTaskModal('court')">+ Add</button>
         </div>
@@ -121,6 +125,7 @@
     </div>
 
     <!-- DYNAMIC ACTION ALERTS (ONLY RENDERED WHEN ACTUALLY PENDING — ZERO NOISE!) -->
+    <div id="clientActionBanner"></div>
     <div id="clientInboxBanner"></div>
     <div id="pendingDemandBox"></div>
     <div id="twoDayQueueBox"></div>
@@ -155,6 +160,10 @@
       <div class="row" style="margin-bottom:9px;">
         <button class="btn btn-accent btn-sm" onclick="openPortfolioManagerModal()">Multi-Case (3–7+)</button>
         <button class="btn btn-primary btn-sm" onclick="openVisitingCardModal()">3D Flip Cards</button>
+      </div>
+      <div class="row" style="margin-bottom:9px;">
+        <button class="btn btn-soft btn-sm" onclick="openAnalyticsModal()">Monthly Analytics</button>
+        <button class="btn btn-soft btn-sm" onclick="openTrashModal()">Trash (30d) <span id="trashCntBadge"></span></button>
       </div>
       <div class="row">
         <button class="btn btn-soft btn-sm" onclick="openFileScanModal()">Scan Doc / PDF</button>
@@ -686,6 +695,10 @@
       </div>
     </div>
     <div id="csUpiWarn"></div>
+    <label class="privacy-toggle-row">
+      <input type="checkbox" id="csHideFeesChk" onchange="onShareHideFeesToggle()" />
+      <span>इस पोर्टल लिंक पर फीस छिपाएँ (Hide Fees — 15–20 मुलजिम वाले मुकदमों हेतु)</span>
+    </label>
 
     <button class="btn btn-outline btn-full btn-sm" style="margin-bottom:10px;" onclick="publishSingleCaseToCloud(false)"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg> Update Live Now (सभी चुने केस व UPI सिंक करें)</button>
 
@@ -910,8 +923,10 @@
       </div>
       <div class="row">
         <div><label>Opposite Counsel</label><input type="text" id="tOppName" placeholder="Adv. Name (Optional)" /></div>
-        <div><label>Opp. Counsel Phone</label><input type="tel" id="tOppPhone" placeholder="98XXXXXXXX" /></div>
+        <div><label>Opp. Phone</label><input type="tel" id="tOppPhone" placeholder="98XXXXXXXX" /></div>
       </div>
+      <label>Opposite Counsel Chamber No. / Court Seat (Optional)</label>
+      <input type="text" id="tOppChamber" placeholder="e.g., Chamber B-14, District Court" />
       <label>Quick Date Shortcuts:</label>
       <div class="chips" id="next7WorkdaysChips"></div>
     </div>
@@ -945,6 +960,8 @@
       <div><label>Police Station (थाना):</label><input type="text" id="modalPoliceStation" placeholder="e.g., PS Jansath" /></div>
       <div><label>Crime No. (अपराध संख्या):</label><input type="text" id="modalCrimeNo" placeholder="e.g., 142/2025" /></div>
     </div>
+    <label>आज न्यायालय में क्या हुआ? (1-Line Order-Sheet Summary — क्लाइंट पोर्टल पर दिखेगा):</label>
+    <input type="text" id="modalOrderSummary" placeholder="जैसे: गवाह अनुपस्थित रहा, अगली तारीख जिरह/साक्ष्य हेतु नियत" />
     <button class="btn btn-primary btn-full" onclick="confirmNextDate()"><svg class="ico-svg sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Update Date &amp; Auto-Sync Client</button>
   </div>
 </div>
@@ -976,6 +993,14 @@
     </div>
     <label>All Co-Accused / सह-अभियुक्त (15–20+ नाम कॉमा या नई लाइन से लिखें)</label>
     <textarea id="edCoParties" rows="2" placeholder="e.g., Ramesh, Suresh, Mukesh, Sonu, Monu... (15–20+ सभी मुलजिमों के नाम)"></textarea>
+    <div class="row">
+      <div><label>Opposite Counsel</label><input type="text" id="edOppName" placeholder="Adv. Name" /></div>
+      <div><label>Opp. Phone</label><input type="tel" id="edOppPhone" placeholder="98XXXXXXXX" /></div>
+    </div>
+    <div class="row">
+      <div><label>Opp. Chamber No.</label><input type="text" id="edOppChamber" placeholder="e.g., Chamber B-14" /></div>
+      <div><label>Latest Order Summary</label><input type="text" id="edOrderSummary" placeholder="अंतिम तारीख का संक्षिप्त आदेश" /></div>
+    </div>
     <button class="btn btn-primary btn-full" onclick="saveEditTask()"><svg class="ico-svg sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Save Changes</button>
   </div>
 </div>
@@ -1060,6 +1085,94 @@
 
 <input type="file" id="bareActPdfInput" accept="application/pdf,.pdf" style="display:none;" onchange="handleBareActPdfUpload(event)" />
 
+<!-- ==================== WITNESS TRACKER MODAL (PW-1, PW-2, DW-1) ==================== -->
+<div class="modal-bg no-print" id="witnessModal">
+  <div class="modal-box" style="max-height:92vh;">
+    <div class="card-head">
+      <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg> Witness Tracker (गवाह सूची)</h2>
+      <button class="btn btn-soft btn-sm" onclick="closeModal('witnessModal')"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg> Close</button>
+    </div>
+    <p id="witCaseTitle" style="font-weight:800; margin:0 0 8px 0;"></p>
+    <div id="witProgressSummary" class="alert-box alert-blue" style="padding:9px 12px; font-size:0.83rem; margin-bottom:10px;"></div>
+    <div class="row">
+      <div style="flex:0.55;">
+        <label>Code</label>
+        <select id="witCodeSelect">
+          <option value="PW-1">PW-1</option><option value="PW-2">PW-2</option><option value="PW-3">PW-3</option><option value="PW-4">PW-4</option><option value="PW-5">PW-5</option>
+          <option value="DW-1">DW-1</option><option value="DW-2">DW-2</option><option value="CW-1">CW-1</option><option value="IO">IO (विवेचक)</option><option value="Dr.">Doctor</option>
+        </select>
+      </div>
+      <div style="flex:1.45;">
+        <label>Witness Name (गवाह का नाम)</label>
+        <input type="text" id="witNameInput" placeholder="e.g., Ramesh Kumar / SI Sharma" />
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>Status (स्थिति)</label>
+        <select id="witStatusSelect">
+          <option value="Pending">Pending (बाकी)</option>
+          <option value="Chief Done">Chief Done (मुख्य परीक्षा पूर्ण)</option>
+          <option value="Cross Done">Cross Done (जिरह पूर्ण)</option>
+          <option value="Hostile">Hostile (पक्षद्रोही)</option>
+        </select>
+      </div>
+      <div>
+        <label>Note (मुख्य बिंदु / विरोधाभास)</label>
+        <input type="text" id="witNoteInput" placeholder="Optional note" />
+      </div>
+    </div>
+    <button class="btn btn-primary btn-full btn-sm" style="margin-bottom:14px;" onclick="addWitnessToCase()">+ Add Witness</button>
+    <div id="witnessListBox"></div>
+  </div>
+</div>
+
+<!-- ==================== OFFLINE VOICE NOTES MODAL (30-SEC CHAMBER DICTATION) ==================== -->
+<div class="modal-bg no-print" id="voiceNoteModal">
+  <div class="modal-box" style="max-height:92vh;">
+    <div class="card-head">
+      <h2><svg class="ico-svg" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 10.5a7 7 0 0 0 14 0"/><path d="M12 17.5V21.5"/><path d="M8.5 21.5h7"/></svg> Offline Voice Notes (चैंबर डिक्टेशन)</h2>
+      <button class="btn btn-soft btn-sm" onclick="closeVoiceNoteModal()"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg> Close</button>
+    </div>
+    <p id="vnCaseTitle" style="font-weight:800; margin:0 0 8px 0;"></p>
+    <div class="vn-rec-box">
+      <input type="text" id="vnLabelInput" placeholder="नोट का शीर्षक (वैकल्पिक, जैसे: कोर्ट से निकलते हुए मुख्य बात)" style="margin-bottom:8px; padding:9px 11px; font-size:0.86rem;" />
+      <div class="vn-timer" id="vnTimerDisplay">00:00 / 00:45</div>
+      <div style="font-size:0.78rem; color:var(--muted); margin-bottom:10px;">100% ऑफलाइन सेव होगा — बिना इंटरनेट भी कभी भी सुन सकते हैं।</div>
+      <button type="button" class="btn btn-primary" id="vnRecBtn" onclick="toggleCaseVoiceNoteRec()">🎙 रिकॉर्डिंग शुरू करें</button>
+    </div>
+    <div id="vnListBox"></div>
+  </div>
+</div>
+
+<!-- ==================== 30-DAY RECYCLE BIN (TRASH) MODAL ==================== -->
+<div class="modal-bg no-print" id="trashModal">
+  <div class="modal-box" style="max-height:92vh;">
+    <div class="card-head">
+      <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-14"/></svg> 30-Day Recycle Bin (Trash)</h2>
+      <div style="display:flex; gap:6px;">
+        <button class="btn btn-danger btn-sm" onclick="emptyTrashBin()">Empty All</button>
+        <button class="btn btn-soft btn-sm" onclick="closeModal('trashModal')"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg> Close</button>
+      </div>
+    </div>
+    <p class="sub-note">डिलीट किए गए मुकदमे, फीस और खर्चे यहाँ <b>30 दिनों तक सुरक्षित</b> रहते हैं — किसी भी आइटम को 1 टैप में वापस (Restore) लाएँ।</p>
+    <div id="trashListBox"></div>
+  </div>
+</div>
+
+<!-- ==================== MONTHLY CHAMBER PERFORMANCE ANALYTICS MODAL ==================== -->
+<div class="modal-bg no-print" id="analyticsModal">
+  <div class="modal-box" style="max-height:94vh;">
+    <div class="card-head">
+      <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg> Chamber Monthly Analytics</h2>
+      <button class="btn btn-soft btn-sm" onclick="closeModal('analyticsModal')"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg> Close</button>
+    </div>
+    <label>महीना चुनें (Select Month):</label>
+    <input type="month" id="analyticsMonthPicker" onchange="renderAnalyticsModal()" style="margin-bottom:12px;" />
+    <div id="analyticsBody"></div>
+  </div>
+</div>
+
 <div class="modal-bg center no-print" id="exitConfirmModal">
   <div class="modal-box" style="text-align:center;">
     <div style="color:var(--primary); margin-bottom:8px;"><svg class="ico-svg lg" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M8 21h8"/><path d="M5 7l-2.5 6a3 3 0 0 0 5 0L5 7z"/><path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7z"/></svg></div>
@@ -1081,6 +1194,6 @@
   <button onclick="openTab('settings', this)"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
 </nav>
 
-<script src="app.js?v=23"></script>
+<script src="app.js?v=25"></script>
 </body>
 </html>
