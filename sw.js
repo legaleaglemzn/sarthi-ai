@@ -1,9 +1,10 @@
-const CACHE_NAME = 'asr-smart-junior-v30';
+const APP_VERSION = 31;
+const CACHE_NAME = 'asr-smart-junior-v31';
 const ASSETS = [
   './',
   './index.html',
-  './style.css?v=30',
-  './app.js?v=30',
+  './style.css?v=31',
+  './app.js?v=31',
   './manifest.json',
   './client.html',
   './client-manifest.json',
@@ -161,7 +162,11 @@ async function checkAndScheduleReminders() {
 }
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
+  e.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => Promise.allSettled(ASSETS.map((u) => fetch(u, { cache: 'no-store' }).then((r) => { if (r && r.ok) return cache.put(u, r); }).catch(() => {}))))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener('activate', (e) => {
@@ -169,6 +174,12 @@ self.addEventListener('activate', (e) => {
     caches.keys()
       .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME && k !== 'asr-share-temp' && k !== 'asr-client-session-v1' && k !== 'asr-assoc-session-v1').map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
+      .then(async () => {
+        try {
+          const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+          for (const w of wins) w.postMessage({ type: 'NEW_VERSION_ACTIVATED', version: APP_VERSION });
+        } catch (err) {}
+      })
       .then(() => checkAndScheduleReminders())
   );
 });
@@ -259,6 +270,12 @@ self.addEventListener('fetch', (e) => {
         caches.open(CACHE_NAME).then((cache) => cache.put(e.request, copy));
       }
       return res;
-    }).catch(() => caches.match(e.request))
+    }).catch(async () => {
+      const exact = await caches.match(e.request);
+      if (exact) return exact;
+      if (url.pathname.endsWith('/client.html')) return caches.match('./client.html');
+      if (e.request.mode === 'navigate') return caches.match('./index.html');
+      return caches.match(url.pathname);
+    })
   );
 });

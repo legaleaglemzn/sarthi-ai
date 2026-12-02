@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ASR SMART JUNIOR — WORLD-CLASS 3D ENTERPRISE DESIGN SYSTEM (v30.0)
+   ASR SMART JUNIOR — WORLD-CLASS 3D ENTERPRISE DESIGN SYSTEM (v31.0)
    Creation Of Rajvardhan And Associates
    - 5 Curated Themes (2 Positive Light + 3 Luxury Dark)
    - Subtle GPU Liquid Aurora Moving Ambient Background
@@ -13,223 +13,211 @@
    1. FIVE CURATED WORLD-CLASS THEMES (2 POSITIVE LIGHT + 3 LUXURY DARK)
    -------------------------------------------------------------------------- */
 :root {
-  /* 1. QUANTUM ALABASTER & HYPER COBALT (FUTURISTIC LIGHT #1 — DEFAULT) */
+  /* 1. VISION CRYSTAL (APPLE VISIONOS PEARL-WHITE × GLACIAL SAPPHIRE LIQUID GLASS — DEFAULT) */
   --font-scale: 1;
-  --bg: #EEF3FA;
-  --orb-1: rgba(37, 99, 235, 0.20);
-  --orb-2: rgba(6, 182, 212, 0.18);
-  --surface: rgba(255, 255, 255, 0.88);
+  --bg: #F3F7FC;
+  --orb-1: rgba(59, 130, 246, 0.16);
+  --orb-2: rgba(14, 165, 233, 0.15);
+  --surface: rgba(255, 255, 255, 0.78);
   --surface-solid: #FFFFFF;
-  --surface-elevated: #F7FAFF;
-  --surface-soft: #E6EEF9;
-  --text: #18243A;
-  --text-strong: #080E1E;
-  --muted: #52637E;
-  --border: #D2DFEE;
-  --border-strong: #B4C7E2;
+  --surface-elevated: rgba(255, 255, 255, 0.90);
+  --surface-soft: rgba(235, 243, 253, 0.76);
+  --text: #1E293B;
+  --text-strong: #0B1528;
+  --muted: #526582;
+  --border: rgba(186, 208, 235, 0.68);
+  --border-strong: rgba(125, 166, 219, 0.78);
 
   --primary: #1D4ED8;
-  --primary-2: #2563EB;
-  --primary-grad: linear-gradient(135deg, #1E40AF 0%, #2563EB 52%, #0284C7 100%);
-  --primary-soft: #E8F1FF;
+  --primary-2: #0284C7;
+  --primary-grad: linear-gradient(135deg, #1E40AF 0%, #2563EB 54%, #0EA5E9 100%);
+  --primary-soft: rgba(219, 234, 254, 0.78);
   --primary-ink: #FFFFFF;
 
   --accent: #0284C7;
-  --accent-soft: #DFF4FE;
+  --accent-soft: rgba(224, 242, 254, 0.82);
   --wa: #15803D;
-  --ok: #0D9488;
-  --ok-bg: #E4F8F6;
+  --ok: #0F766E;
+  --ok-bg: rgba(230, 249, 245, 0.86);
   --ok-text: #0B554F;
 
   --danger: #DC2626;
-  --err-bg: #FEF2F2;
+  --err-bg: rgba(254, 242, 242, 0.88);
   --err-border: #FECACA;
   --err-text: #991B1B;
 
-  --warn-bg: #FFF7ED;
+  --warn-bg: rgba(255, 247, 237, 0.90);
   --warn-border: #FED7AA;
   --warn-text: #9A3412;
 
-  --shadow-xs: 0 2px 6px rgba(10, 22, 52, 0.05);
-  --shadow-sm: 0 10px 26px rgba(10, 22, 52, 0.08);
-  --shadow-md: 0 18px 42px rgba(10, 22, 52, 0.12);
-  --shadow-lg: 0 28px 60px rgba(10, 22, 52, 0.18);
-  --glass-bg: rgba(244, 248, 255, 0.90);
-  --user-bubble: #E5EEFF;
-  --cal-badge-bg: #EBF2FF;
-  --cal-badge-border: #C2D6F7;
+  --shadow-xs: 0 3px 10px rgba(15, 35, 75, 0.045), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --shadow-sm: 0 12px 30px rgba(15, 35, 75, 0.075), inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+  --shadow-md: 0 20px 44px rgba(15, 35, 75, 0.11), inset 0 1.5px 0 rgba(255, 255, 255, 0.96);
+  --shadow-lg: 0 28px 64px rgba(15, 35, 75, 0.16), inset 0 1.5px 0 rgba(255, 255, 255, 0.96);
+  --glass-bg: rgba(248, 251, 255, 0.82);
+  --user-bubble: #E5EFFF;
+  --cal-badge-bg: rgba(235, 244, 255, 0.90);
+  --cal-badge-border: rgba(147, 197, 253, 0.72);
 }
 
 body.theme-champagne {
-  /* 2. SOLARIS PEARL & CELESTIAL AQUA-SAPPHIRE (FUTURISTIC LIGHT #2 — ZERO RED!) */
-  --bg: #EFF7F8;
-  --orb-1: rgba(13, 148, 136, 0.22);
-  --orb-2: rgba(56, 189, 248, 0.20);
-  --surface: rgba(255, 255, 255, 0.88);
+  /* 2. PORCELAIN SILK (WARM ALABASTER IVORY × CHAMPAGNE TEAL-BRONZE GLASS — ULTRA CALM) */
+  --bg: #FAF8F4;
+  --orb-1: rgba(217, 119, 6, 0.12);
+  --orb-2: rgba(15, 118, 110, 0.13);
+  --surface: rgba(255, 255, 255, 0.80);
   --surface-solid: #FFFFFF;
-  --surface-elevated: #F5FCFD;
-  --surface-soft: #E2F1F3;
-  --text: #102A33;
-  --text-strong: #061820;
-  --muted: #4C6B75;
-  --border: #CBE2E6;
-  --border-strong: #A6CCD3;
+  --surface-elevated: rgba(255, 253, 249, 0.92);
+  --surface-soft: rgba(244, 239, 230, 0.76);
+  --text: #292524;
+  --text-strong: #141210;
+  --muted: #655D54;
+  --border: rgba(219, 207, 189, 0.72);
+  --border-strong: rgba(190, 170, 142, 0.82);
 
   --primary: #0F766E;
   --primary-2: #0D9488;
-  --primary-grad: linear-gradient(135deg, #0F766E 0%, #0E7490 55%, #0284C7 100%);
-  --primary-soft: #E3F7F6;
+  --primary-grad: linear-gradient(135deg, #0F766E 0%, #0D9488 55%, #0284C7 100%);
+  --primary-soft: rgba(226, 247, 244, 0.85);
   --primary-ink: #FFFFFF;
 
-  --accent: #0369A1;
-  --accent-soft: #E0F2FE;
+  --accent: #B45309;
+  --accent-soft: rgba(254, 243, 199, 0.80);
   --ok: #047857;
-  --ok-bg: #E4F8EF;
+  --ok-bg: rgba(231, 248, 240, 0.88);
   --ok-text: #065F46;
-  --danger: #D97706;
-  --err-bg: #FEF2F2;
+  --danger: #C2410C;
+  --err-bg: rgba(254, 242, 242, 0.88);
   --err-border: #FECACA;
   --err-text: #991B1B;
-  --warn-bg: #FFFBEB;
+  --warn-bg: rgba(255, 251, 235, 0.90);
   --warn-border: #FDE68A;
   --warn-text: #92400E;
 
-  --glass-bg: rgba(242, 250, 252, 0.90);
-  --user-bubble: #E0F4F3;
-  --cal-badge-bg: #E3F5F6;
-  --cal-badge-border: #B5DCE0;
+  --glass-bg: rgba(252, 250, 246, 0.84);
+  --user-bubble: #E4F5F3;
+  --cal-badge-bg: rgba(235, 248, 246, 0.92);
+  --cal-badge-border: rgba(153, 217, 210, 0.76);
 }
 
 body.theme-midnight {
-  /* 3. AETHER DEEP SPACE & BIOLUMINESCENT CYAN (HYPER-FUTURISTIC DARK #1) */
-  --bg: #040814;
-  --orb-1: rgba(34, 211, 238, 0.28);
-  --orb-2: rgba(59, 130, 246, 0.26);
-  --surface: rgba(11, 20, 39, 0.84);
-  --surface-solid: #0B1427;
-  --surface-elevated: #111F3D;
-  --surface-soft: #152548;
-  --text: #EEF6FF;
-  --text-strong: #FFFFFF;
-  --muted: #8FA8C8;
-  --border: rgba(56, 189, 248, 0.22);
-  --border-strong: rgba(56, 189, 248, 0.42);
+  /* 3. NORDIC MIST (SCANDINAVIAN CLOUD ICE × ROYAL SLATE-INDIGO LIQUID GLASS — SOOTHING LIGHT) */
+  --bg: #EFF3F9;
+  --orb-1: rgba(79, 70, 229, 0.14);
+  --orb-2: rgba(56, 189, 248, 0.16);
+  --surface: rgba(255, 255, 255, 0.76);
+  --surface-solid: #FFFFFF;
+  --surface-elevated: rgba(248, 250, 255, 0.92);
+  --surface-soft: rgba(229, 236, 248, 0.76);
+  --text: #1E2538;
+  --text-strong: #0D1324;
+  --muted: #53607D;
+  --border: rgba(185, 198, 226, 0.70);
+  --border-strong: rgba(139, 158, 206, 0.80);
 
-  --primary: #22D3EE;
-  --primary-2: #67E8F9;
-  --primary-grad: linear-gradient(135deg, #0284C7 0%, #06B6D4 52%, #22D3EE 100%);
-  --primary-soft: rgba(34, 211, 238, 0.14);
-  --primary-ink: #03131C;
+  --primary: #3730A3;
+  --primary-2: #4F46E5;
+  --primary-grad: linear-gradient(135deg, #312E81 0%, #4338CA 52%, #2563EB 100%);
+  --primary-soft: rgba(224, 231, 255, 0.82);
+  --primary-ink: #FFFFFF;
 
-  --accent: #60A5FA;
-  --accent-soft: rgba(96, 165, 250, 0.16);
-  --ok: #2DD4BF;
-  --ok-bg: rgba(45, 212, 191, 0.14);
-  --ok-text: #99F6E4;
-  --danger: #F87171;
-  --err-bg: rgba(248, 113, 113, 0.13);
-  --err-border: rgba(248, 113, 113, 0.36);
-  --err-text: #FECACA;
-  --warn-bg: rgba(251, 191, 36, 0.13);
-  --warn-border: rgba(251, 191, 36, 0.34);
-  --warn-text: #FDE68A;
+  --accent: #2563EB;
+  --accent-soft: rgba(219, 234, 254, 0.84);
+  --ok: #0D9488;
+  --ok-bg: rgba(228, 248, 246, 0.88);
+  --ok-text: #0F524C;
+  --danger: #DC2626;
+  --err-bg: rgba(254, 242, 242, 0.88);
+  --err-border: #FECACA;
+  --err-text: #991B1B;
+  --warn-bg: rgba(255, 247, 237, 0.90);
+  --warn-border: #FED7AA;
+  --warn-text: #9A3412;
 
-  --shadow-xs: 0 2px 8px rgba(0, 0, 0, 0.38);
-  --shadow-sm: 0 12px 28px rgba(0, 0, 0, 0.48);
-  --shadow-md: 0 20px 46px rgba(0, 0, 0, 0.60);
-  --shadow-lg: 0 28px 64px rgba(0, 0, 0, 0.72);
-  --glass-bg: rgba(7, 13, 28, 0.90);
-  --user-bubble: #112A4A;
-  --cal-badge-bg: #112340;
-  --cal-badge-border: rgba(56, 189, 248, 0.38);
+  --glass-bg: rgba(244, 247, 253, 0.84);
+  --user-bubble: #E4E9FF;
+  --cal-badge-bg: rgba(232, 237, 255, 0.92);
+  --cal-badge-border: rgba(165, 180, 252, 0.75);
 }
 
 body.theme-quantum {
-  /* 4. QUANTUM TITANIUM & HOLOGRAPHIC PLASMA VIOLET (HYPER-FUTURISTIC DARK #2 — REPLACES RED!) */
-  --bg: #060711;
-  --orb-1: rgba(139, 92, 246, 0.30);
-  --orb-2: rgba(56, 189, 248, 0.24);
-  --surface: rgba(15, 16, 32, 0.85);
-  --surface-solid: #0F1020;
-  --surface-elevated: #171933;
-  --surface-soft: #1D2040;
-  --text: #F2F3FF;
-  --text-strong: #FFFFFF;
-  --muted: #9BA0C4;
-  --border: rgba(167, 139, 250, 0.24);
-  --border-strong: rgba(167, 139, 250, 0.44);
+  /* 4. SAGE ZEN (BOTANICAL MINT-PORCELAIN × EUCALYPTUS CRYSTAL GLASS — ZERO EYE STRAIN) */
+  --bg: #F1F8F5;
+  --orb-1: rgba(16, 185, 129, 0.16);
+  --orb-2: rgba(14, 165, 233, 0.14);
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-solid: #FFFFFF;
+  --surface-elevated: rgba(247, 253, 250, 0.92);
+  --surface-soft: rgba(227, 243, 236, 0.76);
+  --text: #16302A;
+  --text-strong: #081E19;
+  --muted: #496D64;
+  --border: rgba(174, 217, 202, 0.72);
+  --border-strong: rgba(110, 186, 162, 0.80);
 
-  --primary: #A78BFA;
-  --primary-2: #C4B5FD;
-  --primary-grad: linear-gradient(135deg, #6366F1 0%, #8B5CF6 52%, #38BDF8 100%);
-  --primary-soft: rgba(167, 139, 250, 0.16);
-  --primary-ink: #070516;
+  --primary: #047857;
+  --primary-2: #059669;
+  --primary-grad: linear-gradient(135deg, #065F46 0%, #059669 52%, #0D9488 100%);
+  --primary-soft: rgba(209, 250, 229, 0.82);
+  --primary-ink: #FFFFFF;
 
-  --accent: #38BDF8;
-  --accent-soft: rgba(56, 189, 248, 0.16);
-  --ok: #34D399;
-  --ok-bg: rgba(52, 211, 153, 0.14);
-  --ok-text: #A7F3D0;
-  --danger: #F87171;
-  --err-bg: rgba(248, 113, 113, 0.13);
-  --err-border: rgba(248, 113, 113, 0.35);
-  --err-text: #FECACA;
-  --warn-bg: rgba(251, 191, 36, 0.13);
-  --warn-border: rgba(251, 191, 36, 0.32);
-  --warn-text: #FDE68A;
+  --accent: #0284C7;
+  --accent-soft: rgba(224, 242, 254, 0.84);
+  --ok: #059669;
+  --ok-bg: rgba(226, 250, 239, 0.88);
+  --ok-text: #065F46;
+  --danger: #DC2626;
+  --err-bg: rgba(254, 242, 242, 0.88);
+  --err-border: #FECACA;
+  --err-text: #991B1B;
+  --warn-bg: rgba(255, 251, 235, 0.90);
+  --warn-border: #FDE68A;
+  --warn-text: #92400E;
 
-  --shadow-xs: 0 2px 8px rgba(0, 0, 0, 0.40);
-  --shadow-sm: 0 12px 28px rgba(0, 0, 0, 0.50);
-  --shadow-md: 0 20px 46px rgba(0, 0, 0, 0.62);
-  --shadow-lg: 0 28px 64px rgba(0, 0, 0, 0.74);
-  --glass-bg: rgba(11, 12, 25, 0.90);
-  --user-bubble: #1F1D44;
-  --cal-badge-bg: #1B1B3B;
-  --cal-badge-border: rgba(167, 139, 250, 0.40);
+  --glass-bg: rgba(244, 251, 248, 0.84);
+  --user-bubble: #DCF7EB;
+  --cal-badge-bg: rgba(225, 248, 238, 0.92);
+  --cal-badge-border: rgba(134, 218, 188, 0.76);
 }
 
 body.theme-nebula {
-  /* 5. SINGULARITY HORIZON & LIQUID PLATINUM-AURORA (HYPER-FUTURISTIC DARK #3) */
-  --bg: #05090F;
-  --orb-1: rgba(45, 212, 191, 0.25);
-  --orb-2: rgba(250, 204, 21, 0.18);
-  --surface: rgba(13, 21, 32, 0.85);
-  --surface-solid: #0D1520;
-  --surface-elevated: #142031;
-  --surface-soft: #19283D;
-  --text: #F1F5F9;
-  --text-strong: #FFFFFF;
-  --muted: #93A7BE;
-  --border: rgba(148, 163, 184, 0.24);
-  --border-strong: rgba(45, 212, 191, 0.44);
+  /* 5. IRIS PEARL (AIRY LAVENDER-WHITE CLOUD × IRIDESCENT PRISM GLASS — FUTURISTIC LIGHT) */
+  --bg: #F6F4FC;
+  --orb-1: rgba(124, 58, 237, 0.14);
+  --orb-2: rgba(56, 189, 248, 0.15);
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-solid: #FFFFFF;
+  --surface-elevated: rgba(250, 248, 255, 0.92);
+  --surface-soft: rgba(237, 233, 252, 0.76);
+  --text: #221D36;
+  --text-strong: #110C22;
+  --muted: #5F577C;
+  --border: rgba(203, 193, 235, 0.72);
+  --border-strong: rgba(164, 146, 218, 0.82);
 
-  --primary: #2DD4BF;
-  --primary-2: #5EEAD4;
-  --primary-grad: linear-gradient(135deg, #0D9488 0%, #14B8A6 52%, #38BDF8 100%);
-  --primary-soft: rgba(45, 212, 191, 0.15);
-  --primary-ink: #031514;
+  --primary: #5B21B6;
+  --primary-2: #7C3AED;
+  --primary-grad: linear-gradient(135deg, #4C1D95 0%, #6D28D9 52%, #2563EB 100%);
+  --primary-soft: rgba(237, 233, 254, 0.86);
+  --primary-ink: #FFFFFF;
 
-  --accent: #FCD34D;
-  --accent-soft: rgba(252, 211, 77, 0.14);
-  --ok: #34D399;
-  --ok-bg: rgba(52, 211, 153, 0.14);
-  --ok-text: #A7F3D0;
-  --danger: #F87171;
-  --err-bg: rgba(248, 113, 113, 0.13);
-  --err-border: rgba(248, 113, 113, 0.35);
-  --err-text: #FECACA;
-  --warn-bg: rgba(251, 191, 36, 0.14);
-  --warn-border: rgba(251, 191, 36, 0.34);
-  --warn-text: #FDE68A;
+  --accent: #0284C7;
+  --accent-soft: rgba(224, 242, 254, 0.84);
+  --ok: #0D9488;
+  --ok-bg: rgba(228, 248, 246, 0.88);
+  --ok-text: #0B554F;
+  --danger: #DC2626;
+  --err-bg: rgba(254, 242, 242, 0.88);
+  --err-border: #FECACA;
+  --err-text: #991B1B;
+  --warn-bg: rgba(255, 247, 237, 0.90);
+  --warn-border: #FED7AA;
+  --warn-text: #9A3412;
 
-  --shadow-xs: 0 2px 8px rgba(0, 0, 0, 0.38);
-  --shadow-sm: 0 12px 28px rgba(0, 0, 0, 0.48);
-  --shadow-md: 0 20px 46px rgba(0, 0, 0, 0.60);
-  --shadow-lg: 0 28px 64px rgba(0, 0, 0, 0.72);
-  --glass-bg: rgba(9, 15, 24, 0.90);
-  --user-bubble: #132C36;
-  --cal-badge-bg: #122634;
-  --cal-badge-border: rgba(45, 212, 191, 0.38);
+  --glass-bg: rgba(249, 247, 255, 0.84);
+  --user-bubble: #EDE9FE;
+  --cal-badge-bg: rgba(238, 234, 255, 0.92);
+  --cal-badge-border: rgba(196, 181, 253, 0.78);
 }
 
 /* --------------------------------------------------------------------------
@@ -942,7 +930,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v30.0 QUANTUM CHAMBER OS — NEXT-GEN SPATIAL GLASS, TELEMETRY & FEE BADGES
+   v31.0 QUANTUM CHAMBER OS — NEXT-GEN SPATIAL GLASS, TELEMETRY & FEE BADGES
    ========================================================================== */
 .cmd-telemetry-bar {
   display: flex;
@@ -1048,7 +1036,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v30.0 SOVEREIGN QUANTUM OS — SEPARATED SEARCH vs AI, MULTI-CASE & 20-ACCUSED
+   v31.0 SOVEREIGN QUANTUM OS — SEPARATED SEARCH vs AI, MULTI-CASE & 20-ACCUSED
    ========================================================================== */
 .ai-launch-pill {
   border: none;
@@ -1192,7 +1180,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v30.0 CLARITY & ANALYTICS EDITION — CLEAN TODAY LIST, 7-DAY DATE GROUPS & STATS
+   v31.0 CLARITY & ANALYTICS EDITION — CLEAN TODAY LIST, 7-DAY DATE GROUPS & STATS
    ========================================================================== */
 .today-hero-card {
   border: 1.5px solid var(--primary);
@@ -1298,7 +1286,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v30.0 MASTER EDITION — VOICE NOTES, TRASH, WITNESSES, ANALYTICS & COURT SORT
+   v31.0 MASTER EDITION — VOICE NOTES, TRASH, WITNESSES, ANALYTICS & COURT SORT
    ========================================================================== */
 .court-group-box {
   border: 1px solid var(--border);
@@ -1448,7 +1436,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v30.0 ULTRA-CLARITY EDITION — HOME STATS TAB, READABLE TYPOGRAPHY & LIVE NOTIF BAR
+   v31.0 ULTRA-CLARITY EDITION — HOME STATS TAB, READABLE TYPOGRAPHY & LIVE NOTIF BAR
    ========================================================================== */
 .home-mode-bar {
   display: grid;
@@ -1568,7 +1556,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 .live-feed-item:last-child { border-bottom: none; }
 
 /* ==========================================================================
-   v30.0 ASSOCIATE ADVOCATE RBAC SYSTEM (10+ ASSOCIATES • 26 GRANULAR RIGHTS)
+   v31.0 ASSOCIATE ADVOCATE RBAC SYSTEM (10+ ASSOCIATES • 26 GRANULAR RIGHTS)
    ========================================================================== */
 body.assoc-mode .principal-only { display: none !important; }
 body:not(.assoc-mode) .assoc-only { display: none !important; }
@@ -1731,7 +1719,7 @@ body.assoc-mode .assoc-session-bar { display: flex; }
 }
 
 /* ==========================================================================
-   v30.0 UNIFIED PERMANENT STATISTICS HUB (MASTER + ASSOCIATES + CLIENTS)
+   v31.0 UNIFIED PERMANENT STATISTICS HUB (MASTER + ASSOCIATES + CLIENTS)
    ========================================================================== */
 .stats-actor-bar {
   display: flex;
@@ -1782,7 +1770,7 @@ body.assoc-mode .assoc-session-bar { display: flex; }
 .perm-feed-row:last-child { border-bottom: none; }
 
 /* ==========================================================================
-   v30.0 APEX QUANTUM — INTERNATIONAL COMPACT CASE LIST, INSTANT SEARCH & PESHI PARCHI
+   v31.0 APEX QUANTUM — INTERNATIONAL COMPACT CASE LIST, INSTANT SEARCH & PESHI PARCHI
    ========================================================================== */
 body::before {
   content: '';
@@ -2100,7 +2088,7 @@ mark.srch-hl {
 
 
 /* ==========================================================================
-   v30.0 HIGH-TECH COLORFUL PESHI PARCHI DISPATCH & NEXT-DAY HOME WA CONTROLS
+   v31.0 HIGH-TECH COLORFUL PESHI PARCHI DISPATCH & NEXT-DAY HOME WA CONTROLS
    ========================================================================== */
 .tmrw-day-block {
   border: 1.5px solid var(--primary) !important;
@@ -2150,4 +2138,83 @@ mark.srch-hl {
   border-radius: 18px;
   border: 2px solid var(--primary);
   box-shadow: 0 18px 42px rgba(2, 132, 199, 0.28);
+}
+
+/* ==========================================================================
+   v31.0 VISIONOS SPATIAL LIQUID-GLASS ELEVATION & PER-CLIENT PESHI PARCHI TABS
+   ========================================================================== */
+.card, .kpi-box, .intl-row-wrap, .modal-box {
+  backdrop-filter: blur(24px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(185%) !important;
+}
+.card {
+  border: 1px solid rgba(255, 255, 255, 0.88) !important;
+  box-shadow: var(--shadow-sm), 0 0 0 1px var(--border) !important;
+}
+.intl-row-wrap {
+  border: 1px solid rgba(255, 255, 255, 0.90) !important;
+  box-shadow: var(--shadow-xs), 0 0 0 1px var(--border) !important;
+}
+header, nav {
+  backdrop-filter: blur(26px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(190%) !important;
+}
+
+/* Per-Client Individual Tabs inside Peshi Parchi Modal (Client A -> Client B -> Client C) */
+.pp-client-tabs-rail {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 4px 2px 8px;
+  margin-bottom: 10px;
+  scrollbar-width: none;
+}
+.pp-client-tabs-rail::-webkit-scrollbar { display: none; }
+
+.pp-client-tab {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 13px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text-strong);
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  transition: all 0.16s ease;
+}
+.pp-client-tab.active {
+  background: var(--primary-grad);
+  color: #FFFFFF;
+  border-color: transparent;
+  box-shadow: 0 8px 20px rgba(29, 78, 216, 0.25);
+  transform: translateY(-1px);
+}
+.pp-client-tab.sent:not(.active) {
+  background: var(--ok-bg);
+  border-color: var(--ok);
+  color: var(--ok-text);
+}
+
+.pp-active-client-panel {
+  padding: 13px 14px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), var(--primary-soft));
+  border: 1.5px solid var(--border-strong);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 12px;
+}
+
+.parchi-preview-img {
+  width: 100%;
+  max-width: 390px;
+  display: block;
+  margin: 0 auto 12px;
+  border-radius: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 18px 44px rgba(15, 35, 75, 0.16), 0 0 0 1px var(--border);
 }
