@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<meta name="theme-color" content="#F3F6FB" />
+<meta name="theme-color" content="#EEF3FA" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <link id="mainAppManifestLink" rel="manifest" href="manifest.json" />
@@ -24,8 +24,8 @@
       scope: baseHref,
       display: 'standalone',
       orientation: 'portrait',
-      background_color: '#F3F6FB',
-      theme_color: '#F3F6FB',
+      background_color: '#EEF3FA',
+      theme_color: '#EEF3FA',
       lang: 'hi-IN',
       icons: [
         { src: new URL('icon-192.png', location.href).href, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
@@ -39,7 +39,7 @@
 </script>
 <link rel="icon" type="image/png" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-192.png" />
-<link rel="stylesheet" href="style.css?v=28" />
+<link rel="stylesheet" href="style.css?v=29" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -95,10 +95,10 @@
 
   <!-- 100% PURE CASE & RECORD SEARCH BAR (COMPLETELY SEPARATE FROM AI!) -->
   <div class="pure-search-bar" data-perm-any="view_cases,view_fees,view_library">
-    <svg class="ico-svg sm" style="color:var(--muted);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="M20 20l-3.8-3.8"/></svg>
-    <input type="search" id="globalSearchInput" placeholder="मुकदमा, पक्षकार, मुलजिम, धारा, थाना, अपराध सं. या कोर्ट खोजें..." oninput="runPureGlobalSearch()" onkeydown="if(event.key==='Enter') executeGlobalSearchJump()" />
+    <svg class="ico-svg sm" style="color:var(--primary);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="M20 20l-3.8-3.8"/></svg>
+    <input type="search" id="globalSearchInput" autocomplete="off" placeholder="तुरंत खोजें — बस 1 अक्षर, केस नं., नाम या धारा लिखें (तुरंत ऊपर आएगा)..." oninput="runPureGlobalSearch()" onkeydown="if(event.key==='Enter') executeGlobalSearchJump()" />
+    <span class="srch-live-pill" id="globalSearchCountPill">0</span>
     <button type="button" class="search-clear-btn" id="globalSearchClear" onclick="clearGlobalSearch()" title="Clear">×</button>
-    <button type="button" class="omni-btn omni-run" onclick="executeGlobalSearchJump()">खोजें</button>
   </div>
 </header>
 
@@ -164,11 +164,11 @@
 
     <div id="todayCourtStatusBox"></div>
 
-    <!-- 1. TODAY'S CAUSE LIST — ALWAYS VISIBLE RIGHT AT THE TOP OF HOME! -->
+    <!-- 1. INTERNATIONAL COMPACT CASE LIST — ZERO LONG SCROLLING ON HOME! -->
     <div class="card today-hero-card" id="todayCauseListCard">
       <div class="card-head">
         <div>
-          <h2 style="margin-bottom:2px;"><svg class="ico-svg" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4"/><path d="M8 2.5v4"/><path d="M3 10h18"/></svg> आज की पेशियाँ (Today's List)</h2>
+          <h2 style="margin-bottom:2px;"><svg class="ico-svg" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4"/><path d="M8 2.5v4"/><path d="M3 10h18"/></svg> <span id="homeCaseListHeading">आज की पेशियाँ (Compact List)</span></h2>
           <div id="todayDateSubtitle" style="font-size:0.78rem; color:var(--primary); font-weight:700;"></div>
         </div>
         <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
@@ -180,6 +180,12 @@
           <button class="btn btn-primary btn-sm" data-perm="act_add_case" onclick="openAddTaskModal('court')">+ Add</button>
         </div>
       </div>
+      <div class="home-list-switcher no-print">
+        <button type="button" class="home-list-sw-btn active" id="homeScopeTodayBtn" onclick="setHomeCaseScope('today')">आज की पेशी (<span id="homeScopeTodayCnt">0</span>)</button>
+        <button type="button" class="home-list-sw-btn" id="homeScopeAllBtn" onclick="setHomeCaseScope('all')">सभी सक्रिय केस (<span id="homeScopeAllCnt">0</span>)</button>
+        <button type="button" class="home-list-sw-btn" id="homeScopePendingBtn" onclick="setHomeCaseScope('pending')">तारीख बाकी (<span id="homeScopePendCnt">0</span>)</button>
+      </div>
+      <div style="font-size:0.76rem; color:var(--muted); margin:-4px 0 9px; font-weight:600;">किसी भी मुकदमे पर टैप करें → अंदर पूरा विवरण, फीस, पेशी पर्ची व सभी बटन खुल जाएँगे।</div>
       <div id="todayCauseListBody"></div>
     </div>
 
@@ -317,9 +323,14 @@
 
       <!-- DEDICATED INSTANT SEARCH INSIDE CASES TAB (ZERO IRRELEVANT RESULTS!) -->
       <div class="diary-search-wrap">
-        <svg class="ico-svg sm" style="color:var(--muted);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="M20 20l-3.8-3.8"/></svg>
-        <input type="search" id="diarySearchInput" placeholder="इस डायरी में मुकदमा, मुलजिम, धारा, थाना, अपराध सं. या कोर्ट खोजें..." oninput="onDiarySearchInput()" />
+        <svg class="ico-svg sm" style="color:var(--primary);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="M20 20l-3.8-3.8"/></svg>
+        <input type="search" id="diarySearchInput" autocomplete="off" placeholder="तुरंत खोजें — अक्षर, केस नं., धारा, थाना या नाम लिखें (ऊपर जंप होगा)..." oninput="onDiarySearchInput()" />
+        <span class="srch-live-pill" id="diarySearchCountPill">0</span>
         <button type="button" class="search-clear-btn" id="diarySearchClear" onclick="clearDiarySearch()" title="Clear">×</button>
+        <div class="today-sort-toggle" style="flex-shrink:0;">
+          <button type="button" class="today-sort-btn active" id="diaryViewListBtn" onclick="setDiaryViewMode('list')">लिस्ट</button>
+          <button type="button" class="today-sort-btn" id="diaryViewFullBtn" onclick="setDiaryViewMode('full')">फुल</button>
+        </div>
       </div>
       <div id="diaryFocusBanner"></div>
 
@@ -603,12 +614,16 @@
     <div class="card">
       <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0 0 19 2 2 0 0 0 2-2 1.8 1.8 0 0 0-.45-1.2 1.8 1.8 0 0 1 1.35-3h2.1A4.5 4.5 0 0 0 21.5 11C21.5 6.2 17.2 2.5 12 2.5z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="11.5" cy="7.5" r="1"/><circle cx="16" cy="9.5" r="1"/></svg> Appearance &amp; 5 Curated Themes</h2></div>
       <div class="theme-grid" id="settingsThemeGrid">
-        <button type="button" class="theme-swatch" data-theme="arctic" onclick="setTheme('arctic')"><span class="swatch-dot" style="background:linear-gradient(135deg,#F3F6FB,#1D4ED8);"></span>Arctic Light</button>
-        <button type="button" class="theme-swatch" data-theme="champagne" onclick="setTheme('champagne')"><span class="swatch-dot" style="background:linear-gradient(135deg,#FAF5F2,#EA580C);"></span>Rose Light</button>
-        <button type="button" class="theme-swatch" data-theme="midnight" onclick="setTheme('midnight')"><span class="swatch-dot" style="background:linear-gradient(135deg,#070B14,#38BDF8);"></span>Midnight</button>
-        <button type="button" class="theme-swatch" data-theme="carbon" onclick="setTheme('carbon')"><span class="swatch-dot" style="background:linear-gradient(135deg,#0A0A0D,#FB7185);"></span>Carbon Ruby</button>
-        <button type="button" class="theme-swatch" data-theme="nebula" onclick="setTheme('nebula')"><span class="swatch-dot" style="background:linear-gradient(135deg,#0B0917,#FBBF24);"></span>Indigo Gold</button>
+        <button type="button" class="theme-swatch" data-theme="arctic" onclick="setTheme('arctic')"><span class="swatch-dot" style="background:linear-gradient(135deg,#EEF3FA,#1D4ED8);"></span>Alabaster</button>
+        <button type="button" class="theme-swatch" data-theme="champagne" onclick="setTheme('champagne')"><span class="swatch-dot" style="background:linear-gradient(135deg,#EFF7F8,#0F766E);"></span>Solaris</button>
+        <button type="button" class="theme-swatch" data-theme="midnight" onclick="setTheme('midnight')"><span class="swatch-dot" style="background:linear-gradient(135deg,#040814,#22D3EE);"></span>Aether</button>
+        <button type="button" class="theme-swatch" data-theme="quantum" onclick="setTheme('quantum')"><span class="swatch-dot" style="background:linear-gradient(135deg,#060711,#A78BFA,#38BDF8);"></span>Quantum</button>
+        <button type="button" class="theme-swatch" data-theme="nebula" onclick="setTheme('nebula')"><span class="swatch-dot" style="background:linear-gradient(135deg,#05090F,#2DD4BF,#FCD34D);"></span>Singularity</button>
       </div>
+      <label class="privacy-toggle-row" style="background:var(--primary-soft); border-color:var(--border-strong); color:var(--text-strong); margin-top:10px; margin-bottom:0;">
+        <input type="checkbox" id="smartTypingToggle" checked onchange="toggleSmartTypingSetting(this.checked)" />
+        <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
+      </label>
     </div>
 
     <!-- ASSOCIATE ADVOCATE SELF INFO CARD (VISIBLE ONLY TO ASSOCIATE ADVOCATES) -->
@@ -660,6 +675,8 @@
 
         <label>Chamber Cloud Sync Token</label>
         <input type="password" id="ghTokenInput" placeholder="Enter encrypted cloud sync token..." />
+        <label>WhatsApp Broadcast Webhook URL (वैकल्पिक — 20 क्लाइंट्स को बैकग्राउंड ऑटो-सेंड हेतु)</label>
+        <input type="url" id="waWebhookInput" placeholder="Optional: https://... (Make / n8n / WhatsApp Cloud API)" />
 
         <div class="row" style="margin-bottom:8px;">
           <button class="btn btn-primary btn-sm" onclick="connectAndSyncCloud()"><svg class="ico-svg sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Connect &amp; Sync Now</button>
@@ -786,11 +803,11 @@
     </div>
     <p class="sub-note">2 नई आधुनिक लाइट थीम और 3 अल्ट्रा-मॉडर्न डार्क थीम:</p>
     <div class="theme-grid" id="modalThemeGrid">
-      <button type="button" class="theme-swatch" data-theme="arctic" onclick="setTheme('arctic'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#F3F6FB,#1D4ED8);"></span>Arctic</button>
-      <button type="button" class="theme-swatch" data-theme="champagne" onclick="setTheme('champagne'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#FAF5F2,#EA580C);"></span>Rose Silk</button>
-      <button type="button" class="theme-swatch" data-theme="midnight" onclick="setTheme('midnight'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#070B14,#38BDF8);"></span>Midnight</button>
-      <button type="button" class="theme-swatch" data-theme="carbon" onclick="setTheme('carbon'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#0A0A0D,#FB7185);"></span>Carbon</button>
-      <button type="button" class="theme-swatch" data-theme="nebula" onclick="setTheme('nebula'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#0B0917,#FBBF24);"></span>Indigo</button>
+      <button type="button" class="theme-swatch" data-theme="arctic" onclick="setTheme('arctic'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#EEF3FA,#1D4ED8);"></span>Alabaster</button>
+      <button type="button" class="theme-swatch" data-theme="champagne" onclick="setTheme('champagne'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#EFF7F8,#0F766E);"></span>Solaris</button>
+      <button type="button" class="theme-swatch" data-theme="midnight" onclick="setTheme('midnight'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#040814,#22D3EE);"></span>Aether</button>
+      <button type="button" class="theme-swatch" data-theme="quantum" onclick="setTheme('quantum'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#060711,#A78BFA,#38BDF8);"></span>Quantum</button>
+      <button type="button" class="theme-swatch" data-theme="nebula" onclick="setTheme('nebula'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#05090F,#2DD4BF,#FCD34D);"></span>Singularity</button>
     </div>
   </div>
 </div>
@@ -1064,30 +1081,66 @@
       <div><label>Category</label><select id="tType" onchange="onTypeChange()"><option value="court">Court Case (मुकदमा)</option><option value="medicine">Medicine / Routine</option><option value="expiry">Insurance / Expiry</option><option value="life">Personal / Other</option></select></div>
       <div><label>Repeat</label><select id="tRepeat"><option value="once">One Time</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option><option value="workdays">Working Days</option></select></div>
     </div>
-    <label>Title</label>
-    <input type="text" id="tTitle" placeholder="e.g., State vs Ramesh / Morning Medicine" />
+    <div class="typing-assist-bar">
+      <span>✦ स्मार्ट फीडिंग: (, .) पर ऑटो-स्पेस + हर शब्द कैपिटल</span>
+      <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.72rem;" id="addSmartCapBtn" onclick="toggleSmartTypingSetting()">ON</button>
+    </div>
+    <label>Title (मुकदमे का नाम)</label>
+    <input type="text" id="tTitle" class="smart-type" placeholder="e.g., State Vs Ramesh / Morning Medicine" />
+    <div class="quick-fill-strip">
+      <button type="button" class="qf-chip" onclick="quickInsertPrefix('tTitle','State Vs ')">State Vs</button>
+      <button type="button" class="qf-chip" onclick="quickInsertPrefix('tTitle','Union Of India Vs ')">UOI Vs</button>
+      <button type="button" class="qf-chip" onclick="quickInsertPrefix('tTitle','In Re: ')">In Re:</button>
+    </div>
     <div id="courtExtraFields">
       <div class="row">
-        <div><label>Court Name</label><input type="text" id="tCourt" placeholder="e.g., CJM / ADJ-4" /></div>
-        <div><label>Case No. / 16-Digit CNR</label><input type="text" id="tCaseNo" placeholder="e.g., ST 412/2026" /></div>
+        <div><label>Court Name</label><input type="text" id="tCourt" class="smart-type" list="dlCourts" placeholder="e.g., CJM / ADJ-4" /></div>
+        <div><label>Case No. / 16-Digit CNR</label><input type="text" id="tCaseNo" class="smart-type" placeholder="e.g., ST 412/2026" /></div>
+      </div>
+      <div class="quick-fill-strip">
+        <button type="button" class="qf-chip" onclick="setFieldVal('tCourt','CJM Muzaffarnagar')">CJM</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('tCourt','Sessions Judge')">Sessions</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('tCourt','ADJ-1')">ADJ-1</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('tCourt','ACJM-1')">ACJM-1</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('tCourt','Civil Judge (JD)')">Civil Judge</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('tCourt','SDM Jansath')">SDM Jansath</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('tCourt','Tehsildar Jansath')">Tehsildar</button>
       </div>
       <div class="row">
-        <div><label>Under Section / संबंधित धारा</label><input type="text" id="tSection" placeholder="e.g., 302 IPC / 103 BNS / 138 NI" /></div>
-        <div><label>Stage (स्तर)</label><input type="text" id="tStage" placeholder="e.g., Cross / Evidence / Arguments" /></div>
+        <div><label>Under Section / संबंधित धारा</label><input type="text" id="tSection" class="smart-type" list="dlSections" placeholder="e.g., 302 IPC / 103 BNS / 138 NI" /></div>
+        <div><label>Stage (स्तर)</label><input type="text" id="tStage" class="smart-type" list="dlStages" placeholder="e.g., Cross / Evidence / Arguments" /></div>
+      </div>
+      <div class="quick-fill-strip">
+        <button type="button" class="qf-chip" onclick="setFieldVal('tStage','Evidence')">Evidence</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('tStage','Cross Examination')">Cross</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('tStage','Arguments')">Arguments</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('tStage','Bail Hearing')">Bail</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('tStage','Summons / Appearance')">Summons</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('tStage','Charge / Framing')">Charge</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('tStage','Order / Judgment')">Order</button>
       </div>
       <div class="row">
-        <div><label>Police Station / थाना</label><input type="text" id="tPoliceStation" placeholder="e.g., PS Jansath / Civil Lines" /></div>
-        <div><label>Crime No. / अपराध संख्या</label><input type="text" id="tCrimeNo" placeholder="e.g., 142/2025" /></div>
+        <div><label>Police Station / थाना</label><input type="text" id="tPoliceStation" class="smart-type" list="dlPoliceStations" placeholder="e.g., PS Jansath / Civil Lines" /></div>
+        <div><label>Crime No. / अपराध संख्या</label><input type="text" id="tCrimeNo" class="smart-type" placeholder="e.g., 142/2025" /></div>
+      </div>
+      <div class="party-contacts-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:7px; flex-wrap:wrap;">
+          <label style="margin:0; color:var(--text-strong);">सभी क्लाइंट / मुलजिम व उनके WhatsApp नंबर (3, 10, 17, 20+ तक)</label>
+          <div style="display:flex; gap:5px;">
+            <button type="button" class="btn btn-primary btn-sm" style="min-height:28px; padding:3px 9px; font-size:0.73rem;" onclick="addPartyContactRow('addPartyContactsList')">+ क्लाइंट जोड़ें</button>
+            <button type="button" class="btn btn-soft btn-sm" style="min-height:28px; padding:3px 9px; font-size:0.73rem;" onclick="bulkPastePartyContacts('addPartyContactsList','tCoParties')">बल्क पेस्ट</button>
+          </div>
+        </div>
+        <div id="addPartyContactsList"></div>
+        <label style="margin-top:6px;">अन्य सह-अभियुक्त नाम (कॉमा से लिखें — ऑटो-लिंक):</label>
+        <textarea id="tCoParties" class="smart-type" rows="2" placeholder="e.g., Ramesh, Suresh, Mukesh, Sonu..."></textarea>
       </div>
       <div class="row">
-        <div><label>All Co-Accused / सह-अभियुक्त (15–20+ नाम कॉमा या नई लाइन से लिखें)</label><textarea id="tCoParties" rows="2" placeholder="e.g., Ramesh, Suresh, Mukesh, Sonu, Monu, Dinesh... (जितने चाहें उतने मुलजिम लिखें)"></textarea></div>
-      </div>
-      <div class="row">
-        <div><label>Opposite Counsel</label><input type="text" id="tOppName" placeholder="Adv. Name (Optional)" /></div>
+        <div><label>Opposite Counsel</label><input type="text" id="tOppName" class="smart-type" placeholder="Adv. Name (Optional)" /></div>
         <div><label>Opp. Phone</label><input type="tel" id="tOppPhone" placeholder="98XXXXXXXX" /></div>
       </div>
       <label>Opposite Counsel Chamber No. / Court Seat (Optional)</label>
-      <input type="text" id="tOppChamber" placeholder="e.g., Chamber B-14, District Court" />
+      <input type="text" id="tOppChamber" class="smart-type" placeholder="e.g., Chamber B-14, District Court" />
       <label>Quick Date Shortcuts:</label>
       <div class="chips" id="next7WorkdaysChips"></div>
     </div>
@@ -1097,7 +1150,7 @@
     </div>
     <div id="tDateHolidayWarn"></div>
     <div class="row">
-      <div><label>Client / Person Name</label><input type="text" id="tPerson" placeholder="e.g., Sharma Ji" /></div>
+      <div><label>Client / Person Name</label><input type="text" id="tPerson" class="smart-type" placeholder="e.g., Sharma Ji" /></div>
       <div><label>WhatsApp Number</label><input type="tel" id="tPhone" placeholder="98XXXXXXXX" /></div>
     </div>
     <div id="courtFeeExtraAdd">
@@ -1122,52 +1175,70 @@
     <input type="date" id="modalCustomDate" oninput="checkDateHolidayBanner('modalCustomDate','modalHolidayWarn')" />
     <div id="modalHolidayWarn"></div>
     <div class="row">
-      <div><label>Next Stage (नया स्तर):</label><input type="text" id="modalStage" placeholder="e.g., Cross / Evidence / Argument" /></div>
-      <div><label>Under Section (धारा):</label><input type="text" id="modalSection" placeholder="e.g., 302 IPC / 103 BNS" /></div>
+      <div><label>Next Stage (नया स्तर):</label><input type="text" id="modalStage" class="smart-type" list="dlStages" placeholder="e.g., Cross / Evidence / Argument" /></div>
+      <div><label>Under Section (धारा):</label><input type="text" id="modalSection" class="smart-type" list="dlSections" placeholder="e.g., 302 IPC / 103 BNS" /></div>
     </div>
     <div class="row">
-      <div><label>Police Station (थाना):</label><input type="text" id="modalPoliceStation" placeholder="e.g., PS Jansath" /></div>
+      <div><label>Police Station (थाना):</label><input type="text" id="modalPoliceStation" class="smart-type" list="dlPoliceStations" placeholder="e.g., PS Jansath" /></div>
       <div><label>Crime No. (अपराध संख्या):</label><input type="text" id="modalCrimeNo" placeholder="e.g., 142/2025" /></div>
     </div>
     <label>आज न्यायालय में क्या हुआ? (1-Line Order-Sheet Summary — क्लाइंट पोर्टल पर दिखेगा):</label>
     <input type="text" id="modalOrderSummary" placeholder="जैसे: गवाह अनुपस्थित रहा, अगली तारीख जिरह/साक्ष्य हेतु नियत" />
-    <button class="btn btn-primary btn-full" onclick="confirmNextDate()"><svg class="ico-svg sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Update Date &amp; Auto-Sync Client</button>
+    <label class="privacy-toggle-row" style="background:var(--ok-bg); border-color:var(--ok); color:var(--ok-text); margin-bottom:11px;">
+      <input type="checkbox" id="modalAutoOpenParchi" checked />
+      <span>तारीख सेव होते ही <b>HD पेशी पर्ची + सभी क्लाइंट्स को WhatsApp भेजने</b> का बॉक्स खोलें</span>
+    </label>
+    <button class="btn btn-primary btn-full" onclick="confirmNextDate()"><svg class="ico-svg sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> तारीख सेव करें + पेशी पर्ची भेजें</button>
   </div>
 </div>
 
 <div class="modal-bg no-print" id="editTaskModal">
   <div class="modal-box">
     <div class="card-head"><h2><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> Edit Entry</h2><button class="btn btn-soft btn-sm" onclick="closeModal('editTaskModal')"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg></button></div>
-    <label>Title</label><input type="text" id="edTitle" />
+    <div class="typing-assist-bar">
+      <span>✦ स्मार्ट फीडिंग: (, .) पर ऑटो-स्पेस + हर शब्द कैपिटल</span>
+      <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.72rem;" id="editSmartCapBtn" onclick="toggleSmartTypingSetting()">ON</button>
+    </div>
+    <label>Title (मुकदमे का नाम)</label><input type="text" id="edTitle" class="smart-type" />
     <div class="row">
       <div><label>Date</label><input type="date" id="edDate" oninput="checkDateHolidayBanner('edDate','edHolidayWarn')" /></div>
       <div><label>Time</label><input type="time" id="edTime" /></div>
     </div>
     <div id="edHolidayWarn"></div>
     <div class="row">
-      <div><label>Court</label><input type="text" id="edCourt" /></div>
-      <div><label>Case No. / CNR</label><input type="text" id="edCaseNo" /></div>
+      <div><label>Court</label><input type="text" id="edCourt" class="smart-type" list="dlCourts" /></div>
+      <div><label>Case No. / CNR</label><input type="text" id="edCaseNo" class="smart-type" /></div>
     </div>
     <div class="row">
-      <div><label>Under Section / संबंधित धारा</label><input type="text" id="edSection" placeholder="e.g., 302 IPC / 103 BNS / 138 NI Act" /></div>
-      <div><label>Stage</label><input type="text" id="edStage" /></div>
+      <div><label>Under Section / संबंधित धारा</label><input type="text" id="edSection" class="smart-type" list="dlSections" placeholder="e.g., 302 IPC / 103 BNS / 138 NI Act" /></div>
+      <div><label>Stage</label><input type="text" id="edStage" class="smart-type" list="dlStages" /></div>
     </div>
     <div class="row">
-      <div><label>Police Station / थाना</label><input type="text" id="edPoliceStation" placeholder="e.g., PS Jansath / Civil Lines" /></div>
-      <div><label>Crime No. / अपराध संख्या</label><input type="text" id="edCrimeNo" placeholder="e.g., 142/2025" /></div>
+      <div><label>Police Station / थाना</label><input type="text" id="edPoliceStation" class="smart-type" list="dlPoliceStations" placeholder="e.g., PS Jansath / Civil Lines" /></div>
+      <div><label>Crime No. / अपराध संख्या</label><input type="text" id="edCrimeNo" class="smart-type" placeholder="e.g., 142/2025" /></div>
     </div>
     <div class="row">
-      <div><label>Primary Client</label><input type="text" id="edPerson" /></div>
-      <div><label>WhatsApp</label><input type="tel" id="edPhone" /></div>
+      <div><label>Primary Client</label><input type="text" id="edPerson" class="smart-type" /></div>
+      <div><label>Primary WhatsApp</label><input type="tel" id="edPhone" /></div>
     </div>
-    <label>All Co-Accused / सह-अभियुक्त (15–20+ नाम कॉमा या नई लाइन से लिखें)</label>
-    <textarea id="edCoParties" rows="2" placeholder="e.g., Ramesh, Suresh, Mukesh, Sonu, Monu... (15–20+ सभी मुलजिमों के नाम)"></textarea>
+    <div class="party-contacts-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:7px; flex-wrap:wrap;">
+        <label style="margin:0; color:var(--text-strong);">अतिरिक्त क्लाइंट / मुलजिम व उनके WhatsApp नंबर (20+ तक)</label>
+        <div style="display:flex; gap:5px;">
+          <button type="button" class="btn btn-primary btn-sm" style="min-height:28px; padding:3px 9px; font-size:0.73rem;" onclick="addPartyContactRow('editPartyContactsList')">+ जोड़ें</button>
+          <button type="button" class="btn btn-soft btn-sm" style="min-height:28px; padding:3px 9px; font-size:0.73rem;" onclick="bulkPastePartyContacts('editPartyContactsList','edCoParties')">बल्क पेस्ट</button>
+        </div>
+      </div>
+      <div id="editPartyContactsList"></div>
+      <label style="margin-top:6px;">अन्य सह-अभियुक्त नाम (कॉमा से लिखें):</label>
+      <textarea id="edCoParties" class="smart-type" rows="2" placeholder="e.g., Ramesh, Suresh, Mukesh, Sonu, Monu..."></textarea>
+    </div>
     <div class="row">
-      <div><label>Opposite Counsel</label><input type="text" id="edOppName" placeholder="Adv. Name" /></div>
+      <div><label>Opposite Counsel</label><input type="text" id="edOppName" class="smart-type" placeholder="Adv. Name" /></div>
       <div><label>Opp. Phone</label><input type="tel" id="edOppPhone" placeholder="98XXXXXXXX" /></div>
     </div>
     <div class="row">
-      <div><label>Opp. Chamber No.</label><input type="text" id="edOppChamber" placeholder="e.g., Chamber B-14" /></div>
+      <div><label>Opp. Chamber No.</label><input type="text" id="edOppChamber" class="smart-type" placeholder="e.g., Chamber B-14" /></div>
       <div><label>Latest Order Summary</label><input type="text" id="edOrderSummary" placeholder="अंतिम तारीख का संक्षिप्त आदेश" /></div>
     </div>
     <button class="btn btn-primary btn-full" onclick="saveEditTask()"><svg class="ico-svg sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Save Changes</button>
@@ -1431,6 +1502,46 @@
   </div>
 </div>
 
+
+<!-- ==================== 1-CLICK HD PESHI PARCHI + MULTI-CLIENT WHATSAPP DISPATCH MODAL ==================== -->
+<div class="modal-bg no-print" id="peshiParchiModal">
+  <div class="modal-box" style="max-height:95vh;">
+    <div class="card-head">
+      <h2>🎫 पेशी पर्ची व रिमाइंडर (1-Click Dispatch)</h2>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('peshiParchiModal')">✕ Close</button>
+    </div>
+    <p id="ppCaseTitle" style="font-weight:800; margin:0 0 8px 0;"></p>
+    <img id="ppPreviewImg" class="parchi-preview-img" alt="HD Peshi Parchi" />
+
+    <!-- PRIMARY 1-CLICK ACTIONS -->
+    <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:13px;">
+      <button type="button" class="btn btn-wa btn-full" onclick="sharePeshiParchiNativeImage()">📲 1-क्लिक HD पेशी पर्ची (फोटो + रिमाइंडर) WhatsApp शेयर करें</button>
+      <div class="row">
+        <button type="button" class="btn btn-primary btn-sm" id="ppAutoQueueBtn" onclick="sendNextPeshiParchiInQueue()">⚡ अगले क्लाइंट को भेजें</button>
+        <button type="button" class="btn btn-accent btn-sm" onclick="sendPeshiParchiGroupWA()">👥 ग्रुप में भेजें</button>
+      </div>
+      <div class="row">
+        <button type="button" class="btn btn-outline btn-sm" onclick="pushDigitalPeshiParchiToPortals()">🔔 सभी पोर्टल फोन पर पुश करें</button>
+        <button type="button" class="btn btn-soft btn-sm" onclick="downloadPeshiParchiPNG()">⬇ HD PNG सेव</button>
+      </div>
+      <button type="button" class="btn btn-primary btn-full btn-sm" id="ppWebhookApiBtn" style="display:none;" onclick="broadcastPeshiParchiViaWebhook()">🚀 WhatsApp API से सभी नंबरों पर एक साथ ऑटो-सेंड</button>
+    </div>
+
+    <!-- MULTI-CLIENT RECIPIENTS QUEUE (1 TO 20+ CLIENTS WITH WA NUMBERS!) -->
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:7px; flex-wrap:wrap;">
+      <b style="font-size:0.9rem;">पंजीकृत क्लाइंट / मुलजिम (<span id="ppProgressBadge">0/0</span>)</b>
+      <button type="button" class="btn btn-soft btn-sm" style="min-height:28px; padding:3px 9px; font-size:0.73rem;" onclick="openEditFromPeshiParchi()">+ नंबर जोड़ें / बदलें</button>
+    </div>
+    <div id="ppClientsListBox" style="max-height:240px; overflow-y:auto;"></div>
+  </div>
+</div>
+
+<!-- DYNAMIC AUTOCOMPLETE DATALISTS FOR RAPID CASE FEEDING -->
+<datalist id="dlCourts"></datalist>
+<datalist id="dlSections"></datalist>
+<datalist id="dlStages"></datalist>
+<datalist id="dlPoliceStations"></datalist>
+
 <div class="modal-bg center no-print" id="exitConfirmModal">
   <div class="modal-box" style="text-align:center;">
     <div style="color:var(--primary); margin-bottom:8px;"><svg class="ico-svg lg" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M8 21h8"/><path d="M5 7l-2.5 6a3 3 0 0 0 5 0L5 7z"/><path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7z"/></svg></div>
@@ -1452,6 +1563,6 @@
   <button onclick="openTab('settings', this)"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
 </nav>
 
-<script src="app.js?v=28"></script>
+<script src="app.js?v=29"></script>
 </body>
 </html>

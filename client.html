@@ -877,7 +877,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (_cSwReloaded) return; _cSwReloaded = true; location.reload();
   });
-  navigator.serviceWorker.register('./sw.js?v=28', { updateViaCache: 'none' })
+  navigator.serviceWorker.register('./sw.js?v=29', { updateViaCache: 'none' })
     .then(reg => { try { reg.update(); } catch (e) {} })
     .catch(() => {});
 }
@@ -1703,7 +1703,7 @@ function connectRealTimePushStream() {
           ban.style.display = 'block';
           await showClientTrayNotification(`फीस अपडेट — ${data.caseTitle || 'मुकदमा'}`, `दी गई फीस: ₹${Number(data.feeRec || 0).toLocaleString('en-IN')} • शेष बकाया: ₹${Number(data.feeDue || 0).toLocaleString('en-IN')}`, 'push_fee_' + Date.now());
           setTimeout(() => fetchLiveCloudCase(false), 2500);
-        } else if (data.type === 'date_update') {
+        } else if (data.type === 'date_update' || data.type === 'peshi_parchi') {
           const list = getAllCases();
           const target = list.find(c => String(c.title) === String(data.caseTitle)) || list[0];
           if (target && data.date) {
@@ -1714,9 +1714,10 @@ function connectRealTimePushStream() {
             renderClientPortal();
           }
           const ban = document.getElementById('cUpdateBanner');
-          ban.textContent = `नई नियत तिथि (${data.caseTitle || ''}): ${niceHindiD(data.date)}`;
+          const isParchi = data.type === 'peshi_parchi';
+          ban.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;"><span>${isParchi ? '🎫 नई पेशी पर्ची प्राप्त' : 'नई नियत तिथि'} (${esc(data.caseTitle || '')}): <b>${niceHindiD(data.date)}</b></span><button type="button" class="btn btn-pearl" style="min-height:32px; padding:4px 11px; font-size:0.78rem; flex:0 0 auto;" onclick="openHearingSlip()">🎫 पेशी पर्ची खोलें</button></div>`;
           ban.style.display = 'block';
-          await showClientTrayNotification(`नई तारीख नियत — ${data.caseTitle || 'मुकदमा'}`, `अगली तिथि: ${niceHindiD(data.date)} • चैंबर समय: 10:30 बजे सुबह`, 'push_dt_' + Date.now());
+          await showClientTrayNotification(isParchi ? `🎫 पेशी पर्ची — ${data.caseTitle || 'मुकदमा'}` : `नई तारीख नियत — ${data.caseTitle || 'मुकदमा'}`, `अगली तिथि: ${niceHindiD(data.date)} • चैंबर समय: 10:30 बजे सुबह`, 'push_dt_' + Date.now());
           setTimeout(() => fetchLiveCloudCase(false), 2500);
         } else if (data.type === 'notice' && data.msg) {
           const list = getAllCases();
@@ -2409,7 +2410,7 @@ function renderClientPortal() {
         const uStr = cloudParams.user ? `&u=${encodeURIComponent(cloudParams.user)}` : '';
         const cStr = cloudParams.channelId ? `&c=${encodeURIComponent(cloudParams.channelId)}` : '';
         const kStr = cloudParams.encKey ? `#k=${encodeURIComponent(cloudParams.encKey)}` : '';
-        history.replaceState({}, '', `client.html?v=28&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
+        history.replaceState({}, '', `client.html?v=29&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
       } catch (e) {}
       await fetchLiveCloudCase(false);
       connectRealTimePushStream();
