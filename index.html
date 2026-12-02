@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.json" />
 <link rel="icon" type="image/png" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-192.png" />
-<link rel="stylesheet" href="style.css?v=25" />
+<link rel="stylesheet" href="style.css?v=26" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -63,6 +63,11 @@
   <!-- ==================== TAB 1: EXECUTIVE HOME ==================== -->
   <section id="tab-home" class="tab-panel active">
 
+    <div class="adv-notif-bar no-print" id="advNotifBar">
+      <span>क्लाइंट का संदेश, RSVP व भेंट अनुरोध सीधे फोन नोटिफिकेशन में पाने हेतु अलर्ट चालू करें</span>
+      <button type="button" class="btn btn-primary btn-sm" style="flex:0 0 auto;" onclick="enableAdvocateNotifications()">अलर्ट चालू करें</button>
+    </div>
+
     <div class="cmd-telemetry-bar no-print">
       <div class="tel-clock"><span class="tel-pulse"></span><span id="liveChamberClock">--:--</span></div>
       <div class="tel-pills">
@@ -72,6 +77,13 @@
       </div>
     </div>
 
+    <!-- HOME SCREEN TAB BAR: DASHBOARD | DEDICATED ALL-CLIENTS LIVE STATISTICS -->
+    <div class="home-mode-bar no-print">
+      <button type="button" class="home-mode-btn active" id="homeModeDashBtn" onclick="switchHomeSubView('dashboard')">🏠 आज का डैशबोर्ड</button>
+      <button type="button" class="home-mode-btn" id="homeModeStatsBtn" onclick="switchHomeSubView('stats')">📊 क्लाइंट स्टैटिस्टिक्स</button>
+    </div>
+
+    <div id="home-view-dashboard">
     <!-- CLEAN 2-KPI ROW (NO TOTAL FEES CLUTTER ON HOME — FEES STAY IN EACH CLIENT'S OWN SECTION!) -->
     <div class="kpi-grid no-print">
       <div class="kpi-box tilt-3d" onclick="document.getElementById('todayCauseListCard')?.scrollIntoView({behavior:'smooth'})">
@@ -80,7 +92,7 @@
         <div class="kpi-val" id="kpiTodayCount">0</div>
         <div class="kpi-sub" id="kpiOverdueSub">All Dates Updated</div>
       </div>
-      <div class="kpi-box tilt-3d" onclick="openClientStatsModal()">
+      <div class="kpi-box tilt-3d" onclick="switchHomeSubView('stats')">
         <span class="kpi-sheen"></span>
         <div class="kpi-label"><span>क्लाइंट स्टैटिस्टिक्स</span><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
         <div class="kpi-val" id="kpiStatsInstalled">0</div>
@@ -95,7 +107,7 @@
       <button class="q-tile" onclick="openBulkModal()">
         <span class="q-icon-badge"><svg class="ico-svg" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg></span>Bulk OCR
       </button>
-      <button class="q-tile" onclick="openClientStatsModal()">
+      <button class="q-tile" onclick="switchHomeSubView('stats')">
         <span class="q-icon-badge"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>Client Stats
       </button>
       <button class="q-tile" onclick="openDirectoryModal()">
@@ -172,6 +184,37 @@
       <div style="display:flex; align-items:center; justify-content:space-between; margin-top:11px; padding-top:10px; border-top:1px dashed var(--border);">
         <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">वॉइस आदेश से केस / तारीख अपडेट करें:</span>
         <button class="omni-btn omni-mic" style="border:1px solid var(--border); background:var(--surface-soft); height:36px;" id="omniMicBtn" onclick="toggleVoiceRecorder('omni')" title="Voice Command"><svg class="ico-svg sm" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 10.5a7 7 0 0 0 14 0"/><path d="M12 17.5V21.5"/><path d="M8.5 21.5h7"/></svg> बोलें</button>
+      </div>
+    </div>
+
+    </div><!-- END #home-view-dashboard -->
+
+    <!-- DEDICATED HOME SCREEN STATISTICS TAB (100% TRUE LIVE FIGURES ACROSS ALL CLIENTS) -->
+    <div id="home-view-stats" style="display:none;">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 style="margin-bottom:2px;"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg> लाइव क्लाइंट स्टैटिस्टिक्स (सभी क्लाइंट)</h2>
+            <div style="font-size:0.84rem; color:var(--muted); font-weight:600;">सच्चा लाइव रिकॉर्ड — किसने कब ऐप इंस्टॉल किया और ठीक कितने बजे पोर्टल टच/ओपन किया</div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="refreshClientStatsNow()">↻ Refresh Live</button>
+        </div>
+
+        <div class="stats-kpi-4" id="homeStatsKpis"></div>
+
+        <div style="font-weight:800; font-size:0.95rem; color:var(--text-strong); margin:4px 0 8px;">⚡ ताज़ा लाइव गतिविधि (Recent Client Touches &amp; Installs)</div>
+        <div class="live-feed-box" id="homeStatsLiveFeed"></div>
+
+        <div style="font-weight:800; font-size:0.95rem; color:var(--text-strong); margin:10px 0 8px;">📋 केस-वार सटीक रिपोर्ट</div>
+        <div class="chips" id="homeStatsFilterChips" style="margin-top:0;">
+          <button type="button" class="chip active-filter" onclick="setHomeStatsFilter('all', this)">सभी केस</button>
+          <button type="button" class="chip" onclick="setHomeStatsFilter('installed', this)">✔ ऐप इंस्टॉल</button>
+          <button type="button" class="chip" onclick="setHomeStatsFilter('not_installed', this)">✖ इंस्टॉल नहीं</button>
+          <button type="button" class="chip" onclick="setHomeStatsFilter('today', this)">आज खोला</button>
+          <button type="button" class="chip" onclick="setHomeStatsFilter('never', this)">कभी नहीं खोला</button>
+        </div>
+        <input type="search" id="homeStatsSearchInput" placeholder="क्लाइंट, मुलजिम, केस या कोर्ट के नाम से फ़िल्टर करें..." oninput="renderHomeStatsTab()" style="margin-bottom:12px;" />
+        <div id="homeStatsListBox"></div>
       </div>
     </div>
 
@@ -939,6 +982,14 @@
       <div><label>Client / Person Name</label><input type="text" id="tPerson" placeholder="e.g., Sharma Ji" /></div>
       <div><label>WhatsApp Number</label><input type="tel" id="tPhone" placeholder="98XXXXXXXX" /></div>
     </div>
+    <div id="courtFeeExtraAdd">
+      <div class="row">
+        <div><label>Agreed Total Fee ₹ (Optional)</label><input type="number" id="tFeeTotal" placeholder="e.g., 25000" /></div>
+        <div><label>Fee Paid Now ₹ (Optional)</label><input type="number" id="tFeePaid" placeholder="e.g., 5000" /></div>
+      </div>
+      <label>Order-Sheet Summary (Optional — 1 Line)</label>
+      <input type="text" id="tOrderSummary" placeholder="जैसे: समन जारी हुआ, अगली तिथि साक्ष्य हेतु" />
+    </div>
     <button class="btn btn-primary btn-full" onclick="addTaskFromForm()"><svg class="ico-svg sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Save to Diary</button>
   </div>
 </div>
@@ -1194,6 +1245,6 @@
   <button onclick="openTab('settings', this)"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
 </nav>
 
-<script src="app.js?v=25"></script>
+<script src="app.js?v=26"></script>
 </body>
 </html>
