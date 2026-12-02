@@ -39,7 +39,7 @@
 </script>
 <link rel="icon" type="image/png" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-192.png" />
-<link rel="stylesheet" href="style.css?v=29" />
+<link rel="stylesheet" href="style.css?v=30" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -1503,36 +1503,48 @@
 </div>
 
 
-<!-- ==================== 1-CLICK HD PESHI PARCHI + MULTI-CLIENT WHATSAPP DISPATCH MODAL ==================== -->
+<!-- ==================== 1-CLICK HIGH-TECH COLORFUL HD PESHI PARCHI + MULTI-CLIENT WA DISPATCH ==================== -->
 <div class="modal-bg no-print" id="peshiParchiModal">
   <div class="modal-box" style="max-height:95vh;">
     <div class="card-head">
-      <h2>🎫 पेशी पर्ची व रिमाइंडर (1-Click Dispatch)</h2>
+      <h2>🎫 हाई-टेक डिजिटल पेशी पर्ची (WhatsApp Dispatch)</h2>
       <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('peshiParchiModal')">✕ Close</button>
     </div>
     <p id="ppCaseTitle" style="font-weight:800; margin:0 0 8px 0;"></p>
-    <img id="ppPreviewImg" class="parchi-preview-img" alt="HD Peshi Parchi" />
+    <img id="ppPreviewImg" class="parchi-preview-img" alt="High-Tech Colorful Digitally Signed Peshi Parchi" />
 
-    <!-- PRIMARY 1-CLICK ACTIONS -->
+    <!-- AUTO-ADVANCE STATUS BANNER -->
+    <div id="ppQueueBanner" class="pp-next-banner" style="display:none;"></div>
+
+    <!-- PRIMARY HIGH-SPEED DISPATCH ACTIONS -->
     <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:13px;">
-      <button type="button" class="btn btn-wa btn-full" onclick="sharePeshiParchiNativeImage()">📲 1-क्लिक HD पेशी पर्ची (फोटो + रिमाइंडर) WhatsApp शेयर करें</button>
+      <button type="button" class="btn btn-parchi-glow btn-full" onclick="sharePeshiParchiNativeImage()">🚀 1-टैप में रंगीन HD पर्ची (फोटो) सभी क्लाइंट्स को WhatsApp भेजें</button>
+      <button type="button" class="btn btn-wa btn-full" id="ppAutoQueueBtn" onclick="sendNextPeshiParchiInQueue()">⚡ 1-बाय-1 सभी नंबरों पर भेजें (Auto-Next)</button>
       <div class="row">
-        <button type="button" class="btn btn-primary btn-sm" id="ppAutoQueueBtn" onclick="sendNextPeshiParchiInQueue()">⚡ अगले क्लाइंट को भेजें</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="pushDigitalPeshiParchiToPortals()">🔔 सभी पोर्टल फोन पर पुश</button>
+        <button type="button" class="btn btn-soft btn-sm" onclick="downloadPeshiParchiPNG()">⬇ HD रंगीन PNG सेव</button>
+      </div>
+      <div class="row">
+        <button type="button" class="btn btn-soft btn-sm" onclick="copyPeshiParchiImageToClipboard()">📋 फोटो कॉपी करें</button>
         <button type="button" class="btn btn-accent btn-sm" onclick="sendPeshiParchiGroupWA()">👥 ग्रुप में भेजें</button>
       </div>
-      <div class="row">
-        <button type="button" class="btn btn-outline btn-sm" onclick="pushDigitalPeshiParchiToPortals()">🔔 सभी पोर्टल फोन पर पुश करें</button>
-        <button type="button" class="btn btn-soft btn-sm" onclick="downloadPeshiParchiPNG()">⬇ HD PNG सेव</button>
-      </div>
-      <button type="button" class="btn btn-primary btn-full btn-sm" id="ppWebhookApiBtn" style="display:none;" onclick="broadcastPeshiParchiViaWebhook()">🚀 WhatsApp API से सभी नंबरों पर एक साथ ऑटो-सेंड</button>
+      <button type="button" class="btn btn-primary btn-full btn-sm" id="ppWebhookApiBtn" style="display:none;" onclick="broadcastPeshiParchiViaWebhook()">⚡ WhatsApp API से सभी नंबरों पर बैकग्राउंड ऑटो-सेंड</button>
     </div>
 
-    <!-- MULTI-CLIENT RECIPIENTS QUEUE (1 TO 20+ CLIENTS WITH WA NUMBERS!) -->
-    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:7px; flex-wrap:wrap;">
-      <b style="font-size:0.9rem;">पंजीकृत क्लाइंट / मुलजिम (<span id="ppProgressBadge">0/0</span>)</b>
-      <button type="button" class="btn btn-soft btn-sm" style="min-height:28px; padding:3px 9px; font-size:0.73rem;" onclick="openEditFromPeshiParchi()">+ नंबर जोड़ें / बदलें</button>
+    <!-- INLINE QUICK-ADD CLIENT NUMBER RIGHT INSIDE PESHI PARCHI MODAL! -->
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px; flex-wrap:wrap;">
+      <b style="font-size:0.9rem;">पंजीकृत क्लाइंट्स (<span id="ppProgressBadge">0/0</span>)</b>
+      <div style="display:flex; gap:5px;">
+        <button type="button" class="btn btn-soft btn-sm" style="min-height:28px; padding:3px 9px; font-size:0.73rem;" onclick="resetPeshiParchiSentForCase()">↻ रीसेट</button>
+        <button type="button" class="btn btn-soft btn-sm" style="min-height:28px; padding:3px 9px; font-size:0.73rem;" onclick="openEditFromPeshiParchi()">Edit Case</button>
+      </div>
     </div>
-    <div id="ppClientsListBox" style="max-height:240px; overflow-y:auto;"></div>
+    <div class="pp-quick-add-bar">
+      <input type="text" id="ppQuickName" class="smart-type" placeholder="क्लाइंट का नाम" style="flex:1.1;" />
+      <input type="tel" id="ppQuickPhone" placeholder="WhatsApp 98XXXXXXXX" style="flex:1;" onkeydown="if(event.key==='Enter') quickAddClientInParchiModal()" />
+      <button type="button" class="btn btn-primary btn-sm" style="min-height:36px; padding:0 11px; flex-shrink:0;" onclick="quickAddClientInParchiModal()">+ जोड़ें</button>
+    </div>
+    <div id="ppClientsListBox" style="max-height:230px; overflow-y:auto;"></div>
   </div>
 </div>
 
@@ -1563,6 +1575,6 @@
   <button onclick="openTab('settings', this)"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
 </nav>
 
-<script src="app.js?v=29"></script>
+<script src="app.js?v=30"></script>
 </body>
 </html>

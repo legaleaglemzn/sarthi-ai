@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ASR SMART JUNIOR — WORLD-CLASS 3D ENTERPRISE DESIGN SYSTEM (v29.0)
+   ASR SMART JUNIOR — WORLD-CLASS 3D ENTERPRISE DESIGN SYSTEM (v30.0)
    Creation Of Rajvardhan And Associates
    - 5 Curated Themes (2 Positive Light + 3 Luxury Dark)
    - Subtle GPU Liquid Aurora Moving Ambient Background
@@ -942,7 +942,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v29.0 QUANTUM CHAMBER OS — NEXT-GEN SPATIAL GLASS, TELEMETRY & FEE BADGES
+   v30.0 QUANTUM CHAMBER OS — NEXT-GEN SPATIAL GLASS, TELEMETRY & FEE BADGES
    ========================================================================== */
 .cmd-telemetry-bar {
   display: flex;
@@ -1048,7 +1048,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v29.0 SOVEREIGN QUANTUM OS — SEPARATED SEARCH vs AI, MULTI-CASE & 20-ACCUSED
+   v30.0 SOVEREIGN QUANTUM OS — SEPARATED SEARCH vs AI, MULTI-CASE & 20-ACCUSED
    ========================================================================== */
 .ai-launch-pill {
   border: none;
@@ -1192,7 +1192,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v29.0 CLARITY & ANALYTICS EDITION — CLEAN TODAY LIST, 7-DAY DATE GROUPS & STATS
+   v30.0 CLARITY & ANALYTICS EDITION — CLEAN TODAY LIST, 7-DAY DATE GROUPS & STATS
    ========================================================================== */
 .today-hero-card {
   border: 1.5px solid var(--primary);
@@ -1298,7 +1298,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v29.0 MASTER EDITION — VOICE NOTES, TRASH, WITNESSES, ANALYTICS & COURT SORT
+   v30.0 MASTER EDITION — VOICE NOTES, TRASH, WITNESSES, ANALYTICS & COURT SORT
    ========================================================================== */
 .court-group-box {
   border: 1px solid var(--border);
@@ -1448,7 +1448,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v29.0 ULTRA-CLARITY EDITION — HOME STATS TAB, READABLE TYPOGRAPHY & LIVE NOTIF BAR
+   v30.0 ULTRA-CLARITY EDITION — HOME STATS TAB, READABLE TYPOGRAPHY & LIVE NOTIF BAR
    ========================================================================== */
 .home-mode-bar {
   display: grid;
@@ -1568,7 +1568,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 .live-feed-item:last-child { border-bottom: none; }
 
 /* ==========================================================================
-   v29.0 ASSOCIATE ADVOCATE RBAC SYSTEM (10+ ASSOCIATES • 26 GRANULAR RIGHTS)
+   v30.0 ASSOCIATE ADVOCATE RBAC SYSTEM (10+ ASSOCIATES • 26 GRANULAR RIGHTS)
    ========================================================================== */
 body.assoc-mode .principal-only { display: none !important; }
 body:not(.assoc-mode) .assoc-only { display: none !important; }
@@ -1731,7 +1731,7 @@ body.assoc-mode .assoc-session-bar { display: flex; }
 }
 
 /* ==========================================================================
-   v29.0 UNIFIED PERMANENT STATISTICS HUB (MASTER + ASSOCIATES + CLIENTS)
+   v30.0 UNIFIED PERMANENT STATISTICS HUB (MASTER + ASSOCIATES + CLIENTS)
    ========================================================================== */
 .stats-actor-bar {
   display: flex;
@@ -1782,7 +1782,7 @@ body.assoc-mode .assoc-session-bar { display: flex; }
 .perm-feed-row:last-child { border-bottom: none; }
 
 /* ==========================================================================
-   v29.0 APEX QUANTUM — INTERNATIONAL COMPACT CASE LIST, INSTANT SEARCH & PESHI PARCHI
+   v30.0 APEX QUANTUM — INTERNATIONAL COMPACT CASE LIST, INSTANT SEARCH & PESHI PARCHI
    ========================================================================== */
 body::before {
   content: '';
@@ -2096,4 +2096,58 @@ mark.srch-hl {
   background: var(--primary-grad);
   color: var(--primary-ink);
   box-shadow: var(--shadow-xs);
+}
+
+
+/* ==========================================================================
+   v30.0 HIGH-TECH COLORFUL PESHI PARCHI DISPATCH & NEXT-DAY HOME WA CONTROLS
+   ========================================================================== */
+.tmrw-day-block {
+  border: 1.5px solid var(--primary) !important;
+  box-shadow: var(--shadow-sm);
+}
+.tmrw-day-block .day-group-hdr {
+  background: var(--primary-soft) !important;
+  color: var(--primary) !important;
+}
+.btn-parchi-glow {
+  background: linear-gradient(135deg, #059669 0%, #0EA5E9 55%, #6366F1 100%) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  box-shadow: 0 6px 18px rgba(14, 165, 233, 0.34);
+}
+.btn-parchi-glow:active { transform: scale(0.95); }
+.pp-quick-add-bar {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 9px;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  border: 1px dashed var(--border-strong);
+  margin-bottom: 10px;
+}
+.pp-quick-add-bar input {
+  margin-bottom: 0;
+  padding: 8px 10px;
+  font-size: 0.84rem;
+}
+.pp-next-banner {
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(14, 165, 233, 0.16));
+  border: 1.5px solid var(--ok);
+  margin-bottom: 10px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+.parchi-preview-img {
+  width: 100%;
+  max-width: 390px;
+  display: block;
+  margin: 0 auto 12px;
+  border-radius: 18px;
+  border: 2px solid var(--primary);
+  box-shadow: 0 18px 42px rgba(2, 132, 199, 0.28);
 }

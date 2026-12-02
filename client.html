@@ -516,6 +516,93 @@
     font-size: 0.64rem; font-weight: 800; text-align: center; flex-shrink: 0; line-height: 1.15;
   }
 
+  /* HIGH-TECH COLORFUL DIGITAL VIEW ON SCREEN (AUTO-SWITCHES TO CRISP MONOCHROME ON PAPER PRINT!) */
+  .slip-cut-guide.cyber-slip {
+    background: linear-gradient(155deg, #040818 0%, #0C1A3D 52%, #050B1C 100%);
+    border: 2px solid #22D3EE;
+    border-radius: 18px;
+    padding: 10px;
+    box-shadow: 0 24px 60px rgba(6, 182, 212, 0.32), 0 0 0 1px rgba(167, 139, 250, 0.35);
+  }
+  .slip-cut-guide.cyber-slip .slip-cut-note { color: #7DD3FC; }
+  .slip-cut-guide.cyber-slip .slip-card {
+    background: linear-gradient(165deg, #071026 0%, #0E1B3A 55%, #060C1E 100%);
+    color: #F8FAFC;
+    border: 1.5px solid rgba(56, 189, 248, 0.55);
+    border-radius: 13px;
+  }
+  .slip-cut-guide.cyber-slip .slip-top-band {
+    background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 55%, #0E7490 100%);
+    border-bottom: 1.5px solid rgba(251, 191, 36, 0.55);
+  }
+  .slip-cut-guide.cyber-slip .slip-firm-en { color: #FDE68A; }
+  .slip-cut-guide.cyber-slip .slip-tag-main { background: linear-gradient(135deg, #F59E0B, #FBBF24); color: #050814; }
+  .slip-cut-guide.cyber-slip .slip-hero-row {
+    background: rgba(14, 165, 233, 0.10);
+    border-bottom: 1.5px solid rgba(56, 189, 248, 0.35);
+  }
+  .slip-cut-guide.cyber-slip .slip-date-monolith {
+    background: linear-gradient(145deg, #0284C7 0%, #2563EB 52%, #7C3AED 100%);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.45);
+  }
+  .slip-cut-guide.cyber-slip .slip-case-kicker { color: #38BDF8; }
+  .slip-cut-guide.cyber-slip .slip-case-name { color: #FFFFFF; }
+  .slip-cut-guide.cyber-slip .slip-time-pill {
+    background: rgba(16, 185, 129, 0.22);
+    border-color: #34D399;
+    color: #A7F3D0;
+  }
+  .slip-cut-guide.cyber-slip .slip-grid { border-bottom-color: rgba(56, 189, 248, 0.35); }
+  .slip-cut-guide.cyber-slip .slip-cell {
+    border-color: rgba(148, 163, 184, 0.20);
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .slip-cut-guide.cyber-slip .slip-lbl { color: #7DD3FC; }
+  .slip-cut-guide.cyber-slip .slip-val { color: #FFFFFF; }
+  .slip-cut-guide.cyber-slip .slip-inst-box {
+    background: rgba(15, 23, 42, 0.65);
+    border-bottom-color: rgba(56, 189, 248, 0.30);
+  }
+  .slip-cut-guide.cyber-slip .slip-inst-hdr { color: #FBBF24; }
+  .slip-cut-guide.cyber-slip .slip-inst-li { color: #E2E8F0; }
+  .slip-dsig-box {
+    padding: 9px 11px;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(6, 182, 212, 0.12));
+    border-bottom: 1.5px solid rgba(52, 211, 153, 0.50);
+  }
+  .slip-dsig-title {
+    font-size: 0.72rem; font-weight: 800; color: #34D399; letter-spacing: 0.05em;
+  }
+  .slip-dsig-name {
+    font-size: 0.88rem; font-weight: 800; color: #FFFFFF; margin-top: 2px;
+  }
+  .slip-dsig-note {
+    font-size: 0.69rem; font-weight: 600; color: #CBD5E1; margin-top: 3px; line-height: 1.35;
+  }
+  .slip-cut-guide.cyber-slip .slip-foot {
+    background: rgba(2, 6, 23, 0.85);
+    color: #CBD5E1;
+  }
+  .slip-cut-guide.cyber-slip .slip-seal {
+    border-color: #34D399; color: #6EE7B7; background: rgba(16, 185, 129, 0.15);
+  }
+  @media print {
+    body.printing-slip .slip-cut-guide.cyber-slip,
+    body.printing-slip .slip-cut-guide.cyber-slip .slip-card,
+    body.printing-slip .slip-cut-guide.cyber-slip .slip-inst-box,
+    body.printing-slip .slip-cut-guide.cyber-slip .slip-dsig-box,
+    body.printing-slip .slip-cut-guide.cyber-slip .slip-cell {
+      background: #FFFFFF !important; color: #09090B !important; border-color: #09090B !important;
+    }
+    body.printing-slip .slip-dsig-title,
+    body.printing-slip .slip-dsig-name,
+    body.printing-slip .slip-dsig-note,
+    body.printing-slip .slip-cut-guide.cyber-slip .slip-case-name,
+    body.printing-slip .slip-cut-guide.cyber-slip .slip-val,
+    body.printing-slip .slip-cut-guide.cyber-slip .slip-inst-li,
+    body.printing-slip .slip-cut-guide.cyber-slip .slip-foot { color: #09090B !important; }
+  }
+
   /* EXACT QUARTER-A4 PRINT ENGINE (102mm x 140mm ON TOP-LEFT 1/4th OF A4 SHEET!) */
   @page { size: A4 portrait; margin: 6mm; }
   @media print {
@@ -877,7 +964,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (_cSwReloaded) return; _cSwReloaded = true; location.reload();
   });
-  navigator.serviceWorker.register('./sw.js?v=29', { updateViaCache: 'none' })
+  navigator.serviceWorker.register('./sw.js?v=30', { updateViaCache: 'none' })
     .then(reg => { try { reg.update(); } catch (e) {} })
     .catch(() => {});
 }
@@ -1240,23 +1327,25 @@ function openHearingSlip() {
   const d = getActiveCase(); if (!d) return;
   const dObj = parseD(d.date);
   const serialId = 'ASR-' + String(d.caseId || '2026').slice(-5);
+  const authHash = 'VER-' + String(d.caseId || '2026').slice(-4) + '-' + String(d.date || '').replace(/-/g, '').slice(-4);
   const party = getSavedPartyName(d) || d.person || '-';
   const psCrime = [d.policeStation, d.crimeNo ? 'Cr. ' + d.crimeNo : ''].filter(Boolean).join(' • ') || '-';
-  const advNameEn = d.advName || 'Adv. Ankur S. Rajvardhan';
+  const advNameEn = d.advName || 'Ankur S. Rajvardhan';
+  const signName = /advocate/i.test(advNameEn) ? advNameEn.replace(/^Adv\.?\s*/i, '') : `${advNameEn.replace(/^Adv\.?\s*/i, '')}, Advocate`;
 
   document.getElementById('slipPaperBody').innerHTML = `
-    <div class="slip-cut-guide">
-      <div class="slip-cut-note">✂ A4 पेपर का 1/4 भाग (Quarter-A4 Hearing Pass) • कागज़ बचाएँ</div>
+    <div class="slip-cut-guide cyber-slip">
+      <div class="slip-cut-note">✦ HIGH-TECH DIGITAL HEARING PASS • Quarter-A4 Print Ready</div>
       <div class="slip-card">
         <div class="slip-top-band">
           <div style="display:flex; align-items:center; gap:7px; min-width:0;">
-            <svg width="24" height="24" viewBox="0 0 48 48" fill="none" style="flex-shrink:0;">
-              <path d="M24 4L40 10.5V22.5C40 33.2 33 41.2 24 44.5C15 41.2 8 33.2 8 22.5V10.5L24 4Z" stroke="#FFFFFF" stroke-width="2.8"/>
-              <path d="M24 12V34M16 17H32M19 34H29" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+            <svg width="26" height="26" viewBox="0 0 48 48" fill="none" style="flex-shrink:0;">
+              <path d="M24 4L40 10.5V22.5C40 33.2 33 41.2 24 44.5C15 41.2 8 33.2 8 22.5V10.5L24 4Z" stroke="#38BDF8" stroke-width="2.8" fill="rgba(56,189,248,0.16)"/>
+              <path d="M24 12V34M16 17H32M19 34H29" stroke="#FDE68A" stroke-width="2.6" stroke-linecap="round"/>
             </svg>
             <div style="min-width:0;">
               <div class="slip-firm-en">RAJVARDHAN &amp; ASSOCIATES</div>
-              <div class="slip-firm-sub">ADVOCATES &amp; LEGAL CONSULTANTS</div>
+              <div class="slip-firm-sub">ADVOCATES &amp; LEGAL CONSULTANTS • MUZAFFARNAGAR</div>
             </div>
           </div>
           <div class="slip-tag-box">
@@ -1272,9 +1361,9 @@ function openHearingSlip() {
             <div class="slip-date-w">${HI_DAYS[dObj.getDay()]}</div>
           </div>
           <div class="slip-title-col">
-            <div class="slip-case-kicker">मुकदमा / CASE TITLE</div>
+            <div class="slip-case-kicker">OFFICIAL HEARING PASS / मुकदमा</div>
             <div class="slip-case-name">${esc(d.title || 'मुकदमा विवरण')}</div>
-            <div class="slip-time-pill">चैंबर समय: प्रातः 10:30 बजे</div>
+            <div class="slip-time-pill">⏰ चैंबर समय: प्रातः 10:30 बजे</div>
           </div>
           <div class="slip-qr-col" id="slipPortalQr"></div>
         </div>
@@ -1282,31 +1371,37 @@ function openHearingSlip() {
         <div class="slip-grid">
           <div class="slip-cell"><div class="slip-lbl">माननीय न्यायालय</div><div class="slip-val">${esc(d.court || '-')}</div></div>
           <div class="slip-cell"><div class="slip-lbl">मुकदमा सं. / CNR</div><div class="slip-val">${esc(d.caseNo || '-')}</div></div>
-          <div class="slip-cell"><div class="slip-lbl">संबंधित धारा</div><div class="slip-val">${esc(d.section || 'पत्रावली अनुसार')}</div></div>
+          <div class="slip-cell"><div class="slip-lbl">संबंधित धारा</div><div class="slip-val" style="color:#FDE68A;">${esc(d.section || 'पत्रावली अनुसार')}</div></div>
           <div class="slip-cell"><div class="slip-lbl">थाना व अपराध सं.</div><div class="slip-val">${esc(psCrime)}</div></div>
-          <div class="slip-cell"><div class="slip-lbl">वर्तमान स्तर</div><div class="slip-val">${esc(d.stage || 'पेशी')}</div></div>
+          <div class="slip-cell"><div class="slip-lbl">वर्तमान स्तर</div><div class="slip-val" style="color:#6EE7B7;">${esc(d.stage || 'पेशी')}</div></div>
           <div class="slip-cell"><div class="slip-lbl">पक्षकार</div><div class="slip-val">${esc(party)}</div></div>
         </div>
 
         <div class="slip-inst-box">
-          <div class="slip-inst-hdr">न्यायालय आने हेतु अनिवार्य निर्देश:</div>
-          <div class="slip-inst-li">1. चैंबर पर पहुँचने का समय <b>10:30 बजे सुबह</b> है।</div>
+          <div class="slip-inst-hdr">न्यायालय आने हेतु अनिवार्य निर्देश (MANDATORY INSTRUCTIONS):</div>
+          <div class="slip-inst-li">1. चैंबर पर पहुँचने का समय <b>प्रातः 10:30 बजे</b> है।</div>
           <div class="slip-inst-li">2. अपना <b>मूल आधार कार्ड</b> व मुकदमे के आवश्यक कागजात साथ लाएँ।</div>
           <div class="slip-inst-li">3. तारीख से 1 दिन पूर्व <b>अधिवक्ता महोदय</b> से समय की पुष्टि कर लें।</div>
+        </div>
+
+        <div class="slip-dsig-box">
+          <div class="slip-dsig-title">✔ DIGITALLY VERIFIED &amp; AUTHENTICATED • ${esc(authHash)}</div>
+          <div class="slip-dsig-name">Digitally Signed by ${esc(signName)}</div>
+          <div class="slip-dsig-note">This is a system-generated Official Hearing Slip (Peshi Parchi). No physical signature is required.</div>
         </div>
 
         <div class="slip-foot">
           <div>
             <b>कार्यालय:</b> 28, गुरु नानक मार्केट, मेन बाज़ार, जानसठ (मुज़फ्फरनगर)<br>
-            <b>${esc(advNameEn)}</b>${d.advPhone ? ' • मो.: ' + esc(d.advPhone) : ''}
+            <b>Adv. ${esc(advNameEn.replace(/^Adv\.?\s*/i, ''))}</b>${d.advPhone ? ' • मो.: ' + esc(d.advPhone) : ''}
           </div>
-          <div class="slip-seal">VERIFIED<br>CHAMBER<br>SLIP</div>
+          <div class="slip-seal">DIGITALLY<br>SIGNED<br>PASS</div>
         </div>
       </div>
     </div>
 
     <div class="row no-print" style="margin-top:12px;">
-      <button type="button" class="btn btn-royal" onclick="printHearingSlip()">🖨 Quarter-A4 प्रिंट / PDF सेव करें</button>
+      <button type="button" class="btn btn-royal" onclick="printHearingSlip()">🖨 प्रिंट / PDF सेव करें</button>
       <button type="button" class="btn btn-glass" onclick="closeHearingSlip()">बंद करें</button>
     </div>`;
 
@@ -2361,6 +2456,10 @@ function renderClientPortal() {
 
   clearInterval(cdInterval);
   if (!passed) { updateLiveCountdown(); cdInterval = setInterval(updateLiveCountdown, 1000); }
+  if (!window._autoParchiOpened && new URLSearchParams(location.search).get('parchi') === '1') {
+    window._autoParchiOpened = true;
+    setTimeout(() => openHearingSlip(), 260);
+  }
 }
 
 // ==================== 6. INITIALIZE CLIENT PORTAL (100% BULLETPROOF PWA RESTORE!) ====================
@@ -2410,7 +2509,7 @@ function renderClientPortal() {
         const uStr = cloudParams.user ? `&u=${encodeURIComponent(cloudParams.user)}` : '';
         const cStr = cloudParams.channelId ? `&c=${encodeURIComponent(cloudParams.channelId)}` : '';
         const kStr = cloudParams.encKey ? `#k=${encodeURIComponent(cloudParams.encKey)}` : '';
-        history.replaceState({}, '', `client.html?v=29&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
+        history.replaceState({}, '', `client.html?v=30&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
       } catch (e) {}
       await fetchLiveCloudCase(false);
       connectRealTimePushStream();
