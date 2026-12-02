@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v27.0 — STEP A + B)
+   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v28.0 — STEP A + B)
    Creation Of Rajvardhan And Associates
    - Step A: 3D Tilt/Gyro, 180° 3D Flip Visiting Cards (4 Designs + vCard QR),
              Soft Haptics, UPI QR in Statements, 1-Tap Court Drafts & Vakalatnama,
@@ -57,12 +57,13 @@ function renderQrInto(el, dataText) {
 
 // ==================== 2. SAFE STORAGE & DATA MIGRATION ====================
 const memFallback = {};
+var assocSession = null;
 function storeGet(k, defVal) {
   try { const v = localStorage.getItem(k); return v !== null ? JSON.parse(v) : defVal; }
   catch (e) { return (k in memFallback) ? memFallback[k] : defVal; }
 }
 function storeSet(k, val) {
-  const safeKey = (typeof assocSession !== 'undefined' && assocSession && assocSession.isAssociate && k !== 'asr_v27_assoc_session_vault')
+  const safeKey = (assocSession && assocSession.isAssociate && k !== 'asr_v27_assoc_session_vault')
     ? ('assoc_sb_' + (assocSession.assocId || 'tmp') + '_' + k)
     : k;
   memFallback[safeKey] = val;
@@ -86,7 +87,7 @@ let settings = storeGet('sarthi_v3_settings', {
   vcAddr: 'District & Sessions Court, Muzaffarnagar & Jansath',
   vcDesign: 1,
   reminderSound: 'bell',
-  theme: 'ivory',
+  theme: 'arctic',
   fontScale: '1',
   adminPin: '',
   isLocked: false,
@@ -98,7 +99,9 @@ let settings = storeGet('sarthi_v3_settings', {
 
 if (['gemini-2.0-flash', 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-4-hydrogen'].includes(settings.model)) settings.model = 'gemini-flash-latest';
 if (!settings.brandName || settings.brandName.includes('E-Junior') || settings.brandName.includes('सारथी')) settings.brandName = 'ASR Smart Junior';
-if (!['ivory', 'jade', 'obsidian', 'emerald', 'velvet'].includes(settings.theme)) settings.theme = settings.theme === 'dark' ? 'obsidian' : 'ivory';
+const _oldThemeMap = { ivory: 'arctic', jade: 'champagne', obsidian: 'carbon', emerald: 'midnight', velvet: 'nebula', dark: 'midnight', light: 'arctic' };
+if (_oldThemeMap[settings.theme]) settings.theme = _oldThemeMap[settings.theme];
+if (!['arctic', 'champagne', 'midnight', 'carbon', 'nebula'].includes(settings.theme)) settings.theme = 'arctic';
 if (!settings.provider) settings.provider = 'auto';
 if (!settings.groqModel) settings.groqModel = 'auto';
 if (!settings.fontScale) settings.fontScale = '1';
@@ -135,10 +138,73 @@ let todaySortMode = storeGet('asr_v25_today_sort', 'time');
 let activeWitnessCaseId = null, activeVnCaseId = null, vnRecorder = null, vnStream = null, vnChunks = [], vnTimerInt = null, vnSeconds = 0;
 let homeSubView = 'dashboard', homeStatsFilter = 'all', advInboxSseList = [];
 let associates = storeGet('asr_v27_associates', []);
-let assocSession = null, assocSseSource = null, principalAssocSseList = [];
+let permanentAuditLog = storeGet('asr_v28_perm_audit', []);
+let statsActorFilter = 'all', statsCategoryFilter = 'all';
+let assocSseSource = null, principalAssocSseList = [];
 let editingAssocId = null, sharingAssocId = null, assocCloudParams = null, assocPinUnlocked = false;
 let assocActionLastTsMap = storeGet('asr_v27_assoc_ts', {});
 let ntfyLastTsMap = storeGet('asr_v18_ntfy_ts', {});
+let _assocSyncTimer = null;
+let mediaRecorder = null, audioChunks = [], activeStream = null;
+
+const MAX_ASSOCIATES = 15;
+const ASSOC_GIST_FILE = 'associate.json';
+const ASSOC_SESSION_CACHE = 'asr-assoc-session-v1';
+const ASSOC_SESSION_KEY = '/_asr_assoc_session.json';
+
+// ALL 26 GRANULAR PERMISSIONS (12 VISIBILITY + 14 ACTION RIGHTS — 100% ENFORCED IN UI + LOGIC + CLOUD FILTER!)
+const ASSOC_PERMS_DEF = [
+  // --- A. क्या देख सकते हैं (12 VISIBILITY RIGHTS) ---
+  { key: 'view_dashboard',     group: 'view',   label: 'होम डैशबोर्ड व 7-दिन की सूची देखना',              desc: 'आज की पेशी सूची, आने वाले 7 दिन और 2:00 PM अलर्ट दिखेंगे।' },
+  { key: 'view_cases',         group: 'view',   label: 'केस डायरी और मुकदमों की सूची देखना',              desc: 'Cases टैब और सभी मुकदमों का विवरण, धारा, थाना व इतिहास दिखेंगे।' },
+  { key: 'view_client_phones', group: 'view',   label: 'क्लाइंट व विपक्षी के मोबाइल नंबर देखना',           desc: 'बंद रखने पर मोबाइल नंबर व सीधा कॉल/WA डेटा पूरी तरह छिपा रहेगा।' },
+  { key: 'view_fees',          group: 'view',   label: 'फीस का हिसाब (तय / जमा / बकाया) देखना',           desc: 'बंद रखने पर फीस डेटा सहयोगी के फोन में भेजा ही नहीं जाएगा।' },
+  { key: 'view_expenses',      group: 'view',   label: 'निजी केस खर्चा (हाजिरी माफी, नकल आदि) देखना',     desc: 'बंद रखने पर खर्चे का खाता पूरी तरह अदृश्य रहेगा।' },
+  { key: 'view_cashbook',      group: 'view',   label: 'चैंबर कैशबुक (दैनिक आमदनी / दफ़्तर खर्चा) देखना', desc: 'बंद रखने पर दफ़्तर की आमदनी व खर्चा पूरी तरह छिपा रहेगा।' },
+  { key: 'view_stats',         group: 'view',   label: 'क्लाइंट स्टैटिस्टिक्स (इंस्टॉल / विज़िट) देखना',   desc: 'होम का स्टैटिस्टिक्स टैब और केस कार्ड पर इंस्टॉल स्टेटस दिखेंगे।' },
+  { key: 'view_analytics',     group: 'view',   label: 'मासिक चैंबर एनालिटिक्स व ग्राफ़ देखना',            desc: 'मासिक केस व कोर्ट-वार कार्यभार रिपोर्ट दिखेंगी।' },
+  { key: 'view_messages',      group: 'view',   label: 'क्लाइंट के गुप्त संदेश, RSVP व भेंट अनुरोध देखना',  desc: 'बंद रखने पर गुप्त चैट व RSVP पूरी तरह छिपे रहेंगे।' },
+  { key: 'view_library',       group: 'view',   label: 'Bare Acts, IPC↔BNS व 2027 कैलेंडर देखना',         desc: 'Acts & Cal टैब और ऑफलाइन कैलकुलेटर उपलब्ध रहेंगे।' },
+  { key: 'view_directory',     group: 'view',   label: 'चैंबर व कोर्ट डायरेक्टरी देखना',                   desc: 'पेशकार, क्लर्क व अधिवक्ता डायरेक्टरी दिखेगी।' },
+  { key: 'view_files_notes',   group: 'view',   label: 'केस फाइल लॉकर, गवाह सूची व वॉइस नोट देखना',       desc: 'केस कार्ड पर Files, Witnesses और Voice Note दिखेंगे।' },
+
+  // --- B. क्या कार्य कर सकते हैं (14 ACTION RIGHTS) ---
+  { key: 'act_update_date',      group: 'action', label: 'अगली तारीख, स्तर व आदेश सारांश चढ़ाना (Next Date)', desc: 'तारीख अपडेट करते ही आपके मास्टर ऐप व क्लाइंट पोर्टल पर लाइव सिंक होगा।' },
+  { key: 'act_add_case',         group: 'action', label: 'नया मुकदमा जोड़ना (Add Case & Bulk OCR)',          desc: 'नया केस या डायरी फोटो OCR से केस दर्ज कर सकेंगे।' },
+  { key: 'act_edit_case',        group: 'action', label: 'पुराना मुकदमा एडिट करना (Edit / Done / Restore)',  desc: 'केस नाम, धारा, थाना, मुलजिम व स्टेटस बदल सकेंगे।' },
+  { key: 'act_delete_case',      group: 'action', label: 'मुकदमा डिलीट करना व Recycle Bin (Trash)',          desc: 'केस को Trash में भेजने व Restore करने का अधिकार।' },
+  { key: 'act_share_portal',     group: 'action', label: 'क्लाइंट पोर्टल लिंक व WhatsApp रिमाइंडर भेजना',    desc: 'क्लाइंट को लाइव पोर्टल लिंक, QR व तारीख का WhatsApp भेज सकेंगे।' },
+  { key: 'act_manage_portfolio', group: 'action', label: 'मल्टी-केस पोर्टफोलियो (3–7+ केस) मैनेज करना',      desc: 'Multi-Case पोर्टफोलियो व्यू और शेयरिंग।' },
+  { key: 'act_add_fee',          group: 'action', label: 'नई फीस दर्ज करना / किश्त चढ़ाना (+ Receive)',       desc: 'केस की फीस या नई किश्त दर्ज करके लाइव सिंक कर सकेंगे।' },
+  { key: 'act_edit_fee',         group: 'action', label: 'पुरानी फीस एडिट या डिलीट करना',                    desc: 'दर्ज की गई फीस में सुधार या हटाने का अधिकार।' },
+  { key: 'act_manage_expense',   group: 'action', label: 'केस खर्चा जोड़ना / Paid-Due / डिलीट करना',         desc: 'हाजिरी माफी, नकल आदि खर्चे दर्ज व अपडेट कर सकेंगे।' },
+  { key: 'act_manage_cashbook',  group: 'action', label: 'चैंबर कैशबुक में एंट्री जोड़ना / हटाना',           desc: 'दैनिक आमदनी व दफ़्तर खर्चा दर्ज कर सकेंगे।' },
+  { key: 'act_send_notice',      group: 'action', label: 'क्लाइंट को गुप्त नोटिस भेजना व भेंट उत्तर देना',     desc: 'आधिकारिक संदेश भेज सकेंगे व भेंट अनुरोध स्वीकृत कर सकेंगे।' },
+  { key: 'act_manage_witness',   group: 'action', label: 'गवाह (PW/DW/IO) जोड़ना व स्थिति बदलना',            desc: 'गवाह सूची में नाम जोड़ना व जिरह स्थिति अपडेट करना।' },
+  { key: 'act_manage_files',     group: 'action', label: 'केस फाइल अपलोड व ऑफलाइन वॉइस नोट रिकॉर्ड करना',    desc: 'केस लॉकर में फोटो/PDF सेव व वॉइस नोट रिकॉर्ड करना।' },
+  { key: 'act_use_ai',           group: 'action', label: 'AI Smart Junior चैट व Doc Scan उपयोग करना',        desc: 'AI चैट भी केवल उन्हीं अधिकारों तक सीमित रहेगी जो टिक किए हैं।' }
+];
+
+const ASSOC_PRESETS = {
+  clerk: {
+    view_dashboard: true, view_cases: true, view_client_phones: false, view_fees: false, view_expenses: false, view_cashbook: false,
+    view_stats: false, view_analytics: false, view_messages: false, view_library: true, view_directory: true, view_files_notes: false,
+    act_update_date: true, act_add_case: false, act_edit_case: false, act_delete_case: false, act_share_portal: true, act_manage_portfolio: false,
+    act_add_fee: false, act_edit_fee: false, act_manage_expense: false, act_manage_cashbook: false, act_send_notice: false, act_manage_witness: false, act_manage_files: false, act_use_ai: false
+  },
+  active: {
+    view_dashboard: true, view_cases: true, view_client_phones: true, view_fees: false, view_expenses: false, view_cashbook: false,
+    view_stats: true, view_analytics: false, view_messages: true, view_library: true, view_directory: true, view_files_notes: true,
+    act_update_date: true, act_add_case: true, act_edit_case: true, act_delete_case: false, act_share_portal: true, act_manage_portfolio: true,
+    act_add_fee: false, act_edit_fee: false, act_manage_expense: false, act_manage_cashbook: false, act_send_notice: true, act_manage_witness: true, act_manage_files: true, act_use_ai: false
+  },
+  senior: {
+    view_dashboard: true, view_cases: true, view_client_phones: true, view_fees: true, view_expenses: true, view_cashbook: false,
+    view_stats: true, view_analytics: true, view_messages: true, view_library: true, view_directory: true, view_files_notes: true,
+    act_update_date: true, act_add_case: true, act_edit_case: true, act_delete_case: false, act_share_portal: true, act_manage_portfolio: true,
+    act_add_fee: true, act_edit_fee: false, act_manage_expense: true, act_manage_cashbook: false, act_send_notice: true, act_manage_witness: true, act_manage_files: true, act_use_ai: true
+  }
+};
 
 // ==================== 3. INDEXEDDB VAULT (v2) ====================
 let vaultDB = null;
@@ -291,11 +357,11 @@ const SECTION_CONVERTER = [
 
 // ==================== 6. 3D TILT + THEMES + FONT + EXIT GUARD ====================
 const THEME_META = {
-  ivory:    { label: 'Sunlit Ivory & Amber (Light)', bar: '#F9F6F0' },
-  jade:     { label: 'Morning Jade & Champagne (Light)', bar: '#F2F7F4' },
-  obsidian: { label: 'Warm Obsidian & Amber (Dark)', bar: '#111110' },
-  emerald:  { label: 'Deep Forest Emerald (Dark)', bar: '#0C1411' },
-  velvet:   { label: 'Velvet Plum & Peach (Dark)', bar: '#14101A' }
+  arctic:    { label: 'Arctic Platinum & Royal Cobalt (Light)', bar: '#F3F6FB' },
+  champagne: { label: 'Rose Porcelain & Terracotta Silk (Light)', bar: '#FAF5F2' },
+  midnight:  { label: 'Midnight Sapphire & Electric Cyan (Dark)', bar: '#070B14' },
+  carbon:    { label: 'Carbon Titanium & Crimson Ruby (Dark)', bar: '#0A0A0D' },
+  nebula:    { label: 'Deep Indigo & Sunset Gold (Dark)', bar: '#0B0917' }
 };
 
 function showToast(msg) {
@@ -306,9 +372,9 @@ function showToast(msg) {
 }
 
 function applyTheme() {
-  const t = settings.theme || 'ivory';
-  document.body.classList.remove('theme-jade', 'theme-obsidian', 'theme-emerald', 'theme-velvet');
-  if (t !== 'ivory') document.body.classList.add('theme-' + t);
+  const t = THEME_META[settings.theme] ? settings.theme : 'arctic';
+  document.body.classList.remove('theme-champagne', 'theme-midnight', 'theme-carbon', 'theme-nebula', 'theme-jade', 'theme-obsidian', 'theme-emerald', 'theme-velvet');
+  if (t !== 'arctic') document.body.classList.add('theme-' + t);
   const metaEl = document.querySelector('meta[name="theme-color"]');
   if (metaEl && THEME_META[t]) metaEl.setAttribute('content', THEME_META[t].bar);
   document.querySelectorAll('.theme-swatch').forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-theme') === t));
@@ -317,6 +383,7 @@ function setTheme(themeKey) {
   if (!THEME_META[themeKey]) return;
   hapticTap(10);
   settings.theme = themeKey; storeSet('sarthi_v3_settings', settings); applyTheme();
+  if (!isAssociateMode()) recordPrincipalAudit('admin', `थीम बदली: ${THEME_META[themeKey].label}`, null, '');
   showToast('Theme: ' + THEME_META[themeKey].label);
 }
 function openThemeModal() { applyTheme(); openModal('themeModal'); }
@@ -390,7 +457,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     _swRefreshing = true;
     location.reload();
   });
-  navigator.serviceWorker.register('./sw.js?v=27', { updateViaCache: 'none' }).then(async (reg) => {
+  navigator.serviceWorker.register('./sw.js?v=28', { updateViaCache: 'none' }).then(async (reg) => {
     try { reg.update(); } catch (e) {}
     try {
       if ('periodicSync' in reg) {
@@ -685,7 +752,7 @@ function buildChamberSnapshotObj() {
   return {
     version: 18,
     updatedAt: new Date().toISOString(),
-    tasks, feeLedger, expenseLedger, cashbook, customActs, localHolidays, chamberDirectory, clientPortfolios, trashBin, associates,
+    tasks, feeLedger, expenseLedger, cashbook, customActs, localHolidays, chamberDirectory, clientPortfolios, trashBin, associates, permanentAuditLog,
     vcAdvName: settings.vcAdvName, vcRole: settings.vcRole, vcPhone: settings.vcPhone, vcUpi: settings.vcUpi, vcAddr: settings.vcAddr
   };
 }
@@ -1177,6 +1244,7 @@ async function pullFromCloud() {
     if (obj.clientPortfolios) { clientPortfolios = obj.clientPortfolios; storeSet('asr_v18_portfolios', clientPortfolios); }
     if (Array.isArray(obj.trashBin)) { trashBin = obj.trashBin; storeSet('asr_v25_trash', trashBin); }
     if (Array.isArray(obj.associates)) { associates = obj.associates; storeSet('asr_v27_associates', associates); }
+    if (Array.isArray(obj.permanentAuditLog)) { mergePermanentAuditLogs(obj.permanentAuditLog); }
     purgeExpiredTrash(); connectAdvocateLiveInboxStream(); connectPrincipalAssociateStream(); updateAssocCountBadge();
     if (obj.vcAdvName) settings.vcAdvName = obj.vcAdvName;
     if (obj.vcPhone) settings.vcPhone = obj.vcPhone;
@@ -1435,7 +1503,7 @@ async function rebuildClientShareLink() {
     const selIds = getSelectedPortfolioCaseIds(t);
     if (isCloudConfigured() && pf && pf.gistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=27&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      url = `${base}client.html?v=28&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portal (${selIds.length} मुकदमे एक जगह):</b> क्लाइंट को एक ही लिंक में अपने सभी <b>${selIds.length} चुने हुए मुकदमे</b> (तारीख, धारा, थाना, अपराध सं. व फीस सहित) लाइव दिखेंगे।</div>`;
     } else {
       const items = [];
@@ -1444,19 +1512,19 @@ async function rebuildClientShareLink() {
         if (cObj) items.push(await buildClientCaseItem(cObj));
       }
       const snap = encodeBase64Utf8(JSON.stringify({ isPortfolio: true, pin: t.clientPin || '', firm: 'Rajvardhan & Associates', advName: settings.vcAdvName, advRole: settings.vcRole, advPhone: settings.vcPhone, advAddr: settings.vcAddr, upi: (settings.vcUpi || '').trim(), cases: items }));
-      url = `${base}client.html?v=27#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=28#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-violet" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Link (${selIds.length} मुकदमे):</b> ${isCloudConfigured() ? 'लाइव पोर्टल सेव हो रहा है...' : 'ऑटो-अपडेट हेतु Settings → Admin Vault में Cloud Sync चालू करें।'}</div>`;
     }
   } else {
     const pCnt = getCasePartiesList(t).length;
     if (isCloudConfigured() && t.clientGistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=27&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      url = `${base}client.html?v=28&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>`;
     } else {
       const payload = await buildClientCaseItem(t);
       const snap = encodeBase64Utf8(JSON.stringify(payload));
-      url = `${base}client.html?v=27#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=28#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-blue" style="padding:10px 13px; font-size:0.84rem;"><b>${isCloudConfigured() ? 'Live लिंक तैयार हो रहा है...' : 'Instant Mode Active (Single Case)'}</b></div>`;
     }
   }
@@ -1588,7 +1656,7 @@ function renderPortfolioManagerList() {
     const validCases = pf.caseIds.map(id => tasks.find(x => x.id === Number(id))).filter(Boolean);
     if (!validCases.length) return '';
     const firstId = validCases[0].id;
-    const liveUrl = pf.gistId ? `${base}client.html?v=27&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
+    const liveUrl = pf.gistId ? `${base}client.html?v=28&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
     return `<div class="item-card today" style="padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
         <b>${escapeHtml(pf.label || validCases[0].person || validCases[0].title)}</b>
@@ -1723,7 +1791,7 @@ async function sendOfficialNoticeToClient() {
       caseTitle: t.title,
       msg: msgObj
     });
-    if (isAssociateMode()) { sendAssociateActionToPrincipal('act_send_notice', 'send_notice', { caseId: t.id, msgObj }, `${t.title} को आधिकारिक सूचना भेजी`); }
+    if (isAssociateMode()) { sendAssociateActionToPrincipal('act_send_notice', 'send_notice', { caseId: t.id, msgObj }, `${t.title} को आधिकारिक सूचना भेजी`); } else { recordPrincipalAudit('comm', `आधिकारिक गुप्त सूचना भेजी: ${text.slice(0, 80)}`, t.id, t.title); }
     showToast('गुप्त आधिकारिक सूचना क्लाइंट को भेज दी गई!');
   } catch (e) {
     showToast('Saved locally; sync retry pending.');
@@ -1779,6 +1847,7 @@ async function ingestDecryptedInboxEvent(t, data) {
       });
       t.unreadClientMsgs = Number(t.unreadClientMsgs || 0) + 1;
       changed = true;
+      recordPermanentAudit('client', data.sender || t.person || 'Client', 'case:' + t.id, 'comm', `क्लाइंट ने संदेश भेजा: ${String(data.text).slice(0, 90)}`, t.id, t.title, 'cli_msg_' + data.id);
       fireSystemNotification(
         `नया क्लाइंट संदेश — ${t.title}`,
         `${data.sender || t.person || 'Client'}: ${String(data.text).slice(0, 120)}`,
@@ -1794,6 +1863,7 @@ async function ingestDecryptedInboxEvent(t, data) {
       if (!target.readBy.some(r => r.name === who)) {
         target.readBy.push({ name: who, at: data.at || new Date().toISOString() });
         changed = true;
+        recordPermanentAudit('client', who, 'case:' + t.id, 'comm', `आधिकारिक सूचना पढ़कर पुष्टि की`, t.id, t.title, 'cli_rd_' + data.msgId + '_' + who);
       }
     }
   } else if (data.type === 'portal_install' && data.at) {
@@ -1807,8 +1877,9 @@ async function ingestDecryptedInboxEvent(t, data) {
         at: data.at,
         device: data.device || 'Mobile PWA'
       });
-      t.clientStats.installs = t.clientStats.installs.slice(0, 60);
+      // Permanent retention — never truncated
       changed = true;
+      recordPermanentAudit('client', data.party || t.person || 'Client', 'case:' + t.id, 'portal', `मोबाइल में क्लाइंट ऐप इंस्टॉल किया (${data.device || 'PWA'})`, t.id, t.title, evId, data.at);
     }
   } else if (data.type === 'portal_view' && data.at) {
     t.clientStats = t.clientStats || { installs: [], views: [] };
@@ -1821,8 +1892,9 @@ async function ingestDecryptedInboxEvent(t, data) {
         at: data.at,
         mode: data.mode || 'Browser'
       });
-      t.clientStats.views = t.clientStats.views.slice(0, 120);
+      // Permanent retention — never truncated
       changed = true;
+      recordPermanentAudit('client', data.party || t.person || 'Client', 'case:' + t.id, 'portal', `क्लाइंट पोर्टल टच / तारीख देखी (${data.mode || 'Browser'})`, t.id, t.title, evId, data.at);
     }
   } else if (data.type === 'attendance_rsvp' && data.at) {
     const evId = data.id || ('rsvp_' + data.at);
@@ -1837,6 +1909,7 @@ async function ingestDecryptedInboxEvent(t, data) {
         seenByAdv: false
       };
       changed = true;
+      recordPermanentAudit('client', t.attendanceRsvp.party, 'case:' + t.id, 'comm', `RSVP: ${t.attendanceRsvp.status === 'coming' ? 'कोर्ट आ रहे हैं ✔' : 'हाजिरी माफी सूचना ✖'}${t.attendanceRsvp.reason ? ' — ' + t.attendanceRsvp.reason : ''}`, t.id, t.title, evId, data.at);
       fireSystemNotification(
         `उपस्थिति सूचना (RSVP) — ${t.title}`,
         `${t.attendanceRsvp.party}: ${t.attendanceRsvp.status === 'coming' ? 'कल कोर्ट आ रहे हैं ✔' : 'नहीं आ पाएँगे (हाजिरी माफी)'}${t.attendanceRsvp.reason ? ' — ' + t.attendanceRsvp.reason : ''}`,
@@ -1860,6 +1933,7 @@ async function ingestDecryptedInboxEvent(t, data) {
       });
       t.apptRequests = t.apptRequests.slice(0, 20);
       changed = true;
+      recordPermanentAudit('client', data.party || t.person || 'Client', 'case:' + t.id, 'comm', `चैंबर भेंट अनुरोध: ${niceDate(data.date)} (${data.slot || ''})`, t.id, t.title, 'ap_' + data.id, data.at);
       fireSystemNotification(
         `भेंट समय अनुरोध — ${t.title}`,
         `${data.party || 'Client'} • ${niceDate(data.date)} (${data.slot || ''})`,
@@ -1888,6 +1962,7 @@ async function ingestDecryptedInboxEvent(t, data) {
         t.recentClientDocs.unshift({ id: data.id, name: docName, party: data.party || 'Client', at: data.at || new Date().toISOString(), seen: false });
         t.recentClientDocs = t.recentClientDocs.slice(0, 15);
         changed = true;
+        recordPermanentAudit('client', data.party || 'Client', 'case:' + t.id, 'portal', `एन्क्रिप्टेड कागज़/फोटो अपलोड किया: ${data.docTitle || 'Photo'}`, t.id, t.title, 'cdoc_' + data.id, data.at);
         fireSystemNotification(
           `क्लाइंट दस्तावेज़ प्राप्त — ${t.title}`,
           `${data.party || 'Client'} ने एन्क्रिप्टेड कागज़/फोटो भेजा: ${data.docTitle || 'Photo'}`,
@@ -2360,6 +2435,7 @@ function restoreFromTrash(trashId) {
   updateTrashBadge(); renderTrashModal();
   renderDashboard(); renderDemandAndQueues(); render7DayCourtPreview(); renderDiary(); renderAccountsAll(); refreshClientDropdowns();
   syncRemindersToSW(); autoSyncToCloud();
+  recordPrincipalAudit('case', `Trash से Restore किया: ${item.label}`, item.kind === 'task' ? item.data?.id : null, item.label);
   showToast('आइटम सुरक्षित रूप से वापस आ गया!');
 }
 
@@ -2492,58 +2568,272 @@ function setHomeStatsFilter(f, btn) {
   renderHomeStatsTab();
 }
 
+function d_caseId_safe(pkt) {
+  return (pkt && pkt.payload && pkt.payload.caseId) ? Number(pkt.payload.caseId) : null;
+}
+
+function inferAuditCategory(actionType) {
+  const s = String(actionType || '');
+  if (/fee|expense|cashbook/.test(s)) return 'finance';
+  if (/notice|appt|rsvp/.test(s)) return 'comm';
+  if (/heartbeat|install|view|portal/.test(s)) return 'portal';
+  if (/assoc|perm|revoke|backup|theme/.test(s)) return 'admin';
+  return 'case';
+}
+
+function mergePermanentAuditLogs(incomingList) {
+  if (!Array.isArray(incomingList) || !incomingList.length) return;
+  const seen = new Set((permanentAuditLog || []).map(x => x.id));
+  let added = false;
+  for (const item of incomingList) {
+    if (item && item.id && !seen.has(item.id)) {
+      permanentAuditLog.push(item);
+      seen.add(item.id);
+      added = true;
+    }
+  }
+  if (added) {
+    permanentAuditLog.sort((a, b) => (b.at || '').localeCompare(a.at || ''));
+    storeSet('asr_v28_perm_audit', permanentAuditLog);
+    dbPut('reminders_sync', { key: 'perm_audit_log', value: permanentAuditLog }).catch(() => {});
+  }
+}
+
+function recordPermanentAudit(actorRole, actorName, actorId, category, summary, caseId = null, caseTitle = '', customId = null, customAt = null, blocked = false) {
+  if (!summary) return;
+  permanentAuditLog = Array.isArray(permanentAuditLog) ? permanentAuditLog : [];
+  const evId = customId || ('pa_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6));
+  if (permanentAuditLog.some(x => x.id === evId)) return;
+  const rec = {
+    id: evId,
+    actorRole: actorRole || 'principal',
+    actorName: String(actorName || settings.vcAdvName || 'प्रमुख अधिवक्ता').trim(),
+    actorId: String(actorId || actorRole || 'principal'),
+    category: category || 'case',
+    summary: String(summary).trim(),
+    caseId: caseId ? Number(caseId) : null,
+    caseTitle: String(caseTitle || '').trim(),
+    at: customAt || new Date().toISOString(),
+    blocked: Boolean(blocked)
+  };
+  permanentAuditLog.unshift(rec);
+  // PERMANENT RETENTION: Never delete or truncate! Mirror in BOTH localStorage + IndexedDB!
+  storeSet('asr_v28_perm_audit', permanentAuditLog);
+  dbPut('reminders_sync', { key: 'perm_audit_log', value: permanentAuditLog }).catch(() => {});
+  if (homeSubView === 'stats') renderHomeStatsTab();
+}
+
+function recordPrincipalAudit(category, summary, caseId = null, caseTitle = '') {
+  if (isAssociateMode()) return;
+  recordPermanentAudit('principal', settings.vcAdvName || 'प्रमुख अधिवक्ता', 'principal', category, summary, caseId, caseTitle);
+}
+
+// Hydrate permanentAuditLog from IndexedDB backup if localStorage was ever cleared!
+async function hydratePermanentAuditFromIDB() {
+  if (isAssociateMode()) return;
+  try {
+    const rec = await dbGet('reminders_sync', 'perm_audit_log');
+    if (rec && Array.isArray(rec.value) && rec.value.length) {
+      mergePermanentAuditLogs(rec.value);
+    }
+  } catch (e) {}
+}
+
+function getAllUnifiedPermanentEvents() {
+  const byId = new Map();
+  // 1. All permanentAuditLog entries (Principal + Associates + Clients)
+  for (const ev of (permanentAuditLog || [])) {
+    if (ev && ev.id) byId.set(ev.id, ev);
+  }
+  // 2. Backfill historical Client install/view logs seamlessly (deduplicated)
+  for (const c of tasks.filter(t => t.type === 'court')) {
+    const st = c.clientStats || { installs: [], views: [] };
+    (st.installs || []).forEach(ev => {
+      const id = ev.id || ('inst_' + c.id + '_' + ev.at);
+      if (!byId.has(id)) {
+        byId.set(id, {
+          id, actorRole: 'client', actorName: ev.party || c.person || 'Client', actorId: 'case:' + c.id,
+          category: 'portal', summary: `मोबाइल में क्लाइंट ऐप इंस्टॉल किया (${ev.device || 'PWA'})`,
+          caseId: c.id, caseTitle: c.title, at: ev.at, blocked: false
+        });
+      }
+    });
+    (st.views || []).forEach(ev => {
+      const id = ev.id || ('vw_' + c.id + '_' + ev.at);
+      if (!byId.has(id)) {
+        byId.set(id, {
+          id, actorRole: 'client', actorName: ev.party || c.person || 'Client', actorId: 'case:' + c.id,
+          category: 'portal', summary: `क्लाइंट पोर्टल टच / तारीख देखी (${ev.mode || 'Browser'})`,
+          caseId: c.id, caseTitle: c.title, at: ev.at, blocked: false
+        });
+      }
+    });
+  }
+  // 3. Backfill historical Associate activity logs seamlessly (deduplicated)
+  for (const a of (associates || [])) {
+    (a.activityLog || []).forEach(lg => {
+      const id = 'aact_' + (lg.id || (a.id + '_' + lg.at));
+      if (!byId.has(id) && !byId.has('ablk_' + lg.id)) {
+        byId.set(id, {
+          id, actorRole: 'associate', actorName: a.name, actorId: a.id,
+          category: lg.blocked ? 'admin' : inferAuditCategory(lg.actionType),
+          summary: lg.summary || lg.actionType || 'Action',
+          caseId: null, caseTitle: '', at: lg.at, blocked: Boolean(lg.blocked)
+        });
+      }
+    });
+  }
+  return [...byId.values()].sort((a, b) => (b.at || '').localeCompare(a.at || ''));
+}
+
+function populateStatsActorDropdown(allEvents) {
+  const sel = document.getElementById('statsActorSelect');
+  if (!sel) return;
+  const prev = statsActorFilter || sel.value || 'all';
+  const courtCases = tasks.filter(t => t.type === 'court');
+  const pCnt = allEvents.filter(e => e.actorRole === 'principal').length;
+  const aCnt = allEvents.filter(e => e.actorRole === 'associate').length;
+  const cCnt = allEvents.filter(e => e.actorRole === 'client').length;
+
+  let html = `
+    <option value="all">🌐 सभी एक साथ (Mixed — कुल ${allEvents.length} रिकॉर्ड)</option>
+    <option value="principal">👨‍⚖️ केवल प्रमुख अधिवक्ता — मेरा रिकॉर्ड (${pCnt})</option>
+    <option value="associates_all">👥 सभी सहयोगी अधिवक्ता (${aCnt} कार्य • ${associates.length} सहयोगी)</option>`;
+
+  if (associates.length) {
+    html += `<optgroup label="── प्रत्येक सहयोगी अधिवक्ता (अलग-अलग चुनें) ──">` +
+      associates.map((a, i) => {
+        const cnt = allEvents.filter(e => e.actorRole === 'associate' && e.actorId === a.id).length;
+        return `<option value="assoc:${escapeHtml(a.id)}">${i + 1}. ${escapeHtml(a.name)} (${cnt} कार्य)${a.active === false ? ' [Suspended]' : ''}</option>`;
+      }).join('') + `</optgroup>`;
+  } else {
+    html += `<optgroup label="── सहयोगी अधिवक्ता (अभी 0 बनाए गए) ──"><option value="associates_all" disabled>Chamber Tools से 15 तक सहयोगी बनाएँ — उनके नाम यहाँ दिखेंगे</option></optgroup>`;
+  }
+
+  html += `<option value="clients_all">📱 सभी क्लाइंट्स (All Clients — ${cCnt} गतिविधियाँ)</option>`;
+  if (courtCases.length) {
+    html += `<optgroup label="── प्रत्येक क्लाइंट / केस (अलग-अलग चुनें) ──">` +
+      courtCases.map(c => {
+        const cnt = allEvents.filter(e => Number(e.caseId) === c.id).length;
+        return `<option value="case:${c.id}">${escapeHtml(c.title)}${c.person ? ' — ' + escapeHtml(c.person) : ''} (${cnt})</option>`;
+      }).join('') + `</optgroup>`;
+  }
+
+  sel.innerHTML = html;
+  if (Array.from(sel.options).some(o => o.value === prev)) sel.value = prev;
+  else { sel.value = 'all'; statsActorFilter = 'all'; }
+}
+
+function onStatsActorSelectChange() {
+  const sel = document.getElementById('statsActorSelect');
+  statsActorFilter = sel ? sel.value : 'all';
+  renderHomeStatsTab();
+}
+
+function setStatsCategoryFilter(cat, btn) {
+  hapticTap(8);
+  statsCategoryFilter = cat;
+  document.querySelectorAll('#statsCategoryChips .chip').forEach(c => c.classList.remove('active-filter'));
+  if (btn) btn.classList.add('active-filter');
+  renderHomeStatsTab();
+}
+
+function exportPermanentStatsCSV() {
+  if (!requirePrincipalOnly()) return;
+  const evs = getFilteredPermanentStatsEvents();
+  if (!evs.length) { showToast('डाउनलोड करने के लिए कोई रिकॉर्ड नहीं है।'); return; }
+  const escCsv = (v) => '"' + String(v || '').replace(/"/g, '""') + '"';
+  const rows = [['Date_Time', 'Role', 'Actor_Name', 'Category', 'Case_Title', 'Action_Summary', 'Status'].join(',')];
+  evs.forEach(e => {
+    const roleLbl = e.actorRole === 'principal' ? 'Principal Advocate' : (e.actorRole === 'associate' ? 'Associate Advocate' : 'Client');
+    rows.push([escCsv(fmtStatsDateTimeExact(e.at)), escCsv(roleLbl), escCsv(e.actorName), escCsv(e.category), escCsv(e.caseTitle), escCsv(e.summary), escCsv(e.blocked ? 'BLOCKED' : 'RECORDED')].join(','));
+  });
+  const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `ASR_Permanent_Statistics_${todayStr(0)}.csv`; a.click();
+  showToast(`✔ ${evs.length} स्थायी स्टैटिस्टिक्स रिकॉर्ड CSV में डाउनलोड हो गए!`);
+}
+
+function getFilteredPermanentStatsEvents() {
+  const allEvents = getAllUnifiedPermanentEvents();
+  const q = (document.getElementById('homeStatsSearchInput')?.value || '').trim().toLowerCase();
+  const qToks = q ? q.split(/\s+/).filter(Boolean) : [];
+
+  return allEvents.filter(ev => {
+    if (statsActorFilter === 'principal' && ev.actorRole !== 'principal') return false;
+    if (statsActorFilter === 'associates_all' && ev.actorRole !== 'associate') return false;
+    if (statsActorFilter === 'clients_all' && ev.actorRole !== 'client') return false;
+    if (statsActorFilter.startsWith('assoc:')) {
+      const aid = statsActorFilter.slice(6);
+      if (!(ev.actorRole === 'associate' && ev.actorId === aid)) return false;
+    }
+    if (statsActorFilter.startsWith('case:')) {
+      const cid = Number(statsActorFilter.slice(5));
+      if (Number(ev.caseId) !== cid) return false;
+    }
+    if (statsCategoryFilter !== 'all' && ev.category !== statsCategoryFilter) return false;
+    if (qToks.length) {
+      const hay = `${ev.actorName || ''} ${ev.actorRole || ''} ${ev.summary || ''} ${ev.caseTitle || ''} ${fmtStatsDateTimeExact(ev.at)}`.toLowerCase();
+      if (!qToks.every(tk => hay.includes(tk))) return false;
+    }
+    return true;
+  });
+}
+
 function renderHomeStatsTab() {
   const kpiBox = document.getElementById('homeStatsKpis');
   const feedBox = document.getElementById('homeStatsLiveFeed');
   const listBox = document.getElementById('homeStatsListBox');
+  const casesWrap = document.getElementById('homeStatsClientCasesWrap');
   if (!kpiBox || !feedBox || !listBox) return;
 
   const today = todayStr(0);
   const courtCases = tasks.filter(t => t.type === 'court');
-  const sharedCases = courtCases.filter(isCasePortalShared);
-  let installedCases = 0, openedTodayCases = 0, neverOpenedCases = 0, totalViewsAll = 0;
-  const allEvents = [];
+  const allEvents = getAllUnifiedPermanentEvents();
+  populateStatsActorDropdown(allEvents);
 
+  const principalCnt = allEvents.filter(e => e.actorRole === 'principal').length;
+  const assocCnt = allEvents.filter(e => e.actorRole === 'associate').length;
+  let installedCases = 0, totalClientViews = 0;
   for (const c of courtCases) {
     const st = c.clientStats || { installs: [], views: [] };
-    const installs = Array.isArray(st.installs) ? st.installs : [];
-    const views = Array.isArray(st.views) ? st.views : [];
-    if (installs.length > 0) installedCases++;
-    totalViewsAll += views.length;
-    const viewedToday = views.some(v => v.at && formatDateObj(new Date(v.at)) === today);
-    if (viewedToday) openedTodayCases++;
-    if (isCasePortalShared(c) && views.length === 0 && installs.length === 0) neverOpenedCases++;
-
-    installs.forEach(ev => allEvents.push({ kind: 'install', caseId: c.id, caseTitle: c.title, party: ev.party || c.person || 'Client', mode: ev.device || 'PWA', at: ev.at }));
-    views.forEach(ev => allEvents.push({ kind: 'view', caseId: c.id, caseTitle: c.title, party: ev.party || c.person || 'Client', mode: ev.mode || 'Browser', at: ev.at }));
+    if ((st.installs || []).length > 0) installedCases++;
+    totalClientViews += (st.views || []).length;
   }
 
   kpiBox.innerHTML = `
-    <div class="stats-kpi-tile"><span>कुल शेयर किए पोर्टल</span><b>${sharedCases.length} <small style="font-size:0.78rem; color:var(--muted);">/ ${courtCases.length} केस</small></b></div>
-    <div class="stats-kpi-tile"><span>मोबाइल में ऐप इंस्टॉल</span><b style="color:var(--ok);">${installedCases} केस</b></div>
-    <div class="stats-kpi-tile"><span>आज पोर्टल टच / देखा</span><b style="color:var(--primary);">${openedTodayCases} केस</b></div>
-    <div class="stats-kpi-tile"><span>अभी तक नहीं खोला</span><b style="color:${neverOpenedCases > 0 ? 'var(--danger)' : 'var(--ok)'};">${neverOpenedCases} केस</b></div>`;
+    <div class="stats-kpi-tile"><span>कुल स्थायी रिकॉर्ड</span><b>${allEvents.length}</b></div>
+    <div class="stats-kpi-tile"><span>प्रमुख अधिवक्ता (Master)</span><b style="color:var(--primary);">${principalCnt} कार्य</b></div>
+    <div class="stats-kpi-tile"><span>सहयोगी अधिवक्ता (${associates.length})</span><b style="color:var(--accent);">${assocCnt} कार्य</b></div>
+    <div class="stats-kpi-tile"><span>क्लाइंट इंस्टॉल / विज़िट</span><b style="color:var(--ok);">${installedCases} / ${totalClientViews}</b></div>`;
 
-  // Chronological Live Feed across ALL clients (newest first!)
-  allEvents.sort((a, b) => (b.at || '').localeCompare(a.at || ''));
-  if (!allEvents.length) {
-    feedBox.innerHTML = '<div style="text-align:center; padding:12px; color:var(--muted); font-size:0.86rem;">अभी तक किसी क्लाइंट ने पोर्टल नहीं खोला है। जैसे ही कोई क्लाइंट लिंक खोलेगा या ऐप इंस्टॉल करेगा, सटीक सेकंड-वार समय यहाँ तुरंत दर्ज होगा।</div>';
+  const matchedEvents = getFilteredPermanentStatsEvents();
+  const cntEl = document.getElementById('permStatsMatchCount');
+  if (cntEl) cntEl.textContent = String(matchedEvents.length);
+
+  if (!matchedEvents.length) {
+    feedBox.innerHTML = '<div style="text-align:center; padding:16px 8px; color:var(--muted); font-size:0.87rem;">इस ड्रॉपडाउन / सर्च में अभी कोई गतिविधि नहीं है। जैसे ही आप, कोई सहयोगी अधिवक्ता या कोई क्लाइंट कोई भी कार्य करेगा, सटीक सेकंड-वार स्थायी रिकॉर्ड यहाँ तुरंत दर्ज होगा।</div>';
   } else {
-    feedBox.innerHTML = allEvents.slice(0, 35).map(ev => {
-      const isInst = ev.kind === 'install';
-      return `<div class="live-feed-item">
-        <div style="min-width:0; flex:1; cursor:pointer;" onclick="focusSingleCaseInDiary(${ev.caseId})">
-          <div style="font-weight:800; color:var(--text-strong);">${isInst ? '📲 ऐप इंस्टॉल किया' : '👁 पोर्टल खोला / तारीख देखी'} — ${escapeHtml(ev.party)}</div>
-          <div style="font-size:0.80rem; color:var(--muted);">${escapeHtml(ev.caseTitle)} • <b>${escapeHtml(ev.mode)}</b></div>
+    feedBox.innerHTML = matchedEvents.slice(0, 250).map(ev => {
+      const badgeCls = ev.blocked ? 'blocked' : (ev.actorRole === 'principal' ? 'principal' : (ev.actorRole === 'associate' ? 'associate' : 'client'));
+      const badgeLbl = ev.blocked ? '⛔ अस्वीकृत' : (ev.actorRole === 'principal' ? '👨‍⚖️ प्रमुख अधिवक्ता' : (ev.actorRole === 'associate' ? '👥 सहयोगी: ' + ev.actorName : '📱 क्लाइंट: ' + ev.actorName));
+      return `<div class="perm-feed-row">
+        <div style="min-width:0; flex:1; ${ev.caseId ? `cursor:pointer;` : ''}" ${ev.caseId ? `onclick="focusSingleCaseInDiary(${ev.caseId})"` : ''}>
+          <div style="margin-bottom:4px;"><span class="actor-badge ${badgeCls}">${escapeHtml(badgeLbl)}</span>${ev.caseTitle ? ` <span style="font-size:0.80rem; font-weight:800; color:var(--text-strong);">• ${escapeHtml(ev.caseTitle)}</span>` : ''}</div>
+          <div style="font-weight:700; color:var(--text); line-height:1.4;">${escapeHtml(ev.summary)}</div>
         </div>
-        <div style="text-align:right; font-weight:800; font-size:0.78rem; color:${isInst ? 'var(--ok)' : 'var(--primary)'}; flex-shrink:0;">${fmtStatsDateTimeExact(ev.at)}</div>
+        <div style="text-align:right; font-weight:800; font-size:0.77rem; color:var(--muted); flex-shrink:0;">${fmtStatsDateTimeExact(ev.at)}</div>
       </div>`;
     }).join('');
   }
 
-  // Case-wise detailed report with filters & search
+  // Show Case-Wise Client Portal Summary when viewing Mixed, All Clients, or a Specific Case
+  const showCasesSection = (statsActorFilter === 'all' || statsActorFilter === 'clients_all' || statsActorFilter.startsWith('case:'));
+  if (casesWrap) casesWrap.style.display = showCasesSection ? 'block' : 'none';
+  if (!showCasesSection) return;
+
   const q = (document.getElementById('homeStatsSearchInput')?.value || '').trim().toLowerCase();
   let filtered = courtCases.filter(c => {
+    if (statsActorFilter.startsWith('case:') && c.id !== Number(statsActorFilter.slice(5))) return false;
     const st = c.clientStats || { installs: [], views: [] };
     const iCnt = Array.isArray(st.installs) ? st.installs.length : 0;
     const vArr = Array.isArray(st.views) ? st.views : [];
@@ -2578,11 +2868,11 @@ function renderHomeStatsTab() {
       : `<span class="pill-tag red">✖ इंस्टॉल नहीं</span>`;
 
     const installsHtml = installs.length
-      ? installs.slice(0, 10).map(ev => `<div class="stat-log-row"><span><b>${escapeHtml(ev.party || 'Client')}</b> (${escapeHtml(ev.device || 'PWA')})</span><span style="color:var(--ok); font-weight:800;">${fmtStatsDateTimeExact(ev.at)}</span></div>`).join('')
+      ? installs.map(ev => `<div class="stat-log-row"><span><b>${escapeHtml(ev.party || 'Client')}</b> (${escapeHtml(ev.device || 'PWA')})</span><span style="color:var(--ok); font-weight:800;">${fmtStatsDateTimeExact(ev.at)}</span></div>`).join('')
       : '<div style="font-size:0.84rem; color:var(--muted);">अभी इंस्टॉल नहीं किया गया।</div>';
 
     const viewsHtml = views.length
-      ? views.slice(0, 20).map(ev => `<div class="stat-log-row"><span><b>${escapeHtml(ev.party || 'Client')}</b> • ${escapeHtml(ev.mode || 'Browser')}</span><span style="color:var(--primary); font-weight:800;">${fmtStatsDateTimeExact(ev.at)}</span></div>`).join('')
+      ? views.map(ev => `<div class="stat-log-row"><span><b>${escapeHtml(ev.party || 'Client')}</b> • ${escapeHtml(ev.mode || 'Browser')}</span><span style="color:var(--primary); font-weight:800;">${fmtStatsDateTimeExact(ev.at)}</span></div>`).join('')
       : '<div style="font-size:0.84rem; color:var(--muted);">क्लाइंट ने अभी तक एक बार भी पोर्टल नहीं खोला।</div>';
 
     return `<div class="stat-client-card">
@@ -2604,7 +2894,7 @@ function renderHomeStatsTab() {
         </div>
       </div>
       <details style="margin-top:7px;">
-        <summary style="font-size:0.84rem; font-weight:800; color:var(--primary); cursor:pointer;">पूरा सेकंड-वार टाइम लॉग देखें (${installs.length} इंस्टॉल • ${views.length} बार देखा) ▾</summary>
+        <summary style="font-size:0.84rem; font-weight:800; color:var(--primary); cursor:pointer;">पूरा स्थायी सेकंड-वार लॉग देखें (${installs.length} इंस्टॉल • ${views.length} बार देखा) ▾</summary>
         <div style="margin-top:8px; padding-top:8px; border-top:1px dashed var(--border);">
           <div style="font-size:0.78rem; font-weight:800; color:var(--ok); margin-bottom:4px;">इंस्टॉल लॉग:</div>
           ${installsHtml}
@@ -2652,8 +2942,8 @@ function openClientStatsModal(caseId = null) {
 }
 
 async function refreshClientStatsNow() {
-  showToast('क्लाइंट एक्टिविटी अपडेट की जा रही है...');
-  await pollAllClientInboxes();
+  showToast('सभी लाइव स्टैटिस्टिक्स अपडेट की जा रही हैं...');
+  await Promise.all([pollAllClientInboxes(), pollAllAssociateActions()]);
   renderDashboard();
   renderHomeStatsTab();
   renderClientStatsModal();
@@ -3467,10 +3757,11 @@ function renderDashboard() {
   }
 
   const ov = getClientStatsOverview();
+  const totalPerm = getAllUnifiedPermanentEvents().length;
   const kInst = document.getElementById('kpiStatsInstalled');
-  if (kInst) kInst.textContent = `${ov.totalInstalls} / ${ov.totalViews}`;
+  if (kInst) kInst.textContent = `${totalPerm}`;
   const kViewsSub = document.getElementById('kpiStatsViewsSub');
-  if (kViewsSub) kViewsSub.textContent = `${ov.installedCases} इंस्टॉल • ${ov.totalViews} बार देखा गया`;
+  if (kViewsSub) kViewsSub.textContent = `${ov.installedCases} इंस्टॉल • ${associates.length} सहयोगी • लाइव देखें`;
 
   const hInfo = getHolidayInfo(today);
   document.getElementById('todayCourtStatusBox').innerHTML = (hInfo && hInfo.isHoliday) ? `<div class="alert-box alert-violet"><b>आज (${niceHindiFullDate(today)}):</b> ${escapeHtml(hInfo.reason)}</div>` : '';
@@ -3518,7 +3809,7 @@ async function addTaskFromForm() {
   renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview(); refreshClientDropdowns();
   await syncRemindersToSW();
   if (isAssociateMode()) { sendAssociateActionToPrincipal('act_add_case', 'add_task', { taskObj: newObj, initFeeTotal, initFeePaid }, `नया केस दर्ज किया: ${newObj.title}`); }
-  else { autoSyncToCloud(newId); }
+  else { recordPrincipalAudit('case', `नया केस / रिमाइंडर जोड़ा: ${newObj.title} (${niceDate(dateVal)})`, newId, newObj.title); autoSyncToCloud(newId); }
   showToast(perm === 'granted' ? `Saved! Notification set for ${formatTime12(timeVal)}.` : 'Saved to Diary!');
 }
 function openEditTaskModal(id) {
@@ -3547,7 +3838,7 @@ function saveEditTask() {
   syncRemindersToSW();
   const pushEvt = (oldDate !== t.date) ? { type: 'date_update', caseTitle: t.title, date: t.date, stage: t.stage || '', at: new Date().toISOString() } : { type: 'refresh', caseTitle: t.title, at: new Date().toISOString() };
   if (isAssociateMode()) { sendAssociateActionToPrincipal('act_edit_case', 'edit_task', { caseId: t.id, patch: { title: t.title, date: t.date, time: t.time, court: t.court, caseNo: t.caseNo, section: t.section, policeStation: t.policeStation, crimeNo: t.crimeNo, stage: t.stage, person: t.person, phone: t.phone, coParties: t.coParties, oppName: t.oppName, oppPhone: t.oppPhone, oppChamber: t.oppChamber, lastOrderSummary: t.lastOrderSummary } }, `केस एडिट किया: ${t.title}`); }
-  else { autoSyncToCloud(t.id, null, pushEvt); }
+  else { recordPrincipalAudit('case', `केस एडिट किया: ${t.title} (${niceDate(t.date)})`, t.id, t.title); autoSyncToCloud(t.id, null, pushEvt); }
   showToast('केस विवरण व धारा अपडेट + लाइव सिंक!');
 }
 function openNextDateModal(id) {
@@ -3581,23 +3872,23 @@ function confirmNextDate() {
   renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview();
   syncRemindersToSW();
   if (isAssociateMode()) { sendAssociateActionToPrincipal('act_update_date', 'update_date', { caseId: t.id, date: nd, stage: note, section: sec, policeStation: ps, crimeNo: cr, orderSummary: ordSum }, `${t.title} की अगली तारीख ${niceDate(nd)} चढ़ाई`); }
-  else { autoSyncToCloud(t.id, null, { type: 'date_update', caseTitle: t.title, date: nd, stage: t.stage || '', at: new Date().toISOString() }); }
+  else { recordPrincipalAudit('case', `अगली तारीख चढ़ाई: ${t.title} → ${niceDate(nd)}${note ? ' (' + note + ')' : ''}`, t.id, t.title); autoSyncToCloud(t.id, null, { type: 'date_update', caseTitle: t.title, date: nd, stage: t.stage || '', at: new Date().toISOString() }); }
   showToast(isCloudConfigured() ? 'अगली तारीख अपडेट + क्लाइंट फोन पर लाइव नोटिफिकेशन भेजा गया!' : 'अगली तारीख अपडेट हो गई!');
 }
 function markDone(id) {
   if (!requirePerm('act_edit_case')) return; hapticTap(10); const t = tasks.find(x => x.id === id); if (!t) return; if (t.repeat !== 'once') t.lastCompletedDate = todayStr(0); else { t.status = 'done'; t.completedMonth = todayStr(0).slice(0, 7); } storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview(); syncRemindersToSW();
   if (isAssociateMode()) { sendAssociateActionToPrincipal('act_edit_case', 'task_status', { caseId: id, status: t.status, lastCompletedDate: t.lastCompletedDate }, `${t.title} को Done मार्क किया`); }
-  else { autoSyncToCloud(id); }
+  else { recordPrincipalAudit('case', `केस पूर्ण (Done) मार्क किया: ${t.title}`, id, t.title); autoSyncToCloud(id); }
 }
 function restoreTask(id) {
   if (!requirePerm('act_edit_case')) return; const t = tasks.find(x => x.id === id); if (!t) return; t.status = 'pending'; t.lastCompletedDate = null; storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview(); syncRemindersToSW();
   if (isAssociateMode()) { sendAssociateActionToPrincipal('act_edit_case', 'task_status', { caseId: id, status: 'pending', lastCompletedDate: null }, `${t.title} को Restore किया`); }
-  else { autoSyncToCloud(id); }
+  else { recordPrincipalAudit('case', `केस पुनः सक्रिय (Restore) किया: ${t.title}`, id, t.title); autoSyncToCloud(id); }
 }
 function deleteTask(id) {
   if (!requirePerm('act_delete_case')) return; if (!confirm('इसे 30-दिन के Recycle Bin (Trash) में भेजें?')) return; const rm = tasks.find(x => x.id === id); if (rm) softDeleteToTrash('task', rm); tasks = tasks.filter(x => x.id !== id); storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview(); refreshClientDropdowns(); syncRemindersToSW();
   if (isAssociateMode() && rm) { sendAssociateActionToPrincipal('act_delete_case', 'delete_task', { caseId: id }, `केस डिलीट किया: ${rm.title}`); }
-  else { autoSyncToCloud(); }
+  else { if (rm) recordPrincipalAudit('case', `केस Trash में भेजा: ${rm.title}`, id, rm.title); autoSyncToCloud(); }
 }
 function toggleMorePanel(id) { const el = document.getElementById('more_' + id); if (el) el.classList.toggle('open'); }
 function toggleHistory(id) { const el = document.getElementById('hist_' + id); if (el) el.classList.toggle('open'); }
@@ -3963,7 +4254,7 @@ async function saveQuickCaseFee() {
   closeModal('caseFeeQuickModal');
   renderAccountsAll(); renderDashboard(); renderDiary(); refreshClientDropdowns();
   if (isAssociateMode()) { sendAssociateActionToPrincipal('act_add_fee', 'quick_fee', { caseId: t.id, newTotal, addPaid, mode, dt, note }, `${t.title} की फीस अपडेट की (तय ₹${newTotal}, जमा +₹${addPaid})`); showToast('फीस प्रमुख अधिवक्ता को लाइव सिंक भेज दी गई!'); }
-  else { await syncFeeUpdateToClients(t.id, t.title, t.phone); }
+  else { recordPrincipalAudit('finance', `केस फीस अपडेट की: ${t.title} (तय ₹${newTotal}, आज जमा ₹${addPaid})`, t.id, t.title); await syncFeeUpdateToClients(t.id, t.title, t.phone); }
 }
 
 function openEditFeeModal(id) {
@@ -4006,7 +4297,7 @@ async function saveEditFee() {
   closeModal('editFeeModal');
   renderAccountsAll(); renderDashboard(); renderDiary();
   if (isAssociateMode()) { sendAssociateActionToPrincipal('act_edit_fee', 'edit_fee', { feeId: f.id, patch: { caseId: f.caseId, totalFee: f.totalFee, receivedFee: f.receivedFee, mode: f.mode, phone: f.phone, note: f.note } }, `फीस एडिट की: ${f.client}`); showToast('फीस बदलाव लाइव सिंक हो गया!'); }
-  else { await syncFeeUpdateToClients(f.caseId, f.client, f.phone); }
+  else { recordPrincipalAudit('finance', `फीस एडिट की: ${f.client} (जमा ₹${f.receivedFee} / तय ₹${f.totalFee})`, f.caseId, f.client); await syncFeeUpdateToClients(f.caseId, f.client, f.phone); }
 }
 
 async function addFeeEntry() {
@@ -4041,7 +4332,7 @@ async function addFeeEntry() {
   renderAccountsAll(); renderDashboard(); renderDiary(); refreshClientDropdowns();
   if (receivedFee > 0) showReceiptBanner(miscDetail || client, phone, receivedFee, Math.max(0, finalTotal - receivedFee), 'Professional Fee', date);
   if (isAssociateMode()) { sendAssociateActionToPrincipal('act_add_fee', 'add_fee', { entry: feeLedger[0] }, `नई फीस दर्ज की: ${client} (₹${receivedFee}/${finalTotal})`); showToast('फीस प्रमुख अधिवक्ता को लाइव सिंक भेज दी गई!'); }
-  else { await syncFeeUpdateToClients(linkedCaseId, client, phone); }
+  else { recordPrincipalAudit('finance', `फीस दर्ज की: ${client} (प्राप्त ₹${receivedFee} / तय ₹${finalTotal})`, linkedCaseId, client); await syncFeeUpdateToClients(linkedCaseId, client, phone); }
 }
 
 function openFeePayModal(id) {
@@ -4063,7 +4354,7 @@ async function confirmFeeInstallment() {
   storeSet('asr_v5_fees', feeLedger); closeModal('feePayModal'); renderAccountsAll(); renderDashboard(); renderDiary();
   showReceiptBanner(f.miscDetail || f.client, f.phone, amt, Math.max(0, f.totalFee - f.receivedFee), 'Professional Fee', dt);
   if (isAssociateMode()) { sendAssociateActionToPrincipal('act_add_fee', 'fee_installment', { feeId: f.id, amt, dt, note }, `किश्त चढ़ाई: ${f.client} (₹${amt})`); showToast('किश्त प्रमुख अधिवक्ता को लाइव सिंक भेज दी गई!'); }
-  else { await syncFeeUpdateToClients(f.caseId, f.client, f.phone); }
+  else { recordPrincipalAudit('finance', `फीस किश्त दर्ज की: ${f.client} (+₹${amt})`, f.caseId, f.client); await syncFeeUpdateToClients(f.caseId, f.client, f.phone); }
 }
 
 async function deleteFeeEntry(id) {
@@ -4075,7 +4366,7 @@ async function deleteFeeEntry(id) {
   storeSet('asr_v5_fees', feeLedger);
   renderAccountsAll(); renderDashboard(); renderDiary(); refreshClientDropdowns();
   if (isAssociateMode() && old) { sendAssociateActionToPrincipal('act_edit_fee', 'delete_fee', { feeId: id }, `फीस डिलीट की: ${old.client}`); }
-  else { await syncFeeUpdateToClients(old ? old.caseId : null, old ? old.client : null, old ? old.phone : null); }
+  else { if (old) recordPrincipalAudit('finance', `फीस Trash में भेजी: ${old.client}`, old.caseId, old.client); await syncFeeUpdateToClients(old ? old.caseId : null, old ? old.client : null, old ? old.phone : null); }
 }
 
 function renderFeeList() {
@@ -4108,7 +4399,7 @@ function addExpenseEntry() {
   document.getElementById('expDate').value = todayStr(0); document.getElementById('expClientSelect').value = ''; onExpClientSelectChange();
   renderAccountsAll(); renderDashboard(); refreshClientDropdowns();
   if (isAssociateMode()) { sendAssociateActionToPrincipal('act_manage_expense', 'add_expense', { entry: expenseLedger[0] }, `खर्चा दर्ज किया: ${head} (₹${amount})`); }
-  else { autoSyncToCloud(); }
+  else { recordPrincipalAudit('finance', `केस खर्चा दर्ज किया: ${head} — ₹${amount} (${client})`, null, client); autoSyncToCloud(); }
   showToast(`Expense "${head}" saved!`);
 }
 function toggleExpenseStatus(id) {
@@ -4136,7 +4427,7 @@ function addCashbookEntry() {
   cashbook.unshift({ id: Date.now(), type, date, title, amount }); storeSet('asr_v8_cashbook', cashbook);
   document.getElementById('cbTitle').value = ''; document.getElementById('cbAmt').value = ''; renderCashbook();
   if (isAssociateMode()) { sendAssociateActionToPrincipal('act_manage_cashbook', 'add_cashbook', { entry: cashbook[0] }, `कैशबुक एंट्री: ${title} (₹${amount})`); }
-  else { autoSyncToCloud(); }
+  else { recordPrincipalAudit('finance', `कैशबुक (${type === 'in' ? 'आमदनी' : 'खर्चा'}): ${title} — ₹${amount}`, null, ''); autoSyncToCloud(); }
   showToast('Recorded in Chamber Cashbook!');
 }
 function deleteCashbook(id) {
@@ -4699,7 +4990,7 @@ ONLY when the user asks to add/update a case, record/update a fee or expense, se
 }
 
 // Voice Recorder + Doc Scan
-let mediaRecorder = null, audioChunks = [], activeStream = null;
+
 async function toggleVoiceRecorder(origin) {
   if (!requirePerm('act_use_ai')) return;
   const btn = document.getElementById(origin === 'omni' ? 'omniMicBtn' : 'sheetMicBtn');
@@ -4814,11 +5105,12 @@ function renderBackupStatus() {
 }
 function exportBackup() {
   if (!requirePrincipalOnly()) return;
-  const blob = new Blob([JSON.stringify({ tasks, feeLedger, expenseLedger, cashbook, customActs, localHolidays, chamberDirectory, clientPortfolios, trashBin, associates }, null, 2)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify({ tasks, feeLedger, expenseLedger, cashbook, customActs, localHolidays, chamberDirectory, clientPortfolios, trashBin, associates, permanentAuditLog }, null, 2)], { type: 'application/json' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `ASR_Smart_Junior_Backup_${todayStr(0)}.json`; a.click();
   settings.lastBackupAt = new Date().toISOString();
   storeSet('sarthi_v3_settings', settings);
   renderBackupStatus();
+  recordPrincipalAudit('admin', 'JSON बैकअप डाउनलोड किया', null, '');
   showToast('पूरा सुरक्षित JSON Backup डाउनलोड हो गया!');
 }
 function importBackup(ev) {
@@ -4836,6 +5128,7 @@ function importBackup(ev) {
     if (obj.clientPortfolios) { clientPortfolios = obj.clientPortfolios; storeSet('asr_v18_portfolios', clientPortfolios); }
     if (Array.isArray(obj.trashBin)) { trashBin = obj.trashBin; storeSet('asr_v25_trash', trashBin); }
     if (Array.isArray(obj.associates)) { associates = obj.associates; storeSet('asr_v27_associates', associates); }
+    if (Array.isArray(obj.permanentAuditLog)) { mergePermanentAuditLogs(obj.permanentAuditLog); }
     purgeExpiredTrash(); connectAdvocateLiveInboxStream(); connectPrincipalAssociateStream(); updateAssocCountBadge();
     updateHeader(); refreshClientDropdowns(); renderDashboard(); renderDemandAndQueues(); render7DayCourtPreview(); renderDiary(); renderAccountsAll(); renderBareActs(); render2027Calendar();
     syncRemindersToSW(); autoSyncToCloud(); showToast('Backup restored!');
@@ -4912,6 +5205,7 @@ checkIncomingShare();
 syncRemindersToSW();
 updateAdvNotifBar();
 connectAdvocateLiveInboxStream();
+hydratePermanentAuditFromIDB();
 setTimeout(pollAllClientInboxes, 2000);
 
 // ==================== 21. 60FPS 3D FLOATING PARTICLES CANVAS (ADAPTS TO ALL 5 THEMES) ====================
@@ -4928,11 +5222,11 @@ setTimeout(pollAllClientInboxes, 2000);
   window.addEventListener('resize', resize);
 
   const THEME_PARTICLES = {
-    ivory:    { a: 'rgba(194, 109, 10, 0.55)', b: 'rgba(15, 118, 110, 0.45)', line: 'rgba(194, 109, 10, ' },
-    jade:     { a: 'rgba(11, 122, 88, 0.55)',  b: 'rgba(199, 119, 16, 0.45)', line: 'rgba(11, 122, 88, ' },
-    obsidian: { a: 'rgba(242, 169, 59, 0.72)', b: 'rgba(52, 211, 153, 0.62)', line: 'rgba(242, 169, 59, ' },
-    emerald:  { a: 'rgba(45, 212, 163, 0.72)', b: 'rgba(244, 185, 66, 0.62)', line: 'rgba(45, 212, 163, ' },
-    velvet:   { a: 'rgba(183, 148, 246, 0.75)',b: 'rgba(246, 162, 94, 0.65)', line: 'rgba(183, 148, 246, ' }
+    arctic:    { a: 'rgba(29, 78, 216, 0.45)',  b: 'rgba(2, 132, 199, 0.40)',  line: 'rgba(29, 78, 216, ' },
+    champagne: { a: 'rgba(234, 88, 12, 0.46)',  b: 'rgba(67, 56, 202, 0.40)',  line: 'rgba(234, 88, 12, ' },
+    midnight:  { a: 'rgba(56, 189, 248, 0.72)', b: 'rgba(129, 140, 248, 0.65)',line: 'rgba(56, 189, 248, ' },
+    carbon:    { a: 'rgba(251, 113, 133, 0.72)',b: 'rgba(148, 163, 184, 0.55)',line: 'rgba(251, 113, 133, ' },
+    nebula:    { a: 'rgba(251, 191, 36, 0.72)', b: 'rgba(165, 180, 252, 0.65)',line: 'rgba(251, 191, 36, ' }
   };
 
   const nodes = Array.from({ length: 30 }, (_, i) => ({
@@ -4948,7 +5242,7 @@ setTimeout(pollAllClientInboxes, 2000);
   function frame() {
     if (document.hidden) { setTimeout(() => requestAnimationFrame(frame), 400); return; }
     ctx.clearRect(0, 0, W, H);
-    const pal = THEME_PARTICLES[(settings && settings.theme) || 'ivory'] || THEME_PARTICLES.ivory;
+    const pal = THEME_PARTICLES[(settings && settings.theme) || 'arctic'] || THEME_PARTICLES.arctic;
 
     for (let i = 0; i < nodes.length; i++) {
       const p = nodes[i];
@@ -4987,67 +5281,8 @@ setTimeout(pollAllClientInboxes, 2000);
 
 
 // ============================================================================
-// 22. v27.0 ASSOCIATE ADVOCATE (सहयोगी अधिवक्ता) 100% GRANULAR RBAC & REAL-TIME ENGINE
+// 22. v28.0 ASSOCIATE ADVOCATE (सहयोगी अधिवक्ता) 100% GRANULAR RBAC & REAL-TIME ENGINE
 // ============================================================================
-const MAX_ASSOCIATES = 15;
-const ASSOC_GIST_FILE = 'associate.json';
-const ASSOC_SESSION_CACHE = 'asr-assoc-session-v1';
-const ASSOC_SESSION_KEY = '/_asr_assoc_session.json';
-
-// ALL 26 GRANULAR PERMISSIONS (12 VISIBILITY + 14 ACTION RIGHTS — 100% ENFORCED IN UI + LOGIC + CLOUD FILTER!)
-const ASSOC_PERMS_DEF = [
-  // --- A. क्या देख सकते हैं (12 VISIBILITY RIGHTS) ---
-  { key: 'view_dashboard',     group: 'view',   label: 'होम डैशबोर्ड व 7-दिन की सूची देखना',              desc: 'आज की पेशी सूची, आने वाले 7 दिन और 2:00 PM अलर्ट दिखेंगे।' },
-  { key: 'view_cases',         group: 'view',   label: 'केस डायरी और मुकदमों की सूची देखना',              desc: 'Cases टैब और सभी मुकदमों का विवरण, धारा, थाना व इतिहास दिखेंगे।' },
-  { key: 'view_client_phones', group: 'view',   label: 'क्लाइंट व विपक्षी के मोबाइल नंबर देखना',           desc: 'बंद रखने पर मोबाइल नंबर व सीधा कॉल/WA डेटा पूरी तरह छिपा रहेगा।' },
-  { key: 'view_fees',          group: 'view',   label: 'फीस का हिसाब (तय / जमा / बकाया) देखना',           desc: 'बंद रखने पर फीस डेटा सहयोगी के फोन में भेजा ही नहीं जाएगा।' },
-  { key: 'view_expenses',      group: 'view',   label: 'निजी केस खर्चा (हाजिरी माफी, नकल आदि) देखना',     desc: 'बंद रखने पर खर्चे का खाता पूरी तरह अदृश्य रहेगा।' },
-  { key: 'view_cashbook',      group: 'view',   label: 'चैंबर कैशबुक (दैनिक आमदनी / दफ़्तर खर्चा) देखना', desc: 'बंद रखने पर दफ़्तर की आमदनी व खर्चा पूरी तरह छिपा रहेगा।' },
-  { key: 'view_stats',         group: 'view',   label: 'क्लाइंट स्टैटिस्टिक्स (इंस्टॉल / विज़िट) देखना',   desc: 'होम का स्टैटिस्टिक्स टैब और केस कार्ड पर इंस्टॉल स्टेटस दिखेंगे।' },
-  { key: 'view_analytics',     group: 'view',   label: 'मासिक चैंबर एनालिटिक्स व ग्राफ़ देखना',            desc: 'मासिक केस व कोर्ट-वार कार्यभार रिपोर्ट दिखेंगी।' },
-  { key: 'view_messages',      group: 'view',   label: 'क्लाइंट के गुप्त संदेश, RSVP व भेंट अनुरोध देखना',  desc: 'बंद रखने पर गुप्त चैट व RSVP पूरी तरह छिपे रहेंगे।' },
-  { key: 'view_library',       group: 'view',   label: 'Bare Acts, IPC↔BNS व 2027 कैलेंडर देखना',         desc: 'Acts & Cal टैब और ऑफलाइन कैलकुलेटर उपलब्ध रहेंगे।' },
-  { key: 'view_directory',     group: 'view',   label: 'चैंबर व कोर्ट डायरेक्टरी देखना',                   desc: 'पेशकार, क्लर्क व अधिवक्ता डायरेक्टरी दिखेगी।' },
-  { key: 'view_files_notes',   group: 'view',   label: 'केस फाइल लॉकर, गवाह सूची व वॉइस नोट देखना',       desc: 'केस कार्ड पर Files, Witnesses और Voice Note दिखेंगे।' },
-
-  // --- B. क्या कार्य कर सकते हैं (14 ACTION RIGHTS) ---
-  { key: 'act_update_date',      group: 'action', label: 'अगली तारीख, स्तर व आदेश सारांश चढ़ाना (Next Date)', desc: 'तारीख अपडेट करते ही आपके मास्टर ऐप व क्लाइंट पोर्टल पर लाइव सिंक होगा।' },
-  { key: 'act_add_case',         group: 'action', label: 'नया मुकदमा जोड़ना (Add Case & Bulk OCR)',          desc: 'नया केस या डायरी फोटो OCR से केस दर्ज कर सकेंगे।' },
-  { key: 'act_edit_case',        group: 'action', label: 'पुराना मुकदमा एडिट करना (Edit / Done / Restore)',  desc: 'केस नाम, धारा, थाना, मुलजिम व स्टेटस बदल सकेंगे।' },
-  { key: 'act_delete_case',      group: 'action', label: 'मुकदमा डिलीट करना व Recycle Bin (Trash)',          desc: 'केस को Trash में भेजने व Restore करने का अधिकार।' },
-  { key: 'act_share_portal',     group: 'action', label: 'क्लाइंट पोर्टल लिंक व WhatsApp रिमाइंडर भेजना',    desc: 'क्लाइंट को लाइव पोर्टल लिंक, QR व तारीख का WhatsApp भेज सकेंगे।' },
-  { key: 'act_manage_portfolio', group: 'action', label: 'मल्टी-केस पोर्टफोलियो (3–7+ केस) मैनेज करना',      desc: 'Multi-Case पोर्टफोलियो व्यू और शेयरिंग।' },
-  { key: 'act_add_fee',          group: 'action', label: 'नई फीस दर्ज करना / किश्त चढ़ाना (+ Receive)',       desc: 'केस की फीस या नई किश्त दर्ज करके लाइव सिंक कर सकेंगे।' },
-  { key: 'act_edit_fee',         group: 'action', label: 'पुरानी फीस एडिट या डिलीट करना',                    desc: 'दर्ज की गई फीस में सुधार या हटाने का अधिकार।' },
-  { key: 'act_manage_expense',   group: 'action', label: 'केस खर्चा जोड़ना / Paid-Due / डिलीट करना',         desc: 'हाजिरी माफी, नकल आदि खर्चे दर्ज व अपडेट कर सकेंगे।' },
-  { key: 'act_manage_cashbook',  group: 'action', label: 'चैंबर कैशबुक में एंट्री जोड़ना / हटाना',           desc: 'दैनिक आमदनी व दफ़्तर खर्चा दर्ज कर सकेंगे।' },
-  { key: 'act_send_notice',      group: 'action', label: 'क्लाइंट को गुप्त नोटिस भेजना व भेंट उत्तर देना',     desc: 'आधिकारिक संदेश भेज सकेंगे व भेंट अनुरोध स्वीकृत कर सकेंगे।' },
-  { key: 'act_manage_witness',   group: 'action', label: 'गवाह (PW/DW/IO) जोड़ना व स्थिति बदलना',            desc: 'गवाह सूची में नाम जोड़ना व जिरह स्थिति अपडेट करना।' },
-  { key: 'act_manage_files',     group: 'action', label: 'केस फाइल अपलोड व ऑफलाइन वॉइस नोट रिकॉर्ड करना',    desc: 'केस लॉकर में फोटो/PDF सेव व वॉइस नोट रिकॉर्ड करना।' },
-  { key: 'act_use_ai',           group: 'action', label: 'AI Smart Junior चैट व Doc Scan उपयोग करना',        desc: 'AI चैट भी केवल उन्हीं अधिकारों तक सीमित रहेगी जो टिक किए हैं।' }
-];
-
-const ASSOC_PRESETS = {
-  clerk: {
-    view_dashboard: true, view_cases: true, view_client_phones: false, view_fees: false, view_expenses: false, view_cashbook: false,
-    view_stats: false, view_analytics: false, view_messages: false, view_library: true, view_directory: true, view_files_notes: false,
-    act_update_date: true, act_add_case: false, act_edit_case: false, act_delete_case: false, act_share_portal: true, act_manage_portfolio: false,
-    act_add_fee: false, act_edit_fee: false, act_manage_expense: false, act_manage_cashbook: false, act_send_notice: false, act_manage_witness: false, act_manage_files: false, act_use_ai: false
-  },
-  active: {
-    view_dashboard: true, view_cases: true, view_client_phones: true, view_fees: false, view_expenses: false, view_cashbook: false,
-    view_stats: true, view_analytics: false, view_messages: true, view_library: true, view_directory: true, view_files_notes: true,
-    act_update_date: true, act_add_case: true, act_edit_case: true, act_delete_case: false, act_share_portal: true, act_manage_portfolio: true,
-    act_add_fee: false, act_edit_fee: false, act_manage_expense: false, act_manage_cashbook: false, act_send_notice: true, act_manage_witness: true, act_manage_files: true, act_use_ai: false
-  },
-  senior: {
-    view_dashboard: true, view_cases: true, view_client_phones: true, view_fees: true, view_expenses: true, view_cashbook: false,
-    view_stats: true, view_analytics: true, view_messages: true, view_library: true, view_directory: true, view_files_notes: true,
-    act_update_date: true, act_add_case: true, act_edit_case: true, act_delete_case: false, act_share_portal: true, act_manage_portfolio: true,
-    act_add_fee: true, act_edit_fee: false, act_manage_expense: true, act_manage_cashbook: false, act_send_notice: true, act_manage_witness: true, act_manage_files: true, act_use_ai: true
-  }
-};
-
 function makeBlankPerms(val = false) {
   const out = {};
   ASSOC_PERMS_DEF.forEach(p => { out[p.key] = Boolean(val); });
@@ -5259,6 +5494,7 @@ async function saveAssociateFromEditor() {
       await publishAssociateToCloud(assoc, true);
       await saveChamberToGitHub();
       connectPrincipalAssociateStream();
+      recordPrincipalAudit('admin', `सहयोगी अधिकार सेव/अपडेट किए: ${assoc.name} (${ASSOC_PERMS_DEF.filter(p => assoc.perms[p.key]).length}/26 अधिकार)`, null, assoc.name);
       showToast(`✔ ${assoc.name} के अधिकार सेव होकर रियल-टाइम में लागू हो गए!`);
     } else {
       showToast(`✔ ${assoc.name} सेव हो गए! रियल-टाइम सिंक हेतु Cloud Sync चालू करें।`);
@@ -5288,6 +5524,7 @@ async function toggleAssociateStatus(assocId) {
       await saveChamberToGitHub();
       connectPrincipalAssociateStream();
     }
+    recordPrincipalAudit('admin', a.active ? `सहयोगी एक्सेस चालू किया: ${a.name}` : `सहयोगी एक्सेस रोका (Revoked): ${a.name}`, null, a.name);
     showToast(a.active ? `✔ ${a.name} का एक्सेस पुनः चालू कर दिया गया!` : `⛔ ${a.name} का एक्सेस तुरंत रोक दिया गया (Revoked)!`);
   } catch (e) {
     showToast('सिंक त्रुटि: ' + e.message);
@@ -5310,6 +5547,7 @@ async function deleteAssociate(assocId) {
   renderAssociateManagerList();
   connectPrincipalAssociateStream();
   if (isCloudConfigured()) saveChamberToGitHub().catch(() => {});
+  recordPrincipalAudit('admin', `सहयोगी अधिवक्ता हटाया: ${a.name}`, null, a.name);
   showToast(`${a.name} का एक्सेस समाप्त कर हटा दिया गया।`);
 }
 
@@ -5317,7 +5555,7 @@ function buildAssociateInviteUrl(assoc) {
   const base = getBaseSiteUrl();
   if (isCloudConfigured() && assoc.gistId) {
     const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-    return `${base}index.html?v=27&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`;
+    return `${base}index.html?v=28&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`;
   }
   return '';
 }
@@ -5423,11 +5661,11 @@ function buildAssociateFilteredPayload(assoc) {
       // Attach pre-built live Client Portal URL ONLY if Associate has act_share_portal!
       if (p.act_share_portal && t.type === 'court') {
         if (t.clientGistId && t.channelId && t.encKey) {
-          clone.clientShareUrl = `${base}client.html?v=27&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+          clone.clientShareUrl = `${base}client.html?v=28&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
         }
         if (p.act_manage_portfolio && t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
           const pf = clientPortfolios[t.portfolioKey];
-          clone.portfolioShareUrl = `${base}client.html?v=27&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+          clone.portfolioShareUrl = `${base}client.html?v=28&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
         }
       }
       // Never expose internal client encryption key unless Associate is allowed to send/view messages or share portals!
@@ -5538,7 +5776,7 @@ async function publishAssociateToCloud(assoc, createIfMissing = false) {
   return gid;
 }
 
-let _assocSyncTimer = null;
+
 function scheduleSyncAllAssociates() {
   if (isAssociateMode() || !isCloudConfigured() || !associates.length) return;
   clearTimeout(_assocSyncTimer);
@@ -5564,7 +5802,10 @@ async function handleIncomingAssociateAction(assoc, packet) {
 
   // Handle online heartbeat cleanly without triggering audit log entry
   if (packet.actionType === 'assoc_heartbeat') {
-    if (assoc.active !== false) { storeSet('asr_v27_associates', associates); }
+    if (assoc.active !== false) {
+      storeSet('asr_v27_associates', associates);
+      recordPermanentAudit('associate', assoc.name, assoc.id, 'portal', `सहयोगी अधिवक्ता ऐप खोला / ऑनलाइन हुए`, null, '', 'ahb_' + assoc.id + '_' + String(packet.at || '').slice(0, 16), packet.at);
+    }
     return true;
   }
 
@@ -5580,8 +5821,9 @@ async function handleIncomingAssociateAction(assoc, packet) {
       at: packet.at || new Date().toISOString(),
       blocked: true
     });
-    assoc.activityLog = assoc.activityLog.slice(0, 80);
+    // Permanent retention — never truncated
     storeSet('asr_v27_associates', associates);
+    recordPermanentAudit('associate', assoc.name, assoc.id, 'admin', `[अस्वीकृत प्रयास] ${packet.summary || packet.actionType}`, d_caseId_safe(packet), '', 'ablk_' + (packet.id || Date.now()), packet.at, true);
     publishAssociateToCloud(assoc, false).catch(() => {});
     return false;
   }
@@ -5730,8 +5972,9 @@ async function handleIncomingAssociateAction(assoc, packet) {
     at: packet.at || new Date().toISOString(),
     blocked: false
   });
-  assoc.activityLog = assoc.activityLog.slice(0, 80);
+  // Permanent retention — never truncated
   storeSet('asr_v27_associates', associates);
+  recordPermanentAudit('associate', assoc.name, assoc.id, inferAuditCategory(atType), packet.summary || atType, syncedCaseId || Number(d.caseId || 0) || null, (tasks.find(x => x.id === Number(syncedCaseId || d.caseId)) || {}).title || '', 'aact_' + (packet.id || Date.now()), packet.at, false);
 
   // Refresh Principal UI & propagate live to Client Portals + Other Associates!
   refreshClientDropdowns(); renderDashboard(); renderDemandAndQueues(); render7DayCourtPreview(); renderDiary(); renderAccountsAll(); renderClientActionBanner();
@@ -6218,7 +6461,7 @@ function connectAssociateLiveStream() {
     try {
       const uStr = assocCloudParams.user ? `&u=${encodeURIComponent(assocCloudParams.user)}` : '';
       const cStr = assocCloudParams.channelId ? `&c=${encodeURIComponent(assocCloudParams.channelId)}` : '';
-      history.replaceState({}, '', `index.html?v=27&assoc=${encodeURIComponent(assocCloudParams.gistId)}${uStr}${cStr}#ak=${encodeURIComponent(assocCloudParams.encKey)}`);
+      history.replaceState({}, '', `index.html?v=28&assoc=${encodeURIComponent(assocCloudParams.gistId)}${uStr}${cStr}#ak=${encodeURIComponent(assocCloudParams.encKey)}`);
     } catch (e) {}
     await syncAssociateFromCloud(true);
     connectAssociateLiveStream();

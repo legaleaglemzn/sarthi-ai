@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<meta name="theme-color" content="#F9F6F0" />
+<meta name="theme-color" content="#F3F6FB" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <link id="mainAppManifestLink" rel="manifest" href="manifest.json" />
@@ -24,8 +24,8 @@
       scope: baseHref,
       display: 'standalone',
       orientation: 'portrait',
-      background_color: '#F9F6F0',
-      theme_color: '#F9F6F0',
+      background_color: '#F3F6FB',
+      theme_color: '#F3F6FB',
       lang: 'hi-IN',
       icons: [
         { src: new URL('icon-192.png', location.href).href, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
@@ -39,7 +39,7 @@
 </script>
 <link rel="icon" type="image/png" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-192.png" />
-<link rel="stylesheet" href="style.css?v=27" />
+<link rel="stylesheet" href="style.css?v=28" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -126,7 +126,7 @@
     <!-- HOME SCREEN TAB BAR: DASHBOARD | DEDICATED ALL-CLIENTS LIVE STATISTICS -->
     <div class="home-mode-bar no-print">
       <button type="button" class="home-mode-btn active" id="homeModeDashBtn" onclick="switchHomeSubView('dashboard')">🏠 आज का डैशबोर्ड</button>
-      <button type="button" class="home-mode-btn" id="homeModeStatsBtn" data-perm="view_stats" onclick="switchHomeSubView('stats')">📊 क्लाइंट स्टैटिस्टिक्स</button>
+      <button type="button" class="home-mode-btn" id="homeModeStatsBtn" data-perm="view_stats" onclick="switchHomeSubView('stats')">📊 स्टैटिस्टिक्स</button>
     </div>
 
     <div id="home-view-dashboard">
@@ -141,7 +141,7 @@
       </div>
       <div class="kpi-box tilt-3d" data-perm="view_stats" onclick="switchHomeSubView('stats')">
         <span class="kpi-sheen"></span>
-        <div class="kpi-label"><span>क्लाइंट स्टैटिस्टिक्स</span><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+        <div class="kpi-label"><span>संपूर्ण स्टैटिस्टिक्स</span><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
         <div class="kpi-val" id="kpiStatsInstalled">0</div>
         <div class="kpi-sub" id="kpiStatsViewsSub">ऐप इंस्टॉल • पोर्टल विज़िट देखें</div>
       </div>
@@ -239,32 +239,64 @@
 
     </div><!-- END #home-view-dashboard -->
 
-    <!-- DEDICATED HOME SCREEN STATISTICS TAB (100% TRUE LIVE FIGURES ACROSS ALL CLIENTS) -->
+    <!-- UNIFIED PERMANENT STATISTICS HUB (MASTER + 15 ASSOCIATES + CLIENTS — NEVER DELETED!) -->
     <div id="home-view-stats" style="display:none;">
       <div class="card">
         <div class="card-head">
           <div>
-            <h2 style="margin-bottom:2px;"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg> लाइव क्लाइंट स्टैटिस्टिक्स (सभी क्लाइंट)</h2>
-            <div style="font-size:0.84rem; color:var(--muted); font-weight:600;">सच्चा लाइव रिकॉर्ड — किसने कब ऐप इंस्टॉल किया और ठीक कितने बजे पोर्टल टच/ओपन किया</div>
+            <h2 style="margin-bottom:2px;"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg> संपूर्ण स्थायी स्टैटिस्टिक्स (Master + सहयोगी + क्लाइंट)</h2>
+            <div style="font-size:0.83rem; color:var(--muted); font-weight:600;">100% स्थायी रिकॉर्ड (कभी नहीं मिटेगा) — मैंने, प्रत्येक सहयोगी अधिवक्ता और हर क्लाइंट ने ठीक कितने बजे क्या किया</div>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" onclick="refreshClientStatsNow()">↻ Refresh Live</button>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="refreshClientStatsNow()">↻ Live Sync</button>
+            <button type="button" class="btn btn-outline btn-sm principal-only" onclick="exportPermanentStatsCSV()">⬇ CSV</button>
+          </div>
         </div>
 
         <div class="stats-kpi-4" id="homeStatsKpis"></div>
 
-        <div style="font-weight:800; font-size:0.95rem; color:var(--text-strong); margin:4px 0 8px;">⚡ ताज़ा लाइव गतिविधि (Recent Client Touches &amp; Installs)</div>
-        <div class="live-feed-box" id="homeStatsLiveFeed"></div>
-
-        <div style="font-weight:800; font-size:0.95rem; color:var(--text-strong); margin:10px 0 8px;">📋 केस-वार सटीक रिपोर्ट</div>
-        <div class="chips" id="homeStatsFilterChips" style="margin-top:0;">
-          <button type="button" class="chip active-filter" onclick="setHomeStatsFilter('all', this)">सभी केस</button>
-          <button type="button" class="chip" onclick="setHomeStatsFilter('installed', this)">✔ ऐप इंस्टॉल</button>
-          <button type="button" class="chip" onclick="setHomeStatsFilter('not_installed', this)">✖ इंस्टॉल नहीं</button>
-          <button type="button" class="chip" onclick="setHomeStatsFilter('today', this)">आज खोला</button>
-          <button type="button" class="chip" onclick="setHomeStatsFilter('never', this)">कभी नहीं खोला</button>
+        <!-- DROPDOWN (MIXED / MASTER / ALL ASSOCIATES / EACH ASSOCIATE NAME / ALL CLIENTS / EACH CASE) + 1-SEC SEARCH -->
+        <div class="stats-actor-bar">
+          <div>
+            <label style="margin-bottom:4px;">किसकी स्टैटिस्टिक्स देखनी है? (ड्रॉपडाउन से चुनें — मिक्स या अलग-अलग):</label>
+            <select id="statsActorSelect" onchange="onStatsActorSelectChange()">
+              <option value="all">🌐 सभी एक साथ (Mixed — प्रमुख + सभी सहयोगी + सभी क्लाइंट)</option>
+              <option value="principal">👨‍⚖️ केवल प्रमुख अधिवक्ता (मेरा संपूर्ण कार्य रिकॉर्ड)</option>
+              <option value="associates_all">👥 सभी सहयोगी अधिवक्ता (All Associates)</option>
+              <option value="clients_all">📱 सभी क्लाइंट्स (All Clients)</option>
+            </select>
+          </div>
+          <div>
+            <input type="search" id="homeStatsSearchInput" placeholder="1 सेकंड में खोजें — किसी भी सहयोगी, क्लाइंट, केस, कोर्ट, फीस या तारीख का नाम लिखें..." oninput="renderHomeStatsTab()" />
+          </div>
         </div>
-        <input type="search" id="homeStatsSearchInput" placeholder="क्लाइंट, मुलजिम, केस या कोर्ट के नाम से फ़िल्टर करें..." oninput="renderHomeStatsTab()" style="margin-bottom:12px;" />
-        <div id="homeStatsListBox"></div>
+
+        <div class="chips" id="statsCategoryChips" style="margin-top:0; margin-bottom:12px;">
+          <button type="button" class="chip active-filter" onclick="setStatsCategoryFilter('all', this)">सब गतिविधियाँ</button>
+          <button type="button" class="chip" onclick="setStatsCategoryFilter('case', this)">तारीख / केस</button>
+          <button type="button" class="chip" onclick="setStatsCategoryFilter('finance', this)">फीस / खर्चा</button>
+          <button type="button" class="chip" onclick="setStatsCategoryFilter('portal', this)">ऐप इंस्टॉल / विज़िट</button>
+          <button type="button" class="chip" onclick="setStatsCategoryFilter('comm', this)">नोटिस / RSVP</button>
+          <button type="button" class="chip" onclick="setStatsCategoryFilter('admin', this)">अधिकार / सुरक्षा</button>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin:4px 0 8px; flex-wrap:wrap;">
+          <div style="font-weight:800; font-size:0.95rem; color:var(--text-strong);">⚡ स्थायी सेकंड-वार संपूर्ण गतिविधि लॉग (<span id="permStatsMatchCount">0</span>)</div>
+          <span class="pill-tag saved">🔒 Permanent • कभी नहीं मिटेगा</span>
+        </div>
+        <div class="perm-feed-list" id="homeStatsLiveFeed"></div>
+
+        <div id="homeStatsClientCasesWrap">
+          <div style="font-weight:800; font-size:0.95rem; color:var(--text-strong); margin:12px 0 8px;">📋 केस-वार क्लाइंट ऐप इंस्टॉल व विज़िट रिपोर्ट</div>
+          <div class="chips" id="homeStatsFilterChips" style="margin-top:0;">
+            <button type="button" class="chip active-filter" onclick="setHomeStatsFilter('all', this)">सभी केस</button>
+            <button type="button" class="chip" onclick="setHomeStatsFilter('installed', this)">✔ ऐप इंस्टॉल</button>
+            <button type="button" class="chip" onclick="setHomeStatsFilter('not_installed', this)">✖ इंस्टॉल नहीं</button>
+            <button type="button" class="chip" onclick="setHomeStatsFilter('today', this)">आज खोला</button>
+            <button type="button" class="chip" onclick="setHomeStatsFilter('never', this)">कभी नहीं खोला</button>
+          </div>
+          <div id="homeStatsListBox"></div>
+        </div>
       </div>
     </div>
 
@@ -571,11 +603,11 @@
     <div class="card">
       <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0 0 19 2 2 0 0 0 2-2 1.8 1.8 0 0 0-.45-1.2 1.8 1.8 0 0 1 1.35-3h2.1A4.5 4.5 0 0 0 21.5 11C21.5 6.2 17.2 2.5 12 2.5z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="11.5" cy="7.5" r="1"/><circle cx="16" cy="9.5" r="1"/></svg> Appearance &amp; 5 Curated Themes</h2></div>
       <div class="theme-grid" id="settingsThemeGrid">
-        <button type="button" class="theme-swatch" data-theme="ivory" onclick="setTheme('ivory')"><span class="swatch-dot" style="background:linear-gradient(135deg,#F9F6F0,#E68A1E);"></span>Ivory Light</button>
-        <button type="button" class="theme-swatch" data-theme="jade" onclick="setTheme('jade')"><span class="swatch-dot" style="background:linear-gradient(135deg,#F2F7F4,#0B7A58);"></span>Jade Light</button>
-        <button type="button" class="theme-swatch" data-theme="obsidian" onclick="setTheme('obsidian')"><span class="swatch-dot" style="background:linear-gradient(135deg,#1B1A18,#F2A93B);"></span>Obsidian</button>
-        <button type="button" class="theme-swatch" data-theme="emerald" onclick="setTheme('emerald')"><span class="swatch-dot" style="background:linear-gradient(135deg,#14201B,#2DD4A3);"></span>Emerald</button>
-        <button type="button" class="theme-swatch" data-theme="velvet" onclick="setTheme('velvet')"><span class="swatch-dot" style="background:linear-gradient(135deg,#1E1826,#B794F6);"></span>Velvet</button>
+        <button type="button" class="theme-swatch" data-theme="arctic" onclick="setTheme('arctic')"><span class="swatch-dot" style="background:linear-gradient(135deg,#F3F6FB,#1D4ED8);"></span>Arctic Light</button>
+        <button type="button" class="theme-swatch" data-theme="champagne" onclick="setTheme('champagne')"><span class="swatch-dot" style="background:linear-gradient(135deg,#FAF5F2,#EA580C);"></span>Rose Light</button>
+        <button type="button" class="theme-swatch" data-theme="midnight" onclick="setTheme('midnight')"><span class="swatch-dot" style="background:linear-gradient(135deg,#070B14,#38BDF8);"></span>Midnight</button>
+        <button type="button" class="theme-swatch" data-theme="carbon" onclick="setTheme('carbon')"><span class="swatch-dot" style="background:linear-gradient(135deg,#0A0A0D,#FB7185);"></span>Carbon Ruby</button>
+        <button type="button" class="theme-swatch" data-theme="nebula" onclick="setTheme('nebula')"><span class="swatch-dot" style="background:linear-gradient(135deg,#0B0917,#FBBF24);"></span>Indigo Gold</button>
       </div>
     </div>
 
@@ -752,13 +784,13 @@
       <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0 0 19 2 2 0 0 0 2-2 1.8 1.8 0 0 0-.45-1.2 1.8 1.8 0 0 1 1.35-3h2.1A4.5 4.5 0 0 0 21.5 11C21.5 6.2 17.2 2.5 12 2.5z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="11.5" cy="7.5" r="1"/><circle cx="16" cy="9.5" r="1"/></svg> Choose App Theme</h2>
       <button class="btn btn-soft btn-sm" onclick="closeModal('themeModal')"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg></button>
     </div>
-    <p class="sub-note">2 पॉज़िटिव लाइट थीम और 3 लग्ज़री डार्क थीम:</p>
+    <p class="sub-note">2 नई आधुनिक लाइट थीम और 3 अल्ट्रा-मॉडर्न डार्क थीम:</p>
     <div class="theme-grid" id="modalThemeGrid">
-      <button type="button" class="theme-swatch" data-theme="ivory" onclick="setTheme('ivory'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#F9F6F0,#E68A1E);"></span>Ivory</button>
-      <button type="button" class="theme-swatch" data-theme="jade" onclick="setTheme('jade'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#F2F7F4,#0B7A58);"></span>Jade</button>
-      <button type="button" class="theme-swatch" data-theme="obsidian" onclick="setTheme('obsidian'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#1B1A18,#F2A93B);"></span>Obsidian</button>
-      <button type="button" class="theme-swatch" data-theme="emerald" onclick="setTheme('emerald'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#14201B,#2DD4A3);"></span>Emerald</button>
-      <button type="button" class="theme-swatch" data-theme="velvet" onclick="setTheme('velvet'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#1E1826,#B794F6);"></span>Velvet</button>
+      <button type="button" class="theme-swatch" data-theme="arctic" onclick="setTheme('arctic'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#F3F6FB,#1D4ED8);"></span>Arctic</button>
+      <button type="button" class="theme-swatch" data-theme="champagne" onclick="setTheme('champagne'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#FAF5F2,#EA580C);"></span>Rose Silk</button>
+      <button type="button" class="theme-swatch" data-theme="midnight" onclick="setTheme('midnight'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#070B14,#38BDF8);"></span>Midnight</button>
+      <button type="button" class="theme-swatch" data-theme="carbon" onclick="setTheme('carbon'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#0A0A0D,#FB7185);"></span>Carbon</button>
+      <button type="button" class="theme-swatch" data-theme="nebula" onclick="setTheme('nebula'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#0B0917,#FBBF24);"></span>Indigo</button>
     </div>
   </div>
 </div>
@@ -1420,6 +1452,6 @@
   <button onclick="openTab('settings', this)"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
 </nav>
 
-<script src="app.js?v=27"></script>
+<script src="app.js?v=28"></script>
 </body>
 </html>
