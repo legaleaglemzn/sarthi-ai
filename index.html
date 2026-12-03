@@ -39,7 +39,7 @@
 </script>
 <link rel="icon" type="image/png" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-192.png" />
-<link rel="stylesheet" href="style.css?v=32" />
+<link rel="stylesheet" href="style.css?v=33" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -1003,16 +1003,16 @@
     <div class="chat-messages" id="chatBox"></div>
     <div class="chat-footer">
       <div class="chips" style="margin-top:0; margin-bottom:8px;">
-        <button class="chip" onclick="quickChat('कल कौन-कौन से मुकदमे लगे थे?')">कल के केस (History)</button>
-        <button class="chip" onclick="quickChat('आगामी 7 दिन की कोर्ट सूची दिखाओ')">आगामी 7 दिन</button>
-        <button class="chip" onclick="quickChat('चैंबर कैश और एक्सपेंस प्राप्त का हिसाब बताओ')">Chamber Cash</button>
-        <button class="chip" onclick="quickChat('IPC 420')">IPC 420 → BNS</button>
+        <button type="button" class="chip" onclick="quickChat('पिछले 7 दिन में कौन-कौन से मुकदमे लगे थे?')">पिछले 7 दिन</button>
+        <button type="button" class="chip" onclick="quickChat('आगामी 7 दिन की कोर्ट सूची दिखाओ')">आगामी 7 दिन</button>
+        <button type="button" class="chip" onclick="quickChat('चैंबर कैश और एक्सपेंस प्राप्त का हिसाब बताओ')">Chamber Cash</button>
+        <button type="button" class="chip" onclick="quickChat('IPC 420')">IPC 420 → BNS</button>
       </div>
-      <div style="display:flex; gap:7px; align-items:stretch;">
-        <button class="omni-btn omni-mic" style="border:1px solid var(--border); background:var(--surface-soft);" id="sheetMicBtn" onclick="toggleVoiceRecorder('sheet')" title="Voice Command"><svg class="ico-svg" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 10.5a7 7 0 0 0 14 0"/><path d="M12 17.5V21.5"/><path d="M8.5 21.5h7"/></svg></button>
-        <input type="text" id="sheetChatInput" placeholder="हिंदी या English में लिखें / बोलें..." style="margin:0; flex:1;" onkeydown="if(event.key==='Enter') sendFromSheet()" />
-        <button class="btn btn-primary btn-sm" style="padding:0 16px;" onclick="sendFromSheet()">Send</button>
-      </div>
+      <form class="chat-form-row" onsubmit="event.preventDefault(); sendFromSheet();">
+        <button type="button" class="omni-btn omni-mic" style="border:1px solid var(--border); background:var(--surface-soft);" id="sheetMicBtn" onclick="toggleVoiceRecorder('sheet')" title="Voice Command"><svg class="ico-svg" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 10.5a7 7 0 0 0 14 0"/><path d="M12 17.5V21.5"/><path d="M8.5 21.5h7"/></svg></button>
+        <input type="text" id="sheetChatInput" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." />
+        <button type="submit" class="btn btn-primary btn-sm chat-send-btn">Send</button>
+      </form>
       <div class="status-line" id="chatStatus" style="margin-top:5px;">Ready (1-Sec Streaming + Offline Engine).</div>
     </div>
   </div>
@@ -1544,7 +1544,7 @@
 <div class="modal-bg no-print" id="peshiParchiModal">
   <div class="modal-box" style="max-height:95vh;">
     <div class="card-head">
-      <h2>🎫 4K क्रिस्टल-ग्लास पेशी पर्ची</h2>
+      <h2>🎫 3D 8K क्रिस्टल-ग्लास पेशी पर्ची</h2>
       <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('peshiParchiModal')">✕ Close</button>
     </div>
     <p id="ppCaseTitle" style="font-weight:800; margin:0 0 8px 0; color:var(--text-strong);"></p>
@@ -1609,6 +1609,6 @@
   <button onclick="openTab('settings', this)"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
 </nav>
 
-<script src="app.js?v=32"></script>
+<script src="app.js?v=33"></script>
 </body>
 </html>

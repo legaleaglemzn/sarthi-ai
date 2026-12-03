@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v32.0 — STEP A + B)
+   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v33.0 — STEP A + B)
    Creation Of Rajvardhan And Associates
    - Step A: 3D Tilt/Gyro, 180° 3D Flip Visiting Cards (4 Designs + vCard QR),
              Soft Haptics, UPI QR in Statements, 1-Tap Court Drafts & Vakalatnama,
@@ -463,7 +463,7 @@ function stayInApp() { document.getElementById('exitConfirmModal').classList.rem
 function confirmExitApp() { allowRealExit = true; document.getElementById('exitConfirmModal').classList.remove('open'); history.go(-2); setTimeout(() => window.close(), 150); }
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 32;
+const RUNNING_APP_VERSION = 33;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -1553,7 +1553,7 @@ async function rebuildClientShareLink() {
     const selIds = getSelectedPortfolioCaseIds(t);
     if (isCloudConfigured() && pf && pf.gistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=32&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      url = `${base}client.html?v=33&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portal (${selIds.length} मुकदमे एक जगह):</b> क्लाइंट को एक ही लिंक में अपने सभी <b>${selIds.length} चुने हुए मुकदमे</b> (तारीख, धारा, थाना, अपराध सं. व फीस सहित) लाइव दिखेंगे।</div>`;
     } else {
       const items = [];
@@ -1562,19 +1562,19 @@ async function rebuildClientShareLink() {
         if (cObj) items.push(await buildClientCaseItem(cObj));
       }
       const snap = encodeBase64Utf8(JSON.stringify({ isPortfolio: true, pin: t.clientPin || '', firm: 'Rajvardhan & Associates', advName: settings.vcAdvName, advRole: settings.vcRole, advPhone: settings.vcPhone, advAddr: settings.vcAddr, upi: (settings.vcUpi || '').trim(), cases: items }));
-      url = `${base}client.html?v=32#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=33#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-violet" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Link (${selIds.length} मुकदमे):</b> ${isCloudConfigured() ? 'लाइव पोर्टल सेव हो रहा है...' : 'ऑटो-अपडेट हेतु Settings → Admin Vault में Cloud Sync चालू करें।'}</div>`;
     }
   } else {
     const pCnt = getCasePartiesList(t).length;
     if (isCloudConfigured() && t.clientGistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=32&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      url = `${base}client.html?v=33&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>`;
     } else {
       const payload = await buildClientCaseItem(t);
       const snap = encodeBase64Utf8(JSON.stringify(payload));
-      url = `${base}client.html?v=32#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=33#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-blue" style="padding:10px 13px; font-size:0.84rem;"><b>${isCloudConfigured() ? 'Live लिंक तैयार हो रहा है...' : 'Instant Mode Active (Single Case)'}</b></div>`;
     }
   }
@@ -1706,7 +1706,7 @@ function renderPortfolioManagerList() {
     const validCases = pf.caseIds.map(id => tasks.find(x => x.id === Number(id))).filter(Boolean);
     if (!validCases.length) return '';
     const firstId = validCases[0].id;
-    const liveUrl = pf.gistId ? `${base}client.html?v=32&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
+    const liveUrl = pf.gistId ? `${base}client.html?v=33&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
     return `<div class="item-card today" style="padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
         <b>${escapeHtml(pf.label || validCases[0].person || validCases[0].title)}</b>
@@ -3053,10 +3053,44 @@ function jumpToAccounts(sub) {
 }
 
 function openChatSheet() {
-  if (!requirePerm('act_use_ai')) return; document.getElementById('globalSearchResults').style.display = 'none'; document.getElementById('chatSheetBg').classList.add('open'); renderChatHistory(); pushBackGuard(); }
-function closeChatSheet() { document.getElementById('chatSheetBg').classList.remove('open'); }
-function quickChat(text) { document.getElementById('sheetChatInput').value = text; sendFromSheet(); }
-function sendFromSheet() { const inp = document.getElementById('sheetChatInput'), txt = inp.value.trim(); if (!txt) return; inp.value = ''; sendChat(null, txt); }
+  if (!requirePerm('act_use_ai')) return;
+  hapticTap(10);
+  const gsr = document.getElementById('globalSearchResults');
+  if (gsr) gsr.style.display = 'none';
+  const bg = document.getElementById('chatSheetBg');
+  if (bg) bg.classList.add('open');
+  renderChatHistory();
+  // 1-CLICK DIRECT KEYBOARD POPUP: focus synchronously inside user click gesture!
+  const inp = document.getElementById('sheetChatInput');
+  if (inp) {
+    try { inp.focus({ preventScroll: false }); } catch (e) { try { inp.focus(); } catch (e2) {} }
+    setTimeout(() => { try { inp.focus(); } catch (e) {} }, 60);
+  }
+  pushBackGuard();
+}
+function closeChatSheet() {
+  const inp = document.getElementById('sheetChatInput');
+  if (inp) try { inp.blur(); } catch (e) {}
+  document.getElementById('chatSheetBg')?.classList.remove('open');
+}
+function quickChat(text) {
+  const inp = document.getElementById('sheetChatInput');
+  if (inp) inp.value = text;
+  sendFromSheet();
+}
+function sendFromSheet() {
+  const inp = document.getElementById('sheetChatInput');
+  const txt = (inp ? inp.value : '').trim();
+  if (!txt) return;
+  if (inp) inp.value = '';
+  sendChat(null, txt).catch((err) => {
+    try {
+      chatHistory.push({ role: 'bot', html: 'त्रुटि: ' + escapeHtml(err && err.message ? err.message : String(err)), plain: String(err) });
+      storeSet('sarthi_v3_chat', chatHistory);
+      renderChatHistory();
+    } catch (e2) {}
+  });
+}
 
 // ==================== 11B. ULTRA-SMOOTH INSTANT JUMP-TO-TOP SEARCH ENGINE (ZERO BUTTON NEEDED!) ====================
 function cleanSearchTokenStr(s) {
@@ -4804,12 +4838,12 @@ async function autoFindGroqModel() {
 function populateModelDropdown(list) { const sel = document.getElementById('modelSelect'), cur = settings.model || 'gemini-flash-latest', merged = [...new Set(['gemini-flash-latest', 'gemini-3.8-flash', ...(list || [])])]; sel.innerHTML = merged.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('') + `<option value="custom">Custom Model ID</option>`; sel.value = merged.includes(cur) ? cur : 'custom'; toggleCustomModel(); }
 function populateGroqDropdown(list) { const sel = document.getElementById('groqModelSelect'), cur = settings.groqModel || 'auto'; sel.innerHTML = `<option value="auto">Auto-Detect Live Groq Model</option>` + (list || []).map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join(''); sel.value = (list || []).includes(cur) ? cur : 'auto'; }
 
-// ==================== 18. GENIUS-GRADE CHAMBER AI (UNLIMITED HISTORY • PAST/PRESENT/FUTURE INTELLIGENCE) ====================
+// ==================== 18. ULTRA-INTELLIGENT FREE CHAMBER AI (PAST / PRESENT / FUTURE • ZERO FREEZE • INTERACTIVE CARDS) ====================
 const AI_MONTH_MAP = {
-  jan: 1, january: 1, 'जनवरी': 1,
-  feb: 2, february: 2, 'फ़रवरी': 2, 'फरवरी': 2,
+  jan: 1, january: 1, 'जनवरी': 1, 'जन': 1,
+  feb: 2, february: 2, 'फ़रवरी': 2, 'फरवरी': 2, 'फ़र': 2, 'फर': 2,
   mar: 3, march: 3, 'मार्च': 3,
-  apr: 4, april: 4, 'अप्रैल': 4,
+  apr: 4, april: 4, 'अप्रैल': 4, 'अप्रै': 4,
   may: 5, 'मई': 5,
   jun: 6, june: 6, 'जून': 6,
   jul: 7, july: 7, 'जुलाई': 7,
@@ -4825,6 +4859,31 @@ function convertDevanagariDigits(str) {
   return String(str || '').replace(/[०-९]/g, ch => map[ch] || ch);
 }
 
+function buildAiInteractiveCaseCardHtml(c, extraLine = '') {
+  const statusBadge = (c.status === 'disposed' || c.disposed)
+    ? `<span class="disposal-pill">⚖️ ${escapeHtml(c.disposalType || 'Disposed')}</span>`
+    : (c.status === 'done' ? `<span class="pill-tag saved">✔ Completed</span>` : `<span class="pill-tag">${niceDate(c.date)}</span>`);
+  const fSum = c.type === 'court' ? getFeeSummaryForCase(c) : null;
+  const feeLine = (fSum && (fSum.feeTotal > 0 || fSum.feeRec > 0) && hasPerm('view_fees'))
+    ? `<div style="font-size:0.79rem; color:var(--muted); margin-top:2px;">फीस: जमा ₹${fSum.feeRec.toLocaleString('en-IN')} / तय ₹${fSum.feeTotal.toLocaleString('en-IN')}${fSum.feeDue > 0 ? ` • <b style="color:var(--danger);">बकाया ₹${fSum.feeDue.toLocaleString('en-IN')}</b>` : ' • <b style="color:var(--ok);">पूर्ण</b>'}</div>`
+    : '';
+  return `<div class="ai-mini-case-card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px; flex-wrap:wrap;">
+      <b style="color:var(--text-strong);">${escapeHtml(c.title)}${c.caseNo ? ' (' + escapeHtml(c.caseNo) + ')' : ''}</b>
+      ${statusBadge}
+    </div>
+    <div style="font-size:0.80rem; color:var(--muted); margin-top:2px;">${[c.court, c.section ? 'u/s ' + c.section : '', c.stage, c.person ? 'पक्षकार: ' + c.person : ''].filter(Boolean).map(escapeHtml).join(' • ')}</div>
+    ${extraLine ? `<div style="font-size:0.80rem; color:var(--primary); font-weight:700; margin-top:3px;">${escapeHtml(extraLine)}</div>` : ''}
+    ${feeLine}
+    <div class="ai-mini-actions">
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeChatSheet(); focusSingleCaseInDiary(${c.id})">खोलें</button>
+      ${(c.status === 'pending' && hasPerm('act_update_date')) ? `<button type="button" class="btn btn-primary btn-sm" onclick="closeChatSheet(); openNextDateModal(${c.id})">Next Date</button>` : ''}
+      ${(c.type === 'court' && hasPerm('act_share_portal')) ? `<button type="button" class="btn btn-wa btn-sm" onclick="closeChatSheet(); openPeshiParchiModal(${c.id})">🎫 पर्ची</button>` : ''}
+      ${(c.type === 'court' && hasPerm('act_share_portal')) ? `<button type="button" class="btn btn-outline btn-sm" onclick="closeChatSheet(); openClientShareModal(${c.id})">Portal</button>` : ''}
+    </div>
+  </div>`;
+}
+
 function extractQueryDatesFromText(rawText) {
   const txt = convertDevanagariDigits(rawText);
   const low = txt.toLowerCase();
@@ -4838,7 +4897,7 @@ function extractQueryDatesFromText(rawText) {
     found.add(`${m[1]}-${String(m[2]).padStart(2, '0')}-${String(m[3]).padStart(2, '0')}`);
   }
 
-  // 2. DD/MM/YYYY or DD-MM-YYYY
+  // 2. DD/MM/YYYY or DD-MM-YYYY or DD.MM.YYYY
   const dmyRe = /\b(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](20\d{2}|\d{2})\b/g;
   while ((m = dmyRe.exec(txt)) !== null) {
     const yr = m[3].length === 2 ? '20' + m[3] : m[3];
@@ -4848,8 +4907,25 @@ function extractQueryDatesFromText(rawText) {
     }
   }
 
-  // 3. Natural Hindi/English dates: "1 दिसंबर 2026", "2 दिसंबर 2026", "1 dec 2026", "15 november"
+  // 3. Natural Hindi/English dates: "1 दिसंबर 2026", "1, 2 दिसंबर 2026", "1 और 2 दिसंबर", "1 dec 2026", "dec 2 2026"
   const monthKeys = Object.keys(AI_MONTH_MAP).sort((a, b) => b.length - a.length).join('|');
+  const multiDayRe = new RegExp(`(\\d{1,2})\\s*(?:,|और|व|and|&|से|to|\\-)\\s*(\\d{1,2})\\s*(?:तारीख\\s*)?(${monthKeys})(?:\\s*,?\\s*(20\\d{2}))?`, 'gi');
+  while ((m = multiDayRe.exec(txt)) !== null) {
+    const d1 = Number(m[1]), d2 = Number(m[2]), mo = AI_MONTH_MAP[m[3].toLowerCase()];
+    const yr = m[4] ? Number(m[4]) : curYear;
+    if (mo && d1 >= 1 && d1 <= 31 && d2 >= 1 && d2 <= 31) {
+      const isRange = /(?:से|to|\-)/i.test(m[0]) && Math.abs(d2 - d1) <= 15;
+      if (isRange) {
+        for (let d = Math.min(d1, d2); d <= Math.max(d1, d2); d++) {
+          found.add(`${yr}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`);
+        }
+      } else {
+        found.add(`${yr}-${String(mo).padStart(2, '0')}-${String(d1).padStart(2, '0')}`);
+        found.add(`${yr}-${String(mo).padStart(2, '0')}-${String(d2).padStart(2, '0')}`);
+      }
+    }
+  }
+
   const natRe1 = new RegExp(`(\\d{1,2})(?:st|nd|rd|th)?\\s*(?:तारीख\\s*)?(${monthKeys})(?:\\s*,?\\s*(20\\d{2}))?`, 'gi');
   while ((m = natRe1.exec(txt)) !== null) {
     const dy = Number(m[1]), mo = AI_MONTH_MAP[m[2].toLowerCase()];
@@ -4863,38 +4939,61 @@ function extractQueryDatesFromText(rawText) {
     if (mo && dy >= 1 && dy <= 31) found.add(`${yr}-${String(mo).padStart(2, '0')}-${String(dy).padStart(2, '0')}`);
   }
 
-  // 4. Relative Hindi/English words (Past & Future aware!)
-  if (/(आज|today)/i.test(low) && !found.size) found.add(todayStr(0));
-  if (/(yesterday|बीता कल|बीते कल|कल\s+कौन.*(?:थे|था|लगे|लगी|हुई)|कल\s+के\s+केस)/i.test(low)) found.add(todayStr(-1));
-  else if (/(tomorrow|आने वाला कल|कल\s+कौन.*(?:हैं|होंगे|लगेंगे|लगेगी))/i.test(low)) found.add(todayStr(1));
-  if (/(परसों.*(?:थे|था|लगे)|day before yesterday)/i.test(low)) found.add(todayStr(-2));
-  else if (/(परसों.*(?:हैं|होंगे|लगेंगे)|day after tomorrow)/i.test(low)) found.add(todayStr(2));
+  // 4. Relative past/future N days: "पिछले 7 दिन", "last 7 days", "अगले 10 दिन"
+  const pastN = txt.match(/(?:पिछले|बीते|last|past)\s*(\d{1,2})\s*(?:दिन|दिनों|days?)/i);
+  if (pastN) {
+    const n = Math.min(31, Math.max(1, Number(pastN[1])));
+    for (let i = n; i >= 1; i--) found.add(todayStr(-i));
+  }
+  const nextN = txt.match(/(?:आने वाले|अगले|आगामी|next|upcoming)\s*(\d{1,2})\s*(?:दिन|दिनों|days?)/i);
+  if (nextN) {
+    const n = Math.min(31, Math.max(1, Number(nextN[1])));
+    for (let i = 0; i < n; i++) found.add(todayStr(i));
+  }
+
+  // 5. Relative single days (Today / Yesterday / Tomorrow / Day Before / Day After)
+  if (!found.size) {
+    if (/(आज|today)/i.test(low)) found.add(todayStr(0));
+    if (/(yesterday|बीता कल|बीते कल|कल.*(?:थे|था|लगे|लगी|हुए|हुई)|कल\s+के\s+(?:केस|मुकदमे))/i.test(low)) found.add(todayStr(-1));
+    else if (/(tomorrow|आने वाला कल|कल.*(?:हैं|होंगे|लगेंगे|लगेगी|होगा)|कल\s+की\s+पेशी)/i.test(low)) found.add(todayStr(1));
+    if (/(परसों.*(?:थे|था|लगे)|day before yesterday)/i.test(low)) found.add(todayStr(-2));
+    else if (/(परसों.*(?:हैं|होंगे|लगेंगे)|day after tomorrow)/i.test(low)) found.add(todayStr(2));
+  }
 
   return [...found].sort();
 }
 
-// COMPLETE CHAMBER DATABASE SEARCH BY EXACT DATE (SCANS CURRENT DATE + ALL PAST HISTORY + DISPOSAL + AUDIT LOG!)
+function extractWholeMonthQuery(rawText) {
+  const txt = convertDevanagariDigits(rawText);
+  const monthKeys = Object.keys(AI_MONTH_MAP).sort((a, b) => b.length - a.length).join('|');
+  const m = txt.match(new RegExp(`(${monthKeys})(?:\\s*,?\\s*(20\\d{2}))?`, 'i'));
+  if (!m) return null;
+  const mo = AI_MONTH_MAP[m[1].toLowerCase()];
+  const yr = m[2] ? Number(m[2]) : new Date().getFullYear();
+  if (!mo) return null;
+  return `${yr}-${String(mo).padStart(2, '0')}`;
+}
+
+// COMPLETE CHAMBER DATABASE SEARCH BY EXACT DATE (SCANS CURRENT DATE + ALL PAST HISTORY + DISPOSAL + CREATED DATE + AUDIT LOG!)
 function findAllCasesForDate(isoDate) {
   const hits = [];
   for (const t of tasks) {
     const matchedReasons = [];
     if (t.date === isoDate) {
-      matchedReasons.push(`वर्तमान/नियत तिथि (${t.stage || 'पेशी'})`);
+      matchedReasons.push(`नियत तिथि (${t.stage || 'पेशी'})`);
     }
     if (Array.isArray(t.history)) {
-      const hMatches = t.history.filter(h => h && h.date === isoDate);
-      hMatches.forEach(h => {
-        matchedReasons.push(`इतिहास रिकॉर्ड: ${h.stage || 'पेशी'}${h.orderSummary ? ' — ' + h.orderSummary : ''}`);
+      t.history.filter(h => h && h.date === isoDate).forEach(h => {
+        matchedReasons.push(`इतिहास: ${h.stage || 'पेशी'}${h.orderSummary ? ' — ' + h.orderSummary : ''}`);
       });
     }
     if (t.disposalDate === isoDate) {
       matchedReasons.push(`⚖️ निस्तारित (${t.disposalType || 'Disposed'})`);
     }
-    // Check if case was originally created/entered on this date (from timestamp ID)
     if (!matchedReasons.length && t.id && Number(t.id) > 1500000000000) {
       try {
         if (formatDateObj(new Date(Number(t.id))) === isoDate && t.type === 'court') {
-          matchedReasons.push(`इस तिथि को डायरी में दर्ज (वर्तमान तारीख: ${niceDate(t.date)})`);
+          matchedReasons.push(`इस तिथि को डायरी में दर्ज (मौजूदा तारीख: ${niceDate(t.date)})`);
         }
       } catch (e) {}
     }
@@ -4902,7 +5001,6 @@ function findAllCasesForDate(isoDate) {
       hits.push({ task: t, reasons: [...new Set(matchedReasons)] });
     }
   }
-  // Also gather permanentAuditLog case actions from that exact date
   const auditHits = getAllUnifiedPermanentEvents().filter(ev => ev.at && formatDateObj(new Date(ev.at)) === isoDate);
   return { hits, auditHits };
 }
@@ -4910,68 +5008,164 @@ function findAllCasesForDate(isoDate) {
 async function tryLocalCommand(text) {
   const raw = (text || '').trim(), low = raw.toLowerCase();
 
-  // 1. Instant IPC <-> BNS / CrPC <-> BNSS / IEA <-> BSA lookup
+  // 1. Instant IPC <-> BNS / CrPC <-> BNSS / IEA <-> BSA lookup (even inside full Hindi sentences!)
   const secMatch = low.match(/\b(ipc|bns|crpc|bnss|iea|bsa)\s*(\d+[a-z]?)\b/i);
-  if (secMatch && raw.length < 40) {
-    const key = (secMatch[1] + ' ' + secMatch[2]).toLowerCase(), hits = SECTION_CONVERTER.filter(r => `${r[0]} ${r[1]}`.toLowerCase().includes(key));
-    if (hits.length) return { handled: true, reply: 'धारा संदर्भ (Instant):\n\n' + hits.map(h => `• ${h[0]}  ⇄  ${h[1]}\n  ${h[2]}`).join('\n\n') };
+  if (secMatch && raw.length < 95 && !/(केस|मुकदमा|तारीख|जोड़|अपडेट|case|add|update)/i.test(raw)) {
+    const key = (secMatch[1] + ' ' + secMatch[2]).toLowerCase();
+    const hits = SECTION_CONVERTER.filter(r => `${r[0]} ${r[1]}`.toLowerCase().includes(key));
+    if (hits.length) {
+      const txt = '⚖️ धारा संदर्भ (Instant):\n\n' + hits.map(h => `• ${h[0]}  ⇄  ${h[1]}\n  ${h[2]}`).join('\n\n');
+      return { handled: true, reply: txt, html: escapeHtml(txt).replace(/\n/g, '<br>') };
+    }
   }
 
-  // 2. INSTANT EXACT DATE-WISE CASE & HISTORY LOOKUP (PAST, PRESENT & FUTURE — ZERO HALLUCINATION!)
-  const isActionMutation = /(जोड़ो|जोड़ दो|डाल दो|अपडेट करो|बदलो|भर दो|सेव करो|डिस्पोज|रिमाइंडर लगा|add|update|set|fix|remind|dispose)/i.test(raw);
-  const queryDates = extractQueryDatesFromText(raw);
-  const isDateQuery = queryDates.length > 0 && !isActionMutation && /(मुकदमे|मुकदमा|केस|पेशी|लिस्ट|सूची|लगे|लगी|थे|था|हैं|होगा|होंगे|कौन|history|इतिहास|cases|hearing|list|show|बताओ|प्रदान)/i.test(raw);
+  // 2. INSTANT FREE OFFLINE DATE UPDATE COMMAND (e.g. "State vs Ramesh की अगली तारीख 15 दिसंबर 2026 कर दो")
+  const isUpdateDateCmd = /(अगली तारीख|तारीख.*(?:कर दो|अपडेट|बदल|भर|सेट|fix|update|change)|next date)/i.test(raw);
+  const extractedDates = extractQueryDatesFromText(raw);
+  if (isUpdateDateCmd && extractedDates.length === 1 && hasPerm('act_update_date')) {
+    const targetIso = extractedDates[0];
+    // Find best matching active case in user text
+    let bestCase = null, bestScore = 0;
+    for (const c of tasks.filter(x => x.type === 'court')) {
+      const words = cleanSearchTokenStr(`${c.title} ${c.person || ''} ${c.caseNo || ''}`).split(' ').filter(w => w.length >= 3);
+      let sc = 0;
+      const lowRaw = cleanSearchTokenStr(raw);
+      if (c.title && lowRaw.includes(cleanSearchTokenStr(c.title))) sc += 100;
+      if (c.caseNo && lowRaw.includes(cleanSearchTokenStr(c.caseNo))) sc += 90;
+      words.forEach(w => { if (lowRaw.includes(w)) sc += 18; });
+      if (sc > bestScore) { bestScore = sc; bestCase = c; }
+    }
+    if (bestCase && bestScore >= 18) {
+      ensureCaseSecurityKeys(bestCase);
+      bestCase.history = bestCase.history || [];
+      bestCase.history.push({ date: targetIso, stage: bestCase.stage || 'Updated via AI Junior' });
+      bestCase.date = targetIso;
+      bestCase.status = 'pending';
+      storeSet('sarthi_v3_tasks', tasks);
+      renderDashboard(); renderDemandAndQueues(); render7DayCourtPreview(); renderDiary();
+      await syncRemindersToSW();
+      recordPrincipalAudit('case', `AI से तारीख बदली: ${bestCase.title} → ${niceDate(targetIso)}`, bestCase.id, bestCase.title);
+      autoSyncToCloud(bestCase.id, null, { type: 'date_update', caseTitle: bestCase.title, date: targetIso, stage: bestCase.stage || '', at: new Date().toISOString() });
+      const msg = `✔ अगली तारीख अपडेट + क्लाइंट पोर्टल लाइव सिंक हो गया!`;
+      return {
+        handled: true,
+        reply: `${msg}\n${bestCase.title} → ${niceHindiFullDate(targetIso)}`,
+        html: `<b>${msg}</b>${buildAiInteractiveCaseCardHtml(bestCase, 'नई नियत तिथि: ' + niceHindiFullDate(targetIso))}`
+      };
+    }
+  }
 
-  if (isDateQuery) {
-    const sections = [];
-    for (const iso of queryDates) {
+  // 3. INSTANT FREE EXACT DATE-WISE / MULTI-DATE / RANGE CASE & HISTORY LOOKUP (PAST, PRESENT & FUTURE — ZERO HALLUCINATION!)
+  const isMutationVerb = /(जोड़ो|जोड़ दो|डाल दो|अपडेट करो|बदलो|भर दो|सेव करो|डिस्पोज करो|रिमाइंडर लगा|add case|create|remind me)/i.test(raw);
+  if (extractedDates.length > 0 && !isMutationVerb) {
+    let htmlParts = [];
+    let plainParts = [];
+    let totalFound = 0;
+
+    for (const iso of extractedDates) {
       const { hits, auditHits } = findAllCasesForDate(iso);
-      let blk = `📅 ${niceHindiFullDate(iso)} (${niceDate(iso)}):\n`;
+      totalFound += hits.length;
+      if (extractedDates.length > 4 && !hits.length && !auditHits.length) continue;
+
+      let secHtml = `<div style="margin-top:8px;"><b style="color:var(--primary);">📅 ${niceHindiFullDate(iso)} (${niceDate(iso)}) — ${hits.length} मुकदमे</b>`;
+      let secPlain = `📅 ${niceHindiFullDate(iso)} (${hits.length} मुकदमे):`;
       if (hits.length) {
-        blk += hits.map((item, idx) => {
-          const c = item.task;
-          const statusTag = c.status === 'disposed' ? ' [⚖️ Disposed]' : (c.status === 'done' ? ' [Completed]' : ` [वर्तमान अगली तारीख: ${niceDate(c.date)}]`);
-          return `${idx + 1}. ${c.title}${c.caseNo ? ' (' + c.caseNo + ')' : ''}${statusTag}\n   कोर्ट: ${c.court || '-'} | धारा: ${c.section || '-'} | पक्षकार: ${c.person || '-'}\n   विवरण: ${item.reasons.join(' • ')}`;
-        }).join('\n\n');
+        secHtml += hits.map(h => buildAiInteractiveCaseCardHtml(h.task, h.reasons.join(' • '))).join('');
+        secPlain += '\n' + hits.map((h, i) => `${i + 1}. ${h.task.title} (${h.task.court || '-'}) — ${h.reasons.join(' | ')}`).join('\n');
       } else {
-        blk += '• इस तारीख पर डायरी या हिस्ट्री में कोई मुकदमा दर्ज नहीं मिला।';
+        secHtml += `<div style="font-size:0.84rem; color:var(--muted); margin-top:4px;">• इस तारीख पर डायरी व इतिहास में कोई मुकदमा दर्ज नहीं मिला।</div>`;
+        secPlain += '\n• कोई मुकदमा दर्ज नहीं मिला।';
       }
       if (auditHits.length) {
-        blk += `\n\n📝 इस दिन की अन्य चैंबर गतिविधियाँ (${auditHits.length}):\n` +
-          auditHits.slice(0, 6).map(a => `• [${fmtShortStamp(a.at)}] ${a.actorName}: ${a.summary}`).join('\n');
+        secHtml += `<div style="font-size:0.79rem; color:var(--muted); margin-top:6px;"><b>📝 चैंबर गतिविधि लॉग (${auditHits.length}):</b><br>` +
+          auditHits.slice(0, 5).map(a => `• [${fmtShortStamp(a.at)}] <b>${escapeHtml(a.actorName)}</b>: ${escapeHtml(a.summary)}`).join('<br>') + `</div>`;
       }
-      sections.push(blk);
+      secHtml += `</div>`;
+      htmlParts.push(secHtml);
+      plainParts.push(secPlain);
     }
-    return { handled: true, reply: `संपूर्ण तिथिवार केस व इतिहास रिपोर्ट (भूतकाल/वर्तमान/भविष्य):\n\n` + sections.join('\n\n━━━━━━━━━━━━━━━━━━\n\n') };
+
+    if (!htmlParts.length) {
+      const emptyTxt = `चुनी गई तिथियों (${niceDate(extractedDates[0])} से ${niceDate(extractedDates[extractedDates.length - 1])}) में डायरी व इतिहास में कोई मुकदमा दर्ज नहीं मिला।`;
+      return { handled: true, reply: emptyTxt, html: `<b>📅 तिथिवार रिपोर्ट</b><br>${escapeHtml(emptyTxt)}` };
+    }
+    const hdr = `<b>⚡ तिथिवार संपूर्ण केस व इतिहास रिपोर्ट (${totalFound} मुकदमे मिले):</b>`;
+    return { handled: true, reply: plainParts.join('\n\n'), html: hdr + htmlParts.join('<hr style="border:none;border-top:1px dashed var(--border);margin:10px 0;">') };
   }
 
-  // 3. Disposed Cases Instant List
-  if (/(disposed|डिस्पोज|निस्तारित)/i.test(low) && /(लिस्ट|list|show|दिखा|बता|कौन)/i.test(low) && !isActionMutation) {
+  // 4. WHOLE MONTH CASE QUERY (e.g., "दिसंबर 2026 के सभी मुकदमे दिखाओ")
+  const wholeYm = !isMutationVerb && /(मुकदमे|मुकदमा|केस|पेशी|लिस्ट|सूची|cases|list|show|बताओ|दिखाओ)/i.test(raw) ? extractWholeMonthQuery(raw) : null;
+  if (wholeYm) {
+    const mHits = tasks.filter(t => (t.date || '').startsWith(wholeYm) || (t.disposalDate || '').startsWith(wholeYm) || (Array.isArray(t.history) && t.history.some(h => h && (h.date || '').startsWith(wholeYm))))
+      .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+    const hdr = `<b>📅 माह ${wholeYm} के संपूर्ण मुकदमे (${mHits.length}):</b>`;
+    const bodyHtml = mHits.length
+      ? mHits.slice(0, 25).map(c => buildAiInteractiveCaseCardHtml(c)).join('')
+      : `<div style="margin-top:6px; color:var(--muted);">इस माह (${wholeYm}) में कोई मुकदमा दर्ज नहीं मिला।</div>`;
+    return { handled: true, reply: `माह ${wholeYm}: ${mHits.length} मुकदमे`, html: hdr + bodyHtml };
+  }
+
+  // 5. PENDING DATE DEMAND / OVERDUE CASES
+  if (/(तारीख बाकी|पेंडिंग तारीख|छूटी तारीख|overdue|pending date|date demand)/i.test(low)) {
+    const pend = tasks.filter(isDateUpdatePending).sort((a, b) => a.date.localeCompare(b.date));
+    const hdr = `<b>🔴 अगली तारीख भरना बाकी (${pend.length} फाइलें):</b>`;
+    return {
+      handled: true,
+      reply: `तारीख बाकी: ${pend.length} फाइलें`,
+      html: hdr + (pend.length ? pend.map(c => buildAiInteractiveCaseCardHtml(c, 'पिछली तारीख: ' + niceDate(c.date))).join('') : '<div style="margin-top:5px;">सभी मुकदमों की तारीखें अपडेटेड हैं ✔</div>')
+    };
+  }
+
+  // 6. DISPOSED CASES LIST
+  if (/(disposed|डिस्पोज|निस्तारित)/i.test(low) && !isMutationVerb) {
     const disp = tasks.filter(t => t.status === 'disposed' || t.disposed);
-    return { handled: true, reply: disp.length ? `⚖️ निस्तारित मुकदमों की सूची (${disp.length}):\n\n` + disp.map((c, i) => `${i + 1}. ${c.title} (${c.court || '-'})\n   परिणाम: ${c.disposalType || 'Disposed'} • तिथि: ${niceDate(c.disposalDate || c.date)}${c.disposalNotes ? '\n   आदेश: ' + c.disposalNotes : ''}`).join('\n\n') : 'अभी कोई मुकदमा डिस्पोज़ (Disposed) श्रेणी में दर्ज नहीं है।' };
+    const hdr = `<b>⚖️ निस्तारित मुकदमे (${disp.length}):</b>`;
+    return {
+      handled: true,
+      reply: `निस्तारित मुकदमे: ${disp.length}`,
+      html: hdr + (disp.length ? disp.map(c => buildAiInteractiveCaseCardHtml(c, `${c.disposalType || 'Disposed'} • ${niceDate(c.disposalDate || c.date)}`)).join('') : '<div style="margin-top:5px;">अभी कोई मुकदमा Disposed श्रेणी में नहीं है।</div>')
+    };
   }
 
-  // 4. Upcoming 7 Working Days Cause List
-  if ((low.includes('7') || low.includes('cause list') || low.includes('सूची')) && (low.includes('show') || low.includes('list') || low.includes('दिखा') || low.includes('बता')) && !queryDates.length) {
-    const cases = getUpcoming7WorkdayCourtCases();
-    return { handled: true, reply: cases.length ? 'आगामी 7 कार्य-दिवस कोर्ट सूची:\n\n' + cases.map((c, i) => `${i + 1}. ${c.title} (${c.court || 'Court'})\n   ${niceDate(c.date)} • ${formatTime12(c.time)}`).join('\n\n') : 'आगामी 7 कार्य-दिवसों में अभी कोई कोर्ट तारीख दर्ज नहीं है।' };
+  // 7. TOTAL / ALL ACTIVE CASES SUMMARY
+  if (/(कुल कितने केस|कुल मुकदमे|सभी केस|all cases|how many cases|kitne case|कितने मुकदमे)/i.test(low)) {
+    const act = tasks.filter(t => t.type === 'court' && t.status === 'pending');
+    const disp = tasks.filter(t => t.status === 'disposed' || t.disposed);
+    const done = tasks.filter(t => t.status === 'done');
+    const todayCnt = act.filter(t => t.date === todayStr(0)).length;
+    const hdr = `<b>📊 चैंबर केस सारांश:</b><br>• कुल सक्रिय कोर्ट केस: <b>${act.length}</b><br>• आज की पेशियाँ: <b>${todayCnt}</b><br>• निस्तारित (Disposed): <b>${disp.length}</b> • पूर्ण: <b>${done.length}</b>`;
+    const sample = act.slice(0, 8).map(c => buildAiInteractiveCaseCardHtml(c)).join('');
+    return { handled: true, reply: `सक्रिय केस: ${act.length}, आज: ${todayCnt}, निस्तारित: ${disp.length}`, html: hdr + sample };
   }
 
-  // 5. Chamber Cash & Expense Received Summary (No red aggregate due!)
-  if ((low.includes('chamber cash') || low.includes('चैंबर कैश') || low.includes('fee') || low.includes('फीस') || low.includes('expense') || low.includes('एक्सपेंस') || low.includes('हिसाब')) && (low.includes('show') || low.includes('summary') || low.includes('दिखा') || low.includes('बता')) && !/\d{2,}|भर|अपडेट|जमा|तय|किश्त|add|set|update|paid|receive/i.test(raw)) {
+  // 8. CHAMBER CASH & EXPENSE RECEIVED SUMMARY (AND INDIVIDUAL CLIENT FEE LOOKUP!)
+  if ((low.includes('chamber cash') || low.includes('चैंबर कैश') || low.includes('fee') || low.includes('फीस') || low.includes('expense') || low.includes('एक्सपेंस') || low.includes('हिसाब')) && !isMutationVerb && !/\d{3,}/.test(raw)) {
+    // Check if asking about a specific client's fee
+    const specificFees = feeLedger.filter(f => {
+      const nm = cleanSearchTokenStr(f.miscDetail || f.client);
+      return nm.length >= 3 && cleanSearchTokenStr(raw).includes(nm);
+    });
+    if (specificFees.length) {
+      const txt = specificFees.map(f => {
+        const due = Math.max(0, Number(f.totalFee || 0) - Number(f.receivedFee || 0));
+        return `• <b>${escapeHtml(f.miscDetail || f.client)}</b><br>तय फीस: ₹${Number(f.totalFee || 0).toLocaleString('en-IN')} | जमा: <b style="color:var(--ok);">₹${Number(f.receivedFee || 0).toLocaleString('en-IN')}</b> | बकाया: <b style="color:${due > 0 ? 'var(--danger)' : 'var(--ok)'};">₹${due.toLocaleString('en-IN')}</b>`;
+      }).join('<br><br>');
+      return { handled: true, reply: txt.replace(/<[^>]+>/g, ''), html: `<b>💰 क्लाइंट फीस विवरण:</b><br><br>${txt}` };
+    }
     const tot = getAccountTotals();
     const cbIn = cashbook.filter(c => c.type === 'in').reduce((s, c) => s + Number(c.amount || 0), 0);
     const cbOut = cashbook.filter(c => c.type === 'out').reduce((s, c) => s + Number(c.amount || 0), 0);
     const netCash = (tot.feeRec + cbIn) - cbOut;
     const perClient = feeLedger.slice(0, 12).map(f => {
       const d = Math.max(0, Number(f.totalFee || 0) - Number(f.receivedFee || 0));
-      return `• ${f.miscDetail || f.client}: जमा ₹${Number(f.receivedFee || 0).toLocaleString('en-IN')} / तय ₹${Number(f.totalFee || 0).toLocaleString('en-IN')}${d > 0 ? ` (बकाया ₹${d.toLocaleString('en-IN')})` : ' (पूर्ण)'}`;
-    }).join('\n');
-    return { handled: true, reply: `चैंबर कैश व एक्सपेंस प्राप्त सारांश:\n• चैंबर कैश (Net): ₹${netCash.toLocaleString('en-IN')}\n• कुल प्राप्त फीस + आमदनी: ₹${(tot.feeRec + cbIn).toLocaleString('en-IN')}\n• दफ़्तर खर्चा: ₹${cbOut.toLocaleString('en-IN')}\n• एक्सपेंस प्राप्त (Expense Received): ₹${tot.expRec.toLocaleString('en-IN')}${perClient ? '\n\nप्रत्येक क्लाइंट का फीस विवरण:\n' + perClient : ''}` };
+      return `• <b>${escapeHtml(f.miscDetail || f.client)}</b>: जमा ₹${Number(f.receivedFee || 0).toLocaleString('en-IN')} / तय ₹${Number(f.totalFee || 0).toLocaleString('en-IN')}${d > 0 ? ` (<b style="color:var(--danger);">बकाया ₹${d.toLocaleString('en-IN')}</b>)` : ' (पूर्ण)'}`;
+    }).join('<br>');
+    const outHtml = `<b>💰 चैंबर कैश व एक्सपेंस प्राप्त सारांश:</b><br>• <b>चैंबर कैश (Net):</b> ₹${netCash.toLocaleString('en-IN')}<br>• कुल प्राप्त फीस + आमदनी: ₹${(tot.feeRec + cbIn).toLocaleString('en-IN')}<br>• दफ़्तर खर्चा: ₹${cbOut.toLocaleString('en-IN')}<br>• <b>एक्सपेंस प्राप्त (Expense Received):</b> ₹${tot.expRec.toLocaleString('en-IN')}${perClient ? '<br><br><b>प्रत्येक क्लाइंट का फीस विवरण:</b><br>' + perClient : ''}`;
+    return { handled: true, reply: outHtml.replace(/<[^>]+>/g, '\n'), html: outHtml };
   }
 
-  // 6. Instant Reminder Creation
-  if (/(remind|रिमाइंडर|याद दिला|अलार्म|दवाई)/i.test(raw) && !low.includes('show') && !low.includes('दिखा') && raw.length < 150) {
+  // 9. INSTANT REMINDER CREATION
+  if (/(remind|रिमाइंडर|याद दिला|अलार्म|दवाई)/i.test(raw) && !low.includes('show') && !low.includes('दिखा') && raw.length < 160) {
     const perm = await ensureNotificationPermission(true), isDaily = /(daily|every day|रोज|रोज़|प्रतिदिन|हर दिन)/i.test(raw), isTmrw = /(tomorrow|कल)/i.test(raw);
     let dateVal = isTmrw ? todayStr(1) : todayStr(0), timeStr = '';
     const relMinM = raw.match(/(?:in\s+)?(\d{1,3})\s*(?:minutes?|mins?|मिनट)\s*(?:बाद|baad|later)?/i), hiTimeM = raw.match(/(\d{1,2})\s*बजकर\s*(\d{1,2})\s*मिनट/i), stdTimeM = raw.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm|बजे)?/i);
@@ -4991,26 +5185,47 @@ async function tryLocalCommand(text) {
     const newId = Date.now();
     tasks.push({ id: newId, type: typeVal, repeat: isDaily ? 'daily' : 'once', title: cleanTitle, court: '', stage: '', date: dateVal, time: timeStr, person: '', phone: '', status: 'pending', lastCompletedDate: null, history: [{ date: dateVal, stage: 'Instant Reminder' }] });
     storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDemandAndQueues(); renderDiary(); await syncRemindersToSW(); autoSyncToCloud();
-    return { handled: true, taskId: newId, needPerm: perm !== 'granted', reply: `रिमाइंडर सहेजा गया!\n• कार्य: ${cleanTitle}\n• तारीख: ${niceDate(dateVal)}\n• समय: ${formatTime12(timeStr)}${isDaily ? ' (रोज़ाना)' : ''}\n• स्थिति: ${perm === 'granted' ? 'फोन ड्रॉप-डाउन नोटिफिकेशन + मंदिर की घंटी सेट।' : 'कृपया नीचे "Enable Notifications" दबाएँ।'}` };
+    const reply = `रिमाइंडर सहेजा गया!\n• कार्य: ${cleanTitle}\n• तारीख: ${niceDate(dateVal)}\n• समय: ${formatTime12(timeStr)}${isDaily ? ' (रोज़ाना)' : ''}\n• स्थिति: ${perm === 'granted' ? 'फोन ड्रॉप-डाउन नोटिफिकेशन + मंदिर की घंटी सेट।' : 'कृपया नीचे "Enable Notifications" दबाएँ।'}`;
+    return { handled: true, taskId: newId, needPerm: perm !== 'granted', reply, html: escapeHtml(reply).replace(/\n/g, '<br>') };
   }
+
+  // 10. FREE INSTANT CASE / CLIENT / COURT / SECTION NATURAL LOOKUP (WORKS EVEN WITHOUT CLOUD API KEY!)
+  if (!isMutationVerb && raw.length >= 2) {
+    const cleanQ = cleanSearchTokenStr(raw)
+      .replace(/\b(case|cases|status|detail|details|show|find|list|tell|court|section|ke|ka|ki|mein|me|kya|hai|hain|batao|dikhao|मुकदमा|मुकदमे|केस|का|की|के|में|क्या|है|हैं|बताओ|दिखाओ|स्टेटस|विवरण|कोर्ट|धारा|कब)\b/gi, ' ')
+      .replace(/\s+/g, ' ').trim();
+    if (cleanQ.length >= 2) {
+      const matched = tasks.map(t => ({ t, s: scoreTaskSearch(t, cleanQ) })).filter(x => x.s >= 25).sort((a, b) => b.s - a.s);
+      if (matched.length > 0 && (!cleanKey(settings.apiKey) && !cleanKey(settings.groqKey) || /(स्टेटस|विवरण|तारीख|कब|दिखाओ|बताओ|status|detail|date|court|find|show)/i.test(raw))) {
+        const top = matched.slice(0, 8);
+        const hdr = `<b>⚡ "${escapeHtml(cleanQ)}" से जुड़े ${matched.length} मुकदमे मिले:</b>`;
+        return {
+          handled: true,
+          reply: top.map(x => `${x.t.title} (${niceDate(x.t.date)})`).join('\n'),
+          html: hdr + top.map(x => buildAiInteractiveCaseCardHtml(x.t)).join('')
+        };
+      }
+    }
+  }
+
   return { handled: false };
 }
 
 function renderChatHistory() {
   const box = document.getElementById('chatBox');
+  if (!box) return;
   if (!chatHistory.length) {
-    box.innerHTML = `<div class="msg msg-bot"><b>ASR Smart Junior — Senior Chamber AI (Unlimited History)</b> तैयार है।<br><br>आप भूतकाल (Past), वर्तमान (Present) या भविष्य (Future) — कुछ भी पूछें या कोई भी काम करवाएँ:<br>• <i>"1 दिसंबर 2026 और 2 दिसंबर 2026 को कौन-कौन से मुकदमे लगे थे?"</i><br>• <i>"State vs Ramlal की अगली तारीख 15 दिसंबर और धारा 103 BNS अपडेट करो"</i><br>• <i>"State vs Ramlal का डिस्पोजल (Acquitted) दर्ज करो"</i><br>• <i>"चैंबर कैश और एक्सपेंस प्राप्त का हिसाब बताओ"</i></div>`;
+    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior (100% Free Instant + Cloud AI)</b> तैयार है।<br><br>आप भूतकाल, वर्तमान या भविष्य — कुछ भी सीधे पूछें या आदेश दें:<br>• <i>"1 दिसंबर 2026 और 2 दिसंबर 2026 को कौन-कौन से मुकदमे लगे थे?"</i><br>• <i>"पिछले 7 दिन में कौन से केस थे?"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर 2026 कर दो"</i><br>• <i>"चैंबर कैश और एक्सपेंस प्राप्त का हिसाब बताओ"</i></div>`;
     return;
   }
-  // UNLIMITED CHAT HISTORY — NEVER TRUNCATED!
   box.innerHTML = chatHistory.map(m => {
     let tools = '';
     if (m.role === 'bot' && m.waHref) tools += `<a class="btn btn-wa btn-sm" href="${m.waHref}" target="_blank">${SVG.wa} Send WhatsApp</a>`;
     if (m.role === 'bot' && m.taskId) tools += `<button class="btn btn-outline btn-sm" onclick="addTaskToGoogleCal(${m.taskId})">${SVG.bell} Lock-Screen Alarm</button>`;
     if (m.role === 'bot' && m.needPerm) tools += `<button class="btn btn-primary btn-sm" onclick="testPhoneNotification()">Enable Notifications</button>`;
-    return `<div class="msg ${m.role === 'user' ? 'msg-user' : 'msg-bot'}">${m.html}${tools ? `<div class="msg-tools">${tools}</div>` : ''}</div>`;
+    return `<div class="msg ${m.role === 'user' ? 'msg-user' : 'msg-bot'}">${m.html || escapeHtml(m.plain || '')}${tools ? `<div class="msg-tools">${tools}</div>` : ''}</div>`;
   }).join('');
-  box.scrollTop = box.scrollHeight;
+  requestAnimationFrame(() => { box.scrollTop = box.scrollHeight; });
 }
 function clearChatHistory() { if (!confirm('क्या आप चैट हिस्ट्री को डिलीट करना चाहते हैं?')) return; chatHistory = []; storeSet('sarthi_v3_chat', chatHistory); renderChatHistory(); }
 
@@ -5124,30 +5339,60 @@ function upsertFeeFromAI(feeObj, newlyCreatedCaseMap = null) {
 
 async function sendChat(audioPart = null, displayLabel = null) {
   if (!requirePerm('act_use_ai')) return;
-  const userText = (displayLabel || '').trim(); if (!userText && !audioPart) return;
-  chatHistory.push({ role: 'user', html: escapeHtml(userText || 'Voice Command'), plain: userText || 'Voice Command' });
+  const userText = (displayLabel || '').trim();
+  if (!userText && !audioPart) return;
+
+  // STEP 1: IMMEDIATELY RENDER USER QUESTION SO IT IS ALWAYS 100% VISIBLE!
+  chatHistory.push({ role: 'user', html: escapeHtml(userText || '🎙 Voice Command'), plain: userText || 'Voice Command' });
   storeSet('sarthi_v3_chat', chatHistory);
   renderChatHistory();
+
   const st = document.getElementById('chatStatus');
-  if (!audioPart) {
-    const localRes = await tryLocalCommand(userText);
-    if (localRes.handled) {
-      chatHistory.push({ role: 'bot', html: escapeHtml(localRes.reply).replace(/\n/g, '<br>'), plain: localRes.reply, taskId: localRes.taskId || null, needPerm: Boolean(localRes.needPerm) });
-      storeSet('sarthi_v3_chat', chatHistory);
-      renderChatHistory();
-      st.textContent = 'तुरंत सटीक उत्तर (100% डेटाबेस से)।';
-      return;
+  if (st) st.textContent = 'प्रोसेस हो रहा है...';
+
+  // STEP 2: RUN ULTRA-FAST 100% FREE LOCAL INTELLIGENCE ENGINE INSIDE SAFE TRY/CATCH!
+  try {
+    if (!audioPart) {
+      const localRes = await tryLocalCommand(userText);
+      if (localRes && localRes.handled) {
+        chatHistory.push({
+          role: 'bot',
+          html: localRes.html || escapeHtml(localRes.reply || 'Done!').replace(/\n/g, '<br>'),
+          plain: localRes.reply || '',
+          taskId: localRes.taskId || null,
+          needPerm: Boolean(localRes.needPerm)
+        });
+        storeSet('sarthi_v3_chat', chatHistory);
+        renderChatHistory();
+        if (st) st.textContent = '⚡ तुरंत सटीक उत्तर (100% Free Local Chamber Engine)';
+        return;
+      }
     }
+  } catch (localErr) {
+    // Fall through cleanly to Cloud AI if local parser hit any edge case
   }
+
+  // STEP 3: IF NO CLOUD KEY IS SAVED, GIVE HELPFUL FREE CHAMBER RESPONSE INSTEAD OF DEAD SILENCE!
+  if (!cleanKey(settings.apiKey) && !cleanKey(settings.groqKey)) {
+    const helpHtml = `<b>✦ ऑफलाइन फ्री चैंबर AI सक्रिय है:</b><br>मैंने आपकी डायरी चेक की। इस प्रश्न के लिए कोई सीधा केस/तारीख नहीं मिली। आप सीधे ये काम मुफ्त में बोल/लिख सकते हैं:<br>• <i>"1 दिसंबर 2026 और 2 दिसंबर 2026 को कौन से मुकदमे थे?"</i><br>• <i>"पिछले 7 दिन के केस दिखाओ"</i> या <i>"दिसंबर 2026 के सभी केस"</i><br>• <i>"[केस नाम] की अगली तारीख 18 दिसंबर 2026 कर दो"</i><br>• <i>"चैंबर कैश / एक्सपेंस प्राप्त / IPC 420 / Disposed केस"</i><br><br><small style="color:var(--muted);">विस्तृत कानूनी ड्राफ्टिंग व मुक्त-चर्चा के लिए Settings → Admin Vault में अपनी मुफ्त Google/Groq Key जोड़ें।</small>`;
+    chatHistory.push({ role: 'bot', html: helpHtml, plain: 'Local Chamber AI Help' });
+    storeSet('sarthi_v3_chat', chatHistory);
+    renderChatHistory();
+    if (st) st.textContent = 'Free Offline Mode Active.';
+    return;
+  }
+
+  // STEP 4: STREAMING CLOUD AI WITH FULL PAST/PRESENT/FUTURE DATABASE CONTEXT!
   const box = document.getElementById('chatBox'), liveDiv = document.createElement('div');
-  liveDiv.className = 'msg msg-bot'; liveDiv.textContent = '...'; box.appendChild(liveDiv); box.scrollTop = box.scrollHeight; st.textContent = 'जवाब आ रहा है...';
+  liveDiv.className = 'msg msg-bot'; liveDiv.textContent = 'सोच रहा है...';
+  if (box) { box.appendChild(liveDiv); box.scrollTop = box.scrollHeight; }
+  if (st) st.textContent = 'जवाब आ रहा है...';
 
   const today = todayStr(0), tot = getAccountTotals(), isHindiInput = /[\u0900-\u097F]/.test(userText);
   const cbIn = cashbook.filter(c => c.type === 'in').reduce((s, c) => s + Number(c.amount || 0), 0);
   const cbOut = cashbook.filter(c => c.type === 'out').reduce((s, c) => s + Number(c.amount || 0), 0);
   const netChamberCash = (tot.feeRec + cbIn) - cbOut;
 
-  // FULL UNLIMITED CHAMBER KNOWLEDGE (ALL ACTIVE + COMPLETED + DISPOSED + ALL PAST HEARING DATES IN t.history!)
   const allCasesKnowledge = tasks.map(t => {
     const fSum = t.type === 'court' ? getFeeSummaryForCase(t) : null;
     const fTxt = fSum ? ` | Fee:Total ₹${fSum.feeTotal},Paid ₹${fSum.feeRec},Due ₹${fSum.feeDue}` : '';
@@ -5158,21 +5403,15 @@ async function sendChat(audioPart = null, displayLabel = null) {
     return `[ID:${t.id}|${t.status}|${t.type}] ${t.title} | Court:${t.court || '-'} | No:${t.caseNo || '-'} | Sec:${t.section || '-'} | PS:${t.policeStation || '-'} | Cr:${t.crimeNo || '-'} | Stage:${t.stage || '-'} | Date:${t.date} | Client:${t.person || '-'}(${t.phone || '-'})${fTxt}${dispTxt}${histDates}`;
   }).join('\n') || 'None';
 
-  // Multi-turn recent conversation context so AI remembers prior questions!
-  const recentConv = chatHistory.slice(-11, -1).map(m => `${m.role === 'user' ? 'ADVOCATE' : 'AI'}: ${String(m.plain || m.html.replace(/<[^>]+>/g, ' ')).slice(0, 260)}`).join('\n');
-
-  // Recent permanent activity log for past/present context
+  const recentConv = chatHistory.slice(-11, -1).map(m => `${m.role === 'user' ? 'ADVOCATE' : 'AI'}: ${String(m.plain || (m.html || '').replace(/<[^>]+>/g, ' ')).slice(0, 260)}`).join('\n');
   const recentAudit = getAllUnifiedPermanentEvents().slice(0, 25).map(e => `[${e.at.slice(0, 10)}] ${e.actorName}: ${e.summary}`).join('\n');
 
   const sysText = `You are "ASR Smart Junior", an exceptionally sharp, reliable Senior Legal Chamber AI for Adv. Ankur S. Rajvardhan (Rajvardhan & Associates, District & Sessions Court Muzaffarnagar & Jansath, UP).
 CRITICAL INTELLIGENCE RULES:
-1. You have COMPLETE access to PAST (history dates, past proceedings, disposed cases, audit logs), PRESENT (today's cases, chamber cash, fees, expenses received), and FUTURE (upcoming hearings, limitation, strategy). NEVER say "no case found" without checking BOTH Date AND PastDates:[...] of EVERY case below!
+1. You have COMPLETE access to PAST (history dates, past proceedings, disposed cases, audit logs), PRESENT (today's cases, chamber cash, fees, expenses received), and FUTURE (upcoming hearings, limitation, strategy). Check BOTH Date AND PastDates:[...] of EVERY case below!
 2. LANGUAGE FOR REPLY: ${isHindiInput ? 'Reply in crisp, sharp, practical Hindi (Devanagari).' : 'Mirror the user language clearly.'}
 3. LANGUAGE FOR DATABASE FIELDS: Inside <<<ACTION>>> JSON, ALL case fields (title, court, section, policeStation, crimeNo, caseNo, stage, person) MUST be in clean searchable ENGLISH.
-4. FEES & EXPENSE RULES:
-   - Never create duplicate cases when updating fees for an existing case.
-   - Expense entries default to status "paid" (Expense Received).
-   - You can also dispose cases via "dispose_cases".
+4. FEES & EXPENSE RULES: Never create duplicate cases when updating fees. Expenses default to status "paid" (Expense Received). You can also dispose cases via "dispose_cases".
 5. ADVOCATE-TO-CLIENT DIGNITY: Never write "Namaste" in notices/drafts; use formal "अधिकृत चैंबर सूचना — राजवर्धन एंड एसोसिएट्स".
 Today: ${today} (${niceDate(today)}).
 Chamber Cash (Net): ₹${netChamberCash} | Expense Received: ₹${tot.expRec}.
@@ -5189,7 +5428,7 @@ ONLY when the user asks to perform an action (add/update/dispose case, record fe
 
   try {
     const raw = await callCloudFast(sysText, audioPart ? 'Listen to the attached voice command and reply in the same language.' : userText, audioPart ? [audioPart] : [], (partial) => {
-      const visible = partial.split('<<<ACTION>>>')[0].trim(); if (visible) { liveDiv.textContent = visible; box.scrollTop = box.scrollHeight; }
+      const visible = partial.split('<<<ACTION>>>')[0].trim(); if (visible) { liveDiv.textContent = visible; if (box) box.scrollTop = box.scrollHeight; }
     });
     let displayTxt = raw, actionObj = null;
     const match = raw.match(/<<<ACTION>>>([\s\S]*?)<<<END>>>/);
@@ -5316,8 +5555,14 @@ ONLY when the user asks to perform an action (add/update/dispose case, record fe
     chatHistory.push({ role: 'bot', html, plain: displayTxt || 'Done!', waHref, taskId: addedTaskId });
     storeSet('sarthi_v3_chat', chatHistory);
     renderChatHistory();
-    st.textContent = 'तैयार है (Unlimited History Active)।';
-  } catch (e) { liveDiv.remove(); chatHistory.push({ role: 'bot', html: escapeHtml(e.message), plain: e.message }); renderChatHistory(); st.textContent = 'Settings में कनेक्शन जाँचें।'; }
+    if (st) st.textContent = 'तैयार है (Unlimited History Active)।';
+  } catch (e) {
+    liveDiv.remove();
+    chatHistory.push({ role: 'bot', html: escapeHtml(e.message || String(e)), plain: e.message || String(e) });
+    storeSet('sarthi_v3_chat', chatHistory);
+    renderChatHistory();
+    if (st) st.textContent = 'Settings में AI Key या इंटरनेट जाँचें।';
+  }
 }
 
 // Voice Recorder + Doc Scan
@@ -5617,7 +5862,7 @@ setTimeout(pollAllClientInboxes, 2000);
 
 
 // ============================================================================
-// 22. v32.0 ASSOCIATE ADVOCATE (सहयोगी अधिवक्ता) 100% GRANULAR RBAC & REAL-TIME ENGINE
+// 22. v33.0 ASSOCIATE ADVOCATE (सहयोगी अधिवक्ता) 100% GRANULAR RBAC & REAL-TIME ENGINE
 // ============================================================================
 function makeBlankPerms(val = false) {
   const out = {};
@@ -5891,7 +6136,7 @@ function buildAssociateInviteUrl(assoc) {
   const base = getBaseSiteUrl();
   if (isCloudConfigured() && assoc.gistId) {
     const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-    return `${base}index.html?v=32&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`;
+    return `${base}index.html?v=33&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`;
   }
   return '';
 }
@@ -5997,11 +6242,11 @@ function buildAssociateFilteredPayload(assoc) {
       // Attach pre-built live Client Portal URL ONLY if Associate has act_share_portal!
       if (p.act_share_portal && t.type === 'court') {
         if (t.clientGistId && t.channelId && t.encKey) {
-          clone.clientShareUrl = `${base}client.html?v=32&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+          clone.clientShareUrl = `${base}client.html?v=33&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
         }
         if (p.act_manage_portfolio && t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
           const pf = clientPortfolios[t.portfolioKey];
-          clone.portfolioShareUrl = `${base}client.html?v=32&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+          clone.portfolioShareUrl = `${base}client.html?v=33&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
         }
       }
       // Never expose internal client encryption key unless Associate is allowed to send/view messages or share portals!
@@ -6797,7 +7042,7 @@ function connectAssociateLiveStream() {
     try {
       const uStr = assocCloudParams.user ? `&u=${encodeURIComponent(assocCloudParams.user)}` : '';
       const cStr = assocCloudParams.channelId ? `&c=${encodeURIComponent(assocCloudParams.channelId)}` : '';
-      history.replaceState({}, '', `index.html?v=32&assoc=${encodeURIComponent(assocCloudParams.gistId)}${uStr}${cStr}#ak=${encodeURIComponent(assocCloudParams.encKey)}`);
+      history.replaceState({}, '', `index.html?v=33&assoc=${encodeURIComponent(assocCloudParams.gistId)}${uStr}${cStr}#ak=${encodeURIComponent(assocCloudParams.encKey)}`);
     } catch (e) {}
     await syncAssociateFromCloud(true);
     connectAssociateLiveStream();
@@ -6816,7 +7061,7 @@ function connectAssociateLiveStream() {
 
 
 // ============================================================================
-// 23. v32.0 SMART TYPING ASSIST (AUTO-SPACE AFTER , . + TITLE CASE EVERY WORD)
+// 23. v33.0 SMART TYPING ASSIST (AUTO-SPACE AFTER , . + TITLE CASE EVERY WORD)
 //     + MULTI-CLIENT CONTACTS + 1-CLICK HD PESHI PARCHI DISPATCH ENGINE
 // ============================================================================
 function syncSmartTypingBadges() {
@@ -7099,8 +7344,9 @@ function drawOfflineQrOnCanvas(ctx, qrText, x, y, boxSize) {
 
 // TRUE 4K-GRADE 3D FROSTED CRYSTAL-GLASS LIGHT PESHI PARCHI (1800 x 2360 RETINA PNG — ZERO DARK!)
 // TRUE 4K FROSTED OPTICAL GLASS MEMORANDUM PESHI PARCHI (1800 x 2360 — REAL KAANCH / CUT-GLASS FEEL!)
+// TRUE 3D 8K-GRADE REAL CUT-GLASS MEMORANDUM PESHI PARCHI (2160 x 2840 — PHYSICAL 3D GLASS THICKNESS, PRISM REFRACTION & LIGHT CAUSTICS!)
 function buildPeshiParchiCanvasDataUrl(t, focusClientName = '') {
-  const W = 1800, H = 2360;
+  const W = 2160, H = 2840;
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const ctx = cv.getContext('2d');
   const dObj = parseLocalDate(t.date || todayStr(0));
@@ -7109,173 +7355,231 @@ function buildPeshiParchiCanvasDataUrl(t, focusClientName = '') {
   const nowObj = new Date();
   const stampIst = `${nowObj.getDate()} ${EN_MONTHS[nowObj.getMonth()]} ${nowObj.getFullYear()}, ${formatTime12(`${String(nowObj.getHours()).padStart(2, '0')}:${String(nowObj.getMinutes()).padStart(2, '0')}`)} IST`;
 
-  // 1. RICH SUNLIT GLACIER-AZURE OPTICAL BACKDROP BEHIND THE GLASS SLAB (MAKES THE GLASS LOOK LIKE REAL KAANCH!)
+  // 1. VIVID LUMINOUS OPTICAL SCENE BEHIND THE GLASS SLAB (REQUIRED SO THE TRANSPARENT FROSTED GLASS LOOKS LIKE REAL 3D KAANCH!)
   const bgGrad = ctx.createLinearGradient(0, 0, W, H);
-  bgGrad.addColorStop(0, '#B9D6F6');
-  bgGrad.addColorStop(0.38, '#D7E7FA');
-  bgGrad.addColorStop(0.72, '#C7EAE6');
-  bgGrad.addColorStop(1, '#CBD9F6');
+  bgGrad.addColorStop(0, '#0E3A7E');
+  bgGrad.addColorStop(0.28, '#1B64C2');
+  bgGrad.addColorStop(0.58, '#0D9488');
+  bgGrad.addColorStop(0.84, '#3B82F6');
+  bgGrad.addColorStop(1, '#1E3A8A');
   ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, W, H);
 
-  // Luminous Out-of-Focus Optical Bokeh Spheres SEEN THROUGH the Frosted Glass Slab!
-  const addBokeh = (ox, oy, r, col) => {
-    const g = ctx.createRadialGradient(ox, oy, r * 0.08, ox, oy, r);
-    g.addColorStop(0, col);
-    g.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.fillStyle = g;
-    ctx.fillRect(ox - r, oy - r, r * 2, r * 2);
+  // Flowing 3D Silk Aurora Light Ribbons Visible THROUGH the Translucent Glass!
+  const drawRibbon = (y1, y2, c1, c2, width) => {
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(-120, y1);
+    ctx.bezierCurveTo(W * 0.30, y1 - 320, W * 0.68, y2 + 340, W + 120, y2);
+    const rg = ctx.createLinearGradient(0, y1, W, y2);
+    rg.addColorStop(0, c1); rg.addColorStop(1, c2);
+    ctx.strokeStyle = rg;
+    ctx.lineWidth = width;
+    ctx.lineCap = 'round';
+    ctx.filter = 'blur(42px)';
+    ctx.stroke();
+    ctx.restore();
   };
-  addBokeh(240, 210, 560, 'rgba(37, 99, 235, 0.42)');
-  addBokeh(1580, 320, 620, 'rgba(14, 165, 233, 0.40)');
-  addBokeh(1480, 1480, 650, 'rgba(16, 185, 129, 0.34)');
-  addBokeh(260, 1980, 600, 'rgba(99, 102, 241, 0.32)');
-  addBokeh(900, 1020, 520, 'rgba(255, 255, 255, 0.55)');
+  drawRibbon(360, 740, 'rgba(56, 189, 248, 0.85)', 'rgba(167, 139, 250, 0.82)', 260);
+  drawRibbon(1460, 1140, 'rgba(45, 212, 191, 0.78)', 'rgba(250, 204, 21, 0.55)', 280);
+  drawRibbon(2480, 2120, 'rgba(99, 102, 241, 0.82)', 'rgba(34, 211, 238, 0.82)', 290);
 
-  // 2. FLOATING 3D CUT-GLASS MEMORANDUM SLAB (WITH THICK BEVELED GLASS DEPTH & SPECULAR REFLECTION)
-  // Soft 3D drop shadow under the glass plate
+  // Crisp Out-of-Focus Crystal Bokeh Spheres Refracting Behind Glass
+  const addOrb = (ox, oy, r, col) => {
+    const g = ctx.createRadialGradient(ox, oy, r * 0.05, ox, oy, r);
+    g.addColorStop(0, col); g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(ox, oy, r, 0, Math.PI * 2); ctx.fill();
+  };
+  addOrb(340, 320, 520, 'rgba(125, 211, 252, 0.75)');
+  addOrb(1840, 440, 540, 'rgba(196, 181, 253, 0.68)');
+  addOrb(1740, 1780, 560, 'rgba(110, 231, 183, 0.64)');
+  addOrb(320, 2440, 520, 'rgba(253, 224, 71, 0.52)');
+
+  // 2. PHYSICAL 3D EXTRUDED CUT-GLASS THICKNESS (18px CRYSTAL BEVEL EXTRUSION ON BOTTOM & RIGHT!)
+  const gx = 72, gy = 72, gw = W - 144, gh = H - 144, gr = 64;
+
+  // Deep ambient shadow beneath the floating 3D glass slab
   ctx.save();
-  ctx.shadowColor = 'rgba(15, 35, 75, 0.24)';
-  ctx.shadowBlur = 64; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 26;
-  canvasRoundRect(ctx, 56, 56, W - 112, H - 112, 54);
-  const slabGrad = ctx.createLinearGradient(56, 56, W - 56, H - 56);
-  slabGrad.addColorStop(0, 'rgba(255, 255, 255, 0.78)');
-  slabGrad.addColorStop(0.45, 'rgba(255, 255, 255, 0.64)');
-  slabGrad.addColorStop(1, 'rgba(248, 252, 255, 0.76)');
-  ctx.fillStyle = slabGrad;
+  ctx.shadowColor = 'rgba(4, 15, 42, 0.52)';
+  ctx.shadowBlur = 90; ctx.shadowOffsetX = 18; ctx.shadowOffsetY = 38;
+  canvasRoundRect(ctx, gx + 14, gy + 16, gw, gh, gr);
+  const edgeGrad = ctx.createLinearGradient(gx, gy, gx + gw, gy + gh);
+  edgeGrad.addColorStop(0, 'rgba(186, 230, 253, 0.90)');
+  edgeGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0.82)');
+  edgeGrad.addColorStop(1, 'rgba(56, 189, 248, 0.88)');
+  ctx.fillStyle = edgeGrad;
   ctx.fill();
   ctx.restore();
 
-  // Prismatic Optical Glass Diagonal Light Refraction Sheen across entire slab
+  // Main Translucent Frosted Crystal Glass Slab Front Face
+  canvasRoundRect(ctx, gx, gy, gw, gh, gr);
+  const slabGrad = ctx.createLinearGradient(gx, gy, gx + gw, gy + gh);
+  slabGrad.addColorStop(0, 'rgba(255, 255, 255, 0.84)');
+  slabGrad.addColorStop(0.36, 'rgba(244, 249, 255, 0.74)');
+  slabGrad.addColorStop(0.72, 'rgba(240, 252, 252, 0.76)');
+  slabGrad.addColorStop(1, 'rgba(255, 255, 255, 0.86)');
+  ctx.fillStyle = slabGrad;
+  ctx.fill();
+
+  // Diagonal 3D Glass Mirror Reflection Bands & Prismatic Rainbow Specular Edge Glint
   ctx.save();
-  canvasRoundRect(ctx, 56, 56, W - 112, H - 112, 54);
+  canvasRoundRect(ctx, gx, gy, gw, gh, gr);
   ctx.clip();
-  const diagGlass = ctx.createLinearGradient(0, 0, W, H);
-  diagGlass.addColorStop(0, 'rgba(255,255,255,0.45)');
-  diagGlass.addColorStop(0.24, 'rgba(255,255,255,0.0)');
-  diagGlass.addColorStop(0.42, 'rgba(255,255,255,0.52)');
-  diagGlass.addColorStop(0.50, 'rgba(255,255,255,0.0)');
-  diagGlass.addColorStop(0.76, 'rgba(255,255,255,0.34)');
-  diagGlass.addColorStop(0.84, 'rgba(255,255,255,0.0)');
-  ctx.fillStyle = diagGlass;
-  ctx.fillRect(56, 56, W - 112, H - 112);
+  const mirror1 = ctx.createLinearGradient(gx, gy, gx + gw, gy + gh * 0.75);
+  mirror1.addColorStop(0.00, 'rgba(255, 255, 255, 0.58)');
+  mirror1.addColorStop(0.18, 'rgba(255, 255, 255, 0.08)');
+  mirror1.addColorStop(0.34, 'rgba(255, 255, 255, 0.52)');
+  mirror1.addColorStop(0.41, 'rgba(255, 255, 255, 0.0)');
+  mirror1.addColorStop(0.70, 'rgba(255, 255, 255, 0.0)');
+  mirror1.addColorStop(0.76, 'rgba(255, 255, 255, 0.42)');
+  mirror1.addColorStop(0.84, 'rgba(255, 255, 255, 0.0)');
+  ctx.fillStyle = mirror1;
+  ctx.fillRect(gx, gy, gw, gh);
   ctx.restore();
 
-  // Razor-sharp 3D Cut-Glass Double Specular Rim (Pure White outer + Crystal Cyan inner)
-  canvasRoundRect(ctx, 56, 56, W - 112, H - 112, 54);
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.96)';
-  ctx.lineWidth = 6;
+  // Double Prismatic Crystal Bevel Rim (Pure Specular White + Chromatic Prism Hairline)
+  canvasRoundRect(ctx, gx, gy, gw, gh, gr);
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.98)';
+  ctx.lineWidth = 7;
   ctx.stroke();
 
-  canvasRoundRect(ctx, 64, 64, W - 128, H - 128, 48);
-  const innerRim = ctx.createLinearGradient(64, 64, W - 64, H - 64);
-  innerRim.addColorStop(0, 'rgba(59, 130, 246, 0.45)');
-  innerRim.addColorStop(0.5, 'rgba(255, 255, 255, 0.85)');
-  innerRim.addColorStop(1, 'rgba(14, 165, 233, 0.48)');
-  ctx.strokeStyle = innerRim;
-  ctx.lineWidth = 2.5;
+  canvasRoundRect(ctx, gx + 10, gy + 10, gw - 20, gh - 20, gr - 8);
+  const prismRim = ctx.createLinearGradient(gx, gy, gx + gw, gy + gh);
+  prismRim.addColorStop(0, 'rgba(56, 189, 248, 0.75)');
+  prismRim.addColorStop(0.35, 'rgba(255, 255, 255, 0.95)');
+  prismRim.addColorStop(0.68, 'rgba(129, 140, 248, 0.72)');
+  prismRim.addColorStop(1, 'rgba(52, 211, 153, 0.75)');
+  ctx.strokeStyle = prismRim;
+  ctx.lineWidth = 3;
   ctx.stroke();
 
-  // 3. EXECUTIVE FROSTED GLASS HEADER PLATE
-  drawGlassPanel3D(ctx, 96, 98, W - 192, 256, 34, 'rgba(255, 255, 255, 0.74)', 'rgba(255, 255, 255, 0.96)', 3.5);
+  // Helper for inner 3D Crystal-Glass Lenses
+  const drawCrystalLens = (x, y, w, h, r, fill, borderCol = 'rgba(255,255,255,0.96)') => {
+    ctx.save();
+    ctx.shadowColor = 'rgba(11, 30, 74, 0.14)';
+    ctx.shadowBlur = 42; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 18;
+    canvasRoundRect(ctx, x, y, w, h, r);
+    ctx.fillStyle = fill;
+    ctx.fill();
+    ctx.restore();
 
-  // 3D Crystal Sapphire Shield Emblem
+    // Top-left crystal specular gloss inside lens
+    ctx.save();
+    canvasRoundRect(ctx, x + 3, y + 3, w - 6, Math.min(h * 0.44, 62), Math.max(8, r - 3));
+    const lg = ctx.createLinearGradient(x, y, x, y + Math.min(h * 0.44, 62));
+    lg.addColorStop(0, 'rgba(255,255,255,0.82)');
+    lg.addColorStop(1, 'rgba(255,255,255,0.0)');
+    ctx.fillStyle = lg;
+    ctx.fill();
+    ctx.restore();
+
+    canvasRoundRect(ctx, x, y, w, h, r);
+    ctx.strokeStyle = borderCol;
+    ctx.lineWidth = 3.5;
+    ctx.stroke();
+  };
+
+  // 3. EXECUTIVE CRYSTAL HEADER PLATE
+  drawCrystalLens(120, 124, W - 240, 308, 40, 'rgba(255, 255, 255, 0.76)');
+
+  // 3D Crystal Shield + Scales of Justice Emblem
   ctx.save();
-  ctx.translate(132, 138);
-  ctx.shadowColor = 'rgba(29, 78, 216, 0.28)';
-  ctx.shadowBlur = 24; ctx.shadowOffsetY = 10;
+  ctx.translate(164, 170);
+  ctx.shadowColor = 'rgba(14, 58, 126, 0.34)';
+  ctx.shadowBlur = 32; ctx.shadowOffsetY = 14;
   ctx.beginPath();
-  ctx.moveTo(76, 6); ctx.lineTo(142, 30); ctx.lineTo(142, 84);
-  ctx.quadraticCurveTo(142, 140, 76, 168);
-  ctx.quadraticCurveTo(10, 140, 10, 84);
-  ctx.lineTo(10, 30); ctx.closePath();
-  const shGrad = ctx.createLinearGradient(0, 0, 152, 168);
-  shGrad.addColorStop(0, '#1E3A8A'); shGrad.addColorStop(0.52, '#2563EB'); shGrad.addColorStop(1, '#0EA5E9');
+  ctx.moveTo(92, 8); ctx.lineTo(172, 36); ctx.lineTo(172, 102);
+  ctx.quadraticCurveTo(172, 170, 92, 204);
+  ctx.quadraticCurveTo(12, 170, 12, 102);
+  ctx.lineTo(12, 36); ctx.closePath();
+  const shGrad = ctx.createLinearGradient(0, 0, 184, 204);
+  shGrad.addColorStop(0, '#0F2B6B'); shGrad.addColorStop(0.5, '#2563EB'); shGrad.addColorStop(1, '#06B6D4');
   ctx.fillStyle = shGrad; ctx.fill();
   ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
-  ctx.strokeStyle = 'rgba(255,255,255,0.92)'; ctx.lineWidth = 4.5; ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,255,0.95)'; ctx.lineWidth = 5.5; ctx.stroke();
 
-  ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 5.5; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.moveTo(76, 36); ctx.lineTo(76, 128); ctx.moveTo(42, 58); ctx.lineTo(110, 58); ctx.moveTo(54, 128); ctx.lineTo(98, 128); ctx.stroke();
-  ctx.fillStyle = '#FDE68A'; ctx.beginPath(); ctx.arc(76, 32, 7, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = '#BAE6FD'; ctx.lineWidth = 3.8;
-  ctx.beginPath(); ctx.moveTo(42, 58); ctx.lineTo(28, 92); ctx.lineTo(56, 92); ctx.closePath(); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(110, 58); ctx.lineTo(96, 92); ctx.lineTo(124, 92); ctx.closePath(); ctx.stroke();
+  ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 6.5; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(92, 44); ctx.lineTo(92, 156); ctx.moveTo(50, 70); ctx.lineTo(134, 70); ctx.moveTo(64, 156); ctx.lineTo(120, 156); ctx.stroke();
+  ctx.fillStyle = '#FDE68A'; ctx.beginPath(); ctx.arc(92, 38, 8.5, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#BAE6FD'; ctx.lineWidth = 4.5;
+  ctx.beginPath(); ctx.moveTo(50, 70); ctx.lineTo(34, 112); ctx.lineTo(66, 112); ctx.closePath(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(134, 70); ctx.lineTo(118, 112); ctx.lineTo(150, 112); ctx.closePath(); ctx.stroke();
   ctx.restore();
 
-  ctx.fillStyle = '#091326';
-  ctx.font = 'bold 62px Georgia, serif';
-  ctx.fillText('RAJVARDHAN & ASSOCIATES', 312, 192);
+  ctx.fillStyle = '#07142C';
+  ctx.font = 'bold 74px Georgia, serif';
+  ctx.fillText('RAJVARDHAN & ASSOCIATES', 382, 236);
 
   ctx.fillStyle = '#1D4ED8';
-  ctx.font = 'bold 27px sans-serif';
-  ctx.fillText('ADVOCATES & LEGAL CONSULTANTS   •   MUZAFFARNAGAR & JANSATH', 312, 242);
+  ctx.font = 'bold 32px sans-serif';
+  ctx.fillText('ADVOCATES & LEGAL CONSULTANTS   •   MUZAFFARNAGAR & JANSATH', 382, 296);
 
-  // Glass Memorandum Title Pill + Serial ID
-  const passGrad = ctx.createLinearGradient(312, 266, 1040, 324);
-  passGrad.addColorStop(0, '#1E3A8A'); passGrad.addColorStop(0.55, '#2563EB'); passGrad.addColorStop(1, '#0284C7');
-  canvasRoundRect(ctx, 312, 268, 720, 54, 27);
+  const passGrad = ctx.createLinearGradient(382, 324, 1280, 390);
+  passGrad.addColorStop(0, '#0F2B6B'); passGrad.addColorStop(0.52, '#2563EB'); passGrad.addColorStop(1, '#0284C7');
+  canvasRoundRect(ctx, 382, 326, 875, 66, 33);
   ctx.fillStyle = passGrad; ctx.fill();
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = 'bold 27px sans-serif';
-  ctx.fillText('✦ अधिकृत पेशी पर्ची  •  OFFICIAL HEARING MEMORANDUM', 342, 304);
+  ctx.font = 'bold 32px sans-serif';
+  ctx.fillText('✦ अधिकृत पेशी पर्ची  •  3D CRYSTAL HEARING PASS', 420, 370);
 
-  canvasRoundRect(ctx, W - 392, 268, 266, 54, 16);
-  ctx.fillStyle = 'rgba(255,255,255,0.88)'; ctx.fill();
-  ctx.strokeStyle = 'rgba(59,130,246,0.55)'; ctx.lineWidth = 2.5; ctx.stroke();
-  ctx.fillStyle = '#1E3A8A'; ctx.font = 'bold 26px monospace'; ctx.textAlign = 'center';
-  ctx.fillText(serialId, W - 259, 304);
+  canvasRoundRect(ctx, W - 472, 326, 316, 66, 20);
+  ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.fill();
+  ctx.strokeStyle = 'rgba(37,99,235,0.55)'; ctx.lineWidth = 3; ctx.stroke();
+  ctx.fillStyle = '#0F2B6B'; ctx.font = 'bold 32px monospace'; ctx.textAlign = 'center';
+  ctx.fillText(serialId, W - 314, 370);
   ctx.textAlign = 'left';
 
-  // 4. 3D FROSTED GLASS HERO DATE MONOLITH + CASE TITLE + LIVE PORTAL QR
-  drawGlassPanel3D(ctx, 96, 382, W - 192, 346, 34, 'rgba(255, 255, 255, 0.72)', 'rgba(255, 255, 255, 0.96)', 3.5);
+  // 4. 3D CRYSTAL HERO HEARING DATE MONOLITH + CASE TITLE + LIVE PORTAL QR
+  drawCrystalLens(120, 464, W - 240, 418, 42, 'rgba(255, 255, 255, 0.74)');
 
+  // 3D Sapphire-Cyan Crystal Date Cube
   ctx.save();
-  ctx.shadowColor = 'rgba(29, 78, 216, 0.30)';
-  ctx.shadowBlur = 28; ctx.shadowOffsetY = 14;
-  canvasRoundRect(ctx, 128, 412, 324, 286, 28);
-  const dateGrad = ctx.createLinearGradient(128, 412, 452, 698);
-  dateGrad.addColorStop(0, '#1E3A8A');
-  dateGrad.addColorStop(0.52, '#2563EB');
-  dateGrad.addColorStop(1, '#0EA5E9');
+  ctx.shadowColor = 'rgba(14, 58, 126, 0.38)';
+  ctx.shadowBlur = 40; ctx.shadowOffsetY = 18;
+  canvasRoundRect(ctx, 160, 502, 388, 342, 34);
+  const dateGrad = ctx.createLinearGradient(160, 502, 548, 844);
+  dateGrad.addColorStop(0, '#0F2B6B');
+  dateGrad.addColorStop(0.48, '#2563EB');
+  dateGrad.addColorStop(1, '#06B6D4');
   ctx.fillStyle = dateGrad; ctx.fill();
   ctx.restore();
-  canvasRoundRect(ctx, 128, 412, 324, 286, 28);
-  ctx.strokeStyle = 'rgba(255,255,255,0.82)'; ctx.lineWidth = 3.5; ctx.stroke();
+  canvasRoundRect(ctx, 160, 502, 388, 342, 34);
+  ctx.strokeStyle = 'rgba(255,255,255,0.90)'; ctx.lineWidth = 4; ctx.stroke();
 
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#E0F2FE'; ctx.font = 'bold 33px sans-serif';
-  ctx.fillText(`${HI_MONTHS_APP[dObj.getMonth()]} ${dObj.getFullYear()}`, 290, 466);
-  ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 136px sans-serif';
-  ctx.fillText(String(dObj.getDate()), 290, 598);
-  canvasRoundRect(ctx, 162, 622, 256, 50, 25);
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.24)'; ctx.fill();
-  ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 31px sans-serif';
-  ctx.fillText(HI_DAYS_APP[dObj.getDay()], 290, 658);
+  ctx.fillStyle = '#E0F2FE'; ctx.font = 'bold 39px sans-serif';
+  ctx.fillText(`${HI_MONTHS_APP[dObj.getMonth()]} ${dObj.getFullYear()}`, 354, 566);
+  ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 164px sans-serif';
+  ctx.fillText(String(dObj.getDate()), 354, 724);
+  canvasRoundRect(ctx, 200, 754, 308, 60, 30);
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.25)'; ctx.fill();
+  ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 36px sans-serif';
+  ctx.fillText(HI_DAYS_APP[dObj.getDay()], 354, 796);
   ctx.textAlign = 'left';
 
-  ctx.fillStyle = '#1D4ED8'; ctx.font = 'bold 27px sans-serif';
-  ctx.fillText('आगामी नियत तिथि  •  NEXT HEARING DATE', 488, 460);
+  ctx.fillStyle = '#1D4ED8'; ctx.font = 'bold 32px sans-serif';
+  ctx.fillText('आगामी नियत तिथि  •  NEXT HEARING DATE', 592, 560);
 
-  ctx.fillStyle = '#091326';
-  canvasFitFillText(ctx, t.title || 'Court Case', 488, 538, 830, 56, 34, 'bold', 'sans-serif');
+  ctx.fillStyle = '#07142C';
+  canvasFitFillText(ctx, t.title || 'Court Case', 592, 654, 990, 68, 40, 'bold', 'sans-serif');
 
-  canvasRoundRect(ctx, 488, 566, 668, 60, 18);
-  ctx.fillStyle = 'rgba(209, 250, 229, 0.85)'; ctx.fill();
-  ctx.strokeStyle = 'rgba(16, 185, 129, 0.65)'; ctx.lineWidth = 2.5; ctx.stroke();
-  ctx.fillStyle = '#065F46'; ctx.font = 'bold 31px sans-serif';
-  ctx.fillText(`⏰ चैंबर उपस्थिति समय: प्रातः ${formatTime12(t.time || '10:30')}`, 514, 607);
+  canvasRoundRect(ctx, 592, 688, 792, 72, 22);
+  ctx.fillStyle = 'rgba(209, 250, 229, 0.90)'; ctx.fill();
+  ctx.strokeStyle = '#10B981'; ctx.lineWidth = 3; ctx.stroke();
+  ctx.fillStyle = '#065F46'; ctx.font = 'bold 36px sans-serif';
+  ctx.fillText(`⏰ चैंबर उपस्थिति समय: प्रातः ${formatTime12(t.time || '10:30')}`, 624, 736);
 
-  ctx.fillStyle = '#1E293B'; ctx.font = 'bold 31px sans-serif';
-  ctx.fillText(`📅 ${niceHindiFullDate(t.date)}`, 488, 680);
+  ctx.fillStyle = '#1E293B'; ctx.font = 'bold 37px sans-serif';
+  ctx.fillText(`📅 ${niceHindiFullDate(t.date)}`, 592, 822);
 
   const qrLink = getLivePortalLinkForCase(t, true) || `BEGIN:VCARD\nVERSION:3.0\nFN:${settings.vcAdvName || 'Adv. Ankur S. Rajvardhan'}\nORG:Rajvardhan & Associates\n${settings.vcPhone ? 'TEL:' + settings.vcPhone + '\n' : ''}END:VCARD`;
-  drawOfflineQrOnCanvas(ctx, qrLink, W - 380, 418, 248);
-  ctx.fillStyle = '#1E40AF'; ctx.font = 'bold 21px sans-serif'; ctx.textAlign = 'center';
-  ctx.fillText('SCAN LIVE PORTAL', W - 256, 694);
+  drawOfflineQrOnCanvas(ctx, qrLink, W - 462, 508, 302);
+  ctx.fillStyle = '#0F2B6B'; ctx.font = 'bold 25px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('SCAN LIVE PORTAL', W - 311, 844);
   ctx.textAlign = 'left';
 
-  // 5. 6 ELEVATED FROSTED CRYSTAL GLASS SPEC PANELS (2 x 3)
+  // 5. 6 ELEVATED 3D FROSTED CRYSTAL GLASS SPEC TILES (2 x 3)
   const allContacts = getAllCaseClientContacts(t);
   const clientDisp = focusClientName
     ? focusClientName
@@ -7292,41 +7596,41 @@ function buildPeshiParchiCanvasDataUrl(t, focusClientName = '') {
     ['पक्षकार / मुवक्किल  (CLIENT)', clientDisp, '#6D28D9']
   ];
 
-  let sy = 758;
+  let sy = 918;
   for (let i = 0; i < specs.length; i += 2) {
     for (let col = 0; col < 2; col++) {
       const [lbl, val, accent] = specs[i + col];
-      const bx = col === 0 ? 96 : 916;
-      const bw = 788, bh = 172;
-      drawGlassPanel3D(ctx, bx, sy, bw, bh, 26, 'rgba(255, 255, 255, 0.72)', 'rgba(255, 255, 255, 0.96)', 3);
+      const bx = col === 0 ? 120 : 1098;
+      const bw = 942, bh = 206;
+      drawCrystalLens(bx, sy, bw, bh, 32, 'rgba(255, 255, 255, 0.74)');
 
-      canvasRoundRect(ctx, bx + 20, sy + 28, 10, bh - 56, 5);
+      canvasRoundRect(ctx, bx + 24, sy + 34, 12, bh - 68, 6);
       ctx.fillStyle = accent; ctx.fill();
 
-      ctx.fillStyle = accent; ctx.font = 'bold 26px sans-serif';
-      ctx.fillText(lbl, bx + 50, sy + 64);
+      ctx.fillStyle = accent; ctx.font = 'bold 31px sans-serif';
+      ctx.fillText(lbl, bx + 60, sy + 76);
 
-      ctx.fillStyle = '#091326';
-      canvasFitFillText(ctx, val, bx + 50, sy + 130, bw - 78, 42, 27, 'bold', 'sans-serif');
+      ctx.fillStyle = '#07142C';
+      canvasFitFillText(ctx, val, bx + 60, sy + 156, bw - 92, 50, 32, 'bold', 'sans-serif');
     }
-    sy += 194;
+    sy += 232;
   }
 
-  // 6. LAST ORDER SUMMARY GLASS STRIP
+  // 6. LAST ORDER SUMMARY CRYSTAL LENS
   if (t.lastOrderSummary) {
-    drawGlassPanel3D(ctx, 96, sy, W - 192, 122, 24, 'rgba(236, 253, 245, 0.80)', 'rgba(255, 255, 255, 0.95)', 3);
-    ctx.fillStyle = '#047857'; ctx.font = 'bold 25px sans-serif';
-    ctx.fillText('📋 अंतिम कार्यवाही / आदेश सारांश (LAST ORDER SUMMARY):', 132, sy + 48);
-    ctx.fillStyle = '#091326';
-    canvasFitFillText(ctx, t.lastOrderSummary, 132, sy + 94, W - 264, 31, 22, 'bold', 'sans-serif');
-    sy += 144;
+    drawCrystalLens(120, sy, W - 240, 146, 30, 'rgba(236, 253, 245, 0.84)');
+    ctx.fillStyle = '#047857'; ctx.font = 'bold 30px sans-serif';
+    ctx.fillText('📋 अंतिम कार्यवाही / आदेश सारांश (LAST ORDER SUMMARY):', 164, sy + 58);
+    ctx.fillStyle = '#07142C';
+    canvasFitFillText(ctx, t.lastOrderSummary, 164, sy + 114, W - 328, 37, 26, 'bold', 'sans-serif');
+    sy += 172;
   }
 
-  // 7. MANDATORY COURT INSTRUCTIONS FROSTED GLASS PANEL
-  const instH = 290;
-  drawGlassPanel3D(ctx, 96, sy, W - 192, instH, 28, 'rgba(255, 255, 255, 0.72)', 'rgba(255, 255, 255, 0.96)', 3);
-  ctx.fillStyle = '#1E3A8A'; ctx.font = 'bold 30px sans-serif';
-  ctx.fillText('न्यायालय आने हेतु अनिवार्य निर्देश  (MANDATORY COURT INSTRUCTIONS):', 132, sy + 56);
+  // 7. MANDATORY COURT INSTRUCTIONS CRYSTAL GLASS PANEL
+  const instH = 346;
+  drawCrystalLens(120, sy, W - 240, instH, 34, 'rgba(255, 255, 255, 0.75)');
+  ctx.fillStyle = '#0F2B6B'; ctx.font = 'bold 36px sans-serif';
+  ctx.fillText('न्यायालय आने हेतु अनिवार्य निर्देश  (MANDATORY COURT INSTRUCTIONS):', 164, sy + 68);
 
   const instRows = [
     ['1', '#1D4ED8', 'चैंबर पर पहुँचने का समय प्रातः 10:30 बजे है — समय से पूर्व उपस्थित हों।'],
@@ -7334,71 +7638,71 @@ function buildPeshiParchiCanvasDataUrl(t, focusClientName = '') {
     ['3', '#B45309', 'तारीख से 1 दिन पूर्व अधिवक्ता महोदय से समय व उपस्थिति की पुष्टि कर लें।']
   ];
   instRows.forEach(([num, col, txt], rIdx) => {
-    const ry = sy + 120 + rIdx * 64;
+    const ry = sy + 144 + rIdx * 76;
     ctx.fillStyle = col;
-    ctx.beginPath(); ctx.arc(152, ry - 11, 21, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 25px sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText(num, 152, ry - 2);
+    ctx.beginPath(); ctx.arc(188, ry - 12, 26, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 30px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(num, 188, ry - 2);
     ctx.textAlign = 'left';
-    ctx.fillStyle = '#0F172A';
-    canvasFitFillText(ctx, txt, 192, ry, W - 300, 31, 23, '600', 'sans-serif');
+    ctx.fillStyle = '#0B1528';
+    canvasFitFillText(ctx, txt, 234, ry, W - 360, 37, 27, '600', 'sans-serif');
   });
 
-  // 8. VERIFIED DIGITAL SIGNATURE GLASS CERTIFICATE BLOCK
-  const sigY = Math.max(sy + instH + 24, H - 524);
-  const sigH = 278;
-  drawGlassPanel3D(ctx, 96, sigY, W - 192, sigH, 28, 'rgba(236, 253, 245, 0.80)', '#10B981', 3.5);
+  // 8. AUTHENTIC 3D VERIFIED DIGITAL SIGNATURE CRYSTAL CERTIFICATE
+  const sigY = Math.max(sy + instH + 28, H - 636);
+  const sigH = 334;
+  drawCrystalLens(120, sigY, W - 240, sigH, 34, 'rgba(236, 253, 245, 0.84)', '#10B981');
 
   ctx.save();
-  ctx.translate(210, sigY + 104);
-  ctx.fillStyle = 'rgba(16, 185, 129, 0.16)';
-  ctx.beginPath(); ctx.arc(0, 0, 68, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = '#059669'; ctx.lineWidth = 5; ctx.stroke();
-  ctx.strokeStyle = '#047857'; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  ctx.beginPath(); ctx.moveTo(-28, 3); ctx.lineTo(-8, 24); ctx.lineTo(32, -22); ctx.stroke();
+  ctx.translate(256, sigY + 124);
+  ctx.fillStyle = 'rgba(16, 185, 129, 0.18)';
+  ctx.beginPath(); ctx.arc(0, 0, 82, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#059669'; ctx.lineWidth = 6; ctx.stroke();
+  ctx.strokeStyle = '#047857'; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(-34, 4); ctx.lineTo(-10, 28); ctx.lineTo(38, -26); ctx.stroke();
   ctx.restore();
 
   ctx.save();
-  ctx.strokeStyle = 'rgba(29, 78, 216, 0.45)';
-  ctx.lineWidth = 4.5; ctx.lineCap = 'round';
+  ctx.strokeStyle = 'rgba(29, 78, 216, 0.50)';
+  ctx.lineWidth = 5.5; ctx.lineCap = 'round';
   ctx.beginPath();
-  ctx.moveTo(1276, sigY + 130);
-  ctx.bezierCurveTo(1326, sigY + 46, 1382, sigY + 156, 1442, sigY + 84);
-  ctx.bezierCurveTo(1490, sigY + 32, 1532, sigY + 130, 1612, sigY + 76);
-  ctx.moveTo(1270, sigY + 152); ctx.lineTo(1624, sigY + 144);
+  ctx.moveTo(1532, sigY + 156);
+  ctx.bezierCurveTo(1592, sigY + 54, 1660, sigY + 186, 1730, sigY + 100);
+  ctx.bezierCurveTo(1788, sigY + 38, 1838, sigY + 156, 1934, sigY + 92);
+  ctx.moveTo(1524, sigY + 182); ctx.lineTo(1948, sigY + 174);
   ctx.stroke();
   ctx.restore();
 
   const rawAdv = (settings.vcAdvName || 'Ankur S. Rajvardhan').replace(/^Adv\.?\s*/i, '').trim();
   const signedByLine = /advocate/i.test(rawAdv) ? `Digitally Signed by ${rawAdv}` : `Digitally Signed by ${rawAdv}, Advocate`;
 
-  ctx.fillStyle = '#047857'; ctx.font = 'bold 26px sans-serif';
-  ctx.fillText(`✔ DIGITALLY VERIFIED & AUTHENTICATED   |   ${authHash}`, 310, sigY + 60);
+  ctx.fillStyle = '#047857'; ctx.font = 'bold 31px sans-serif';
+  ctx.fillText(`✔ DIGITALLY VERIFIED & AUTHENTICATED   |   ${authHash}`, 376, sigY + 72);
 
-  ctx.fillStyle = '#091326';
-  canvasFitFillText(ctx, signedByLine, 310, sigY + 120, 940, 44, 30, 'bold', 'Georgia, serif');
+  ctx.fillStyle = '#07142C';
+  canvasFitFillText(ctx, signedByLine, 376, sigY + 144, 1130, 52, 36, 'bold', 'Georgia, serif');
 
-  ctx.fillStyle = '#1D4ED8'; ctx.font = 'bold 24px sans-serif';
-  ctx.fillText(`Managing Partner • Rajvardhan & Associates   |   ${stampIst}`, 310, sigY + 166);
+  ctx.fillStyle = '#1D4ED8'; ctx.font = 'bold 29px sans-serif';
+  ctx.fillText(`Managing Partner • Rajvardhan & Associates   |   ${stampIst}`, 376, sigY + 200);
 
-  canvasRoundRect(ctx, 126, sigY + 194, W - 252, 60, 14);
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.86)'; ctx.fill();
-  ctx.strokeStyle = 'rgba(147, 197, 253, 0.85)'; ctx.lineWidth = 2; ctx.stroke();
-  ctx.fillStyle = '#0F172A'; ctx.font = 'bold 25px sans-serif'; ctx.textAlign = 'center';
-  ctx.fillText('This is a system-generated Official Hearing Slip (Peshi Parchi). No physical signature is required.', W / 2, sigY + 233);
+  canvasRoundRect(ctx, 156, sigY + 234, W - 312, 72, 18);
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.90)'; ctx.fill();
+  ctx.strokeStyle = 'rgba(147, 197, 253, 0.90)'; ctx.lineWidth = 2.5; ctx.stroke();
+  ctx.fillStyle = '#0B1528'; ctx.font = 'bold 30px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('This is a system-generated Official Hearing Slip (Peshi Parchi). No physical signature is required.', W / 2, sigY + 280);
   ctx.textAlign = 'left';
 
   // 9. EXECUTIVE SAPPHIRE GLASS FOOTER BAR
-  const footGrad = ctx.createLinearGradient(96, H - 220, W - 96, H - 96);
-  footGrad.addColorStop(0, 'rgba(30, 58, 138, 0.94)');
+  const footGrad = ctx.createLinearGradient(120, H - 270, W - 120, H - 120);
+  footGrad.addColorStop(0, 'rgba(15, 43, 107, 0.94)');
   footGrad.addColorStop(0.55, 'rgba(29, 78, 216, 0.92)');
   footGrad.addColorStop(1, 'rgba(2, 132, 199, 0.92)');
-  drawGlassPanel3D(ctx, 96, H - 220, W - 192, 124, 26, footGrad, 'rgba(255,255,255,0.72)', 3);
+  drawCrystalLens(120, H - 270, W - 240, 150, 32, footGrad, 'rgba(255,255,255,0.82)');
 
-  ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 33px sans-serif';
-  ctx.fillText(`${settings.vcAdvName || 'Adv. Ankur S. Rajvardhan'}${settings.vcPhone ? '   •   📞 ' + settings.vcPhone : ''}`, 134, H - 160);
-  ctx.fillStyle = '#E0F2FE'; ctx.font = '600 27px sans-serif';
-  ctx.fillText('कार्यालय: 28, गुरु नानक मार्केट, मेन बाज़ार, जानसठ, जिला मुज़फ्फरनगर (उत्तर प्रदेश)', 134, H - 116);
+  ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 40px sans-serif';
+  ctx.fillText(`${settings.vcAdvName || 'Adv. Ankur S. Rajvardhan'}${settings.vcPhone ? '   •   📞 ' + settings.vcPhone : ''}`, 166, H - 196);
+  ctx.fillStyle = '#E0F2FE'; ctx.font = '600 32px sans-serif';
+  ctx.fillText('कार्यालय: 28, गुरु नानक मार्केट, मेन बाज़ार, जानसठ, जिला मुज़फ्फरनगर (उत्तर प्रदेश)', 166, H - 144);
 
   return cv.toDataURL('image/png');
 }
@@ -7409,10 +7713,10 @@ function getLivePortalLinkForCase(t, autoOpenParchi = false) {
   const pFlag = autoOpenParchi ? '&parchi=1' : '';
   if (t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
     const pf = clientPortfolios[t.portfolioKey];
-    return `${base}client.html?v=32&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
+    return `${base}client.html?v=33&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
   }
   if (t.clientGistId && t.channelId && t.encKey) {
-    return `${base}client.html?v=32&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
+    return `${base}client.html?v=33&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
   }
   if (t.clientShareUrl) return t.clientShareUrl;
   return '';
