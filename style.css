@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ASR SMART JUNIOR — WORLD-CLASS 3D ENTERPRISE DESIGN SYSTEM (v33.0)
+   ASR SMART JUNIOR — WORLD-CLASS 3D ENTERPRISE DESIGN SYSTEM (v34.0)
    Creation Of Rajvardhan And Associates
    - 5 Curated Themes (2 Positive Light + 3 Luxury Dark)
    - Subtle GPU Liquid Aurora Moving Ambient Background
@@ -13,241 +13,245 @@
    1. FIVE CURATED WORLD-CLASS THEMES (2 POSITIVE LIGHT + 3 LUXURY DARK)
    -------------------------------------------------------------------------- */
 :root {
-  /* 1. CRYSTAL GLASS (TRUE FROSTED CLEAR GLASS ON GLACIAL SKY-AZURE BACKDROP — LIGHT #1 DEFAULT) */
+  /* 1. AURORA AZURE GLASS (UPLIFTING MORNING SKY × CRISP SAPPHIRE × AQUA MINT — LIGHT #1 DEFAULT) */
   --font-scale: 1;
-  --bg: #DDE8F6;
-  --bg-grad: radial-gradient(ellipse at 10% 0%, rgba(56, 189, 248, 0.36) 0%, transparent 48%),
-             radial-gradient(ellipse at 92% 14%, rgba(99, 102, 241, 0.24) 0%, transparent 45%),
-             radial-gradient(ellipse at 50% 95%, rgba(20, 184, 166, 0.22) 0%, transparent 52%),
-             linear-gradient(165deg, #E2ECF9 0%, #D5E4F7 52%, #DCEEEB 100%);
-  --orb-1: rgba(37, 99, 235, 0.24);
-  --orb-2: rgba(14, 165, 233, 0.24);
-  --surface: rgba(255, 255, 255, 0.62);
-  --surface-solid: #F7FAFF;
-  --surface-elevated: rgba(255, 255, 255, 0.78);
-  --surface-soft: rgba(255, 255, 255, 0.48);
+  --bg: #D0E5FA;
+  --bg-grad: radial-gradient(ellipse at 12% 4%, rgba(14, 165, 233, 0.44) 0%, transparent 48%),
+             radial-gradient(ellipse at 88% 12%, rgba(59, 130, 246, 0.34) 0%, transparent 46%),
+             radial-gradient(ellipse at 20% 90%, rgba(20, 184, 166, 0.32) 0%, transparent 50%),
+             radial-gradient(ellipse at 86% 86%, rgba(125, 211, 252, 0.38) 0%, transparent 48%),
+             linear-gradient(155deg, #D5E8FC 0%, #C6E0FA 48%, #CBECE9 100%);
+  --orb-1: rgba(14, 165, 233, 0.30);
+  --orb-2: rgba(20, 184, 166, 0.28);
+  --surface: rgba(255, 255, 255, 0.56);
+  --surface-solid: #F4F9FF;
+  --surface-elevated: rgba(255, 255, 255, 0.72);
+  --surface-soft: rgba(255, 255, 255, 0.40);
   --glass-edge: rgba(255, 255, 255, 0.88);
-  --text: #1A2740;
-  --text-strong: #091326;
-  --muted: #4A5F7D;
+  --text: #16243D;
+  --text-strong: #071226;
+  --muted: #3F5778;
   --border: rgba(255, 255, 255, 0.78);
-  --border-strong: rgba(59, 130, 246, 0.38);
+  --border-strong: rgba(37, 99, 235, 0.36);
 
   --primary: #1D4ED8;
   --primary-2: #0284C7;
-  --primary-grad: linear-gradient(135deg, #1E3A8A 0%, #2563EB 54%, #0284C7 100%);
-  --primary-soft: rgba(37, 99, 235, 0.13);
+  --primary-grad: linear-gradient(135deg, #1E40AF 0%, #2563EB 48%, #06B6D4 100%);
+  --primary-soft: rgba(37, 99, 235, 0.14);
   --primary-ink: #FFFFFF;
 
-  --accent: #0369A1;
-  --accent-soft: rgba(14, 165, 233, 0.14);
+  --accent: #0D9488;
+  --accent-soft: rgba(13, 148, 136, 0.14);
   --wa: #15803D;
-  --ok: #0F766E;
-  --ok-bg: rgba(16, 185, 129, 0.14);
+  --ok: #047857;
+  --ok-bg: rgba(16, 185, 129, 0.16);
   --ok-text: #065F46;
 
   --danger: #DC2626;
-  --err-bg: rgba(239, 68, 68, 0.11);
+  --err-bg: rgba(239, 68, 68, 0.12);
   --err-border: rgba(239, 68, 68, 0.34);
   --err-text: #991B1B;
 
-  --warn-bg: rgba(245, 158, 11, 0.13);
+  --warn-bg: rgba(245, 158, 11, 0.14);
   --warn-border: rgba(217, 119, 6, 0.34);
   --warn-text: #92400E;
 
-  --shadow-xs: 0 4px 14px rgba(15, 35, 75, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.90);
-  --shadow-sm: 0 12px 32px rgba(15, 35, 75, 0.09), inset 0 1.5px 0 rgba(255, 255, 255, 0.92);
-  --shadow-md: 0 20px 48px rgba(15, 35, 75, 0.13), inset 0 1.5px 0 rgba(255, 255, 255, 0.94);
-  --shadow-lg: 0 28px 66px rgba(15, 35, 75, 0.18), inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
-  --glass-bg: rgba(241, 247, 255, 0.72);
-  --user-bubble: rgba(219, 234, 254, 0.85);
-  --cal-badge-bg: rgba(255, 255, 255, 0.78);
-  --cal-badge-border: rgba(59, 130, 246, 0.30);
+  --shadow-xs: 0 6px 18px rgba(12, 36, 82, 0.08), inset 0 1.5px 0 rgba(255, 255, 255, 0.92);
+  --shadow-sm: 0 14px 36px rgba(12, 36, 82, 0.11), inset 0 1.5px 0 rgba(255, 255, 255, 0.94);
+  --shadow-md: 0 22px 50px rgba(12, 36, 82, 0.15), inset 0 1.5px 0 rgba(255, 255, 255, 0.96);
+  --shadow-lg: 0 30px 68px rgba(12, 36, 82, 0.20), inset 0 1.5px 0 rgba(255, 255, 255, 0.98);
+  --glass-bg: rgba(235, 245, 255, 0.68);
+  --user-bubble: rgba(219, 234, 254, 0.88);
+  --cal-badge-bg: rgba(255, 255, 255, 0.72);
+  --cal-badge-border: rgba(37, 99, 235, 0.30);
 }
 
 body.theme-champagne {
-  /* 2. IVORY CHAMBERS GLASS (WARM ALABASTER PAPER-GLASS × ROYAL EMERALD & BRONZE — LIGHT #2) */
-  --bg: #ECE7DD;
-  --bg-grad: radial-gradient(ellipse at 14% 4%, rgba(217, 119, 6, 0.20) 0%, transparent 48%),
-             radial-gradient(ellipse at 88% 20%, rgba(15, 118, 110, 0.22) 0%, transparent 46%),
-             linear-gradient(168deg, #F3EFE6 0%, #E7E0D2 58%, #E5ECE9 100%);
-  --orb-1: rgba(180, 83, 9, 0.18);
-  --orb-2: rgba(15, 118, 110, 0.20);
-  --surface: rgba(255, 253, 249, 0.68);
-  --surface-solid: #FDFBF7;
-  --surface-elevated: rgba(255, 254, 251, 0.84);
-  --surface-soft: rgba(255, 253, 248, 0.52);
+  /* 2. SUNLIT EMERALD GLASS (VASTU-POSITIVE BOTANICAL JADE × WARM SUNLIT GOLD × CRYSTAL — LIGHT #2) */
+  --bg: #D7EFE6;
+  --bg-grad: radial-gradient(ellipse at 14% 6%, rgba(16, 185, 129, 0.36) 0%, transparent 48%),
+             radial-gradient(ellipse at 86% 14%, rgba(245, 158, 11, 0.30) 0%, transparent 46%),
+             radial-gradient(ellipse at 26% 90%, rgba(20, 184, 166, 0.30) 0%, transparent 48%),
+             linear-gradient(158deg, #E2F5EC 0%, #D4EEE4 48%, #F4EFE0 100%);
+  --orb-1: rgba(16, 185, 129, 0.28);
+  --orb-2: rgba(245, 158, 11, 0.24);
+  --surface: rgba(255, 255, 252, 0.58);
+  --surface-solid: #F7FCF9;
+  --surface-elevated: rgba(255, 255, 252, 0.76);
+  --surface-soft: rgba(255, 255, 252, 0.42);
   --glass-edge: rgba(255, 255, 255, 0.90);
-  --text: #27221C;
-  --text-strong: #14110E;
-  --muted: #61584D;
+  --text: #162E27;
+  --text-strong: #081D17;
+  --muted: #3F6358;
   --border: rgba(255, 255, 255, 0.82);
-  --border-strong: rgba(15, 118, 110, 0.36);
+  --border-strong: rgba(5, 150, 105, 0.36);
 
-  --primary: #0F766E;
+  --primary: #047857;
   --primary-2: #0D9488;
-  --primary-grad: linear-gradient(135deg, #115E59 0%, #0F766E 54%, #B45309 100%);
-  --primary-soft: rgba(15, 118, 110, 0.13);
+  --primary-grad: linear-gradient(135deg, #065F46 0%, #059669 52%, #D97706 100%);
+  --primary-soft: rgba(5, 150, 105, 0.14);
   --primary-ink: #FFFFFF;
 
-  --accent: #9A5B13;
-  --accent-soft: rgba(180, 83, 9, 0.13);
+  --accent: #B45309;
+  --accent-soft: rgba(217, 119, 6, 0.14);
   --ok: #047857;
-  --ok-bg: rgba(16, 185, 129, 0.14);
+  --ok-bg: rgba(16, 185, 129, 0.16);
   --ok-text: #065F46;
-  --danger: #B91C1C;
-  --err-bg: rgba(220, 38, 38, 0.10);
-  --err-border: rgba(220, 38, 38, 0.30);
+  --danger: #DC2626;
+  --err-bg: rgba(220, 38, 38, 0.11);
+  --err-border: rgba(220, 38, 38, 0.32);
   --err-text: #991B1B;
-  --warn-bg: rgba(217, 119, 6, 0.13);
-  --warn-border: rgba(217, 119, 6, 0.34);
+  --warn-bg: rgba(245, 158, 11, 0.15);
+  --warn-border: rgba(217, 119, 6, 0.36);
   --warn-text: #92400E;
 
-  --glass-bg: rgba(250, 247, 241, 0.74);
-  --user-bubble: rgba(209, 250, 229, 0.75);
-  --cal-badge-bg: rgba(255, 253, 249, 0.84);
-  --cal-badge-border: rgba(15, 118, 110, 0.32);
+  --glass-bg: rgba(236, 250, 244, 0.70);
+  --user-bubble: rgba(209, 250, 229, 0.86);
+  --cal-badge-bg: rgba(255, 255, 252, 0.78);
+  --cal-badge-border: rgba(5, 150, 105, 0.32);
 }
 
 body.theme-quantum {
-  /* 3. SILVER MIST GLASS (SWISS ARCHITECTURAL PEARL-GREY GLASS × DEEP INDIGO — LIGHT #3) */
-  --bg: #E1E6F0;
-  --bg-grad: radial-gradient(ellipse at 16% 0%, rgba(99, 102, 241, 0.22) 0%, transparent 46%),
-             radial-gradient(ellipse at 85% 24%, rgba(14, 165, 233, 0.20) 0%, transparent 45%),
-             linear-gradient(170deg, #E8ECF4 0%, #DCE2EE 58%, #E4E9F5 100%);
-  --orb-1: rgba(67, 56, 202, 0.20);
-  --orb-2: rgba(14, 165, 233, 0.18);
-  --surface: rgba(255, 255, 255, 0.64);
-  --surface-solid: #F8FAFC;
-  --surface-elevated: rgba(255, 255, 255, 0.80);
-  --surface-soft: rgba(255, 255, 255, 0.46);
+  /* 3. LOTUS DAWN GLASS (POSITIVE SUNRISE PEACH × LAVENDER MIST × ROYAL INDIGO — LIGHT #3) */
+  --bg: #E5E0FA;
+  --bg-grad: radial-gradient(ellipse at 12% 8%, rgba(251, 146, 60, 0.32) 0%, transparent 46%),
+             radial-gradient(ellipse at 86% 12%, rgba(129, 140, 248, 0.36) 0%, transparent 48%),
+             radial-gradient(ellipse at 52% 92%, rgba(244, 114, 182, 0.24) 0%, transparent 48%),
+             linear-gradient(156deg, #FCEFE6 0%, #E9E6FA 52%, #E1ECFC 100%);
+  --orb-1: rgba(99, 102, 241, 0.26);
+  --orb-2: rgba(251, 146, 60, 0.24);
+  --surface: rgba(255, 255, 255, 0.58);
+  --surface-solid: #FBF9FF;
+  --surface-elevated: rgba(255, 255, 255, 0.76);
+  --surface-soft: rgba(255, 255, 255, 0.42);
   --glass-edge: rgba(255, 255, 255, 0.90);
-  --text: #1E2538;
-  --text-strong: #0C1222;
-  --muted: #4E5A75;
-  --border: rgba(255, 255, 255, 0.82);
-  --border-strong: rgba(67, 56, 202, 0.36);
+  --text: #221D3A;
+  --text-strong: #100C24;
+  --muted: #564F78;
+  --border: rgba(255, 255, 255, 0.84);
+  --border-strong: rgba(79, 70, 229, 0.36);
 
-  --primary: #3730A3;
-  --primary-2: #4F46E5;
-  --primary-grad: linear-gradient(135deg, #312E81 0%, #4338CA 54%, #2563EB 100%);
-  --primary-soft: rgba(67, 56, 202, 0.13);
+  --primary: #4338CA;
+  --primary-2: #7C3AED;
+  --primary-grad: linear-gradient(135deg, #3730A3 0%, #6366F1 52%, #EC4899 100%);
+  --primary-soft: rgba(99, 102, 241, 0.14);
   --primary-ink: #FFFFFF;
 
-  --accent: #0284C7;
-  --accent-soft: rgba(2, 132, 199, 0.13);
+  --accent: #C2410C;
+  --accent-soft: rgba(234, 88, 12, 0.13);
   --ok: #0D9488;
-  --ok-bg: rgba(13, 148, 136, 0.14);
+  --ok-bg: rgba(13, 148, 136, 0.15);
   --ok-text: #0F524C;
   --danger: #DC2626;
   --err-bg: rgba(220, 38, 38, 0.11);
   --err-border: rgba(220, 38, 38, 0.32);
   --err-text: #991B1B;
-  --warn-bg: rgba(245, 158, 11, 0.13);
-  --warn-border: rgba(217, 119, 6, 0.32);
+  --warn-bg: rgba(245, 158, 11, 0.14);
+  --warn-border: rgba(217, 119, 6, 0.34);
   --warn-text: #92400E;
 
-  --glass-bg: rgba(242, 245, 252, 0.74);
-  --user-bubble: rgba(224, 231, 255, 0.85);
-  --cal-badge-bg: rgba(255, 255, 255, 0.80);
+  --glass-bg: rgba(247, 243, 255, 0.70);
+  --user-bubble: rgba(224, 231, 255, 0.88);
+  --cal-badge-bg: rgba(255, 255, 255, 0.78);
   --cal-badge-border: rgba(99, 102, 241, 0.34);
 }
 
 body.theme-midnight {
-  /* 4. MIDNIGHT SAPPHIRE GLASS (REFINED SMOKED NIGHT GLASS × CALM GLACIER SKY — DARK/NIGHT MODE #1) */
-  --bg: #0A1120;
-  --bg-grad: radial-gradient(ellipse at 14% 0%, rgba(56, 189, 248, 0.22) 0%, transparent 46%),
-             radial-gradient(ellipse at 88% 22%, rgba(59, 130, 246, 0.20) 0%, transparent 44%),
-             radial-gradient(ellipse at 50% 96%, rgba(16, 185, 129, 0.14) 0%, transparent 48%),
-             linear-gradient(172deg, #0E172A 0%, #09101E 56%, #0B1424 100%);
-  --orb-1: rgba(56, 189, 248, 0.22);
-  --orb-2: rgba(59, 130, 246, 0.20);
-  --surface: rgba(18, 28, 48, 0.66);
-  --surface-solid: #101A2F;
-  --surface-elevated: rgba(24, 37, 62, 0.78);
-  --surface-soft: rgba(255, 255, 255, 0.06);
-  --glass-edge: rgba(255, 255, 255, 0.16);
-  --text: #E6EEF8;
+  /* 4. SAPPHIRE VELVET NIGHT (JEWEL OCEANIC NIGHT GLASS × LUMINOUS AQUA-CYAN — DARK/NIGHT #1) */
+  --bg: #071326;
+  --bg-grad: radial-gradient(ellipse at 14% 6%, rgba(56, 189, 248, 0.32) 0%, transparent 46%),
+             radial-gradient(ellipse at 88% 18%, rgba(99, 102, 241, 0.28) 0%, transparent 46%),
+             radial-gradient(ellipse at 45% 94%, rgba(20, 184, 166, 0.24) 0%, transparent 48%),
+             linear-gradient(164deg, #0A1B36 0%, #071225 56%, #091A30 100%);
+  --orb-1: rgba(56, 189, 248, 0.28);
+  --orb-2: rgba(45, 212, 191, 0.24);
+  --surface: rgba(14, 29, 56, 0.58);
+  --surface-solid: #0C1A33;
+  --surface-elevated: rgba(20, 40, 74, 0.72);
+  --surface-soft: rgba(255, 255, 255, 0.08);
+  --glass-edge: rgba(186, 230, 253, 0.24);
+  --text: #EAF3FC;
   --text-strong: #FFFFFF;
-  --muted: #93A8C4;
-  --border: rgba(255, 255, 255, 0.14);
-  --border-strong: rgba(56, 189, 248, 0.42);
+  --muted: #9BB4D2;
+  --border: rgba(186, 230, 253, 0.18);
+  --border-strong: rgba(56, 189, 248, 0.48);
 
   --primary: #38BDF8;
-  --primary-2: #60A5FA;
-  --primary-grad: linear-gradient(135deg, #0284C7 0%, #2563EB 55%, #38BDF8 100%);
-  --primary-soft: rgba(56, 189, 248, 0.16);
+  --primary-2: #2DD4BF;
+  --primary-grad: linear-gradient(135deg, #0284C7 0%, #2563EB 48%, #14B8A6 100%);
+  --primary-soft: rgba(56, 189, 248, 0.18);
   --primary-ink: #FFFFFF;
 
-  --accent: #60A5FA;
-  --accent-soft: rgba(96, 165, 250, 0.16);
+  --accent: #2DD4BF;
+  --accent-soft: rgba(45, 212, 191, 0.16);
   --ok: #34D399;
-  --ok-bg: rgba(16, 185, 129, 0.16);
+  --ok-bg: rgba(16, 185, 129, 0.18);
   --ok-text: #A7F3D0;
-  --danger: #F87171;
-  --err-bg: rgba(248, 113, 113, 0.14);
-  --err-border: rgba(248, 113, 113, 0.34);
-  --err-text: #FECACA;
-  --warn-bg: rgba(251, 191, 36, 0.14);
-  --warn-border: rgba(251, 191, 36, 0.34);
+  --danger: #FB7185;
+  --err-bg: rgba(251, 113, 133, 0.15);
+  --err-border: rgba(251, 113, 133, 0.36);
+  --err-text: #FECDD3;
+  --warn-bg: rgba(251, 191, 36, 0.15);
+  --warn-border: rgba(251, 191, 36, 0.36);
   --warn-text: #FDE68A;
 
-  --shadow-xs: 0 4px 14px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.10);
-  --shadow-sm: 0 14px 34px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  --shadow-md: 0 22px 50px rgba(0, 0, 0, 0.54), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  --shadow-lg: 0 30px 68px rgba(0, 0, 0, 0.66), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-  --glass-bg: rgba(11, 18, 34, 0.76);
-  --user-bubble: rgba(30, 58, 138, 0.46);
-  --cal-badge-bg: rgba(255, 255, 255, 0.08);
-  --cal-badge-border: rgba(56, 189, 248, 0.34);
+  --shadow-xs: 0 6px 18px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --shadow-sm: 0 16px 38px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --shadow-md: 0 24px 54px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  --shadow-lg: 0 32px 72px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+  --glass-bg: rgba(8, 20, 42, 0.72);
+  --user-bubble: rgba(2, 132, 199, 0.36);
+  --cal-badge-bg: rgba(255, 255, 255, 0.09);
+  --cal-badge-border: rgba(56, 189, 248, 0.38);
 }
 
 body.theme-nebula {
-  /* 5. ROYAL CHARCOAL GOLD (LUXURY SMOKED GRAPHITE GLASS × CHAMPAGNE GOLD — DARK/NIGHT MODE #2) */
-  --bg: #111318;
-  --bg-grad: radial-gradient(ellipse at 16% 0%, rgba(234, 179, 8, 0.15) 0%, transparent 46%),
-             radial-gradient(ellipse at 86% 24%, rgba(16, 185, 129, 0.14) 0%, transparent 45%),
-             linear-gradient(172deg, #171A22 0%, #101218 58%, #14171F 100%);
-  --orb-1: rgba(234, 179, 8, 0.16);
-  --orb-2: rgba(52, 211, 153, 0.14);
-  --surface: rgba(26, 30, 40, 0.70);
-  --surface-solid: #181B24;
-  --surface-elevated: rgba(34, 39, 52, 0.80);
-  --surface-soft: rgba(255, 255, 255, 0.06);
-  --glass-edge: rgba(255, 255, 255, 0.14);
-  --text: #ECEEF2;
+  /* 5. OBSIDIAN CHAMPAGNE GOLD (WARM ROYAL ESPRESSO-SLATE × RADIANT GOLD × EMERALD — DARK/NIGHT #2) */
+  --bg: #121116;
+  --bg-grad: radial-gradient(ellipse at 14% 6%, rgba(245, 196, 81, 0.24) 0%, transparent 46%),
+             radial-gradient(ellipse at 86% 22%, rgba(16, 185, 129, 0.22) 0%, transparent 46%),
+             radial-gradient(ellipse at 50% 94%, rgba(244, 114, 182, 0.16) 0%, transparent 48%),
+             linear-gradient(166deg, #1B1822 0%, #111017 56%, #161820 100%);
+  --orb-1: rgba(245, 196, 81, 0.22);
+  --orb-2: rgba(52, 211, 153, 0.18);
+  --surface: rgba(30, 28, 38, 0.62);
+  --surface-solid: #191721;
+  --surface-elevated: rgba(40, 37, 50, 0.76);
+  --surface-soft: rgba(255, 255, 255, 0.07);
+  --glass-edge: rgba(253, 224, 71, 0.22);
+  --text: #F2EFF7;
   --text-strong: #FFFFFF;
-  --muted: #A1A8B8;
-  --border: rgba(255, 255, 255, 0.13);
-  --border-strong: rgba(234, 179, 8, 0.42);
+  --muted: #B0A9C2;
+  --border: rgba(253, 224, 71, 0.16);
+  --border-strong: rgba(245, 196, 81, 0.46);
 
-  --primary: #F5C451;
+  --primary: #F7C95C;
   --primary-2: #FBBF24;
-  --primary-grad: linear-gradient(135deg, #B45309 0%, #D97706 54%, #F59E0B 100%);
-  --primary-soft: rgba(245, 196, 81, 0.15);
+  --primary-grad: linear-gradient(135deg, #B45309 0%, #D97706 48%, #F59E0B 100%);
+  --primary-soft: rgba(247, 201, 92, 0.17);
   --primary-ink: #FFFFFF;
 
   --accent: #34D399;
-  --accent-soft: rgba(52, 211, 153, 0.14);
+  --accent-soft: rgba(52, 211, 153, 0.16);
   --ok: #34D399;
-  --ok-bg: rgba(16, 185, 129, 0.15);
+  --ok-bg: rgba(16, 185, 129, 0.17);
   --ok-text: #A7F3D0;
-  --danger: #F87171;
-  --err-bg: rgba(248, 113, 113, 0.14);
-  --err-border: rgba(248, 113, 113, 0.34);
-  --err-text: #FECACA;
-  --warn-bg: rgba(245, 196, 81, 0.14);
-  --warn-border: rgba(245, 196, 81, 0.34);
+  --danger: #FB7185;
+  --err-bg: rgba(251, 113, 133, 0.15);
+  --err-border: rgba(251, 113, 133, 0.36);
+  --err-text: #FECDD3;
+  --warn-bg: rgba(247, 201, 92, 0.16);
+  --warn-border: rgba(247, 201, 92, 0.36);
   --warn-text: #FDE68A;
 
-  --shadow-xs: 0 4px 14px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.09);
-  --shadow-sm: 0 14px 34px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.11);
-  --shadow-md: 0 22px 50px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.13);
-  --shadow-lg: 0 30px 68px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-  --glass-bg: rgba(17, 19, 24, 0.78);
-  --user-bubble: rgba(217, 119, 6, 0.24);
-  --cal-badge-bg: rgba(255, 255, 255, 0.07);
-  --cal-badge-border: rgba(245, 196, 81, 0.34);
+  --shadow-xs: 0 6px 18px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.11);
+  --shadow-sm: 0 16px 38px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.13);
+  --shadow-md: 0 24px 54px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  --shadow-lg: 0 32px 72px rgba(0, 0, 0, 0.70), inset 0 1px 0 rgba(255, 255, 255, 0.17);
+  --glass-bg: rgba(19, 17, 26, 0.76);
+  --user-bubble: rgba(217, 119, 6, 0.28);
+  --cal-badge-bg: rgba(255, 255, 255, 0.08);
+  --cal-badge-border: rgba(247, 201, 92, 0.38);
 }
 
 /* --------------------------------------------------------------------------
@@ -960,7 +964,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v33.0 QUANTUM CHAMBER OS — NEXT-GEN SPATIAL GLASS, TELEMETRY & FEE BADGES
+   v34.0 QUANTUM CHAMBER OS — NEXT-GEN SPATIAL GLASS, TELEMETRY & FEE BADGES
    ========================================================================== */
 .cmd-telemetry-bar {
   display: flex;
@@ -1066,7 +1070,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v33.0 SOVEREIGN QUANTUM OS — SEPARATED SEARCH vs AI, MULTI-CASE & 20-ACCUSED
+   v34.0 SOVEREIGN QUANTUM OS — SEPARATED SEARCH vs AI, MULTI-CASE & 20-ACCUSED
    ========================================================================== */
 .ai-launch-pill {
   border: none;
@@ -1210,7 +1214,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v33.0 CLARITY & ANALYTICS EDITION — CLEAN TODAY LIST, 7-DAY DATE GROUPS & STATS
+   v34.0 CLARITY & ANALYTICS EDITION — CLEAN TODAY LIST, 7-DAY DATE GROUPS & STATS
    ========================================================================== */
 .today-hero-card {
   border: 1.5px solid var(--primary);
@@ -1316,7 +1320,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v33.0 MASTER EDITION — VOICE NOTES, TRASH, WITNESSES, ANALYTICS & COURT SORT
+   v34.0 MASTER EDITION — VOICE NOTES, TRASH, WITNESSES, ANALYTICS & COURT SORT
    ========================================================================== */
 .court-group-box {
   border: 1px solid var(--border);
@@ -1466,7 +1470,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v33.0 ULTRA-CLARITY EDITION — HOME STATS TAB, READABLE TYPOGRAPHY & LIVE NOTIF BAR
+   v34.0 ULTRA-CLARITY EDITION — HOME STATS TAB, READABLE TYPOGRAPHY & LIVE NOTIF BAR
    ========================================================================== */
 .home-mode-bar {
   display: grid;
@@ -1586,7 +1590,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 .live-feed-item:last-child { border-bottom: none; }
 
 /* ==========================================================================
-   v33.0 ASSOCIATE ADVOCATE RBAC SYSTEM (10+ ASSOCIATES • 26 GRANULAR RIGHTS)
+   v34.0 ASSOCIATE ADVOCATE RBAC SYSTEM (10+ ASSOCIATES • 26 GRANULAR RIGHTS)
    ========================================================================== */
 body.assoc-mode .principal-only { display: none !important; }
 body:not(.assoc-mode) .assoc-only { display: none !important; }
@@ -1749,7 +1753,7 @@ body.assoc-mode .assoc-session-bar { display: flex; }
 }
 
 /* ==========================================================================
-   v33.0 UNIFIED PERMANENT STATISTICS HUB (MASTER + ASSOCIATES + CLIENTS)
+   v34.0 UNIFIED PERMANENT STATISTICS HUB (MASTER + ASSOCIATES + CLIENTS)
    ========================================================================== */
 .stats-actor-bar {
   display: flex;
@@ -1800,7 +1804,7 @@ body.assoc-mode .assoc-session-bar { display: flex; }
 .perm-feed-row:last-child { border-bottom: none; }
 
 /* ==========================================================================
-   v33.0 APEX QUANTUM — INTERNATIONAL COMPACT CASE LIST, INSTANT SEARCH & PESHI PARCHI
+   v34.0 APEX QUANTUM — INTERNATIONAL COMPACT CASE LIST, INSTANT SEARCH & PESHI PARCHI
    ========================================================================== */
 body::before {
   content: '';
@@ -2118,7 +2122,7 @@ mark.srch-hl {
 
 
 /* ==========================================================================
-   v33.0 HIGH-TECH COLORFUL PESHI PARCHI DISPATCH & NEXT-DAY HOME WA CONTROLS
+   v34.0 HIGH-TECH COLORFUL PESHI PARCHI DISPATCH & NEXT-DAY HOME WA CONTROLS
    ========================================================================== */
 .tmrw-day-block {
   border: 1.5px solid var(--primary) !important;
@@ -2172,7 +2176,7 @@ mark.srch-hl {
 
 
 /* ==========================================================================
-   v33.0 TRUE ARCHITECTURAL GLASS ENGINE, 3-COLUMN STATS & DISPOSAL BADGES
+   v34.0 TRUE ARCHITECTURAL GLASS ENGINE, 3-COLUMN STATS & DISPOSAL BADGES
    ========================================================================== */
 body {
   background-image: var(--bg-grad);
@@ -2366,7 +2370,7 @@ body.theme-nebula .disposal-pill {
 }
 
 /* ==========================================================================
-   v33.0 1-CLICK KEYBOARD CHAT SHEET (100dvh), AI SMART ACTION CARDS & 3D GLASS
+   v34.0 1-CLICK KEYBOARD CHAT SHEET (100dvh), AI SMART ACTION CARDS & 3D GLASS
    ========================================================================== */
 .chat-sheet-bg {
   z-index: 95 !important;
@@ -2442,3 +2446,59 @@ body.theme-nebula .disposal-pill {
   border: 2px solid rgba(255, 255, 255, 0.95);
   box-shadow: 0 22px 52px rgba(10, 28, 68, 0.24), 0 0 0 1px rgba(59, 130, 246, 0.35);
 }
+
+/* ==========================================================================
+   v34.0 AI BRAIN TELEMETRY STRIP, COURT DRAFTS SHEET & KEYBOARD-PROOF CHAT
+   ========================================================================== */
+.ai-brain-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 14px;
+  background: var(--primary-soft);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--primary);
+  flex-wrap: wrap;
+}
+.court-draft-paper {
+  background: #FFFFFF;
+  color: #111827;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 16px;
+  padding: 16px 15px;
+  font-family: 'Noto Sans Devanagari', serif;
+  font-size: 0.94rem;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  max-height: 52vh;
+  overflow-y: auto;
+  box-shadow: inset 0 1px 4px rgba(0,0,0,0.06);
+}
+.msg-user {
+  background: var(--user-bubble) !important;
+  color: var(--text-strong) !important;
+  font-weight: 600;
+  animation: msgPopIn 0.18s ease;
+}
+.msg-bot {
+  animation: msgPopIn 0.22s ease;
+}
+@keyframes msgPopIn {
+  from { opacity: 0; transform: translateY(6px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.days-left-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+.days-left-badge.urgent { background: var(--err-bg); color: var(--danger); border: 1px solid var(--err-border); }
+.days-left-badge.soon   { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); }
+.days-left-badge.calm   { background: var(--ok-bg); color: var(--ok-text); }

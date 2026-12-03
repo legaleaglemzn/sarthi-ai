@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<meta name="theme-color" content="#DCE8F7" />
+<meta name="theme-color" content="#1B64C2" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <link id="clientManifestLink" rel="manifest" href="client-manifest.json" />
@@ -769,6 +769,135 @@
   .cd-mini:hover { transform: translateY(-2px) scale(1.04); }
   .foot { color: rgba(255, 255, 255, 0.92) !important; text-shadow: 0 1px 6px rgba(6, 20, 56, 0.35); }
 
+
+  /* ==================== v34 FULL-PAGE TRUE TRANSPARENT GLASS + 10 TOP-TO-BOTTOM ANIMATIONS ==================== */
+  /* 1. Transparent Crystal Glass Background with Living Refracting Aurora Mesh */
+  body {
+    background:
+      radial-gradient(ellipse at 12% 8%, rgba(56, 189, 248, 0.78) 0%, transparent 48%),
+      radial-gradient(ellipse at 88% 14%, rgba(129, 140, 248, 0.68) 0%, transparent 48%),
+      radial-gradient(ellipse at 18% 82%, rgba(20, 184, 166, 0.66) 0%, transparent 50%),
+      radial-gradient(ellipse at 86% 88%, rgba(251, 191, 36, 0.42) 0%, transparent 46%),
+      linear-gradient(148deg, #0D47A1 0%, #1E78D6 34%, #159A9C 68%, #2E4BC6 100%) !important;
+  }
+  /* Genuine Transparent Glass Panels (You clearly see moving glass refraction THROUGH every card!) */
+  .card {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.56) 0%, rgba(235, 246, 255, 0.42) 52%, rgba(255, 255, 255, 0.54) 100%) !important;
+    backdrop-filter: blur(22px) saturate(230%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(230%) !important;
+    border: 1.8px solid rgba(255, 255, 255, 0.88) !important;
+    box-shadow:
+      0 22px 52px rgba(4, 18, 52, 0.24),
+      0 3px 0 rgba(255, 255, 255, 0.56),
+      inset 0 2px 0 rgba(255, 255, 255, 0.96),
+      inset 0 -1.5px 0 rgba(56, 189, 248, 0.34) !important;
+  }
+  .command-center {
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.64) 0%, rgba(235, 246, 255, 0.48) 54%, rgba(255, 255, 255, 0.62) 100%) !important;
+    backdrop-filter: blur(28px) saturate(240%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(240%) !important;
+  }
+  header, .bottom-dock {
+    background: rgba(255, 255, 255, 0.52) !important;
+    backdrop-filter: blur(26px) saturate(220%) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(220%) !important;
+  }
+  .cmd-case-banner, .chrono-pod, .cmd-spec-box, .fee-box, .office-box, .pf-bar {
+    background: rgba(255, 255, 255, 0.52) !important;
+    backdrop-filter: blur(14px) saturate(195%) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(195%) !important;
+  }
+
+  /* 2. HEADER CREST BREATHING HALO ANIMATION */
+  @keyframes crestPulseGlow {
+    0%, 100% { box-shadow: 0 6px 16px rgba(37, 99, 235, 0.18), 0 0 0 0 rgba(56, 189, 248, 0.45); transform: scale(1); }
+    50% { box-shadow: 0 8px 22px rgba(14, 165, 233, 0.32), 0 0 0 6px rgba(56, 189, 248, 0); transform: scale(1.04); }
+  }
+  .brand-crest { animation: crestPulseGlow 3.6s ease-in-out infinite; }
+
+  /* 3. TICK-POP ANIMATION ON LIVE COUNTDOWN SECONDS */
+  @keyframes secTickPop {
+    0% { transform: scale(1.18); color: #1D4ED8; }
+    100% { transform: scale(1); }
+  }
+  .tick-pop { animation: secTickPop 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+
+  /* 4. RSVP BREATHING EMERALD-AQUA HALO */
+  @keyframes rsvpGlowBreath {
+    0%, 100% { box-shadow: 0 12px 30px rgba(16, 185, 129, 0.16), inset 0 1px 0 rgba(255,255,255,0.92); }
+    50% { box-shadow: 0 18px 42px rgba(14, 165, 233, 0.28), inset 0 1px 0 rgba(255,255,255,0.98); }
+  }
+  .rsvp-card { animation: rsvpGlowBreath 4s ease-in-out infinite; }
+
+  /* 5. CASE PROGRESS FLOWING PULSE ON CURRENT LEGAL STAGE */
+  @keyframes stageBeacon {
+    0%, 100% { box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28), 0 0 0 0 rgba(37, 99, 235, 0.50); transform: translateY(0); }
+    50% { box-shadow: 0 8px 20px rgba(14, 165, 233, 0.42), 0 0 0 7px rgba(14, 165, 233, 0); transform: translateY(-2px); }
+  }
+  .ms-step.current { animation: stageBeacon 2.6s ease-in-out infinite; position: relative; z-index: 2; }
+
+  /* 6. FEES SHIMMERING LIQUID PROGRESS BAR + LASER-SCANNER LINE ON UPI QR! */
+  .prog-fill {
+    position: relative; overflow: hidden;
+  }
+  .prog-fill::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.65) 50%, transparent 100%);
+    transform: translateX(-100%);
+    animation: liqShimmer 2.4s linear infinite;
+  }
+  @keyframes liqShimmer { to { transform: translateX(100%); } }
+
+  .qr-frame { position: relative; overflow: hidden; }
+  .qr-frame::after {
+    content: ''; position: absolute; left: 6px; right: 6px; height: 2.5px; top: 8px;
+    background: linear-gradient(90deg, transparent, #0EA5E9, #10B981, transparent);
+    box-shadow: 0 0 10px #0EA5E9;
+    animation: qrLaserScan 2.8s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  @keyframes qrLaserScan {
+    0% { top: 8px; opacity: 0.9; }
+    100% { top: calc(100% - 10px); opacity: 0.9; }
+  }
+
+  /* 7. ENCRYPTED MESSAGES PULSING SHIELD + SLIDE-IN BUBBLES */
+  @keyframes shieldPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+  #sec-messages .royal-badge { animation: shieldPulse 2.8s ease-in-out infinite; }
+  .cmsg { animation: msgSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+  @keyframes msgSlideUp { from { opacity: 0; transform: translateY(10px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+  /* 8. CHECKLIST POP-BOUNCE ON CHECK */
+  @keyframes chkPop { 0% { transform: scale(0.82); } 60% { transform: scale(1.18); } 100% { transform: scale(1); } }
+  .prep-item.checked .prep-box { animation: chkPop 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+
+  /* 9. 3D BREATHING FLOAT + HOLOGRAPHIC FOIL SWEEP ON ADVOCATE VISITING CARD */
+  @keyframes cardFloat3D {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+  }
+  .vc3d-wrapper { animation: cardFloat3D 5.6s ease-in-out infinite; }
+  .vc3d-face::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(120deg, transparent 22%, rgba(255, 255, 255, 0.55) 48%, rgba(186, 230, 253, 0.30) 54%, transparent 76%);
+    transform: translateX(-140%);
+    animation: crystalHeroSweep 6.4s ease-in-out infinite;
+  }
+
+  /* 10. FLOATING TRANSPARENT GLASS BOTTOM DOCK MICRO-BOUNCE + CRYSTAL PARCHI BUTTON */
+  .dock-item { transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, color 0.18s ease; }
+  .dock-item:active { transform: scale(0.90) translateY(-2px); }
+
+  /* Transparent Crystal Hearing Slip Overlay inside Client Portal */
+  .slip-cut-guide.cyber-slip {
+    background: linear-gradient(148deg, rgba(255, 255, 255, 0.72) 0%, rgba(224, 242, 254, 0.56) 52%, rgba(236, 253, 245, 0.68) 100%) !important;
+    backdrop-filter: blur(28px) saturate(220%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(220%) !important;
+  }
+
 </style>
 </head>
 <body>
@@ -1164,7 +1293,7 @@ function isStandaloneMode() {
   return Boolean(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true);
 }
 
-const RUNNING_PORTAL_VERSION = 33;
+const RUNNING_PORTAL_VERSION = 34;
 let _cSwReloaded = false;
 async function checkForSilentAppUpdate(isResume = false) {
   if (_cSwReloaded || !navigator.onLine) return;
@@ -2237,7 +2366,15 @@ function updateLiveCountdown() {
   dEl.textContent = String(days).padStart(2, '0');
   hEl.textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
   mEl.textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
-  if (sEl) sEl.textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+  if (sEl) {
+    const newSec = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+    if (sEl.textContent !== newSec) {
+      sEl.textContent = newSec;
+      sEl.classList.remove('tick-pop');
+      void sEl.offsetWidth;
+      sEl.classList.add('tick-pop');
+    }
+  }
   if (oNum) oNum.textContent = String(days);
 }
 
@@ -2512,10 +2649,10 @@ function renderClientPortal() {
         </div>
 
         <div class="cmd-actions no-print">
+          <button class="cmd-btn primary" onclick="openHearingSlip()">🎫 पेशी पर्ची (Glass Pass)</button>
           <button class="cmd-btn voice" onclick="speakCaseBriefHindi()">${T('listen')}</button>
-          <button class="cmd-btn primary" onclick="addHearingToClientCalendar()">${T('saveCal')}</button>
+          <button class="cmd-btn" onclick="addHearingToClientCalendar()">${T('saveCal')}</button>
           <button class="cmd-btn" onclick="openCourtMaps()">${T('courtMap')}</button>
-          <button class="cmd-btn" onclick="openECourtsCheck()">${T('ecourts')}</button>
         </div>
 
         <div class="cmd-footer">
@@ -2827,7 +2964,7 @@ function bindClient3DAnimations() {
         const uStr = cloudParams.user ? `&u=${encodeURIComponent(cloudParams.user)}` : '';
         const cStr = cloudParams.channelId ? `&c=${encodeURIComponent(cloudParams.channelId)}` : '';
         const kStr = cloudParams.encKey ? `#k=${encodeURIComponent(cloudParams.encKey)}` : '';
-        history.replaceState({}, '', `client.html?v=33&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
+        history.replaceState({}, '', `client.html?v=34&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
       } catch (e) {}
       await fetchLiveCloudCase(false);
       connectRealTimePushStream();

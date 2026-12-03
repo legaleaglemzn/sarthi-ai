@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<meta name="theme-color" content="#DDE8F6" />
+<meta name="theme-color" content="#D0E5FA" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <link id="mainAppManifestLink" rel="manifest" href="manifest.json" />
@@ -39,7 +39,7 @@
 </script>
 <link rel="icon" type="image/png" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-192.png" />
-<link rel="stylesheet" href="style.css?v=33" />
+<link rel="stylesheet" href="style.css?v=34" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -232,6 +232,10 @@
       <div class="row" style="margin-bottom:9px;">
         <button class="btn btn-soft btn-sm" data-perm="view_analytics" onclick="openAnalyticsModal()">Monthly Analytics</button>
         <button class="btn btn-soft btn-sm" data-perm="act_delete_case" onclick="openTrashModal()">Trash (30d) <span id="trashCntBadge"></span></button>
+      </div>
+      <div class="row" style="margin-bottom:9px;">
+        <button class="btn btn-soft btn-sm" data-perm="view_cases" onclick="openCourtDraftModal(null)">📜 कोर्ट ड्राफ्ट (हाजिरी माफी / स्थगन)</button>
+        <button class="btn btn-soft btn-sm" data-perm="view_cases" onclick="shareMunshiCauseListWA()">📋 मुंशी कोज़-लिस्ट</button>
       </div>
       <div class="row">
         <button class="btn btn-soft btn-sm" data-perm="act_use_ai" onclick="openFileScanModal()">Scan Doc / PDF</button>
@@ -618,11 +622,11 @@
     <div class="card">
       <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0 0 19 2 2 0 0 0 2-2 1.8 1.8 0 0 0-.45-1.2 1.8 1.8 0 0 1 1.35-3h2.1A4.5 4.5 0 0 0 21.5 11C21.5 6.2 17.2 2.5 12 2.5z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="11.5" cy="7.5" r="1"/><circle cx="16" cy="9.5" r="1"/></svg> Appearance &amp; 5 Curated Themes</h2></div>
       <div class="theme-grid" id="settingsThemeGrid">
-        <button type="button" class="theme-swatch" data-theme="arctic" onclick="setTheme('arctic')"><span class="swatch-dot" style="background:linear-gradient(135deg,#E2ECF9,#FFFFFF,#2563EB);"></span>Crystal Glass</button>
-        <button type="button" class="theme-swatch" data-theme="champagne" onclick="setTheme('champagne')"><span class="swatch-dot" style="background:linear-gradient(135deg,#F3EFE6,#FFFFFF,#0F766E);"></span>Ivory Glass</button>
-        <button type="button" class="theme-swatch" data-theme="quantum" onclick="setTheme('quantum')"><span class="swatch-dot" style="background:linear-gradient(135deg,#E8ECF4,#FFFFFF,#3730A3);"></span>Silver Mist</button>
-        <button type="button" class="theme-swatch" data-theme="midnight" onclick="setTheme('midnight')"><span class="swatch-dot" style="background:linear-gradient(135deg,#0A1120,#1E293B,#38BDF8);"></span>Midnight Night</button>
-        <button type="button" class="theme-swatch" data-theme="nebula" onclick="setTheme('nebula')"><span class="swatch-dot" style="background:linear-gradient(135deg,#111318,#272B36,#F5C451);"></span>Charcoal Gold</button>
+        <button type="button" class="theme-swatch" data-theme="arctic" onclick="setTheme('arctic')"><span class="swatch-dot" style="background:linear-gradient(135deg,#38BDF8,#FFFFFF,#1D4ED8);"></span>Aurora Azure</button>
+        <button type="button" class="theme-swatch" data-theme="champagne" onclick="setTheme('champagne')"><span class="swatch-dot" style="background:linear-gradient(135deg,#34D399,#FEF3C7,#047857);"></span>Sunlit Emerald</button>
+        <button type="button" class="theme-swatch" data-theme="quantum" onclick="setTheme('quantum')"><span class="swatch-dot" style="background:linear-gradient(135deg,#FDBA74,#E0E7FF,#6366F1);"></span>Lotus Dawn</button>
+        <button type="button" class="theme-swatch" data-theme="midnight" onclick="setTheme('midnight')"><span class="swatch-dot" style="background:linear-gradient(135deg,#071326,#1E40AF,#2DD4BF);"></span>Sapphire Night</button>
+        <button type="button" class="theme-swatch" data-theme="nebula" onclick="setTheme('nebula')"><span class="swatch-dot" style="background:linear-gradient(135deg,#181520,#B45309,#F7C95C);"></span>Obsidian Gold</button>
       </div>
       <label class="privacy-toggle-row" style="background:var(--primary-soft); border-color:var(--border-strong); color:var(--text-strong); margin-top:10px; margin-bottom:0;">
         <input type="checkbox" id="smartTypingToggle" checked onchange="toggleSmartTypingSetting(this.checked)" />
@@ -731,6 +735,10 @@
           <button class="btn btn-accent btn-sm" onclick="autoFindGroqModel()"><svg class="ico-svg sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Auto-Connect Backup</button>
         </div>
 
+        <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+        <label>3. Optional OpenRouter Key (DeepSeek / Llama-3.3 / Top Models)</label>
+        <input type="password" id="orKeyInput" placeholder="Optional: sk-or-v1-... (openrouter.ai)" />
+
         <div id="diagBox" class="diag-box"></div>
 
         <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
@@ -805,13 +813,13 @@
       <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0 0 19 2 2 0 0 0 2-2 1.8 1.8 0 0 0-.45-1.2 1.8 1.8 0 0 1 1.35-3h2.1A4.5 4.5 0 0 0 21.5 11C21.5 6.2 17.2 2.5 12 2.5z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="11.5" cy="7.5" r="1"/><circle cx="16" cy="9.5" r="1"/></svg> Choose App Theme</h2>
       <button class="btn btn-soft btn-sm" onclick="closeModal('themeModal')"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg></button>
     </div>
-    <p class="sub-note">3 प्रीमियम कांच जैसी लाइट थीम और 2 संतुलित नाइट/डार्क ग्लास थीम:</p>
+    <p class="sub-note">5 आधुनिक व पॉजिटिव कांच जैसी थीम्स (3 लाइट ग्लास + 2 रॉयल नाइट ग्लास):</p>
     <div class="theme-grid" id="modalThemeGrid">
-      <button type="button" class="theme-swatch" data-theme="arctic" onclick="setTheme('arctic'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#E2ECF9,#FFFFFF,#2563EB);"></span>Crystal Glass</button>
-      <button type="button" class="theme-swatch" data-theme="champagne" onclick="setTheme('champagne'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#F3EFE6,#FFFFFF,#0F766E);"></span>Ivory Glass</button>
-      <button type="button" class="theme-swatch" data-theme="quantum" onclick="setTheme('quantum'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#E8ECF4,#FFFFFF,#3730A3);"></span>Silver Mist</button>
-      <button type="button" class="theme-swatch" data-theme="midnight" onclick="setTheme('midnight'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#0A1120,#1E293B,#38BDF8);"></span>Midnight Night</button>
-      <button type="button" class="theme-swatch" data-theme="nebula" onclick="setTheme('nebula'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#111318,#272B36,#F5C451);"></span>Charcoal Gold</button>
+      <button type="button" class="theme-swatch" data-theme="arctic" onclick="setTheme('arctic'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#38BDF8,#FFFFFF,#1D4ED8);"></span>Aurora Azure</button>
+      <button type="button" class="theme-swatch" data-theme="champagne" onclick="setTheme('champagne'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#34D399,#FEF3C7,#047857);"></span>Sunlit Emerald</button>
+      <button type="button" class="theme-swatch" data-theme="quantum" onclick="setTheme('quantum'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#FDBA74,#E0E7FF,#6366F1);"></span>Lotus Dawn</button>
+      <button type="button" class="theme-swatch" data-theme="midnight" onclick="setTheme('midnight'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#071326,#1E40AF,#2DD4BF);"></span>Sapphire Night</button>
+      <button type="button" class="theme-swatch" data-theme="nebula" onclick="setTheme('nebula'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#181520,#B45309,#F7C95C);"></span>Obsidian Gold</button>
     </div>
   </div>
 </div>
@@ -1000,6 +1008,10 @@
         <button class="btn btn-soft btn-sm" onclick="closeChatSheet()"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg> Close</button>
       </div>
     </div>
+    <div class="ai-brain-strip">
+      <span id="aiBrainBadge">⚡ Local Senior Engine: ON • Checking Cloud...</span>
+      <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 9px; font-size:0.72rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
+    </div>
     <div class="chat-messages" id="chatBox"></div>
     <div class="chat-footer">
       <div class="chips" style="margin-top:0; margin-bottom:8px;">
@@ -1011,7 +1023,7 @@
       <form class="chat-form-row" onsubmit="event.preventDefault(); sendFromSheet();">
         <button type="button" class="omni-btn omni-mic" style="border:1px solid var(--border); background:var(--surface-soft);" id="sheetMicBtn" onclick="toggleVoiceRecorder('sheet')" title="Voice Command"><svg class="ico-svg" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 10.5a7 7 0 0 0 14 0"/><path d="M12 17.5V21.5"/><path d="M8.5 21.5h7"/></svg></button>
         <input type="text" id="sheetChatInput" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." />
-        <button type="submit" class="btn btn-primary btn-sm chat-send-btn">Send</button>
+        <button type="submit" class="btn btn-primary btn-sm chat-send-btn" onpointerdown="event.preventDefault(); sendFromSheet();" onclick="event.preventDefault(); sendFromSheet();">Send ➤</button>
       </form>
       <div class="status-line" id="chatStatus" style="margin-top:5px;">Ready (1-Sec Streaming + Offline Engine).</div>
     </div>
@@ -1507,6 +1519,39 @@
 </div>
 
 
+<!-- ==================== 1-TAP PRACTICAL COURT APPLICATIONS DRAFT MODAL ==================== -->
+<div class="modal-bg no-print" id="courtDraftModal">
+  <div class="modal-box" style="max-height:94vh;">
+    <div class="card-head">
+      <h2>📜 1-Tap कोर्ट प्रार्थना पत्र (Auto-Filled Hindi)</h2>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('courtDraftModal')">✕ Close</button>
+    </div>
+    <div class="row">
+      <div>
+        <label>मुकदमा चुनें (Case)</label>
+        <select id="cdCaseSelect" onchange="generateCourtDraftText()"></select>
+      </div>
+      <div>
+        <label>प्रार्थना पत्र का प्रकार</label>
+        <select id="cdTypeSelect" onchange="generateCourtDraftText()">
+          <option value="haziri">हाजिरी माफी प्रार्थना पत्र (u/s 355 BNSS / 317 CrPC)</option>
+          <option value="adjournment">स्थगन प्रार्थना पत्र (Adjournment Application)</option>
+          <option value="nakal">नकल सवाल / पत्रावली मुआयना पर्ची (Inspection/Copying)</option>
+          <option value="notice">बकाया फीस / उपस्थिति चैंबर सूचना</option>
+        </select>
+      </div>
+    </div>
+    <label>कारण / संक्षिप्त विवरण (वैकल्पिक):</label>
+    <input type="text" id="cdReasonInput" placeholder="जैसे: अस्वस्थता / पारिवारिक कार्य / अन्य न्यायालय में व्यस्तता" oninput="generateCourtDraftText()" />
+    <div id="cdDraftPaper" class="court-draft-paper"></div>
+    <div class="row" style="margin-top:12px;">
+      <button type="button" class="btn btn-primary btn-sm" onclick="copyText('cdDraftPaper')">📋 कॉपी करें</button>
+      <button type="button" class="btn btn-wa btn-sm" onclick="shareTextToWhatsApp('cdDraftPaper')">WhatsApp (टाइपिस्ट)</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="printCourtDraftPaper()">🖨 प्रिंट</button>
+    </div>
+  </div>
+</div>
+
 <!-- ==================== CASE DISPOSAL MODAL (मुकदमा डिस्पोजल / निस्तारण) ==================== -->
 <div class="modal-bg no-print" id="disposeCaseModal">
   <div class="modal-box">
@@ -1609,6 +1654,6 @@
   <button onclick="openTab('settings', this)"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
 </nav>
 
-<script src="app.js?v=33"></script>
+<script src="app.js?v=34"></script>
 </body>
 </html>
