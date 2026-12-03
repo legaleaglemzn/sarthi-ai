@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<meta name="theme-color" content="#F3F7FD" />
+<meta name="theme-color" content="#DCE8F7" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <link id="clientManifestLink" rel="manifest" href="client-manifest.json" />
@@ -84,17 +84,98 @@
   body {
     margin: 0;
     background:
-      radial-gradient(ellipse at 12% 0%, rgba(56, 189, 248, 0.24) 0%, transparent 48%),
-      radial-gradient(ellipse at 90% 18%, rgba(167, 139, 250, 0.18) 0%, transparent 46%),
-      radial-gradient(ellipse at 50% 92%, rgba(52, 211, 153, 0.14) 0%, transparent 50%),
-      linear-gradient(175deg, #F8FBFF 0%, #EDF4FE 55%, #F2F9F8 100%);
+      radial-gradient(circle at 12% 8%, rgba(14, 165, 233, 0.42) 0%, transparent 42%),
+      radial-gradient(circle at 88% 16%, rgba(99, 102, 241, 0.32) 0%, transparent 44%),
+      radial-gradient(circle at 22% 78%, rgba(16, 185, 129, 0.26) 0%, transparent 46%),
+      radial-gradient(circle at 84% 86%, rgba(56, 189, 248, 0.30) 0%, transparent 46%),
+      linear-gradient(160deg, #CFE3FA 0%, #DFECFB 48%, #D4EFEA 100%);
+    background-attachment: fixed;
     color: var(--text);
     padding-bottom: 98px;
     line-height: 1.60;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     min-height: 100vh;
+    transition: background 0.3s ease, color 0.25s ease;
   }
+  /* REAL FROSTED GLASS TRANSLUCENCY — YOU SEE THE LUMINOUS DEPTH THROUGH EVERY GLASS SLAB */
+  .card {
+    background: rgba(255, 255, 255, 0.56) !important;
+    backdrop-filter: blur(28px) saturate(200%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(200%) !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.88) !important;
+    box-shadow: 0 18px 44px rgba(15, 35, 75, 0.11), inset 0 1.5px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(147, 197, 253, 0.30) !important;
+  }
+  .command-center {
+    background: linear-gradient(158deg, rgba(255, 255, 255, 0.72) 0%, rgba(242, 248, 255, 0.62) 56%, rgba(255, 255, 255, 0.74) 100%) !important;
+    backdrop-filter: blur(32px) saturate(210%) !important;
+    -webkit-backdrop-filter: blur(32px) saturate(210%) !important;
+  }
+  .cmd-case-banner, .chrono-pod, .cmd-spec-box, .fee-box, .office-box, .pf-bar {
+    background: rgba(255, 255, 255, 0.58) !important;
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.86) !important;
+  }
+  header, .bottom-dock {
+    background: rgba(255, 255, 255, 0.64) !important;
+    backdrop-filter: blur(30px) saturate(200%) !important;
+    -webkit-backdrop-filter: blur(30px) saturate(200%) !important;
+  }
+  .disposed-hero-banner {
+    padding: 13px 15px; border-radius: 18px; margin-bottom: 14px;
+    background: rgba(237, 233, 254, 0.78); backdrop-filter: blur(20px);
+    border: 1.5px solid rgba(124, 58, 237, 0.45); color: #3B0764;
+    box-shadow: 0 10px 26px rgba(91, 33, 182, 0.12);
+  }
+  /* CLIENT OPTIONAL NIGHT GLASS MODE (SMOKED SAPPHIRE GLASS) */
+  body.night-glass {
+    --text: #E6EEF8; --text-strong: #FFFFFF; --muted: #9DB2CE;
+    background:
+      radial-gradient(circle at 14% 8%, rgba(56, 189, 248, 0.28) 0%, transparent 45%),
+      radial-gradient(circle at 86% 20%, rgba(99, 102, 241, 0.24) 0%, transparent 44%),
+      linear-gradient(165deg, #091122 0%, #0E1B34 55%, #07101E 100%);
+  }
+  body.night-glass header, body.night-glass .bottom-dock {
+    background: rgba(11, 19, 36, 0.72) !important; border-color: rgba(255, 255, 255, 0.15) !important;
+  }
+  body.night-glass .brand h1, body.night-glass .card-title, body.night-glass .cmd-case-title,
+  body.night-glass .cmd-spec-val, body.night-glass .fee-box .f-val, body.night-glass .orbit-num,
+  body.night-glass .cd-mini-num, body.night-glass .checklist-row, body.night-glass .office-box,
+  body.night-glass details.clean-acc summary, body.night-glass .prep-item { color: #F8FAFC !important; }
+  body.night-glass .brand span { color: #38BDF8 !important; }
+  body.night-glass .card, body.night-glass .pf-bar, body.night-glass .rsvp-card {
+    background: rgba(17, 28, 52, 0.62) !important;
+    border-color: rgba(255, 255, 255, 0.16) !important;
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+  }
+  body.night-glass .command-center {
+    background: linear-gradient(158deg, rgba(16, 27, 50, 0.80) 0%, rgba(10, 18, 36, 0.76) 100%) !important;
+  }
+  body.night-glass .cmd-case-banner, body.night-glass .chrono-pod, body.night-glass .cmd-spec-box,
+  body.night-glass .fee-box, body.night-glass .office-box, body.night-glass details.clean-acc,
+  body.night-glass .prep-item, body.night-glass .stage-explain-box, body.night-glass .upi-box,
+  body.night-glass .enc-thread, body.night-glass .deck-case-card, body.night-glass .deck-spec {
+    background: rgba(255, 255, 255, 0.07) !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    color: #E2E8F0 !important;
+  }
+  body.night-glass .cd-mini { background: rgba(5, 10, 22, 0.72); border-color: rgba(56, 189, 248, 0.30); }
+  body.night-glass .cmd-btn:not(.primary):not(.voice), body.night-glass .btn-glass, body.night-glass .btn-pearl {
+    background: rgba(255, 255, 255, 0.10); color: #FFFFFF; border-color: rgba(255, 255, 255, 0.20);
+  }
+  body.night-glass input, body.night-glass textarea, body.night-glass select.cli-sel {
+    background: rgba(15, 23, 42, 0.78); color: #FFFFFF; border-color: rgba(148, 163, 184, 0.32);
+  }
+  body.night-glass .cmsg.adv { background: rgba(30, 58, 138, 0.42); color: #F8FAFC; border-color: rgba(96, 165, 250, 0.40); }
+  body.night-glass .cmsg.cli { background: rgba(6, 95, 70, 0.42); color: #F8FAFC; border-color: rgba(52, 211, 153, 0.40); }
+  body.night-glass .vc3d-face {
+    background: linear-gradient(135deg, rgba(15, 25, 48, 0.90), rgba(9, 16, 32, 0.92)) !important;
+    color: #F8FAFC !important; border-color: rgba(56, 189, 248, 0.42) !important;
+  }
+  body.night-glass .emboss-plat-title { color: #38BDF8 !important; }
+  body.night-glass .emboss-white-name, body.night-glass .vc-front-bot { color: #F8FAFC !important; }
+  body.night-glass .disposed-hero-banner { background: rgba(91, 33, 182, 0.28); color: #EDE9FE; border-color: rgba(167, 139, 250, 0.55); }
 
   #sharpStarCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 
@@ -618,6 +699,7 @@
       </div>
     </div>
     <div style="display:flex; align-items:center; gap:6px;">
+      <button type="button" class="lang-pill no-print" id="clientThemeToggleBtn" onclick="toggleClientGlassMode()" title="Day / Night Glass">🌙</button>
       <button type="button" class="lang-pill no-print" id="langToggleBtn" onclick="toggleClientLang()">EN</button>
       <div class="live-pill"><span class="dot"></span><span id="cSyncText">Live</span></div>
     </div>
@@ -905,7 +987,7 @@ function isStandaloneMode() {
   return Boolean(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true);
 }
 
-const RUNNING_PORTAL_VERSION = 31;
+const RUNNING_PORTAL_VERSION = 32;
 let _cSwReloaded = false;
 async function checkForSilentAppUpdate(isResume = false) {
   if (_cSwReloaded || !navigator.onLine) return;
@@ -1091,6 +1173,20 @@ const I18N = {
 function T(key) {
   return (I18N[clientLang] && I18N[clientLang][key]) || I18N.hi[key] || key;
 }
+
+let clientGlassMode = 'day';
+try { clientGlassMode = localStorage.getItem('asr_cli_glass_mode') || 'day'; } catch (e) {}
+function applyClientGlassMode() {
+  document.body.classList.toggle('night-glass', clientGlassMode === 'night');
+  const b = document.getElementById('clientThemeToggleBtn');
+  if (b) b.textContent = clientGlassMode === 'night' ? '☀️' : '🌙';
+}
+function toggleClientGlassMode() {
+  clientGlassMode = (clientGlassMode === 'night') ? 'day' : 'night';
+  try { localStorage.setItem('asr_cli_glass_mode', clientGlassMode); } catch (e) {}
+  applyClientGlassMode();
+}
+applyClientGlassMode();
 
 function toggleClientLang() {
   clientLang = (clientLang === 'hi') ? 'en' : 'hi';
@@ -2166,9 +2262,17 @@ function renderClientPortal() {
     return `<div class="ms-step ${cls}">${lbl}</div>`;
   }).join('');
 
+  const disposalBannerHtml = d.disposed
+    ? `<div class="disposed-hero-banner">
+        <div style="font-weight:800; font-size:0.96rem;">⚖️ मुकदमा निस्तारित (CASE DISPOSED) — ${esc(d.disposalType || 'Disposed')}</div>
+        <div style="font-size:0.84rem; margin-top:4px;"><b>निस्तारण तिथि:</b> ${clientLang === 'en' ? niceD(d.disposalDate || d.date) : niceHindiD(d.disposalDate || d.date)}${d.disposalNotes ? '<br><b>अंतिम आदेश:</b> ' + esc(d.disposalNotes) : ''}</div>
+      </div>`
+    : '';
+
   view.innerHTML = `
     ${accusedIdentityHtml}
     ${multiCaseBarHtml}
+    ${disposalBannerHtml}
 
     <!-- CARD 1: HERO DIGITAL HEARING DASHBOARD -->
     <div class="command-rim ${heroCls}" id="sec-dashboard">
@@ -2491,7 +2595,7 @@ function renderClientPortal() {
         const uStr = cloudParams.user ? `&u=${encodeURIComponent(cloudParams.user)}` : '';
         const cStr = cloudParams.channelId ? `&c=${encodeURIComponent(cloudParams.channelId)}` : '';
         const kStr = cloudParams.encKey ? `#k=${encodeURIComponent(cloudParams.encKey)}` : '';
-        history.replaceState({}, '', `client.html?v=31&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
+        history.replaceState({}, '', `client.html?v=32&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
       } catch (e) {}
       await fetchLiveCloudCase(false);
       connectRealTimePushStream();

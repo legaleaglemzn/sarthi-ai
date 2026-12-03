@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ASR SMART JUNIOR — WORLD-CLASS 3D ENTERPRISE DESIGN SYSTEM (v31.0)
+   ASR SMART JUNIOR — WORLD-CLASS 3D ENTERPRISE DESIGN SYSTEM (v32.0)
    Creation Of Rajvardhan And Associates
    - 5 Curated Themes (2 Positive Light + 3 Luxury Dark)
    - Subtle GPU Liquid Aurora Moving Ambient Background
@@ -13,211 +13,241 @@
    1. FIVE CURATED WORLD-CLASS THEMES (2 POSITIVE LIGHT + 3 LUXURY DARK)
    -------------------------------------------------------------------------- */
 :root {
-  /* 1. VISION CRYSTAL (APPLE VISIONOS PEARL-WHITE × GLACIAL SAPPHIRE LIQUID GLASS — DEFAULT) */
+  /* 1. CRYSTAL GLASS (TRUE FROSTED CLEAR GLASS ON GLACIAL SKY-AZURE BACKDROP — LIGHT #1 DEFAULT) */
   --font-scale: 1;
-  --bg: #F3F7FC;
-  --orb-1: rgba(59, 130, 246, 0.16);
-  --orb-2: rgba(14, 165, 233, 0.15);
-  --surface: rgba(255, 255, 255, 0.78);
-  --surface-solid: #FFFFFF;
-  --surface-elevated: rgba(255, 255, 255, 0.90);
-  --surface-soft: rgba(235, 243, 253, 0.76);
-  --text: #1E293B;
-  --text-strong: #0B1528;
-  --muted: #526582;
-  --border: rgba(186, 208, 235, 0.68);
-  --border-strong: rgba(125, 166, 219, 0.78);
+  --bg: #DDE8F6;
+  --bg-grad: radial-gradient(ellipse at 10% 0%, rgba(56, 189, 248, 0.36) 0%, transparent 48%),
+             radial-gradient(ellipse at 92% 14%, rgba(99, 102, 241, 0.24) 0%, transparent 45%),
+             radial-gradient(ellipse at 50% 95%, rgba(20, 184, 166, 0.22) 0%, transparent 52%),
+             linear-gradient(165deg, #E2ECF9 0%, #D5E4F7 52%, #DCEEEB 100%);
+  --orb-1: rgba(37, 99, 235, 0.24);
+  --orb-2: rgba(14, 165, 233, 0.24);
+  --surface: rgba(255, 255, 255, 0.62);
+  --surface-solid: #F7FAFF;
+  --surface-elevated: rgba(255, 255, 255, 0.78);
+  --surface-soft: rgba(255, 255, 255, 0.48);
+  --glass-edge: rgba(255, 255, 255, 0.88);
+  --text: #1A2740;
+  --text-strong: #091326;
+  --muted: #4A5F7D;
+  --border: rgba(255, 255, 255, 0.78);
+  --border-strong: rgba(59, 130, 246, 0.38);
 
   --primary: #1D4ED8;
   --primary-2: #0284C7;
-  --primary-grad: linear-gradient(135deg, #1E40AF 0%, #2563EB 54%, #0EA5E9 100%);
-  --primary-soft: rgba(219, 234, 254, 0.78);
+  --primary-grad: linear-gradient(135deg, #1E3A8A 0%, #2563EB 54%, #0284C7 100%);
+  --primary-soft: rgba(37, 99, 235, 0.13);
   --primary-ink: #FFFFFF;
 
-  --accent: #0284C7;
-  --accent-soft: rgba(224, 242, 254, 0.82);
+  --accent: #0369A1;
+  --accent-soft: rgba(14, 165, 233, 0.14);
   --wa: #15803D;
   --ok: #0F766E;
-  --ok-bg: rgba(230, 249, 245, 0.86);
-  --ok-text: #0B554F;
+  --ok-bg: rgba(16, 185, 129, 0.14);
+  --ok-text: #065F46;
 
   --danger: #DC2626;
-  --err-bg: rgba(254, 242, 242, 0.88);
-  --err-border: #FECACA;
+  --err-bg: rgba(239, 68, 68, 0.11);
+  --err-border: rgba(239, 68, 68, 0.34);
   --err-text: #991B1B;
 
-  --warn-bg: rgba(255, 247, 237, 0.90);
-  --warn-border: #FED7AA;
-  --warn-text: #9A3412;
+  --warn-bg: rgba(245, 158, 11, 0.13);
+  --warn-border: rgba(217, 119, 6, 0.34);
+  --warn-text: #92400E;
 
-  --shadow-xs: 0 3px 10px rgba(15, 35, 75, 0.045), inset 0 1px 0 rgba(255, 255, 255, 0.92);
-  --shadow-sm: 0 12px 30px rgba(15, 35, 75, 0.075), inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
-  --shadow-md: 0 20px 44px rgba(15, 35, 75, 0.11), inset 0 1.5px 0 rgba(255, 255, 255, 0.96);
-  --shadow-lg: 0 28px 64px rgba(15, 35, 75, 0.16), inset 0 1.5px 0 rgba(255, 255, 255, 0.96);
-  --glass-bg: rgba(248, 251, 255, 0.82);
-  --user-bubble: #E5EFFF;
-  --cal-badge-bg: rgba(235, 244, 255, 0.90);
-  --cal-badge-border: rgba(147, 197, 253, 0.72);
+  --shadow-xs: 0 4px 14px rgba(15, 35, 75, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+  --shadow-sm: 0 12px 32px rgba(15, 35, 75, 0.09), inset 0 1.5px 0 rgba(255, 255, 255, 0.92);
+  --shadow-md: 0 20px 48px rgba(15, 35, 75, 0.13), inset 0 1.5px 0 rgba(255, 255, 255, 0.94);
+  --shadow-lg: 0 28px 66px rgba(15, 35, 75, 0.18), inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+  --glass-bg: rgba(241, 247, 255, 0.72);
+  --user-bubble: rgba(219, 234, 254, 0.85);
+  --cal-badge-bg: rgba(255, 255, 255, 0.78);
+  --cal-badge-border: rgba(59, 130, 246, 0.30);
 }
 
 body.theme-champagne {
-  /* 2. PORCELAIN SILK (WARM ALABASTER IVORY × CHAMPAGNE TEAL-BRONZE GLASS — ULTRA CALM) */
-  --bg: #FAF8F4;
-  --orb-1: rgba(217, 119, 6, 0.12);
-  --orb-2: rgba(15, 118, 110, 0.13);
-  --surface: rgba(255, 255, 255, 0.80);
-  --surface-solid: #FFFFFF;
-  --surface-elevated: rgba(255, 253, 249, 0.92);
-  --surface-soft: rgba(244, 239, 230, 0.76);
-  --text: #292524;
-  --text-strong: #141210;
-  --muted: #655D54;
-  --border: rgba(219, 207, 189, 0.72);
-  --border-strong: rgba(190, 170, 142, 0.82);
+  /* 2. IVORY CHAMBERS GLASS (WARM ALABASTER PAPER-GLASS × ROYAL EMERALD & BRONZE — LIGHT #2) */
+  --bg: #ECE7DD;
+  --bg-grad: radial-gradient(ellipse at 14% 4%, rgba(217, 119, 6, 0.20) 0%, transparent 48%),
+             radial-gradient(ellipse at 88% 20%, rgba(15, 118, 110, 0.22) 0%, transparent 46%),
+             linear-gradient(168deg, #F3EFE6 0%, #E7E0D2 58%, #E5ECE9 100%);
+  --orb-1: rgba(180, 83, 9, 0.18);
+  --orb-2: rgba(15, 118, 110, 0.20);
+  --surface: rgba(255, 253, 249, 0.68);
+  --surface-solid: #FDFBF7;
+  --surface-elevated: rgba(255, 254, 251, 0.84);
+  --surface-soft: rgba(255, 253, 248, 0.52);
+  --glass-edge: rgba(255, 255, 255, 0.90);
+  --text: #27221C;
+  --text-strong: #14110E;
+  --muted: #61584D;
+  --border: rgba(255, 255, 255, 0.82);
+  --border-strong: rgba(15, 118, 110, 0.36);
 
   --primary: #0F766E;
   --primary-2: #0D9488;
-  --primary-grad: linear-gradient(135deg, #0F766E 0%, #0D9488 55%, #0284C7 100%);
-  --primary-soft: rgba(226, 247, 244, 0.85);
+  --primary-grad: linear-gradient(135deg, #115E59 0%, #0F766E 54%, #B45309 100%);
+  --primary-soft: rgba(15, 118, 110, 0.13);
   --primary-ink: #FFFFFF;
 
-  --accent: #B45309;
-  --accent-soft: rgba(254, 243, 199, 0.80);
+  --accent: #9A5B13;
+  --accent-soft: rgba(180, 83, 9, 0.13);
   --ok: #047857;
-  --ok-bg: rgba(231, 248, 240, 0.88);
+  --ok-bg: rgba(16, 185, 129, 0.14);
   --ok-text: #065F46;
-  --danger: #C2410C;
-  --err-bg: rgba(254, 242, 242, 0.88);
-  --err-border: #FECACA;
+  --danger: #B91C1C;
+  --err-bg: rgba(220, 38, 38, 0.10);
+  --err-border: rgba(220, 38, 38, 0.30);
   --err-text: #991B1B;
-  --warn-bg: rgba(255, 251, 235, 0.90);
-  --warn-border: #FDE68A;
+  --warn-bg: rgba(217, 119, 6, 0.13);
+  --warn-border: rgba(217, 119, 6, 0.34);
   --warn-text: #92400E;
 
-  --glass-bg: rgba(252, 250, 246, 0.84);
-  --user-bubble: #E4F5F3;
-  --cal-badge-bg: rgba(235, 248, 246, 0.92);
-  --cal-badge-border: rgba(153, 217, 210, 0.76);
-}
-
-body.theme-midnight {
-  /* 3. NORDIC MIST (SCANDINAVIAN CLOUD ICE × ROYAL SLATE-INDIGO LIQUID GLASS — SOOTHING LIGHT) */
-  --bg: #EFF3F9;
-  --orb-1: rgba(79, 70, 229, 0.14);
-  --orb-2: rgba(56, 189, 248, 0.16);
-  --surface: rgba(255, 255, 255, 0.76);
-  --surface-solid: #FFFFFF;
-  --surface-elevated: rgba(248, 250, 255, 0.92);
-  --surface-soft: rgba(229, 236, 248, 0.76);
-  --text: #1E2538;
-  --text-strong: #0D1324;
-  --muted: #53607D;
-  --border: rgba(185, 198, 226, 0.70);
-  --border-strong: rgba(139, 158, 206, 0.80);
-
-  --primary: #3730A3;
-  --primary-2: #4F46E5;
-  --primary-grad: linear-gradient(135deg, #312E81 0%, #4338CA 52%, #2563EB 100%);
-  --primary-soft: rgba(224, 231, 255, 0.82);
-  --primary-ink: #FFFFFF;
-
-  --accent: #2563EB;
-  --accent-soft: rgba(219, 234, 254, 0.84);
-  --ok: #0D9488;
-  --ok-bg: rgba(228, 248, 246, 0.88);
-  --ok-text: #0F524C;
-  --danger: #DC2626;
-  --err-bg: rgba(254, 242, 242, 0.88);
-  --err-border: #FECACA;
-  --err-text: #991B1B;
-  --warn-bg: rgba(255, 247, 237, 0.90);
-  --warn-border: #FED7AA;
-  --warn-text: #9A3412;
-
-  --glass-bg: rgba(244, 247, 253, 0.84);
-  --user-bubble: #E4E9FF;
-  --cal-badge-bg: rgba(232, 237, 255, 0.92);
-  --cal-badge-border: rgba(165, 180, 252, 0.75);
+  --glass-bg: rgba(250, 247, 241, 0.74);
+  --user-bubble: rgba(209, 250, 229, 0.75);
+  --cal-badge-bg: rgba(255, 253, 249, 0.84);
+  --cal-badge-border: rgba(15, 118, 110, 0.32);
 }
 
 body.theme-quantum {
-  /* 4. SAGE ZEN (BOTANICAL MINT-PORCELAIN × EUCALYPTUS CRYSTAL GLASS — ZERO EYE STRAIN) */
-  --bg: #F1F8F5;
-  --orb-1: rgba(16, 185, 129, 0.16);
-  --orb-2: rgba(14, 165, 233, 0.14);
-  --surface: rgba(255, 255, 255, 0.78);
-  --surface-solid: #FFFFFF;
-  --surface-elevated: rgba(247, 253, 250, 0.92);
-  --surface-soft: rgba(227, 243, 236, 0.76);
-  --text: #16302A;
-  --text-strong: #081E19;
-  --muted: #496D64;
-  --border: rgba(174, 217, 202, 0.72);
-  --border-strong: rgba(110, 186, 162, 0.80);
+  /* 3. SILVER MIST GLASS (SWISS ARCHITECTURAL PEARL-GREY GLASS × DEEP INDIGO — LIGHT #3) */
+  --bg: #E1E6F0;
+  --bg-grad: radial-gradient(ellipse at 16% 0%, rgba(99, 102, 241, 0.22) 0%, transparent 46%),
+             radial-gradient(ellipse at 85% 24%, rgba(14, 165, 233, 0.20) 0%, transparent 45%),
+             linear-gradient(170deg, #E8ECF4 0%, #DCE2EE 58%, #E4E9F5 100%);
+  --orb-1: rgba(67, 56, 202, 0.20);
+  --orb-2: rgba(14, 165, 233, 0.18);
+  --surface: rgba(255, 255, 255, 0.64);
+  --surface-solid: #F8FAFC;
+  --surface-elevated: rgba(255, 255, 255, 0.80);
+  --surface-soft: rgba(255, 255, 255, 0.46);
+  --glass-edge: rgba(255, 255, 255, 0.90);
+  --text: #1E2538;
+  --text-strong: #0C1222;
+  --muted: #4E5A75;
+  --border: rgba(255, 255, 255, 0.82);
+  --border-strong: rgba(67, 56, 202, 0.36);
 
-  --primary: #047857;
-  --primary-2: #059669;
-  --primary-grad: linear-gradient(135deg, #065F46 0%, #059669 52%, #0D9488 100%);
-  --primary-soft: rgba(209, 250, 229, 0.82);
+  --primary: #3730A3;
+  --primary-2: #4F46E5;
+  --primary-grad: linear-gradient(135deg, #312E81 0%, #4338CA 54%, #2563EB 100%);
+  --primary-soft: rgba(67, 56, 202, 0.13);
   --primary-ink: #FFFFFF;
 
   --accent: #0284C7;
-  --accent-soft: rgba(224, 242, 254, 0.84);
-  --ok: #059669;
-  --ok-bg: rgba(226, 250, 239, 0.88);
-  --ok-text: #065F46;
+  --accent-soft: rgba(2, 132, 199, 0.13);
+  --ok: #0D9488;
+  --ok-bg: rgba(13, 148, 136, 0.14);
+  --ok-text: #0F524C;
   --danger: #DC2626;
-  --err-bg: rgba(254, 242, 242, 0.88);
-  --err-border: #FECACA;
+  --err-bg: rgba(220, 38, 38, 0.11);
+  --err-border: rgba(220, 38, 38, 0.32);
   --err-text: #991B1B;
-  --warn-bg: rgba(255, 251, 235, 0.90);
-  --warn-border: #FDE68A;
+  --warn-bg: rgba(245, 158, 11, 0.13);
+  --warn-border: rgba(217, 119, 6, 0.32);
   --warn-text: #92400E;
 
-  --glass-bg: rgba(244, 251, 248, 0.84);
-  --user-bubble: #DCF7EB;
-  --cal-badge-bg: rgba(225, 248, 238, 0.92);
-  --cal-badge-border: rgba(134, 218, 188, 0.76);
+  --glass-bg: rgba(242, 245, 252, 0.74);
+  --user-bubble: rgba(224, 231, 255, 0.85);
+  --cal-badge-bg: rgba(255, 255, 255, 0.80);
+  --cal-badge-border: rgba(99, 102, 241, 0.34);
+}
+
+body.theme-midnight {
+  /* 4. MIDNIGHT SAPPHIRE GLASS (REFINED SMOKED NIGHT GLASS × CALM GLACIER SKY — DARK/NIGHT MODE #1) */
+  --bg: #0A1120;
+  --bg-grad: radial-gradient(ellipse at 14% 0%, rgba(56, 189, 248, 0.22) 0%, transparent 46%),
+             radial-gradient(ellipse at 88% 22%, rgba(59, 130, 246, 0.20) 0%, transparent 44%),
+             radial-gradient(ellipse at 50% 96%, rgba(16, 185, 129, 0.14) 0%, transparent 48%),
+             linear-gradient(172deg, #0E172A 0%, #09101E 56%, #0B1424 100%);
+  --orb-1: rgba(56, 189, 248, 0.22);
+  --orb-2: rgba(59, 130, 246, 0.20);
+  --surface: rgba(18, 28, 48, 0.66);
+  --surface-solid: #101A2F;
+  --surface-elevated: rgba(24, 37, 62, 0.78);
+  --surface-soft: rgba(255, 255, 255, 0.06);
+  --glass-edge: rgba(255, 255, 255, 0.16);
+  --text: #E6EEF8;
+  --text-strong: #FFFFFF;
+  --muted: #93A8C4;
+  --border: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(56, 189, 248, 0.42);
+
+  --primary: #38BDF8;
+  --primary-2: #60A5FA;
+  --primary-grad: linear-gradient(135deg, #0284C7 0%, #2563EB 55%, #38BDF8 100%);
+  --primary-soft: rgba(56, 189, 248, 0.16);
+  --primary-ink: #FFFFFF;
+
+  --accent: #60A5FA;
+  --accent-soft: rgba(96, 165, 250, 0.16);
+  --ok: #34D399;
+  --ok-bg: rgba(16, 185, 129, 0.16);
+  --ok-text: #A7F3D0;
+  --danger: #F87171;
+  --err-bg: rgba(248, 113, 113, 0.14);
+  --err-border: rgba(248, 113, 113, 0.34);
+  --err-text: #FECACA;
+  --warn-bg: rgba(251, 191, 36, 0.14);
+  --warn-border: rgba(251, 191, 36, 0.34);
+  --warn-text: #FDE68A;
+
+  --shadow-xs: 0 4px 14px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  --shadow-sm: 0 14px 34px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --shadow-md: 0 22px 50px rgba(0, 0, 0, 0.54), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --shadow-lg: 0 30px 68px rgba(0, 0, 0, 0.66), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --glass-bg: rgba(11, 18, 34, 0.76);
+  --user-bubble: rgba(30, 58, 138, 0.46);
+  --cal-badge-bg: rgba(255, 255, 255, 0.08);
+  --cal-badge-border: rgba(56, 189, 248, 0.34);
 }
 
 body.theme-nebula {
-  /* 5. IRIS PEARL (AIRY LAVENDER-WHITE CLOUD × IRIDESCENT PRISM GLASS — FUTURISTIC LIGHT) */
-  --bg: #F6F4FC;
-  --orb-1: rgba(124, 58, 237, 0.14);
-  --orb-2: rgba(56, 189, 248, 0.15);
-  --surface: rgba(255, 255, 255, 0.78);
-  --surface-solid: #FFFFFF;
-  --surface-elevated: rgba(250, 248, 255, 0.92);
-  --surface-soft: rgba(237, 233, 252, 0.76);
-  --text: #221D36;
-  --text-strong: #110C22;
-  --muted: #5F577C;
-  --border: rgba(203, 193, 235, 0.72);
-  --border-strong: rgba(164, 146, 218, 0.82);
+  /* 5. ROYAL CHARCOAL GOLD (LUXURY SMOKED GRAPHITE GLASS × CHAMPAGNE GOLD — DARK/NIGHT MODE #2) */
+  --bg: #111318;
+  --bg-grad: radial-gradient(ellipse at 16% 0%, rgba(234, 179, 8, 0.15) 0%, transparent 46%),
+             radial-gradient(ellipse at 86% 24%, rgba(16, 185, 129, 0.14) 0%, transparent 45%),
+             linear-gradient(172deg, #171A22 0%, #101218 58%, #14171F 100%);
+  --orb-1: rgba(234, 179, 8, 0.16);
+  --orb-2: rgba(52, 211, 153, 0.14);
+  --surface: rgba(26, 30, 40, 0.70);
+  --surface-solid: #181B24;
+  --surface-elevated: rgba(34, 39, 52, 0.80);
+  --surface-soft: rgba(255, 255, 255, 0.06);
+  --glass-edge: rgba(255, 255, 255, 0.14);
+  --text: #ECEEF2;
+  --text-strong: #FFFFFF;
+  --muted: #A1A8B8;
+  --border: rgba(255, 255, 255, 0.13);
+  --border-strong: rgba(234, 179, 8, 0.42);
 
-  --primary: #5B21B6;
-  --primary-2: #7C3AED;
-  --primary-grad: linear-gradient(135deg, #4C1D95 0%, #6D28D9 52%, #2563EB 100%);
-  --primary-soft: rgba(237, 233, 254, 0.86);
+  --primary: #F5C451;
+  --primary-2: #FBBF24;
+  --primary-grad: linear-gradient(135deg, #B45309 0%, #D97706 54%, #F59E0B 100%);
+  --primary-soft: rgba(245, 196, 81, 0.15);
   --primary-ink: #FFFFFF;
 
-  --accent: #0284C7;
-  --accent-soft: rgba(224, 242, 254, 0.84);
-  --ok: #0D9488;
-  --ok-bg: rgba(228, 248, 246, 0.88);
-  --ok-text: #0B554F;
-  --danger: #DC2626;
-  --err-bg: rgba(254, 242, 242, 0.88);
-  --err-border: #FECACA;
-  --err-text: #991B1B;
-  --warn-bg: rgba(255, 247, 237, 0.90);
-  --warn-border: #FED7AA;
-  --warn-text: #9A3412;
+  --accent: #34D399;
+  --accent-soft: rgba(52, 211, 153, 0.14);
+  --ok: #34D399;
+  --ok-bg: rgba(16, 185, 129, 0.15);
+  --ok-text: #A7F3D0;
+  --danger: #F87171;
+  --err-bg: rgba(248, 113, 113, 0.14);
+  --err-border: rgba(248, 113, 113, 0.34);
+  --err-text: #FECACA;
+  --warn-bg: rgba(245, 196, 81, 0.14);
+  --warn-border: rgba(245, 196, 81, 0.34);
+  --warn-text: #FDE68A;
 
-  --glass-bg: rgba(249, 247, 255, 0.84);
-  --user-bubble: #EDE9FE;
-  --cal-badge-bg: rgba(238, 234, 255, 0.92);
-  --cal-badge-border: rgba(196, 181, 253, 0.78);
+  --shadow-xs: 0 4px 14px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --shadow-sm: 0 14px 34px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.11);
+  --shadow-md: 0 22px 50px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.13);
+  --shadow-lg: 0 30px 68px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  --glass-bg: rgba(17, 19, 24, 0.78);
+  --user-bubble: rgba(217, 119, 6, 0.24);
+  --cal-badge-bg: rgba(255, 255, 255, 0.07);
+  --cal-badge-border: rgba(245, 196, 81, 0.34);
 }
 
 /* --------------------------------------------------------------------------
@@ -930,7 +960,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v31.0 QUANTUM CHAMBER OS — NEXT-GEN SPATIAL GLASS, TELEMETRY & FEE BADGES
+   v32.0 QUANTUM CHAMBER OS — NEXT-GEN SPATIAL GLASS, TELEMETRY & FEE BADGES
    ========================================================================== */
 .cmd-telemetry-bar {
   display: flex;
@@ -1036,7 +1066,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v31.0 SOVEREIGN QUANTUM OS — SEPARATED SEARCH vs AI, MULTI-CASE & 20-ACCUSED
+   v32.0 SOVEREIGN QUANTUM OS — SEPARATED SEARCH vs AI, MULTI-CASE & 20-ACCUSED
    ========================================================================== */
 .ai-launch-pill {
   border: none;
@@ -1180,7 +1210,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v31.0 CLARITY & ANALYTICS EDITION — CLEAN TODAY LIST, 7-DAY DATE GROUPS & STATS
+   v32.0 CLARITY & ANALYTICS EDITION — CLEAN TODAY LIST, 7-DAY DATE GROUPS & STATS
    ========================================================================== */
 .today-hero-card {
   border: 1.5px solid var(--primary);
@@ -1286,7 +1316,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v31.0 MASTER EDITION — VOICE NOTES, TRASH, WITNESSES, ANALYTICS & COURT SORT
+   v32.0 MASTER EDITION — VOICE NOTES, TRASH, WITNESSES, ANALYTICS & COURT SORT
    ========================================================================== */
 .court-group-box {
   border: 1px solid var(--border);
@@ -1436,7 +1466,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v31.0 ULTRA-CLARITY EDITION — HOME STATS TAB, READABLE TYPOGRAPHY & LIVE NOTIF BAR
+   v32.0 ULTRA-CLARITY EDITION — HOME STATS TAB, READABLE TYPOGRAPHY & LIVE NOTIF BAR
    ========================================================================== */
 .home-mode-bar {
   display: grid;
@@ -1556,7 +1586,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 .live-feed-item:last-child { border-bottom: none; }
 
 /* ==========================================================================
-   v31.0 ASSOCIATE ADVOCATE RBAC SYSTEM (10+ ASSOCIATES • 26 GRANULAR RIGHTS)
+   v32.0 ASSOCIATE ADVOCATE RBAC SYSTEM (10+ ASSOCIATES • 26 GRANULAR RIGHTS)
    ========================================================================== */
 body.assoc-mode .principal-only { display: none !important; }
 body:not(.assoc-mode) .assoc-only { display: none !important; }
@@ -1719,7 +1749,7 @@ body.assoc-mode .assoc-session-bar { display: flex; }
 }
 
 /* ==========================================================================
-   v31.0 UNIFIED PERMANENT STATISTICS HUB (MASTER + ASSOCIATES + CLIENTS)
+   v32.0 UNIFIED PERMANENT STATISTICS HUB (MASTER + ASSOCIATES + CLIENTS)
    ========================================================================== */
 .stats-actor-bar {
   display: flex;
@@ -1770,7 +1800,7 @@ body.assoc-mode .assoc-session-bar { display: flex; }
 .perm-feed-row:last-child { border-bottom: none; }
 
 /* ==========================================================================
-   v31.0 APEX QUANTUM — INTERNATIONAL COMPACT CASE LIST, INSTANT SEARCH & PESHI PARCHI
+   v32.0 APEX QUANTUM — INTERNATIONAL COMPACT CASE LIST, INSTANT SEARCH & PESHI PARCHI
    ========================================================================== */
 body::before {
   content: '';
@@ -2088,7 +2118,7 @@ mark.srch-hl {
 
 
 /* ==========================================================================
-   v31.0 HIGH-TECH COLORFUL PESHI PARCHI DISPATCH & NEXT-DAY HOME WA CONTROLS
+   v32.0 HIGH-TECH COLORFUL PESHI PARCHI DISPATCH & NEXT-DAY HOME WA CONTROLS
    ========================================================================== */
 .tmrw-day-block {
   border: 1.5px solid var(--primary) !important;
@@ -2140,27 +2170,125 @@ mark.srch-hl {
   box-shadow: 0 18px 42px rgba(2, 132, 199, 0.28);
 }
 
+
 /* ==========================================================================
-   v31.0 VISIONOS SPATIAL LIQUID-GLASS ELEVATION & PER-CLIENT PESHI PARCHI TABS
+   v32.0 TRUE ARCHITECTURAL GLASS ENGINE, 3-COLUMN STATS & DISPOSAL BADGES
    ========================================================================== */
-.card, .kpi-box, .intl-row-wrap, .modal-box {
-  backdrop-filter: blur(24px) saturate(185%) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(185%) !important;
+body {
+  background-image: var(--bg-grad);
+  background-attachment: fixed;
+}
+.card, .kpi-box, .intl-row-wrap, .modal-box, .cmd-telemetry-bar, .home-mode-bar, .day-group-block {
+  backdrop-filter: blur(26px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(185%) !important;
 }
 .card {
-  border: 1px solid rgba(255, 255, 255, 0.88) !important;
-  box-shadow: var(--shadow-sm), 0 0 0 1px var(--border) !important;
+  border: 1.5px solid var(--glass-edge, var(--border)) !important;
+  box-shadow: var(--shadow-sm) !important;
 }
 .intl-row-wrap {
-  border: 1px solid rgba(255, 255, 255, 0.90) !important;
-  box-shadow: var(--shadow-xs), 0 0 0 1px var(--border) !important;
+  border: 1px solid var(--glass-edge, var(--border)) !important;
+  box-shadow: var(--shadow-xs) !important;
+}
+.intl-row-wrap.disposed-case {
+  border-left: 4px solid #7C3AED !important;
+  opacity: 0.94;
 }
 header, nav {
-  backdrop-filter: blur(26px) saturate(190%) !important;
-  -webkit-backdrop-filter: blur(26px) saturate(190%) !important;
+  backdrop-filter: blur(28px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
 }
 
-/* Per-Client Individual Tabs inside Peshi Parchi Modal (Client A -> Client B -> Client C) */
+/* Clean 3-Column Statistics Layout (Principal | Associates | All Clients) */
+.stats-3col-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 5px;
+  border-radius: 16px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+.stats-3col-tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 9px 6px;
+  border-radius: 12px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: center;
+  line-height: 1.25;
+}
+.stats-3col-tab-btn.active {
+  background: var(--primary-grad);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-xs);
+}
+.stats-3col-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 11px;
+  align-items: start;
+}
+@media (max-width: 720px) {
+  .stats-3col-grid {
+    grid-template-columns: 1fr;
+  }
+  .stats-3col-grid[data-mobile-col="principal"] .stats-col-card:not([data-col="principal"]),
+  .stats-3col-grid[data-mobile-col="associate"] .stats-col-card:not([data-col="associate"]),
+  .stats-3col-grid[data-mobile-col="client"] .stats-col-card:not([data-col="client"]) {
+    display: none;
+  }
+}
+.stats-col-card {
+  background: var(--surface-soft);
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  padding: 12px;
+  box-shadow: var(--shadow-xs);
+}
+.stats-col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-bottom: 9px;
+  margin-bottom: 9px;
+  border-bottom: 1.5px dashed var(--border-strong);
+  font-weight: 800;
+  font-size: 0.90rem;
+  color: var(--text-strong);
+}
+.stats-col-scroll {
+  max-height: 410px;
+  overflow-y: auto;
+}
+
+/* Search Box above Account Dropdowns (Expense Received, Fees, Statement) */
+.acc-search-filter {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--surface-soft);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 13px;
+  padding: 3px 10px;
+  margin-bottom: 8px;
+}
+.acc-search-filter input {
+  border: none;
+  background: transparent;
+  margin: 0;
+  padding: 8px 2px;
+  font-size: 0.90rem;
+  flex: 1;
+}
+.acc-search-filter input:focus { outline: none; box-shadow: none; }
+
+/* Per-Client Individual Tabs inside Peshi Parchi Modal */
 .pp-client-tabs-rail {
   display: flex;
   gap: 7px;
@@ -2203,7 +2331,7 @@ header, nav {
 .pp-active-client-panel {
   padding: 13px 14px;
   border-radius: 18px;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), var(--primary-soft));
+  background: var(--surface-elevated);
   border: 1.5px solid var(--border-strong);
   box-shadow: var(--shadow-sm);
   margin-bottom: 12px;
@@ -2215,6 +2343,24 @@ header, nav {
   display: block;
   margin: 0 auto 12px;
   border-radius: 20px;
-  border: 2px solid rgba(255, 255, 255, 0.95);
-  box-shadow: 0 18px 44px rgba(15, 35, 75, 0.16), 0 0 0 1px var(--border);
+  border: 2px solid var(--glass-edge, var(--border));
+  box-shadow: var(--shadow-md);
+}
+
+.disposal-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 8px;
+  font-size: 0.77rem;
+  font-weight: 800;
+  background: rgba(124, 58, 237, 0.14);
+  color: #7C3AED;
+  border: 1px solid rgba(124, 58, 237, 0.34);
+}
+body.theme-midnight .disposal-pill,
+body.theme-nebula .disposal-pill {
+  color: #DDD6FE;
+  background: rgba(139, 92, 246, 0.22);
 }

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v31.0 — STEP A + B)
+   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v32.0 — STEP A + B)
    Creation Of Rajvardhan And Associates
    - Step A: 3D Tilt/Gyro, 180° 3D Flip Visiting Cards (4 Designs + vCard QR),
              Soft Haptics, UPI QR in Statements, 1-Tap Court Drafts & Vakalatnama,
@@ -154,6 +154,8 @@ let expandedCaseIds = new Set();
 let activePeshiParchiCaseId = null;
 let activePeshiParchiDataUrl = '';
 let activePeshiClientIdx = 0;
+let disposingCaseId = null;
+let mobileStatsCol = 'principal';
 let parchiSentMap = storeGet('asr_v29_parchi_sent', {});
 let _assocSyncTimer = null;
 let mediaRecorder = null, audioChunks = [], activeStream = null;
@@ -368,11 +370,11 @@ const SECTION_CONVERTER = [
 
 // ==================== 6. 3D TILT + THEMES + FONT + EXIT GUARD ====================
 const THEME_META = {
-  arctic:    { label: 'Vision Crystal — Pearl & Sapphire Glass', bar: '#F3F7FC' },
-  champagne: { label: 'Porcelain Silk — Warm Ivory & Teal Glass', bar: '#FAF8F4' },
-  midnight:  { label: 'Nordic Mist — Cloud Ice & Indigo Glass', bar: '#EFF3F9' },
-  quantum:   { label: 'Sage Zen — Botanical Mint & Emerald Glass', bar: '#F1F8F5' },
-  nebula:    { label: 'Iris Pearl — Lavender Cloud & Prism Glass', bar: '#F6F4FC' }
+  arctic:    { label: 'Crystal Glass — Clear Frosted Glass (Light)', bar: '#DDE8F6' },
+  champagne: { label: 'Ivory Chambers — Warm Glass (Light)', bar: '#ECE7DD' },
+  quantum:   { label: 'Silver Mist — Swiss Glass (Light)', bar: '#E1E6F0' },
+  midnight:  { label: 'Midnight Sapphire — Night Glass (Dark)', bar: '#0A1120' },
+  nebula:    { label: 'Royal Charcoal Gold — Night Glass (Dark)', bar: '#111318' }
 };
 
 function showToast(msg) {
@@ -461,7 +463,7 @@ function stayInApp() { document.getElementById('exitConfirmModal').classList.rem
 function confirmExitApp() { allowRealExit = true; document.getElementById('exitConfirmModal').classList.remove('open'); history.go(-2); setTimeout(() => window.close(), 150); }
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 31;
+const RUNNING_APP_VERSION = 32;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -1027,6 +1029,10 @@ async function buildClientCaseItem(t, overrideEncKey = null) {
     lastOrderSummary: t.lastOrderSummary || ((t.history && t.history.length) ? (t.history[t.history.length - 1].orderSummary || '') : ''),
     latestAppt: (Array.isArray(t.apptRequests) && t.apptRequests.length) ? t.apptRequests[0] : null,
     latestRsvp: t.attendanceRsvp || null,
+    disposed: Boolean(t.status === 'disposed' || t.disposed),
+    disposalDate: t.disposalDate || '',
+    disposalType: t.disposalType || '',
+    disposalNotes: t.disposalNotes || '',
     encMsgs,
     updatedAt: new Date().toISOString()
   };
@@ -1547,7 +1553,7 @@ async function rebuildClientShareLink() {
     const selIds = getSelectedPortfolioCaseIds(t);
     if (isCloudConfigured() && pf && pf.gistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=31&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      url = `${base}client.html?v=32&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portal (${selIds.length} मुकदमे एक जगह):</b> क्लाइंट को एक ही लिंक में अपने सभी <b>${selIds.length} चुने हुए मुकदमे</b> (तारीख, धारा, थाना, अपराध सं. व फीस सहित) लाइव दिखेंगे।</div>`;
     } else {
       const items = [];
@@ -1556,19 +1562,19 @@ async function rebuildClientShareLink() {
         if (cObj) items.push(await buildClientCaseItem(cObj));
       }
       const snap = encodeBase64Utf8(JSON.stringify({ isPortfolio: true, pin: t.clientPin || '', firm: 'Rajvardhan & Associates', advName: settings.vcAdvName, advRole: settings.vcRole, advPhone: settings.vcPhone, advAddr: settings.vcAddr, upi: (settings.vcUpi || '').trim(), cases: items }));
-      url = `${base}client.html?v=31#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=32#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-violet" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Link (${selIds.length} मुकदमे):</b> ${isCloudConfigured() ? 'लाइव पोर्टल सेव हो रहा है...' : 'ऑटो-अपडेट हेतु Settings → Admin Vault में Cloud Sync चालू करें।'}</div>`;
     }
   } else {
     const pCnt = getCasePartiesList(t).length;
     if (isCloudConfigured() && t.clientGistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=31&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      url = `${base}client.html?v=32&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>`;
     } else {
       const payload = await buildClientCaseItem(t);
       const snap = encodeBase64Utf8(JSON.stringify(payload));
-      url = `${base}client.html?v=31#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=32#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-blue" style="padding:10px 13px; font-size:0.84rem;"><b>${isCloudConfigured() ? 'Live लिंक तैयार हो रहा है...' : 'Instant Mode Active (Single Case)'}</b></div>`;
     }
   }
@@ -1700,7 +1706,7 @@ function renderPortfolioManagerList() {
     const validCases = pf.caseIds.map(id => tasks.find(x => x.id === Number(id))).filter(Boolean);
     if (!validCases.length) return '';
     const firstId = validCases[0].id;
-    const liveUrl = pf.gistId ? `${base}client.html?v=31&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
+    const liveUrl = pf.gistId ? `${base}client.html?v=32&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
     return `<div class="item-card today" style="padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
         <b>${escapeHtml(pf.label || validCases[0].person || validCases[0].title)}</b>
@@ -2271,6 +2277,7 @@ function cycleWitnessStatus(witId) {
 
 function deleteWitness(witId) {
   if (!requirePerm('act_manage_witness')) return;
+  if (!confirm('क्या आप इसे डिलीट करना चाहते हैं?')) return;
   const c = tasks.find(x => x.id === activeWitnessCaseId); if (!c || !Array.isArray(c.witnesses)) return;
   c.witnesses = c.witnesses.filter(x => x.id !== witId);
   storeSet('sarthi_v3_tasks', tasks);
@@ -2394,6 +2401,7 @@ async function renderVoiceNotesList() {
 
 async function deleteCaseVoiceNote(vnId) {
   if (!requirePerm('act_manage_files')) return;
+  if (!confirm('क्या आप इस वॉइस नोट को डिलीट करना चाहते हैं?')) return;
   await dbDelete('voice_notes', vnId);
   await renderVoiceNotesList();
   showToast('Voice note deleted.');
@@ -2730,56 +2738,25 @@ function getAllUnifiedPermanentEvents() {
   return [...byId.values()].sort((a, b) => (b.at || '').localeCompare(a.at || ''));
 }
 
-function populateStatsActorDropdown(allEvents) {
-  const sel = document.getElementById('statsActorSelect');
-  if (!sel) return;
-  const prev = statsActorFilter || sel.value || 'all';
-  const courtCases = tasks.filter(t => t.type === 'court');
-  const pCnt = allEvents.filter(e => e.actorRole === 'principal').length;
-  const aCnt = allEvents.filter(e => e.actorRole === 'associate').length;
-  const cCnt = allEvents.filter(e => e.actorRole === 'client').length;
-
-  let html = `
-    <option value="all">🌐 सभी एक साथ (Mixed — कुल ${allEvents.length} रिकॉर्ड)</option>
-    <option value="principal">👨‍⚖️ केवल प्रमुख अधिवक्ता — मेरा रिकॉर्ड (${pCnt})</option>
-    <option value="associates_all">👥 सभी सहयोगी अधिवक्ता (${aCnt} कार्य • ${associates.length} सहयोगी)</option>`;
-
-  if (associates.length) {
-    html += `<optgroup label="── प्रत्येक सहयोगी अधिवक्ता (अलग-अलग चुनें) ──">` +
-      associates.map((a, i) => {
-        const cnt = allEvents.filter(e => e.actorRole === 'associate' && e.actorId === a.id).length;
-        return `<option value="assoc:${escapeHtml(a.id)}">${i + 1}. ${escapeHtml(a.name)} (${cnt} कार्य)${a.active === false ? ' [Suspended]' : ''}</option>`;
-      }).join('') + `</optgroup>`;
-  } else {
-    html += `<optgroup label="── सहयोगी अधिवक्ता (अभी 0 बनाए गए) ──"><option value="associates_all" disabled>Chamber Tools से 15 तक सहयोगी बनाएँ — उनके नाम यहाँ दिखेंगे</option></optgroup>`;
-  }
-
-  html += `<option value="clients_all">📱 सभी क्लाइंट्स (All Clients — ${cCnt} गतिविधियाँ)</option>`;
-  if (courtCases.length) {
-    html += `<optgroup label="── प्रत्येक क्लाइंट / केस (अलग-अलग चुनें) ──">` +
-      courtCases.map(c => {
-        const cnt = allEvents.filter(e => Number(e.caseId) === c.id).length;
-        return `<option value="case:${c.id}">${escapeHtml(c.title)}${c.person ? ' — ' + escapeHtml(c.person) : ''} (${cnt})</option>`;
-      }).join('') + `</optgroup>`;
-  }
-
-  sel.innerHTML = html;
-  if (Array.from(sel.options).some(o => o.value === prev)) sel.value = prev;
-  else { sel.value = 'all'; statsActorFilter = 'all'; }
+function setMobileStatsCol(col) {
+  hapticTap(7);
+  mobileStatsCol = ['principal', 'associate', 'client'].includes(col) ? col : 'principal';
+  const grid = document.getElementById('stats3ColGrid');
+  if (grid) grid.setAttribute('data-mobile-col', mobileStatsCol);
+  document.getElementById('stColBtnPrincipal')?.classList.toggle('active', mobileStatsCol === 'principal');
+  document.getElementById('stColBtnAssociate')?.classList.toggle('active', mobileStatsCol === 'associate');
+  document.getElementById('stColBtnClient')?.classList.toggle('active', mobileStatsCol === 'client');
 }
 
-function onStatsActorSelectChange() {
-  const sel = document.getElementById('statsActorSelect');
-  statsActorFilter = sel ? sel.value : 'all';
-  renderHomeStatsTab();
-}
-
-function setStatsCategoryFilter(cat, btn) {
-  hapticTap(8);
-  statsCategoryFilter = cat;
-  document.querySelectorAll('#statsCategoryChips .chip').forEach(c => c.classList.remove('active-filter'));
-  if (btn) btn.classList.add('active-filter');
-  renderHomeStatsTab();
+function getFilteredPermanentStatsEvents() {
+  const allEvents = getAllUnifiedPermanentEvents();
+  const q = (document.getElementById('homeStatsSearchInput')?.value || '').trim().toLowerCase();
+  const qToks = q ? q.split(/\s+/).filter(Boolean) : [];
+  if (!qToks.length) return allEvents;
+  return allEvents.filter(ev => {
+    const hay = `${ev.actorName || ''} ${ev.actorRole || ''} ${ev.summary || ''} ${ev.caseTitle || ''} ${fmtStatsDateTimeExact(ev.at)}`.toLowerCase();
+    return qToks.every(tk => hay.includes(tk));
+  });
 }
 
 function exportPermanentStatsCSV() {
@@ -2787,167 +2764,57 @@ function exportPermanentStatsCSV() {
   const evs = getFilteredPermanentStatsEvents();
   if (!evs.length) { showToast('डाउनलोड करने के लिए कोई रिकॉर्ड नहीं है।'); return; }
   const escCsv = (v) => '"' + String(v || '').replace(/"/g, '""') + '"';
-  const rows = [['Date_Time', 'Role', 'Actor_Name', 'Category', 'Case_Title', 'Action_Summary', 'Status'].join(',')];
+  const rows = [['Date_Time', 'Column', 'Actor_Name', 'Case_Title', 'Action_Summary', 'Status'].join(',')];
   evs.forEach(e => {
-    const roleLbl = e.actorRole === 'principal' ? 'Principal Advocate' : (e.actorRole === 'associate' ? 'Associate Advocate' : 'Client');
-    rows.push([escCsv(fmtStatsDateTimeExact(e.at)), escCsv(roleLbl), escCsv(e.actorName), escCsv(e.category), escCsv(e.caseTitle), escCsv(e.summary), escCsv(e.blocked ? 'BLOCKED' : 'RECORDED')].join(','));
+    const roleLbl = e.actorRole === 'principal' ? 'प्रमुख अधिवक्ता' : (e.actorRole === 'associate' ? 'सहयोगी अधिवक्ता' : 'सभी क्लाइंट्स');
+    rows.push([escCsv(fmtStatsDateTimeExact(e.at)), escCsv(roleLbl), escCsv(e.actorName), escCsv(e.caseTitle), escCsv(e.summary), escCsv(e.blocked ? 'BLOCKED' : 'RECORDED')].join(','));
   });
   const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `ASR_Permanent_Statistics_${todayStr(0)}.csv`; a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `ASR_3Col_Statistics_${todayStr(0)}.csv`; a.click();
   showToast(`✔ ${evs.length} स्थायी स्टैटिस्टिक्स रिकॉर्ड CSV में डाउनलोड हो गए!`);
 }
 
-function getFilteredPermanentStatsEvents() {
-  const allEvents = getAllUnifiedPermanentEvents();
-  const q = (document.getElementById('homeStatsSearchInput')?.value || '').trim().toLowerCase();
-  const qToks = q ? q.split(/\s+/).filter(Boolean) : [];
-
-  return allEvents.filter(ev => {
-    if (statsActorFilter === 'principal' && ev.actorRole !== 'principal') return false;
-    if (statsActorFilter === 'associates_all' && ev.actorRole !== 'associate') return false;
-    if (statsActorFilter === 'clients_all' && ev.actorRole !== 'client') return false;
-    if (statsActorFilter.startsWith('assoc:')) {
-      const aid = statsActorFilter.slice(6);
-      if (!(ev.actorRole === 'associate' && ev.actorId === aid)) return false;
-    }
-    if (statsActorFilter.startsWith('case:')) {
-      const cid = Number(statsActorFilter.slice(5));
-      if (Number(ev.caseId) !== cid) return false;
-    }
-    if (statsCategoryFilter !== 'all' && ev.category !== statsCategoryFilter) return false;
-    if (qToks.length) {
-      const hay = `${ev.actorName || ''} ${ev.actorRole || ''} ${ev.summary || ''} ${ev.caseTitle || ''} ${fmtStatsDateTimeExact(ev.at)}`.toLowerCase();
-      if (!qToks.every(tk => hay.includes(tk))) return false;
-    }
-    return true;
-  });
+function renderSingleStatsColumn(containerId, list, emptyMsg, roleType) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  if (!list.length) {
+    el.innerHTML = `<div style="text-align:center; padding:18px 8px; color:var(--muted); font-size:0.84rem;">${emptyMsg}</div>`;
+    return;
+  }
+  el.innerHTML = list.slice(0, 300).map(ev => {
+    const whoLine = roleType === 'principal'
+      ? (ev.caseTitle ? `<b style="color:var(--primary);">${escapeHtml(ev.caseTitle)}</b>` : `<b style="color:var(--primary);">${escapeHtml(ev.actorName)}</b>`)
+      : `<b>${escapeHtml(ev.actorName)}</b>${ev.caseTitle ? ` <span style="color:var(--primary); font-weight:700;">• ${escapeHtml(ev.caseTitle)}</span>` : ''}`;
+    return `<div class="perm-feed-row" style="flex-direction:column; gap:3px; padding:9px 0;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px; width:100%; ${ev.caseId ? 'cursor:pointer;' : ''}" ${ev.caseId ? `onclick="focusSingleCaseInDiary(${ev.caseId})"` : ''}>
+        <div style="font-size:0.83rem; line-height:1.35;">${whoLine}${ev.blocked ? ' <span class="actor-badge blocked">⛔ Blocked</span>' : ''}</div>
+      </div>
+      <div style="font-size:0.84rem; font-weight:700; color:var(--text); line-height:1.4;">${escapeHtml(ev.summary)}</div>
+      <div style="font-size:0.74rem; font-weight:800; color:var(--muted);">🕒 ${fmtStatsDateTimeExact(ev.at)}</div>
+    </div>`;
+  }).join('');
 }
 
 function renderHomeStatsTab() {
-  const kpiBox = document.getElementById('homeStatsKpis');
-  const feedBox = document.getElementById('homeStatsLiveFeed');
-  const listBox = document.getElementById('homeStatsListBox');
-  const casesWrap = document.getElementById('homeStatsClientCasesWrap');
-  if (!kpiBox || !feedBox || !listBox) return;
+  const matched = getFilteredPermanentStatsEvents();
+  const principalList = matched.filter(e => e.actorRole === 'principal');
+  const associateList = matched.filter(e => e.actorRole === 'associate');
+  const clientList = matched.filter(e => e.actorRole === 'client');
 
-  const today = todayStr(0);
-  const courtCases = tasks.filter(t => t.type === 'court');
-  const allEvents = getAllUnifiedPermanentEvents();
-  populateStatsActorDropdown(allEvents);
+  const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  setTxt('stColCntPrincipal', `(${principalList.length})`);
+  setTxt('stColCntAssociate', `(${associateList.length})`);
+  setTxt('stColCntClient', `(${clientList.length})`);
+  setTxt('stHeadPrincipal', String(principalList.length));
+  setTxt('stHeadAssociate', String(associateList.length));
+  setTxt('stHeadClient', String(clientList.length));
 
-  const principalCnt = allEvents.filter(e => e.actorRole === 'principal').length;
-  const assocCnt = allEvents.filter(e => e.actorRole === 'associate').length;
-  let installedCases = 0, totalClientViews = 0;
-  for (const c of courtCases) {
-    const st = c.clientStats || { installs: [], views: [] };
-    if ((st.installs || []).length > 0) installedCases++;
-    totalClientViews += (st.views || []).length;
-  }
+  renderSingleStatsColumn('statsColPrincipal', principalList, 'प्रमुख अधिवक्ता का अभी कोई कार्य रिकॉर्ड नहीं।', 'principal');
+  renderSingleStatsColumn('statsColAssociate', associateList, 'सहयोगी अधिवक्ताओं का अभी कोई कार्य रिकॉर्ड नहीं।', 'associate');
+  renderSingleStatsColumn('statsColClient', clientList, 'सभी क्लाइंट्स की अभी कोई गतिविधि दर्ज नहीं।', 'client');
 
-  kpiBox.innerHTML = `
-    <div class="stats-kpi-tile"><span>कुल स्थायी रिकॉर्ड</span><b>${allEvents.length}</b></div>
-    <div class="stats-kpi-tile"><span>प्रमुख अधिवक्ता (Master)</span><b style="color:var(--primary);">${principalCnt} कार्य</b></div>
-    <div class="stats-kpi-tile"><span>सहयोगी अधिवक्ता (${associates.length})</span><b style="color:var(--accent);">${assocCnt} कार्य</b></div>
-    <div class="stats-kpi-tile"><span>क्लाइंट इंस्टॉल / विज़िट</span><b style="color:var(--ok);">${installedCases} / ${totalClientViews}</b></div>`;
-
-  const matchedEvents = getFilteredPermanentStatsEvents();
-  const cntEl = document.getElementById('permStatsMatchCount');
-  if (cntEl) cntEl.textContent = String(matchedEvents.length);
-
-  if (!matchedEvents.length) {
-    feedBox.innerHTML = '<div style="text-align:center; padding:16px 8px; color:var(--muted); font-size:0.87rem;">इस ड्रॉपडाउन / सर्च में अभी कोई गतिविधि नहीं है। जैसे ही आप, कोई सहयोगी अधिवक्ता या कोई क्लाइंट कोई भी कार्य करेगा, सटीक सेकंड-वार स्थायी रिकॉर्ड यहाँ तुरंत दर्ज होगा।</div>';
-  } else {
-    feedBox.innerHTML = matchedEvents.slice(0, 250).map(ev => {
-      const badgeCls = ev.blocked ? 'blocked' : (ev.actorRole === 'principal' ? 'principal' : (ev.actorRole === 'associate' ? 'associate' : 'client'));
-      const badgeLbl = ev.blocked ? '⛔ अस्वीकृत' : (ev.actorRole === 'principal' ? '👨‍⚖️ प्रमुख अधिवक्ता' : (ev.actorRole === 'associate' ? '👥 सहयोगी: ' + ev.actorName : '📱 क्लाइंट: ' + ev.actorName));
-      return `<div class="perm-feed-row">
-        <div style="min-width:0; flex:1; ${ev.caseId ? `cursor:pointer;` : ''}" ${ev.caseId ? `onclick="focusSingleCaseInDiary(${ev.caseId})"` : ''}>
-          <div style="margin-bottom:4px;"><span class="actor-badge ${badgeCls}">${escapeHtml(badgeLbl)}</span>${ev.caseTitle ? ` <span style="font-size:0.80rem; font-weight:800; color:var(--text-strong);">• ${escapeHtml(ev.caseTitle)}</span>` : ''}</div>
-          <div style="font-weight:700; color:var(--text); line-height:1.4;">${escapeHtml(ev.summary)}</div>
-        </div>
-        <div style="text-align:right; font-weight:800; font-size:0.77rem; color:var(--muted); flex-shrink:0;">${fmtStatsDateTimeExact(ev.at)}</div>
-      </div>`;
-    }).join('');
-  }
-
-  // Show Case-Wise Client Portal Summary when viewing Mixed, All Clients, or a Specific Case
-  const showCasesSection = (statsActorFilter === 'all' || statsActorFilter === 'clients_all' || statsActorFilter.startsWith('case:'));
-  if (casesWrap) casesWrap.style.display = showCasesSection ? 'block' : 'none';
-  if (!showCasesSection) return;
-
-  const q = (document.getElementById('homeStatsSearchInput')?.value || '').trim().toLowerCase();
-  let filtered = courtCases.filter(c => {
-    if (statsActorFilter.startsWith('case:') && c.id !== Number(statsActorFilter.slice(5))) return false;
-    const st = c.clientStats || { installs: [], views: [] };
-    const iCnt = Array.isArray(st.installs) ? st.installs.length : 0;
-    const vArr = Array.isArray(st.views) ? st.views : [];
-    const vToday = vArr.some(v => v.at && formatDateObj(new Date(v.at)) === today);
-    if (homeStatsFilter === 'installed' && iCnt === 0) return false;
-    if (homeStatsFilter === 'not_installed' && iCnt > 0) return false;
-    if (homeStatsFilter === 'today' && !vToday) return false;
-    if (homeStatsFilter === 'never' && (vArr.length > 0 || iCnt > 0)) return false;
-    if (q && !`${c.title} ${c.person || ''} ${c.coParties || ''} ${c.court || ''}`.toLowerCase().includes(q)) return false;
-    return true;
-  });
-
-  filtered.sort((a, b) => {
-    const aLast = (a.clientStats?.views?.[0]?.at || a.clientStats?.installs?.[0]?.at || '');
-    const bLast = (b.clientStats?.views?.[0]?.at || b.clientStats?.installs?.[0]?.at || '');
-    return bLast.localeCompare(aLast);
-  });
-
-  if (!filtered.length) {
-    listBox.innerHTML = '<p class="sub-note" style="text-align:center;">इस फ़िल्टर में कोई मुकदमा नहीं मिला।</p>';
-    return;
-  }
-
-  listBox.innerHTML = filtered.map(c => {
-    const st = c.clientStats || { installs: [], views: [] };
-    const installs = Array.isArray(st.installs) ? st.installs : [];
-    const views = Array.isArray(st.views) ? st.views : [];
-    const firstInstall = installs.length ? installs[installs.length - 1] : null;
-    const lastView = views.length ? views[0] : null;
-    const installTag = installs.length
-      ? `<span class="pill-tag saved">✔ मोबाइल में इंस्टॉल है</span>`
-      : `<span class="pill-tag red">✖ इंस्टॉल नहीं</span>`;
-
-    const installsHtml = installs.length
-      ? installs.map(ev => `<div class="stat-log-row"><span><b>${escapeHtml(ev.party || 'Client')}</b> (${escapeHtml(ev.device || 'PWA')})</span><span style="color:var(--ok); font-weight:800;">${fmtStatsDateTimeExact(ev.at)}</span></div>`).join('')
-      : '<div style="font-size:0.84rem; color:var(--muted);">अभी इंस्टॉल नहीं किया गया।</div>';
-
-    const viewsHtml = views.length
-      ? views.map(ev => `<div class="stat-log-row"><span><b>${escapeHtml(ev.party || 'Client')}</b> • ${escapeHtml(ev.mode || 'Browser')}</span><span style="color:var(--primary); font-weight:800;">${fmtStatsDateTimeExact(ev.at)}</span></div>`).join('')
-      : '<div style="font-size:0.84rem; color:var(--muted);">क्लाइंट ने अभी तक एक बार भी पोर्टल नहीं खोला।</div>';
-
-    return `<div class="stat-client-card">
-      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-        <div style="cursor:pointer;" onclick="focusSingleCaseInDiary(${c.id})">
-          <div style="font-weight:800; font-size:1.00rem; color:var(--text-strong);">${escapeHtml(c.title)}</div>
-          <div style="font-size:0.83rem; color:var(--muted);">${escapeHtml(c.person || 'Client')}${c.court ? ' • ' + escapeHtml(c.court) : ''}</div>
-        </div>
-        ${installTag}
-      </div>
-      <div class="stat-grid-2">
-        <div class="stat-mini-box">
-          <span>ऐप इंस्टॉल (तारीख / दिन / समय)</span>
-          <b style="color:${firstInstall ? 'var(--ok)' : 'var(--danger)'};">${firstInstall ? fmtStatsDateTimeExact(firstInstall.at) : 'इंस्टॉल नहीं किया'}</b>
-        </div>
-        <div class="stat-mini-box">
-          <span>आखिरी बार पोर्टल खोला (${views.length} बार)</span>
-          <b style="color:${lastView ? 'var(--primary)' : 'var(--muted)'};">${lastView ? fmtStatsDateTimeExact(lastView.at) : 'कभी नहीं खोला'}</b>
-        </div>
-      </div>
-      <details style="margin-top:7px;">
-        <summary style="font-size:0.84rem; font-weight:800; color:var(--primary); cursor:pointer;">पूरा स्थायी सेकंड-वार लॉग देखें (${installs.length} इंस्टॉल • ${views.length} बार देखा) ▾</summary>
-        <div style="margin-top:8px; padding-top:8px; border-top:1px dashed var(--border);">
-          <div style="font-size:0.78rem; font-weight:800; color:var(--ok); margin-bottom:4px;">इंस्टॉल लॉग:</div>
-          ${installsHtml}
-          <div style="font-size:0.78rem; font-weight:800; color:var(--primary); margin:10px 0 4px;">पोर्टल टच / ओपन लॉग:</div>
-          ${viewsHtml}
-        </div>
-      </details>
-    </div>`;
-  }).join('');
+  const grid = document.getElementById('stats3ColGrid');
+  if (grid) grid.setAttribute('data-mobile-col', mobileStatsCol);
 }
 
 // ==================== 8C. CLIENT PORTAL STATISTICS (INSTALL + VIEW DATE/DAY/TIME) ====================
@@ -3747,13 +3614,17 @@ function buildCaseCompleteDrawerHtml(t, idPrefix = 'd') {
   return `<div style="padding-top:10px;">
     <div class="case-pills" style="margin-top:0;">${pills.join('')}</div>
     ${feePillHtml}${statsPillHtml}${rsvpDiaryPill}${ordSumHtml}${oppStripHtml}${holBadge}
+    ${(t.status === 'disposed' || t.disposed) ? `<div class="order-summary-strip" style="border-left-color:#7C3AED; background:rgba(124,58,237,0.11); margin-bottom:6px;"><b>⚖️ मुकदमा निस्तारित (${escapeHtml(t.disposalType || 'Disposed')}):</b> ${niceDate(t.disposalDate || t.date)}${t.disposalNotes ? '<br>' + escapeHtml(t.disposalNotes) : ''}</div>` : ''}
     <div class="case-dock">
-      ${(!isArc && t.repeat === 'once' && hasPerm('act_update_date')) ? `<button class="btn ${pendingRed ? 'btn-danger' : 'btn-primary'} btn-sm" onclick="openNextDateModal(${t.id})">${SVG.cal} Next Date</button>` : ''}
-      ${(t.type === 'court' && hasPerm('act_share_portal')) ? `<button class="btn btn-wa btn-sm" onclick="openPeshiParchiModal(${t.id})">🎫 पेशी पर्ची</button>` : (!isArc && hasPerm('act_share_portal') ? buildWaButton(t, 'WhatsApp') : '')}
-      ${t.type === 'court' ? `${hasPerm('act_add_fee') ? `<button class="btn btn-soft btn-sm" onclick="openQuickCaseFeeModal(${t.id})">${SVG.wallet} Fee</button>` : ''}${hasPerm('act_share_portal') ? `<button class="btn btn-outline btn-sm" onclick="openClientShareModal(${t.id})">${SVG.phoneApp} Portal</button>` : ''}${hasPerm('view_messages') ? `<button class="btn btn-soft btn-sm" onclick="openOfficialMsgModal(${t.id})">${SVG.bell} Notice${Number(t.unreadClientMsgs || 0) > 0 ? `<span class="unread-dot-badge">${t.unreadClientMsgs}</span>` : ''}</button>` : ''}` : ''}
-      <button class="btn btn-soft btn-sm" onclick="document.getElementById('${moreDomId}')?.classList.toggle('open')">${SVG.more} More</button>
+      ${(!isArc && t.status !== 'disposed' && t.repeat === 'once' && hasPerm('act_update_date')) ? `<button class="btn ${pendingRed ? 'btn-danger' : 'btn-primary'} btn-sm" onclick="openNextDateModal(${t.id})">${SVG.cal} Next Date</button>` : ''}
+      ${(t.type === 'court' && t.status !== 'disposed' && hasPerm('act_share_portal')) ? `<button class="btn btn-wa btn-sm" onclick="openPeshiParchiModal(${t.id})">🎫 पेशी पर्ची</button>` : (!isArc && t.status !== 'disposed' && hasPerm('act_share_portal') ? buildWaButton(t, 'WhatsApp') : '')}
+      ${(t.type === 'court' && hasPerm('act_share_portal')) ? `<button class="btn btn-outline btn-sm" onclick="openClientShareModal(${t.id})">${SVG.phoneApp} Portal</button>` : ''}
+      ${(t.type === 'court' && hasPerm('act_edit_case')) ? (t.status === 'disposed' ? `<button class="btn btn-primary btn-sm" onclick="restoreTask(${t.id})">↩ Reopen Case</button>` : `<button class="btn btn-soft btn-sm" style="border-color:rgba(124,58,237,0.45); color:#7C3AED;" onclick="openDisposeCaseModal(${t.id})">⚖️ Dispose</button>`) : ''}
+      <button class="btn btn-soft btn-sm" onclick="document.getElementById('${moreDomId}')?.classList.toggle('open')">${SVG.more} More${Number(t.unreadClientMsgs || 0) > 0 && hasPerm('view_messages') ? `<span class="unread-dot-badge">${t.unreadClientMsgs}</span>` : ''}</button>
     </div>
     <div class="more-panel" id="${moreDomId}">
+      ${(t.type === 'court' && hasPerm('act_add_fee')) ? `<button class="btn btn-soft btn-sm" onclick="openQuickCaseFeeModal(${t.id})">${SVG.wallet} Fee</button>` : ''}
+      ${(t.type === 'court' && hasPerm('view_messages')) ? `<button class="btn btn-soft btn-sm" onclick="openOfficialMsgModal(${t.id})">${SVG.bell} Notice${Number(t.unreadClientMsgs || 0) > 0 ? `<span class="unread-dot-badge">${t.unreadClientMsgs}</span>` : ''}</button>` : ''}
       ${(!isArc && hasPerm('act_share_portal')) ? buildWaButton(t, 'Quick WA') : ''}
       ${!isArc ? `<button class="btn btn-outline btn-sm" onclick="addTaskToGoogleCal(${t.id})">${SVG.bell} Alarm</button>` : ''}
       ${(t.type === 'court' && hasPerm('view_files_notes')) ? `<button class="btn btn-soft btn-sm" onclick="openCaseDocsModal(${t.id})">${SVG.folder} Files</button><button class="btn btn-soft btn-sm" onclick="openWitnessModal(${t.id})">Witnesses</button><button class="btn btn-soft btn-sm" onclick="openVoiceNoteModal(${t.id})">🎙 Voice Note</button>` : ''}
@@ -3777,12 +3648,14 @@ function buildInternationalCaseRowHtml(t, opts = {}) {
   const dObj = parseLocalDate(t.date || today);
 
   let cls = '';
-  if (isArc || doneToday) cls = 'done-today';
+  if (t.status === 'disposed' || t.disposed) cls = 'disposed-case';
+  else if (isArc || doneToday) cls = 'done-today';
   else if (pendingRed) cls = 'demand-red';
   else if (t.date === today) cls = 'today';
 
   const caseNoDisplay = t.caseNo ? highlightMatchHtml(t.caseNo, q) : (t.crimeNo ? 'Cr. ' + highlightMatchHtml(t.crimeNo, q) : `#${String(t.id).slice(-4)}`);
   const secDisplay = t.section ? `<span class="intl-sec-tag">u/s ${highlightMatchHtml(t.section, q)}</span>` : '';
+  const dispTag = (t.status === 'disposed' || t.disposed) ? `<span class="disposal-pill">⚖️ ${escapeHtml((t.disposalType || 'Disposed').split('(')[0].trim())}</span>` : '';
   const unreadDot = (Number(t.unreadClientMsgs || 0) > 0 && hasPerm('view_messages')) ? `<span class="unread-dot-badge" style="margin-left:2px;">${t.unreadClientMsgs}</span>` : '';
 
   return `<div class="intl-row-wrap ${cls} ${forceOpen ? 'is-expanded' : ''}" data-cid="${t.id}">
@@ -3795,6 +3668,7 @@ function buildInternationalCaseRowHtml(t, opts = {}) {
         <div class="intl-row-meta-top">
           <span class="intl-caseno-tag">${caseNoDisplay}</span>
           ${secDisplay}
+          ${dispTag}
           ${unreadDot}
         </div>
         <div class="intl-title-line">${highlightMatchHtml(t.title, q)}</div>
@@ -4132,13 +4006,57 @@ function markDone(id) {
   if (isAssociateMode()) { sendAssociateActionToPrincipal('act_edit_case', 'task_status', { caseId: id, status: t.status, lastCompletedDate: t.lastCompletedDate }, `${t.title} को Done मार्क किया`); }
   else { recordPrincipalAudit('case', `केस पूर्ण (Done) मार्क किया: ${t.title}`, id, t.title); autoSyncToCloud(id); }
 }
+function openDisposeCaseModal(id) {
+  if (!requirePerm('act_edit_case')) return;
+  const t = tasks.find(x => x.id === Number(id)); if (!t) return;
+  hapticTap(10);
+  disposingCaseId = t.id;
+  document.getElementById('dispCaseTitle').textContent = `${t.title}${t.court ? ' (' + t.court + ')' : ''}${t.caseNo ? ' • ' + t.caseNo : ''}`;
+  document.getElementById('dispDate').value = t.disposalDate || todayStr(0);
+  document.getElementById('dispType').value = t.disposalType || 'Acquitted (दोषमुक्त / बरी)';
+  document.getElementById('dispNotes').value = t.disposalNotes || '';
+  openModal('disposeCaseModal');
+}
+
+function confirmCaseDisposal() {
+  if (!requirePerm('act_edit_case')) return;
+  const t = tasks.find(x => x.id === Number(disposingCaseId)); if (!t) return;
+  const dDate = document.getElementById('dispDate').value || todayStr(0);
+  const dType = document.getElementById('dispType').value || 'Disposed';
+  const dNotes = document.getElementById('dispNotes').value.trim();
+  hapticTap(16);
+  ensureCaseSecurityKeys(t);
+  t.status = 'disposed';
+  t.disposed = true;
+  t.disposalDate = dDate;
+  t.disposalType = dType;
+  t.disposalNotes = dNotes;
+  t.completedMonth = dDate.slice(0, 7);
+  t.stage = `Disposed: ${dType}`;
+  if (dNotes) t.lastOrderSummary = dNotes;
+  t.history = t.history || [];
+  t.history.push({ date: dDate, stage: `⚖️ Case Disposed (${dType})`, orderSummary: dNotes });
+  storeSet('sarthi_v3_tasks', tasks);
+  closeModal('disposeCaseModal');
+  renderDashboard(); renderDemandAndQueues(); render7DayCourtPreview(); renderDiary();
+  syncRemindersToSW();
+  const pushEvt = { type: 'date_update', caseTitle: t.title, date: dDate, stage: `⚖️ मुकदमा निस्तारित (${dType})`, at: new Date().toISOString() };
+  if (isAssociateMode()) {
+    sendAssociateActionToPrincipal('act_edit_case', 'edit_task', { caseId: t.id, patch: { status: 'disposed', disposed: true, disposalDate: dDate, disposalType: dType, disposalNotes: dNotes, stage: t.stage, lastOrderSummary: t.lastOrderSummary } }, `मुकदमा डिस्पोज़ किया: ${t.title} (${dType})`);
+  } else {
+    recordPrincipalAudit('case', `⚖️ मुकदमा डिस्पोज़ किया: ${t.title} — ${dType} (${niceDate(dDate)})`, t.id, t.title);
+    autoSyncToCloud(t.id, null, pushEvt);
+  }
+  showToast(`⚖️ ${t.title} डिस्पोज़ हो गया व क्लाइंट पोर्टल सिंक हो गया!`);
+}
+
 function restoreTask(id) {
-  if (!requirePerm('act_edit_case')) return; const t = tasks.find(x => x.id === id); if (!t) return; t.status = 'pending'; t.lastCompletedDate = null; storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview(); syncRemindersToSW();
+  if (!requirePerm('act_edit_case')) return; const t = tasks.find(x => x.id === id); if (!t) return; t.status = 'pending'; t.disposed = false; t.lastCompletedDate = null; storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview(); syncRemindersToSW();
   if (isAssociateMode()) { sendAssociateActionToPrincipal('act_edit_case', 'task_status', { caseId: id, status: 'pending', lastCompletedDate: null }, `${t.title} को Restore किया`); }
   else { recordPrincipalAudit('case', `केस पुनः सक्रिय (Restore) किया: ${t.title}`, id, t.title); autoSyncToCloud(id); }
 }
 function deleteTask(id) {
-  if (!requirePerm('act_delete_case')) return; if (!confirm('इसे 30-दिन के Recycle Bin (Trash) में भेजें?')) return; const rm = tasks.find(x => x.id === id); if (rm) softDeleteToTrash('task', rm); tasks = tasks.filter(x => x.id !== id); storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview(); refreshClientDropdowns(); syncRemindersToSW();
+  if (!requirePerm('act_delete_case')) return; if (!confirm('क्या आप इसे डिलीट करना चाहते हैं? (यह 30-दिन के Recycle Bin में सुरक्षित रहेगा)')) return; const rm = tasks.find(x => x.id === id); if (rm) softDeleteToTrash('task', rm); tasks = tasks.filter(x => x.id !== id); storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview(); refreshClientDropdowns(); syncRemindersToSW();
   if (isAssociateMode() && rm) { sendAssociateActionToPrincipal('act_delete_case', 'delete_task', { caseId: id }, `केस डिलीट किया: ${rm.title}`); }
   else { if (rm) recordPrincipalAudit('case', `केस Trash में भेजा: ${rm.title}`, id, rm.title); autoSyncToCloud(); }
 }
@@ -4158,7 +4076,8 @@ async function saveCaseDocOffline(ev) {
   if (!requirePerm('act_manage_files')) return; const file = ev.target.files[0]; if (!file || !activeCaseDocsId) return; const ok = await dbPut('case_docs', { docId: `${activeCaseDocsId}_${Date.now()}`, caseId: activeCaseDocsId, name: file.name, type: file.type, date: todayStr(0), blob: file }); ev.target.value = ''; if (ok) { showToast('Saved offline!'); renderCaseDocsList(); } }
 async function renderCaseDocsList() { const mine = (await dbGetAll('case_docs')).filter(d => d.caseId === activeCaseDocsId); document.getElementById('caseDocsList').innerHTML = mine.length ? mine.map(d => `<div class="item-card" style="padding:12px;"><div class="item-title" style="font-size:0.92rem;">${escapeHtml(d.name)}</div><div class="item-actions"><button class="btn btn-primary btn-sm" onclick="openStoredBlob('case_docs','${d.docId}')">Open</button>${hasPerm('act_manage_files') ? `<button class="btn btn-soft btn-sm" onclick="deleteCaseDoc('${d.docId}')">${SVG.trash}</button>` : ''}</div></div>`).join('') : '<p class="sub-note">No files attached yet.</p>'; }
 async function deleteCaseDoc(docId) {
-  if (!requirePerm('act_manage_files')) return; await dbDelete('case_docs', docId); renderCaseDocsList(); }
+  if (!requirePerm('act_manage_files')) return;
+  if (!confirm('क्या आप इस दस्तावेज़ को डिलीट करना चाहते हैं?')) return; await dbDelete('case_docs', docId); renderCaseDocsList(); }
 async function openStoredBlob(s, k) { const rec = await dbGet(s, k); if (!rec || !rec.blob) { showToast('File not found.'); return; } window.open(URL.createObjectURL(rec.blob), '_blank'); }
 
 function renderDiary() {
@@ -4183,7 +4102,9 @@ function renderDiary() {
   } else {
     if (pill) pill.classList.remove('show');
     if (focusBanner) focusBanner.innerHTML = '';
-    items = diaryFilter === 'done' ? tasks.filter(t => t.status === 'done') : tasks.filter(t => t.status === 'pending');
+    if (diaryFilter === 'disposed') items = tasks.filter(t => t.status === 'disposed' || t.disposed);
+    else if (diaryFilter === 'done') items = tasks.filter(t => t.status === 'done');
+    else items = tasks.filter(t => t.status === 'pending');
     if (diaryFilter === 'demand') items = items.filter(isDateUpdatePending);
     if (diaryFilter === 'court') items = items.filter(t => t.type === 'court');
     if (diaryFilter === 'recurring') items = items.filter(t => t.repeat !== 'once');
@@ -4208,7 +4129,8 @@ function addDirContact() {
   renderDirectory(); refreshClientDropdowns(); autoSyncToCloud(); showToast('Contact saved!');
 }
 function deleteDirContact(id) {
-  if (!requirePrincipalOnly()) return; chamberDirectory = chamberDirectory.filter(c => c.id !== id); storeSet('asr_v7_directory', chamberDirectory); renderDirectory(); autoSyncToCloud(); }
+  if (!requirePrincipalOnly()) return;
+  if (!confirm('क्या आप इस संपर्क को डिलीट करना चाहते हैं?')) return; chamberDirectory = chamberDirectory.filter(c => c.id !== id); storeSet('asr_v7_directory', chamberDirectory); renderDirectory(); autoSyncToCloud(); }
 function renderDirectory() {
   const q = (document.getElementById('dirSearchInput').value || '').trim().toLowerCase();
   const autoList = [], seen = new Set(chamberDirectory.map(c => cleanPhone(c.phone)));
@@ -4358,12 +4280,47 @@ function onExpClientSelectChange() {
   document.getElementById('expNewClientBox').style.display = val === '__NEW__' ? 'block' : 'none';
   if (val && val.startsWith('CASEID:')) { const c = tasks.find(x => x.id === Number(val.slice(7))); if (c && c.phone) document.getElementById('expPhone').value = c.phone; } else if (val && val !== '__MISC__' && val !== '__NEW__') { const ph = getClientPhoneLookup()[val.toLowerCase()]; if (ph) document.getElementById('expPhone').value = ph; }
 }
+function filterAccountClientDropdown(searchInputId, selectId) {
+  const q = (document.getElementById(searchInputId)?.value || '').trim().toLowerCase();
+  const sel = document.getElementById(selectId);
+  if (!sel) return;
+  const toks = q ? q.split(/\s+/).filter(Boolean) : [];
+  let firstMatchVal = '';
+  Array.from(sel.options).forEach(opt => {
+    const val = opt.value;
+    if (!val || val === '__MISC__' || val === '__NEW__') {
+      opt.hidden = false;
+      return;
+    }
+    const hay = `${opt.textContent || ''} ${val}`.toLowerCase();
+    const ok = !toks.length || toks.every(tk => hay.includes(tk));
+    opt.hidden = !ok;
+    if (ok && !firstMatchVal) firstMatchVal = val;
+  });
+  if (q && firstMatchVal) {
+    sel.value = firstMatchVal;
+    if (selectId === 'feeClientSelect') onFeeClientSelectChange();
+    else if (selectId === 'expClientSelect') onExpClientSelectChange();
+    else if (selectId === 'stmtClientSelect') renderClientStatement();
+  }
+}
+
 function renderAccountsAll() {
   const tot = getAccountTotals();
-  document.getElementById('statFeePending').textContent = `₹${tot.feeDue.toLocaleString('en-IN')} Due`;
-  document.getElementById('statFeeRec').textContent = `Received: ₹${tot.feeRec.toLocaleString('en-IN')}`;
-  document.getElementById('statExpDue').textContent = `₹${tot.expDue.toLocaleString('en-IN')} Due`;
-  document.getElementById('statExpRec').textContent = `Recovered: ₹${tot.expRec.toLocaleString('en-IN')}`;
+  const cbIn = cashbook.filter(c => c.type === 'in').reduce((s, c) => s + Number(c.amount || 0), 0);
+  const cbOut = cashbook.filter(c => c.type === 'out').reduce((s, c) => s + Number(c.amount || 0), 0);
+  const chamberCashNet = (tot.feeRec + cbIn) - cbOut;
+
+  const ccEl = document.getElementById('statChamberCash');
+  if (ccEl) ccEl.textContent = `₹${chamberCashNet.toLocaleString('en-IN')}`;
+  const ccSub = document.getElementById('statChamberCashSub');
+  if (ccSub) ccSub.textContent = `प्राप्त: ₹${(tot.feeRec + cbIn).toLocaleString('en-IN')} • दफ़्तर खर्चा: ₹${cbOut.toLocaleString('en-IN')}`;
+
+  const erEl = document.getElementById('statExpRec');
+  if (erEl) erEl.textContent = `₹${tot.expRec.toLocaleString('en-IN')}`;
+  const erSub = document.getElementById('statExpSub');
+  if (erSub) erSub.textContent = tot.expDue > 0 ? `प्राप्त खर्चा (अन्य बकाया: ₹${tot.expDue.toLocaleString('en-IN')})` : `तिथिवार कुल एक्सपेंस प्राप्त`;
+
   renderFeeList(); renderExpenseList(); renderCashbook();
 }
 function openQuickCaseFeeModal(caseId) {
@@ -4531,7 +4488,7 @@ async function confirmFeeInstallment() {
 
 async function deleteFeeEntry(id) {
   if (!requirePerm('act_edit_fee')) return;
-  if (!confirm('इस फीस एंट्री को 30-दिन के Recycle Bin (Trash) में भेजें?')) return;
+  if (!confirm('क्या आप इस फीस एंट्री को डिलीट करना चाहते हैं?')) return;
   const old = feeLedger.find(x => x.id === id);
   if (old) softDeleteToTrash('fee', old);
   feeLedger = feeLedger.filter(x => x.id !== id);
@@ -4568,11 +4525,11 @@ function addExpenseEntry() {
   expenseLedger.unshift({ id: Date.now(), client, miscDetail, phone, head, amount, date, status });
   storeSet('asr_v5_expenses', expenseLedger);
   ['expClientNew', 'expMiscDesc', 'expAmt', 'expPhone'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
-  document.getElementById('expDate').value = todayStr(0); document.getElementById('expClientSelect').value = ''; onExpClientSelectChange();
+  document.getElementById('expDate').value = todayStr(0); document.getElementById('expStatus').value = 'paid'; if(document.getElementById('expClientSearch')) document.getElementById('expClientSearch').value=''; refreshClientDropdowns(); document.getElementById('expClientSelect').value = ''; onExpClientSelectChange();
   renderAccountsAll(); renderDashboard(); refreshClientDropdowns();
   if (isAssociateMode()) { sendAssociateActionToPrincipal('act_manage_expense', 'add_expense', { entry: expenseLedger[0] }, `खर्चा दर्ज किया: ${head} (₹${amount})`); }
   else { recordPrincipalAudit('finance', `केस खर्चा दर्ज किया: ${head} — ₹${amount} (${client})`, null, client); autoSyncToCloud(); }
-  showToast(`Expense "${head}" saved!`);
+  showToast(`Expense Received "${head}" सेव हो गया!`);
 }
 function toggleExpenseStatus(id) {
   if (!requirePerm('act_manage_expense')) return; const e = expenseLedger.find(x => x.id === id); if (!e) return; e.status = e.status === 'paid' ? 'due' : 'paid'; storeSet('asr_v5_expenses', expenseLedger); renderAccountsAll(); renderDashboard();
@@ -4580,16 +4537,16 @@ function toggleExpenseStatus(id) {
   else { autoSyncToCloud(); }
 }
 function deleteExpenseEntry(id) {
-  if (!requirePerm('act_manage_expense')) return; if (!confirm('इस खर्चे को 30-दिन के Recycle Bin (Trash) में भेजें?')) return; const oldE = expenseLedger.find(x => x.id === id); if (oldE) softDeleteToTrash('expense', oldE); expenseLedger = expenseLedger.filter(x => x.id !== id); storeSet('asr_v5_expenses', expenseLedger); renderAccountsAll(); renderDashboard(); refreshClientDropdowns();
+  if (!requirePerm('act_manage_expense')) return; if (!confirm('क्या आप इस एक्सपेंस एंट्री को डिलीट करना चाहते हैं?')) return; const oldE = expenseLedger.find(x => x.id === id); if (oldE) softDeleteToTrash('expense', oldE); expenseLedger = expenseLedger.filter(x => x.id !== id); storeSet('asr_v5_expenses', expenseLedger); renderAccountsAll(); renderDashboard(); refreshClientDropdowns();
   if (isAssociateMode() && oldE) { sendAssociateActionToPrincipal('act_manage_expense', 'delete_expense', { expId: id }, `खर्चा डिलीट किया: ${oldE.head}`); }
   else { autoSyncToCloud(); }
 }
 function renderExpenseList() {
   const box = document.getElementById('expenseListBox');
-  if (!expenseLedger.length) { box.innerHTML = '<p class="sub-note">No case expenses logged yet.</p>'; return; }
+  if (!expenseLedger.length) { box.innerHTML = '<p class="sub-note">अभी कोई एक्सपेंस प्राप्त (Expense Received) दर्ज नहीं है।</p>'; return; }
   box.innerHTML = [...expenseLedger].sort((a, b) => (b.date || '').localeCompare(a.date || '')).map(e => {
     const isPaid = e.status === 'paid', who = e.client === 'Miscellaneous' ? `Miscellaneous${e.miscDetail ? ' — ' + e.miscDetail : ''}` : e.client;
-    return `<div class="item-card ${isPaid ? 'done-today' : 'demand-red'}"><div style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><div class="item-title" style="margin:0;">${escapeHtml(e.head)}</div><b style="color:${isPaid ? 'var(--ok)' : 'var(--danger)'};">₹${Number(e.amount).toLocaleString('en-IN')}</b></div><div class="item-meta" style="margin-top:5px;"><b>${escapeHtml(who)}</b> • ${niceDate(e.date)} • ${isPaid ? 'Paid' : 'Due from Client'}</div>${hasPerm('act_manage_expense') ? `<div class="item-actions"><button class="btn btn-soft btn-sm" onclick="toggleExpenseStatus(${e.id})">${isPaid ? 'Mark Due' : 'Mark Paid'}</button><button class="btn btn-soft btn-sm" onclick="deleteExpenseEntry(${e.id})">${SVG.trash}</button></div>` : ''}</div>`;
+    return `<div class="item-card ${isPaid ? 'done-today' : 'soon'}"><div style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><div class="item-title" style="margin:0;">${escapeHtml(e.head)}</div><b style="color:${isPaid ? 'var(--ok)' : 'var(--primary)'};">₹${Number(e.amount).toLocaleString('en-IN')}</b></div><div class="item-meta" style="margin-top:5px;"><b>${escapeHtml(who)}</b> • ${niceDate(e.date)} • <b>${isPaid ? '✔ Expense Received (एक्सपेंस प्राप्त)' : 'Pending / बकाया'}</b></div>${hasPerm('act_manage_expense') ? `<div class="item-actions"><button class="btn btn-soft btn-sm" onclick="toggleExpenseStatus(${e.id})">${isPaid ? 'Mark Pending' : '✔ Mark Received'}</button><button class="btn btn-soft btn-sm" onclick="deleteExpenseEntry(${e.id})">${SVG.trash}</button></div>` : ''}</div>`;
   }).join('');
 }
 function addCashbookEntry() {
@@ -4603,7 +4560,8 @@ function addCashbookEntry() {
   showToast('Recorded in Chamber Cashbook!');
 }
 function deleteCashbook(id) {
-  if (!requirePerm('act_manage_cashbook')) return; cashbook = cashbook.filter(x => x.id !== id); storeSet('asr_v8_cashbook', cashbook); renderCashbook();
+  if (!requirePerm('act_manage_cashbook')) return;
+  if (!confirm('क्या आप इस एंट्री को डिलीट करना चाहते हैं?')) return; cashbook = cashbook.filter(x => x.id !== id); storeSet('asr_v8_cashbook', cashbook); renderCashbook();
   if (isAssociateMode()) { sendAssociateActionToPrincipal('act_manage_cashbook', 'delete_cashbook', { cbId: id }, `कैशबुक एंट्री हटाई`); }
   else { autoSyncToCloud(); }
 }
@@ -4641,7 +4599,7 @@ function renderClientStatement() {
     ${hasPerm('view_fees') ? `<h3 style="margin:8px 0 4px; font-size:0.94rem;">Part A: Professional Fees (फीस)</h3>
     <table class="clean-table"><tr><th>Date</th><th>Particulars</th><th>Received</th></tr>${feeRows}</table>
     <div style="font-size:0.86rem; margin:6px 0 12px;">Agreed: <b>₹${feeTotal.toLocaleString('en-IN')}</b> | Received: <b>₹${feeRec.toLocaleString('en-IN')}</b> | Fee Due: <b style="color:var(--danger);">₹${feeDue.toLocaleString('en-IN')}</b></div>` : ''}
-    ${hasPerm('view_expenses') ? `<h3 style="margin:8px 0 4px; font-size:0.94rem;">Part B: Case Expenses (तिथिवार खर्चा)</h3>
+    ${hasPerm('view_expenses') ? `<h3 style="margin:8px 0 4px; font-size:0.94rem;">Part B: Expense Received (तिथिवार एक्सपेंस प्राप्त)</h3>
     <table class="clean-table"><tr><th>Date</th><th>Expense Detail</th><th>Amount</th></tr>${expRows}</table>
     <div style="font-size:0.86rem; margin:6px 0 12px;">Total Expenses: <b>₹${expTotal.toLocaleString('en-IN')}</b> | Recovered: <b>₹${expPaid.toLocaleString('en-IN')}</b> | Expense Due: <b style="color:var(--danger);">₹${expDue.toLocaleString('en-IN')}</b></div>` : ''}
     <div class="alert-box alert-blue" style="margin:0; text-align:right; font-size:1.02rem;"><b>Net Balance Payable: ₹${netBalance.toLocaleString('en-IN')}</b></div>
@@ -4846,22 +4804,173 @@ async function autoFindGroqModel() {
 function populateModelDropdown(list) { const sel = document.getElementById('modelSelect'), cur = settings.model || 'gemini-flash-latest', merged = [...new Set(['gemini-flash-latest', 'gemini-3.8-flash', ...(list || [])])]; sel.innerHTML = merged.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('') + `<option value="custom">Custom Model ID</option>`; sel.value = merged.includes(cur) ? cur : 'custom'; toggleCustomModel(); }
 function populateGroqDropdown(list) { const sel = document.getElementById('groqModelSelect'), cur = settings.groqModel || 'auto'; sel.innerHTML = `<option value="auto">Auto-Detect Live Groq Model</option>` + (list || []).map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join(''); sel.value = (list || []).includes(cur) ? cur : 'auto'; }
 
-// ==================== 18. INSTANT LOCAL + STREAMING CHAT ====================
+// ==================== 18. GENIUS-GRADE CHAMBER AI (UNLIMITED HISTORY • PAST/PRESENT/FUTURE INTELLIGENCE) ====================
+const AI_MONTH_MAP = {
+  jan: 1, january: 1, 'जनवरी': 1,
+  feb: 2, february: 2, 'फ़रवरी': 2, 'फरवरी': 2,
+  mar: 3, march: 3, 'मार्च': 3,
+  apr: 4, april: 4, 'अप्रैल': 4,
+  may: 5, 'मई': 5,
+  jun: 6, june: 6, 'जून': 6,
+  jul: 7, july: 7, 'जुलाई': 7,
+  aug: 8, august: 8, 'अगस्त': 8,
+  sep: 9, sept: 9, september: 9, 'सितंबर': 9, 'सितम्बर': 9,
+  oct: 10, october: 10, 'अक्टूबर': 10, 'अक्तूबर': 10,
+  nov: 11, november: 11, 'नवंबर': 11, 'नवम्बर': 11,
+  dec: 12, december: 12, 'दिसंबर': 12, 'दिसम्बर': 12
+};
+
+function convertDevanagariDigits(str) {
+  const map = { '०':'0','१':'1','२':'2','३':'3','४':'4','५':'5','६':'6','७':'7','८':'8','९':'9' };
+  return String(str || '').replace(/[०-९]/g, ch => map[ch] || ch);
+}
+
+function extractQueryDatesFromText(rawText) {
+  const txt = convertDevanagariDigits(rawText);
+  const low = txt.toLowerCase();
+  const curYear = new Date().getFullYear();
+  const found = new Set();
+
+  // 1. ISO YYYY-MM-DD
+  let m;
+  const isoRe = /\b(20\d{2})-(\d{1,2})-(\d{1,2})\b/g;
+  while ((m = isoRe.exec(txt)) !== null) {
+    found.add(`${m[1]}-${String(m[2]).padStart(2, '0')}-${String(m[3]).padStart(2, '0')}`);
+  }
+
+  // 2. DD/MM/YYYY or DD-MM-YYYY
+  const dmyRe = /\b(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](20\d{2}|\d{2})\b/g;
+  while ((m = dmyRe.exec(txt)) !== null) {
+    const yr = m[3].length === 2 ? '20' + m[3] : m[3];
+    const mo = Number(m[2]), dy = Number(m[1]);
+    if (mo >= 1 && mo <= 12 && dy >= 1 && dy <= 31) {
+      found.add(`${yr}-${String(mo).padStart(2, '0')}-${String(dy).padStart(2, '0')}`);
+    }
+  }
+
+  // 3. Natural Hindi/English dates: "1 दिसंबर 2026", "2 दिसंबर 2026", "1 dec 2026", "15 november"
+  const monthKeys = Object.keys(AI_MONTH_MAP).sort((a, b) => b.length - a.length).join('|');
+  const natRe1 = new RegExp(`(\\d{1,2})(?:st|nd|rd|th)?\\s*(?:तारीख\\s*)?(${monthKeys})(?:\\s*,?\\s*(20\\d{2}))?`, 'gi');
+  while ((m = natRe1.exec(txt)) !== null) {
+    const dy = Number(m[1]), mo = AI_MONTH_MAP[m[2].toLowerCase()];
+    const yr = m[3] ? Number(m[3]) : curYear;
+    if (mo && dy >= 1 && dy <= 31) found.add(`${yr}-${String(mo).padStart(2, '0')}-${String(dy).padStart(2, '0')}`);
+  }
+  const natRe2 = new RegExp(`(${monthKeys})\\s*(\\d{1,2})(?:st|nd|rd|th)?(?:\\s*,?\\s*(20\\d{2}))?`, 'gi');
+  while ((m = natRe2.exec(txt)) !== null) {
+    const mo = AI_MONTH_MAP[m[1].toLowerCase()], dy = Number(m[2]);
+    const yr = m[3] ? Number(m[3]) : curYear;
+    if (mo && dy >= 1 && dy <= 31) found.add(`${yr}-${String(mo).padStart(2, '0')}-${String(dy).padStart(2, '0')}`);
+  }
+
+  // 4. Relative Hindi/English words (Past & Future aware!)
+  if (/(आज|today)/i.test(low) && !found.size) found.add(todayStr(0));
+  if (/(yesterday|बीता कल|बीते कल|कल\s+कौन.*(?:थे|था|लगे|लगी|हुई)|कल\s+के\s+केस)/i.test(low)) found.add(todayStr(-1));
+  else if (/(tomorrow|आने वाला कल|कल\s+कौन.*(?:हैं|होंगे|लगेंगे|लगेगी))/i.test(low)) found.add(todayStr(1));
+  if (/(परसों.*(?:थे|था|लगे)|day before yesterday)/i.test(low)) found.add(todayStr(-2));
+  else if (/(परसों.*(?:हैं|होंगे|लगेंगे)|day after tomorrow)/i.test(low)) found.add(todayStr(2));
+
+  return [...found].sort();
+}
+
+// COMPLETE CHAMBER DATABASE SEARCH BY EXACT DATE (SCANS CURRENT DATE + ALL PAST HISTORY + DISPOSAL + AUDIT LOG!)
+function findAllCasesForDate(isoDate) {
+  const hits = [];
+  for (const t of tasks) {
+    const matchedReasons = [];
+    if (t.date === isoDate) {
+      matchedReasons.push(`वर्तमान/नियत तिथि (${t.stage || 'पेशी'})`);
+    }
+    if (Array.isArray(t.history)) {
+      const hMatches = t.history.filter(h => h && h.date === isoDate);
+      hMatches.forEach(h => {
+        matchedReasons.push(`इतिहास रिकॉर्ड: ${h.stage || 'पेशी'}${h.orderSummary ? ' — ' + h.orderSummary : ''}`);
+      });
+    }
+    if (t.disposalDate === isoDate) {
+      matchedReasons.push(`⚖️ निस्तारित (${t.disposalType || 'Disposed'})`);
+    }
+    // Check if case was originally created/entered on this date (from timestamp ID)
+    if (!matchedReasons.length && t.id && Number(t.id) > 1500000000000) {
+      try {
+        if (formatDateObj(new Date(Number(t.id))) === isoDate && t.type === 'court') {
+          matchedReasons.push(`इस तिथि को डायरी में दर्ज (वर्तमान तारीख: ${niceDate(t.date)})`);
+        }
+      } catch (e) {}
+    }
+    if (matchedReasons.length) {
+      hits.push({ task: t, reasons: [...new Set(matchedReasons)] });
+    }
+  }
+  // Also gather permanentAuditLog case actions from that exact date
+  const auditHits = getAllUnifiedPermanentEvents().filter(ev => ev.at && formatDateObj(new Date(ev.at)) === isoDate);
+  return { hits, auditHits };
+}
+
 async function tryLocalCommand(text) {
   const raw = (text || '').trim(), low = raw.toLowerCase();
+
+  // 1. Instant IPC <-> BNS / CrPC <-> BNSS / IEA <-> BSA lookup
   const secMatch = low.match(/\b(ipc|bns|crpc|bnss|iea|bsa)\s*(\d+[a-z]?)\b/i);
   if (secMatch && raw.length < 40) {
     const key = (secMatch[1] + ' ' + secMatch[2]).toLowerCase(), hits = SECTION_CONVERTER.filter(r => `${r[0]} ${r[1]}`.toLowerCase().includes(key));
     if (hits.length) return { handled: true, reply: 'धारा संदर्भ (Instant):\n\n' + hits.map(h => `• ${h[0]}  ⇄  ${h[1]}\n  ${h[2]}`).join('\n\n') };
   }
-  if ((low.includes('7') || low.includes('cause list') || low.includes('सूची')) && (low.includes('show') || low.includes('list') || low.includes('दिखा') || low.includes('बता'))) {
+
+  // 2. INSTANT EXACT DATE-WISE CASE & HISTORY LOOKUP (PAST, PRESENT & FUTURE — ZERO HALLUCINATION!)
+  const isActionMutation = /(जोड़ो|जोड़ दो|डाल दो|अपडेट करो|बदलो|भर दो|सेव करो|डिस्पोज|रिमाइंडर लगा|add|update|set|fix|remind|dispose)/i.test(raw);
+  const queryDates = extractQueryDatesFromText(raw);
+  const isDateQuery = queryDates.length > 0 && !isActionMutation && /(मुकदमे|मुकदमा|केस|पेशी|लिस्ट|सूची|लगे|लगी|थे|था|हैं|होगा|होंगे|कौन|history|इतिहास|cases|hearing|list|show|बताओ|प्रदान)/i.test(raw);
+
+  if (isDateQuery) {
+    const sections = [];
+    for (const iso of queryDates) {
+      const { hits, auditHits } = findAllCasesForDate(iso);
+      let blk = `📅 ${niceHindiFullDate(iso)} (${niceDate(iso)}):\n`;
+      if (hits.length) {
+        blk += hits.map((item, idx) => {
+          const c = item.task;
+          const statusTag = c.status === 'disposed' ? ' [⚖️ Disposed]' : (c.status === 'done' ? ' [Completed]' : ` [वर्तमान अगली तारीख: ${niceDate(c.date)}]`);
+          return `${idx + 1}. ${c.title}${c.caseNo ? ' (' + c.caseNo + ')' : ''}${statusTag}\n   कोर्ट: ${c.court || '-'} | धारा: ${c.section || '-'} | पक्षकार: ${c.person || '-'}\n   विवरण: ${item.reasons.join(' • ')}`;
+        }).join('\n\n');
+      } else {
+        blk += '• इस तारीख पर डायरी या हिस्ट्री में कोई मुकदमा दर्ज नहीं मिला।';
+      }
+      if (auditHits.length) {
+        blk += `\n\n📝 इस दिन की अन्य चैंबर गतिविधियाँ (${auditHits.length}):\n` +
+          auditHits.slice(0, 6).map(a => `• [${fmtShortStamp(a.at)}] ${a.actorName}: ${a.summary}`).join('\n');
+      }
+      sections.push(blk);
+    }
+    return { handled: true, reply: `संपूर्ण तिथिवार केस व इतिहास रिपोर्ट (भूतकाल/वर्तमान/भविष्य):\n\n` + sections.join('\n\n━━━━━━━━━━━━━━━━━━\n\n') };
+  }
+
+  // 3. Disposed Cases Instant List
+  if (/(disposed|डिस्पोज|निस्तारित)/i.test(low) && /(लिस्ट|list|show|दिखा|बता|कौन)/i.test(low) && !isActionMutation) {
+    const disp = tasks.filter(t => t.status === 'disposed' || t.disposed);
+    return { handled: true, reply: disp.length ? `⚖️ निस्तारित मुकदमों की सूची (${disp.length}):\n\n` + disp.map((c, i) => `${i + 1}. ${c.title} (${c.court || '-'})\n   परिणाम: ${c.disposalType || 'Disposed'} • तिथि: ${niceDate(c.disposalDate || c.date)}${c.disposalNotes ? '\n   आदेश: ' + c.disposalNotes : ''}`).join('\n\n') : 'अभी कोई मुकदमा डिस्पोज़ (Disposed) श्रेणी में दर्ज नहीं है।' };
+  }
+
+  // 4. Upcoming 7 Working Days Cause List
+  if ((low.includes('7') || low.includes('cause list') || low.includes('सूची')) && (low.includes('show') || low.includes('list') || low.includes('दिखा') || low.includes('बता')) && !queryDates.length) {
     const cases = getUpcoming7WorkdayCourtCases();
     return { handled: true, reply: cases.length ? 'आगामी 7 कार्य-दिवस कोर्ट सूची:\n\n' + cases.map((c, i) => `${i + 1}. ${c.title} (${c.court || 'Court'})\n   ${niceDate(c.date)} • ${formatTime12(c.time)}`).join('\n\n') : 'आगामी 7 कार्य-दिवसों में अभी कोई कोर्ट तारीख दर्ज नहीं है।' };
   }
-  if ((low.includes('fee') || low.includes('फीस') || low.includes('expense') || low.includes('खर्च') || low.includes('हिसाब')) && (low.includes('show') || low.includes('summary') || low.includes('दिखा') || low.includes('बता')) && !/\d{2,}|भर|अपडेट|जमा|तय|किश्त|add|set|update|paid|receive/i.test(raw)) {
+
+  // 5. Chamber Cash & Expense Received Summary (No red aggregate due!)
+  if ((low.includes('chamber cash') || low.includes('चैंबर कैश') || low.includes('fee') || low.includes('फीस') || low.includes('expense') || low.includes('एक्सपेंस') || low.includes('हिसाब')) && (low.includes('show') || low.includes('summary') || low.includes('दिखा') || low.includes('बता')) && !/\d{2,}|भर|अपडेट|जमा|तय|किश्त|add|set|update|paid|receive/i.test(raw)) {
     const tot = getAccountTotals();
-    return { handled: true, reply: `चैंबर खाता सारांश:\n• प्राप्त फीस: ₹${tot.feeRec.toLocaleString('en-IN')}\n• बकाया फीस: ₹${tot.feeDue.toLocaleString('en-IN')}\n• प्राप्त खर्चा: ₹${tot.expRec.toLocaleString('en-IN')}\n• बकाया खर्चा: ₹${tot.expDue.toLocaleString('en-IN')}\n\nकुल बकाया: ₹${tot.grandDue.toLocaleString('en-IN')}` };
+    const cbIn = cashbook.filter(c => c.type === 'in').reduce((s, c) => s + Number(c.amount || 0), 0);
+    const cbOut = cashbook.filter(c => c.type === 'out').reduce((s, c) => s + Number(c.amount || 0), 0);
+    const netCash = (tot.feeRec + cbIn) - cbOut;
+    const perClient = feeLedger.slice(0, 12).map(f => {
+      const d = Math.max(0, Number(f.totalFee || 0) - Number(f.receivedFee || 0));
+      return `• ${f.miscDetail || f.client}: जमा ₹${Number(f.receivedFee || 0).toLocaleString('en-IN')} / तय ₹${Number(f.totalFee || 0).toLocaleString('en-IN')}${d > 0 ? ` (बकाया ₹${d.toLocaleString('en-IN')})` : ' (पूर्ण)'}`;
+    }).join('\n');
+    return { handled: true, reply: `चैंबर कैश व एक्सपेंस प्राप्त सारांश:\n• चैंबर कैश (Net): ₹${netCash.toLocaleString('en-IN')}\n• कुल प्राप्त फीस + आमदनी: ₹${(tot.feeRec + cbIn).toLocaleString('en-IN')}\n• दफ़्तर खर्चा: ₹${cbOut.toLocaleString('en-IN')}\n• एक्सपेंस प्राप्त (Expense Received): ₹${tot.expRec.toLocaleString('en-IN')}${perClient ? '\n\nप्रत्येक क्लाइंट का फीस विवरण:\n' + perClient : ''}` };
   }
+
+  // 6. Instant Reminder Creation
   if (/(remind|रिमाइंडर|याद दिला|अलार्म|दवाई)/i.test(raw) && !low.includes('show') && !low.includes('दिखा') && raw.length < 150) {
     const perm = await ensureNotificationPermission(true), isDaily = /(daily|every day|रोज|रोज़|प्रतिदिन|हर दिन)/i.test(raw), isTmrw = /(tomorrow|कल)/i.test(raw);
     let dateVal = isTmrw ? todayStr(1) : todayStr(0), timeStr = '';
@@ -4889,8 +4998,12 @@ async function tryLocalCommand(text) {
 
 function renderChatHistory() {
   const box = document.getElementById('chatBox');
-  if (!chatHistory.length) { box.innerHTML = `<div class="msg msg-bot"><b>ASR Smart Junior (Senior Chamber AI)</b> तैयार है।<br><br>आप हिंदी या English में आदेश दें (सभी केस डायरी में साफ़ <b>English</b> में सेव होंगे):<br>• <i>"State vs Ramlal की अगली तारीख 15 दिसंबर और धारा 103 BNS अपडेट करो"</i><br>• <i>"आगामी 7 दिन की कोर्ट सूची दिखाओ"</i><br>• <i>"बकाया फीस और खर्चे का पूरा हिसाब बताओ"</i></div>`; return; }
-  box.innerHTML = chatHistory.slice(-24).map(m => {
+  if (!chatHistory.length) {
+    box.innerHTML = `<div class="msg msg-bot"><b>ASR Smart Junior — Senior Chamber AI (Unlimited History)</b> तैयार है।<br><br>आप भूतकाल (Past), वर्तमान (Present) या भविष्य (Future) — कुछ भी पूछें या कोई भी काम करवाएँ:<br>• <i>"1 दिसंबर 2026 और 2 दिसंबर 2026 को कौन-कौन से मुकदमे लगे थे?"</i><br>• <i>"State vs Ramlal की अगली तारीख 15 दिसंबर और धारा 103 BNS अपडेट करो"</i><br>• <i>"State vs Ramlal का डिस्पोजल (Acquitted) दर्ज करो"</i><br>• <i>"चैंबर कैश और एक्सपेंस प्राप्त का हिसाब बताओ"</i></div>`;
+    return;
+  }
+  // UNLIMITED CHAT HISTORY — NEVER TRUNCATED!
+  box.innerHTML = chatHistory.map(m => {
     let tools = '';
     if (m.role === 'bot' && m.waHref) tools += `<a class="btn btn-wa btn-sm" href="${m.waHref}" target="_blank">${SVG.wa} Send WhatsApp</a>`;
     if (m.role === 'bot' && m.taskId) tools += `<button class="btn btn-outline btn-sm" onclick="addTaskToGoogleCal(${m.taskId})">${SVG.bell} Lock-Screen Alarm</button>`;
@@ -4899,13 +5012,12 @@ function renderChatHistory() {
   }).join('');
   box.scrollTop = box.scrollHeight;
 }
-function clearChatHistory() { if (!confirm('Clear conversation?')) return; chatHistory = []; storeSet('sarthi_v3_chat', chatHistory); renderChatHistory(); }
+function clearChatHistory() { if (!confirm('क्या आप चैट हिस्ट्री को डिलीट करना चाहते हैं?')) return; chatHistory = []; storeSet('sarthi_v3_chat', chatHistory); renderChatHistory(); }
 
 function upsertFeeFromAI(feeObj, newlyCreatedCaseMap = null) {
   if (!feeObj || typeof feeObj !== 'object') return null;
   const today = todayStr(0);
 
-  // Parse all common numeric key aliases safely
   const rawTotal = Number(feeObj.totalFee ?? feeObj.total_fee ?? feeObj.agreedFee ?? feeObj.agreed_fee ?? feeObj.total ?? 0);
   const rawRec = Number(feeObj.receivedFee ?? feeObj.received_fee ?? feeObj.paid ?? feeObj.paid_fee ?? feeObj.received ?? feeObj.installment ?? feeObj.amount ?? 0);
   const isInstallment = Boolean(feeObj.is_installment || feeObj.isInstallment || (rawTotal <= 0 && rawRec > 0));
@@ -4919,7 +5031,6 @@ function upsertFeeFromAI(feeObj, newlyCreatedCaseMap = null) {
   const dtVal = /^\d{4}-\d{2}-\d{2}$/.test(feeObj.date || '') ? feeObj.date : today;
   const noteVal = String(feeObj.note || (isInstallment ? 'Installment via AI' : 'Fee via AI')).trim();
 
-  // Resolve exact target court case (check explicit ID -> newly created case -> existing court cases)
   let targetCase = null;
   if (explicitCaseId) targetCase = tasks.find(x => x.id === explicitCaseId && x.type === 'court');
   if (!targetCase && newlyCreatedCaseMap && titleHint) {
@@ -4948,7 +5059,6 @@ function upsertFeeFromAI(feeObj, newlyCreatedCaseMap = null) {
   const finalClient = targetCase ? targetCase.title : (clientHint || 'Client');
   const finalPhone = phoneHint || (targetCase ? (targetCase.phone || '') : '');
 
-  // Check if a fee record already exists for this case or client -> UPSERT cleanly!
   let existing = targetCase ? getFeesForCase(targetCase)[0] : null;
   if (!existing && finalClient) {
     const lowC = normalizeMatchStr(finalClient);
@@ -5015,37 +5125,66 @@ function upsertFeeFromAI(feeObj, newlyCreatedCaseMap = null) {
 async function sendChat(audioPart = null, displayLabel = null) {
   if (!requirePerm('act_use_ai')) return;
   const userText = (displayLabel || '').trim(); if (!userText && !audioPart) return;
-  chatHistory.push({ role: 'user', html: escapeHtml(userText || 'Voice Command') }); storeSet('sarthi_v3_chat', chatHistory.slice(-24)); renderChatHistory();
+  chatHistory.push({ role: 'user', html: escapeHtml(userText || 'Voice Command'), plain: userText || 'Voice Command' });
+  storeSet('sarthi_v3_chat', chatHistory);
+  renderChatHistory();
   const st = document.getElementById('chatStatus');
   if (!audioPart) {
     const localRes = await tryLocalCommand(userText);
-    if (localRes.handled) { chatHistory.push({ role: 'bot', html: escapeHtml(localRes.reply).replace(/\n/g, '<br>'), taskId: localRes.taskId || null, needPerm: Boolean(localRes.needPerm) }); storeSet('sarthi_v3_chat', chatHistory.slice(-24)); renderChatHistory(); st.textContent = 'तुरंत पूरा हुआ (Notification Synced)।'; return; }
+    if (localRes.handled) {
+      chatHistory.push({ role: 'bot', html: escapeHtml(localRes.reply).replace(/\n/g, '<br>'), plain: localRes.reply, taskId: localRes.taskId || null, needPerm: Boolean(localRes.needPerm) });
+      storeSet('sarthi_v3_chat', chatHistory);
+      renderChatHistory();
+      st.textContent = 'तुरंत सटीक उत्तर (100% डेटाबेस से)।';
+      return;
+    }
   }
   const box = document.getElementById('chatBox'), liveDiv = document.createElement('div');
   liveDiv.className = 'msg msg-bot'; liveDiv.textContent = '...'; box.appendChild(liveDiv); box.scrollTop = box.scrollHeight; st.textContent = 'जवाब आ रहा है...';
+
   const today = todayStr(0), tot = getAccountTotals(), isHindiInput = /[\u0900-\u097F]/.test(userText);
-  const pendingSummary = tasks.filter(t => t.status === 'pending').slice(0, 60).map(t => {
+  const cbIn = cashbook.filter(c => c.type === 'in').reduce((s, c) => s + Number(c.amount || 0), 0);
+  const cbOut = cashbook.filter(c => c.type === 'out').reduce((s, c) => s + Number(c.amount || 0), 0);
+  const netChamberCash = (tot.feeRec + cbIn) - cbOut;
+
+  // FULL UNLIMITED CHAMBER KNOWLEDGE (ALL ACTIVE + COMPLETED + DISPOSED + ALL PAST HEARING DATES IN t.history!)
+  const allCasesKnowledge = tasks.map(t => {
     const fSum = t.type === 'court' ? getFeeSummaryForCase(t) : null;
     const fTxt = fSum ? ` | Fee:Total ₹${fSum.feeTotal},Paid ₹${fSum.feeRec},Due ₹${fSum.feeDue}` : '';
-    return `[ID:${t.id} | ${t.type}] ${t.title} | Court:${t.court || '-'} | CaseNo:${t.caseNo || '-'} | Sec:${t.section || '-'} | PS:${t.policeStation || '-'} | Cr:${t.crimeNo || '-'} | Stage:${t.stage || '-'} | Date:${t.date} | Client:${t.person || '-'} (${t.phone || '-'})${fTxt}`;
+    const histDates = (Array.isArray(t.history) && t.history.length)
+      ? ' | PastDates:[' + t.history.map(h => `${h.date}(${h.stage || ''}${h.orderSummary ? ':' + h.orderSummary.slice(0, 40) : ''})`).join(', ') + ']'
+      : '';
+    const dispTxt = (t.status === 'disposed' || t.disposed) ? ` | DISPOSED:${t.disposalDate || t.date}(${t.disposalType || ''})` : '';
+    return `[ID:${t.id}|${t.status}|${t.type}] ${t.title} | Court:${t.court || '-'} | No:${t.caseNo || '-'} | Sec:${t.section || '-'} | PS:${t.policeStation || '-'} | Cr:${t.crimeNo || '-'} | Stage:${t.stage || '-'} | Date:${t.date} | Client:${t.person || '-'}(${t.phone || '-'})${fTxt}${dispTxt}${histDates}`;
   }).join('\n') || 'None';
-  const sysText = `You are "ASR Smart Junior", an ultra-sharp, authoritative Senior Legal Chamber AI Assistant for Adv. Ankur S. Rajvardhan (Rajvardhan & Associates, District & Sessions Court Muzaffarnagar & Jansath, UP).
-CORE RULES:
-1. Be genuinely intelligent, concise, practical, and accurate in Indian Criminal, Civil, and Revenue law (BNS/BNSS/BSA 2023, IPC/CrPC/IEA, CPC, UP Revenue Code).
-2. LANGUAGE FOR REPLY: ${isHindiInput ? 'Reply in crisp, natural Hindi (Devanagari).' : 'Mirror the user language clearly.'}
-3. LANGUAGE FOR DIARY/DATABASE FIELDS: Inside <<<ACTION>>> JSON, ALL case fields (title, court, section, policeStation, crimeNo, caseNo, stage, person) MUST be in clean, searchable ENGLISH (Roman script, e.g., "State vs Ramlal", "CJM Muzaffarnagar", "302 IPC / 103 BNS").
-4. CRITICAL FEE RULE:
-   - If the user asks to record, set, or update fees for an EXISTING case listed below, NEVER put it in "add_tasks" (do NOT create a duplicate case!). Put it strictly in "add_fees" with exact "case_id" and "title_match".
-   - If the user asks to create a NEW case AND also mentions its fee (e.g., total fee / received fee), put the case in "add_tasks" AND ALSO put its fee object in "add_fees"!
-   - Set "is_installment": true when adding a new payment/installment on top of existing received fee; set "is_installment": false when setting the overall totalFee / receivedFee.
-5. ADVOCATE-TO-CLIENT DIGNITY: In any whatsapp_draft or client notice, NEVER write "Namaste" or "नमस्ते". Address formally as "अधिकृत चैंबर सूचना — राजवर्धन एंड एसोसिएट्स".
+
+  // Multi-turn recent conversation context so AI remembers prior questions!
+  const recentConv = chatHistory.slice(-11, -1).map(m => `${m.role === 'user' ? 'ADVOCATE' : 'AI'}: ${String(m.plain || m.html.replace(/<[^>]+>/g, ' ')).slice(0, 260)}`).join('\n');
+
+  // Recent permanent activity log for past/present context
+  const recentAudit = getAllUnifiedPermanentEvents().slice(0, 25).map(e => `[${e.at.slice(0, 10)}] ${e.actorName}: ${e.summary}`).join('\n');
+
+  const sysText = `You are "ASR Smart Junior", an exceptionally sharp, reliable Senior Legal Chamber AI for Adv. Ankur S. Rajvardhan (Rajvardhan & Associates, District & Sessions Court Muzaffarnagar & Jansath, UP).
+CRITICAL INTELLIGENCE RULES:
+1. You have COMPLETE access to PAST (history dates, past proceedings, disposed cases, audit logs), PRESENT (today's cases, chamber cash, fees, expenses received), and FUTURE (upcoming hearings, limitation, strategy). NEVER say "no case found" without checking BOTH Date AND PastDates:[...] of EVERY case below!
+2. LANGUAGE FOR REPLY: ${isHindiInput ? 'Reply in crisp, sharp, practical Hindi (Devanagari).' : 'Mirror the user language clearly.'}
+3. LANGUAGE FOR DATABASE FIELDS: Inside <<<ACTION>>> JSON, ALL case fields (title, court, section, policeStation, crimeNo, caseNo, stage, person) MUST be in clean searchable ENGLISH.
+4. FEES & EXPENSE RULES:
+   - Never create duplicate cases when updating fees for an existing case.
+   - Expense entries default to status "paid" (Expense Received).
+   - You can also dispose cases via "dispose_cases".
+5. ADVOCATE-TO-CLIENT DIGNITY: Never write "Namaste" in notices/drafts; use formal "अधिकृत चैंबर सूचना — राजवर्धन एंड एसोसिएट्स".
 Today: ${today} (${niceDate(today)}).
-Active Chamber Cases (${tasks.filter(t => t.status === 'pending').length}):
-${pendingSummary}
-Pending Fees: ₹${tot.feeDue} | Pending Expenses: ₹${tot.expDue}.
-ONLY when the user asks to add/update a case, record/update a fee or expense, send an official client notice, or draft a WhatsApp message, append at the very end:
+Chamber Cash (Net): ₹${netChamberCash} | Expense Received: ₹${tot.expRec}.
+COMPLETE CHAMBER CASES & FULL PAST HISTORY (${tasks.length} total):
+${allCasesKnowledge}
+RECENT ACTIVITY LOG:
+${recentAudit || 'None'}
+RECENT CONVERSATION MEMORY:
+${recentConv || 'New session'}
+ONLY when the user asks to perform an action (add/update/dispose case, record fee/expense received, send notice, or WhatsApp draft), append at the very end:
 <<<ACTION>>>
-{"add_tasks":[{"type":"court|medicine|expiry|life","repeat":"once|daily|weekly|monthly|workdays","title":"English Case Title","court":"English Court","caseNo":"","section":"e.g. 302 IPC / 103 BNS","policeStation":"e.g. PS Jansath","crimeNo":"e.g. 142/2025","stage":"English Stage","date":"YYYY-MM-DD","time":"10:30","person":"English Client Name","phone":""}],"update_cases":[{"id":0,"title_match":"","date":"YYYY-MM-DD","stage":"","section":"","policeStation":"","crimeNo":"","court":""}],"send_notices":[{"case_id":0,"title_match":"","text":"Official notice text"}],"add_fees":[{"case_id":0,"title_match":"State vs Ramlal","client":"Ramlal","totalFee":25000,"receivedFee":5000,"is_installment":false,"mode":"Cash|UPI|Bank Transfer|Cheque","date":"YYYY-MM-DD","note":"Fee / Installment","phone":""}],"add_expenses":[{"client":"Ramlal","head":"Haziri Mafi / Nakal","amount":200,"date":"YYYY-MM-DD","status":"due|paid"}],"whatsapp_draft":null}
+{"add_tasks":[{"type":"court|medicine|expiry|life","repeat":"once|daily|weekly|monthly|workdays","title":"English Case Title","court":"English Court","caseNo":"","section":"","policeStation":"","crimeNo":"","stage":"","date":"YYYY-MM-DD","time":"10:30","person":"","phone":""}],"update_cases":[{"id":0,"title_match":"","date":"YYYY-MM-DD","stage":"","section":"","policeStation":"","crimeNo":"","court":"","orderSummary":""}],"dispose_cases":[{"id":0,"title_match":"","disposalDate":"YYYY-MM-DD","disposalType":"Acquitted|Decreed|Compromised|Dismissed|Disposed","disposalNotes":""}],"send_notices":[{"case_id":0,"title_match":"","text":""}],"add_fees":[{"case_id":0,"title_match":"","client":"","totalFee":0,"receivedFee":0,"is_installment":false,"mode":"Cash|UPI","date":"YYYY-MM-DD","note":"","phone":""}],"add_expenses":[{"client":"","head":"","amount":0,"date":"YYYY-MM-DD","status":"paid"}],"whatsapp_draft":null}
 <<<END>>>`;
 
   try {
@@ -5065,7 +5204,6 @@ ONLY when the user asks to add/update a case, record/update a fee or expense, se
         await ensureNotificationPermission(true); const names = [];
         for (const nt of actionObj.add_tasks) {
           if (!nt || !nt.title) continue;
-          // Anti-duplicate guard: if exact court case already exists and user only wanted to update/add fee, reuse it!
           const dupExisting = (nt.type === 'court')
             ? tasks.find(x => x.type === 'court' && normalizeMatchStr(x.title) === normalizeMatchStr(nt.title))
             : null;
@@ -5079,7 +5217,6 @@ ONLY when the user asks to add/update a case, record/update a fee or expense, se
             names.push(`• ${nt.title} (${niceDate(nt.date || today)})`);
           }
           newlyCreatedCaseMap.set(normalizeMatchStr(targetObj.title), targetObj);
-          // If AI embedded totalFee / receivedFee inside add_tasks, capture it cleanly!
           const embT = Number(nt.totalFee ?? nt.total_fee ?? nt.fee ?? 0);
           const embR = Number(nt.receivedFee ?? nt.received_fee ?? nt.paid ?? 0);
           if (embT > 0 || embR > 0) {
@@ -5095,12 +5232,13 @@ ONLY when the user asks to add/update a case, record/update a fee or expense, se
           const target = tasks.find(x => (uc.id && x.id === Number(uc.id)) || (uc.title_match && x.title.toLowerCase().includes(String(uc.title_match).toLowerCase())));
           if (!target) continue;
           ensureCaseSecurityKeys(target);
-          if (uc.date && /^\d{4}-\d{2}-\d{2}$/.test(uc.date)) { target.history = target.history || []; target.history.push({ date: uc.date, stage: uc.stage || 'Updated via AI' }); target.date = uc.date; }
+          if (uc.date && /^\d{4}-\d{2}-\d{2}$/.test(uc.date)) { target.history = target.history || []; target.history.push({ date: uc.date, stage: uc.stage || 'Updated via AI', orderSummary: uc.orderSummary || '' }); target.date = uc.date; }
           if (uc.stage) target.stage = uc.stage;
           if (uc.section) target.section = uc.section;
           if (uc.policeStation) target.policeStation = uc.policeStation;
           if (uc.crimeNo) target.crimeNo = uc.crimeNo;
           if (uc.court) target.court = uc.court;
+          if (uc.orderSummary) target.lastOrderSummary = uc.orderSummary;
           ups.push(`• ${target.title} (${niceDate(target.date)}${target.section ? ', u/s ' + target.section : ''})`);
           autoSyncToCloud(target.id, null, { type: 'date_update', caseTitle: target.title, date: target.date, stage: target.stage || '', at: new Date().toISOString() });
           const uT = Number(uc.totalFee ?? uc.total_fee ?? uc.fee ?? 0);
@@ -5110,6 +5248,25 @@ ONLY when the user asks to add/update a case, record/update a fee or expense, se
           }
         }
         if (ups.length) { storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDemandAndQueues(); render7DayCourtPreview(); renderDiary(); await syncRemindersToSW(); html += `<br><br><b>केस अपडेट व क्लाइंट सिंक:</b><br>` + escapeHtml(ups.join('\n')).replace(/\n/g, '<br>'); }
+      }
+
+      if (Array.isArray(actionObj.dispose_cases) && actionObj.dispose_cases.length && hasPerm('act_edit_case')) {
+        const disps = [];
+        for (const dc of actionObj.dispose_cases) {
+          const target = tasks.find(x => (dc.id && x.id === Number(dc.id)) || (dc.title_match && x.title.toLowerCase().includes(String(dc.title_match).toLowerCase())));
+          if (!target) continue;
+          ensureCaseSecurityKeys(target);
+          const dDate = (dc.disposalDate && /^\d{4}-\d{2}-\d{2}$/.test(dc.disposalDate)) ? dc.disposalDate : today;
+          const dType = dc.disposalType || 'Disposed';
+          const dNotes = dc.disposalNotes || '';
+          target.status = 'disposed'; target.disposed = true; target.disposalDate = dDate; target.disposalType = dType; target.disposalNotes = dNotes;
+          target.stage = `Disposed: ${dType}`; if (dNotes) target.lastOrderSummary = dNotes;
+          target.history = target.history || []; target.history.push({ date: dDate, stage: `⚖️ Case Disposed (${dType})`, orderSummary: dNotes });
+          disps.push(`• ${target.title} (${dType})`);
+          recordPrincipalAudit('case', `AI द्वारा मुकदमा डिस्पोज़: ${target.title} (${dType})`, target.id, target.title);
+          autoSyncToCloud(target.id, null, { type: 'date_update', caseTitle: target.title, date: dDate, stage: `⚖️ मुकदमा निस्तारित (${dType})`, at: new Date().toISOString() });
+        }
+        if (disps.length) { storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDemandAndQueues(); render7DayCourtPreview(); renderDiary(); html += `<br><br><b>⚖️ मुकदमा डिस्पोज़ व क्लाइंट सिंक:</b><br>` + escapeHtml(disps.join('\n')).replace(/\n/g, '<br>'); }
       }
 
       if (Array.isArray(actionObj.send_notices) && actionObj.send_notices.length && hasPerm('act_send_notice')) {
@@ -5128,7 +5285,6 @@ ONLY when the user asks to add/update a case, record/update a fee or expense, se
         if (sentN.length) { storeSet('sarthi_v3_tasks', tasks); html += `<br><br><b>गुप्त आधिकारिक सूचना भेजी गई:</b><br>` + escapeHtml(sentN.join('\n')).replace(/\n/g, '<br>'); }
       }
 
-      // PROCESS ALL FEES (add_fees + update_fees + embedded fees without duplicating!)
       const explicitFees = [
         ...(Array.isArray(actionObj.add_fees) ? actionObj.add_fees : []),
         ...(Array.isArray(actionObj.update_fees) ? actionObj.update_fees : [])
@@ -5152,13 +5308,16 @@ ONLY when the user asks to add/update a case, record/update a fee or expense, se
       }
 
       if (Array.isArray(actionObj.add_expenses) && actionObj.add_expenses.length && hasPerm('act_manage_expense')) {
-        for (const ne of actionObj.add_expenses) { if (!ne || !ne.client || !ne.amount) continue; expenseLedger.unshift({ id: Date.now() + Math.floor(Math.random()*999), client: ne.client, miscDetail: '', phone: '', head: ne.head || 'Case Expense', amount: Number(ne.amount), date: ne.date || today, status: ne.status || 'due' }); }
-        storeSet('asr_v5_expenses', expenseLedger); renderAccountsAll(); renderDashboard(); refreshClientDropdowns(); autoSyncToCloud(); html += `<br><br><b>खर्चा खाते में दर्ज।</b>`;
+        for (const ne of actionObj.add_expenses) { if (!ne || !ne.client || !ne.amount) continue; expenseLedger.unshift({ id: Date.now() + Math.floor(Math.random()*999), client: ne.client, miscDetail: '', phone: '', head: ne.head || 'Expense Received', amount: Number(ne.amount), date: ne.date || today, status: ne.status || 'paid' }); }
+        storeSet('asr_v5_expenses', expenseLedger); renderAccountsAll(); renderDashboard(); refreshClientDropdowns(); autoSyncToCloud(); html += `<br><br><b>एक्सपेंस प्राप्त (Expense Received) दर्ज।</b>`;
       }
       if (actionObj.whatsapp_draft && actionObj.whatsapp_draft.message) { const ph = cleanPhone(actionObj.whatsapp_draft.phone); waHref = ph ? `https://wa.me/${ph}?text=${encodeURIComponent(actionObj.whatsapp_draft.message)}` : `https://wa.me/?text=${encodeURIComponent(actionObj.whatsapp_draft.message)}`; }
     }
-    chatHistory.push({ role: 'bot', html, waHref, taskId: addedTaskId }); storeSet('sarthi_v3_chat', chatHistory.slice(-24)); renderChatHistory(); st.textContent = 'तैयार है।';
-  } catch (e) { liveDiv.remove(); chatHistory.push({ role: 'bot', html: escapeHtml(e.message) }); renderChatHistory(); st.textContent = 'Settings में कनेक्शन जाँचें।'; }
+    chatHistory.push({ role: 'bot', html, plain: displayTxt || 'Done!', waHref, taskId: addedTaskId });
+    storeSet('sarthi_v3_chat', chatHistory);
+    renderChatHistory();
+    st.textContent = 'तैयार है (Unlimited History Active)।';
+  } catch (e) { liveDiv.remove(); chatHistory.push({ role: 'bot', html: escapeHtml(e.message), plain: e.message }); renderChatHistory(); st.textContent = 'Settings में कनेक्शन जाँचें।'; }
 }
 
 // Voice Recorder + Doc Scan
@@ -5399,11 +5558,11 @@ setTimeout(pollAllClientInboxes, 2000);
   window.addEventListener('resize', resize);
 
   const THEME_PARTICLES = {
-    arctic:    { a: 'rgba(37, 99, 235, 0.26)',  b: 'rgba(14, 165, 233, 0.24)', line: 'rgba(37, 99, 235, ' },
-    champagne: { a: 'rgba(15, 118, 110, 0.25)', b: 'rgba(217, 119, 6, 0.22)',  line: 'rgba(15, 118, 110, ' },
-    midnight:  { a: 'rgba(79, 70, 229, 0.25)',  b: 'rgba(56, 189, 248, 0.24)', line: 'rgba(79, 70, 229, ' },
-    quantum:   { a: 'rgba(5, 150, 105, 0.25)',  b: 'rgba(14, 165, 233, 0.22)', line: 'rgba(5, 150, 105, ' },
-    nebula:    { a: 'rgba(124, 58, 237, 0.24)', b: 'rgba(56, 189, 248, 0.22)', line: 'rgba(124, 58, 237, ' }
+    arctic:    { a: 'rgba(37, 99, 235, 0.24)',  b: 'rgba(14, 165, 233, 0.22)', line: 'rgba(37, 99, 235, ' },
+    champagne: { a: 'rgba(15, 118, 110, 0.22)', b: 'rgba(180, 83, 9, 0.18)',   line: 'rgba(15, 118, 110, ' },
+    quantum:   { a: 'rgba(67, 56, 202, 0.22)',  b: 'rgba(14, 165, 233, 0.20)', line: 'rgba(67, 56, 202, ' },
+    midnight:  { a: 'rgba(56, 189, 248, 0.42)', b: 'rgba(96, 165, 250, 0.36)', line: 'rgba(56, 189, 248, ' },
+    nebula:    { a: 'rgba(245, 196, 81, 0.36)', b: 'rgba(52, 211, 153, 0.30)', line: 'rgba(245, 196, 81, ' }
   };
 
   const nodes = Array.from({ length: 30 }, (_, i) => ({
@@ -5458,7 +5617,7 @@ setTimeout(pollAllClientInboxes, 2000);
 
 
 // ============================================================================
-// 22. v31.0 ASSOCIATE ADVOCATE (सहयोगी अधिवक्ता) 100% GRANULAR RBAC & REAL-TIME ENGINE
+// 22. v32.0 ASSOCIATE ADVOCATE (सहयोगी अधिवक्ता) 100% GRANULAR RBAC & REAL-TIME ENGINE
 // ============================================================================
 function makeBlankPerms(val = false) {
   const out = {};
@@ -5732,7 +5891,7 @@ function buildAssociateInviteUrl(assoc) {
   const base = getBaseSiteUrl();
   if (isCloudConfigured() && assoc.gistId) {
     const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-    return `${base}index.html?v=31&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`;
+    return `${base}index.html?v=32&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`;
   }
   return '';
 }
@@ -5838,11 +5997,11 @@ function buildAssociateFilteredPayload(assoc) {
       // Attach pre-built live Client Portal URL ONLY if Associate has act_share_portal!
       if (p.act_share_portal && t.type === 'court') {
         if (t.clientGistId && t.channelId && t.encKey) {
-          clone.clientShareUrl = `${base}client.html?v=31&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+          clone.clientShareUrl = `${base}client.html?v=32&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
         }
         if (p.act_manage_portfolio && t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
           const pf = clientPortfolios[t.portfolioKey];
-          clone.portfolioShareUrl = `${base}client.html?v=31&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+          clone.portfolioShareUrl = `${base}client.html?v=32&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
         }
       }
       // Never expose internal client encryption key unless Associate is allowed to send/view messages or share portals!
@@ -6638,7 +6797,7 @@ function connectAssociateLiveStream() {
     try {
       const uStr = assocCloudParams.user ? `&u=${encodeURIComponent(assocCloudParams.user)}` : '';
       const cStr = assocCloudParams.channelId ? `&c=${encodeURIComponent(assocCloudParams.channelId)}` : '';
-      history.replaceState({}, '', `index.html?v=31&assoc=${encodeURIComponent(assocCloudParams.gistId)}${uStr}${cStr}#ak=${encodeURIComponent(assocCloudParams.encKey)}`);
+      history.replaceState({}, '', `index.html?v=32&assoc=${encodeURIComponent(assocCloudParams.gistId)}${uStr}${cStr}#ak=${encodeURIComponent(assocCloudParams.encKey)}`);
     } catch (e) {}
     await syncAssociateFromCloud(true);
     connectAssociateLiveStream();
@@ -6657,7 +6816,7 @@ function connectAssociateLiveStream() {
 
 
 // ============================================================================
-// 23. v31.0 SMART TYPING ASSIST (AUTO-SPACE AFTER , . + TITLE CASE EVERY WORD)
+// 23. v32.0 SMART TYPING ASSIST (AUTO-SPACE AFTER , . + TITLE CASE EVERY WORD)
 //     + MULTI-CLIENT CONTACTS + 1-CLICK HD PESHI PARCHI DISPATCH ENGINE
 // ============================================================================
 function syncSmartTypingBadges() {
@@ -6939,6 +7098,7 @@ function drawOfflineQrOnCanvas(ctx, qrText, x, y, boxSize) {
 }
 
 // TRUE 4K-GRADE 3D FROSTED CRYSTAL-GLASS LIGHT PESHI PARCHI (1800 x 2360 RETINA PNG — ZERO DARK!)
+// TRUE 4K FROSTED OPTICAL GLASS MEMORANDUM PESHI PARCHI (1800 x 2360 — REAL KAANCH / CUT-GLASS FEEL!)
 function buildPeshiParchiCanvasDataUrl(t, focusClientName = '') {
   const W = 1800, H = 2360;
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
@@ -6949,177 +7109,173 @@ function buildPeshiParchiCanvasDataUrl(t, focusClientName = '') {
   const nowObj = new Date();
   const stampIst = `${nowObj.getDate()} ${EN_MONTHS[nowObj.getMonth()]} ${nowObj.getFullYear()}, ${formatTime12(`${String(nowObj.getHours()).padStart(2, '0')}:${String(nowObj.getMinutes()).padStart(2, '0')}`)} IST`;
 
-  // 1. LUMINOUS PEARLESCENT CRYSTAL-WHITE CANVAS BACKDROP
+  // 1. RICH SUNLIT GLACIER-AZURE OPTICAL BACKDROP BEHIND THE GLASS SLAB (MAKES THE GLASS LOOK LIKE REAL KAANCH!)
   const bgGrad = ctx.createLinearGradient(0, 0, W, H);
-  bgGrad.addColorStop(0, '#F9FCFF');
-  bgGrad.addColorStop(0.45, '#EDF4FE');
-  bgGrad.addColorStop(0.78, '#F1FAF8');
-  bgGrad.addColorStop(1, '#F8FAFF');
+  bgGrad.addColorStop(0, '#B9D6F6');
+  bgGrad.addColorStop(0.38, '#D7E7FA');
+  bgGrad.addColorStop(0.72, '#C7EAE6');
+  bgGrad.addColorStop(1, '#CBD9F6');
   ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, W, H);
 
-  // 2. SOFT PRISMATIC CRYSTAL REFRACTION CAUSTICS (LIGHT, AIRY, VISIONOS FEEL)
-  const addLightCaustic = (ox, oy, r, col) => {
-    const g = ctx.createRadialGradient(ox, oy, 0, ox, oy, r);
+  // Luminous Out-of-Focus Optical Bokeh Spheres SEEN THROUGH the Frosted Glass Slab!
+  const addBokeh = (ox, oy, r, col) => {
+    const g = ctx.createRadialGradient(ox, oy, r * 0.08, ox, oy, r);
     g.addColorStop(0, col);
     g.addColorStop(1, 'rgba(255,255,255,0)');
     ctx.fillStyle = g;
     ctx.fillRect(ox - r, oy - r, r * 2, r * 2);
   };
-  addLightCaustic(220, 180, 620, 'rgba(56, 189, 248, 0.22)');
-  addLightCaustic(1580, 260, 640, 'rgba(129, 140, 248, 0.18)');
-  addLightCaustic(1520, 1520, 660, 'rgba(52, 211, 153, 0.17)');
-  addLightCaustic(260, 2040, 580, 'rgba(251, 191, 36, 0.16)');
+  addBokeh(240, 210, 560, 'rgba(37, 99, 235, 0.42)');
+  addBokeh(1580, 320, 620, 'rgba(14, 165, 233, 0.40)');
+  addBokeh(1480, 1480, 650, 'rgba(16, 185, 129, 0.34)');
+  addBokeh(260, 1980, 600, 'rgba(99, 102, 241, 0.32)');
+  addBokeh(900, 1020, 520, 'rgba(255, 255, 255, 0.55)');
 
-  // Diagonal Crystal Glass Light Refraction Bands
+  // 2. FLOATING 3D CUT-GLASS MEMORANDUM SLAB (WITH THICK BEVELED GLASS DEPTH & SPECULAR REFLECTION)
+  // Soft 3D drop shadow under the glass plate
   ctx.save();
-  ctx.globalAlpha = 0.22;
-  const sheen = ctx.createLinearGradient(0, 0, W, H);
-  sheen.addColorStop(0, 'rgba(255,255,255,0)');
-  sheen.addColorStop(0.32, 'rgba(255,255,255,0.95)');
-  sheen.addColorStop(0.38, 'rgba(255,255,255,0)');
-  sheen.addColorStop(0.68, 'rgba(255,255,255,0)');
-  sheen.addColorStop(0.74, 'rgba(255,255,255,0.85)');
-  sheen.addColorStop(0.80, 'rgba(255,255,255,0)');
-  ctx.fillStyle = sheen;
-  ctx.fillRect(0, 0, W, H);
+  ctx.shadowColor = 'rgba(15, 35, 75, 0.24)';
+  ctx.shadowBlur = 64; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 26;
+  canvasRoundRect(ctx, 56, 56, W - 112, H - 112, 54);
+  const slabGrad = ctx.createLinearGradient(56, 56, W - 56, H - 56);
+  slabGrad.addColorStop(0, 'rgba(255, 255, 255, 0.78)');
+  slabGrad.addColorStop(0.45, 'rgba(255, 255, 255, 0.64)');
+  slabGrad.addColorStop(1, 'rgba(248, 252, 255, 0.76)');
+  ctx.fillStyle = slabGrad;
+  ctx.fill();
   ctx.restore();
 
-  // 3. OUTER 3D CRYSTAL-GLASS BEVEL FRAME
-  drawGlassPanel3D(ctx, 42, 42, W - 84, H - 84, 48, 'rgba(255, 255, 255, 0.62)', 'rgba(255, 255, 255, 0.96)', 5);
-  canvasRoundRect(ctx, 46, 46, W - 92, H - 92, 45);
-  const rimGrad = ctx.createLinearGradient(46, 46, W - 46, H - 46);
-  rimGrad.addColorStop(0, 'rgba(59, 130, 246, 0.45)');
-  rimGrad.addColorStop(0.4, 'rgba(14, 165, 233, 0.35)');
-  rimGrad.addColorStop(0.75, 'rgba(16, 185, 129, 0.35)');
-  rimGrad.addColorStop(1, 'rgba(217, 119, 6, 0.38)');
-  ctx.strokeStyle = rimGrad;
-  ctx.lineWidth = 3.5;
+  // Prismatic Optical Glass Diagonal Light Refraction Sheen across entire slab
+  ctx.save();
+  canvasRoundRect(ctx, 56, 56, W - 112, H - 112, 54);
+  ctx.clip();
+  const diagGlass = ctx.createLinearGradient(0, 0, W, H);
+  diagGlass.addColorStop(0, 'rgba(255,255,255,0.45)');
+  diagGlass.addColorStop(0.24, 'rgba(255,255,255,0.0)');
+  diagGlass.addColorStop(0.42, 'rgba(255,255,255,0.52)');
+  diagGlass.addColorStop(0.50, 'rgba(255,255,255,0.0)');
+  diagGlass.addColorStop(0.76, 'rgba(255,255,255,0.34)');
+  diagGlass.addColorStop(0.84, 'rgba(255,255,255,0.0)');
+  ctx.fillStyle = diagGlass;
+  ctx.fillRect(56, 56, W - 112, H - 112);
+  ctx.restore();
+
+  // Razor-sharp 3D Cut-Glass Double Specular Rim (Pure White outer + Crystal Cyan inner)
+  canvasRoundRect(ctx, 56, 56, W - 112, H - 112, 54);
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.96)';
+  ctx.lineWidth = 6;
   ctx.stroke();
 
-  // 4. EXECUTIVE CRYSTAL HEADER PLATE
-  const hdrGrad = ctx.createLinearGradient(78, 78, W - 78, 340);
-  hdrGrad.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
-  hdrGrad.addColorStop(0.58, 'rgba(239, 246, 255, 0.92)');
-  hdrGrad.addColorStop(1, 'rgba(224, 242, 254, 0.90)');
-  drawGlassPanel3D(ctx, 78, 78, W - 156, 266, 32, hdrGrad, 'rgba(147, 197, 253, 0.80)', 3);
+  canvasRoundRect(ctx, 64, 64, W - 128, H - 128, 48);
+  const innerRim = ctx.createLinearGradient(64, 64, W - 64, H - 64);
+  innerRim.addColorStop(0, 'rgba(59, 130, 246, 0.45)');
+  innerRim.addColorStop(0.5, 'rgba(255, 255, 255, 0.85)');
+  innerRim.addColorStop(1, 'rgba(14, 165, 233, 0.48)');
+  ctx.strokeStyle = innerRim;
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
 
-  // Top Sapphire-Gold Hairline Bar inside Header
-  const topBar = ctx.createLinearGradient(78, 78, W - 78, 78);
-  topBar.addColorStop(0, '#1E3A8A');
-  topBar.addColorStop(0.5, '#2563EB');
-  topBar.addColorStop(1, '#0EA5E9');
-  canvasRoundRect(ctx, 110, 82, W - 220, 8, 4);
-  ctx.fillStyle = topBar;
-  ctx.fill();
+  // 3. EXECUTIVE FROSTED GLASS HEADER PLATE
+  drawGlassPanel3D(ctx, 96, 98, W - 192, 256, 34, 'rgba(255, 255, 255, 0.74)', 'rgba(255, 255, 255, 0.96)', 3.5);
 
-  // 3D Royal Shield + Scales of Justice Emblem
+  // 3D Crystal Sapphire Shield Emblem
   ctx.save();
-  ctx.translate(116, 122);
-  ctx.shadowColor = 'rgba(29, 78, 216, 0.22)';
-  ctx.shadowBlur = 22; ctx.shadowOffsetY = 10;
+  ctx.translate(132, 138);
+  ctx.shadowColor = 'rgba(29, 78, 216, 0.28)';
+  ctx.shadowBlur = 24; ctx.shadowOffsetY = 10;
   ctx.beginPath();
-  ctx.moveTo(78, 6); ctx.lineTo(146, 30); ctx.lineTo(146, 86);
-  ctx.quadraticCurveTo(146, 144, 78, 172);
-  ctx.quadraticCurveTo(10, 144, 10, 86);
+  ctx.moveTo(76, 6); ctx.lineTo(142, 30); ctx.lineTo(142, 84);
+  ctx.quadraticCurveTo(142, 140, 76, 168);
+  ctx.quadraticCurveTo(10, 140, 10, 84);
   ctx.lineTo(10, 30); ctx.closePath();
-  const shGrad = ctx.createLinearGradient(0, 0, 156, 172);
-  shGrad.addColorStop(0, '#1E3A8A'); shGrad.addColorStop(0.55, '#2563EB'); shGrad.addColorStop(1, '#0284C7');
+  const shGrad = ctx.createLinearGradient(0, 0, 152, 168);
+  shGrad.addColorStop(0, '#1E3A8A'); shGrad.addColorStop(0.52, '#2563EB'); shGrad.addColorStop(1, '#0EA5E9');
   ctx.fillStyle = shGrad; ctx.fill();
   ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
-  ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 5; ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,255,0.92)'; ctx.lineWidth = 4.5; ctx.stroke();
 
-  // Scales inside Shield
   ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 5.5; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.moveTo(78, 38); ctx.lineTo(78, 132); ctx.moveTo(44, 60); ctx.lineTo(112, 60); ctx.moveTo(56, 132); ctx.lineTo(100, 132); ctx.stroke();
-  ctx.fillStyle = '#FDE68A'; ctx.beginPath(); ctx.arc(78, 34, 7, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = '#BAE6FD'; ctx.lineWidth = 4;
-  ctx.beginPath(); ctx.moveTo(44, 60); ctx.lineTo(30, 94); ctx.lineTo(58, 94); ctx.closePath(); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(112, 60); ctx.lineTo(98, 94); ctx.lineTo(126, 94); ctx.closePath(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(76, 36); ctx.lineTo(76, 128); ctx.moveTo(42, 58); ctx.lineTo(110, 58); ctx.moveTo(54, 128); ctx.lineTo(98, 128); ctx.stroke();
+  ctx.fillStyle = '#FDE68A'; ctx.beginPath(); ctx.arc(76, 32, 7, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#BAE6FD'; ctx.lineWidth = 3.8;
+  ctx.beginPath(); ctx.moveTo(42, 58); ctx.lineTo(28, 92); ctx.lineTo(56, 92); ctx.closePath(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(110, 58); ctx.lineTo(96, 92); ctx.lineTo(124, 92); ctx.closePath(); ctx.stroke();
   ctx.restore();
 
-  // Firm Typography (Ultra-Crisp Navy on Crystal Porcelain)
-  ctx.fillStyle = '#0B1528';
-  ctx.font = 'bold 64px Georgia, serif';
-  ctx.fillText('RAJVARDHAN & ASSOCIATES', 302, 180);
+  ctx.fillStyle = '#091326';
+  ctx.font = 'bold 62px Georgia, serif';
+  ctx.fillText('RAJVARDHAN & ASSOCIATES', 312, 192);
 
   ctx.fillStyle = '#1D4ED8';
-  ctx.font = 'bold 28px sans-serif';
-  ctx.fillText('ADVOCATES & LEGAL CONSULTANTS   •   MUZAFFARNAGAR & JANSATH', 302, 232);
+  ctx.font = 'bold 27px sans-serif';
+  ctx.fillText('ADVOCATES & LEGAL CONSULTANTS   •   MUZAFFARNAGAR & JANSATH', 312, 242);
 
-  // Crystal Pill Tag + Serial ID
-  const passGrad = ctx.createLinearGradient(302, 258, 970, 316);
-  passGrad.addColorStop(0, '#1E3A8A'); passGrad.addColorStop(1, '#0284C7');
-  canvasRoundRect(ctx, 302, 258, 690, 56, 28);
+  // Glass Memorandum Title Pill + Serial ID
+  const passGrad = ctx.createLinearGradient(312, 266, 1040, 324);
+  passGrad.addColorStop(0, '#1E3A8A'); passGrad.addColorStop(0.55, '#2563EB'); passGrad.addColorStop(1, '#0284C7');
+  canvasRoundRect(ctx, 312, 268, 720, 54, 27);
   ctx.fillStyle = passGrad; ctx.fill();
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = 'bold 28px sans-serif';
-  ctx.fillText('✦ अधिकृत पेशी पर्ची  •  OFFICIAL HEARING PASS', 334, 296);
+  ctx.font = 'bold 27px sans-serif';
+  ctx.fillText('✦ अधिकृत पेशी पर्ची  •  OFFICIAL HEARING MEMORANDUM', 342, 304);
 
-  canvasRoundRect(ctx, W - 384, 258, 274, 56, 16);
-  ctx.fillStyle = '#FFFFFF'; ctx.fill();
-  ctx.strokeStyle = '#93C5FD'; ctx.lineWidth = 2.5; ctx.stroke();
-  ctx.fillStyle = '#1E3A8A'; ctx.font = 'bold 27px monospace'; ctx.textAlign = 'center';
-  ctx.fillText(serialId, W - 247, 296);
+  canvasRoundRect(ctx, W - 392, 268, 266, 54, 16);
+  ctx.fillStyle = 'rgba(255,255,255,0.88)'; ctx.fill();
+  ctx.strokeStyle = 'rgba(59,130,246,0.55)'; ctx.lineWidth = 2.5; ctx.stroke();
+  ctx.fillStyle = '#1E3A8A'; ctx.font = 'bold 26px monospace'; ctx.textAlign = 'center';
+  ctx.fillText(serialId, W - 259, 304);
   ctx.textAlign = 'left';
 
-  // 5. 3D HERO HEARING DATE GLASS MONOLITH + CASE TITLE + SCANNABLE QR CODE
-  const heroBg = ctx.createLinearGradient(78, 372, W - 78, 728);
-  heroBg.addColorStop(0, 'rgba(255, 255, 255, 0.94)');
-  heroBg.addColorStop(0.52, 'rgba(239, 246, 255, 0.90)');
-  heroBg.addColorStop(1, 'rgba(236, 253, 245, 0.88)');
-  drawGlassPanel3D(ctx, 78, 372, W - 156, 356, 34, heroBg, 'rgba(147, 197, 253, 0.85)', 3);
+  // 4. 3D FROSTED GLASS HERO DATE MONOLITH + CASE TITLE + LIVE PORTAL QR
+  drawGlassPanel3D(ctx, 96, 382, W - 192, 346, 34, 'rgba(255, 255, 255, 0.72)', 'rgba(255, 255, 255, 0.96)', 3.5);
 
-  // 3D Elevated Sapphire Crystal Date Cube (Left)
   ctx.save();
-  ctx.shadowColor = 'rgba(29, 78, 216, 0.26)';
+  ctx.shadowColor = 'rgba(29, 78, 216, 0.30)';
   ctx.shadowBlur = 28; ctx.shadowOffsetY = 14;
-  canvasRoundRect(ctx, 112, 406, 330, 288, 28);
-  const dateGrad = ctx.createLinearGradient(112, 406, 442, 694);
+  canvasRoundRect(ctx, 128, 412, 324, 286, 28);
+  const dateGrad = ctx.createLinearGradient(128, 412, 452, 698);
   dateGrad.addColorStop(0, '#1E3A8A');
   dateGrad.addColorStop(0.52, '#2563EB');
   dateGrad.addColorStop(1, '#0EA5E9');
   ctx.fillStyle = dateGrad; ctx.fill();
   ctx.restore();
-  canvasRoundRect(ctx, 112, 406, 330, 288, 28);
-  ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.lineWidth = 3; ctx.stroke();
+  canvasRoundRect(ctx, 128, 412, 324, 286, 28);
+  ctx.strokeStyle = 'rgba(255,255,255,0.82)'; ctx.lineWidth = 3.5; ctx.stroke();
 
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#E0F2FE'; ctx.font = 'bold 34px sans-serif';
-  ctx.fillText(`${HI_MONTHS_APP[dObj.getMonth()]} ${dObj.getFullYear()}`, 277, 462);
-  ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 138px sans-serif';
-  ctx.fillText(String(dObj.getDate()), 277, 594);
-  canvasRoundRect(ctx, 148, 618, 258, 52, 26);
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.22)'; ctx.fill();
-  ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 32px sans-serif';
-  ctx.fillText(HI_DAYS_APP[dObj.getDay()], 277, 655);
+  ctx.fillStyle = '#E0F2FE'; ctx.font = 'bold 33px sans-serif';
+  ctx.fillText(`${HI_MONTHS_APP[dObj.getMonth()]} ${dObj.getFullYear()}`, 290, 466);
+  ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 136px sans-serif';
+  ctx.fillText(String(dObj.getDate()), 290, 598);
+  canvasRoundRect(ctx, 162, 622, 256, 50, 25);
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.24)'; ctx.fill();
+  ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 31px sans-serif';
+  ctx.fillText(HI_DAYS_APP[dObj.getDay()], 290, 658);
   ctx.textAlign = 'left';
 
-  // Case Title & Reporting Time (Center)
-  ctx.fillStyle = '#1D4ED8'; ctx.font = 'bold 28px sans-serif';
-  ctx.fillText('आगामी नियत तिथि  •  NEXT HEARING DATE', 480, 454);
+  ctx.fillStyle = '#1D4ED8'; ctx.font = 'bold 27px sans-serif';
+  ctx.fillText('आगामी नियत तिथि  •  NEXT HEARING DATE', 488, 460);
 
-  ctx.fillStyle = '#0B1528';
-  canvasFitFillText(ctx, t.title || 'Court Case', 480, 534, 860, 58, 34, 'bold', 'sans-serif');
+  ctx.fillStyle = '#091326';
+  canvasFitFillText(ctx, t.title || 'Court Case', 488, 538, 830, 56, 34, 'bold', 'sans-serif');
 
-  // Frosted Emerald Time Capsule
-  canvasRoundRect(ctx, 480, 562, 680, 62, 18);
-  ctx.fillStyle = 'rgba(209, 250, 229, 0.92)'; ctx.fill();
-  ctx.strokeStyle = '#10B981'; ctx.lineWidth = 2.5; ctx.stroke();
-  ctx.fillStyle = '#065F46'; ctx.font = 'bold 32px sans-serif';
-  ctx.fillText(`⏰ चैंबर उपस्थिति समय: प्रातः ${formatTime12(t.time || '10:30')}`, 506, 604);
+  canvasRoundRect(ctx, 488, 566, 668, 60, 18);
+  ctx.fillStyle = 'rgba(209, 250, 229, 0.85)'; ctx.fill();
+  ctx.strokeStyle = 'rgba(16, 185, 129, 0.65)'; ctx.lineWidth = 2.5; ctx.stroke();
+  ctx.fillStyle = '#065F46'; ctx.font = 'bold 31px sans-serif';
+  ctx.fillText(`⏰ चैंबर उपस्थिति समय: प्रातः ${formatTime12(t.time || '10:30')}`, 514, 607);
 
-  ctx.fillStyle = '#334155'; ctx.font = 'bold 32px sans-serif';
-  ctx.fillText(`📅 ${niceHindiFullDate(t.date)}`, 480, 678);
+  ctx.fillStyle = '#1E293B'; ctx.font = 'bold 31px sans-serif';
+  ctx.fillText(`📅 ${niceHindiFullDate(t.date)}`, 488, 680);
 
-  // Scannable Live QR inside 3D Glass Capsule (Right)
   const qrLink = getLivePortalLinkForCase(t, true) || `BEGIN:VCARD\nVERSION:3.0\nFN:${settings.vcAdvName || 'Adv. Ankur S. Rajvardhan'}\nORG:Rajvardhan & Associates\n${settings.vcPhone ? 'TEL:' + settings.vcPhone + '\n' : ''}END:VCARD`;
-  drawOfflineQrOnCanvas(ctx, qrLink, W - 364, 412, 252);
+  drawOfflineQrOnCanvas(ctx, qrLink, W - 380, 418, 248);
   ctx.fillStyle = '#1E40AF'; ctx.font = 'bold 21px sans-serif'; ctx.textAlign = 'center';
-  ctx.fillText('SCAN LIVE PORTAL', W - 238, 694);
+  ctx.fillText('SCAN LIVE PORTAL', W - 256, 694);
   ctx.textAlign = 'left';
 
-  // 6. 6 ELEVATED 3D FROSTED GLASS LEGAL SPEC CARDS (2 x 3)
+  // 5. 6 ELEVATED FROSTED CRYSTAL GLASS SPEC PANELS (2 x 3)
   const allContacts = getAllCaseClientContacts(t);
   const clientDisp = focusClientName
     ? focusClientName
@@ -7128,52 +7284,49 @@ function buildPeshiParchiCanvasDataUrl(t, focusClientName = '') {
         : (t.person || (allContacts[0] ? allContacts[0].name : '-')));
 
   const specs = [
-    ['माननीय न्यायालय  (HON\'BLE COURT)', t.court || '-', '#1D4ED8', 'rgba(239, 246, 255, 0.90)'],
-    ['मुकदमा सं. / CNR  (CASE NUMBER)', t.caseNo || '-', '#4F46E5', 'rgba(238, 242, 255, 0.90)'],
-    ['संबंधित धारा  (UNDER SECTION)', t.section || 'पत्रावली अनुसार', '#B45309', 'rgba(255, 251, 235, 0.92)'],
-    ['थाना व अपराध सं.  (PS / CRIME NO.)', [t.policeStation, t.crimeNo ? 'Cr. ' + t.crimeNo : ''].filter(Boolean).join(' • ') || '-', '#0F766E', 'rgba(240, 253, 250, 0.92)'],
-    ['वर्तमान स्तर  (HEARING STAGE)', t.stage || 'पेशी / सुनवाई', '#047857', 'rgba(236, 253, 245, 0.92)'],
-    ['पक्षकार / मुवक्किल  (CLIENT)', clientDisp, '#7C3AED', 'rgba(245, 243, 255, 0.92)']
+    ['माननीय न्यायालय  (HON\'BLE COURT)', t.court || '-', '#1D4ED8'],
+    ['मुकदमा सं. / CNR  (CASE NUMBER)', t.caseNo || '-', '#4338CA'],
+    ['संबंधित धारा  (UNDER SECTION)', t.section || 'पत्रावली अनुसार', '#B45309'],
+    ['थाना व अपराध सं.  (PS / CRIME NO.)', [t.policeStation, t.crimeNo ? 'Cr. ' + t.crimeNo : ''].filter(Boolean).join(' • ') || '-', '#0F766E'],
+    ['वर्तमान स्तर  (HEARING STAGE)', t.stage || 'पेशी / सुनवाई', '#047857'],
+    ['पक्षकार / मुवक्किल  (CLIENT)', clientDisp, '#6D28D9']
   ];
 
-  let sy = 760;
+  let sy = 758;
   for (let i = 0; i < specs.length; i += 2) {
     for (let col = 0; col < 2; col++) {
-      const [lbl, val, accent, tint] = specs[i + col];
-      const bx = col === 0 ? 78 : 918;
-      const bw = 804, bh = 174;
-      drawGlassPanel3D(ctx, bx, sy, bw, bh, 26, tint, 'rgba(255, 255, 255, 0.95)', 3);
-      canvasRoundRect(ctx, bx, sy, bw, bh, 26);
-      ctx.strokeStyle = 'rgba(186, 208, 238, 0.72)'; ctx.lineWidth = 2; ctx.stroke();
+      const [lbl, val, accent] = specs[i + col];
+      const bx = col === 0 ? 96 : 916;
+      const bw = 788, bh = 172;
+      drawGlassPanel3D(ctx, bx, sy, bw, bh, 26, 'rgba(255, 255, 255, 0.72)', 'rgba(255, 255, 255, 0.96)', 3);
 
-      // Crisp Color Accent Bar on Left
       canvasRoundRect(ctx, bx + 20, sy + 28, 10, bh - 56, 5);
       ctx.fillStyle = accent; ctx.fill();
 
-      ctx.fillStyle = accent; ctx.font = 'bold 27px sans-serif';
+      ctx.fillStyle = accent; ctx.font = 'bold 26px sans-serif';
       ctx.fillText(lbl, bx + 50, sy + 64);
 
-      ctx.fillStyle = '#0B1528';
-      canvasFitFillText(ctx, val, bx + 50, sy + 132, bw - 78, 43, 28, 'bold', 'sans-serif');
+      ctx.fillStyle = '#091326';
+      canvasFitFillText(ctx, val, bx + 50, sy + 130, bw - 78, 42, 27, 'bold', 'sans-serif');
     }
-    sy += 198;
+    sy += 194;
   }
 
-  // 7. LATEST ORDER SUMMARY GLASS STRIP (IF AVAILABLE)
+  // 6. LAST ORDER SUMMARY GLASS STRIP
   if (t.lastOrderSummary) {
-    drawGlassPanel3D(ctx, 78, sy, W - 156, 124, 24, 'rgba(236, 253, 245, 0.94)', 'rgba(16, 185, 129, 0.45)', 2.5);
-    ctx.fillStyle = '#047857'; ctx.font = 'bold 26px sans-serif';
-    ctx.fillText('📋 अंतिम कार्यवाही / आदेश सारांश (LAST ORDER SUMMARY):', 114, sy + 48);
-    ctx.fillStyle = '#0F172A';
-    canvasFitFillText(ctx, t.lastOrderSummary, 114, sy + 96, W - 228, 32, 23, 'bold', 'sans-serif');
-    sy += 148;
+    drawGlassPanel3D(ctx, 96, sy, W - 192, 122, 24, 'rgba(236, 253, 245, 0.80)', 'rgba(255, 255, 255, 0.95)', 3);
+    ctx.fillStyle = '#047857'; ctx.font = 'bold 25px sans-serif';
+    ctx.fillText('📋 अंतिम कार्यवाही / आदेश सारांश (LAST ORDER SUMMARY):', 132, sy + 48);
+    ctx.fillStyle = '#091326';
+    canvasFitFillText(ctx, t.lastOrderSummary, 132, sy + 94, W - 264, 31, 22, 'bold', 'sans-serif');
+    sy += 144;
   }
 
-  // 8. MANDATORY COURT INSTRUCTIONS FROSTED GLASS PANEL
-  const instH = 296;
-  drawGlassPanel3D(ctx, 78, sy, W - 156, instH, 28, 'rgba(255, 255, 255, 0.88)', 'rgba(186, 208, 238, 0.82)', 2.5);
-  ctx.fillStyle = '#1E3A8A'; ctx.font = 'bold 31px sans-serif';
-  ctx.fillText('न्यायालय आने हेतु अनिवार्य निर्देश  (MANDATORY COURT INSTRUCTIONS):', 114, sy + 58);
+  // 7. MANDATORY COURT INSTRUCTIONS FROSTED GLASS PANEL
+  const instH = 290;
+  drawGlassPanel3D(ctx, 96, sy, W - 192, instH, 28, 'rgba(255, 255, 255, 0.72)', 'rgba(255, 255, 255, 0.96)', 3);
+  ctx.fillStyle = '#1E3A8A'; ctx.font = 'bold 30px sans-serif';
+  ctx.fillText('न्यायालय आने हेतु अनिवार्य निर्देश  (MANDATORY COURT INSTRUCTIONS):', 132, sy + 56);
 
   const instRows = [
     ['1', '#1D4ED8', 'चैंबर पर पहुँचने का समय प्रातः 10:30 बजे है — समय से पूर्व उपस्थित हों।'],
@@ -7181,78 +7334,71 @@ function buildPeshiParchiCanvasDataUrl(t, focusClientName = '') {
     ['3', '#B45309', 'तारीख से 1 दिन पूर्व अधिवक्ता महोदय से समय व उपस्थिति की पुष्टि कर लें।']
   ];
   instRows.forEach(([num, col, txt], rIdx) => {
-    const ry = sy + 122 + rIdx * 66;
+    const ry = sy + 120 + rIdx * 64;
     ctx.fillStyle = col;
-    ctx.beginPath(); ctx.arc(134, ry - 11, 22, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 26px sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText(num, 134, ry - 2);
+    ctx.beginPath(); ctx.arc(152, ry - 11, 21, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 25px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(num, 152, ry - 2);
     ctx.textAlign = 'left';
-    ctx.fillStyle = '#1E293B';
-    canvasFitFillText(ctx, txt, 174, ry, W - 270, 32, 24, '600', 'sans-serif');
+    ctx.fillStyle = '#0F172A';
+    canvasFitFillText(ctx, txt, 192, ry, W - 300, 31, 23, '600', 'sans-serif');
   });
 
-  // 9. AUTHENTIC VERIFIED DIGITAL SIGNATURE GLASS CERTIFICATE (ALWAYS ANCHORED CLEANLY ABOVE FOOTER!)
-  const sigY = Math.max(sy + instH + 26, H - 510);
-  const sigH = 282;
-  const sigBg = ctx.createLinearGradient(78, sigY, W - 78, sigY + sigH);
-  sigBg.addColorStop(0, 'rgba(236, 253, 245, 0.96)');
-  sigBg.addColorStop(0.55, 'rgba(255, 255, 255, 0.96)');
-  sigBg.addColorStop(1, 'rgba(239, 246, 255, 0.96)');
-  drawGlassPanel3D(ctx, 78, sigY, W - 156, sigH, 28, sigBg, '#10B981', 3.5);
+  // 8. VERIFIED DIGITAL SIGNATURE GLASS CERTIFICATE BLOCK
+  const sigY = Math.max(sy + instH + 24, H - 524);
+  const sigH = 278;
+  drawGlassPanel3D(ctx, 96, sigY, W - 192, sigH, 28, 'rgba(236, 253, 245, 0.80)', '#10B981', 3.5);
 
-  // Verified Emerald Crystal Seal on Left
   ctx.save();
-  ctx.translate(194, sigY + 106);
-  ctx.fillStyle = 'rgba(16, 185, 129, 0.14)';
-  ctx.beginPath(); ctx.arc(0, 0, 70, 0, Math.PI * 2); ctx.fill();
+  ctx.translate(210, sigY + 104);
+  ctx.fillStyle = 'rgba(16, 185, 129, 0.16)';
+  ctx.beginPath(); ctx.arc(0, 0, 68, 0, Math.PI * 2); ctx.fill();
   ctx.strokeStyle = '#059669'; ctx.lineWidth = 5; ctx.stroke();
   ctx.strokeStyle = '#047857'; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   ctx.beginPath(); ctx.moveTo(-28, 3); ctx.lineTo(-8, 24); ctx.lineTo(32, -22); ctx.stroke();
   ctx.restore();
 
-  // Flowing Executive Blue Ink Digital Signature Flourish on Right
   ctx.save();
-  ctx.strokeStyle = 'rgba(29, 78, 216, 0.42)';
+  ctx.strokeStyle = 'rgba(29, 78, 216, 0.45)';
   ctx.lineWidth = 4.5; ctx.lineCap = 'round';
   ctx.beginPath();
-  ctx.moveTo(1290, sigY + 132);
-  ctx.bezierCurveTo(1340, sigY + 46, 1396, sigY + 158, 1456, sigY + 86);
-  ctx.bezierCurveTo(1504, sigY + 34, 1546, sigY + 132, 1628, sigY + 78);
-  ctx.moveTo(1284, sigY + 154); ctx.lineTo(1642, sigY + 146);
+  ctx.moveTo(1276, sigY + 130);
+  ctx.bezierCurveTo(1326, sigY + 46, 1382, sigY + 156, 1442, sigY + 84);
+  ctx.bezierCurveTo(1490, sigY + 32, 1532, sigY + 130, 1612, sigY + 76);
+  ctx.moveTo(1270, sigY + 152); ctx.lineTo(1624, sigY + 144);
   ctx.stroke();
   ctx.restore();
 
   const rawAdv = (settings.vcAdvName || 'Ankur S. Rajvardhan').replace(/^Adv\.?\s*/i, '').trim();
   const signedByLine = /advocate/i.test(rawAdv) ? `Digitally Signed by ${rawAdv}` : `Digitally Signed by ${rawAdv}, Advocate`;
 
-  ctx.fillStyle = '#047857'; ctx.font = 'bold 27px sans-serif';
-  ctx.fillText(`✔ DIGITALLY VERIFIED & AUTHENTICATED   |   ${authHash}`, 296, sigY + 62);
+  ctx.fillStyle = '#047857'; ctx.font = 'bold 26px sans-serif';
+  ctx.fillText(`✔ DIGITALLY VERIFIED & AUTHENTICATED   |   ${authHash}`, 310, sigY + 60);
 
-  ctx.fillStyle = '#0B1528';
-  canvasFitFillText(ctx, signedByLine, 296, sigY + 122, 960, 44, 30, 'bold', 'Georgia, serif');
+  ctx.fillStyle = '#091326';
+  canvasFitFillText(ctx, signedByLine, 310, sigY + 120, 940, 44, 30, 'bold', 'Georgia, serif');
 
-  ctx.fillStyle = '#1D4ED8'; ctx.font = 'bold 25px sans-serif';
-  ctx.fillText(`Managing Partner • Rajvardhan & Associates   |   ${stampIst}`, 296, sigY + 168);
+  ctx.fillStyle = '#1D4ED8'; ctx.font = 'bold 24px sans-serif';
+  ctx.fillText(`Managing Partner • Rajvardhan & Associates   |   ${stampIst}`, 310, sigY + 166);
 
-  // Crisp English System-Generated Note Bar inside Digital Signature Panel
-  canvasRoundRect(ctx, 108, sigY + 196, W - 216, 62, 14);
-  ctx.fillStyle = 'rgba(241, 245, 249, 0.95)'; ctx.fill();
-  ctx.strokeStyle = 'rgba(147, 197, 253, 0.80)'; ctx.lineWidth = 2; ctx.stroke();
-  ctx.fillStyle = '#1E293B'; ctx.font = 'bold 26px sans-serif'; ctx.textAlign = 'center';
-  ctx.fillText('This is a system-generated Official Hearing Slip (Peshi Parchi). No physical signature is required.', W / 2, sigY + 236);
+  canvasRoundRect(ctx, 126, sigY + 194, W - 252, 60, 14);
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.86)'; ctx.fill();
+  ctx.strokeStyle = 'rgba(147, 197, 253, 0.85)'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = '#0F172A'; ctx.font = 'bold 25px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('This is a system-generated Official Hearing Slip (Peshi Parchi). No physical signature is required.', W / 2, sigY + 233);
   ctx.textAlign = 'left';
 
-  // 10. EXECUTIVE PORCELAIN-SAPPHIRE FOOTER BAR
-  const footGrad = ctx.createLinearGradient(78, H - 204, W - 78, H - 78);
-  footGrad.addColorStop(0, '#1E3A8A');
-  footGrad.addColorStop(0.55, '#1D4ED8');
-  footGrad.addColorStop(1, '#0284C7');
-  drawGlassPanel3D(ctx, 78, H - 204, W - 156, 126, 26, footGrad, 'rgba(255,255,255,0.55)', 2.5);
+  // 9. EXECUTIVE SAPPHIRE GLASS FOOTER BAR
+  const footGrad = ctx.createLinearGradient(96, H - 220, W - 96, H - 96);
+  footGrad.addColorStop(0, 'rgba(30, 58, 138, 0.94)');
+  footGrad.addColorStop(0.55, 'rgba(29, 78, 216, 0.92)');
+  footGrad.addColorStop(1, 'rgba(2, 132, 199, 0.92)');
+  drawGlassPanel3D(ctx, 96, H - 220, W - 192, 124, 26, footGrad, 'rgba(255,255,255,0.72)', 3);
 
-  ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 34px sans-serif';
-  ctx.fillText(`${settings.vcAdvName || 'Adv. Ankur S. Rajvardhan'}${settings.vcPhone ? '   •   📞 ' + settings.vcPhone : ''}`, 116, H - 144);
-  ctx.fillStyle = '#E0F2FE'; ctx.font = '600 28px sans-serif';
-  ctx.fillText('कार्यालय: 28, गुरु नानक मार्केट, मेन बाज़ार, जानसठ, जिला मुज़फ्फरनगर (उत्तर प्रदेश)', 116, H - 98);
+  ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 33px sans-serif';
+  ctx.fillText(`${settings.vcAdvName || 'Adv. Ankur S. Rajvardhan'}${settings.vcPhone ? '   •   📞 ' + settings.vcPhone : ''}`, 134, H - 160);
+  ctx.fillStyle = '#E0F2FE'; ctx.font = '600 27px sans-serif';
+  ctx.fillText('कार्यालय: 28, गुरु नानक मार्केट, मेन बाज़ार, जानसठ, जिला मुज़फ्फरनगर (उत्तर प्रदेश)', 134, H - 116);
 
   return cv.toDataURL('image/png');
 }
@@ -7263,10 +7409,10 @@ function getLivePortalLinkForCase(t, autoOpenParchi = false) {
   const pFlag = autoOpenParchi ? '&parchi=1' : '';
   if (t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
     const pf = clientPortfolios[t.portfolioKey];
-    return `${base}client.html?v=31&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
+    return `${base}client.html?v=32&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
   }
   if (t.clientGistId && t.channelId && t.encKey) {
-    return `${base}client.html?v=31&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
+    return `${base}client.html?v=32&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
   }
   if (t.clientShareUrl) return t.clientShareUrl;
   return '';

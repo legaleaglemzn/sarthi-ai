@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<meta name="theme-color" content="#F3F7FC" />
+<meta name="theme-color" content="#DDE8F6" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <link id="mainAppManifestLink" rel="manifest" href="manifest.json" />
@@ -39,7 +39,7 @@
 </script>
 <link rel="icon" type="image/png" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-192.png" />
-<link rel="stylesheet" href="style.css?v=31" />
+<link rel="stylesheet" href="style.css?v=32" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -245,63 +245,54 @@
 
     </div><!-- END #home-view-dashboard -->
 
-    <!-- UNIFIED PERMANENT STATISTICS HUB (MASTER + 15 ASSOCIATES + CLIENTS — NEVER DELETED!) -->
+    <!-- UNIFIED 3-COLUMN PERMANENT STATISTICS (प्रमुख अधिवक्ता | सहयोगी अधिवक्ता | सभी क्लाइंट्स) -->
     <div id="home-view-stats" style="display:none;">
       <div class="card">
         <div class="card-head">
           <div>
-            <h2 style="margin-bottom:2px;"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg> संपूर्ण स्थायी स्टैटिस्टिक्स (Master + सहयोगी + क्लाइंट)</h2>
-            <div style="font-size:0.83rem; color:var(--muted); font-weight:600;">100% स्थायी रिकॉर्ड (कभी नहीं मिटेगा) — मैंने, प्रत्येक सहयोगी अधिवक्ता और हर क्लाइंट ने ठीक कितने बजे क्या किया</div>
+            <h2 style="margin-bottom:2px;"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg> संपूर्ण स्थायी स्टैटिस्टिक्स (3 कॉलम)</h2>
+            <div style="font-size:0.82rem; color:var(--muted); font-weight:600;">स्थायी रिकॉर्ड (कभी नहीं मिटेगा) — प्रमुख अधिवक्ता, सहयोगी अधिवक्ता और सभी क्लाइंट्स ने कब क्या किया</div>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary btn-sm" onclick="refreshClientStatsNow()">↻ Live Sync</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="refreshClientStatsNow()">↻ Sync</button>
             <button type="button" class="btn btn-outline btn-sm principal-only" onclick="exportPermanentStatsCSV()">⬇ CSV</button>
           </div>
         </div>
 
-        <div class="stats-kpi-4" id="homeStatsKpis"></div>
+        <input type="search" id="homeStatsSearchInput" placeholder="तुरंत खोजें — किसी भी केस, नाम, तारीख या कार्य को खोजें..." oninput="renderHomeStatsTab()" style="margin-bottom:10px;" />
 
-        <!-- DROPDOWN (MIXED / MASTER / ALL ASSOCIATES / EACH ASSOCIATE NAME / ALL CLIENTS / EACH CASE) + 1-SEC SEARCH -->
-        <div class="stats-actor-bar">
-          <div>
-            <label style="margin-bottom:4px;">किसकी स्टैटिस्टिक्स देखनी है? (ड्रॉपडाउन से चुनें — मिक्स या अलग-अलग):</label>
-            <select id="statsActorSelect" onchange="onStatsActorSelectChange()">
-              <option value="all">🌐 सभी एक साथ (Mixed — प्रमुख + सभी सहयोगी + सभी क्लाइंट)</option>
-              <option value="principal">👨‍⚖️ केवल प्रमुख अधिवक्ता (मेरा संपूर्ण कार्य रिकॉर्ड)</option>
-              <option value="associates_all">👥 सभी सहयोगी अधिवक्ता (All Associates)</option>
-              <option value="clients_all">📱 सभी क्लाइंट्स (All Clients)</option>
-            </select>
-          </div>
-          <div>
-            <input type="search" id="homeStatsSearchInput" placeholder="1 सेकंड में खोजें — किसी भी सहयोगी, क्लाइंट, केस, कोर्ट, फीस या तारीख का नाम लिखें..." oninput="renderHomeStatsTab()" />
-          </div>
+        <!-- 3-COLUMN SWITCHER FOR MOBILE (ALL 3 COLUMNS SIDE-BY-SIDE ON TABLET/DESKTOP) -->
+        <div class="stats-3col-tabs no-print">
+          <button type="button" class="stats-3col-tab-btn active" id="stColBtnPrincipal" onclick="setMobileStatsCol('principal')">👨‍⚖️ प्रमुख अधिवक्ता<br><small id="stColCntPrincipal">(0)</small></button>
+          <button type="button" class="stats-3col-tab-btn" id="stColBtnAssociate" onclick="setMobileStatsCol('associate')">👥 सहयोगी अधिवक्ता<br><small id="stColCntAssociate">(0)</small></button>
+          <button type="button" class="stats-3col-tab-btn" id="stColBtnClient" onclick="setMobileStatsCol('client')">📱 सभी क्लाइंट्स<br><small id="stColCntClient">(0)</small></button>
         </div>
 
-        <div class="chips" id="statsCategoryChips" style="margin-top:0; margin-bottom:12px;">
-          <button type="button" class="chip active-filter" onclick="setStatsCategoryFilter('all', this)">सब गतिविधियाँ</button>
-          <button type="button" class="chip" onclick="setStatsCategoryFilter('case', this)">तारीख / केस</button>
-          <button type="button" class="chip" onclick="setStatsCategoryFilter('finance', this)">फीस / खर्चा</button>
-          <button type="button" class="chip" onclick="setStatsCategoryFilter('portal', this)">ऐप इंस्टॉल / विज़िट</button>
-          <button type="button" class="chip" onclick="setStatsCategoryFilter('comm', this)">नोटिस / RSVP</button>
-          <button type="button" class="chip" onclick="setStatsCategoryFilter('admin', this)">अधिकार / सुरक्षा</button>
-        </div>
-
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin:4px 0 8px; flex-wrap:wrap;">
-          <div style="font-weight:800; font-size:0.95rem; color:var(--text-strong);">⚡ स्थायी सेकंड-वार संपूर्ण गतिविधि लॉग (<span id="permStatsMatchCount">0</span>)</div>
-          <span class="pill-tag saved">🔒 Permanent • कभी नहीं मिटेगा</span>
-        </div>
-        <div class="perm-feed-list" id="homeStatsLiveFeed"></div>
-
-        <div id="homeStatsClientCasesWrap">
-          <div style="font-weight:800; font-size:0.95rem; color:var(--text-strong); margin:12px 0 8px;">📋 केस-वार क्लाइंट ऐप इंस्टॉल व विज़िट रिपोर्ट</div>
-          <div class="chips" id="homeStatsFilterChips" style="margin-top:0;">
-            <button type="button" class="chip active-filter" onclick="setHomeStatsFilter('all', this)">सभी केस</button>
-            <button type="button" class="chip" onclick="setHomeStatsFilter('installed', this)">✔ ऐप इंस्टॉल</button>
-            <button type="button" class="chip" onclick="setHomeStatsFilter('not_installed', this)">✖ इंस्टॉल नहीं</button>
-            <button type="button" class="chip" onclick="setHomeStatsFilter('today', this)">आज खोला</button>
-            <button type="button" class="chip" onclick="setHomeStatsFilter('never', this)">कभी नहीं खोला</button>
+        <!-- EXACTLY 3 COLUMNS: PRINCIPAL | ASSOCIATES | ALL CLIENTS -->
+        <div class="stats-3col-grid" id="stats3ColGrid" data-mobile-col="principal">
+          <div class="stats-col-card" data-col="principal">
+            <div class="stats-col-head">
+              <span>👨‍⚖️ प्रमुख अधिवक्ता</span>
+              <span class="pill-tag" id="stHeadPrincipal">0</span>
+            </div>
+            <div class="stats-col-scroll" id="statsColPrincipal"></div>
           </div>
-          <div id="homeStatsListBox"></div>
+
+          <div class="stats-col-card" data-col="associate">
+            <div class="stats-col-head">
+              <span>👥 सहयोगी अधिवक्ता</span>
+              <span class="pill-tag" id="stHeadAssociate">0</span>
+            </div>
+            <div class="stats-col-scroll" id="statsColAssociate"></div>
+          </div>
+
+          <div class="stats-col-card" data-col="client">
+            <div class="stats-col-head">
+              <span>📱 सभी क्लाइंट्स</span>
+              <span class="pill-tag saved" id="stHeadClient">0</span>
+            </div>
+            <div class="stats-col-scroll" id="statsColClient"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -338,6 +329,7 @@
         <button class="chip active-filter" onclick="filterDiary('all', this)">All Active</button>
         <button class="chip" onclick="filterDiary('demand', this)">Date Pending</button>
         <button class="chip" onclick="filterDiary('court', this)">Court Cases</button>
+        <button class="chip" onclick="filterDiary('disposed', this)">⚖️ Disposed</button>
         <button class="chip" onclick="filterDiary('recurring', this)">Daily / Routine</button>
         <button class="chip" onclick="filterDiary('done', this)">Completed</button>
       </div>
@@ -346,27 +338,27 @@
     <div class="footer-brand">Creation Of Rajvardhan And Associates</div>
   </section>
 
-  <!-- ==================== TAB 3: FEES & EXPENSES + UPI QR STATEMENT ==================== -->
+  <!-- ==================== TAB 3: CHAMBER CASH, FEES & EXPENSE RECEIVED ==================== -->
   <section id="tab-accounts" class="tab-panel">
     <div id="lastReceiptBox"></div>
 
     <div class="kpi-grid">
-      <div class="kpi-box tilt-3d" data-perm="view_fees" style="padding:15px;">
-        <div class="kpi-label"><span>Professional Fees</span><svg class="ico-svg sm" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M16 12h5.5"/><circle cx="16.5" cy="12" r="1"/></svg></div>
-        <div class="kpi-val" id="statFeePending" style="font-size:1.38rem; color:var(--danger);">₹0 Due</div>
-        <div class="kpi-sub" id="statFeeRec">Received: ₹0</div>
+      <div class="kpi-box tilt-3d" data-perm-any="view_fees,view_cashbook" onclick="switchAccountSub('income', document.getElementById('segIncBtn'))" style="padding:15px;">
+        <div class="kpi-label"><span>Chamber Cash (चैंबर कैश)</span><svg class="ico-svg sm" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M16 12h5.5"/><circle cx="16.5" cy="12" r="1"/></svg></div>
+        <div class="kpi-val" id="statChamberCash" style="font-size:1.38rem; color:var(--ok);">₹0</div>
+        <div class="kpi-sub" id="statChamberCashSub">Fees + Income − Office Exp</div>
       </div>
-      <div class="kpi-box tilt-3d" data-perm="view_expenses" style="padding:15px;">
-        <div class="kpi-label"><span>Case Expenses</span><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M5 2.5h14v19l-2.5-1.8L14 21.5l-2-1.8-2 1.8-2.5-1.8L5 21.5v-19z"/><path d="M8.5 8h7"/><path d="M8.5 12h7"/><path d="M8.5 16h4"/></svg></div>
-        <div class="kpi-val" id="statExpDue" style="font-size:1.38rem; color:var(--primary);">₹0 Due</div>
-        <div class="kpi-sub" id="statExpRec">Recovered: ₹0</div>
+      <div class="kpi-box tilt-3d" data-perm="view_expenses" onclick="switchAccountSub('expenses', document.getElementById('segExpBtn'))" style="padding:15px;">
+        <div class="kpi-label"><span>Expense Received (एक्सपेंस प्राप्त)</span><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M5 2.5h14v19l-2.5-1.8L14 21.5l-2-1.8-2 1.8-2.5-1.8L5 21.5v-19z"/><path d="M8.5 8h7"/><path d="M8.5 12h7"/><path d="M8.5 16h4"/></svg></div>
+        <div class="kpi-val" id="statExpRec" style="font-size:1.38rem; color:var(--primary);">₹0</div>
+        <div class="kpi-sub" id="statExpSub">तिथिवार प्राप्त खर्चा</div>
       </div>
     </div>
 
     <div class="card">
       <div class="seg-bar">
         <button class="seg-btn active" id="segFeesBtn" data-perm="view_fees" onclick="switchAccountSub('fees', this)">Fees</button>
-        <button class="seg-btn" id="segExpBtn" data-perm="view_expenses" onclick="switchAccountSub('expenses', this)">Expenses</button>
+        <button class="seg-btn" id="segExpBtn" data-perm="view_expenses" onclick="switchAccountSub('expenses', this)">Expense Received</button>
         <button class="seg-btn" id="segIncBtn" data-perm="view_cashbook" onclick="switchAccountSub('income', this)">Chamber Cash</button>
         <button class="seg-btn" id="segStmtBtn" data-perm-any="view_fees,view_expenses" onclick="switchAccountSub('statement', this)">Statement</button>
       </div>
@@ -374,8 +366,12 @@
       <!-- PART A: RECORD CLIENT FEE -->
       <div id="acc-sub-fees">
         <div id="feeAddFormWrap" data-perm="act_add_fee">
-        <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M16 12h5.5"/><circle cx="16.5" cy="12" r="1"/></svg> Record Client Fee (फीस)</h2></div>
-        <label>Select Client / Case (क्लाइंट चुनें या Miscellaneous चुनें)</label>
+        <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M16 12h5.5"/><circle cx="16.5" cy="12" r="1"/></svg> Record Client Fee (क्लाइंट फीस)</h2></div>
+        <label>मुकदमा / क्लाइंट खोजें (Search Case / Client)</label>
+        <div class="acc-search-filter">
+          <svg class="ico-svg sm" style="color:var(--primary);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="M20 20l-3.8-3.8"/></svg>
+          <input type="search" id="feeClientSearch" placeholder="केस या क्लाइंट का नाम लिखें — सूची तुरंत फ़िल्टर होगी..." oninput="filterAccountClientDropdown('feeClientSearch','feeClientSelect')" />
+        </div>
         <select id="feeClientSelect" onchange="onFeeClientSelectChange()">
           <option value="">-- Select Saved Client / Case --</option>
           <option value="__MISC__">Miscellaneous / फुटकर कार्य (प्रार्थना पत्र, नोटिस, सलाह आदि)</option>
@@ -425,15 +421,19 @@
 
         </div>
         <hr style="border:none; border-top:1px solid var(--border); margin:20px 0;" />
-        <div class="card-head"><h2>Client Fee Ledger</h2></div>
+        <div class="card-head"><h2>Client Fee Ledger (प्रत्येक क्लाइंट का अलग विवरण)</h2></div>
         <div id="feeListBox"></div>
       </div>
 
-      <!-- PART B: RECORD CASE EXPENSE -->
+      <!-- PART B: RECORD EXPENSE RECEIVED (एक्सपेंस प्राप्त) -->
       <div id="acc-sub-expenses" style="display:none;">
         <div id="expAddFormWrap" data-perm="act_manage_expense">
-        <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M5 2.5h14v19l-2.5-1.8L14 21.5l-2-1.8-2 1.8-2.5-1.8L5 21.5v-19z"/><path d="M8.5 8h7"/><path d="M8.5 12h7"/><path d="M8.5 16h4"/></svg> Record Case Expense (तिथिवार खर्चा)</h2></div>
-        <label>Select Client / Case (क्लाइंट चुनें या Miscellaneous चुनें)</label>
+        <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M5 2.5h14v19l-2.5-1.8L14 21.5l-2-1.8-2 1.8-2.5-1.8L5 21.5v-19z"/><path d="M8.5 8h7"/><path d="M8.5 12h7"/><path d="M8.5 16h4"/></svg> Expense Received (एक्सपेंस प्राप्त दर्ज करें)</h2></div>
+        <label>मुकदमा / क्लाइंट खोजें (तुरंत सर्च करें)</label>
+        <div class="acc-search-filter">
+          <svg class="ico-svg sm" style="color:var(--primary);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="M20 20l-3.8-3.8"/></svg>
+          <input type="search" id="expClientSearch" placeholder="मुकदमे का नाम, केस नं. या क्लाइंट लिखें..." oninput="filterAccountClientDropdown('expClientSearch','expClientSelect')" />
+        </div>
         <select id="expClientSelect" onchange="onExpClientSelectChange()">
           <option value="">-- Select Saved Client / Case --</option>
           <option value="__MISC__">Miscellaneous / फुटकर कार्य (प्रार्थना पत्र, नकल, टिकट आदि)</option>
@@ -451,7 +451,7 @@
           <input type="text" id="expMiscDesc" placeholder="जैसे: प्रार्थना पत्र फलाना-फलाना — श्री सुरेश जी" />
         </div>
 
-        <label>Expense Type (खर्चे का प्रकार)</label>
+        <label>Expense Received Type (प्राप्त खर्चे का प्रकार)</label>
         <div class="chips" id="expPresetChips">
           <button type="button" class="chip active-filter" onclick="pickExpType('हाजिरी माफी (Haziri Mafi)', this)">हाजिरी माफी</button>
           <button type="button" class="chip" onclick="pickExpType('ड्राफ्टिंग शुल्क (Drafting Fee)', this)">ड्राफ्टिंग शुल्क</button>
@@ -461,22 +461,22 @@
           <button type="button" class="chip" onclick="pickExpType('', this)">अन्य खर्चे (Blank Box)</button>
         </div>
 
-        <label>Expense Detail / अन्य खर्चे (अपनी मर्जी से लिखें)</label>
-        <input type="text" id="expHead" value="हाजिरी माफी (Haziri Mafi)" placeholder="कोई भी अन्य खर्चा लिखें" />
+        <label>Expense Received Detail / विवरण</label>
+        <input type="text" id="expHead" value="हाजिरी माफी (Haziri Mafi)" placeholder="प्राप्त खर्चे का विवरण लिखें" />
 
         <div class="row">
-          <div><label>Amount / राशि (₹)</label><input type="number" id="expAmt" placeholder="200" /></div>
+          <div><label>Amount Received / प्राप्त राशि (₹)</label><input type="number" id="expAmt" placeholder="200" /></div>
           <div><label>Date (Auto Today • Editable)</label><input type="date" id="expDate" /></div>
         </div>
         <div class="row">
-          <div><label>Status</label><select id="expStatus"><option value="due">Due from Client (मुवक्किल पर बकाया)</option><option value="paid">Paid by Client (प्राप्त)</option></select></div>
+          <div><label>Status</label><select id="expStatus"><option value="paid" selected>Expense Received (एक्सपेंस प्राप्त)</option><option value="due">Pending / बकाया</option></select></div>
           <div><label>Client WhatsApp (Optional)</label><input type="tel" id="expPhone" placeholder="98XXXXXXXX" /></div>
         </div>
-        <button class="btn btn-primary btn-full" onclick="addExpenseEntry()"><svg class="ico-svg sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Save Expense Entry</button>
+        <button class="btn btn-primary btn-full" onclick="addExpenseEntry()"><svg class="ico-svg sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Save Expense Received</button>
 
         </div>
         <hr style="border:none; border-top:1px solid var(--border); margin:20px 0;" />
-        <div class="card-head"><h2>Date-Wise Expense Ledger</h2></div>
+        <div class="card-head"><h2>Date-Wise Expense Received Ledger</h2></div>
         <div id="expenseListBox"></div>
       </div>
 
@@ -506,7 +506,11 @@
       <!-- PART D: CLIENT STATEMENT WITH AUTOMATIC UPI PAYMENT QR -->
       <div id="acc-sub-statement" style="display:none;">
         <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M14 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8.5z"/><path d="M14 2.5v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg> Client Statement &amp; UPI QR</h2></div>
-        <label>Select Client / Case / Miscellaneous</label>
+        <label>मुकदमा / क्लाइंट खोजें (Search Statement)</label>
+        <div class="acc-search-filter">
+          <svg class="ico-svg sm" style="color:var(--primary);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="M20 20l-3.8-3.8"/></svg>
+          <input type="search" id="stmtClientSearch" placeholder="क्लाइंट या मुकदमे का नाम लिखें..." oninput="filterAccountClientDropdown('stmtClientSearch','stmtClientSelect')" />
+        </div>
         <select id="stmtClientSelect" onchange="renderClientStatement()"></select>
         <div id="stmtOutputBox"></div>
         <div class="row no-print" style="margin-top:14px;">
@@ -614,11 +618,11 @@
     <div class="card">
       <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0 0 19 2 2 0 0 0 2-2 1.8 1.8 0 0 0-.45-1.2 1.8 1.8 0 0 1 1.35-3h2.1A4.5 4.5 0 0 0 21.5 11C21.5 6.2 17.2 2.5 12 2.5z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="11.5" cy="7.5" r="1"/><circle cx="16" cy="9.5" r="1"/></svg> Appearance &amp; 5 Curated Themes</h2></div>
       <div class="theme-grid" id="settingsThemeGrid">
-        <button type="button" class="theme-swatch" data-theme="arctic" onclick="setTheme('arctic')"><span class="swatch-dot" style="background:linear-gradient(135deg,#FFFFFF,#DBEAFE,#1D4ED8);"></span>Vision Crystal</button>
-        <button type="button" class="theme-swatch" data-theme="champagne" onclick="setTheme('champagne')"><span class="swatch-dot" style="background:linear-gradient(135deg,#FAF8F4,#FDE68A,#0F766E);"></span>Porcelain Silk</button>
-        <button type="button" class="theme-swatch" data-theme="midnight" onclick="setTheme('midnight')"><span class="swatch-dot" style="background:linear-gradient(135deg,#EFF3F9,#C7D2FE,#3730A3);"></span>Nordic Mist</button>
-        <button type="button" class="theme-swatch" data-theme="quantum" onclick="setTheme('quantum')"><span class="swatch-dot" style="background:linear-gradient(135deg,#F1F8F5,#A7F3D0,#047857);"></span>Sage Zen</button>
-        <button type="button" class="theme-swatch" data-theme="nebula" onclick="setTheme('nebula')"><span class="swatch-dot" style="background:linear-gradient(135deg,#F6F4FC,#DDD6FE,#5B21B6);"></span>Iris Pearl</button>
+        <button type="button" class="theme-swatch" data-theme="arctic" onclick="setTheme('arctic')"><span class="swatch-dot" style="background:linear-gradient(135deg,#E2ECF9,#FFFFFF,#2563EB);"></span>Crystal Glass</button>
+        <button type="button" class="theme-swatch" data-theme="champagne" onclick="setTheme('champagne')"><span class="swatch-dot" style="background:linear-gradient(135deg,#F3EFE6,#FFFFFF,#0F766E);"></span>Ivory Glass</button>
+        <button type="button" class="theme-swatch" data-theme="quantum" onclick="setTheme('quantum')"><span class="swatch-dot" style="background:linear-gradient(135deg,#E8ECF4,#FFFFFF,#3730A3);"></span>Silver Mist</button>
+        <button type="button" class="theme-swatch" data-theme="midnight" onclick="setTheme('midnight')"><span class="swatch-dot" style="background:linear-gradient(135deg,#0A1120,#1E293B,#38BDF8);"></span>Midnight Night</button>
+        <button type="button" class="theme-swatch" data-theme="nebula" onclick="setTheme('nebula')"><span class="swatch-dot" style="background:linear-gradient(135deg,#111318,#272B36,#F5C451);"></span>Charcoal Gold</button>
       </div>
       <label class="privacy-toggle-row" style="background:var(--primary-soft); border-color:var(--border-strong); color:var(--text-strong); margin-top:10px; margin-bottom:0;">
         <input type="checkbox" id="smartTypingToggle" checked onchange="toggleSmartTypingSetting(this.checked)" />
@@ -801,13 +805,13 @@
       <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0 0 19 2 2 0 0 0 2-2 1.8 1.8 0 0 0-.45-1.2 1.8 1.8 0 0 1 1.35-3h2.1A4.5 4.5 0 0 0 21.5 11C21.5 6.2 17.2 2.5 12 2.5z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="11.5" cy="7.5" r="1"/><circle cx="16" cy="9.5" r="1"/></svg> Choose App Theme</h2>
       <button class="btn btn-soft btn-sm" onclick="closeModal('themeModal')"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg></button>
     </div>
-    <p class="sub-note">5 आँखों को सुकून देने वाली 4K लिक्विड-ग्लास लाइट थीम्स (शून्य डार्क मोड):</p>
+    <p class="sub-note">3 प्रीमियम कांच जैसी लाइट थीम और 2 संतुलित नाइट/डार्क ग्लास थीम:</p>
     <div class="theme-grid" id="modalThemeGrid">
-      <button type="button" class="theme-swatch" data-theme="arctic" onclick="setTheme('arctic'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#FFFFFF,#DBEAFE,#1D4ED8);"></span>Vision Crystal</button>
-      <button type="button" class="theme-swatch" data-theme="champagne" onclick="setTheme('champagne'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#FAF8F4,#FDE68A,#0F766E);"></span>Porcelain Silk</button>
-      <button type="button" class="theme-swatch" data-theme="midnight" onclick="setTheme('midnight'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#EFF3F9,#C7D2FE,#3730A3);"></span>Nordic Mist</button>
-      <button type="button" class="theme-swatch" data-theme="quantum" onclick="setTheme('quantum'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#F1F8F5,#A7F3D0,#047857);"></span>Sage Zen</button>
-      <button type="button" class="theme-swatch" data-theme="nebula" onclick="setTheme('nebula'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#F6F4FC,#DDD6FE,#5B21B6);"></span>Iris Pearl</button>
+      <button type="button" class="theme-swatch" data-theme="arctic" onclick="setTheme('arctic'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#E2ECF9,#FFFFFF,#2563EB);"></span>Crystal Glass</button>
+      <button type="button" class="theme-swatch" data-theme="champagne" onclick="setTheme('champagne'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#F3EFE6,#FFFFFF,#0F766E);"></span>Ivory Glass</button>
+      <button type="button" class="theme-swatch" data-theme="quantum" onclick="setTheme('quantum'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#E8ECF4,#FFFFFF,#3730A3);"></span>Silver Mist</button>
+      <button type="button" class="theme-swatch" data-theme="midnight" onclick="setTheme('midnight'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#0A1120,#1E293B,#38BDF8);"></span>Midnight Night</button>
+      <button type="button" class="theme-swatch" data-theme="nebula" onclick="setTheme('nebula'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#111318,#272B36,#F5C451);"></span>Charcoal Gold</button>
     </div>
   </div>
 </div>
@@ -999,9 +1003,9 @@
     <div class="chat-messages" id="chatBox"></div>
     <div class="chat-footer">
       <div class="chips" style="margin-top:0; margin-bottom:8px;">
-        <button class="chip" onclick="quickChat('आगामी 7 दिन की कोर्ट सूची दिखाओ')">7-Day Schedule</button>
-        <button class="chip" onclick="quickChat('2 मिनट बाद टेस्ट रिमाइंडर लगाओ')">2-Min Test Alert</button>
-        <button class="chip" onclick="quickChat('बकाया फीस और खर्चे का पूरा हिसाब बताओ')">Fees Summary</button>
+        <button class="chip" onclick="quickChat('कल कौन-कौन से मुकदमे लगे थे?')">कल के केस (History)</button>
+        <button class="chip" onclick="quickChat('आगामी 7 दिन की कोर्ट सूची दिखाओ')">आगामी 7 दिन</button>
+        <button class="chip" onclick="quickChat('चैंबर कैश और एक्सपेंस प्राप्त का हिसाब बताओ')">Chamber Cash</button>
         <button class="chip" onclick="quickChat('IPC 420')">IPC 420 → BNS</button>
       </div>
       <div style="display:flex; gap:7px; align-items:stretch;">
@@ -1503,6 +1507,39 @@
 </div>
 
 
+<!-- ==================== CASE DISPOSAL MODAL (मुकदमा डिस्पोजल / निस्तारण) ==================== -->
+<div class="modal-bg no-print" id="disposeCaseModal">
+  <div class="modal-box">
+    <div class="card-head">
+      <h2>⚖️ मुकदमा डिस्पोजल (Case Disposal)</h2>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('disposeCaseModal')">✕ Close</button>
+    </div>
+    <p id="dispCaseTitle" style="font-weight:800; margin:0 0 10px 0;"></p>
+    <div class="row">
+      <div>
+        <label>निस्तारण तिथि (Disposal Date)</label>
+        <input type="date" id="dispDate" />
+      </div>
+      <div>
+        <label>परिणाम / प्रकार (Disposal Type)</label>
+        <select id="dispType">
+          <option value="Acquitted (दोषमुक्त / बरी)">Acquitted (दोषमुक्त / बरी)</option>
+          <option value="Decreed / Allowed (स्वीकृत / डिक्री)">Decreed / Allowed (स्वीकृत / डिक्री)</option>
+          <option value="Compromised (समझौता निस्तारित)">Compromised (समझौता निस्तारित)</option>
+          <option value="Quashed / Discharged (निरस्त / उन्मोचित)">Quashed / Discharged (निरस्त / उन्मोचित)</option>
+          <option value="Dismissed (खारिज)">Dismissed (खारिज)</option>
+          <option value="Withdrawn (वापस लिया गया)">Withdrawn (वापस लिया गया)</option>
+          <option value="Convicted (दोषसिद्ध)">Convicted (दोषसिद्ध)</option>
+          <option value="Disposed (अन्य निस्तारण)">Disposed (अन्य निस्तारण)</option>
+        </select>
+      </div>
+    </div>
+    <label>अंतिम निर्णय / आदेश सारांश (Final Judgment / Order Summary — क्लाइंट पोर्टल पर भी दिखेगा)</label>
+    <textarea id="dispNotes" rows="3" placeholder="जैसे: माननीय न्यायालय द्वारा अभियुक्तगण को संदेह का लाभ देते हुए दोषमुक्त किया गया / समझौते के आधार पर वाद निस्तारित।"></textarea>
+    <button type="button" class="btn btn-primary btn-full" onclick="confirmCaseDisposal()">⚖️ मुकदमा डिस्पोज़ करें व क्लाइंट पोर्टल सिंक करें</button>
+  </div>
+</div>
+
 <!-- ==================== 4K 3D CRYSTAL-GLASS PESHI PARCHI + PER-CLIENT INDIVIDUAL TABS (ZERO MESSAGE TEXT!) ==================== -->
 <div class="modal-bg no-print" id="peshiParchiModal">
   <div class="modal-box" style="max-height:95vh;">
@@ -1567,11 +1604,11 @@
 <nav class="no-print">
   <button class="active" onclick="openTab('home', this)"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg><span>Home</span></button>
   <button id="navBtnCases" data-perm="view_cases" onclick="openTab('cases', this)"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M8 21h8"/><path d="M5 7l-2.5 6a3 3 0 0 0 5 0L5 7z"/><path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7z"/></svg><span>Cases</span></button>
-  <button id="navBtnAccounts" data-perm-any="view_fees,view_expenses,view_cashbook" onclick="openTab('accounts', this)"><svg class="ico-svg" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M16 12h5.5"/><circle cx="16.5" cy="12" r="1"/></svg><span>Fees &amp; Exp</span></button>
+  <button id="navBtnAccounts" data-perm-any="view_fees,view_expenses,view_cashbook" onclick="openTab('accounts', this)"><svg class="ico-svg" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M16 12h5.5"/><circle cx="16.5" cy="12" r="1"/></svg><span>Cash &amp; Fees</span></button>
   <button id="navBtnLibrary" data-perm="view_library" onclick="openTab('library', this)"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg><span>Acts &amp; Cal</span></button>
   <button onclick="openTab('settings', this)"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
 </nav>
 
-<script src="app.js?v=31"></script>
+<script src="app.js?v=32"></script>
 </body>
 </html>
