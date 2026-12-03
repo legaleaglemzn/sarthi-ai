@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v34.0 — STEP A + B)
+   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v35.0 — STEP A + B)
    Creation Of Rajvardhan And Associates
    - Step A: 3D Tilt/Gyro, 180° 3D Flip Visiting Cards (4 Designs + vCard QR),
              Soft Haptics, UPI QR in Statements, 1-Tap Court Drafts & Vakalatnama,
@@ -100,7 +100,7 @@ let settings = storeGet('sarthi_v3_settings', {
   waWebhookUrl: ''
 });
 
-if (['gemini-2.0-flash', 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-4-hydrogen'].includes(settings.model)) settings.model = 'gemini-flash-latest';
+if (['gemini-3.8-flash', 'gemini-4-hydrogen'].includes(settings.model)) settings.model = 'gemini-2.5-flash';
 if (!settings.brandName || settings.brandName.includes('E-Junior') || settings.brandName.includes('सारथी')) settings.brandName = 'ASR Smart Junior';
 const _oldThemeMap = { ivory: 'arctic', jade: 'champagne', obsidian: 'quantum', carbon: 'quantum', emerald: 'midnight', velvet: 'nebula', dark: 'midnight', light: 'arctic' };
 if (_oldThemeMap[settings.theme]) settings.theme = _oldThemeMap[settings.theme];
@@ -327,48 +327,377 @@ const MAJOR_BARE_ACTS = [
 ];
 
 const SECTION_CONVERTER = [
-  ['IPC 302', 'BNS 103', 'Punishment for Murder (हत्या का दंड)'],
-  ['IPC 304', 'BNS 105', 'Culpable Homicide not amounting to Murder'],
-  ['IPC 304A', 'BNS 106', 'Causing Death by Negligence'],
+  // ---- IPC <-> BNS (Bharatiya Nyaya Sanhita, 2023) — Complete Trial Court Master Table ----
+  ['IPC 34', 'BNS 3(5)', 'Common Intention (सामान्य आशय)'],
+  ['IPC 107', 'BNS 45', 'Abetment of a Thing (दुष्प्रेरण)'],
+  ['IPC 109', 'BNS 49', 'Punishment of Abetment (दुष्प्रेरण का दंड)'],
+  ['IPC 114', 'BNS 54', 'Abettor Present When Offence Committed'],
+  ['IPC 120B', 'BNS 61(2)', 'Criminal Conspiracy (आपराधिक षड्यंत्र)'],
+  ['IPC 143', 'BNS 189(2)', 'Unlawful Assembly (विधिविरुद्ध जमाव)'],
+  ['IPC 147', 'BNS 191(2)', 'Rioting (बलवा)'],
+  ['IPC 148', 'BNS 191(3)', 'Rioting with Deadly Weapon (घातक आयुध से बलवा)'],
+  ['IPC 149', 'BNS 190', 'Unlawful Assembly — Common Object (सामान्य उद्देश्य)'],
+  ['IPC 153A', 'BNS 196', 'Promoting Enmity Between Groups'],
+  ['IPC 160', 'BNS 194(2)', 'Affray (दंगा)'],
+  ['IPC 186', 'BNS 221', 'Obstructing Public Servant (लोक सेवक के कार्य में बाधा)'],
+  ['IPC 188', 'BNS 223', 'Disobedience to Public Servant Order'],
+  ['IPC 201', 'BNS 238', 'Causing Disappearance of Evidence (साक्ष्य मिटाना)'],
+  ['IPC 272', 'BNS 274', 'Adulteration of Food or Drink (खाद्य अपमिश्रण)'],
+  ['IPC 273', 'BNS 275', 'Sale of Noxious Food or Drink (अपायकर खाद्य विक्रय)'],
+  ['IPC 279', 'BNS 281', 'Rash Driving on Public Way (लापरवाही से वाहन चलाना)'],
+  ['IPC 294', 'BNS 296', 'Obscene Acts & Songs'],
+  ['IPC 295A', 'BNS 299', 'Outraging Religious Feelings'],
+  ['IPC 302', 'BNS 103(1)', 'Punishment for Murder (हत्या का दंड)'],
+  ['IPC 304', 'BNS 105', 'Culpable Homicide not amounting to Murder (गैर-इरादतन हत्या)'],
+  ['IPC 304A', 'BNS 106(1)', 'Causing Death by Negligence (उपेक्षा से मृत्यु)'],
   ['IPC 304B', 'BNS 80', 'Dowry Death (दहेज मृत्यु)'],
-  ['IPC 306', 'BNS 108', 'Abetment of Suicide'],
-  ['IPC 307', 'BNS 109', 'Attempt to Murder (हत्या का प्रयास)'],
-  ['IPC 323', 'BNS 115(2)', 'Voluntarily Causing Hurt'],
-  ['IPC 325', 'BNS 117(2)', 'Voluntarily Causing Grievous Hurt'],
-  ['IPC 354', 'BNS 74', 'Outraging Modesty of Woman'],
-  ['IPC 376', 'BNS 64', 'Punishment for Rape'],
-  ['IPC 379', 'BNS 303(2)', 'Theft (चोरी)'],
-  ['IPC 392', 'BNS 309(4)', 'Robbery (लूट)'],
-  ['IPC 395', 'BNS 310(2)', 'Dacoity (डकैती)'],
-  ['IPC 406', 'BNS 316(2)', 'Criminal Breach of Trust'],
-  ['IPC 420', 'BNS 318(4)', 'Cheating (धोखाधड़ी)'],
-  ['IPC 467/468', 'BNS 338/336(3)', 'Forgery (कूट रचना)'],
-  ['IPC 498A', 'BNS 85 & 86', 'Cruelty by Husband/Relatives'],
-  ['IPC 504', 'BNS 352', 'Intentional Insult'],
-  ['IPC 506', 'BNS 351', 'Criminal Intimidation'],
-  ['IPC 34', 'BNS 3(5)', 'Common Intention'],
-  ['IPC 120B', 'BNS 61(2)', 'Criminal Conspiracy'],
-  ['CrPC 41A', 'BNSS 35(3)', 'Notice of Appearance before Police'],
-  ['CrPC 125', 'BNSS 144', 'Maintenance (भरण-पोषण)'],
-  ['CrPC 154', 'BNSS 173', 'FIR in Cognizable Cases'],
-  ['CrPC 156(3)', 'BNSS 175(3)', 'Magistrate Order for Investigation'],
-  ['CrPC 161', 'BNSS 180', 'Police Statement of Witnesses'],
-  ['CrPC 164', 'BNSS 183', 'Magistrate Statement / Confession'],
-  ['CrPC 167', 'BNSS 187', 'Remand & Default Bail'],
-  ['CrPC 173', 'BNSS 193', 'Charge Sheet / Police Report'],
-  ['CrPC 200', 'BNSS 223', 'Examination of Complainant'],
-  ['CrPC 313', 'BNSS 351', 'Examination of Accused'],
-  ['CrPC 319', 'BNSS 358', 'Additional Accused Summoning'],
-  ['CrPC 437', 'BNSS 480', 'Bail by Magistrate'],
+  ['IPC 306', 'BNS 108', 'Abetment of Suicide (आत्महत्या का दुष्प्रेरण)'],
+  ['IPC 307', 'BNS 109(1)', 'Attempt to Murder (हत्या का प्रयास)'],
+  ['IPC 308', 'BNS 110', 'Attempt to Commit Culpable Homicide'],
+  ['IPC 323', 'BNS 115(2)', 'Voluntarily Causing Hurt (स्वेच्छया उपहति / मारपीट)'],
+  ['IPC 324', 'BNS 118(1)', 'Hurt by Dangerous Weapon (खतरनाक हथियार से चोट)'],
+  ['IPC 325', 'BNS 117(2)', 'Voluntarily Causing Grievous Hurt (घोर उपहति)'],
+  ['IPC 326', 'BNS 118(2)', 'Grievous Hurt by Dangerous Weapon'],
+  ['IPC 326A', 'BNS 124(1)', 'Acid Attack (तेज़ाब हमला)'],
+  ['IPC 332', 'BNS 121(1)', 'Voluntarily Causing Hurt to Public Servant'],
+  ['IPC 333', 'BNS 121(2)', 'Grievous Hurt to Public Servant'],
+  ['IPC 336/337/338', 'BNS 125', 'Act Endangering Life or Personal Safety'],
+  ['IPC 341', 'BNS 126(2)', 'Wrongful Restraint (सदोष अवरोध)'],
+  ['IPC 342', 'BNS 127(2)', 'Wrongful Confinement (सदोष परिरोध)'],
+  ['IPC 352', 'BNS 131', 'Assault or Criminal Force'],
+  ['IPC 353', 'BNS 132', 'Assault on Public Servant (लोक सेवक पर हमला)'],
+  ['IPC 354', 'BNS 74', 'Outraging Modesty of Woman (लज्जा भंग)'],
+  ['IPC 354A', 'BNS 75', 'Sexual Harassment (यौन उत्पीड़न)'],
+  ['IPC 354B', 'BNS 76', 'Disrobing Woman'],
+  ['IPC 354C', 'BNS 77', 'Voyeurism'],
+  ['IPC 354D', 'BNS 78', 'Stalking (पीछा करना)'],
+  ['IPC 363', 'BNS 137(2)', 'Punishment for Kidnapping (व्यपहरण)'],
+  ['IPC 364', 'BNS 140(1)', 'Kidnapping in Order to Murder'],
+  ['IPC 364A', 'BNS 140(2)', 'Kidnapping for Ransom (फिरौती हेतु अपहरण)'],
+  ['IPC 365', 'BNS 140(3)', 'Kidnapping with Intent to Secretly Confine'],
+  ['IPC 366', 'BNS 87', 'Kidnapping / Abducting Woman to Compel Marriage'],
+  ['IPC 370', 'BNS 143', 'Trafficking of Person'],
+  ['IPC 376', 'BNS 64(1)', 'Punishment for Rape (बलात्कार)'],
+  ['IPC 376(3)/AB', 'BNS 65', 'Rape of Minor Girl'],
+  ['IPC 376D', 'BNS 70(1)', 'Gang Rape (सामूहिक बलात्कार)'],
+  ['IPC 379', 'BNS 303(2)', 'Punishment for Theft (चोरी)'],
+  ['IPC 380', 'BNS 305', 'Theft in Dwelling House (घर में चोरी)'],
+  ['IPC 381', 'BNS 306', 'Theft by Clerk or Servant'],
+  ['IPC 384', 'BNS 308(2)', 'Punishment for Extortion (उद्यापन / रंगदारी)'],
+  ['IPC 392', 'BNS 309(4)', 'Punishment for Robbery (लूट)'],
+  ['IPC 394', 'BNS 309(6)', 'Voluntarily Causing Hurt in Robbery'],
+  ['IPC 395', 'BNS 310(2)', 'Punishment for Dacoity (डकैती)'],
+  ['IPC 396', 'BNS 310(3)', 'Dacoity with Murder'],
+  ['IPC 397', 'BNS 311', 'Robbery or Dacoity with Attempt to Cause Death'],
+  ['IPC 398', 'BNS 312', 'Attempt to Commit Robbery/Dacoity Armed'],
+  ['IPC 406', 'BNS 316(2)', 'Criminal Breach of Trust (आपराधिक न्यासभंग)'],
+  ['IPC 409', 'BNS 316(5)', 'Criminal Breach of Trust by Public Servant / Banker'],
+  ['IPC 411', 'BNS 317(2)', 'Dishonestly Receiving Stolen Property (चोरी का माल)'],
+  ['IPC 419', 'BNS 319(2)', 'Cheating by Personation'],
+  ['IPC 420', 'BNS 318(4)', 'Cheating & Dishonestly Inducing Delivery (धोखाधड़ी)'],
+  ['IPC 427', 'BNS 324(4)', 'Mischief Causing Damage (रिष्टि / नुकसान)'],
+  ['IPC 436', 'BNS 326(g)', 'Mischief by Fire / Arson (आगजनी)'],
+  ['IPC 447', 'BNS 329(3)', 'Criminal Trespass (आपराधिक अतिचार)'],
+  ['IPC 448', 'BNS 329(4)', 'House Trespass (गृह अतिचार)'],
+  ['IPC 452', 'BNS 333', 'House-Trespass After Preparation for Hurt (घर में घुसकर मारपीट)'],
+  ['IPC 457', 'BNS 331(4)', 'Lurking House-Trespass / House-Breaking by Night'],
+  ['IPC 465', 'BNS 336(2)', 'Punishment for Forgery (कूट रचना)'],
+  ['IPC 467', 'BNS 338', 'Forgery of Valuable Security / Will'],
+  ['IPC 468', 'BNS 336(3)', 'Forgery for Purpose of Cheating'],
+  ['IPC 471', 'BNS 340(2)', 'Using Forged Document as Genuine'],
+  ['IPC 494', 'BNS 82(1)', 'Marrying Again During Lifetime of Spouse (द्विविवाह)'],
+  ['IPC 498A', 'BNS 85', 'Cruelty by Husband or Relatives (दहेज उत्पीड़न / क्रूरता)'],
+  ['IPC 499/500', 'BNS 356', 'Defamation (मानहानि)'],
+  ['IPC 504', 'BNS 352', 'Intentional Insult to Provoke Breach of Peace (गाली-गलौज)'],
+  ['IPC 505', 'BNS 353', 'Statements Conducing to Public Mischief'],
+  ['IPC 506', 'BNS 351(2)', 'Criminal Intimidation (जान से मारने की धमकी)'],
+  ['IPC 509', 'BNS 79', 'Word/Gesture Insulting Modesty of Woman'],
+  ['IPC 511', 'BNS 62', 'Attempt to Commit Offences (अपराध का प्रयत्न)'],
+  ['New Offence', 'BNS 69', 'Sexual Intercourse by Deceitful Means / False Promise of Marriage'],
+  ['New Offence', 'BNS 103(2)', 'Mob Lynching (मॉब लिंचिंग)'],
+  ['New Offence', 'BNS 111', 'Organised Crime (संगठित अपराध)'],
+  ['New Offence', 'BNS 112', 'Petty Organised Crime'],
+  ['New Offence', 'BNS 304', 'Snatching (झपटमारी / चेन स्नेचिंग)'],
+
+  // ---- CrPC <-> BNSS (Bharatiya Nagarik Suraksha Sanhita, 2023) — Complete Procedural Master Table ----
+  ['CrPC 41', 'BNSS 35(1)', 'When Police May Arrest Without Warrant'],
+  ['CrPC 41A', 'BNSS 35(3)', 'Notice of Appearance Before Police (41A नोटिस)'],
+  ['CrPC 41B', 'BNSS 36', 'Procedure of Arrest & Arrest Memo'],
+  ['CrPC 50', 'BNSS 47', 'Grounds of Arrest to be Informed'],
+  ['CrPC 57', 'BNSS 58', 'Person Arrested Not to be Detained > 24 Hours'],
+  ['CrPC 91', 'BNSS 94', 'Summons to Produce Document / Electronic Record'],
+  ['CrPC 107', 'BNSS 126', 'Security for Keeping the Peace (शांति भंग)'],
+  ['CrPC 108', 'BNSS 127', 'Security for Good Behaviour (Seditious Matters)'],
+  ['CrPC 109', 'BNSS 128', 'Security for Good Behaviour from Suspected Persons'],
+  ['CrPC 110', 'BNSS 129', 'Security from Habitual Offenders'],
+  ['CrPC 111', 'BNSS 130', 'Order to be Made (Show Cause Notice)'],
+  ['CrPC 116(3)', 'BNSS 135(3)', 'Interim Bond Pending Inquiry'],
+  ['CrPC 125', 'BNSS 144', 'Order for Maintenance of Wives, Children & Parents (भरण-पोषण)'],
+  ['CrPC 126', 'BNSS 145', 'Procedure for Maintenance'],
+  ['CrPC 128', 'BNSS 147', 'Enforcement of Order of Maintenance (वसूली वारंट)'],
+  ['CrPC 133', 'BNSS 152', 'Conditional Order for Removal of Public Nuisance'],
+  ['CrPC 144', 'BNSS 163', 'Power to Issue Order in Urgent Cases of Nuisance'],
+  ['CrPC 145', 'BNSS 164', 'Dispute Concerning Land or Water (भूमि विवाद)'],
+  ['CrPC 151', 'BNSS 170', 'Arrest to Prevent Cognizable Offences (शांति भंग गिरफ्तारी)'],
+  ['CrPC 154', 'BNSS 173', 'Information in Cognizable Cases (FIR)'],
+  ['CrPC 155', 'BNSS 174', 'Information as to Non-Cognizable Cases (NCR)'],
+  ['CrPC 156(3)', 'BNSS 175(3)', 'Magistrate Order for Police Investigation (थाने को FIR आदेश)'],
+  ['CrPC 156(3) / 154(3)', 'BNSS 173(4)', 'Application to SP / Magistrate for FIR Registration'],
+  ['CrPC 157', 'BNSS 176', 'Procedure for Investigation'],
+  ['CrPC 160', 'BNSS 179', 'Police Power to Require Attendance of Witnesses'],
+  ['CrPC 161', 'BNSS 180', 'Examination of Witnesses by Police (पुलिस बयान)'],
+  ['CrPC 164', 'BNSS 183', 'Recording of Confessions & Statements by Magistrate (164 बयान)'],
+  ['CrPC 167', 'BNSS 187', 'Remand & Default Statutory Bail (रिमांड व डिफ़ॉल्ट बेल)'],
+  ['CrPC 169', 'BNSS 189', 'Release of Accused When Evidence Deficient'],
+  ['CrPC 170', 'BNSS 190', 'Cases to be Sent to Magistrate When Evidence Sufficient'],
+  ['CrPC 172', 'BNSS 192', 'Diary of Proceedings in Investigation (केस डायरी)'],
+  ['CrPC 173', 'BNSS 193', 'Report of Police Officer / Charge Sheet / Final Report'],
+  ['CrPC 174', 'BNSS 194', 'Police to Enquire & Report on Suicide / Panchayatnama'],
+  ['CrPC 190', 'BNSS 210', 'Cognizance of Offences by Magistrates (संज्ञान)'],
+  ['CrPC 195', 'BNSS 215', 'Prosecution for Contempt / False Evidence'],
+  ['CrPC 197', 'BNSS 218', 'Prosecution of Judges and Public Servants (अभियोजन स्वीकृति)'],
+  ['CrPC 200', 'BNSS 223', 'Examination of Complainant (परिवादी का बयान)'],
+  ['CrPC 202', 'BNSS 225', 'Postponement of Issue of Process (202 गवाह बयान)'],
+  ['CrPC 203', 'BNSS 226', 'Dismissal of Complaint (परिवाद खारिज)'],
+  ['CrPC 204', 'BNSS 227', 'Issue of Process / Summoning Order (तलबी आदेश)'],
+  ['CrPC 205', 'BNSS 228', 'Magistrate May Dispense with Personal Attendance'],
+  ['CrPC 207', 'BNSS 230', 'Supply of Police Report & Documents to Accused (नकल प्रपत्र)'],
+  ['CrPC 209', 'BNSS 232', 'Commitment of Case to Court of Session (सत्र सुपुर्दगी)'],
+  ['CrPC 210', 'BNSS 233', 'Procedure When Complaint Case & Police Investigation Exist'],
+  ['CrPC 227', 'BNSS 250', 'Discharge in Sessions Trial (सत्र न्यायालय से उन्मोचन)'],
+  ['CrPC 228', 'BNSS 251', 'Framing of Charge in Sessions Trial (आरोप विरचन)'],
+  ['CrPC 239', 'BNSS 262', 'Discharge by Magistrate in Warrant Case (उन्मोचन)'],
+  ['CrPC 240', 'BNSS 263', 'Framing of Charge by Magistrate'],
+  ['CrPC 245', 'BNSS 268', 'Discharge in Complaint Warrant Case'],
+  ['CrPC 311', 'BNSS 348', 'Power to Summon / Recall Material Witness (गवाह पुनः तलब)'],
+  ['CrPC 313', 'BNSS 351', 'Power to Examine the Accused (अभियुक्त का बयान 313)'],
+  ['CrPC 317', 'BNSS 355', 'Exemption from Personal Attendance (हाजिरी माफी)'],
+  ['CrPC 319', 'BNSS 358', 'Power to Proceed Against Additional Accused (अतिरिक्त अभियुक्त तलब)'],
+  ['CrPC 320', 'BNSS 359', 'Compounding of Offences (समझौता / शमन)'],
+  ['CrPC 321', 'BNSS 360', 'Withdrawal from Prosecution'],
+  ['CrPC 340', 'BNSS 379', 'Procedure in Cases Mentioned in Sec. 195 (झूठी गवाही)'],
+  ['CrPC 357', 'BNSS 395', 'Order to Pay Compensation (प्रतिकर)'],
+  ['CrPC 374', 'BNSS 415', 'Appeals from Convictions (दोषसिद्धि के विरुद्ध अपील)'],
+  ['CrPC 378', 'BNSS 419', 'Appeal in Case of Acquittal'],
+  ['CrPC 389', 'BNSS 430', 'Suspension of Sentence Pending Appeal & Bail'],
+  ['CrPC 397', 'BNSS 438', 'Calling for Records / Criminal Revision (दांडिक पुनरीक्षण)'],
+  ['CrPC 401', 'BNSS 442', 'High Court Powers of Revision'],
+  ['CrPC 436', 'BNSS 478', 'Bail in Bailable Offences (जमानतीय अपराध में जमानत)'],
+  ['CrPC 437', 'BNSS 480', 'Bail by Magistrate in Non-Bailable Offence'],
   ['CrPC 438', 'BNSS 482', 'Anticipatory Bail (अग्रिम जमानत)'],
-  ['CrPC 439', 'BNSS 483', 'Bail by Sessions / High Court'],
-  ['CrPC 482', 'BNSS 528', 'Inherent Powers of High Court'],
-  ['IEA 25/26/27', 'BSA 23', 'Confession to Police & Discovery'],
-  ['IEA 32', 'BSA 26', 'Dying Declaration'],
-  ['IEA 45', 'BSA 39', 'Opinion of Experts'],
-  ['IEA 65B', 'BSA 63', 'Electronic Evidence Certificate'],
-  ['IEA 137/138', 'BSA 142/143', 'Examination-in-Chief & Cross']
+  ['CrPC 439', 'BNSS 483', 'Special Powers of Sessions / High Court Regarding Bail'],
+  ['CrPC 451', 'BNSS 497', 'Order for Custody & Disposal / Vehicle Superdari (सुपुर्दगी)'],
+  ['CrPC 457', 'BNSS 503', 'Procedure by Police Upon Seizure of Property (माल रिलीज)'],
+  ['CrPC 482', 'BNSS 528', 'Saving of Inherent Powers of High Court (हाईकोर्ट क्वैशिंग)'],
+
+  // ---- IEA <-> BSA (Bharatiya Sakshya Adhiniyam, 2023) ----
+  ['IEA 25/26/27', 'BSA 23', 'Confession to Police & Discovery Statement'],
+  ['IEA 32', 'BSA 26', 'Dying Declaration (मृत्युकालिक कथन)'],
+  ['IEA 45', 'BSA 39', 'Opinion of Experts (विशेषज्ञ राय)'],
+  ['IEA 65B', 'BSA 63', 'Admissibility of Electronic Records / 63(4) Certificate'],
+  ['IEA 137', 'BSA 142', 'Examination-in-Chief (मुख्य परीक्षा)'],
+  ['IEA 138', 'BSA 143', 'Order of Examinations / Cross-Examination (जिरह)'],
+  ['IEA 145', 'BSA 148', 'Cross-Examination as to Previous Statements'],
+  ['IEA 165', 'BSA 168', 'Judge Power to Put Questions']
 ];
+
+// INTELLIGENT EXACT-SERIAL BNS<->IPC, BNSS<->CrPC & BSA<->IEA CONVERSION LOOKUP MAPS
+const LEGAL_MAPS = (() => {
+  const bns2ipc = {}, ipc2bns = {}, bnss2crpc = {}, crpc2bnss = {}, bsa2iea = {}, iea2bsa = {};
+  const addPair = (map, k, dst, desc) => {
+    const cleanK = String(k || '').trim().toUpperCase();
+    if (!cleanK) return;
+    if (!map[cleanK]) map[cleanK] = { dst, desc };
+    const baseK = cleanK.replace(/\(.*$/, '').trim();
+    if (baseK && baseK !== cleanK && !map[baseK]) map[baseK] = { dst, desc };
+  };
+  for (const [oldS, newS, desc] of SECTION_CONVERTER) {
+    const oM = oldS.match(/^(IPC|CrPC|IEA)\s+(.+)$/i);
+    const nM = newS.match(/^(BNS|BNSS|BSA)\s+(.+)$/i);
+    if (nM) {
+      const nAct = nM[1].toUpperCase(), nNum = nM[2].trim();
+      const oNum = oM ? oM[2].trim() : oldS;
+      if (nAct === 'BNS') { addPair(bns2ipc, nNum, oNum, desc); if (oM) addPair(ipc2bns, oNum, nNum, desc); }
+      else if (nAct === 'BNSS') { addPair(bnss2crpc, nNum, oNum, desc); if (oM) addPair(crpc2bnss, oNum, nNum, desc); }
+      else if (nAct === 'BSA') { addPair(bsa2iea, nNum, oNum, desc); if (oM) addPair(iea2bsa, oNum, nNum, desc); }
+    }
+  }
+  // Explicit high-frequency sub-section aliases for courtroom accuracy
+  const extraBns = {
+    '103': ['302', 'Murder (हत्या)'], '103(1)': ['302', 'Murder (हत्या)'], '103(2)': ['Mob Lynching (New)', 'Mob Lynching'],
+    '106': ['304A', 'Death by Negligence'], '109': ['307', 'Attempt to Murder (हत्या का प्रयास)'], '109(1)': ['307', 'Attempt to Murder'],
+    '115': ['323', 'Voluntarily Causing Hurt (मारपीट)'], '115(2)': ['323', 'Voluntarily Causing Hurt (मारपीट)'],
+    '117': ['325', 'Grievous Hurt (घोर उपहति)'], '117(2)': ['325', 'Grievous Hurt'],
+    '118': ['324/326', 'Hurt by Weapon'], '118(1)': ['324', 'Hurt by Dangerous Weapon'], '118(2)': ['326', 'Grievous Hurt by Weapon'],
+    '126(2)': ['341', 'Wrongful Restraint'], '127(2)': ['342', 'Wrongful Confinement'], '137(2)': ['363', 'Kidnapping'],
+    '189': ['143', 'Unlawful Assembly'], '189(2)': ['143', 'Unlawful Assembly'], '190': ['149', 'Common Object'],
+    '191(2)': ['147', 'Rioting (बलवा)'], '191(3)': ['148', 'Rioting with Weapon'],
+    '303': ['379', 'Theft (चोरी)'], '303(2)': ['379', 'Theft (चोरी)'], '308': ['384', 'Extortion'], '308(2)': ['384', 'Extortion'],
+    '309': ['392', 'Robbery (लूट)'], '309(4)': ['392', 'Robbery (लूट)'], '310': ['395', 'Dacoity'], '310(2)': ['395', 'Dacoity'],
+    '316': ['406', 'Criminal Breach of Trust'], '316(2)': ['406', 'Criminal Breach of Trust'], '316(5)': ['409', 'CBT by Banker/Public Servant'],
+    '318': ['420', 'Cheating (धोखाधड़ी)'], '318(4)': ['420', 'Cheating (धोखाधड़ी)'],
+    '324': ['427', 'Mischief (नुकसान)'], '324(2)': ['427', 'Mischief'], '324(4)': ['427', 'Mischief'],
+    '329(3)': ['447', 'Criminal Trespass'], '329(4)': ['448', 'House Trespass'],
+    '331(4)': ['457', 'House-Breaking by Night'], '332(C)': ['452', 'House-Trespass'], '333': ['452', 'House-Trespass for Hurt'],
+    '336(2)': ['465', 'Forgery'], '336(3)': ['468', 'Forgery for Cheating'], '338': ['467', 'Forgery of Valuable Security'], '340(2)': ['471', 'Using Forged Document'],
+    '351': ['506', 'Criminal Intimidation (धमकी)'], '351(2)': ['506', 'Criminal Intimidation (धमकी)'], '351(3)': ['506', 'Threat to Cause Death'],
+    '352': ['504', 'Intentional Insult (गाली-गलौज)'], '85': ['498A', 'Cruelty by Husband/Relatives'], '86': ['498A', 'Cruelty Definition'],
+    '64': ['376', 'Rape'], '64(1)': ['376', 'Rape'], '70': ['376D', 'Gang Rape'], '3(5)': ['34', 'Common Intention'], '61(2)': ['120B', 'Criminal Conspiracy']
+  };
+  Object.entries(extraBns).forEach(([k, [d, desc]]) => { bns2ipc[k] = { dst: d, desc }; });
+
+  const extraBnss = {
+    '35': ['41', 'Arrest Without Warrant'], '35(3)': ['41A', 'Notice of Appearance'], '144': ['125', 'Maintenance (भरण-पोषण)'],
+    '173': ['154', 'FIR'], '173(4)': ['156(3)', 'Magistrate/SP FIR Application'], '174': ['155', 'NCR'],
+    '175': ['156', 'Police Investigation'], '175(3)': ['156(3)', 'Magistrate Order for Investigation'],
+    '180': ['161', 'Police Statement'], '183': ['164', 'Magistrate Statement'], '187': ['167', 'Remand & Default Bail'],
+    '193': ['173', 'Charge Sheet / Final Report'], '210': ['190', 'Cognizance'], '223': ['200', 'Complainant Exam'],
+    '225': ['202', 'Inquiry u/s 202'], '226': ['203', 'Dismissal of Complaint'], '227': ['204', 'Summoning Order'],
+    '230': ['207', 'Supply of Copies'], '232': ['209', 'Committal to Sessions'], '233': ['210', 'Complaint + Police Case'],
+    '250': ['227', 'Sessions Discharge'], '251': ['228', 'Sessions Charge'], '262': ['239', 'Magistrate Discharge'],
+    '348': ['311', 'Recall Witness'], '351': ['313', 'Accused Statement'], '355': ['317', 'Haziri Mafi / Exemption'],
+    '358': ['319', 'Summon Additional Accused'], '359': ['320', 'Compounding'], '438': ['397', 'Criminal Revision'],
+    '478': ['436', 'Bailable Bail'], '480': ['437', 'Magistrate Bail'], '482': ['438', 'Anticipatory Bail'],
+    '483': ['439', 'Sessions / HC Bail'], '497': ['451', 'Vehicle / Property Superdari'], '503': ['457', 'Release of Seized Property'],
+    '528': ['482', 'High Court Inherent Power / Quashing']
+  };
+  Object.entries(extraBnss).forEach(([k, [d, desc]]) => { bnss2crpc[k] = { dst: d, desc }; });
+  bsa2iea['63'] = { dst: '65B', desc: 'Electronic Evidence Certificate' };
+  bsa2iea['63(4)'] = { dst: '65B(4)', desc: 'Electronic Evidence Certificate' };
+
+  return { bns2ipc, ipc2bns, bnss2crpc, crpc2bnss, bsa2iea, iea2bsa };
+})();
+
+// CORE INTELLIGENT SERIAL CONVERTER — NEVER ALTERS ORIGINAL TEXT; CONVERTS IN EXACT SERIAL ORDER!
+function convertLegalSectionsSerial(rawSecStr) {
+  const raw = String(rawSecStr || '').trim();
+  if (!raw) return null;
+
+  // Split into independent act clauses (e.g., "115(2), 352 BNS & 173(4) BNSS" or "115(2), 352 BNS / 3/4 DP Act")
+  const clauses = raw.split(/(?:\s+(?:and|&|with|r\/w|read with|तथा|एवं|व)\s+|\s*[;|+]\s*)/i).filter(Boolean);
+  const groups = [];
+  const allDetailed = [];
+
+  const detectClauseAct = (text) => {
+    const low = text.toLowerCase();
+    // Skip Special Acts so we NEVER mis-convert DP Act / NI Act / NDPS / POCSO / Arms / SC-ST / Gangster / FSSAI
+    if (/(ni\s*act|138\s*ni|pocso|ndps|arms\s*act|dp\s*act|dowry|sc\/?st|gangster|excise|up\s*rev|uprc|cpc|mv\s*act|dv\s*act|fssai|it\s*act|gambling|cow|gohatya)/i.test(low)
+        && !/\b(bns|bnss|bsa|ipc|crpc|iea)\b/i.test(low)) {
+      return 'SPECIAL';
+    }
+    if (/\bbnss\b|नागरिक सुरक्षा/i.test(low)) return 'BNSS';
+    if (/\bbns\b|न्याय संहिता/i.test(low)) return 'BNS';
+    if (/\bbsa\b|साक्ष्य अधिनियम\s*2023/i.test(low)) return 'BSA';
+    if (/\bcr\.?p\.?c\.?\b|दंड प्रक्रिया/i.test(low)) return 'CRPC';
+    if (/\bi\.?p\.?c\.?\b|भा\.?द\.?वि\.?|भारतीय दंड/i.test(low)) return 'IPC';
+    if (/\biea\b|evidence/i.test(low)) return 'IEA';
+    // Smart auto-detection when user forgot to type "BNS" or "BNSS" (e.g., "115(2), 352, 351(2)")
+    if (/\b(?:115\(2\)|117\(2\)|118\([12]\)|351\([23]\)|318\(4\)|316\(2\)|303\(2\)|309\(4\)|310\(2\)|336\([23]\)|340\(2\)|103\([12]\)|109\(1\)|191\([23]\)|3\(5\)|61\(2\))\b/i.test(text)) return 'BNS';
+    if (/\b(?:173\(4\)|175\(3\)|35\(3\))\b/i.test(text)) return 'BNSS';
+    if (/\b63\(4\)\b/i.test(text)) return 'BSA';
+    return null;
+  };
+
+  // Fallback global act if user wrote "BNS 115(2), 352 & 351(2)"
+  const globalAct = detectClauseAct(raw);
+
+  for (const cl of clauses) {
+    // Handle inline slash mixed like "103 BNS / 173(4) BNSS" by checking if multiple acts appear inside one clause
+    const actMatches = [...cl.matchAll(/\b(BNSS|BNS|BSA|CR\.?P\.?C\.?|I\.?P\.?C\.?|IEA)\b/gi)];
+    const subParts = (actMatches.length >= 2 && cl.includes('/')) ? cl.split(/\s*\/\s*/) : [cl];
+
+    for (const part of subParts) {
+      let act = detectClauseAct(part);
+      if (act === 'SPECIAL') continue;
+      if (!act) act = (globalAct && globalAct !== 'SPECIAL') ? globalAct : null;
+      if (!act) continue;
+
+      let mapObj = null, targetAct = '', dirLabel = '';
+      if (act === 'BNS')  { mapObj = LEGAL_MAPS.bns2ipc;   targetAct = 'IPC';  dirLabel = 'पुरानी IPC'; }
+      if (act === 'BNSS') { mapObj = LEGAL_MAPS.bnss2crpc; targetAct = 'CrPC'; dirLabel = 'पुरानी CrPC'; }
+      if (act === 'BSA')  { mapObj = LEGAL_MAPS.bsa2iea;   targetAct = 'IEA';  dirLabel = 'पुरानी IEA'; }
+      if (act === 'IPC')  { mapObj = LEGAL_MAPS.ipc2bns;   targetAct = 'BNS';  dirLabel = 'नई BNS'; }
+      if (act === 'CRPC') { mapObj = LEGAL_MAPS.crpc2bnss; targetAct = 'BNSS'; dirLabel = 'नई BNSS'; }
+      if (act === 'IEA')  { mapObj = LEGAL_MAPS.iea2bsa;   targetAct = 'BSA';  dirLabel = 'नई BSA'; }
+      if (!mapObj) continue;
+
+      // Extract section tokens in EXACT SERIAL ORDER (supports 115(2), 351(2), 304B, 326(g), 173(4), 3(5) etc.)
+      const secTokens = [];
+      const tokRe = /\b(\d{1,3}[A-Za-z]?(?:\([0-9A-Za-z]+\))?)\b/g;
+      let tm;
+      while ((tm = tokRe.exec(part)) !== null) {
+        const tok = tm[1];
+        // Ignore years like 2023/2024/2025/2026 or standalone single digits without parens unless valid
+        if (/^(18|19|20)\d{2}$/.test(tok)) continue;
+        secTokens.push(tok);
+      }
+      if (!secTokens.length) continue;
+
+      const converted = [];
+      for (const tok of secTokens) {
+        const up = tok.toUpperCase();
+        const base = up.replace(/\(.*$/, '');
+        const hit = mapObj[up] || mapObj[base] || null;
+        if (hit) {
+          converted.push({ src: tok, srcAct: act, dst: hit.dst, targetAct, desc: hit.desc });
+          allDetailed.push({ src: tok, srcAct: act, dst: hit.dst, targetAct, desc: hit.desc });
+        }
+      }
+      if (converted.length) {
+        groups.push({
+          srcAct: act,
+          targetAct,
+          dirLabel,
+          serialOnly: converted.map(x => x.dst).join(', ') + ' ' + targetAct,
+          pairedOnly: converted.map(x => `${x.src}→${x.dst}`).join(', '),
+          items: converted
+        });
+      }
+    }
+  }
+
+  if (!groups.length) return null;
+
+  // Merge consecutive groups targeting the same act in exact serial order
+  const mergedByTarget = [];
+  for (const g of groups) {
+    const existing = mergedByTarget.find(x => x.targetAct === g.targetAct && x.srcAct === g.srcAct);
+    if (existing) {
+      existing.items.push(...g.items);
+      existing.serialOnly = existing.items.map(x => x.dst).join(', ') + ' ' + existing.targetAct;
+      existing.pairedOnly = existing.items.map(x => `${x.src}→${x.dst}`).join(', ');
+    } else {
+      mergedByTarget.push({ ...g, items: [...g.items] });
+    }
+  }
+
+  return {
+    groups: mergedByTarget,
+    allDetailed,
+    compactBadge: mergedByTarget.map(g => `${g.targetAct}: ${g.items.map(x => x.dst).join(', ')}`).join(' | '),
+    serialText: mergedByTarget.map(g => `${g.dirLabel} (क्रमशः): ${g.serialOnly}`).join('  •  '),
+    pairedText: mergedByTarget.map(g => `${g.srcAct}→${g.targetAct}: ${g.pairedOnly}`).join('  |  ')
+  };
+}
+
+function updateLiveSectionConvPreview(inputId, previewId) {
+  const inp = document.getElementById(inputId);
+  const box = document.getElementById(previewId);
+  if (!inp || !box) return;
+  const conv = convertLegalSectionsSerial(inp.value);
+  if (!conv) {
+    box.classList.remove('show');
+    box.innerHTML = '';
+    return;
+  }
+  const pairsHtml = conv.allDetailed.map(x =>
+    `<span class="sec-pair-chip">${escapeHtml(x.srcAct)} ${escapeHtml(x.src)} → <b>${escapeHtml(x.dst)} ${escapeHtml(x.targetAct)}</b></span>`
+  ).join('');
+  box.innerHTML = `
+    <div class="sec-conv-head">⚖️ क्रमशः कन्वर्जन (मूल धारा बिना बदले): ${escapeHtml(conv.serialText)}</div>
+    <div class="sec-conv-pairs">${pairsHtml}</div>`;
+  box.classList.add('show');
+}
 
 // ==================== 6. 3D TILT + THEMES + FONT + EXIT GUARD ====================
 const THEME_META = {
@@ -465,7 +794,7 @@ function stayInApp() { document.getElementById('exitConfirmModal').classList.rem
 function confirmExitApp() { allowRealExit = true; document.getElementById('exitConfirmModal').classList.remove('open'); history.go(-2); setTimeout(() => window.close(), 150); }
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 34;
+const RUNNING_APP_VERSION = 35;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -1555,7 +1884,7 @@ async function rebuildClientShareLink() {
     const selIds = getSelectedPortfolioCaseIds(t);
     if (isCloudConfigured() && pf && pf.gistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=34&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      url = `${base}client.html?v=35&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portal (${selIds.length} मुकदमे एक जगह):</b> क्लाइंट को एक ही लिंक में अपने सभी <b>${selIds.length} चुने हुए मुकदमे</b> (तारीख, धारा, थाना, अपराध सं. व फीस सहित) लाइव दिखेंगे।</div>`;
     } else {
       const items = [];
@@ -1564,19 +1893,19 @@ async function rebuildClientShareLink() {
         if (cObj) items.push(await buildClientCaseItem(cObj));
       }
       const snap = encodeBase64Utf8(JSON.stringify({ isPortfolio: true, pin: t.clientPin || '', firm: 'Rajvardhan & Associates', advName: settings.vcAdvName, advRole: settings.vcRole, advPhone: settings.vcPhone, advAddr: settings.vcAddr, upi: (settings.vcUpi || '').trim(), cases: items }));
-      url = `${base}client.html?v=34#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=35#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-violet" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Link (${selIds.length} मुकदमे):</b> ${isCloudConfigured() ? 'लाइव पोर्टल सेव हो रहा है...' : 'ऑटो-अपडेट हेतु Settings → Admin Vault में Cloud Sync चालू करें।'}</div>`;
     }
   } else {
     const pCnt = getCasePartiesList(t).length;
     if (isCloudConfigured() && t.clientGistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=34&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      url = `${base}client.html?v=35&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>`;
     } else {
       const payload = await buildClientCaseItem(t);
       const snap = encodeBase64Utf8(JSON.stringify(payload));
-      url = `${base}client.html?v=34#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=35#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-blue" style="padding:10px 13px; font-size:0.84rem;"><b>${isCloudConfigured() ? 'Live लिंक तैयार हो रहा है...' : 'Instant Mode Active (Single Case)'}</b></div>`;
     }
   }
@@ -1708,7 +2037,7 @@ function renderPortfolioManagerList() {
     const validCases = pf.caseIds.map(id => tasks.find(x => x.id === Number(id))).filter(Boolean);
     if (!validCases.length) return '';
     const firstId = validCases[0].id;
-    const liveUrl = pf.gistId ? `${base}client.html?v=34&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
+    const liveUrl = pf.gistId ? `${base}client.html?v=35&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
     return `<div class="item-card today" style="padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
         <b>${escapeHtml(pf.label || validCases[0].person || validCases[0].title)}</b>
@@ -3055,23 +3384,108 @@ function jumpToAccounts(sub) {
 }
 
 let _lastChatSendMs = 0;
+let _lastSentPayload = '';
+
+async function forceRefreshAppCache() {
+  hapticTap(14);
+  showToast('पुराना कैश साफ़ किया जा रहा है — आपका सारा चैंबर डेटा 100% सुरक्षित है...');
+  try {
+    if ('caches' in window) {
+      const keys = await caches.keys();
+      await Promise.all(keys.filter(k => k !== 'asr-client-session-v1' && k !== 'asr-assoc-session-v1').map(k => caches.delete(k)));
+    }
+    if ('serviceWorker' in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map(r => r.unregister()));
+    }
+  } catch (e) {}
+  setTimeout(() => { location.replace(location.pathname + '?v=35&r=' + Date.now()); }, 250);
+}
+
+// SELF-HEALING CHAT SHEET UPGRADER: Even if an old cached index.html (like v31) ever loads, app.js upgrades it live to v35!
+function ensureV35ChatSheetDOM() {
+  const bg = document.getElementById('chatSheetBg');
+  if (!bg || bg.dataset.v35Upgraded === '1') return;
+  bg.dataset.v35Upgraded = '1';
+  bg.innerHTML = `
+  <div class="chat-sheet">
+    <div class="chat-sheet-head">
+      <div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v35</span></div>
+        <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button type="button" class="btn btn-soft btn-sm" onclick="clearChatHistory()">Clear</button>
+        <button type="button" class="btn btn-soft btn-sm" onclick="closeChatSheet()">✕ Close</button>
+      </div>
+    </div>
+    <div class="ai-brain-strip">
+      <span id="aiBrainBadge">⚡ Local Senior Engine v35: ON</span>
+      <div style="display:flex; gap:5px;">
+        <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
+        <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
+      </div>
+    </div>
+    <div class="chat-messages" id="chatBox"></div>
+    <div class="chat-footer">
+      <div class="chips" style="margin-top:0; margin-bottom:7px;">
+        <button type="button" class="chip" onclick="quickChat('पिछली तारीख के सभी मुकदमे दिखाओ')">पिछली तारीखें</button>
+        <button type="button" class="chip" onclick="quickChat('आगामी 7 दिन की कोर्ट सूची दिखाओ')">आगामी 7 दिन</button>
+        <button type="button" class="chip" onclick="quickChat('115(2), 352, 351(2), 109 BNS')">BNS→IPC</button>
+        <button type="button" class="chip" onclick="quickChat('173(4), 187, 482 BNSS')">BNSS→CrPC</button>
+        <button type="button" class="chip" onclick="quickChat('चैंबर कैश और एक्सपेंस प्राप्त का हिसाब बताओ')">Chamber Cash</button>
+      </div>
+      <div class="chat-form-row">
+        <button type="button" class="omni-btn omni-mic" style="border:1px solid var(--border); background:var(--surface-soft);" id="sheetMicBtn" onclick="toggleVoiceRecorder('sheet')" title="Voice Command">${SVG.mic}</button>
+        <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..."></textarea>
+        <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn">Send ➤</button>
+      </div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v35 तैयार है (Offline Senior Engine + Cloud AI).</div>
+    </div>
+  </div>`;
+
+  const inp = document.getElementById('sheetChatInput');
+  const sendBtn = document.getElementById('sheetSendBtn');
+  if (inp) {
+    inp.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+        e.preventDefault();
+        sendFromSheet();
+      }
+    });
+    inp.addEventListener('input', () => {
+      inp.style.height = 'auto';
+      inp.style.height = Math.min(110, Math.max(44, inp.scrollHeight)) + 'px';
+    });
+  }
+  if (sendBtn) {
+    // IME-SAFE SEND: Never block Android Hindi composition; blur commits IME text then sends cleanly!
+    sendBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      sendFromSheet();
+    });
+  }
+}
+
 function updateAiBrainBadge() {
   const el = document.getElementById('aiBrainBadge');
   if (!el) return;
   const engines = [];
   if (cleanKey(settings.apiKey)) engines.push('Gemini');
   if (cleanKey(settings.groqKey)) engines.push('Groq');
-  if (cleanKey(settings.orKey)) engines.push('OpenRouter');
+  if (cleanKey(settings.orKey)) engines.push('DeepSeek');
   el.textContent = engines.length
-    ? `⚡ Local Chamber AI + ☁ ${engines.join(' + ')} (Super-Smart Active)`
-    : `⚡ Free Local Senior AI: ON (Cloud Brain जोड़ने हेतु ⚙ AI Key दबाएँ)`;
+    ? `⚡ v35 Local + ☁ ${engines.join(' + ')} (Active)`
+    : `⚡ v35 Local Senior AI: ON (Cloud हेतु ⚙ AI Key)`;
 }
+
 function syncChatSheetViewportHeight() {
   const sheet = document.querySelector('#chatSheetBg .chat-sheet');
   if (!sheet || !document.getElementById('chatSheetBg')?.classList.contains('open')) return;
-  if (window.visualViewport && window.visualViewport.height > 220) {
-    sheet.style.height = Math.floor(window.visualViewport.height * 0.96) + 'px';
-    sheet.style.maxHeight = Math.floor(window.visualViewport.height * 0.96) + 'px';
+  if (window.visualViewport && window.visualViewport.height > 200) {
+    const h = Math.floor(window.visualViewport.height * 0.96);
+    sheet.style.height = h + 'px';
+    sheet.style.maxHeight = h + 'px';
     const box = document.getElementById('chatBox');
     if (box) box.scrollTop = box.scrollHeight;
   }
@@ -3079,9 +3493,11 @@ function syncChatSheetViewportHeight() {
 if (window.visualViewport) {
   window.visualViewport.addEventListener('resize', syncChatSheetViewportHeight);
 }
+
 function openChatSheet() {
   if (!requirePerm('act_use_ai')) return;
   hapticTap(10);
+  ensureV35ChatSheetDOM();
   if (!Array.isArray(chatHistory)) chatHistory = [];
   const gsr = document.getElementById('globalSearchResults');
   if (gsr) gsr.style.display = 'none';
@@ -3092,38 +3508,84 @@ function openChatSheet() {
   syncChatSheetViewportHeight();
   const inp = document.getElementById('sheetChatInput');
   if (inp) {
-    try { inp.focus({ preventScroll: false }); } catch (e) { try { inp.focus(); } catch (e2) {} }
-    setTimeout(() => { try { inp.focus(); syncChatSheetViewportHeight(); } catch (e) {} }, 90);
+    setTimeout(() => { try { inp.focus(); syncChatSheetViewportHeight(); } catch (e) {} }, 80);
   }
   pushBackGuard();
 }
+
 function closeChatSheet() {
   const inp = document.getElementById('sheetChatInput');
   if (inp) try { inp.blur(); } catch (e) {}
   document.getElementById('chatSheetBg')?.classList.remove('open');
 }
+
 function quickChat(text) {
+  ensureV35ChatSheetDOM();
   const inp = document.getElementById('sheetChatInput');
   if (inp) inp.value = text;
   _lastChatSendMs = 0;
+  _lastSentPayload = '';
   sendFromSheet();
 }
+
 function sendFromSheet() {
-  const nowMs = Date.now();
-  if (nowMs - _lastChatSendMs < 260) return;
+  ensureV35ChatSheetDOM();
   const inp = document.getElementById('sheetChatInput');
   const txt = (inp ? inp.value : '').trim();
-  if (!txt) return;
+  if (!txt) {
+    showToast('पहले सवाल लिखें या नीचे का बटन दबाएँ।');
+    if (inp) try { inp.focus(); } catch (e) {}
+    return;
+  }
+  const nowMs = Date.now();
+  if (txt === _lastSentPayload && (nowMs - _lastChatSendMs) < 700) return;
   _lastChatSendMs = nowMs;
-  if (inp) inp.value = '';
+  _lastSentPayload = txt;
+
+  if (inp) {
+    inp.value = '';
+    inp.style.height = '44px';
+  }
   sendChat(null, txt).catch((err) => {
     try {
       if (!Array.isArray(chatHistory)) chatHistory = [];
-      chatHistory.push({ role: 'bot', html: 'त्रुटि: ' + escapeHtml(err && err.message ? err.message : String(err)), plain: String(err) });
+      chatHistory.push({ role: 'bot', html: '<b>⚠ त्रुटि:</b> ' + escapeHtml(err && err.message ? err.message : String(err)), plain: String(err) });
       storeSet('sarthi_v3_chat', chatHistory);
       renderChatHistory();
     } catch (e2) {}
   });
+}
+
+async function runAiQuickSelfTest() {
+  ensureV35ChatSheetDOM();
+  if (!Array.isArray(chatHistory)) chatHistory = [];
+  const hasG = Boolean(cleanKey(settings.apiKey));
+  const hasQ = Boolean(cleanKey(settings.groqKey));
+  const hasO = Boolean(cleanKey(settings.orKey));
+  const st = document.getElementById('chatStatus');
+  if (st) st.textContent = '🧪 AI सिस्टम की लाइव जाँच हो रही है...';
+
+  const report = [
+    `<b>🧪 ASR Smart Junior v35 लाइव जाँच रिपोर्ट:</b>`,
+    `• Local Chamber Engine: <b style="color:var(--ok);">✔ सक्रिय (${tasks.length} कुल केस, ${feeLedger.length} फीस खाते)</b>`,
+    `• BNS↔IPC & BNSS↔CrPC Serial Engine: <b style="color:var(--ok);">✔ सक्रिय (${SECTION_CONVERTER.length} धाराएँ)</b>`,
+    `• Google Gemini Key: ${hasG ? `<b style="color:var(--ok);">✔ सेव है (${escapeHtml(getActiveGoogleModel())})</b>` : `<b style="color:var(--danger);">✖ खाली (Settings → AI Key में डालें)</b>`}`,
+    `• Groq Key: ${hasQ ? `<b style="color:var(--ok);">✔ सेव है (${escapeHtml(settings.groqModel || 'auto')})</b>` : `<b style="color:var(--muted);">— खाली</b>`}`,
+    `• OpenRouter Key: ${hasO ? `<b style="color:var(--ok);">✔ सेव है</b>` : `<b style="color:var(--muted);">— खाली</b>`}`
+  ];
+
+  if (hasG || hasQ || hasO) {
+    try {
+      const ping = await callCloudFast('Reply in 1 short Hindi line confirming you are online.', 'क्या आप लाइव जुड़े हैं?', [], null);
+      report.push(`• ☁ Cloud Live Ping: <b style="color:var(--ok);">✔ सफल!</b> (${escapeHtml(ping.slice(0, 90))})`);
+    } catch (e) {
+      report.push(`• ☁ Cloud Live Ping: <b style="color:var(--danger);">✖ असफल:</b> ${escapeHtml(e.message)}`);
+    }
+  }
+  chatHistory.push({ role: 'bot', html: report.join('<br>'), plain: 'AI Self-Test Report' });
+  storeSet('sarthi_v3_chat', chatHistory);
+  renderChatHistory();
+  if (st) st.textContent = 'जाँच पूर्ण (v35).';
 }
 
 // ==================== 11B. ULTRA-SMOOTH INSTANT JUMP-TO-TOP SEARCH ENGINE (ZERO BUTTON NEEDED!) ====================
@@ -3623,6 +4085,7 @@ function buildCaseCompleteDrawerHtml(t, idPrefix = 'd') {
   if (t.court) pills.push(`<span class="meta-pill court-pill">${SVG.court} ${escapeHtml(t.court)}</span>`);
   if (t.stage) pills.push(`<span class="meta-pill stage-pill">${escapeHtml(t.stage)}</span>`);
   if (t.caseNo) pills.push(`<span class="meta-pill">Case No: ${escapeHtml(t.caseNo)}</span>`);
+  const _secConvDrawer = t.section ? convertLegalSectionsSerial(t.section) : null;
   if (t.section) pills.push(`<span class="meta-pill" style="color:var(--primary); font-weight:800;">u/s ${escapeHtml(t.section)}</span>`);
   if (t.policeStation) pills.push(`<span class="meta-pill">PS: ${escapeHtml(t.policeStation)}</span>`);
   if (t.crimeNo) pills.push(`<span class="meta-pill">Cr: ${escapeHtml(t.crimeNo)}</span>`);
@@ -3679,8 +4142,12 @@ function buildCaseCompleteDrawerHtml(t, idPrefix = 'd') {
   const moreDomId = `more_${idPrefix}_${t.id}`;
   const histHtml = histCount ? `<div class="history-box" id="${histDomId}"><b>Proceeding History:</b><br>` + t.history.map(h => `• ${niceDate(h.date)} — ${escapeHtml(h.stage || '')}${h.orderSummary ? ' (' + escapeHtml(h.orderSummary) + ')' : ''}`).join('<br>') + `</div>` : '';
 
+  const secConvDrawerHtml = _secConvDrawer
+    ? `<div class="drawer-sec-conv-strip"><b>⚖️ ${escapeHtml(_secConvDrawer.serialText)}</b><div class="sec-conv-pairs" style="margin-top:4px;">${_secConvDrawer.allDetailed.map(x => `<span class="sec-pair-chip">${escapeHtml(x.src)}→<b>${escapeHtml(x.dst)} ${escapeHtml(x.targetAct)}</b> <small style="color:var(--muted); font-weight:600;">(${escapeHtml((x.desc || '').split('(')[0].trim())})</small></span>`).join('')}</div></div>`
+    : '';
   return `<div style="padding-top:10px;">
     <div class="case-pills" style="margin-top:0;">${pills.join('')}</div>
+    ${secConvDrawerHtml}
     ${feePillHtml}${statsPillHtml}${rsvpDiaryPill}${ordSumHtml}${oppStripHtml}${holBadge}
     ${(t.status === 'disposed' || t.disposed) ? `<div class="order-summary-strip" style="border-left-color:#7C3AED; background:rgba(124,58,237,0.11); margin-bottom:6px;"><b>⚖️ मुकदमा निस्तारित (${escapeHtml(t.disposalType || 'Disposed')}):</b> ${niceDate(t.disposalDate || t.date)}${t.disposalNotes ? '<br>' + escapeHtml(t.disposalNotes) : ''}</div>` : ''}
     <div class="case-dock">
@@ -3723,7 +4190,10 @@ function buildInternationalCaseRowHtml(t, opts = {}) {
   else if (t.date === today) cls = 'today';
 
   const caseNoDisplay = t.caseNo ? highlightMatchHtml(t.caseNo, q) : (t.crimeNo ? 'Cr. ' + highlightMatchHtml(t.crimeNo, q) : `#${String(t.id).slice(-4)}`);
-  const secDisplay = t.section ? `<span class="intl-sec-tag">u/s ${highlightMatchHtml(t.section, q)}</span>` : '';
+  const _secConvRow = t.section ? convertLegalSectionsSerial(t.section) : null;
+  const secDisplay = t.section
+    ? `<span class="intl-sec-tag">u/s ${highlightMatchHtml(t.section, q)}</span>${_secConvRow ? `<span class="intl-sec-conv-tag" title="${escapeHtml(_secConvRow.pairedText)}">⇄ ${escapeHtml(_secConvRow.compactBadge)}</span>` : ''}`
+    : '';
   const dispTag = (t.status === 'disposed' || t.disposed) ? `<span class="disposal-pill">⚖️ ${escapeHtml((t.disposalType || 'Disposed').split('(')[0].trim())}</span>` : '';
   const unreadDot = (Number(t.unreadClientMsgs || 0) > 0 && hasPerm('view_messages')) ? `<span class="unread-dot-badge" style="margin-left:2px;">${t.unreadClientMsgs}</span>` : '';
 
@@ -3864,7 +4334,7 @@ function render7DayCourtPreview() {
           return `<div class="day-mini-case" style="flex-wrap:wrap;">
             <div style="min-width:160px; flex:1; cursor:pointer;" onclick="focusSingleCaseInDiary(${c.id})">
               <div style="font-weight:800; font-size:0.91rem; color:var(--text-strong);">${c.caseNo ? `<span class="intl-caseno-tag" style="margin-right:5px;">${escapeHtml(c.caseNo)}</span>` : ''}${escapeHtml(c.title)}</div>
-              <div style="font-size:0.77rem; color:var(--muted); margin-top:2px;">${[c.court, c.section ? 'u/s ' + c.section : '', c.stage, formatTime12(c.time || '10:30')].filter(Boolean).map(escapeHtml).join(' • ')}</div>
+              <div style="font-size:0.77rem; color:var(--muted); margin-top:2px;">${(() => { const _sc = c.section ? convertLegalSectionsSerial(c.section) : null; return [c.court, c.section ? 'u/s ' + c.section + (_sc ? ' (⇄ ' + _sc.compactBadge + ')' : '') : '', c.stage, formatTime12(c.time || '10:30')].filter(Boolean).map(escapeHtml).join(' • '); })()}</div>
             </div>
             <div style="display:flex; gap:5px; flex-shrink:0; align-items:center;">
               ${hasPerm('act_share_portal') ? `<button type="button" class="btn ${allDone ? 'btn-soft' : (isTomorrow ? 'btn-parchi-glow' : 'btn-wa')} btn-sm" style="padding:5px 10px; min-height:32px; font-size:0.75rem;" onclick="openPeshiParchiModal(${c.id})">🎫 ${parchiLbl}</button>` : ''}
@@ -3967,6 +4437,7 @@ function openAddTaskModal(defaultType = 'court', presetDate = null) {
   refreshSmartDatalists();
   syncSmartTypingBadges();
   onTypeChange(); render7WorkingDayChips('next7WorkdaysChips', 'tDate', 'tDateHolidayWarn');
+  updateLiveSectionConvPreview('tSection', 'tSectionConvPreview');
   openModal('addTaskModal');
 }
 function onTypeChange() { const isC = document.getElementById('tType').value === 'court'; document.getElementById('courtExtraFields').style.display = isC ? 'block' : 'none'; const fEx = document.getElementById('courtFeeExtraAdd'); if (fEx) fEx.style.display = isC ? 'block' : 'none'; }
@@ -4011,7 +4482,7 @@ function openEditTaskModal(id) {
   refreshSmartDatalists();
   syncSmartTypingBadges();
   document.getElementById('edOppName').value = t.oppName || ''; document.getElementById('edOppPhone').value = t.oppPhone || ''; document.getElementById('edOppChamber').value = t.oppChamber || ''; document.getElementById('edOrderSummary').value = t.lastOrderSummary || '';
-  checkDateHolidayBanner('edDate', 'edHolidayWarn'); openModal('editTaskModal');
+  checkDateHolidayBanner('edDate', 'edHolidayWarn'); updateLiveSectionConvPreview('edSection', 'edSectionConvPreview'); openModal('editTaskModal');
 }
 function saveEditTask() {
   if (!requirePerm('act_edit_case')) return;
@@ -4050,7 +4521,7 @@ function openNextDateModal(id) {
   document.getElementById('modalCrimeNo').value = t.crimeNo || '';
   document.getElementById('modalCustomDate').value = getNext7WorkingDays(todayStr(0), false)[0].iso;
   document.getElementById('modalHolidayWarn').innerHTML = '';
-  render7WorkingDayChips('modal7Workdays', 'modalCustomDate', 'modalHolidayWarn'); openModal('nextDateModal');
+  render7WorkingDayChips('modal7Workdays', 'modalCustomDate', 'modalHolidayWarn'); updateLiveSectionConvPreview('modalSection', 'modalSectionConvPreview'); openModal('nextDateModal');
 }
 function confirmNextDate() {
   if (!requirePerm('act_update_date')) return;
@@ -4807,24 +5278,51 @@ async function fetchWithTimeout(url, options = {}, timeoutMs = 14000) {
   try { const res = await fetch(url, { ...options, signal: ctrl.signal }); clearTimeout(timer); return res; }
   catch (e) { clearTimeout(timer); if (e.name === 'AbortError') throw new Error('TIMEOUT'); throw e; }
 }
+async function callGoogleNonStream(modelId, combinedText, extraParts) {
+  const key = cleanKey(settings.apiKey);
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(key)}`;
+  const res = await fetchWithTimeout(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ contents: [{ role: 'user', parts: [...(extraParts || []), { text: combinedText }] }] })
+  }, 25000);
+  if (!res.ok) { let em = ''; try { const j = await res.json(); em = j?.error?.message || ''; } catch (e) {} return { ok: false, status: res.status, errMsg: em }; }
+  const j = await res.json();
+  const parts = j?.candidates?.[0]?.content?.parts || [];
+  const txt = parts.filter(p => p && p.text && !p.thought).map(p => p.text).join('').trim();
+  return { ok: Boolean(txt), status: 200, text: txt, errMsg: txt ? '' : 'Empty response' };
+}
+
 async function streamGoogleModel(modelId, combinedText, extraParts, onChunk) {
   const key = cleanKey(settings.apiKey), url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(key)}`;
-  const res = await fetchWithTimeout(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ role: 'user', parts: [...(extraParts || []), { text: combinedText }] }] }) }, 14000);
+  const res = await fetchWithTimeout(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ role: 'user', parts: [...(extraParts || []), { text: combinedText }] }] }) }, 25000);
   if (!res.ok) { let em = ''; try { const j = await res.json(); em = j?.error?.message || ''; } catch (e) {} return { ok: false, status: res.status, errMsg: em }; }
+  if (!res.body || !res.body.getReader) {
+    const fb = await callGoogleNonStream(modelId, combinedText, extraParts);
+    if (fb.ok && onChunk) onChunk(fb.text);
+    return fb;
+  }
   const reader = res.body.getReader(), decoder = new TextDecoder('utf-8'); let full = '', buf = '';
   while (true) {
     const { done, value } = await reader.read(); if (done) break;
     buf += decoder.decode(value, { stream: true }); const lines = buf.split('\n'); buf = lines.pop();
     for (const ln of lines) { if (!ln.startsWith('data:')) continue; const payload = ln.slice(5).trim(); if (!payload || payload === '[DONE]') continue; try { const parts = JSON.parse(payload)?.candidates?.[0]?.content?.parts || []; for (const p of parts) { if (p.text && !p.thought) { full += p.text; if (onChunk) onChunk(full); } } } catch (e) {} }
   }
-  return { ok: Boolean(full.trim()), status: 200, text: full.trim() };
+  if (!full.trim()) {
+    const fb = await callGoogleNonStream(modelId, combinedText, extraParts);
+    if (fb.ok && onChunk) onChunk(fb.text);
+    return fb;
+  }
+  return { ok: true, status: 200, text: full.trim() };
 }
+
 async function discoverLiveGroqModels(gKey) {
-  const res = await fetchWithTimeout('https://api.groq.com/openai/v1/models', { headers: { 'Authorization': `Bearer ${gKey}` } }, 10000);
+  const res = await fetchWithTimeout('https://api.groq.com/openai/v1/models', { headers: { 'Authorization': `Bearer ${gKey}` } }, 12000);
   if (!res.ok) { let em = ''; try { const j = await res.json(); em = j?.error?.message || ''; } catch (e) {} throw new Error(`Groq Key Error (${res.status}): ${em}`); }
   const ids = ((await res.json()).data || []).map(m => m.id).filter(id => !/whisper|guard|tts|playai|audio|vision|prompt-guard|safeguard/i.test(id));
-  return [...new Set([...ids.filter(i => i.includes('llama-3.1-8b-instant')), ...ids.filter(i => /gpt-oss|llama-4|qwen/i.test(i)), ...ids])];
+  return [...new Set([...ids.filter(i => i.includes('llama-3.3-70b-versatile')), ...ids.filter(i => i.includes('llama-3.1-8b-instant')), ...ids.filter(i => /llama-4|qwen|gpt-oss/i.test(i)), ...ids])];
 }
+
 async function streamGroqCloud(systemText, userPrompt, onChunk) {
   const gKey = cleanKey(settings.groqKey); if (!gKey) return { ok: false, status: 0, errMsg: 'No Groq key.' };
   let modelId = settings.groqModel;
@@ -4833,7 +5331,9 @@ async function streamGroqCloud(systemText, userPrompt, onChunk) {
     if (!live.length) return { ok: false, status: 404, errMsg: 'No active chat models on Groq key.' };
     settings.groqDiscovered = live; settings.groqModel = live[0]; modelId = live[0]; storeSet('sarthi_v3_settings', settings); populateGroqDropdown(live);
   }
-  const res = await fetchWithTimeout('https://api.groq.com/openai/v1/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${gKey}` }, body: JSON.stringify({ model: modelId, stream: true, temperature: 0.25, messages: [{ role: 'system', content: systemText }, { role: 'user', content: userPrompt }] }) }, 14000);
+  // Keep Groq system context safely within free TPM limits so it NEVER fails with HTTP 413!
+  const safeSys = systemText.length > 11500 ? (systemText.slice(0, 11000) + '\n...[truncated for speed]') : systemText;
+  const res = await fetchWithTimeout('https://api.groq.com/openai/v1/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${gKey}` }, body: JSON.stringify({ model: modelId, stream: true, temperature: 0.25, messages: [{ role: 'system', content: safeSys }, { role: 'user', content: userPrompt }] }) }, 20000);
   if (!res.ok) { let em = ''; try { const j = await res.json(); em = j?.error?.message || ''; } catch (e) {} return { ok: false, status: res.status, errMsg: em }; }
   const reader = res.body.getReader(), decoder = new TextDecoder('utf-8'); let full = '', buf = '';
   while (true) {
@@ -4843,29 +5343,49 @@ async function streamGroqCloud(systemText, userPrompt, onChunk) {
   }
   return { ok: Boolean(full.trim()), status: 200, text: full.trim() };
 }
+
 async function callCloudFast(systemText, userPrompt, extraParts = [], onChunk = null) {
   const mode = settings.provider || 'auto', combined = `${systemText}\n\n---\nUSER:\n${userPrompt}`, hasMedia = extraParts && extraParts.length > 0; let errs = [];
   if (mode === 'groq' && !hasMedia) { const gr = await streamGroqCloud(systemText, userPrompt, onChunk); if (gr.ok) return gr.text; throw new Error(`Groq Error (${gr.status}): ${gr.errMsg}`); }
   if (cleanKey(settings.apiKey) && mode !== 'groq') {
-    const chain = [...new Set([getActiveGoogleModel(), 'gemini-flash-latest', ...(settings.discoveredModels || []).filter(m => /flash-latest|3\.8-flash|flash-lite/i.test(m)).slice(0, 2)])];
-    for (const mId of chain) { try { const r = await streamGoogleModel(mId, combined, extraParts, onChunk); if (r.ok) return r.text; errs.push(`${mId} (${r.status})`); if (r.status === 401 || r.status === 403) break; } catch (e) { errs.push(`${mId} (${e.message})`); } }
+    const activeG = getActiveGoogleModel();
+    const chain = [...new Set([
+      ...(activeG && activeG !== 'gemini-3.8-flash' ? [activeG] : []),
+      'gemini-2.5-flash',
+      'gemini-flash-latest',
+      'gemini-2.5-flash-lite',
+      'gemini-2.0-flash',
+      ...(settings.discoveredModels || []).filter(m => /flash/i.test(m)).slice(0, 2)
+    ])];
+    for (const mId of chain) {
+      try {
+        const r = await streamGoogleModel(mId, combined, extraParts, onChunk);
+        if (r.ok) return r.text;
+        errs.push(`${mId} (${r.status}${r.errMsg ? ': ' + r.errMsg.slice(0, 60) : ''})`);
+        if (r.status === 401 || r.status === 403) break;
+      } catch (e) { errs.push(`${mId} (${e.message})`); }
+    }
   }
-  if (cleanKey(settings.groqKey) && !hasMedia) { try { const gr = await streamGroqCloud(systemText, userPrompt, onChunk); if (gr.ok) return gr.text; errs.push(`Groq (${gr.status})`); } catch (e) { errs.push(`Groq (${e.message})`); } }
+  if (cleanKey(settings.groqKey) && !hasMedia) {
+    try { const gr = await streamGroqCloud(systemText, userPrompt, onChunk); if (gr.ok) return gr.text; errs.push(`Groq (${gr.status}${gr.errMsg ? ': ' + gr.errMsg.slice(0, 60) : ''})`); } catch (e) { errs.push(`Groq (${e.message})`); }
+  }
   if (cleanKey(settings.orKey) && !hasMedia) {
-    try {
-      const orRes = await fetchWithTimeout('https://openrouter.ai/api/v1/chat/completions', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${cleanKey(settings.orKey)}` },
-        body: JSON.stringify({ model: 'deepseek/deepseek-chat-v3-0324:free', temperature: 0.25, messages: [{ role: 'system', content: systemText }, { role: 'user', content: userPrompt }] })
-      }, 16000);
-      if (orRes.ok) {
-        const j = await orRes.json();
-        const txt = j?.choices?.[0]?.message?.content || '';
-        if (txt.trim()) { if (onChunk) onChunk(txt.trim()); return txt.trim(); }
-      } else errs.push(`OpenRouter (${orRes.status})`);
-    } catch (e) { errs.push(`OpenRouter (${e.message})`); }
+    for (const orModel of ['deepseek/deepseek-chat-v3-0324:free', 'meta-llama/llama-3.3-70b-instruct:free']) {
+      try {
+        const orRes = await fetchWithTimeout('https://openrouter.ai/api/v1/chat/completions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${cleanKey(settings.orKey)}` },
+          body: JSON.stringify({ model: orModel, temperature: 0.25, messages: [{ role: 'system', content: systemText.slice(0, 14000) }, { role: 'user', content: userPrompt }] })
+        }, 22000);
+        if (orRes.ok) {
+          const j = await orRes.json();
+          const txt = j?.choices?.[0]?.message?.content || '';
+          if (txt.trim()) { if (onChunk) onChunk(txt.trim()); return txt.trim(); }
+        } else errs.push(`OpenRouter (${orRes.status})`);
+      } catch (e) { errs.push(`OpenRouter (${e.message})`); }
+    }
   }
-  throw new Error(`Cloud Engine busy (${errs.join(', ') || 'No key saved'}). Settings → Admin Vault में Free Gemini / Groq Key जोड़ें।`);
+  throw new Error(`Cloud Engine जवाब नहीं दे पाया (${errs.join(' | ') || 'कोई AI Key सेव नहीं'}). ऊपर "🧪 Test AI" या "⚙ AI Key" दबाएँ।`);
 }
 async function autoFindGoogleModel() {
   saveSettings(); const diag = document.getElementById('diagBox'); diag.style.display = 'block';
@@ -4876,7 +5396,7 @@ async function autoFindGoogleModel() {
     if (!res.ok) throw new Error(`Key rejected (HTTP ${res.status})`);
     const live = ((await res.json()).models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.replace('models/', '')).filter(n => n.includes('gemini') && !/embedding|tts|image|vision|audio/i.test(n));
     settings.discoveredModels = live; populateModelDropdown(live);
-    const toTest = [...new Set([...live.filter(m => m === 'gemini-flash-latest'), ...live.filter(m => m === 'gemini-3.8-flash'), ...live.filter(m => m.includes('flash-latest')), ...live.filter(m => m.includes('flash') && !m.includes('2.0') && !m.includes('exp')), ...live])].slice(0, 5);
+    const toTest = [...new Set([...live.filter(m => m === 'gemini-2.5-flash'), ...live.filter(m => m === 'gemini-flash-latest'), ...live.filter(m => m === 'gemini-2.5-flash-lite'), ...live.filter(m => m === 'gemini-2.0-flash'), ...live.filter(m => m.includes('flash') && !m.includes('exp')), ...live])].slice(0, 5);
     let logs = [`${live.length} मॉडल मिले। लाइव जाँच...`]; diag.innerHTML = logs.join('<br>');
     for (const mId of toTest) {
       const r = await streamGoogleModel(mId, 'Reply with OK', [], null);
@@ -4935,7 +5455,7 @@ function buildAiInteractiveCaseCardHtml(c, extraLine = '') {
       <b style="color:var(--text-strong);">${escapeHtml(c.title)}${c.caseNo ? ' (' + escapeHtml(c.caseNo) + ')' : ''}</b>
       ${statusBadge}
     </div>
-    <div style="font-size:0.80rem; color:var(--muted); margin-top:2px;">${[c.court, c.section ? 'u/s ' + c.section : '', c.stage, c.person ? 'पक्षकार: ' + c.person : ''].filter(Boolean).map(escapeHtml).join(' • ')}</div>
+    <div style="font-size:0.80rem; color:var(--muted); margin-top:2px;">${(() => { const _sc = c.section ? convertLegalSectionsSerial(c.section) : null; return [c.court, c.section ? 'u/s ' + c.section + (_sc ? ' [⇄ ' + _sc.compactBadge + ']' : '') : '', c.stage, c.person ? 'पक्षकार: ' + c.person : ''].filter(Boolean).map(escapeHtml).join(' • '); })()}</div>
     ${extraLine ? `<div style="font-size:0.80rem; color:var(--primary); font-weight:700; margin-top:3px;">${escapeHtml(extraLine)}</div>` : ''}
     ${feeLine}
     <div class="ai-mini-actions">
@@ -5120,14 +5640,44 @@ function findBestCaseInQuery(raw) {
 async function tryLocalCommand(text) {
   const raw = (text || '').trim(), low = raw.toLowerCase();
 
-  // 1. Instant IPC <-> BNS / CrPC <-> BNSS / IEA <-> BSA lookup
-  const secMatch = low.match(/\b(ipc|bns|crpc|bnss|iea|bsa)\s*(\d+[a-z]?)\b/i);
-  if (secMatch && raw.length < 95 && !/(केस|मुकदमा|तारीख|जोड़|अपडेट|case|add|update|draft|हाजिरी)/i.test(raw)) {
-    const key = (secMatch[1] + ' ' + secMatch[2]).toLowerCase();
-    const hits = SECTION_CONVERTER.filter(r => `${r[0]} ${r[1]}`.toLowerCase().includes(key));
-    if (hits.length) {
-      const txt = '⚖️ धारा संदर्भ (Instant):\n\n' + hits.map(h => `• ${h[0]}  ⇄  ${h[1]}\n  ${h[2]}`).join('\n\n');
-      return { handled: true, reply: txt, html: escapeHtml(txt).replace(/\n/g, '<br>') };
+  // 1. Instant Multi-Section Serial BNS<->IPC, BNSS<->CrPC & BSA<->IEA Conversion!
+  if (raw.length < 150 && !/(नया केस|जोड़ो|जोड़ दो|डाल दो|अगली तारीख|तारीख.*कर|फीस.*जमा|हाजिरी माफी.*बना|add case|update date)/i.test(raw)) {
+    const serialConv = convertLegalSectionsSerial(raw);
+    if (serialConv && (/(bns|bnss|bsa|ipc|crpc|iea|धारा|कन्वर्जन|पुरानी|नई|convert)/i.test(raw) || serialConv.allDetailed.length >= 2)) {
+      const rowsHtml = serialConv.allDetailed.map((x, idx) =>
+        `<div style="padding:5px 0; border-bottom:1px dashed var(--border);"><b>${idx + 1}. ${escapeHtml(x.srcAct)} ${escapeHtml(x.src)}</b>  ⇄  <b style="color:var(--primary);">${escapeHtml(x.targetAct)} ${escapeHtml(x.dst)}</b><br><small style="color:var(--muted);">${escapeHtml(x.desc || '')}</small></div>`
+      ).join('');
+      const h = `<b>⚖️ क्रमशः धारा कन्वर्जन (Serial Conversion):</b><div class="drawer-sec-conv-strip" style="margin:6px 0;"><b>${escapeHtml(serialConv.serialText)}</b></div>${rowsHtml}`;
+      return { handled: true, reply: `${serialConv.serialText}
+${serialConv.pairedText}`, html: h };
+    }
+  }
+
+  // 1B. General "पिछली तारीख / पिछली तारीखें / पिछली तारीख की अपडेट" query (even when user doesn't specify exact date!)
+  if (/(पिछली\s*तारीख|पिछली\s*पेशी|पुराने\s*केस|previous\s*date|past\s*hearings?|past\s*dates?)/i.test(raw) && !extractQueryDatesFromText(raw).length && !/(कर दो|बदल|जोड़|add|update)/i.test(raw)) {
+    const today = todayStr(0);
+    const pastHits = [];
+    for (const t of tasks.filter(x => x.type === 'court')) {
+      const pastDates = [];
+      if (t.date && t.date < today) pastDates.push(`${niceDate(t.date)} (वर्तमान/पेंडिंग)`);
+      if (Array.isArray(t.history)) {
+        t.history.filter(h => h && h.date && h.date < today).forEach(h => {
+          const lbl = `${niceDate(h.date)}${h.stage ? ' — ' + h.stage : ''}${h.orderSummary ? ' (' + h.orderSummary + ')' : ''}`;
+          if (!pastDates.includes(lbl)) pastDates.push(lbl);
+        });
+      }
+      if (pastDates.length) {
+        const latestPastIso = [t.date < today ? t.date : '', ...(t.history || []).map(h => (h && h.date && h.date < today) ? h.date : '')].filter(Boolean).sort().pop() || '';
+        pastHits.push({ t, pastDates, latestPastIso });
+      }
+    }
+    pastHits.sort((a, b) => b.latestPastIso.localeCompare(a.latestPastIso));
+    const recent14Audit = getAllUnifiedPermanentEvents().filter(e => e.at && e.at.slice(0, 10) <= today).slice(0, 8);
+    if (pastHits.length) {
+      const hdr = `<b>📅 पिछली तारीखों व कार्यवाही का पूरा रिकॉर्ड (${pastHits.length} मुकदमे):</b>`;
+      const cards = pastHits.slice(0, 15).map(p => buildAiInteractiveCaseCardHtml(p.t, 'पिछली तारीखें: ' + p.pastDates.slice(-3).join(' | '))).join('');
+      const auditHtml = recent14Audit.length ? `<div style="font-size:0.79rem; color:var(--muted); margin-top:8px;"><b>📝 हालिया चैंबर लॉग:</b><br>` + recent14Audit.map(a => `• [${fmtShortStamp(a.at)}] ${escapeHtml(a.summary)}`).join('<br>') + `</div>` : '';
+      return { handled: true, reply: `पिछली तारीखों वाले ${pastHits.length} मुकदमे मिले।`, html: hdr + cards + auditHtml };
     }
   }
 
@@ -5367,7 +5917,7 @@ function renderChatHistory() {
   if (!box) return;
   if (!Array.isArray(chatHistory)) chatHistory = [];
   if (!chatHistory.length) {
-    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior (100% Free Instant + Cloud AI)</b> तैयार है।<br><br>आप भूतकाल, वर्तमान या भविष्य — कुछ भी सीधे पूछें या आदेश दें:<br>• <i>"1 दिसंबर 2026 और 2 दिसंबर 2026 को कौन-कौन से मुकदमे लगे थे?"</i><br>• <i>"पिछले 7 दिन में कौन से केस थे?"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर 2026 कर दो"</i><br>• <i>"चैंबर कैश और एक्सपेंस प्राप्त का हिसाब बताओ"</i></div>`;
+    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior v35 (100% Free Instant + Cloud AI)</b> तैयार है।<br><br>आप भूतकाल, वर्तमान या भविष्य — कुछ भी सीधे पूछें या आदेश दें:<br>• <i>"1 दिसंबर 2026 और 2 दिसंबर 2026 को कौन-कौन से मुकदमे लगे थे?"</i><br>• <i>"पिछले 7 दिन में कौन से केस थे?"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर 2026 कर दो"</i><br>• <i>"चैंबर कैश और एक्सपेंस प्राप्त का हिसाब बताओ"</i></div>`;
     return;
   }
   box.innerHTML = chatHistory.map(m => {
@@ -5893,6 +6443,7 @@ document.getElementById('reminderSoundSelect').value = settings.reminderSound ||
 document.getElementById('ghTokenInput').value = settings.ghToken || '';
 if (document.getElementById('waWebhookInput')) document.getElementById('waWebhookInput').value = settings.waWebhookUrl || '';
 initSmartTypingEngine();
+ensureV35ChatSheetDOM();
 syncSmartTypingBadges();
 refreshSmartDatalists();
 toggleCustomModel();
@@ -6017,7 +6568,7 @@ setTimeout(pollAllClientInboxes, 2000);
 
 
 // ============================================================================
-// 22. v34.0 ASSOCIATE ADVOCATE (सहयोगी अधिवक्ता) 100% GRANULAR RBAC & REAL-TIME ENGINE
+// 22. v35.0 ASSOCIATE ADVOCATE (सहयोगी अधिवक्ता) 100% GRANULAR RBAC & REAL-TIME ENGINE
 // ============================================================================
 function makeBlankPerms(val = false) {
   const out = {};
@@ -6291,7 +6842,7 @@ function buildAssociateInviteUrl(assoc) {
   const base = getBaseSiteUrl();
   if (isCloudConfigured() && assoc.gistId) {
     const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-    return `${base}index.html?v=34&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`;
+    return `${base}index.html?v=35&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`;
   }
   return '';
 }
@@ -6397,11 +6948,11 @@ function buildAssociateFilteredPayload(assoc) {
       // Attach pre-built live Client Portal URL ONLY if Associate has act_share_portal!
       if (p.act_share_portal && t.type === 'court') {
         if (t.clientGistId && t.channelId && t.encKey) {
-          clone.clientShareUrl = `${base}client.html?v=34&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+          clone.clientShareUrl = `${base}client.html?v=35&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
         }
         if (p.act_manage_portfolio && t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
           const pf = clientPortfolios[t.portfolioKey];
-          clone.portfolioShareUrl = `${base}client.html?v=34&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+          clone.portfolioShareUrl = `${base}client.html?v=35&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
         }
       }
       // Never expose internal client encryption key unless Associate is allowed to send/view messages or share portals!
@@ -7197,7 +7748,7 @@ function connectAssociateLiveStream() {
     try {
       const uStr = assocCloudParams.user ? `&u=${encodeURIComponent(assocCloudParams.user)}` : '';
       const cStr = assocCloudParams.channelId ? `&c=${encodeURIComponent(assocCloudParams.channelId)}` : '';
-      history.replaceState({}, '', `index.html?v=34&assoc=${encodeURIComponent(assocCloudParams.gistId)}${uStr}${cStr}#ak=${encodeURIComponent(assocCloudParams.encKey)}`);
+      history.replaceState({}, '', `index.html?v=35&assoc=${encodeURIComponent(assocCloudParams.gistId)}${uStr}${cStr}#ak=${encodeURIComponent(assocCloudParams.encKey)}`);
     } catch (e) {}
     await syncAssociateFromCloud(true);
     connectAssociateLiveStream();
@@ -7216,7 +7767,7 @@ function connectAssociateLiveStream() {
 
 
 // ============================================================================
-// 23. v34.0 SMART TYPING ASSIST (AUTO-SPACE AFTER , . + TITLE CASE EVERY WORD)
+// 23. v35.0 SMART TYPING ASSIST (AUTO-SPACE AFTER , . + TITLE CASE EVERY WORD)
 //     + MULTI-CLIENT CONTACTS + 1-CLICK HD PESHI PARCHI DISPATCH ENGINE
 // ============================================================================
 function syncSmartTypingBadges() {
@@ -7757,7 +8308,7 @@ function buildPeshiParchiCanvasDataUrl(t, focusClientName = '') {
   const specs = [
     ['माननीय न्यायालय  (HON\'BLE COURT)', t.court || '-', '#0B3A99'],
     ['मुकदमा सं. / CNR  (CASE NUMBER)', t.caseNo || '-', '#3730A3'],
-    ['संबंधित धारा  (UNDER SECTION)', t.section || 'पत्रावली अनुसार', '#92400E'],
+    ['संबंधित धारा  (UNDER SECTION)', (() => { const _sc = t.section ? convertLegalSectionsSerial(t.section) : null; return t.section ? (_sc ? `${t.section}  [⇄ ${_sc.compactBadge}]` : t.section) : 'पत्रावली अनुसार'; })(), '#92400E'],
     ['थाना व अपराध सं.  (PS / CRIME NO.)', [t.policeStation, t.crimeNo ? 'Cr. ' + t.crimeNo : ''].filter(Boolean).join(' • ') || '-', '#065F46'],
     ['वर्तमान स्तर  (HEARING STAGE)', t.stage || 'पेशी / सुनवाई', '#0F766E'],
     ['पक्षकार / मुवक्किल  (CLIENT)', clientDisp, '#5B21B6']
@@ -7876,10 +8427,10 @@ function getLivePortalLinkForCase(t, autoOpenParchi = false) {
   const pFlag = autoOpenParchi ? '&parchi=1' : '';
   if (t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
     const pf = clientPortfolios[t.portfolioKey];
-    return `${base}client.html?v=34&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
+    return `${base}client.html?v=35&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
   }
   if (t.clientGistId && t.channelId && t.encKey) {
-    return `${base}client.html?v=34&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
+    return `${base}client.html?v=35&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
   }
   if (t.clientShareUrl) return t.clientShareUrl;
   return '';
@@ -8194,7 +8745,7 @@ function openEditFromPeshiParchi() {
 
 
 // ============================================================================
-// 24. v34.0 PRACTICAL INDIAN TRIAL-COURT TOOLS (1-TAP HINDI DRAFTS & MUNSHI LIST)
+// 24. v35.0 PRACTICAL INDIAN TRIAL-COURT TOOLS (1-TAP HINDI DRAFTS & MUNSHI LIST)
 // ============================================================================
 function buildCourtApplicationDraftText(t, kind = 'haziri', customReason = '') {
   const courtName = (t && t.court) ? t.court : 'मुख्य न्यायिक मजिस्ट्रेट (CJM), मुज़फ्फरनगर';

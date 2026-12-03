@@ -1293,7 +1293,7 @@ function isStandaloneMode() {
   return Boolean(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true);
 }
 
-const RUNNING_PORTAL_VERSION = 34;
+const RUNNING_PORTAL_VERSION = 35;
 let _cSwReloaded = false;
 async function checkForSilentAppUpdate(isResume = false) {
   if (_cSwReloaded || !navigator.onLine) return;
@@ -1755,7 +1755,7 @@ function openHearingSlip() {
         <div class="slip-grid">
           <div class="slip-cell"><div class="slip-lbl">माननीय न्यायालय</div><div class="slip-val">${esc(d.court || '-')}</div></div>
           <div class="slip-cell"><div class="slip-lbl">मुकदमा सं. / CNR</div><div class="slip-val">${esc(d.caseNo || '-')}</div></div>
-          <div class="slip-cell"><div class="slip-lbl">संबंधित धारा</div><div class="slip-val" style="color:#B45309;">${esc(d.section || 'पत्रावली अनुसार')}</div></div>
+          <div class="slip-cell"><div class="slip-lbl">संबंधित धारा</div><div class="slip-val" style="color:#B45309;">${esc(d.section || 'पत्रावली अनुसार')}${(() => { const _cv = clientConvertSectionSerial(d.section); return _cv ? `<div style="font-size:0.68rem; color:#047857; margin-top:2px;">⇄ ${esc(_cv)}</div>` : ''; })()}</div></div>
           <div class="slip-cell"><div class="slip-lbl">थाना व अपराध सं.</div><div class="slip-val">${esc(psCrime)}</div></div>
           <div class="slip-cell"><div class="slip-lbl">वर्तमान स्तर</div><div class="slip-val" style="color:#047857;">${esc(d.stage || 'पेशी')}</div></div>
           <div class="slip-cell"><div class="slip-lbl">पक्षकार</div><div class="slip-val">${esc(party)}</div></div>
@@ -2017,6 +2017,42 @@ function analyzeCaseStage(stageText) {
   if (/आरोप|चार्ज|charge|जवाब|ws|written|issues|वाद बिंदु|आपत्ति|जमानत|bail/.test(s)) return { step: 2, meaning: 'पत्रावली पर जवाब / आरोप / जमानत संबंधी आवश्यक विधिक कार्यवाही अधिवक्ता महोदय द्वारा संचालित है।' };
   if (/समन|नोटिस|summon|notice|वारंट|warrant|हाजिरी|appearance|तामीला/.test(s)) return { step: 1, meaning: 'माननीय न्यायालय से पक्षकारों की उपस्थिति / समन तामीला का प्रारंभिक चरण प्रगति पर है।' };
   return { step: 0, meaning: 'आपका मुकदमा माननीय न्यायालय में विधिवत पंजीकृत एवं अधिवक्ता महोदय की प्रत्यक्ष निगरानी में सक्रिय है।' };
+}
+
+
+// v35 CLIENT-SIDE SERIAL BNS→IPC & BNSS→CrPC DISPLAY HELPER (ORIGINAL SECTION UNCHANGED!)
+const CLI_BNS2IPC = {'3(5)':'34','45':'107','49':'109','61(2)':'120B','62':'511','64':'376','64(1)':'376','65':'376AB','70':'376D','70(1)':'376D','74':'354','75':'354A','76':'354B','77':'354C','78':'354D','79':'509','80':'304B','82(1)':'494','85':'498A','86':'498A','87':'366','103':'302','103(1)':'302','105':'304','106':'304A','106(1)':'304A','108':'306','109':'307','109(1)':'307','110':'308','115':'323','115(2)':'323','117':'325','117(2)':'325','118(1)':'324','118(2)':'326','121(1)':'332','121(2)':'333','124(1)':'326A','125':'336/337/338','126(2)':'341','127(2)':'342','131':'352','132':'353','137(2)':'363','140(1)':'364','140(2)':'364A','140(3)':'365','143':'370','189':'143','189(2)':'143','190':'149','191(2)':'147','191(3)':'148','194(2)':'160','196':'153A','221':'186','223':'188','238':'201','274':'272','275':'273','281':'279','299':'295A','303':'379','303(2)':'379','305':'380','306':'381','308':'384','308(2)':'384','309':'392','309(4)':'392','309(6)':'394','310':'395','310(2)':'395','310(3)':'396','311':'397','312':'398','316':'406','316(2)':'406','316(5)':'409','317(2)':'411','318':'420','318(4)':'420','319':'419','324':'427','324(2)':'427','324(4)':'427','326(G)':'436','329(3)':'447','329(4)':'448','331(4)':'457','332(C)':'452','333':'452','336(2)':'465','336(3)':'468','338':'467','340(2)':'471','351':'506','351(2)':'506','351(3)':'506','352':'504','353':'505','356':'499/500'};
+const CLI_BNSS2CRPC = {'35':'41','35(3)':'41A','36':'41B','47':'50','58':'57','94':'91','126':'107','127':'108','128':'109','129':'110','130':'111','135':'116(3)','144':'125','145':'126','147':'128','152':'133','163':'144','164':'145','170':'151','173':'154','173(4)':'156(3)','174':'155','175':'156','175(3)':'156(3)','176':'157','179':'160','180':'161','183':'164','187':'167','189':'169','190':'170','192':'172','193':'173','194':'174','210':'190','215':'195','218':'197','223':'200','225':'202','226':'203','227':'204','228':'205','230':'207','232':'209','233':'210','250':'227','251':'228','262':'239','263':'240','268':'245','348':'311','351':'313','355':'317','358':'319','359':'320','360':'321','379':'340','395':'357','415':'374','419':'378','430':'389','438':'397','442':'401','478':'436','480':'437','482':'438','483':'439','497':'451','503':'457','528':'482'};
+function clientConvertSectionSerial(rawSec) {
+  const s = String(rawSec || '').trim();
+  if (!s) return '';
+  const clauses = s.split(/(?:\s+(?:and|&|with|r\/w|तथा|एवं)\s+|\s*[;|+]\s*)/i).filter(Boolean);
+  const out = [];
+  const detect = (t) => {
+    const l = t.toLowerCase();
+    if (/\bbnss\b|नागरिक सुरक्षा/i.test(l)) return 'BNSS';
+    if (/\bbns\b|न्याय संहिता/i.test(l)) return 'BNS';
+    if (/\b(?:115\(2\)|117\(2\)|118\([12]\)|351\([23]\)|318\(4\)|316\(2\)|303\(2\)|309\(4\)|103\([12]\)|109\(1\)|191\([23]\)|3\(5\)|61\(2\))\b/i.test(t)) return 'BNS';
+    if (/\b(?:173\(4\)|175\(3\)|35\(3\))\b/i.test(t)) return 'BNSS';
+    return null;
+  };
+  const gAct = detect(s);
+  for (const cl of clauses) {
+    const act = detect(cl) || gAct;
+    if (!act) continue;
+    const mp = act === 'BNS' ? CLI_BNS2IPC : CLI_BNSS2CRPC;
+    const tgt = act === 'BNS' ? 'IPC' : 'CrPC';
+    const toks = cl.match(/\b\d{1,3}[A-Za-z]?(?:\([0-9A-Za-z]+\))?\b/g) || [];
+    const mapped = [];
+    for (const tk of toks) {
+      if (/^(18|19|20)\d{2}$/.test(tk)) continue;
+      const u = tk.toUpperCase(), b = u.replace(/\(.*$/, '');
+      const hit = mp[u] || mp[b];
+      if (hit) mapped.push(hit);
+    }
+    if (mapped.length) out.push(`पुरानी ${tgt}: ${mapped.join(', ')} ${tgt}`);
+  }
+  return out.join(' • ');
 }
 
 function isHearingPassed(isoDate) {
@@ -2642,7 +2678,7 @@ function renderClientPortal() {
         <div class="cmd-legal-strip">
           <div class="cmd-spec-box"><div class="cmd-spec-lbl">${T('court')}</div><div class="cmd-spec-val">${esc(d.court || '-')}</div></div>
           <div class="cmd-spec-box"><div class="cmd-spec-lbl">${T('caseNo')}</div><div class="cmd-spec-val">${esc(d.caseNo || '-')}</div></div>
-          <div class="cmd-spec-box"><div class="cmd-spec-lbl">${T('section')}</div><div class="cmd-spec-val" style="color:#1D4ED8;">${esc(d.section || 'पत्रावली अनुसार')}</div></div>
+          <div class="cmd-spec-box"><div class="cmd-spec-lbl">${T('section')}</div><div class="cmd-spec-val" style="color:#1D4ED8;">${esc(d.section || 'पत्रावली अनुसार')}${(() => { const _cv = clientConvertSectionSerial(d.section); return _cv ? `<div style="font-size:0.74rem; color:#047857; margin-top:2px; font-weight:800;">⇄ ${esc(_cv)}</div>` : ''; })()}</div></div>
           <div class="cmd-spec-box"><div class="cmd-spec-lbl">${T('ps')}</div><div class="cmd-spec-val">${esc(d.policeStation || '-')}</div></div>
           <div class="cmd-spec-box"><div class="cmd-spec-lbl">${T('crimeNo')}</div><div class="cmd-spec-val">${esc(d.crimeNo || '-')}</div></div>
           <div class="cmd-spec-box"><div class="cmd-spec-lbl">${T('stage')}</div><div class="cmd-spec-val">${esc(d.stage || 'प्रगति पर')}</div></div>
@@ -2964,7 +3000,7 @@ function bindClient3DAnimations() {
         const uStr = cloudParams.user ? `&u=${encodeURIComponent(cloudParams.user)}` : '';
         const cStr = cloudParams.channelId ? `&c=${encodeURIComponent(cloudParams.channelId)}` : '';
         const kStr = cloudParams.encKey ? `#k=${encodeURIComponent(cloudParams.encKey)}` : '';
-        history.replaceState({}, '', `client.html?v=34&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
+        history.replaceState({}, '', `client.html?v=35&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
       } catch (e) {}
       await fetchLiveCloudCase(false);
       connectRealTimePushStream();

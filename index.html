@@ -39,7 +39,7 @@
 </script>
 <link rel="icon" type="image/png" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-192.png" />
-<link rel="stylesheet" href="style.css?v=34" />
+<link rel="stylesheet" href="style.css?v=35" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -632,6 +632,10 @@
         <input type="checkbox" id="smartTypingToggle" checked onchange="toggleSmartTypingSetting(this.checked)" />
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v35.0</b></span>
+        <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
+      </div>
     </div>
 
     <!-- ASSOCIATE ADVOCATE SELF INFO CARD (VISIBLE ONLY TO ASSOCIATE ADVOCATES) -->
@@ -710,8 +714,10 @@
 
         <label>Primary Model (Recommended: gemini-flash-latest)</label>
         <select id="modelSelect" onchange="toggleCustomModel()">
-          <option value="gemini-flash-latest">gemini-flash-latest (Fast &amp; Reliable)</option>
-          <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+          <option value="gemini-2.5-flash">gemini-2.5-flash (Smartest &amp; Reliable)</option>
+          <option value="gemini-flash-latest">gemini-flash-latest (Auto-Latest Fast)</option>
+          <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Ultra-Fast)</option>
+          <option value="gemini-2.0-flash">gemini-2.0-flash</option>
           <option value="custom">Custom Model ID</option>
         </select>
         <div id="customModelBox" style="display:none;">
@@ -1000,34 +1006,39 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.08rem;">ASR Smart Junior</div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v35</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
-        <button class="btn btn-soft btn-sm" onclick="clearChatHistory()">Clear</button>
-        <button class="btn btn-soft btn-sm" onclick="closeChatSheet()"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg> Close</button>
+        <button type="button" class="btn btn-soft btn-sm" onclick="clearChatHistory()">Clear</button>
+        <button type="button" class="btn btn-soft btn-sm" onclick="closeChatSheet()"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg> Close</button>
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Local Senior Engine: ON • Checking Cloud...</span>
-      <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 9px; font-size:0.72rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
+      <span id="aiBrainBadge">⚡ Local Senior Engine v35: ON</span>
+      <div style="display:flex; gap:5px;">
+        <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
+        <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
+      </div>
     </div>
     <div class="chat-messages" id="chatBox"></div>
     <div class="chat-footer">
-      <div class="chips" style="margin-top:0; margin-bottom:8px;">
-        <button type="button" class="chip" onclick="quickChat('पिछले 7 दिन में कौन-कौन से मुकदमे लगे थे?')">पिछले 7 दिन</button>
+      <div class="chips" style="margin-top:0; margin-bottom:7px;">
+        <button type="button" class="chip" onclick="quickChat('पिछली तारीख के सभी मुकदमे दिखाओ')">पिछली तारीखें</button>
         <button type="button" class="chip" onclick="quickChat('आगामी 7 दिन की कोर्ट सूची दिखाओ')">आगामी 7 दिन</button>
+        <button type="button" class="chip" onclick="quickChat('115(2), 352, 351(2), 109 BNS')">BNS→IPC</button>
+        <button type="button" class="chip" onclick="quickChat('173(4), 187, 482 BNSS')">BNSS→CrPC</button>
         <button type="button" class="chip" onclick="quickChat('चैंबर कैश और एक्सपेंस प्राप्त का हिसाब बताओ')">Chamber Cash</button>
-        <button type="button" class="chip" onclick="quickChat('IPC 420')">IPC 420 → BNS</button>
       </div>
-      <form class="chat-form-row" onsubmit="event.preventDefault(); sendFromSheet();">
+      <div class="chat-form-row">
         <button type="button" class="omni-btn omni-mic" style="border:1px solid var(--border); background:var(--surface-soft);" id="sheetMicBtn" onclick="toggleVoiceRecorder('sheet')" title="Voice Command"><svg class="ico-svg" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 10.5a7 7 0 0 0 14 0"/><path d="M12 17.5V21.5"/><path d="M8.5 21.5h7"/></svg></button>
-        <input type="text" id="sheetChatInput" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." />
-        <button type="submit" class="btn btn-primary btn-sm chat-send-btn" onpointerdown="event.preventDefault(); sendFromSheet();" onclick="event.preventDefault(); sendFromSheet();">Send ➤</button>
-      </form>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">Ready (1-Sec Streaming + Offline Engine).</div>
+        <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendFromSheet();}"></textarea>
+        <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn" onclick="sendFromSheet()">Send ➤</button>
+      </div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v35 तैयार है (Offline Senior Engine + Cloud AI).</div>
     </div>
   </div>
+</div>
 </div>
 
 <!-- ==================== FULL 7-WORKING-DAY SCHEDULE VIEW MODAL ==================== -->
@@ -1123,9 +1134,10 @@
         <button type="button" class="qf-chip" onclick="setFieldVal('tCourt','Tehsildar Jansath')">Tehsildar</button>
       </div>
       <div class="row">
-        <div><label>Under Section / संबंधित धारा</label><input type="text" id="tSection" class="smart-type" list="dlSections" placeholder="e.g., 302 IPC / 103 BNS / 138 NI" /></div>
+        <div><label>Under Section / संबंधित धारा (BNS / BNSS / IPC / CrPC)</label><input type="text" id="tSection" class="smart-type" list="dlSections" placeholder="e.g., 115(2), 352, 351(2) BNS या 173(4) BNSS" oninput="updateLiveSectionConvPreview('tSection','tSectionConvPreview')" /></div>
         <div><label>Stage (स्तर)</label><input type="text" id="tStage" class="smart-type" list="dlStages" placeholder="e.g., Cross / Evidence / Arguments" /></div>
       </div>
+      <div id="tSectionConvPreview" class="sec-conv-box"></div>
       <div class="quick-fill-strip">
         <button type="button" class="qf-chip" onclick="setFieldVal('tStage','Evidence')">Evidence</button>
         <button type="button" class="qf-chip" onclick="setFieldVal('tStage','Cross Examination')">Cross</button>
@@ -1192,8 +1204,9 @@
     <div id="modalHolidayWarn"></div>
     <div class="row">
       <div><label>Next Stage (नया स्तर):</label><input type="text" id="modalStage" class="smart-type" list="dlStages" placeholder="e.g., Cross / Evidence / Argument" /></div>
-      <div><label>Under Section (धारा):</label><input type="text" id="modalSection" class="smart-type" list="dlSections" placeholder="e.g., 302 IPC / 103 BNS" /></div>
+      <div><label>Under Section (धारा):</label><input type="text" id="modalSection" class="smart-type" list="dlSections" placeholder="e.g., 115(2), 352 BNS या 173(4) BNSS" oninput="updateLiveSectionConvPreview('modalSection','modalSectionConvPreview')" /></div>
     </div>
+    <div id="modalSectionConvPreview" class="sec-conv-box"></div>
     <div class="row">
       <div><label>Police Station (थाना):</label><input type="text" id="modalPoliceStation" class="smart-type" list="dlPoliceStations" placeholder="e.g., PS Jansath" /></div>
       <div><label>Crime No. (अपराध संख्या):</label><input type="text" id="modalCrimeNo" placeholder="e.g., 142/2025" /></div>
@@ -1226,9 +1239,10 @@
       <div><label>Case No. / CNR</label><input type="text" id="edCaseNo" class="smart-type" /></div>
     </div>
     <div class="row">
-      <div><label>Under Section / संबंधित धारा</label><input type="text" id="edSection" class="smart-type" list="dlSections" placeholder="e.g., 302 IPC / 103 BNS / 138 NI Act" /></div>
+      <div><label>Under Section / संबंधित धारा (BNS / BNSS / IPC / CrPC)</label><input type="text" id="edSection" class="smart-type" list="dlSections" placeholder="e.g., 115(2), 352, 351(2) BNS या 173(4) BNSS" oninput="updateLiveSectionConvPreview('edSection','edSectionConvPreview')" /></div>
       <div><label>Stage</label><input type="text" id="edStage" class="smart-type" list="dlStages" /></div>
     </div>
+    <div id="edSectionConvPreview" class="sec-conv-box"></div>
     <div class="row">
       <div><label>Police Station / थाना</label><input type="text" id="edPoliceStation" class="smart-type" list="dlPoliceStations" placeholder="e.g., PS Jansath / Civil Lines" /></div>
       <div><label>Crime No. / अपराध संख्या</label><input type="text" id="edCrimeNo" class="smart-type" placeholder="e.g., 142/2025" /></div>
@@ -1654,6 +1668,6 @@
   <button onclick="openTab('settings', this)"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
 </nav>
 
-<script src="app.js?v=34"></script>
+<script src="app.js?v=35"></script>
 </body>
 </html>

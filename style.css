@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ASR SMART JUNIOR — WORLD-CLASS 3D ENTERPRISE DESIGN SYSTEM (v34.0)
+   ASR SMART JUNIOR — WORLD-CLASS 3D ENTERPRISE DESIGN SYSTEM (v35.0)
    Creation Of Rajvardhan And Associates
    - 5 Curated Themes (2 Positive Light + 3 Luxury Dark)
    - Subtle GPU Liquid Aurora Moving Ambient Background
@@ -964,7 +964,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v34.0 QUANTUM CHAMBER OS — NEXT-GEN SPATIAL GLASS, TELEMETRY & FEE BADGES
+   v35.0 QUANTUM CHAMBER OS — NEXT-GEN SPATIAL GLASS, TELEMETRY & FEE BADGES
    ========================================================================== */
 .cmd-telemetry-bar {
   display: flex;
@@ -1070,7 +1070,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v34.0 SOVEREIGN QUANTUM OS — SEPARATED SEARCH vs AI, MULTI-CASE & 20-ACCUSED
+   v35.0 SOVEREIGN QUANTUM OS — SEPARATED SEARCH vs AI, MULTI-CASE & 20-ACCUSED
    ========================================================================== */
 .ai-launch-pill {
   border: none;
@@ -1214,7 +1214,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v34.0 CLARITY & ANALYTICS EDITION — CLEAN TODAY LIST, 7-DAY DATE GROUPS & STATS
+   v35.0 CLARITY & ANALYTICS EDITION — CLEAN TODAY LIST, 7-DAY DATE GROUPS & STATS
    ========================================================================== */
 .today-hero-card {
   border: 1.5px solid var(--primary);
@@ -1320,7 +1320,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v34.0 MASTER EDITION — VOICE NOTES, TRASH, WITNESSES, ANALYTICS & COURT SORT
+   v35.0 MASTER EDITION — VOICE NOTES, TRASH, WITNESSES, ANALYTICS & COURT SORT
    ========================================================================== */
 .court-group-box {
   border: 1px solid var(--border);
@@ -1470,7 +1470,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v34.0 ULTRA-CLARITY EDITION — HOME STATS TAB, READABLE TYPOGRAPHY & LIVE NOTIF BAR
+   v35.0 ULTRA-CLARITY EDITION — HOME STATS TAB, READABLE TYPOGRAPHY & LIVE NOTIF BAR
    ========================================================================== */
 .home-mode-bar {
   display: grid;
@@ -1590,7 +1590,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 .live-feed-item:last-child { border-bottom: none; }
 
 /* ==========================================================================
-   v34.0 ASSOCIATE ADVOCATE RBAC SYSTEM (10+ ASSOCIATES • 26 GRANULAR RIGHTS)
+   v35.0 ASSOCIATE ADVOCATE RBAC SYSTEM (10+ ASSOCIATES • 26 GRANULAR RIGHTS)
    ========================================================================== */
 body.assoc-mode .principal-only { display: none !important; }
 body:not(.assoc-mode) .assoc-only { display: none !important; }
@@ -1753,7 +1753,7 @@ body.assoc-mode .assoc-session-bar { display: flex; }
 }
 
 /* ==========================================================================
-   v34.0 UNIFIED PERMANENT STATISTICS HUB (MASTER + ASSOCIATES + CLIENTS)
+   v35.0 UNIFIED PERMANENT STATISTICS HUB (MASTER + ASSOCIATES + CLIENTS)
    ========================================================================== */
 .stats-actor-bar {
   display: flex;
@@ -1804,7 +1804,7 @@ body.assoc-mode .assoc-session-bar { display: flex; }
 .perm-feed-row:last-child { border-bottom: none; }
 
 /* ==========================================================================
-   v34.0 APEX QUANTUM — INTERNATIONAL COMPACT CASE LIST, INSTANT SEARCH & PESHI PARCHI
+   v35.0 APEX QUANTUM — INTERNATIONAL COMPACT CASE LIST, INSTANT SEARCH & PESHI PARCHI
    ========================================================================== */
 body::before {
   content: '';
@@ -2122,7 +2122,7 @@ mark.srch-hl {
 
 
 /* ==========================================================================
-   v34.0 HIGH-TECH COLORFUL PESHI PARCHI DISPATCH & NEXT-DAY HOME WA CONTROLS
+   v35.0 HIGH-TECH COLORFUL PESHI PARCHI DISPATCH & NEXT-DAY HOME WA CONTROLS
    ========================================================================== */
 .tmrw-day-block {
   border: 1.5px solid var(--primary) !important;
@@ -2176,7 +2176,7 @@ mark.srch-hl {
 
 
 /* ==========================================================================
-   v34.0 TRUE ARCHITECTURAL GLASS ENGINE, 3-COLUMN STATS & DISPOSAL BADGES
+   v35.0 TRUE ARCHITECTURAL GLASS ENGINE, 3-COLUMN STATS & DISPOSAL BADGES
    ========================================================================== */
 body {
   background-image: var(--bg-grad);
@@ -2370,7 +2370,7 @@ body.theme-nebula .disposal-pill {
 }
 
 /* ==========================================================================
-   v34.0 1-CLICK KEYBOARD CHAT SHEET (100dvh), AI SMART ACTION CARDS & 3D GLASS
+   v35.0 1-CLICK KEYBOARD CHAT SHEET (100dvh), AI SMART ACTION CARDS & 3D GLASS
    ========================================================================== */
 .chat-sheet-bg {
   z-index: 95 !important;
@@ -2379,10 +2379,11 @@ body.theme-nebula .disposal-pill {
   -webkit-backdrop-filter: blur(12px) !important;
 }
 .chat-sheet {
-  height: 94dvh !important;
-  max-height: 94dvh !important;
+  height: 94dvh;
+  max-height: 94dvh;
   background: var(--surface-solid, #F7FAFF) !important;
   border-radius: 26px 26px 0 0 !important;
+  transition: height 0.12s ease;
 }
 .chat-messages {
   flex: 1 1 auto !important;
@@ -2448,7 +2449,7 @@ body.theme-nebula .disposal-pill {
 }
 
 /* ==========================================================================
-   v34.0 AI BRAIN TELEMETRY STRIP, COURT DRAFTS SHEET & KEYBOARD-PROOF CHAT
+   v35.0 AI BRAIN TELEMETRY STRIP, COURT DRAFTS SHEET & KEYBOARD-PROOF CHAT
    ========================================================================== */
 .ai-brain-strip {
   display: flex;
@@ -2502,3 +2503,88 @@ body.theme-nebula .disposal-pill {
 .days-left-badge.urgent { background: var(--err-bg); color: var(--danger); border: 1px solid var(--err-border); }
 .days-left-badge.soon   { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); }
 .days-left-badge.calm   { background: var(--ok-bg); color: var(--ok-text); }
+
+/* ==========================================================================
+   v35.0 LIVE BNS↔IPC & BNSS↔CrPC SERIAL CONVERTER BADGES + IME-SAFE CHAT UI
+   ========================================================================== */
+.sec-conv-box {
+  display: none;
+  margin: -6px 0 12px;
+  padding: 9px 12px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(14, 165, 233, 0.13));
+  border: 1.5px solid var(--ok);
+  color: var(--text-strong);
+  font-size: 0.83rem;
+  line-height: 1.5;
+  animation: panelIn 0.16s ease;
+}
+.sec-conv-box.show { display: block; }
+.sec-conv-head {
+  font-weight: 800;
+  color: var(--ok-text);
+  margin-bottom: 3px;
+}
+.sec-conv-pairs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 5px;
+}
+.sec-pair-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--text-strong);
+}
+.sec-pair-chip b { color: var(--primary); }
+.intl-sec-conv-tag {
+  font-size: 0.71rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 7px;
+  background: var(--ok-bg);
+  color: var(--ok-text);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+.drawer-sec-conv-strip {
+  margin: 6px 0 8px;
+  padding: 8px 11px;
+  border-radius: 12px;
+  background: var(--ok-bg);
+  border-left: 3.5px solid var(--ok);
+  font-size: 0.83rem;
+  color: var(--text-strong);
+  line-height: 1.48;
+}
+.chat-form-row textarea {
+  margin: 0 !important;
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  max-height: 110px;
+  resize: none;
+  padding: 10px 13px !important;
+  border-radius: 15px !important;
+  font-size: 0.96rem !important;
+  line-height: 1.38;
+  font-family: inherit;
+}
+.v35-ver-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: var(--primary-grad);
+  color: #FFFFFF;
+  font-size: 0.69rem;
+  font-weight: 800;
+  margin-left: 6px;
+  vertical-align: middle;
+}
