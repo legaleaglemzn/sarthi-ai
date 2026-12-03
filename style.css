@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ASR SMART JUNIOR — WORLD-CLASS 3D ENTERPRISE DESIGN SYSTEM (v35.0)
+   ASR SMART JUNIOR — WORLD-CLASS 3D ENTERPRISE DESIGN SYSTEM (v36.0)
    Creation Of Rajvardhan And Associates
    - 5 Curated Themes (2 Positive Light + 3 Luxury Dark)
    - Subtle GPU Liquid Aurora Moving Ambient Background
@@ -13,245 +13,257 @@
    1. FIVE CURATED WORLD-CLASS THEMES (2 POSITIVE LIGHT + 3 LUXURY DARK)
    -------------------------------------------------------------------------- */
 :root {
-  /* 1. AURORA AZURE GLASS (UPLIFTING MORNING SKY × CRISP SAPPHIRE × AQUA MINT — LIGHT #1 DEFAULT) */
+  /* 1. CRYSTAL SKY LIQUID GLASS (TRANSPARENT CLEAR GLASS OVER LUMINOUS AEGEAN SKY & AQUA SILK — LIGHT #1 DEFAULT) */
   --font-scale: 1;
-  --bg: #D0E5FA;
-  --bg-grad: radial-gradient(ellipse at 12% 4%, rgba(14, 165, 233, 0.44) 0%, transparent 48%),
-             radial-gradient(ellipse at 88% 12%, rgba(59, 130, 246, 0.34) 0%, transparent 46%),
-             radial-gradient(ellipse at 20% 90%, rgba(20, 184, 166, 0.32) 0%, transparent 50%),
-             radial-gradient(ellipse at 86% 86%, rgba(125, 211, 252, 0.38) 0%, transparent 48%),
-             linear-gradient(155deg, #D5E8FC 0%, #C6E0FA 48%, #CBECE9 100%);
-  --orb-1: rgba(14, 165, 233, 0.30);
-  --orb-2: rgba(20, 184, 166, 0.28);
-  --surface: rgba(255, 255, 255, 0.56);
-  --surface-solid: #F4F9FF;
-  --surface-elevated: rgba(255, 255, 255, 0.72);
-  --surface-soft: rgba(255, 255, 255, 0.40);
-  --glass-edge: rgba(255, 255, 255, 0.88);
-  --text: #16243D;
-  --text-strong: #071226;
-  --muted: #3F5778;
-  --border: rgba(255, 255, 255, 0.78);
-  --border-strong: rgba(37, 99, 235, 0.36);
+  --bg: #74B9F5;
+  --bg-grad:
+    radial-gradient(ellipse at 10% 8%, rgba(14, 165, 233, 0.82) 0%, transparent 48%),
+    radial-gradient(ellipse at 90% 12%, rgba(99, 102, 241, 0.56) 0%, transparent 48%),
+    radial-gradient(ellipse at 18% 84%, rgba(20, 184, 166, 0.72) 0%, transparent 50%),
+    radial-gradient(ellipse at 86% 88%, rgba(253, 224, 71, 0.36) 0%, transparent 46%),
+    linear-gradient(148deg, #8EC5FC 0%, #7CD2F4 44%, #8EE3D8 100%);
+  --orb-1: rgba(2, 132, 199, 0.52);
+  --orb-2: rgba(16, 185, 129, 0.46);
 
-  --primary: #1D4ED8;
+  /* GENUINE SEE-THROUGH FROSTED GLASS (36% WHITE OVER RICH VIVID BACKDROP = REAL KAANCH!) */
+  --surface: rgba(255, 255, 255, 0.36);
+  --surface-solid: #EDF6FF;
+  --surface-elevated: rgba(255, 255, 255, 0.52);
+  --surface-soft: rgba(255, 255, 255, 0.24);
+  --glass-edge: rgba(255, 255, 255, 0.84);
+  --text: #0D1E3A;
+  --text-strong: #040D1E;
+  --muted: #243E63;
+  --border: rgba(255, 255, 255, 0.72);
+  --border-strong: rgba(29, 78, 216, 0.38);
+
+  --primary: #1341B8;
   --primary-2: #0284C7;
-  --primary-grad: linear-gradient(135deg, #1E40AF 0%, #2563EB 48%, #06B6D4 100%);
-  --primary-soft: rgba(37, 99, 235, 0.14);
+  --primary-grad: linear-gradient(135deg, #1E3A8A 0%, #2563EB 50%, #0EA5E9 100%);
+  --primary-soft: rgba(255, 255, 255, 0.42);
   --primary-ink: #FFFFFF;
 
-  --accent: #0D9488;
-  --accent-soft: rgba(13, 148, 136, 0.14);
+  --accent: #0F766E;
+  --accent-soft: rgba(20, 184, 166, 0.20);
   --wa: #15803D;
   --ok: #047857;
-  --ok-bg: rgba(16, 185, 129, 0.16);
-  --ok-text: #065F46;
+  --ok-bg: rgba(209, 250, 229, 0.62);
+  --ok-text: #064E3B;
 
-  --danger: #DC2626;
-  --err-bg: rgba(239, 68, 68, 0.12);
-  --err-border: rgba(239, 68, 68, 0.34);
-  --err-text: #991B1B;
+  --danger: #B91C1C;
+  --err-bg: rgba(254, 226, 226, 0.62);
+  --err-border: rgba(220, 38, 38, 0.44);
+  --err-text: #7F1D1D;
 
-  --warn-bg: rgba(245, 158, 11, 0.14);
-  --warn-border: rgba(217, 119, 6, 0.34);
-  --warn-text: #92400E;
+  --warn-bg: rgba(254, 243, 199, 0.62);
+  --warn-border: rgba(217, 119, 6, 0.44);
+  --warn-text: #78350F;
 
-  --shadow-xs: 0 6px 18px rgba(12, 36, 82, 0.08), inset 0 1.5px 0 rgba(255, 255, 255, 0.92);
-  --shadow-sm: 0 14px 36px rgba(12, 36, 82, 0.11), inset 0 1.5px 0 rgba(255, 255, 255, 0.94);
-  --shadow-md: 0 22px 50px rgba(12, 36, 82, 0.15), inset 0 1.5px 0 rgba(255, 255, 255, 0.96);
-  --shadow-lg: 0 30px 68px rgba(12, 36, 82, 0.20), inset 0 1.5px 0 rgba(255, 255, 255, 0.98);
-  --glass-bg: rgba(235, 245, 255, 0.68);
+  --shadow-xs: 0 8px 22px rgba(7, 29, 74, 0.14), inset 0 1.5px 0 rgba(255, 255, 255, 0.90), inset 0 -1px 0 rgba(255, 255, 255, 0.25);
+  --shadow-sm: 0 16px 40px rgba(7, 29, 74, 0.17), inset 0 2px 0 rgba(255, 255, 255, 0.94), inset 0 -1.5px 0 rgba(186, 230, 253, 0.40);
+  --shadow-md: 0 24px 54px rgba(7, 29, 74, 0.22), inset 0 2px 0 rgba(255, 255, 255, 0.96);
+  --shadow-lg: 0 32px 72px rgba(7, 29, 74, 0.28), inset 0 2px 0 rgba(255, 255, 255, 0.98);
+  --glass-bg: rgba(255, 255, 255, 0.42);
   --user-bubble: rgba(219, 234, 254, 0.88);
-  --cal-badge-bg: rgba(255, 255, 255, 0.72);
-  --cal-badge-border: rgba(37, 99, 235, 0.30);
+  --cal-badge-bg: rgba(255, 255, 255, 0.56);
+  --cal-badge-border: rgba(255, 255, 255, 0.88);
 }
 
 body.theme-champagne {
-  /* 2. SUNLIT EMERALD GLASS (VASTU-POSITIVE BOTANICAL JADE × WARM SUNLIT GOLD × CRYSTAL — LIGHT #2) */
-  --bg: #D7EFE6;
-  --bg-grad: radial-gradient(ellipse at 14% 6%, rgba(16, 185, 129, 0.36) 0%, transparent 48%),
-             radial-gradient(ellipse at 86% 14%, rgba(245, 158, 11, 0.30) 0%, transparent 46%),
-             radial-gradient(ellipse at 26% 90%, rgba(20, 184, 166, 0.30) 0%, transparent 48%),
-             linear-gradient(158deg, #E2F5EC 0%, #D4EEE4 48%, #F4EFE0 100%);
-  --orb-1: rgba(16, 185, 129, 0.28);
-  --orb-2: rgba(245, 158, 11, 0.24);
-  --surface: rgba(255, 255, 252, 0.58);
-  --surface-solid: #F7FCF9;
-  --surface-elevated: rgba(255, 255, 252, 0.76);
-  --surface-soft: rgba(255, 255, 252, 0.42);
-  --glass-edge: rgba(255, 255, 255, 0.90);
-  --text: #162E27;
-  --text-strong: #081D17;
-  --muted: #3F6358;
-  --border: rgba(255, 255, 255, 0.82);
-  --border-strong: rgba(5, 150, 105, 0.36);
+  /* 2. EMERALD SILK LIQUID GLASS (VASTU-POSITIVE BOTANICAL EMERALD & MORNING GOLD SILK — LIGHT #2) */
+  --bg: #79D4B5;
+  --bg-grad:
+    radial-gradient(ellipse at 12% 8%, rgba(16, 185, 129, 0.78) 0%, transparent 48%),
+    radial-gradient(ellipse at 88% 14%, rgba(245, 158, 11, 0.52) 0%, transparent 48%),
+    radial-gradient(ellipse at 22% 88%, rgba(13, 148, 136, 0.68) 0%, transparent 50%),
+    linear-gradient(150deg, #86DFC4 0%, #9EE2D0 46%, #F3DFB4 100%);
+  --orb-1: rgba(5, 150, 105, 0.46);
+  --orb-2: rgba(245, 158, 11, 0.40);
 
-  --primary: #047857;
+  --surface: rgba(255, 255, 255, 0.38);
+  --surface-solid: #EFFBF6;
+  --surface-elevated: rgba(255, 255, 255, 0.54);
+  --surface-soft: rgba(255, 255, 255, 0.25);
+  --glass-edge: rgba(255, 255, 255, 0.86);
+  --text: #0C2820;
+  --text-strong: #041611;
+  --muted: #1E4D40;
+  --border: rgba(255, 255, 255, 0.76);
+  --border-strong: rgba(4, 120, 87, 0.40);
+
+  --primary: #046C4E;
   --primary-2: #0D9488;
   --primary-grad: linear-gradient(135deg, #065F46 0%, #059669 52%, #D97706 100%);
-  --primary-soft: rgba(5, 150, 105, 0.14);
+  --primary-soft: rgba(255, 255, 255, 0.44);
   --primary-ink: #FFFFFF;
 
   --accent: #B45309;
-  --accent-soft: rgba(217, 119, 6, 0.14);
+  --accent-soft: rgba(245, 158, 11, 0.22);
   --ok: #047857;
-  --ok-bg: rgba(16, 185, 129, 0.16);
-  --ok-text: #065F46;
-  --danger: #DC2626;
-  --err-bg: rgba(220, 38, 38, 0.11);
-  --err-border: rgba(220, 38, 38, 0.32);
-  --err-text: #991B1B;
-  --warn-bg: rgba(245, 158, 11, 0.15);
-  --warn-border: rgba(217, 119, 6, 0.36);
-  --warn-text: #92400E;
+  --ok-bg: rgba(209, 250, 229, 0.64);
+  --ok-text: #064E3B;
+  --danger: #B91C1C;
+  --err-bg: rgba(254, 226, 226, 0.62);
+  --err-border: rgba(220, 38, 38, 0.42);
+  --err-text: #7F1D1D;
+  --warn-bg: rgba(254, 243, 199, 0.64);
+  --warn-border: rgba(217, 119, 6, 0.44);
+  --warn-text: #78350F;
 
-  --glass-bg: rgba(236, 250, 244, 0.70);
-  --user-bubble: rgba(209, 250, 229, 0.86);
-  --cal-badge-bg: rgba(255, 255, 252, 0.78);
-  --cal-badge-border: rgba(5, 150, 105, 0.32);
+  --glass-bg: rgba(255, 255, 255, 0.44);
+  --user-bubble: rgba(209, 250, 229, 0.88);
+  --cal-badge-bg: rgba(255, 255, 255, 0.58);
+  --cal-badge-border: rgba(255, 255, 255, 0.88);
 }
 
 body.theme-quantum {
-  /* 3. LOTUS DAWN GLASS (POSITIVE SUNRISE PEACH × LAVENDER MIST × ROYAL INDIGO — LIGHT #3) */
-  --bg: #E5E0FA;
-  --bg-grad: radial-gradient(ellipse at 12% 8%, rgba(251, 146, 60, 0.32) 0%, transparent 46%),
-             radial-gradient(ellipse at 86% 12%, rgba(129, 140, 248, 0.36) 0%, transparent 48%),
-             radial-gradient(ellipse at 52% 92%, rgba(244, 114, 182, 0.24) 0%, transparent 48%),
-             linear-gradient(156deg, #FCEFE6 0%, #E9E6FA 52%, #E1ECFC 100%);
-  --orb-1: rgba(99, 102, 241, 0.26);
-  --orb-2: rgba(251, 146, 60, 0.24);
-  --surface: rgba(255, 255, 255, 0.58);
-  --surface-solid: #FBF9FF;
-  --surface-elevated: rgba(255, 255, 255, 0.76);
-  --surface-soft: rgba(255, 255, 255, 0.42);
-  --glass-edge: rgba(255, 255, 255, 0.90);
-  --text: #221D3A;
-  --text-strong: #100C24;
-  --muted: #564F78;
-  --border: rgba(255, 255, 255, 0.84);
-  --border-strong: rgba(79, 70, 229, 0.36);
+  /* 3. IVORY PEARL SUNRISE GLASS (WARM SUNRISE PEACH × LAVENDER SILK × ROYAL INDIGO — LIGHT #3) */
+  --bg: #C4B5FD;
+  --bg-grad:
+    radial-gradient(ellipse at 12% 8%, rgba(251, 146, 60, 0.64) 0%, transparent 48%),
+    radial-gradient(ellipse at 88% 12%, rgba(99, 102, 241, 0.64) 0%, transparent 48%),
+    radial-gradient(ellipse at 50% 90%, rgba(244, 114, 182, 0.52) 0%, transparent 50%),
+    linear-gradient(152deg, #FBD3B6 0%, #CFC7FA 52%, #A9D3FC 100%);
+  --orb-1: rgba(99, 102, 241, 0.44);
+  --orb-2: rgba(249, 115, 22, 0.40);
 
-  --primary: #4338CA;
+  --surface: rgba(255, 255, 255, 0.38);
+  --surface-solid: #F7F4FF;
+  --surface-elevated: rgba(255, 255, 255, 0.54);
+  --surface-soft: rgba(255, 255, 255, 0.25);
+  --glass-edge: rgba(255, 255, 255, 0.86);
+  --text: #1B1536;
+  --text-strong: #0B081F;
+  --muted: #3F3766;
+  --border: rgba(255, 255, 255, 0.78);
+  --border-strong: rgba(67, 56, 202, 0.40);
+
+  --primary: #3730A3;
   --primary-2: #7C3AED;
-  --primary-grad: linear-gradient(135deg, #3730A3 0%, #6366F1 52%, #EC4899 100%);
-  --primary-soft: rgba(99, 102, 241, 0.14);
+  --primary-grad: linear-gradient(135deg, #3730A3 0%, #6366F1 50%, #EC4899 100%);
+  --primary-soft: rgba(255, 255, 255, 0.44);
   --primary-ink: #FFFFFF;
 
   --accent: #C2410C;
-  --accent-soft: rgba(234, 88, 12, 0.13);
-  --ok: #0D9488;
-  --ok-bg: rgba(13, 148, 136, 0.15);
-  --ok-text: #0F524C;
-  --danger: #DC2626;
-  --err-bg: rgba(220, 38, 38, 0.11);
-  --err-border: rgba(220, 38, 38, 0.32);
-  --err-text: #991B1B;
-  --warn-bg: rgba(245, 158, 11, 0.14);
-  --warn-border: rgba(217, 119, 6, 0.34);
-  --warn-text: #92400E;
+  --accent-soft: rgba(234, 88, 12, 0.18);
+  --ok: #047857;
+  --ok-bg: rgba(209, 250, 229, 0.64);
+  --ok-text: #064E3B;
+  --danger: #B91C1C;
+  --err-bg: rgba(254, 226, 226, 0.62);
+  --err-border: rgba(220, 38, 38, 0.42);
+  --err-text: #7F1D1D;
+  --warn-bg: rgba(254, 243, 199, 0.64);
+  --warn-border: rgba(217, 119, 6, 0.42);
+  --warn-text: #78350F;
 
-  --glass-bg: rgba(247, 243, 255, 0.70);
-  --user-bubble: rgba(224, 231, 255, 0.88);
-  --cal-badge-bg: rgba(255, 255, 255, 0.78);
-  --cal-badge-border: rgba(99, 102, 241, 0.34);
+  --glass-bg: rgba(255, 255, 255, 0.44);
+  --user-bubble: rgba(224, 231, 255, 0.90);
+  --cal-badge-bg: rgba(255, 255, 255, 0.58);
+  --cal-badge-border: rgba(255, 255, 255, 0.88);
 }
 
 body.theme-midnight {
-  /* 4. SAPPHIRE VELVET NIGHT (JEWEL OCEANIC NIGHT GLASS × LUMINOUS AQUA-CYAN — DARK/NIGHT #1) */
-  --bg: #071326;
-  --bg-grad: radial-gradient(ellipse at 14% 6%, rgba(56, 189, 248, 0.32) 0%, transparent 46%),
-             radial-gradient(ellipse at 88% 18%, rgba(99, 102, 241, 0.28) 0%, transparent 46%),
-             radial-gradient(ellipse at 45% 94%, rgba(20, 184, 166, 0.24) 0%, transparent 48%),
-             linear-gradient(164deg, #0A1B36 0%, #071225 56%, #091A30 100%);
-  --orb-1: rgba(56, 189, 248, 0.28);
-  --orb-2: rgba(45, 212, 191, 0.24);
-  --surface: rgba(14, 29, 56, 0.58);
-  --surface-solid: #0C1A33;
-  --surface-elevated: rgba(20, 40, 74, 0.72);
+  /* 4. SAPPHIRE SMOKED CRYSTAL GLASS (DEEP OCEANIC SAPPHIRE × LUMINOUS ICE-AQUA — DARK #1) */
+  --bg: #051229;
+  --bg-grad:
+    radial-gradient(ellipse at 14% 8%, rgba(14, 165, 233, 0.56) 0%, transparent 48%),
+    radial-gradient(ellipse at 86% 18%, rgba(99, 102, 241, 0.50) 0%, transparent 48%),
+    radial-gradient(ellipse at 32% 88%, rgba(20, 184, 166, 0.46) 0%, transparent 50%),
+    linear-gradient(158deg, #061A3D 0%, #092654 48%, #072A40 100%);
+  --orb-1: rgba(56, 189, 248, 0.48);
+  --orb-2: rgba(45, 212, 191, 0.42);
+
+  /* ULTRA-TRANSPARENT 11% SMOKED CRYSTAL GLASS */
+  --surface: rgba(255, 255, 255, 0.11);
+  --surface-solid: #0A1B38;
+  --surface-elevated: rgba(255, 255, 255, 0.17);
   --surface-soft: rgba(255, 255, 255, 0.08);
-  --glass-edge: rgba(186, 230, 253, 0.24);
-  --text: #EAF3FC;
+  --glass-edge: rgba(186, 230, 253, 0.42);
+  --text: #F0F7FF;
   --text-strong: #FFFFFF;
-  --muted: #9BB4D2;
-  --border: rgba(186, 230, 253, 0.18);
-  --border-strong: rgba(56, 189, 248, 0.48);
+  --muted: #B6D0EC;
+  --border: rgba(186, 230, 253, 0.28);
+  --border-strong: rgba(56, 189, 248, 0.56);
 
   --primary: #38BDF8;
   --primary-2: #2DD4BF;
   --primary-grad: linear-gradient(135deg, #0284C7 0%, #2563EB 48%, #14B8A6 100%);
-  --primary-soft: rgba(56, 189, 248, 0.18);
+  --primary-soft: rgba(56, 189, 248, 0.22);
   --primary-ink: #FFFFFF;
 
   --accent: #2DD4BF;
-  --accent-soft: rgba(45, 212, 191, 0.16);
+  --accent-soft: rgba(45, 212, 191, 0.20);
   --ok: #34D399;
-  --ok-bg: rgba(16, 185, 129, 0.18);
+  --ok-bg: rgba(16, 185, 129, 0.22);
   --ok-text: #A7F3D0;
   --danger: #FB7185;
-  --err-bg: rgba(251, 113, 133, 0.15);
-  --err-border: rgba(251, 113, 133, 0.36);
+  --err-bg: rgba(251, 113, 133, 0.18);
+  --err-border: rgba(251, 113, 133, 0.42);
   --err-text: #FECDD3;
-  --warn-bg: rgba(251, 191, 36, 0.15);
-  --warn-border: rgba(251, 191, 36, 0.36);
+  --warn-bg: rgba(251, 191, 36, 0.18);
+  --warn-border: rgba(251, 191, 36, 0.42);
   --warn-text: #FDE68A;
 
-  --shadow-xs: 0 6px 18px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  --shadow-sm: 0 16px 38px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-  --shadow-md: 0 24px 54px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-  --shadow-lg: 0 32px 72px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.20);
-  --glass-bg: rgba(8, 20, 42, 0.72);
-  --user-bubble: rgba(2, 132, 199, 0.36);
-  --cal-badge-bg: rgba(255, 255, 255, 0.09);
-  --cal-badge-border: rgba(56, 189, 248, 0.38);
+  --shadow-xs: 0 8px 22px rgba(0, 0, 0, 0.34), inset 0 1.5px 0 rgba(255, 255, 255, 0.26);
+  --shadow-sm: 0 18px 42px rgba(0, 0, 0, 0.42), inset 0 1.5px 0 rgba(255, 255, 255, 0.30);
+  --shadow-md: 0 26px 58px rgba(0, 0, 0, 0.52), inset 0 1.5px 0 rgba(255, 255, 255, 0.34);
+  --shadow-lg: 0 34px 76px rgba(0, 0, 0, 0.64), inset 0 1.5px 0 rgba(255, 255, 255, 0.38);
+  --glass-bg: rgba(7, 23, 52, 0.56);
+  --user-bubble: rgba(2, 132, 199, 0.42);
+  --cal-badge-bg: rgba(255, 255, 255, 0.12);
+  --cal-badge-border: rgba(186, 230, 253, 0.42);
 }
 
 body.theme-nebula {
-  /* 5. OBSIDIAN CHAMPAGNE GOLD (WARM ROYAL ESPRESSO-SLATE × RADIANT GOLD × EMERALD — DARK/NIGHT #2) */
-  --bg: #121116;
-  --bg-grad: radial-gradient(ellipse at 14% 6%, rgba(245, 196, 81, 0.24) 0%, transparent 46%),
-             radial-gradient(ellipse at 86% 22%, rgba(16, 185, 129, 0.22) 0%, transparent 46%),
-             radial-gradient(ellipse at 50% 94%, rgba(244, 114, 182, 0.16) 0%, transparent 48%),
-             linear-gradient(166deg, #1B1822 0%, #111017 56%, #161820 100%);
-  --orb-1: rgba(245, 196, 81, 0.22);
-  --orb-2: rgba(52, 211, 153, 0.18);
-  --surface: rgba(30, 28, 38, 0.62);
-  --surface-solid: #191721;
-  --surface-elevated: rgba(40, 37, 50, 0.76);
-  --surface-soft: rgba(255, 255, 255, 0.07);
-  --glass-edge: rgba(253, 224, 71, 0.22);
-  --text: #F2EFF7;
-  --text-strong: #FFFFFF;
-  --muted: #B0A9C2;
-  --border: rgba(253, 224, 71, 0.16);
-  --border-strong: rgba(245, 196, 81, 0.46);
+  /* 5. OBSIDIAN GOLD SMOKED CRYSTAL GLASS (ROYAL OBSIDIAN × CHAMPAGNE GOLD × EMERALD — DARK #2) */
+  --bg: #110E1A;
+  --bg-grad:
+    radial-gradient(ellipse at 14% 8%, rgba(245, 196, 81, 0.42) 0%, transparent 48%),
+    radial-gradient(ellipse at 86% 20%, rgba(16, 185, 129, 0.36) 0%, transparent 48%),
+    radial-gradient(ellipse at 50% 90%, rgba(236, 72, 153, 0.26) 0%, transparent 50%),
+    linear-gradient(160deg, #1E182B 0%, #151220 50%, #162028 100%);
+  --orb-1: rgba(245, 196, 81, 0.38);
+  --orb-2: rgba(52, 211, 153, 0.34);
 
-  --primary: #F7C95C;
-  --primary-2: #FBBF24;
+  --surface: rgba(255, 255, 255, 0.10);
+  --surface-solid: #181424;
+  --surface-elevated: rgba(255, 255, 255, 0.16);
+  --surface-soft: rgba(255, 255, 255, 0.07);
+  --glass-edge: rgba(253, 224, 71, 0.38);
+  --text: #F7F4FC;
+  --text-strong: #FFFFFF;
+  --muted: #CAC2DB;
+  --border: rgba(253, 224, 71, 0.26);
+  --border-strong: rgba(245, 196, 81, 0.54);
+
+  --primary: #FCD34D;
+  --primary-2: #F59E0B;
   --primary-grad: linear-gradient(135deg, #B45309 0%, #D97706 48%, #F59E0B 100%);
-  --primary-soft: rgba(247, 201, 92, 0.17);
+  --primary-soft: rgba(252, 211, 77, 0.20);
   --primary-ink: #FFFFFF;
 
   --accent: #34D399;
-  --accent-soft: rgba(52, 211, 153, 0.16);
+  --accent-soft: rgba(52, 211, 153, 0.18);
   --ok: #34D399;
-  --ok-bg: rgba(16, 185, 129, 0.17);
+  --ok-bg: rgba(16, 185, 129, 0.22);
   --ok-text: #A7F3D0;
   --danger: #FB7185;
-  --err-bg: rgba(251, 113, 133, 0.15);
-  --err-border: rgba(251, 113, 133, 0.36);
+  --err-bg: rgba(251, 113, 133, 0.18);
+  --err-border: rgba(251, 113, 133, 0.42);
   --err-text: #FECDD3;
-  --warn-bg: rgba(247, 201, 92, 0.16);
-  --warn-border: rgba(247, 201, 92, 0.36);
-  --warn-text: #FDE68A;
+  --warn-bg: rgba(252, 211, 77, 0.20);
+  --warn-border: rgba(252, 211, 77, 0.44);
+  --warn-text: #FEF08A;
 
-  --shadow-xs: 0 6px 18px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.11);
-  --shadow-sm: 0 16px 38px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.13);
-  --shadow-md: 0 24px 54px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-  --shadow-lg: 0 32px 72px rgba(0, 0, 0, 0.70), inset 0 1px 0 rgba(255, 255, 255, 0.17);
-  --glass-bg: rgba(19, 17, 26, 0.76);
-  --user-bubble: rgba(217, 119, 6, 0.28);
-  --cal-badge-bg: rgba(255, 255, 255, 0.08);
-  --cal-badge-border: rgba(247, 201, 92, 0.38);
+  --shadow-xs: 0 8px 22px rgba(0, 0, 0, 0.36), inset 0 1.5px 0 rgba(255, 255, 255, 0.22);
+  --shadow-sm: 0 18px 42px rgba(0, 0, 0, 0.46), inset 0 1.5px 0 rgba(255, 255, 255, 0.26);
+  --shadow-md: 0 26px 58px rgba(0, 0, 0, 0.56), inset 0 1.5px 0 rgba(255, 255, 255, 0.30);
+  --shadow-lg: 0 34px 76px rgba(0, 0, 0, 0.68), inset 0 1.5px 0 rgba(255, 255, 255, 0.34);
+  --glass-bg: rgba(20, 16, 32, 0.62);
+  --user-bubble: rgba(217, 119, 6, 0.34);
+  --cal-badge-bg: rgba(255, 255, 255, 0.11);
+  --cal-badge-border: rgba(253, 224, 71, 0.42);
 }
 
 /* --------------------------------------------------------------------------
@@ -964,7 +976,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v35.0 QUANTUM CHAMBER OS — NEXT-GEN SPATIAL GLASS, TELEMETRY & FEE BADGES
+   v36.0 QUANTUM CHAMBER OS — NEXT-GEN SPATIAL GLASS, TELEMETRY & FEE BADGES
    ========================================================================== */
 .cmd-telemetry-bar {
   display: flex;
@@ -1070,7 +1082,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v35.0 SOVEREIGN QUANTUM OS — SEPARATED SEARCH vs AI, MULTI-CASE & 20-ACCUSED
+   v36.0 SOVEREIGN QUANTUM OS — SEPARATED SEARCH vs AI, MULTI-CASE & 20-ACCUSED
    ========================================================================== */
 .ai-launch-pill {
   border: none;
@@ -1214,7 +1226,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v35.0 CLARITY & ANALYTICS EDITION — CLEAN TODAY LIST, 7-DAY DATE GROUPS & STATS
+   v36.0 CLARITY & ANALYTICS EDITION — CLEAN TODAY LIST, 7-DAY DATE GROUPS & STATS
    ========================================================================== */
 .today-hero-card {
   border: 1.5px solid var(--primary);
@@ -1320,7 +1332,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v35.0 MASTER EDITION — VOICE NOTES, TRASH, WITNESSES, ANALYTICS & COURT SORT
+   v36.0 MASTER EDITION — VOICE NOTES, TRASH, WITNESSES, ANALYTICS & COURT SORT
    ========================================================================== */
 .court-group-box {
   border: 1px solid var(--border);
@@ -1470,7 +1482,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v35.0 ULTRA-CLARITY EDITION — HOME STATS TAB, READABLE TYPOGRAPHY & LIVE NOTIF BAR
+   v36.0 ULTRA-CLARITY EDITION — HOME STATS TAB, READABLE TYPOGRAPHY & LIVE NOTIF BAR
    ========================================================================== */
 .home-mode-bar {
   display: grid;
@@ -1590,7 +1602,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 .live-feed-item:last-child { border-bottom: none; }
 
 /* ==========================================================================
-   v35.0 ASSOCIATE ADVOCATE RBAC SYSTEM (10+ ASSOCIATES • 26 GRANULAR RIGHTS)
+   v36.0 ASSOCIATE ADVOCATE RBAC SYSTEM (10+ ASSOCIATES • 26 GRANULAR RIGHTS)
    ========================================================================== */
 body.assoc-mode .principal-only { display: none !important; }
 body:not(.assoc-mode) .assoc-only { display: none !important; }
@@ -1753,7 +1765,7 @@ body.assoc-mode .assoc-session-bar { display: flex; }
 }
 
 /* ==========================================================================
-   v35.0 UNIFIED PERMANENT STATISTICS HUB (MASTER + ASSOCIATES + CLIENTS)
+   v36.0 UNIFIED PERMANENT STATISTICS HUB (MASTER + ASSOCIATES + CLIENTS)
    ========================================================================== */
 .stats-actor-bar {
   display: flex;
@@ -1804,7 +1816,7 @@ body.assoc-mode .assoc-session-bar { display: flex; }
 .perm-feed-row:last-child { border-bottom: none; }
 
 /* ==========================================================================
-   v35.0 APEX QUANTUM — INTERNATIONAL COMPACT CASE LIST, INSTANT SEARCH & PESHI PARCHI
+   v36.0 APEX QUANTUM — INTERNATIONAL COMPACT CASE LIST, INSTANT SEARCH & PESHI PARCHI
    ========================================================================== */
 body::before {
   content: '';
@@ -2122,7 +2134,7 @@ mark.srch-hl {
 
 
 /* ==========================================================================
-   v35.0 HIGH-TECH COLORFUL PESHI PARCHI DISPATCH & NEXT-DAY HOME WA CONTROLS
+   v36.0 HIGH-TECH COLORFUL PESHI PARCHI DISPATCH & NEXT-DAY HOME WA CONTROLS
    ========================================================================== */
 .tmrw-day-block {
   border: 1.5px solid var(--primary) !important;
@@ -2176,7 +2188,7 @@ mark.srch-hl {
 
 
 /* ==========================================================================
-   v35.0 TRUE ARCHITECTURAL GLASS ENGINE, 3-COLUMN STATS & DISPOSAL BADGES
+   v36.0 TRUE ARCHITECTURAL GLASS ENGINE, 3-COLUMN STATS & DISPOSAL BADGES
    ========================================================================== */
 body {
   background-image: var(--bg-grad);
@@ -2370,7 +2382,7 @@ body.theme-nebula .disposal-pill {
 }
 
 /* ==========================================================================
-   v35.0 1-CLICK KEYBOARD CHAT SHEET (100dvh), AI SMART ACTION CARDS & 3D GLASS
+   v36.0 1-CLICK KEYBOARD CHAT SHEET (100dvh), AI SMART ACTION CARDS & 3D GLASS
    ========================================================================== */
 .chat-sheet-bg {
   z-index: 95 !important;
@@ -2449,7 +2461,7 @@ body.theme-nebula .disposal-pill {
 }
 
 /* ==========================================================================
-   v35.0 AI BRAIN TELEMETRY STRIP, COURT DRAFTS SHEET & KEYBOARD-PROOF CHAT
+   v36.0 AI BRAIN TELEMETRY STRIP, COURT DRAFTS SHEET & KEYBOARD-PROOF CHAT
    ========================================================================== */
 .ai-brain-strip {
   display: flex;
@@ -2505,7 +2517,7 @@ body.theme-nebula .disposal-pill {
 .days-left-badge.calm   { background: var(--ok-bg); color: var(--ok-text); }
 
 /* ==========================================================================
-   v35.0 LIVE BNS↔IPC & BNSS↔CrPC SERIAL CONVERTER BADGES + IME-SAFE CHAT UI
+   v36.0 LIVE BNS↔IPC & BNSS↔CrPC SERIAL CONVERTER BADGES + IME-SAFE CHAT UI
    ========================================================================== */
 .sec-conv-box {
   display: none;
@@ -2587,4 +2599,152 @@ body.theme-nebula .disposal-pill {
   font-weight: 800;
   margin-left: 6px;
   vertical-align: middle;
+}
+
+/* ==========================================================================
+   v36.0 REAL LIQUID CRYSTAL GLASS OPTICS + ULTRA-COMPACT CASES TABLE VIEW
+   ========================================================================== */
+/* Crisp geometric architectural glass facet lines behind the cards so REAL glass refraction is immediately visible! */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    repeating-linear-gradient(125deg, rgba(255,255,255,0.14) 0px, rgba(255,255,255,0.14) 1px, transparent 1px, transparent 68px),
+    repeating-linear-gradient(35deg, rgba(255,255,255,0.08) 0px, rgba(255,255,255,0.08) 1px, transparent 1px, transparent 92px);
+  opacity: 0.72;
+}
+.card, .kpi-box, .cmd-telemetry-bar, .home-mode-bar, .day-group-block {
+  backdrop-filter: blur(20px) saturate(210%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(210%) !important;
+  position: relative;
+}
+/* Subtle diagonal mirror-glass specular highlight across every card */
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(132deg, rgba(255,255,255,0.30) 0%, rgba(255,255,255,0.04) 28%, rgba(255,255,255,0.12) 48%, transparent 56%, rgba(255,255,255,0.08) 100%);
+}
+.card > * { position: relative; z-index: 1; }
+
+/* ULTRA-COMPACT GLASS CASES TABLE (12–15 CASES VISIBLE AT ONCE — MINIMAL SCROLLING!) */
+.case-tbl-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 16px;
+  border: 1.5px solid var(--glass-edge, var(--border));
+  background: var(--surface-soft);
+  box-shadow: var(--shadow-xs);
+}
+.case-compact-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+.case-compact-table thead th {
+  text-align: left;
+  padding: 8px 8px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--primary);
+  background: var(--surface-elevated);
+  border-bottom: 1.5px solid var(--border-strong);
+  white-space: nowrap;
+}
+.case-compact-table tbody tr.case-tbl-row {
+  cursor: pointer;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.14s ease;
+}
+.case-compact-table tbody tr.case-tbl-row:hover,
+.case-compact-table tbody tr.case-tbl-row.is-open {
+  background: var(--primary-soft);
+}
+.case-compact-table tbody tr.case-tbl-row.demand-red {
+  background: var(--err-bg);
+}
+.case-compact-table tbody tr.case-tbl-row.disposed-case {
+  opacity: 0.88;
+}
+.case-compact-table tbody td {
+  padding: 7px 7px;
+  vertical-align: middle;
+  line-height: 1.28;
+}
+.tbl-sno {
+  width: 28px;
+  text-align: center;
+  font-weight: 800;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+.tbl-date-cell {
+  white-space: nowrap;
+  font-family: 'Sora', sans-serif;
+  font-weight: 800;
+  font-size: 0.77rem;
+  color: var(--text-strong);
+}
+.tbl-title-cell {
+  font-weight: 800;
+  color: var(--text-strong);
+  max-width: 210px;
+}
+.tbl-title-main {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 195px;
+  display: block;
+}
+.tbl-sub-line {
+  font-size: 0.71rem;
+  font-weight: 700;
+  color: var(--muted);
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 195px;
+}
+.tbl-sec-cell {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--primary);
+  max-width: 135px;
+}
+.tbl-sec-conv {
+  display: block;
+  font-size: 0.69rem;
+  font-weight: 800;
+  color: var(--ok-text);
+  margin-top: 1px;
+}
+.tbl-court-cell {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+  max-width: 96px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tbl-act-cell {
+  white-space: nowrap;
+  text-align: right;
+  width: 44px;
+}
+.case-tbl-detail-row td {
+  padding: 0 10px 12px !important;
+  background: var(--surface-elevated);
+  border-bottom: 2px solid var(--primary);
+}
+.search-dropdown {
+  max-height: 68vh;
+  overflow-y: auto;
 }

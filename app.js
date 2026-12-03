@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v35.0 — STEP A + B)
+   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v36.0 — STEP A + B)
    Creation Of Rajvardhan And Associates
    - Step A: 3D Tilt/Gyro, 180° 3D Flip Visiting Cards (4 Designs + vCard QR),
              Soft Haptics, UPI QR in Statements, 1-Tap Court Drafts & Vakalatnama,
@@ -151,7 +151,7 @@ let editingAssocId = null, sharingAssocId = null, assocCloudParams = null, assoc
 let assocActionLastTsMap = storeGet('asr_v27_assoc_ts', {});
 let ntfyLastTsMap = storeGet('asr_v18_ntfy_ts', {});
 let homeCaseScope = 'today';
-let diaryViewMode = storeGet('asr_v29_diary_view', 'list');
+let diaryViewMode = storeGet('asr_v36_diary_view', 'table');
 let expandedCaseIds = new Set();
 let activePeshiParchiCaseId = null;
 let activePeshiParchiDataUrl = '';
@@ -568,66 +568,74 @@ const LEGAL_MAPS = (() => {
   return { bns2ipc, ipc2bns, bnss2crpc, crpc2bnss, bsa2iea, iea2bsa };
 })();
 
-// CORE INTELLIGENT SERIAL CONVERTER — NEVER ALTERS ORIGINAL TEXT; CONVERTS IN EXACT SERIAL ORDER!
-function convertLegalSectionsSerial(rawSecStr) {
+// CORE STRICT ONE-WAY SERIAL CONVERTER:
+// ONLY converts BNS -> IPC and BNSS -> CrPC in exact serial order!
+// Old IPC / CrPC / IEA / Special Act cases are NEVER converted or cluttered!
+function convertLegalSectionsSerial(rawSecStr, allowReverseForChat = false) {
   const raw = String(rawSecStr || '').trim();
   if (!raw) return null;
 
-  // Split into independent act clauses (e.g., "115(2), 352 BNS & 173(4) BNSS" or "115(2), 352 BNS / 3/4 DP Act")
+  // For case displays (allowReverseForChat === false):
+  // If user ALREADY wrote IPC/CrPC alongside BNS/BNSS (e.g. "302 IPC / 103 BNS"), or if it's purely old IPC/CrPC, DO NOT convert!
+  if (!allowReverseForChat) {
+    const hasBns = /\bbns\b|न्याय संहिता/i.test(raw) || /\b(?:115\(2\)|117\(2\)|118\([12]\)|351\([23]\)|318\(4\)|316\(2\)|303\(2\)|309\(4\)|310\(2\)|336\([23]\)|340\(2\)|103\([12]\)|109\(1\)|191\([23]\)|3\(5\)|61\(2\))\b/i.test(raw);
+    const hasBnss = /\bbnss\b|नागरिक सुरक्षा/i.test(raw) || /\b(?:173\(4\)|175\(3\)|35\(3\))\b/i.test(raw);
+    if (!hasBns && !hasBnss) return null;
+  }
+
   const clauses = raw.split(/(?:\s+(?:and|&|with|r\/w|read with|तथा|एवं|व)\s+|\s*[;|+]\s*)/i).filter(Boolean);
   const groups = [];
   const allDetailed = [];
 
   const detectClauseAct = (text) => {
     const low = text.toLowerCase();
-    // Skip Special Acts so we NEVER mis-convert DP Act / NI Act / NDPS / POCSO / Arms / SC-ST / Gangster / FSSAI
+    // Skip Special Acts completely
     if (/(ni\s*act|138\s*ni|pocso|ndps|arms\s*act|dp\s*act|dowry|sc\/?st|gangster|excise|up\s*rev|uprc|cpc|mv\s*act|dv\s*act|fssai|it\s*act|gambling|cow|gohatya)/i.test(low)
-        && !/\b(bns|bnss|bsa|ipc|crpc|iea)\b/i.test(low)) {
+        && !/\b(bns|bnss)\b/i.test(low)) {
       return 'SPECIAL';
     }
     if (/\bbnss\b|नागरिक सुरक्षा/i.test(low)) return 'BNSS';
     if (/\bbns\b|न्याय संहिता/i.test(low)) return 'BNS';
-    if (/\bbsa\b|साक्ष्य अधिनियम\s*2023/i.test(low)) return 'BSA';
-    if (/\bcr\.?p\.?c\.?\b|दंड प्रक्रिया/i.test(low)) return 'CRPC';
-    if (/\bi\.?p\.?c\.?\b|भा\.?द\.?वि\.?|भारतीय दंड/i.test(low)) return 'IPC';
-    if (/\biea\b|evidence/i.test(low)) return 'IEA';
-    // Smart auto-detection when user forgot to type "BNS" or "BNSS" (e.g., "115(2), 352, 351(2)")
+    if (/\bcr\.?p\.?c\.?\b|दंड प्रक्रिया/i.test(low)) return allowReverseForChat ? 'CRPC' : 'OLD_SKIP';
+    if (/\bi\.?p\.?c\.?\b|भा\.?द\.?वि\.?|भारतीय दंड/i.test(low)) return allowReverseForChat ? 'IPC' : 'OLD_SKIP';
+    if (/\bbsa\b|साक्ष्य अधिनियम\s*2023/i.test(low)) return allowReverseForChat ? 'BSA' : 'OLD_SKIP';
+    if (/\biea\b|evidence/i.test(low)) return allowReverseForChat ? 'IEA' : 'OLD_SKIP';
+    // Auto-detect unmistakable BNS/BNSS subsection patterns when user didn't type "BNS"/"BNSS"
     if (/\b(?:115\(2\)|117\(2\)|118\([12]\)|351\([23]\)|318\(4\)|316\(2\)|303\(2\)|309\(4\)|310\(2\)|336\([23]\)|340\(2\)|103\([12]\)|109\(1\)|191\([23]\)|3\(5\)|61\(2\))\b/i.test(text)) return 'BNS';
     if (/\b(?:173\(4\)|175\(3\)|35\(3\))\b/i.test(text)) return 'BNSS';
-    if (/\b63\(4\)\b/i.test(text)) return 'BSA';
     return null;
   };
 
-  // Fallback global act if user wrote "BNS 115(2), 352 & 351(2)"
   const globalAct = detectClauseAct(raw);
 
   for (const cl of clauses) {
-    // Handle inline slash mixed like "103 BNS / 173(4) BNSS" by checking if multiple acts appear inside one clause
     const actMatches = [...cl.matchAll(/\b(BNSS|BNS|BSA|CR\.?P\.?C\.?|I\.?P\.?C\.?|IEA)\b/gi)];
+    // If same slash-separated clause already pairs IPC and BNS manually (e.g. "302 IPC / 103 BNS"), skip in case display
+    if (!allowReverseForChat && cl.includes('/') && /\b(i\.?p\.?c\.?|cr\.?p\.?c\.?)\b/i.test(cl) && /\b(bns|bnss)\b/i.test(cl)) {
+      continue;
+    }
     const subParts = (actMatches.length >= 2 && cl.includes('/')) ? cl.split(/\s*\/\s*/) : [cl];
 
     for (const part of subParts) {
       let act = detectClauseAct(part);
-      if (act === 'SPECIAL') continue;
-      if (!act) act = (globalAct && globalAct !== 'SPECIAL') ? globalAct : null;
+      if (act === 'SPECIAL' || act === 'OLD_SKIP') continue;
+      if (!act) act = (globalAct && globalAct !== 'SPECIAL' && globalAct !== 'OLD_SKIP') ? globalAct : null;
       if (!act) continue;
 
       let mapObj = null, targetAct = '', dirLabel = '';
       if (act === 'BNS')  { mapObj = LEGAL_MAPS.bns2ipc;   targetAct = 'IPC';  dirLabel = 'पुरानी IPC'; }
-      if (act === 'BNSS') { mapObj = LEGAL_MAPS.bnss2crpc; targetAct = 'CrPC'; dirLabel = 'पुरानी CrPC'; }
-      if (act === 'BSA')  { mapObj = LEGAL_MAPS.bsa2iea;   targetAct = 'IEA';  dirLabel = 'पुरानी IEA'; }
-      if (act === 'IPC')  { mapObj = LEGAL_MAPS.ipc2bns;   targetAct = 'BNS';  dirLabel = 'नई BNS'; }
-      if (act === 'CRPC') { mapObj = LEGAL_MAPS.crpc2bnss; targetAct = 'BNSS'; dirLabel = 'नई BNSS'; }
-      if (act === 'IEA')  { mapObj = LEGAL_MAPS.iea2bsa;   targetAct = 'BSA';  dirLabel = 'नई BSA'; }
+      else if (act === 'BNSS') { mapObj = LEGAL_MAPS.bnss2crpc; targetAct = 'CrPC'; dirLabel = 'पुरानी CrPC'; }
+      else if (allowReverseForChat && act === 'BSA')  { mapObj = LEGAL_MAPS.bsa2iea;   targetAct = 'IEA';  dirLabel = 'पुरानी IEA'; }
+      else if (allowReverseForChat && act === 'IPC')  { mapObj = LEGAL_MAPS.ipc2bns;   targetAct = 'BNS';  dirLabel = 'नई BNS'; }
+      else if (allowReverseForChat && act === 'CRPC') { mapObj = LEGAL_MAPS.crpc2bnss; targetAct = 'BNSS'; dirLabel = 'नई BNSS'; }
+      else if (allowReverseForChat && act === 'IEA')  { mapObj = LEGAL_MAPS.iea2bsa;   targetAct = 'BSA';  dirLabel = 'नई BSA'; }
       if (!mapObj) continue;
 
-      // Extract section tokens in EXACT SERIAL ORDER (supports 115(2), 351(2), 304B, 326(g), 173(4), 3(5) etc.)
       const secTokens = [];
       const tokRe = /\b(\d{1,3}[A-Za-z]?(?:\([0-9A-Za-z]+\))?)\b/g;
       let tm;
       while ((tm = tokRe.exec(part)) !== null) {
         const tok = tm[1];
-        // Ignore years like 2023/2024/2025/2026 or standalone single digits without parens unless valid
         if (/^(18|19|20)\d{2}$/.test(tok)) continue;
         secTokens.push(tok);
       }
@@ -658,7 +666,6 @@ function convertLegalSectionsSerial(rawSecStr) {
 
   if (!groups.length) return null;
 
-  // Merge consecutive groups targeting the same act in exact serial order
   const mergedByTarget = [];
   for (const g of groups) {
     const existing = mergedByTarget.find(x => x.targetAct === g.targetAct && x.srcAct === g.srcAct);
@@ -684,7 +691,7 @@ function updateLiveSectionConvPreview(inputId, previewId) {
   const inp = document.getElementById(inputId);
   const box = document.getElementById(previewId);
   if (!inp || !box) return;
-  const conv = convertLegalSectionsSerial(inp.value);
+  const conv = convertLegalSectionsSerial(inp.value, false);
   if (!conv) {
     box.classList.remove('show');
     box.innerHTML = '';
@@ -694,18 +701,18 @@ function updateLiveSectionConvPreview(inputId, previewId) {
     `<span class="sec-pair-chip">${escapeHtml(x.srcAct)} ${escapeHtml(x.src)} → <b>${escapeHtml(x.dst)} ${escapeHtml(x.targetAct)}</b></span>`
   ).join('');
   box.innerHTML = `
-    <div class="sec-conv-head">⚖️ क्रमशः कन्वर्जन (मूल धारा बिना बदले): ${escapeHtml(conv.serialText)}</div>
+    <div class="sec-conv-head">⚖️ क्रमशः पुरानी धारा (मूल BNS/BNSS बिना बदले): ${escapeHtml(conv.serialText)}</div>
     <div class="sec-conv-pairs">${pairsHtml}</div>`;
   box.classList.add('show');
 }
 
 // ==================== 6. 3D TILT + THEMES + FONT + EXIT GUARD ====================
 const THEME_META = {
-  arctic:    { label: 'Aurora Azure — Positive Sky Glass (Light)', bar: '#D0E5FA' },
-  champagne: { label: 'Sunlit Emerald — Botanical Jade & Gold Glass (Light)', bar: '#D7EFE6' },
-  quantum:   { label: 'Lotus Dawn — Sunrise Peach & Indigo Glass (Light)', bar: '#E5E0FA' },
-  midnight:  { label: 'Sapphire Velvet — Oceanic Night Glass (Dark)', bar: '#071326' },
-  nebula:    { label: 'Obsidian Champagne Gold — Royal Night Glass (Dark)', bar: '#121116' }
+  arctic:    { label: 'Crystal Sky — Transparent Liquid Glass (Light)', bar: '#74B9F5' },
+  champagne: { label: 'Emerald Silk — Vastu Jade Liquid Glass (Light)', bar: '#79D4B5' },
+  quantum:   { label: 'Ivory Pearl — Sunrise Silk Liquid Glass (Light)', bar: '#C4B5FD' },
+  midnight:  { label: 'Sapphire Glass — Smoked Crystal Night Glass (Dark)', bar: '#051229' },
+  nebula:    { label: 'Obsidian Gold — Champagne Crystal Night Glass (Dark)', bar: '#110E1A' }
 };
 
 function showToast(msg) {
@@ -794,7 +801,7 @@ function stayInApp() { document.getElementById('exitConfirmModal').classList.rem
 function confirmExitApp() { allowRealExit = true; document.getElementById('exitConfirmModal').classList.remove('open'); history.go(-2); setTimeout(() => window.close(), 150); }
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 35;
+const RUNNING_APP_VERSION = 36;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -1884,7 +1891,7 @@ async function rebuildClientShareLink() {
     const selIds = getSelectedPortfolioCaseIds(t);
     if (isCloudConfigured() && pf && pf.gistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=35&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      url = `${base}client.html?v=36&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portal (${selIds.length} मुकदमे एक जगह):</b> क्लाइंट को एक ही लिंक में अपने सभी <b>${selIds.length} चुने हुए मुकदमे</b> (तारीख, धारा, थाना, अपराध सं. व फीस सहित) लाइव दिखेंगे।</div>`;
     } else {
       const items = [];
@@ -1893,19 +1900,19 @@ async function rebuildClientShareLink() {
         if (cObj) items.push(await buildClientCaseItem(cObj));
       }
       const snap = encodeBase64Utf8(JSON.stringify({ isPortfolio: true, pin: t.clientPin || '', firm: 'Rajvardhan & Associates', advName: settings.vcAdvName, advRole: settings.vcRole, advPhone: settings.vcPhone, advAddr: settings.vcAddr, upi: (settings.vcUpi || '').trim(), cases: items }));
-      url = `${base}client.html?v=35#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=36#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-violet" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Link (${selIds.length} मुकदमे):</b> ${isCloudConfigured() ? 'लाइव पोर्टल सेव हो रहा है...' : 'ऑटो-अपडेट हेतु Settings → Admin Vault में Cloud Sync चालू करें।'}</div>`;
     }
   } else {
     const pCnt = getCasePartiesList(t).length;
     if (isCloudConfigured() && t.clientGistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=35&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      url = `${base}client.html?v=36&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>`;
     } else {
       const payload = await buildClientCaseItem(t);
       const snap = encodeBase64Utf8(JSON.stringify(payload));
-      url = `${base}client.html?v=35#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=36#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-blue" style="padding:10px 13px; font-size:0.84rem;"><b>${isCloudConfigured() ? 'Live लिंक तैयार हो रहा है...' : 'Instant Mode Active (Single Case)'}</b></div>`;
     }
   }
@@ -2037,7 +2044,7 @@ function renderPortfolioManagerList() {
     const validCases = pf.caseIds.map(id => tasks.find(x => x.id === Number(id))).filter(Boolean);
     if (!validCases.length) return '';
     const firstId = validCases[0].id;
-    const liveUrl = pf.gistId ? `${base}client.html?v=35&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
+    const liveUrl = pf.gistId ? `${base}client.html?v=36&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
     return `<div class="item-card today" style="padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
         <b>${escapeHtml(pf.label || validCases[0].person || validCases[0].title)}</b>
@@ -3385,6 +3392,7 @@ function jumpToAccounts(sub) {
 
 let _lastChatSendMs = 0;
 let _lastSentPayload = '';
+let _liveChatDraft = '';
 
 async function forceRefreshAppCache() {
   hapticTap(14);
@@ -3399,19 +3407,19 @@ async function forceRefreshAppCache() {
       await Promise.all(regs.map(r => r.unregister()));
     }
   } catch (e) {}
-  setTimeout(() => { location.replace(location.pathname + '?v=35&r=' + Date.now()); }, 250);
+  setTimeout(() => { location.replace(location.pathname + '?v=36&r=' + Date.now()); }, 250);
 }
 
-// SELF-HEALING CHAT SHEET UPGRADER: Even if an old cached index.html (like v31) ever loads, app.js upgrades it live to v35!
+// SELF-HEALING CHAT SHEET UPGRADER (v36 — ANDROID IME-SAFE, ZERO VANISHING MESSAGES!)
 function ensureV35ChatSheetDOM() {
   const bg = document.getElementById('chatSheetBg');
-  if (!bg || bg.dataset.v35Upgraded === '1') return;
-  bg.dataset.v35Upgraded = '1';
+  if (!bg || bg.dataset.v36Upgraded === '1') return;
+  bg.dataset.v36Upgraded = '1';
   bg.innerHTML = `
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v35</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v36</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -3420,7 +3428,7 @@ function ensureV35ChatSheetDOM() {
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Local Senior Engine v35: ON</span>
+      <span id="aiBrainBadge">⚡ Local Senior Engine v36: ON</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -3430,36 +3438,55 @@ function ensureV35ChatSheetDOM() {
     <div class="chat-footer">
       <div class="chips" style="margin-top:0; margin-bottom:7px;">
         <button type="button" class="chip" onclick="quickChat('पिछली तारीख के सभी मुकदमे दिखाओ')">पिछली तारीखें</button>
+        <button type="button" class="chip" onclick="quickChat('पिछली तारीख में कितने पैसे आए?')">पिछले पैसे</button>
         <button type="button" class="chip" onclick="quickChat('आगामी 7 दिन की कोर्ट सूची दिखाओ')">आगामी 7 दिन</button>
         <button type="button" class="chip" onclick="quickChat('115(2), 352, 351(2), 109 BNS')">BNS→IPC</button>
         <button type="button" class="chip" onclick="quickChat('173(4), 187, 482 BNSS')">BNSS→CrPC</button>
-        <button type="button" class="chip" onclick="quickChat('चैंबर कैश और एक्सपेंस प्राप्त का हिसाब बताओ')">Chamber Cash</button>
       </div>
       <div class="chat-form-row">
         <button type="button" class="omni-btn omni-mic" style="border:1px solid var(--border); background:var(--surface-soft);" id="sheetMicBtn" onclick="toggleVoiceRecorder('sheet')" title="Voice Command">${SVG.mic}</button>
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..."></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v35 तैयार है (Offline Senior Engine + Cloud AI).</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v36 तैयार है (Offline Senior Engine + Cloud AI).</div>
     </div>
   </div>`;
 
   const inp = document.getElementById('sheetChatInput');
   const sendBtn = document.getElementById('sheetSendBtn');
   if (inp) {
-    inp.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
-        e.preventDefault();
-        sendFromSheet();
-      }
-    });
-    inp.addEventListener('input', () => {
+    const syncDraft = () => {
+      _liveChatDraft = inp.value || '';
       inp.style.height = 'auto';
       inp.style.height = Math.min(110, Math.max(44, inp.scrollHeight)) + 'px';
+    };
+    inp.addEventListener('input', syncDraft);
+    inp.addEventListener('change', syncDraft);
+    inp.addEventListener('compositionupdate', (e) => {
+      if (e.data) _liveChatDraft = inp.value || e.data;
+    });
+    inp.addEventListener('compositionend', syncDraft);
+    inp.addEventListener('beforeinput', (e) => {
+      if (e.inputType === 'insertLineBreak') {
+        e.preventDefault();
+        setTimeout(() => sendFromSheet(), 10);
+      }
+    });
+    inp.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.keyCode === 13) && !e.shiftKey) {
+        e.preventDefault();
+        setTimeout(() => sendFromSheet(), 10);
+      }
     });
   }
   if (sendBtn) {
-    // IME-SAFE SEND: Never block Android Hindi composition; blur commits IME text then sends cleanly!
+    // CRITICAL ANDROID CHROME FIX:
+    // Prevent button tap from blurring textarea (which closes keyboard and shifts footer out from under finger!).
+    // Fire immediately on pointerdown AND keep click as deduped fallback!
+    sendBtn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      sendFromSheet();
+    });
     sendBtn.addEventListener('click', (e) => {
       e.preventDefault();
       sendFromSheet();
@@ -3475,8 +3502,8 @@ function updateAiBrainBadge() {
   if (cleanKey(settings.groqKey)) engines.push('Groq');
   if (cleanKey(settings.orKey)) engines.push('DeepSeek');
   el.textContent = engines.length
-    ? `⚡ v35 Local + ☁ ${engines.join(' + ')} (Active)`
-    : `⚡ v35 Local Senior AI: ON (Cloud हेतु ⚙ AI Key)`;
+    ? `⚡ v36 Local + ☁ ${engines.join(' + ')} (Active)`
+    : `⚡ v36 Local Senior AI: ON (Cloud हेतु ⚙ AI Key)`;
 }
 
 function syncChatSheetViewportHeight() {
@@ -3486,8 +3513,6 @@ function syncChatSheetViewportHeight() {
     const h = Math.floor(window.visualViewport.height * 0.96);
     sheet.style.height = h + 'px';
     sheet.style.maxHeight = h + 'px';
-    const box = document.getElementById('chatBox');
-    if (box) box.scrollTop = box.scrollHeight;
   }
 }
 if (window.visualViewport) {
@@ -3523,6 +3548,7 @@ function quickChat(text) {
   ensureV35ChatSheetDOM();
   const inp = document.getElementById('sheetChatInput');
   if (inp) inp.value = text;
+  _liveChatDraft = text;
   _lastChatSendMs = 0;
   _lastSentPayload = '';
   sendFromSheet();
@@ -3531,9 +3557,9 @@ function quickChat(text) {
 function sendFromSheet() {
   ensureV35ChatSheetDOM();
   const inp = document.getElementById('sheetChatInput');
-  const txt = (inp ? inp.value : '').trim();
+  const txt = ((inp ? inp.value : '') || _liveChatDraft || '').replace(/[\r\n]+$/, '').trim();
   if (!txt) {
-    showToast('पहले सवाल लिखें या नीचे का बटन दबाएँ।');
+    showToast('पहले अपना सवाल लिखें या नीचे का बटन दबाएँ।');
     if (inp) try { inp.focus(); } catch (e) {}
     return;
   }
@@ -3541,6 +3567,7 @@ function sendFromSheet() {
   if (txt === _lastSentPayload && (nowMs - _lastChatSendMs) < 700) return;
   _lastChatSendMs = nowMs;
   _lastSentPayload = txt;
+  _liveChatDraft = '';
 
   if (inp) {
     inp.value = '';
@@ -3565,10 +3592,11 @@ async function runAiQuickSelfTest() {
   const st = document.getElementById('chatStatus');
   if (st) st.textContent = '🧪 AI सिस्टम की लाइव जाँच हो रही है...';
 
+  chatHistory.push({ role: 'user', html: '🧪 Test AI System', plain: 'Test AI System' });
   const report = [
-    `<b>🧪 ASR Smart Junior v35 लाइव जाँच रिपोर्ट:</b>`,
-    `• Local Chamber Engine: <b style="color:var(--ok);">✔ सक्रिय (${tasks.length} कुल केस, ${feeLedger.length} फीस खाते)</b>`,
-    `• BNS↔IPC & BNSS↔CrPC Serial Engine: <b style="color:var(--ok);">✔ सक्रिय (${SECTION_CONVERTER.length} धाराएँ)</b>`,
+    `<b>🧪 ASR Smart Junior v36 लाइव जाँच रिपोर्ट:</b>`,
+    `• Local Chamber Engine: <b style="color:var(--ok);">✔ सक्रिय (${tasks.length} केस, ${feeLedger.length} फीस खाते, ${expenseLedger.length} एक्सपेंस, ${cashbook.length} कैशबुक)</b>`,
+    `• BNS→IPC & BNSS→CrPC One-Way Engine: <b style="color:var(--ok);">✔ सक्रिय (${SECTION_CONVERTER.length} धाराएँ)</b>`,
     `• Google Gemini Key: ${hasG ? `<b style="color:var(--ok);">✔ सेव है (${escapeHtml(getActiveGoogleModel())})</b>` : `<b style="color:var(--danger);">✖ खाली (Settings → AI Key में डालें)</b>`}`,
     `• Groq Key: ${hasQ ? `<b style="color:var(--ok);">✔ सेव है (${escapeHtml(settings.groqModel || 'auto')})</b>` : `<b style="color:var(--muted);">— खाली</b>`}`,
     `• OpenRouter Key: ${hasO ? `<b style="color:var(--ok);">✔ सेव है</b>` : `<b style="color:var(--muted);">— खाली</b>`}`
@@ -3585,7 +3613,7 @@ async function runAiQuickSelfTest() {
   chatHistory.push({ role: 'bot', html: report.join('<br>'), plain: 'AI Self-Test Report' });
   storeSet('sarthi_v3_chat', chatHistory);
   renderChatHistory();
-  if (st) st.textContent = 'जाँच पूर्ण (v35).';
+  if (st) st.textContent = 'जाँच पूर्ण (v36).';
 }
 
 // ==================== 11B. ULTRA-SMOOTH INSTANT JUMP-TO-TOP SEARCH ENGINE (ZERO BUTTON NEEDED!) ====================
@@ -3686,6 +3714,7 @@ function onDiarySearchInput() {
   const clr = document.getElementById('diarySearchClear');
   if (clr) clr.classList.toggle('show', Boolean(diarySearchQuery));
   renderDiary();
+  try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, 0); }
 }
 
 function clearDiarySearch() {
@@ -3773,6 +3802,8 @@ function runPureGlobalSearch() {
   }
   box.innerHTML = html;
   box.style.display = 'block';
+  box.scrollTop = 0;
+  try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, 0); }
 }
 
 // ==================== 12. BULK 50–100 CASE & DIARY PHOTO OCR PARSER (100% ENGLISH SEARCHABLE) ====================
@@ -4068,11 +4099,60 @@ function setHomeCaseScope(scope) {
 
 function setDiaryViewMode(mode) {
   hapticTap(8);
-  diaryViewMode = (mode === 'full') ? 'full' : 'list';
-  storeSet('asr_v29_diary_view', diaryViewMode);
-  document.getElementById('diaryViewListBtn')?.classList.toggle('active', diaryViewMode === 'list');
-  document.getElementById('diaryViewFullBtn')?.classList.toggle('active', diaryViewMode === 'full');
+  diaryViewMode = (mode === 'cards' || mode === 'full') ? 'cards' : 'table';
+  storeSet('asr_v36_diary_view', diaryViewMode);
+  document.getElementById('diaryViewListBtn')?.classList.toggle('active', diaryViewMode === 'table');
+  document.getElementById('diaryViewFullBtn')?.classList.toggle('active', diaryViewMode === 'cards');
   renderDiary();
+}
+
+function toggleTableCaseExpand(caseId) {
+  hapticTap(7);
+  const cid = Number(caseId);
+  if (expandedCaseIds.has(cid)) expandedCaseIds.delete(cid);
+  else {
+    expandedCaseIds.clear();
+    expandedCaseIds.add(cid);
+  }
+  if (activeTab === 'home') renderTodayCauseList();
+  if (activeTab === 'cases') renderDiary();
+}
+
+// ULTRA-COMPACT GLASS CASES TABLE (12–15 CASES VISIBLE ON ONE SCREEN — TAP ANY ROW TO OPEN ONLY THAT CASE!)
+function buildCompactCaseTableHtml(items, opts = {}) {
+  const today = todayStr(0), q = opts.highlightQuery || '', idPrefix = opts.idPrefix || 'tb';
+  const rowsHtml = items.map((t, idx) => {
+    const isOpen = expandedCaseIds.has(Number(t.id)) || Boolean(opts.forceOpenSingle && items.length === 1);
+    const pendingRed = isDateUpdatePending(t);
+    const isDisp = (t.status === 'disposed' || t.disposed);
+    const dObj = parseLocalDate(t.date || today);
+    const shortDt = `${dObj.getDate()} ${EN_MONTHS[dObj.getMonth()]}`;
+    const dl = (!isDisp && t.status === 'pending') ? daysBetween(today, t.date) : null;
+    const dlTxt = dl === 0 ? ' (आज)' : (dl === 1 ? ' (कल)' : '');
+    const conv = t.section ? convertLegalSectionsSerial(t.section, false) : null;
+    const secHtml = t.section
+      ? `${highlightMatchHtml(t.section, q)}${conv ? `<span class="tbl-sec-conv">⇄ ${escapeHtml(conv.compactBadge)}</span>` : ''}`
+      : '<span style="color:var(--muted);">-</span>';
+    const rowCls = `${pendingRed ? 'demand-red' : ''} ${isDisp ? 'disposed-case' : ''} ${isOpen ? 'is-open' : ''}`;
+    const mainRow = `<tr class="case-tbl-row ${rowCls}" onclick="toggleTableCaseExpand(${t.id})">
+      <td class="tbl-sno">${idx + 1}</td>
+      <td class="tbl-date-cell">${shortDt}${dlTxt ? `<br><span style="font-size:0.66rem; color:${dl===0?'var(--danger)':'var(--primary)'};">${dlTxt.trim()}</span>` : ''}</td>
+      <td class="tbl-title-cell">
+        <span class="tbl-title-main">${highlightMatchHtml(t.title, q)}</span>
+        <span class="tbl-sub-line">${[t.caseNo, t.person, t.stage].filter(Boolean).map(x => highlightMatchHtml(x, q)).join(' • ') || '-'}</span>
+      </td>
+      <td class="tbl-sec-cell">${secHtml}</td>
+      <td class="tbl-court-cell">${highlightMatchHtml(t.court || '-', q)}</td>
+      <td class="tbl-act-cell">${(t.type === 'court' && hasPerm('act_share_portal')) ? `<button type="button" class="intl-quick-slip-btn" style="width:30px;height:30px;font-size:0.84rem;" title="पेशी पर्ची" onclick="event.stopPropagation(); openPeshiParchiModal(${t.id})">🎫</button>` : (isOpen ? '▴' : '▾')}</td>
+    </tr>`;
+    const detailRow = isOpen ? `<tr class="case-tbl-detail-row"><td colspan="6">${buildCaseCompleteDrawerHtml(t, idPrefix)}</td></tr>` : '';
+    return mainRow + detailRow;
+  }).join('');
+
+  return `<div class="case-tbl-wrap"><table class="case-compact-table">
+    <thead><tr><th class="tbl-sno">#</th><th>तिथि</th><th>मुकदमा / केस नं.</th><th>धारा (BNS→IPC)</th><th>कोर्ट</th><th></th></tr></thead>
+    <tbody>${rowsHtml}</tbody>
+  </table></div>`;
 }
 
 // SHARED FULL-DETAIL DRAWER CONTENT (IDENTICAL COMPLETE CASE DETAILS INSIDE EVERY COMPACT LIST ROW!)
@@ -4279,10 +4359,10 @@ function renderTodayCauseList() {
           <span>${SVG.court} ${escapeHtml(courtName)}</span>
           <span class="pill-tag saved">${list.length} मुकदमे</span>
         </div>
-        <div class="court-group-body intl-case-list">${list.map(c => buildInternationalCaseRowHtml(c, { idPrefix: 'hm' })).join('')}</div>
+        <div class="court-group-body" style="padding:6px;">${buildCompactCaseTableHtml(list, { idPrefix: 'hm' })}</div>
       </div>`).join('');
   } else {
-    body.innerHTML = `<div class="intl-case-list">${listToShow.map(c => buildInternationalCaseRowHtml(c, { idPrefix: 'hm' })).join('')}</div>`;
+    body.innerHTML = buildCompactCaseTableHtml(listToShow, { idPrefix: 'hm' });
   }
 }
 
@@ -4637,8 +4717,8 @@ async function openStoredBlob(s, k) { const rec = await dbGet(s, k); if (!rec ||
 function renderDiary() {
   const list = document.getElementById('diaryList'), focusBanner = document.getElementById('diaryFocusBanner');
   const pill = document.getElementById('diarySearchCountPill');
-  document.getElementById('diaryViewListBtn')?.classList.toggle('active', diaryViewMode === 'list');
-  document.getElementById('diaryViewFullBtn')?.classList.toggle('active', diaryViewMode === 'full');
+  document.getElementById('diaryViewListBtn')?.classList.toggle('active', diaryViewMode !== 'cards');
+  document.getElementById('diaryViewFullBtn')?.classList.toggle('active', diaryViewMode === 'cards');
 
   let items = [];
   if (focusedCaseId) {
@@ -4667,8 +4747,11 @@ function renderDiary() {
 
   if (!items.length) { list.innerHTML = '<p class="sub-note">इस खोज / फ़िल्टर में कोई मुकदमा नहीं मिला।</p>'; return; }
 
-  const forceAllOpen = (diaryViewMode === 'full' || Boolean(focusedCaseId) || (Boolean(diarySearchQuery) && items.length === 1));
-  list.innerHTML = `<div class="intl-case-list">${items.map(t => buildInternationalCaseRowHtml(t, { forceOpen: forceAllOpen, highlightQuery: diarySearchQuery, idPrefix: 'dy' })).join('')}</div>`;
+  if (diaryViewMode === 'cards') {
+    list.innerHTML = `<div class="intl-case-list">${items.map(t => buildInternationalCaseRowHtml(t, { forceOpen: Boolean(focusedCaseId), highlightQuery: diarySearchQuery, idPrefix: 'dy' })).join('')}</div>`;
+  } else {
+    list.innerHTML = buildCompactCaseTableHtml(items, { forceOpenSingle: Boolean(focusedCaseId), highlightQuery: diarySearchQuery, idPrefix: 'dy' });
+  }
 }
 
 // ==================== 14. DIRECTORY & 3D 180° FLIP DOUBLE-SIDED VISITING CARDS ====================
@@ -5470,7 +5553,10 @@ function buildAiInteractiveCaseCardHtml(c, extraLine = '') {
 function extractQueryDatesFromText(rawText) {
   const txt = convertDevanagariDigits(rawText);
   const low = txt.toLowerCase();
-  const curYear = new Date().getFullYear();
+  const now = new Date();
+  const curYear = now.getFullYear();
+  const curMonth = now.getMonth() + 1;
+  const curDay = now.getDate();
   const found = new Set();
 
   // 1. ISO YYYY-MM-DD
@@ -5490,7 +5576,7 @@ function extractQueryDatesFromText(rawText) {
     }
   }
 
-  // 3. Natural Hindi/English dates: "1 दिसंबर 2026", "1, 2 दिसंबर 2026", "1 और 2 दिसंबर", "1 dec 2026", "dec 2 2026"
+  // 3. Natural Hindi/English dates: "1 दिसंबर 2026", "1, 2 दिसंबर", "1 से 3 दिसंबर", "dec 2"
   const monthKeys = Object.keys(AI_MONTH_MAP).sort((a, b) => b.length - a.length).join('|');
   const multiDayRe = new RegExp(`(\\d{1,2})\\s*(?:,|और|व|and|&|से|to|\\-)\\s*(\\d{1,2})\\s*(?:तारीख\\s*)?(${monthKeys})(?:\\s*,?\\s*(20\\d{2}))?`, 'gi');
   while ((m = multiDayRe.exec(txt)) !== null) {
@@ -5499,16 +5585,13 @@ function extractQueryDatesFromText(rawText) {
     if (mo && d1 >= 1 && d1 <= 31 && d2 >= 1 && d2 <= 31) {
       const isRange = /(?:से|to|\-)/i.test(m[0]) && Math.abs(d2 - d1) <= 15;
       if (isRange) {
-        for (let d = Math.min(d1, d2); d <= Math.max(d1, d2); d++) {
-          found.add(`${yr}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`);
-        }
+        for (let d = Math.min(d1, d2); d <= Math.max(d1, d2); d++) found.add(`${yr}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`);
       } else {
         found.add(`${yr}-${String(mo).padStart(2, '0')}-${String(d1).padStart(2, '0')}`);
         found.add(`${yr}-${String(mo).padStart(2, '0')}-${String(d2).padStart(2, '0')}`);
       }
     }
   }
-
   const natRe1 = new RegExp(`(\\d{1,2})(?:st|nd|rd|th)?\\s*(?:तारीख\\s*)?(${monthKeys})(?:\\s*,?\\s*(20\\d{2}))?`, 'gi');
   while ((m = natRe1.exec(txt)) !== null) {
     const dy = Number(m[1]), mo = AI_MONTH_MAP[m[2].toLowerCase()];
@@ -5522,11 +5605,28 @@ function extractQueryDatesFromText(rawText) {
     if (mo && dy >= 1 && dy <= 31) found.add(`${yr}-${String(mo).padStart(2, '0')}-${String(dy).padStart(2, '0')}`);
   }
 
-  // 4. Relative past/future N days: "पिछले 7 दिन", "last 7 days", "अगले 10 दिन"
+  // 4. Bare day-of-month like "1 तारीख", "2 तारीख", "1 और 2 तारीख", "1 tarikh" (auto-uses current or previous month!)
+  if (!found.size) {
+    const bareRe = /\b(\d{1,2})\s*(?:तारीख|tarikh|tareekh|date)\b/gi;
+    while ((m = bareRe.exec(txt)) !== null) {
+      const dy = Number(m[1]);
+      if (dy >= 1 && dy <= 31) {
+        let mo = curMonth, yr = curYear;
+        if (dy > curDay && /(पिछल|आए|आया|थे|था|मिला|मिले|हुए|हुआ|लगे|लगी)/i.test(rawText)) {
+          mo--; if (mo < 1) { mo = 12; yr--; }
+        }
+        found.add(`${yr}-${String(mo).padStart(2, '0')}-${String(dy).padStart(2, '0')}`);
+      }
+    }
+  }
+
+  // 5. Relative past/future N days & "पिछले हफ्ते / last week"
   const pastN = txt.match(/(?:पिछले|बीते|last|past)\s*(\d{1,2})\s*(?:दिन|दिनों|days?)/i);
   if (pastN) {
     const n = Math.min(31, Math.max(1, Number(pastN[1])));
     for (let i = n; i >= 1; i--) found.add(todayStr(-i));
+  } else if (/(पिछले\s*हफ्ते|पिछले\s*सप्ताह|last\s*week|past\s*week)/i.test(low)) {
+    for (let i = 7; i >= 1; i--) found.add(todayStr(-i));
   }
   const nextN = txt.match(/(?:आने वाले|अगले|आगामी|next|upcoming)\s*(\d{1,2})\s*(?:दिन|दिनों|days?)/i);
   if (nextN) {
@@ -5534,12 +5634,14 @@ function extractQueryDatesFromText(rawText) {
     for (let i = 0; i < n; i++) found.add(todayStr(i));
   }
 
-  // 5. Relative single days (Today / Yesterday / Tomorrow / Day Before / Day After)
+  // 6. Relative single days (Today / Yesterday / Tomorrow — smart past detection for "कल कितने पैसे आए"!)
   if (!found.size) {
     if (/(आज|today)/i.test(low)) found.add(todayStr(0));
-    if (/(yesterday|बीता कल|बीते कल|कल.*(?:थे|था|लगे|लगी|हुए|हुई)|कल\s+के\s+(?:केस|मुकदमे))/i.test(low)) found.add(todayStr(-1));
-    else if (/(tomorrow|आने वाला कल|कल.*(?:हैं|होंगे|लगेंगे|लगेगी|होगा)|कल\s+की\s+पेशी)/i.test(low)) found.add(todayStr(1));
-    if (/(परसों.*(?:थे|था|लगे)|day before yesterday)/i.test(low)) found.add(todayStr(-2));
+    const isFutureKal = /(tomorrow|आने वाला कल|कल.*(?:हैं|होंगे|लगेंगे|लगेगी|होगा|पेशी)|कल\s+की\s+पेशी)/i.test(low);
+    const isPastKal = /(yesterday|बीता कल|बीते कल|कल.*(?:थे|था|लगे|लगी|हुए|हुई|आए|आया|मिला|मिले|दिए|कमाए|जमा|अपडेट|रिपोर्ट)|कल\s+के\s+(?:केस|मुकदमे|पैसे))/i.test(low);
+    if (isPastKal) found.add(todayStr(-1));
+    else if (isFutureKal) found.add(todayStr(1));
+    if (/(परसों.*(?:थे|था|लगे|आए|आया|हुए)|day before yesterday)/i.test(low)) found.add(todayStr(-2));
     else if (/(परसों.*(?:हैं|होंगे|लगेंगे)|day after tomorrow)/i.test(low)) found.add(todayStr(2));
   }
 
@@ -5548,6 +5650,11 @@ function extractQueryDatesFromText(rawText) {
 
 function extractWholeMonthQuery(rawText) {
   const txt = convertDevanagariDigits(rawText);
+  if (/(इस\s*महीने|this\s*month)/i.test(txt)) return todayStr(0).slice(0, 7);
+  if (/(पिछले\s*महीने|last\s*month)/i.test(txt)) {
+    const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - 1);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  }
   const monthKeys = Object.keys(AI_MONTH_MAP).sort((a, b) => b.length - a.length).join('|');
   const m = txt.match(new RegExp(`(${monthKeys})(?:\\s*,?\\s*(20\\d{2}))?`, 'i'));
   if (!m) return null;
@@ -5557,8 +5664,66 @@ function extractWholeMonthQuery(rawText) {
   return `${yr}-${String(mo).padStart(2, '0')}`;
 }
 
-// COMPLETE CHAMBER DATABASE SEARCH BY EXACT DATE (SCANS CURRENT DATE + ALL PAST HISTORY + DISPOSAL + CREATED DATE + AUDIT LOG!)
-// FORENSIC 7-SOURCE CHAMBER DATABASE SEARCH BY EXACT DATE (RECOVER EVEN PAST DATES OVERWRITTEN BEFORE v34!)
+// COMPLETE EXACT DAILY MONEY BREAKDOWN (FEES + EXPENSE RECEIVED + CASHBOOK IN/OUT FOR ANY DATE!)
+function getDateMoneyBreakdown(isoDate) {
+  const feeItems = [];
+  for (const f of (feeLedger || [])) {
+    if (!f) continue;
+    const nm = f.miscDetail || f.client || 'Client';
+    if (Array.isArray(f.payments) && f.payments.length) {
+      for (const p of f.payments) {
+        if (p && p.date === isoDate && Number(p.amt || 0) > 0) {
+          feeItems.push({ client: nm, amt: Number(p.amt), mode: p.mode || f.mode || 'Cash', note: p.note || f.note || '' });
+        }
+      }
+    } else if (f.date === isoDate && Number(f.receivedFee || 0) > 0) {
+      feeItems.push({ client: nm, amt: Number(f.receivedFee), mode: f.mode || 'Cash', note: f.note || '' });
+    }
+  }
+  const expRecItems = (expenseLedger || []).filter(e => e && e.date === isoDate && e.status === 'paid' && Number(e.amount || 0) > 0)
+    .map(e => ({ client: e.miscDetail || e.client || 'Client', head: e.head || 'Expense Received', amt: Number(e.amount) }));
+  const expDueItems = (expenseLedger || []).filter(e => e && e.date === isoDate && e.status !== 'paid' && Number(e.amount || 0) > 0)
+    .map(e => ({ client: e.miscDetail || e.client || 'Client', head: e.head || 'Expense', amt: Number(e.amount) }));
+  const cbInItems = (cashbook || []).filter(c => c && c.date === isoDate && c.type === 'in' && Number(c.amount || 0) > 0)
+    .map(c => ({ title: c.title || 'Income', amt: Number(c.amount) }));
+  const cbOutItems = (cashbook || []).filter(c => c && c.date === isoDate && c.type === 'out' && Number(c.amount || 0) > 0)
+    .map(c => ({ title: c.title || 'Office Expense', amt: Number(c.amount) }));
+
+  const feeSum = feeItems.reduce((s, x) => s + x.amt, 0);
+  const expRecSum = expRecItems.reduce((s, x) => s + x.amt, 0);
+  const cbInSum = cbInItems.reduce((s, x) => s + x.amt, 0);
+  const cbOutSum = cbOutItems.reduce((s, x) => s + x.amt, 0);
+  const totalIn = feeSum + expRecSum + cbInSum;
+  return { feeItems, expRecItems, expDueItems, cbInItems, cbOutItems, feeSum, expRecSum, cbInSum, cbOutSum, totalIn, net: totalIn - cbOutSum, hasAny: (totalIn > 0 || cbOutSum > 0 || expDueItems.length > 0) };
+}
+
+function renderMoneyBreakdownHtml(isoDate, mb) {
+  if (!mb || !mb.hasAny) {
+    return `<div style="font-size:0.83rem; color:var(--muted); margin-top:4px;">• इस तारीख (${niceDate(isoDate)}) पर कोई फीस, एक्सपेंस या कैशबुक लेनदेन दर्ज नहीं है।</div>`;
+  }
+  const lines = [];
+  mb.feeItems.forEach(x => lines.push(`• <b>फीस प्राप्त:</b> ${escapeHtml(x.client)} — <b style="color:var(--ok);">₹${x.amt.toLocaleString('en-IN')}</b> (${escapeHtml(x.mode)})`));
+  mb.expRecItems.forEach(x => lines.push(`• <b>एक्सपेंस प्राप्त:</b> ${escapeHtml(x.client)} (${escapeHtml(x.head)}) — <b style="color:var(--primary);">₹${x.amt.toLocaleString('en-IN')}</b>`));
+  mb.cbInItems.forEach(x => lines.push(`• <b>कैशबुक आमदनी:</b> ${escapeHtml(x.title)} — <b style="color:var(--ok);">₹${x.amt.toLocaleString('en-IN')}</b>`));
+  mb.cbOutItems.forEach(x => lines.push(`• <b>दफ़्तर खर्चा:</b> ${escapeHtml(x.title)} — <b style="color:var(--danger);">−₹${x.amt.toLocaleString('en-IN')}</b>`));
+  return `<div style="margin-top:6px; padding:9px 11px; border-radius:12px; background:var(--ok-bg); border-left:3.5px solid var(--ok); font-size:0.83rem; line-height:1.55;">
+    <b>💰 कुल पैसा आया: ₹${mb.totalIn.toLocaleString('en-IN')}</b> (फीस ₹${mb.feeSum.toLocaleString('en-IN')} + एक्सपेंस प्राप्त ₹${mb.expRecSum.toLocaleString('en-IN')}${mb.cbInSum > 0 ? ` + आमदनी ₹${mb.cbInSum.toLocaleString('en-IN')}` : ''})${mb.cbOutSum > 0 ? ` • <b style="color:var(--danger);">दफ़्तर खर्चा: ₹${mb.cbOutSum.toLocaleString('en-IN')}</b>` : ''}<br>
+    ${lines.join('<br>')}
+  </div>`;
+}
+
+function getAllRecordedTransactionDates() {
+  const ds = new Set();
+  for (const f of (feeLedger || [])) {
+    if (Array.isArray(f.payments) && f.payments.length) f.payments.forEach(p => { if (p && p.date) ds.add(p.date); });
+    else if (f && f.date && Number(f.receivedFee || 0) > 0) ds.add(f.date);
+  }
+  for (const e of (expenseLedger || [])) { if (e && e.date) ds.add(e.date); }
+  for (const c of (cashbook || [])) { if (c && c.date) ds.add(c.date); }
+  return [...ds].filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort((a, b) => b.localeCompare(a));
+}
+
+// FORENSIC 7-SOURCE CHAMBER DATABASE SEARCH BY EXACT DATE (CASES + EXACT DAILY MONEY + AUDIT LOG!)
 function findAllCasesForDate(isoDate) {
   const hitsMap = new Map();
   const addHit = (t, reason) => {
@@ -5568,7 +5733,6 @@ function findAllCasesForDate(isoDate) {
     if (reason && !entry.reasons.includes(reason)) entry.reasons.push(reason);
   };
 
-  // Source 1..4: tasks.date, tasks.history[], tasks.disposalDate, creation timestamp
   for (const t of tasks) {
     if (t.date === isoDate) addHit(t, `नियत तिथि (${t.stage || 'पेशी'})`);
     if (Array.isArray(t.history)) {
@@ -5586,23 +5750,21 @@ function findAllCasesForDate(isoDate) {
     }
   }
 
-  // Source 5: Forensic recovery from waSentMap (`taskId_YYYY-MM-DD`) & parchiSentMap (`taskId_YYYY-MM-DD_phone`)
   Object.keys(waSentMap || {}).forEach(k => {
     if (k.includes('_' + isoDate)) {
       const cid = Number(k.split('_')[0]);
       const t = tasks.find(x => x.id === cid);
-      if (t) addHit(t, `WhatsApp रिमाइंडर रिकॉर्ड (${niceDate(isoDate)})`);
+      if (t) addHit(t, `WhatsApp रिकॉर्ड (${niceDate(isoDate)})`);
     }
   });
   Object.keys(parchiSentMap || {}).forEach(k => {
     if (k.includes('_' + isoDate + '_')) {
       const cid = Number(k.split('_')[0]);
       const t = tasks.find(x => x.id === cid);
-      if (t) addHit(t, `पेशी पर्ची प्रेषण रिकॉर्ड (${niceDate(isoDate)})`);
+      if (t) addHit(t, `पेशी पर्ची रिकॉर्ड (${niceDate(isoDate)})`);
     }
   });
 
-  // Source 6: Forensic recovery from Permanent Audit Log (matches timestamp OR date text inside summary!)
   const allAudit = getAllUnifiedPermanentEvents();
   const niceDtStr = niceDate(isoDate).toLowerCase();
   const auditHits = allAudit.filter(ev => {
@@ -5615,11 +5777,8 @@ function findAllCasesForDate(isoDate) {
     return sameDay || mentionsDate;
   });
 
-  // Source 7: Fees & Expenses Received on that exact date
-  const feeHits = feeLedger.filter(f => f.date === isoDate || (Array.isArray(f.payments) && f.payments.some(p => p.date === isoDate)));
-  const expHits = expenseLedger.filter(e => e.date === isoDate);
-
-  return { hits: [...hitsMap.values()], auditHits, feeHits, expHits };
+  const money = getDateMoneyBreakdown(isoDate);
+  return { hits: [...hitsMap.values()], auditHits, money };
 }
 
 function findBestCaseInQuery(raw) {
@@ -5639,49 +5798,22 @@ function findBestCaseInQuery(raw) {
 
 async function tryLocalCommand(text) {
   const raw = (text || '').trim(), low = raw.toLowerCase();
+  const isMoneyQ = /(पैसा|पैसे|रुपए|रुपये|फीस|कमाई|आमदनी|इनकम|एक्सपेंस|खर्चा|कैश|हिसाब|collection|money|cash|fee|fees|income|payment|paid|received|kitne paise)/i.test(raw);
+  const isMutationVerb = /(नया केस|जोड़ो|जोड़ दो|डाल दो|अपडेट करो|बदलो|भर दो|सेव करो|डिस्पोज करो|रिमाइंडर लगा|add case|create|remind me)/i.test(raw);
 
-  // 1. Instant Multi-Section Serial BNS<->IPC, BNSS<->CrPC & BSA<->IEA Conversion!
-  if (raw.length < 150 && !/(नया केस|जोड़ो|जोड़ दो|डाल दो|अगली तारीख|तारीख.*कर|फीस.*जमा|हाजिरी माफी.*बना|add case|update date)/i.test(raw)) {
-    const serialConv = convertLegalSectionsSerial(raw);
+  // 1. Instant Multi-Section Serial Conversion (Chat allows both BNS/BNSS and explicit IPC/CrPC lookups!)
+  if (raw.length < 150 && !isMutationVerb && !/(अगली तारीख|तारीख.*कर|फीस.*जमा|हाजिरी माफी.*बना)/i.test(raw)) {
+    const serialConv = convertLegalSectionsSerial(raw, true);
     if (serialConv && (/(bns|bnss|bsa|ipc|crpc|iea|धारा|कन्वर्जन|पुरानी|नई|convert)/i.test(raw) || serialConv.allDetailed.length >= 2)) {
       const rowsHtml = serialConv.allDetailed.map((x, idx) =>
         `<div style="padding:5px 0; border-bottom:1px dashed var(--border);"><b>${idx + 1}. ${escapeHtml(x.srcAct)} ${escapeHtml(x.src)}</b>  ⇄  <b style="color:var(--primary);">${escapeHtml(x.targetAct)} ${escapeHtml(x.dst)}</b><br><small style="color:var(--muted);">${escapeHtml(x.desc || '')}</small></div>`
       ).join('');
       const h = `<b>⚖️ क्रमशः धारा कन्वर्जन (Serial Conversion):</b><div class="drawer-sec-conv-strip" style="margin:6px 0;"><b>${escapeHtml(serialConv.serialText)}</b></div>${rowsHtml}`;
-      return { handled: true, reply: `${serialConv.serialText}
-${serialConv.pairedText}`, html: h };
+      return { handled: true, reply: `${serialConv.serialText}\n${serialConv.pairedText}`, html: h };
     }
   }
 
-  // 1B. General "पिछली तारीख / पिछली तारीखें / पिछली तारीख की अपडेट" query (even when user doesn't specify exact date!)
-  if (/(पिछली\s*तारीख|पिछली\s*पेशी|पुराने\s*केस|previous\s*date|past\s*hearings?|past\s*dates?)/i.test(raw) && !extractQueryDatesFromText(raw).length && !/(कर दो|बदल|जोड़|add|update)/i.test(raw)) {
-    const today = todayStr(0);
-    const pastHits = [];
-    for (const t of tasks.filter(x => x.type === 'court')) {
-      const pastDates = [];
-      if (t.date && t.date < today) pastDates.push(`${niceDate(t.date)} (वर्तमान/पेंडिंग)`);
-      if (Array.isArray(t.history)) {
-        t.history.filter(h => h && h.date && h.date < today).forEach(h => {
-          const lbl = `${niceDate(h.date)}${h.stage ? ' — ' + h.stage : ''}${h.orderSummary ? ' (' + h.orderSummary + ')' : ''}`;
-          if (!pastDates.includes(lbl)) pastDates.push(lbl);
-        });
-      }
-      if (pastDates.length) {
-        const latestPastIso = [t.date < today ? t.date : '', ...(t.history || []).map(h => (h && h.date && h.date < today) ? h.date : '')].filter(Boolean).sort().pop() || '';
-        pastHits.push({ t, pastDates, latestPastIso });
-      }
-    }
-    pastHits.sort((a, b) => b.latestPastIso.localeCompare(a.latestPastIso));
-    const recent14Audit = getAllUnifiedPermanentEvents().filter(e => e.at && e.at.slice(0, 10) <= today).slice(0, 8);
-    if (pastHits.length) {
-      const hdr = `<b>📅 पिछली तारीखों व कार्यवाही का पूरा रिकॉर्ड (${pastHits.length} मुकदमे):</b>`;
-      const cards = pastHits.slice(0, 15).map(p => buildAiInteractiveCaseCardHtml(p.t, 'पिछली तारीखें: ' + p.pastDates.slice(-3).join(' | '))).join('');
-      const auditHtml = recent14Audit.length ? `<div style="font-size:0.79rem; color:var(--muted); margin-top:8px;"><b>📝 हालिया चैंबर लॉग:</b><br>` + recent14Audit.map(a => `• [${fmtShortStamp(a.at)}] ${escapeHtml(a.summary)}`).join('<br>') + `</div>` : '';
-      return { handled: true, reply: `पिछली तारीखों वाले ${pastHits.length} मुकदमे मिले।`, html: hdr + cards + auditHtml };
-    }
-  }
-
-  // 2. INSTANT 1-TAP COURT DRAFT GENERATOR INSIDE CHAT (हाजिरी माफी / स्थगन / नकल सवाल!)
+  // 2. INSTANT 1-TAP COURT DRAFT GENERATOR INSIDE CHAT
   if (/(हाजिरी माफी|haziri mafi|स्थगन|adjournment|नकल सवाल|मुआयना)/i.test(raw) && /(बना|लिख|ड्राफ्ट|तैयार|दे दो|draft|generate|application)/i.test(raw)) {
     const target = findBestCaseInQuery(raw) || tasks.find(x => x.type === 'court' && x.status === 'pending');
     const kind = /(स्थगन|adjournment)/i.test(raw) ? 'adjournment' : (/(नकल|मुआयना)/i.test(raw) ? 'nakal' : 'haziri');
@@ -5714,18 +5846,17 @@ ${serialConv.pairedText}`, html: h };
       await syncRemindersToSW();
       recordPrincipalAudit('case', `AI से तारीख बदली: ${bestCase.title} → ${niceDate(targetIso)}`, bestCase.id, bestCase.title);
       autoSyncToCloud(bestCase.id, null, { type: 'date_update', caseTitle: bestCase.title, date: targetIso, stage: bestCase.stage || '', at: new Date().toISOString() });
-      const msg = `✔ अगली तारीख अपडेट + क्लाइंट पोर्टल लाइव सिंक हो गया!`;
       return {
         handled: true,
-        reply: `${msg}\n${bestCase.title} → ${niceHindiFullDate(targetIso)}`,
-        html: `<b>${msg}</b>${buildAiInteractiveCaseCardHtml(bestCase, 'नई नियत तिथि: ' + niceHindiFullDate(targetIso))}`
+        reply: `✔ अगली तारीख अपडेट: ${bestCase.title} → ${niceHindiFullDate(targetIso)}`,
+        html: `<b>✔ अगली तारीख अपडेट + क्लाइंट पोर्टल लाइव सिंक हो गया!</b>${buildAiInteractiveCaseCardHtml(bestCase, 'नई नियत तिथि: ' + niceHindiFullDate(targetIso))}`
       };
     }
   }
 
-  // 4. INSTANT FREE OFFLINE FEE / EXPENSE RECEIVED RECORDING
+  // 4. INSTANT FREE OFFLINE FEE / EXPENSE RECORDING
   const amtM = convertDevanagariDigits(raw).match(/\b(\d{2,7})\b/);
-  if (amtM && /(फीस.*(?:जमा|मिली|प्राप्त|लिख|दर्ज)|fee.*(?:paid|received|add))/i.test(raw) && hasPerm('act_add_fee')) {
+  if (amtM && /(फीस.*(?:जमा|मिली|प्राप्त|लिख|दर्ज)|fee.*(?:paid|received|add))/i.test(raw) && !/(कितन|बताओ|दिखाओ|\?)/i.test(raw) && hasPerm('act_add_fee')) {
     const amt = Number(amtM[1]);
     const target = findBestCaseInQuery(raw);
     if (target && amt > 0) {
@@ -5739,7 +5870,7 @@ ${serialConv.pairedText}`, html: h };
       }
     }
   }
-  if (amtM && /(एक्सपेंस|खर्चा|हाजिरी माफी|नकल).*(?:दर्ज|लिख|जोड़|प्राप्त|जमा|add)/i.test(raw) && hasPerm('act_manage_expense')) {
+  if (amtM && /(एक्सपेंस|खर्चा|हाजिरी माफी|नकल).*(?:दर्ज|लिख|जोड़|प्राप्त|जमा|add)/i.test(raw) && !/(कितन|बताओ|दिखाओ|\?)/i.test(raw) && hasPerm('act_manage_expense')) {
     const amt = Number(amtM[1]);
     const target = findBestCaseInQuery(raw);
     if (target && amt > 0) {
@@ -5747,57 +5878,115 @@ ${serialConv.pairedText}`, html: h };
       expenseLedger.unshift({ id: Date.now(), client: target.title, miscDetail: '', phone: target.phone || '', head, amount: amt, date: todayStr(0), status: 'paid' });
       storeSet('asr_v5_expenses', expenseLedger);
       renderAccountsAll(); renderDashboard(); refreshClientDropdowns(); autoSyncToCloud();
-      const h = `<b>✔ एक्सपेंस प्राप्त (Expense Received) दर्ज!</b><br>• मुकदमा: <b>${escapeHtml(target.title)}</b><br>• मद: ${escapeHtml(head)} • राशि: <b style="color:var(--ok);">₹${amt.toLocaleString('en-IN')}</b>`;
+      const h = `<b>✔ एक्सपेंस प्राप्त दर्ज!</b><br>• मुकदमा: <b>${escapeHtml(target.title)}</b> • मद: ${escapeHtml(head)} • राशि: <b style="color:var(--ok);">₹${amt.toLocaleString('en-IN')}</b>`;
       return { handled: true, reply: h.replace(/<[^>]+>/g, ''), html: h };
     }
   }
 
-  // 5. INSTANT FREE EXACT DATE-WISE / MULTI-DATE / RANGE CASE & HISTORY LOOKUP (ALL 7 SOURCES!)
-  const isMutationVerb = /(नया केस|जोड़ो|जोड़ दो|डाल दो|अपडेट करो|बदलो|भर दो|सेव करो|डिस्पोज करो|रिमाइंडर लगा|add case|create|remind me)/i.test(raw);
+  // 5. EXACT DATE / MULTI-DATE / RANGE CASES + EXACT DAILY MONEY REPORT (100% FREE & INSTANT!)
   if (extractedDates.length > 0 && !isMutationVerb) {
-    let htmlParts = [], plainParts = [], totalFound = 0;
+    let htmlParts = [], plainParts = [], totalFound = 0, grandMoneyIn = 0, grandMoneyOut = 0;
 
     for (const iso of extractedDates) {
-      const { hits, auditHits, feeHits, expHits } = findAllCasesForDate(iso);
+      const { hits, auditHits, money } = findAllCasesForDate(iso);
       totalFound += hits.length;
-      if (extractedDates.length > 4 && !hits.length && !auditHits.length && !feeHits.length && !expHits.length) continue;
+      grandMoneyIn += money.totalIn;
+      grandMoneyOut += money.cbOutSum;
+      if (extractedDates.length > 4 && !hits.length && !auditHits.length && !money.hasAny) continue;
 
-      let secHtml = `<div style="margin-top:8px;"><b style="color:var(--primary);">📅 ${niceHindiFullDate(iso)} (${niceDate(iso)}) — ${hits.length} मुकदमे</b>`;
-      let secPlain = `📅 ${niceHindiFullDate(iso)} (${hits.length} मुकदमे):`;
-      if (hits.length) {
-        secHtml += hits.map(h => buildAiInteractiveCaseCardHtml(h.task, h.reasons.join(' • '))).join('');
-        secPlain += '\n' + hits.map((h, i) => `${i + 1}. ${h.task.title} (${h.task.court || '-'}) — ${h.reasons.join(' | ')}`).join('\n');
+      let secHtml = `<div style="margin-top:8px;"><b style="color:var(--primary);">📅 ${niceHindiFullDate(iso)} (${niceDate(iso)})</b>`;
+      let secPlain = `📅 ${niceHindiFullDate(iso)}: कुल पैसा आया ₹${money.totalIn}, मुकदमे ${hits.length}`;
+
+      if (isMoneyQ) {
+        secHtml += renderMoneyBreakdownHtml(iso, money);
+        if (hits.length) secHtml += `<div style="font-size:0.78rem; color:var(--muted); margin-top:4px;">इस तारीख के मुकदमे (${hits.length}): ${hits.map(h => escapeHtml(h.task.title)).join(', ')}</div>`;
       } else {
-        secHtml += `<div style="font-size:0.84rem; color:var(--muted); margin-top:4px;">• इस तारीख पर डायरी, इतिहास व लॉग में कोई मुकदमा दर्ज नहीं मिला।</div>`;
-        secPlain += '\n• कोई मुकदमा दर्ज नहीं मिला।';
-      }
-      if (feeHits.length || expHits.length) {
-        const finLines = [
-          ...feeHits.map(f => `फीस: ${escapeHtml(f.miscDetail || f.client)} (₹${Number(f.receivedFee || 0).toLocaleString('en-IN')})`),
-          ...expHits.map(e => `एक्सपेंस प्राप्त: ${escapeHtml(e.client)} — ${escapeHtml(e.head)} (₹${Number(e.amount || 0).toLocaleString('en-IN')})`)
-        ];
-        secHtml += `<div style="font-size:0.79rem; color:var(--ok); font-weight:700; margin-top:5px;">💰 वित्तीय रिकॉर्ड: ${finLines.join(' • ')}</div>`;
-      }
-      if (auditHits.length) {
-        secHtml += `<div style="font-size:0.79rem; color:var(--muted); margin-top:6px;"><b>📝 चैंबर गतिविधि लॉग (${auditHits.length}):</b><br>` +
-          auditHits.slice(0, 6).map(a => `• [${fmtShortStamp(a.at)}] <b>${escapeHtml(a.actorName)}</b>: ${escapeHtml(a.summary)}`).join('<br>') + `</div>`;
+        if (money.hasAny) secHtml += renderMoneyBreakdownHtml(iso, money);
+        if (hits.length) {
+          secHtml += `<div style="font-size:0.80rem; font-weight:800; color:var(--text-strong); margin-top:5px;">मुकदमे (${hits.length}):</div>` + hits.map(h => buildAiInteractiveCaseCardHtml(h.task, h.reasons.join(' • '))).join('');
+        } else if (!money.hasAny) {
+          secHtml += `<div style="font-size:0.84rem; color:var(--muted); margin-top:4px;">• इस तारीख पर कोई मुकदमा या लेनदेन दर्ज नहीं मिला।</div>`;
+        }
+        if (auditHits.length) {
+          secHtml += `<div style="font-size:0.78rem; color:var(--muted); margin-top:6px;"><b>📝 चैंबर लॉग (${auditHits.length}):</b><br>` +
+            auditHits.slice(0, 6).map(a => `• [${fmtShortStamp(a.at)}] <b>${escapeHtml(a.actorName)}</b>: ${escapeHtml(a.summary)}`).join('<br>') + `</div>`;
+        }
       }
       secHtml += `</div>`;
       htmlParts.push(secHtml);
       plainParts.push(secPlain);
     }
 
+    const summaryBanner = isMoneyQ
+      ? `<b>💰 तिथिवार आमदनी / प्राप्त धन रिपोर्ट — कुल पैसा आया: <span style="color:var(--ok);">₹${grandMoneyIn.toLocaleString('en-IN')}</span>${grandMoneyOut > 0 ? ` • खर्चा: ₹${grandMoneyOut.toLocaleString('en-IN')}` : ''}</b>`
+      : `<b>⚡ तिथिवार संपूर्ण रिपोर्ट (${totalFound} मुकदमे${grandMoneyIn > 0 ? ` • कुल प्राप्त ₹${grandMoneyIn.toLocaleString('en-IN')}` : ''}):</b>`;
+
     if (!htmlParts.length) {
-      const emptyTxt = `चुनी गई तिथियों (${niceDate(extractedDates[0])} से ${niceDate(extractedDates[extractedDates.length - 1])}) में डायरी व इतिहास में कोई मुकदमा दर्ज नहीं मिला।`;
-      return { handled: true, reply: emptyTxt, html: `<b>📅 तिथिवार रिपोर्ट</b><br>${escapeHtml(emptyTxt)}` };
+      const emptyTxt = `चुनी गई तिथियों (${niceDate(extractedDates[0])} से ${niceDate(extractedDates[extractedDates.length - 1])}) में कोई मुकदमा या पैसा दर्ज नहीं मिला।`;
+      return { handled: true, reply: emptyTxt, html: `${summaryBanner}<br><div style="margin-top:5px; color:var(--muted);">${escapeHtml(emptyTxt)}</div>` };
     }
-    const hdr = `<b>⚡ तिथिवार संपूर्ण केस व इतिहास रिपोर्ट (${totalFound} मुकदमे मिले):</b>`;
-    return { handled: true, reply: plainParts.join('\n\n'), html: hdr + htmlParts.join('<hr style="border:none;border-top:1px dashed var(--border);margin:10px 0;">') };
+    return { handled: true, reply: plainParts.join('\n'), html: summaryBanner + htmlParts.join('<hr style="border:none;border-top:1px dashed var(--border);margin:9px 0;">') };
   }
 
-  // 6. WHOLE MONTH CASE QUERY
-  const wholeYm = !isMutationVerb && /(मुकदमे|मुकदमा|केस|पेशी|लिस्ट|सूची|cases|list|show|बताओ|दिखाओ)/i.test(raw) ? extractWholeMonthQuery(raw) : null;
-  if (wholeYm) {
+  // 6. GENERAL "पिछली तारीख / पुरानी तारीख में कितने पैसे आए?" (WITHOUT SPECIFIC DATE -> SHOWS ALL RECENT PAST TRANSACTION DATES!)
+  if (/(पिछली|पुरानी|बीती|previous|past|old)/i.test(raw) && isMoneyQ && !isMutationVerb) {
+    const today = todayStr(0);
+    const allDates = getAllRecordedTransactionDates().filter(d => d <= today);
+    if (!allDates.length) {
+      return { handled: true, reply: 'अभी किसी पिछली तारीख में कोई फीस, एक्सपेंस या कैशबुक एंट्री दर्ज नहीं है।', html: '<b>💰 पिछली तारीखों का पैसा रिकॉर्ड</b><br>अभी तक खातों में किसी पिछली तारीख का लेनदेन दर्ज नहीं है।' };
+    }
+    let grandIn = 0;
+    const parts = allDates.slice(0, 12).map(iso => {
+      const mb = getDateMoneyBreakdown(iso);
+      grandIn += mb.totalIn;
+      return `<div style="margin-top:8px;"><b style="color:var(--primary);">📅 ${niceHindiFullDate(iso)} (${niceDate(iso)})</b>${renderMoneyBreakdownHtml(iso, mb)}</div>`;
+    });
+    const hdr = `<b>💰 पिछली तारीखों में प्राप्त कुल पैसा (अंतिम ${Math.min(12, allDates.length)} लेनदेन तिथियाँ • कुल ₹${grandIn.toLocaleString('en-IN')}):</b>`;
+    return { handled: true, reply: `पिछली तिथियों में कुल ₹${grandIn.toLocaleString('en-IN')} प्राप्त।`, html: hdr + parts.join('') };
+  }
+
+  // 7. GENERAL "पिछली तारीख / पुरानी तारीख के केस" (WITHOUT SPECIFIC DATE -> SHOWS ALL PAST HEARING DATES & RECENT LOGS!)
+  if (/(पिछली\s*तारीख|पुरानी\s*तारीख|पिछली\s*पेशी|पुराने\s*केस|previous\s*date|past\s*hearings?|past\s*dates?)/i.test(raw) && !isMutationVerb) {
+    const today = todayStr(0);
+    const pastHits = [];
+    for (const t of tasks.filter(x => x.type === 'court')) {
+      const pastDates = [];
+      if (t.date && t.date < today) pastDates.push(`${niceDate(t.date)} (वर्तमान/पेंडिंग)`);
+      if (Array.isArray(t.history)) {
+        t.history.filter(h => h && h.date && h.date < today).forEach(h => {
+          const lbl = `${niceDate(h.date)}${h.stage ? ' — ' + h.stage : ''}${h.orderSummary ? ' (' + h.orderSummary + ')' : ''}`;
+          if (!pastDates.includes(lbl)) pastDates.push(lbl);
+        });
+      }
+      if (pastDates.length) {
+        const latestPastIso = [t.date < today ? t.date : '', ...(t.history || []).map(h => (h && h.date && h.date < today) ? h.date : '')].filter(Boolean).sort().pop() || '';
+        pastHits.push({ t, pastDates, latestPastIso });
+      }
+    }
+    pastHits.sort((a, b) => b.latestPastIso.localeCompare(a.latestPastIso));
+    const recentAudit = getAllUnifiedPermanentEvents().filter(e => e.at && e.at.slice(0, 10) <= today).slice(0, 8);
+    const hdr = `<b>📅 पिछली तारीखों के मुकदमे व इतिहास (${pastHits.length} मुकदमे मिले):</b>`;
+    const cards = pastHits.length
+      ? pastHits.slice(0, 15).map(p => buildAiInteractiveCaseCardHtml(p.t, 'पिछली तारीखें: ' + p.pastDates.slice(-3).join(' | '))).join('')
+      : '<div style="margin-top:5px; color:var(--muted);">डायरी में अभी कोई पुरानी तारीख दर्ज नहीं मिली। (नए केस की तारीख बदलते ही पुरानी तारीख अपने आप इतिहास में सेव होती है।)</div>';
+    const auditHtml = recentAudit.length ? `<div style="font-size:0.79rem; color:var(--muted); margin-top:8px;"><b>📝 हालिया चैंबर गतिविधि:</b><br>` + recentAudit.map(a => `• [${fmtShortStamp(a.at)}] ${escapeHtml(a.summary)}`).join('<br>') + `</div>` : '';
+    return { handled: true, reply: `पिछली तारीखों वाले ${pastHits.length} मुकदमे मिले।`, html: hdr + cards + auditHtml };
+  }
+
+  // 8. WHOLE MONTH CASE OR MONEY QUERY ("नवंबर 2026 में कितने पैसे आए" / "दिसंबर के मुकदमे")
+  const wholeYm = !isMutationVerb ? extractWholeMonthQuery(raw) : null;
+  if (wholeYm && (isMoneyQ || /(मुकदमे|मुकदमा|केस|पेशी|लिस्ट|सूची|cases|list|show|बताओ|दिखाओ)/i.test(raw))) {
+    if (isMoneyQ) {
+      const mDates = getAllRecordedTransactionDates().filter(d => d.startsWith(wholeYm));
+      let mIn = 0, mOut = 0;
+      const mParts = mDates.map(iso => {
+        const mb = getDateMoneyBreakdown(iso);
+        mIn += mb.totalIn; mOut += mb.cbOutSum;
+        return `<div style="margin-top:7px;"><b style="color:var(--primary);">📅 ${niceDate(iso)}</b>${renderMoneyBreakdownHtml(iso, mb)}</div>`;
+      });
+      const hdr = `<b>💰 माह ${wholeYm} की कुल आमदनी: <span style="color:var(--ok);">₹${mIn.toLocaleString('en-IN')}</span>${mOut > 0 ? ` • खर्चा: ₹${mOut.toLocaleString('en-IN')}` : ''} (${mDates.length} तिथियाँ):</b>`;
+      return { handled: true, reply: `माह ${wholeYm}: कुल ₹${mIn.toLocaleString('en-IN')}`, html: hdr + (mParts.length ? mParts.join('') : '<div style="margin-top:6px; color:var(--muted);">इस माह कोई लेनदेन दर्ज नहीं मिला।</div>') };
+    }
     const mHits = tasks.filter(t => (t.date || '').startsWith(wholeYm) || (t.disposalDate || '').startsWith(wholeYm) || (Array.isArray(t.history) && t.history.some(h => h && (h.date || '').startsWith(wholeYm))))
       .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
     const hdr = `<b>📅 माह ${wholeYm} के संपूर्ण मुकदमे (${mHits.length}):</b>`;
@@ -5807,7 +5996,7 @@ ${serialConv.pairedText}`, html: h };
     return { handled: true, reply: `माह ${wholeYm}: ${mHits.length} मुकदमे`, html: hdr + bodyHtml };
   }
 
-  // 7. PENDING DATE DEMAND / OVERDUE CASES
+  // 9. PENDING DATE DEMAND / OVERDUE CASES
   if (/(तारीख बाकी|पेंडिंग तारीख|छूटी तारीख|overdue|pending date|date demand)/i.test(low)) {
     const pend = tasks.filter(isDateUpdatePending).sort((a, b) => a.date.localeCompare(b.date));
     const hdr = `<b>🔴 अगली तारीख भरना बाकी (${pend.length} फाइलें):</b>`;
@@ -5818,7 +6007,7 @@ ${serialConv.pairedText}`, html: h };
     };
   }
 
-  // 8. DISPOSED CASES LIST
+  // 10. DISPOSED CASES LIST
   if (/(disposed|डिस्पोज|निस्तारित)/i.test(low) && !isMutationVerb) {
     const disp = tasks.filter(t => t.status === 'disposed' || t.disposed);
     const hdr = `<b>⚖️ निस्तारित मुकदमे (${disp.length}):</b>`;
@@ -5829,7 +6018,7 @@ ${serialConv.pairedText}`, html: h };
     };
   }
 
-  // 9. TOTAL / ALL ACTIVE CASES SUMMARY
+  // 11. TOTAL / ALL ACTIVE CASES SUMMARY
   if (/(कुल कितने केस|कुल मुकदमे|सभी केस|all cases|how many cases|kitne case|कितने मुकदमे)/i.test(low)) {
     const act = tasks.filter(t => t.type === 'court' && t.status === 'pending');
     const disp = tasks.filter(t => t.status === 'disposed' || t.disposed);
@@ -5840,8 +6029,8 @@ ${serialConv.pairedText}`, html: h };
     return { handled: true, reply: `सक्रिय केस: ${act.length}, आज: ${todayCnt}, निस्तारित: ${disp.length}`, html: hdr + sample };
   }
 
-  // 10. CHAMBER CASH & EXPENSE RECEIVED SUMMARY + INDIVIDUAL CLIENT FEE LOOKUP
-  if ((low.includes('chamber cash') || low.includes('चैंबर कैश') || low.includes('fee') || low.includes('फीस') || low.includes('expense') || low.includes('एक्सपेंस') || low.includes('हिसाब')) && !isMutationVerb && !/\d{3,}/.test(raw)) {
+  // 12. CHAMBER CASH & EXPENSE RECEIVED SUMMARY + INDIVIDUAL CLIENT FEE LOOKUP
+  if (isMoneyQ && !isMutationVerb && !/\d{3,}/.test(raw)) {
     const specificFees = feeLedger.filter(f => {
       const nm = cleanSearchTokenStr(f.miscDetail || f.client);
       return nm.length >= 3 && cleanSearchTokenStr(raw).includes(nm);
@@ -5857,15 +6046,16 @@ ${serialConv.pairedText}`, html: h };
     const cbIn = cashbook.filter(c => c.type === 'in').reduce((s, c) => s + Number(c.amount || 0), 0);
     const cbOut = cashbook.filter(c => c.type === 'out').reduce((s, c) => s + Number(c.amount || 0), 0);
     const netCash = (tot.feeRec + cbIn) - cbOut;
-    const perClient = feeLedger.slice(0, 12).map(f => {
-      const d = Math.max(0, Number(f.totalFee || 0) - Number(f.receivedFee || 0));
-      return `• <b>${escapeHtml(f.miscDetail || f.client)}</b>: जमा ₹${Number(f.receivedFee || 0).toLocaleString('en-IN')} / तय ₹${Number(f.totalFee || 0).toLocaleString('en-IN')}${d > 0 ? ` (<b style="color:var(--danger);">बकाया ₹${d.toLocaleString('en-IN')}</b>)` : ' (पूर्ण)'}`;
+    const recentDates = getAllRecordedTransactionDates().slice(0, 5);
+    const dailySnap = recentDates.map(iso => {
+      const mb = getDateMoneyBreakdown(iso);
+      return `• <b>${niceDate(iso)}:</b> कुल प्राप्त ₹${mb.totalIn.toLocaleString('en-IN')}${mb.cbOutSum > 0 ? ` (खर्चा ₹${mb.cbOutSum.toLocaleString('en-IN')})` : ''}`;
     }).join('<br>');
-    const outHtml = `<b>💰 चैंबर कैश व एक्सपेंस प्राप्त सारांश:</b><br>• <b>चैंबर कैश (Net):</b> ₹${netCash.toLocaleString('en-IN')}<br>• कुल प्राप्त फीस + आमदनी: ₹${(tot.feeRec + cbIn).toLocaleString('en-IN')}<br>• दफ़्तर खर्चा: ₹${cbOut.toLocaleString('en-IN')}<br>• <b>एक्सपेंस प्राप्त (Expense Received):</b> ₹${tot.expRec.toLocaleString('en-IN')}${perClient ? '<br><br><b>प्रत्येक क्लाइंट का फीस विवरण:</b><br>' + perClient : ''}`;
+    const outHtml = `<b>💰 चैंबर कैश व एक्सपेंस प्राप्त सारांश:</b><br>• <b>चैंबर कैश (Net):</b> ₹${netCash.toLocaleString('en-IN')}<br>• कुल प्राप्त फीस + आमदनी: ₹${(tot.feeRec + cbIn).toLocaleString('en-IN')}<br>• दफ़्तर खर्चा: ₹${cbOut.toLocaleString('en-IN')}<br>• <b>एक्सपेंस प्राप्त (Expense Received):</b> ₹${tot.expRec.toLocaleString('en-IN')}${dailySnap ? '<br><br><b>तिथिवार हालिया आमदनी:</b><br>' + dailySnap : ''}`;
     return { handled: true, reply: outHtml.replace(/<[^>]+>/g, '\n'), html: outHtml };
   }
 
-  // 11. INSTANT REMINDER CREATION
+  // 13. INSTANT REMINDER CREATION
   if (/(remind|रिमाइंडर|याद दिला|अलार्म|दवाई)/i.test(raw) && !low.includes('show') && !low.includes('दिखा') && raw.length < 160) {
     const perm = await ensureNotificationPermission(true), isDaily = /(daily|every day|रोज|रोज़|प्रतिदिन|हर दिन)/i.test(raw), isTmrw = /(tomorrow|कल)/i.test(raw);
     let dateVal = isTmrw ? todayStr(1) : todayStr(0), timeStr = '';
@@ -5886,11 +6076,11 @@ ${serialConv.pairedText}`, html: h };
     const newId = Date.now();
     tasks.push({ id: newId, type: typeVal, repeat: isDaily ? 'daily' : 'once', title: cleanTitle, court: '', stage: '', date: dateVal, time: timeStr, person: '', phone: '', status: 'pending', lastCompletedDate: null, history: [{ date: dateVal, stage: 'Instant Reminder' }] });
     storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDemandAndQueues(); renderDiary(); await syncRemindersToSW(); autoSyncToCloud();
-    const reply = `रिमाइंडर सहेजा गया!\n• कार्य: ${cleanTitle}\n• तारीख: ${niceDate(dateVal)}\n• समय: ${formatTime12(timeStr)}${isDaily ? ' (रोज़ाना)' : ''}\n• स्थिति: ${perm === 'granted' ? 'फोन ड्रॉप-डाउन नोटिफिकेशन + मंदिर की घंटी सेट।' : 'कृपया नीचे "Enable Notifications" दबाएँ।'}`;
+    const reply = `रिमाइंडर सहेजा गया!\n• कार्य: ${cleanTitle}\n• तारीख: ${niceDate(dateVal)}\n• समय: ${formatTime12(timeStr)}${isDaily ? ' (रोज़ाना)' : ''}`;
     return { handled: true, taskId: newId, needPerm: perm !== 'granted', reply, html: escapeHtml(reply).replace(/\n/g, '<br>') };
   }
 
-  // 12. FREE INSTANT CASE / CLIENT / COURT / SECTION NATURAL LOOKUP
+  // 14. FREE INSTANT CASE / CLIENT / COURT / SECTION NATURAL LOOKUP
   if (!isMutationVerb && raw.length >= 2) {
     const cleanQ = cleanSearchTokenStr(raw)
       .replace(/\b(case|cases|status|detail|details|show|find|list|tell|court|section|ke|ka|ki|mein|me|kya|hai|hain|batao|dikhao|मुकदमा|मुकदमे|केस|का|की|के|में|क्या|है|हैं|बताओ|दिखाओ|स्टेटस|विवरण|कोर्ट|धारा|कब)\b/gi, ' ')
@@ -5917,7 +6107,8 @@ function renderChatHistory() {
   if (!box) return;
   if (!Array.isArray(chatHistory)) chatHistory = [];
   if (!chatHistory.length) {
-    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior v35 (100% Free Instant + Cloud AI)</b> तैयार है।<br><br>आप भूतकाल, वर्तमान या भविष्य — कुछ भी सीधे पूछें या आदेश दें:<br>• <i>"1 दिसंबर 2026 और 2 दिसंबर 2026 को कौन-कौन से मुकदमे लगे थे?"</i><br>• <i>"पिछले 7 दिन में कौन से केस थे?"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर 2026 कर दो"</i><br>• <i>"चैंबर कैश और एक्सपेंस प्राप्त का हिसाब बताओ"</i></div>`;
+    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior v36 (Local Senior + Cloud AI)</b> तैयार है।<br><br>आप कुछ भी सीधे पूछें या आदेश दें:<br>• <i>"1 दिसंबर को कितने पैसे आए?"</i> या <i>"पिछली तारीख में कितने पैसे आए?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
+    box.scrollTop = 0;
     return;
   }
   box.innerHTML = chatHistory.map(m => {
@@ -5927,7 +6118,16 @@ function renderChatHistory() {
     if (m.role === 'bot' && m.needPerm) tools += `<button class="btn btn-primary btn-sm" onclick="testPhoneNotification()">Enable Notifications</button>`;
     return `<div class="msg ${m.role === 'user' ? 'msg-user' : 'msg-bot'}">${m.html || escapeHtml(m.plain || '')}${tools ? `<div class="msg-tools">${tools}</div>` : ''}</div>`;
   }).join('');
-  requestAnimationFrame(() => { box.scrollTop = box.scrollHeight; });
+  // CRITICAL UX FIX: Scroll to the TOP of the LATEST USER QUESTION so long answers ALWAYS read from Line #1 (NEVER drop at bottom!)
+  requestAnimationFrame(() => {
+    const users = box.querySelectorAll('.msg-user');
+    if (users.length) {
+      const lastU = users[users.length - 1];
+      box.scrollTop = Math.max(0, lastU.offsetTop - 10);
+    } else {
+      box.scrollTop = 0;
+    }
+  });
 }
 function clearChatHistory() { if (!confirm('क्या आप चैट हिस्ट्री को डिलीट करना चाहते हैं?')) return; chatHistory = []; storeSet('sarthi_v3_chat', chatHistory); renderChatHistory(); }
 
@@ -6108,6 +6308,16 @@ async function sendChat(audioPart = null, displayLabel = null) {
 
   const recentConv = chatHistory.slice(-17, -1).map(m => `${m.role === 'user' ? 'ADVOCATE' : 'AI'}: ${String(m.plain || (m.html || '').replace(/<[^>]+>/g, ' ')).slice(0, 260)}`).join('\n');
   const recentAudit = getAllUnifiedPermanentEvents().slice(0, 25).map(e => `[${e.at.slice(0, 10)}] ${e.actorName}: ${e.summary}`).join('\n');
+  const dailyMoneyLog = getAllRecordedTransactionDates().slice(0, 30).map(iso => {
+    const mb = getDateMoneyBreakdown(iso);
+    const dItems = [
+      ...mb.feeItems.map(x => `Fee:${x.client} ₹${x.amt}`),
+      ...mb.expRecItems.map(x => `ExpRec:${x.client}(${x.head}) ₹${x.amt}`),
+      ...mb.cbInItems.map(x => `In:${x.title} ₹${x.amt}`),
+      ...mb.cbOutItems.map(x => `Out:${x.title} -₹${x.amt}`)
+    ].join('; ');
+    return `[${iso}] TotalIn:₹${mb.totalIn} Out:₹${mb.cbOutSum} | ${dItems}`;
+  }).join('\n') || 'None';
 
   const sysText = `You are "ASR Smart Junior", an exceptionally sharp, reliable Senior Legal Chamber AI for Adv. Ankur S. Rajvardhan (Rajvardhan & Associates, District & Sessions Court Muzaffarnagar & Jansath, UP).
 CRITICAL INTELLIGENCE RULES:
@@ -6120,6 +6330,8 @@ Today: ${today} (${niceDate(today)}).
 Chamber Cash (Net): ₹${netChamberCash} | Expense Received: ₹${tot.expRec}.
 COMPLETE CHAMBER CASES & FULL PAST HISTORY (${tasks.length} total):
 ${allCasesKnowledge}
+DATE-WISE MONEY TRANSACTIONS (FEES + EXPENSE RECEIVED + CASHBOOK):
+${dailyMoneyLog}
 RECENT ACTIVITY LOG:
 ${recentAudit || 'None'}
 RECENT CONVERSATION MEMORY:
@@ -6131,7 +6343,7 @@ ONLY when the user asks to perform an action (add/update/dispose case, record fe
 
   try {
     const raw = await callCloudFast(sysText, audioPart ? 'Listen to the attached voice command and reply in the same language.' : userText, audioPart ? [audioPart] : [], (partial) => {
-      const visible = partial.split('<<<ACTION>>>')[0].trim(); if (visible) { liveDiv.textContent = visible; if (box) box.scrollTop = box.scrollHeight; }
+      const visible = partial.split('<<<ACTION>>>')[0].trim(); if (visible) { liveDiv.textContent = visible; }
     });
     let displayTxt = raw, actionObj = null;
     const match = raw.match(/<<<ACTION>>>([\s\S]*?)<<<END>>>/);
@@ -6568,7 +6780,7 @@ setTimeout(pollAllClientInboxes, 2000);
 
 
 // ============================================================================
-// 22. v35.0 ASSOCIATE ADVOCATE (सहयोगी अधिवक्ता) 100% GRANULAR RBAC & REAL-TIME ENGINE
+// 22. v36.0 ASSOCIATE ADVOCATE (सहयोगी अधिवक्ता) 100% GRANULAR RBAC & REAL-TIME ENGINE
 // ============================================================================
 function makeBlankPerms(val = false) {
   const out = {};
@@ -6842,7 +7054,7 @@ function buildAssociateInviteUrl(assoc) {
   const base = getBaseSiteUrl();
   if (isCloudConfigured() && assoc.gistId) {
     const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-    return `${base}index.html?v=35&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`;
+    return `${base}index.html?v=36&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`;
   }
   return '';
 }
@@ -6948,11 +7160,11 @@ function buildAssociateFilteredPayload(assoc) {
       // Attach pre-built live Client Portal URL ONLY if Associate has act_share_portal!
       if (p.act_share_portal && t.type === 'court') {
         if (t.clientGistId && t.channelId && t.encKey) {
-          clone.clientShareUrl = `${base}client.html?v=35&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+          clone.clientShareUrl = `${base}client.html?v=36&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
         }
         if (p.act_manage_portfolio && t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
           const pf = clientPortfolios[t.portfolioKey];
-          clone.portfolioShareUrl = `${base}client.html?v=35&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+          clone.portfolioShareUrl = `${base}client.html?v=36&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
         }
       }
       // Never expose internal client encryption key unless Associate is allowed to send/view messages or share portals!
@@ -7748,7 +7960,7 @@ function connectAssociateLiveStream() {
     try {
       const uStr = assocCloudParams.user ? `&u=${encodeURIComponent(assocCloudParams.user)}` : '';
       const cStr = assocCloudParams.channelId ? `&c=${encodeURIComponent(assocCloudParams.channelId)}` : '';
-      history.replaceState({}, '', `index.html?v=35&assoc=${encodeURIComponent(assocCloudParams.gistId)}${uStr}${cStr}#ak=${encodeURIComponent(assocCloudParams.encKey)}`);
+      history.replaceState({}, '', `index.html?v=36&assoc=${encodeURIComponent(assocCloudParams.gistId)}${uStr}${cStr}#ak=${encodeURIComponent(assocCloudParams.encKey)}`);
     } catch (e) {}
     await syncAssociateFromCloud(true);
     connectAssociateLiveStream();
@@ -7767,7 +7979,7 @@ function connectAssociateLiveStream() {
 
 
 // ============================================================================
-// 23. v35.0 SMART TYPING ASSIST (AUTO-SPACE AFTER , . + TITLE CASE EVERY WORD)
+// 23. v36.0 SMART TYPING ASSIST (AUTO-SPACE AFTER , . + TITLE CASE EVERY WORD)
 //     + MULTI-CLIENT CONTACTS + 1-CLICK HD PESHI PARCHI DISPATCH ENGINE
 // ============================================================================
 function syncSmartTypingBadges() {
@@ -8051,7 +8263,7 @@ function drawOfflineQrOnCanvas(ctx, qrText, x, y, boxSize) {
 // TRUE 4K-GRADE 3D FROSTED CRYSTAL-GLASS LIGHT PESHI PARCHI (1800 x 2360 RETINA PNG — ZERO DARK!)
 // TRUE 4K FROSTED OPTICAL GLASS MEMORANDUM PESHI PARCHI (1800 x 2360 — REAL KAANCH / CUT-GLASS FEEL!)
 // TRUE 3D 8K-GRADE REAL CUT-GLASS MEMORANDUM PESHI PARCHI (2160 x 2840 — PHYSICAL 3D GLASS THICKNESS, PRISM REFRACTION & LIGHT CAUSTICS!)
-// TRUE 3D 8K LUXURY TRANSPARENT CUT-GLASS PESHI PARCHI (2160 x 2840 — REAL PIXEL-LEVEL FROSTED GLASS REFRACTION!)
+// TRUE 8K SEE-THROUGH CUT-GLASS PESHI PARCHI (2160 x 2840 — 13% PURE TRANSPARENT GLASS OPTICS!)
 function buildPeshiParchiCanvasDataUrl(t, focusClientName = '') {
   const W = 2160, H = 2840;
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
@@ -8062,242 +8274,230 @@ function buildPeshiParchiCanvasDataUrl(t, focusClientName = '') {
   const nowObj = new Date();
   const stampIst = `${nowObj.getDate()} ${EN_MONTHS[nowObj.getMonth()]} ${nowObj.getFullYear()}, ${formatTime12(`${String(nowObj.getHours()).padStart(2, '0')}:${String(nowObj.getMinutes()).padStart(2, '0')}`)} IST`;
 
-  // STEP 1: RENDER A VIVID LUMINOUS ARCHITECTURAL OPTICAL BACKDROP ONTO AN OFFSCREEN CANVAS (SO REAL BLURRED GLASS REFRACTION SHOWS THROUGH!)
+  // STEP 1: HIGH-CONTRAST LUXURY ARCHITECTURAL SILK & PRISM BACKDROP (SO REFRACTION IS UNMISTAKABLY VISIBLE THROUGH THE GLASS!)
   const bgCv = document.createElement('canvas'); bgCv.width = W; bgCv.height = H;
   const bctx = bgCv.getContext('2d');
 
   const bgGrad = bctx.createLinearGradient(0, 0, W, H);
-  bgGrad.addColorStop(0.00, '#07224E');
-  bgGrad.addColorStop(0.28, '#0D4D8C');
-  bgGrad.addColorStop(0.54, '#0B7A75');
-  bgGrad.addColorStop(0.80, '#1D4ED8');
-  bgGrad.addColorStop(1.00, '#0B1D42');
+  bgGrad.addColorStop(0.00, '#041230');
+  bgGrad.addColorStop(0.28, '#0A3B7A');
+  bgGrad.addColorStop(0.55, '#07636B');
+  bgGrad.addColorStop(0.80, '#133C96');
+  bgGrad.addColorStop(1.00, '#051026');
   bctx.fillStyle = bgGrad;
   bctx.fillRect(0, 0, W, H);
 
-  // Subtle Luxury Geometric Architectural Facets Behind Glass (Creates unmistakable see-through glass depth!)
+  // Crisp Architectural Crystal Facet Lines Behind the Glass
   bctx.save();
-  bctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+  bctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
   bctx.lineWidth = 3;
-  for (let i = -H; i < W + H; i += 240) {
-    bctx.beginPath(); bctx.moveTo(i, 0); bctx.lineTo(i + H * 0.65, H); bctx.stroke();
+  for (let i = -H; i < W + H; i += 210) {
+    bctx.beginPath(); bctx.moveTo(i, 0); bctx.lineTo(i + H * 0.62, H); bctx.stroke();
+  }
+  bctx.strokeStyle = 'rgba(186, 230, 253, 0.14)';
+  bctx.lineWidth = 2;
+  for (let i = -H; i < W + H; i += 280) {
+    bctx.beginPath(); bctx.moveTo(W - i, 0); bctx.lineTo(W - i - H * 0.55, H); bctx.stroke();
   }
   bctx.restore();
 
-  // Flowing Vivid Sapphire, Emerald & Champagne-Gold Silk Light Waves Behind Glass
-  const drawBgWave = (y1, y2, c1, c2, lw) => {
+  // Flowing Vivid Sapphire, Emerald & Champagne-Gold Silk Ribbons Visible Through Glass
+  const drawRibbon = (y1, y2, c1, c2, lw) => {
     bctx.save();
     bctx.beginPath();
-    bctx.moveTo(-140, y1);
-    bctx.bezierCurveTo(W * 0.28, y1 - 360, W * 0.72, y2 + 380, W + 140, y2);
+    bctx.moveTo(-160, y1);
+    bctx.bezierCurveTo(W * 0.30, y1 - 380, W * 0.70, y2 + 400, W + 160, y2);
     const rg = bctx.createLinearGradient(0, y1, W, y2);
     rg.addColorStop(0, c1); rg.addColorStop(1, c2);
     bctx.strokeStyle = rg; bctx.lineWidth = lw; bctx.lineCap = 'round';
     bctx.stroke();
     bctx.restore();
   };
-  drawBgWave(340, 820, 'rgba(56, 189, 248, 0.92)', 'rgba(253, 224, 71, 0.76)', 240);
-  drawBgWave(1420, 1080, 'rgba(45, 212, 191, 0.88)', 'rgba(129, 140, 248, 0.86)', 270);
-  drawBgWave(2480, 2060, 'rgba(251, 191, 36, 0.78)', 'rgba(34, 211, 238, 0.90)', 280);
+  drawRibbon(380, 900, 'rgba(56, 189, 248, 0.92)', 'rgba(253, 224, 71, 0.85)', 190);
+  drawRibbon(1520, 1140, 'rgba(45, 212, 191, 0.90)', 'rgba(129, 140, 248, 0.88)', 220);
+  drawRibbon(2460, 1980, 'rgba(251, 191, 36, 0.82)', 'rgba(34, 211, 238, 0.92)', 230);
 
-  // Luminous Crystal Caustic Spheres visible through the glass
   const addOrb = (c, ox, oy, r, col) => {
-    const g = c.createRadialGradient(ox, oy, r * 0.04, ox, oy, r);
+    const g = c.createRadialGradient(ox, oy, r * 0.05, ox, oy, r);
     g.addColorStop(0, col); g.addColorStop(1, 'rgba(255,255,255,0)');
-    c.fillStyle = g;
-    c.beginPath(); c.arc(ox, oy, r, 0, Math.PI * 2); c.fill();
+    c.fillStyle = g; c.beginPath(); c.arc(ox, oy, r, 0, Math.PI * 2); c.fill();
   };
-  addOrb(bctx, 320, 320, 560, 'rgba(125, 211, 252, 0.85)');
-  addOrb(bctx, 1860, 420, 540, 'rgba(253, 224, 71, 0.72)');
-  addOrb(bctx, 1780, 1720, 620, 'rgba(52, 211, 153, 0.78)');
-  addOrb(bctx, 280, 2360, 580, 'rgba(167, 139, 250, 0.76)');
-  addOrb(bctx, 1080, 1280, 520, 'rgba(255, 255, 255, 0.42)');
+  addOrb(bctx, 300, 340, 520, 'rgba(125, 211, 252, 0.88)');
+  addOrb(bctx, 1880, 460, 500, 'rgba(253, 224, 71, 0.78)');
+  addOrb(bctx, 1800, 1780, 560, 'rgba(52, 211, 153, 0.82)');
+  addOrb(bctx, 280, 2320, 540, 'rgba(167, 139, 250, 0.80)');
 
-  // Draw Sharp Crisp Background onto Main Canvas
+  // Paint Crisp Unblurred Backdrop
   ctx.drawImage(bgCv, 0, 0);
 
-  // STEP 2: PRE-RENDER FROSTED REFRACTED GLASS BUFFER (TRUE OPTICS!)
+  // STEP 2: REAL OPTICAL FROSTED REFRACTION BUFFER (SLIGHT OFFSET + BLUR = GENUINE REFRACTING GLASS!)
   const frostCv = document.createElement('canvas'); frostCv.width = W; frostCv.height = H;
   const fctx = frostCv.getContext('2d');
   fctx.save();
-  try { fctx.filter = 'blur(26px) saturate(165%) brightness(1.22)'; } catch (e) {}
-  fctx.drawImage(bgCv, -18, -18, W + 36, H + 36);
+  try { fctx.filter = 'blur(18px) saturate(185%) brightness(0.92)'; } catch (e) {}
+  fctx.drawImage(bgCv, -24, -20, W + 48, H + 40);
   fctx.restore();
 
-  // Helper: Draw a GENUINE TRANSPARENT 3D CUT-GLASS PANEL (Shows real refracted blurred light THROUGH the panel!)
-  const drawTrueGlassBox = (x, y, w, h, r, tintFill, rimCol = 'rgba(255,255,255,0.92)', extrude = 0) => {
+  // Helper: Draw a GENUINE SEE-THROUGH CRYSTAL CUT-GLASS PANE (Low Alpha = Real Transparency!)
+  const drawCrystalGlassPane = (x, y, w, h, r, tintFill, rimCol = 'rgba(255,255,255,0.88)', extrude = 0) => {
     if (extrude > 0) {
-      // Physical 3D Cut-Glass Thickness Lip on bottom-right!
+      // Physical 3D Cut-Glass Beveled Edge Thickness!
       ctx.save();
-      ctx.shadowColor = 'rgba(2, 12, 34, 0.56)';
-      ctx.shadowBlur = 84; ctx.shadowOffsetX = 16; ctx.shadowOffsetY = 34;
+      ctx.shadowColor = 'rgba(2, 8, 24, 0.65)';
+      ctx.shadowBlur = 90; ctx.shadowOffsetX = 18; ctx.shadowOffsetY = 36;
       canvasRoundRect(ctx, x + extrude, y + extrude, w, h, r);
       const lipG = ctx.createLinearGradient(x, y, x + w, y + h);
-      lipG.addColorStop(0, 'rgba(186, 230, 253, 0.85)');
-      lipG.addColorStop(0.5, 'rgba(255, 255, 255, 0.70)');
-      lipG.addColorStop(1, 'rgba(253, 224, 71, 0.80)');
+      lipG.addColorStop(0, 'rgba(186, 230, 253, 0.75)');
+      lipG.addColorStop(0.5, 'rgba(255, 255, 255, 0.55)');
+      lipG.addColorStop(1, 'rgba(253, 224, 71, 0.75)');
       ctx.fillStyle = lipG;
       ctx.fill();
       ctx.restore();
     }
 
     ctx.save();
-    ctx.shadowColor = 'rgba(3, 14, 40, 0.24)';
-    ctx.shadowBlur = 34; ctx.shadowOffsetY = 14;
-    canvasRoundRect(ctx, x, y, w, h, r);
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
-    ctx.fill();
-    ctx.restore();
-
-    // Clip inside glass shape and paint REAL REFRACTED FROSTED LIGHT + TRANSLUCENT TINT + SPECULAR REFLECTION!
-    ctx.save();
     canvasRoundRect(ctx, x, y, w, h, r);
     ctx.clip();
+    // 1. Paint REAL refracted blurred light from behind
     ctx.drawImage(frostCv, x, y, w, h, x, y, w, h);
+    // 2. Apply delicate transparent glass tint (only 12%-22% opacity -> 100% see-through!)
     ctx.fillStyle = tintFill;
     ctx.fillRect(x, y, w, h);
-
-    // Real diagonal mirror-glass gloss band across glass pane
+    // 3. Two Diagonal Mirror-Glass Specular Glint Bands!
     const sheen = ctx.createLinearGradient(x, y, x + w, y + h);
-    sheen.addColorStop(0.00, 'rgba(255, 255, 255, 0.44)');
-    sheen.addColorStop(0.24, 'rgba(255, 255, 255, 0.05)');
-    sheen.addColorStop(0.44, 'rgba(255, 255, 255, 0.30)');
-    sheen.addColorStop(0.52, 'rgba(255, 255, 255, 0.0)');
-    sheen.addColorStop(1.00, 'rgba(255, 255, 255, 0.16)');
+    sheen.addColorStop(0.00, 'rgba(255, 255, 255, 0.34)');
+    sheen.addColorStop(0.18, 'rgba(255, 255, 255, 0.03)');
+    sheen.addColorStop(0.36, 'rgba(255, 255, 255, 0.22)');
+    sheen.addColorStop(0.42, 'rgba(255, 255, 255, 0.00)');
+    sheen.addColorStop(0.76, 'rgba(255, 255, 255, 0.02)');
+    sheen.addColorStop(0.88, 'rgba(255, 255, 255, 0.16)');
+    sheen.addColorStop(1.00, 'rgba(255, 255, 255, 0.06)');
     ctx.fillStyle = sheen;
     ctx.fillRect(x, y, w, h);
-
-    // Top inner glass highlight strip
-    const topGl = ctx.createLinearGradient(x, y, x, y + Math.min(h * 0.35, 58));
-    topGl.addColorStop(0, 'rgba(255, 255, 255, 0.62)');
+    // 4. Crisp Top Inner Glass Reflection Edge
+    const topGl = ctx.createLinearGradient(x, y, x, y + Math.min(h * 0.28, 48));
+    topGl.addColorStop(0, 'rgba(255, 255, 255, 0.45)');
     topGl.addColorStop(1, 'rgba(255, 255, 255, 0.0)');
     ctx.fillStyle = topGl;
-    ctx.fillRect(x, y, w, Math.min(h * 0.35, 58));
+    ctx.fillRect(x, y, w, Math.min(h * 0.28, 48));
     ctx.restore();
 
-    // Crisp Double Bevel Specular Glass Edge
+    // 5. Specular Cut-Glass Outer Border Rim
     canvasRoundRect(ctx, x, y, w, h, r);
     ctx.strokeStyle = rimCol;
-    ctx.lineWidth = extrude > 0 ? 6.5 : 3.5;
+    ctx.lineWidth = extrude > 0 ? 5.5 : 3;
     ctx.stroke();
   };
 
-  // STEP 3: MAIN TRANSPARENT 3D CUT-GLASS PLAQUE (28% translucent tint -> REAL SEE-THROUGH KAANCH!)
-  const gx = 70, gy = 70, gw = W - 140, gh = H - 140, gr = 64;
-  drawTrueGlassBox(gx, gy, gw, gh, gr, 'rgba(255, 255, 255, 0.28)', 'rgba(255, 255, 255, 0.96)', 15);
+  // Helper: Razor-sharp legible text on transparent glass
+  const setTextShadow = (on) => {
+    ctx.shadowColor = on ? 'rgba(2, 10, 28, 0.58)' : 'transparent';
+    ctx.shadowBlur = on ? 12 : 0;
+    ctx.shadowOffsetY = on ? 3 : 0;
+  };
 
-  // Subtle Inner Champagne-Gold & Cyan Chromatic Prism Hairline inside the Cut-Glass Slab
-  canvasRoundRect(ctx, gx + 12, gy + 12, gw - 24, gh - 24, gr - 10);
+  // STEP 3: MAIN 3D FLOATING TRANSPARENT CRYSTAL GLASS SLAB (ONLY 13% TINT -> TRUE KAANCH!)
+  const gx = 68, gy = 68, gw = W - 136, gh = H - 136, gr = 64;
+  drawCrystalGlassPane(gx, gy, gw, gh, gr, 'rgba(10, 26, 58, 0.24)', 'rgba(255, 255, 255, 0.92)', 16);
+
+  // Fine Inner Champagne-Gold & Ice-Cyan Prism Hairline
+  canvasRoundRect(ctx, gx + 14, gy + 14, gw - 28, gh - 28, gr - 12);
   const prismHair = ctx.createLinearGradient(gx, gy, gx + gw, gy + gh);
-  prismHair.addColorStop(0, 'rgba(253, 224, 71, 0.72)');
-  prismHair.addColorStop(0.35, 'rgba(255, 255, 255, 0.90)');
-  prismHair.addColorStop(0.70, 'rgba(56, 189, 248, 0.78)');
-  prismHair.addColorStop(1, 'rgba(52, 211, 153, 0.78)');
-  ctx.strokeStyle = prismHair;
-  ctx.lineWidth = 2.8;
-  ctx.stroke();
+  prismHair.addColorStop(0, 'rgba(253, 224, 71, 0.78)');
+  prismHair.addColorStop(0.4, 'rgba(255, 255, 255, 0.85)');
+  prismHair.addColorStop(0.75, 'rgba(56, 189, 248, 0.82)');
+  prismHair.addColorStop(1, 'rgba(52, 211, 153, 0.82)');
+  ctx.strokeStyle = prismHair; ctx.lineWidth = 2.6; ctx.stroke();
 
-  // STEP 4: TRANSPARENT LUXURY HEADER CRYSTAL PLATE
-  drawTrueGlassBox(118, 122, W - 236, 308, 40, 'rgba(255, 255, 255, 0.42)', 'rgba(255, 255, 255, 0.96)');
+  // STEP 4: TRANSPARENT HEADER CRYSTAL PLATE (15% WHITE GLASS)
+  drawCrystalGlassPane(118, 122, W - 236, 306, 38, 'rgba(255, 255, 255, 0.14)', 'rgba(255, 255, 255, 0.78)');
 
   // Royal Gold-Trimmed Sapphire Shield Emblem
   ctx.save();
   ctx.translate(162, 168);
-  ctx.shadowColor = 'rgba(7, 24, 64, 0.38)';
-  ctx.shadowBlur = 32; ctx.shadowOffsetY = 14;
+  ctx.shadowColor = 'rgba(2, 10, 32, 0.50)'; ctx.shadowBlur = 28; ctx.shadowOffsetY = 12;
   ctx.beginPath();
   ctx.moveTo(92, 8); ctx.lineTo(172, 36); ctx.lineTo(172, 102);
-  ctx.quadraticCurveTo(172, 170, 92, 204);
-  ctx.quadraticCurveTo(12, 170, 12, 102);
+  ctx.quadraticCurveTo(172, 170, 92, 204); ctx.quadraticCurveTo(12, 170, 12, 102);
   ctx.lineTo(12, 36); ctx.closePath();
   const shGrad = ctx.createLinearGradient(0, 0, 184, 204);
-  shGrad.addColorStop(0, '#071B44'); shGrad.addColorStop(0.52, '#1D4ED8'); shGrad.addColorStop(1, '#0891B2');
+  shGrad.addColorStop(0, 'rgba(7, 27, 68, 0.92)'); shGrad.addColorStop(0.5, 'rgba(29, 78, 216, 0.88)'); shGrad.addColorStop(1, 'rgba(8, 145, 178, 0.90)');
   ctx.fillStyle = shGrad; ctx.fill();
   ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
-  ctx.strokeStyle = '#FDE68A'; ctx.lineWidth = 5.5; ctx.stroke();
-
+  ctx.strokeStyle = '#FEF08A'; ctx.lineWidth = 5.5; ctx.stroke();
   ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 6.5; ctx.lineCap = 'round';
   ctx.beginPath(); ctx.moveTo(92, 44); ctx.lineTo(92, 156); ctx.moveTo(50, 70); ctx.lineTo(134, 70); ctx.moveTo(64, 156); ctx.lineTo(120, 156); ctx.stroke();
-  ctx.fillStyle = '#FDE68A'; ctx.beginPath(); ctx.arc(92, 38, 9, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = '#FDE68A'; ctx.lineWidth = 4.5;
+  ctx.fillStyle = '#FEF08A'; ctx.beginPath(); ctx.arc(92, 38, 9, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#FEF08A'; ctx.lineWidth = 4.5;
   ctx.beginPath(); ctx.moveTo(50, 70); ctx.lineTo(34, 112); ctx.lineTo(66, 112); ctx.closePath(); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(134, 70); ctx.lineTo(118, 112); ctx.lineTo(150, 112); ctx.closePath(); ctx.stroke();
   ctx.restore();
 
-  ctx.fillStyle = '#041026';
+  setTextShadow(true);
+  ctx.fillStyle = '#FFFFFF';
   ctx.font = 'bold 74px Georgia, serif';
   ctx.fillText('RAJVARDHAN & ASSOCIATES', 380, 236);
 
-  ctx.fillStyle = '#0A2F73';
-  ctx.font = 'bold 32px sans-serif';
-  ctx.fillText('ADVOCATES & LEGAL CONSULTANTS   •   MUZAFFARNAGAR & JANSATH', 380, 296);
+  ctx.fillStyle = '#BAE6FD';
+  ctx.font = 'bold 31px sans-serif';
+  ctx.fillText('ADVOCATES & LEGAL CONSULTANTS   •   MUZAFFARNAGAR & JANSATH', 380, 294);
+  setTextShadow(false);
 
-  const passGrad = ctx.createLinearGradient(380, 326, 1320, 392);
-  passGrad.addColorStop(0, 'rgba(7, 27, 68, 0.90)'); passGrad.addColorStop(0.54, 'rgba(29, 78, 216, 0.88)'); passGrad.addColorStop(1, 'rgba(13, 148, 136, 0.88)');
-  canvasRoundRect(ctx, 380, 326, 890, 66, 33);
-  ctx.fillStyle = passGrad; ctx.fill();
-  ctx.strokeStyle = 'rgba(253, 224, 71, 0.85)'; ctx.lineWidth = 2.5; ctx.stroke();
-  ctx.fillStyle = '#FFFFFF';
-  ctx.font = 'bold 32px sans-serif';
-  ctx.fillText('✦ अधिकृत पेशी पर्ची  •  CRYSTAL GLASS MEMORANDUM', 416, 370);
+  canvasRoundRect(ctx, 380, 326, 900, 66, 33);
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.18)'; ctx.fill();
+  ctx.strokeStyle = 'rgba(253, 224, 71, 0.90)'; ctx.lineWidth = 2.8; ctx.stroke();
+  ctx.fillStyle = '#FEF08A'; ctx.font = 'bold 31px sans-serif';
+  ctx.fillText('✦ अधिकृत पेशी पर्ची  •  CRYSTAL GLASS HEARING PASS', 416, 370);
 
   canvasRoundRect(ctx, W - 470, 326, 314, 66, 20);
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.68)'; ctx.fill();
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.96)'; ctx.lineWidth = 3; ctx.stroke();
-  ctx.fillStyle = '#071B44'; ctx.font = 'bold 32px monospace'; ctx.textAlign = 'center';
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.20)'; ctx.fill();
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)'; ctx.lineWidth = 2.8; ctx.stroke();
+  ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 32px monospace'; ctx.textAlign = 'center';
   ctx.fillText(serialId, W - 313, 370);
   ctx.textAlign = 'left';
 
   // STEP 5: TRANSPARENT HERO HEARING DATE CRYSTAL DECK + QR
-  drawTrueGlassBox(118, 464, W - 236, 418, 42, 'rgba(255, 255, 255, 0.44)', 'rgba(255, 255, 255, 0.96)');
+  drawCrystalGlassPane(118, 464, W - 236, 418, 40, 'rgba(255, 255, 255, 0.14)', 'rgba(255, 255, 255, 0.82)');
 
-  // 3D Crystal Sapphire Date Monolith
-  ctx.save();
-  ctx.shadowColor = 'rgba(7, 27, 68, 0.42)';
-  ctx.shadowBlur = 42; ctx.shadowOffsetY = 18;
-  canvasRoundRect(ctx, 158, 502, 388, 342, 34);
-  const dateGrad = ctx.createLinearGradient(158, 502, 546, 844);
-  dateGrad.addColorStop(0, 'rgba(7, 27, 68, 0.92)');
-  dateGrad.addColorStop(0.50, 'rgba(29, 78, 216, 0.88)');
-  dateGrad.addColorStop(1, 'rgba(8, 145, 178, 0.88)');
-  ctx.fillStyle = dateGrad; ctx.fill();
-  ctx.restore();
-  canvasRoundRect(ctx, 158, 502, 388, 342, 34);
-  ctx.strokeStyle = 'rgba(253, 224, 71, 0.88)'; ctx.lineWidth = 4; ctx.stroke();
-
+  // 3D Cut-Glass Date Monolith
+  drawCrystalGlassPane(158, 502, 388, 342, 34, 'rgba(14, 165, 233, 0.34)', 'rgba(253, 224, 71, 0.92)');
+  setTextShadow(true);
   ctx.textAlign = 'center';
   ctx.fillStyle = '#FEF08A'; ctx.font = 'bold 39px sans-serif';
   ctx.fillText(`${HI_MONTHS_APP[dObj.getMonth()]} ${dObj.getFullYear()}`, 352, 566);
   ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 164px sans-serif';
   ctx.fillText(String(dObj.getDate()), 352, 724);
   canvasRoundRect(ctx, 198, 754, 308, 60, 30);
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.22)'; ctx.fill();
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.24)'; ctx.fill();
   ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 36px sans-serif';
   ctx.fillText(HI_DAYS_APP[dObj.getDay()], 352, 796);
   ctx.textAlign = 'left';
 
-  ctx.fillStyle = '#0A2F73'; ctx.font = 'bold 32px sans-serif';
+  ctx.fillStyle = '#FEF08A'; ctx.font = 'bold 31px sans-serif';
   ctx.fillText('आगामी नियत तिथि  •  NEXT HEARING DATE', 590, 560);
 
-  ctx.fillStyle = '#041026';
+  ctx.fillStyle = '#FFFFFF';
   canvasFitFillText(ctx, t.title || 'Court Case', 590, 654, 990, 68, 40, 'bold', 'sans-serif');
+  setTextShadow(false);
 
   canvasRoundRect(ctx, 590, 688, 792, 72, 22);
-  ctx.fillStyle = 'rgba(209, 250, 229, 0.78)'; ctx.fill();
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)'; ctx.lineWidth = 3; ctx.stroke();
-  ctx.fillStyle = '#044E3B'; ctx.font = 'bold 36px sans-serif';
+  ctx.fillStyle = 'rgba(16, 185, 129, 0.30)'; ctx.fill();
+  ctx.strokeStyle = 'rgba(167, 243, 208, 0.90)'; ctx.lineWidth = 2.8; ctx.stroke();
+  ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 36px sans-serif';
   ctx.fillText(`⏰ चैंबर उपस्थिति समय: प्रातः ${formatTime12(t.time || '10:30')}`, 622, 736);
 
-  ctx.fillStyle = '#071B44'; ctx.font = 'bold 37px sans-serif';
+  setTextShadow(true);
+  ctx.fillStyle = '#E0F2FE'; ctx.font = 'bold 37px sans-serif';
   ctx.fillText(`📅 ${niceHindiFullDate(t.date)}`, 590, 822);
+  setTextShadow(false);
 
   const qrLink = getLivePortalLinkForCase(t, true) || `BEGIN:VCARD\nVERSION:3.0\nFN:${settings.vcAdvName || 'Adv. Ankur S. Rajvardhan'}\nORG:Rajvardhan & Associates\n${settings.vcPhone ? 'TEL:' + settings.vcPhone + '\n' : ''}END:VCARD`;
   drawOfflineQrOnCanvas(ctx, qrLink, W - 462, 508, 302);
-  ctx.fillStyle = '#041026'; ctx.font = 'bold 25px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillStyle = '#FEF08A'; ctx.font = 'bold 25px sans-serif'; ctx.textAlign = 'center';
   ctx.fillText('SCAN LIVE PORTAL', W - 311, 844);
   ctx.textAlign = 'left';
 
-  // STEP 6: 6 TRANSPARENT FROSTED CRYSTAL GLASS SPEC TILES (REAL SEE-THROUGH REFRACTION IN EVERY TILE!)
+  // STEP 6: 6 TRANSPARENT FROSTED CRYSTAL GLASS SPEC TILES (15% GLASS — LINES & RAYS SHOW RIGHT THROUGH!)
   const allContacts = getAllCaseClientContacts(t);
   const clientDisp = focusClientName
     ? focusClientName
@@ -8305,13 +8505,16 @@ function buildPeshiParchiCanvasDataUrl(t, focusClientName = '') {
         ? `${allContacts[0].name} + ${allContacts.length - 1} अन्य`
         : (t.person || (allContacts[0] ? allContacts[0].name : '-')));
 
+  const secConv = t.section ? convertLegalSectionsSerial(t.section, false) : null;
+  const secValText = t.section ? (secConv ? `${t.section}  [${secConv.compactBadge}]` : t.section) : 'पत्रावली अनुसार';
+
   const specs = [
-    ['माननीय न्यायालय  (HON\'BLE COURT)', t.court || '-', '#0B3A99'],
-    ['मुकदमा सं. / CNR  (CASE NUMBER)', t.caseNo || '-', '#3730A3'],
-    ['संबंधित धारा  (UNDER SECTION)', (() => { const _sc = t.section ? convertLegalSectionsSerial(t.section) : null; return t.section ? (_sc ? `${t.section}  [⇄ ${_sc.compactBadge}]` : t.section) : 'पत्रावली अनुसार'; })(), '#92400E'],
-    ['थाना व अपराध सं.  (PS / CRIME NO.)', [t.policeStation, t.crimeNo ? 'Cr. ' + t.crimeNo : ''].filter(Boolean).join(' • ') || '-', '#065F46'],
-    ['वर्तमान स्तर  (HEARING STAGE)', t.stage || 'पेशी / सुनवाई', '#0F766E'],
-    ['पक्षकार / मुवक्किल  (CLIENT)', clientDisp, '#5B21B6']
+    ['माननीय न्यायालय  (HON\'BLE COURT)', t.court || '-', '#7DD3FC'],
+    ['मुकदमा सं. / CNR  (CASE NUMBER)', t.caseNo || '-', '#C4B5FD'],
+    ['संबंधित धारा  (UNDER SECTION)', secValText, '#FEF08A'],
+    ['थाना व अपराध सं.  (PS / CRIME NO.)', [t.policeStation, t.crimeNo ? 'Cr. ' + t.crimeNo : ''].filter(Boolean).join(' • ') || '-', '#6EE7B7'],
+    ['वर्तमान स्तर  (HEARING STAGE)', t.stage || 'पेशी / सुनवाई', '#5EEAD4'],
+    ['पक्षकार / मुवक्किल  (CLIENT)', clientDisp, '#FDE68A']
   ];
 
   let sy = 918;
@@ -8320,40 +8523,46 @@ function buildPeshiParchiCanvasDataUrl(t, focusClientName = '') {
       const [lbl, val, accent] = specs[i + col];
       const bx = col === 0 ? 118 : 1098;
       const bw = 944, bh = 206;
-      drawTrueGlassBox(bx, sy, bw, bh, 32, 'rgba(255, 255, 255, 0.42)', 'rgba(255, 255, 255, 0.94)');
+      drawCrystalGlassPane(bx, sy, bw, bh, 32, 'rgba(255, 255, 255, 0.14)', 'rgba(255, 255, 255, 0.72)');
 
-      canvasRoundRect(ctx, bx + 24, sy + 34, 12, bh - 68, 6);
+      canvasRoundRect(ctx, bx + 24, sy + 34, 11, bh - 68, 6);
       ctx.fillStyle = accent; ctx.fill();
 
-      ctx.fillStyle = accent; ctx.font = 'bold 31px sans-serif';
-      ctx.fillText(lbl, bx + 60, sy + 76);
+      setTextShadow(true);
+      ctx.fillStyle = accent; ctx.font = 'bold 30px sans-serif';
+      ctx.fillText(lbl, bx + 58, sy + 76);
 
-      ctx.fillStyle = '#041026';
-      canvasFitFillText(ctx, val, bx + 60, sy + 156, bw - 92, 50, 32, 'bold', 'sans-serif');
+      ctx.fillStyle = '#FFFFFF';
+      canvasFitFillText(ctx, val, bx + 58, sy + 156, bw - 90, 48, 30, 'bold', 'sans-serif');
+      setTextShadow(false);
     }
     sy += 232;
   }
 
   // STEP 7: LAST ORDER SUMMARY TRANSPARENT GLASS STRIP
   if (t.lastOrderSummary) {
-    drawTrueGlassBox(118, sy, W - 236, 146, 30, 'rgba(220, 252, 231, 0.56)', 'rgba(255, 255, 255, 0.95)');
-    ctx.fillStyle = '#044E3B'; ctx.font = 'bold 30px sans-serif';
+    drawCrystalGlassPane(118, sy, W - 236, 146, 30, 'rgba(16, 185, 129, 0.22)', 'rgba(167, 243, 208, 0.85)');
+    setTextShadow(true);
+    ctx.fillStyle = '#A7F3D0'; ctx.font = 'bold 30px sans-serif';
     ctx.fillText('📋 अंतिम कार्यवाही / आदेश सारांश (LAST ORDER SUMMARY):', 162, sy + 58);
-    ctx.fillStyle = '#041026';
+    ctx.fillStyle = '#FFFFFF';
     canvasFitFillText(ctx, t.lastOrderSummary, 162, sy + 114, W - 324, 37, 26, 'bold', 'sans-serif');
+    setTextShadow(false);
     sy += 172;
   }
 
   // STEP 8: MANDATORY INSTRUCTIONS TRANSPARENT GLASS PANEL
   const instH = 346;
-  drawTrueGlassBox(118, sy, W - 236, instH, 34, 'rgba(255, 255, 255, 0.44)', 'rgba(255, 255, 255, 0.94)');
-  ctx.fillStyle = '#071B44'; ctx.font = 'bold 36px sans-serif';
+  drawCrystalGlassPane(118, sy, W - 236, instH, 34, 'rgba(255, 255, 255, 0.13)', 'rgba(255, 255, 255, 0.76)');
+  setTextShadow(true);
+  ctx.fillStyle = '#FEF08A'; ctx.font = 'bold 35px sans-serif';
   ctx.fillText('न्यायालय आने हेतु अनिवार्य निर्देश  (MANDATORY COURT INSTRUCTIONS):', 162, sy + 68);
+  setTextShadow(false);
 
   const instRows = [
-    ['1', '#1D4ED8', 'चैंबर पर पहुँचने का समय प्रातः 10:30 बजे है — समय से पूर्व उपस्थित हों।'],
-    ['2', '#047857', 'अपना मूल आधार कार्ड व मुकदमे से संबंधित समस्त आवश्यक कागजात साथ लाएँ।'],
-    ['3', '#B45309', 'तारीख से 1 दिन पूर्व अधिवक्ता महोदय से समय व उपस्थिति की पुष्टि कर लें।']
+    ['1', '#0EA5E9', 'चैंबर पर पहुँचने का समय प्रातः 10:30 बजे है — समय से पूर्व उपस्थित हों।'],
+    ['2', '#10B981', 'अपना मूल आधार कार्ड व मुकदमे से संबंधित समस्त आवश्यक कागजात साथ लाएँ।'],
+    ['3', '#F59E0B', 'तारीख से 1 दिन पूर्व अधिवक्ता महोदय से समय व उपस्थिति की पुष्टि कर लें।']
   ];
   instRows.forEach(([num, col, txt], rIdx) => {
     const ry = sy + 144 + rIdx * 76;
@@ -8362,26 +8571,28 @@ function buildPeshiParchiCanvasDataUrl(t, focusClientName = '') {
     ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 30px sans-serif'; ctx.textAlign = 'center';
     ctx.fillText(num, 188, ry - 2);
     ctx.textAlign = 'left';
-    ctx.fillStyle = '#041026';
+    setTextShadow(true);
+    ctx.fillStyle = '#FFFFFF';
     canvasFitFillText(ctx, txt, 234, ry, W - 360, 37, 27, '700', 'sans-serif');
+    setTextShadow(false);
   });
 
-  // STEP 9: VERIFIED DIGITAL SIGNATURE TRANSPARENT CRYSTAL SEAL
+  // STEP 9: VERIFIED DIGITAL SIGNATURE TRANSPARENT EMERALD CRYSTAL SEAL
   const sigY = Math.max(sy + instH + 28, H - 636);
   const sigH = 334;
-  drawTrueGlassBox(118, sigY, W - 236, sigH, 34, 'rgba(220, 252, 231, 0.56)', 'rgba(167, 243, 208, 0.98)');
+  drawCrystalGlassPane(118, sigY, W - 236, sigH, 34, 'rgba(16, 185, 129, 0.20)', 'rgba(167, 243, 208, 0.90)');
 
   ctx.save();
   ctx.translate(256, sigY + 124);
-  ctx.fillStyle = 'rgba(16, 185, 129, 0.24)';
+  ctx.fillStyle = 'rgba(16, 185, 129, 0.30)';
   ctx.beginPath(); ctx.arc(0, 0, 82, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = '#047857'; ctx.lineWidth = 6; ctx.stroke();
-  ctx.strokeStyle = '#044E3B'; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#6EE7B7'; ctx.lineWidth = 6; ctx.stroke();
+  ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   ctx.beginPath(); ctx.moveTo(-34, 4); ctx.lineTo(-10, 28); ctx.lineTo(38, -26); ctx.stroke();
   ctx.restore();
 
   ctx.save();
-  ctx.strokeStyle = 'rgba(7, 27, 68, 0.62)';
+  ctx.strokeStyle = 'rgba(254, 240, 138, 0.82)';
   ctx.lineWidth = 5.5; ctx.lineCap = 'round';
   ctx.beginPath();
   ctx.moveTo(1532, sigY + 156);
@@ -8394,29 +8605,32 @@ function buildPeshiParchiCanvasDataUrl(t, focusClientName = '') {
   const rawAdv = (settings.vcAdvName || 'Ankur S. Rajvardhan').replace(/^Adv\.?\s*/i, '').trim();
   const signedByLine = /advocate/i.test(rawAdv) ? `Digitally Signed by ${rawAdv}` : `Digitally Signed by ${rawAdv}, Advocate`;
 
-  ctx.fillStyle = '#044E3B'; ctx.font = 'bold 31px sans-serif';
+  setTextShadow(true);
+  ctx.fillStyle = '#A7F3D0'; ctx.font = 'bold 31px sans-serif';
   ctx.fillText(`✔ DIGITALLY VERIFIED & AUTHENTICATED   |   ${authHash}`, 376, sigY + 72);
 
-  ctx.fillStyle = '#041026';
+  ctx.fillStyle = '#FFFFFF';
   canvasFitFillText(ctx, signedByLine, 376, sigY + 144, 1130, 52, 36, 'bold', 'Georgia, serif');
 
-  ctx.fillStyle = '#0A2F73'; ctx.font = 'bold 29px sans-serif';
+  ctx.fillStyle = '#BAE6FD'; ctx.font = 'bold 29px sans-serif';
   ctx.fillText(`Managing Partner • Rajvardhan & Associates   |   ${stampIst}`, 376, sigY + 200);
+  setTextShadow(false);
 
   canvasRoundRect(ctx, 156, sigY + 234, W - 312, 72, 18);
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.72)'; ctx.fill();
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)'; ctx.lineWidth = 2.5; ctx.stroke();
-  ctx.fillStyle = '#041026'; ctx.font = 'bold 30px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.16)'; ctx.fill();
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)'; ctx.lineWidth = 2.4; ctx.stroke();
+  ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 30px sans-serif'; ctx.textAlign = 'center';
   ctx.fillText('This is a system-generated Official Hearing Slip (Peshi Parchi). No physical signature is required.', W / 2, sigY + 280);
   ctx.textAlign = 'left';
 
-  // STEP 10: ROYAL TRANSLUCENT SAPPHIRE-GOLD FOOTER PLATE
-  drawTrueGlassBox(118, H - 270, W - 236, 150, 32, 'rgba(7, 27, 68, 0.76)', 'rgba(253, 224, 71, 0.86)');
-
+  // STEP 10: TRANSPARENT SMOKED SAPPHIRE-GOLD FOOTER PLATE
+  drawCrystalGlassPane(118, H - 270, W - 236, 150, 32, 'rgba(4, 16, 42, 0.42)', 'rgba(253, 224, 71, 0.88)');
+  setTextShadow(true);
   ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 40px sans-serif';
   ctx.fillText(`${settings.vcAdvName || 'Adv. Ankur S. Rajvardhan'}${settings.vcPhone ? '   •   📞 ' + settings.vcPhone : ''}`, 166, H - 196);
   ctx.fillStyle = '#FEF08A'; ctx.font = '600 32px sans-serif';
   ctx.fillText('कार्यालय: 28, गुरु नानक मार्केट, मेन बाज़ार, जानसठ, जिला मुज़फ्फरनगर (उत्तर प्रदेश)', 166, H - 144);
+  setTextShadow(false);
 
   return cv.toDataURL('image/png');
 }
@@ -8427,10 +8641,10 @@ function getLivePortalLinkForCase(t, autoOpenParchi = false) {
   const pFlag = autoOpenParchi ? '&parchi=1' : '';
   if (t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
     const pf = clientPortfolios[t.portfolioKey];
-    return `${base}client.html?v=35&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
+    return `${base}client.html?v=36&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
   }
   if (t.clientGistId && t.channelId && t.encKey) {
-    return `${base}client.html?v=35&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
+    return `${base}client.html?v=36&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
   }
   if (t.clientShareUrl) return t.clientShareUrl;
   return '';
@@ -8745,7 +8959,7 @@ function openEditFromPeshiParchi() {
 
 
 // ============================================================================
-// 24. v35.0 PRACTICAL INDIAN TRIAL-COURT TOOLS (1-TAP HINDI DRAFTS & MUNSHI LIST)
+// 24. v36.0 PRACTICAL INDIAN TRIAL-COURT TOOLS (1-TAP HINDI DRAFTS & MUNSHI LIST)
 // ============================================================================
 function buildCourtApplicationDraftText(t, kind = 'haziri', customReason = '') {
   const courtName = (t && t.court) ? t.court : 'मुख्य न्यायिक मजिस्ट्रेट (CJM), मुज़फ्फरनगर';

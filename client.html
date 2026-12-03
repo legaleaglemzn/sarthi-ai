@@ -898,6 +898,63 @@
     -webkit-backdrop-filter: blur(28px) saturate(220%) !important;
   }
 
+
+  /* ==================== v36 TRUE SEE-THROUGH CRYSTAL LIQUID GLASS (CLIENT PORTAL) ==================== */
+  body::after {
+    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      repeating-linear-gradient(125deg, rgba(255,255,255,0.16) 0px, rgba(255,255,255,0.16) 1px, transparent 1px, transparent 64px),
+      repeating-linear-gradient(35deg, rgba(255,255,255,0.09) 0px, rgba(255,255,255,0.09) 1px, transparent 1px, transparent 88px);
+  }
+  /* True transparent 34% frosted clear-glass cards so refracted facets & aurora glow RIGHT THROUGH every card! */
+  .card {
+    background: linear-gradient(142deg, rgba(255, 255, 255, 0.40) 0%, rgba(224, 244, 255, 0.26) 52%, rgba(255, 255, 255, 0.36) 100%) !important;
+    backdrop-filter: blur(20px) saturate(235%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(235%) !important;
+    border: 1.6px solid rgba(255, 255, 255, 0.86) !important;
+    box-shadow:
+      0 22px 54px rgba(4, 18, 52, 0.28),
+      0 3px 0 rgba(255, 255, 255, 0.45),
+      inset 0 2px 0 rgba(255, 255, 255, 0.96),
+      inset 0 -1.5px 0 rgba(56, 189, 248, 0.40) !important;
+  }
+  .command-center {
+    background: linear-gradient(146deg, rgba(255, 255, 255, 0.48) 0%, rgba(224, 244, 255, 0.32) 54%, rgba(255, 255, 255, 0.44) 100%) !important;
+    backdrop-filter: blur(24px) saturate(245%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(245%) !important;
+  }
+  .cmd-case-banner, .chrono-pod, .cmd-spec-box, .fee-box, .office-box, .pf-bar {
+    background: rgba(255, 255, 255, 0.42) !important;
+    backdrop-filter: blur(14px) saturate(210%) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(210%) !important;
+    border: 1.2px solid rgba(255, 255, 255, 0.84) !important;
+  }
+  header, .bottom-dock {
+    background: rgba(255, 255, 255, 0.38) !important;
+    backdrop-filter: blur(24px) saturate(230%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(230%) !important;
+    border-color: rgba(255, 255, 255, 0.78) !important;
+  }
+  /* Smoked Transparent Night Glass Mode */
+  body.night-glass .card, body.night-glass .pf-bar, body.night-glass .rsvp-card {
+    background: rgba(255, 255, 255, 0.10) !important;
+    border-color: rgba(186, 230, 253, 0.34) !important;
+  }
+  body.night-glass .command-center {
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.14) 0%, rgba(14, 34, 72, 0.38) 100%) !important;
+  }
+  /* Crystal Transparent Hearing Slip Overlay inside Client Portal */
+  .slip-cut-guide.cyber-slip {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.38) 0%, rgba(186, 230, 253, 0.26) 52%, rgba(167, 243, 208, 0.34) 100%) !important;
+    backdrop-filter: blur(24px) saturate(230%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(230%) !important;
+    border: 2px solid rgba(255, 255, 255, 0.92) !important;
+  }
+  .slip-card {
+    background: rgba(255, 255, 255, 0.78) !important;
+    backdrop-filter: blur(18px) !important;
+  }
+
 </style>
 </head>
 <body>
@@ -1293,7 +1350,7 @@ function isStandaloneMode() {
   return Boolean(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true);
 }
 
-const RUNNING_PORTAL_VERSION = 35;
+const RUNNING_PORTAL_VERSION = 36;
 let _cSwReloaded = false;
 async function checkForSilentAppUpdate(isResume = false) {
   if (_cSwReloaded || !navigator.onLine) return;
@@ -1969,6 +2026,12 @@ function openCourtMaps() {
   window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`, '_blank');
 }
 function openOfficeMaps() { window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Rajvardhan & Associates, Jansath, Muzaffarnagar')}`, '_blank'); }
+function shareHearingToFamilyWA() {
+  const c = getActiveCase(); if (!c) return;
+  const conv = clientConvertSectionSerial(c.section);
+  const txt = `*आगामी न्यायालय पेशी सूचना — राजवर्धन एंड एसोसिएट्स*\n• मुकदमा: *${c.title || '-'}*\n• न्यायालय: ${c.court || '-'}\n• धारा: ${c.section || '-'}${conv ? ` (${conv})` : ''}\n• नियत तिथि: *${niceHindiD(c.date)}*\n• चैंबर समय: प्रातः 10:30 बजे (मूल आधार कार्ड व कागजात साथ लाएँ)`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
+}
 function openECourtsCheck() {
   const c = getActiveCase();
   const num = String(c?.caseNo || '').trim();
@@ -2026,6 +2089,9 @@ const CLI_BNSS2CRPC = {'35':'41','35(3)':'41A','36':'41B','47':'50','58':'57','9
 function clientConvertSectionSerial(rawSec) {
   const s = String(rawSec || '').trim();
   if (!s) return '';
+  // STRICT ONE-WAY ONLY: Never convert old IPC/CrPC cases or already-paired strings
+  if (/\b(i\.?p\.?c\.?|cr\.?p\.?c\.?)\b/i.test(s) && !/\b(bns|bnss)\b/i.test(s)) return '';
+  if (s.includes('/') && /\b(i\.?p\.?c\.?|cr\.?p\.?c\.?)\b/i.test(s) && /\b(bns|bnss)\b/i.test(s)) return '';
   const clauses = s.split(/(?:\s+(?:and|&|with|r\/w|तथा|एवं)\s+|\s*[;|+]\s*)/i).filter(Boolean);
   const out = [];
   const detect = (t) => {
@@ -2689,6 +2755,8 @@ function renderClientPortal() {
           <button class="cmd-btn voice" onclick="speakCaseBriefHindi()">${T('listen')}</button>
           <button class="cmd-btn" onclick="addHearingToClientCalendar()">${T('saveCal')}</button>
           <button class="cmd-btn" onclick="openCourtMaps()">${T('courtMap')}</button>
+          <button class="cmd-btn" onclick="openECourtsCheck()">${T('ecourts')}</button>
+          <button class="cmd-btn" onclick="shareHearingToFamilyWA()">📤 तारीख शेयर करें</button>
         </div>
 
         <div class="cmd-footer">
@@ -3000,7 +3068,7 @@ function bindClient3DAnimations() {
         const uStr = cloudParams.user ? `&u=${encodeURIComponent(cloudParams.user)}` : '';
         const cStr = cloudParams.channelId ? `&c=${encodeURIComponent(cloudParams.channelId)}` : '';
         const kStr = cloudParams.encKey ? `#k=${encodeURIComponent(cloudParams.encKey)}` : '';
-        history.replaceState({}, '', `client.html?v=35&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
+        history.replaceState({}, '', `client.html?v=36&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
       } catch (e) {}
       await fetchLiveCloudCase(false);
       connectRealTimePushStream();

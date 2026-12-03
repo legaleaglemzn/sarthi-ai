@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<meta name="theme-color" content="#D0E5FA" />
+<meta name="theme-color" content="#74B9F5" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <link id="mainAppManifestLink" rel="manifest" href="manifest.json" />
@@ -39,7 +39,7 @@
 </script>
 <link rel="icon" type="image/png" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-192.png" />
-<link rel="stylesheet" href="style.css?v=35" />
+<link rel="stylesheet" href="style.css?v=36" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -168,7 +168,7 @@
     <div class="card today-hero-card" id="todayCauseListCard">
       <div class="card-head">
         <div>
-          <h2 style="margin-bottom:2px;"><svg class="ico-svg" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4"/><path d="M8 2.5v4"/><path d="M3 10h18"/></svg> <span id="homeCaseListHeading">आज की पेशियाँ (Compact List)</span></h2>
+          <h2 style="margin-bottom:2px;"><svg class="ico-svg" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4"/><path d="M8 2.5v4"/><path d="M3 10h18"/></svg> <span id="homeCaseListHeading">आज की पेशियाँ (Compact Table)</span></h2>
           <div id="todayDateSubtitle" style="font-size:0.78rem; color:var(--primary); font-weight:700;"></div>
         </div>
         <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
@@ -185,7 +185,7 @@
         <button type="button" class="home-list-sw-btn" id="homeScopeAllBtn" onclick="setHomeCaseScope('all')">सभी सक्रिय केस (<span id="homeScopeAllCnt">0</span>)</button>
         <button type="button" class="home-list-sw-btn" id="homeScopePendingBtn" onclick="setHomeCaseScope('pending')">तारीख बाकी (<span id="homeScopePendCnt">0</span>)</button>
       </div>
-      <div style="font-size:0.76rem; color:var(--muted); margin:-4px 0 9px; font-weight:600;">किसी भी मुकदमे पर टैप करें → अंदर पूरा विवरण, फीस, पेशी पर्ची व सभी बटन खुल जाएँगे।</div>
+      <div style="font-size:0.76rem; color:var(--muted); margin:-4px 0 9px; font-weight:600;">किसी भी टेबल लाइन पर टैप करें → केवल उसी मुकदमे का पूरा विवरण, फीस व बटन खुलेंगे।</div>
       <div id="todayCauseListBody"></div>
     </div>
 
@@ -323,8 +323,8 @@
         <span class="srch-live-pill" id="diarySearchCountPill">0</span>
         <button type="button" class="search-clear-btn" id="diarySearchClear" onclick="clearDiarySearch()" title="Clear">×</button>
         <div class="today-sort-toggle" style="flex-shrink:0;">
-          <button type="button" class="today-sort-btn active" id="diaryViewListBtn" onclick="setDiaryViewMode('list')">लिस्ट</button>
-          <button type="button" class="today-sort-btn" id="diaryViewFullBtn" onclick="setDiaryViewMode('full')">फुल</button>
+          <button type="button" class="today-sort-btn active" id="diaryViewListBtn" onclick="setDiaryViewMode('table')">टेबल</button>
+          <button type="button" class="today-sort-btn" id="diaryViewFullBtn" onclick="setDiaryViewMode('cards')">कार्ड</button>
         </div>
       </div>
       <div id="diaryFocusBanner"></div>
@@ -622,10 +622,10 @@
     <div class="card">
       <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0 0 19 2 2 0 0 0 2-2 1.8 1.8 0 0 0-.45-1.2 1.8 1.8 0 0 1 1.35-3h2.1A4.5 4.5 0 0 0 21.5 11C21.5 6.2 17.2 2.5 12 2.5z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="11.5" cy="7.5" r="1"/><circle cx="16" cy="9.5" r="1"/></svg> Appearance &amp; 5 Curated Themes</h2></div>
       <div class="theme-grid" id="settingsThemeGrid">
-        <button type="button" class="theme-swatch" data-theme="arctic" onclick="setTheme('arctic')"><span class="swatch-dot" style="background:linear-gradient(135deg,#38BDF8,#FFFFFF,#1D4ED8);"></span>Aurora Azure</button>
-        <button type="button" class="theme-swatch" data-theme="champagne" onclick="setTheme('champagne')"><span class="swatch-dot" style="background:linear-gradient(135deg,#34D399,#FEF3C7,#047857);"></span>Sunlit Emerald</button>
-        <button type="button" class="theme-swatch" data-theme="quantum" onclick="setTheme('quantum')"><span class="swatch-dot" style="background:linear-gradient(135deg,#FDBA74,#E0E7FF,#6366F1);"></span>Lotus Dawn</button>
-        <button type="button" class="theme-swatch" data-theme="midnight" onclick="setTheme('midnight')"><span class="swatch-dot" style="background:linear-gradient(135deg,#071326,#1E40AF,#2DD4BF);"></span>Sapphire Night</button>
+        <button type="button" class="theme-swatch" data-theme="arctic" onclick="setTheme('arctic')"><span class="swatch-dot" style="background:linear-gradient(135deg,#38BDF8,#FFFFFF,#1D4ED8);"></span>Crystal Sky</button>
+        <button type="button" class="theme-swatch" data-theme="champagne" onclick="setTheme('champagne')"><span class="swatch-dot" style="background:linear-gradient(135deg,#34D399,#FEF3C7,#047857);"></span>Emerald Silk</button>
+        <button type="button" class="theme-swatch" data-theme="quantum" onclick="setTheme('quantum')"><span class="swatch-dot" style="background:linear-gradient(135deg,#FDBA74,#E0E7FF,#6366F1);"></span>Ivory Pearl</button>
+        <button type="button" class="theme-swatch" data-theme="midnight" onclick="setTheme('midnight')"><span class="swatch-dot" style="background:linear-gradient(135deg,#071326,#1E40AF,#2DD4BF);"></span>Sapphire Glass</button>
         <button type="button" class="theme-swatch" data-theme="nebula" onclick="setTheme('nebula')"><span class="swatch-dot" style="background:linear-gradient(135deg,#181520,#B45309,#F7C95C);"></span>Obsidian Gold</button>
       </div>
       <label class="privacy-toggle-row" style="background:var(--primary-soft); border-color:var(--border-strong); color:var(--text-strong); margin-top:10px; margin-bottom:0;">
@@ -633,7 +633,7 @@
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v35.0</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v36.0</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -821,10 +821,10 @@
     </div>
     <p class="sub-note">5 आधुनिक व पॉजिटिव कांच जैसी थीम्स (3 लाइट ग्लास + 2 रॉयल नाइट ग्लास):</p>
     <div class="theme-grid" id="modalThemeGrid">
-      <button type="button" class="theme-swatch" data-theme="arctic" onclick="setTheme('arctic'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#38BDF8,#FFFFFF,#1D4ED8);"></span>Aurora Azure</button>
-      <button type="button" class="theme-swatch" data-theme="champagne" onclick="setTheme('champagne'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#34D399,#FEF3C7,#047857);"></span>Sunlit Emerald</button>
-      <button type="button" class="theme-swatch" data-theme="quantum" onclick="setTheme('quantum'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#FDBA74,#E0E7FF,#6366F1);"></span>Lotus Dawn</button>
-      <button type="button" class="theme-swatch" data-theme="midnight" onclick="setTheme('midnight'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#071326,#1E40AF,#2DD4BF);"></span>Sapphire Night</button>
+      <button type="button" class="theme-swatch" data-theme="arctic" onclick="setTheme('arctic'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#38BDF8,#FFFFFF,#1D4ED8);"></span>Crystal Sky</button>
+      <button type="button" class="theme-swatch" data-theme="champagne" onclick="setTheme('champagne'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#34D399,#FEF3C7,#047857);"></span>Emerald Silk</button>
+      <button type="button" class="theme-swatch" data-theme="quantum" onclick="setTheme('quantum'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#FDBA74,#E0E7FF,#6366F1);"></span>Ivory Pearl</button>
+      <button type="button" class="theme-swatch" data-theme="midnight" onclick="setTheme('midnight'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#071326,#1E40AF,#2DD4BF);"></span>Sapphire Glass</button>
       <button type="button" class="theme-swatch" data-theme="nebula" onclick="setTheme('nebula'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#181520,#B45309,#F7C95C);"></span>Obsidian Gold</button>
     </div>
   </div>
@@ -1006,7 +1006,7 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v35</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v36-ver-pill">v36</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -1015,7 +1015,7 @@
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Local Senior Engine v35: ON</span>
+      <span id="aiBrainBadge">⚡ Local Senior Engine v36: ON</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -1035,10 +1035,9 @@
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendFromSheet();}"></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn" onclick="sendFromSheet()">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v35 तैयार है (Offline Senior Engine + Cloud AI).</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v36 तैयार है (Offline Senior Engine + Cloud AI).</div>
     </div>
   </div>
-</div>
 </div>
 
 <!-- ==================== FULL 7-WORKING-DAY SCHEDULE VIEW MODAL ==================== -->
@@ -1134,7 +1133,7 @@
         <button type="button" class="qf-chip" onclick="setFieldVal('tCourt','Tehsildar Jansath')">Tehsildar</button>
       </div>
       <div class="row">
-        <div><label>Under Section / संबंधित धारा (BNS / BNSS / IPC / CrPC)</label><input type="text" id="tSection" class="smart-type" list="dlSections" placeholder="e.g., 115(2), 352, 351(2) BNS या 173(4) BNSS" oninput="updateLiveSectionConvPreview('tSection','tSectionConvPreview')" /></div>
+        <div><label>Under Section / संबंधित धारा (BNS/BNSS पर पुरानी IPC/CrPC ऑटो दिखेगी)</label><input type="text" id="tSection" class="smart-type" list="dlSections" placeholder="e.g., 115(2), 352, 351(2) BNS या 173(4) BNSS" oninput="updateLiveSectionConvPreview('tSection','tSectionConvPreview')" /></div>
         <div><label>Stage (स्तर)</label><input type="text" id="tStage" class="smart-type" list="dlStages" placeholder="e.g., Cross / Evidence / Arguments" /></div>
       </div>
       <div id="tSectionConvPreview" class="sec-conv-box"></div>
@@ -1239,7 +1238,7 @@
       <div><label>Case No. / CNR</label><input type="text" id="edCaseNo" class="smart-type" /></div>
     </div>
     <div class="row">
-      <div><label>Under Section / संबंधित धारा (BNS / BNSS / IPC / CrPC)</label><input type="text" id="edSection" class="smart-type" list="dlSections" placeholder="e.g., 115(2), 352, 351(2) BNS या 173(4) BNSS" oninput="updateLiveSectionConvPreview('edSection','edSectionConvPreview')" /></div>
+      <div><label>Under Section / संबंधित धारा (BNS/BNSS पर पुरानी IPC/CrPC ऑटो दिखेगी)</label><input type="text" id="edSection" class="smart-type" list="dlSections" placeholder="e.g., 115(2), 352, 351(2) BNS या 173(4) BNSS" oninput="updateLiveSectionConvPreview('edSection','edSectionConvPreview')" /></div>
       <div><label>Stage</label><input type="text" id="edStage" class="smart-type" list="dlStages" /></div>
     </div>
     <div id="edSectionConvPreview" class="sec-conv-box"></div>
@@ -1668,6 +1667,6 @@
   <button onclick="openTab('settings', this)"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
 </nav>
 
-<script src="app.js?v=35"></script>
+<script src="app.js?v=36"></script>
 </body>
 </html>
