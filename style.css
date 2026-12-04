@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ASR SMART JUNIOR — WORLD-CLASS 3D ENTERPRISE DESIGN SYSTEM (v40.0)
+   ASR SMART JUNIOR — WORLD-CLASS 3D ENTERPRISE DESIGN SYSTEM (v41.0)
    Creation Of Rajvardhan And Associates
    - 5 Curated Themes (2 Positive Light + 3 Luxury Dark)
    - Subtle GPU Liquid Aurora Moving Ambient Background
@@ -7,7 +7,7 @@
    - Maha-Premium Editorial Case Cards + Print-Ready Court Application Sheets
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Hind:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700&family=Mukta:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Amita:wght@400;700&family=Baloo+2:wght@500;600;700;800&family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Eczar:wght@500;600;700;800&family=Gotu&family=Kalam:wght@400;700&family=Khand:wght@500;600;700&family=Laila:wght@500;600;700&family=Lora:wght@500;600;700&family=Modak&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700;800&family=Quicksand:wght@500;600;700&family=Rajdhani:wght@500;600;700&family=Rozha+One&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&family=Tiro+Devanagari+Hindi:ital@0;1&family=Yatra+One&display=swap');
 
 /* --------------------------------------------------------------------------
    1. FIVE CURATED WORLD-CLASS THEMES (2 POSITIVE LIGHT + 3 LUXURY DARK)
@@ -924,7 +924,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v40.0 QUANTUM CHAMBER OS — NEXT-GEN SPATIAL GLASS, TELEMETRY & FEE BADGES
+   v41.0 QUANTUM CHAMBER OS — NEXT-GEN SPATIAL GLASS, TELEMETRY & FEE BADGES
    ========================================================================== */
 .cmd-telemetry-bar {
   display: flex;
@@ -1030,7 +1030,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v40.0 SOVEREIGN QUANTUM OS — SEPARATED SEARCH vs AI, MULTI-CASE & 20-ACCUSED
+   v41.0 SOVEREIGN QUANTUM OS — SEPARATED SEARCH vs AI, MULTI-CASE & 20-ACCUSED
    ========================================================================== */
 .ai-launch-pill {
   border: none;
@@ -1174,7 +1174,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v40.0 CLARITY & ANALYTICS EDITION — CLEAN TODAY LIST, 7-DAY DATE GROUPS & STATS
+   v41.0 CLARITY & ANALYTICS EDITION — CLEAN TODAY LIST, 7-DAY DATE GROUPS & STATS
    ========================================================================== */
 .today-hero-card {
   border: 1.5px solid var(--primary);
@@ -1280,7 +1280,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v40.0 MASTER EDITION — VOICE NOTES, TRASH, WITNESSES, ANALYTICS & COURT SORT
+   v41.0 MASTER EDITION — VOICE NOTES, TRASH, WITNESSES, ANALYTICS & COURT SORT
    ========================================================================== */
 .court-group-box {
   border: 1px solid var(--border);
@@ -1430,7 +1430,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v40.0 ULTRA-CLARITY EDITION — HOME STATS TAB, READABLE TYPOGRAPHY & LIVE NOTIF BAR
+   v41.0 ULTRA-CLARITY EDITION — HOME STATS TAB, READABLE TYPOGRAPHY & LIVE NOTIF BAR
    ========================================================================== */
 .home-mode-bar {
   display: grid;
@@ -1550,7 +1550,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 .live-feed-item:last-child { border-bottom: none; }
 
 /* ==========================================================================
-   v40.0 ASSOCIATE ADVOCATE RBAC SYSTEM (10+ ASSOCIATES • 26 GRANULAR RIGHTS)
+   v41.0 ASSOCIATE ADVOCATE RBAC SYSTEM (10+ ASSOCIATES • 26 GRANULAR RIGHTS)
    ========================================================================== */
 body.assoc-mode .master-owner-only { display: none !important; }
 body.assoc-mode:not(.indep-chamber) .principal-only { display: none !important; }
@@ -1747,7 +1747,7 @@ body.assoc-mode .assoc-session-bar { display: flex; }
 }
 
 /* ==========================================================================
-   v40.0 UNIFIED PERMANENT STATISTICS HUB (MASTER + ASSOCIATES + CLIENTS)
+   v41.0 UNIFIED PERMANENT STATISTICS HUB (MASTER + ASSOCIATES + CLIENTS)
    ========================================================================== */
 .stats-actor-bar {
   display: flex;
@@ -1798,7 +1798,7 @@ body.assoc-mode .assoc-session-bar { display: flex; }
 .perm-feed-row:last-child { border-bottom: none; }
 
 /* ==========================================================================
-   v40.0 APEX QUANTUM — INTERNATIONAL COMPACT CASE LIST, INSTANT SEARCH & PESHI PARCHI
+   v41.0 APEX QUANTUM — INTERNATIONAL COMPACT CASE LIST, INSTANT SEARCH & PESHI PARCHI
    ========================================================================== */
 body::before {
   content: '';
@@ -2116,7 +2116,7 @@ mark.srch-hl {
 
 
 /* ==========================================================================
-   v40.0 HIGH-TECH COLORFUL PESHI PARCHI DISPATCH & NEXT-DAY HOME WA CONTROLS
+   v41.0 HIGH-TECH COLORFUL PESHI PARCHI DISPATCH & NEXT-DAY HOME WA CONTROLS
    ========================================================================== */
 .tmrw-day-block {
   border: 1.5px solid var(--primary) !important;
@@ -2170,7 +2170,7 @@ mark.srch-hl {
 
 
 /* ==========================================================================
-   v40.0 TRUE ARCHITECTURAL GLASS ENGINE, 3-COLUMN STATS & DISPOSAL BADGES
+   v41.0 TRUE ARCHITECTURAL GLASS ENGINE, 3-COLUMN STATS & DISPOSAL BADGES
    ========================================================================== */
 body {
   background-image: var(--bg-grad);
@@ -2364,7 +2364,7 @@ body.theme-nebula .disposal-pill {
 }
 
 /* ==========================================================================
-   v40.0 1-CLICK KEYBOARD CHAT SHEET (100dvh), AI SMART ACTION CARDS & 3D GLASS
+   v41.0 1-CLICK KEYBOARD CHAT SHEET (100dvh), AI SMART ACTION CARDS & 3D GLASS
    ========================================================================== */
 .chat-sheet-bg {
   z-index: 95 !important;
@@ -2443,7 +2443,7 @@ body.theme-nebula .disposal-pill {
 }
 
 /* ==========================================================================
-   v40.0 AI BRAIN TELEMETRY STRIP, COURT DRAFTS SHEET & KEYBOARD-PROOF CHAT
+   v41.0 AI BRAIN TELEMETRY STRIP, COURT DRAFTS SHEET & KEYBOARD-PROOF CHAT
    ========================================================================== */
 .ai-brain-strip {
   display: flex;
@@ -2499,7 +2499,7 @@ body.theme-nebula .disposal-pill {
 .days-left-badge.calm   { background: var(--ok-bg); color: var(--ok-text); }
 
 /* ==========================================================================
-   v40.0 LIVE BNS↔IPC & BNSS↔CrPC SERIAL CONVERTER BADGES + IME-SAFE CHAT UI
+   v41.0 LIVE BNS↔IPC & BNSS↔CrPC SERIAL CONVERTER BADGES + IME-SAFE CHAT UI
    ========================================================================== */
 .sec-conv-box {
   display: none;
@@ -2584,7 +2584,7 @@ body.theme-nebula .disposal-pill {
 }
 
 /* ==========================================================================
-   v40.0 REAL LIQUID CRYSTAL GLASS OPTICS + ULTRA-COMPACT CASES TABLE VIEW
+   v41.0 REAL LIQUID CRYSTAL GLASS OPTICS + ULTRA-COMPACT CASES TABLE VIEW
    ========================================================================== */
 /* Crisp geometric architectural glass facet lines behind the cards so REAL glass refraction is immediately visible! */
 body::after {
@@ -2732,7 +2732,7 @@ body::after {
 }
 
 /* ==========================================================================
-   v40.0 GLOBAL DYNAMIC 5-FONT SYSTEM + ZERO-OVERFLOW DATE-COLORED CASE TABLE
+   v41.0 GLOBAL DYNAMIC 5-FONT SYSTEM + ZERO-OVERFLOW DATE-COLORED CASE TABLE
    ========================================================================== */
 body, input, textarea, select, button, table, .case-title, .intl-title-line {
   font-family: var(--app-font) !important;
@@ -3053,4 +3053,279 @@ h1, h2, h3, .brand-title, .kpi-val, .day-num {
   border-radius: 28px !important;
   border: 2px solid rgba(255, 255, 255, 0.96) !important;
   box-shadow: 0 18px 44px rgba(59, 130, 246, 0.16) !important;
+}
+
+/* ==========================================================================
+   v41.0 SOVEREIGN COMMAND DESK, 10 DESIGNER FONTS, HELP (!), DRIVE VAULT & INCOME HOLD
+   ========================================================================== */
+/* Easy Hindi (!) Exclamation Help Badge on Every Feature */
+.help-tip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  background: linear-gradient(135deg, rgba(255,255,255,0.86), rgba(224,242,254,0.80));
+  color: var(--primary);
+  font-weight: 900;
+  font-size: 0.80rem;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 3px 8px rgba(37, 99, 235, 0.14);
+  transition: transform 0.15s ease, background 0.15s ease;
+  padding: 0;
+  vertical-align: middle;
+}
+.help-tip-btn:active { transform: scale(0.88); }
+.help-tip-btn:hover { background: var(--primary-grad); color: #FFFFFF; border-color: transparent; }
+
+.help-pop-box {
+  background: var(--surface-elevated);
+  border: 1.5px solid var(--primary);
+  border-radius: 18px;
+  padding: 14px 15px;
+  font-size: 0.90rem;
+  line-height: 1.65;
+  color: var(--text);
+}
+.help-step-li {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--border);
+}
+.help-step-li:last-child { border-bottom: none; }
+.help-step-num {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--primary-grad); color: #FFFFFF;
+  font-size: 0.74rem; font-weight: 800;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+}
+
+/* 3-Layer Data Safety Heartbeat Strip */
+.safety-heartbeat-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(209, 250, 229, 0.72) 0%, rgba(236, 253, 245, 0.62) 55%, rgba(224, 242, 254, 0.62) 100%);
+  border: 1.5px solid rgba(16, 185, 129, 0.48);
+  box-shadow: var(--shadow-xs);
+}
+.safety-heartbeat-bar.warn {
+  background: linear-gradient(135deg, rgba(254, 243, 199, 0.76) 0%, rgba(255, 251, 235, 0.68) 100%);
+  border-color: rgba(217, 119, 6, 0.50);
+}
+.hb-layers-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.hb-layer-pill {
+  background: rgba(255, 255, 255, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: 12px;
+  padding: 6px 8px;
+  font-size: 0.72rem;
+  line-height: 1.28;
+}
+.hb-layer-pill b { display: block; color: var(--text-strong); font-size: 0.75rem; }
+.hb-layer-pill span { color: var(--muted); font-weight: 700; }
+
+/* Post-Court 30-Sec Voice Update Card */
+.post-court-voice-card {
+  border: 1.6px solid var(--primary) !important;
+  background: linear-gradient(142deg, rgba(255, 255, 255, 0.64) 0%, rgba(224, 242, 254, 0.52) 50%, rgba(243, 232, 255, 0.50) 100%) !important;
+}
+.pcv-mic-hero {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: var(--primary-grad);
+  color: #FFFFFF;
+  cursor: pointer;
+  border: none;
+  width: 100%;
+  text-align: left;
+  box-shadow: 0 10px 26px rgba(67, 56, 202, 0.28);
+  transition: transform 0.15s ease;
+}
+.pcv-mic-hero:active { transform: scale(0.97); }
+.pcv-mic-hero.recording {
+  background: linear-gradient(135deg, #BE123C 0%, #E11D48 100%) !important;
+  animation: pulseSoft 1s infinite;
+}
+.pcv-mic-circle {
+  width: 46px; height: 46px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  border: 2px solid rgba(255, 255, 255, 0.80);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.pcv-preview-box {
+  margin-top: 11px;
+  padding: 12px 13px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.80);
+  border: 1.5px solid var(--ok);
+  display: none;
+}
+.pcv-preview-box.open { display: block; }
+
+/* Incomplete File Scanner */
+.inc-file-row {
+  padding: 10px 11px;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+.inc-missing-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 99px;
+  font-size: 0.71rem;
+  font-weight: 800;
+  background: var(--err-bg);
+  color: var(--danger);
+  border: 1px solid var(--err-border);
+  margin: 2px 4px 2px 0;
+}
+
+/* Intelligent Land Area & UP Court Fee Calculator */
+.land-result-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+  margin-top: 10px;
+}
+@media (min-width: 560px) {
+  .land-result-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.land-res-tile {
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid var(--border-strong);
+  border-radius: 13px;
+  padding: 8px 10px;
+}
+.land-res-tile span {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.land-res-tile b {
+  display: block;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--text-strong);
+  margin-top: 2px;
+  word-break: break-word;
+}
+.land-param-box {
+  background: var(--warn-bg);
+  border: 1.5px dashed var(--warn-border);
+  border-radius: 15px;
+  padding: 11px 12px;
+  margin-bottom: 11px;
+}
+
+/* Visitor Intake Lead Box */
+.lead-row-card {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+
+/* Disposal & Victory Trophy Board */
+.victory-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+@media (min-width: 540px) {
+  .victory-grid { grid-template-columns: repeat(4, 1fr); }
+}
+.victory-tile {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1.5px solid rgba(255, 255, 255, 0.94);
+  border-radius: 15px;
+  padding: 10px 8px;
+  text-align: center;
+  box-shadow: var(--shadow-xs);
+}
+.victory-tile .v-num {
+  font-size: 1.42rem;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1.1;
+}
+.victory-tile .v-lbl {
+  font-size: 0.73rem;
+  font-weight: 800;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+/* Evening Mandatory Income Hold Overlay */
+.income-hold-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 115;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(240, 245, 255, 0.72);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  overflow-y: auto;
+}
+.income-hold-overlay.open { display: flex; }
+.income-hold-card {
+  width: 100%;
+  max-width: 470px;
+  background: var(--surface-solid, #FFFFFF);
+  border: 2px solid var(--primary);
+  border-radius: 26px;
+  padding: 22px 20px;
+  box-shadow: var(--shadow-lg);
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+/* In-App Authorized Bare Act PDF Viewer Modal */
+.pdf-viewer-frame {
+  width: 100%;
+  height: 66vh;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  background: #FFFFFF;
+}
+
+/* Rich Formatted AI Super-Intelligence Markdown Output */
+.ai-rich-h { font-weight: 800; color: var(--primary); margin: 8px 0 4px; font-size: 0.96rem; }
+.ai-rich-ul { margin: 4px 0 8px 18px; padding: 0; }
+.ai-rich-ul li { margin-bottom: 4px; }
+.ai-rich-code { background: var(--surface-soft); padding: 1px 6px; border-radius: 6px; font-family: monospace; font-size: 0.86rem; }
+
+/* Independent Chamber Strict White-Labeling: Hide Rajvardhan Credit on all non-Home tabs */
+body.indep-chamber #tab-cases .footer-brand,
+body.indep-chamber #tab-accounts .footer-brand,
+body.indep-chamber #tab-library .footer-brand,
+body.indep-chamber #tab-settings .footer-brand {
+  display: none !important;
 }

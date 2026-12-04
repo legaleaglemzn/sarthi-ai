@@ -10,7 +10,7 @@
 <!-- Real HTTPS manifest.json kept active so Chrome Android native PWA Install works 100% in Associate & Independent Chamber Modes! -->
 <link rel="icon" type="image/png" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-192.png" />
-<link rel="stylesheet" href="style.css?v=40" />
+<link rel="stylesheet" href="style.css?v=41" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -55,7 +55,7 @@
       <img src="icon-192.png" alt="ASR Smart Junior" onerror="this.style.display='none'" />
       <div>
         <div class="brand-title" id="brandTitle">ASR Smart Junior</div>
-        <span class="brand-sub"><span class="cloud-dot" id="headerCloudDot"></span>Creation Of Rajvardhan And Associates</span>
+        <span class="brand-sub" id="brandSubLine"><span class="cloud-dot" id="headerCloudDot"></span><span id="brandSubText">Creation Of Rajvardhan And Associates</span></span>
       </div>
     </div>
     <div class="head-right">
@@ -140,7 +140,7 @@
     <div class="card today-hero-card" id="todayCauseListCard">
       <div class="card-head">
         <div>
-          <h2 style="margin-bottom:2px;"><svg class="ico-svg" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4"/><path d="M8 2.5v4"/><path d="M3 10h18"/></svg> <span id="homeCaseListHeading">आज की पेशियाँ (Compact Table)</span></h2>
+          <h2 style="margin-bottom:2px;"><svg class="ico-svg" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4"/><path d="M8 2.5v4"/><path d="M3 10h18"/></svg> <span id="homeCaseListHeading">आज की पेशियाँ (Compact Table)</span> <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('home_cases')" title="यह क्या है?">!</button></h2>
           <div id="todayDateSubtitle" style="font-size:0.78rem; color:var(--primary); font-weight:700;"></div>
         </div>
         <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
@@ -167,20 +167,193 @@
     <div id="pendingDemandBox"></div>
     <div id="twoDayQueueBox"></div>
 
-    <!-- 2. UPCOMING 7 DAYS — CHRONOLOGICAL DATE-BY-DATE SCHEDULE! -->
-    <div class="card" id="sevenDayCourtCard">
-      <div class="card-head">
-        <div>
-          <h2 style="margin-bottom:2px;"><svg class="ico-svg" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4"/><path d="M8 2.5v4"/><path d="M3 10h18"/></svg> आने वाले 7 दिनों की तिथिवार सूची</h2>
-          <div id="sevenDayRangeSub" style="font-size:0.76rem; color:var(--muted); font-weight:700;"></div>
+    <!-- 2. v41 SOVEREIGN ADVOCATE COMMAND DESK (REPLACES 7-DAY TRACKER WITH 7 POWER MODULES) -->
+
+    <!-- 2A. 3-LAYER DATA SAFETY HEARTBEAT STRIP -->
+    <div class="safety-heartbeat-bar no-print" id="dataSafetyHeartbeatBar">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <div style="display:flex; align-items:center; gap:6px; font-weight:800; font-size:0.86rem; color:var(--text-strong);">
+          <span class="tel-pulse"></span>
+          <span>🛡 3-लेयर डेटा सुरक्षा हार्टबीट</span>
+          <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('safety_heartbeat')" title="यह क्या है?">!</button>
         </div>
-        <button class="btn btn-outline btn-sm" onclick="open7DayViewModal()">Print / Full</button>
+        <div style="display:flex; gap:5px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" style="min-height:28px; padding:3px 9px; font-size:0.73rem;" onclick="triggerGoogleDriveBackupNow(false)">☁ Drive सेव</button>
+          <button type="button" class="btn btn-soft btn-sm" style="min-height:28px; padding:3px 9px; font-size:0.73rem;" onclick="openDataSafetyGuideModal()">📖 सुरक्षा व रिस्टोर गाइड</button>
+        </div>
       </div>
-      <div id="sevenDayCourtPreview"></div>
-      <div class="row no-print" style="margin-top:14px;">
-        <button class="btn btn-outline btn-sm" id="dailyCourtCalBtn" onclick="openDailyCourtInGoogleCal()"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> 5:00 PM Alarm</button>
-        <button class="btn btn-wa btn-sm" onclick="shareCourtListWhatsApp()"><svg class="ico-svg sm" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98"/><path d="M15.41 6.51l-6.82 3.98"/></svg> 7-Day WhatsApp</button>
+      <div class="hb-layers-row" id="hbLayersGrid">
+        <div class="hb-layer-pill"><b>1. Google Drive / Cloud</b><span id="hbLayerCloud">जाँच रहा है...</span></div>
+        <div class="hb-layer-pill"><b>2. सेफ़्टी वॉल्ट (Local)</b><span id="hbLayerVault">सक्रिय ✔</span></div>
+        <div class="hb-layer-pill"><b>3. ऑफलाइन बैकअप</b><span id="hbLayerJson">अभी नहीं</span></div>
       </div>
+    </div>
+
+    <!-- 2B. POST-COURT 30-SECOND VOICE UPDATE BUTTON -->
+    <div class="card post-court-voice-card no-print" id="postCourtVoiceCard" data-perm="act_update_date">
+      <div class="card-head" style="margin-bottom:10px;">
+        <h2>🎙 पोस्ट-कोर्ट 30-सेकंड वॉइस अपडेट <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('post_court_voice')" title="यह क्या है?">!</button></h2>
+        <span class="pill-tag saved">1-Tap Auto-Sync</span>
+      </div>
+      <button type="button" class="pcv-mic-hero" id="pcvMicBtn" onclick="togglePostCourtVoiceUpdate()">
+        <span class="pcv-mic-circle"><svg class="ico-svg lg" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 10.5a7 7 0 0 0 14 0"/><path d="M12 17.5V21.5"/><path d="M8.5 21.5h7"/></svg></span>
+        <div style="flex:1; min-width:0;">
+          <div style="font-weight:800; font-size:0.96rem;" id="pcvMicTitle">कोर्ट से निकलते ही दबाएँ और बोलें (30 सेकंड)</div>
+          <div style="font-size:0.77rem; opacity:0.92; margin-top:2px;" id="pcvMicSub">जैसे: "रामलाल वाले में अगली तारीख 18 लगी, गवाह नहीं आया, 300 खर्चा मिला"</div>
+        </div>
+      </button>
+      <div style="display:flex; gap:6px; margin-top:9px; align-items:center;">
+        <input type="text" id="pcvManualInput" placeholder="या यहाँ बोलकर / लिखकर सीधा अपडेट करें..." style="margin:0; padding:9px 11px; font-size:0.86rem;" onkeydown="if(event.key==='Enter') parsePostCourtVoiceText()" />
+        <button type="button" class="btn btn-primary btn-sm" style="min-height:40px; flex-shrink:0;" onclick="parsePostCourtVoiceText()">समझें</button>
+      </div>
+      <div class="pcv-preview-box" id="pcvPreviewBox"></div>
+    </div>
+
+    <!-- 2C. INCOMPLETE FILE & MISSING DETAILS SCANNER -->
+    <div class="card no-print" id="incompleteFileScannerCard" data-perm="view_cases">
+      <div class="card-head" style="margin-bottom:8px;">
+        <h2>🔍 अधूरी फाइल व गायब विवरण स्कैनर <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('incomplete_scanner')" title="यह क्या है?">!</button></h2>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <span class="pill-tag red" id="incScanCountBadge">0 अधूरी</span>
+          <button type="button" class="btn btn-soft btn-sm" style="min-height:28px; padding:3px 9px; font-size:0.74rem;" onclick="renderIncompleteFileScanner(true)">↻ स्कैन</button>
+        </div>
+      </div>
+      <div style="font-size:0.78rem; color:var(--muted); margin-bottom:9px; font-weight:600;">सक्रिय मुकदमों में छूटा हुआ CNR/केस नं., FIR/अपराध सं., थाना, चार्जशीट/कागज़ प्रति व मुवक्किल का WhatsApp नंबर अपने आप पकड़ता है।</div>
+      <div id="incompleteFileScannerList"></div>
+    </div>
+
+    <!-- 2D. INTELLIGENT REVENUE LAND AREA (CUSTOM KACCHA BIGHA / HECTARE) & COURT FEE CALCULATOR -->
+    <div class="card no-print" id="revenueCourtFeeCard">
+      <div class="card-head" style="margin-bottom:8px;">
+        <h2>📏 राजस्व भूमि व कोर्ट-फीस कैलकुलेटर <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('revenue_calc')" title="यह क्या है?">!</button></h2>
+        <button type="button" class="btn btn-outline btn-sm" style="min-height:28px; padding:3px 9px; font-size:0.74rem;" onclick="toggleLandParamEditor()">⚙ कच्चा बीघा सेट</button>
+      </div>
+
+      <div class="seg-bar" style="margin-bottom:10px;">
+        <button type="button" class="seg-btn active" id="revTabLandBtn" onclick="switchRevenueCalcTab('land')">🌾 भूमि रकबा (बीघा / हेक्टेयर)</button>
+        <button type="button" class="seg-btn" id="revTabFeeBtn" onclick="switchRevenueCalcTab('courtfee')">⚖️ कोर्ट फीस व स्टाम्प</button>
+      </div>
+
+      <!-- TAB 1: INTELLIGENT ALL-PARAMETER LAND CONVERTER -->
+      <div id="revPaneLand">
+        <div id="landParamSummaryBar" style="font-size:0.77rem; padding:7px 10px; border-radius:11px; background:var(--primary-soft); color:var(--primary); font-weight:700; margin-bottom:9px; display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+          <span id="landParamSummaryText">कच्चा बीघा पैरामीटर लोड हो रहा है...</span>
+          <button type="button" class="btn btn-soft btn-sm" style="min-height:24px; padding:2px 8px; font-size:0.71rem;" onclick="toggleLandParamEditor()">बदलें</button>
+        </div>
+
+        <!-- ONE-TIME CUSTOM KACCHA BIGHA PARAMETER SETUP -->
+        <div class="land-param-box" id="landParamEditorBox" style="display:none;">
+          <div style="font-weight:800; font-size:0.84rem; color:var(--warn-text); margin-bottom:6px;">⚙ अपने जिले का स्थानीय कच्चा बीघा पैरामीटर एक बार फीड करें:</div>
+          <div class="chips" style="margin:0 0 8px;">
+            <button type="button" class="chip" onclick="applyLandPreset('mzn')">मुज़फ्फरनगर / पश्चिमी यूपी (843.09 मी²)</button>
+            <button type="button" class="chip" onclick="applyLandPreset('west_up_809')">पश्चिमी यूपी मानक (809.37 मी²)</button>
+            <button type="button" class="chip" onclick="applyLandPreset('pucca_half')">आधा पक्का (1264.64 मी²)</button>
+          </div>
+          <div class="row">
+            <div>
+              <label>1 कच्चा बीघा का मान</label>
+              <input type="number" step="any" id="lpKacchaVal" placeholder="843.09" style="margin-bottom:8px; padding:9px 10px;" />
+            </div>
+            <div>
+              <label>इकाई (जिसमें आप फीड कर रहे हैं)</label>
+              <select id="lpKacchaUnit" style="margin-bottom:8px; padding:9px 10px;">
+                <option value="sqm">वर्ग मीटर (Sq. Meter)</option>
+                <option value="sqyd">वर्ग गज (Sq. Yard)</option>
+                <option value="sqft">वर्ग फुट (Sq. Feet)</option>
+                <option value="hectare">हेक्टेयर (Hectare)</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>1 पक्का बीघा = कितने कच्चे बीघे?</label>
+              <input type="number" step="any" id="lpPuccaRatio" value="3" style="margin-bottom:8px; padding:9px 10px;" />
+            </div>
+            <div>
+              <label>1 बीघा = कितने बिस्वा?</label>
+              <input type="number" step="any" id="lpBiswaPerBigha" value="20" style="margin-bottom:8px; padding:9px 10px;" />
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-full btn-sm" onclick="saveLandParameters()">✔ मेरा स्थानीय पैरामीटर स्थायी सेव करें</button>
+        </div>
+
+        <div class="row" style="margin-bottom:4px;">
+          <div style="flex:0.85;">
+            <label>रकबा संख्या डालें</label>
+            <input type="number" step="any" id="landInputVal" value="1" placeholder="जैसे: 0.4560 या 5" oninput="runIntelligentLandCalc()" style="margin-bottom:6px;" />
+          </div>
+          <div style="flex:1.15;">
+            <label>यह संख्या किस इकाई में है?</label>
+            <select id="landInputUnit" onchange="runIntelligentLandCalc()" style="margin-bottom:6px;">
+              <option value="hectare" selected>हेक्टेयर (Hectare — खतौनी रकबा)</option>
+              <option value="kaccha_bigha">कच्चा बीघा (Kaccha Bigha)</option>
+              <option value="pucca_bigha">पक्का बीघा (Pucca Bigha)</option>
+              <option value="kaccha_biswa">कच्चा बिस्वा (Kaccha Biswa)</option>
+              <option value="pucca_biswa">पक्का बिस्वा (Pucca Biswa)</option>
+              <option value="biswansi">बिस्वांसी (Biswansi)</option>
+              <option value="acre">एकड़ (Acre)</option>
+              <option value="sqm">वर्ग मीटर (Sq. Meter / m²)</option>
+              <option value="sqyd">वर्ग गज (Sq. Yard / गज)</option>
+              <option value="sqft">वर्ग फुट (Sq. Feet / ft²)</option>
+              <option value="are">एयर (Are = 100 m²)</option>
+              <option value="decimal">डिसमिल (Decimal)</option>
+              <option value="sqkm">वर्ग किमी (Sq. Km)</option>
+            </select>
+          </div>
+        </div>
+        <div id="landCalcOutput"></div>
+      </div>
+
+      <!-- TAB 2: SUIT VALUATION -> UP COURT FEE & STAMP ESTIMATOR -->
+      <div id="revPaneCourtFee" style="display:none;">
+        <div class="row">
+          <div>
+            <label>वाद / संपत्ति का मूल्यांकन (₹)</label>
+            <input type="number" id="cfValuationInput" placeholder="जैसे: 500000" oninput="runCourtFeeStampCalc()" style="margin-bottom:8px;" />
+          </div>
+          <div>
+            <label>प्रकार चुनें</label>
+            <select id="cfTypeSelect" onchange="runCourtFeeStampCalc()" style="margin-bottom:8px;">
+              <option value="money">दीवानी वसूली / Ad-Valorem वाद (UP Court Fee)</option>
+              <option value="injunction">स्थायी निषेधाज्ञा / Injunction (1/5th या नियत)</option>
+              <option value="sale_male">बैनामा स्टाम्प शुल्क (पुरुष — UP 7% + 1% Reg)</option>
+              <option value="sale_female">बैनामा स्टाम्प शुल्क (महिला छूट — UP 6%/7%)</option>
+            </select>
+          </div>
+        </div>
+        <div id="cfCalcOutput" class="alert-box alert-blue" style="margin-bottom:0;">ऊपर राशि (₹) डालते ही 1 सेकंड में अनुमानित कोर्ट फीस व स्टाम्प विवरण दिखेगा।</div>
+      </div>
+    </div>
+
+    <!-- 2E. NEW CONSULTATION (VISITOR INTAKE) LEAD BOX -->
+    <div class="card no-print" id="visitorLeadCard">
+      <div class="card-head" style="margin-bottom:8px;">
+        <h2>🤝 नए परामर्श (विज़िटर इनटेक) लीड बॉक्स <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('visitor_leads')" title="यह क्या है?">!</button></h2>
+        <span class="pill-tag" id="visitorLeadCountPill">0 लीड</span>
+      </div>
+      <div class="row">
+        <div><input type="text" id="vlName" class="smart-type" placeholder="आगंतुक का नाम *" style="margin-bottom:8px; padding:9px 11px; font-size:0.86rem;" /></div>
+        <div><input type="tel" id="vlPhone" placeholder="मोबाइल / WhatsApp" style="margin-bottom:8px; padding:9px 11px; font-size:0.86rem;" /></div>
+      </div>
+      <input type="text" id="vlProblem" placeholder="कानूनी समस्या / विषय (जैसे: ज़मीन विवाद / 138 चेक / जमानत सलाह)" style="margin-bottom:8px; padding:9px 11px; font-size:0.86rem;" />
+      <div class="row">
+        <div><input type="number" id="vlFee" placeholder="परामर्श शुल्क ₹ (वैकल्पिक)" style="margin-bottom:8px; padding:9px 11px; font-size:0.86rem;" /></div>
+        <div><input type="date" id="vlFollowDate" style="margin-bottom:8px; padding:9px 11px; font-size:0.86rem;" /></div>
+      </div>
+      <div class="row" style="margin-bottom:10px;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="addVisitorLead()">+ परामर्श लीड सेव करें</button>
+        <button type="button" class="btn btn-soft btn-sm" style="flex:0.65;" onclick="toggleVisitorLeadList()">सूची देखें</button>
+      </div>
+      <div id="visitorLeadsListBox"></div>
+    </div>
+
+    <!-- 2F. DISPOSAL & VICTORY TROPHY BOARD (गौरव बोर्ड) -->
+    <div class="card no-print" id="victoryCounterCard" data-perm="view_cases">
+      <div class="card-head" style="margin-bottom:10px;">
+        <h2>🏆 डिस्पोज़ल व जीत का गौरव बोर्ड <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('victory_board')" title="यह क्या है?">!</button></h2>
+        <button type="button" class="btn btn-soft btn-sm" style="min-height:28px; padding:3px 9px; font-size:0.74rem;" onclick="openDisposedCasesList()">सभी देखें</button>
+      </div>
+      <div id="victoryBoardBody"></div>
     </div>
 
     <!-- 3. DAILY ROUTINE & CLEAN CHAMBER TOOLS -->
@@ -193,7 +366,7 @@
     </div>
 
     <div class="card no-print" id="chamberToolsCard">
-      <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5l8 3.5v6c0 5.2-3.4 9.2-8 10.5-4.6-1.3-8-5.3-8-10.5V6l8-3.5z"/></svg> Chamber Tools</h2></div>
+      <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5l8 3.5v6c0 5.2-3.4 9.2-8 10.5-4.6-1.3-8-5.3-8-10.5V6l8-3.5z"/></svg> Chamber Tools <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('chamber_tools')" title="यह क्या है?">!</button></h2></div>
       <div class="master-owner-only" style="margin-bottom:9px;">
         <button class="btn btn-primary btn-full btn-sm" onclick="openAssociateManagerModal()">👥 सहयोगी व स्वतंत्र चैंबर प्रबंधन (50+ Advocates) <span id="assocCountBadge"></span></button>
       </div>
@@ -226,7 +399,7 @@
       <div class="card">
         <div class="card-head">
           <div>
-            <h2 style="margin-bottom:2px;"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg> संपूर्ण स्थायी स्टैटिस्टिक्स (4 अलग सेक्शन)</h2>
+            <h2 style="margin-bottom:2px;"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg> संपूर्ण स्थायी स्टैटिस्टिक्स (4 अलग सेक्शन) <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('stats_4sec')" title="यह क्या है?">!</button></h2>
             <div style="font-size:0.81rem; color:var(--muted); font-weight:600;">प्रमुख अधिवक्ता, सहयोगी (चैंबर), स्वतंत्र अधिवक्ता और क्लाइंट्स — केस नाम, क्या जोड़ा/हटाया/एडिट किया, तारीख व सटीक समय सहित</div>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -299,7 +472,7 @@
   <section id="tab-cases" class="tab-panel">
     <div class="card">
       <div class="card-head">
-        <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M8 21h8"/><path d="M5 7l-2.5 6a3 3 0 0 0 5 0L5 7z"/><path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7z"/></svg> Cases &amp; Advocate Diary</h2>
+        <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M8 21h8"/><path d="M5 7l-2.5 6a3 3 0 0 0 5 0L5 7z"/><path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7z"/></svg> Cases &amp; Advocate Diary <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('cases_diary')" title="यह क्या है?">!</button></h2>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <button class="btn btn-accent btn-sm" data-perm="act_manage_portfolio" onclick="openPortfolioManagerModal()">Multi-Case</button>
           <button class="btn btn-outline btn-sm" data-perm="act_add_case" onclick="openBulkModal()">Bulk OCR</button>
@@ -361,7 +534,7 @@
       <!-- PART A: RECORD CLIENT FEE -->
       <div id="acc-sub-fees">
         <div id="feeAddFormWrap" data-perm="act_add_fee">
-        <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M16 12h5.5"/><circle cx="16.5" cy="12" r="1"/></svg> Record Client Fee (क्लाइंट फीस)</h2></div>
+        <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M16 12h5.5"/><circle cx="16.5" cy="12" r="1"/></svg> Record Client Fee (क्लाइंट फीस) <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('fees_accounts')" title="यह क्या है?">!</button></h2></div>
         <label>मुकदमा / क्लाइंट खोजें (Search Case / Client)</label>
         <div class="acc-search-filter">
           <svg class="ico-svg sm" style="color:var(--primary);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="M20 20l-3.8-3.8"/></svg>
@@ -563,10 +736,10 @@
 
       <div id="lib-sub-acts">
         <div class="card-head">
-          <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg> Major Civil &amp; Criminal Acts (Hindi PDF)</h2>
+          <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg> ऑथराइज्ड Bare Acts व नियमावली (Direct PDF) <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('bare_acts')" title="यह क्या है?">!</button></h2>
           <button class="btn btn-soft btn-sm" onclick="openCustomActModal()"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg> Custom</button>
         </div>
-        <p class="sub-note">Tap <b>"Open Hindi PDF in Browser"</b> to open official Hindi PDF directly in Chrome. Tap <b>"Save Offline"</b> once to open without internet inside court.</p>
+        <p class="sub-note">हर अधिनियम के <b>सीधे ऑथराइज्ड सरकारी PDF लिंक (IndiaCode / Legislative)</b> व संबंधित <b>नियमावली (Rules)</b> यहीं ऐप के अंदर खुलेंगे — कोई Google Search नहीं! एक बार <b>Save Offline</b> करने पर बिना इंटरनेट भी कोर्ट में खुलेंगे।</p>
         <input type="search" id="actSearchInput" placeholder="Search BNS, BNSS, BSA, IPC, CrPC, CPC, TPA, SRA, NI Act..." oninput="renderBareActs()" />
         <div class="chips" id="actCatChips">
           <button class="chip active-filter" onclick="filterActs('all', this)">All (18)</button>
@@ -611,7 +784,7 @@
 
     <!-- 5 Curated Themes Picker -->
     <div class="card">
-      <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0 0 19 2 2 0 0 0 2-2 1.8 1.8 0 0 0-.45-1.2 1.8 1.8 0 0 1 1.35-3h2.1A4.5 4.5 0 0 0 21.5 11C21.5 6.2 17.2 2.5 12 2.5z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="11.5" cy="7.5" r="1"/><circle cx="16" cy="9.5" r="1"/></svg> Appearance &amp; 5 Curated Themes</h2></div>
+      <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0 0 19 2 2 0 0 0 2-2 1.8 1.8 0 0 0-.45-1.2 1.8 1.8 0 0 1 1.35-3h2.1A4.5 4.5 0 0 0 21.5 11C21.5 6.2 17.2 2.5 12 2.5z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="11.5" cy="7.5" r="1"/><circle cx="16" cy="9.5" r="1"/></svg> Appearance, 5 Themes &amp; 10 Designer Fonts <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('themes_fonts')" title="यह क्या है?">!</button></h2></div>
       <div class="theme-grid" id="settingsThemeGrid">
         <button type="button" class="theme-swatch" data-theme="quantum" onclick="setTheme('quantum')"><span class="swatch-dot" style="background:linear-gradient(135deg,#FBD9C0,#D8D1FB,#6366F1);"></span>Ivory Pearl</button>
         <button type="button" class="theme-swatch" data-theme="arctic" onclick="setTheme('arctic')"><span class="swatch-dot" style="background:linear-gradient(135deg,#FDE2EE,#E7DDFC,#EC4899);"></span>Rose Quartz</button>
@@ -619,20 +792,25 @@
         <button type="button" class="theme-swatch" data-theme="midnight" onclick="setTheme('midnight')"><span class="swatch-dot" style="background:linear-gradient(135deg,#D9EEFF,#DEE5FF,#38BDF8);"></span>Sky Macaron</button>
         <button type="button" class="theme-swatch" data-theme="nebula" onclick="setTheme('nebula')"><span class="swatch-dot" style="background:linear-gradient(135deg,#FDE8D7,#FCE3EE,#F97316);"></span>Peach Blossom</button>
       </div>
-      <label style="margin-top:12px;">✨ 5 आधुनिक फॉंट चुनें (App + पेशी पर्ची + क्लाइंट पोर्टल — हर जगह लागू):</label>
+      <label style="margin-top:12px;">✨ 10 बिल्कुल अलग डिज़ाइनर फॉंट चुनें (App + पेशी पर्ची + क्लाइंट पोर्टल — हर जगह लागू):</label>
       <div class="font-picker-grid" id="settingsFontGrid">
-        <button type="button" class="font-opt-btn" data-font="poppins" onclick="setAppFont('poppins')" style="font-family:'Poppins','Noto Sans Devanagari',sans-serif !important;"><span class="font-opt-name">1. Poppins Modern</span><span class="font-opt-sample">राजवर्धन • Modern Geometric</span></button>
-        <button type="button" class="font-opt-btn" data-font="outfit" onclick="setAppFont('outfit')" style="font-family:'Outfit','Mukta',sans-serif !important;"><span class="font-opt-name">2. Outfit + Mukta</span><span class="font-opt-sample">राजवर्धन • Apple Crystal</span></button>
-        <button type="button" class="font-opt-btn" data-font="manrope" onclick="setAppFont('manrope')" style="font-family:'Manrope','Hind',sans-serif !important;"><span class="font-opt-name">3. Manrope + Hind</span><span class="font-opt-sample">राजवर्धन • Ultra Clean Pro</span></button>
-        <button type="button" class="font-opt-btn" data-font="baloo" onclick="setAppFont('baloo')" style="font-family:'Baloo 2','Plus Jakarta Sans',sans-serif !important;"><span class="font-opt-name">4. Baloo 2 Soft</span><span class="font-opt-sample">राजवर्धन • Cute Rounded</span></button>
-        <button type="button" class="font-opt-btn" data-font="playfair" onclick="setAppFont('playfair')" style="font-family:'Playfair Display','Tiro Devanagari Hindi',serif !important; grid-column:span 2;"><span class="font-opt-name">5. Playfair + Tiro Hindi (Royal Court)</span><span class="font-opt-sample">राजवर्धन एंड एसोसिएट्स • शाही न्यायालय स्टाइल</span></button>
+        <button type="button" class="font-opt-btn" data-font="rajdhani" onclick="setAppFont('rajdhani')" style="font-family:'Rajdhani','Noto Sans Devanagari',sans-serif !important;"><span class="font-opt-name">1. Rajdhani Tech</span><span class="font-opt-sample">राजवर्धन • शार्प जियोमेट्रिक</span></button>
+        <button type="button" class="font-opt-btn" data-font="rozha" onclick="setAppFont('rozha')" style="font-family:'Rozha One','Playfair Display',serif !important;"><span class="font-opt-name">2. Rozha Royal Court</span><span class="font-opt-sample">राजवर्धन • शाही हाईकोर्ट</span></button>
+        <button type="button" class="font-opt-btn" data-font="yatra" onclick="setAppFont('yatra')" style="font-family:'Yatra One','Cinzel',serif !important;"><span class="font-opt-name">3. Yatra Brush Art</span><span class="font-opt-sample">राजवर्धन • कलात्मक शैली</span></button>
+        <button type="button" class="font-opt-btn" data-font="kalam" onclick="setAppFont('kalam')" style="font-family:'Kalam',cursive !important;"><span class="font-opt-name">4. Kalam Handwritten</span><span class="font-opt-sample">राजवर्धन • हस्तलिखित डायरी</span></button>
+        <button type="button" class="font-opt-btn" data-font="gotu" onclick="setAppFont('gotu')" style="font-family:'Gotu','Cormorant Garamond',serif !important;"><span class="font-opt-name">5. Gotu Luxury Silk</span><span class="font-opt-sample">राजवर्धन • स्लिम महल स्टाइल</span></button>
+        <button type="button" class="font-opt-btn" data-font="amita" onclick="setAppFont('amita')" style="font-family:'Amita','Lora',serif !important;"><span class="font-opt-name">6. Amita Calligraphy</span><span class="font-opt-sample">राजवर्धन • सुंदर सुलेख</span></button>
+        <button type="button" class="font-opt-btn" data-font="modak" onclick="setAppFont('modak')" style="font-family:'Modak','Baloo 2',sans-serif !important;"><span class="font-opt-name">7. Modak Bold Pop</span><span class="font-opt-sample">राजवर्धन • आकर्षक राउंडेड</span></button>
+        <button type="button" class="font-opt-btn" data-font="laila" onclick="setAppFont('laila')" style="font-family:'Laila','Quicksand',sans-serif !important;"><span class="font-opt-name">8. Laila Boutique</span><span class="font-opt-sample">राजवर्धन • मॉडर्न कर्व सेरिफ़</span></button>
+        <button type="button" class="font-opt-btn" data-font="eczar" onclick="setAppFont('eczar')" style="font-family:'Eczar','Syne',serif !important;"><span class="font-opt-name">9. Eczar Editorial</span><span class="font-opt-sample">राजवर्धन • दमदार मैगज़ीन</span></button>
+        <button type="button" class="font-opt-btn" data-font="khand" onclick="setAppFont('khand')" style="font-family:'Khand','Space Grotesk',sans-serif !important;"><span class="font-opt-name">10. Khand Swiss Pro</span><span class="font-opt-sample">राजवर्धन • टॉल स्विज़ प्रो</span></button>
       </div>
       <label class="privacy-toggle-row" style="background:var(--primary-soft); border-color:var(--border-strong); color:var(--text-strong); margin-top:10px; margin-bottom:0;">
         <input type="checkbox" id="smartTypingToggle" checked onchange="toggleSmartTypingSetting(this.checked)" />
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v40.0</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v41.0</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -654,7 +832,7 @@
     <!-- PRINCIPAL ASSOCIATE ADVOCATE MANAGER CARD (PRINCIPAL ONLY) -->
     <div class="card master-owner-only" id="principalAssocCard">
       <div class="card-head">
-        <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> सहयोगी व स्वतंत्र चैंबर प्रबंधन (50+ Advocates)</h2>
+        <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> सहयोगी व स्वतंत्र चैंबर प्रबंधन (50+ Advocates) <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('assoc_mgr')" title="यह क्या है?">!</button></h2>
         <span class="pill-tag saved" id="settingsAssocCntPill">0 Active</span>
       </div>
       <p class="sub-note">50+ अधिवक्ताओं को <b>स्वतंत्र चैंबर (100% निजी डेटा + फुल पावर + आपका Kill-Switch)</b> या अपने चैंबर के सहयोगी (26 अधिकार) के रूप में जोड़ें। जब चाहें 1 सेकंड में चालू या बंद करें।</p>
@@ -755,6 +933,48 @@
       </div>
     </div>
 
+    <!-- ZERO-DATA-LOSS GOOGLE DRIVE AUTO-BACKUP + EVENING INCOME HOLD CONTROL (PRINCIPAL + INDEPENDENT CHAMBERS) -->
+    <div class="card principal-only" id="googleDriveSafetyCard">
+      <div class="card-head">
+        <h2>🛡 Google Drive ऑटो-बैकअप व डेटा सुरक्षा केंद्र <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('gdrive_backup')" title="यह क्या है?">!</button></h2>
+        <span class="pill-tag saved" id="gdStatusBadge">चेक हो रहा है</span>
+      </div>
+      <div class="alert-box alert-green" style="font-size:0.83rem; padding:11px 13px; margin-bottom:12px;">
+        <b>0% डेटा लॉस गारंटी (हर स्वतंत्र अधिवक्ता के लिए अनिवार्य सुरक्षा):</b><br>
+        • जैसे ही आप ऐप बंद या मिनिमाइज़ करेंगे, आपका पूरा चैंबर डेटा (केस, फीस, खर्चा, लीड्स, स्टैट्स) <b>अपने आप आपके Google Drive</b> में सेव हो जाएगा।<br>
+        • नया फोन लेने या डेटा मिटने पर <b>1 क्लिक में पूरा डेटा वापस (Restore)</b> आ जाएगा।
+      </div>
+
+      <label>1. Google Drive ऑटो-बैकअप Web App लिंक (ऐप बंद होते ही ऑटो-सेव हेतु):</label>
+      <input type="url" id="gdScriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+
+      <label>2. आपका Google Drive बैकअप फ़ोल्डर लिंक (वैकल्पिक — 1-टैप फ़ोल्डर खोलने हेतु):</label>
+      <input type="url" id="gdFolderUrlInput" placeholder="https://drive.google.com/drive/folders/..." />
+
+      <div class="row" style="margin-bottom:8px;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="saveGoogleDriveSettings(true)">☁ सेव करें व अभी Drive में बैकअप लें</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="restoreFromGoogleDriveNow()">⬇ Drive से डेटा रिस्टोर करें</button>
+      </div>
+      <div class="row" style="margin-bottom:10px;">
+        <button type="button" class="btn btn-soft btn-sm" onclick="openDataSafetyGuideModal()">📖 पूरा सेटअप व रिस्टोर गाइड (हिंदी)</button>
+        <button type="button" class="btn btn-soft btn-sm" onclick="copyGoogleAppsScriptCode()">📋 Drive Script कॉपी करें</button>
+      </div>
+      <div id="gdDiagBox" class="diag-box"></div>
+
+      <hr style="border:none; border-top:1px solid var(--border); margin:15px 0;" />
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+        <b style="font-size:0.93rem;">🔒 शाम की अनिवार्य इनकम चेकलिस्ट (Evening Hold) <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('evening_hold')" title="यह क्या है?">!</button></b>
+      </div>
+      <label class="privacy-toggle-row" style="background:var(--primary-soft); border-color:var(--border-strong); color:var(--text-strong); margin-bottom:10px;">
+        <input type="checkbox" id="eveningHoldToggle" checked onchange="saveEveningHoldSettings()" />
+        <span>शाम तय समय के बाद ऐप होल्ड करें जब तक आज की इनकम या "आज कोई इनकम नहीं हुई" न भर दी जाए</span>
+      </label>
+      <div class="row" style="margin-bottom:4px;">
+        <div><label>होल्ड समय (Evening Time)</label><input type="time" id="eveningHoldTimeInput" value="18:00" onchange="saveEveningHoldSettings()" /></div>
+        <div style="display:flex; align-items:flex-end; padding-bottom:13px;"><button type="button" class="btn btn-outline btn-full btn-sm" style="height:46px;" onclick="openEveningIncomeHoldModal(true)">🔒 अभी चेकलिस्ट खोलें</button></div>
+      </div>
+    </div>
+
     <!-- Chamber Profile, UPI ID, Reminder Sound & Backup -->
     <div class="card principal-only" id="principalProfileCard">
       <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.8-1.6 2-2.2 3-2.2s2.2.6 3 2.2"/><path d="M14 9.5h4.5"/><path d="M14 13.5h3.5"/></svg> Chamber Card, UPI QR, Bell Sound &amp; Backup</h2></div>
@@ -830,13 +1050,18 @@
       <button type="button" class="theme-swatch" data-theme="midnight" onclick="setTheme('midnight');"><span class="swatch-dot" style="background:linear-gradient(135deg,#D9EEFF,#DEE5FF,#38BDF8);"></span>Sky Macaron</button>
       <button type="button" class="theme-swatch" data-theme="nebula" onclick="setTheme('nebula');"><span class="swatch-dot" style="background:linear-gradient(135deg,#FDE8D7,#FCE3EE,#F97316);"></span>Peach Blossom</button>
     </div>
-    <label style="margin-top:8px;">✨ 5 आधुनिक फॉंट (ऐप + पेशी पर्ची + क्लाइंट पोर्टल):</label>
+    <label style="margin-top:8px;">✨ 10 बिल्कुल अलग डिज़ाइनर फॉंट (ऐप + पेशी पर्ची + क्लाइंट पोर्टल):</label>
     <div class="font-picker-grid" id="modalFontGrid">
-      <button type="button" class="font-opt-btn" data-font="poppins" onclick="setAppFont('poppins')" style="font-family:'Poppins','Noto Sans Devanagari',sans-serif !important;"><span class="font-opt-name">Poppins Modern</span><span class="font-opt-sample">राजवर्धन</span></button>
-      <button type="button" class="font-opt-btn" data-font="outfit" onclick="setAppFont('outfit')" style="font-family:'Outfit','Mukta',sans-serif !important;"><span class="font-opt-name">Outfit + Mukta</span><span class="font-opt-sample">राजवर्धन</span></button>
-      <button type="button" class="font-opt-btn" data-font="manrope" onclick="setAppFont('manrope')" style="font-family:'Manrope','Hind',sans-serif !important;"><span class="font-opt-name">Manrope + Hind</span><span class="font-opt-sample">राजवर्धन</span></button>
-      <button type="button" class="font-opt-btn" data-font="baloo" onclick="setAppFont('baloo')" style="font-family:'Baloo 2','Plus Jakarta Sans',sans-serif !important;"><span class="font-opt-name">Baloo 2 Soft</span><span class="font-opt-sample">राजवर्धन</span></button>
-      <button type="button" class="font-opt-btn" data-font="playfair" onclick="setAppFont('playfair')" style="font-family:'Playfair Display','Tiro Devanagari Hindi',serif !important; grid-column:span 2;"><span class="font-opt-name">Playfair + Tiro Hindi (Royal Court)</span><span class="font-opt-sample">राजवर्धन एंड एसोसिएट्स</span></button>
+        <button type="button" class="font-opt-btn" data-font="rajdhani" onclick="setAppFont('rajdhani')" style="font-family:'Rajdhani','Noto Sans Devanagari',sans-serif !important;"><span class="font-opt-name">1. Rajdhani Tech</span><span class="font-opt-sample">राजवर्धन • शार्प जियोमेट्रिक</span></button>
+        <button type="button" class="font-opt-btn" data-font="rozha" onclick="setAppFont('rozha')" style="font-family:'Rozha One','Playfair Display',serif !important;"><span class="font-opt-name">2. Rozha Royal Court</span><span class="font-opt-sample">राजवर्धन • शाही हाईकोर्ट</span></button>
+        <button type="button" class="font-opt-btn" data-font="yatra" onclick="setAppFont('yatra')" style="font-family:'Yatra One','Cinzel',serif !important;"><span class="font-opt-name">3. Yatra Brush Art</span><span class="font-opt-sample">राजवर्धन • कलात्मक शैली</span></button>
+        <button type="button" class="font-opt-btn" data-font="kalam" onclick="setAppFont('kalam')" style="font-family:'Kalam',cursive !important;"><span class="font-opt-name">4. Kalam Handwritten</span><span class="font-opt-sample">राजवर्धन • हस्तलिखित डायरी</span></button>
+        <button type="button" class="font-opt-btn" data-font="gotu" onclick="setAppFont('gotu')" style="font-family:'Gotu','Cormorant Garamond',serif !important;"><span class="font-opt-name">5. Gotu Luxury Silk</span><span class="font-opt-sample">राजवर्धन • स्लिम महल स्टाइल</span></button>
+        <button type="button" class="font-opt-btn" data-font="amita" onclick="setAppFont('amita')" style="font-family:'Amita','Lora',serif !important;"><span class="font-opt-name">6. Amita Calligraphy</span><span class="font-opt-sample">राजवर्धन • सुंदर सुलेख</span></button>
+        <button type="button" class="font-opt-btn" data-font="modak" onclick="setAppFont('modak')" style="font-family:'Modak','Baloo 2',sans-serif !important;"><span class="font-opt-name">7. Modak Bold Pop</span><span class="font-opt-sample">राजवर्धन • आकर्षक राउंडेड</span></button>
+        <button type="button" class="font-opt-btn" data-font="laila" onclick="setAppFont('laila')" style="font-family:'Laila','Quicksand',sans-serif !important;"><span class="font-opt-name">8. Laila Boutique</span><span class="font-opt-sample">राजवर्धन • मॉडर्न कर्व सेरिफ़</span></button>
+        <button type="button" class="font-opt-btn" data-font="eczar" onclick="setAppFont('eczar')" style="font-family:'Eczar','Syne',serif !important;"><span class="font-opt-name">9. Eczar Editorial</span><span class="font-opt-sample">राजवर्धन • दमदार मैगज़ीन</span></button>
+        <button type="button" class="font-opt-btn" data-font="khand" onclick="setAppFont('khand')" style="font-family:'Khand','Space Grotesk',sans-serif !important;"><span class="font-opt-name">10. Khand Swiss Pro</span><span class="font-opt-sample">राजवर्धन • टॉल स्विज़ प्रो</span></button>
     </div>
   </div>
 </div>
@@ -1017,7 +1242,7 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v40-ver-pill">v40</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v41-ver-pill">v41</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -1026,7 +1251,7 @@
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Local Senior Engine v40: ON</span>
+      <span id="aiBrainBadge">⚡ Local Senior Engine v41: ON</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -1046,7 +1271,7 @@
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendFromSheet();}"></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn" onclick="sendFromSheet()">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v40 तैयार है (Offline Senior Engine + Cloud AI).</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v41 तैयार है (Offline Senior Engine + Cloud AI).</div>
     </div>
   </div>
 </div>
@@ -1649,7 +1874,7 @@
 <div class="modal-bg no-print" id="peshiParchiModal">
   <div class="modal-box" style="max-height:95vh;">
     <div class="card-head">
-      <h2>🎫 3D 8K क्रिस्टल-ग्लास पेशी पर्ची</h2>
+      <h2>🎫 वर्ल्ड-क्लास क्रिस्टल-ग्लास पेशी पर्ची <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('peshi_parchi')" title="यह क्या है?">!</button></h2>
       <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('peshiParchiModal')">✕ Close</button>
     </div>
     <p id="ppCaseTitle" style="font-weight:800; margin:0 0 8px 0; color:var(--text-strong);"></p>
@@ -1683,6 +1908,109 @@
       <input type="text" id="ppQuickName" class="smart-type" placeholder="नया क्लाइंट (जैसे: नकुल)" style="flex:1.1;" />
       <input type="tel" id="ppQuickPhone" placeholder="WhatsApp 98XXXXXXXX" style="flex:1;" onkeydown="if(event.key==='Enter') quickAddClientInParchiModal()" />
       <button type="button" class="btn btn-primary btn-sm" style="min-height:36px; padding:0 11px; flex-shrink:0;" onclick="quickAddClientInParchiModal()">+ जोड़ें</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== EVENING MANDATORY INCOME HOLD CHECKLIST OVERLAY ==================== -->
+<div class="income-hold-overlay no-print" id="eveningIncomeHoldOverlay">
+  <div class="income-hold-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+      <h2 style="margin:0; font-size:1.12rem; color:var(--primary);">🔒 शाम का अनिवार्य इनकम मिलान</h2>
+      <span class="pill-tag red" id="eihDateBadge">आज</span>
+    </div>
+    <p class="sub-note" style="margin-bottom:10px;">शाम हो चुकी है — चैंबर का दैनिक हिसाब पक्का करने के लिए कृपया <b>आज की इनकम दर्ज करें</b> या नीचे <b>"आज कोई इनकम नहीं हुई"</b> की पुष्टि करें।</p>
+    <div id="eihTodaySummaryBox" class="alert-box alert-blue" style="padding:10px 12px; font-size:0.84rem; margin-bottom:12px;"></div>
+
+    <div style="background:var(--surface-soft); border:1.5px solid var(--border); border-radius:16px; padding:12px; margin-bottom:12px;">
+      <div style="font-weight:800; font-size:0.86rem; color:var(--text-strong); margin-bottom:8px;">विकल्प 1: आज की इनकम तुरंत दर्ज करें</div>
+      <div class="row">
+        <div><label>राशि (₹)</label><input type="number" id="eihAmtInput" placeholder="जैसे: 2000" style="margin-bottom:8px;" /></div>
+        <div><label>मद (Category)</label>
+          <select id="eihCatSelect" style="margin-bottom:8px;">
+            <option value="cashbook">परामर्श / चैंबर इनकम</option>
+            <option value="expense">एक्सपेंस प्राप्त (हाजिरी माफी/नकल)</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div><label>विवरण / मुवक्किल नाम</label><input type="text" id="eihNoteInput" placeholder="जैसे: रमेश जी / फीस / सलाह" style="margin-bottom:8px;" /></div>
+        <div><label>माध्यम</label><select id="eihModeSelect" style="margin-bottom:8px;"><option value="Cash">Cash (नकद)</option><option value="UPI">UPI / Online</option></select></div>
+      </div>
+      <button type="button" class="btn btn-primary btn-full btn-sm" onclick="submitEveningIncomeEntry()">✔ आज की इनकम सेव करें व ऐप अनलॉक करें</button>
+    </div>
+
+    <div style="background:var(--warn-bg); border:1.5px solid var(--warn-border); border-radius:16px; padding:12px;">
+      <div style="font-weight:800; font-size:0.86rem; color:var(--warn-text); margin-bottom:7px;">विकल्प 2: चेकलिस्ट पुष्टि</div>
+      <label class="privacy-toggle-row" style="background:rgba(255,255,255,0.75); border-color:var(--warn-border); color:var(--text-strong); margin-bottom:9px;">
+        <input type="checkbox" id="eihNoIncomeChk" />
+        <span id="eihNoIncomeLabel"><b>मैं पुष्टि करता हूँ कि आज कोई इनकम नहीं हुई (₹0)।</b></span>
+      </label>
+      <button type="button" class="btn btn-outline btn-full btn-sm" onclick="confirmEveningNoIncome()">✔ पुष्टि करें व ऐप चालू करें</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== EASY HINDI (!) FEATURE HELP POPOVER MODAL ==================== -->
+<div class="modal-bg center no-print" id="featureHelpModal">
+  <div class="modal-box" style="max-width:460px;">
+    <div class="card-head" style="margin-bottom:10px;">
+      <h2 id="fhTitle" style="font-size:1.05rem;">💡 आसान हिंदी मार्गदर्शन</h2>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('featureHelpModal')">✕ बंद करें</button>
+    </div>
+    <div id="fhBody" class="help-pop-box"></div>
+    <button type="button" class="btn btn-primary btn-full btn-sm" style="margin-top:12px;" onclick="closeModal('featureHelpModal')">समझ गया ✔</button>
+  </div>
+</div>
+
+<!-- ==================== DEDICATED DATA SAFETY, GOOGLE DRIVE AUTO-BACKUP & RESTORE GUIDE MODAL ==================== -->
+<div class="modal-bg no-print" id="dataSafetyGuideModal">
+  <div class="modal-box" style="max-height:94vh;">
+    <div class="card-head">
+      <h2>🛡 डेटा सुरक्षा, Google Drive बैकअप व रिस्टोर गाइड</h2>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('dataSafetyGuideModal')">✕ Close</button>
+    </div>
+    <div id="dataSafetyLiveStatus" class="alert-box alert-green" style="font-size:0.85rem; margin-bottom:12px;"></div>
+
+    <div class="help-pop-box" style="margin-bottom:12px;">
+      <div style="font-weight:800; color:var(--primary); margin-bottom:6px;">आपका डेटा 4 परतों में कैसे सुरक्षित रहता है?</div>
+      <div class="help-step-li"><span class="help-step-num">1</span><div><b>फोन स्टोरेज (Persistent Storage):</b> आपका हर केस, फीस, खर्चा व लीड तुरंत सुरक्षित होता है।</div></div>
+      <div class="help-step-li"><span class="help-step-num">2</span><div><b>IndexedDB सेफ़्टी वॉल्ट:</b> ब्राउज़र कैश क्लियर होने पर भी यह दूसरी कॉपी अपने आप डेटा वापस ला देती है।</div></div>
+      <div class="help-step-li"><span class="help-step-num">3</span><div><b>Google Drive ऑटो-बैकअप (ऐप बंद होते ही):</b> जैसे ही आप ऐप बंद या मिनिमाइज़ करते हैं, आपके अपने Google Drive के <code>ASR_Chamber_Backups</code> फ़ोल्डर में ताज़ा कॉपी अपने आप सेव हो जाती है।</div></div>
+      <div class="help-step-li"><span class="help-step-num">4</span><div><b>1-क्लिक रिस्टोर (Restore):</b> नया फोन लेने, ऐप दोबारा इंस्टॉल करने या फोन खो जाने पर Settings → <b>"⬇ Drive से डेटा रिस्टोर करें"</b> या <b>"Restore JSON"</b> दबाते ही पूरा चैंबर 5 सेकंड में वापस आ जाएगा!</div></div>
+    </div>
+
+    <div class="help-pop-box" style="margin-bottom:12px;">
+      <div style="font-weight:800; color:var(--primary); margin-bottom:6px;">1 मिनट में अपना निजी Google Drive ऑटो-बैकअप कैसे जोड़ें?</div>
+      <div class="help-step-li"><span class="help-step-num">1</span><div>नीचे <b>"📋 Google Drive Script कॉपी करें"</b> बटन दबाएँ।</div></div>
+      <div class="help-step-li"><span class="help-step-num">2</span><div>अपनी Gmail से <b>script.google.com</b> खोलें → <b>New Project</b> → पुराना कोड हटाकर कॉपी किया कोड पेस्ट करें।</div></div>
+      <div class="help-step-li"><span class="help-step-num">3</span><div>ऊपर दाईं ओर <b>Deploy → New deployment → Web app</b> चुनें → Execute as: <b>Me</b> और Who has access: <b>Anyone</b> करके Deploy करें।</div></div>
+      <div class="help-step-li"><span class="help-step-num">4</span><div>जो <code>https://script.google.com/macros/s/.../exec</code> लिंक मिले, उसे Settings के <b>Google Drive ऑटो-बैकअप बॉक्स</b> में पेस्ट करके सेव कर दें — बस! अब हर बार ऐप बंद होते ही बैकअप अपने आप आपके Google Drive में जाता रहेगा।</div></div>
+    </div>
+
+    <div class="row" style="margin-bottom:8px;">
+      <button type="button" class="btn btn-primary btn-sm" onclick="copyGoogleAppsScriptCode()">📋 Drive Script कॉपी करें</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="triggerGoogleDriveBackupNow(false)">☁ अभी Drive बैकअप लें</button>
+    </div>
+    <div class="row">
+      <button type="button" class="btn btn-wa btn-sm" onclick="restoreFromGoogleDriveNow()">⬇ Drive से रिस्टोर करें</button>
+      <button type="button" class="btn btn-soft btn-sm" onclick="exportBackup()">⬇ JSON बैकअप डाउनलोड</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== IN-APP AUTHORIZED BARE ACT PDF & RULES (नियमावली) VIEWER ==================== -->
+<div class="modal-bg no-print" id="bareActPdfModal">
+  <div class="modal-box" style="max-width:740px; max-height:95vh;">
+    <div class="card-head" style="margin-bottom:8px;">
+      <h2 id="baPdfModalTitle" style="font-size:1.00rem;">📖 अधिकृत Bare Act PDF</h2>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('bareActPdfModal')">✕ बंद करें</button>
+    </div>
+    <div id="baPdfModalMeta" style="font-size:0.80rem; color:var(--muted); margin-bottom:8px; font-weight:700;"></div>
+    <iframe id="baPdfFrame" class="pdf-viewer-frame" title="Official Bare Act PDF"></iframe>
+    <div class="row" style="margin-top:10px;">
+      <a id="baPdfDirectLink" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener noreferrer">📄 सीधा आधिकारिक PDF खोलें / डाउनलोड</a>
+      <button type="button" class="btn btn-soft btn-sm" id="baPdfRulesSwitchBtn" style="display:none;" onclick="switchBareActModalToRules()">📜 संबंधित नियमावली (Rules)</button>
     </div>
   </div>
 </div>
@@ -1726,6 +2054,6 @@
   <button onclick="openTab('settings', this)"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
 </nav>
 
-<script src="app.js?v=40"></script>
+<script src="app.js?v=41"></script>
 </body>
 </html>
