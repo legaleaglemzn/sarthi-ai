@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ASR SMART JUNIOR — WORLD-CLASS 3D ENTERPRISE DESIGN SYSTEM (v37.0)
+   ASR SMART JUNIOR — WORLD-CLASS 3D ENTERPRISE DESIGN SYSTEM (v38.0)
    Creation Of Rajvardhan And Associates
    - 5 Curated Themes (2 Positive Light + 3 Luxury Dark)
    - Subtle GPU Liquid Aurora Moving Ambient Background
@@ -924,7 +924,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v37.0 QUANTUM CHAMBER OS — NEXT-GEN SPATIAL GLASS, TELEMETRY & FEE BADGES
+   v38.0 QUANTUM CHAMBER OS — NEXT-GEN SPATIAL GLASS, TELEMETRY & FEE BADGES
    ========================================================================== */
 .cmd-telemetry-bar {
   display: flex;
@@ -1030,7 +1030,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v37.0 SOVEREIGN QUANTUM OS — SEPARATED SEARCH vs AI, MULTI-CASE & 20-ACCUSED
+   v38.0 SOVEREIGN QUANTUM OS — SEPARATED SEARCH vs AI, MULTI-CASE & 20-ACCUSED
    ========================================================================== */
 .ai-launch-pill {
   border: none;
@@ -1174,7 +1174,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v37.0 CLARITY & ANALYTICS EDITION — CLEAN TODAY LIST, 7-DAY DATE GROUPS & STATS
+   v38.0 CLARITY & ANALYTICS EDITION — CLEAN TODAY LIST, 7-DAY DATE GROUPS & STATS
    ========================================================================== */
 .today-hero-card {
   border: 1.5px solid var(--primary);
@@ -1280,7 +1280,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v37.0 MASTER EDITION — VOICE NOTES, TRASH, WITNESSES, ANALYTICS & COURT SORT
+   v38.0 MASTER EDITION — VOICE NOTES, TRASH, WITNESSES, ANALYTICS & COURT SORT
    ========================================================================== */
 .court-group-box {
   border: 1px solid var(--border);
@@ -1430,7 +1430,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v37.0 ULTRA-CLARITY EDITION — HOME STATS TAB, READABLE TYPOGRAPHY & LIVE NOTIF BAR
+   v38.0 ULTRA-CLARITY EDITION — HOME STATS TAB, READABLE TYPOGRAPHY & LIVE NOTIF BAR
    ========================================================================== */
 .home-mode-bar {
   display: grid;
@@ -1550,10 +1550,44 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 .live-feed-item:last-child { border-bottom: none; }
 
 /* ==========================================================================
-   v37.0 ASSOCIATE ADVOCATE RBAC SYSTEM (10+ ASSOCIATES • 26 GRANULAR RIGHTS)
+   v38.0 ASSOCIATE ADVOCATE RBAC SYSTEM (10+ ASSOCIATES • 26 GRANULAR RIGHTS)
    ========================================================================== */
-body.assoc-mode .principal-only { display: none !important; }
+body.assoc-mode .master-owner-only { display: none !important; }
+body.assoc-mode:not(.indep-chamber) .principal-only { display: none !important; }
 body:not(.assoc-mode) .assoc-only { display: none !important; }
+.indep-mode-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.indep-mode-card {
+  border: 1.5px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text-strong);
+  border-radius: 15px;
+  padding: 11px 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.16s ease;
+}
+.indep-mode-card.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  box-shadow: var(--shadow-xs);
+}
+.indep-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, rgba(67,56,202,0.16), rgba(236,72,153,0.16));
+  color: var(--primary);
+  border: 1px solid var(--border-strong);
+}
 
 .assoc-session-bar {
   display: none;
@@ -1713,7 +1747,7 @@ body.assoc-mode .assoc-session-bar { display: flex; }
 }
 
 /* ==========================================================================
-   v37.0 UNIFIED PERMANENT STATISTICS HUB (MASTER + ASSOCIATES + CLIENTS)
+   v38.0 UNIFIED PERMANENT STATISTICS HUB (MASTER + ASSOCIATES + CLIENTS)
    ========================================================================== */
 .stats-actor-bar {
   display: flex;
@@ -1764,7 +1798,7 @@ body.assoc-mode .assoc-session-bar { display: flex; }
 .perm-feed-row:last-child { border-bottom: none; }
 
 /* ==========================================================================
-   v37.0 APEX QUANTUM — INTERNATIONAL COMPACT CASE LIST, INSTANT SEARCH & PESHI PARCHI
+   v38.0 APEX QUANTUM — INTERNATIONAL COMPACT CASE LIST, INSTANT SEARCH & PESHI PARCHI
    ========================================================================== */
 body::before {
   content: '';
@@ -2082,7 +2116,7 @@ mark.srch-hl {
 
 
 /* ==========================================================================
-   v37.0 HIGH-TECH COLORFUL PESHI PARCHI DISPATCH & NEXT-DAY HOME WA CONTROLS
+   v38.0 HIGH-TECH COLORFUL PESHI PARCHI DISPATCH & NEXT-DAY HOME WA CONTROLS
    ========================================================================== */
 .tmrw-day-block {
   border: 1.5px solid var(--primary) !important;
@@ -2136,7 +2170,7 @@ mark.srch-hl {
 
 
 /* ==========================================================================
-   v37.0 TRUE ARCHITECTURAL GLASS ENGINE, 3-COLUMN STATS & DISPOSAL BADGES
+   v38.0 TRUE ARCHITECTURAL GLASS ENGINE, 3-COLUMN STATS & DISPOSAL BADGES
    ========================================================================== */
 body {
   background-image: var(--bg-grad);
@@ -2330,7 +2364,7 @@ body.theme-nebula .disposal-pill {
 }
 
 /* ==========================================================================
-   v37.0 1-CLICK KEYBOARD CHAT SHEET (100dvh), AI SMART ACTION CARDS & 3D GLASS
+   v38.0 1-CLICK KEYBOARD CHAT SHEET (100dvh), AI SMART ACTION CARDS & 3D GLASS
    ========================================================================== */
 .chat-sheet-bg {
   z-index: 95 !important;
@@ -2409,7 +2443,7 @@ body.theme-nebula .disposal-pill {
 }
 
 /* ==========================================================================
-   v37.0 AI BRAIN TELEMETRY STRIP, COURT DRAFTS SHEET & KEYBOARD-PROOF CHAT
+   v38.0 AI BRAIN TELEMETRY STRIP, COURT DRAFTS SHEET & KEYBOARD-PROOF CHAT
    ========================================================================== */
 .ai-brain-strip {
   display: flex;
@@ -2465,7 +2499,7 @@ body.theme-nebula .disposal-pill {
 .days-left-badge.calm   { background: var(--ok-bg); color: var(--ok-text); }
 
 /* ==========================================================================
-   v37.0 LIVE BNS↔IPC & BNSS↔CrPC SERIAL CONVERTER BADGES + IME-SAFE CHAT UI
+   v38.0 LIVE BNS↔IPC & BNSS↔CrPC SERIAL CONVERTER BADGES + IME-SAFE CHAT UI
    ========================================================================== */
 .sec-conv-box {
   display: none;
@@ -2550,7 +2584,7 @@ body.theme-nebula .disposal-pill {
 }
 
 /* ==========================================================================
-   v37.0 REAL LIQUID CRYSTAL GLASS OPTICS + ULTRA-COMPACT CASES TABLE VIEW
+   v38.0 REAL LIQUID CRYSTAL GLASS OPTICS + ULTRA-COMPACT CASES TABLE VIEW
    ========================================================================== */
 /* Crisp geometric architectural glass facet lines behind the cards so REAL glass refraction is immediately visible! */
 body::after {
@@ -2698,7 +2732,7 @@ body::after {
 }
 
 /* ==========================================================================
-   v37.0 GLOBAL DYNAMIC 5-FONT SYSTEM + ZERO-OVERFLOW DATE-COLORED CASE TABLE
+   v38.0 GLOBAL DYNAMIC 5-FONT SYSTEM + ZERO-OVERFLOW DATE-COLORED CASE TABLE
    ========================================================================== */
 body, input, textarea, select, button, table, .case-title, .intl-title-line {
   font-family: var(--app-font) !important;

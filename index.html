@@ -7,39 +7,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <link id="mainAppManifestLink" rel="manifest" href="manifest.json" />
-<script>
-// DYNAMIC ASSOCIATE PWA MANIFEST: Installing from an Associate link bakes their exact URL so Home Screen launch ALWAYS stays in Associate Mode!
-(function injectDynamicAssocManifest() {
-  try {
-    if (location.search.indexOf('assoc=') === -1) return;
-    var baseHref = new URL('./', location.href).href;
-    var qs = new URLSearchParams(location.search);
-    var aid = qs.get('assoc') || 'associate';
-    var dynM = {
-      id: baseHref + 'index.html?assoc=' + aid,
-      name: 'Rajvardhan & Associates — Associate Desk',
-      short_name: 'Associate Desk',
-      description: 'Authorized Associate Advocate Chamber Desk — Rajvardhan And Associates',
-      start_url: location.href,
-      scope: baseHref,
-      display: 'standalone',
-      orientation: 'portrait',
-      background_color: '#EEF3FA',
-      theme_color: '#EEF3FA',
-      lang: 'hi-IN',
-      icons: [
-        { src: new URL('icon-192.png', location.href).href, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-        { src: new URL('icon-512.png', location.href).href, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
-      ]
-    };
-    var lk = document.getElementById('mainAppManifestLink');
-    if (lk) lk.setAttribute('href', 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(dynM)));
-  } catch (e) {}
-})();
-</script>
+<!-- Real HTTPS manifest.json kept active so Chrome Android native PWA Install works 100% in Associate & Independent Chamber Modes! -->
 <link rel="icon" type="image/png" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-192.png" />
-<link rel="stylesheet" href="style.css?v=37" />
+<link rel="stylesheet" href="style.css?v=38" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -66,7 +37,8 @@
     <div id="assocBarTitle" style="font-size:0.86rem; line-height:1.2;">सहयोगी अधिवक्ता डेस्क (Associate Mode)</div>
     <div id="assocBarSub" style="font-size:0.74rem; opacity:0.92; font-weight:700;">Live Permissions Active</div>
   </div>
-  <div style="display:flex; gap:6px; flex-shrink:0;">
+  <div style="display:flex; gap:6px; flex-shrink:0; align-items:center;">
+    <button type="button" class="btn btn-soft btn-sm" id="assocBarInstallBtn" style="min-height:30px; padding:4px 10px; font-size:0.75rem; background:#FFFFFF; color:#1E3A8A; font-weight:800;" onclick="triggerAssociateAppInstall()">📲 इंस्टॉल</button>
     <button type="button" class="btn btn-soft btn-sm" style="min-height:30px; padding:4px 10px; font-size:0.75rem;" onclick="syncAssociateFromCloud(false)">↻ Sync</button>
   </div>
 </div>
@@ -222,8 +194,8 @@
 
     <div class="card no-print" id="chamberToolsCard">
       <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5l8 3.5v6c0 5.2-3.4 9.2-8 10.5-4.6-1.3-8-5.3-8-10.5V6l8-3.5z"/></svg> Chamber Tools</h2></div>
-      <div class="principal-only" style="margin-bottom:9px;">
-        <button class="btn btn-primary btn-full btn-sm" onclick="openAssociateManagerModal()">👥 सहयोगी अधिवक्ता प्रबंधन (10+ Associate Advocates) <span id="assocCountBadge"></span></button>
+      <div class="master-owner-only" style="margin-bottom:9px;">
+        <button class="btn btn-primary btn-full btn-sm" onclick="openAssociateManagerModal()">👥 सहयोगी व स्वतंत्र चैंबर प्रबंधन (50+ Advocates) <span id="assocCountBadge"></span></button>
       </div>
       <div class="row" style="margin-bottom:9px;">
         <button class="btn btn-accent btn-sm" data-perm="act_manage_portfolio" onclick="openPortfolioManagerModal()">Multi-Case (3–7+)</button>
@@ -641,7 +613,7 @@
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v37.0</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v38.0</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -653,20 +625,20 @@
         <span class="pill-tag saved" id="assocSelfStatusPill">Active</span>
       </div>
       <div id="assocSelfDetailsBox"></div>
-      <div class="row" style="margin-top:12px;">
-        <button type="button" class="btn btn-primary btn-sm" onclick="syncAssociateFromCloud(false)">↻ Sync Latest Permissions</button>
-        <button type="button" class="btn btn-outline btn-sm" onclick="testPhoneNotification()">Test Bell &amp; Alert</button>
+      <div class="row" style="margin-top:12px; margin-bottom:8px;">
+        <button type="button" class="btn btn-primary btn-sm" id="assocCardInstallBtn" onclick="triggerAssociateAppInstall()">📲 फोन में ऐप इंस्टॉल करें</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="syncAssociateFromCloud(false)">↻ लाइसेंस / सिंक जाँचें</button>
       </div>
       <button type="button" class="btn btn-danger btn-full btn-sm" style="margin-top:10px;" onclick="logoutAssociateSession()">लॉगआउट / सत्र समाप्त करें</button>
     </div>
 
     <!-- PRINCIPAL ASSOCIATE ADVOCATE MANAGER CARD (PRINCIPAL ONLY) -->
-    <div class="card principal-only" id="principalAssocCard">
+    <div class="card master-owner-only" id="principalAssocCard">
       <div class="card-head">
-        <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> सहयोगी अधिवक्ता प्रबंधन (10+ Associates)</h2>
+        <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> सहयोगी व स्वतंत्र चैंबर प्रबंधन (50+ Advocates)</h2>
         <span class="pill-tag saved" id="settingsAssocCntPill">0 Active</span>
       </div>
-      <p class="sub-note">10 से अधिक सहयोगी अधिवक्ता (Associate Advocates) जोड़ें, प्रत्येक के लिए 26 अधिकारों में से अपनी मर्ज़ी से टिक/अनटिक करें, उनके फोन पर ऐप इंस्टॉल कराएँ और जब चाहें 1 सेकंड में अधिकार बदलें या वापस लें।</p>
+      <p class="sub-note">50+ अधिवक्ताओं को <b>स्वतंत्र चैंबर (100% निजी डेटा + फुल पावर + आपका Kill-Switch)</b> या अपने चैंबर के सहयोगी (26 अधिकार) के रूप में जोड़ें। जब चाहें 1 सेकंड में चालू या बंद करें।</p>
       <button type="button" class="btn btn-primary btn-full" onclick="openAssociateManagerModal()">👥 सहयोगी अधिवक्ता जोड़ें / अधिकार नियंत्रित करें</button>
     </div>
 
@@ -1022,7 +994,7 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v37-ver-pill">v37</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v38-ver-pill">v38</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -1031,7 +1003,7 @@
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Local Senior Engine v37: ON</span>
+      <span id="aiBrainBadge">⚡ Local Senior Engine v38: ON</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -1051,7 +1023,7 @@
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendFromSheet();}"></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn" onclick="sendFromSheet()">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v37 तैयार है (Offline Senior Engine + Cloud AI).</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v38 तैयार है (Offline Senior Engine + Cloud AI).</div>
     </div>
   </div>
 </div>
@@ -1472,10 +1444,11 @@
       </div>
     </div>
     <div id="assocMgrCloudWarn"></div>
-    <p class="sub-note" style="margin-bottom:10px;">प्रत्येक सहयोगी अधिवक्ता के लिए अलग-अलग <b>26 अधिकार (12 देखने के + 14 काम करने के)</b> टिक/अनटिक करें। बदलाव करते ही <b>रियल-टाइम में</b> उनके फोन पर लागू हो जाएगा।</p>
+    <p class="sub-note" style="margin-bottom:10px;"><b>50+ अधिवक्ता स्लॉट:</b> किसी भी अधिवक्ता को <b>🏛️ स्वतंत्र चैंबर (100% गुप्त डेटा, फुल पावर, केवल आपका Kill-Switch)</b> दें या अपने चैंबर का सहयोगी बनाएँ।</p>
+    <input type="search" id="assocMgrSearchInput" placeholder="अधिवक्ता का नाम या मोबाइल खोजें (50+ सूची में से)..." oninput="renderAssociateManagerList()" style="margin-bottom:9px; padding:9px 12px; font-size:0.88rem;" />
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; flex-wrap:wrap;">
-      <span class="pill-tag saved" id="assocMgrSlotPill">0 / 15 सहयोगी स्लॉट</span>
-      <button type="button" class="btn btn-outline btn-sm" onclick="syncAllAssociatesNow()">↻ सभी सहयोगियों को अभी सिंक करें</button>
+      <span class="pill-tag saved" id="assocMgrSlotPill">0 / 60 अधिवक्ता स्लॉट</span>
+      <button type="button" class="btn btn-outline btn-sm" onclick="syncAllAssociatesNow()">↻ सभी को अभी सिंक करें</button>
     </div>
     <div id="associateListBox"></div>
   </div>
@@ -1497,16 +1470,36 @@
       <div><label>सुरक्षा PIN (वैकल्पिक — 4 अंक)</label><input type="text" id="aePin" maxlength="6" placeholder="e.g., 4321" /></div>
     </div>
 
-    <label>त्वरित अधिकार प्रीसेट (Quick Presets — नीचे हर एक टिक बदल सकते हैं):</label>
-    <div class="chips" style="margin-top:2px; margin-bottom:12px;">
-      <button type="button" class="chip" onclick="applyAssocPreset('clerk')">सिर्फ़ तारीख व डायरी</button>
-      <button type="button" class="chip" onclick="applyAssocPreset('active')">सक्रिय सहयोगी (केस+तारीख+पोर्टल)</button>
-      <button type="button" class="chip" onclick="applyAssocPreset('senior')">सीनियर सहयोगी (फीस सहित)</button>
-      <button type="button" class="chip" onclick="applyAssocPreset('all')">सभी 26 टिक करें</button>
-      <button type="button" class="chip" onclick="applyAssocPreset('none')">सब हटाएँ (Blank)</button>
+    <label>अधिवक्ता का प्रकार चुनें (Chamber Ownership Mode):</label>
+    <div class="indep-mode-bar">
+      <button type="button" class="indep-mode-card active" id="aeModeIndepBtn" onclick="setAssocEditorMode('independent')">
+        <div style="font-weight:800; font-size:0.86rem;">🏛️ स्वतंत्र चैंबर (Full Power)</div>
+        <div style="font-size:0.73rem; color:var(--muted); margin-top:2px;">उनका अपना 100% गुप्त चैंबर • आपका रिमोट Kill-Switch</div>
+      </button>
+      <button type="button" class="indep-mode-card" id="aeModeSharedBtn" onclick="setAssocEditorMode('shared')">
+        <div style="font-weight:800; font-size:0.86rem;">🤝 मेरे चैंबर का सहयोगी</div>
+        <div style="font-size:0.73rem; color:var(--muted); margin-top:2px;">मेरे केस डायरी में 26 अधिकार टिक/अनटिक करें</div>
+      </button>
     </div>
 
-    <div id="assocPermsCheckboxesArea"></div>
+    <div id="aeIndependentInfoBox" class="alert-box alert-green" style="font-size:0.84rem; padding:12px 13px; margin-bottom:12px;">
+      <b>🏛️ 100% स्वतंत्र एवं गुप्त चैंबर लाइसेंस (Zero Mutual Data Leakage):</b><br>
+      • इन्हें पूरे ऐप का <b>फुल-फ्लेज्ड मालिकाना हक</b> मिलेगा (अपने केस, फीस, पेशी पर्ची, क्लाइंट पोर्टल, AI, क्लाउड सिंक व बैकअप)।<br>
+      • <b>पूर्ण गोपनीयता:</b> न ये आपके चैंबर का कोई रिकॉर्ड देख पाएँगे, और न ही इनके केस/पैसे/नंबर आपको या किसी और को दिखेंगे।<br>
+      • <b>आपका रिमोट Kill-Switch:</b> जब चाहें 1 क्लिक में <b>⛔ बंद करें</b> या <b>✔ चालू करें</b> — बंद करते ही 1 सेकंड में ऐप लॉक हो जाएगा!
+    </div>
+
+    <div id="aeSharedPermsWrap" style="display:none;">
+      <label>त्वरित अधिकार प्रीसेट (Quick Presets — नीचे हर एक टिक बदल सकते हैं):</label>
+      <div class="chips" style="margin-top:2px; margin-bottom:12px;">
+        <button type="button" class="chip" onclick="applyAssocPreset('clerk')">सिर्फ़ तारीख व डायरी</button>
+        <button type="button" class="chip" onclick="applyAssocPreset('active')">सक्रिय सहयोगी (केस+तारीख+पोर्टल)</button>
+        <button type="button" class="chip" onclick="applyAssocPreset('senior')">सीनियर सहयोगी (फीस सहित)</button>
+        <button type="button" class="chip" onclick="applyAssocPreset('all')">सभी 26 टिक करें</button>
+        <button type="button" class="chip" onclick="applyAssocPreset('none')">सब हटाएँ (Blank)</button>
+      </div>
+      <div id="assocPermsCheckboxesArea"></div>
+    </div>
 
     <div class="row" style="margin-top:12px;">
       <button type="button" class="btn btn-primary" id="aeSaveBtn" onclick="saveAssociateFromEditor()">✔ सेव करें व तुरंत रियल-टाइम लागू करें</button>
@@ -1662,6 +1655,18 @@
 <datalist id="dlStages"></datalist>
 <datalist id="dlPoliceStations"></datalist>
 
+<!-- ==================== APP INSTALL HELP MODAL (ANDROID CHROME + iPHONE SAFARI) ==================== -->
+<div class="modal-bg center no-print" id="pwaInstallHelpModal">
+  <div class="modal-box">
+    <div class="card-head">
+      <h2>📲 फोन में ऐप इंस्टॉल करें</h2>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('pwaInstallHelpModal')">✕</button>
+    </div>
+    <div id="pwaInstallHelpBody" style="font-size:0.90rem; line-height:1.65;"></div>
+    <button type="button" class="btn btn-primary btn-full" style="margin-top:12px;" onclick="closeModal('pwaInstallHelpModal')">समझ गया</button>
+  </div>
+</div>
+
 <div class="modal-bg center no-print" id="exitConfirmModal">
   <div class="modal-box" style="text-align:center;">
     <div style="color:var(--primary); margin-bottom:8px;"><svg class="ico-svg lg" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M8 21h8"/><path d="M5 7l-2.5 6a3 3 0 0 0 5 0L5 7z"/><path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7z"/></svg></div>
@@ -1683,6 +1688,6 @@
   <button onclick="openTab('settings', this)"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
 </nav>
 
-<script src="app.js?v=37"></script>
+<script src="app.js?v=38"></script>
 </body>
 </html>
