@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<meta name="theme-color" content="#74B9F5" />
+<meta name="theme-color" content="#E5E0FA" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <link id="mainAppManifestLink" rel="manifest" href="manifest.json" />
@@ -39,7 +39,7 @@
 </script>
 <link rel="icon" type="image/png" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-192.png" />
-<link rel="stylesheet" href="style.css?v=36" />
+<link rel="stylesheet" href="style.css?v=37" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -622,18 +622,26 @@
     <div class="card">
       <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0 0 19 2 2 0 0 0 2-2 1.8 1.8 0 0 0-.45-1.2 1.8 1.8 0 0 1 1.35-3h2.1A4.5 4.5 0 0 0 21.5 11C21.5 6.2 17.2 2.5 12 2.5z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="11.5" cy="7.5" r="1"/><circle cx="16" cy="9.5" r="1"/></svg> Appearance &amp; 5 Curated Themes</h2></div>
       <div class="theme-grid" id="settingsThemeGrid">
-        <button type="button" class="theme-swatch" data-theme="arctic" onclick="setTheme('arctic')"><span class="swatch-dot" style="background:linear-gradient(135deg,#38BDF8,#FFFFFF,#1D4ED8);"></span>Crystal Sky</button>
-        <button type="button" class="theme-swatch" data-theme="champagne" onclick="setTheme('champagne')"><span class="swatch-dot" style="background:linear-gradient(135deg,#34D399,#FEF3C7,#047857);"></span>Emerald Silk</button>
-        <button type="button" class="theme-swatch" data-theme="quantum" onclick="setTheme('quantum')"><span class="swatch-dot" style="background:linear-gradient(135deg,#FDBA74,#E0E7FF,#6366F1);"></span>Ivory Pearl</button>
-        <button type="button" class="theme-swatch" data-theme="midnight" onclick="setTheme('midnight')"><span class="swatch-dot" style="background:linear-gradient(135deg,#071326,#1E40AF,#2DD4BF);"></span>Sapphire Glass</button>
-        <button type="button" class="theme-swatch" data-theme="nebula" onclick="setTheme('nebula')"><span class="swatch-dot" style="background:linear-gradient(135deg,#181520,#B45309,#F7C95C);"></span>Obsidian Gold</button>
+        <button type="button" class="theme-swatch" data-theme="quantum" onclick="setTheme('quantum')"><span class="swatch-dot" style="background:linear-gradient(135deg,#FBD9C0,#D8D1FB,#6366F1);"></span>Ivory Pearl</button>
+        <button type="button" class="theme-swatch" data-theme="arctic" onclick="setTheme('arctic')"><span class="swatch-dot" style="background:linear-gradient(135deg,#FDE2EE,#E7DDFC,#EC4899);"></span>Rose Quartz</button>
+        <button type="button" class="theme-swatch" data-theme="champagne" onclick="setTheme('champagne')"><span class="swatch-dot" style="background:linear-gradient(135deg,#D9F7ED,#FDF2D8,#10B981);"></span>Mint Sorbet</button>
+        <button type="button" class="theme-swatch" data-theme="midnight" onclick="setTheme('midnight')"><span class="swatch-dot" style="background:linear-gradient(135deg,#D9EEFF,#DEE5FF,#38BDF8);"></span>Sky Macaron</button>
+        <button type="button" class="theme-swatch" data-theme="nebula" onclick="setTheme('nebula')"><span class="swatch-dot" style="background:linear-gradient(135deg,#FDE8D7,#FCE3EE,#F97316);"></span>Peach Blossom</button>
+      </div>
+      <label style="margin-top:12px;">✨ 5 आधुनिक फॉंट चुनें (App + पेशी पर्ची + क्लाइंट पोर्टल — हर जगह लागू):</label>
+      <div class="font-picker-grid" id="settingsFontGrid">
+        <button type="button" class="font-opt-btn" data-font="poppins" onclick="setAppFont('poppins')" style="font-family:'Poppins','Noto Sans Devanagari',sans-serif !important;"><span class="font-opt-name">1. Poppins Modern</span><span class="font-opt-sample">राजवर्धन • Modern Geometric</span></button>
+        <button type="button" class="font-opt-btn" data-font="outfit" onclick="setAppFont('outfit')" style="font-family:'Outfit','Mukta',sans-serif !important;"><span class="font-opt-name">2. Outfit + Mukta</span><span class="font-opt-sample">राजवर्धन • Apple Crystal</span></button>
+        <button type="button" class="font-opt-btn" data-font="manrope" onclick="setAppFont('manrope')" style="font-family:'Manrope','Hind',sans-serif !important;"><span class="font-opt-name">3. Manrope + Hind</span><span class="font-opt-sample">राजवर्धन • Ultra Clean Pro</span></button>
+        <button type="button" class="font-opt-btn" data-font="baloo" onclick="setAppFont('baloo')" style="font-family:'Baloo 2','Plus Jakarta Sans',sans-serif !important;"><span class="font-opt-name">4. Baloo 2 Soft</span><span class="font-opt-sample">राजवर्धन • Cute Rounded</span></button>
+        <button type="button" class="font-opt-btn" data-font="playfair" onclick="setAppFont('playfair')" style="font-family:'Playfair Display','Tiro Devanagari Hindi',serif !important; grid-column:span 2;"><span class="font-opt-name">5. Playfair + Tiro Hindi (Royal Court)</span><span class="font-opt-sample">राजवर्धन एंड एसोसिएट्स • शाही न्यायालय स्टाइल</span></button>
       </div>
       <label class="privacy-toggle-row" style="background:var(--primary-soft); border-color:var(--border-strong); color:var(--text-strong); margin-top:10px; margin-bottom:0;">
         <input type="checkbox" id="smartTypingToggle" checked onchange="toggleSmartTypingSetting(this.checked)" />
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v36.0</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v37.0</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -819,13 +827,21 @@
       <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0 0 19 2 2 0 0 0 2-2 1.8 1.8 0 0 0-.45-1.2 1.8 1.8 0 0 1 1.35-3h2.1A4.5 4.5 0 0 0 21.5 11C21.5 6.2 17.2 2.5 12 2.5z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="11.5" cy="7.5" r="1"/><circle cx="16" cy="9.5" r="1"/></svg> Choose App Theme</h2>
       <button class="btn btn-soft btn-sm" onclick="closeModal('themeModal')"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg></button>
     </div>
-    <p class="sub-note">5 आधुनिक व पॉजिटिव कांच जैसी थीम्स (3 लाइट ग्लास + 2 रॉयल नाइट ग्लास):</p>
+    <p class="sub-note">5 क्यूट पेस्टल क्रिस्टल ग्लास थीम्स (Ivory Pearl + 4 नई सुंदर लाइट ग्लास थीम्स):</p>
     <div class="theme-grid" id="modalThemeGrid">
-      <button type="button" class="theme-swatch" data-theme="arctic" onclick="setTheme('arctic'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#38BDF8,#FFFFFF,#1D4ED8);"></span>Crystal Sky</button>
-      <button type="button" class="theme-swatch" data-theme="champagne" onclick="setTheme('champagne'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#34D399,#FEF3C7,#047857);"></span>Emerald Silk</button>
-      <button type="button" class="theme-swatch" data-theme="quantum" onclick="setTheme('quantum'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#FDBA74,#E0E7FF,#6366F1);"></span>Ivory Pearl</button>
-      <button type="button" class="theme-swatch" data-theme="midnight" onclick="setTheme('midnight'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#071326,#1E40AF,#2DD4BF);"></span>Sapphire Glass</button>
-      <button type="button" class="theme-swatch" data-theme="nebula" onclick="setTheme('nebula'); closeModal('themeModal');"><span class="swatch-dot" style="background:linear-gradient(135deg,#181520,#B45309,#F7C95C);"></span>Obsidian Gold</button>
+      <button type="button" class="theme-swatch" data-theme="quantum" onclick="setTheme('quantum');"><span class="swatch-dot" style="background:linear-gradient(135deg,#FBD9C0,#D8D1FB,#6366F1);"></span>Ivory Pearl</button>
+      <button type="button" class="theme-swatch" data-theme="arctic" onclick="setTheme('arctic');"><span class="swatch-dot" style="background:linear-gradient(135deg,#FDE2EE,#E7DDFC,#EC4899);"></span>Rose Quartz</button>
+      <button type="button" class="theme-swatch" data-theme="champagne" onclick="setTheme('champagne');"><span class="swatch-dot" style="background:linear-gradient(135deg,#D9F7ED,#FDF2D8,#10B981);"></span>Mint Sorbet</button>
+      <button type="button" class="theme-swatch" data-theme="midnight" onclick="setTheme('midnight');"><span class="swatch-dot" style="background:linear-gradient(135deg,#D9EEFF,#DEE5FF,#38BDF8);"></span>Sky Macaron</button>
+      <button type="button" class="theme-swatch" data-theme="nebula" onclick="setTheme('nebula');"><span class="swatch-dot" style="background:linear-gradient(135deg,#FDE8D7,#FCE3EE,#F97316);"></span>Peach Blossom</button>
+    </div>
+    <label style="margin-top:8px;">✨ 5 आधुनिक फॉंट (ऐप + पेशी पर्ची + क्लाइंट पोर्टल):</label>
+    <div class="font-picker-grid" id="modalFontGrid">
+      <button type="button" class="font-opt-btn" data-font="poppins" onclick="setAppFont('poppins')" style="font-family:'Poppins','Noto Sans Devanagari',sans-serif !important;"><span class="font-opt-name">Poppins Modern</span><span class="font-opt-sample">राजवर्धन</span></button>
+      <button type="button" class="font-opt-btn" data-font="outfit" onclick="setAppFont('outfit')" style="font-family:'Outfit','Mukta',sans-serif !important;"><span class="font-opt-name">Outfit + Mukta</span><span class="font-opt-sample">राजवर्धन</span></button>
+      <button type="button" class="font-opt-btn" data-font="manrope" onclick="setAppFont('manrope')" style="font-family:'Manrope','Hind',sans-serif !important;"><span class="font-opt-name">Manrope + Hind</span><span class="font-opt-sample">राजवर्धन</span></button>
+      <button type="button" class="font-opt-btn" data-font="baloo" onclick="setAppFont('baloo')" style="font-family:'Baloo 2','Plus Jakarta Sans',sans-serif !important;"><span class="font-opt-name">Baloo 2 Soft</span><span class="font-opt-sample">राजवर्धन</span></button>
+      <button type="button" class="font-opt-btn" data-font="playfair" onclick="setAppFont('playfair')" style="font-family:'Playfair Display','Tiro Devanagari Hindi',serif !important; grid-column:span 2;"><span class="font-opt-name">Playfair + Tiro Hindi (Royal Court)</span><span class="font-opt-sample">राजवर्धन एंड एसोसिएट्स</span></button>
     </div>
   </div>
 </div>
@@ -1006,7 +1022,7 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v36-ver-pill">v36</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v37-ver-pill">v37</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -1015,7 +1031,7 @@
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Local Senior Engine v36: ON</span>
+      <span id="aiBrainBadge">⚡ Local Senior Engine v37: ON</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -1035,7 +1051,7 @@
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendFromSheet();}"></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn" onclick="sendFromSheet()">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v36 तैयार है (Offline Senior Engine + Cloud AI).</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v37 तैयार है (Offline Senior Engine + Cloud AI).</div>
     </div>
   </div>
 </div>
@@ -1667,6 +1683,6 @@
   <button onclick="openTab('settings', this)"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
 </nav>
 
-<script src="app.js?v=36"></script>
+<script src="app.js?v=37"></script>
 </body>
 </html>
