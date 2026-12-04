@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v39.0 — STEP A + B)
+   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v40.0 — STEP A + B)
    Creation Of Rajvardhan And Associates
    - Step A: 3D Tilt/Gyro, 180° 3D Flip Visiting Cards (4 Designs + vCard QR),
              Soft Haptics, UPI QR in Statements, 1-Tap Court Drafts & Vakalatnama,
@@ -228,13 +228,15 @@ let editingAssocId = null, sharingAssocId = null, assocCloudParams = null, assoc
 let assocActionLastTsMap = storeGet('asr_v27_assoc_ts', {});
 let ntfyLastTsMap = storeGet('asr_v18_ntfy_ts', {});
 let homeCaseScope = 'today';
-let diaryViewMode = storeGet('asr_v39_diary_view', 'table');
+let diaryViewMode = storeGet('asr_v40_diary_view', 'table');
 let expandedCaseIds = new Set();
 let activePeshiParchiCaseId = null;
 let activePeshiParchiDataUrl = '';
 let activePeshiClientIdx = 0;
 let disposingCaseId = null;
 let mobileStatsCol = 'principal';
+let statsSharedAssocFilter = 'all';
+let statsIndepAssocFilter = 'all';
 let parchiSentMap = storeGet('asr_v29_parchi_sent', {});
 let _assocSyncTimer = null;
 let mediaRecorder = null, audioChunks = [], activeStream = null;
@@ -915,7 +917,7 @@ function stayInApp() { document.getElementById('exitConfirmModal').classList.rem
 function confirmExitApp() { allowRealExit = true; document.getElementById('exitConfirmModal').classList.remove('open'); history.go(-2); setTimeout(() => window.close(), 150); }
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 39;
+const RUNNING_APP_VERSION = 40;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -2076,7 +2078,7 @@ async function rebuildClientShareLink() {
     const selIds = getSelectedPortfolioCaseIds(t);
     if (isCloudConfigured() && pf && pf.gistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=39&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      url = `${base}client.html?v=40&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portal (${selIds.length} मुकदमे एक जगह):</b> क्लाइंट को एक ही लिंक में अपने सभी <b>${selIds.length} चुने हुए मुकदमे</b> (तारीख, धारा, थाना, अपराध सं. व फीस सहित) लाइव दिखेंगे।</div>`;
     } else {
       const items = [];
@@ -2085,19 +2087,19 @@ async function rebuildClientShareLink() {
         if (cObj) items.push(await buildClientCaseItem(cObj));
       }
       const snap = encodeBase64Utf8(JSON.stringify({ isPortfolio: true, pin: t.clientPin || '', firm: isIndependentChamber() ? (settings.brandName || settings.vcAdvName || 'Advocate Chamber') : 'Rajvardhan & Associates', advName: settings.vcAdvName, advRole: settings.vcRole, advPhone: settings.vcPhone, advAddr: settings.vcAddr, upi: (settings.vcUpi || '').trim(), cases: items }));
-      url = `${base}client.html?v=39#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=40#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-violet" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Link (${selIds.length} मुकदमे):</b> ${isCloudConfigured() ? 'लाइव पोर्टल सेव हो रहा है...' : 'ऑटो-अपडेट हेतु Settings → Admin Vault में Cloud Sync चालू करें।'}</div>`;
     }
   } else {
     const pCnt = getCasePartiesList(t).length;
     if (isCloudConfigured() && t.clientGistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=39&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      url = `${base}client.html?v=40&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>`;
     } else {
       const payload = await buildClientCaseItem(t);
       const snap = encodeBase64Utf8(JSON.stringify(payload));
-      url = `${base}client.html?v=39#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=40#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-blue" style="padding:10px 13px; font-size:0.84rem;"><b>${isCloudConfigured() ? 'Live लिंक तैयार हो रहा है...' : 'Instant Mode Active (Single Case)'}</b></div>`;
     }
   }
@@ -2229,7 +2231,7 @@ function renderPortfolioManagerList() {
     const validCases = pf.caseIds.map(id => tasks.find(x => x.id === Number(id))).filter(Boolean);
     if (!validCases.length) return '';
     const firstId = validCases[0].id;
-    const liveUrl = pf.gistId ? `${base}client.html?v=39&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
+    const liveUrl = pf.gistId ? `${base}client.html?v=40&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
     return `<div class="item-card today" style="padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
         <b>${escapeHtml(pf.label || validCases[0].person || validCases[0].title)}</b>
@@ -2780,7 +2782,7 @@ function addWitnessToCase() {
   document.getElementById('witNoteInput').value = '';
   renderWitnessModal(); renderDiary();
   if (isSharedAssociateMode()) { sendAssociateActionToPrincipal('act_manage_witness', 'sync_witnesses', { caseId: c.id, witnesses: c.witnesses }, `${c.title} में गवाह जोड़ा: ${code} ${name}`); }
-  else { autoSyncToCloud(c.id); }
+  else { recordPrincipalAudit('case', `गवाह जोड़ा: ${code} — ${name} (${status})`, c.id, c.title); autoSyncToCloud(c.id); }
   showToast(`${code} (${name}) सूची में जुड़ गया!`);
 }
 
@@ -2795,18 +2797,19 @@ function cycleWitnessStatus(witId) {
   storeSet('sarthi_v3_tasks', tasks);
   renderWitnessModal(); renderDiary();
   if (isSharedAssociateMode()) { sendAssociateActionToPrincipal('act_manage_witness', 'sync_witnesses', { caseId: c.id, witnesses: c.witnesses }, `${c.title} गवाह स्थिति बदली: ${w.code} -> ${w.status}`); }
-  else { autoSyncToCloud(c.id); }
+  else { recordPrincipalAudit('case', `गवाह स्थिति एडिट की: ${w.code} ${w.name} → ${w.status}`, c.id, c.title); autoSyncToCloud(c.id); }
 }
 
 function deleteWitness(witId) {
   if (!requirePerm('act_manage_witness')) return;
   if (!confirm('क्या आप इसे डिलीट करना चाहते हैं?')) return;
   const c = tasks.find(x => x.id === activeWitnessCaseId); if (!c || !Array.isArray(c.witnesses)) return;
+  const oldW = c.witnesses.find(x => x.id === witId);
   c.witnesses = c.witnesses.filter(x => x.id !== witId);
   storeSet('sarthi_v3_tasks', tasks);
   renderWitnessModal(); renderDiary();
   if (isSharedAssociateMode()) { sendAssociateActionToPrincipal('act_manage_witness', 'sync_witnesses', { caseId: c.id, witnesses: c.witnesses }, `${c.title} से गवाह हटाया`); }
-  else { autoSyncToCloud(c.id); }
+  else { recordPrincipalAudit('case', `गवाह हटाया (डिलीट): ${oldW ? oldW.code + ' ' + oldW.name : ''}`, c.id, c.title); autoSyncToCloud(c.id); }
 }
 
 function renderWitnessModal() {
@@ -3016,7 +3019,9 @@ function restoreFromTrash(trashId) {
 
 function permDeleteTrashItem(trashId) {
   if (!confirm('इसे स्थायी रूप से हटा दें? फिर वापस नहीं आएगा।')) return;
+  const _pt = trashBin.find(x => x.trashId === trashId);
   trashBin = trashBin.filter(x => x.trashId !== trashId);
+  if (_pt) recordPrincipalAudit('case', `Trash से स्थायी डिलीट किया: ${_pt.label}`, null, _pt.label);
   storeSet('asr_v25_trash', trashBin);
   updateTrashBadge(); renderTrashModal(); autoSyncToCloud();
 }
@@ -3200,7 +3205,14 @@ function recordPermanentAudit(actorRole, actorName, actorId, category, summary, 
 
 function recordPrincipalAudit(category, summary, caseId = null, caseTitle = '') {
   if (isSharedAssociateMode()) return;
-  recordPermanentAudit('principal', settings.vcAdvName || 'प्रमुख अधिवक्ता', 'principal', category, summary, caseId, caseTitle);
+  const atIso = new Date().toISOString();
+  const evId = 'pa_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+  const resolvedCaseTitle = String(caseTitle || (caseId ? ((tasks.find(x => x.id === Number(caseId)) || {}).title || '') : '')).trim();
+  recordPermanentAudit('principal', settings.vcAdvName || 'प्रमुख अधिवक्ता', 'principal', category, summary, caseId, resolvedCaseTitle, evId, atIso);
+  // If running inside an Independent Chamber Advocate's app, ALSO stream full encrypted audit stats (with Case Name, Action, Date & Time) to Principal!
+  if (isIndependentChamber()) {
+    sendIndependentAuditToPrincipal(category, summary, caseId, resolvedCaseTitle, evId, atIso);
+  }
 }
 
 // Hydrate permanentAuditLog from IndexedDB backup if localStorage was ever cleared!
@@ -3216,9 +3228,15 @@ async function hydratePermanentAuditFromIDB() {
 
 function getAllUnifiedPermanentEvents() {
   const byId = new Map();
-  // 1. All permanentAuditLog entries (Principal + Associates + Clients)
+  const indepIdSet = new Set((associates || []).filter(a => a && a.mode === 'independent').map(a => a.id));
+
+  // 1. All permanentAuditLog entries (Principal + Shared Associates + Independent Advocates + Clients)
   for (const ev of (permanentAuditLog || [])) {
-    if (ev && ev.id) byId.set(ev.id, ev);
+    if (ev && ev.id) {
+      let role = ev.actorRole || 'principal';
+      if (role === 'associate' && indepIdSet.has(ev.actorId)) role = 'independent';
+      byId.set(ev.id, { ...ev, actorRole: role });
+    }
   }
   // 2. Backfill historical Client install/view logs seamlessly (deduplicated)
   for (const c of tasks.filter(t => t.type === 'court')) {
@@ -3244,16 +3262,17 @@ function getAllUnifiedPermanentEvents() {
       }
     });
   }
-  // 3. Backfill historical Associate activity logs seamlessly (deduplicated)
+  // 3. Backfill historical Shared Associate & Independent Advocate activity logs seamlessly (deduplicated)
   for (const a of (associates || [])) {
+    const aRole = (a && a.mode === 'independent') ? 'independent' : 'associate';
     (a.activityLog || []).forEach(lg => {
-      const id = 'aact_' + (lg.id || (a.id + '_' + lg.at));
-      if (!byId.has(id) && !byId.has('ablk_' + lg.id)) {
+      const id = (aRole === 'independent' ? 'iaud_' : 'aact_') + (lg.id || (a.id + '_' + lg.at));
+      if (!byId.has(id) && !byId.has('ablk_' + lg.id) && !byId.has('aact_' + lg.id)) {
         byId.set(id, {
-          id, actorRole: 'associate', actorName: a.name, actorId: a.id,
-          category: lg.blocked ? 'admin' : inferAuditCategory(lg.actionType),
+          id, actorRole: aRole, actorName: a.name, actorId: a.id,
+          category: lg.blocked ? 'admin' : (lg.category || inferAuditCategory(lg.actionType)),
           summary: lg.summary || lg.actionType || 'Action',
-          caseId: null, caseTitle: '', at: lg.at, blocked: Boolean(lg.blocked)
+          caseId: null, caseTitle: lg.caseTitle || '', at: lg.at, blocked: Boolean(lg.blocked)
         });
       }
     });
@@ -3263,12 +3282,25 @@ function getAllUnifiedPermanentEvents() {
 
 function setMobileStatsCol(col) {
   hapticTap(7);
-  mobileStatsCol = ['principal', 'associate', 'client'].includes(col) ? col : 'principal';
+  mobileStatsCol = ['principal', 'associate', 'independent', 'client'].includes(col) ? col : 'principal';
   const grid = document.getElementById('stats3ColGrid');
   if (grid) grid.setAttribute('data-mobile-col', mobileStatsCol);
   document.getElementById('stColBtnPrincipal')?.classList.toggle('active', mobileStatsCol === 'principal');
   document.getElementById('stColBtnAssociate')?.classList.toggle('active', mobileStatsCol === 'associate');
+  document.getElementById('stColBtnIndependent')?.classList.toggle('active', mobileStatsCol === 'independent');
   document.getElementById('stColBtnClient')?.classList.toggle('active', mobileStatsCol === 'client');
+}
+
+function onStatsSharedAssocChange(val) {
+  hapticTap(6);
+  statsSharedAssocFilter = val || 'all';
+  renderHomeStatsTab();
+}
+
+function onStatsIndepAssocChange(val) {
+  hapticTap(6);
+  statsIndepAssocFilter = val || 'all';
+  renderHomeStatsTab();
 }
 
 function getFilteredPermanentStatsEvents() {
@@ -3287,14 +3319,26 @@ function exportPermanentStatsCSV() {
   const evs = getFilteredPermanentStatsEvents();
   if (!evs.length) { showToast('डाउनलोड करने के लिए कोई रिकॉर्ड नहीं है।'); return; }
   const escCsv = (v) => '"' + String(v || '').replace(/"/g, '""') + '"';
-  const rows = [['Date_Time', 'Column', 'Actor_Name', 'Case_Title', 'Action_Summary', 'Status'].join(',')];
+  const rows = [['Date_Time', 'Section', 'Actor_Name', 'Case_Title', 'Action_Summary', 'Status'].join(',')];
   evs.forEach(e => {
-    const roleLbl = e.actorRole === 'principal' ? 'प्रमुख अधिवक्ता' : (e.actorRole === 'associate' ? 'सहयोगी अधिवक्ता' : 'सभी क्लाइंट्स');
+    const roleLbl = e.actorRole === 'principal' ? 'प्रमुख अधिवक्ता'
+      : (e.actorRole === 'independent' ? 'स्वतंत्र अधिवक्ता'
+        : (e.actorRole === 'associate' ? 'सहयोगी अधिवक्ता (चैंबर)' : 'सभी क्लाइंट्स'));
     rows.push([escCsv(fmtStatsDateTimeExact(e.at)), escCsv(roleLbl), escCsv(e.actorName), escCsv(e.caseTitle), escCsv(e.summary), escCsv(e.blocked ? 'BLOCKED' : 'RECORDED')].join(','));
   });
   const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `ASR_3Col_Statistics_${todayStr(0)}.csv`; a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `ASR_4Sec_Statistics_${todayStr(0)}.csv`; a.click();
   showToast(`✔ ${evs.length} स्थायी स्टैटिस्टिक्स रिकॉर्ड CSV में डाउनलोड हो गए!`);
+}
+
+function getStatsActionVerbTag(summary) {
+  const s = String(summary || '');
+  if (/हटाया|डिलीट|Trash|बंद|समाप्त/i.test(s)) return `<span class="stats-act-tag del">🗑 हटाया</span>`;
+  if (/एडिट|बदला|बदली|अपडेट|तारीख|डिस्पोज़|Restore/i.test(s)) return `<span class="stats-act-tag edit">✏️ एडिट / अपडेट</span>`;
+  if (/जोड़ा|दर्ज|नई|नया|किश्त|बनाया/i.test(s)) return `<span class="stats-act-tag add">➕ जोड़ा</span>`;
+  if (/पर्ची|सूचना|संदेश|RSVP|भेंट/i.test(s)) return `<span class="stats-act-tag">🎫 पर्ची / संदेश</span>`;
+  if (/ऑनलाइन|खोला|इंस्टॉल|देखी/i.test(s)) return `<span class="stats-act-tag">👁 एक्टिव</span>`;
+  return '';
 }
 
 function renderSingleStatsColumn(containerId, list, emptyMsg, roleType) {
@@ -3304,36 +3348,90 @@ function renderSingleStatsColumn(containerId, list, emptyMsg, roleType) {
     el.innerHTML = `<div style="text-align:center; padding:18px 8px; color:var(--muted); font-size:0.84rem;">${emptyMsg}</div>`;
     return;
   }
-  el.innerHTML = list.slice(0, 300).map(ev => {
+  el.innerHTML = list.slice(0, 400).map(ev => {
+    const canJumpCase = Boolean(ev.caseId && roleType !== 'independent');
+    const actorPrefix = roleType === 'independent' ? '🏛️ ' : (roleType === 'associate' ? '🤝 ' : (roleType === 'client' ? '📱 ' : '👨‍⚖️ '));
+    const verbBadge = getStatsActionVerbTag(ev.summary);
+    const caseChip = ev.caseTitle ? `<span class="stats-case-chip">📁 ${escapeHtml(ev.caseTitle)}</span>` : '';
     const whoLine = roleType === 'principal'
-      ? (ev.caseTitle ? `<b style="color:var(--primary);">${escapeHtml(ev.caseTitle)}</b>` : `<b style="color:var(--primary);">${escapeHtml(ev.actorName)}</b>`)
-      : `<b>${escapeHtml(ev.actorName)}</b>${ev.caseTitle ? ` <span style="color:var(--primary); font-weight:700;">• ${escapeHtml(ev.caseTitle)}</span>` : ''}`;
-    return `<div class="perm-feed-row" style="flex-direction:column; gap:3px; padding:9px 0;">
-      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px; width:100%; ${ev.caseId ? 'cursor:pointer;' : ''}" ${ev.caseId ? `onclick="focusSingleCaseInDiary(${ev.caseId})"` : ''}>
-        <div style="font-size:0.83rem; line-height:1.35;">${whoLine}${ev.blocked ? ' <span class="actor-badge blocked">⛔ Blocked</span>' : ''}</div>
+      ? (ev.caseTitle ? `<b style="color:var(--primary);">📁 ${escapeHtml(ev.caseTitle)}</b>` : `<b style="color:var(--primary);">${actorPrefix}${escapeHtml(ev.actorName)}</b>`)
+      : `<b>${actorPrefix}${escapeHtml(ev.actorName)}</b>`;
+
+    return `<div class="perm-feed-row" style="flex-direction:column; gap:4px; padding:10px 0;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; width:100%; flex-wrap:wrap; ${canJumpCase ? 'cursor:pointer;' : ''}" ${canJumpCase ? `onclick="focusSingleCaseInDiary(${ev.caseId})"` : ''}>
+        <div style="font-size:0.84rem; line-height:1.35;">${whoLine}${ev.blocked ? ' <span class="actor-badge blocked">⛔ Blocked</span>' : ''}</div>
+        ${verbBadge}
       </div>
-      <div style="font-size:0.84rem; font-weight:700; color:var(--text); line-height:1.4;">${escapeHtml(ev.summary)}</div>
+      ${(roleType !== 'principal' && caseChip) ? `<div>${caseChip}</div>` : ''}
+      <div style="font-size:0.84rem; font-weight:700; color:var(--text); line-height:1.42;">${escapeHtml(ev.summary)}</div>
       <div style="font-size:0.74rem; font-weight:800; color:var(--muted);">🕒 ${fmtStatsDateTimeExact(ev.at)}</div>
     </div>`;
   }).join('');
 }
 
+function populateStatsDropdown(selectId, allLabel, assocList, eventsList, currentVal) {
+  const sel = document.getElementById(selectId);
+  if (!sel) return 'all';
+  const countById = {};
+  for (const e of eventsList) {
+    const k = e.actorId || e.actorName;
+    countById[k] = (countById[k] || 0) + 1;
+  }
+  const seen = new Set();
+  const opts = [`<option value="all">${escapeHtml(allLabel)} (${eventsList.length} कुल रिकॉर्ड)</option>`];
+  for (const a of assocList) {
+    seen.add(a.id);
+    const cnt = countById[a.id] || 0;
+    opts.push(`<option value="${escapeHtml(a.id)}">${escapeHtml(a.name)} (${cnt} रिकॉर्ड)</option>`);
+  }
+  // Include any historical actor IDs present in events even if associate was later deleted
+  for (const e of eventsList) {
+    if (e.actorId && !seen.has(e.actorId)) {
+      seen.add(e.actorId);
+      opts.push(`<option value="${escapeHtml(e.actorId)}">${escapeHtml(e.actorName)} (${countById[e.actorId] || 0} रिकॉर्ड)</option>`);
+    }
+  }
+  sel.innerHTML = opts.join('');
+  const validVals = new Set(['all', ...seen]);
+  const finalVal = validVals.has(currentVal) ? currentVal : 'all';
+  sel.value = finalVal;
+  return finalVal;
+}
+
 function renderHomeStatsTab() {
   const matched = getFilteredPermanentStatsEvents();
   const principalList = matched.filter(e => e.actorRole === 'principal');
-  const associateList = matched.filter(e => e.actorRole === 'associate');
+  const allSharedList = matched.filter(e => e.actorRole === 'associate');
+  const allIndepList = matched.filter(e => e.actorRole === 'independent');
   const clientList = matched.filter(e => e.actorRole === 'client');
+
+  const sharedAssocs = (associates || []).filter(a => a && a.mode !== 'independent');
+  const indepAssocs = (associates || []).filter(a => a && a.mode === 'independent');
+
+  statsSharedAssocFilter = populateStatsDropdown('statsSharedAssocFilter', 'सभी सहयोगी अधिवक्ता (एक साथ)', sharedAssocs, allSharedList, statsSharedAssocFilter);
+  statsIndepAssocFilter = populateStatsDropdown('statsIndepAssocFilter', 'सभी स्वतंत्र अधिवक्ता (एक साथ)', indepAssocs, allIndepList, statsIndepAssocFilter);
+
+  const sharedShown = statsSharedAssocFilter === 'all'
+    ? allSharedList
+    : allSharedList.filter(e => e.actorId === statsSharedAssocFilter);
+  const indepShown = statsIndepAssocFilter === 'all'
+    ? allIndepList
+    : allIndepList.filter(e => e.actorId === statsIndepAssocFilter);
 
   const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   setTxt('stColCntPrincipal', `(${principalList.length})`);
-  setTxt('stColCntAssociate', `(${associateList.length})`);
+  setTxt('stColCntAssociate', `(${allSharedList.length})`);
+  setTxt('stColCntIndependent', `(${allIndepList.length})`);
   setTxt('stColCntClient', `(${clientList.length})`);
+
   setTxt('stHeadPrincipal', String(principalList.length));
-  setTxt('stHeadAssociate', String(associateList.length));
+  setTxt('stHeadAssociate', String(sharedShown.length));
+  setTxt('stHeadIndependent', String(indepShown.length));
   setTxt('stHeadClient', String(clientList.length));
 
   renderSingleStatsColumn('statsColPrincipal', principalList, 'प्रमुख अधिवक्ता का अभी कोई कार्य रिकॉर्ड नहीं।', 'principal');
-  renderSingleStatsColumn('statsColAssociate', associateList, 'सहयोगी अधिवक्ताओं का अभी कोई कार्य रिकॉर्ड नहीं।', 'associate');
+  renderSingleStatsColumn('statsColAssociate', sharedShown, 'सहयोगी अधिवक्ताओं (चैंबर सेक्शन) का अभी कोई कार्य रिकॉर्ड नहीं।', 'associate');
+  renderSingleStatsColumn('statsColIndependent', indepShown, 'स्वतंत्र अधिवक्ताओं का अभी कोई कार्य रिकॉर्ड नहीं। जैसे ही वे कोई केस जोड़ेंगे, एडिट या हटाएँगे — पूरा विवरण यहाँ लाइव दिखेगा।', 'independent');
   renderSingleStatsColumn('statsColClient', clientList, 'सभी क्लाइंट्स की अभी कोई गतिविधि दर्ज नहीं।', 'client');
 
   const grid = document.getElementById('stats3ColGrid');
@@ -3592,19 +3690,19 @@ async function forceRefreshAppCache() {
       await Promise.all(regs.map(r => r.unregister()));
     }
   } catch (e) {}
-  setTimeout(() => { location.replace(location.pathname + '?v=39&r=' + Date.now()); }, 250);
+  setTimeout(() => { location.replace(location.pathname + '?v=40&r=' + Date.now()); }, 250);
 }
 
-// SELF-HEALING CHAT SHEET UPGRADER (v39 — ANDROID IME-SAFE, ZERO VANISHING MESSAGES!)
+// SELF-HEALING CHAT SHEET UPGRADER (v40 — ANDROID IME-SAFE, ZERO VANISHING MESSAGES!)
 function ensureV35ChatSheetDOM() {
   const bg = document.getElementById('chatSheetBg');
-  if (!bg || bg.dataset.v39Upgraded === '1') return;
-  bg.dataset.v39Upgraded = '1';
+  if (!bg || bg.dataset.v40Upgraded === '1') return;
+  bg.dataset.v40Upgraded = '1';
   bg.innerHTML = `
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v39</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v40</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -3613,7 +3711,7 @@ function ensureV35ChatSheetDOM() {
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Local Senior Engine v39: ON</span>
+      <span id="aiBrainBadge">⚡ Local Senior Engine v40: ON</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -3633,7 +3731,7 @@ function ensureV35ChatSheetDOM() {
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..."></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v39 तैयार है (Offline Senior Engine + Cloud AI).</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v40 तैयार है (Offline Senior Engine + Cloud AI).</div>
     </div>
   </div>`;
 
@@ -3687,8 +3785,8 @@ function updateAiBrainBadge() {
   if (cleanKey(settings.groqKey)) engines.push('Groq');
   if (cleanKey(settings.orKey)) engines.push('DeepSeek');
   el.textContent = engines.length
-    ? `⚡ v39 Local + ☁ ${engines.join(' + ')} (Active)`
-    : `⚡ v39 Local Senior AI: ON (Cloud हेतु ⚙ AI Key)`;
+    ? `⚡ v40 Local + ☁ ${engines.join(' + ')} (Active)`
+    : `⚡ v40 Local Senior AI: ON (Cloud हेतु ⚙ AI Key)`;
 }
 
 function syncChatSheetViewportHeight() {
@@ -3779,7 +3877,7 @@ async function runAiQuickSelfTest() {
 
   chatHistory.push({ role: 'user', html: '🧪 Test AI System', plain: 'Test AI System' });
   const report = [
-    `<b>🧪 ASR Smart Junior v39 लाइव जाँच रिपोर्ट:</b>`,
+    `<b>🧪 ASR Smart Junior v40 लाइव जाँच रिपोर्ट:</b>`,
     `• Local Chamber Engine: <b style="color:var(--ok);">✔ सक्रिय (${tasks.length} केस, ${feeLedger.length} फीस खाते, ${expenseLedger.length} एक्सपेंस, ${cashbook.length} कैशबुक)</b>`,
     `• BNS→IPC & BNSS→CrPC One-Way Engine: <b style="color:var(--ok);">✔ सक्रिय (${SECTION_CONVERTER.length} धाराएँ)</b>`,
     `• Google Gemini Key: ${hasG ? `<b style="color:var(--ok);">✔ सेव है (${escapeHtml(getActiveGoogleModel())})</b>` : `<b style="color:var(--danger);">✖ खाली (Settings → AI Key में डालें)</b>`}`,
@@ -3798,7 +3896,7 @@ async function runAiQuickSelfTest() {
   chatHistory.push({ role: 'bot', html: report.join('<br>'), plain: 'AI Self-Test Report' });
   storeSet('sarthi_v3_chat', chatHistory);
   renderChatHistory();
-  if (st) st.textContent = 'जाँच पूर्ण (v39).';
+  if (st) st.textContent = 'जाँच पूर्ण (v40).';
 }
 
 // ==================== 11B. ULTRA-SMOOTH INSTANT JUMP-TO-TOP SEARCH ENGINE (ZERO BUTTON NEEDED!) ====================
@@ -4199,7 +4297,11 @@ async function saveAllBulkCases() {
   renderDashboard(); renderDemandAndQueues(); render7DayCourtPreview(); renderDiary(); refreshClientDropdowns();
   syncRemindersToSW();
   if (isSharedAssociateMode()) { sendAssociateActionToPrincipal('act_add_case', 'bulk_add_tasks', { items: tasks.slice(-cnt) }, `Bulk OCR से ${cnt} केस जोड़े`); }
-  else { autoSyncToCloud(); }
+  else {
+    const bulkNames = tasks.slice(-cnt).map(x => x.title).filter(Boolean).slice(0, 6).join(', ');
+    recordPrincipalAudit('case', `Bulk OCR से ${cnt} नए केस जोड़े: ${bulkNames}${cnt > 6 ? ' ...' : ''}`, null, bulkNames);
+    autoSyncToCloud();
+  }
   showToast(`${cnt} मुकदमे English में सेव हो गए!`);
 }
 
@@ -4285,7 +4387,7 @@ function setHomeCaseScope(scope) {
 function setDiaryViewMode(mode) {
   hapticTap(8);
   diaryViewMode = (mode === 'cards' || mode === 'full') ? 'cards' : 'table';
-  storeSet('asr_v39_diary_view', diaryViewMode);
+  storeSet('asr_v40_diary_view', diaryViewMode);
   document.getElementById('diaryViewListBtn')?.classList.toggle('active', diaryViewMode === 'table');
   document.getElementById('diaryViewFullBtn')?.classList.toggle('active', diaryViewMode === 'cards');
   renderDiary();
@@ -5396,12 +5498,12 @@ function addExpenseEntry() {
 function toggleExpenseStatus(id) {
   if (!requirePerm('act_manage_expense')) return; const e = expenseLedger.find(x => x.id === id); if (!e) return; e.status = e.status === 'paid' ? 'due' : 'paid'; storeSet('asr_v5_expenses', expenseLedger); renderAccountsAll(); renderDashboard();
   if (isSharedAssociateMode()) { sendAssociateActionToPrincipal('act_manage_expense', 'toggle_expense', { expId: id, status: e.status }, `खर्चा स्थिति बदली: ${e.head} -> ${e.status}`); }
-  else { autoSyncToCloud(); }
+  else { recordPrincipalAudit('finance', `खर्चा स्थिति एडिट की: ${e.head} (₹${e.amount}) → ${e.status === 'paid' ? 'प्राप्त' : 'बकाया'}`, null, e.client || ''); autoSyncToCloud(); }
 }
 function deleteExpenseEntry(id) {
   if (!requirePerm('act_manage_expense')) return; if (!confirm('क्या आप इस एक्सपेंस एंट्री को डिलीट करना चाहते हैं?')) return; const oldE = expenseLedger.find(x => x.id === id); if (oldE) softDeleteToTrash('expense', oldE); expenseLedger = expenseLedger.filter(x => x.id !== id); storeSet('asr_v5_expenses', expenseLedger); renderAccountsAll(); renderDashboard(); refreshClientDropdowns();
   if (isSharedAssociateMode() && oldE) { sendAssociateActionToPrincipal('act_manage_expense', 'delete_expense', { expId: id }, `खर्चा डिलीट किया: ${oldE.head}`); }
-  else { autoSyncToCloud(); }
+  else { if (oldE) recordPrincipalAudit('finance', `खर्चा हटाया (डिलीट): ${oldE.head} — ₹${oldE.amount}`, null, oldE.client || ''); autoSyncToCloud(); }
 }
 function renderExpenseList() {
   const box = document.getElementById('expenseListBox');
@@ -5423,9 +5525,9 @@ function addCashbookEntry() {
 }
 function deleteCashbook(id) {
   if (!requirePerm('act_manage_cashbook')) return;
-  if (!confirm('क्या आप इस एंट्री को डिलीट करना चाहते हैं?')) return; cashbook = cashbook.filter(x => x.id !== id); storeSet('asr_v8_cashbook', cashbook); renderCashbook();
+  if (!confirm('क्या आप इस एंट्री को डिलीट करना चाहते हैं?')) return; const oldCb = cashbook.find(x => x.id === id); cashbook = cashbook.filter(x => x.id !== id); storeSet('asr_v8_cashbook', cashbook); renderCashbook();
   if (isSharedAssociateMode()) { sendAssociateActionToPrincipal('act_manage_cashbook', 'delete_cashbook', { cbId: id }, `कैशबुक एंट्री हटाई`); }
-  else { autoSyncToCloud(); }
+  else { recordPrincipalAudit('finance', `कैशबुक एंट्री हटाई (डिलीट): ${oldCb ? oldCb.title + ' (₹' + oldCb.amount + ')' : ''}`, null, ''); autoSyncToCloud(); }
 }
 function renderCashbook() {
   const feeIn = feeLedger.reduce((s, f) => s + Number(f.receivedFee || 0), 0), cbIn = cashbook.filter(c => c.type === 'in').reduce((s, c) => s + Number(c.amount || 0), 0), cbOut = cashbook.filter(c => c.type === 'out').reduce((s, c) => s + Number(c.amount || 0), 0);
@@ -6332,7 +6434,7 @@ function renderChatHistory() {
   if (!box) return;
   if (!Array.isArray(chatHistory)) chatHistory = [];
   if (!chatHistory.length) {
-    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior v39 (Local Senior + Cloud AI)</b> तैयार है।<br><br>आप कुछ भी सीधे पूछें या आदेश दें:<br>• <i>"1 दिसंबर को कितने पैसे आए?"</i> या <i>"पिछली तारीख में कितने पैसे आए?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
+    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior v40 (Local Senior + Cloud AI)</b> तैयार है।<br><br>आप कुछ भी सीधे पूछें या आदेश दें:<br>• <i>"1 दिसंबर को कितने पैसे आए?"</i> या <i>"पिछली तारीख में कितने पैसे आए?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
     box.scrollTop = 0;
     return;
   }
@@ -7027,7 +7129,7 @@ setTimeout(pollAllClientInboxes, 2000);
 
 
 // ============================================================================
-// 22. v39.0 ASSOCIATE ADVOCATE (सहयोगी अधिवक्ता) 100% GRANULAR RBAC & REAL-TIME ENGINE
+// 22. v40.0 ASSOCIATE ADVOCATE (सहयोगी अधिवक्ता) 100% GRANULAR RBAC & REAL-TIME ENGINE
 // ============================================================================
 function makeBlankPerms(val = false) {
   const out = {};
@@ -7206,7 +7308,7 @@ function renderAssociateManagerList() {
         <button type="button" class="btn btn-primary btn-sm" onclick="openAssociateEditorModal('${escapeHtml(a.id)}')">${isIndep ? '⚙ संपादित' : '⚙ अधिकार (26)'}</button>
         <button type="button" class="btn btn-outline btn-sm" onclick="quickExtendAssociateTrial('${escapeHtml(a.id)}', 30)">+30 दिन</button>
         <button type="button" class="btn btn-soft btn-sm" onclick="quickToggleAssociateUnlimited('${escapeHtml(a.id)}')">${ti.isUnlimited ? '⏳ 30-दिन करें' : '♾️ Unlimited'}</button>
-        ${!isIndep ? `<button type="button" class="btn btn-soft btn-sm" onclick="openAssocAuditModal('${escapeHtml(a.id)}')">📋 लॉग (${logCnt})</button>` : ''}
+        <button type="button" class="btn btn-soft btn-sm" onclick="openAssocAuditModal('${escapeHtml(a.id)}')">📋 स्टैट्स (${logCnt})</button>
         <button type="button" class="btn ${isAct ? 'btn-danger' : 'btn-outline'} btn-sm" onclick="toggleAssociateStatus('${escapeHtml(a.id)}')">${isAct ? '⛔ बंद करें (Kill)' : '✔ चालू करें'}</button>
         <button type="button" class="btn btn-soft btn-sm" onclick="deleteAssociate('${escapeHtml(a.id)}')">${SVG.trash}</button>
       </div>
@@ -7503,7 +7605,7 @@ async function buildAssociateInviteUrlAsync(assoc) {
   if (isCloudConfigured() && assoc.gistId) {
     const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
     return {
-      url: `${base}index.html?v=39&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`,
+      url: `${base}index.html?v=40&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`,
       kind: 'cloud'
     };
   }
@@ -7517,7 +7619,7 @@ async function buildAssociateInviteUrlAsync(assoc) {
   const cipherStr = await e2eEncryptObj(licObj, assoc.encKey);
   const licB64 = encodeBase64Utf8(cipherStr);
   return {
-    url: `${base}index.html?v=39&indep=1&c=${encodeURIComponent(assoc.channelId)}#lic=${encodeURIComponent(licB64)}&ak=${encodeURIComponent(assoc.encKey)}`,
+    url: `${base}index.html?v=40&indep=1&c=${encodeURIComponent(assoc.channelId)}#lic=${encodeURIComponent(licB64)}&ak=${encodeURIComponent(assoc.encKey)}`,
     kind: 'instant'
   };
 }
@@ -7604,18 +7706,21 @@ function previewAssocDesk() {
 function openAssocAuditModal(assocId) {
   if (!requireMasterOwnerOnly()) return;
   const a = associates.find(x => x.id === assocId); if (!a) return;
-  document.getElementById('aaTitle').textContent = `कार्य इतिहास — ${a.name}`;
+  const isIndep = (a.mode === 'independent');
+  document.getElementById('aaTitle').textContent = `${isIndep ? '🏛️ स्वतंत्र अधिवक्ता स्टैटिस्टिक्स' : '🤝 सहयोगी कार्य इतिहास'} — ${a.name}`;
   const box = document.getElementById('assocAuditListBox');
   const logs = Array.isArray(a.activityLog) ? a.activityLog : [];
   if (!logs.length) {
-    box.innerHTML = '<p class="sub-note" style="text-align:center;">इस सहयोगी अधिवक्ता द्वारा अभी तक कोई बदलाव दर्ज नहीं किया गया है।</p>';
+    box.innerHTML = '<p class="sub-note" style="text-align:center;">इस अधिवक्ता द्वारा अभी तक कोई गतिविधि दर्ज नहीं हुई है।</p>';
   } else {
     box.innerHTML = logs.map(lg => `<div class="assoc-audit-row ${lg.blocked ? 'blocked' : ''}">
-      <div style="display:flex; justify-content:space-between; gap:8px; font-weight:800;">
-        <span>${lg.blocked ? '⛔ अस्वीकृत (Blocked)' : '✔ स्वीकृत'} — ${escapeHtml(lg.summary || lg.actionType || '')}</span>
-        <span style="font-size:0.75rem; color:var(--muted); flex-shrink:0;">${fmtShortStamp(lg.at)}</span>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+        <span style="font-weight:800; color:var(--text-strong);">${lg.blocked ? '⛔ अस्वीकृत (Blocked)' : (isIndep ? '🏛️ स्वतंत्र गतिविधि' : '✔ स्वीकृत')}</span>
+        ${getStatsActionVerbTag(lg.summary)}
       </div>
-      <div style="font-size:0.76rem; color:var(--muted); margin-top:2px;">अधिकार कुंजी: <code>${escapeHtml(lg.permKey || '-')}</code></div>
+      ${lg.caseTitle ? `<div style="margin-bottom:4px;"><span class="stats-case-chip">📁 केस: ${escapeHtml(lg.caseTitle)}</span></div>` : ''}
+      <div style="font-weight:700; color:var(--text); line-height:1.45;">${escapeHtml(lg.summary || lg.actionType || '')}</div>
+      <div style="font-size:0.75rem; color:var(--muted); font-weight:800; margin-top:4px;">🕒 ${fmtStatsDateTimeExact(lg.at)}${lg.permKey ? ` • कुंजी: <code>${escapeHtml(lg.permKey)}</code>` : ''}</div>
     </div>`).join('');
   }
   openModal('assocAuditModal');
@@ -7681,11 +7786,11 @@ function buildAssociateFilteredPayload(assoc) {
       if (!p.view_files_notes) { delete clone.witnesses; clone.voiceNoteCount = 0; }
       if (p.act_share_portal && t.type === 'court') {
         if (t.clientGistId && t.channelId && t.encKey) {
-          clone.clientShareUrl = `${base}client.html?v=39&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+          clone.clientShareUrl = `${base}client.html?v=40&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
         }
         if (p.act_manage_portfolio && t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
           const pf = clientPortfolios[t.portfolioKey];
-          clone.portfolioShareUrl = `${base}client.html?v=39&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+          clone.portfolioShareUrl = `${base}client.html?v=40&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
         }
       }
       if (!p.view_messages && !p.act_send_notice && !p.act_share_portal) {
@@ -7821,17 +7926,47 @@ async function syncAllAssociatesNow(silent = false) {
 
 // ==================== 22C. PRINCIPAL RECEIVES & RE-VERIFIES ASSOCIATE ACTIONS IN REAL TIME ====================
 async function handleIncomingAssociateAction(assoc, packet) {
-  if (!assoc || !packet || packet.type !== 'assoc_action') return false;
+  if (!assoc || !packet || (packet.type !== 'assoc_action' && packet.type !== 'indep_audit')) return false;
+  const isIndepAssoc = (assoc.mode === 'independent');
+  const actorRole = isIndepAssoc ? 'independent' : 'associate';
   assoc.lastSeenAt = packet.at || new Date().toISOString();
   assoc.activityLog = Array.isArray(assoc.activityLog) ? assoc.activityLog : [];
   if (packet.id && assoc.activityLog.some(l => l.id === packet.id)) return false;
 
-  // Handle online heartbeat cleanly without triggering audit log entry
+  // Handle online heartbeat cleanly under exact role (Shared Associate vs Independent Advocate)
   if (packet.actionType === 'assoc_heartbeat') {
     if (assoc.active !== false) {
       storeSet('asr_v27_associates', associates);
-      recordPermanentAudit('associate', assoc.name, assoc.id, 'portal', `सहयोगी अधिवक्ता ऐप खोला / ऑनलाइन हुए`, null, '', 'ahb_' + assoc.id + '_' + String(packet.at || '').slice(0, 16), packet.at);
+      const hbSummary = isIndepAssoc ? '🏛️ स्वतंत्र अधिवक्ता ऐप खोला / ऑनलाइन हुए' : '🤝 सहयोगी अधिवक्ता ऐप खोला / ऑनलाइन हुए';
+      recordPermanentAudit(actorRole, assoc.name, assoc.id, 'portal', hbSummary, null, '', 'ahb_' + assoc.id + '_' + String(packet.at || '').slice(0, 16), packet.at);
+      if (homeSubView === 'stats') renderHomeStatsTab();
     }
+    return true;
+  }
+
+  // HANDLE INDEPENDENT CHAMBER FULL AUDIT TELEMETRY (NEVER MODIFIES PRINCIPAL'S OWN CASES/MONEY!)
+  if (packet.type === 'indep_audit' || isIndepAssoc) {
+    const recId = packet.id || ('iaud_' + Date.now() + '_' + randomHex(3));
+    const caseTitle = String(packet.caseTitle || '').trim();
+    const summary = String(packet.summary || packet.actionType || 'Activity').trim();
+    const cat = packet.category || 'case';
+    assoc.activityLog.unshift({
+      id: recId,
+      actionType: 'indep_audit',
+      category: cat,
+      caseTitle,
+      permKey: '',
+      summary,
+      at: packet.at || new Date().toISOString(),
+      blocked: false
+    });
+    storeSet('asr_v27_associates', associates);
+    recordPermanentAudit('independent', assoc.name, assoc.id, cat, summary, null, caseTitle, 'iaud_' + recId, packet.at, false);
+    renderDashboard();
+    if (homeSubView === 'stats') renderHomeStatsTab();
+    if (document.getElementById('associateManagerModal')?.classList.contains('open')) renderAssociateManagerList();
+    if (document.getElementById('assocAuditModal')?.classList.contains('open')) openAssocAuditModal(assoc.id);
+    if (isCloudConfigured()) saveChamberToGitHub().catch(() => {});
     return true;
   }
 
@@ -7990,9 +8125,11 @@ async function handleIncomingAssociateAction(assoc, packet) {
     if (t && t.attendanceRsvp) { t.attendanceRsvp.seenByAdv = true; storeSet('sarthi_v3_tasks', tasks); syncedCaseId = t.id; }
   }
 
+  const _sharedCaseTitle = (tasks.find(x => x.id === Number(syncedCaseId || d.caseId)) || {}).title || (d.taskObj && d.taskObj.title) || (d.entry && d.entry.client) || '';
   assoc.activityLog.unshift({
     id: packet.id || ('act_' + Date.now()),
     actionType: atType,
+    caseTitle: _sharedCaseTitle,
     permKey,
     summary: packet.summary || atType,
     at: packet.at || new Date().toISOString(),
@@ -8042,7 +8179,7 @@ async function pollAllAssociateActions() {
   if (isAssociateMode()) return;
   for (const a of (associates || [])) {
     if (!a || !a.channelId || !a.encKey) continue;
-    const since = assocActionLastTsMap[a.id] ? String(assocActionLastTsMap[a.id]) : '24h';
+    const since = assocActionLastTsMap[a.id] ? String(assocActionLastTsMap[a.id]) : 'all';
     try {
       const res = await fetchWithTimeout(`${RELAY_BASE}/${encodeURIComponent(a.channelId + '_p')}/json?poll=1&since=${encodeURIComponent(since)}`, {}, 9000);
       if (!res.ok) continue;
@@ -8081,6 +8218,69 @@ async function sendAssociateActionToPrincipal(permKey, actionType, payload, summ
     await fetch(`${RELAY_BASE}/${encodeURIComponent(assocCloudParams.channelId + '_p')}`, { method: 'POST', body: cipher });
   } catch (e) {}
 }
+
+// INDEPENDENT CHAMBER FULL ACTIVITY TELEMETRY + OFFLINE-PROOF QUEUE
+function getIndepAuditQueueKey() {
+  return 'asr_v40_indep_audit_q_' + String((assocSession && assocSession.assocId) || 'x');
+}
+function loadIndepAuditQueue() {
+  try { const a = JSON.parse(localStorage.getItem(getIndepAuditQueueKey()) || '[]'); return Array.isArray(a) ? a : []; }
+  catch (e) { return []; }
+}
+function saveIndepAuditQueue(q) {
+  try { localStorage.setItem(getIndepAuditQueueKey(), JSON.stringify((q || []).slice(-300))); } catch (e) {}
+}
+
+async function sendIndependentAuditToPrincipal(category, summary, caseId = null, caseTitle = '', customId = null, customAt = null) {
+  if (!isIndependentChamber() || !assocCloudParams || !assocCloudParams.channelId || !assocCloudParams.encKey) return;
+  const pkt = {
+    id: customId || ('ia_' + Date.now() + '_' + randomHex(4)),
+    type: 'indep_audit',
+    assocId: assocSession.assocId,
+    assocName: assocSession.name,
+    category: category || 'case',
+    remoteCaseId: caseId ? Number(caseId) : null,
+    caseTitle: String(caseTitle || '').trim(),
+    summary: String(summary || '').trim(),
+    at: customAt || new Date().toISOString()
+  };
+  try {
+    const cipher = await e2eEncryptObj(pkt, assocCloudParams.encKey);
+    const res = await fetchWithTimeout(`${RELAY_BASE}/${encodeURIComponent(assocCloudParams.channelId + '_p')}`, { method: 'POST', body: cipher }, 6000);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+  } catch (e) {
+    // Offline or flaky network? Save to local queue and auto-flush as soon as internet returns!
+    const q = loadIndepAuditQueue();
+    if (!q.some(x => x.id === pkt.id)) {
+      q.push(pkt);
+      saveIndepAuditQueue(q);
+    }
+  }
+}
+
+let _flushingIndepQ = false;
+async function flushPendingIndependentAudits() {
+  if (_flushingIndepQ || !isIndependentChamber() || !assocCloudParams || !assocCloudParams.channelId || !assocCloudParams.encKey) return;
+  const q = loadIndepAuditQueue();
+  if (!q.length) return;
+  _flushingIndepQ = true;
+  try {
+    const remaining = [];
+    for (const pkt of q) {
+      try {
+        const cipher = await e2eEncryptObj(pkt, assocCloudParams.encKey);
+        const res = await fetchWithTimeout(`${RELAY_BASE}/${encodeURIComponent(assocCloudParams.channelId + '_p')}`, { method: 'POST', body: cipher }, 6000);
+        if (!res.ok) remaining.push(pkt);
+      } catch (e) {
+        remaining.push(pkt);
+      }
+    }
+    saveIndepAuditQueue(remaining);
+  } finally {
+    _flushingIndepQ = false;
+  }
+}
+window.addEventListener('online', () => { flushPendingIndependentAudits(); });
 
 async function persistAssocSessionVault(cp, sessionMeta) {
   // Never overwrite Principal's device vault when Principal clicks Preview in a new tab!
@@ -8201,7 +8401,7 @@ function ensureValidAccountSubTab() {
 
 // ANTI-CLOCK-ROLLBACK & OFFLINE-PROOF 30-DAY TRIAL EXPIRY GUARD
 function getMonotonicNowMs(assocId) {
-  const k = 'asr_v39_clk_' + String(assocId || 'x');
+  const k = 'asr_v40_clk_' + String(assocId || 'x');
   let prev = 0;
   try { prev = Number(localStorage.getItem(k) || 0); } catch (e) {}
   const cur = Math.max(Date.now(), prev);
@@ -8707,9 +8907,9 @@ function decodeBase64Utf8Safe(b64) {
         await applyAssociatePayload(payload, false);
         await pollAssociateLicenseSignals(true);
         connectAssociateLiveStream();
-        sendAssociateActionToPrincipal('', 'assoc_heartbeat', {}, 'Online');
-        setInterval(() => { if (!document.hidden) { pollAssociateLicenseSignals(true); applyAssociateRBAC(); } }, 35000);
-        document.addEventListener('visibilitychange', () => { if (!document.hidden) { pollAssociateLicenseSignals(true); applyAssociateRBAC(); } });
+        sendAssociateActionToPrincipal('', 'assoc_heartbeat', {}, 'Online'); flushPendingIndependentAudits();
+        setInterval(() => { if (!document.hidden) { pollAssociateLicenseSignals(true); applyAssociateRBAC(); flushPendingIndependentAudits(); } }, 35000);
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) { pollAssociateLicenseSignals(true); applyAssociateRBAC(); flushPendingIndependentAudits(); } });
         return;
       }
     } catch (e) {}
@@ -8723,7 +8923,7 @@ function decodeBase64Utf8Safe(b64) {
     updateAssocInstallUi();
     await syncAssociateFromCloud(false);
     connectAssociateLiveStream();
-    sendAssociateActionToPrincipal('', 'assoc_heartbeat', {}, 'Online');
+    sendAssociateActionToPrincipal('', 'assoc_heartbeat', {}, 'Online'); flushPendingIndependentAudits();
     setInterval(() => { if (!document.hidden) syncAssociateFromCloud(true); }, 35000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) syncAssociateFromCloud(true); });
     return;
@@ -8764,7 +8964,7 @@ function decodeBase64Utf8Safe(b64) {
       await pollAssociateLicenseSignals(true);
     }
     connectAssociateLiveStream();
-    sendAssociateActionToPrincipal('', 'assoc_heartbeat', {}, 'Online');
+    sendAssociateActionToPrincipal('', 'assoc_heartbeat', {}, 'Online'); flushPendingIndependentAudits();
     setInterval(() => { if (!document.hidden) syncAssociateFromCloud(true); }, 35000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) syncAssociateFromCloud(true); });
     return;
@@ -9030,27 +9230,50 @@ function canvasFitFillText(ctx, text, x, y, maxW, startPx, minPx, weight, family
 }
 
 function drawOfflineQrOnCanvas(ctx, qrText, x, y, boxSize) {
-  drawGlassPanel3D(ctx, x, y, boxSize, boxSize, 22, '#FFFFFF', 'rgba(147, 197, 253, 0.90)', 3);
+  // Generously Rounded Translucent Light Crystal Glass QR Frame (ALL 4 CORNERS ROUNDED — ZERO SQUARE BOX!)
+  ctx.save();
+  ctx.shadowColor = 'rgba(59, 130, 246, 0.14)';
+  ctx.shadowBlur = 26; ctx.shadowOffsetY = 10;
+  canvasRoundRect(ctx, x, y, boxSize, boxSize, 42);
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+  ctx.fill();
+  ctx.restore();
+
+  canvasRoundRect(ctx, x, y, boxSize, boxSize, 42);
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.98)';
+  ctx.lineWidth = 4;
+  ctx.stroke();
+
+  canvasRoundRect(ctx, x + 5, y + 5, boxSize - 10, boxSize - 10, 38);
+  ctx.strokeStyle = 'rgba(147, 197, 253, 0.55)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
   try {
     if (typeof window.qrcode === 'function' && qrText) {
       const qr = window.qrcode(0, 'M');
       qr.addData(qrText);
       qr.make();
       const cnt = qr.getModuleCount();
-      const pad = 16;
+      const pad = 26;
       const cell = (boxSize - pad * 2) / cnt;
-      ctx.fillStyle = '#0F172A';
+      // Soft Sapphire-Blue QR dots (100% scannable, light aesthetic, gently rounded!)
+      ctx.fillStyle = '#1E40AF';
       for (let r = 0; r < cnt; r++) {
         for (let c = 0; c < cnt; c++) {
           if (qr.isDark(r, c)) {
-            ctx.fillRect(x + pad + c * cell, y + pad + r * cell, Math.ceil(cell), Math.ceil(cell));
+            const mx = x + pad + c * cell;
+            const my = y + pad + r * cell;
+            const ms = Math.ceil(cell);
+            canvasRoundRect(ctx, mx, my, ms, ms, Math.max(1.2, cell * 0.28));
+            ctx.fill();
           }
         }
       }
       return;
     }
   } catch (e) {}
-  ctx.fillStyle = '#1E3A8A';
+  ctx.fillStyle = '#2563EB';
   ctx.font = 'bold 26px sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText('VERIFIED', x + boxSize / 2, y + boxSize / 2 - 4);
@@ -9058,11 +9281,8 @@ function drawOfflineQrOnCanvas(ctx, qrText, x, y, boxSize) {
   ctx.textAlign = 'left';
 }
 
-// TRUE 4K-GRADE 3D FROSTED CRYSTAL-GLASS LIGHT PESHI PARCHI (1800 x 2360 RETINA PNG — ZERO DARK!)
-// TRUE 4K FROSTED OPTICAL GLASS MEMORANDUM PESHI PARCHI (1800 x 2360 — REAL KAANCH / CUT-GLASS FEEL!)
-// TRUE 3D 8K-GRADE REAL CUT-GLASS MEMORANDUM PESHI PARCHI (2160 x 2840 — PHYSICAL 3D GLASS THICKNESS, PRISM REFRACTION & LIGHT CAUSTICS!)
-// ULTRA-MODERN "WRITTEN DIRECTLY ON COLORFUL CLEAR LIGHT GLASS" PESHI PARCHI (2160 x 2840)
-// ZERO dark navy • ZERO weird waves • ZERO milky opaque white boxes • TRUE CRYSTAL PRISM GLASS OPTICS!
+// v40 TRUE CRYSTAL-CLEAR KAANCH (ULTRA-TRANSPARENT LIGHT GLASS) 4K PESHI PARCHI (2160 x 2840)
+// ZERO dark colors • EXTRA-TRANSPARENT real glass sheen & refraction • EVERY SINGLE BOX 100% ROUNDED ON ALL 4 CORNERS!
 function buildPeshiParchiCanvasDataUrl(t, focusClientName = '') {
   const W = 2160, H = 2840;
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
@@ -9074,71 +9294,70 @@ function buildPeshiParchiCanvasDataUrl(t, focusClientName = '') {
   const nowObj = new Date();
   const stampIst = `${nowObj.getDate()} ${EN_MONTHS[nowObj.getMonth()]} ${nowObj.getFullYear()}, ${formatTime12(`${String(nowObj.getHours()).padStart(2, '0')}:${String(nowObj.getMinutes()).padStart(2, '0')}`)} IST`;
 
-  // STEP 1: VIBRANT SUNLIT COLORFUL LIGHT PRISM BACKDROP (SO CLEAR GLASS REFRACTION IS UNMISTAKABLY VISIBLE!)
+  // STEP 1: PURE AIRY SUNLIT PASTEL CRYSTAL BACKDROP (100% LIGHT THEME — ZERO DARK ANYWHERE!)
   const bgCv = document.createElement('canvas'); bgCv.width = W; bgCv.height = H;
   const bctx = bgCv.getContext('2d');
 
   const bgGrad = bctx.createLinearGradient(0, 0, W, H);
-  bgGrad.addColorStop(0.00, '#FFE4D6');  // Warm Peach Dawn
-  bgGrad.addColorStop(0.28, '#E0E7FF');  // Crystal Periwinkle
-  bgGrad.addColorStop(0.56, '#CCFBF1');  // Luminous Aqua Mint
-  bgGrad.addColorStop(0.82, '#FCE7F3');  // Cute Rose Blossom
-  bgGrad.addColorStop(1.00, '#FEF3C7');  // Sunlit Champagne
+  bgGrad.addColorStop(0.00, '#F0F9FF');  // Pure Ice Sky
+  bgGrad.addColorStop(0.24, '#F5F3FF');  // Crystal Lavender Mist
+  bgGrad.addColorStop(0.50, '#ECFDF5');  // Fresh Mint Glass
+  bgGrad.addColorStop(0.76, '#FDF2F8');  // Soft Sakura Blush
+  bgGrad.addColorStop(1.00, '#FFFBEB');  // Warm Sunlit Pearl
   bctx.fillStyle = bgGrad;
   bctx.fillRect(0, 0, W, H);
 
-  // Rich Colorful Pastel Light Pools (Clearly visible RIGHT THROUGH the transparent glass!)
+  // Soft Luminous Pastel Light Orbs behind the glass (so you literally SEE through the glass!)
   const addLightPool = (ox, oy, r, col) => {
-    const g = bctx.createRadialGradient(ox, oy, r * 0.04, ox, oy, r);
+    const g = bctx.createRadialGradient(ox, oy, r * 0.05, ox, oy, r);
     g.addColorStop(0, col); g.addColorStop(1, 'rgba(255,255,255,0)');
     bctx.fillStyle = g; bctx.beginPath(); bctx.arc(ox, oy, r, 0, Math.PI * 2); bctx.fill();
   };
-  addLightPool(240, 260, 680, 'rgba(251, 146, 60, 0.58)');   // Sunlit Coral-Peach
-  addLightPool(1920, 320, 740, 'rgba(56, 189, 248, 0.56)');  // Vivid Crystal Sky
-  addLightPool(1820, 1520, 760, 'rgba(167, 139, 250, 0.54)');// Soft Violet Prism
-  addLightPool(260, 1680, 720, 'rgba(52, 211, 153, 0.52)');  // Fresh Mint Emerald
-  addLightPool(1680, 2560, 740, 'rgba(244, 114, 182, 0.52)');// Cute Rose Quartz
-  addLightPool(420, 2580, 660, 'rgba(250, 204, 21, 0.44)');  // Warm Gold Light
+  addLightPool(300, 300, 740, 'rgba(125, 211, 252, 0.56)');   // Luminous Crystal Sky
+  addLightPool(1860, 340, 760, 'rgba(196, 181, 253, 0.52)');  // Soft Lilac Prism
+  addLightPool(1840, 1460, 780, 'rgba(110, 231, 183, 0.48)'); // Airy Aqua Mint
+  addLightPool(300, 1620, 740, 'rgba(253, 186, 116, 0.46)');  // Soft Apricot Dawn
+  addLightPool(1680, 2480, 760, 'rgba(249, 168, 212, 0.48)'); // Pastel Rose Quartz
+  addLightPool(420, 2500, 700, 'rgba(165, 243, 252, 0.54)');  // Ice Cyan Shimmer
 
-  // Ultra-Modern Architectural Geometric Crystal Prisms Behind Glass (Clean Straight Polygons — ZERO waves!)
-  const drawPrismFacet = (pts, fillCol, edgeCol) => {
+  // Soft Rounded Translucent Glass Orbs & Ribbons Behind Sheet (ALL ROUNDED — NO SHARP POLYGONS!)
+  const drawSoftBgPill = (px, py, pw, ph, pr, fillCol, strokeCol) => {
     bctx.save();
-    bctx.beginPath();
-    pts.forEach(([px, py], i) => i === 0 ? bctx.moveTo(px, py) : bctx.lineTo(px, py));
-    bctx.closePath();
+    canvasRoundRect(bctx, px, py, pw, ph, pr);
     bctx.fillStyle = fillCol; bctx.fill();
-    bctx.strokeStyle = edgeCol; bctx.lineWidth = 3; bctx.stroke();
+    bctx.strokeStyle = strokeCol; bctx.lineWidth = 3; bctx.stroke();
     bctx.restore();
   };
-  drawPrismFacet([[0, 0], [1160, 0], [520, 980], [0, 680]], 'rgba(255, 255, 255, 0.24)', 'rgba(255, 255, 255, 0.72)');
-  drawPrismFacet([[1280, 0], [W, 0], [W, 1120], [1480, 820]], 'rgba(186, 230, 253, 0.28)', 'rgba(255, 255, 255, 0.76)');
-  drawPrismFacet([[0, 1320], [820, 1060], [1240, 1980], [0, 2140]], 'rgba(233, 213, 255, 0.26)', 'rgba(255, 255, 255, 0.68)');
-  drawPrismFacet([[1120, 1780], [W, 1340], [W, H], [1340, H]], 'rgba(251, 207, 232, 0.26)', 'rgba(255, 255, 255, 0.74)');
+  drawSoftBgPill(-120, 120, 980, 520, 260, 'rgba(255, 255, 255, 0.34)', 'rgba(255, 255, 255, 0.85)');
+  drawSoftBgPill(1260, 620, 1020, 560, 280, 'rgba(224, 242, 254, 0.36)', 'rgba(255, 255, 255, 0.85)');
+  drawSoftBgPill(-140, 1480, 1080, 520, 260, 'rgba(243, 232, 255, 0.34)', 'rgba(255, 255, 255, 0.82)');
+  drawSoftBgPill(1140, 2060, 1120, 540, 270, 'rgba(209, 250, 229, 0.34)', 'rgba(255, 255, 255, 0.85)');
 
+  // Soft outer backdrop with rounded crystal sheet clipping so even the outer frame has soft rounded corners!
+  ctx.fillStyle = '#F8FBFF';
+  ctx.fillRect(0, 0, W, H);
+  ctx.save();
+  canvasRoundRect(ctx, 20, 20, W - 40, H - 40, 92);
+  ctx.clip();
   ctx.drawImage(bgCv, 0, 0);
+  ctx.restore();
 
-  // STEP 2: GENTLE OPTICAL REFRACTION BUFFER (SLIGHT OFFSET + LIGHT 10px BLUR SO PRISM COLORS STAY SHARP THROUGH GLASS!)
+  // STEP 2: LIGHT OPTICAL REFRACTION BUFFER (7px GENTLE GLASS BLUR -> MAXIMUM SEE-THROUGH CLARITY!)
   const frostCv = document.createElement('canvas'); frostCv.width = W; frostCv.height = H;
   const fctx = frostCv.getContext('2d');
   fctx.save();
-  try { fctx.filter = 'blur(10px) saturate(155%) brightness(1.04)'; } catch (e) {}
-  fctx.drawImage(bgCv, -18, -16, W + 36, H + 32);
+  try { fctx.filter = 'blur(7px) saturate(145%) brightness(1.03)'; } catch (e) {}
+  fctx.drawImage(bgCv, -14, -12, W + 28, H + 24);
   fctx.restore();
 
-  // Helper: TRUE CRYSTAL-CLEAR GLASS PANE (ONLY 14%-22% WHITE -> LOOKS 100% LIKE REAL TRANSPARENT KAANCH!)
-  const drawClearCrystalGlass = (x, y, w, h, r, alpha = 0.16, rimCol = 'rgba(255,255,255,0.95)', isMainSlab = false) => {
+  // Helper: ULTRA-TRANSPARENT REAL KAANCH (ONLY 8%-14% CLEAR GLASS GLAZE + CRISP SPECULAR REFLECTION!)
+  const drawUltraClearGlass = (x, y, w, h, r, alpha = 0.10, tintRgba = 'rgba(255,255,255,0)', isMainSlab = false) => {
     if (isMainSlab) {
-      // Soft floating contact shadow underneath the levitating glass sheet
       ctx.save();
-      ctx.shadowColor = 'rgba(67, 56, 202, 0.22)';
-      ctx.shadowBlur = 84; ctx.shadowOffsetX = 16; ctx.shadowOffsetY = 34;
-      canvasRoundRect(ctx, x + 12, y + 14, w, h, r);
-      const thickEdge = ctx.createLinearGradient(x, y, x + w, y + h);
-      thickEdge.addColorStop(0.0, 'rgba(255, 255, 255, 0.85)');
-      thickEdge.addColorStop(0.35, 'rgba(186, 230, 253, 0.75)');
-      thickEdge.addColorStop(0.70, 'rgba(244, 114, 182, 0.55)');
-      thickEdge.addColorStop(1.0, 'rgba(255, 255, 255, 0.90)');
-      ctx.fillStyle = thickEdge;
+      ctx.shadowColor = 'rgba(59, 130, 246, 0.14)';
+      ctx.shadowBlur = 72; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 26;
+      canvasRoundRect(ctx, x, y, w, h, r);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.18)';
       ctx.fill();
       ctx.restore();
     }
@@ -9146,165 +9365,156 @@ function buildPeshiParchiCanvasDataUrl(t, focusClientName = '') {
     ctx.save();
     canvasRoundRect(ctx, x, y, w, h, r);
     ctx.clip();
-    // 1. Paint refracted backdrop seen right through the glass!
+    // 1. Live refracted pastel backdrop seen right through the glass!
     ctx.drawImage(frostCv, x, y, w, h, x, y, w, h);
-    // 2. Ultra-light transparent glass glaze (14%-22% ONLY so colors shine right through!)
+    // 2. Ultra-transparent clear glass glaze (8%-14% ONLY -> genuine transparent kaanch!)
     ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
     ctx.fillRect(x, y, w, h);
+    if (tintRgba && tintRgba !== 'rgba(255,255,255,0)') {
+      ctx.fillStyle = tintRgba;
+      ctx.fillRect(x, y, w, h);
+    }
 
-    // 3. Crisp Diagonal Mirror-Glass Specular Glint Bands (Signature Real Glass Look!)
+    // 3. Crisp Real-Glass Diagonal Specular Light Reflections
     const sheen = ctx.createLinearGradient(x, y, x + w, y + h);
-    sheen.addColorStop(0.00, 'rgba(255, 255, 255, 0.54)');
-    sheen.addColorStop(0.14, 'rgba(255, 255, 255, 0.04)');
-    sheen.addColorStop(0.32, 'rgba(255, 255, 255, 0.34)');
-    sheen.addColorStop(0.37, 'rgba(255, 255, 255, 0.00)');
-    sheen.addColorStop(0.68, 'rgba(255, 255, 255, 0.02)');
-    sheen.addColorStop(0.80, 'rgba(255, 255, 255, 0.24)');
-    sheen.addColorStop(0.85, 'rgba(255, 255, 255, 0.00)');
-    sheen.addColorStop(1.00, 'rgba(255, 255, 255, 0.22)');
+    sheen.addColorStop(0.00, 'rgba(255, 255, 255, 0.52)');
+    sheen.addColorStop(0.16, 'rgba(255, 255, 255, 0.04)');
+    sheen.addColorStop(0.36, 'rgba(255, 255, 255, 0.30)');
+    sheen.addColorStop(0.41, 'rgba(255, 255, 255, 0.00)');
+    sheen.addColorStop(0.74, 'rgba(255, 255, 255, 0.02)');
+    sheen.addColorStop(0.84, 'rgba(255, 255, 255, 0.24)');
+    sheen.addColorStop(0.90, 'rgba(255, 255, 255, 0.00)');
+    sheen.addColorStop(1.00, 'rgba(255, 255, 255, 0.26)');
     ctx.fillStyle = sheen;
     ctx.fillRect(x, y, w, h);
 
-    // 4. Razor-thin top glass rim light reflection
-    const topLip = ctx.createLinearGradient(x, y, x, y + 34);
-    topLip.addColorStop(0, 'rgba(255, 255, 255, 0.62)');
+    // 4. Top Glossy Curved Rim Light (Physical Cut-Glass Bevel)
+    const topLip = ctx.createLinearGradient(x, y, x, y + 36);
+    topLip.addColorStop(0, 'rgba(255, 255, 255, 0.72)');
     topLip.addColorStop(1, 'rgba(255, 255, 255, 0.00)');
     ctx.fillStyle = topLip;
-    ctx.fillRect(x, y, w, 34);
+    ctx.fillRect(x, y, w, 36);
     ctx.restore();
 
-    // 5. Crisp Specular Crystal Border Edge
+    // 5. Crisp Luminous White Outer Rim + Delicate Pastel Inner Bevel
     canvasRoundRect(ctx, x, y, w, h, r);
-    ctx.strokeStyle = rimCol;
-    ctx.lineWidth = isMainSlab ? 5.5 : 3;
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.97)';
+    ctx.lineWidth = isMainSlab ? 5.5 : 3.2;
+    ctx.stroke();
+
+    canvasRoundRect(ctx, x + 4, y + 4, w - 8, h - 8, Math.max(12, r - 4));
+    ctx.strokeStyle = 'rgba(186, 230, 253, 0.42)';
+    ctx.lineWidth = 1.6;
     ctx.stroke();
   };
 
-  // Subtle white crystal halo behind dark ink so text written on clear glass is 100% razor-sharp!
+  // Soft white crystal halo behind text so writing on transparent glass stays effortlessly crisp!
   const setGlassInkGlow = (on) => {
-    ctx.shadowColor = on ? 'rgba(255, 255, 255, 0.88)' : 'transparent';
-    ctx.shadowBlur = on ? 12 : 0;
+    ctx.shadowColor = on ? 'rgba(255, 255, 255, 0.94)' : 'transparent';
+    ctx.shadowBlur = on ? 14 : 0;
     ctx.shadowOffsetY = 0;
   };
 
-  // STEP 3: FLOATING ULTRA-CLEAR CRYSTAL GLASS SHEET (ONLY 14% GLAZE — GENUINE KAANCH!)
-  const gx = 68, gy = 68, gw = W - 136, gh = H - 136, gr = 66;
-  drawClearCrystalGlass(gx, gy, gw, gh, gr, 0.14, 'rgba(255, 255, 255, 0.98)', true);
+  // STEP 3: FLOATING ULTRA-TRANSPARENT OUTER CRYSTAL GLASS SHEET (r = 84 • ONLY 8% GLAZE!)
+  const gx = 62, gy = 62, gw = W - 124, gh = H - 124, gr = 84;
+  drawUltraClearGlass(gx, gy, gw, gh, gr, 0.08, 'rgba(255,255,255,0)', true);
 
-  // Subtle Iridescent Prismatic Inner Hairline Edge
-  canvasRoundRect(ctx, gx + 15, gy + 15, gw - 30, gh - 30, gr - 14);
+  // Delicate Pastel Prismatic Inner Rim (All 4 Corners Rounded r = 70)
+  canvasRoundRect(ctx, gx + 16, gy + 16, gw - 32, gh - 32, gr - 14);
   const irid = ctx.createLinearGradient(gx, gy, gx + gw, gy + gh);
-  irid.addColorStop(0.0, 'rgba(255, 255, 255, 0.95)');
-  irid.addColorStop(0.3, 'rgba(56, 189, 248, 0.65)');
-  irid.addColorStop(0.65, 'rgba(236, 72, 153, 0.55)');
-  irid.addColorStop(1.0, 'rgba(16, 185, 129, 0.65)');
+  irid.addColorStop(0.0, 'rgba(255, 255, 255, 0.96)');
+  irid.addColorStop(0.32, 'rgba(125, 211, 252, 0.62)');
+  irid.addColorStop(0.66, 'rgba(244, 114, 182, 0.44)');
+  irid.addColorStop(1.0, 'rgba(110, 231, 183, 0.56)');
   ctx.strokeStyle = irid; ctx.lineWidth = 2.6; ctx.stroke();
 
-  // STEP 4: CRYSTAL-CLEAR ETCHED HEADER PANE (20% CLEAR GLASS)
-  drawClearCrystalGlass(118, 122, W - 236, 304, 38, 0.20, 'rgba(255, 255, 255, 0.96)');
+  // STEP 4: LIGHT CRYSTAL GLASS HEADER PANE (r = 46 • ZERO DARK!)
+  drawUltraClearGlass(116, 118, W - 232, 306, 46, 0.12, 'rgba(240, 249, 255, 0.18)');
 
-  // Jewel-Like Translucent Sapphire-Violet Emblem
+  // Translucent Frosted Crystal Rounded Emblem Badge (r = 48 • LIGHT ICE GLASS!)
+  drawUltraClearGlass(156, 162, 194, 216, 48, 0.24, 'rgba(224, 242, 254, 0.30)');
   ctx.save();
-  ctx.translate(160, 166);
-  ctx.shadowColor = 'rgba(67, 56, 202, 0.28)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 10;
-  ctx.beginPath();
-  ctx.moveTo(92, 8); ctx.lineTo(172, 36); ctx.lineTo(172, 102);
-  ctx.quadraticCurveTo(172, 170, 92, 204); ctx.quadraticCurveTo(12, 170, 12, 102);
-  ctx.lineTo(12, 36); ctx.closePath();
-  const shGrad = ctx.createLinearGradient(0, 0, 184, 204);
-  shGrad.addColorStop(0, 'rgba(67, 56, 202, 0.88)'); shGrad.addColorStop(0.55, 'rgba(14, 165, 233, 0.84)'); shGrad.addColorStop(1, 'rgba(236, 72, 153, 0.84)');
-  ctx.fillStyle = shGrad; ctx.fill();
-  ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
-  ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 6; ctx.stroke();
-  ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 6.5; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.moveTo(92, 46); ctx.lineTo(92, 156); ctx.moveTo(50, 72); ctx.lineTo(134, 72); ctx.moveTo(64, 156); ctx.lineTo(120, 156); ctx.stroke();
-  ctx.fillStyle = '#FEF08A'; ctx.beginPath(); ctx.arc(92, 40, 9, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = '#FEF08A'; ctx.lineWidth = 4.5;
-  ctx.beginPath(); ctx.moveTo(50, 72); ctx.lineTo(34, 114); ctx.lineTo(66, 114); ctx.closePath(); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(134, 72); ctx.lineTo(118, 114); ctx.lineTo(150, 114); ctx.closePath(); ctx.stroke();
+  ctx.translate(160, 168);
+  ctx.strokeStyle = '#2563EB'; ctx.lineWidth = 6.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(93, 44); ctx.lineTo(93, 158); ctx.moveTo(50, 72); ctx.lineTo(136, 72); ctx.moveTo(64, 158); ctx.lineTo(122, 158); ctx.stroke();
+  ctx.fillStyle = '#0EA5E9'; ctx.beginPath(); ctx.arc(93, 38, 9, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#0EA5E9'; ctx.lineWidth = 4.5;
+  ctx.beginPath(); ctx.moveTo(50, 72); ctx.lineTo(34, 116); ctx.lineTo(66, 116); ctx.closePath(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(136, 72); ctx.lineTo(120, 116); ctx.lineTo(152, 116); ctx.closePath(); ctx.stroke();
   ctx.restore();
 
   setGlassInkGlow(true);
-  ctx.fillStyle = '#0B1026';
+  ctx.fillStyle = '#1E3A8A';
   ctx.font = `800 72px ${F}`;
-  canvasFitFillText(ctx, isIndependentChamber() ? (settings.brandName && settings.brandName !== 'ASR Smart Junior' ? settings.brandName : (settings.vcAdvName || 'ADVOCATE CHAMBER')).toUpperCase() : 'RAJVARDHAN & ASSOCIATES', 380, 234, 1620, 72, 42, '800', F);
+  canvasFitFillText(ctx, isIndependentChamber() ? (settings.brandName && settings.brandName !== 'ASR Smart Junior' ? settings.brandName : (settings.vcAdvName || 'ADVOCATE CHAMBER')).toUpperCase() : 'RAJVARDHAN & ASSOCIATES', 382, 232, 1620, 72, 42, '800', F);
 
-  ctx.fillStyle = '#312E81';
+  ctx.fillStyle = '#475569';
   ctx.font = `700 30px ${F}`;
-  ctx.fillText('ADVOCATES & LEGAL CONSULTANTS   •   MUZAFFARNAGAR & JANSATH', 380, 290);
+  ctx.fillText('ADVOCATES & LEGAL CONSULTANTS   •   MUZAFFARNAGAR & JANSATH', 382, 288);
   setGlassInkGlow(false);
 
-  canvasRoundRect(ctx, 380, 326, 870, 64, 32);
-  const pillGrad = ctx.createLinearGradient(380, 326, 1250, 390);
-  pillGrad.addColorStop(0, 'rgba(67, 56, 202, 0.86)'); pillGrad.addColorStop(0.55, 'rgba(14, 165, 233, 0.84)'); pillGrad.addColorStop(1, 'rgba(236, 72, 153, 0.86)');
-  ctx.fillStyle = pillGrad; ctx.fill();
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.90)'; ctx.lineWidth = 2.5; ctx.stroke();
-  ctx.fillStyle = '#FFFFFF'; ctx.font = `700 30px ${F}`;
-  ctx.fillText('✦ अधिकृत पेशी पर्ची  •  CRYSTAL GLASS PASS', 422, 369);
+  // Light Frosted Capsule Pill (NO DARK FILL — PURE LIGHT CRYSTAL GLASS!)
+  drawUltraClearGlass(382, 324, 880, 68, 34, 0.28, 'rgba(224, 242, 254, 0.34)');
+  setGlassInkGlow(true);
+  ctx.fillStyle = '#1D4ED8'; ctx.font = `800 30px ${F}`;
+  ctx.fillText('✦ अधिकृत पेशी पर्ची  •  CRYSTAL GLASS PASS', 424, 368);
+  setGlassInkGlow(false);
 
-  canvasRoundRect(ctx, W - 470, 326, 314, 64, 20);
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.42)'; ctx.fill();
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)'; ctx.lineWidth = 2.8; ctx.stroke();
-  ctx.fillStyle = '#1E1B4B'; ctx.font = 'bold 31px monospace'; ctx.textAlign = 'center';
-  ctx.fillText(serialId, W - 313, 369);
+  // Fully Rounded Serial Capsule (r = 34)
+  drawUltraClearGlass(W - 470, 324, 314, 68, 34, 0.26, 'rgba(243, 232, 255, 0.30)');
+  setGlassInkGlow(true);
+  ctx.fillStyle = '#334155'; ctx.font = 'bold 31px monospace'; ctx.textAlign = 'center';
+  ctx.fillText(serialId, W - 313, 368);
   ctx.textAlign = 'left';
+  setGlassInkGlow(false);
 
-  // STEP 5: TRANSPARENT HERO DATE GLASS DECK + QR (20% CLEAR GLASS)
-  drawClearCrystalGlass(118, 462, W - 236, 420, 40, 0.20, 'rgba(255, 255, 255, 0.96)');
+  // STEP 5: ULTRA-TRANSPARENT HERO DATE GLASS DECK + ROUNDED QR (r = 48 • ZERO DARK!)
+  drawUltraClearGlass(116, 456, W - 232, 428, 48, 0.11, 'rgba(255, 255, 255, 0.08)');
 
-  // Translucent Prismatic Jewel Date Cube
-  ctx.save();
-  ctx.shadowColor = 'rgba(67, 56, 202, 0.24)'; ctx.shadowBlur = 32; ctx.shadowOffsetY = 12;
-  canvasRoundRect(ctx, 158, 500, 388, 344, 34);
-  const dtGrad = ctx.createLinearGradient(158, 500, 546, 844);
-  dtGrad.addColorStop(0, 'rgba(67, 56, 202, 0.78)');
-  dtGrad.addColorStop(0.55, 'rgba(14, 165, 233, 0.74)');
-  dtGrad.addColorStop(1, 'rgba(236, 72, 153, 0.74)');
-  ctx.fillStyle = dtGrad; ctx.fill();
-  ctx.restore();
-  canvasRoundRect(ctx, 158, 500, 388, 344, 34);
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)'; ctx.lineWidth = 4; ctx.stroke();
-
+  // Luminous Light Ice-Crystal Date Card (r = 46 • LIGHT PASTEL GLASS — ZERO DARK BLUE!)
+  drawUltraClearGlass(156, 496, 392, 348, 46, 0.28, 'rgba(224, 242, 254, 0.34)');
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#F0F9FF'; ctx.font = `700 38px ${F}`;
-  ctx.fillText(`${HI_MONTHS_APP[dObj.getMonth()]} ${dObj.getFullYear()}`, 352, 564);
-  ctx.fillStyle = '#FFFFFF'; ctx.font = `800 162px ${F}`;
-  ctx.fillText(String(dObj.getDate()), 352, 722);
-  canvasRoundRect(ctx, 198, 752, 308, 60, 30);
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.26)'; ctx.fill();
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)'; ctx.lineWidth = 2; ctx.stroke();
-  ctx.fillStyle = '#FFFFFF'; ctx.font = `700 35px ${F}`;
-  ctx.fillText(HI_DAYS_APP[dObj.getDay()], 352, 794);
+  setGlassInkGlow(true);
+  ctx.fillStyle = '#2563EB'; ctx.font = `800 38px ${F}`;
+  ctx.fillText(`${HI_MONTHS_APP[dObj.getMonth()]} ${dObj.getFullYear()}`, 352, 562);
+  ctx.fillStyle = '#1E3A8A'; ctx.font = `800 162px ${F}`;
+  ctx.fillText(String(dObj.getDate()), 352, 720);
+  setGlassInkGlow(false);
+
+  // Fully Rounded Day Capsule inside Date Card (r = 30)
+  drawUltraClearGlass(198, 750, 308, 62, 31, 0.34, 'rgba(236, 253, 245, 0.42)');
+  ctx.fillStyle = '#0F766E'; ctx.font = `800 35px ${F}`;
+  ctx.fillText(HI_DAYS_APP[dObj.getDay()], 352, 793);
   ctx.textAlign = 'left';
 
   setGlassInkGlow(true);
-  ctx.fillStyle = '#3730A3'; ctx.font = `800 30px ${F}`;
+  ctx.fillStyle = '#2563EB'; ctx.font = `800 30px ${F}`;
   ctx.fillText('आगामी नियत तिथि  •  NEXT HEARING DATE', 590, 558);
 
-  ctx.fillStyle = '#070B1E';
-  canvasFitFillText(ctx, t.title || 'Court Case', 590, 650, 990, 66, 38, '800', F);
+  ctx.fillStyle = '#0F172A';
+  canvasFitFillText(ctx, t.title || 'Court Case', 590, 648, 990, 66, 38, '800', F);
   setGlassInkGlow(false);
 
-  canvasRoundRect(ctx, 590, 686, 792, 72, 22);
-  ctx.fillStyle = 'rgba(209, 250, 229, 0.56)'; ctx.fill();
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)'; ctx.lineWidth = 2.6; ctx.stroke();
-  ctx.fillStyle = '#064E3B'; ctx.font = `800 35px ${F}`;
-  ctx.fillText(`⏰ चैंबर उपस्थिति समय: प्रातः ${formatTime12(t.time || '10:30')}`, 622, 734);
-
+  // Fully Rounded Mint-Glass Time Capsule (r = 36)
+  drawUltraClearGlass(590, 686, 796, 74, 37, 0.24, 'rgba(209, 250, 229, 0.36)');
   setGlassInkGlow(true);
-  ctx.fillStyle = '#1E1B4B'; ctx.font = `800 36px ${F}`;
-  ctx.fillText(`📅 ${niceHindiFullDate(t.date)}`, 590, 820);
+  ctx.fillStyle = '#065F46'; ctx.font = `800 34px ${F}`;
+  ctx.fillText(`⏰ चैंबर उपस्थिति समय: प्रातः ${formatTime12(t.time || '10:30')}`, 626, 735);
+
+  ctx.fillStyle = '#1E3A8A'; ctx.font = `800 36px ${F}`;
+  ctx.fillText(`📅 ${niceHindiFullDate(t.date)}`, 590, 822);
   setGlassInkGlow(false);
 
+  // Rounded Crystal QR Frame (r = 42)
   const qrLink = getLivePortalLinkForCase(t, true) || `BEGIN:VCARD\nVERSION:3.0\nFN:${settings.vcAdvName || 'Adv. Ankur S. Rajvardhan'}\nORG:Rajvardhan & Associates\n${settings.vcPhone ? 'TEL:' + settings.vcPhone + '\n' : ''}END:VCARD`;
-  drawOfflineQrOnCanvas(ctx, qrLink, W - 462, 506, 302);
+  drawOfflineQrOnCanvas(ctx, qrLink, W - 462, 502, 304);
   setGlassInkGlow(true);
-  ctx.fillStyle = '#312E81'; ctx.font = `800 24px ${F}`; ctx.textAlign = 'center';
-  ctx.fillText('SCAN LIVE PORTAL', W - 311, 842);
+  ctx.fillStyle = '#2563EB'; ctx.font = `800 24px ${F}`; ctx.textAlign = 'center';
+  ctx.fillText('SCAN LIVE PORTAL', W - 310, 844);
   ctx.textAlign = 'left';
   setGlassInkGlow(false);
 
-  // STEP 6: 6 ULTRA-CLEAR ETCHED GLASS TILES (ONLY 18% GLAZE -> COLORFUL PRISMS SHINE RIGHT BEHIND THE TEXT!)
+  // STEP 6: 6 ULTRA-TRANSPARENT LIGHT GLASS TILES (r = 42 ON ALL 4 CORNERS • ONLY 10% GLAZE!)
   const allContacts = getAllCaseClientContacts(t);
   const clientDisp = focusClientName
     ? focusClientName
@@ -9316,91 +9526,92 @@ function buildPeshiParchiCanvasDataUrl(t, focusClientName = '') {
   const secValText = t.section ? (secConv ? `${t.section}  [⇄ ${secConv.compactBadge}]` : t.section) : 'पत्रावली अनुसार';
 
   const specs = [
-    ['माननीय न्यायालय  (HON\'BLE COURT)', t.court || '-', '#1D4ED8'],
-    ['मुकदमा सं. / CNR  (CASE NUMBER)', t.caseNo || '-', '#6D28D9'],
-    ['संबंधित धारा  (UNDER SECTION)', secValText, '#C2410C'],
-    ['थाना व अपराध सं.  (PS / CRIME NO.)', [t.policeStation, t.crimeNo ? 'Cr. ' + t.crimeNo : ''].filter(Boolean).join(' • ') || '-', '#047857'],
-    ['वर्तमान स्तर  (HEARING STAGE)', t.stage || 'पेशी / सुनवाई', '#0369A1'],
-    ['पक्षकार / मुवक्किल  (CLIENT)', clientDisp, '#BE185D']
+    ['माननीय न्यायालय  (HON\'BLE COURT)', t.court || '-', '#2563EB', 'rgba(224, 242, 254, 0.16)'],
+    ['मुकदमा सं. / CNR  (CASE NUMBER)', t.caseNo || '-', '#7C3AED', 'rgba(243, 232, 255, 0.16)'],
+    ['संबंधित धारा  (UNDER SECTION)', secValText, '#C2410C', 'rgba(255, 237, 213, 0.18)'],
+    ['थाना व अपराध सं.  (PS / CRIME NO.)', [t.policeStation, t.crimeNo ? 'Cr. ' + t.crimeNo : ''].filter(Boolean).join(' • ') || '-', '#047857', 'rgba(209, 250, 229, 0.16)'],
+    ['वर्तमान स्तर  (HEARING STAGE)', t.stage || 'पेशी / सुनवाई', '#0284C7', 'rgba(224, 242, 254, 0.16)'],
+    ['पक्षकार / मुवक्किल  (CLIENT)', clientDisp, '#BE185D', 'rgba(252, 231, 243, 0.18)']
   ];
 
   let sy = 918;
   for (let i = 0; i < specs.length; i += 2) {
     for (let col = 0; col < 2; col++) {
-      const [lbl, val, accent] = specs[i + col];
-      const bx = col === 0 ? 118 : 1098;
-      const bw = 944, bh = 206;
-      drawClearCrystalGlass(bx, sy, bw, bh, 32, 0.18, 'rgba(255, 255, 255, 0.94)');
+      const [lbl, val, accent, tint] = specs[i + col];
+      const bx = col === 0 ? 116 : 1098;
+      const bw = 946, bh = 206;
+      drawUltraClearGlass(bx, sy, bw, bh, 42, 0.10, tint);
 
-      canvasRoundRect(ctx, bx + 24, sy + 34, 10, bh - 68, 5);
-      ctx.fillStyle = accent; ctx.fill();
+      // Soft Rounded Vertical Accent Capsule
+      canvasRoundRect(ctx, bx + 28, sy + 38, 12, bh - 76, 6);
+      ctx.fillStyle = accent; ctx.globalAlpha = 0.72; ctx.fill(); ctx.globalAlpha = 1;
 
       setGlassInkGlow(true);
       ctx.fillStyle = accent; ctx.font = `800 29px ${F}`;
-      ctx.fillText(lbl, bx + 56, sy + 76);
+      ctx.fillText(lbl, bx + 60, sy + 78);
 
-      ctx.fillStyle = '#070B1E';
-      canvasFitFillText(ctx, val, bx + 56, sy + 156, bw - 88, 46, 29, '800', F);
+      ctx.fillStyle = '#0F172A';
+      canvasFitFillText(ctx, val, bx + 60, sy + 156, bw - 92, 46, 29, '800', F);
       setGlassInkGlow(false);
     }
     sy += 232;
   }
 
-  // STEP 7: LAST ORDER SUMMARY CLEAR GLASS STRIP
+  // STEP 7: LAST ORDER SUMMARY ROUNDED CLEAR GLASS STRIP (r = 38)
   if (t.lastOrderSummary) {
-    drawClearCrystalGlass(118, sy, W - 236, 146, 30, 0.22, 'rgba(255, 255, 255, 0.95)');
+    drawUltraClearGlass(116, sy, W - 232, 146, 38, 0.12, 'rgba(209, 250, 229, 0.18)');
     setGlassInkGlow(true);
     ctx.fillStyle = '#047857'; ctx.font = `800 29px ${F}`;
-    ctx.fillText('📋 अंतिम कार्यवाही / आदेश सारांश (LAST ORDER SUMMARY):', 162, sy + 58);
-    ctx.fillStyle = '#070B1E';
-    canvasFitFillText(ctx, t.lastOrderSummary, 162, sy + 114, W - 324, 36, 25, '700', F);
+    ctx.fillText('📋 अंतिम कार्यवाही / आदेश सारांश (LAST ORDER SUMMARY):', 164, sy + 58);
+    ctx.fillStyle = '#0F172A';
+    canvasFitFillText(ctx, t.lastOrderSummary, 164, sy + 114, W - 328, 36, 25, '700', F);
     setGlassInkGlow(false);
     sy += 172;
   }
 
-  // STEP 8: MANDATORY INSTRUCTIONS WRITTEN ON CLEAR GLASS (19% GLAZE)
+  // STEP 8: MANDATORY INSTRUCTIONS ROUNDED CLEAR GLASS PANE (r = 44)
   const instH = 346;
-  drawClearCrystalGlass(118, sy, W - 236, instH, 34, 0.19, 'rgba(255, 255, 255, 0.95)');
+  drawUltraClearGlass(116, sy, W - 232, instH, 44, 0.11, 'rgba(240, 249, 255, 0.16)');
   setGlassInkGlow(true);
-  ctx.fillStyle = '#312E81'; ctx.font = `800 34px ${F}`;
-  ctx.fillText('न्यायालय आने हेतु अनिवार्य निर्देश  (MANDATORY COURT INSTRUCTIONS):', 162, sy + 68);
+  ctx.fillStyle = '#1E40AF'; ctx.font = `800 34px ${F}`;
+  ctx.fillText('न्यायालय आने हेतु अनिवार्य निर्देश  (MANDATORY COURT INSTRUCTIONS):', 166, sy + 68);
   setGlassInkGlow(false);
 
   const instRows = [
-    ['1', '#4338CA', 'चैंबर पर पहुँचने का समय प्रातः 10:30 बजे है — समय से पूर्व उपस्थित हों।'],
-    ['2', '#059669', 'अपना मूल आधार कार्ड व मुकदमे से संबंधित समस्त आवश्यक कागजात साथ लाएँ।'],
-    ['3', '#DB2777', 'तारीख से 1 दिन पूर्व अधिवक्ता महोदय से समय व उपस्थिति की पुष्टि कर लें।']
+    ['1', '#3B82F6', 'rgba(219, 234, 254, 0.72)', 'चैंबर पर पहुँचने का समय प्रातः 10:30 बजे है — समय से पूर्व उपस्थित हों।'],
+    ['2', '#059669', 'rgba(209, 250, 229, 0.72)', 'अपना मूल आधार कार्ड व मुकदमे से संबंधित समस्त आवश्यक कागजात साथ लाएँ।'],
+    ['3', '#DB2777', 'rgba(252, 231, 243, 0.72)', 'तारीख से 1 दिन पूर्व अधिवक्ता महोदय से समय व उपस्थिति की पुष्टि कर लें।']
   ];
-  instRows.forEach(([num, col, txt], rIdx) => {
+  instRows.forEach(([num, col, bgC, txt], rIdx) => {
     const ry = sy + 144 + rIdx * 76;
-    ctx.fillStyle = col;
-    ctx.beginPath(); ctx.arc(188, ry - 12, 26, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 3; ctx.stroke();
-    ctx.fillStyle = '#FFFFFF'; ctx.font = `800 29px ${F}`; ctx.textAlign = 'center';
-    ctx.fillText(num, 188, ry - 2);
+    ctx.fillStyle = bgC;
+    ctx.beginPath(); ctx.arc(190, ry - 12, 27, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 3.5; ctx.stroke();
+    ctx.fillStyle = col; ctx.font = `800 30px ${F}`; ctx.textAlign = 'center';
+    ctx.fillText(num, 190, ry - 2);
     ctx.textAlign = 'left';
     setGlassInkGlow(true);
-    ctx.fillStyle = '#0B1026';
-    canvasFitFillText(ctx, txt, 234, ry, W - 360, 36, 26, '700', F);
+    ctx.fillStyle = '#1E293B';
+    canvasFitFillText(ctx, txt, 238, ry, W - 364, 36, 26, '700', F);
     setGlassInkGlow(false);
   });
 
-  // STEP 9: VERIFIED DIGITAL SIGNATURE CRYSTAL SEAL (22% CLEAR GLASS)
+  // STEP 9: VERIFIED DIGITAL SIGNATURE ROUNDED CRYSTAL PANE (r = 44 • LIGHT MINT-SKY GLASS!)
   const sigY = Math.max(sy + instH + 28, H - 636);
   const sigH = 334;
-  drawClearCrystalGlass(118, sigY, W - 236, sigH, 34, 0.22, 'rgba(255, 255, 255, 0.96)');
+  drawUltraClearGlass(116, sigY, W - 232, sigH, 44, 0.13, 'rgba(236, 253, 245, 0.22)');
 
   ctx.save();
   ctx.translate(256, sigY + 124);
-  ctx.fillStyle = 'rgba(16, 185, 129, 0.22)';
-  ctx.beginPath(); ctx.arc(0, 0, 80, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = '#059669'; ctx.lineWidth = 6; ctx.stroke();
-  ctx.strokeStyle = '#047857'; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  ctx.beginPath(); ctx.moveTo(-34, 4); ctx.lineTo(-10, 28); ctx.lineTo(38, -26); ctx.stroke();
+  ctx.fillStyle = 'rgba(209, 250, 229, 0.62)';
+  ctx.beginPath(); ctx.arc(0, 0, 78, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 5; ctx.stroke();
+  ctx.strokeStyle = '#059669'; ctx.lineWidth = 11; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(-32, 4); ctx.lineTo(-10, 26); ctx.lineTo(36, -24); ctx.stroke();
   ctx.restore();
 
   ctx.save();
-  ctx.strokeStyle = 'rgba(55, 48, 163, 0.62)';
+  ctx.strokeStyle = 'rgba(37, 99, 235, 0.56)';
   ctx.lineWidth = 5; ctx.lineCap = 'round';
   ctx.beginPath();
   ctx.moveTo(1532, sigY + 156);
@@ -9417,27 +9628,28 @@ function buildPeshiParchiCanvasDataUrl(t, focusClientName = '') {
   ctx.fillStyle = '#047857'; ctx.font = `800 30px ${F}`;
   ctx.fillText(`✔ DIGITALLY VERIFIED & AUTHENTICATED   |   ${authHash}`, 376, sigY + 72);
 
-  ctx.fillStyle = '#070B1E';
+  ctx.fillStyle = '#0F172A';
   canvasFitFillText(ctx, signedByLine, 376, sigY + 144, 1130, 50, 34, '800', F);
 
-  ctx.fillStyle = '#312E81'; ctx.font = `700 28px ${F}`;
+  ctx.fillStyle = '#334155'; ctx.font = `700 28px ${F}`;
   ctx.fillText(`${isIndependentChamber() ? (settings.vcRole || 'Advocate Chamber') : 'Managing Partner • Rajvardhan & Associates'}   |   ${stampIst}`, 376, sigY + 200);
   setGlassInkGlow(false);
 
-  canvasRoundRect(ctx, 156, sigY + 234, W - 312, 72, 18);
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.42)'; ctx.fill();
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.90)'; ctx.lineWidth = 2.4; ctx.stroke();
-  ctx.fillStyle = '#0F172A'; ctx.font = `700 29px ${F}`; ctx.textAlign = 'center';
+  // Fully Rounded Disclaimer Capsule (r = 36)
+  drawUltraClearGlass(156, sigY + 234, W - 312, 72, 36, 0.22, 'rgba(255, 255, 255, 0.16)');
+  setGlassInkGlow(true);
+  ctx.fillStyle = '#1E293B'; ctx.font = `700 29px ${F}`; ctx.textAlign = 'center';
   ctx.fillText('This is a system-generated Official Hearing Slip (Peshi Parchi). No physical signature is required.', W / 2, sigY + 280);
   ctx.textAlign = 'left';
+  setGlassInkGlow(false);
 
-  // STEP 10: TRANSPARENT CRYSTAL FOOTER PLATE (24% CLEAR GLASS)
-  drawClearCrystalGlass(118, H - 270, W - 236, 150, 32, 0.24, 'rgba(255, 255, 255, 0.96)');
+  // STEP 10: ULTRA-TRANSPARENT ROUNDED CRYSTAL FOOTER PLATE (r = 44)
+  drawUltraClearGlass(116, H - 270, W - 232, 150, 44, 0.14, 'rgba(243, 232, 255, 0.16)');
   setGlassInkGlow(true);
-  ctx.fillStyle = '#0B1026'; ctx.font = `800 38px ${F}`;
-  ctx.fillText(`${settings.vcAdvName || 'Adv. Ankur S. Rajvardhan'}${settings.vcPhone ? '   •   📞 ' + settings.vcPhone : ''}`, 166, H - 196);
-  ctx.fillStyle = '#312E81'; ctx.font = `700 31px ${F}`;
-  ctx.fillText(settings.vcAddr && !/District & Sessions Court, Muzaffarnagar & Jansath/i.test(settings.vcAddr) ? `कार्यालय: ${settings.vcAddr}` : 'कार्यालय: 28, गुरु नानक मार्केट, मेन बाज़ार, जानसठ, जिला मुज़फ्फरनगर (उत्तर प्रदेश)', 166, H - 144);
+  ctx.fillStyle = '#1E3A8A'; ctx.font = `800 38px ${F}`;
+  ctx.fillText(`${settings.vcAdvName || 'Adv. Ankur S. Rajvardhan'}${settings.vcPhone ? '   •   📞 ' + settings.vcPhone : ''}`, 168, H - 196);
+  ctx.fillStyle = '#334155'; ctx.font = `700 31px ${F}`;
+  ctx.fillText(settings.vcAddr && !/District & Sessions Court, Muzaffarnagar & Jansath/i.test(settings.vcAddr) ? `कार्यालय: ${settings.vcAddr}` : 'कार्यालय: 28, गुरु नानक मार्केट, मेन बाज़ार, जानसठ, जिला मुज़फ्फरनगर (उत्तर प्रदेश)', 168, H - 144);
   setGlassInkGlow(false);
 
   return cv.toDataURL('image/png');
@@ -9449,10 +9661,10 @@ function getLivePortalLinkForCase(t, autoOpenParchi = false) {
   const pFlag = autoOpenParchi ? '&parchi=1' : '';
   if (t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
     const pf = clientPortfolios[t.portfolioKey];
-    return `${base}client.html?v=39&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
+    return `${base}client.html?v=40&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
   }
   if (t.clientGistId && t.channelId && t.encKey) {
-    return `${base}client.html?v=39&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
+    return `${base}client.html?v=40&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
   }
   if (t.clientShareUrl) return t.clientShareUrl;
   return '';
@@ -9767,7 +9979,7 @@ function openEditFromPeshiParchi() {
 
 
 // ============================================================================
-// 24. v39.0 PRACTICAL INDIAN TRIAL-COURT TOOLS (1-TAP HINDI DRAFTS & MUNSHI LIST)
+// 24. v40.0 PRACTICAL INDIAN TRIAL-COURT TOOLS (1-TAP HINDI DRAFTS & MUNSHI LIST)
 // ============================================================================
 function buildCourtApplicationDraftText(t, kind = 'haziri', customReason = '') {
   const courtName = (t && t.court) ? t.court : 'मुख्य न्यायिक मजिस्ट्रेट (CJM), मुज़फ्फरनगर';

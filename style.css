@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ASR SMART JUNIOR — WORLD-CLASS 3D ENTERPRISE DESIGN SYSTEM (v39.0)
+   ASR SMART JUNIOR — WORLD-CLASS 3D ENTERPRISE DESIGN SYSTEM (v40.0)
    Creation Of Rajvardhan And Associates
    - 5 Curated Themes (2 Positive Light + 3 Luxury Dark)
    - Subtle GPU Liquid Aurora Moving Ambient Background
@@ -924,7 +924,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v39.0 QUANTUM CHAMBER OS — NEXT-GEN SPATIAL GLASS, TELEMETRY & FEE BADGES
+   v40.0 QUANTUM CHAMBER OS — NEXT-GEN SPATIAL GLASS, TELEMETRY & FEE BADGES
    ========================================================================== */
 .cmd-telemetry-bar {
   display: flex;
@@ -1030,7 +1030,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v39.0 SOVEREIGN QUANTUM OS — SEPARATED SEARCH vs AI, MULTI-CASE & 20-ACCUSED
+   v40.0 SOVEREIGN QUANTUM OS — SEPARATED SEARCH vs AI, MULTI-CASE & 20-ACCUSED
    ========================================================================== */
 .ai-launch-pill {
   border: none;
@@ -1174,7 +1174,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v39.0 CLARITY & ANALYTICS EDITION — CLEAN TODAY LIST, 7-DAY DATE GROUPS & STATS
+   v40.0 CLARITY & ANALYTICS EDITION — CLEAN TODAY LIST, 7-DAY DATE GROUPS & STATS
    ========================================================================== */
 .today-hero-card {
   border: 1.5px solid var(--primary);
@@ -1280,7 +1280,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v39.0 MASTER EDITION — VOICE NOTES, TRASH, WITNESSES, ANALYTICS & COURT SORT
+   v40.0 MASTER EDITION — VOICE NOTES, TRASH, WITNESSES, ANALYTICS & COURT SORT
    ========================================================================== */
 .court-group-box {
   border: 1px solid var(--border);
@@ -1430,7 +1430,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 }
 
 /* ==========================================================================
-   v39.0 ULTRA-CLARITY EDITION — HOME STATS TAB, READABLE TYPOGRAPHY & LIVE NOTIF BAR
+   v40.0 ULTRA-CLARITY EDITION — HOME STATS TAB, READABLE TYPOGRAPHY & LIVE NOTIF BAR
    ========================================================================== */
 .home-mode-bar {
   display: grid;
@@ -1550,7 +1550,7 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
 .live-feed-item:last-child { border-bottom: none; }
 
 /* ==========================================================================
-   v39.0 ASSOCIATE ADVOCATE RBAC SYSTEM (10+ ASSOCIATES • 26 GRANULAR RIGHTS)
+   v40.0 ASSOCIATE ADVOCATE RBAC SYSTEM (10+ ASSOCIATES • 26 GRANULAR RIGHTS)
    ========================================================================== */
 body.assoc-mode .master-owner-only { display: none !important; }
 body.assoc-mode:not(.indep-chamber) .principal-only { display: none !important; }
@@ -1747,7 +1747,7 @@ body.assoc-mode .assoc-session-bar { display: flex; }
 }
 
 /* ==========================================================================
-   v39.0 UNIFIED PERMANENT STATISTICS HUB (MASTER + ASSOCIATES + CLIENTS)
+   v40.0 UNIFIED PERMANENT STATISTICS HUB (MASTER + ASSOCIATES + CLIENTS)
    ========================================================================== */
 .stats-actor-bar {
   display: flex;
@@ -1798,7 +1798,7 @@ body.assoc-mode .assoc-session-bar { display: flex; }
 .perm-feed-row:last-child { border-bottom: none; }
 
 /* ==========================================================================
-   v39.0 APEX QUANTUM — INTERNATIONAL COMPACT CASE LIST, INSTANT SEARCH & PESHI PARCHI
+   v40.0 APEX QUANTUM — INTERNATIONAL COMPACT CASE LIST, INSTANT SEARCH & PESHI PARCHI
    ========================================================================== */
 body::before {
   content: '';
@@ -2116,7 +2116,7 @@ mark.srch-hl {
 
 
 /* ==========================================================================
-   v39.0 HIGH-TECH COLORFUL PESHI PARCHI DISPATCH & NEXT-DAY HOME WA CONTROLS
+   v40.0 HIGH-TECH COLORFUL PESHI PARCHI DISPATCH & NEXT-DAY HOME WA CONTROLS
    ========================================================================== */
 .tmrw-day-block {
   border: 1.5px solid var(--primary) !important;
@@ -2170,7 +2170,7 @@ mark.srch-hl {
 
 
 /* ==========================================================================
-   v39.0 TRUE ARCHITECTURAL GLASS ENGINE, 3-COLUMN STATS & DISPOSAL BADGES
+   v40.0 TRUE ARCHITECTURAL GLASS ENGINE, 3-COLUMN STATS & DISPOSAL BADGES
    ========================================================================== */
 body {
   background-image: var(--bg-grad);
@@ -2364,7 +2364,7 @@ body.theme-nebula .disposal-pill {
 }
 
 /* ==========================================================================
-   v39.0 1-CLICK KEYBOARD CHAT SHEET (100dvh), AI SMART ACTION CARDS & 3D GLASS
+   v40.0 1-CLICK KEYBOARD CHAT SHEET (100dvh), AI SMART ACTION CARDS & 3D GLASS
    ========================================================================== */
 .chat-sheet-bg {
   z-index: 95 !important;
@@ -2443,7 +2443,7 @@ body.theme-nebula .disposal-pill {
 }
 
 /* ==========================================================================
-   v39.0 AI BRAIN TELEMETRY STRIP, COURT DRAFTS SHEET & KEYBOARD-PROOF CHAT
+   v40.0 AI BRAIN TELEMETRY STRIP, COURT DRAFTS SHEET & KEYBOARD-PROOF CHAT
    ========================================================================== */
 .ai-brain-strip {
   display: flex;
@@ -2499,7 +2499,7 @@ body.theme-nebula .disposal-pill {
 .days-left-badge.calm   { background: var(--ok-bg); color: var(--ok-text); }
 
 /* ==========================================================================
-   v39.0 LIVE BNS↔IPC & BNSS↔CrPC SERIAL CONVERTER BADGES + IME-SAFE CHAT UI
+   v40.0 LIVE BNS↔IPC & BNSS↔CrPC SERIAL CONVERTER BADGES + IME-SAFE CHAT UI
    ========================================================================== */
 .sec-conv-box {
   display: none;
@@ -2584,7 +2584,7 @@ body.theme-nebula .disposal-pill {
 }
 
 /* ==========================================================================
-   v39.0 REAL LIQUID CRYSTAL GLASS OPTICS + ULTRA-COMPACT CASES TABLE VIEW
+   v40.0 REAL LIQUID CRYSTAL GLASS OPTICS + ULTRA-COMPACT CASES TABLE VIEW
    ========================================================================== */
 /* Crisp geometric architectural glass facet lines behind the cards so REAL glass refraction is immediately visible! */
 body::after {
@@ -2732,7 +2732,7 @@ body::after {
 }
 
 /* ==========================================================================
-   v39.0 GLOBAL DYNAMIC 5-FONT SYSTEM + ZERO-OVERFLOW DATE-COLORED CASE TABLE
+   v40.0 GLOBAL DYNAMIC 5-FONT SYSTEM + ZERO-OVERFLOW DATE-COLORED CASE TABLE
    ========================================================================== */
 body, input, textarea, select, button, table, .case-title, .intl-title-line {
   font-family: var(--app-font) !important;
@@ -2951,3 +2951,106 @@ h1, h2, h3, .brand-title, .kpi-val, .day-num {
   color: var(--text-strong);
 }
 .ae-status-box.show { display: block; }
+
+/* v40 4-Section Statistics (Principal | Shared Chamber Associates | Independent Advocates | Clients) + Dropdowns */
+.stats-4col-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  padding: 6px;
+  border-radius: 18px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+@media (min-width: 721px) {
+  .stats-4col-tabs {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.stats-4col-tab-btn {
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.36);
+  color: var(--muted);
+  padding: 9px 6px;
+  border-radius: 14px;
+  font-size: 0.80rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: center;
+  line-height: 1.28;
+  transition: all 0.16s ease;
+}
+.stats-4col-tab-btn.active {
+  background: var(--primary-grad);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-xs);
+}
+.stats-4col-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+@media (max-width: 720px) {
+  .stats-4col-grid {
+    grid-template-columns: 1fr;
+  }
+  .stats-4col-grid[data-mobile-col="principal"] .stats-col-card:not([data-col="principal"]),
+  .stats-4col-grid[data-mobile-col="associate"] .stats-col-card:not([data-col="associate"]),
+  .stats-4col-grid[data-mobile-col="independent"] .stats-col-card:not([data-col="independent"]),
+  .stats-4col-grid[data-mobile-col="client"] .stats-col-card:not([data-col="client"]) {
+    display: none;
+  }
+}
+.stats-col-dropdown {
+  width: 100%;
+  padding: 8px 11px !important;
+  margin: 0 0 9px 0 !important;
+  font-size: 0.82rem !important;
+  font-weight: 700;
+  border-radius: 12px !important;
+  background: var(--surface) !important;
+  border: 1.5px solid var(--border-strong) !important;
+  color: var(--text-strong) !important;
+}
+.stats-case-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  background: rgba(224, 242, 254, 0.72);
+  color: #1E40AF;
+  border: 1px solid rgba(147, 197, 253, 0.72);
+  margin: 2px 4px 2px 0;
+}
+.stats-act-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 99px;
+  font-size: 0.70rem;
+  font-weight: 800;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.stats-act-tag.del {
+  background: var(--err-bg);
+  color: var(--danger);
+}
+.stats-act-tag.add {
+  background: var(--ok-bg);
+  color: var(--ok-text);
+}
+.stats-act-tag.edit {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+}
+.parchi-preview-img {
+  border-radius: 28px !important;
+  border: 2px solid rgba(255, 255, 255, 0.96) !important;
+  box-shadow: 0 18px 44px rgba(59, 130, 246, 0.16) !important;
+}

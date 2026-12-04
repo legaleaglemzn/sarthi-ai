@@ -10,7 +10,7 @@
 <!-- Real HTTPS manifest.json kept active so Chrome Android native PWA Install works 100% in Associate & Independent Chamber Modes! -->
 <link rel="icon" type="image/png" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-192.png" />
-<link rel="stylesheet" href="style.css?v=39" />
+<link rel="stylesheet" href="style.css?v=40" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -221,13 +221,13 @@
 
     </div><!-- END #home-view-dashboard -->
 
-    <!-- UNIFIED 3-COLUMN PERMANENT STATISTICS (प्रमुख अधिवक्ता | सहयोगी अधिवक्ता | सभी क्लाइंट्स) -->
+    <!-- UNIFIED 4-SECTION PERMANENT STATISTICS (प्रमुख अधिवक्ता | सहयोगी चैंबर | स्वतंत्र अधिवक्ता | सभी क्लाइंट्स) -->
     <div id="home-view-stats" style="display:none;">
       <div class="card">
         <div class="card-head">
           <div>
-            <h2 style="margin-bottom:2px;"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg> संपूर्ण स्थायी स्टैटिस्टिक्स (3 कॉलम)</h2>
-            <div style="font-size:0.82rem; color:var(--muted); font-weight:600;">स्थायी रिकॉर्ड (कभी नहीं मिटेगा) — प्रमुख अधिवक्ता, सहयोगी अधिवक्ता और सभी क्लाइंट्स ने कब क्या किया</div>
+            <h2 style="margin-bottom:2px;"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg> संपूर्ण स्थायी स्टैटिस्टिक्स (4 अलग सेक्शन)</h2>
+            <div style="font-size:0.81rem; color:var(--muted); font-weight:600;">प्रमुख अधिवक्ता, सहयोगी (चैंबर), स्वतंत्र अधिवक्ता और क्लाइंट्स — केस नाम, क्या जोड़ा/हटाया/एडिट किया, तारीख व सटीक समय सहित</div>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <button type="button" class="btn btn-primary btn-sm" onclick="refreshClientStatsNow()">↻ Sync</button>
@@ -235,17 +235,19 @@
           </div>
         </div>
 
-        <input type="search" id="homeStatsSearchInput" placeholder="तुरंत खोजें — किसी भी केस, नाम, तारीख या कार्य को खोजें..." oninput="renderHomeStatsTab()" style="margin-bottom:10px;" />
+        <input type="search" id="homeStatsSearchInput" placeholder="तुरंत खोजें — किसी भी अधिवक्ता, केस नाम, तारीख, जोड़ा/हटाया/एडिट को खोजें..." oninput="renderHomeStatsTab()" style="margin-bottom:10px;" />
 
-        <!-- 3-COLUMN SWITCHER FOR MOBILE (ALL 3 COLUMNS SIDE-BY-SIDE ON TABLET/DESKTOP) -->
-        <div class="stats-3col-tabs no-print">
-          <button type="button" class="stats-3col-tab-btn active" id="stColBtnPrincipal" onclick="setMobileStatsCol('principal')">👨‍⚖️ प्रमुख अधिवक्ता<br><small id="stColCntPrincipal">(0)</small></button>
-          <button type="button" class="stats-3col-tab-btn" id="stColBtnAssociate" onclick="setMobileStatsCol('associate')">👥 सहयोगी अधिवक्ता<br><small id="stColCntAssociate">(0)</small></button>
-          <button type="button" class="stats-3col-tab-btn" id="stColBtnClient" onclick="setMobileStatsCol('client')">📱 सभी क्लाइंट्स<br><small id="stColCntClient">(0)</small></button>
+        <!-- 4-SECTION SWITCHER (MOBILE: 1 ACTIVE AT A TIME • DESKTOP: 2x2 SIDE-BY-SIDE GRID) -->
+        <div class="stats-4col-tabs no-print">
+          <button type="button" class="stats-4col-tab-btn active" id="stColBtnPrincipal" onclick="setMobileStatsCol('principal')">👨‍⚖️ प्रमुख अधिवक्ता<br><small id="stColCntPrincipal">(0)</small></button>
+          <button type="button" class="stats-4col-tab-btn" id="stColBtnAssociate" onclick="setMobileStatsCol('associate')">🤝 सहयोगी (चैंबर)<br><small id="stColCntAssociate">(0)</small></button>
+          <button type="button" class="stats-4col-tab-btn" id="stColBtnIndependent" onclick="setMobileStatsCol('independent')">🏛️ स्वतंत्र अधिवक्ता<br><small id="stColCntIndependent">(0)</small></button>
+          <button type="button" class="stats-4col-tab-btn" id="stColBtnClient" onclick="setMobileStatsCol('client')">📱 सभी क्लाइंट्स<br><small id="stColCntClient">(0)</small></button>
         </div>
 
-        <!-- EXACTLY 3 COLUMNS: PRINCIPAL | ASSOCIATES | ALL CLIENTS -->
-        <div class="stats-3col-grid" id="stats3ColGrid" data-mobile-col="principal">
+        <!-- 4 SEPARATE SECTIONS WITH DEDICATED DROPDOWN MENUS FOR SHARED & INDEPENDENT ADVOCATES -->
+        <div class="stats-4col-grid" id="stats3ColGrid" data-mobile-col="principal">
+          <!-- SECTION 1: PRINCIPAL ADVOCATE -->
           <div class="stats-col-card" data-col="principal">
             <div class="stats-col-head">
               <span>👨‍⚖️ प्रमुख अधिवक्ता</span>
@@ -254,14 +256,31 @@
             <div class="stats-col-scroll" id="statsColPrincipal"></div>
           </div>
 
+          <!-- SECTION 2: SHARED CHAMBER ASSOCIATES (SEPARATE CHAMBER SECTION + DROPDOWN) -->
           <div class="stats-col-card" data-col="associate">
             <div class="stats-col-head">
-              <span>👥 सहयोगी अधिवक्ता</span>
+              <span>🤝 सहयोगी अधिवक्ता (चैंबर सेक्शन)</span>
               <span class="pill-tag" id="stHeadAssociate">0</span>
             </div>
+            <select id="statsSharedAssocFilter" class="stats-col-dropdown no-print" onchange="onStatsSharedAssocChange(this.value)">
+              <option value="all">सभी सहयोगी अधिवक्ता (एक साथ)</option>
+            </select>
             <div class="stats-col-scroll" id="statsColAssociate"></div>
           </div>
 
+          <!-- SECTION 3: INDEPENDENT CHAMBER ADVOCATES (DEDICATED SEPARATE SECTION + DROPDOWN) -->
+          <div class="stats-col-card" data-col="independent">
+            <div class="stats-col-head">
+              <span>🏛️ स्वतंत्र अधिवक्ता (अलग सेक्शन)</span>
+              <span class="pill-tag saved" id="stHeadIndependent">0</span>
+            </div>
+            <select id="statsIndepAssocFilter" class="stats-col-dropdown no-print" onchange="onStatsIndepAssocChange(this.value)">
+              <option value="all">सभी स्वतंत्र अधिवक्ता (एक साथ)</option>
+            </select>
+            <div class="stats-col-scroll" id="statsColIndependent"></div>
+          </div>
+
+          <!-- SECTION 4: ALL CLIENTS -->
           <div class="stats-col-card" data-col="client">
             <div class="stats-col-head">
               <span>📱 सभी क्लाइंट्स</span>
@@ -613,7 +632,7 @@
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v39.0</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v40.0</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -998,7 +1017,7 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v39-ver-pill">v39</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v40-ver-pill">v40</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -1007,7 +1026,7 @@
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Local Senior Engine v39: ON</span>
+      <span id="aiBrainBadge">⚡ Local Senior Engine v40: ON</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -1027,7 +1046,7 @@
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendFromSheet();}"></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn" onclick="sendFromSheet()">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v39 तैयार है (Offline Senior Engine + Cloud AI).</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v40 तैयार है (Offline Senior Engine + Cloud AI).</div>
     </div>
   </div>
 </div>
@@ -1487,10 +1506,10 @@
     </div>
 
     <div id="aeIndependentInfoBox" class="alert-box alert-green" style="font-size:0.84rem; padding:12px 13px; margin-bottom:12px;">
-      <b>🏛️ 100% स्वतंत्र एवं गुप्त चैंबर लाइसेंस (Zero Mutual Data Leakage):</b><br>
-      • इन्हें पूरे ऐप का <b>फुल-फ्लेज्ड मालिकाना हक</b> मिलेगा (अपने केस, फीस, पेशी पर्ची, क्लाइंट पोर्टल, AI, क्लाउड सिंक व बैकअप)।<br>
-      • <b>पूर्ण गोपनीयता:</b> न ये आपके चैंबर का कोई रिकॉर्ड देख पाएँगे, और न ही इनके केस/पैसे/नंबर आपको या किसी और को दिखेंगे।<br>
-      • <b>आपका रिमोट Kill-Switch:</b> जब चाहें 1 क्लिक में <b>⛔ बंद करें</b> या <b>✔ चालू करें</b> — बंद करते ही 1 सेकंड में ऐप लॉक हो जाएगा!
+      <b>🏛️ स्वतंत्र चैंबर लाइसेंस (Full Power + लाइव स्टैटिस्टिक्स + Kill-Switch):</b><br>
+      • इन्हें पूरे ऐप का <b>फुल-फ्लेज्ड अधिकार</b> मिलेगा (अपने केस, फीस, पेशी पर्ची, क्लाइंट पोर्टल, AI, क्लाउड सिंक व बैकअप)।<br>
+      • <b>आपका डेटा 100% सुरक्षित:</b> इन्हें आपके मुख्य चैंबर का एक भी केस या रुपया नहीं दिखेगा।<br>
+      • <b>फुल स्टैटिस्टिक्स व Kill-Switch:</b> इन्होंने किस केस में क्या जोड़ा, एडिट या हटाया (तारीख व समय सहित) — इसकी पूरी रिपोर्ट आपके <b>स्टैटिस्टिक्स → 🏛️ स्वतंत्र अधिवक्ता</b> सेक्शन में लाइव मिलेगी, और जब चाहें 1 क्लिक में बंद कर सकते हैं!
     </div>
 
     <div id="aeSharedPermsWrap" style="display:none;">
@@ -1707,6 +1726,6 @@
   <button onclick="openTab('settings', this)"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
 </nav>
 
-<script src="app.js?v=39"></script>
+<script src="app.js?v=40"></script>
 </body>
 </html>
