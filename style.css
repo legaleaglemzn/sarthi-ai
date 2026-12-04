@@ -3336,60 +3336,111 @@ body.indep-chamber #tab-settings .footer-brand {
 .hb-layer-pill { transition: transform 0.14s ease, border-color 0.15s ease; }
 .hb-layer-pill:active { transform: scale(0.96); border-color: var(--primary); }
 
-/* v43 Daily Reconciliation Gate (Income, Expense, Payment Commitments & 10-Min Snooze) */
-.eih-snooze-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 8px 11px;
-  border-radius: 14px;
-  background: var(--primary-soft);
-  border: 1px dashed var(--border-strong);
-  margin-bottom: 10px;
-  flex-wrap: wrap;
+/* ==================== v43 DAILY FINANCIAL RECONCILIATION & SMOOTH DISMISSAL ==================== */
+.income-hold-overlay {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.24s ease, visibility 0.24s ease;
 }
-.eih-entry-box {
+.income-hold-overlay.open {
+  display: flex;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.v43-recon-card {
+  max-width: 540px !important;
+  padding: 18px 16px 18px !important;
+  transform: translateY(14px) scale(0.98);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.income-hold-overlay.open .v43-recon-card {
+  transform: translateY(0) scale(1);
+}
+.v43-tally-box {
+  background: linear-gradient(135deg, rgba(224, 242, 254, 0.65), rgba(237, 233, 254, 0.58));
+  border: 1.5px solid var(--border-strong);
+  border-radius: 16px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+.v43-tally-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  text-align: center;
+  margin-bottom: 7px;
+}
+.v43-tally-metrics div {
+  background: rgba(255, 255, 255, 0.78);
+  border-radius: 10px;
+  padding: 5px 4px;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+}
+.v43-tally-metrics span {
+  display: block;
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.v43-tally-metrics b {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--text-strong);
+}
+.v43-tally-track {
+  height: 9px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.76);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.v43-tally-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #2563EB, #0EA5E9, #059669);
+  transition: width 0.35s ease;
+}
+.v43-pane {
   background: var(--surface-soft);
   border: 1.5px solid var(--border);
   border-radius: 16px;
-  padding: 12px;
+  padding: 11px 12px 12px;
 }
-.eih-log-pill {
+.v43-closing-footer {
+  background: linear-gradient(135deg, rgba(209, 250, 229, 0.45), rgba(224, 242, 254, 0.48));
+  border: 1.5px solid var(--border-strong);
+  border-radius: 16px;
+  padding: 10px 11px;
+}
+.v43-entry-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  padding: 7px 10px;
+  padding: 7px 9px;
   border-radius: 11px;
-  background: var(--surface);
+  background: rgba(255, 255, 255, 0.78);
   border: 1px solid var(--border);
   margin-bottom: 5px;
-  font-size: 0.80rem;
+  font-size: 0.81rem;
 }
-.promise-row-card {
-  padding: 11px 12px;
-  border-radius: 14px;
-  background: var(--surface-soft);
-  border: 1.5px solid var(--border);
-  margin-bottom: 8px;
-}
-.promise-row-card.due-now {
-  background: var(--err-bg);
-  border-color: var(--err-border);
-  border-left: 4px solid var(--danger);
-}
-.promise-row-card.upcoming {
+.v43-entry-row.exp { border-left: 3.5px solid var(--danger); }
+.v43-entry-row.inc { border-left: 3.5px solid var(--ok); }
+.v43-entry-row.prom { border-left: 3.5px solid var(--accent); }
+.promise-pill-case {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 9px;
+  font-size: 0.77rem;
+  font-weight: 800;
   background: var(--warn-bg);
-  border-color: var(--warn-border);
-  border-left: 4px solid var(--primary);
-}
-.cfl-stat-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
-  margin: 10px 0;
-}
-@media (min-width: 540px) {
-  .cfl-stat-grid { grid-template-columns: repeat(4, 1fr); }
+  color: var(--warn-text);
+  border: 1px solid var(--warn-border);
+  margin-top: 4px;
+  margin-left: 4px;
+  cursor: pointer;
 }

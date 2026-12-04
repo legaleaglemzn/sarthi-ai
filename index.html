@@ -91,7 +91,6 @@
       <div class="tel-pills">
         <span class="tel-chip" id="telPortalsCount">Portals: 0</span>
         <span class="tel-chip" id="telSyncState">Local</span>
-        <button type="button" class="tel-chip" id="telSnoozeChip" style="display:none; cursor:pointer; background:var(--warn-bg); color:var(--warn-text); border-color:var(--warn-border);" onclick="openEveningIncomeHoldModal(true)">⏳ हिसाब स्थगित</button>
         <button type="button" class="btn btn-soft btn-sm principal-only" style="min-height:28px; padding:3px 9px; font-size:0.71rem;" onclick="forceSyncAllPortalsNow()">Sync All</button>
       </div>
     </div>
@@ -163,10 +162,10 @@
     </div>
 
     <!-- DYNAMIC ACTION ALERTS (ONLY RENDERED WHEN ACTUALLY PENDING — ZERO NOISE!) -->
-    <div id="paymentPromisesBanner"></div>
     <div id="clientActionBanner"></div>
     <div id="clientInboxBanner"></div>
     <div id="pendingDemandBox"></div>
+    <div id="feePromiseBanner"></div>
     <div id="twoDayQueueBox"></div>
 
     <!-- 2. v41 SOVEREIGN ADVOCATE COMMAND DESK (REPLACES 7-DAY TRACKER WITH 7 POWER MODULES) -->
@@ -377,6 +376,7 @@
         <button class="btn btn-primary btn-sm" onclick="openVisitingCardModal()">3D Flip Cards</button>
       </div>
       <div class="row" style="margin-bottom:9px;">
+        <button class="btn btn-primary btn-sm" data-perm-any="view_fees,view_cashbook" onclick="openEveningIncomeHoldModal(true)">📒 दैनिक आय-व्यय मिलान</button>
         <button class="btn btn-soft btn-sm" data-perm="view_analytics" onclick="openAnalyticsModal()">Monthly Analytics</button>
         <button class="btn btn-soft btn-sm" data-perm="act_delete_case" onclick="openTrashModal()">Trash (30d) <span id="trashCntBadge"></span></button>
       </div>
@@ -688,29 +688,6 @@
           <button class="btn btn-outline btn-sm" onclick="window.print()"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M6 15h12v6H6z"/></svg> Print / PDF</button>
         </div>
       </div>
-    </div>
-
-    <!-- v43 CASE-WISE FINANCIAL LEDGER & PAYMENT COMMITMENT LOOKUP (EASY NON-AI SEARCH) -->
-    <div class="card no-print" id="caseFinLookupCard" data-perm-any="view_fees,view_expenses,view_cashbook">
-      <div class="card-head">
-        <h2>🔍 मुकदमा-वार आय-व्यय व बकाया वचनबद्धता खोज <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('case_fin_lookup')" title="यह क्या है?">!</button></h2>
-        <button type="button" class="btn btn-outline btn-sm" style="min-height:30px; padding:4px 10px; font-size:0.75rem;" onclick="openEveningIncomeHoldModal(true)">🔒 दैनिक मिलान खोलें</button>
-      </div>
-      <p class="sub-note" style="margin-bottom:10px;">किसी भी मुकदमे को चुनें — उस मुकदमे में अब तक <b>कितनी आय प्राप्त हुई, कितना व्यय हुआ, और कितनी बकाया वचनबद्धता (Payment Commitment) शेष है</b>, एक सेकंड में पूरा तिथिवार विवरण देखें।</p>
-      <div class="acc-search-filter">
-        <svg class="ico-svg sm" style="color:var(--primary);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="M20 20l-3.8-3.8"/></svg>
-        <input type="search" id="cflCaseSearch" placeholder="मुकदमे या मुवक्किल का नाम लिखें..." oninput="filterCaseFinLookupDropdown()" />
-      </div>
-      <select id="cflCaseSelect" onchange="renderCaseFinLookup()" style="margin-bottom:10px;">
-        <option value="">-- मुकदमा चुनें (संपूर्ण आय-व्यय व बकाया देखने हेतु) --</option>
-      </select>
-      <div id="cflResultBox"></div>
-      <hr style="border:none; border-top:1px dashed var(--border); margin:14px 0;" />
-      <div class="card-head" style="margin-bottom:8px;">
-        <h2 style="font-size:0.98rem;">📌 समस्त लंबित भुगतान वचनबद्धताएँ (Payment Commitments)</h2>
-        <span class="pill-tag red" id="allPromisesCountBadge">0 लंबित</span>
-      </div>
-      <div id="allPaymentPromisesList"></div>
     </div>
 
     <!-- Offline Court Calculators (Smart Sec. 4 Limitation Act + Exact Age + Simple Interest) -->
@@ -1937,128 +1914,185 @@
   </div>
 </div>
 
-<!-- ==================== v43 DAILY MANDATORY INCOME, EXPENSE & PAYMENT COMMITMENT RECONCILIATION GATE ==================== -->
+<!-- ==================== v43 COMPLETE DAILY FINANCIAL RECONCILIATION & CLOSING DESK ==================== -->
 <div class="income-hold-overlay no-print" id="eveningIncomeHoldOverlay">
-  <div class="income-hold-card" style="max-width:520px;">
-    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:6px;">
-      <div>
-        <h2 id="eihHeadingTitle" style="margin:0; font-size:1.08rem; color:var(--primary);">🔒 दैनिक आय-व्यय एवं बकाया मिलान</h2>
-        <div id="eihCarryAlertLine" style="font-size:0.78rem; font-weight:800; color:var(--danger); display:none; margin-top:2px;">⚠ विगत दिवस का दैनिक वित्तीय विवरण अपूर्ण है</div>
+  <div class="income-hold-card v43-recon-card">
+    <!-- Top Header + 10-Minute Snooze Pause Button -->
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:8px;">
+      <div style="min-width:0; flex:1;">
+        <h2 id="eihMainHeading" style="margin:0; font-size:1.08rem; color:var(--primary); line-height:1.28;">📒 दैनिक आय-व्यय व बकाया मिलान</h2>
+        <div id="eihDateSubLine" style="font-size:0.78rem; font-weight:800; color:var(--muted); margin-top:2px;"></div>
       </div>
-      <span class="pill-tag red" id="eihDateBadge">आज</span>
-    </div>
-    <p id="eihSubDesc" class="sub-note" style="margin-bottom:9px; font-size:0.84rem;">चैंबर के सटीक वित्तीय अभिलेख हेतु कृपया आज प्राप्त आय, किए गए व्यय एवं मुवक्किलों की बकाया भुगतान वचनबद्धता दर्ज करें अथवा शून्य आय की पुष्टि करें।</p>
-
-    <!-- 10-MINUTE UNLIMITED PAUSE / SNOOZE BAR (SO URGENT WORK NEVER STOPS!) -->
-    <div class="eih-snooze-bar">
-      <div style="font-size:0.78rem; font-weight:700; color:var(--text-strong); flex:1; min-width:150px;">आवश्यक कार्य होने पर अभी 10 मिनट के लिए खोलें — 10 मिनट बाद पुनः याद दिलाया जाएगा।</div>
-      <button type="button" class="btn btn-soft btn-sm" style="min-height:34px; padding:5px 11px; font-size:0.78rem; border-color:var(--primary); color:var(--primary); flex-shrink:0;" onclick="snoozeEveningHold10Min()">⏳ 10 मिनट स्थगित करें</button>
+      <div style="display:flex; gap:5px; align-items:center; flex-shrink:0;">
+        <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; padding:4px 10px; font-size:0.75rem; border-color:var(--primary); color:var(--primary);" onclick="snoozeEveningHold10Min()">⏳ 10 मिनट पॉज</button>
+        <button type="button" class="btn btn-soft btn-sm" id="eihManualCloseBtn" style="display:none; min-height:32px; padding:4px 9px; font-size:0.75rem;" onclick="closeEveningIncomeHoldModal()">✕</button>
+      </div>
     </div>
 
-    <!-- LIVE TARGET-DATE FINANCIAL SUMMARY -->
+    <!-- Pending Previous-Day Notice / Date Switcher (Shown when yesterday is pending!) -->
+    <div id="eihPendingDayAlert"></div>
+    <div id="eihDateSwitcherBar" class="seg-bar" style="display:none; margin-bottom:10px;">
+      <button type="button" class="seg-btn active" id="eihSwPrevBtn" onclick="switchEihTargetDate('yesterday')">⚠ कल (लंबित)</button>
+      <button type="button" class="seg-btn" id="eihSwTodayBtn" onclick="switchEihTargetDate('today')">📅 आज (Today)</button>
+    </div>
+
+    <!-- Live Day Snapshot + Existing Day Confirmation Strip -->
     <div id="eihTodaySummaryBox" class="alert-box alert-blue" style="padding:10px 12px; font-size:0.83rem; margin-bottom:10px;"></div>
 
-    <!-- 3-TAB ENTRY SWITCHER: INCOME | EXPENSE | PAYMENT COMMITMENT -->
-    <div class="seg-bar" style="margin-bottom:10px;">
-      <button type="button" class="seg-btn active" id="eihTabIncBtn" onclick="switchEihEntryTab('income')">💰 आय (Income)</button>
-      <button type="button" class="seg-btn" id="eihTabExpBtn" onclick="switchEihEntryTab('expense')">🧾 व्यय (Expense)</button>
-      <button type="button" class="seg-btn" id="eihTabPromBtn" onclick="switchEihEntryTab('promise')">📌 बकाया वचन</button>
+    <!-- TARGET TOTAL TALLY BOX (सबसे पहले कुल प्राप्त राशि → 5000 से 0 तक सटीक मिलान!) -->
+    <div class="v43-tally-box" id="eihTallyCard">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+        <label style="margin:0; font-size:0.82rem; font-weight:800; color:var(--text-strong);">🎯 आज प्राप्त कुल आय का मिलान लक्ष्य (वैकल्पिक — जैसे ₹5,000):</label>
+        <button type="button" class="btn btn-soft btn-sm" style="min-height:24px; padding:2px 8px; font-size:0.70rem;" onclick="clearEihTargetTotal()">लक्ष्य हटाएँ</button>
+      </div>
+      <div style="display:flex; gap:7px; align-items:center;">
+        <input type="number" id="eihTargetTotalInput" placeholder="कुल प्राप्त राशि (₹) — जैसे 5000" oninput="onEihTargetTotalChange()" style="margin:0; padding:8px 11px; font-size:0.92rem; font-weight:800;" />
+        <button type="button" class="btn btn-outline btn-sm" style="min-height:38px; flex-shrink:0; font-size:0.75rem;" onclick="setEihTargetToAlreadyRecorded()">पहले से दर्ज राशि</button>
+      </div>
+      <div id="eihTallyProgressArea" style="display:none; margin-top:9px;">
+        <div class="v43-tally-metrics">
+          <div><span>कुल लक्ष्य</span><b id="eihTallyGoal">₹0</b></div>
+          <div><span>मिलान हो चुका</span><b id="eihTallyAlloc" style="color:var(--ok);">₹0</b></div>
+          <div><span>शेष बाकी</span><b id="eihTallyRem" style="color:var(--danger);">₹0</b></div>
+        </div>
+        <div class="v43-tally-track"><div class="v43-tally-fill" id="eihTallyBarFill" style="width:0%;"></div></div>
+        <div id="eihTallyCompleteBanner" class="alert-box alert-green" style="display:none; margin:8px 0 0; padding:9px 11px; font-size:0.82rem;"></div>
+      </div>
     </div>
 
-    <!-- PANE 1: INCOME RECEIVED (WITH CASE DROPDOWN + OTHER DETAIL + CLIENT NAME) -->
-    <div id="eihPaneIncome" class="eih-entry-box">
-      <div style="font-weight:800; font-size:0.85rem; color:var(--ok-text); margin-bottom:7px;">खंड 1: प्राप्त आय का विवरण दर्ज करें</div>
-      <label>संबंधित मुकदमा चुनें (या "अन्य" चुनें)</label>
-      <select id="eihIncCaseSelect" onchange="onEihCaseSelectChange('inc')" style="margin-bottom:8px; padding:9px 10px; font-size:0.86rem;"></select>
-      <div id="eihIncOtherWrap" style="display:none;">
-        <label>अन्य आय का स्पष्ट विवरण (क्या मद था?) *</label>
-        <input type="text" id="eihIncOtherDetail" placeholder="जैसे: विधिक परामर्श शुल्क, नोटिस ड्राफ्टिंग, शपथ-पत्र आदि" style="margin-bottom:8px; padding:9px 10px; font-size:0.86rem;" />
+    <!-- 3-TAB PRACTICAL WORKSPACE: INCOME | EXPENSE | PAYMENT PROMISE -->
+    <div class="seg-bar" style="margin-bottom:10px;">
+      <button type="button" class="seg-btn active" id="eihTabIncBtn" onclick="switchEihWorkspaceTab('income')">💰 आय (Income)</button>
+      <button type="button" class="seg-btn" id="eihTabExpBtn" onclick="switchEihWorkspaceTab('expense')">💸 खर्चा (Expense)</button>
+      <button type="button" class="seg-btn" id="eihTabPromBtn" onclick="switchEihWorkspaceTab('promise')">🤝 बकाया आश्वासन</button>
+    </div>
+
+    <!-- TAB 1: ITEMIZED INCOME ENTRY (SEARCH + TODAY'S CASES FIRST + MISC) -->
+    <div id="eihPaneIncome" class="v43-pane">
+      <div class="acc-search-filter" style="margin-bottom:7px;">
+        <svg class="ico-svg sm" style="color:var(--primary);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="M20 20l-3.8-3.8"/></svg>
+        <input type="search" id="eihIncCaseSearch" autocomplete="off" placeholder="🔍 मुकदमा, केस नं., पक्षकार या धारा खोजें (आज के केस सबसे ऊपर)..." oninput="populateEihCaseDropdown('income')" />
       </div>
-      <div class="row">
-        <div><label>मुवक्किल / व्यक्ति का नाम</label><input type="text" id="eihIncClientName" class="smart-type" placeholder="जैसे: श्री रामलाल" style="margin-bottom:8px; padding:9px 10px; font-size:0.86rem;" /></div>
-        <div><label>प्राप्त राशि (₹) *</label><input type="number" id="eihAmtInput" placeholder="जैसे: 2000" style="margin-bottom:8px; padding:9px 10px; font-size:0.86rem;" /></div>
+      <label>मुकदमा / स्रोत चुनें (आज की पेशी के केस सबसे ऊपर):</label>
+      <select id="eihIncCaseSelect" onchange="onEihIncCaseChange()" style="margin-bottom:8px;"></select>
+
+      <div id="eihIncMiscBox" class="misc-box" style="margin:0 0 9px; padding:10px 11px 2px;">
+        <div class="misc-box-title">विविध / अन्य आय का विवरण (Miscellaneous)</div>
+        <input type="text" id="eihIncMiscDesc" class="smart-type" placeholder="जैसे: कानूनी सलाह / नोटिस ड्राफ्टिंग / शपथ-पत्र / रजिस्ट्री कार्य" style="margin-bottom:8px; padding:8px 10px; font-size:0.86rem;" />
       </div>
+
       <div class="row">
-        <div><label>आय का प्रकार (मद)</label>
-          <select id="eihCatSelect" style="margin-bottom:8px; padding:9px 10px; font-size:0.85rem;">
-            <option value="fee">मुवक्किल फीस (Case Fee)</option>
-            <option value="expense">केस खर्चा प्राप्त (हाजिरी माफी/नकल)</option>
-            <option value="cashbook">परामर्श / अन्य चैंबर आय</option>
+        <div><label>पक्षकार / मुवक्किल नाम</label><input type="text" id="eihIncClientInput" class="smart-type" placeholder="पक्षकार का नाम" style="margin-bottom:8px; padding:8px 10px; font-size:0.86rem;" /></div>
+        <div><label>मद (Head)</label>
+          <select id="eihIncHeadSelect" style="margin-bottom:8px; padding:8px 10px; font-size:0.85rem;">
+            <option value="fee">मुकदमा फीस (Professional Fee)</option>
+            <option value="expense_rec">केस खर्चा प्राप्ति (हाजिरी/नकल)</option>
+            <option value="cashbook">परामर्श / विविध आय (Chamber Income)</option>
           </select>
         </div>
+      </div>
+      <div class="row">
+        <div><label>प्राप्त राशि (₹) *</label><input type="number" id="eihIncAmtInput" placeholder="जैसे: 2000" style="margin-bottom:8px; padding:8px 10px; font-size:0.90rem; font-weight:800;" /></div>
         <div><label>भुगतान माध्यम</label>
-          <select id="eihModeSelect" style="margin-bottom:8px; padding:9px 10px; font-size:0.85rem;">
+          <select id="eihIncModeSelect" style="margin-bottom:8px; padding:8px 10px; font-size:0.85rem;">
             <option value="Cash">Cash (नकद)</option>
-            <option value="UPI">UPI / Online</option>
+            <option value="UPI">UPI / PhonePe / GPay</option>
             <option value="Bank Transfer">Bank Transfer</option>
             <option value="Cheque">Cheque</option>
           </select>
         </div>
       </div>
-      <input type="text" id="eihNoteInput" placeholder="संक्षिप्त टिप्पणी (वैकल्पिक, जैसे: जमानत किश्त / नकल शुल्क)" style="margin-bottom:8px; padding:9px 10px; font-size:0.85rem;" />
-      <button type="button" class="btn btn-primary btn-full btn-sm" onclick="submitEveningIncomeEntry()">+ प्राप्त आय दर्ज करें</button>
+      <input type="text" id="eihIncNoteInput" placeholder="संक्षिप्त टिप्पणी (वैकल्पिक — जैसे: जमानत किश्त / बहस शुल्क)" style="margin-bottom:9px; padding:8px 10px; font-size:0.84rem;" />
+      <button type="button" class="btn btn-primary btn-full btn-sm" onclick="addEihIncomeItem()">+ यह आय प्रविष्टि जोड़ें (Add Income)</button>
     </div>
 
-    <!-- PANE 2: DAILY EXPENSE OUTFLOW (WITH CASE DROPDOWN + OTHER DETAIL + AMOUNT) -->
-    <div id="eihPaneExpense" class="eih-entry-box" style="display:none;">
-      <div style="font-weight:800; font-size:0.85rem; color:var(--danger); margin-bottom:7px;">खंड 2: किए गए व्यय / खर्चे का विवरण दर्ज करें</div>
-      <label>संबंधित मुकदमा चुनें (या "अन्य / कार्यालय व्यय" चुनें)</label>
-      <select id="eihExpCaseSelect" onchange="onEihCaseSelectChange('exp')" style="margin-bottom:8px; padding:9px 10px; font-size:0.86rem;"></select>
-      <div id="eihExpOtherWrap" style="display:none;">
-        <label>अन्य व्यय का स्पष्ट विवरण (क्या खर्चा था?) *</label>
-        <input type="text" id="eihExpOtherDetail" placeholder="जैसे: स्टाम्प, टाइपिंग, फ़ोटोकॉपी, क्लर्क, चाय-बिजली, पेट्रोल आदि" style="margin-bottom:8px; padding:9px 10px; font-size:0.86rem;" />
+    <!-- TAB 2: ITEMIZED EXPENSE ENTRY (SEARCH + CASE OR OFFICE EXPENSE) -->
+    <div id="eihPaneExpense" class="v43-pane" style="display:none;">
+      <div class="acc-search-filter" style="margin-bottom:7px;">
+        <svg class="ico-svg sm" style="color:var(--primary);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="M20 20l-3.8-3.8"/></svg>
+        <input type="search" id="eihExpCaseSearch" autocomplete="off" placeholder="🔍 मुकदमा खोजें या अन्य/कार्यालय व्यय चुनें..." oninput="populateEihCaseDropdown('expense')" />
       </div>
-      <div class="row">
-        <div><label>व्यय राशि (₹) *</label><input type="number" id="eihExpAmtInput" placeholder="जैसे: 350" style="margin-bottom:8px; padding:9px 10px; font-size:0.86rem;" /></div>
-        <div><label>संक्षिप्त विवरण / मद</label><input type="text" id="eihExpNoteInput" placeholder="जैसे: नकल सवाल / कोर्ट फीस / टाइपिंग" style="margin-bottom:8px; padding:9px 10px; font-size:0.86rem;" /></div>
-      </div>
-      <button type="button" class="btn btn-danger btn-full btn-sm" onclick="submitEveningExpenseEntry()">+ व्यय / खर्चा दर्ज करें</button>
-    </div>
+      <label>किस मुकदमे या मद में खर्चा हुआ?</label>
+      <select id="eihExpCaseSelect" onchange="onEihExpCaseChange()" style="margin-bottom:8px;"></select>
 
-    <!-- PANE 3: PAYMENT COMMITMENT / BALANCE DUE REMINDER -->
-    <div id="eihPanePromise" class="eih-entry-box" style="display:none;">
-      <div style="font-weight:800; font-size:0.85rem; color:var(--primary); margin-bottom:4px;">खंड 3: बकाया राशि एवं भुगतान वचनबद्धता (Payment Commitment)</div>
-      <div style="font-size:0.77rem; color:var(--muted); margin-bottom:8px;">यदि किसी मुवक्किल पर कोई राशि शेष रह गई हो या उन्होंने आगामी तिथि पर भुगतान का आश्वासन दिया हो, तो यहाँ दर्ज करें — तय तिथि पर स्वतः रिमाइंडर मिलेगा।</div>
-      <label>संबंधित मुकदमा / मुवक्किल चुनें</label>
-      <select id="eihPromCaseSelect" onchange="onEihCaseSelectChange('prom')" style="margin-bottom:8px; padding:9px 10px; font-size:0.86rem;"></select>
-      <div id="eihPromOtherWrap" style="display:none;">
-        <label>अन्य विषय / कार्य का विवरण *</label>
-        <input type="text" id="eihPromOtherDetail" placeholder="जैसे: बैनामा / नोटिस / विधिक परामर्श बकाया" style="margin-bottom:8px; padding:9px 10px; font-size:0.86rem;" />
-      </div>
-      <div class="row">
-        <div><label>मुवक्किल का नाम *</label><input type="text" id="eihPromClientName" class="smart-type" placeholder="जैसे: श्री सुरेश कुमार" style="margin-bottom:8px; padding:9px 10px; font-size:0.86rem;" /></div>
-        <div><label>शेष / वचनबद्ध राशि (₹) *</label><input type="number" id="eihPromAmtInput" placeholder="जैसे: 5000" style="margin-bottom:8px; padding:9px 10px; font-size:0.86rem;" /></div>
-      </div>
-      <label>रिमाइंडर कब देना है? (Reminder Schedule)</label>
-      <div class="row">
-        <div>
-          <select id="eihPromRemindMode" onchange="onEihPromRemindModeChange()" style="margin-bottom:8px; padding:9px 10px; font-size:0.85rem;">
-            <option value="next_hearing">मुकदमे की अगली नियत तिथि पर याद दिलाएँ</option>
-            <option value="custom_date">अन्य निर्धारित तिथि पर याद दिलाएँ</option>
-          </select>
+      <div id="eihExpOtherBox" class="misc-box open" style="margin:0 0 9px; padding:10px 11px 4px;">
+        <div class="misc-box-title">अन्य / कार्यालय व्यय का विवरण</div>
+        <div class="chips" style="margin:0 0 7px;">
+          <button type="button" class="chip" onclick="document.getElementById('eihExpOtherDesc').value='चाय-नाश्ता व आतिथ्य'">चाय-नाश्ता</button>
+          <button type="button" class="chip" onclick="document.getElementById('eihExpOtherDesc').value='फोटोकॉपी व प्रिंटिंग'">फोटोकॉपी/प्रिंट</button>
+          <button type="button" class="chip" onclick="document.getElementById('eihExpOtherDesc').value='स्टाम्प / कोर्ट फीस / टिकट'">स्टाम्प/टिकट</button>
+          <button type="button" class="chip" onclick="document.getElementById('eihExpOtherDesc').value='टाइपिंग व ड्राफ्टिंग व्यय'">टाइपिंग</button>
+          <button type="button" class="chip" onclick="document.getElementById('eihExpOtherDesc').value='यात्रा / पेट्रोल व्यय'">पेट्रोल/यात्रा</button>
+          <button type="button" class="chip" onclick="document.getElementById('eihExpOtherDesc').value='क्लर्क / मुंशी / स्टाफ व्यय'">स्टाफ/मुंशी</button>
         </div>
-        <div>
-          <input type="date" id="eihPromRemindDate" style="margin-bottom:8px; padding:9px 10px; font-size:0.85rem;" />
-        </div>
+        <input type="text" id="eihExpOtherDesc" placeholder="खर्चे का स्पष्ट विवरण लिखें *" style="margin-bottom:6px; padding:8px 10px; font-size:0.86rem;" />
       </div>
-      <input type="text" id="eihPromNoteInput" placeholder="आश्वासन / विवरण (जैसे: अगली पेशी पर शेष फीस देने का वचन)" style="margin-bottom:8px; padding:9px 10px; font-size:0.85rem;" />
-      <button type="button" class="btn btn-accent btn-full btn-sm" onclick="submitEveningPromiseEntry()">+ बकाया वचनबद्धता सुरक्षित करें</button>
+
+      <div class="row">
+        <div><label>व्यय राशि (₹) *</label><input type="number" id="eihExpAmtInput" placeholder="जैसे: 350" style="margin-bottom:8px; padding:8px 10px; font-size:0.90rem; font-weight:800;" /></div>
+        <div><label>टिप्पणी (वैकल्पिक)</label><input type="text" id="eihExpNoteInput" placeholder="जैसे: नकल सवाल / फाइल कवर" style="margin-bottom:8px; padding:8px 10px; font-size:0.85rem;" /></div>
+      </div>
+      <button type="button" class="btn btn-danger btn-full btn-sm" onclick="addEihExpenseItem()">+ आज का खर्चा दर्ज करें (Add Expense)</button>
     </div>
 
-    <!-- TODAY'S RECORDED ITEMS LOG INSIDE THE MODAL -->
-    <div id="eihDayEntriesLog" style="margin-top:10px; max-height:145px; overflow-y:auto;"></div>
+    <!-- TAB 3: FUTURE FEE PROMISE / PAYMENT COMMITMENT (बकाया भुगतान आश्वासन) -->
+    <div id="eihPanePromise" class="v43-pane" style="display:none;">
+      <div style="font-size:0.80rem; color:var(--muted); font-weight:600; margin-bottom:8px;">यदि किसी मुवक्किल पर आज कोई राशि बकाया रह गई है या भविष्य में भुगतान का आश्वासन मिला है, तो यहाँ दर्ज करें — ऐप निर्धारित तिथि पर आपको स्वयं स्मरण कराएगा।</div>
+      <div class="acc-search-filter" style="margin-bottom:7px;">
+        <svg class="ico-svg sm" style="color:var(--primary);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="M20 20l-3.8-3.8"/></svg>
+        <input type="search" id="eihPromCaseSearch" autocomplete="off" placeholder="🔍 मुकदमा या मुवक्किल खोजें..." oninput="populateEihCaseDropdown('promise')" />
+      </div>
+      <label>संबंधित मुकदमा / अन्य पक्षकार चुनें:</label>
+      <select id="eihPromCaseSelect" onchange="onEihPromCaseChange()" style="margin-bottom:8px;"></select>
 
-    <!-- FINAL CONFIRMATION & UNLOCK BOX -->
-    <div style="background:var(--warn-bg); border:1.5px solid var(--warn-border); border-radius:16px; padding:11px 12px; margin-top:10px;">
-      <div style="font-weight:800; font-size:0.84rem; color:var(--warn-text); margin-bottom:6px;">दैनिक हिसाब समापन एवं पुष्टि</div>
-      <label class="privacy-toggle-row" style="background:rgba(255,255,255,0.82); border-color:var(--warn-border); color:var(--text-strong); margin-bottom:8px; padding:8px 10px; font-size:0.82rem;">
-        <input type="checkbox" id="eihNoIncomeChk" />
-        <span id="eihNoIncomeLabel"><b>मैं पुष्टि करता हूँ कि इस दिनांक को कोई आय प्राप्त नहीं हुई (₹0) तथा समस्त व्यय विवरण पूर्ण है।</b></span>
+      <div class="row">
+        <div><label>मुवक्किल का नाम *</label><input type="text" id="eihPromClientInput" class="smart-type" placeholder="पक्षकार का नाम" style="margin-bottom:8px; padding:8px 10px; font-size:0.86rem;" /></div>
+        <div><label>बकाया / आश्वासित राशि (₹) *</label><input type="number" id="eihPromAmtInput" placeholder="जैसे: 3000" style="margin-bottom:8px; padding:8px 10px; font-size:0.90rem; font-weight:800;" /></div>
+      </div>
+      <input type="text" id="eihPromNoteInput" placeholder="आश्वासन विवरण (जैसे: अगली पेशी पर शेष फीस देने का वादा किया)" style="margin-bottom:8px; padding:8px 10px; font-size:0.85rem;" />
+
+      <label>रिमाइंडर कब चाहिए? (Reminder Schedule)</label>
+      <div class="seg-bar" style="margin-bottom:8px;">
+        <button type="button" class="seg-btn active" id="eihPromRemNextBtn" onclick="setEihPromReminderMode('next_hearing')">⚖️ अगली नियत तिथि पर</button>
+        <button type="button" class="seg-btn" id="eihPromRemCustomBtn" onclick="setEihPromReminderMode('custom_date')">📅 मध्यवर्ती विशेष तिथि पर</button>
+      </div>
+      <div id="eihPromNextHearingInfo" style="font-size:0.79rem; font-weight:700; color:var(--primary); margin-bottom:8px;"></div>
+      <div id="eihPromCustomDateWrap" style="display:none;">
+        <label>विशेष रिमाइंडर तिथि चुनें:</label>
+        <input type="date" id="eihPromCustomDate" style="margin-bottom:8px; padding:8px 10px;" />
+      </div>
+      <button type="button" class="btn btn-accent btn-full btn-sm" onclick="addEihFeePromise()">🤝 भुगतान आश्वासन व रिमाइंडर सहेजें</button>
+    </div>
+
+    <!-- LIVE LEDGER OF RECORDED ENTRIES FOR SELECTED DATE -->
+    <div id="eihDayEntriesList" style="margin:11px 0;"></div>
+
+    <!-- FINAL CONFIRMATION & CLEAN CLOSING BAR -->
+    <div class="v43-closing-footer">
+      <label class="privacy-toggle-row" style="background:rgba(255,255,255,0.82); border-color:var(--border-strong); color:var(--text-strong); margin-bottom:9px; padding:9px 11px;">
+        <input type="checkbox" id="eihFinalConfirmChk" />
+        <span id="eihFinalConfirmLabel" style="font-size:0.82rem; line-height:1.42;"><b>मैं पुष्टि करता हूँ कि इस तिथि का संपूर्ण आय-व्यय विवरण दर्ज हो चुका है।</b></span>
       </label>
-      <div class="row" style="gap:7px;">
-        <button type="button" class="btn btn-primary btn-sm" id="eihFinalizeBtn" onclick="confirmEveningNoIncome()">✔ हिसाब पूर्ण करें व ऐप चालू करें</button>
-        <button type="button" class="btn btn-soft btn-sm" style="flex:0.55;" onclick="snoozeEveningHold10Min()">⏳ 10 मि. बाद</button>
+      <div class="row" style="gap:8px;">
+        <button type="button" class="btn btn-primary btn-sm" style="flex:1.45;" onclick="finalizeDailyReconciliation()">✔ दैनिक मिलान पूर्ण करें व बंद करें</button>
+        <button type="button" class="btn btn-soft btn-sm" style="flex:0.85;" onclick="snoozeEveningHold10Min()">⏳ 10 मिनट बाद</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== CASE-WISE COMPLETE FINANCIAL LEDGER MODAL (1-TAP HISTORY DISCOVERY) ==================== -->
+<div class="modal-bg no-print" id="caseLedgerModal">
+  <div class="modal-box" style="max-height:94vh;">
+    <div class="card-head">
+      <h2>📒 मुकदमा-वार संपूर्ण आय-व्यय व आश्वासन खाता</h2>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('caseLedgerModal')">✕ बंद करें</button>
+    </div>
+    <p id="clmCaseTitle" style="font-weight:800; margin:0 0 8px 0; color:var(--primary);"></p>
+    <div id="clmBody"></div>
+    <div class="row" style="margin-top:12px;">
+      <button type="button" class="btn btn-primary btn-sm" id="clmAddMoneyBtn">+ आय / आश्वासन जोड़ें</button>
+      <button type="button" class="btn btn-wa btn-sm" onclick="shareCaseFinancialSummaryWA()">WhatsApp समरी</button>
     </div>
   </div>
 </div>

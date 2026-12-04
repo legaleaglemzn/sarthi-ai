@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v43.0 — PRO DAILY RECONCILIATION & PROMISES)
+   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v43.0 — SMART DAILY FINANCIAL RECONCILIATION)
    Creation Of Rajvardhan And Associates
    - Step A: 3D Tilt/Gyro, 180° 3D Flip Visiting Cards (4 Designs + vCard QR),
              Soft Haptics, UPI QR in Statements, 1-Tap Court Drafts & Vakalatnama,
@@ -98,7 +98,7 @@ async function mirrorChamberToSafeVault(silent = true) {
     const snap = {
       savedAt: new Date().toISOString(),
       tasks, feeLedger, expenseLedger, cashbook, customActs, localHolidays,
-      chamberDirectory, clientPortfolios, trashBin, associates, permanentAuditLog, visitorLeads, paymentPromises, settings
+      chamberDirectory, clientPortfolios, trashBin, associates, permanentAuditLog, visitorLeads, feePromises, settings
     };
     await dbPut('reminders_sync', { key: getSafeVaultMirrorKey(), value: snap });
     if (!silent) showToast('✔ सेफ़्टी वॉल्ट (IndexedDB Mirror) तुरंत अपडेट व सुरक्षित हो गया!');
@@ -132,7 +132,7 @@ async function autoRecoverFromSafeVaultIfNeeded() {
     if (!assocSession && Array.isArray(snap.associates)) { associates = snap.associates; storeSet('asr_v27_associates', associates); }
     if (Array.isArray(snap.permanentAuditLog)) { mergePermanentAuditLogs(snap.permanentAuditLog); }
     if (Array.isArray(snap.visitorLeads)) { visitorLeads = snap.visitorLeads; storeSet('asr_v41_leads', visitorLeads); }
-    if (Array.isArray(snap.paymentPromises)) { paymentPromises = snap.paymentPromises; storeSet('asr_v43_promises', paymentPromises); }
+    if (Array.isArray(snap.feePromises)) { feePromises = snap.feePromises; storeSet('asr_v43_promises', feePromises); }
     renderDashboard(); renderDiary(); renderAccountsAll(); refreshClientDropdowns(); updateAssocCountBadge();
     showToast('🛡 सेफ़्टी वॉल्ट से आपका चैंबर डेटा ऑटो-रिकवर कर लिया गया!');
   } catch (e) {}
@@ -192,11 +192,11 @@ if (!settings.landConfig || typeof settings.landConfig !== 'object') settings.la
 if (typeof settings.eveningHoldEnabled !== 'boolean') settings.eveningHoldEnabled = true;
 if (!settings.eveningHoldTime) settings.eveningHoldTime = '18:00';
 if (typeof settings.eveningHoldClosedDate !== 'string') settings.eveningHoldClosedDate = '';
-if (!Array.isArray(settings.eveningHoldClosedDates)) settings.eveningHoldClosedDates = settings.eveningHoldClosedDate ? [settings.eveningHoldClosedDate] : [];
+if (!settings.reconciledDates || typeof settings.reconciledDates !== 'object') settings.reconciledDates = {};
 if (typeof settings.eveningHoldSnoozeUntil !== 'number') settings.eveningHoldSnoozeUntil = 0;
-if (typeof settings.eveningHoldFirstActiveDate !== 'string' || !settings.eveningHoldFirstActiveDate) {
+if (typeof settings.reconcileStartDate !== 'string' || !settings.reconcileStartDate) {
   const _d0 = new Date();
-  settings.eveningHoldFirstActiveDate = `${_d0.getFullYear()}-${String(_d0.getMonth() + 1).padStart(2, '0')}-${String(_d0.getDate()).padStart(2, '0')}`;
+  settings.reconcileStartDate = `${_d0.getFullYear()}-${String(_d0.getMonth() + 1).padStart(2, '0')}-${String(_d0.getDate()).padStart(2, '0')}`;
 }
 if (typeof settings.gdScriptUrl !== 'string') settings.gdScriptUrl = '';
 if (typeof settings.gdFolderUrl !== 'string') settings.gdFolderUrl = '';
@@ -240,7 +240,16 @@ let homeSubView = 'dashboard', homeStatsFilter = 'all', advInboxSseList = [];
 let associates = storeGet('asr_v27_associates', []);
 let permanentAuditLog = storeGet('asr_v28_perm_audit', []);
 let visitorLeads = storeGet('asr_v41_leads', []);
-let paymentPromises = storeGet('asr_v43_promises', []);
+let feePromises = storeGet('asr_v43_promises', []);
+let _eihTargetDate = '';
+let _eihActiveTab = 'income';
+let _eihPromRemMode = 'next_hearing';
+let _eihTargetTotal = 0;
+let _eihSessionEntries = [];
+let _eihSnoozeTimer = null;
+let _eihManualOpen = false;
+let _activeCaseLedgerId = null;
+let _activeCaseLedgerSummaryText = '';
 storeSet('sarthi_v3_settings', settings);
 
 // ==================== HOISTED GLOBAL STATE & STATIC TABLES (ZERO-TDZ v42) ====================
@@ -254,9 +263,6 @@ let _pcvParsedObj = null;
 let _incScannerShowAll = false;
 let _lastLandSummaryText = '';
 let _showAllLeads = false;
-let _eihActiveTargetDate = '';
-let _eihSnoozeTimeout = null;
-let _eihCurrentTab = 'income';
 
 const FEATURE_HELP_HINDI = {
   home_cases: {
@@ -323,21 +329,12 @@ const FEATURE_HELP_HINDI = {
     ]
   },
   evening_hold: {
-    title: '🔒 दैनिक अनिवार्य आय-व्यय एवं बकाया मिलान (10-मिनट स्थगन सहित)',
-    what: 'शाम को तय समय पर ऐप आपसे मुकदमे के नाम सहित प्राप्त आय, किए गए व्यय (खर्चे) और मुवक्किलों की बकाया भुगतान वचनबद्धता दर्ज करवाता है। यदि किसी दिन विवरण छूट जाए, तो अगले दिन सुबह सबसे पहले विगत दिवस का मिलान याद दिलाता है।',
+    title: '📒 दैनिक आय-व्यय, टोटल मिलान व बकाया आश्वासन (Evening Closing)',
+    what: 'शाम के तय समय पर (या पिछले दिन का हिसाब छूटने पर अगली सुबह) यह पेशेवर मिलान डेस्क खुलती है — जहाँ आप कुल प्राप्त राशि का सटीक मिलान (जैसे ₹5,000 = 2000 + 1000 + 2000), आज का खर्चा और मुवक्किलों का बकाया भुगतान आश्वासन (Fee Promise) एक ही जगह दर्ज कर सकते हैं।',
     steps: [
-      'यदि कोई आवश्यक कार्य हो तो "⏳ 10 मिनट स्थगित करें" दबाएँ — ऐप तुरंत खुल जाएगा और ठीक 10 मिनट बाद दोबारा याद दिलाएगा (जितनी बार चाहें स्थगित कर सकते हैं)।',
-      'आय व व्यय दोनों में सीधे ड्रॉपडाउन से मुकदमा चुनें या "अन्य" चुनकर उसका स्पष्ट विवरण व राशि दर्ज करें।',
-      'तीसरे खंड "📌 बकाया वचन" में किसी मुवक्किल पर शेष राशि व रिमाइंडर तिथि (अगली पेशी या कोई अन्य तारीख) सेव करें।'
-    ]
-  },
-  case_fin_lookup: {
-    title: '🔍 मुकदमा-वार आय-व्यय व बकाया वचनबद्धता खोज',
-    what: 'किसी भी मुकदमे में अब तक कुल कितने पैसे प्राप्त हुए, कितना खर्चा हुआ और कितनी राशि वचनबद्ध (बकाया) है — यह सब बिना AI के भी 1 सेकंड में देखने और प्रबंधित करने की सुविधा।',
-    steps: [
-      'ऊपर सर्च बॉक्स में मुकदमे या मुवक्किल का नाम लिखें और सूची से मुकदमा चुनें।',
-      'तुरंत कुल प्राप्त आय, कुल व्यय, शेष बकाया और तिथिवार पूरा लेन-देन सामने आ जाएगा।',
-      'नीचे लंबित भुगतान वचनबद्धता सूची में 1 टैप से "✔ राशि प्राप्त हुई" दर्ज करें या WhatsApp पर विनम्र रिमाइंडर भेजें।'
+      'ड्रॉपडाउन में आज की पेशी वाले मुकदमे सबसे ऊपर दिखते हैं और ऊपर सर्च बार से कोई भी केस 1 सेकंड में मिल जाता है।',
+      'ज़रूरी काम होने पर "⏳ 10 मिनट पॉज" दबाकर ऐप तुरंत चालू करें — 10 मिनट बाद ऐप फिर याद दिलाएगा।',
+      'मिलान पूरा होते ही स्क्रीन सुगमता से बंद हो जाती है और हर केस का हिसाब सीधे केस के "📒 केस हिसाब" व AI चैट में हमेशा उपलब्ध रहता है।'
     ]
   },
   gdrive_backup: {
@@ -1709,7 +1706,7 @@ function buildChamberSnapshotObj() {
   return {
     version: 18,
     updatedAt: new Date().toISOString(),
-    tasks, feeLedger, expenseLedger, cashbook, customActs, localHolidays, chamberDirectory, clientPortfolios, trashBin, associates, permanentAuditLog, visitorLeads, paymentPromises, landConfig: settings.landConfig,
+    tasks, feeLedger, expenseLedger, cashbook, customActs, localHolidays, chamberDirectory, clientPortfolios, trashBin, associates, permanentAuditLog, visitorLeads, feePromises, landConfig: settings.landConfig,
     vcAdvName: settings.vcAdvName, vcRole: settings.vcRole, vcPhone: settings.vcPhone, vcUpi: settings.vcUpi, vcAddr: settings.vcAddr, fontFamily: settings.fontFamily || 'poppins'
   };
 }
@@ -2211,7 +2208,7 @@ async function pullFromCloud() {
     if (Array.isArray(obj.associates)) { associates = obj.associates; storeSet('asr_v27_associates', associates); }
     if (Array.isArray(obj.permanentAuditLog)) { mergePermanentAuditLogs(obj.permanentAuditLog); }
     if (Array.isArray(obj.visitorLeads)) { visitorLeads = obj.visitorLeads; storeSet('asr_v41_leads', visitorLeads); }
-    if (Array.isArray(obj.paymentPromises)) { paymentPromises = obj.paymentPromises; storeSet('asr_v43_promises', paymentPromises); }
+    if (Array.isArray(obj.feePromises)) { feePromises = obj.feePromises; storeSet('asr_v43_promises', feePromises); }
     if (obj.landConfig && typeof obj.landConfig === 'object') { settings.landConfig = obj.landConfig; }
     purgeExpiredTrash(); connectAdvocateLiveInboxStream(); connectPrincipalAssociateStream(); updateAssocCountBadge();
     if (obj.vcAdvName) settings.vcAdvName = obj.vcAdvName;
@@ -4907,12 +4904,6 @@ function buildCaseCompleteDrawerHtml(t, idPrefix = 'd') {
     } else {
       feePillHtml = hasPerm('act_add_fee') ? `<div class="fee-case-pill none" onclick="openQuickCaseFeeModal(${t.id})">${SVG.wallet} + फीस दर्ज करें</div>` : '';
     }
-    const _fin = getCompleteCaseFinancialLedger(t);
-    if (_fin.pendingPromises.length) {
-      feePillHtml += ` <div class="fee-case-pill due" onclick="openCaseFinancialLookupForCase(${t.id})">📌 बकाया वचन: ₹${_fin.pendingPromiseTotal.toLocaleString('en-IN')} (${niceDate(_fin.pendingPromises[0].remindDate)})</div>`;
-    } else if (_fin.totalIncomeReceived > 0 || _fin.totalOutflowExpense > 0) {
-      feePillHtml += ` <div class="fee-case-pill none" style="border-style:solid; color:var(--primary);" onclick="openCaseFinancialLookupForCase(${t.id})">📊 पूरा हिसाब (आय ₹${_fin.totalIncomeReceived.toLocaleString('en-IN')}${_fin.totalOutflowExpense > 0 ? ' • व्यय ₹' + _fin.totalOutflowExpense.toLocaleString('en-IN') : ''})</div>`;
-    }
   }
 
   let statsPillHtml = '';
@@ -4956,7 +4947,7 @@ function buildCaseCompleteDrawerHtml(t, idPrefix = 'd') {
   return `<div style="padding-top:10px;">
     <div class="case-pills" style="margin-top:0;">${pills.join('')}</div>
     ${secConvDrawerHtml}
-    ${feePillHtml}${statsPillHtml}${rsvpDiaryPill}${ordSumHtml}${oppStripHtml}${holBadge}
+    ${feePillHtml}${buildCasePromiseBadgeHtml(t.id)}${statsPillHtml}${rsvpDiaryPill}${ordSumHtml}${oppStripHtml}${holBadge}
     ${(t.status === 'disposed' || t.disposed) ? `<div class="order-summary-strip" style="border-left-color:#7C3AED; background:rgba(124,58,237,0.11); margin-bottom:6px;"><b>⚖️ मुकदमा निस्तारित (${escapeHtml(t.disposalType || 'Disposed')}):</b> ${niceDate(t.disposalDate || t.date)}${t.disposalNotes ? '<br>' + escapeHtml(t.disposalNotes) : ''}</div>` : ''}
     <div class="case-dock">
       ${(!isArc && t.status !== 'disposed' && t.repeat === 'once' && hasPerm('act_update_date')) ? `<button class="btn ${pendingRed ? 'btn-danger' : 'btn-primary'} btn-sm" onclick="openNextDateModal(${t.id})">${SVG.cal} Next Date</button>` : ''}
@@ -4968,6 +4959,7 @@ function buildCaseCompleteDrawerHtml(t, idPrefix = 'd') {
     <div class="more-panel" id="${moreDomId}">
       ${(t.type === 'court' && hasPerm('view_cases')) ? `<button class="btn btn-soft btn-sm" onclick="openCourtDraftModal(${t.id})">📜 Draft</button>` : ''}
       ${(t.type === 'court' && hasPerm('act_add_fee')) ? `<button class="btn btn-soft btn-sm" onclick="openQuickCaseFeeModal(${t.id})">${SVG.wallet} Fee</button>` : ''}
+      ${(t.type === 'court' && (hasPerm('view_fees') || hasPerm('view_expenses') || hasPerm('view_cashbook'))) ? `<button class="btn btn-outline btn-sm" onclick="openCaseFinancialLedgerModal(${t.id})">📒 केस हिसाब</button>` : ''}
       ${(t.type === 'court' && hasPerm('view_messages')) ? `<button class="btn btn-soft btn-sm" onclick="openOfficialMsgModal(${t.id})">${SVG.bell} Notice${Number(t.unreadClientMsgs || 0) > 0 ? `<span class="unread-dot-badge">${t.unreadClientMsgs}</span>` : ''}</button>` : ''}
       ${(!isArc && hasPerm('act_share_portal')) ? buildWaButton(t, 'Quick WA') : ''}
       ${!isArc ? `<button class="btn btn-outline btn-sm" onclick="addTaskToGoogleCal(${t.id})">${SVG.bell} Alarm</button>` : ''}
@@ -5232,11 +5224,11 @@ function renderDashboard() {
   const habitsEl = document.getElementById('dailyHabitsList'), now = new Date();
   const dailyItems = tasks.filter(t => t.status === 'pending' && (t.type === 'medicine' || t.repeat !== 'once') && isTaskDueOnDate(t, now));
   habitsEl.innerHTML = dailyItems.length ? dailyItems.map(t => `<button class="habit-pill ${t.lastCompletedDate === today ? 'done' : ''}" onclick="toggleDailyHabit(${t.id})">${t.lastCompletedDate === today ? SVG.check : SVG.clock} ${escapeHtml(t.title)} (${formatTime12(t.time)})</button>`).join('') : `<span style="font-size:0.86rem; color:var(--muted);">No daily reminders yet. Tap "+ Add".</span>`;
-  renderPaymentPromisesBanner();
   renderDataSafetyHeartbeat();
   renderIncompleteFileScanner(false);
   renderVisitorLeads();
   renderVictoryBoard();
+  renderFeePromiseBanner();
   initRevenueLandCalcUi();
 }
 function toggleDailyHabit(id) { hapticTap(10); const t = tasks.find(x => x.id === id); if (!t) return; const today = todayStr(0); t.lastCompletedDate = (t.lastCompletedDate === today) ? null : today; storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDiary(); syncRemindersToSW(); autoSyncToCloud(); }
@@ -5637,7 +5629,6 @@ function refreshClientDropdowns() {
     stmtSel.innerHTML = `<option value="">-- Select Client / Case --</option>` + stmtNames.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
     if (stmtNames.includes(prevS)) stmtSel.value = prevS;
   }
-  populateCaseFinLookupDropdown();
 }
 function onFeeClientSelectChange() {
   const val = document.getElementById('feeClientSelect').value;
@@ -5693,7 +5684,7 @@ function renderAccountsAll() {
   const erSub = document.getElementById('statExpSub');
   if (erSub) erSub.textContent = tot.expDue > 0 ? `प्राप्त खर्चा (अन्य बकाया: ₹${tot.expDue.toLocaleString('en-IN')})` : `तिथिवार कुल एक्सपेंस प्राप्त`;
 
-  renderFeeList(); renderExpenseList(); renderCashbook(); renderAllPaymentPromisesList(); renderCaseFinLookup();
+  renderFeeList(); renderExpenseList(); renderCashbook();
 }
 function openQuickCaseFeeModal(caseId) {
   if (!requirePerm('act_add_fee')) return;
@@ -7099,8 +7090,8 @@ async function sendChat(audioPart = null, displayLabel = null) {
   const netChamberCash = (tot.feeRec + cbIn) - cbOut;
 
   const allCasesKnowledge = tasks.map(t => {
-    const fFin = t.type === 'court' ? getCompleteCaseFinancialLedger(t) : null;
-    const fTxt = fFin ? ` | TotalMoneyReceived:₹${fFin.totalIncomeReceived}(FeePaid:₹${fFin.feeRec}/${fFin.feeTotal},ExpRec:₹${fFin.expRecTotal},CashIn:₹${fFin.cashInTotal}) | CaseExpenseOut:₹${fFin.totalOutflowExpense} | FeeDue:₹${fFin.feeDue} | PromisesDue:₹${fFin.pendingPromiseTotal}` : '';
+    const fSum = t.type === 'court' ? getCaseFinancialHistory(t) : null;
+    const fTxt = fSum ? ` | Money:FeePaid ₹${fSum.feeRec}/₹${fSum.feeTotal}(Due ₹${fSum.feeDue}),ExpRec ₹${fSum.expRecTotal},OtherIn ₹${fSum.cbInTotal},TotalReceived ₹${fSum.grandReceived},CaseSpent ₹${fSum.cbOutTotal}${fSum.pendingPromises.length ? ',Promises:[' + fSum.pendingPromises.map(p => `₹${p.amount}@${p.remindDate}`).join(';') + ']' : ''}` : '';
     const histDates = (Array.isArray(t.history) && t.history.length)
       ? ' | PastDates:[' + t.history.map(h => `${h.date}(${h.stage || ''}${h.orderSummary ? ':' + h.orderSummary.slice(0, 40) : ''})`).join(', ') + ']'
       : '';
@@ -7139,8 +7130,6 @@ COMPLETE CHAMBER CASES & FULL PAST HISTORY (${tasks.length} total):
 ${allCasesKnowledge}
 DATE-WISE MONEY TRANSACTIONS (FEES + EXPENSE RECEIVED + CASHBOOK):
 ${dailyMoneyLog}
-PENDING PAYMENT COMMITMENTS / BALANCES (${(paymentPromises || []).filter(p => p.status === 'pending').length}):
-${(paymentPromises || []).filter(p => p.status === 'pending').map(p => `• ${p.caseTitle || 'Other'} | Client:${p.clientName} | Due:₹${p.amount} | RemindDate:${p.remindDate} | Note:${p.note || '-'}`).join('\n') || 'None'}
 RECENT ACTIVITY LOG:
 ${recentAudit || 'None'}
 RECENT CONVERSATION MEMORY:
@@ -7429,7 +7418,7 @@ function shareQuickTextBackupWA() {
 function exportBackup() {
   if (!requirePrincipalOnly()) return;
   const nowIso = new Date().toISOString();
-  const payload = { version: 43, exportedAt: nowIso, tasks, feeLedger, expenseLedger, cashbook, customActs, localHolidays, chamberDirectory, clientPortfolios, trashBin, associates, permanentAuditLog, visitorLeads, paymentPromises, landConfig: settings.landConfig };
+  const payload = { version: 43, exportedAt: nowIso, tasks, feeLedger, expenseLedger, cashbook, customActs, localHolidays, chamberDirectory, clientPortfolios, trashBin, associates, permanentAuditLog, visitorLeads, feePromises, landConfig: settings.landConfig };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${getActiveFirmEn().replace(/[^a-zA-Z0-9]+/g,'_')}_Backup_${todayStr(0)}.json`; a.click();
   settings.lastBackupAt = nowIso;
@@ -7457,6 +7446,7 @@ function importBackup(ev) {
     if (Array.isArray(obj.associates)) { associates = obj.associates; storeSet('asr_v27_associates', associates); }
     if (Array.isArray(obj.permanentAuditLog)) { mergePermanentAuditLogs(obj.permanentAuditLog); }
       if (Array.isArray(obj.visitorLeads)) { visitorLeads = obj.visitorLeads; storeSet('asr_v41_leads', visitorLeads); }
+    if (Array.isArray(obj.feePromises)) { feePromises = obj.feePromises; storeSet('asr_v43_promises', feePromises); }
       if (obj.landConfig && typeof obj.landConfig === 'object') { settings.landConfig = obj.landConfig; storeSet('sarthi_v3_settings', settings); }
     purgeExpiredTrash(); connectAdvocateLiveInboxStream(); connectPrincipalAssociateStream(); updateAssocCountBadge();
     updateHeader(); refreshClientDropdowns(); renderDashboard(); renderDemandAndQueues(); render7DayCourtPreview(); renderDiary(); renderAccountsAll(); renderBareActs(); render2027Calendar();
@@ -7484,18 +7474,6 @@ function updateTelemetryStrip() {
     const live = isCloudConfigured();
     sEl.textContent = live ? 'Cloud Live' : 'Local Only';
     sEl.className = 'tel-chip' + (live ? ' live' : '');
-  }
-  const snEl = document.getElementById('telSnoozeChip');
-  if (snEl) {
-    const remMs = Number(settings.eveningHoldSnoozeUntil || 0) - Date.now();
-    if (remMs > 0 && !isSharedAssociateMode()) {
-      const m = Math.floor(remMs / 60000);
-      const s = String(Math.floor((remMs % 60000) / 1000)).padStart(2, '0');
-      snEl.style.display = 'inline-flex';
-      snEl.textContent = `⏳ मिलान स्थगित: ${m}:${s}`;
-    } else {
-      snEl.style.display = 'none';
-    }
   }
 }
 // [v42] Boot calls execute cleanly at bottom inside bootAsrSmartJunior() after 100% of script is evaluated.
@@ -9341,7 +9319,7 @@ async function bootstrapAssociateOrPrincipalMode() {
 
   // ZERO-LEAK IMMEDIATE IN-MEMORY WIPE BEFORE ANY ASYNC CALL!
   if ((assocGist && ak) || (isIndepUrl && licB64 && ak)) {
-    tasks = []; feeLedger = []; expenseLedger = []; cashbook = []; chamberDirectory = []; associates = []; trashBin = []; visitorLeads = []; paymentPromises = [];
+    tasks = []; feeLedger = []; expenseLedger = []; cashbook = []; chamberDirectory = []; associates = []; trashBin = []; visitorLeads = []; feePromises = [];
   }
 
   // CASE 1: INSTANT ENCRYPTED LICENSE URL (?indep=1&c=...#lic=...&ak=...) — WORKS WITHOUT CLOUD SYNC!
@@ -9382,7 +9360,7 @@ async function bootstrapAssociateOrPrincipalMode() {
   try { isPrincipalDev = localStorage.getItem('asr_v27_principal_marker') === '1'; } catch (e) {}
   const savedVault = !isPrincipalDev ? await restoreAssocSessionVault() : null;
   if (savedVault && savedVault.cloudParams && savedVault.cloudParams.encKey && (savedVault.cloudParams.gistId || savedVault.cloudParams.licB64)) {
-    tasks = []; feeLedger = []; expenseLedger = []; cashbook = []; chamberDirectory = []; associates = []; trashBin = []; visitorLeads = []; paymentPromises = [];
+    tasks = []; feeLedger = []; expenseLedger = []; cashbook = []; chamberDirectory = []; associates = []; trashBin = []; visitorLeads = []; feePromises = [];
     assocCloudParams = savedVault.cloudParams;
     const savedMeta = savedVault.sessionMeta || {};
     assocSession = {
@@ -10696,7 +10674,7 @@ function buildFullDriveBackupPayloadStr() {
     advocate: getActiveAdvName(),
     exportedAt: new Date().toISOString(),
     tasks, feeLedger, expenseLedger, cashbook, customActs, localHolidays,
-    chamberDirectory, clientPortfolios, trashBin, visitorLeads, paymentPromises,
+    chamberDirectory, clientPortfolios, trashBin, visitorLeads, feePromises,
     associates: isIndependentChamber() ? [] : associates,
     permanentAuditLog,
     landConfig: settings.landConfig,
@@ -10800,7 +10778,7 @@ async function restoreFromGoogleDriveNow() {
     if (obj.clientPortfolios) { clientPortfolios = obj.clientPortfolios; storeSet('asr_v18_portfolios', clientPortfolios); }
     if (Array.isArray(obj.trashBin)) { trashBin = obj.trashBin; storeSet('asr_v25_trash', trashBin); }
     if (Array.isArray(obj.visitorLeads)) { visitorLeads = obj.visitorLeads; storeSet('asr_v41_leads', visitorLeads); }
-    if (Array.isArray(obj.paymentPromises)) { paymentPromises = obj.paymentPromises; storeSet('asr_v43_promises', paymentPromises); }
+    if (Array.isArray(obj.feePromises)) { feePromises = obj.feePromises; storeSet('asr_v43_promises', feePromises); }
     if (Array.isArray(obj.permanentAuditLog)) { mergePermanentAuditLogs(obj.permanentAuditLog); }
     if (!isIndependentChamber() && Array.isArray(obj.associates)) { associates = obj.associates; storeSet('asr_v27_associates', associates); }
     if (obj.landConfig) settings.landConfig = obj.landConfig;
@@ -11501,723 +11479,853 @@ function openDisposedCasesList() {
   filterDiary('disposed', chips[3] || null);
 }
 
-// -------------------- 24H. v43 DAILY MANDATORY INCOME, EXPENSE & PAYMENT COMMITMENT RECONCILIATION ENGINE --------------------
+// -------------------- 24H. v43 COMPLETE DAILY CHAMBER FINANCIAL RECONCILIATION, CASE LEDGER & PROMISE ENGINE --------------------
 function saveEveningHoldSettings() {
   settings.eveningHoldEnabled = Boolean(document.getElementById('eveningHoldToggle')?.checked);
   settings.eveningHoldTime = document.getElementById('eveningHoldTimeInput')?.value || '18:00';
   storeSet('sarthi_v3_settings', settings);
-  showToast(settings.eveningHoldEnabled ? `🔒 शाम ${formatTime12(settings.eveningHoldTime)} से अनिवार्य दैनिक आय-व्यय मिलान सक्रिय!` : 'दैनिक आय-व्यय मिलान बंद किया गया।');
+  showToast(settings.eveningHoldEnabled ? `🔒 शाम ${formatTime12(settings.eveningHoldTime)} से दैनिक आय-व्यय मिलान सक्रिय!` : 'दैनिक आय-व्यय होल्ड बंद किया गया।');
 }
 
-function isDateClosedInReconciliation(isoDate) {
-  if (!isoDate) return false;
+function isDateReconciled(isoDate) {
+  if (!isoDate) return true;
+  if (settings.reconciledDates && settings.reconciledDates[isoDate]) return true;
   if (settings.eveningHoldClosedDate === isoDate) return true;
-  return Array.isArray(settings.eveningHoldClosedDates) && settings.eveningHoldClosedDates.includes(isoDate);
+  return false;
 }
 
-function markDateClosedInReconciliation(isoDate) {
-  if (!isoDate) return;
-  settings.eveningHoldClosedDates = Array.isArray(settings.eveningHoldClosedDates) ? settings.eveningHoldClosedDates : [];
-  if (!settings.eveningHoldClosedDates.includes(isoDate)) {
-    settings.eveningHoldClosedDates.push(isoDate);
-    if (settings.eveningHoldClosedDates.length > 400) {
-      settings.eveningHoldClosedDates = settings.eveningHoldClosedDates.slice(-400);
-    }
-  }
-  if (!settings.eveningHoldClosedDate || isoDate >= settings.eveningHoldClosedDate) {
-    settings.eveningHoldClosedDate = isoDate;
-  }
-  settings.eveningHoldSnoozeUntil = 0;
-  clearTimeout(_eihSnoozeTimeout);
-  storeSet('sarthi_v3_settings', settings);
-}
-
-function getPendingReconciliationTargetDate() {
-  if (isSharedAssociateMode()) return null;
-  if (settings.eveningHoldEnabled === false) return null;
-  const today = todayStr(0);
-  const yesterday = todayStr(-1);
-  const firstActive = settings.eveningHoldFirstActiveDate || today;
-
-  // PRIORITY 1: CARRY-FORWARD — If yesterday was active (>= firstActive) and NOT closed, open FIRST THING next morning!
-  if (yesterday >= firstActive && !isDateClosedInReconciliation(yesterday)) {
-    return { date: yesterday, isCarryForward: true };
-  }
-
-  // PRIORITY 2: TODAY EVENING — Once today's evening cutoff passes and today is NOT closed!
-  if (!isDateClosedInReconciliation(today)) {
-    const [hh, mm] = String(settings.eveningHoldTime || '18:00').split(':').map(Number);
-    const now = new Date();
-    const nowMins = now.getHours() * 60 + now.getMinutes();
-    const cutoffMins = (isNaN(hh) ? 18 : hh) * 60 + (isNaN(mm) ? 0 : mm);
-    if (nowMins >= cutoffMins) {
-      return { date: today, isCarryForward: false };
-    }
-  }
-  return null;
-}
-
-function buildEihCaseDropdownOptions(otherLabel) {
-  const courtCases = tasks.filter(t => t.type === 'court').sort((a, b) => (a.title || '').localeCompare(b.title || ''));
-  return `<option value="">-- मुकदमा चुनें या नीचे "अन्य" चुनें --</option>`
-    + courtCases.map(c => `<option value="CASEID:${c.id}">${escapeHtml(c.title)}${c.person ? ' — ' + escapeHtml(c.person) : ''}${c.court ? ' (' + escapeHtml(c.court) + ')' : ''}</option>`).join('')
-    + `<option value="__OTHER__">➕ ${escapeHtml(otherLabel)}</option>`;
-}
-
-function populateEihDropdowns() {
-  const incSel = document.getElementById('eihIncCaseSelect');
-  const expSel = document.getElementById('eihExpCaseSelect');
-  const promSel = document.getElementById('eihPromCaseSelect');
-  if (incSel) incSel.innerHTML = buildEihCaseDropdownOptions('अन्य / विविध आय (Other Income)');
-  if (expSel) expSel.innerHTML = buildEihCaseDropdownOptions('अन्य / कार्यालय व्यय (Other / Office Expense)');
-  if (promSel) promSel.innerHTML = buildEihCaseDropdownOptions('अन्य कार्य / विविध बकाया (Other Balance)');
-}
-
-function switchEihEntryTab(tab) {
-  hapticTap(7);
-  _eihCurrentTab = ['income', 'expense', 'promise'].includes(tab) ? tab : 'income';
-  const map = { income: 'eihPaneIncome', expense: 'eihPaneExpense', promise: 'eihPanePromise' };
-  Object.entries(map).forEach(([k, id]) => {
-    const el = document.getElementById(id);
-    if (el) el.style.display = (k === _eihCurrentTab) ? 'block' : 'none';
-  });
-  document.getElementById('eihTabIncBtn')?.classList.toggle('active', _eihCurrentTab === 'income');
-  document.getElementById('eihTabExpBtn')?.classList.toggle('active', _eihCurrentTab === 'expense');
-  document.getElementById('eihTabPromBtn')?.classList.toggle('active', _eihCurrentTab === 'promise');
-}
-
-function onEihCaseSelectChange(kind) {
-  if (kind === 'inc') {
-    const val = document.getElementById('eihIncCaseSelect')?.value || '';
-    const ow = document.getElementById('eihIncOtherWrap');
-    if (ow) ow.style.display = (val === '__OTHER__') ? 'block' : 'none';
-    if (val.startsWith('CASEID:')) {
-      const c = tasks.find(x => x.id === Number(val.slice(7)));
-      if (c && document.getElementById('eihIncClientName')) document.getElementById('eihIncClientName').value = c.person || c.title || '';
-      const catSel = document.getElementById('eihCatSelect');
-      if (catSel && catSel.value === 'cashbook') catSel.value = 'fee';
-    } else if (val === '__OTHER__') {
-      const catSel = document.getElementById('eihCatSelect');
-      if (catSel) catSel.value = 'cashbook';
-    }
-  } else if (kind === 'exp') {
-    const val = document.getElementById('eihExpCaseSelect')?.value || '';
-    const ow = document.getElementById('eihExpOtherWrap');
-    if (ow) ow.style.display = (val === '__OTHER__') ? 'block' : 'none';
-  } else if (kind === 'prom') {
-    const val = document.getElementById('eihPromCaseSelect')?.value || '';
-    const ow = document.getElementById('eihPromOtherWrap');
-    if (ow) ow.style.display = (val === '__OTHER__') ? 'block' : 'none';
-    if (val.startsWith('CASEID:')) {
-      const c = tasks.find(x => x.id === Number(val.slice(7)));
-      if (c) {
-        if (document.getElementById('eihPromClientName')) document.getElementById('eihPromClientName').value = c.person || c.title || '';
-        onEihPromRemindModeChange();
-      }
-    }
-  }
-}
-
-function onEihPromRemindModeChange() {
-  const mode = document.getElementById('eihPromRemindMode')?.value || 'next_hearing';
-  const dtInp = document.getElementById('eihPromRemindDate');
-  const caseVal = document.getElementById('eihPromCaseSelect')?.value || '';
-  if (!dtInp) return;
-  if (mode === 'next_hearing' && caseVal.startsWith('CASEID:')) {
-    const c = tasks.find(x => x.id === Number(caseVal.slice(7)));
-    if (c && c.date) {
-      dtInp.value = c.date;
-      return;
-    }
-  }
-  if (!dtInp.value) dtInp.value = todayStr(7);
-}
-
-function renderEihLiveDaySummary(targetDate, isCarryForward) {
-  const mb = getDateMoneyBreakdown(targetDate);
-  const totalIn = Number(mb.totalIn || 0);
-  const totalOut = Number(mb.cbOutSum || 0);
-  const dayPromises = (paymentPromises || []).filter(p => p && p.createdAt === targetDate);
-  const dateLabel = targetDate === todayStr(0) ? `आज (${niceDate(targetDate)})` : `विगत दिवस (${niceDate(targetDate)})`;
-
-  const sumBox = document.getElementById('eihTodaySummaryBox');
-  if (sumBox) {
-    sumBox.className = 'alert-box ' + (isCarryForward ? 'alert-red' : 'alert-blue');
-    sumBox.innerHTML = `<div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; font-weight:800;">
-        <span>💰 प्राप्त आय: <span style="color:var(--ok);">₹${totalIn.toLocaleString('en-IN')}</span></span>
-        <span>🧾 कुल व्यय: <span style="color:var(--danger);">₹${totalOut.toLocaleString('en-IN')}</span></span>
-        <span>📌 बकाया वचन: <span style="color:var(--primary);">${dayPromises.length}</span></span>
-      </div>
-      <div style="font-size:0.78rem; margin-top:4px;">${dateLabel} का विवरण — आप नीचे एक से अधिक आय, व्यय अथवा बकाया वचनबद्धता जोड़ सकते हैं।</div>`;
-  }
-
-  const logBox = document.getElementById('eihDayEntriesLog');
-  if (logBox) {
-    const rows = [];
-    (mb.feeItems || []).forEach(x => rows.push(`<div class="eih-log-pill"><span>💰 <b>फीस:</b> ${escapeHtml(x.client)}</span><b style="color:var(--ok);">+₹${Number(x.amt).toLocaleString('en-IN')}</b></div>`));
-    (mb.expRecItems || []).forEach(x => rows.push(`<div class="eih-log-pill"><span>💰 <b>खर्चा प्राप्त:</b> ${escapeHtml(x.client)} (${escapeHtml(x.head)})</span><b style="color:var(--ok);">+₹${Number(x.amt).toLocaleString('en-IN')}</b></div>`));
-    (mb.cbInItems || []).forEach(x => rows.push(`<div class="eih-log-pill"><span>💰 <b>आय:</b> ${escapeHtml(x.title)}</span><b style="color:var(--ok);">+₹${Number(x.amt).toLocaleString('en-IN')}</b></div>`));
-    (mb.cbOutItems || []).forEach(x => rows.push(`<div class="eih-log-pill"><span>🧾 <b>व्यय:</b> ${escapeHtml(x.title)}</span><b style="color:var(--danger);">−₹${Number(x.amt).toLocaleString('en-IN')}</b></div>`));
-    dayPromises.forEach(p => rows.push(`<div class="eih-log-pill"><span>📌 <b>वचनबद्धता:</b> ${escapeHtml(p.caseTitle || p.clientName)} (रिमाइंडर: ${niceDate(p.remindDate)})</span><b style="color:var(--primary);">₹${Number(p.amount).toLocaleString('en-IN')}</b></div>`));
-    logBox.innerHTML = rows.length
-      ? `<div style="font-size:0.76rem; font-weight:800; color:var(--muted); margin-bottom:4px;">इस दिनांक की दर्ज प्रविष्टियाँ (${rows.length}):</div>` + rows.join('')
-      : '';
-  }
-
-  const lbl = document.getElementById('eihNoIncomeLabel');
-  if (lbl) {
-    if (totalIn > 0 || totalOut > 0) {
-      lbl.innerHTML = `<b>मैं पुष्टि करता हूँ कि ${escapeHtml(dateLabel)} की संपूर्ण आय (₹${totalIn.toLocaleString('en-IN')}) एवं समस्त व्यय (₹${totalOut.toLocaleString('en-IN')}) पूर्णतः दर्ज हो चुके हैं।</b>`;
-    } else {
-      lbl.innerHTML = `<b>मैं पुष्टि करता हूँ कि ${escapeHtml(dateLabel)} को कोई आय प्राप्त नहीं हुई (₹0) तथा कोई व्यय शेष नहीं है।</b>`;
-    }
-  }
-}
-
-function openEveningIncomeHoldModal(manual = false, forceTargetDate = null, isCarryForward = false) {
-  const ov = document.getElementById('eveningIncomeHoldOverlay'); if (!ov) return;
-  let targetDate = forceTargetDate || todayStr(0);
-  let carry = Boolean(isCarryForward);
-  if (!forceTargetDate) {
-    const pend = getPendingReconciliationTargetDate();
-    if (pend) { targetDate = pend.date; carry = pend.isCarryForward; }
-  }
-  _eihActiveTargetDate = targetDate;
-
-  const hd = document.getElementById('eihHeadingTitle');
-  const ca = document.getElementById('eihCarryAlertLine');
-  const desc = document.getElementById('eihSubDesc');
-  const badge = document.getElementById('eihDateBadge');
-
-  if (carry) {
-    if (hd) hd.textContent = '🔒 विगत दिवस का अपूर्ण आय-व्यय मिलान';
-    if (ca) { ca.style.display = 'block'; ca.textContent = `⚠ आपने विगत दिवस (${niceDate(targetDate)}) का आय-व्यय विवरण पूर्ण नहीं किया था`; }
-    if (desc) desc.innerHTML = `विगत दिवस (<b>${niceHindiFullDate(targetDate)}</b>) को न तो आय-व्यय दर्ज किया गया और न ही शून्य आय की पुष्टि की गई। कृपया पहले विगत दिवस का विवरण पूर्ण करें — इसके पश्चात् आज शाम को आज का मिलान प्रदर्शित होगा।`;
-    if (badge) { badge.textContent = 'विगत दिवस: ' + niceDate(targetDate); badge.className = 'pill-tag red'; }
-  } else {
-    if (hd) hd.textContent = '🔒 दैनिक आय-व्यय एवं बकाया मिलान';
-    if (ca) ca.style.display = 'none';
-    if (desc) desc.innerHTML = `आज (<b>${niceHindiFullDate(targetDate)}</b>) के चैंबर वित्तीय अभिलेख को अद्यतन करने हेतु कृपया प्राप्त आय, किए गए व्यय एवं किसी मुवक्किल की बकाया भुगतान वचनबद्धता दर्ज करें अथवा शून्य आय की पुष्टि करें।`;
-    if (badge) { badge.textContent = niceDate(targetDate); badge.className = 'pill-tag red'; }
-  }
-
-  populateEihDropdowns();
-  switchEihEntryTab('income');
-  ['eihAmtInput', 'eihNoteInput', 'eihIncOtherDetail', 'eihIncClientName', 'eihExpAmtInput', 'eihExpNoteInput', 'eihExpOtherDetail', 'eihPromAmtInput', 'eihPromNoteInput', 'eihPromOtherDetail', 'eihPromClientName'].forEach(id => {
-    const el = document.getElementById(id); if (el) el.value = '';
-  });
-  ['eihIncOtherWrap', 'eihExpOtherWrap', 'eihPromOtherWrap'].forEach(id => {
-    const el = document.getElementById(id); if (el) el.style.display = 'none';
-  });
-  const prDate = document.getElementById('eihPromRemindDate');
-  if (prDate) prDate.value = todayStr(7);
-  const chk = document.getElementById('eihNoIncomeChk');
-  if (chk) chk.checked = false;
-
-  renderEihLiveDaySummary(targetDate, carry);
-  ov.classList.add('open');
-}
-
-function snoozeEveningHold10Min() {
-  hapticTap(12);
-  const untilMs = Date.now() + 10 * 60 * 1000;
-  settings.eveningHoldSnoozeUntil = untilMs;
-  storeSet('sarthi_v3_settings', settings);
-  document.getElementById('eveningIncomeHoldOverlay')?.classList.remove('open');
-  clearTimeout(_eihSnoozeTimeout);
-  _eihSnoozeTimeout = setTimeout(() => {
-    settings.eveningHoldSnoozeUntil = 0;
-    storeSet('sarthi_v3_settings', settings);
-    checkEveningIncomeHold();
-  }, 10 * 60 * 1000 + 500);
-  updateTelemetryStrip();
-  showToast('⏳ दैनिक मिलान 10 मिनट के लिए स्थगित — 10 मिनट बाद पुनः याद दिलाया जाएगा।');
-}
-
-function checkEveningIncomeHold() {
-  if (isSharedAssociateMode()) return;
-  if (settings.eveningHoldEnabled === false) return;
-  const ov = document.getElementById('eveningIncomeHoldOverlay');
-  if (ov && ov.classList.contains('open')) return;
-
-  const pend = getPendingReconciliationTargetDate();
-  if (!pend) return;
-
-  const snoozeUntil = Number(settings.eveningHoldSnoozeUntil || 0);
-  const remMs = snoozeUntil - Date.now();
-  if (remMs > 0) {
-    clearTimeout(_eihSnoozeTimeout);
-    _eihSnoozeTimeout = setTimeout(() => {
-      settings.eveningHoldSnoozeUntil = 0;
-      storeSet('sarthi_v3_settings', settings);
-      checkEveningIncomeHold();
-    }, remMs + 500);
-    return;
-  }
-  openEveningIncomeHoldModal(false, pend.date, pend.isCarryForward);
-}
-
-function submitEveningIncomeEntry() {
-  const selVal = document.getElementById('eihIncCaseSelect')?.value || '';
-  const otherDetail = (document.getElementById('eihIncOtherDetail')?.value || '').trim();
-  let clientName = (document.getElementById('eihIncClientName')?.value || '').trim();
-  const amt = Number(document.getElementById('eihAmtInput')?.value || 0);
-  const cat = document.getElementById('eihCatSelect')?.value || 'fee';
-  const mode = document.getElementById('eihModeSelect')?.value || 'Cash';
-  const note = (document.getElementById('eihNoteInput')?.value || '').trim();
-
-  if (!selVal) { showToast('कृपया ड्रॉपडाउन से मुकदमा चुनें अथवा "अन्य" चुनें।'); return; }
-  if (selVal === '__OTHER__' && !otherDetail) { showToast('कृपया "अन्य" आय का स्पष्ट विवरण लिखें।'); return; }
-  if (amt <= 0) { showToast('कृपया प्राप्त राशि (₹) दर्ज करें।'); return; }
-
-  hapticTap(15);
-  const targetDate = _eihActiveTargetDate || todayStr(0);
-  let caseObj = null, caseId = null, caseTitle = '';
-  if (selVal.startsWith('CASEID:')) {
-    caseObj = tasks.find(x => x.id === Number(selVal.slice(7))) || null;
-    if (caseObj) {
-      caseId = caseObj.id;
-      caseTitle = caseObj.title;
-      if (!clientName) clientName = caseObj.person || caseObj.title;
-    }
-  } else {
-    caseTitle = otherDetail;
-    if (!clientName) clientName = otherDetail;
-  }
-
-  if (cat === 'fee' && caseObj) {
-    const existing = getFeesForCase(caseObj);
-    if (existing.length) {
-      existing[0].caseId = caseObj.id;
-      existing[0].receivedFee = Number(existing[0].receivedFee || 0) + amt;
-      if (Number(existing[0].totalFee || 0) < existing[0].receivedFee) existing[0].totalFee = existing[0].receivedFee;
-      existing[0].payments = existing[0].payments || [];
-      existing[0].payments.push({ date: targetDate, amt, mode, note: note || 'दैनिक मिलान फीस' });
-    } else {
-      feeLedger.unshift({
-        id: Date.now(),
-        caseId: caseObj.id,
-        client: caseObj.title,
-        miscDetail: '',
-        phone: caseObj.phone || '',
-        totalFee: amt,
-        receivedFee: amt,
-        date: targetDate,
-        mode,
-        note: note || 'दैनिक मिलान फीस',
-        payments: [{ date: targetDate, amt, mode, note: note || 'दैनिक मिलान फीस' }]
+function getDateMoneyBreakdownWithIds(isoDate) {
+  const mb = getDateMoneyBreakdown(isoDate);
+  const feeEntries = [];
+  for (const f of (feeLedger || [])) {
+    if (!f) continue;
+    const nm = f.miscDetail || f.client || 'Client';
+    if (Array.isArray(f.payments) && f.payments.length) {
+      f.payments.forEach((p, idx) => {
+        if (p && p.date === isoDate && Number(p.amt || 0) > 0) {
+          feeEntries.push({ kind: 'fee', feeId: f.id, payIdx: idx, caseId: f.caseId || null, title: nm, amt: Number(p.amt), mode: p.mode || f.mode || 'Cash', note: p.note || f.note || '' });
+        }
       });
+    } else if (f.date === isoDate && Number(f.receivedFee || 0) > 0) {
+      feeEntries.push({ kind: 'fee', feeId: f.id, payIdx: -1, caseId: f.caseId || null, title: nm, amt: Number(f.receivedFee), mode: f.mode || 'Cash', note: f.note || '' });
     }
-    storeSet('asr_v5_fees', feeLedger);
-    syncFeeUpdateToClients(caseObj.id, caseObj.title, caseObj.phone).catch(() => {});
-  } else if (cat === 'expense') {
-    expenseLedger.unshift({
-      id: Date.now(),
-      caseId: caseId,
-      client: caseObj ? caseObj.title : 'Miscellaneous',
-      miscDetail: caseObj ? '' : (otherDetail + (clientName && clientName !== otherDetail ? ' — ' + clientName : '')),
-      phone: caseObj ? (caseObj.phone || '') : '',
-      head: note || `एक्सपेंस प्राप्त (${mode})`,
-      amount: amt,
-      date: targetDate,
-      status: 'paid'
-    });
-    storeSet('asr_v5_expenses', expenseLedger);
-  } else {
-    const titleLabel = caseObj
-      ? `${caseObj.title}${clientName && clientName !== caseObj.title ? ' (' + clientName + ')' : ''}${note ? ' — ' + note : ''} [${mode}]`
-      : `${otherDetail}${clientName && clientName !== otherDetail ? ' — ' + clientName : ''}${note ? ' (' + note + ')' : ''} [${mode}]`;
-    cashbook.unshift({
-      id: Date.now(),
-      type: 'in',
-      date: targetDate,
-      caseId,
-      caseTitle,
-      clientName,
-      otherDetail: caseObj ? '' : otherDetail,
-      mode,
-      title: titleLabel,
-      amount: amt
-    });
-    storeSet('asr_v8_cashbook', cashbook);
   }
-
-  recordPrincipalAudit('finance', `💰 दैनिक आय दर्ज (${niceDate(targetDate)}): ₹${amt.toLocaleString('en-IN')} — ${caseTitle || clientName}${note ? ' (' + note + ')' : ''}`, caseId, caseTitle || clientName);
-  autoSyncToCloud(caseId);
-  renderAccountsAll(); renderDashboard(); renderDiary();
-
-  ['eihAmtInput', 'eihNoteInput', 'eihIncOtherDetail'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
-  renderEihLiveDaySummary(targetDate, targetDate !== todayStr(0));
-  showToast(`✔ ₹${amt.toLocaleString('en-IN')} (${caseTitle || clientName}) दर्ज! अन्य एंट्री जोड़ें या नीचे "हिसाब पूर्ण करें" दबाएँ।`);
+  const expRecEntries = (expenseLedger || []).filter(e => e && e.date === isoDate && e.status === 'paid' && Number(e.amount || 0) > 0)
+    .map(e => ({ kind: 'expense_rec', id: e.id, caseId: e.caseId || null, title: e.miscDetail || e.client || 'Client', head: e.head || 'केस खर्चा प्राप्ति', amt: Number(e.amount), mode: e.mode || '' }));
+  const cbInEntries = (cashbook || []).filter(c => c && c.date === isoDate && c.type === 'in' && Number(c.amount || 0) > 0)
+    .map(c => ({ kind: 'cb_in', id: c.id, caseId: c.caseId || null, title: c.caseTitle || c.title || 'चैंबर आय', detail: c.title || '', amt: Number(c.amount) }));
+  const cbOutEntries = (cashbook || []).filter(c => c && c.date === isoDate && c.type === 'out' && Number(c.amount || 0) > 0)
+    .map(c => ({ kind: 'cb_out', id: c.id, caseId: c.caseId || null, title: c.caseTitle || c.title || 'व्यय', detail: c.title || '', amt: Number(c.amount) }));
+  const promEntries = (feePromises || []).filter(p => p && p.createdAt === isoDate);
+  return { ...mb, feeEntries, expRecEntries, cbInEntries, cbOutEntries, promEntries };
 }
 
-function submitEveningExpenseEntry() {
-  const selVal = document.getElementById('eihExpCaseSelect')?.value || '';
-  const otherDetail = (document.getElementById('eihExpOtherDetail')?.value || '').trim();
-  const amt = Number(document.getElementById('eihExpAmtInput')?.value || 0);
-  const note = (document.getElementById('eihExpNoteInput')?.value || '').trim();
-
-  if (!selVal) { showToast('कृपया ड्रॉपडाउन से मुकदमा चुनें अथवा "अन्य / कार्यालय व्यय" चुनें।'); return; }
-  if (selVal === '__OTHER__' && !otherDetail) { showToast('कृपया "अन्य" व्यय का स्पष्ट विवरण लिखें।'); return; }
-  if (amt <= 0) { showToast('कृपया व्यय राशि (₹) दर्ज करें।'); return; }
-
-  hapticTap(15);
-  const targetDate = _eihActiveTargetDate || todayStr(0);
-  let caseObj = null, caseId = null, caseTitle = '', clientName = '';
-  if (selVal.startsWith('CASEID:')) {
-    caseObj = tasks.find(x => x.id === Number(selVal.slice(7))) || null;
-    if (caseObj) { caseId = caseObj.id; caseTitle = caseObj.title; clientName = caseObj.person || ''; }
-  }
-  const titleLabel = caseObj
-    ? `केस व्यय: ${caseObj.title}${note ? ' — ' + note : ''}`
-    : `अन्य व्यय: ${otherDetail}${note ? ' — ' + note : ''}`;
-
-  cashbook.unshift({
-    id: Date.now() + 2,
-    type: 'out',
-    date: targetDate,
-    caseId,
-    caseTitle,
-    clientName,
-    otherDetail: caseObj ? '' : otherDetail,
-    title: titleLabel,
-    amount: amt
-  });
-  storeSet('asr_v8_cashbook', cashbook);
-  recordPrincipalAudit('finance', `🧾 दैनिक व्यय दर्ज (${niceDate(targetDate)}): −₹${amt.toLocaleString('en-IN')} — ${titleLabel}`, caseId, caseTitle || otherDetail);
-  autoSyncToCloud(caseId);
-  renderAccountsAll(); renderDashboard(); renderDiary();
-
-  ['eihExpAmtInput', 'eihExpNoteInput', 'eihExpOtherDetail'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
-  renderEihLiveDaySummary(targetDate, targetDate !== todayStr(0));
-  showToast(`✔ व्यय ₹${amt.toLocaleString('en-IN')} दर्ज हो गया!`);
+function getTodayRecordedIncomeTotal() {
+  return Number(getDateMoneyBreakdown(todayStr(0)).totalIn || 0);
 }
 
-function submitEveningPromiseEntry() {
-  const selVal = document.getElementById('eihPromCaseSelect')?.value || '';
-  const otherDetail = (document.getElementById('eihPromOtherDetail')?.value || '').trim();
-  let clientName = (document.getElementById('eihPromClientName')?.value || '').trim();
-  const amt = Number(document.getElementById('eihPromAmtInput')?.value || 0);
-  const remindMode = document.getElementById('eihPromRemindMode')?.value || 'next_hearing';
-  let remindDate = document.getElementById('eihPromRemindDate')?.value || '';
-  const note = (document.getElementById('eihPromNoteInput')?.value || '').trim();
-
-  if (!selVal) { showToast('कृपया संबंधित मुकदमा अथवा "अन्य" चुनें।'); return; }
-  if (selVal === '__OTHER__' && !otherDetail) { showToast('कृपया अन्य कार्य / बकाया का विवरण लिखें।'); return; }
-  if (amt <= 0) { showToast('कृपया शेष / वचनबद्ध राशि (₹) भरें।'); return; }
-
-  let caseObj = null, caseId = null, caseTitle = '', phone = '';
-  if (selVal.startsWith('CASEID:')) {
-    caseObj = tasks.find(x => x.id === Number(selVal.slice(7))) || null;
-    if (caseObj) {
-      caseId = caseObj.id; caseTitle = caseObj.title; phone = caseObj.phone || '';
-      if (!clientName) clientName = caseObj.person || caseObj.title;
-      if (remindMode === 'next_hearing' && !remindDate) remindDate = caseObj.date || todayStr(7);
-    }
-  } else {
-    caseTitle = otherDetail;
-    if (!clientName) clientName = otherDetail;
-  }
-  if (!clientName) { showToast('कृपया मुवक्किल का नाम भरें।'); return; }
-  if (!remindDate) remindDate = todayStr(7);
-
-  hapticTap(15);
-  const targetDate = _eihActiveTargetDate || todayStr(0);
-  const rec = {
-    id: 'pp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
-    caseId,
-    caseTitle,
-    clientName,
-    phone,
-    amount: amt,
-    note: note || 'आगामी निर्धारित तिथि पर भुगतान का आश्वासन',
-    remindMode,
-    remindDate,
-    status: 'pending',
-    createdAt: targetDate,
-    receivedAt: ''
-  };
-  paymentPromises.unshift(rec);
-  storeSet('asr_v43_promises', paymentPromises);
-  recordPrincipalAudit('finance', `📌 भुगतान वचनबद्धता दर्ज: ${caseTitle} (${clientName}) — बकाया ₹${amt.toLocaleString('en-IN')} • रिमाइंडर: ${niceDate(remindDate)}`, caseId, caseTitle);
-  autoSyncToCloud(caseId);
-  renderDashboard(); renderAccountsAll(); renderDiary();
-
-  ['eihPromAmtInput', 'eihPromNoteInput', 'eihPromOtherDetail', 'eihPromClientName'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
-  renderEihLiveDaySummary(targetDate, targetDate !== todayStr(0));
-  showToast(`📌 बकाया वचनबद्धता ₹${amt.toLocaleString('en-IN')} सेव — ${niceDate(remindDate)} को याद दिलाया जाएगा!`);
-}
-
-function confirmEveningNoIncome() {
-  const targetDate = _eihActiveTargetDate || todayStr(0);
-  const mb = getDateMoneyBreakdown(targetDate);
-  const hasRecordedActivity = (Number(mb.totalIn || 0) > 0) || (Number(mb.cbOutSum || 0) > 0);
-  const chk = document.getElementById('eihNoIncomeChk');
-  if (!hasRecordedActivity && (!chk || !chk.checked)) {
-    showToast('पहले ऊपर चेकबॉक्स (☑) टिक करके पुष्टि करें, या ऊपर आय/व्यय दर्ज करें।');
-    return;
-  }
-  hapticTap(14);
-  markDateClosedInReconciliation(targetDate);
-  document.getElementById('eveningIncomeHoldOverlay')?.classList.remove('open');
-  recordPrincipalAudit('finance', hasRecordedActivity
-    ? `🔒 दैनिक हिसाब पूर्ण (${niceDate(targetDate)}): आय ₹${Number(mb.totalIn || 0).toLocaleString('en-IN')} • व्यय ₹${Number(mb.cbOutSum || 0).toLocaleString('en-IN')}`
-    : `🔒 दैनिक हिसाब पूर्ण (${niceDate(targetDate)}): शून्य आय (₹0) पुष्टि`, null, '');
-  autoSyncToCloud();
-  updateTelemetryStrip();
-  showToast(`✔ ${niceDate(targetDate)} का दैनिक हिसाब पूर्ण एवं सुरक्षित — ऐप अनलॉक हो गया!`);
-
-  // If we just closed YESTERDAY and today's evening cutoff has ALSO already passed, prompt today cleanly!
-  setTimeout(() => checkEveningIncomeHold(), 650);
-}
-
-// -------------------- 24H-2. COMPLETE CASE FINANCIAL LEDGER & PAYMENT PROMISE REMINDERS --------------------
-function getCompleteCaseFinancialLedger(t) {
-  if (!t) return { feeTotal: 0, feeRec: 0, feeDue: 0, expRecTotal: 0, expDueTotal: 0, cashInTotal: 0, cashOutTotal: 0, totalIncomeReceived: 0, totalOutflowExpense: 0, pendingPromises: [], pendingPromiseTotal: 0, allEvents: [] };
+// COMPLETE CASE-WISE FINANCIAL HISTORY (FEES + EXPENSE RECEIVED + CASHBOOK IN/OUT + PROMISES)
+function getCaseFinancialHistory(t) {
+  if (!t) return { feeTotal: 0, feeRec: 0, feeDue: 0, expRecTotal: 0, cbInTotal: 0, cbOutTotal: 0, grandReceived: 0, feeLogs: [], expLogs: [], cbInLogs: [], cbOutLogs: [], allPromises: [], pendingPromises: [] };
+  const fSum = getFeeSummaryForCase(t);
   const tId = Number(t.id);
-  const tTitleLow = normalizeMatchStr(t.title);
-  const tPersonLow = normalizeMatchStr(t.person);
+  const tTitle = normalizeMatchStr(t.title);
+  const tPerson = normalizeMatchStr(t.person);
   const tPh = cleanPhone(t.phone);
 
-  const matchRecord = (r) => {
-    if (!r) return false;
-    if (r.caseId && Number(r.caseId) === tId) return true;
-    const rc = normalizeMatchStr(r.caseTitle || r.client || '');
-    if (rc && ((tTitleLow && rc === tTitleLow) || (tPersonLow && rc === tPersonLow))) return true;
-    if (tPh && tPh.length >= 10 && cleanPhone(r.phone) === tPh) return true;
+  const matchObj = (o) => {
+    if (!o) return false;
+    if (o.caseId && Number(o.caseId) === tId) return true;
+    const oc = normalizeMatchStr(o.caseTitle || o.client || o.title);
+    if (oc && ((tTitle && (oc === tTitle || oc.includes(tTitle))) || (tPerson && tPerson.length >= 3 && oc === tPerson))) return true;
+    if (tPh && tPh.length >= 10 && cleanPhone(o.phone) === tPh) return true;
     return false;
   };
 
-  const fSum = getFeeSummaryForCase(t);
-  const myExps = (expenseLedger || []).filter(matchRecord);
-  const expRecTotal = myExps.filter(e => e.status === 'paid').reduce((s, e) => s + Number(e.amount || 0), 0);
-  const expDueTotal = myExps.filter(e => e.status !== 'paid').reduce((s, e) => s + Number(e.amount || 0), 0);
+  const expLogs = (expenseLedger || []).filter(e => e && e.status === 'paid' && matchObj(e))
+    .map(e => ({ date: e.date || '', amt: Number(e.amount || 0), head: e.head || 'केस खर्चा प्राप्ति', mode: e.mode || 'Cash' }));
+  const cbInLogs = (cashbook || []).filter(c => c && c.type === 'in' && matchObj(c))
+    .map(c => ({ date: c.date || '', amt: Number(c.amount || 0), title: c.title || 'चैंबर आय' }));
+  const cbOutLogs = (cashbook || []).filter(c => c && c.type === 'out' && matchObj(c))
+    .map(c => ({ date: c.date || '', amt: Number(c.amount || 0), title: c.title || 'मुकदमा व्यय' }));
 
-  const myCashIn = (cashbook || []).filter(c => c && c.type === 'in' && matchRecord(c));
-  const myCashOut = (cashbook || []).filter(c => c && c.type === 'out' && matchRecord(c));
-  const cashInTotal = myCashIn.reduce((s, c) => s + Number(c.amount || 0), 0);
-  const cashOutTotal = myCashOut.reduce((s, c) => s + Number(c.amount || 0), 0);
+  const expRecTotal = expLogs.reduce((s, x) => s + x.amt, 0);
+  const cbInTotal = cbInLogs.reduce((s, x) => s + x.amt, 0);
+  const cbOutTotal = cbOutLogs.reduce((s, x) => s + x.amt, 0);
 
-  const myPromises = (paymentPromises || []).filter(matchRecord);
-  const pendingPromises = myPromises.filter(p => p.status === 'pending');
-  const pendingPromiseTotal = pendingPromises.reduce((s, p) => s + Number(p.amount || 0), 0);
-
-  const allEvents = [];
-  (fSum.feePayments || []).forEach(p => allEvents.push({ date: p.date || '', kind: 'in', label: `मुवक्किल फीस (${p.mode || 'Cash'})`, amt: Number(p.amt || 0) }));
-  myExps.forEach(e => allEvents.push({ date: e.date || '', kind: e.status === 'paid' ? 'in' : 'due', label: `${e.status === 'paid' ? 'केस खर्चा प्राप्त' : 'केस खर्चा बकाया'}: ${e.head || ''}`, amt: Number(e.amount || 0) }));
-  myCashIn.forEach(c => allEvents.push({ date: c.date || '', kind: 'in', label: `अन्य आय: ${c.title || ''}`, amt: Number(c.amount || 0) }));
-  myCashOut.forEach(c => allEvents.push({ date: c.date || '', kind: 'out', label: `व्यय / खर्चा: ${c.title || ''}`, amt: Number(c.amount || 0) }));
-  allEvents.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  const allPromises = (feePromises || []).filter(p => p && ((p.caseId && Number(p.caseId) === tId) || matchObj(p)));
+  const pendingPromises = allPromises.filter(p => p.status === 'pending');
 
   return {
     feeTotal: fSum.feeTotal,
     feeRec: fSum.feeRec,
     feeDue: fSum.feeDue,
+    feeLogs: fSum.feePayments || [],
     expRecTotal,
-    expDueTotal,
-    cashInTotal,
-    cashOutTotal,
-    totalIncomeReceived: fSum.feeRec + expRecTotal + cashInTotal,
-    totalOutflowExpense: cashOutTotal,
-    pendingPromises,
-    pendingPromiseTotal,
-    allEvents
+    expLogs,
+    cbInTotal,
+    cbInLogs,
+    cbOutTotal,
+    cbOutLogs,
+    grandReceived: fSum.feeRec + expRecTotal + cbInTotal,
+    allPromises,
+    pendingPromises
   };
 }
 
-function renderPaymentPromisesBanner() {
-  const box = document.getElementById('paymentPromisesBanner');
-  if (!box) return;
-  if (!hasPerm('view_fees')) { box.innerHTML = ''; return; }
-  const today = todayStr(0);
-  const in3 = todayStr(3);
-  const pending = (paymentPromises || []).filter(p => p && p.status === 'pending').sort((a, b) => (a.remindDate || '').localeCompare(b.remindDate || ''));
-  const urgent = pending.filter(p => !p.remindDate || p.remindDate <= in3);
-  if (!urgent.length) { box.innerHTML = ''; return; }
+function buildCasePromiseBadgeHtml(caseId) {
+  const pend = (feePromises || []).filter(p => p && p.status === 'pending' && Number(p.caseId) === Number(caseId));
+  if (!pend.length) return '';
+  const tot = pend.reduce((s, p) => s + Number(p.amount || 0), 0);
+  const nextDt = pend.map(p => p.remindDate).filter(Boolean).sort()[0] || '';
+  return `<span class="promise-pill-case" onclick="openCaseFinancialLedgerModal(${caseId})">🤝 बकाया आश्वासन ₹${tot.toLocaleString('en-IN')}${nextDt ? ' (' + niceDate(nextDt) + ')' : ''}</span>`;
+}
 
-  // Fire phone notification once per day for due promises
-  urgent.filter(p => p.remindDate && p.remindDate <= today).forEach(p => {
-    const nKey = `prom_${p.id}_${today}`;
-    if (!notifiedHistory[nKey]) {
-      fireSystemNotification(`📌 बकाया भुगतान रिमाइंडर — ${p.clientName}`, `${p.caseTitle || 'मुकदमा'}: ₹${Number(p.amount).toLocaleString('en-IN')} (${p.note || 'वचनबद्ध भुगतान'})`, null, nKey);
-    }
-  });
+// 1-TAP CASE-WISE FINANCIAL LEDGER MODAL
+function openCaseFinancialLedgerModal(caseId) {
+  const t = tasks.find(x => Number(x.id) === Number(caseId)); if (!t) return;
+  hapticTap(10);
+  _activeCaseLedgerId = t.id;
+  const fh = getCaseFinancialHistory(t);
+  document.getElementById('clmCaseTitle').textContent = `${t.title}${t.court ? ' (' + t.court + ')' : ''}${t.person ? ' • पक्षकार: ' + t.person : ''}`;
+
+  const addBtn = document.getElementById('clmAddMoneyBtn');
+  if (addBtn) {
+    addBtn.onclick = () => {
+      closeModal('caseLedgerModal');
+      openEveningIncomeHoldModal(true, todayStr(0), t.id);
+    };
+  }
+
+  const allReceipts = [
+    ...fh.feeLogs.map(x => ({ date: x.date, kind: 'मुकदमा फीस', amt: x.amt, sub: x.mode || 'Cash' })),
+    ...fh.expLogs.map(x => ({ date: x.date, kind: 'खर्चा प्राप्ति', amt: x.amt, sub: x.head })),
+    ...fh.cbInLogs.map(x => ({ date: x.date, kind: 'अन्य प्राप्ति', amt: x.amt, sub: x.title }))
+  ].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+  const receiptsHtml = allReceipts.length
+    ? allReceipts.map(r => `<div class="v43-entry-row inc"><div><b>${escapeHtml(r.kind)}</b> • ${escapeHtml(r.sub || '')}<br><small style="color:var(--muted);">${niceDate(r.date)}</small></div><b style="color:var(--ok);">+₹${r.amt.toLocaleString('en-IN')}</b></div>`).join('')
+    : '<p class="sub-note" style="margin:4px 0;">अभी इस मुकदमे में कोई प्राप्ति दर्ज नहीं है।</p>';
+
+  const outHtml = fh.cbOutLogs.length
+    ? fh.cbOutLogs.map(r => `<div class="v43-entry-row exp"><div><b>${escapeHtml(r.title)}</b><br><small style="color:var(--muted);">${niceDate(r.date)}</small></div><b style="color:var(--danger);">−₹${r.amt.toLocaleString('en-IN')}</b></div>`).join('')
+    : '<p class="sub-note" style="margin:4px 0;">इस मुकदमे में कोई अतिरिक्त व्यय दर्ज नहीं।</p>';
+
+  const promHtml = fh.allPromises.length
+    ? fh.allPromises.map(p => `<div class="v43-entry-row prom">
+        <div style="flex:1; min-width:0;">
+          <b>₹${Number(p.amount || 0).toLocaleString('en-IN')}</b> — ${escapeHtml(p.client || t.person || '')}
+          <div style="font-size:0.75rem; color:var(--muted);">${escapeHtml(p.note || 'बकाया भुगतान आश्वासन')} • रिमाइंडर: <b>${niceDate(p.remindDate)}</b> • ${p.status === 'collected' ? '<span style="color:var(--ok);">✔ प्राप्त</span>' : '<span style="color:var(--danger);">⏳ लंबित</span>'}</div>
+        </div>
+        ${p.status === 'pending' ? `<button type="button" class="btn btn-primary btn-sm" style="min-height:28px; padding:3px 8px; font-size:0.72rem;" onclick="collectFeePromise('${escapeHtml(p.id)}')">✔ प्राप्त</button>` : ''}
+      </div>`).join('')
+    : '<p class="sub-note" style="margin:4px 0;">कोई बकाया भुगतान आश्वासन दर्ज नहीं।</p>';
+
+  document.getElementById('clmBody').innerHTML = `
+    <div class="stat-grid-2" style="margin-bottom:12px;">
+      <div class="stat-mini-box"><span>मुकदमे से कुल प्राप्ति (Total Received)</span><b style="color:var(--ok); font-size:1.15rem;">₹${fh.grandReceived.toLocaleString('en-IN')}</b></div>
+      <div class="stat-mini-box"><span>शेष बकाया फीस (Fee Due)</span><b style="color:${fh.feeDue > 0 ? 'var(--danger)' : 'var(--ok)'}; font-size:1.15rem;">₹${fh.feeDue.toLocaleString('en-IN')}</b></div>
+      <div class="stat-mini-box"><span>फीस प्राप्त / खर्चा प्राप्ति</span><b>₹${fh.feeRec.toLocaleString('en-IN')} / ₹${fh.expRecTotal.toLocaleString('en-IN')}</b></div>
+      <div class="stat-mini-box"><span>मुकदमे पर व्यय / आश्वासन</span><b>₹${fh.cbOutTotal.toLocaleString('en-IN')} / ${fh.pendingPromises.length} लंबित</b></div>
+    </div>
+    <div style="font-weight:800; font-size:0.86rem; color:var(--ok-text); margin:8px 0 5px;">💰 समस्त प्राप्तियाँ (${allReceipts.length}):</div>
+    ${receiptsHtml}
+    <div style="font-weight:800; font-size:0.86rem; color:var(--warn-text); margin:11px 0 5px;">🤝 बकाया भुगतान आश्वासन (${fh.allPromises.length}):</div>
+    ${promHtml}
+    <div style="font-weight:800; font-size:0.86rem; color:var(--danger); margin:11px 0 5px;">💸 मुकदमे से संबंधित व्यय (${fh.cbOutLogs.length}):</div>
+    ${outHtml}`;
+
+  _activeCaseLedgerSummaryText = `*मुकदमा वित्तीय विवरण — ${getActiveFirmHi()}*
+मुकदमा: *${t.title}*${t.court ? ' (' + t.court + ')' : ''}
+• कुल प्राप्त राशि: *₹${fh.grandReceived.toLocaleString('en-IN')}* (फीस ₹${fh.feeRec.toLocaleString('en-IN')} + खर्चा प्राप्ति ₹${fh.expRecTotal.toLocaleString('en-IN')}${fh.cbInTotal ? ' + अन्य ₹' + fh.cbInTotal.toLocaleString('en-IN') : ''})
+• शेष बकाया फीस: *₹${fh.feeDue.toLocaleString('en-IN')}*` + (fh.pendingPromises.length ? `
+• लंबित भुगतान आश्वासन: ${fh.pendingPromises.map(p => `₹${p.amount} (${niceDate(p.remindDate)})`).join(', ')}` : '');
+  openModal('caseLedgerModal');
+}
+
+function shareCaseFinancialSummaryWA() {
+  if (!_activeCaseLedgerSummaryText) return;
+  window.open(`https://wa.me/?text=${encodeURIComponent(_activeCaseLedgerSummaryText)}`, '_blank');
+}
+
+// HOME DASHBOARD FEE PROMISE REMINDER BANNER (DUE TODAY / OVERDUE / UPCOMING)
+function renderFeePromiseBanner() {
+  const box = document.getElementById('feePromiseBanner'); if (!box) return;
+  if (!(hasPerm('view_fees') || hasPerm('view_cashbook'))) { box.innerHTML = ''; return; }
+  const today = todayStr(0);
+  const dueNow = (feePromises || []).filter(p => p && p.status === 'pending' && (!p.remindDate || p.remindDate <= today))
+    .sort((a, b) => (a.remindDate || '').localeCompare(b.remindDate || ''));
+  const upcoming = (feePromises || []).filter(p => p && p.status === 'pending' && p.remindDate > today && daysBetween(today, p.remindDate) <= 3);
+  const shown = [...dueNow, ...upcoming];
+  if (!shown.length) { box.innerHTML = ''; return; }
 
   box.innerHTML = `<div class="alert-box alert-violet" style="border-width:1.5px;">
-    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px; flex-wrap:wrap;">
-      <b>📌 आगामी / देय भुगतान वचनबद्धता रिमाइंडर (${urgent.length})</b>
-      <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 9px; font-size:0.72rem;" onclick="jumpToAccounts('fees'); document.getElementById('caseFinLookupCard')?.scrollIntoView({behavior:'smooth'});">सभी देखें</button>
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:7px; flex-wrap:wrap;">
+      <b>🤝 बकाया भुगतान आश्वासन रिमाइंडर (${shown.length})</b>
+      <span class="pill-tag red">कुल ₹${shown.reduce((s, p) => s + Number(p.amount || 0), 0).toLocaleString('en-IN')}</span>
     </div>
-    ${urgent.map(p => {
-      const isDue = p.remindDate && p.remindDate <= today;
-      const ph = cleanPhone(p.phone || (p.caseId ? (tasks.find(x => x.id === Number(p.caseId))?.phone || '') : ''));
-      const waTxt = `*अधिकृत चैंबर स्मरण — ${getActiveFirmHi()}*\nपक्षकार: ${p.clientName}\nमुकदमा / विषय: ${p.caseTitle || '-'}\n\nआपके पूर्व आश्वासन के अनुसार शेष बकाया राशि *₹${Number(p.amount).toLocaleString('en-IN')}* दिनांक ${niceDate(p.remindDate)} हेतु निर्धारित है। कृपया भुगतान सुनिश्चित करें।`;
+    ${shown.map(p => {
+      const isDue = !p.remindDate || p.remindDate <= today;
+      const cObj = p.caseId ? tasks.find(x => Number(x.id) === Number(p.caseId)) : null;
+      const ph = cleanPhone(p.phone || (cObj ? cObj.phone : ''));
+      const waTxt = `*अधिकृत चैंबर स्मरण सूचना — ${getActiveFirmHi()}*
+पक्षकार: ${p.client || 'संबंधित पक्षकार'}${p.caseTitle ? `
+मुकदमा: *${p.caseTitle}*` : ''}
+आपके द्वारा आश्वासित बकाया राशि *₹${Number(p.amount || 0).toLocaleString('en-IN')}* जमा कराने की तिथि (${niceHindiFullDate(p.remindDate || today)}) आ गई है। कृपया समय पर भुगतान सुनिश्चित करें।`;
       return `<div style="padding:8px 0; border-top:1px dashed var(--warn-border); display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-        <div style="min-width:0; flex:1;">
-          <b>${escapeHtml(p.caseTitle || p.clientName)}</b> <span class="pill-tag ${isDue ? 'red' : ''}" style="font-size:0.70rem;">${isDue ? 'देय आज/पूर्व' : niceDate(p.remindDate)}</span><br>
-          <small>मुवक्किल: <b>${escapeHtml(p.clientName)}</b> • बकाया: <b style="color:var(--danger);">₹${Number(p.amount).toLocaleString('en-IN')}</b>${p.note ? ' • ' + escapeHtml(p.note) : ''}</small>
+        <div style="min-width:160px; flex:1;">
+          <b>${escapeHtml(p.caseTitle || p.client || 'पक्षकार')}</b> • <b style="color:var(--danger);">₹${Number(p.amount || 0).toLocaleString('en-IN')}</b>
+          <div style="font-size:0.78rem; color:var(--muted);">${escapeHtml(p.client || '')}${p.note ? ' • ' + escapeHtml(p.note) : ''} • <b style="color:${isDue ? 'var(--danger)' : 'var(--primary)'};">${isDue ? 'आज / लंबित: ' : 'आगामी: '}${niceDate(p.remindDate)}</b></div>
         </div>
         <div style="display:flex; gap:5px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary btn-sm" style="min-height:30px; padding:4px 9px; font-size:0.74rem;" onclick="markPaymentPromiseReceived('${escapeHtml(p.id)}')">✔ प्राप्त हुई</button>
-          ${ph ? `<a class="btn btn-wa btn-sm" style="min-height:30px; padding:4px 9px; font-size:0.74rem;" href="https://wa.me/${ph}?text=${encodeURIComponent(waTxt)}" target="_blank">WA</a>` : ''}
-          <button type="button" class="btn btn-soft btn-sm" style="min-height:30px; padding:4px 8px; font-size:0.74rem;" onclick="reschedulePaymentPromise('${escapeHtml(p.id)}')">तिथि बदलें</button>
+          <button type="button" class="btn btn-primary btn-sm" style="min-height:30px; padding:3px 9px; font-size:0.74rem;" onclick="collectFeePromise('${escapeHtml(p.id)}')">✔ प्राप्त</button>
+          <button type="button" class="btn btn-soft btn-sm" style="min-height:30px; padding:3px 8px; font-size:0.74rem;" onclick="rescheduleFeePromise('${escapeHtml(p.id)}')">📅 तिथि</button>
+          ${ph ? `<a class="btn btn-wa btn-sm" style="min-height:30px; padding:3px 8px; font-size:0.74rem;" href="https://wa.me/${ph}?text=${encodeURIComponent(waTxt)}" target="_blank">WA</a>` : ''}
         </div>
       </div>`;
     }).join('')}
   </div>`;
 }
 
-function markPaymentPromiseReceived(promId) {
-  const p = (paymentPromises || []).find(x => x.id === promId); if (!p) return;
-  if (!confirm(`क्या ${p.clientName} से ₹${Number(p.amount).toLocaleString('en-IN')} प्राप्त हो गए हैं? इसे खाते में दर्ज कर दिया जाएगा।`)) return;
-  hapticTap(15);
-  const today = todayStr(0);
-  p.status = 'received';
-  p.receivedAt = today;
-  storeSet('asr_v43_promises', paymentPromises);
+async function collectFeePromise(promId) {
+  const p = (feePromises || []).find(x => x.id === promId); if (!p) return;
+  hapticTap(14);
+  const amt = Number(p.amount || 0);
+  const dt = todayStr(0);
+  p.status = 'collected';
+  p.collectedAt = dt;
+  storeSet('asr_v43_promises', feePromises);
 
-  const cObj = p.caseId ? tasks.find(x => x.id === Number(p.caseId)) : null;
+  // Auto-record into Fees (if linked to a court case) or Chamber Cashbook
+  const cObj = p.caseId ? tasks.find(x => Number(x.id) === Number(p.caseId)) : null;
   if (cObj) {
     const existing = getFeesForCase(cObj);
     if (existing.length) {
-      existing[0].receivedFee = Number(existing[0].receivedFee || 0) + Number(p.amount || 0);
-      if (Number(existing[0].totalFee || 0) < existing[0].receivedFee) existing[0].totalFee = existing[0].receivedFee;
+      existing[0].receivedFee = Number(existing[0].receivedFee || 0) + amt;
       existing[0].payments = existing[0].payments || [];
-      existing[0].payments.push({ date: today, amt: Number(p.amount || 0), mode: 'Cash/UPI', note: 'वचनबद्ध बकाया प्राप्त' });
+      existing[0].payments.push({ date: dt, amt, mode: 'Cash/UPI', note: `आश्वासन प्राप्ति: ${p.note || 'Fee Promise'}` });
     } else {
-      feeLedger.unshift({ id: Date.now(), caseId: cObj.id, client: cObj.title, miscDetail: '', phone: cObj.phone || p.phone || '', totalFee: Number(p.amount || 0), receivedFee: Number(p.amount || 0), date: today, mode: 'Cash/UPI', note: 'वचनबद्ध बकाया प्राप्त', payments: [{ date: today, amt: Number(p.amount || 0), mode: 'Cash/UPI', note: 'वचनबद्ध बकाया प्राप्त' }] });
+      feeLedger.unshift({ id: Date.now() + 2, caseId: cObj.id, client: cObj.title, miscDetail: '', phone: cObj.phone || '', totalFee: amt, receivedFee: amt, date: dt, mode: 'Cash/UPI', note: `आश्वासन प्राप्ति`, payments: [{ date: dt, amt, mode: 'Cash/UPI', note: p.note || 'Fee Promise' }] });
     }
     storeSet('asr_v5_fees', feeLedger);
-    syncFeeUpdateToClients(cObj.id, cObj.title, cObj.phone).catch(() => {});
+    recordPrincipalAudit('finance', `🤝 बकाया आश्वासन प्राप्त: ${cObj.title} (+₹${amt})`, cObj.id, cObj.title);
+    await syncFeeUpdateToClients(cObj.id, cObj.title, cObj.phone);
   } else {
-    cashbook.unshift({ id: Date.now(), type: 'in', date: today, caseId: null, caseTitle: p.caseTitle, clientName: p.clientName, title: `बकाया वचन प्राप्त: ${p.clientName} (${p.caseTitle || ''})`, amount: Number(p.amount || 0) });
+    cashbook.unshift({ id: Date.now() + 2, type: 'in', date: dt, title: `बकाया आश्वासन प्राप्ति: ${p.client || 'पक्षकार'}${p.note ? ' (' + p.note + ')' : ''}`, amount: amt });
     storeSet('asr_v8_cashbook', cashbook);
+    recordPrincipalAudit('finance', `🤝 बकाया आश्वासन प्राप्त: ${p.client} (+₹${amt})`, null, p.client || '');
+    autoSyncToCloud();
   }
-  recordPrincipalAudit('finance', `✔ वचनबद्ध बकाया प्राप्त: ${p.clientName} — ₹${Number(p.amount).toLocaleString('en-IN')}`, p.caseId, p.caseTitle || p.clientName);
-  autoSyncToCloud(p.caseId);
-  renderDashboard(); renderAccountsAll(); renderDiary();
-  showToast(`✔ ₹${Number(p.amount).toLocaleString('en-IN')} खाते में दर्ज व वचनबद्धता पूर्ण!`);
+  renderAccountsAll(); renderDashboard(); renderDiary();
+  if (document.getElementById('caseLedgerModal')?.classList.contains('open') && _activeCaseLedgerId) openCaseFinancialLedgerModal(_activeCaseLedgerId);
+  if (document.getElementById('eveningIncomeHoldOverlay')?.classList.contains('open')) refreshEihUiState();
+  showToast(`✔ ₹${amt.toLocaleString('en-IN')} आश्वासन राशि प्राप्त कर खाते में दर्ज कर दी गई!`);
 }
 
-function reschedulePaymentPromise(promId) {
-  const p = (paymentPromises || []).find(x => x.id === promId); if (!p) return;
-  const nd = prompt(`नया रिमाइंडर दिनांक लिखें (YYYY-MM-DD, वर्तमान: ${p.remindDate}):`, todayStr(7));
-  if (!nd || !/^\d{4}-\d{2}-\d{2}$/.test(nd.trim())) { if (nd !== null) showToast('सही प्रारूप YYYY-MM-DD में तिथि लिखें (जैसे: 2026-12-20)।'); return; }
+function rescheduleFeePromise(promId) {
+  const p = (feePromises || []).find(x => x.id === promId); if (!p) return;
+  const nd = prompt('नई रिमाइंडर तिथि दर्ज करें (YYYY-MM-DD):', todayStr(5));
+  if (!nd || !/^\d{4}-\d{2}-\d{2}$/.test(nd.trim())) {
+    if (nd !== null) showToast('सही फॉर्मेट (जैसे 2026-12-10) भरें।');
+    return;
+  }
   p.remindDate = nd.trim();
-  storeSet('asr_v43_promises', paymentPromises);
-  autoSyncToCloud(p.caseId);
-  renderDashboard(); renderAccountsAll();
-  showToast(`✔ रिमाइंडर तिथि ${niceDate(p.remindDate)} कर दी गई!`);
-}
-
-function deletePaymentPromise(promId) {
-  if (!confirm('इस भुगतान वचनबद्धता को हटाएँ?')) return;
-  paymentPromises = (paymentPromises || []).filter(x => x.id !== promId);
-  storeSet('asr_v43_promises', paymentPromises);
+  storeSet('asr_v43_promises', feePromises);
+  renderFeePromiseBanner();
   autoSyncToCloud();
-  renderDashboard(); renderAccountsAll(); renderDiary();
+  showToast(`📅 आश्वासन रिमाइंडर तिथि ${niceDate(p.remindDate)} कर दी गई!`);
 }
 
-function populateCaseFinLookupDropdown() {
-  const sel = document.getElementById('cflCaseSelect'); if (!sel) return;
-  const prev = sel.value;
-  const courtCases = tasks.filter(t => t.type === 'court').sort((a, b) => (a.title || '').localeCompare(b.title || ''));
-  sel.innerHTML = `<option value="">-- मुकदमा चुनें (संपूर्ण आय-व्यय व बकाया देखने हेतु) --</option>`
-    + courtCases.map(c => `<option value="${c.id}">${escapeHtml(c.title)}${c.person ? ' — ' + escapeHtml(c.person) : ''}${c.court ? ' (' + escapeHtml(c.court) + ')' : ''}</option>`).join('');
-  if (prev && Array.from(sel.options).some(o => o.value === prev)) sel.value = prev;
+function deleteFeePromise(promId) {
+  if (!confirm('इस भुगतान आश्वासन को हटाएँ?')) return;
+  feePromises = (feePromises || []).filter(x => x.id !== promId);
+  storeSet('asr_v43_promises', feePromises);
+  renderFeePromiseBanner();
+  if (document.getElementById('eveningIncomeHoldOverlay')?.classList.contains('open')) refreshEihUiState();
+  autoSyncToCloud();
 }
 
-function filterCaseFinLookupDropdown() {
-  const q = (document.getElementById('cflCaseSearch')?.value || '').trim().toLowerCase();
-  const sel = document.getElementById('cflCaseSelect'); if (!sel) return;
-  const toks = q ? q.split(/\s+/).filter(Boolean) : [];
-  let firstVal = '';
-  Array.from(sel.options).forEach(opt => {
-    if (!opt.value) { opt.hidden = false; return; }
-    const ok = !toks.length || toks.every(tk => (opt.textContent || '').toLowerCase().includes(tk));
-    opt.hidden = !ok;
-    if (ok && !firstVal) firstVal = opt.value;
+// SMART PRIORITY CASE DROPDOWN BUILDER (TARGET DATE'S LISTED CASES ALWAYS FIRST + INSTANT SEARCH!)
+function getPriorityCasesForDate(targetIso, rawSearch = '') {
+  const q = cleanSearchTokenStr(rawSearch);
+  const toks = q ? q.split(' ').filter(Boolean) : [];
+  const courtCases = tasks.filter(t => t && t.type === 'court');
+
+  const matchesSearch = (c) => {
+    if (!toks.length) return true;
+    const hay = cleanSearchTokenStr(`${c.title} ${c.caseNo || ''} ${c.person || ''} ${c.coParties || ''} ${c.court || ''} ${c.section || ''} ${c.crimeNo || ''}`);
+    return toks.every(tk => hay.includes(tk));
+  };
+
+  // Priority 1: Cases whose hearing date IS targetIso OR appear in history on targetIso!
+  const listedOnDate = [];
+  const otherActive = [];
+  const otherClosed = [];
+  for (const c of courtCases) {
+    if (!matchesSearch(c)) continue;
+    const wasOnTarget = c.date === targetIso || (Array.isArray(c.history) && c.history.some(h => h && h.date === targetIso));
+    if (wasOnTarget) listedOnDate.push(c);
+    else if (c.status === 'pending') otherActive.push(c);
+    else otherClosed.push(c);
+  }
+  listedOnDate.sort((a, b) => (a.title || '').localeCompare(b.title || ''));
+  otherActive.sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.title || '').localeCompare(b.title || ''));
+  return { listedOnDate, otherActive, otherClosed };
+}
+
+function populateEihCaseDropdown(pane, preselectCaseId = null) {
+  const cfg = pane === 'income'
+    ? { srch: 'eihIncCaseSearch', sel: 'eihIncCaseSelect', otherVal: '__MISC__', otherLbl: '📌 अन्य / विविध आय (Miscellaneous — सलाह, नोटिस, शपथ-पत्र आदि)' }
+    : pane === 'expense'
+      ? { srch: 'eihExpCaseSearch', sel: 'eihExpCaseSelect', otherVal: '__OTHER_EXP__', otherLbl: '🏢 अन्य / कार्यालय व्यय (Office / General Expense)' }
+      : { srch: 'eihPromCaseSearch', sel: 'eihPromCaseSelect', otherVal: '__OTHER_PROM__', otherLbl: '📌 अन्य / गैर-दर्ज पक्षकार (Other Client)' };
+
+  const sel = document.getElementById(cfg.sel); if (!sel) return;
+  const q = (document.getElementById(cfg.srch)?.value || '').trim();
+  const prev = preselectCaseId ? ('CASE:' + preselectCaseId) : sel.value;
+  const targetIso = _eihTargetDate || todayStr(0);
+  const dayWord = targetIso === todayStr(0) ? 'आज' : (targetIso === todayStr(-1) ? 'कल' : niceDate(targetIso));
+  const { listedOnDate, otherActive, otherClosed } = getPriorityCasesForDate(targetIso, q);
+
+  const fmtOpt = (c) => `<option value="CASE:${c.id}">${escapeHtml(c.title)}${c.person ? ' — ' + escapeHtml(c.person) : ''}${c.court ? ' (' + escapeHtml(c.court) + ')' : ''}</option>`;
+  let html = '';
+  if (pane === 'expense') {
+    html += `<option value="${cfg.otherVal}">${cfg.otherLbl}</option>`;
+  }
+  if (listedOnDate.length) {
+    html += `<optgroup label="⭐ ${escapeHtml(dayWord)} की पेशी वाले मुकदमे (${listedOnDate.length} — सर्वाधिक संभावित)">` + listedOnDate.map(fmtOpt).join('') + `</optgroup>`;
+  }
+  if (otherActive.length) {
+    html += `<optgroup label="📁 अन्य सक्रिय मुकदमे (${otherActive.length})">` + otherActive.map(fmtOpt).join('') + `</optgroup>`;
+  }
+  if (otherClosed.length && q) {
+    html += `<optgroup label="⚖️ निस्तारित मुकदमे (${otherClosed.length})">` + otherClosed.map(fmtOpt).join('') + `</optgroup>`;
+  }
+  if (pane !== 'expense') {
+    html += `<option value="${cfg.otherVal}">${cfg.otherLbl}</option>`;
+  }
+
+  sel.innerHTML = html;
+  if (prev && Array.from(sel.options).some(o => o.value === prev)) {
+    sel.value = prev;
+  } else if (q && (listedOnDate.length || otherActive.length || otherClosed.length)) {
+    const firstC = listedOnDate[0] || otherActive[0] || otherClosed[0];
+    sel.value = 'CASE:' + firstC.id;
+  } else if (pane !== 'expense' && listedOnDate.length) {
+    sel.value = 'CASE:' + listedOnDate[0].id;
+  } else if (pane === 'expense') {
+    sel.value = cfg.otherVal;
+  }
+
+  if (pane === 'income') onEihIncCaseChange();
+  else if (pane === 'expense') onEihExpCaseChange();
+  else onEihPromCaseChange();
+}
+
+function onEihIncCaseChange() {
+  const val = document.getElementById('eihIncCaseSelect')?.value || '__MISC__';
+  const isMisc = val === '__MISC__';
+  document.getElementById('eihIncMiscBox')?.classList.toggle('open', isMisc);
+  const cliEl = document.getElementById('eihIncClientInput');
+  const headEl = document.getElementById('eihIncHeadSelect');
+  if (!isMisc && val.startsWith('CASE:')) {
+    const c = tasks.find(x => x.id === Number(val.slice(5)));
+    if (c && cliEl) cliEl.value = c.person || c.title || '';
+    if (headEl && headEl.value === 'cashbook') headEl.value = 'fee';
+  } else {
+    if (headEl) headEl.value = 'cashbook';
+  }
+}
+
+function onEihExpCaseChange() {
+  const val = document.getElementById('eihExpCaseSelect')?.value || '__OTHER_EXP__';
+  const isOther = val === '__OTHER_EXP__';
+  document.getElementById('eihExpOtherBox')?.classList.toggle('open', isOther);
+}
+
+function onEihPromCaseChange() {
+  const val = document.getElementById('eihPromCaseSelect')?.value || '__OTHER_PROM__';
+  const cliEl = document.getElementById('eihPromClientInput');
+  const infoEl = document.getElementById('eihPromNextHearingInfo');
+  if (val.startsWith('CASE:')) {
+    const c = tasks.find(x => x.id === Number(val.slice(5)));
+    if (c) {
+      if (cliEl) cliEl.value = c.person || c.title || '';
+      if (infoEl) infoEl.textContent = `⚖️ चुने गए मुकदमे की अगली नियत तिथि: ${niceHindiFullDate(c.date || todayStr(0))} (इसी दिन स्वतः याद दिलाया जाएगा)`;
+    }
+  } else {
+    if (infoEl) infoEl.textContent = 'अन्य पक्षकार के लिए कृपया नीचे "मध्यवर्ती विशेष तिथि" चुनें।';
+  }
+}
+
+function setEihPromReminderMode(mode) {
+  hapticTap(7);
+  _eihPromRemMode = mode === 'custom_date' ? 'custom_date' : 'next_hearing';
+  document.getElementById('eihPromRemNextBtn')?.classList.toggle('active', _eihPromRemMode === 'next_hearing');
+  document.getElementById('eihPromRemCustomBtn')?.classList.toggle('active', _eihPromRemMode === 'custom_date');
+  const cw = document.getElementById('eihPromCustomDateWrap');
+  if (cw) cw.style.display = _eihPromRemMode === 'custom_date' ? 'block' : 'none';
+  const cd = document.getElementById('eihPromCustomDate');
+  if (cd && !cd.value) cd.value = todayStr(3);
+  const ni = document.getElementById('eihPromNextHearingInfo');
+  if (ni) ni.style.display = _eihPromRemMode === 'next_hearing' ? 'block' : 'none';
+}
+
+function switchEihWorkspaceTab(tab) {
+  hapticTap(7);
+  _eihActiveTab = ['income', 'expense', 'promise'].includes(tab) ? tab : 'income';
+  document.getElementById('eihPaneIncome').style.display = _eihActiveTab === 'income' ? 'block' : 'none';
+  document.getElementById('eihPaneExpense').style.display = _eihActiveTab === 'expense' ? 'block' : 'none';
+  document.getElementById('eihPanePromise').style.display = _eihActiveTab === 'promise' ? 'block' : 'none';
+  document.getElementById('eihTabIncBtn')?.classList.toggle('active', _eihActiveTab === 'income');
+  document.getElementById('eihTabExpBtn')?.classList.toggle('active', _eihActiveTab === 'expense');
+  document.getElementById('eihTabPromBtn')?.classList.toggle('active', _eihActiveTab === 'promise');
+}
+
+function onEihTargetTotalChange() {
+  _eihTargetTotal = Math.max(0, Number(document.getElementById('eihTargetTotalInput')?.value || 0));
+  refreshEihUiState();
+}
+
+function clearEihTargetTotal() {
+  _eihTargetTotal = 0;
+  const inp = document.getElementById('eihTargetTotalInput');
+  if (inp) inp.value = '';
+  refreshEihUiState();
+}
+
+function setEihTargetToAlreadyRecorded() {
+  const mb = getDateMoneyBreakdown(_eihTargetDate || todayStr(0));
+  _eihTargetTotal = Number(mb.totalIn || 0);
+  const inp = document.getElementById('eihTargetTotalInput');
+  if (inp) inp.value = _eihTargetTotal > 0 ? String(_eihTargetTotal) : '';
+  refreshEihUiState();
+}
+
+function switchEihTargetDate(which) {
+  hapticTap(8);
+  const target = which === 'yesterday' ? todayStr(-1) : todayStr(0);
+  _eihTargetDate = target;
+  _eihTargetTotal = 0;
+  const tInp = document.getElementById('eihTargetTotalInput');
+  if (tInp) tInp.value = '';
+  document.getElementById('eihSwPrevBtn')?.classList.toggle('active', which === 'yesterday');
+  document.getElementById('eihSwTodayBtn')?.classList.toggle('active', which === 'today');
+  populateEihCaseDropdown('income');
+  populateEihCaseDropdown('expense');
+  populateEihCaseDropdown('promise');
+  refreshEihUiState();
+}
+
+function refreshEihUiState() {
+  const iso = _eihTargetDate || todayStr(0);
+  const isYesterday = iso === todayStr(-1);
+  const dayLabel = isYesterday ? `कल (${niceHindiFullDate(iso)})` : `आज (${niceHindiFullDate(iso)})`;
+  const bd = getDateMoneyBreakdownWithIds(iso);
+  const totalIn = Number(bd.totalIn || 0);
+  const totalOut = Number(bd.cbOutSum || 0);
+  const promCnt = bd.promEntries.length;
+
+  const hEl = document.getElementById('eihMainHeading');
+  if (hEl) hEl.textContent = isYesterday ? '⚠ लंबित पिछले दिन का आय-व्यय मिलान' : '📒 दैनिक आय-व्यय व बकाया मिलान';
+  const subEl = document.getElementById('eihDateSubLine');
+  if (subEl) subEl.textContent = `${dayLabel} • चैंबर दैनिक क्लोज़िंग डेस्क`;
+
+  const pendAlert = document.getElementById('eihPendingDayAlert');
+  if (pendAlert) {
+    pendAlert.innerHTML = isYesterday
+      ? `<div class="alert-box alert-red" style="padding:9px 11px; font-size:0.81rem; margin-bottom:9px;"><b>लंबित पिछला दिवस:</b> आपने कल (<b>${niceDate(iso)}</b>) का आय-व्यय विवरण या शून्य-आय पुष्टि दर्ज नहीं की थी। कृपया पहले कल का हिसाब पूर्ण करें (या ज़रूरी कार्य हेतु 10 मिनट पॉज करें)।</div>`
+      : '';
+  }
+
+  const sumBox = document.getElementById('eihTodaySummaryBox');
+  if (sumBox) {
+    if (totalIn > 0 || totalOut > 0) {
+      sumBox.className = 'alert-box alert-green';
+      sumBox.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+        <div><b>✔ ${dayLabel} — अब तक दर्ज:</b> आय <b>₹${totalIn.toLocaleString('en-IN')}</b> | व्यय <b>₹${totalOut.toLocaleString('en-IN')}</b>${promCnt ? ` | आश्वासन: <b>${promCnt}</b>` : ''}</div>
+      </div>
+      <div style="font-size:0.78rem; margin-top:4px;">क्या इससे अधिक कोई आय हुई? यदि नहीं, तो नीचे <b>"इससे अतिरिक्त कोई आय नहीं हुई"</b> की पुष्टि कर मिलान पूर्ण करें।</div>`;
+    } else {
+      sumBox.className = 'alert-box alert-blue';
+      sumBox.innerHTML = `<b>${dayLabel}:</b> अभी तक ₹0 आय व ₹0 व्यय दर्ज है। नीचे कुल प्राप्त राशि डालकर केस-वार विवरण भरें या शून्य आय की पुष्टि करें।`;
+    }
+  }
+
+  // Tally Progress Bar (e.g. Goal ₹5,000 -> Allocated ₹3,000 -> Remaining ₹2,000)
+  const progArea = document.getElementById('eihTallyProgressArea');
+  const compBanner = document.getElementById('eihTallyCompleteBanner');
+  if (progArea) {
+    if (_eihTargetTotal > 0) {
+      progArea.style.display = 'block';
+      const rem = Math.max(0, _eihTargetTotal - totalIn);
+      const pct = Math.min(100, Math.round((totalIn / _eihTargetTotal) * 100));
+      document.getElementById('eihTallyGoal').textContent = `₹${_eihTargetTotal.toLocaleString('en-IN')}`;
+      document.getElementById('eihTallyAlloc').textContent = `₹${totalIn.toLocaleString('en-IN')}`;
+      const remEl = document.getElementById('eihTallyRem');
+      if (remEl) {
+        remEl.textContent = rem > 0 ? `₹${rem.toLocaleString('en-IN')}` : '₹0 ✔';
+        remEl.style.color = rem > 0 ? 'var(--danger)' : 'var(--ok)';
+      }
+      const bar = document.getElementById('eihTallyBarFill');
+      if (bar) bar.style.width = `${pct}%`;
+
+      const amtInp = document.getElementById('eihIncAmtInput');
+      if (amtInp && !amtInp.value && rem > 0) amtInp.placeholder = `शेष मिलान राशि: ₹${rem}`;
+
+      if (compBanner) {
+        if (rem === 0) {
+          compBanner.style.display = 'block';
+          compBanner.innerHTML = `<b>✔ लक्ष्य ₹${_eihTargetTotal.toLocaleString('en-IN')} का 100% मिलान पूर्ण!</b><br><small>क्या आज का कोई खर्चा या क्लाइंट का बकाया आश्वासन दर्ज करना है? यदि नहीं, तो नीचे <b>"दैनिक मिलान पूर्ण करें व बंद करें"</b> दबाएँ।</small>`;
+          const chk = document.getElementById('eihFinalConfirmChk');
+          if (chk) chk.checked = true;
+        } else {
+          compBanner.style.display = 'none';
+        }
+      }
+    } else {
+      progArea.style.display = 'none';
+      if (compBanner) compBanner.style.display = 'none';
+    }
+  }
+
+  // Update Professional Confirmation Checkbox Label dynamically
+  const cLbl = document.getElementById('eihFinalConfirmLabel');
+  if (cLbl) {
+    cLbl.innerHTML = totalIn > 0
+      ? `<b>मैं पुष्टि करता हूँ कि ${dayLabel} की संपूर्ण आय (₹${totalIn.toLocaleString('en-IN')}) दर्ज हो चुकी है — इसके अतिरिक्त कोई आय नहीं हुई।</b>`
+      : `<b>मैं पुष्टि करता हूँ कि ${dayLabel} को कोई व्यावसायिक आय प्राप्त नहीं हुई (₹0)।</b>`;
+  }
+
+  // Live List of Entries Recorded for this Date
+  const listBox = document.getElementById('eihDayEntriesList');
+  if (listBox) {
+    const rows = [];
+    bd.feeEntries.forEach(x => rows.push(`<div class="v43-entry-row inc"><div><b>💰 फीस: ${escapeHtml(x.title)}</b> <small>(${escapeHtml(x.mode)})</small>${x.note ? '<br><small style="color:var(--muted);">' + escapeHtml(x.note) + '</small>' : ''}</div><b style="color:var(--ok);">+₹${x.amt.toLocaleString('en-IN')}</b></div>`));
+    bd.expRecEntries.forEach(x => rows.push(`<div class="v43-entry-row inc"><div><b>💰 खर्चा प्राप्ति: ${escapeHtml(x.title)}</b><br><small style="color:var(--muted);">${escapeHtml(x.head)}</small></div><b style="color:var(--ok);">+₹${x.amt.toLocaleString('en-IN')}</b></div>`));
+    bd.cbInEntries.forEach(x => rows.push(`<div class="v43-entry-row inc"><div><b>💰 विविध आय: ${escapeHtml(x.detail)}</b></div><b style="color:var(--ok);">+₹${x.amt.toLocaleString('en-IN')}</b></div>`));
+    bd.cbOutEntries.forEach(x => rows.push(`<div class="v43-entry-row exp"><div><b>💸 व्यय: ${escapeHtml(x.detail)}</b></div><b style="color:var(--danger);">−₹${x.amt.toLocaleString('en-IN')}</b></div>`));
+    bd.promEntries.forEach(p => rows.push(`<div class="v43-entry-row prom"><div><b>🤝 आश्वासन: ${escapeHtml(p.caseTitle || p.client)}</b><br><small style="color:var(--muted);">रिमाइंडर: ${niceDate(p.remindDate)}${p.note ? ' • ' + escapeHtml(p.note) : ''}</small></div><b style="color:var(--accent);">₹${Number(p.amount).toLocaleString('en-IN')}</b></div>`));
+
+    listBox.innerHTML = rows.length
+      ? `<details open style="background:var(--surface-soft); border:1px solid var(--border); border-radius:14px; padding:8px 10px;"><summary style="font-size:0.81rem; font-weight:800; color:var(--primary); cursor:pointer;">📋 इस तिथि की दर्ज प्रविष्टियाँ (${rows.length}) ▾</summary><div style="margin-top:7px; max-height:175px; overflow-y:auto;">${rows.join('')}</div></details>`
+      : '';
+  }
+}
+
+async function addEihIncomeItem() {
+  const iso = _eihTargetDate || todayStr(0);
+  const selVal = document.getElementById('eihIncCaseSelect')?.value || '__MISC__';
+  const head = document.getElementById('eihIncHeadSelect')?.value || 'fee';
+  const amt = Number(document.getElementById('eihIncAmtInput')?.value || 0);
+  const mode = document.getElementById('eihIncModeSelect')?.value || 'Cash';
+  const clientInp = (document.getElementById('eihIncClientInput')?.value || '').trim();
+  const noteInp = (document.getElementById('eihIncNoteInput')?.value || '').trim();
+  const miscDesc = (document.getElementById('eihIncMiscDesc')?.value || '').trim();
+
+  if (amt <= 0) { showToast('कृपया प्राप्त राशि (₹) भरें।'); document.getElementById('eihIncAmtInput')?.focus(); return; }
+
+  let cObj = null;
+  if (selVal.startsWith('CASE:')) cObj = tasks.find(x => x.id === Number(selVal.slice(5))) || null;
+  if (!cObj && !miscDesc && !clientInp) {
+    showToast('कृपया विविध / अन्य आय का विवरण या पक्षकार का नाम लिखें।');
+    document.getElementById('eihIncMiscDesc')?.focus();
+    return;
+  }
+
+  hapticTap(14);
+  const labelName = cObj ? cObj.title : (miscDesc || clientInp || 'विविध आय');
+  const partyLabel = clientInp || (cObj ? cObj.person : '') || miscDesc || 'पक्षकार';
+
+  if (head === 'fee' && cObj) {
+    const existing = getFeesForCase(cObj);
+    if (existing.length) {
+      existing[0].caseId = cObj.id;
+      existing[0].receivedFee = Number(existing[0].receivedFee || 0) + amt;
+      existing[0].payments = existing[0].payments || [];
+      existing[0].payments.push({ date: iso, amt, mode, note: noteInp || `दैनिक मिलान (${partyLabel})` });
+    } else {
+      feeLedger.unshift({
+        id: Date.now(), caseId: cObj.id, client: cObj.title, miscDetail: '', phone: cObj.phone || '',
+        totalFee: amt, receivedFee: amt, date: iso, mode, note: noteInp || `दैनिक मिलान (${partyLabel})`,
+        payments: [{ date: iso, amt, mode, note: noteInp || `दैनिक मिलान (${partyLabel})` }]
+      });
+    }
+    storeSet('asr_v5_fees', feeLedger);
+    recordPrincipalAudit('finance', `दैनिक मिलान — फीस प्राप्त: ${cObj.title} (+₹${amt}, ${mode})`, cObj.id, cObj.title);
+    syncFeeUpdateToClients(cObj.id, cObj.title, cObj.phone);
+  } else if (head === 'expense_rec') {
+    expenseLedger.unshift({
+      id: Date.now(), caseId: cObj ? cObj.id : null,
+      client: cObj ? cObj.title : 'Miscellaneous',
+      miscDetail: cObj ? '' : [miscDesc, clientInp].filter(Boolean).join(' — '),
+      phone: cObj ? (cObj.phone || '') : '',
+      head: noteInp || `केस खर्चा प्राप्ति (${mode})`,
+      amount: amt, date: iso, status: 'paid', mode
+    });
+    storeSet('asr_v5_expenses', expenseLedger);
+    recordPrincipalAudit('finance', `दैनिक मिलान — केस खर्चा प्राप्ति: ${labelName} (+₹${amt})`, cObj ? cObj.id : null, labelName);
+    autoSyncToCloud();
+  } else {
+    const titleStr = cObj
+      ? `${cObj.title} — ${noteInp || 'चैंबर आय'} (${mode})`
+      : `${miscDesc || 'विविध आय'}${clientInp ? ' — ' + clientInp : ''}${noteInp ? ' (' + noteInp + ')' : ''} (${mode})`;
+    cashbook.unshift({
+      id: Date.now(), type: 'in', date: iso,
+      caseId: cObj ? cObj.id : null, caseTitle: cObj ? cObj.title : '', client: partyLabel,
+      title: titleStr, amount: amt
+    });
+    storeSet('asr_v8_cashbook', cashbook);
+    recordPrincipalAudit('finance', `दैनिक मिलान — आय दर्ज: ${titleStr} (+₹${amt})`, cObj ? cObj.id : null, labelName);
+    autoSyncToCloud();
+  }
+
+  // Clear inputs smoothly for next entry
+  ['eihIncAmtInput', 'eihIncNoteInput', 'eihIncMiscDesc', 'eihIncCaseSearch'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  renderAccountsAll(); renderDashboard(); renderDiary();
+  refreshEihUiState();
+
+  const curTotal = Number(getDateMoneyBreakdown(iso).totalIn || 0);
+  if (_eihTargetTotal > 0 && curTotal >= _eihTargetTotal) {
+    showToast(`🎉 ₹${_eihTargetTotal.toLocaleString('en-IN')} का पूरा मिलान हो गया! कोई खर्चा/आश्वासन न हो तो अब बंद करें।`);
+  } else {
+    showToast(`✔ ₹${amt.toLocaleString('en-IN')} (${labelName}) दर्ज हो गया!`);
+  }
+}
+
+function addEihExpenseItem() {
+  const iso = _eihTargetDate || todayStr(0);
+  const selVal = document.getElementById('eihExpCaseSelect')?.value || '__OTHER_EXP__';
+  const otherDesc = (document.getElementById('eihExpOtherDesc')?.value || '').trim();
+  const amt = Number(document.getElementById('eihExpAmtInput')?.value || 0);
+  const note = (document.getElementById('eihExpNoteInput')?.value || '').trim();
+
+  if (amt <= 0) { showToast('कृपया व्यय राशि (₹) भरें।'); document.getElementById('eihExpAmtInput')?.focus(); return; }
+
+  let cObj = null;
+  if (selVal.startsWith('CASE:')) cObj = tasks.find(x => x.id === Number(selVal.slice(5))) || null;
+  if (!cObj && !otherDesc) {
+    showToast('कृपया अन्य / कार्यालय व्यय का विवरण लिखें।');
+    document.getElementById('eihExpOtherDesc')?.focus();
+    return;
+  }
+
+  hapticTap(12);
+  const titleStr = cObj
+    ? `मुकदमा व्यय: ${cObj.title}${note ? ' — ' + note : ''}`
+    : `${otherDesc}${note ? ' (' + note + ')' : ''}`;
+
+  cashbook.unshift({
+    id: Date.now() + 1, type: 'out', date: iso,
+    caseId: cObj ? cObj.id : null, caseTitle: cObj ? cObj.title : '',
+    title: titleStr, amount: amt
   });
-  if (q && firstVal) { sel.value = firstVal; renderCaseFinLookup(); }
+  storeSet('asr_v8_cashbook', cashbook);
+  ['eihExpAmtInput', 'eihExpNoteInput', 'eihExpOtherDesc', 'eihExpCaseSearch'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  renderAccountsAll(); renderDashboard();
+  recordPrincipalAudit('finance', `दैनिक मिलान — व्यय दर्ज: ${titleStr} (−₹${amt})`, cObj ? cObj.id : null, cObj ? cObj.title : otherDesc);
+  autoSyncToCloud();
+  refreshEihUiState();
+  showToast(`✔ ₹${amt.toLocaleString('en-IN')} व्यय दर्ज हो गया!`);
 }
 
-function openCaseFinancialLookupForCase(caseId) {
-  openTab('accounts', document.querySelectorAll('nav button')[2]);
-  populateCaseFinLookupDropdown();
-  const sel = document.getElementById('cflCaseSelect');
-  if (sel) sel.value = String(caseId);
-  renderCaseFinLookup();
-  setTimeout(() => document.getElementById('caseFinLookupCard')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+function addEihFeePromise() {
+  const iso = _eihTargetDate || todayStr(0);
+  const selVal = document.getElementById('eihPromCaseSelect')?.value || '__OTHER_PROM__';
+  const client = (document.getElementById('eihPromClientInput')?.value || '').trim();
+  const amt = Number(document.getElementById('eihPromAmtInput')?.value || 0);
+  const note = (document.getElementById('eihPromNoteInput')?.value || '').trim();
+
+  let cObj = null;
+  if (selVal.startsWith('CASE:')) cObj = tasks.find(x => x.id === Number(selVal.slice(5))) || null;
+
+  if (!client && !cObj) { showToast('मुवक्किल या मुकदमे का नाम चुनें।'); return; }
+  if (amt <= 0) { showToast('आश्वासित बकाया राशि (₹) भरें।'); document.getElementById('eihPromAmtInput')?.focus(); return; }
+
+  let remindDate = todayStr(3);
+  if (_eihPromRemMode === 'custom_date') {
+    remindDate = document.getElementById('eihPromCustomDate')?.value || todayStr(3);
+  } else if (cObj && cObj.date && cObj.date >= todayStr(0)) {
+    remindDate = cObj.date;
+  } else {
+    remindDate = document.getElementById('eihPromCustomDate')?.value || todayStr(3);
+  }
+
+  hapticTap(14);
+  const promObj = {
+    id: 'fp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+    caseId: cObj ? cObj.id : null,
+    caseTitle: cObj ? cObj.title : '',
+    client: client || (cObj ? (cObj.person || cObj.title) : 'पक्षकार'),
+    phone: cObj ? (cObj.phone || '') : '',
+    amount: amt,
+    note: note || 'बकाया भुगतान आश्वासन',
+    remindMode: _eihPromRemMode,
+    remindDate,
+    createdAt: iso,
+    status: 'pending'
+  };
+  feePromises.unshift(promObj);
+  storeSet('asr_v43_promises', feePromises);
+  ['eihPromAmtInput', 'eihPromNoteInput', 'eihPromCaseSearch'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  renderFeePromiseBanner(); renderDiary();
+  recordPrincipalAudit('finance', `🤝 बकाया आश्वासन दर्ज: ${promObj.caseTitle || promObj.client} (₹${amt} • रिमाइंडर: ${niceDate(remindDate)})`, promObj.caseId, promObj.caseTitle || promObj.client);
+  autoSyncToCloud();
+  refreshEihUiState();
+  showToast(`🤝 ₹${amt.toLocaleString('en-IN')} का आश्वासन सेव — ${niceDate(remindDate)} को याद दिलाया जाएगा!`);
 }
 
-function renderCaseFinLookup() {
-  const sel = document.getElementById('cflCaseSelect');
-  const box = document.getElementById('cflResultBox');
-  if (!sel || !box) return;
-  const cid = Number(sel.value || 0);
-  if (!cid) {
-    box.innerHTML = '<div class="sub-note" style="margin:0;">ऊपर कोई मुकदमा चुनें — उस केस की कुल आय, व्यय व बकाया वचनबद्धता तुरंत दिखेगी।</div>';
+function closeEveningIncomeHoldModal() {
+  const ov = document.getElementById('eveningIncomeHoldOverlay');
+  if (ov) ov.classList.remove('open');
+}
+
+function snoozeEveningHold10Min() {
+  hapticTap(10);
+  const tenMinsMs = 10 * 60 * 1000;
+  settings.eveningHoldSnoozeUntil = Date.now() + tenMinsMs;
+  storeSet('sarthi_v3_settings', settings);
+  closeEveningIncomeHoldModal();
+  clearTimeout(_eihSnoozeTimer);
+  _eihSnoozeTimer = setTimeout(() => { checkEveningIncomeHold(); }, tenMinsMs + 500);
+  showToast('⏳ ऐप अभी चालू है — ठीक 10 मिनट बाद आय-व्यय मिलान पुनः याद दिलाया जाएगा।');
+}
+
+function finalizeDailyReconciliation() {
+  const iso = _eihTargetDate || todayStr(0);
+  const mb = getDateMoneyBreakdown(iso);
+  const totalIn = Number(mb.totalIn || 0);
+  const totalOut = Number(mb.cbOutSum || 0);
+
+  if (_eihTargetTotal > 0 && totalIn < _eihTargetTotal) {
+    const rem = _eihTargetTotal - totalIn;
+    showToast(`⚠ लक्ष्य ₹${_eihTargetTotal.toLocaleString('en-IN')} में से ₹${rem.toLocaleString('en-IN')} का मिलान शेष है — कृपया शेष राशि दर्ज करें या लक्ष्य हटाएँ।`);
+    switchEihWorkspaceTab('income');
     return;
   }
-  const t = tasks.find(x => x.id === cid); if (!t) return;
-  const fin = getCompleteCaseFinancialLedger(t);
-  const eventsHtml = fin.allEvents.length
-    ? fin.allEvents.map(ev => `<div class="eih-log-pill"><span>${niceDate(ev.date)} • ${escapeHtml(ev.label)}</span><b style="color:${ev.kind === 'in' ? 'var(--ok)' : (ev.kind === 'out' ? 'var(--danger)' : 'var(--primary)')};">${ev.kind === 'out' ? '−' : '+'}₹${Number(ev.amt).toLocaleString('en-IN')}</b></div>`).join('')
-    : '<div style="font-size:0.80rem; color:var(--muted);">इस मुकदमे में अभी कोई वित्तीय लेन-देन दर्ज नहीं है।</div>';
 
-  const promHtml = fin.pendingPromises.length
-    ? `<div style="margin-top:8px;"><b>📌 इस मुकदमे की लंबित वचनबद्धताएँ:</b>` + fin.pendingPromises.map(p => `<div class="promise-row-card upcoming" style="margin-top:5px;"><b>₹${Number(p.amount).toLocaleString('en-IN')}</b> • रिमाइंडर: <b>${niceDate(p.remindDate)}</b><div style="font-size:0.78rem; color:var(--muted);">${escapeHtml(p.note)}</div><div style="margin-top:6px; display:flex; gap:6px;"><button type="button" class="btn btn-primary btn-sm" style="min-height:28px; padding:3px 9px; font-size:0.73rem;" onclick="markPaymentPromiseReceived('${escapeHtml(p.id)}')">✔ प्राप्त हुई</button><button type="button" class="btn btn-soft btn-sm" style="min-height:28px; padding:3px 8px; font-size:0.73rem;" onclick="reschedulePaymentPromise('${escapeHtml(p.id)}')">तिथि बदलें</button></div></div>`).join('') + `</div>`
-    : '';
-
-  box.innerHTML = `
-    <div style="padding:12px; border-radius:16px; background:var(--surface-soft); border:1.5px solid var(--primary);">
-      <div style="font-weight:800; color:var(--primary); font-size:0.94rem;">⚖️ ${escapeHtml(t.title)}${t.person ? ' — ' + escapeHtml(t.person) : ''}</div>
-      <div class="cfl-stat-grid">
-        <div class="stat-mini-box"><span>कुल प्राप्त आय</span><b style="color:var(--ok);">₹${fin.totalIncomeReceived.toLocaleString('en-IN')}</b></div>
-        <div class="stat-mini-box"><span>कुल केस व्यय</span><b style="color:var(--danger);">₹${fin.totalOutflowExpense.toLocaleString('en-IN')}</b></div>
-        <div class="stat-mini-box"><span>बकाया फीस</span><b style="color:var(--danger);">₹${fin.feeDue.toLocaleString('en-IN')}</b></div>
-        <div class="stat-mini-box"><span>बकाया वचनबद्धता</span><b style="color:var(--primary);">₹${fin.pendingPromiseTotal.toLocaleString('en-IN')}</b></div>
-      </div>
-      <div style="font-size:0.78rem; font-weight:800; color:var(--muted); margin:6px 0 5px;">तिथिवार संपूर्ण लेन-देन (${fin.allEvents.length}):</div>
-      <div style="max-height:200px; overflow-y:auto;">${eventsHtml}</div>
-      ${promHtml}
-    </div>`;
-}
-
-function renderAllPaymentPromisesList() {
-  const box = document.getElementById('allPaymentPromisesList');
-  const badge = document.getElementById('allPromisesCountBadge');
-  const pending = (paymentPromises || []).filter(p => p && p.status === 'pending').sort((a, b) => (a.remindDate || '').localeCompare(b.remindDate || ''));
-  if (badge) {
-    badge.textContent = `${pending.length} लंबित`;
-    badge.className = 'pill-tag ' + (pending.length ? 'red' : 'saved');
-  }
-  if (!box) return;
-  if (!pending.length) {
-    box.innerHTML = '<div class="sub-note" style="margin:0;">अभी कोई लंबित भुगतान वचनबद्धता दर्ज नहीं है। दैनिक मिलान के "📌 बकाया वचन" खंड से नई वचनबद्धता जोड़ें।</div>';
+  const chk = document.getElementById('eihFinalConfirmChk');
+  if (!chk || !chk.checked) {
+    showToast('कृपया नीचे दिए गए पुष्टि बॉक्स (☑) पर टिक करके दैनिक मिलान की पुष्टि करें।');
     return;
   }
+
+  hapticTap(15);
+  settings.reconciledDates = settings.reconciledDates || {};
+  settings.reconciledDates[iso] = {
+    status: 'closed',
+    totalIn,
+    totalOut,
+    closedAt: new Date().toISOString()
+  };
+  if (iso === todayStr(0)) settings.eveningHoldClosedDate = iso;
+  settings.eveningHoldSnoozeUntil = 0;
+  storeSet('sarthi_v3_settings', settings);
+
+  recordPrincipalAudit('finance', `✔ दैनिक मिलान पूर्ण (${niceDate(iso)}): कुल आय ₹${totalIn.toLocaleString('en-IN')} • व्यय ₹${totalOut.toLocaleString('en-IN')}`, null, '');
+  autoSyncToCloud();
+
+  // If user just closed YESTERDAY during evening hours, check if TODAY also still needs closing!
   const today = todayStr(0);
-  box.innerHTML = pending.map(p => {
-    const isDue = p.remindDate && p.remindDate <= today;
-    return `<div class="promise-row-card ${isDue ? 'due-now' : 'upcoming'}">
-      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-        <div><b>${escapeHtml(p.caseTitle || p.clientName)}</b> — ${escapeHtml(p.clientName)}<div style="font-size:0.78rem; color:var(--muted); margin-top:2px;">रिमाइंडर: <b>${niceDate(p.remindDate)}</b> • ${escapeHtml(p.note || '')}</div></div>
-        <b style="color:var(--danger); font-size:0.98rem;">₹${Number(p.amount).toLocaleString('en-IN')}</b>
-      </div>
-      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
-        <button type="button" class="btn btn-primary btn-sm" style="min-height:28px; padding:3px 9px; font-size:0.74rem;" onclick="markPaymentPromiseReceived('${escapeHtml(p.id)}')">✔ राशि प्राप्त हुई</button>
-        <button type="button" class="btn btn-soft btn-sm" style="min-height:28px; padding:3px 9px; font-size:0.74rem;" onclick="reschedulePaymentPromise('${escapeHtml(p.id)}')">तिथि बदलें</button>
-        <button type="button" class="btn btn-soft btn-sm" style="min-height:28px; padding:3px 8px; font-size:0.74rem;" onclick="deletePaymentPromise('${escapeHtml(p.id)}')">${SVG.trash}</button>
-      </div>
-    </div>`;
-  }).join('');
+  const [hh, mm] = String(settings.eveningHoldTime || '18:00').split(':').map(Number);
+  const now = new Date();
+  const isEveningNow = (now.getHours() * 60 + now.getMinutes()) >= ((hh || 18) * 60 + (mm || 0));
+
+  if (iso === todayStr(-1) && isEveningNow && !isDateReconciled(today)) {
+    showToast(`✔ कल (${niceDate(iso)}) का मिलान पूर्ण! अब आज (${niceDate(today)}) का विवरण देखें।`);
+    openEveningIncomeHoldModal(_eihManualOpen, today);
+    return;
+  }
+
+  closeEveningIncomeHoldModal();
+  renderDashboard(); renderAccountsAll();
+  showToast(`✔ ${niceDate(iso)} का दैनिक आय-व्यय मिलान सफलतापूर्वक पूर्ण हो गया!`);
 }
 
-// Check carry-forward & evening reconciliation on boot, every 20 seconds, and on tab visibility return!
-setTimeout(() => checkEveningIncomeHold(), 1800);
+function openEveningIncomeHoldModal(manual = false, forceDate = null, preselectCaseId = null) {
+  const ov = document.getElementById('eveningIncomeHoldOverlay'); if (!ov) return;
+  _eihManualOpen = Boolean(manual);
+  const today = todayStr(0);
+  const yesterday = todayStr(-1);
+  const yestPending = (yesterday >= (settings.reconcileStartDate || today)) && !isDateReconciled(yesterday);
+
+  _eihTargetDate = forceDate || (!manual && yestPending ? yesterday : today);
+  _eihTargetTotal = 0;
+  const tInp = document.getElementById('eihTargetTotalInput');
+  if (tInp) tInp.value = '';
+  const chk = document.getElementById('eihFinalConfirmChk');
+  if (chk) chk.checked = false;
+
+  // Show manual close X button if user opened it manually from Settings/Tools
+  const xBtn = document.getElementById('eihManualCloseBtn');
+  if (xBtn) xBtn.style.display = manual ? 'inline-flex' : 'none';
+
+  // Show Yesterday | Today switcher whenever yesterday is pending OR user opened manually
+  const swBar = document.getElementById('eihDateSwitcherBar');
+  if (swBar) {
+    const showSw = yestPending || manual;
+    swBar.style.display = showSw ? 'flex' : 'none';
+    const bPrev = document.getElementById('eihSwPrevBtn');
+    const bTod = document.getElementById('eihSwTodayBtn');
+    if (bPrev) {
+      bPrev.textContent = yestPending ? '⚠ कल (लंबित)' : '📅 कल (Yesterday)';
+      bPrev.classList.toggle('active', _eihTargetDate === yesterday);
+    }
+    if (bTod) bTod.classList.toggle('active', _eihTargetDate === today);
+  }
+
+  ['eihIncCaseSearch', 'eihExpCaseSearch', 'eihPromCaseSearch', 'eihIncAmtInput', 'eihIncNoteInput', 'eihIncMiscDesc', 'eihExpAmtInput', 'eihExpNoteInput', 'eihExpOtherDesc', 'eihPromAmtInput', 'eihPromNoteInput'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.value = '';
+  });
+
+  switchEihWorkspaceTab('income');
+  setEihPromReminderMode('next_hearing');
+  populateEihCaseDropdown('income', preselectCaseId);
+  populateEihCaseDropdown('expense', preselectCaseId);
+  populateEihCaseDropdown('promise', preselectCaseId);
+  refreshEihUiState();
+  ov.classList.add('open');
+}
+
+function checkEveningIncomeHold() {
+  if (isSharedAssociateMode()) return;
+  if (settings.eveningHoldEnabled === false) return;
+  if (document.getElementById('eveningIncomeHoldOverlay')?.classList.contains('open')) return;
+
+  // Respect 10-minute snooze pause!
+  if (settings.eveningHoldSnoozeUntil && Date.now() < Number(settings.eveningHoldSnoozeUntil)) {
+    const remMs = Number(settings.eveningHoldSnoozeUntil) - Date.now();
+    clearTimeout(_eihSnoozeTimer);
+    _eihSnoozeTimer = setTimeout(() => { checkEveningIncomeHold(); }, Math.min(remMs + 400, 610000));
+    return;
+  }
+
+  const today = todayStr(0);
+  const yesterday = todayStr(-1);
+  const startDt = settings.reconcileStartDate || today;
+
+  // 1. NEXT-DAY MORNING / EVENING CATCH-UP: If yesterday was NEVER reconciled -> Prompt for yesterday FIRST!
+  if (yesterday >= startDt && !isDateReconciled(yesterday)) {
+    openEveningIncomeHoldModal(false, yesterday);
+    return;
+  }
+
+  // 2. TODAY EVENING CHECK: At or after evening cutoff time (default 18:00)
+  if (isDateReconciled(today)) return;
+  const [hh, mm] = String(settings.eveningHoldTime || '18:00').split(':').map(Number);
+  const now = new Date();
+  const nowMins = now.getHours() * 60 + now.getMinutes();
+  const cutoffMins = (hh || 18) * 60 + (mm || 0);
+  if (nowMins >= cutoffMins) {
+    openEveningIncomeHoldModal(false, today);
+  }
+}
+
+// Check on boot, every 20 seconds (ensures exact 10-min snooze wake-up!), and on returning to app!
+setTimeout(() => checkEveningIncomeHold(), 2200);
 setInterval(() => { if (!document.hidden) checkEveningIncomeHold(); }, 20000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(() => checkEveningIncomeHold(), 600); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(checkEveningIncomeHold, 600); });
+
 
 // -------------------- 24I. SUPER-INTELLIGENT AI RICH RENDERER & DEEP LEGAL STRATEGIST ENGINE --------------------
 function formatAiRichHtml(rawText) {
@@ -12249,6 +12357,42 @@ function formatAiRichHtml(rawText) {
 async function tryV41SuperLocalCommand(text) {
   const raw = (text || '').trim();
   const low = raw.toLowerCase();
+
+  // 0A. Pending Fee Promises / Payment Commitments Query
+  if (/(आश्वासन|प्रॉमिस|promise|बकाया वादा|देने का वादा|किस पर बकाया रह|बकाया क्लाइंट)/i.test(raw)) {
+    const pend = (feePromises || []).filter(p => p && p.status === 'pending');
+    if (!pend.length) {
+      return { handled: true, html: '<b>🤝 अभी कोई लंबित भुगतान आश्वासन (Fee Promise) दर्ज नहीं है।</b><br>दैनिक आय-व्यय मिलान डेस्क से किसी भी मुवक्किल का आश्वासन दर्ज कर सकते हैं।', reply: 'No pending fee promises' };
+    }
+    const totP = pend.reduce((s, p) => s + Number(p.amount || 0), 0);
+    const html = `<b>🤝 लंबित बकाया भुगतान आश्वासन (${pend.length} • कुल ₹${totP.toLocaleString('en-IN')}):</b><br>` +
+      pend.map((p, i) => `• <b>${i + 1}. ${escapeHtml(p.caseTitle || p.client)}</b> — <b style="color:var(--danger);">₹${Number(p.amount || 0).toLocaleString('en-IN')}</b> (${escapeHtml(p.client || '')}) • रिमाइंडर: <b>${niceDate(p.remindDate)}</b>${p.note ? ' • ' + escapeHtml(p.note) : ''}`).join('<br>');
+    return { handled: true, html, reply: `${pend.length} pending promises totalling Rs ${totP}` };
+  }
+
+  // 0B. Case-Specific Money / Income / Fee / Expense History Query ("रामलाल केस में कितने पैसे आए?")
+  if (/(कितने पैसे|कितनी फीस|कितना पैसा|कुल पैसे|हिसाब|खर्चा|payment|received|paid|ledger|income)/i.test(raw)) {
+    const matchedCase = findBestCaseInQuery(raw);
+    if (matchedCase) {
+      const fh = getCaseFinancialHistory(matchedCase);
+      const recentRecs = [
+        ...fh.feeLogs.map(x => `• ${niceDate(x.date)}: <b>₹${x.amt.toLocaleString('en-IN')}</b> (फीस • ${escapeHtml(x.mode || 'Cash')})`),
+        ...fh.expLogs.map(x => `• ${niceDate(x.date)}: <b>₹${x.amt.toLocaleString('en-IN')}</b> (${escapeHtml(x.head)})`),
+        ...fh.cbInLogs.map(x => `• ${niceDate(x.date)}: <b>₹${x.amt.toLocaleString('en-IN')}</b> (${escapeHtml(x.title)})`)
+      ];
+      const promStr = fh.pendingPromises.length
+        ? `<br><b>🤝 बकाया आश्वासन:</b> ` + fh.pendingPromises.map(p => `₹${Number(p.amount).toLocaleString('en-IN')} (${niceDate(p.remindDate)})`).join(', ')
+        : '';
+      const html = `<b>📒 ${escapeHtml(matchedCase.title)} — संपूर्ण वित्तीय रिकॉर्ड:</b><br>`
+        + `• <b>कुल प्राप्त राशि:</b> <b style="color:var(--ok);">₹${fh.grandReceived.toLocaleString('en-IN')}</b> (फीस ₹${fh.feeRec.toLocaleString('en-IN')} + खर्चा प्राप्ति ₹${fh.expRecTotal.toLocaleString('en-IN')}${fh.cbInTotal ? ' + अन्य ₹' + fh.cbInTotal.toLocaleString('en-IN') : ''})<br>`
+        + `• <b>तय फीस / बकाया फीस:</b> ₹${fh.feeTotal.toLocaleString('en-IN')} / <b style="color:${fh.feeDue > 0 ? 'var(--danger)' : 'var(--ok)'};">₹${fh.feeDue.toLocaleString('en-IN')}</b>`
+        + (fh.cbOutTotal > 0 ? `<br>• <b>मुकदमे पर व्यय:</b> ₹${fh.cbOutTotal.toLocaleString('en-IN')}` : '')
+        + promStr
+        + (recentRecs.length ? `<br><br><b>तिथिवार प्राप्ति विवरण:</b><br>${recentRecs.slice(0, 12).join('<br>')}` : '<br><small>अभी इस मुकदमे में कोई भुगतान दर्ज नहीं है।</small>')
+        + `<div class="ai-mini-actions"><button type="button" class="btn btn-primary btn-sm" onclick="closeChatSheet(); openCaseFinancialLedgerModal(${matchedCase.id})">📒 पूरा केस खाता खोलें</button></div>`;
+      return { handled: true, html, reply: `${matchedCase.title}: Total Received Rs ${fh.grandReceived}, Fee Due Rs ${fh.feeDue}` };
+    }
+  }
 
   // 1. Incomplete Files Query
   if (/(अधूरी फाइल|गायब विवरण|incomplete file|missing cnr|missing fir|अधूरे केस)/i.test(raw)) {
@@ -12334,35 +12478,6 @@ async function tryV41SuperLocalCommand(text) {
       html: `<b>🏆 चैंबर डिस्पोज़ल व गौरव रिपोर्ट:</b><br>• कुल निस्तारित मुकदमे: <b>${disp.length}</b><br>• दोषमुक्त / बरी: <b style="color:var(--ok);">${acq}</b> | डिक्री / स्वीकृत: <b>${dec}</b> | समझौता: <b>${comp}</b>`,
       reply: `Disposed: ${disp.length}, Acquitted: ${acq}`
     };
-  }
-
-  // 7. Payment Commitments / Pending Promises Query ("किस पर बकाया है", "प्रॉमिस", "वचनबद्धता")
-  if (/(वचनबद्धता|प्रॉमिस|promise|commitment|किस.?किस पर बकाया|बकाया रिमाइंडर)/i.test(raw)) {
-    const pend = (paymentPromises || []).filter(p => p && p.status === 'pending').sort((a, b) => (a.remindDate || '').localeCompare(b.remindDate || ''));
-    if (!pend.length) return { handled: true, html: '<b>📌 अभी कोई लंबित भुगतान वचनबद्धता (Payment Commitment) दर्ज नहीं है।</b>', reply: 'No pending promises' };
-    const totP = pend.reduce((s, p) => s + Number(p.amount || 0), 0);
-    const html = `<b>📌 लंबित भुगतान वचनबद्धताएँ (${pend.length} • कुल ₹${totP.toLocaleString('en-IN')}):</b><br>`
-      + pend.map((p, i) => `• <b>${i + 1}. ${escapeHtml(p.caseTitle || p.clientName)}</b> (${escapeHtml(p.clientName)}) — <b style="color:var(--danger);">₹${Number(p.amount).toLocaleString('en-IN')}</b> • रिमाइंडर: <b>${niceDate(p.remindDate)}</b>${p.note ? ' (' + escapeHtml(p.note) + ')' : ''}`).join('<br>');
-    return { handled: true, html, reply: `${pend.length} pending promises totaling ₹${totP}` };
-  }
-
-  // 8. Case-Specific Money / Income / Expense Query ("रामलाल वाले मुकदमे में कितने पैसे आए", "State vs X में कितना खर्चा हुआ")
-  if (/(कितने पैसे|कितना पैसा|कितनी आय|कितनी कमाई|कितनी फीस|कितना खर्चा|कितना व्यय|पूरा हिसाब|how much money|money received|case expense|case income)/i.test(raw)) {
-    const c = findBestCaseInQuery(raw);
-    if (c) {
-      const fin = getCompleteCaseFinancialLedger(c);
-      const evLines = fin.allEvents.slice(0, 12).map(ev => `• ${niceDate(ev.date)}: ${escapeHtml(ev.label)} — <b>${ev.kind === 'out' ? '−' : '+'}₹${Number(ev.amt).toLocaleString('en-IN')}</b>`).join('<br>') || '• अभी कोई लेन-देन दर्ज नहीं।';
-      const promLines = fin.pendingPromises.length
-        ? `<br><b>📌 लंबित भुगतान वचनबद्धता:</b><br>` + fin.pendingPromises.map(p => `• ₹${Number(p.amount).toLocaleString('en-IN')} — रिमाइंडर: <b>${niceDate(p.remindDate)}</b> (${escapeHtml(p.note || '')})`).join('<br>')
-        : '';
-      const html = `<b>💰 मुकदमा-वार संपूर्ण वित्तीय विवरण — ${escapeHtml(c.title)}:</b><br>`
-        + `• <b>कुल प्राप्त आय:</b> <b style="color:var(--ok);">₹${fin.totalIncomeReceived.toLocaleString('en-IN')}</b> (फीस: ₹${fin.feeRec.toLocaleString('en-IN')} + केस खर्चा प्राप्त: ₹${fin.expRecTotal.toLocaleString('en-IN')} + अन्य आय: ₹${fin.cashInTotal.toLocaleString('en-IN')})<br>`
-        + `• <b>इस केस में कुल व्यय/खर्चा:</b> <b style="color:var(--danger);">₹${fin.totalOutflowExpense.toLocaleString('en-IN')}</b><br>`
-        + `• <b>बकाया फीस:</b> ₹${fin.feeDue.toLocaleString('en-IN')} | <b>बकाया वचनबद्धता:</b> ₹${fin.pendingPromiseTotal.toLocaleString('en-IN')}<br><br>`
-        + `<b>तिथिवार विवरण:</b><br>${evLines}${promLines}`
-        + buildAiInteractiveCaseCardHtml(c, `कुल प्राप्त: ₹${fin.totalIncomeReceived.toLocaleString('en-IN')}`);
-      return { handled: true, html, reply: `${c.title}: Received ₹${fin.totalIncomeReceived}, Expense ₹${fin.totalOutflowExpense}, Due ₹${fin.feeDue}` };
-    }
   }
 
   return null;
