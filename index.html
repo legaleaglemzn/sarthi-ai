@@ -10,7 +10,7 @@
 <!-- Real HTTPS manifest.json kept active so Chrome Android native PWA Install works 100% in Associate & Independent Chamber Modes! -->
 <link rel="icon" type="image/png" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-192.png" />
-<link rel="stylesheet" href="style.css?v=44" />
+<link rel="stylesheet" href="style.css?v=45" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -59,6 +59,7 @@
       </div>
     </div>
     <div class="head-right">
+      <button class="top-pill" onclick="openQuickJumpModal()" title="हर जगह तुरंत जाएँ व कस्टमाइज़ करें">🧭 जंप</button>
       <button class="ai-launch-pill" data-perm="act_use_ai" onclick="openChatSheet()" title="Dedicated AI Legal Assistant">✦ AI Junior</button>
       <button class="top-pill" id="fontBtn" onclick="cycleFontSize()" title="Font Size">A</button>
       <button class="top-pill" id="themeBtn" onclick="openThemeModal()" title="5 Curated Themes"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0 0 19 2 2 0 0 0 2-2 1.8 1.8 0 0 0-.45-1.2 1.8 1.8 0 0 1 1.35-3h2.1A4.5 4.5 0 0 0 21.5 11C21.5 6.2 17.2 2.5 12 2.5z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="11.5" cy="7.5" r="1"/><circle cx="16" cy="9.5" r="1"/></svg></button>
@@ -223,44 +224,46 @@
       <div id="incompleteFileScannerList"></div>
     </div>
 
-    <!-- 2D. INTELLIGENT REVENUE LAND AREA (CUSTOM KACCHA BIGHA / HECTARE) & COURT FEE CALCULATOR -->
+    <!-- 2D. v45 RAZOR-SHARP EDITABLE LAND CONVERTER (AREA + PLOT L×W + FEET/INCHES) & COMPLETE UP COURT FEE / STAMP ENGINE -->
     <div class="card no-print" id="revenueCourtFeeCard">
       <div class="card-head" style="margin-bottom:8px;">
-        <h2>📏 राजस्व भूमि व कोर्ट-फीस कैलकुलेटर <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('revenue_calc')" title="यह क्या है?">!</button></h2>
-        <button type="button" class="btn btn-outline btn-sm" style="min-height:28px; padding:3px 9px; font-size:0.74rem;" onclick="toggleLandParamEditor()">⚙ कच्चा बीघा सेट</button>
+        <h2>📏 भूमि कन्वर्टर व UP कोर्ट-फीस कैलकुलेटर <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('revenue_calc')" title="यह क्या है?">!</button></h2>
+        <button type="button" class="btn btn-outline btn-sm" style="min-height:28px; padding:3px 9px; font-size:0.74rem;" onclick="toggleLandParamEditor()">⚙ मानक एडिट करें</button>
       </div>
 
       <div class="seg-bar" style="margin-bottom:10px;">
-        <button type="button" class="seg-btn active" id="revTabLandBtn" onclick="switchRevenueCalcTab('land')">🌾 भूमि रकबा (बीघा / हेक्टेयर)</button>
-        <button type="button" class="seg-btn" id="revTabFeeBtn" onclick="switchRevenueCalcTab('courtfee')">⚖️ कोर्ट फीस व स्टाम्प</button>
+        <button type="button" class="seg-btn active" id="revTabLandBtn" onclick="switchRevenueCalcTab('land')">🌾 भूमि कन्वर्टर (बीघा/फुट/इंच)</button>
+        <button type="button" class="seg-btn" id="revTabFeeBtn" onclick="switchRevenueCalcTab('courtfee')">⚖️ UP कोर्ट फीस व स्टाम्प (20 वाद)</button>
       </div>
 
-      <!-- TAB 1: INTELLIGENT ALL-PARAMETER LAND CONVERTER -->
+      <!-- TAB 1: RAZOR-SHARP 100% EDITABLE LAND AREA + PLOT L×W + LENGTH (FEET/INCHES/METERS/GATHA) -->
       <div id="revPaneLand">
         <div id="landParamSummaryBar" style="font-size:0.77rem; padding:7px 10px; border-radius:11px; background:var(--primary-soft); color:var(--primary); font-weight:700; margin-bottom:9px; display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
           <span id="landParamSummaryText">कच्चा बीघा पैरामीटर लोड हो रहा है...</span>
-          <button type="button" class="btn btn-soft btn-sm" style="min-height:24px; padding:2px 8px; font-size:0.71rem;" onclick="toggleLandParamEditor()">बदलें</button>
+          <button type="button" class="btn btn-soft btn-sm" style="min-height:24px; padding:2px 8px; font-size:0.71rem;" onclick="toggleLandParamEditor()">✏️ एडिट</button>
         </div>
 
-        <!-- ONE-TIME CUSTOM KACCHA BIGHA PARAMETER SETUP -->
+        <!-- 100% EDITABLE PERMANENT LOCAL PARAMETERS -->
         <div class="land-param-box" id="landParamEditorBox" style="display:none;">
-          <div style="font-weight:800; font-size:0.84rem; color:var(--warn-text); margin-bottom:6px;">⚙ अपने जिले का स्थानीय कच्चा बीघा पैरामीटर एक बार फीड करें:</div>
+          <div style="font-weight:800; font-size:0.84rem; color:var(--warn-text); margin-bottom:6px;">⚙ अपने जिले का स्थानीय माप पैरामीटर एक बार एडिट व सेव करें (स्थायी सेव होगा):</div>
           <div class="chips" style="margin:0 0 8px;">
-            <button type="button" class="chip" onclick="applyLandPreset('mzn')">मुज़फ्फरनगर / पश्चिमी यूपी (843.09 मी²)</button>
-            <button type="button" class="chip" onclick="applyLandPreset('west_up_809')">पश्चिमी यूपी मानक (809.37 मी²)</button>
-            <button type="button" class="chip" onclick="applyLandPreset('pucca_half')">आधा पक्का (1264.64 मी²)</button>
+            <button type="button" class="chip" onclick="applyLandPreset('mzn')">मुज़फ्फरनगर / पश्चिमी यूपी (843.09 m²)</button>
+            <button type="button" class="chip" onclick="applyLandPreset('west_up_809')">पश्चिमी यूपी मानक (809.37 m²)</button>
+            <button type="button" class="chip" onclick="applyLandPreset('pucca_half')">आधा पक्का (1264.64 m²)</button>
+            <button type="button" class="chip" onclick="applyLandPreset('east_up')">पूर्वी यूपी (1 पक्का = 2529.29 m²)</button>
           </div>
           <div class="row">
             <div>
-              <label>1 कच्चा बीघा का मान</label>
-              <input type="number" step="any" id="lpKacchaVal" placeholder="843.09" style="margin-bottom:8px; padding:9px 10px;" />
+              <label>1 कच्चा बीघा का मान *</label>
+              <input type="number" step="any" id="lpKacchaVal" placeholder="843.09" style="margin-bottom:8px; padding:8px 10px;" />
             </div>
             <div>
-              <label>इकाई (जिसमें आप फीड कर रहे हैं)</label>
-              <select id="lpKacchaUnit" style="margin-bottom:8px; padding:9px 10px;">
+              <label>किस इकाई में फीड कर रहे हैं?</label>
+              <select id="lpKacchaUnit" style="margin-bottom:8px; padding:8px 10px;">
                 <option value="sqm">वर्ग मीटर (Sq. Meter)</option>
                 <option value="sqyd">वर्ग गज (Sq. Yard)</option>
                 <option value="sqft">वर्ग फुट (Sq. Feet)</option>
+                <option value="sqin">वर्ग इंच (Sq. Inch)</option>
                 <option value="hectare">हेक्टेयर (Hectare)</option>
               </select>
             </div>
@@ -268,61 +271,166 @@
           <div class="row">
             <div>
               <label>1 पक्का बीघा = कितने कच्चे बीघे?</label>
-              <input type="number" step="any" id="lpPuccaRatio" value="3" style="margin-bottom:8px; padding:9px 10px;" />
+              <input type="number" step="any" id="lpPuccaRatio" value="3" style="margin-bottom:8px; padding:8px 10px;" />
             </div>
             <div>
               <label>1 बीघा = कितने बिस्वा?</label>
-              <input type="number" step="any" id="lpBiswaPerBigha" value="20" style="margin-bottom:8px; padding:9px 10px;" />
+              <input type="number" step="any" id="lpBiswaPerBigha" value="20" style="margin-bottom:8px; padding:8px 10px;" />
             </div>
           </div>
-          <button type="button" class="btn btn-primary btn-full btn-sm" onclick="saveLandParameters()">✔ मेरा स्थानीय पैरामीटर स्थायी सेव करें</button>
+          <div class="row">
+            <div>
+              <label>1 बिस्वा = कितने बिस्वांसी?</label>
+              <input type="number" step="any" id="lpBiswansiPerBiswa" value="20" style="margin-bottom:8px; padding:8px 10px;" />
+            </div>
+            <div>
+              <label>1 गट्ठा / लाठा (इंच में — मानक 99")</label>
+              <input type="number" step="any" id="lpGathaInches" value="99" style="margin-bottom:8px; padding:8px 10px;" />
+            </div>
+          </div>
+          <div class="row">
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveLandParameters()">✔ स्थायी सेव करें</button>
+            <button type="button" class="btn btn-soft btn-sm" style="flex:0.55;" onclick="applyLandPreset('mzn')">डिफ़ॉल्ट</button>
+          </div>
         </div>
 
-        <div class="row" style="margin-bottom:4px;">
-          <div style="flex:0.85;">
-            <label>रकबा संख्या डालें</label>
-            <input type="number" step="any" id="landInputVal" value="1" placeholder="जैसे: 0.4560 या 5" oninput="runIntelligentLandCalc()" style="margin-bottom:6px;" />
-          </div>
-          <div style="flex:1.15;">
-            <label>यह संख्या किस इकाई में है?</label>
-            <select id="landInputUnit" onchange="runIntelligentLandCalc()" style="margin-bottom:6px;">
-              <option value="hectare" selected>हेक्टेयर (Hectare — खतौनी रकबा)</option>
-              <option value="kaccha_bigha">कच्चा बीघा (Kaccha Bigha)</option>
-              <option value="pucca_bigha">पक्का बीघा (Pucca Bigha)</option>
-              <option value="kaccha_biswa">कच्चा बिस्वा (Kaccha Biswa)</option>
-              <option value="pucca_biswa">पक्का बिस्वा (Pucca Biswa)</option>
-              <option value="biswansi">बिस्वांसी (Biswansi)</option>
-              <option value="acre">एकड़ (Acre)</option>
-              <option value="sqm">वर्ग मीटर (Sq. Meter / m²)</option>
-              <option value="sqyd">वर्ग गज (Sq. Yard / गज)</option>
-              <option value="sqft">वर्ग फुट (Sq. Feet / ft²)</option>
-              <option value="are">एयर (Are = 100 m²)</option>
-              <option value="decimal">डिसमिल (Decimal)</option>
-              <option value="sqkm">वर्ग किमी (Sq. Km)</option>
-            </select>
-          </div>
+        <!-- 3 SUB-MODES: AREA | PLOT L×W | LENGTH (FEET/INCHES/METERS/GATHA) -->
+        <div class="seg-bar" style="margin-bottom:9px;">
+          <button type="button" class="seg-btn active" id="landModeAreaBtn" onclick="switchLandSubMode('area')" style="font-size:0.78rem; padding:7px 4px;">📐 क्षेत्रफल (16 इकाइयाँ)</button>
+          <button type="button" class="seg-btn" id="landModePlotBtn" onclick="switchLandSubMode('plot')" style="font-size:0.78rem; padding:7px 4px;">📏 लंबाई × चौड़ाई (प्लॉट)</button>
+          <button type="button" class="seg-btn" id="landModeLenBtn" onclick="switchLandSubMode('length')" style="font-size:0.78rem; padding:7px 4px;">📐 फुट / इंच / मीटर / गट्ठा</button>
         </div>
-        <div id="landCalcOutput"></div>
+
+        <!-- SUB-MODE A: 16-UNIT AREA CONVERTER -->
+        <div id="landSubArea">
+          <div class="row" style="margin-bottom:4px;">
+            <div style="flex:0.85;">
+              <label>रकबा संख्या डालें</label>
+              <input type="number" step="any" id="landInputVal" value="1" placeholder="जैसे: 0.4560 या 5" oninput="runIntelligentLandCalc()" style="margin-bottom:6px; font-weight:800;" />
+            </div>
+            <div style="flex:1.15;">
+              <label>यह संख्या किस इकाई में है?</label>
+              <select id="landInputUnit" onchange="runIntelligentLandCalc()" style="margin-bottom:6px;">
+                <option value="hectare" selected>हेक्टेयर (Hectare — खतौनी रकबा)</option>
+                <option value="kaccha_bigha">कच्चा बीघा (Kaccha Bigha)</option>
+                <option value="pucca_bigha">पक्का बीघा (Pucca Bigha)</option>
+                <option value="kaccha_biswa">कच्चा बिस्वा (Kaccha Biswa)</option>
+                <option value="pucca_biswa">पक्का बिस्वा (Pucca Biswa)</option>
+                <option value="biswansi">बिस्वांसी (Biswansi)</option>
+                <option value="acre">एकड़ (Acre)</option>
+                <option value="sqm">वर्ग मीटर (Sq. Meter / m²)</option>
+                <option value="sqyd">वर्ग गज (Sq. Yard / गज)</option>
+                <option value="sqft">वर्ग फुट (Sq. Feet / ft²)</option>
+                <option value="sqin">वर्ग इंच (Sq. Inch / in²)</option>
+                <option value="are">एयर (Are = 100 m²)</option>
+                <option value="decimal">डिसमिल (Decimal)</option>
+                <option value="sq_gatha">वर्ग गट्ठा / लाठा (Sq. Gatha)</option>
+                <option value="sq_chain">वर्ग जरीब (Sq. Chain)</option>
+                <option value="sqkm">वर्ग किमी (Sq. Km)</option>
+              </select>
+            </div>
+          </div>
+          <div id="landCalcOutput"></div>
+        </div>
+
+        <!-- SUB-MODE B: PLOT / KHET LENGTH × WIDTH (FEET + INCHES / METERS / YARDS / GATHA) -->
+        <div id="landSubPlot" style="display:none;">
+          <label>माप की इकाई चुनें:</label>
+          <select id="plotUnitSelect" onchange="onPlotUnitChange()" style="margin-bottom:8px; padding:8px 10px;">
+            <option value="ft_in" selected>फुट + इंच (Feet &amp; Inches — सबसे सटीक प्लॉट माप)</option>
+            <option value="meter">मीटर (Meters)</option>
+            <option value="yard">गज (Yards)</option>
+            <option value="gatha">गट्ठा / लाठा (Gatha)</option>
+            <option value="kari">कड़ी / लिंक (Kari — 100 कड़ी = 1 जरीब)</option>
+          </select>
+          <div id="plotFtInRow">
+            <div class="row">
+              <div><label>लंबाई (फुट)</label><input type="number" step="any" id="plotLenFt" value="40" oninput="runPlotDimensionCalc()" style="margin-bottom:8px; padding:8px 10px;" /></div>
+              <div><label>अतिरिक्त इंच</label><input type="number" step="any" id="plotLenIn" value="0" oninput="runPlotDimensionCalc()" style="margin-bottom:8px; padding:8px 10px;" /></div>
+            </div>
+            <div class="row">
+              <div><label>चौड़ाई (फुट)</label><input type="number" step="any" id="plotWidFt" value="25" oninput="runPlotDimensionCalc()" style="margin-bottom:8px; padding:8px 10px;" /></div>
+              <div><label>अतिरिक्त इंच</label><input type="number" step="any" id="plotWidIn" value="0" oninput="runPlotDimensionCalc()" style="margin-bottom:8px; padding:8px 10px;" /></div>
+            </div>
+          </div>
+          <div id="plotSimpleRow" style="display:none;">
+            <div class="row">
+              <div><label id="plotSimpleLenLbl">लंबाई</label><input type="number" step="any" id="plotSimpleLen" value="20" oninput="runPlotDimensionCalc()" style="margin-bottom:8px; padding:8px 10px;" /></div>
+              <div><label id="plotSimpleWidLbl">चौड़ाई</label><input type="number" step="any" id="plotSimpleWid" value="15" oninput="runPlotDimensionCalc()" style="margin-bottom:8px; padding:8px 10px;" /></div>
+            </div>
+          </div>
+          <div id="plotCalcOutput"></div>
+        </div>
+
+        <!-- SUB-MODE C: LINEAR LENGTH CONVERTER (FEET / INCHES / METERS / CM / YARDS / GATHA / KARI / CHAIN) -->
+        <div id="landSubLength" style="display:none;">
+          <div class="row">
+            <div style="flex:0.85;"><label>लंबाई मान डालें</label><input type="number" step="any" id="lenInputVal" value="10" oninput="runLinearLengthCalc()" style="margin-bottom:8px; font-weight:800;" /></div>
+            <div style="flex:1.15;"><label>इकाई चुनें</label>
+              <select id="lenInputUnit" onchange="runLinearLengthCalc()" style="margin-bottom:8px;">
+                <option value="feet" selected>फुट (Feet / ft)</option>
+                <option value="inch">इंच (Inch / in)</option>
+                <option value="meter">मीटर (Meter / m)</option>
+                <option value="cm">सेंटीमीटर (cm)</option>
+                <option value="yard">गज (Yard / yd)</option>
+                <option value="gatha">गट्ठा / लाठा (Gatha)</option>
+                <option value="kari">कड़ी / लिंक (Kari — 7.92")</option>
+                <option value="chain">जरीब (Chain — 66 फुट)</option>
+              </select>
+            </div>
+          </div>
+          <div id="lenCalcOutput"></div>
+        </div>
       </div>
 
-      <!-- TAB 2: SUIT VALUATION -> UP COURT FEE & STAMP ESTIMATOR -->
+      <!-- TAB 2: COMPLETE UP COURT FEES, SUITS VALUATION & STAMP CALCULATOR (ALL 15 SUIT TYPES + VERIFIED SC/AHC CITATIONS!) -->
       <div id="revPaneCourtFee" style="display:none;">
-        <div class="row">
-          <div>
-            <label>वाद / संपत्ति का मूल्यांकन (₹)</label>
-            <input type="number" id="cfValuationInput" placeholder="जैसे: 500000" oninput="runCourtFeeStampCalc()" style="margin-bottom:8px;" />
+        <label>मुकदमे / प्रार्थना पत्र का प्रकार चुनें (20 प्रकार के वाद — मूल अधिनियम, U.P. Amendments व SC/AHC रेफरेंस सहित):</label>
+        <select id="cfTypeSelect" onchange="onCourtFeeTypeChange()" style="margin-bottom:8px;">
+          <option value="money">1. धन वसूली / क्षतिपूर्ति वाद (Money Recovery — Sec. 7(i) Ad-Valorem)</option>
+          <option value="temp_injunction">2. अस्थायी निषेधाज्ञा प्रार्थना पत्र (Temporary Injunction — O.39 R.1 &amp; 2 CPC)</option>
+          <option value="perm_injunction">3. स्थायी निषेधाज्ञा वाद (Permanent Injunction — Sec. 7(iv-B)(b) U.P. 1/5th)</option>
+          <option value="mand_injunction">4. आदेशात्मक निषेधाज्ञा वाद (Mandatory Injunction — Sec. 7(iv-B) U.P.)</option>
+          <option value="decl_pure">5. केवल घोषणात्मक वाद (Pure Declaration — Sch. II Art. 17(iii) U.P. Fixed)</option>
+          <option value="decl_conseq">6. घोषणा + आनुषंगिक अनुतोष (Declaration + Consequential — Sec. 7(iv)(a) U.P.)</option>
+          <option value="cancel_exec">7. बैनामा / दस्तावेज़ निरस्तीकरण — निष्पादक/पक्षकार द्वारा (Sec. 7(iv-A)(1) U.P.)</option>
+          <option value="cancel_nonexec">8. बैनामा / दस्तावेज़ निरस्तीकरण — गैर-पक्षकार द्वारा (Sec. 7(iv-A)(2) U.P. 1/5th)</option>
+          <option value="spec_perf">9. विनिर्दिष्ट अनुपालन वाद (Specific Performance — Sec. 7(x)(a))</option>
+          <option value="poss_building">10. अचल संपत्ति / मकान कब्ज़ा वाद (Possession Market Value — Sec. 7(v))</option>
+          <option value="poss_agri">11. कृषि भूमि कब्ज़ा वाद — मालगुज़ारी 30 गुना (Sec. 7(v)(I) U.P.)</option>
+          <option value="partition">12. बंटवारा / विभाजन वाद (Partition — Sec. 7(vi-A) U.P. 1/4th vs Full)</option>
+          <option value="eviction">13. मकान मालिक–किरायेदार बेदखली व बकाया (Sec. 7(xi)(cc) + 7(i))</option>
+          <option value="matrimonial_ni">14. वैवाहिक / तलाक (HMA), भरण-पोषण (144 BNSS) व चेक बाउंस (138 NI Act)</option>
+          <option value="succession_appeal">15. उत्तराधिकार प्रमाण-पत्र (Succession) / दीवानी अपील व पुनरीक्षण</option>
+          <option value="mortgage_accounts">16. बंधक मोचन / पूर्वक्रयाधिकार / लेखा वाद (Sec. 7(ix), 7(vi), 7(iv)(b))</option>
+          <option value="up_revenue_code">17. उ.प्र. राजस्व संहिता 2006 वाद (Sec. 116 बंटवारा, 144 घोषणा, 24 मेड़बंदी, 34)</option>
+          <option value="sale_male">18. UP बैनामा स्टाम्प ड्यूटी (पुरुष 7% शहरी / 5% ग्रामीण + 1% रजिस्ट्रेशन)</option>
+          <option value="sale_female">19. UP बैनामा स्टाम्प ड्यूटी (महिला 1% छूट ₹10 लाख तक + 1% रजि.)</option>
+          <option value="gift_family">20. UP पारिवारिक दान पत्र स्टाम्प (Family Gift Deed — ₹5,000 + ₹1,000)</option>
+        </select>
+
+        <div class="row" id="cfInputsRow">
+          <div id="cfValWrap">
+            <label id="cfValLabel">वाद मूल्यांकन / बाजार मूल्य / दावा राशि (₹)</label>
+            <input type="number" id="cfValuationInput" value="500000" placeholder="जैसे: 500000" oninput="runCourtFeeStampCalc()" style="margin-bottom:8px; font-weight:800;" />
           </div>
-          <div>
-            <label>प्रकार चुनें</label>
-            <select id="cfTypeSelect" onchange="runCourtFeeStampCalc()" style="margin-bottom:8px;">
-              <option value="money">दीवानी वसूली / Ad-Valorem वाद (UP Court Fee)</option>
-              <option value="injunction">स्थायी निषेधाज्ञा / Injunction (1/5th या नियत)</option>
-              <option value="sale_male">बैनामा स्टाम्प शुल्क (पुरुष — UP 7% + 1% Reg)</option>
-              <option value="sale_female">बैनामा स्टाम्प शुल्क (महिला छूट — UP 6%/7%)</option>
-            </select>
+          <div id="cfExtraWrap" style="display:none;">
+            <label id="cfExtraLabel">अतिरिक्त मान</label>
+            <input type="number" id="cfExtraInput" value="0" placeholder="0" oninput="runCourtFeeStampCalc()" style="margin-bottom:8px;" />
+          </div>
+          <div id="cfSubOptWrap" style="display:none;">
+            <label id="cfSubOptLabel">उप-विकल्प चुनें</label>
+            <select id="cfSubOptSelect" onchange="runCourtFeeStampCalc()" style="margin-bottom:8px;"></select>
           </div>
         </div>
-        <div id="cfCalcOutput" class="alert-box alert-blue" style="margin-bottom:0;">ऊपर राशि (₹) डालते ही 1 सेकंड में अनुमानित कोर्ट फीस व स्टाम्प विवरण दिखेगा।</div>
+
+        <div id="cfCalcOutput"></div>
+
+        <!-- VERIFIED STATUTES, U.P. AMENDMENTS & SC / ALLAHABAD HC CITATIONS DIRECTORY -->
+        <details class="clean-acc" style="margin-top:10px; background:var(--surface-soft); border:1.5px solid var(--border-strong); border-radius:14px; padding:10px 12px;">
+          <summary style="font-size:0.84rem; font-weight:800; color:var(--primary); cursor:pointer;">📚 मूल अधिनियम, U.P. संशोधन व सुप्रीम कोर्ट / इलाहाबाद HC जजमेंट रेफरेंस (सत्यापन लिंक सहित) ▾</summary>
+          <div id="cfVerifiedCitationsBox" style="margin-top:9px;"></div>
+        </details>
       </div>
     </div>
 
@@ -358,7 +466,7 @@
     </div>
 
     <!-- 3. DAILY ROUTINE & CLEAN CHAMBER TOOLS -->
-    <div class="card no-print">
+    <div class="card no-print" id="dailyHabitsCard">
       <div class="card-head">
         <h2><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg> Daily Reminders &amp; Routine</h2>
         <button class="btn btn-soft btn-sm" onclick="openAddTaskModal('medicine')">+ Add</button>
@@ -513,13 +621,13 @@
     <div id="lastReceiptBox"></div>
 
     <div class="kpi-grid">
-      <div class="kpi-box tilt-3d" data-perm-any="view_fees,view_cashbook" onclick="switchAccountSub('income', document.getElementById('segIncBtn'))" style="padding:15px;">
-        <div class="kpi-label"><span>Chamber Cash (चैंबर कैश)</span><svg class="ico-svg sm" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M16 12h5.5"/><circle cx="16.5" cy="12" r="1"/></svg></div>
+      <div class="kpi-box tilt-3d" data-perm-any="view_fees,view_cashbook" onclick="openChamberCashDetailModal('all')" style="padding:15px;">
+        <div class="kpi-label"><span>Chamber Cash (चैंबर कैश)</span><span class="pill-tag saved" style="font-size:0.68rem; padding:2px 7px;">क्लिक करें ↗</span></div>
         <div class="kpi-val" id="statChamberCash" style="font-size:1.38rem; color:var(--ok);">₹0</div>
         <div class="kpi-sub" id="statChamberCashSub">Fees + Income − Office Exp</div>
       </div>
-      <div class="kpi-box tilt-3d" data-perm="view_expenses" onclick="switchAccountSub('expenses', document.getElementById('segExpBtn'))" style="padding:15px;">
-        <div class="kpi-label"><span>Expense Received (एक्सपेंस प्राप्त)</span><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M5 2.5h14v19l-2.5-1.8L14 21.5l-2-1.8-2 1.8-2.5-1.8L5 21.5v-19z"/><path d="M8.5 8h7"/><path d="M8.5 12h7"/><path d="M8.5 16h4"/></svg></div>
+      <div class="kpi-box tilt-3d" data-perm="view_expenses" onclick="openChamberCashDetailModal('expense_rec')" style="padding:15px;">
+        <div class="kpi-label"><span>Expense Received (एक्सपेंस प्राप्त)</span><span class="pill-tag" style="font-size:0.68rem; padding:2px 7px;">क्लिक करें ↗</span></div>
         <div class="kpi-val" id="statExpRec" style="font-size:1.38rem; color:var(--primary);">₹0</div>
         <div class="kpi-sub" id="statExpSub">तिथिवार प्राप्त खर्चा</div>
       </div>
@@ -655,8 +763,12 @@
         <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M16 12h5.5"/><circle cx="16.5" cy="12" r="1"/></svg> Chamber Income &amp; Office Expense</h2></div>
         <p class="sub-note">दैनिक आमदनी और दफ़्तर के खर्चे (किराया, बिजली, क्लर्क, स्टेशनरी) का अलग हिसाब रखें।</p>
         <div class="kpi-grid" style="margin-bottom:12px;">
-          <div class="kpi-box" style="padding:13px;"><div class="kpi-label"><span>Total Income</span></div><div class="kpi-val" id="cbTotalIn" style="font-size:1.3rem; color:var(--ok);">₹0</div></div>
-          <div class="kpi-box" style="padding:13px;"><div class="kpi-label"><span>Office Expenses</span></div><div class="kpi-val" id="cbTotalOut" style="font-size:1.3rem; color:var(--danger);">₹0</div></div>
+          <div class="kpi-box" style="padding:13px; cursor:pointer;" onclick="openChamberCashDetailModal('income')"><div class="kpi-label"><span>कुल आय (Total Income)</span><small style="color:var(--primary);">विवरण ↗</small></div><div class="kpi-val" id="cbTotalIn" style="font-size:1.3rem; color:var(--ok);">₹0</div></div>
+          <div class="kpi-box" style="padding:13px; cursor:pointer;" onclick="openChamberCashDetailModal('out')"><div class="kpi-label"><span>दफ़्तर / केस व्यय</span><small style="color:var(--danger);">विवरण ↗</small></div><div class="kpi-val" id="cbTotalOut" style="font-size:1.3rem; color:var(--danger);">₹0</div></div>
+        </div>
+        <div class="row" style="margin-bottom:10px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="openChamberCashDetailModal('all')">📊 पूरा डेट-डे-टाइम खाता देखें</button>
+          <button type="button" class="btn btn-soft btn-sm" onclick="openEveningIncomeHoldModal(true)">📒 दैनिक मिलान डेस्क</button>
         </div>
         <div id="cbAddFormWrap" data-perm="act_manage_cashbook">
         <div class="row">
@@ -812,7 +924,7 @@
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v44.0</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v45.0</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -954,12 +1066,16 @@
       <input type="url" id="gdFolderUrlInput" placeholder="https://drive.google.com/drive/folders/..." />
 
       <div class="row" style="margin-bottom:8px;">
-        <button type="button" class="btn btn-primary btn-sm" onclick="saveGoogleDriveSettings(true)">☁ सेव करें व अभी Drive में बैकअप लें</button>
-        <button type="button" class="btn btn-outline btn-sm" onclick="restoreFromGoogleDriveNow()">⬇ Drive से डेटा रिस्टोर करें</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="saveGoogleDriveSettings(true)">☁ सेव करें व सत्यापित Drive बैकअप लें</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="testGoogleDriveConnectionNow()">🧪 कनेक्शन लाइव जाँचें</button>
+      </div>
+      <div class="row" style="margin-bottom:8px;">
+        <button type="button" class="btn btn-wa btn-sm" onclick="restoreFromGoogleDriveNow()">⬇ Drive से डेटा रिस्टोर करें</button>
+        <button type="button" class="btn btn-soft btn-sm" onclick="openGoogleDriveBackupFolder()">📂 Drive फ़ोल्डर खोलें</button>
       </div>
       <div class="row" style="margin-bottom:10px;">
-        <button type="button" class="btn btn-soft btn-sm" onclick="openDataSafetyGuideModal()">📖 पूरा सेटअप व रिस्टोर गाइड (हिंदी)</button>
-        <button type="button" class="btn btn-soft btn-sm" onclick="copyGoogleAppsScriptCode()">📋 Drive Script कॉपी करें</button>
+        <button type="button" class="btn btn-soft btn-sm" onclick="openDataSafetyGuideModal()">📖 पूरा सेटअप व रिस्टोर गाइड</button>
+        <button type="button" class="btn btn-soft btn-sm" onclick="copyGoogleAppsScriptCode()">📋 Drive Script (v45) कॉपी करें</button>
       </div>
       <div id="gdDiagBox" class="diag-box"></div>
 
@@ -1244,7 +1360,7 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v44</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v45</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -1253,7 +1369,7 @@
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Local Senior Engine v44: ON</span>
+      <span id="aiBrainBadge">⚡ Local Senior Engine v45: ON</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -1273,7 +1389,7 @@
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendFromSheet();}"></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn" onclick="sendFromSheet()">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v44 तैयार है (Offline Senior Engine + Cloud AI).</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v45 तैयार है (Offline Senior Engine + Cloud AI).</div>
     </div>
   </div>
 </div>
@@ -2303,18 +2419,107 @@
   </div>
 </div>
 
-<!-- ==================== IN-APP AUTHORIZED BARE ACT PDF & RULES (नियमावली) VIEWER ==================== -->
+<!-- ==================== v45 ZERO-BLACK-SCREEN AUTHORIZED BARE ACT & RULES READER MODAL ==================== -->
 <div class="modal-bg no-print" id="bareActPdfModal">
-  <div class="modal-box" style="max-width:740px; max-height:95vh;">
+  <div class="modal-box" style="max-width:640px; max-height:94vh;">
     <div class="card-head" style="margin-bottom:8px;">
-      <h2 id="baPdfModalTitle" style="font-size:1.00rem;">📖 अधिकृत Bare Act PDF</h2>
+      <h2 id="baPdfModalTitle" style="font-size:1.02rem;">📖 अधिकृत Bare Act व नियमावली</h2>
       <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('bareActPdfModal')">✕ बंद करें</button>
     </div>
-    <div id="baPdfModalMeta" style="font-size:0.80rem; color:var(--muted); margin-bottom:8px; font-weight:700;"></div>
-    <iframe id="baPdfFrame" class="pdf-viewer-frame" title="Official Bare Act PDF"></iframe>
-    <div class="row" style="margin-top:10px;">
-      <a id="baPdfDirectLink" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener noreferrer">📄 सीधा आधिकारिक PDF खोलें / डाउनलोड</a>
-      <button type="button" class="btn btn-soft btn-sm" id="baPdfRulesSwitchBtn" style="display:none;" onclick="switchBareActModalToRules()">📜 संबंधित नियमावली (Rules)</button>
+    <div id="baPdfModalMeta" style="font-size:0.82rem; color:var(--muted); margin-bottom:10px; font-weight:700;"></div>
+    <div id="baPdfBodyBox"></div>
+    <div id="baInlinePreviewWrap" style="display:none; margin-top:10px;">
+      <div style="font-size:0.76rem; color:var(--muted); margin-bottom:5px; font-weight:700;">यदि सरकारी सर्वर धीमा हो तो ऊपर वाला "सीधा PDF खोलें" बटन 100% काम करता है:</div>
+      <iframe id="baPdfFrame" class="pdf-viewer-frame" style="height:52vh;" title="Official Bare Act PDF"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== v45 CHAMBER CASH, TOTAL INCOME & EXPENSE RECEIVED MASTER LEDGER MODAL ==================== -->
+<div class="modal-bg no-print" id="chamberCashDetailModal">
+  <div class="modal-box" style="max-width:680px; max-height:95vh;">
+    <div class="card-head" style="margin-bottom:8px;">
+      <h2 id="ccdModalTitle" style="font-size:1.04rem;">💰 चैंबर कैश, कुल आय व एक्सपेंस संपूर्ण खाता</h2>
+      <div style="display:flex; gap:6px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="exportChamberCashCSV()">⬇ CSV</button>
+        <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('chamberCashDetailModal')">✕</button>
+      </div>
+    </div>
+    <div id="ccdSummaryKpis" class="stat-grid-2" style="margin-bottom:10px;"></div>
+    <div class="chips" id="ccdFilterChips" style="margin-top:0; margin-bottom:9px;">
+      <button type="button" class="chip active-filter" data-f="all" onclick="setCcdFilter('all')">सभी लेन-देन</button>
+      <button type="button" class="chip" data-f="income" onclick="setCcdFilter('income')">💰 कुल आय (फीस+कैश)</button>
+      <button type="button" class="chip" data-f="fee" onclick="setCcdFilter('fee')">⚖️ केवल फीस</button>
+      <button type="button" class="chip" data-f="expense_rec" onclick="setCcdFilter('expense_rec')">🧾 एक्सपेंस प्राप्त</button>
+      <button type="button" class="chip" data-f="out" onclick="setCcdFilter('out')">💸 दफ़्तर/केस व्यय</button>
+    </div>
+    <div class="row" style="margin-bottom:9px;">
+      <div style="flex:1.4;"><input type="search" id="ccdSearchInput" placeholder="🔍 केस, क्लाइंट, माध्यम, तारीख या दिन खोजें..." oninput="renderChamberCashDetailBody()" style="margin:0; padding:8px 11px; font-size:0.86rem;" /></div>
+      <div style="flex:0.85;"><input type="date" id="ccdDateFilter" onchange="renderChamberCashDetailBody()" style="margin:0; padding:8px 9px; font-size:0.83rem;" title="किसी 1 तारीख का हिसाब" /></div>
+    </div>
+    <div id="ccdEntriesList" style="max-height:54vh; overflow-y:auto;"></div>
+    <div class="row" style="margin-top:11px;">
+      <button type="button" class="btn btn-primary btn-sm" onclick="closeModal('chamberCashDetailModal'); openEveningIncomeHoldModal(true)">+ नई आय / व्यय दर्ज करें</button>
+      <button type="button" class="btn btn-soft btn-sm" onclick="document.getElementById('ccdDateFilter').value=''; document.getElementById('ccdSearchInput').value=''; renderChamberCashDetailBody()">फ़िल्टर रीसेट</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== v45 UNIVERSAL QUICK-JUMP & HOME CUSTOMIZER DRAWER (EVERYWHERE -> EVERYWHERE!) ==================== -->
+<div class="modal-bg no-print" id="quickJumpModal">
+  <div class="modal-box" style="max-width:620px; max-height:94vh;">
+    <div class="card-head" style="margin-bottom:8px;">
+      <h2>🧭 क्विक नेविगेटर व ऐप कस्टमाइज़र</h2>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('quickJumpModal')">✕ बंद करें</button>
+    </div>
+    <div class="seg-bar" style="margin-bottom:11px;">
+      <button type="button" class="seg-btn active" id="qjTabNavBtn" onclick="switchQuickJumpTab('nav')">⚡ हर जगह 1-टैप जंप</button>
+      <button type="button" class="seg-btn" id="qjTabCustBtn" onclick="switchQuickJumpTab('custom')">🎨 होम कस्टमाइज़ करें</button>
+    </div>
+
+    <div id="qjPaneNav">
+      <div class="qj-group-title">⚖️ मुकदमे व दैनिक कार्य</div>
+      <div class="qj-grid">
+        <button type="button" class="qj-btn" onclick="quickJumpTo('home_cases')">🏠 आज की पेशियाँ</button>
+        <button type="button" class="qj-btn" onclick="quickJumpTo('cases')">⚖️ केस डायरी</button>
+        <button type="button" class="qj-btn" onclick="quickJumpTo('add_case')">➕ नया केस जोड़ें</button>
+        <button type="button" class="qj-btn" onclick="quickJumpTo('bulk_ocr')">📷 डायरी OCR</button>
+        <button type="button" class="qj-btn" onclick="quickJumpTo('voice_update')">🎙 30-सेकंड अपडेट</button>
+        <button type="button" class="qj-btn" onclick="quickJumpTo('inc_scanner')">🔍 अधूरी फाइलें</button>
+      </div>
+      <div class="qj-group-title">💰 संपूर्ण वित्त व हिसाब</div>
+      <div class="qj-grid">
+        <button type="button" class="qj-btn" onclick="quickJumpTo('cash_detail')">💰 चैंबर कैश खाता</button>
+        <button type="button" class="qj-btn" onclick="quickJumpTo('exp_rec_detail')">🧾 एक्सपेंस प्राप्त</button>
+        <button type="button" class="qj-btn" onclick="quickJumpTo('daily_closing')">📒 दैनिक मिलान</button>
+        <button type="button" class="qj-btn" onclick="quickJumpTo('fees')">💵 क्लाइंट फीस</button>
+        <button type="button" class="qj-btn" onclick="quickJumpTo('statement')">📄 स्टेटमेंट &amp; QR</button>
+        <button type="button" class="qj-btn" onclick="quickJumpTo('analytics')">📈 मासिक रिपोर्ट</button>
+      </div>
+      <div class="qj-group-title">📏 कैलकुलेटर, कानून व संदर्भ</div>
+      <div class="qj-grid">
+        <button type="button" class="qj-btn" onclick="quickJumpTo('land_calc')">🌾 भूमि कन्वर्टर</button>
+        <button type="button" class="qj-btn" onclick="quickJumpTo('courtfee_calc')">⚖️ UP कोर्ट फीस</button>
+        <button type="button" class="qj-btn" onclick="quickJumpTo('bare_acts')">📖 Bare Acts PDF</button>
+        <button type="button" class="qj-btn" onclick="quickJumpTo('ipc_bns')">🔄 IPC ↔ BNS</button>
+        <button type="button" class="qj-btn" onclick="quickJumpTo('cal_2027')">📅 2027 कैलेंडर</button>
+        <button type="button" class="qj-btn" onclick="quickJumpTo('court_draft')">📜 कोर्ट ड्राफ्ट</button>
+      </div>
+      <div class="qj-group-title">🛡 प्रबंधन, सुरक्षा व सेटिंग्स</div>
+      <div class="qj-grid">
+        <button type="button" class="qj-btn" onclick="quickJumpTo('stats_4sec')">📊 4-सेक्शन स्टैट्स</button>
+        <button type="button" class="qj-btn" onclick="quickJumpTo('leads')">🤝 परामर्श लीड्स</button>
+        <button type="button" class="qj-btn" onclick="quickJumpTo('victory')">🏆 गौरव बोर्ड</button>
+        <button type="button" class="qj-btn" onclick="quickJumpTo('drive_backup')">☁ Drive बैकअप</button>
+        <button type="button" class="qj-btn" onclick="quickJumpTo('assoc_mgr')">👥 50+ सहयोगी</button>
+        <button type="button" class="qj-btn" onclick="quickJumpTo('themes_fonts')">🎨 थीम व 10 फॉंट</button>
+      </div>
+    </div>
+
+    <div id="qjPaneCustom" style="display:none;">
+      <p class="sub-note" style="margin-bottom:10px;">अपनी पसंद के अनुसार चुनें कि होम स्क्रीन पर कौन-से कार्ड दिखें और कौन-से छिपे रहें (आप कभी भी वापस चालू कर सकते हैं):</p>
+      <div id="homeCustomizerChecksBox"></div>
+      <button type="button" class="btn btn-outline btn-full btn-sm" style="margin-top:10px;" onclick="resetHomeModulesToDefault()">↺ सभी मॉड्यूल डिफ़ॉल्ट (चालू) करें</button>
     </div>
   </div>
 </div>
@@ -2358,6 +2563,6 @@
   <button onclick="openTab('settings', this)"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
 </nav>
 
-<script src="app.js?v=44"></script>
+<script src="app.js?v=45"></script>
 </body>
 </html>
