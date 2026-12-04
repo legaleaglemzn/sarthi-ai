@@ -10,7 +10,7 @@
 <!-- Real HTTPS manifest.json kept active so Chrome Android native PWA Install works 100% in Associate & Independent Chamber Modes! -->
 <link rel="icon" type="image/png" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-192.png" />
-<link rel="stylesheet" href="style.css?v=43" />
+<link rel="stylesheet" href="style.css?v=44" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -812,7 +812,7 @@
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v43.0</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v44.0</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -1244,7 +1244,7 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v43</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v44</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -1253,7 +1253,7 @@
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Local Senior Engine v43: ON</span>
+      <span id="aiBrainBadge">⚡ Local Senior Engine v44: ON</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -1273,7 +1273,7 @@
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendFromSheet();}"></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn" onclick="sendFromSheet()">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v43 तैयार है (Offline Senior Engine + Cloud AI).</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v44 तैयार है (Offline Senior Engine + Cloud AI).</div>
     </div>
   </div>
 </div>
@@ -1433,7 +1433,8 @@
 <div class="modal-bg no-print" id="nextDateModal">
   <div class="modal-box">
     <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4"/><path d="M8 2.5v4"/><path d="M3 10h18"/></svg> अगली तारीख भरें (Update Next Date)</h2><button class="btn btn-soft btn-sm" onclick="closeModal('nextDateModal')"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg></button></div>
-    <p id="modalCaseTitle" style="font-weight:800; margin:0 0 8px 0;"></p>
+    <p id="modalCaseTitle" style="font-weight:800; margin:0 0 6px 0;"></p>
+    <div id="modalPrevStatusBox" class="alert-box alert-blue" style="padding:8px 11px; font-size:0.80rem; margin-bottom:9px;"></div>
     <label>Quick Next Working Days:</label>
     <div class="chips" id="modal7Workdays"></div>
     <label>Next Date from Court:</label>
@@ -1448,8 +1449,31 @@
       <div><label>Police Station (थाना):</label><input type="text" id="modalPoliceStation" class="smart-type" list="dlPoliceStations" placeholder="e.g., PS Jansath" /></div>
       <div><label>Crime No. (अपराध संख्या):</label><input type="text" id="modalCrimeNo" placeholder="e.g., 142/2025" /></div>
     </div>
-    <label>आज न्यायालय में क्या हुआ? (1-Line Order-Sheet Summary — क्लाइंट पोर्टल पर दिखेगा):</label>
-    <input type="text" id="modalOrderSummary" placeholder="जैसे: गवाह अनुपस्थित रहा, अगली तारीख जिरह/साक्ष्य हेतु नियत" />
+    <label>नई / अगली स्टेज चुनें (त्वरित बटन):</label>
+    <div class="quick-fill-strip">
+      <button type="button" class="qf-chip" onclick="setFieldVal('modalStage','समन / तामीला (Summons)')">समन/तामीला</button>
+      <button type="button" class="qf-chip" onclick="setFieldVal('modalStage','जवाबदावा / आपत्ति (WS/Objection)')">जवाब/आपत्ति</button>
+      <button type="button" class="qf-chip" onclick="setFieldVal('modalStage','आरोप विरचन (Charge)')">आरोप विरचन</button>
+      <button type="button" class="qf-chip" onclick="setFieldVal('modalStage','जमानत सुनवाई (Bail)')">जमानत</button>
+      <button type="button" class="qf-chip" onclick="setFieldVal('modalStage','अभियोजन साक्ष्य (PE)')">अभियोजन साक्ष्य</button>
+      <button type="button" class="qf-chip" onclick="setFieldVal('modalStage','जिरह (Cross Examination)')">जिरह (Cross)</button>
+      <button type="button" class="qf-chip" onclick="setFieldVal('modalStage','बयान 313 CrPC / 351 BNSS')">बयान 313/351</button>
+      <button type="button" class="qf-chip" onclick="setFieldVal('modalStage','प्रतिरक्षा साक्ष्य (DE)')">प्रतिरक्षा साक्ष्य</button>
+      <button type="button" class="qf-chip" onclick="setFieldVal('modalStage','अंतिम बहस (Final Arguments)')">अंतिम बहस</button>
+      <button type="button" class="qf-chip" onclick="setFieldVal('modalStage','आदेश / निर्णय (Order/Judgment)')">आदेश/निर्णय</button>
+    </div>
+    <label>आज न्यायालय में क्या कार्यवाही हुई / आज क्या किया? (तारीख-वार इतिहास में सेव होगा):</label>
+    <div class="quick-fill-strip">
+      <button type="button" class="qf-chip" onclick="setFieldVal('modalOrderSummary','गवाह का मुख्य बयान पूर्ण हुआ')">मुख्य बयान पूर्ण</button>
+      <button type="button" class="qf-chip" onclick="setFieldVal('modalOrderSummary','गवाह की जिरह पूर्ण हुई')">जिरह पूर्ण</button>
+      <button type="button" class="qf-chip" onclick="setFieldVal('modalOrderSummary','गवाह अनुपस्थित रहा, अगली तिथि नियत')">गवाह अनुपस्थित</button>
+      <button type="button" class="qf-chip" onclick="setFieldVal('modalOrderSummary','हाजिरी माफी प्रार्थना पत्र दाखिल व स्वीकृत')">हाजिरी माफी</button>
+      <button type="button" class="qf-chip" onclick="setFieldVal('modalOrderSummary','जवाब / आपत्ति दाखिल की गई')">जवाब दाखिल</button>
+      <button type="button" class="qf-chip" onclick="setFieldVal('modalOrderSummary','बहस सुनी गई')">बहस हुई</button>
+      <button type="button" class="qf-chip" onclick="setFieldVal('modalOrderSummary','स्थगन प्रार्थना पत्र स्वीकार')">स्थगन मिला</button>
+      <button type="button" class="qf-chip" onclick="setFieldVal('modalOrderSummary','आरोप विरचित हुए')">आरोप विरचित</button>
+    </div>
+    <input type="text" id="modalOrderSummary" placeholder="जैसे: PW-1 की जिरह पूर्ण, अगली तिथि PW-2 साक्ष्य हेतु नियत" />
     <label class="privacy-toggle-row" style="background:var(--ok-bg); border-color:var(--ok); color:var(--ok-text); margin-bottom:11px;">
       <input type="checkbox" id="modalAutoOpenParchi" checked />
       <span>तारीख सेव होते ही <b>HD पेशी पर्ची + सभी क्लाइंट्स को WhatsApp भेजने</b> का बॉक्स खोलें</span>
@@ -1960,11 +1984,12 @@
       </div>
     </div>
 
-    <!-- 3-TAB PRACTICAL WORKSPACE: INCOME | EXPENSE | PAYMENT PROMISE -->
-    <div class="seg-bar" style="margin-bottom:10px;">
-      <button type="button" class="seg-btn active" id="eihTabIncBtn" onclick="switchEihWorkspaceTab('income')">💰 आय (Income)</button>
-      <button type="button" class="seg-btn" id="eihTabExpBtn" onclick="switchEihWorkspaceTab('expense')">💸 खर्चा (Expense)</button>
-      <button type="button" class="seg-btn" id="eihTabPromBtn" onclick="switchEihWorkspaceTab('promise')">🤝 बकाया आश्वासन</button>
+    <!-- 4-TAB COMPLETE DAILY CLOSING WORKSPACE: INCOME | EXPENSE | PROMISE | CASE PROCEEDINGS & STAGE -->
+    <div class="seg-bar v44-4tab-bar" style="margin-bottom:10px;">
+      <button type="button" class="seg-btn active" id="eihTabIncBtn" onclick="switchEihWorkspaceTab('income')">💰 आय</button>
+      <button type="button" class="seg-btn" id="eihTabExpBtn" onclick="switchEihWorkspaceTab('expense')">💸 खर्चा</button>
+      <button type="button" class="seg-btn" id="eihTabPromBtn" onclick="switchEihWorkspaceTab('promise')">🤝 आश्वासन</button>
+      <button type="button" class="seg-btn" id="eihTabProcBtn" onclick="switchEihWorkspaceTab('proceeding')">⚖️ कार्यवाही/स्टेज</button>
     </div>
 
     <!-- TAB 1: ITEMIZED INCOME ENTRY (SEARCH + TODAY'S CASES FIRST + MISC) -->
@@ -2064,6 +2089,53 @@
       <button type="button" class="btn btn-accent btn-full btn-sm" onclick="addEihFeePromise()">🤝 भुगतान आश्वासन व रिमाइंडर सहेजें</button>
     </div>
 
+    <!-- TAB 4: TODAY'S CASE PROCEEDINGS & STAGE PROGRESSION (आज क्या किया + नई स्टेज + अगली तारीख) -->
+    <div id="eihPaneProceeding" class="v43-pane" style="display:none;">
+      <div id="eihProcDayChecklist" style="margin-bottom:8px;"></div>
+      <div class="acc-search-filter" style="margin-bottom:7px;">
+        <svg class="ico-svg sm" style="color:var(--primary);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="M20 20l-3.8-3.8"/></svg>
+        <input type="search" id="eihProcCaseSearch" autocomplete="off" placeholder="🔍 मुकदमा, केस नं. या पक्षकार खोजें..." oninput="populateEihCaseDropdown('proceeding')" />
+      </div>
+      <label>मुकदमा चुनें (आज की पेशी वाले सबसे ऊपर):</label>
+      <select id="eihProcCaseSelect" onchange="onEihProcCaseChange()" style="margin-bottom:8px;"></select>
+
+      <div id="eihProcPrevBox" class="alert-box alert-blue" style="padding:8px 10px; font-size:0.79rem; margin-bottom:8px;"></div>
+
+      <label>आज न्यायालय में क्या कार्यवाही हुई / आज क्या किया? *</label>
+      <div class="quick-fill-strip">
+        <button type="button" class="qf-chip" onclick="setFieldVal('eihProcWorkInput','गवाह का मुख्य बयान पूर्ण हुआ')">मुख्य बयान पूर्ण</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('eihProcWorkInput','गवाह की जिरह पूर्ण हुई')">जिरह पूर्ण</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('eihProcWorkInput','गवाह अनुपस्थित रहा')">गवाह अनुपस्थित</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('eihProcWorkInput','हाजिरी माफी दाखिल व स्वीकृत')">हाजिरी माफी</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('eihProcWorkInput','जवाब / आपत्ति दाखिल की गई')">जवाब दाखिल</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('eihProcWorkInput','बहस सुनी गई')">बहस सुनी गई</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('eihProcWorkInput','आरोप विरचित हुए')">आरोप विरचित</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('eihProcWorkInput','दस्तावेज़ / नकल दाखिल किए गए')">दस्तावेज़ दाखिल</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('eihProcWorkInput','स्थगन प्रार्थना पत्र स्वीकृत')">स्थगन मिला</button>
+      </div>
+      <input type="text" id="eihProcWorkInput" placeholder="आज क्या हुआ / क्या काम किया (स्पष्ट लिखें) *" style="margin-bottom:8px; padding:8px 10px; font-size:0.86rem;" />
+
+      <label>नई / अगली स्टेज (स्टेज आगे बढ़ाएँ):</label>
+      <div class="quick-fill-strip">
+        <button type="button" class="qf-chip" onclick="setFieldVal('eihProcNextStageInput','समन / तामीला (Summons)')">समन/तामीला</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('eihProcNextStageInput','जवाबदावा / आपत्ति (WS/Objection)')">जवाब/आपत्ति</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('eihProcNextStageInput','आरोप विरचन (Charge)')">आरोप विरचन</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('eihProcNextStageInput','जमानत सुनवाई (Bail)')">जमानत</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('eihProcNextStageInput','अभियोजन साक्ष्य (PE)')">अभियोजन साक्ष्य</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('eihProcNextStageInput','जिरह (Cross Examination)')">जिरह (Cross)</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('eihProcNextStageInput','बयान 313 CrPC / 351 BNSS')">बयान 313/351</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('eihProcNextStageInput','प्रतिरक्षा साक्ष्य (DE)')">प्रतिरक्षा साक्ष्य</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('eihProcNextStageInput','अंतिम बहस (Final Arguments)')">अंतिम बहस</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('eihProcNextStageInput','आदेश / निर्णय (Order/Judgment)')">आदेश/निर्णय</button>
+      </div>
+      <div class="row">
+        <div><label>नई स्टेज (Next Stage)</label><input type="text" id="eihProcNextStageInput" class="smart-type" list="dlStages" placeholder="जैसे: जिरह / अंतिम बहस" style="margin-bottom:8px; padding:8px 10px; font-size:0.86rem;" /></div>
+        <div><label>अगली नियत तिथि (वैकल्पिक)</label><input type="date" id="eihProcNextDateInput" oninput="checkDateHolidayBanner('eihProcNextDateInput','eihProcHolWarn')" style="margin-bottom:8px; padding:8px 10px; font-size:0.86rem;" /></div>
+      </div>
+      <div id="eihProcHolWarn"></div>
+      <button type="button" class="btn btn-primary btn-full btn-sm" onclick="saveEihProceedingUpdate()">✔ आज की कार्यवाही व नई स्टेज दर्ज करें</button>
+    </div>
+
     <!-- LIVE LEDGER OF RECORDED ENTRIES FOR SELECTED DATE -->
     <div id="eihDayEntriesList" style="margin:11px 0;"></div>
 
@@ -2094,6 +2166,92 @@
       <button type="button" class="btn btn-primary btn-sm" id="clmAddMoneyBtn">+ आय / आश्वासन जोड़ें</button>
       <button type="button" class="btn btn-wa btn-sm" onclick="shareCaseFinancialSummaryWA()">WhatsApp समरी</button>
     </div>
+  </div>
+</div>
+
+<!-- ==================== UNIVERSAL FINANCIAL ENTRY EDIT MODAL (FLOATS OVER ALL MODALS!) ==================== -->
+<div class="modal-bg center no-print" id="quickMoneyEditModal">
+  <div class="modal-box" style="max-width:450px;">
+    <div class="card-head" style="margin-bottom:10px;">
+      <h2 id="qmeHeading" style="font-size:1.02rem;">✏️ प्रविष्टि एडिट करें (Edit Entry)</h2>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('quickMoneyEditModal')">✕</button>
+    </div>
+    <div id="qmeSubLabel" style="font-size:0.80rem; font-weight:700; color:var(--primary); margin-bottom:9px;"></div>
+    <div class="row">
+      <div><label>राशि (₹) *</label><input type="number" id="qmeAmtInput" style="margin-bottom:8px; font-weight:800;" /></div>
+      <div><label id="qmeDateLabel">तिथि (Date)</label><input type="date" id="qmeDateInput" style="margin-bottom:8px;" /></div>
+    </div>
+    <div id="qmeModeWrap">
+      <label>भुगतान माध्यम (Mode)</label>
+      <select id="qmeModeSelect" style="margin-bottom:8px;">
+        <option value="Cash">Cash (नकद)</option>
+        <option value="UPI">UPI / PhonePe / GPay</option>
+        <option value="Bank Transfer">Bank Transfer</option>
+        <option value="Cheque">Cheque</option>
+      </select>
+    </div>
+    <div id="qmeClientWrap" style="display:none;">
+      <label>पक्षकार / मुवक्किल नाम</label>
+      <input type="text" id="qmeClientInput" class="smart-type" style="margin-bottom:8px;" />
+    </div>
+    <label id="qmeDescLabel">विवरण / टिप्पणी</label>
+    <input type="text" id="qmeDescInput" style="margin-bottom:12px;" />
+    <div class="row">
+      <button type="button" class="btn btn-primary btn-sm" onclick="saveQuickMoneyEdit()">✔ बदलाव सेव करें</button>
+      <button type="button" class="btn btn-danger btn-sm" style="flex:0.65;" onclick="deleteActiveQuickMoneyEntry()">🗑 डिलीट करें</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== CASE PROCEEDING & STAGE PROGRESSION TIMELINE MODAL ==================== -->
+<div class="modal-bg no-print" id="caseProceedingModal">
+  <div class="modal-box" style="max-height:94vh;">
+    <div class="card-head">
+      <h2>📜 कार्यवाही व स्टेज प्रगति इतिहास</h2>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('caseProceedingModal')">✕ बंद करें</button>
+    </div>
+    <p id="cpmCaseTitle" style="font-weight:800; margin:0 0 8px 0; color:var(--primary);"></p>
+    <div id="cpmCurrentCard" class="alert-box alert-green" style="padding:10px 12px; font-size:0.83rem; margin-bottom:10px;"></div>
+
+    <!-- QUICK ADD / EDIT PROCEEDING FORM -->
+    <div class="v43-pane" style="margin-bottom:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:7px;">
+        <b id="cpmFormHeading" style="font-size:0.86rem; color:var(--text-strong);">➕ नई कार्यवाही व स्टेज अपडेट जोड़ें</b>
+        <button type="button" class="btn btn-soft btn-sm" id="cpmCancelEditBtn" style="display:none; min-height:26px; padding:2px 8px; font-size:0.72rem;" onclick="resetCpmForm()">नया जोड़ें</button>
+      </div>
+      <div class="row">
+        <div><label>कार्यवाही तिथि (Date)</label><input type="date" id="cpmDateInput" style="margin-bottom:8px; padding:8px 10px;" /></div>
+        <div><label>अगली नियत तिथि (वैकल्पिक)</label><input type="date" id="cpmNextDateInput" style="margin-bottom:8px; padding:8px 10px;" /></div>
+      </div>
+      <label>आज / इस तिथि को क्या कार्यवाही हुई? *</label>
+      <div class="quick-fill-strip">
+        <button type="button" class="qf-chip" onclick="setFieldVal('cpmWorkInput','गवाह मुख्य परीक्षा पूर्ण')">मुख्य परीक्षा</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('cpmWorkInput','गवाह की जिरह पूर्ण हुई')">जिरह पूर्ण</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('cpmWorkInput','गवाह अनुपस्थित रहा')">गवाह अनुपस्थित</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('cpmWorkInput','हाजिरी माफी दाखिल व स्वीकृत')">हाजिरी माफी</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('cpmWorkInput','जवाब / आपत्ति दाखिल की गई')">जवाब दाखिल</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('cpmWorkInput','बहस सुनी गई')">बहस हुई</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('cpmWorkInput','दस्तावेज़ दाखिल किए गए')">दस्तावेज़ दाखिल</button>
+      </div>
+      <input type="text" id="cpmWorkInput" placeholder="जैसे: PW-1 की जिरह पूर्ण हुई, अगली तिथि PW-2 हेतु" style="margin-bottom:8px; padding:8px 10px; font-size:0.86rem;" />
+      <label>नई स्टेज (Stage Progression):</label>
+      <div class="quick-fill-strip">
+        <button type="button" class="qf-chip" onclick="setFieldVal('cpmStageInput','समन / तामीला (Summons)')">समन</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('cpmStageInput','जवाबदावा / आपत्ति (WS)')">जवाब</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('cpmStageInput','आरोप विरचन (Charge)')">आरोप</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('cpmStageInput','अभियोजन साक्ष्य (PE)')">PE साक्ष्य</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('cpmStageInput','जिरह (Cross Examination)')">जिरह</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('cpmStageInput','बयान 313 CrPC / 351 BNSS')">313/351</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('cpmStageInput','प्रतिरक्षा साक्ष्य (DE)')">DE साक्ष्य</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('cpmStageInput','अंतिम बहस (Final Arguments)')">अंतिम बहस</button>
+        <button type="button" class="qf-chip" onclick="setFieldVal('cpmStageInput','आदेश / निर्णय (Order/Judgment)')">आदेश/निर्णय</button>
+      </div>
+      <input type="text" id="cpmStageInput" class="smart-type" list="dlStages" placeholder="नई स्टेज लिखें या ऊपर से चुनें" style="margin-bottom:9px; padding:8px 10px; font-size:0.86rem;" />
+      <button type="button" class="btn btn-primary btn-full btn-sm" id="cpmSaveBtn" onclick="saveCaseProceedingEntry()">✔ कार्यवाही व नई स्टेज सेव करें</button>
+    </div>
+
+    <div style="font-weight:800; font-size:0.86rem; color:var(--text-strong); margin-bottom:6px;">📅 तिथिवार संपूर्ण कार्यवाही इतिहास (पहले क्या था → अब क्या है):</div>
+    <div id="cpmTimelineList"></div>
   </div>
 </div>
 
@@ -2200,6 +2358,6 @@
   <button onclick="openTab('settings', this)"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
 </nav>
 
-<script src="app.js?v=43"></script>
+<script src="app.js?v=44"></script>
 </body>
 </html>

@@ -3444,3 +3444,79 @@ body.indep-chamber #tab-settings .footer-brand {
   margin-left: 4px;
   cursor: pointer;
 }
+
+/* ==================== v44 EDIT/DELETE CONTROLS + PROCEEDING TIMELINE & 4-TAB DESK ==================== */
+#quickMoneyEditModal { z-index: 128 !important; }
+#caseProceedingModal { z-index: 106 !important; }
+.v44-4tab-bar .seg-btn {
+  padding: 8px 3px;
+  font-size: 0.78rem;
+}
+.v43-entry-actions {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  flex-shrink: 0;
+}
+.v44-mini-ico-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text-strong);
+  border-radius: 8px;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.v44-mini-ico-btn:active { transform: scale(0.92); }
+.v44-mini-ico-btn.del { color: var(--danger); border-color: var(--err-border); background: var(--err-bg); }
+.v44-proc-row {
+  padding: 10px 11px;
+  border-radius: 13px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  margin-bottom: 8px;
+  font-size: 0.83rem;
+}
+.v44-stage-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.74rem;
+  font-weight: 800;
+  margin-top: 3px;
+}
+.v44-day-case-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-strong);
+  margin: 0 5px 5px 0;
+}
+.v44-day-case-chip.done {
+  background: var(--ok-bg);
+  border-color: var(--ok);
+  color: var(--ok-text);
+}
+.v44-day-case-chip.pend {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+  color: var(--warn-text);
+}

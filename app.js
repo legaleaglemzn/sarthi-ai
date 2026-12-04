@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v43.0 — SMART DAILY FINANCIAL RECONCILIATION)
+   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v44.0 — COMPLETE EDITABLE CLOSING DESK & STAGE TIMELINE)
    Creation Of Rajvardhan And Associates
    - Step A: 3D Tilt/Gyro, 180° 3D Flip Visiting Cards (4 Designs + vCard QR),
              Soft Haptics, UPI QR in Statements, 1-Tap Court Drafts & Vakalatnama,
@@ -250,6 +250,9 @@ let _eihSnoozeTimer = null;
 let _eihManualOpen = false;
 let _activeCaseLedgerId = null;
 let _activeCaseLedgerSummaryText = '';
+let _qmeCtx = null;
+let _activeProcCaseId = null;
+let _editingProcHistIdx = -1;
 storeSet('sarthi_v3_settings', settings);
 
 // ==================== HOISTED GLOBAL STATE & STATIC TABLES (ZERO-TDZ v42) ====================
@@ -1303,7 +1306,7 @@ function stayInApp() { document.getElementById('exitConfirmModal').classList.rem
 function confirmExitApp() { allowRealExit = true; document.getElementById('exitConfirmModal').classList.remove('open'); history.go(-2); setTimeout(() => window.close(), 150); }
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 43;
+const RUNNING_APP_VERSION = 44;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -2469,7 +2472,7 @@ async function rebuildClientShareLink() {
     const selIds = getSelectedPortfolioCaseIds(t);
     if (isCloudConfigured() && pf && pf.gistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=43&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      url = `${base}client.html?v=44&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portal (${selIds.length} मुकदमे एक जगह):</b> क्लाइंट को एक ही लिंक में अपने सभी <b>${selIds.length} चुने हुए मुकदमे</b> (तारीख, धारा, थाना, अपराध सं. व फीस सहित) लाइव दिखेंगे।</div>`;
     } else {
       const items = [];
@@ -2479,19 +2482,19 @@ async function rebuildClientShareLink() {
       }
       const snap = encodeBase64Utf8(JSON.stringify({ isPortfolio: true, pin: t.clientPin || '', isIndependent: isIndependentChamber(),
     firm: getActiveFirmEn(), advName: settings.vcAdvName, advRole: settings.vcRole, advPhone: settings.vcPhone, advAddr: settings.vcAddr, upi: (settings.vcUpi || '').trim(), cases: items }));
-      url = `${base}client.html?v=43#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=44#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-violet" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Link (${selIds.length} मुकदमे):</b> ${isCloudConfigured() ? 'लाइव पोर्टल सेव हो रहा है...' : 'ऑटो-अपडेट हेतु Settings → Admin Vault में Cloud Sync चालू करें।'}</div>`;
     }
   } else {
     const pCnt = getCasePartiesList(t).length;
     if (isCloudConfigured() && t.clientGistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=43&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      url = `${base}client.html?v=44&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>`;
     } else {
       const payload = await buildClientCaseItem(t);
       const snap = encodeBase64Utf8(JSON.stringify(payload));
-      url = `${base}client.html?v=43#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=44#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-blue" style="padding:10px 13px; font-size:0.84rem;"><b>${isCloudConfigured() ? 'Live लिंक तैयार हो रहा है...' : 'Instant Mode Active (Single Case)'}</b></div>`;
     }
   }
@@ -2623,7 +2626,7 @@ function renderPortfolioManagerList() {
     const validCases = pf.caseIds.map(id => tasks.find(x => x.id === Number(id))).filter(Boolean);
     if (!validCases.length) return '';
     const firstId = validCases[0].id;
-    const liveUrl = pf.gistId ? `${base}client.html?v=43&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
+    const liveUrl = pf.gistId ? `${base}client.html?v=44&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
     return `<div class="item-card today" style="padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
         <b>${escapeHtml(pf.label || validCases[0].person || validCases[0].title)}</b>
@@ -4082,7 +4085,7 @@ async function forceRefreshAppCache() {
       await Promise.all(regs.map(r => r.unregister()));
     }
   } catch (e) {}
-  setTimeout(() => { location.replace(location.pathname + '?v=43&r=' + Date.now()); }, 250);
+  setTimeout(() => { location.replace(location.pathname + '?v=44&r=' + Date.now()); }, 250);
 }
 
 // SELF-HEALING CHAT SHEET UPGRADER (v41 — ANDROID IME-SAFE, ZERO VANISHING MESSAGES!)
@@ -4094,7 +4097,7 @@ function ensureV35ChatSheetDOM() {
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v43</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v44</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -4103,7 +4106,7 @@ function ensureV35ChatSheetDOM() {
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Local Senior Engine v43: ON</span>
+      <span id="aiBrainBadge">⚡ Local Senior Engine v44: ON</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -4123,7 +4126,7 @@ function ensureV35ChatSheetDOM() {
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..."></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v43 तैयार है (Offline Senior Engine + Cloud AI).</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v44 तैयार है (Offline Senior Engine + Cloud AI).</div>
     </div>
   </div>`;
 
@@ -4177,8 +4180,8 @@ function updateAiBrainBadge() {
   if (cleanKey(settings.groqKey)) engines.push('Groq');
   if (cleanKey(settings.orKey)) engines.push('DeepSeek');
   el.textContent = engines.length
-    ? `⚡ v43 Local + ☁ ${engines.join(' + ')} (Active)`
-    : `⚡ v43 Local Senior AI: ON (Cloud हेतु ⚙ AI Key)`;
+    ? `⚡ v44 Local + ☁ ${engines.join(' + ')} (Active)`
+    : `⚡ v44 Local Senior AI: ON (Cloud हेतु ⚙ AI Key)`;
 }
 
 function syncChatSheetViewportHeight() {
@@ -4269,7 +4272,7 @@ async function runAiQuickSelfTest() {
 
   chatHistory.push({ role: 'user', html: '🧪 Test AI System', plain: 'Test AI System' });
   const report = [
-    `<b>🧪 ASR Smart Junior v43 लाइव जाँच रिपोर्ट:</b>`,
+    `<b>🧪 ASR Smart Junior v44 लाइव जाँच रिपोर्ट:</b>`,
     `• Local Chamber Engine: <b style="color:var(--ok);">✔ सक्रिय (${tasks.length} केस, ${feeLedger.length} फीस खाते, ${expenseLedger.length} एक्सपेंस, ${cashbook.length} कैशबुक)</b>`,
     `• BNS→IPC & BNSS→CrPC One-Way Engine: <b style="color:var(--ok);">✔ सक्रिय (${SECTION_CONVERTER.length} धाराएँ)</b>`,
     `• Google Gemini Key: ${hasG ? `<b style="color:var(--ok);">✔ सेव है (${escapeHtml(getActiveGoogleModel())})</b>` : `<b style="color:var(--danger);">✖ खाली (Settings → AI Key में डालें)</b>`}`,
@@ -4288,7 +4291,7 @@ async function runAiQuickSelfTest() {
   chatHistory.push({ role: 'bot', html: report.join('<br>'), plain: 'AI Self-Test Report' });
   storeSet('sarthi_v3_chat', chatHistory);
   renderChatHistory();
-  if (st) st.textContent = 'जाँच पूर्ण (v43).';
+  if (st) st.textContent = 'जाँच पूर्ण (v44).';
 }
 
 // ==================== 11B. ULTRA-SMOOTH INSTANT JUMP-TO-TOP SEARCH ENGINE (ZERO BUTTON NEEDED!) ====================
@@ -4939,7 +4942,7 @@ function buildCaseCompleteDrawerHtml(t, idPrefix = 'd') {
   const histCount = (t.history || []).length;
   const histDomId = `hist_${idPrefix}_${t.id}`;
   const moreDomId = `more_${idPrefix}_${t.id}`;
-  const histHtml = histCount ? `<div class="history-box" id="${histDomId}"><b>Proceeding History:</b><br>` + t.history.map(h => `• ${niceDate(h.date)} — ${escapeHtml(h.stage || '')}${h.orderSummary ? ' (' + escapeHtml(h.orderSummary) + ')' : ''}`).join('<br>') + `</div>` : '';
+  const histHtml = histCount ? `<div class="history-box" id="${histDomId}"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;"><b>📜 तिथिवार कार्यवाही व स्टेज प्रगति:</b><button type="button" class="btn btn-soft btn-sm" style="min-height:24px; padding:2px 8px; font-size:0.71rem;" onclick="openCaseProceedingModal(${t.id})">✏️ एडिट / नया जोड़ें</button></div>` + [...t.history].reverse().map(h => `• <b>${niceDate(h.date)}</b>: ${escapeHtml(h.todayWork || h.orderSummary || h.stage || '')}${h.prevStage && h.stage && h.prevStage !== h.stage ? ` <span style="color:var(--primary); font-weight:800;">[${escapeHtml(h.prevStage)} → ${escapeHtml(h.stage)}]</span>` : (h.stage ? ` <span style="color:var(--primary);">[${escapeHtml(h.stage)}]</span>` : '')}${h.nextDate ? ` → अगली तिथि: <b>${niceDate(h.nextDate)}</b>` : ''}`).join('<br>') + `</div>` : '';
 
   const secConvDrawerHtml = _secConvDrawer
     ? `<div class="drawer-sec-conv-strip"><b>⚖️ ${escapeHtml(_secConvDrawer.serialText)}</b><div class="sec-conv-pairs" style="margin-top:4px;">${_secConvDrawer.allDetailed.map(x => `<span class="sec-pair-chip">${escapeHtml(x.src)}→<b>${escapeHtml(x.dst)} ${escapeHtml(x.targetAct)}</b> <small style="color:var(--muted); font-weight:600;">(${escapeHtml((x.desc || '').split('(')[0].trim())})</small></span>`).join('')}</div></div>`
@@ -4959,6 +4962,7 @@ function buildCaseCompleteDrawerHtml(t, idPrefix = 'd') {
     <div class="more-panel" id="${moreDomId}">
       ${(t.type === 'court' && hasPerm('view_cases')) ? `<button class="btn btn-soft btn-sm" onclick="openCourtDraftModal(${t.id})">📜 Draft</button>` : ''}
       ${(t.type === 'court' && hasPerm('act_add_fee')) ? `<button class="btn btn-soft btn-sm" onclick="openQuickCaseFeeModal(${t.id})">${SVG.wallet} Fee</button>` : ''}
+      ${(t.type === 'court' && hasPerm('view_cases')) ? `<button class="btn btn-outline btn-sm" onclick="openCaseProceedingModal(${t.id})">📜 कार्यवाही/स्टेज (${(t.history || []).length})</button>` : ''}
       ${(t.type === 'court' && (hasPerm('view_fees') || hasPerm('view_expenses') || hasPerm('view_cashbook'))) ? `<button class="btn btn-outline btn-sm" onclick="openCaseFinancialLedgerModal(${t.id})">📒 केस हिसाब</button>` : ''}
       ${(t.type === 'court' && hasPerm('view_messages')) ? `<button class="btn btn-soft btn-sm" onclick="openOfficialMsgModal(${t.id})">${SVG.bell} Notice${Number(t.unreadClientMsgs || 0) > 0 ? `<span class="unread-dot-badge">${t.unreadClientMsgs}</span>` : ''}</button>` : ''}
       ${(!isArc && hasPerm('act_share_portal')) ? buildWaButton(t, 'Quick WA') : ''}
@@ -5320,7 +5324,12 @@ function openNextDateModal(id) {
   if (!requirePerm('act_update_date')) return;
   const t = tasks.find(x => x.id === id); if (!t) return; modalTaskId = id;
   document.getElementById('modalCaseTitle').textContent = `${t.title}${t.court ? ' (' + t.court + ')' : ''}`;
-  document.getElementById('modalStage').value = '';
+  const prevBox = document.getElementById('modalPrevStatusBox');
+  if (prevBox) {
+    prevBox.innerHTML = `<b>पहले की स्थिति:</b> नियत तिथि: <b>${niceDate(t.date)}</b> • वर्तमान स्टेज: <b style="color:var(--primary);">${escapeHtml(t.stage || 'दर्ज नहीं')}</b>`
+      + (t.lastOrderSummary ? `<br><b>पिछली कार्यवाही:</b> ${escapeHtml(t.lastOrderSummary)}` : '');
+  }
+  document.getElementById('modalStage').value = suggestNextLegalStage(t.stage || '');
   const osEl = document.getElementById('modalOrderSummary'); if (osEl) osEl.value = '';
   document.getElementById('modalSection').value = t.section || '';
   document.getElementById('modalPoliceStation').value = t.policeStation || '';
@@ -5335,27 +5344,39 @@ function confirmNextDate() {
   const nd = document.getElementById('modalCustomDate').value; if (!nd) return;
   hapticTap(15);
   ensureCaseSecurityKeys(t);
-  const note = document.getElementById('modalStage').value.trim();
+  const prevStage = t.stage || '';
+  const prevDate = t.date || todayStr(0);
+  const newStage = document.getElementById('modalStage').value.trim() || prevStage || 'Next Date Fixed';
   const sec = document.getElementById('modalSection').value.trim();
   const ps = document.getElementById('modalPoliceStation').value.trim();
   const cr = document.getElementById('modalCrimeNo').value.trim();
   const ordSum = (document.getElementById('modalOrderSummary')?.value || '').trim();
   t.history = Array.isArray(t.history) ? t.history : [];
-  if (t.date && !t.history.some(h => h && h.date === t.date)) {
-    t.history.push({ date: t.date, stage: t.stage || 'Previous Hearing', orderSummary: ordSum || t.lastOrderSummary || '' });
-  } else if (t.date && ordSum) {
-    const prevH = t.history.find(h => h && h.date === t.date);
-    if (prevH && !prevH.orderSummary) prevH.orderSummary = ordSum;
-  }
-  t.history.push({ date: nd, stage: note || 'Next Date Fixed', orderSummary: ordSum });
+  // Record exact hearing day proceeding entry with stage transition & next date!
+  const hearingIso = prevDate <= todayStr(0) ? prevDate : todayStr(0);
+  const existingIdx = t.history.findIndex(h => h && h.date === hearingIso && h.isProceeding);
+  const entry = {
+    id: 'h_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+    isProceeding: true,
+    date: hearingIso,
+    prevStage,
+    stage: newStage,
+    todayWork: ordSum || `अगली तिथि ${niceDate(nd)} नियत`,
+    orderSummary: ordSum || `अगली तिथि ${niceDate(nd)} नियत`,
+    nextDate: nd,
+    updatedAt: new Date().toISOString()
+  };
+  if (existingIdx !== -1) t.history[existingIdx] = entry;
+  else t.history.push(entry);
+  t.lastProceedingDate = hearingIso;
   if (ordSum) t.lastOrderSummary = ordSum;
-  t.date = nd; if (note) t.stage = note; if (sec) t.section = sec; if (ps) t.policeStation = ps; if (cr) t.crimeNo = cr; t.status = 'pending';
+  t.date = nd; t.stage = newStage; if (sec) t.section = sec; if (ps) t.policeStation = ps; if (cr) t.crimeNo = cr; t.status = 'pending';
   storeSet('sarthi_v3_tasks', tasks); closeModal('nextDateModal');
   renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview();
   syncRemindersToSW();
-  if (isSharedAssociateMode()) { sendAssociateActionToPrincipal('act_update_date', 'update_date', { caseId: t.id, date: nd, stage: note, section: sec, policeStation: ps, crimeNo: cr, orderSummary: ordSum }, `${t.title} की अगली तारीख ${niceDate(nd)} चढ़ाई`); }
-  else { recordPrincipalAudit('case', `अगली तारीख चढ़ाई: ${t.title} → ${niceDate(nd)}${note ? ' (' + note + ')' : ''}`, t.id, t.title); autoSyncToCloud(t.id, null, { type: 'date_update', caseTitle: t.title, date: nd, stage: t.stage || '', at: new Date().toISOString() }); }
-  showToast(isCloudConfigured() ? 'अगली तारीख अपडेट + क्लाइंट फोन पर लाइव नोटिफिकेशन भेजा गया!' : 'अगली तारीख अपडेट हो गई!');
+  if (isSharedAssociateMode()) { sendAssociateActionToPrincipal('act_update_date', 'update_date', { caseId: t.id, date: nd, stage: newStage, section: sec, policeStation: ps, crimeNo: cr, orderSummary: ordSum }, `${t.title}: ${ordSum || 'अगली तारीख'} → ${niceDate(nd)} (${newStage})`); }
+  else { recordPrincipalAudit('case', `कार्यवाही व तारीख अपडेट: ${t.title} → ${niceDate(nd)} | स्टेज: ${prevStage ? prevStage + ' → ' : ''}${newStage}${ordSum ? ' | आज: ' + ordSum : ''}`, t.id, t.title); autoSyncToCloud(t.id, null, { type: 'date_update', caseTitle: t.title, date: nd, stage: t.stage || '', at: new Date().toISOString() }); }
+  showToast(isCloudConfigured() ? '✔ कार्यवाही, नई स्टेज व अगली तारीख अपडेट + क्लाइंट पोर्टल सिंक!' : '✔ कार्यवाही, नई स्टेज व अगली तारीख अपडेट हो गई!');
   const autoParchi = document.getElementById('modalAutoOpenParchi');
   if (autoParchi && autoParchi.checked && t.type === 'court' && hasPerm('act_share_portal')) {
     setTimeout(() => openPeshiParchiModal(t.id), 180);
@@ -5909,7 +5930,7 @@ function renderExpenseList() {
   if (!expenseLedger.length) { box.innerHTML = '<p class="sub-note">अभी कोई एक्सपेंस प्राप्त (Expense Received) दर्ज नहीं है।</p>'; return; }
   box.innerHTML = [...expenseLedger].sort((a, b) => (b.date || '').localeCompare(a.date || '')).map(e => {
     const isPaid = e.status === 'paid', who = e.client === 'Miscellaneous' ? `Miscellaneous${e.miscDetail ? ' — ' + e.miscDetail : ''}` : e.client;
-    return `<div class="item-card ${isPaid ? 'done-today' : 'soon'}"><div style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><div class="item-title" style="margin:0;">${escapeHtml(e.head)}</div><b style="color:${isPaid ? 'var(--ok)' : 'var(--primary)'};">₹${Number(e.amount).toLocaleString('en-IN')}</b></div><div class="item-meta" style="margin-top:5px;"><b>${escapeHtml(who)}</b> • ${niceDate(e.date)} • <b>${isPaid ? '✔ Expense Received (एक्सपेंस प्राप्त)' : 'Pending / बकाया'}</b></div>${hasPerm('act_manage_expense') ? `<div class="item-actions"><button class="btn btn-soft btn-sm" onclick="toggleExpenseStatus(${e.id})">${isPaid ? 'Mark Pending' : '✔ Mark Received'}</button><button class="btn btn-soft btn-sm" onclick="deleteExpenseEntry(${e.id})">${SVG.trash}</button></div>` : ''}</div>`;
+    return `<div class="item-card ${isPaid ? 'done-today' : 'soon'}"><div style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><div class="item-title" style="margin:0;">${escapeHtml(e.head)}</div><b style="color:${isPaid ? 'var(--ok)' : 'var(--primary)'};">₹${Number(e.amount).toLocaleString('en-IN')}</b></div><div class="item-meta" style="margin-top:5px;"><b>${escapeHtml(who)}</b> • ${niceDate(e.date)} • <b>${isPaid ? '✔ Expense Received (एक्सपेंस प्राप्त)' : 'Pending / बकाया'}</b></div>${hasPerm('act_manage_expense') ? `<div class="item-actions"><button class="btn btn-soft btn-sm" onclick="openQuickMoneyEditModal('expense_rec', ${e.id})">${SVG.edit} Edit</button><button class="btn btn-soft btn-sm" onclick="toggleExpenseStatus(${e.id})">${isPaid ? 'Mark Pending' : '✔ Mark Received'}</button><button class="btn btn-soft btn-sm" onclick="deleteExpenseEntry(${e.id})">${SVG.trash}</button></div>` : ''}</div>`;
   }).join('');
 }
 function addCashbookEntry() {
@@ -5934,7 +5955,7 @@ function renderCashbook() {
   document.getElementById('cbTotalOut').textContent = '₹' + cbOut.toLocaleString('en-IN');
   const box = document.getElementById('cashbookListBox');
   if (!cashbook.length) { box.innerHTML = '<p class="sub-note">No chamber cashbook entries yet.</p>'; return; }
-  box.innerHTML = cashbook.map(c => `<div class="item-card ${c.type === 'in' ? 'done-today' : 'demand-red'}" style="padding:13px;"><div style="display:flex; justify-content:space-between; align-items:center;"><b>${c.type === 'in' ? '+' : '−'} ${escapeHtml(c.title)}</b><b style="color:${c.type === 'in' ? 'var(--ok)' : 'var(--danger)'};">₹${Number(c.amount).toLocaleString('en-IN')}</b></div><div class="item-meta" style="margin:4px 0 6px;">${niceDate(c.date)}</div>${hasPerm('act_manage_cashbook') ? `<button class="btn btn-soft btn-sm" onclick="deleteCashbook(${c.id})">${SVG.trash}</button>` : ''}</div>`).join('');
+  box.innerHTML = cashbook.map(c => `<div class="item-card ${c.type === 'in' ? 'done-today' : 'demand-red'}" style="padding:13px;"><div style="display:flex; justify-content:space-between; align-items:center;"><b>${c.type === 'in' ? '+' : '−'} ${escapeHtml(c.title)}</b><b style="color:${c.type === 'in' ? 'var(--ok)' : 'var(--danger)'};">₹${Number(c.amount).toLocaleString('en-IN')}</b></div><div class="item-meta" style="margin:4px 0 6px;">${niceDate(c.date)}</div>${hasPerm('act_manage_cashbook') ? `<div style="display:flex; gap:6px;"><button class="btn btn-soft btn-sm" onclick="openQuickMoneyEditModal('${c.type === 'in' ? 'cb_in' : 'cb_out'}', ${c.id})">${SVG.edit} Edit</button><button class="btn btn-soft btn-sm" onclick="deleteCashbook(${c.id})">${SVG.trash}</button></div>` : ''}</div>`).join('');
 }
 
 let latestStatementText = '';
@@ -6899,7 +6920,7 @@ function renderChatHistory() {
   if (!box) return;
   if (!Array.isArray(chatHistory)) chatHistory = [];
   if (!chatHistory.length) {
-    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior v43 (Local Senior + Cloud AI)</b> तैयार है।<br><br>आप कुछ भी सीधे पूछें या आदेश दें:<br>• <i>"1 दिसंबर को कितने पैसे आए?"</i> या <i>"पिछली तारीख में कितने पैसे आए?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
+    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior v44 (Local Senior + Cloud AI)</b> तैयार है।<br><br>आप कुछ भी सीधे पूछें या आदेश दें:<br>• <i>"1 दिसंबर को कितने पैसे आए?"</i> या <i>"पिछली तारीख में कितने पैसे आए?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
     box.scrollTop = 0;
     return;
   }
@@ -7418,7 +7439,7 @@ function shareQuickTextBackupWA() {
 function exportBackup() {
   if (!requirePrincipalOnly()) return;
   const nowIso = new Date().toISOString();
-  const payload = { version: 43, exportedAt: nowIso, tasks, feeLedger, expenseLedger, cashbook, customActs, localHolidays, chamberDirectory, clientPortfolios, trashBin, associates, permanentAuditLog, visitorLeads, feePromises, landConfig: settings.landConfig };
+  const payload = { version: 44, exportedAt: nowIso, tasks, feeLedger, expenseLedger, cashbook, customActs, localHolidays, chamberDirectory, clientPortfolios, trashBin, associates, permanentAuditLog, visitorLeads, feePromises, landConfig: settings.landConfig };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${getActiveFirmEn().replace(/[^a-zA-Z0-9]+/g,'_')}_Backup_${todayStr(0)}.json`; a.click();
   settings.lastBackupAt = nowIso;
@@ -8025,7 +8046,7 @@ async function buildAssociateInviteUrlAsync(assoc) {
   if (isCloudConfigured() && assoc.gistId) {
     const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
     return {
-      url: `${base}index.html?v=43&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`,
+      url: `${base}index.html?v=44&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`,
       kind: 'cloud'
     };
   }
@@ -8039,7 +8060,7 @@ async function buildAssociateInviteUrlAsync(assoc) {
   const cipherStr = await e2eEncryptObj(licObj, assoc.encKey);
   const licB64 = encodeBase64Utf8(cipherStr);
   return {
-    url: `${base}index.html?v=43&indep=1&c=${encodeURIComponent(assoc.channelId)}#lic=${encodeURIComponent(licB64)}&ak=${encodeURIComponent(assoc.encKey)}`,
+    url: `${base}index.html?v=44&indep=1&c=${encodeURIComponent(assoc.channelId)}#lic=${encodeURIComponent(licB64)}&ak=${encodeURIComponent(assoc.encKey)}`,
     kind: 'instant'
   };
 }
@@ -8206,11 +8227,11 @@ function buildAssociateFilteredPayload(assoc) {
       if (!p.view_files_notes) { delete clone.witnesses; clone.voiceNoteCount = 0; }
       if (p.act_share_portal && t.type === 'court') {
         if (t.clientGistId && t.channelId && t.encKey) {
-          clone.clientShareUrl = `${base}client.html?v=43&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+          clone.clientShareUrl = `${base}client.html?v=44&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
         }
         if (p.act_manage_portfolio && t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
           const pf = clientPortfolios[t.portfolioKey];
-          clone.portfolioShareUrl = `${base}client.html?v=43&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+          clone.portfolioShareUrl = `${base}client.html?v=44&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
         }
       }
       if (!p.view_messages && !p.act_send_notice && !p.act_share_portal) {
@@ -10128,10 +10149,10 @@ function getLivePortalLinkForCase(t, autoOpenParchi = false) {
   const pFlag = autoOpenParchi ? '&parchi=1' : '';
   if (t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
     const pf = clientPortfolios[t.portfolioKey];
-    return `${base}client.html?v=43&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
+    return `${base}client.html?v=44&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
   }
   if (t.clientGistId && t.channelId && t.encKey) {
-    return `${base}client.html?v=43&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
+    return `${base}client.html?v=44&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
   }
   if (t.clientShareUrl) return t.clientShareUrl;
   return '';
@@ -10669,7 +10690,7 @@ function saveGoogleDriveSettings(runNow = false) {
 
 function buildFullDriveBackupPayloadStr() {
   return JSON.stringify({
-    appVersion: 43,
+    appVersion: 44,
     chamber: getActiveFirmEn(),
     advocate: getActiveAdvName(),
     exportedAt: new Date().toISOString(),
@@ -11542,12 +11563,22 @@ function getCaseFinancialHistory(t) {
     return false;
   };
 
+  const feeDetailedLogs = [];
+  for (const f of fSum.myFees) {
+    if (Array.isArray(f.payments) && f.payments.length) {
+      f.payments.forEach((p, pIdx) => {
+        if (Number(p.amt || 0) > 0) feeDetailedLogs.push({ kind: 'fee', feeId: f.id, payIdx: pIdx, date: p.date || f.date || '', amt: Number(p.amt || 0), mode: p.mode || f.mode || 'Cash', note: p.note || f.note || '' });
+      });
+    } else if (Number(f.receivedFee || 0) > 0) {
+      feeDetailedLogs.push({ kind: 'fee', feeId: f.id, payIdx: -1, date: f.date || '', amt: Number(f.receivedFee || 0), mode: f.mode || 'Cash', note: f.note || '' });
+    }
+  }
   const expLogs = (expenseLedger || []).filter(e => e && e.status === 'paid' && matchObj(e))
-    .map(e => ({ date: e.date || '', amt: Number(e.amount || 0), head: e.head || 'केस खर्चा प्राप्ति', mode: e.mode || 'Cash' }));
+    .map(e => ({ kind: 'expense_rec', id: e.id, date: e.date || '', amt: Number(e.amount || 0), head: e.head || 'केस खर्चा प्राप्ति', mode: e.mode || 'Cash' }));
   const cbInLogs = (cashbook || []).filter(c => c && c.type === 'in' && matchObj(c))
-    .map(c => ({ date: c.date || '', amt: Number(c.amount || 0), title: c.title || 'चैंबर आय' }));
+    .map(c => ({ kind: 'cb_in', id: c.id, date: c.date || '', amt: Number(c.amount || 0), title: c.title || 'चैंबर आय' }));
   const cbOutLogs = (cashbook || []).filter(c => c && c.type === 'out' && matchObj(c))
-    .map(c => ({ date: c.date || '', amt: Number(c.amount || 0), title: c.title || 'मुकदमा व्यय' }));
+    .map(c => ({ kind: 'cb_out', id: c.id, date: c.date || '', amt: Number(c.amount || 0), title: c.title || 'मुकदमा व्यय' }));
 
   const expRecTotal = expLogs.reduce((s, x) => s + x.amt, 0);
   const cbInTotal = cbInLogs.reduce((s, x) => s + x.amt, 0);
@@ -11560,7 +11591,7 @@ function getCaseFinancialHistory(t) {
     feeTotal: fSum.feeTotal,
     feeRec: fSum.feeRec,
     feeDue: fSum.feeDue,
-    feeLogs: fSum.feePayments || [],
+    feeLogs: feeDetailedLogs,
     expRecTotal,
     expLogs,
     cbInTotal,
@@ -11598,17 +11629,17 @@ function openCaseFinancialLedgerModal(caseId) {
   }
 
   const allReceipts = [
-    ...fh.feeLogs.map(x => ({ date: x.date, kind: 'मुकदमा फीस', amt: x.amt, sub: x.mode || 'Cash' })),
-    ...fh.expLogs.map(x => ({ date: x.date, kind: 'खर्चा प्राप्ति', amt: x.amt, sub: x.head })),
-    ...fh.cbInLogs.map(x => ({ date: x.date, kind: 'अन्य प्राप्ति', amt: x.amt, sub: x.title }))
+    ...fh.feeLogs.map(x => ({ date: x.date, label: 'मुकदमा फीस', amt: x.amt, sub: `${x.mode || 'Cash'}${x.note ? ' • ' + x.note : ''}`, editCall: `openQuickMoneyEditModal('fee', ${x.feeId}, ${x.payIdx})`, delCall: `deleteQuickMoneyEntry('fee', ${x.feeId}, ${x.payIdx})` })),
+    ...fh.expLogs.map(x => ({ date: x.date, label: 'खर्चा प्राप्ति', amt: x.amt, sub: x.head, editCall: `openQuickMoneyEditModal('expense_rec', ${x.id})`, delCall: `deleteQuickMoneyEntry('expense_rec', ${x.id})` })),
+    ...fh.cbInLogs.map(x => ({ date: x.date, label: 'अन्य प्राप्ति', amt: x.amt, sub: x.title, editCall: `openQuickMoneyEditModal('cb_in', ${x.id})`, delCall: `deleteQuickMoneyEntry('cb_in', ${x.id})` }))
   ].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
   const receiptsHtml = allReceipts.length
-    ? allReceipts.map(r => `<div class="v43-entry-row inc"><div><b>${escapeHtml(r.kind)}</b> • ${escapeHtml(r.sub || '')}<br><small style="color:var(--muted);">${niceDate(r.date)}</small></div><b style="color:var(--ok);">+₹${r.amt.toLocaleString('en-IN')}</b></div>`).join('')
+    ? allReceipts.map(r => `<div class="v43-entry-row inc"><div style="flex:1; min-width:0;"><b>${escapeHtml(r.label)}</b> • ${escapeHtml(r.sub || '')}<br><small style="color:var(--muted);">${niceDate(r.date)}</small></div><div class="v43-entry-actions"><b style="color:var(--ok);">+₹${r.amt.toLocaleString('en-IN')}</b><button type="button" class="v44-mini-ico-btn" title="Edit" onclick="${r.editCall}">✏️</button><button type="button" class="v44-mini-ico-btn del" title="Delete" onclick="${r.delCall}">🗑</button></div></div>`).join('')
     : '<p class="sub-note" style="margin:4px 0;">अभी इस मुकदमे में कोई प्राप्ति दर्ज नहीं है।</p>';
 
   const outHtml = fh.cbOutLogs.length
-    ? fh.cbOutLogs.map(r => `<div class="v43-entry-row exp"><div><b>${escapeHtml(r.title)}</b><br><small style="color:var(--muted);">${niceDate(r.date)}</small></div><b style="color:var(--danger);">−₹${r.amt.toLocaleString('en-IN')}</b></div>`).join('')
+    ? fh.cbOutLogs.map(r => `<div class="v43-entry-row exp"><div style="flex:1; min-width:0;"><b>${escapeHtml(r.title)}</b><br><small style="color:var(--muted);">${niceDate(r.date)}</small></div><div class="v43-entry-actions"><b style="color:var(--danger);">−₹${r.amt.toLocaleString('en-IN')}</b><button type="button" class="v44-mini-ico-btn" title="Edit" onclick="openQuickMoneyEditModal('cb_out', ${r.id})">✏️</button><button type="button" class="v44-mini-ico-btn del" title="Delete" onclick="deleteQuickMoneyEntry('cb_out', ${r.id})">🗑</button></div></div>`).join('')
     : '<p class="sub-note" style="margin:4px 0;">इस मुकदमे में कोई अतिरिक्त व्यय दर्ज नहीं।</p>';
 
   const promHtml = fh.allPromises.length
@@ -11617,7 +11648,11 @@ function openCaseFinancialLedgerModal(caseId) {
           <b>₹${Number(p.amount || 0).toLocaleString('en-IN')}</b> — ${escapeHtml(p.client || t.person || '')}
           <div style="font-size:0.75rem; color:var(--muted);">${escapeHtml(p.note || 'बकाया भुगतान आश्वासन')} • रिमाइंडर: <b>${niceDate(p.remindDate)}</b> • ${p.status === 'collected' ? '<span style="color:var(--ok);">✔ प्राप्त</span>' : '<span style="color:var(--danger);">⏳ लंबित</span>'}</div>
         </div>
-        ${p.status === 'pending' ? `<button type="button" class="btn btn-primary btn-sm" style="min-height:28px; padding:3px 8px; font-size:0.72rem;" onclick="collectFeePromise('${escapeHtml(p.id)}')">✔ प्राप्त</button>` : ''}
+        <div class="v43-entry-actions">
+          ${p.status === 'pending' ? `<button type="button" class="btn btn-primary btn-sm" style="min-height:28px; padding:3px 7px; font-size:0.71rem;" onclick="collectFeePromise('${escapeHtml(p.id)}')">✔</button>` : ''}
+          <button type="button" class="v44-mini-ico-btn" title="Edit" onclick="openQuickMoneyEditModal('promise', '${escapeHtml(p.id)}')">✏️</button>
+          <button type="button" class="v44-mini-ico-btn del" title="Delete" onclick="deleteQuickMoneyEntry('promise', '${escapeHtml(p.id)}')">🗑</button>
+        </div>
       </div>`).join('')
     : '<p class="sub-note" style="margin:4px 0;">कोई बकाया भुगतान आश्वासन दर्ज नहीं।</p>';
 
@@ -11778,7 +11813,9 @@ function populateEihCaseDropdown(pane, preselectCaseId = null) {
     ? { srch: 'eihIncCaseSearch', sel: 'eihIncCaseSelect', otherVal: '__MISC__', otherLbl: '📌 अन्य / विविध आय (Miscellaneous — सलाह, नोटिस, शपथ-पत्र आदि)' }
     : pane === 'expense'
       ? { srch: 'eihExpCaseSearch', sel: 'eihExpCaseSelect', otherVal: '__OTHER_EXP__', otherLbl: '🏢 अन्य / कार्यालय व्यय (Office / General Expense)' }
-      : { srch: 'eihPromCaseSearch', sel: 'eihPromCaseSelect', otherVal: '__OTHER_PROM__', otherLbl: '📌 अन्य / गैर-दर्ज पक्षकार (Other Client)' };
+      : pane === 'proceeding'
+        ? { srch: 'eihProcCaseSearch', sel: 'eihProcCaseSelect', otherVal: '', otherLbl: '' }
+        : { srch: 'eihPromCaseSearch', sel: 'eihPromCaseSelect', otherVal: '__OTHER_PROM__', otherLbl: '📌 अन्य / गैर-दर्ज पक्षकार (Other Client)' };
 
   const sel = document.getElementById(cfg.sel); if (!sel) return;
   const q = (document.getElementById(cfg.srch)?.value || '').trim();
@@ -11801,9 +11838,10 @@ function populateEihCaseDropdown(pane, preselectCaseId = null) {
   if (otherClosed.length && q) {
     html += `<optgroup label="⚖️ निस्तारित मुकदमे (${otherClosed.length})">` + otherClosed.map(fmtOpt).join('') + `</optgroup>`;
   }
-  if (pane !== 'expense') {
+  if (pane !== 'expense' && cfg.otherVal) {
     html += `<option value="${cfg.otherVal}">${cfg.otherLbl}</option>`;
   }
+  if (!html) html = `<option value="">-- अभी कोई कोर्ट केस दर्ज नहीं है --</option>`;
 
   sel.innerHTML = html;
   if (prev && Array.from(sel.options).some(o => o.value === prev)) {
@@ -11819,6 +11857,7 @@ function populateEihCaseDropdown(pane, preselectCaseId = null) {
 
   if (pane === 'income') onEihIncCaseChange();
   else if (pane === 'expense') onEihExpCaseChange();
+  else if (pane === 'proceeding') onEihProcCaseChange();
   else onEihPromCaseChange();
 }
 
@@ -11873,13 +11912,17 @@ function setEihPromReminderMode(mode) {
 
 function switchEihWorkspaceTab(tab) {
   hapticTap(7);
-  _eihActiveTab = ['income', 'expense', 'promise'].includes(tab) ? tab : 'income';
+  _eihActiveTab = ['income', 'expense', 'promise', 'proceeding'].includes(tab) ? tab : 'income';
   document.getElementById('eihPaneIncome').style.display = _eihActiveTab === 'income' ? 'block' : 'none';
   document.getElementById('eihPaneExpense').style.display = _eihActiveTab === 'expense' ? 'block' : 'none';
   document.getElementById('eihPanePromise').style.display = _eihActiveTab === 'promise' ? 'block' : 'none';
+  const procEl = document.getElementById('eihPaneProceeding');
+  if (procEl) procEl.style.display = _eihActiveTab === 'proceeding' ? 'block' : 'none';
   document.getElementById('eihTabIncBtn')?.classList.toggle('active', _eihActiveTab === 'income');
   document.getElementById('eihTabExpBtn')?.classList.toggle('active', _eihActiveTab === 'expense');
   document.getElementById('eihTabPromBtn')?.classList.toggle('active', _eihActiveTab === 'promise');
+  document.getElementById('eihTabProcBtn')?.classList.toggle('active', _eihActiveTab === 'proceeding');
+  if (_eihActiveTab === 'proceeding') renderEihProcDayChecklist();
 }
 
 function onEihTargetTotalChange() {
@@ -11914,6 +11957,7 @@ function switchEihTargetDate(which) {
   populateEihCaseDropdown('income');
   populateEihCaseDropdown('expense');
   populateEihCaseDropdown('promise');
+  populateEihCaseDropdown('proceeding');
   refreshEihUiState();
 }
 
@@ -11974,9 +12018,15 @@ function refreshEihUiState() {
       if (amtInp && !amtInp.value && rem > 0) amtInp.placeholder = `शेष मिलान राशि: ₹${rem}`;
 
       if (compBanner) {
-        if (rem === 0) {
+        if (totalIn > _eihTargetTotal) {
+          const excess = totalIn - _eihTargetTotal;
           compBanner.style.display = 'block';
-          compBanner.innerHTML = `<b>✔ लक्ष्य ₹${_eihTargetTotal.toLocaleString('en-IN')} का 100% मिलान पूर्ण!</b><br><small>क्या आज का कोई खर्चा या क्लाइंट का बकाया आश्वासन दर्ज करना है? यदि नहीं, तो नीचे <b>"दैनिक मिलान पूर्ण करें व बंद करें"</b> दबाएँ।</small>`;
+          compBanner.className = 'alert-box alert-violet';
+          compBanner.innerHTML = `<b>⚠ दर्ज आय लक्ष्य से ₹${excess.toLocaleString('en-IN')} अधिक है!</b> (दर्ज ₹${totalIn.toLocaleString('en-IN')} बनाम लक्ष्य ₹${_eihTargetTotal.toLocaleString('en-IN')})<br><div style="margin-top:6px; display:flex; gap:6px; flex-wrap:wrap;"><button type="button" class="btn btn-primary btn-sm" style="min-height:28px; padding:3px 9px; font-size:0.73rem;" onclick="setEihTargetToAlreadyRecorded()">✔ नया लक्ष्य ₹${totalIn.toLocaleString('en-IN')} स्वीकार करें</button><small style="align-self:center;">या नीचे प्रविष्टि ✏️ Edit / 🗑 Delete करें</small></div>`;
+        } else if (rem === 0) {
+          compBanner.style.display = 'block';
+          compBanner.className = 'alert-box alert-green';
+          compBanner.innerHTML = `<b>✔ लक्ष्य ₹${_eihTargetTotal.toLocaleString('en-IN')} का 100% मिलान पूर्ण!</b><br><small>क्या आज का कोई खर्चा, आश्वासन या केस कार्यवाही/स्टेज दर्ज करना है? यदि नहीं, तो नीचे <b>"दैनिक मिलान पूर्ण करें व बंद करें"</b> दबाएँ।</small>`;
           const chk = document.getElementById('eihFinalConfirmChk');
           if (chk) chk.checked = true;
         } else {
@@ -11997,20 +12047,30 @@ function refreshEihUiState() {
       : `<b>मैं पुष्टि करता हूँ कि ${dayLabel} को कोई व्यावसायिक आय प्राप्त नहीं हुई (₹0)।</b>`;
   }
 
-  // Live List of Entries Recorded for this Date
+  // Live List of ALL Entries Recorded for this Date (WITH ✏️ EDIT & 🗑 DELETE ON EVERY SINGLE ITEM!)
   const listBox = document.getElementById('eihDayEntriesList');
   if (listBox) {
     const rows = [];
-    bd.feeEntries.forEach(x => rows.push(`<div class="v43-entry-row inc"><div><b>💰 फीस: ${escapeHtml(x.title)}</b> <small>(${escapeHtml(x.mode)})</small>${x.note ? '<br><small style="color:var(--muted);">' + escapeHtml(x.note) + '</small>' : ''}</div><b style="color:var(--ok);">+₹${x.amt.toLocaleString('en-IN')}</b></div>`));
-    bd.expRecEntries.forEach(x => rows.push(`<div class="v43-entry-row inc"><div><b>💰 खर्चा प्राप्ति: ${escapeHtml(x.title)}</b><br><small style="color:var(--muted);">${escapeHtml(x.head)}</small></div><b style="color:var(--ok);">+₹${x.amt.toLocaleString('en-IN')}</b></div>`));
-    bd.cbInEntries.forEach(x => rows.push(`<div class="v43-entry-row inc"><div><b>💰 विविध आय: ${escapeHtml(x.detail)}</b></div><b style="color:var(--ok);">+₹${x.amt.toLocaleString('en-IN')}</b></div>`));
-    bd.cbOutEntries.forEach(x => rows.push(`<div class="v43-entry-row exp"><div><b>💸 व्यय: ${escapeHtml(x.detail)}</b></div><b style="color:var(--danger);">−₹${x.amt.toLocaleString('en-IN')}</b></div>`));
-    bd.promEntries.forEach(p => rows.push(`<div class="v43-entry-row prom"><div><b>🤝 आश्वासन: ${escapeHtml(p.caseTitle || p.client)}</b><br><small style="color:var(--muted);">रिमाइंडर: ${niceDate(p.remindDate)}${p.note ? ' • ' + escapeHtml(p.note) : ''}</small></div><b style="color:var(--accent);">₹${Number(p.amount).toLocaleString('en-IN')}</b></div>`));
+    bd.feeEntries.forEach(x => rows.push(`<div class="v43-entry-row inc"><div style="flex:1; min-width:0;"><b>💰 फीस: ${escapeHtml(x.title)}</b> <small>(${escapeHtml(x.mode)})</small>${x.note ? '<br><small style="color:var(--muted);">' + escapeHtml(x.note) + '</small>' : ''}</div><div class="v43-entry-actions"><b style="color:var(--ok);">+₹${x.amt.toLocaleString('en-IN')}</b><button type="button" class="v44-mini-ico-btn" title="एडिट" onclick="openQuickMoneyEditModal('fee', ${x.feeId}, ${x.payIdx})">✏️</button><button type="button" class="v44-mini-ico-btn del" title="डिलीट" onclick="deleteQuickMoneyEntry('fee', ${x.feeId}, ${x.payIdx})">🗑</button></div></div>`));
+    bd.expRecEntries.forEach(x => rows.push(`<div class="v43-entry-row inc"><div style="flex:1; min-width:0;"><b>💰 खर्चा प्राप्ति: ${escapeHtml(x.title)}</b><br><small style="color:var(--muted);">${escapeHtml(x.head)}</small></div><div class="v43-entry-actions"><b style="color:var(--ok);">+₹${x.amt.toLocaleString('en-IN')}</b><button type="button" class="v44-mini-ico-btn" title="एडिट" onclick="openQuickMoneyEditModal('expense_rec', ${x.id})">✏️</button><button type="button" class="v44-mini-ico-btn del" title="डिलीट" onclick="deleteQuickMoneyEntry('expense_rec', ${x.id})">🗑</button></div></div>`));
+    bd.cbInEntries.forEach(x => rows.push(`<div class="v43-entry-row inc"><div style="flex:1; min-width:0;"><b>💰 विविध आय: ${escapeHtml(x.detail)}</b></div><div class="v43-entry-actions"><b style="color:var(--ok);">+₹${x.amt.toLocaleString('en-IN')}</b><button type="button" class="v44-mini-ico-btn" title="एडिट" onclick="openQuickMoneyEditModal('cb_in', ${x.id})">✏️</button><button type="button" class="v44-mini-ico-btn del" title="डिलीट" onclick="deleteQuickMoneyEntry('cb_in', ${x.id})">🗑</button></div></div>`));
+    bd.cbOutEntries.forEach(x => rows.push(`<div class="v43-entry-row exp"><div style="flex:1; min-width:0;"><b>💸 व्यय: ${escapeHtml(x.detail)}</b></div><div class="v43-entry-actions"><b style="color:var(--danger);">−₹${x.amt.toLocaleString('en-IN')}</b><button type="button" class="v44-mini-ico-btn" title="एडिट" onclick="openQuickMoneyEditModal('cb_out', ${x.id})">✏️</button><button type="button" class="v44-mini-ico-btn del" title="डिलीट" onclick="deleteQuickMoneyEntry('cb_out', ${x.id})">🗑</button></div></div>`));
+    bd.promEntries.forEach(p => rows.push(`<div class="v43-entry-row prom"><div style="flex:1; min-width:0;"><b>🤝 आश्वासन: ${escapeHtml(p.caseTitle || p.client)}</b><br><small style="color:var(--muted);">रिमाइंडर: ${niceDate(p.remindDate)}${p.note ? ' • ' + escapeHtml(p.note) : ''}</small></div><div class="v43-entry-actions"><b style="color:var(--accent);">₹${Number(p.amount).toLocaleString('en-IN')}</b><button type="button" class="v44-mini-ico-btn" title="एडिट" onclick="openQuickMoneyEditModal('promise', '${escapeHtml(p.id)}')">✏️</button><button type="button" class="v44-mini-ico-btn del" title="डिलीट" onclick="deleteQuickMoneyEntry('promise', '${escapeHtml(p.id)}')">🗑</button></div></div>`));
+
+    // Also show today's recorded Case Proceeding & Stage Updates with ✏️ Edit & 🗑 Delete!
+    for (const c of tasks.filter(x => x && x.type === 'court' && Array.isArray(x.history))) {
+      c.history.forEach((h, hIdx) => {
+        if (h && h.date === iso && h.isProceeding) {
+          rows.push(`<div class="v43-entry-row" style="border-left:3.5px solid var(--primary);"><div style="flex:1; min-width:0;"><b>⚖️ कार्यवाही: ${escapeHtml(c.title)}</b><br><small style="color:var(--muted);">${escapeHtml(h.todayWork || h.orderSummary || '')}${h.stage ? ' • नई स्टेज: ' + escapeHtml(h.stage) : ''}${h.nextDate ? ' → ' + niceDate(h.nextDate) : ''}</small></div><div class="v43-entry-actions"><button type="button" class="v44-mini-ico-btn" title="एडिट" onclick="openCaseProceedingModal(${c.id}, ${hIdx})">✏️</button><button type="button" class="v44-mini-ico-btn del" title="डिलीट" onclick="deleteProceedingHistoryItem(${c.id}, ${hIdx})">🗑</button></div></div>`);
+        }
+      });
+    }
 
     listBox.innerHTML = rows.length
-      ? `<details open style="background:var(--surface-soft); border:1px solid var(--border); border-radius:14px; padding:8px 10px;"><summary style="font-size:0.81rem; font-weight:800; color:var(--primary); cursor:pointer;">📋 इस तिथि की दर्ज प्रविष्टियाँ (${rows.length}) ▾</summary><div style="margin-top:7px; max-height:175px; overflow-y:auto;">${rows.join('')}</div></details>`
+      ? `<details open style="background:var(--surface-soft); border:1px solid var(--border); border-radius:14px; padding:8px 10px;"><summary style="font-size:0.81rem; font-weight:800; color:var(--primary); cursor:pointer;">📋 इस तिथि की दर्ज प्रविष्टियाँ (${rows.length}) — ✏️ एडिट / 🗑 डिलीट करें ▾</summary><div style="margin-top:7px; max-height:200px; overflow-y:auto;">${rows.join('')}</div></details>`
       : '';
   }
+  renderEihProcDayChecklist();
 }
 
 async function addEihIncomeItem() {
@@ -12283,6 +12343,7 @@ function openEveningIncomeHoldModal(manual = false, forceDate = null, preselectC
   populateEihCaseDropdown('income', preselectCaseId);
   populateEihCaseDropdown('expense', preselectCaseId);
   populateEihCaseDropdown('promise', preselectCaseId);
+  populateEihCaseDropdown('proceeding', preselectCaseId);
   refreshEihUiState();
   ov.classList.add('open');
 }
@@ -12325,6 +12386,465 @@ function checkEveningIncomeHold() {
 setTimeout(() => checkEveningIncomeHold(), 2200);
 setInterval(() => { if (!document.hidden) checkEveningIncomeHold(); }, 20000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(checkEveningIncomeHold, 600); });
+
+
+// -------------------- 24H-2. v44 UNIVERSAL EDIT/DELETE ENGINE + CASE STAGE PROGRESSION & PROCEEDING TIMELINE --------------------
+function suggestNextLegalStage(curStage) {
+  const s = String(curStage || '').toLowerCase();
+  if (!s) return '';
+  if (/समन|summon|तामीला|notice/.test(s)) return 'हाजिरी / जवाबदावा (WS/Objection)';
+  if (/हाजिरी|appearance/.test(s)) return 'जवाबदावा / आपत्ति (WS/Objection)';
+  if (/जवाब|ws|written|आपत्ति|objection/.test(s)) return 'आरोप विरचन / वाद बिंदु (Charge/Issues)';
+  if (/आरोप|charge|issues|वाद बिंदु/.test(s)) return 'अभियोजन साक्ष्य (PE)';
+  if (/जमानत|bail/.test(s)) return 'आरोप विरचन (Charge)';
+  if (/साक्ष्य|evidence|pe/.test(s) && !/प्रतिरक्षा|de/.test(s)) return 'जिरह (Cross Examination)';
+  if (/जिरह|cross/.test(s)) return 'बयान 313 CrPC / 351 BNSS';
+  if (/313|351|अभियुक्त बयान/.test(s)) return 'प्रतिरक्षा साक्ष्य (DE)';
+  if (/प्रतिरक्षा|de|defence/.test(s)) return 'अंतिम बहस (Final Arguments)';
+  if (/बहस|argument/.test(s)) return 'आदेश / निर्णय (Order/Judgment)';
+  return curStage;
+}
+
+function renderEihProcDayChecklist() {
+  const box = document.getElementById('eihProcDayChecklist');
+  if (!box) return;
+  const iso = _eihTargetDate || todayStr(0);
+  const { listedOnDate } = getPriorityCasesForDate(iso, '');
+  if (!listedOnDate.length) {
+    box.innerHTML = `<div style="font-size:0.78rem; color:var(--muted); font-weight:600;">इस तिथि पर कोई पूर्व-नियत पेशी नहीं है — आप नीचे से किसी भी मुकदमे की कार्यवाही व स्टेज अपडेट कर सकते हैं।</div>`;
+    return;
+  }
+  const updatedCnt = listedOnDate.filter(c => c.lastProceedingDate === iso || (Array.isArray(c.history) && c.history.some(h => h && h.date === iso && h.isProceeding))).length;
+  box.innerHTML = `<div style="font-size:0.78rem; font-weight:800; color:var(--text-strong); margin-bottom:5px;">⚖️ आज की पेशी कार्यवाही स्थिति: <span style="color:${updatedCnt === listedOnDate.length ? 'var(--ok)' : 'var(--primary)'};">${updatedCnt}/${listedOnDate.length} अपडेटेड</span> (टैप कर चुनें):</div>`
+    + `<div>` + listedOnDate.map(c => {
+      const done = c.lastProceedingDate === iso || (Array.isArray(c.history) && c.history.some(h => h && h.date === iso && h.isProceeding));
+      return `<button type="button" class="v44-day-case-chip ${done ? 'done' : 'pend'}" onclick="selectEihProcCase(${c.id})">${done ? '✔' : '⏳'} ${escapeHtml(c.title.slice(0, 26))}</button>`;
+    }).join('') + `</div>`;
+}
+
+function selectEihProcCase(caseId) {
+  const sel = document.getElementById('eihProcCaseSelect');
+  if (sel) {
+    sel.value = 'CASE:' + caseId;
+    onEihProcCaseChange();
+  }
+}
+
+function onEihProcCaseChange() {
+  const val = document.getElementById('eihProcCaseSelect')?.value || '';
+  const prevBox = document.getElementById('eihProcPrevBox');
+  const stageInp = document.getElementById('eihProcNextStageInput');
+  const dtInp = document.getElementById('eihProcNextDateInput');
+  if (!val.startsWith('CASE:')) {
+    if (prevBox) prevBox.innerHTML = 'ऊपर से कोई मुकदमा चुनें।';
+    return;
+  }
+  const c = tasks.find(x => x.id === Number(val.slice(5)));
+  if (!c) return;
+  if (prevBox) {
+    prevBox.innerHTML = `<b>पहले की स्थिति (${escapeHtml(c.title)}):</b><br>`
+      + `• वर्तमान स्टेज: <b style="color:var(--primary);">${escapeHtml(c.stage || 'दर्ज नहीं')}</b> • नियत तिथि: <b>${niceDate(c.date)}</b>`
+      + (c.lastOrderSummary ? `<br>• पिछली कार्यवाही: <b>${escapeHtml(c.lastOrderSummary)}</b>` : '');
+  }
+  if (stageInp) stageInp.value = suggestNextLegalStage(c.stage || '');
+  if (dtInp && !dtInp.value) dtInp.value = getNext7WorkingDays(todayStr(0), false)[0].iso;
+}
+
+function saveEihProceedingUpdate() {
+  const val = document.getElementById('eihProcCaseSelect')?.value || '';
+  if (!val.startsWith('CASE:')) { showToast('पहले ऊपर से कोई मुकदमा चुनें।'); return; }
+  const c = tasks.find(x => x.id === Number(val.slice(5)));
+  if (!c) return;
+  const work = (document.getElementById('eihProcWorkInput')?.value || '').trim();
+  const newStage = (document.getElementById('eihProcNextStageInput')?.value || '').trim();
+  const nextDt = (document.getElementById('eihProcNextDateInput')?.value || '').trim();
+  if (!work && !newStage) {
+    showToast('कृपया आज की कार्यवाही या नई स्टेज लिखें।');
+    document.getElementById('eihProcWorkInput')?.focus();
+    return;
+  }
+
+  hapticTap(14);
+  ensureCaseSecurityKeys(c);
+  const iso = _eihTargetDate || todayStr(0);
+  const prevStage = c.stage || '';
+  const finalStage = newStage || prevStage || 'पेशी';
+  const finalWork = work || `स्टेज अपडेट: ${finalStage}`;
+
+  c.history = Array.isArray(c.history) ? c.history : [];
+  const exIdx = c.history.findIndex(h => h && h.date === iso && h.isProceeding);
+  const entry = {
+    id: 'h_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+    isProceeding: true,
+    date: iso,
+    prevStage,
+    stage: finalStage,
+    todayWork: finalWork,
+    orderSummary: finalWork,
+    nextDate: nextDt || c.date || '',
+    updatedAt: new Date().toISOString()
+  };
+  if (exIdx !== -1) c.history[exIdx] = entry;
+  else c.history.push(entry);
+
+  c.lastProceedingDate = iso;
+  c.stage = finalStage;
+  c.lastOrderSummary = finalWork;
+  if (nextDt) { c.date = nextDt; c.status = 'pending'; }
+
+  storeSet('sarthi_v3_tasks', tasks);
+  ['eihProcWorkInput', 'eihProcCaseSearch'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview();
+  syncRemindersToSW();
+  recordPrincipalAudit('case', `⚖️ कार्यवाही व स्टेज अपडेट (${niceDate(iso)}): ${c.title} | ${finalWork}${prevStage !== finalStage ? ` [${prevStage || '-'} → ${finalStage}]` : ''}${nextDt ? ' → अगली तिथि: ' + niceDate(nextDt) : ''}`, c.id, c.title);
+  autoSyncToCloud(c.id, null, { type: 'date_update', caseTitle: c.title, date: c.date, stage: c.stage, at: new Date().toISOString() });
+  refreshEihUiState();
+  onEihProcCaseChange();
+  showToast(`✔ ${c.title} की आज की कार्यवाही व नई स्टेज (${finalStage}) दर्ज हो गई!`);
+}
+
+// ==================== UNIVERSAL FINANCIAL EDIT / DELETE MODAL ENGINE ====================
+function openQuickMoneyEditModal(kind, id, payIdx = -1) {
+  hapticTap(10);
+  _qmeCtx = { kind, id, payIdx: Number(payIdx) };
+  const hEl = document.getElementById('qmeHeading');
+  const subEl = document.getElementById('qmeSubLabel');
+  const amtEl = document.getElementById('qmeAmtInput');
+  const dtEl = document.getElementById('qmeDateInput');
+  const dtLbl = document.getElementById('qmeDateLabel');
+  const modeWrap = document.getElementById('qmeModeWrap');
+  const modeSel = document.getElementById('qmeModeSelect');
+  const cliWrap = document.getElementById('qmeClientWrap');
+  const cliEl = document.getElementById('qmeClientInput');
+  const descLbl = document.getElementById('qmeDescLabel');
+  const descEl = document.getElementById('qmeDescInput');
+
+  modeWrap.style.display = 'none';
+  cliWrap.style.display = 'none';
+  dtLbl.textContent = 'तिथि (Date)';
+  descLbl.textContent = 'विवरण / टिप्पणी';
+
+  if (kind === 'fee') {
+    const f = feeLedger.find(x => Number(x.id) === Number(id)); if (!f) return;
+    const p = (payIdx >= 0 && Array.isArray(f.payments) && f.payments[payIdx]) ? f.payments[payIdx] : null;
+    hEl.textContent = '✏️ फीस प्रविष्टि एडिट करें';
+    subEl.textContent = `मुकदमा / पक्षकार: ${f.miscDetail || f.client}`;
+    amtEl.value = p ? Number(p.amt || 0) : Number(f.receivedFee || 0);
+    dtEl.value = (p ? p.date : f.date) || todayStr(0);
+    modeWrap.style.display = 'block';
+    modeSel.value = (p ? p.mode : f.mode) || 'Cash';
+    descEl.value = (p ? p.note : f.note) || '';
+  } else if (kind === 'expense_rec') {
+    const e = expenseLedger.find(x => Number(x.id) === Number(id)); if (!e) return;
+    hEl.textContent = '✏️ केस खर्चा प्राप्ति एडिट करें';
+    subEl.textContent = `पक्षकार: ${e.miscDetail || e.client}`;
+    amtEl.value = Number(e.amount || 0);
+    dtEl.value = e.date || todayStr(0);
+    descLbl.textContent = 'खर्चा विवरण (Head)';
+    descEl.value = e.head || '';
+  } else if (kind === 'cb_in' || kind === 'cb_out') {
+    const c = cashbook.find(x => Number(x.id) === Number(id)); if (!c) return;
+    hEl.textContent = kind === 'cb_in' ? '✏️ चैंबर आय एडिट करें' : '✏️ चैंबर / मुकदमा व्यय एडिट करें';
+    subEl.textContent = c.caseTitle ? `मुकदमा: ${c.caseTitle}` : (kind === 'cb_in' ? 'चैंबर विविध आय' : 'कार्यालय / दैनिक व्यय');
+    amtEl.value = Number(c.amount || 0);
+    dtEl.value = c.date || todayStr(0);
+    descLbl.textContent = 'विवरण (Particulars)';
+    descEl.value = c.title || '';
+  } else if (kind === 'promise') {
+    const p = (feePromises || []).find(x => String(x.id) === String(id)); if (!p) return;
+    hEl.textContent = '✏️ बकाया भुगतान आश्वासन एडिट करें';
+    subEl.textContent = p.caseTitle ? `मुकदमा: ${p.caseTitle}` : 'अन्य पक्षकार आश्वासन';
+    amtEl.value = Number(p.amount || 0);
+    dtLbl.textContent = 'रिमाइंडर तिथि (Remind Date)';
+    dtEl.value = p.remindDate || todayStr(3);
+    cliWrap.style.display = 'block';
+    cliEl.value = p.client || '';
+    descLbl.textContent = 'आश्वासन विवरण';
+    descEl.value = p.note || '';
+  }
+  openModal('quickMoneyEditModal');
+}
+
+async function saveQuickMoneyEdit() {
+  if (!_qmeCtx) return;
+  const { kind, id, payIdx } = _qmeCtx;
+  const newAmt = Number(document.getElementById('qmeAmtInput')?.value || 0);
+  const newDate = document.getElementById('qmeDateInput')?.value || todayStr(0);
+  const newMode = document.getElementById('qmeModeSelect')?.value || 'Cash';
+  const newDesc = (document.getElementById('qmeDescInput')?.value || '').trim();
+  const newCli = (document.getElementById('qmeClientInput')?.value || '').trim();
+
+  if (newAmt <= 0) { showToast('कृपया सही राशि (₹) भरें — हटाने के लिए डिलीट दबाएँ।'); return; }
+  hapticTap(14);
+
+  if (kind === 'fee') {
+    const f = feeLedger.find(x => Number(x.id) === Number(id)); if (!f) return;
+    if (payIdx >= 0 && Array.isArray(f.payments) && f.payments[payIdx]) {
+      f.payments[payIdx].amt = newAmt;
+      f.payments[payIdx].date = newDate;
+      f.payments[payIdx].mode = newMode;
+      f.payments[payIdx].note = newDesc;
+      f.receivedFee = f.payments.reduce((s, p) => s + Number(p.amt || 0), 0);
+      if (Number(f.totalFee || 0) < f.receivedFee) f.totalFee = f.receivedFee;
+    } else {
+      f.receivedFee = newAmt;
+      if (Number(f.totalFee || 0) < newAmt) f.totalFee = newAmt;
+      f.date = newDate;
+      f.mode = newMode;
+      f.note = newDesc;
+    }
+    storeSet('asr_v5_fees', feeLedger);
+    recordPrincipalAudit('finance', `✏️ फीस प्रविष्टि एडिट की: ${f.client} → ₹${newAmt} (${niceDate(newDate)})`, f.caseId, f.client);
+    closeModal('quickMoneyEditModal');
+    refreshAllAfterMoneyMutation();
+    await syncFeeUpdateToClients(f.caseId, f.client, f.phone);
+    return;
+  } else if (kind === 'expense_rec') {
+    const e = expenseLedger.find(x => Number(x.id) === Number(id)); if (!e) return;
+    e.amount = newAmt; e.date = newDate; if (newDesc) e.head = newDesc;
+    storeSet('asr_v5_expenses', expenseLedger);
+    recordPrincipalAudit('finance', `✏️ केस खर्चा प्राप्ति एडिट की: ${e.head} → ₹${newAmt}`, e.caseId, e.client);
+  } else if (kind === 'cb_in' || kind === 'cb_out') {
+    const c = cashbook.find(x => Number(x.id) === Number(id)); if (!c) return;
+    c.amount = newAmt; c.date = newDate; if (newDesc) c.title = newDesc;
+    storeSet('asr_v8_cashbook', cashbook);
+    recordPrincipalAudit('finance', `✏️ कैशबुक प्रविष्टि एडिट की: ${c.title} → ₹${newAmt}`, c.caseId, c.caseTitle || c.title);
+  } else if (kind === 'promise') {
+    const p = (feePromises || []).find(x => String(x.id) === String(id)); if (!p) return;
+    p.amount = newAmt; p.remindDate = newDate; if (newCli) p.client = newCli; p.note = newDesc || p.note;
+    storeSet('asr_v43_promises', feePromises);
+    recordPrincipalAudit('finance', `✏️ बकाया आश्वासन एडिट किया: ${p.caseTitle || p.client} → ₹${newAmt} (${niceDate(newDate)})`, p.caseId, p.caseTitle || p.client);
+  }
+
+  closeModal('quickMoneyEditModal');
+  refreshAllAfterMoneyMutation();
+  autoSyncToCloud();
+  showToast('✔ प्रविष्टि सफलतापूर्वक अपडेट हो गई!');
+}
+
+async function deleteQuickMoneyEntry(kind, id, payIdx = -1) {
+  if (!confirm('क्या आप इस प्रविष्टि को डिलीट करना चाहते हैं?')) return;
+  hapticTap(14);
+  if (kind === 'fee') {
+    const f = feeLedger.find(x => Number(x.id) === Number(id)); if (!f) return;
+    let removedAmt = 0;
+    if (payIdx >= 0 && Array.isArray(f.payments) && f.payments[payIdx]) {
+      removedAmt = Number(f.payments[payIdx].amt || 0);
+      f.payments.splice(payIdx, 1);
+      f.receivedFee = f.payments.reduce((s, p) => s + Number(p.amt || 0), 0);
+      if (f.payments.length === 0 && Number(f.totalFee || 0) === removedAmt) {
+        softDeleteToTrash('fee', f);
+        feeLedger = feeLedger.filter(x => Number(x.id) !== Number(id));
+      }
+    } else {
+      removedAmt = Number(f.receivedFee || 0);
+      softDeleteToTrash('fee', f);
+      feeLedger = feeLedger.filter(x => Number(x.id) !== Number(id));
+    }
+    storeSet('asr_v5_fees', feeLedger);
+    recordPrincipalAudit('finance', `🗑 फीस प्रविष्टि डिलीट की: ${f.client} (−₹${removedAmt})`, f.caseId, f.client);
+    closeModal('quickMoneyEditModal');
+    refreshAllAfterMoneyMutation();
+    await syncFeeUpdateToClients(f.caseId, f.client, f.phone);
+    showToast(`🗑 ₹${removedAmt.toLocaleString('en-IN')} फीस प्रविष्टि हटा दी गई!`);
+    return;
+  } else if (kind === 'expense_rec') {
+    const oldE = expenseLedger.find(x => Number(x.id) === Number(id));
+    if (oldE) softDeleteToTrash('expense', oldE);
+    expenseLedger = expenseLedger.filter(x => Number(x.id) !== Number(id));
+    storeSet('asr_v5_expenses', expenseLedger);
+    if (oldE) recordPrincipalAudit('finance', `🗑 केस खर्चा प्राप्ति डिलीट की: ${oldE.head} (₹${oldE.amount})`, oldE.caseId, oldE.client);
+  } else if (kind === 'cb_in' || kind === 'cb_out') {
+    const oldC = cashbook.find(x => Number(x.id) === Number(id));
+    cashbook = cashbook.filter(x => Number(x.id) !== Number(id));
+    storeSet('asr_v8_cashbook', cashbook);
+    if (oldC) recordPrincipalAudit('finance', `🗑 कैशबुक प्रविष्टि डिलीट की: ${oldC.title} (₹${oldC.amount})`, oldC.caseId, oldC.caseTitle || oldC.title);
+  } else if (kind === 'promise') {
+    const oldP = (feePromises || []).find(x => String(x.id) === String(id));
+    feePromises = (feePromises || []).filter(x => String(x.id) !== String(id));
+    storeSet('asr_v43_promises', feePromises);
+    if (oldP) recordPrincipalAudit('finance', `🗑 बकाया आश्वासन हटाया: ${oldP.caseTitle || oldP.client} (₹${oldP.amount})`, oldP.caseId, oldP.caseTitle || oldP.client);
+  }
+  closeModal('quickMoneyEditModal');
+  refreshAllAfterMoneyMutation();
+  autoSyncToCloud();
+  showToast('🗑 प्रविष्टि हटा दी गई व टोटल अपडेट हो गया!');
+}
+
+function deleteActiveQuickMoneyEntry() {
+  if (!_qmeCtx) return;
+  deleteQuickMoneyEntry(_qmeCtx.kind, _qmeCtx.id, _qmeCtx.payIdx);
+}
+
+function refreshAllAfterMoneyMutation() {
+  renderAccountsAll(); renderDashboard(); renderDiary(); refreshClientDropdowns();
+  if (document.getElementById('eveningIncomeHoldOverlay')?.classList.contains('open')) refreshEihUiState();
+  if (document.getElementById('caseLedgerModal')?.classList.contains('open') && _activeCaseLedgerId) openCaseFinancialLedgerModal(_activeCaseLedgerId);
+}
+
+// ==================== CASE PROCEEDING & STAGE PROGRESSION TIMELINE MODAL ====================
+function openCaseProceedingModal(caseId, editHistIdx = -1) {
+  const t = tasks.find(x => Number(x.id) === Number(caseId)); if (!t) return;
+  hapticTap(10);
+  _activeProcCaseId = t.id;
+  _editingProcHistIdx = Number(editHistIdx);
+  document.getElementById('cpmCaseTitle').textContent = `${t.title}${t.court ? ' (' + t.court + ')' : ''}${t.caseNo ? ' • ' + t.caseNo : ''}`;
+  renderCaseProceedingModalBody();
+  if (_editingProcHistIdx >= 0 && Array.isArray(t.history) && t.history[_editingProcHistIdx]) {
+    loadCpmEditForm(_editingProcHistIdx);
+  } else {
+    resetCpmForm();
+  }
+  openModal('caseProceedingModal');
+}
+
+function resetCpmForm() {
+  _editingProcHistIdx = -1;
+  const t = tasks.find(x => Number(x.id) === Number(_activeProcCaseId));
+  document.getElementById('cpmFormHeading').textContent = '➕ नई कार्यवाही व स्टेज अपडेट जोड़ें';
+  document.getElementById('cpmCancelEditBtn').style.display = 'none';
+  document.getElementById('cpmSaveBtn').textContent = '✔ कार्यवाही व नई स्टेज सेव करें';
+  document.getElementById('cpmDateInput').value = todayStr(0);
+  document.getElementById('cpmNextDateInput').value = '';
+  document.getElementById('cpmWorkInput').value = '';
+  document.getElementById('cpmStageInput').value = t ? suggestNextLegalStage(t.stage || '') : '';
+}
+
+function loadCpmEditForm(histIdx) {
+  const t = tasks.find(x => Number(x.id) === Number(_activeProcCaseId));
+  if (!t || !Array.isArray(t.history) || !t.history[histIdx]) return;
+  const h = t.history[histIdx];
+  _editingProcHistIdx = histIdx;
+  document.getElementById('cpmFormHeading').textContent = `✏️ कार्यवाही एडिट करें (${niceDate(h.date)})`;
+  document.getElementById('cpmCancelEditBtn').style.display = 'inline-flex';
+  document.getElementById('cpmSaveBtn').textContent = '✔ संशोधित कार्यवाही सेव करें';
+  document.getElementById('cpmDateInput').value = h.date || todayStr(0);
+  document.getElementById('cpmNextDateInput').value = h.nextDate || '';
+  document.getElementById('cpmWorkInput').value = h.todayWork || h.orderSummary || '';
+  document.getElementById('cpmStageInput').value = h.stage || '';
+  document.getElementById('cpmWorkInput')?.focus();
+}
+
+function saveCaseProceedingEntry() {
+  const t = tasks.find(x => Number(x.id) === Number(_activeProcCaseId)); if (!t) return;
+  const dt = document.getElementById('cpmDateInput')?.value || todayStr(0);
+  const nextDt = (document.getElementById('cpmNextDateInput')?.value || '').trim();
+  const work = (document.getElementById('cpmWorkInput')?.value || '').trim();
+  const newStage = (document.getElementById('cpmStageInput')?.value || '').trim();
+  if (!work && !newStage) { showToast('कृपया कार्यवाही विवरण या नई स्टेज लिखें।'); return; }
+
+  hapticTap(14);
+  ensureCaseSecurityKeys(t);
+  t.history = Array.isArray(t.history) ? t.history : [];
+  const prevStage = t.stage || '';
+  const finalStage = newStage || prevStage || 'पेशी';
+  const finalWork = work || `स्टेज अपडेट: ${finalStage}`;
+
+  if (_editingProcHistIdx >= 0 && t.history[_editingProcHistIdx]) {
+    const oldH = t.history[_editingProcHistIdx];
+    t.history[_editingProcHistIdx] = {
+      ...oldH,
+      isProceeding: true,
+      date: dt,
+      stage: finalStage,
+      todayWork: finalWork,
+      orderSummary: finalWork,
+      nextDate: nextDt || oldH.nextDate || '',
+      updatedAt: new Date().toISOString()
+    };
+  } else {
+    t.history.push({
+      id: 'h_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+      isProceeding: true,
+      date: dt,
+      prevStage,
+      stage: finalStage,
+      todayWork: finalWork,
+      orderSummary: finalWork,
+      nextDate: nextDt || '',
+      updatedAt: new Date().toISOString()
+    });
+  }
+
+  // Always keep case's current stage, summary, and next date aligned with the latest proceeding!
+  const sortedHist = [...t.history].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  const latest = sortedHist[0];
+  if (latest) {
+    if (latest.stage) t.stage = latest.stage;
+    if (latest.todayWork || latest.orderSummary) t.lastOrderSummary = latest.todayWork || latest.orderSummary;
+    t.lastProceedingDate = latest.date || dt;
+  }
+  if (nextDt) { t.date = nextDt; t.status = 'pending'; }
+
+  storeSet('sarthi_v3_tasks', tasks);
+  resetCpmForm();
+  renderCaseProceedingModalBody();
+  renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview();
+  if (document.getElementById('eveningIncomeHoldOverlay')?.classList.contains('open')) refreshEihUiState();
+  syncRemindersToSW();
+  recordPrincipalAudit('case', `📜 कार्यवाही इतिहास अपडेट: ${t.title} (${niceDate(dt)}) — ${finalWork} [${finalStage}]`, t.id, t.title);
+  autoSyncToCloud(t.id, null, { type: 'date_update', caseTitle: t.title, date: t.date, stage: t.stage, at: new Date().toISOString() });
+  showToast('✔ कार्यवाही व नई स्टेज सफलतापूर्वक सेव हो गई!');
+}
+
+function deleteProceedingHistoryItem(caseId, histIdx) {
+  if (!confirm('क्या आप इस तारीख की कार्यवाही प्रविष्टि को डिलीट करना चाहते हैं?')) return;
+  const t = tasks.find(x => Number(x.id) === Number(caseId));
+  if (!t || !Array.isArray(t.history) || !t.history[histIdx]) return;
+  hapticTap(12);
+  const removed = t.history.splice(histIdx, 1)[0];
+  const latest = [...t.history].sort((a, b) => (b.date || '').localeCompare(a.date || ''))[0];
+  if (latest) {
+    t.lastOrderSummary = latest.todayWork || latest.orderSummary || '';
+    if (latest.stage) t.stage = latest.stage;
+  } else {
+    t.lastOrderSummary = '';
+  }
+  storeSet('sarthi_v3_tasks', tasks);
+  if (document.getElementById('caseProceedingModal')?.classList.contains('open') && Number(_activeProcCaseId) === Number(caseId)) {
+    renderCaseProceedingModalBody();
+  }
+  if (document.getElementById('eveningIncomeHoldOverlay')?.classList.contains('open')) refreshEihUiState();
+  renderDashboard(); renderDiary();
+  recordPrincipalAudit('case', `🗑 कार्यवाही प्रविष्टि हटाई: ${t.title} (${niceDate(removed.date)})`, t.id, t.title);
+  autoSyncToCloud(t.id);
+  showToast('🗑 कार्यवाही प्रविष्टि डिलीट हो गई!');
+}
+
+function renderCaseProceedingModalBody() {
+  const t = tasks.find(x => Number(x.id) === Number(_activeProcCaseId)); if (!t) return;
+  const curEl = document.getElementById('cpmCurrentCard');
+  if (curEl) {
+    curEl.innerHTML = `<b>वर्तमान स्थिति:</b> अगली नियत तिथि: <b>${niceDate(t.date)}</b> • वर्तमान स्टेज: <b style="color:var(--primary);">${escapeHtml(t.stage || 'दर्ज नहीं')}</b>`
+      + (t.lastOrderSummary ? `<br><b>नवीनतम कार्यवाही अपडेट:</b> ${escapeHtml(t.lastOrderSummary)}` : '');
+  }
+  const listEl = document.getElementById('cpmTimelineList');
+  const hist = Array.isArray(t.history) ? t.history : [];
+  if (!hist.length) {
+    listEl.innerHTML = '<p class="sub-note">अभी इस मुकदमे का कोई कार्यवाही इतिहास दर्ज नहीं है। ऊपर से पहली कार्यवाही जोड़ें।</p>';
+    return;
+  }
+  const indexed = hist.map((h, origIdx) => ({ h, origIdx })).reverse();
+  listEl.innerHTML = indexed.map(({ h, origIdx }) => `
+    <div class="v44-proc-row">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+        <div style="flex:1; min-width:0;">
+          <div style="font-weight:800; color:var(--text-strong);">📅 ${niceHindiFullDate(h.date || '')}</div>
+          <div style="margin-top:3px; line-height:1.45;">${escapeHtml(h.todayWork || h.orderSummary || h.stage || 'कार्यवाही दर्ज')}</div>
+          <div style="margin-top:4px; display:flex; flex-wrap:wrap; gap:5px; align-items:center;">
+            ${h.prevStage && h.stage && h.prevStage !== h.stage
+              ? `<span class="v44-stage-arrow">स्टेज: ${escapeHtml(h.prevStage)} → ${escapeHtml(h.stage)}</span>`
+              : (h.stage ? `<span class="v44-stage-arrow">स्टेज: ${escapeHtml(h.stage)}</span>` : '')}
+            ${h.nextDate ? `<span class="pill-tag" style="font-size:0.72rem; padding:2px 7px;">अगली तिथि: ${niceDate(h.nextDate)}</span>` : ''}
+          </div>
+        </div>
+        <div class="v43-entry-actions">
+          <button type="button" class="v44-mini-ico-btn" title="एडिट" onclick="loadCpmEditForm(${origIdx})">✏️</button>
+          <button type="button" class="v44-mini-ico-btn del" title="डिलीट" onclick="deleteProceedingHistoryItem(${t.id}, ${origIdx})">🗑</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
 
 
 // -------------------- 24I. SUPER-INTELLIGENT AI RICH RENDERER & DEEP LEGAL STRATEGIST ENGINE --------------------
@@ -12391,6 +12911,23 @@ async function tryV41SuperLocalCommand(text) {
         + (recentRecs.length ? `<br><br><b>तिथिवार प्राप्ति विवरण:</b><br>${recentRecs.slice(0, 12).join('<br>')}` : '<br><small>अभी इस मुकदमे में कोई भुगतान दर्ज नहीं है।</small>')
         + `<div class="ai-mini-actions"><button type="button" class="btn btn-primary btn-sm" onclick="closeChatSheet(); openCaseFinancialLedgerModal(${matchedCase.id})">📒 पूरा केस खाता खोलें</button></div>`;
       return { handled: true, html, reply: `${matchedCase.title}: Total Received Rs ${fh.grandReceived}, Fee Due Rs ${fh.feeDue}` };
+    }
+  }
+
+  // 0C. Case Proceeding History & Stage Progression Query ("पिछली तारीख पर क्या हुआ / अब क्या स्टेज है?")
+  if (/(क्या हुआ|कार्यवाही|स्टेज|stage|history|इतिहास|नया अपडेट|अब क्या है)/i.test(raw)) {
+    const matchedCase = findBestCaseInQuery(raw);
+    if (matchedCase) {
+      const hist = Array.isArray(matchedCase.history) ? [...matchedCase.history].reverse() : [];
+      const hLines = hist.slice(0, 10).map(h =>
+        `• <b>${niceDate(h.date)}</b>: ${escapeHtml(h.todayWork || h.orderSummary || h.stage || '-')}${h.prevStage && h.stage && h.prevStage !== h.stage ? ` <b>[${escapeHtml(h.prevStage)} → ${escapeHtml(h.stage)}]</b>` : (h.stage ? ` [${escapeHtml(h.stage)}]` : '')}${h.nextDate ? ` → अगली तिथि: ${niceDate(h.nextDate)}` : ''}`
+      );
+      const html = `<b>📜 ${escapeHtml(matchedCase.title)} — कार्यवाही व स्टेज प्रगति:</b><br>`
+        + `• <b>वर्तमान स्टेज:</b> <b style="color:var(--primary);">${escapeHtml(matchedCase.stage || 'दर्ज नहीं')}</b> | <b>अगली नियत तिथि:</b> ${niceDate(matchedCase.date)}<br>`
+        + (matchedCase.lastOrderSummary ? `• <b>नवीनतम कार्यवाही:</b> ${escapeHtml(matchedCase.lastOrderSummary)}<br>` : '')
+        + (hLines.length ? `<br><b>तिथिवार इतिहास:</b><br>${hLines.join('<br>')}` : '<br><small>अभी कार्यवाही इतिहास दर्ज नहीं है।</small>')
+        + `<div class="ai-mini-actions"><button type="button" class="btn btn-primary btn-sm" onclick="closeChatSheet(); openCaseProceedingModal(${matchedCase.id})">📜 कार्यवाही/स्टेज खोलें</button><button type="button" class="btn btn-soft btn-sm" onclick="closeChatSheet(); openCaseFinancialLedgerModal(${matchedCase.id})">📒 केस हिसाब</button></div>`;
+      return { handled: true, html, reply: `${matchedCase.title} Stage: ${matchedCase.stage}, Last update: ${matchedCase.lastOrderSummary || '-'}` };
     }
   }
 
