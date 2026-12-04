@@ -10,7 +10,7 @@
 <!-- Real HTTPS manifest.json kept active so Chrome Android native PWA Install works 100% in Associate & Independent Chamber Modes! -->
 <link rel="icon" type="image/png" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-192.png" />
-<link rel="stylesheet" href="style.css?v=38" />
+<link rel="stylesheet" href="style.css?v=39" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -613,7 +613,7 @@
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v38.0</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v39.0</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -781,10 +781,14 @@
         <button class="btn btn-outline btn-sm" onclick="openDailyCourtInGoogleCal()"><svg class="ico-svg" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4"/><path d="M8 2.5v4"/><path d="M3 10h18"/></svg> 5:00 PM Schedule Alarm</button>
       </div>
       <div id="backupStatusBox" class="alert-box alert-blue" style="padding:10px 13px; font-size:0.82rem; margin-bottom:10px;"></div>
-      <div class="row">
-        <button class="btn btn-soft btn-sm" onclick="exportBackup()"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg> JSON Backup</button>
-        <button class="btn btn-soft btn-sm" onclick="document.getElementById('importFile').click()"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 20h16"/></svg> Restore</button>
+      <div class="row" style="margin-bottom:8px;">
+        <button class="btn btn-primary btn-sm" onclick="exportBackup()"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg> JSON Backup डाउनलोड</button>
+        <button class="btn btn-soft btn-sm" onclick="document.getElementById('importFile').click()"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 20h16"/></svg> Restore JSON</button>
         <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importBackup(event)" />
+      </div>
+      <div class="row">
+        <button class="btn btn-wa btn-sm" onclick="shareQuickTextBackupWA()">📲 WhatsApp सेल्फ-बैकअप समरी</button>
+        <button class="btn btn-outline btn-sm" onclick="mirrorChamberToSafeVault(false)">🛡 सेफ़्टी वॉल्ट सिंक</button>
       </div>
     </div>
     <div class="footer-brand">Creation Of Rajvardhan And Associates</div>
@@ -994,7 +998,7 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v38-ver-pill">v38</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v39-ver-pill">v39</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -1003,7 +1007,7 @@
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Local Senior Engine v38: ON</span>
+      <span id="aiBrainBadge">⚡ Local Senior Engine v39: ON</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -1023,7 +1027,7 @@
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendFromSheet();}"></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn" onclick="sendFromSheet()">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v38 तैयार है (Offline Senior Engine + Cloud AI).</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v39 तैयार है (Offline Senior Engine + Cloud AI).</div>
     </div>
   </div>
 </div>
@@ -1501,9 +1505,23 @@
       <div id="assocPermsCheckboxesArea"></div>
     </div>
 
-    <div class="row" style="margin-top:12px;">
-      <button type="button" class="btn btn-primary" id="aeSaveBtn" onclick="saveAssociateFromEditor()">✔ सेव करें व तुरंत रियल-टाइम लागू करें</button>
+    <label style="margin-top:6px;">लाइसेंस अवधि चुनें (Trial / Unlimited Validity):</label>
+    <div class="indep-mode-bar" style="margin-bottom:10px;">
+      <button type="button" class="indep-mode-card active" id="aeLicTrial30Btn" onclick="setAssocLicenseType('trial30')">
+        <div style="font-weight:800; font-size:0.86rem;">⏳ 30 दिन का ट्रायल</div>
+        <div style="font-size:0.72rem; color:var(--muted); margin-top:2px;">30 दिन बाद अपने आप लॉक • आप कभी भी बढ़ा या अनलिमिटेड कर सकते हैं</div>
+      </button>
+      <button type="button" class="indep-mode-card" id="aeLicUnlimitedBtn" onclick="setAssocLicenseType('unlimited')">
+        <div style="font-weight:800; font-size:0.86rem;">♾️ अनलिमिटेड (Unlimited)</div>
+        <div style="font-size:0.72rem; color:var(--muted); margin-top:2px;">कोई समय-सीमा नहीं • आपका रिमोट Kill-Switch हमेशा रहेगा</div>
+      </button>
     </div>
+    <div id="aeTrialExpiryNote" class="sub-note" style="font-size:0.79rem; margin-top:-4px; margin-bottom:10px;"></div>
+
+    <div class="row" style="margin-top:10px;">
+      <button type="button" class="btn btn-primary" id="aeSaveBtn" onclick="saveAssociateFromEditor()">✔ सेव करें व तुरंत इंस्टॉल लिंक बनाएँ</button>
+    </div>
+    <div id="aeSaveStatus" class="ae-status-box"></div>
   </div>
 </div>
 
@@ -1523,7 +1541,8 @@
       <button type="button" class="btn btn-soft btn-sm" onclick="copyAssocInviteLink()">लिंक कॉपी करें</button>
     </div>
     <div class="row">
-      <button type="button" class="btn btn-primary btn-sm" onclick="previewAssocDesk()">👁 अधिकार टेस्ट / प्रीव्यू खोलें</button>
+      <button type="button" class="btn btn-primary btn-sm" onclick="previewAssocDesk()">👁 प्रीव्यू / टेस्ट खोलें</button>
+      <button type="button" class="btn btn-outline btn-sm" id="asCloudSyncBtn" onclick="refreshAssocShareLinkNow()">↻ लिंक रिफ्रेश</button>
     </div>
   </div>
 </div>
@@ -1688,6 +1707,6 @@
   <button onclick="openTab('settings', this)"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
 </nav>
 
-<script src="app.js?v=38"></script>
+<script src="app.js?v=39"></script>
 </body>
 </html>

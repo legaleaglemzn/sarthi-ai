@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v38.0 — STEP A + B)
+   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v39.0 — STEP A + B)
    Creation Of Rajvardhan And Associates
    - Step A: 3D Tilt/Gyro, 180° 3D Flip Visiting Cards (4 Designs + vCard QR),
              Soft Haptics, UPI QR in Statements, 1-Tap Court Drafts & Vakalatnama,
@@ -70,11 +70,80 @@ function storeGet(k, defVal) {
   try { const v = localStorage.getItem(safeKey); return v !== null ? JSON.parse(v) : defVal; }
   catch (e) { return (safeKey in memFallback) ? memFallback[safeKey] : defVal; }
 }
+let _safeVaultMirrorTm = null;
+const _CRITICAL_VAULT_KEYS = new Set(['sarthi_v3_tasks', 'asr_v5_fees', 'asr_v5_expenses', 'asr_v8_cashbook', 'asr_v27_associates', 'asr_v18_portfolios', 'asr_v28_perm_audit', 'sarthi_v3_settings', 'asr_v7_directory', 'asr_v25_trash']);
+
 function storeSet(k, val) {
   const safeKey = getScopedStoreKey(k);
   memFallback[safeKey] = val;
   try { localStorage.setItem(safeKey, JSON.stringify(val)); } catch (e) {}
+  if (_CRITICAL_VAULT_KEYS.has(k) && (!assocSession || assocSession.mode === 'independent')) {
+    clearTimeout(_safeVaultMirrorTm);
+    _safeVaultMirrorTm = setTimeout(() => { mirrorChamberToSafeVault(true); }, 900);
+  }
 }
+
+function getSafeVaultMirrorKey() {
+  if (assocSession && assocSession.isAssociate && assocSession.mode === 'independent' && assocSession.assocId) {
+    return 'chamber_safe_mirror_indep_' + assocSession.assocId;
+  }
+  return 'chamber_safe_mirror_principal';
+}
+
+async function mirrorChamberToSafeVault(silent = true) {
+  try {
+    if (assocSession && assocSession.isAssociate && assocSession.mode !== 'independent') return false;
+    const snap = {
+      savedAt: new Date().toISOString(),
+      tasks, feeLedger, expenseLedger, cashbook, customActs, localHolidays,
+      chamberDirectory, clientPortfolios, trashBin, associates, permanentAuditLog, settings
+    };
+    await dbPut('reminders_sync', { key: getSafeVaultMirrorKey(), value: snap });
+    if (!silent) showToast('✔ सेफ़्टी वॉल्ट (IndexedDB Mirror) तुरंत अपडेट व सुरक्षित हो गया!');
+    return true;
+  } catch (e) {
+    if (!silent) showToast('सेफ़्टी वॉल्ट सिंक त्रुटि: ' + e.message);
+    return false;
+  }
+}
+
+async function autoRecoverFromSafeVaultIfNeeded() {
+  try {
+    if (assocSession && assocSession.isAssociate && assocSession.mode !== 'independent') return;
+    // Only auto-recover if localStorage tasks + fees + expenses are completely empty!
+    if ((tasks && tasks.length) || (feeLedger && feeLedger.length) || (associates && associates.length)) return;
+    const rec = await dbGet('reminders_sync', getSafeVaultMirrorKey());
+    const snap = rec && rec.value ? rec.value : null;
+    if (!snap) return;
+    const hasBackupData = (Array.isArray(snap.tasks) && snap.tasks.length) || (Array.isArray(snap.feeLedger) && snap.feeLedger.length) || (Array.isArray(snap.associates) && snap.associates.length);
+    if (!hasBackupData) return;
+
+    if (Array.isArray(snap.tasks)) { tasks = snap.tasks; storeSet('sarthi_v3_tasks', tasks); }
+    if (Array.isArray(snap.feeLedger)) { feeLedger = snap.feeLedger; storeSet('asr_v5_fees', feeLedger); }
+    if (Array.isArray(snap.expenseLedger)) { expenseLedger = snap.expenseLedger; storeSet('asr_v5_expenses', expenseLedger); }
+    if (Array.isArray(snap.cashbook)) { cashbook = snap.cashbook; storeSet('asr_v8_cashbook', cashbook); }
+    if (Array.isArray(snap.customActs)) { customActs = snap.customActs; storeSet('asr_v5_custom_acts', customActs); }
+    if (Array.isArray(snap.chamberDirectory)) { chamberDirectory = snap.chamberDirectory; storeSet('asr_v7_directory', chamberDirectory); }
+    if (snap.localHolidays) { localHolidays = snap.localHolidays; storeSet('asr_v5_local_holidays', localHolidays); }
+    if (snap.clientPortfolios) { clientPortfolios = snap.clientPortfolios; storeSet('asr_v18_portfolios', clientPortfolios); }
+    if (Array.isArray(snap.trashBin)) { trashBin = snap.trashBin; storeSet('asr_v25_trash', trashBin); }
+    if (!assocSession && Array.isArray(snap.associates)) { associates = snap.associates; storeSet('asr_v27_associates', associates); }
+    if (Array.isArray(snap.permanentAuditLog)) { mergePermanentAuditLogs(snap.permanentAuditLog); }
+    renderDashboard(); renderDiary(); renderAccountsAll(); refreshClientDropdowns(); updateAssocCountBadge();
+    showToast('🛡 सेफ़्टी वॉल्ट से आपका चैंबर डेटा ऑटो-रिकवर कर लिया गया!');
+  } catch (e) {}
+}
+
+let _persistentStorageGranted = null;
+async function requestPersistentBrowserStorage() {
+  try {
+    if (navigator.storage && navigator.storage.persist) {
+      const already = await navigator.storage.persisted();
+      _persistentStorageGranted = already ? true : await navigator.storage.persist();
+    }
+  } catch (e) {}
+}
+requestPersistentBrowserStorage();
 
 let settings = storeGet('sarthi_v3_settings', {
   brandName: 'ASR Smart Junior',
@@ -159,7 +228,7 @@ let editingAssocId = null, sharingAssocId = null, assocCloudParams = null, assoc
 let assocActionLastTsMap = storeGet('asr_v27_assoc_ts', {});
 let ntfyLastTsMap = storeGet('asr_v18_ntfy_ts', {});
 let homeCaseScope = 'today';
-let diaryViewMode = storeGet('asr_v38_diary_view', 'table');
+let diaryViewMode = storeGet('asr_v39_diary_view', 'table');
 let expandedCaseIds = new Set();
 let activePeshiParchiCaseId = null;
 let activePeshiParchiDataUrl = '';
@@ -846,7 +915,7 @@ function stayInApp() { document.getElementById('exitConfirmModal').classList.rem
 function confirmExitApp() { allowRealExit = true; document.getElementById('exitConfirmModal').classList.remove('open'); history.go(-2); setTimeout(() => window.close(), 150); }
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 38;
+const RUNNING_APP_VERSION = 39;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -1454,7 +1523,7 @@ async function buildClientCaseItem(t, overrideEncKey = null) {
     token: t.clientGistId || ('c_' + t.id),
     channelId: t.channelId,
     pin: t.clientPin || '',
-    firm: 'Rajvardhan & Associates',
+    firm: isIndependentChamber() ? (settings.brandName || settings.vcAdvName || 'Advocate Chamber') : 'Rajvardhan & Associates',
     fontFamily: settings.fontFamily || 'poppins',
     advName: settings.vcAdvName || 'Adv. Ankur S. Rajvardhan',
     advRole: settings.vcRole || 'Criminal, Civil & Revenue Law Specialist',
@@ -1586,7 +1655,7 @@ async function publishPortfolioToGitHub(pKey, caseIds, pin = '', createIfMissing
     isPortfolio: true,
     portfolioId: pKey,
     pin: pf.pin || '',
-    firm: 'Rajvardhan & Associates',
+    firm: isIndependentChamber() ? (settings.brandName || settings.vcAdvName || 'Advocate Chamber') : 'Rajvardhan & Associates',
     fontFamily: settings.fontFamily || 'poppins',
     advName: settings.vcAdvName || 'Adv. Ankur S. Rajvardhan',
     advRole: settings.vcRole || 'Criminal, Civil & Revenue Law Specialist',
@@ -2007,7 +2076,7 @@ async function rebuildClientShareLink() {
     const selIds = getSelectedPortfolioCaseIds(t);
     if (isCloudConfigured() && pf && pf.gistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=38&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      url = `${base}client.html?v=39&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portal (${selIds.length} मुकदमे एक जगह):</b> क्लाइंट को एक ही लिंक में अपने सभी <b>${selIds.length} चुने हुए मुकदमे</b> (तारीख, धारा, थाना, अपराध सं. व फीस सहित) लाइव दिखेंगे।</div>`;
     } else {
       const items = [];
@@ -2015,20 +2084,20 @@ async function rebuildClientShareLink() {
         const cObj = tasks.find(x => x.id === cid);
         if (cObj) items.push(await buildClientCaseItem(cObj));
       }
-      const snap = encodeBase64Utf8(JSON.stringify({ isPortfolio: true, pin: t.clientPin || '', firm: 'Rajvardhan & Associates', advName: settings.vcAdvName, advRole: settings.vcRole, advPhone: settings.vcPhone, advAddr: settings.vcAddr, upi: (settings.vcUpi || '').trim(), cases: items }));
-      url = `${base}client.html?v=38#snap=${encodeURIComponent(snap)}`;
+      const snap = encodeBase64Utf8(JSON.stringify({ isPortfolio: true, pin: t.clientPin || '', firm: isIndependentChamber() ? (settings.brandName || settings.vcAdvName || 'Advocate Chamber') : 'Rajvardhan & Associates', advName: settings.vcAdvName, advRole: settings.vcRole, advPhone: settings.vcPhone, advAddr: settings.vcAddr, upi: (settings.vcUpi || '').trim(), cases: items }));
+      url = `${base}client.html?v=39#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-violet" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Link (${selIds.length} मुकदमे):</b> ${isCloudConfigured() ? 'लाइव पोर्टल सेव हो रहा है...' : 'ऑटो-अपडेट हेतु Settings → Admin Vault में Cloud Sync चालू करें।'}</div>`;
     }
   } else {
     const pCnt = getCasePartiesList(t).length;
     if (isCloudConfigured() && t.clientGistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=38&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      url = `${base}client.html?v=39&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>`;
     } else {
       const payload = await buildClientCaseItem(t);
       const snap = encodeBase64Utf8(JSON.stringify(payload));
-      url = `${base}client.html?v=38#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=39#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-blue" style="padding:10px 13px; font-size:0.84rem;"><b>${isCloudConfigured() ? 'Live लिंक तैयार हो रहा है...' : 'Instant Mode Active (Single Case)'}</b></div>`;
     }
   }
@@ -2160,7 +2229,7 @@ function renderPortfolioManagerList() {
     const validCases = pf.caseIds.map(id => tasks.find(x => x.id === Number(id))).filter(Boolean);
     if (!validCases.length) return '';
     const firstId = validCases[0].id;
-    const liveUrl = pf.gistId ? `${base}client.html?v=38&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
+    const liveUrl = pf.gistId ? `${base}client.html?v=39&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
     return `<div class="item-card today" style="padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
         <b>${escapeHtml(pf.label || validCases[0].person || validCases[0].title)}</b>
@@ -3523,19 +3592,19 @@ async function forceRefreshAppCache() {
       await Promise.all(regs.map(r => r.unregister()));
     }
   } catch (e) {}
-  setTimeout(() => { location.replace(location.pathname + '?v=38&r=' + Date.now()); }, 250);
+  setTimeout(() => { location.replace(location.pathname + '?v=39&r=' + Date.now()); }, 250);
 }
 
-// SELF-HEALING CHAT SHEET UPGRADER (v38 — ANDROID IME-SAFE, ZERO VANISHING MESSAGES!)
+// SELF-HEALING CHAT SHEET UPGRADER (v39 — ANDROID IME-SAFE, ZERO VANISHING MESSAGES!)
 function ensureV35ChatSheetDOM() {
   const bg = document.getElementById('chatSheetBg');
-  if (!bg || bg.dataset.v38Upgraded === '1') return;
-  bg.dataset.v38Upgraded = '1';
+  if (!bg || bg.dataset.v39Upgraded === '1') return;
+  bg.dataset.v39Upgraded = '1';
   bg.innerHTML = `
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v38</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v39</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -3544,7 +3613,7 @@ function ensureV35ChatSheetDOM() {
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Local Senior Engine v38: ON</span>
+      <span id="aiBrainBadge">⚡ Local Senior Engine v39: ON</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -3564,7 +3633,7 @@ function ensureV35ChatSheetDOM() {
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..."></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v38 तैयार है (Offline Senior Engine + Cloud AI).</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v39 तैयार है (Offline Senior Engine + Cloud AI).</div>
     </div>
   </div>`;
 
@@ -3618,8 +3687,8 @@ function updateAiBrainBadge() {
   if (cleanKey(settings.groqKey)) engines.push('Groq');
   if (cleanKey(settings.orKey)) engines.push('DeepSeek');
   el.textContent = engines.length
-    ? `⚡ v38 Local + ☁ ${engines.join(' + ')} (Active)`
-    : `⚡ v38 Local Senior AI: ON (Cloud हेतु ⚙ AI Key)`;
+    ? `⚡ v39 Local + ☁ ${engines.join(' + ')} (Active)`
+    : `⚡ v39 Local Senior AI: ON (Cloud हेतु ⚙ AI Key)`;
 }
 
 function syncChatSheetViewportHeight() {
@@ -3710,7 +3779,7 @@ async function runAiQuickSelfTest() {
 
   chatHistory.push({ role: 'user', html: '🧪 Test AI System', plain: 'Test AI System' });
   const report = [
-    `<b>🧪 ASR Smart Junior v38 लाइव जाँच रिपोर्ट:</b>`,
+    `<b>🧪 ASR Smart Junior v39 लाइव जाँच रिपोर्ट:</b>`,
     `• Local Chamber Engine: <b style="color:var(--ok);">✔ सक्रिय (${tasks.length} केस, ${feeLedger.length} फीस खाते, ${expenseLedger.length} एक्सपेंस, ${cashbook.length} कैशबुक)</b>`,
     `• BNS→IPC & BNSS→CrPC One-Way Engine: <b style="color:var(--ok);">✔ सक्रिय (${SECTION_CONVERTER.length} धाराएँ)</b>`,
     `• Google Gemini Key: ${hasG ? `<b style="color:var(--ok);">✔ सेव है (${escapeHtml(getActiveGoogleModel())})</b>` : `<b style="color:var(--danger);">✖ खाली (Settings → AI Key में डालें)</b>`}`,
@@ -3729,7 +3798,7 @@ async function runAiQuickSelfTest() {
   chatHistory.push({ role: 'bot', html: report.join('<br>'), plain: 'AI Self-Test Report' });
   storeSet('sarthi_v3_chat', chatHistory);
   renderChatHistory();
-  if (st) st.textContent = 'जाँच पूर्ण (v38).';
+  if (st) st.textContent = 'जाँच पूर्ण (v39).';
 }
 
 // ==================== 11B. ULTRA-SMOOTH INSTANT JUMP-TO-TOP SEARCH ENGINE (ZERO BUTTON NEEDED!) ====================
@@ -4216,7 +4285,7 @@ function setHomeCaseScope(scope) {
 function setDiaryViewMode(mode) {
   hapticTap(8);
   diaryViewMode = (mode === 'cards' || mode === 'full') ? 'cards' : 'table';
-  storeSet('asr_v38_diary_view', diaryViewMode);
+  storeSet('asr_v39_diary_view', diaryViewMode);
   document.getElementById('diaryViewListBtn')?.classList.toggle('active', diaryViewMode === 'table');
   document.getElementById('diaryViewFullBtn')?.classList.toggle('active', diaryViewMode === 'cards');
   renderDiary();
@@ -6263,7 +6332,7 @@ function renderChatHistory() {
   if (!box) return;
   if (!Array.isArray(chatHistory)) chatHistory = [];
   if (!chatHistory.length) {
-    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior v38 (Local Senior + Cloud AI)</b> तैयार है।<br><br>आप कुछ भी सीधे पूछें या आदेश दें:<br>• <i>"1 दिसंबर को कितने पैसे आए?"</i> या <i>"पिछली तारीख में कितने पैसे आए?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
+    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior v39 (Local Senior + Cloud AI)</b> तैयार है।<br><br>आप कुछ भी सीधे पूछें या आदेश दें:<br>• <i>"1 दिसंबर को कितने पैसे आए?"</i> या <i>"पिछली तारीख में कितने पैसे आए?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
     box.scrollTop = 0;
     return;
   }
@@ -6749,8 +6818,29 @@ function shareTextToWhatsApp(id) { window.open(`https://wa.me/?text=${encodeURIC
 function renderBackupStatus() {
   const box = document.getElementById('backupStatusBox'); if (!box) return;
   const cloudOk = isCloudConfigured();
-  const lastBk = settings.lastBackupAt ? fmtStatsDateTime(settings.lastBackupAt) : 'अभी तक लोकल JSON बैकअप नहीं लिया गया';
-  box.innerHTML = `<b>डेटा सुरक्षा व बैकअप स्थिति:</b><br>• क्लाउड (Private GitHub Gist + Revision History): <b style="color:${cloudOk ? 'var(--ok)' : 'var(--danger)'};">${cloudOk ? 'सक्रिय (Auto-Sync)' : 'बंद (Local Only)'}</b><br>• अंतिम लोकल JSON बैकअप: <b>${escapeHtml(lastBk)}</b>`;
+  const lastBk = settings.lastBackupAt ? fmtStatsDateTime(settings.lastBackupAt) : 'अभी तक JSON बैकअप नहीं लिया गया';
+  const daysSinceBk = settings.lastBackupAt ? Math.floor((Date.now() - new Date(settings.lastBackupAt).getTime()) / 86400000) : 999;
+  const persistTxt = _persistentStorageGranted === true ? '<b style="color:var(--ok);">✔ लॉक सक्रिय (Browser Auto-Delete बंद)</b>' : '<b style="color:var(--primary);">✔ IndexedDB Mirror सक्रिय</b>';
+  const warnLine = (!cloudOk || daysSinceBk >= 7)
+    ? `<div style="margin-top:6px; color:var(--danger); font-weight:800;">⚠ सुरक्षा सलाह: ${!cloudOk ? 'क्लाउड सिंक बंद है — ' : ''}हर रविवार 1 बार "JSON Backup डाउनलोड" दबाकर अपनी फाइल Google Drive या अपने खुद के WhatsApp पर सेव करें।</div>`
+    : `<div style="margin-top:6px; color:var(--ok); font-weight:800;">🛡 आपका डेटा 3 स्तरों पर सुरक्षित है (Phone Vault + IndexedDB Mirror + Cloud/JSON)।</div>`;
+  box.innerHTML = `<b>🛡 3-लेयर डेटा सुरक्षा स्थिति (${tasks.length} केस • ${feeLedger.length} फीस खाते):</b><br>• लेयर 1 (फोन + IndexedDB सेफ़्टी वॉल्ट): ${persistTxt}<br>• लेयर 2 (Private Cloud Sync): <b style="color:${cloudOk ? 'var(--ok)' : 'var(--danger)'};">${cloudOk ? '✔ सक्रिय (Auto-Sync + History)' : '✖ बंद (Admin Vault में चालू करें)'}</b><br>• लेयर 3 (अंतिम ऑफलाइन JSON बैकअप): <b>${escapeHtml(lastBk)}</b>${warnLine}`;
+}
+
+function shareQuickTextBackupWA() {
+  if (!requirePrincipalOnly()) return;
+  const activeCourt = tasks.filter(t => t.type === 'court' && t.status === 'pending').sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+  const lines = [
+    `*🛡 चैंबर इमरजेंसी बैकअप समरी (${niceDate(todayStr(0))})*`,
+    `_${settings.vcAdvName || 'Adv. Ankur S. Rajvardhan'} • कुल सक्रिय केस: ${activeCourt.length}_`,
+    ''
+  ];
+  activeCourt.slice(0, 60).forEach((c, i) => {
+    const f = getFeeSummaryForCase(c);
+    lines.push(`${i + 1}. *${c.title}* | ${niceDate(c.date)} | ${c.court || '-'} | ${c.section || '-'}${f.feeDue > 0 ? ` | Due ₹${f.feeDue}` : ''}`);
+  });
+  if (activeCourt.length > 60) lines.push(`... +${activeCourt.length - 60} अन्य केस (पूरे बैकअप हेतु JSON Backup डाउनलोड करें)`);
+  window.open(`https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`, '_blank');
 }
 function exportBackup() {
   if (!requirePrincipalOnly()) return;
@@ -6937,7 +7027,7 @@ setTimeout(pollAllClientInboxes, 2000);
 
 
 // ============================================================================
-// 22. v38.0 ASSOCIATE ADVOCATE (सहयोगी अधिवक्ता) 100% GRANULAR RBAC & REAL-TIME ENGINE
+// 22. v39.0 ASSOCIATE ADVOCATE (सहयोगी अधिवक्ता) 100% GRANULAR RBAC & REAL-TIME ENGINE
 // ============================================================================
 function makeBlankPerms(val = false) {
   const out = {};
@@ -6993,8 +7083,54 @@ function updateAssocCountBadge() {
   if (b2) b2.textContent = `${activeCnt} Active / ${associates.length} Total`;
 }
 
-// ==================== 22A. PRINCIPAL-SIDE 50+ ADVOCATE & INDEPENDENT CHAMBER MANAGER ====================
+// ==================== 22A. PRINCIPAL-SIDE 50+ ADVOCATE, 30-DAY TRIAL & INSTANT LINK MANAGER ====================
 let editingAssocMode = 'independent';
+let editingAssocLicenseType = 'trial30';
+
+function getAssocTrialInfo(a) {
+  if (!a) return { isUnlimited: false, isExpired: true, daysLeft: 0, expText: '-' };
+  const licType = a.licenseType || (a.expiresAt ? 'trial30' : 'unlimited');
+  if (licType === 'unlimited' || !a.expiresAt) {
+    return { isUnlimited: true, isExpired: false, daysLeft: 9999, expText: '♾️ अनलिमिटेड (Unlimited)' };
+  }
+  const expMs = new Date(a.expiresAt).getTime();
+  if (!Number.isFinite(expMs)) return { isUnlimited: true, isExpired: false, daysLeft: 9999, expText: '♾️ अनलिमिटेड' };
+  const diffMs = expMs - Date.now();
+  const daysLeft = Math.max(0, Math.ceil(diffMs / 86400000));
+  const isExpired = diffMs <= 0;
+  const expIso = formatDateObj(new Date(expMs));
+  return {
+    isUnlimited: false,
+    isExpired,
+    daysLeft,
+    expIso,
+    expText: isExpired ? `⛔ ट्रायल समाप्त (${niceDate(expIso)})` : `⏳ ट्रायल: ${daysLeft} दिन शेष (${niceDate(expIso)} तक)`
+  };
+}
+
+function setAssocLicenseType(licType) {
+  editingAssocLicenseType = (licType === 'unlimited') ? 'unlimited' : 'trial30';
+  document.getElementById('aeLicTrial30Btn')?.classList.toggle('active', editingAssocLicenseType === 'trial30');
+  document.getElementById('aeLicUnlimitedBtn')?.classList.toggle('active', editingAssocLicenseType === 'unlimited');
+  const noteEl = document.getElementById('aeTrialExpiryNote');
+  if (noteEl) {
+    if (editingAssocLicenseType === 'unlimited') {
+      noteEl.innerHTML = `<b style="color:var(--ok);">♾️ अनलिमिटेड लाइसेंस:</b> कोई ऑटो-एक्सपायरी नहीं — जब आप चाहें 1 क्लिक में <b>⛔ बंद (Kill)</b> कर सकते हैं।`;
+    } else {
+      const endIso = formatDateObj(new Date(Date.now() + 30 * 86400000));
+      noteEl.innerHTML = `<b style="color:var(--primary);">⏳ 30-दिन ट्रायल:</b> आज से ठीक 30 दिन बाद (<b>${niceDate(endIso)}</b> को) ऐप अपने आप लॉक हो जाएगा (बिना इंटरनेट के भी)। आप कभी भी +30 दिन बढ़ा या अनलिमिटेड कर सकते हैं।`;
+    }
+  }
+}
+
+function setAeSaveStatus(msg, isError = false) {
+  const el = document.getElementById('aeSaveStatus');
+  if (!el) return;
+  if (!msg) { el.classList.remove('show'); el.textContent = ''; return; }
+  el.style.color = isError ? 'var(--danger)' : 'var(--text-strong)';
+  el.innerHTML = msg;
+  el.classList.add('show');
+}
 
 function openAssociateManagerModal() {
   if (!requireMasterOwnerOnly()) return;
@@ -7010,8 +7146,8 @@ function renderAssociateManagerList() {
   const warnBox = document.getElementById('assocMgrCloudWarn');
   if (warnBox) {
     warnBox.innerHTML = isCloudConfigured()
-      ? ''
-      : `<div class="alert-box alert-red" style="padding:10px 12px; font-size:0.83rem; margin-bottom:10px;"><b>Cloud Sync बंद है!</b> 50+ स्वतंत्र चैंबर व रिमोट Kill-Switch चालू करने हेतु पहले <b>Settings → Admin Cloud Vault</b> में अपना Cloud Sync Token कनेक्ट करें।</div>`;
+      ? `<div class="alert-box alert-green" style="padding:8px 11px; font-size:0.80rem; margin-bottom:10px;"><b>✔ Cloud Sync सक्रिय है:</b> सभी 60 अधिवक्ताओं के लिंक, 30-दिन ट्रायल और 1-सेकंड Kill-Switch क्लाउड पर स्थायी रूप से सिंक हैं।</div>`
+      : `<div class="alert-box alert-blue" style="padding:9px 12px; font-size:0.81rem; margin-bottom:10px;"><b>⚡ Instant License Mode चालू है:</b> बिना Cloud Sync के भी स्वतंत्र चैंबर का <b>तुरंत इंस्टॉल लिंक + 30-दिन ट्रायल + लाइव Kill-Switch</b> तुरंत बनेगा! <small>(स्थायी क्लाउड बैकअप हेतु Settings → Admin Cloud Vault में टोकन बाद में भी जोड़ सकते हैं)</small></div>`;
   }
   const activeCnt = associates.filter(a => a && a.active !== false).length;
   const indepCnt = associates.filter(a => a && a.mode === 'independent').length;
@@ -7024,7 +7160,7 @@ function renderAssociateManagerList() {
   const filtered = associates.filter(a => !q || `${a.name || ''} ${a.designation || ''} ${a.phone || ''}`.toLowerCase().includes(q));
 
   if (!associates.length) {
-    box.innerHTML = `<div class="assoc-restricted-box">अभी कोई अधिवक्ता नहीं जोड़ा गया है।<br><small>ऊपर <b>+ नया सहयोगी</b> दबाकर 50+ स्वतंत्र चैंबर अधिवक्ता या अपने चैंबर के सहयोगी बनाएँ।</small></div>`;
+    box.innerHTML = `<div class="assoc-restricted-box">अभी कोई अधिवक्ता नहीं जोड़ा गया है।<br><small>ऊपर <b>+ नया सहयोगी</b> दबाकर 50+ स्वतंत्र चैंबर अधिवक्ता (30 दिन ट्रायल या अनलिमिटेड) बनाएँ।</small></div>`;
     return;
   }
   if (!filtered.length) {
@@ -7035,34 +7171,41 @@ function renderAssociateManagerList() {
   box.innerHTML = filtered.map((a, idx) => {
     const isAct = a.active !== false;
     const isIndep = (a.mode === 'independent');
+    const ti = getAssocTrialInfo(a);
     const viewOn = ASSOC_PERMS_DEF.filter(p => p.group === 'view' && a.perms && a.perms[p.key]).length;
     const actOn = ASSOC_PERMS_DEF.filter(p => p.group === 'action' && a.perms && a.perms[p.key]).length;
     const logCnt = Array.isArray(a.activityLog) ? a.activityLog.length : 0;
 
+    const trialBadge = ti.isUnlimited
+      ? `<span class="trial-pill-unlim">♾️ Unlimited</span>`
+      : (ti.isExpired ? `<span class="trial-pill-exp">${escapeHtml(ti.expText)}</span>` : `<span class="trial-pill-ok">${escapeHtml(ti.expText)}</span>`);
+
     let detailLine = '', badgesHtml = '';
     if (isIndep) {
-      detailLine = `🏛️ <b>स्वतंत्र चैंबर मालिक</b> • 100% गुप्त डेटा • आपका रिमोट Kill-Switch${a.lastSeenAt ? ' • आखिरी सक्रिय: ' + fmtShortStamp(a.lastSeenAt) : ''}`;
-      badgesHtml = `<div class="assoc-perm-badge-grid"><span class="indep-badge">🏛️ Full App Owner</span><span class="perm-chip-yes">🔒 100% Private Chamber</span><span class="perm-chip-yes">⚡ Remote Kill-Switch</span></div>`;
+      detailLine = `🏛️ <b>स्वतंत्र चैंबर मालिक (Full Power)</b> • 100% गुप्त डेटा${a.lastSeenAt ? ' • सक्रिय: ' + fmtShortStamp(a.lastSeenAt) : ''}`;
+      badgesHtml = `<div class="assoc-perm-badge-grid"><span class="indep-badge">🏛️ Full Power</span>${trialBadge}<span class="perm-chip-yes">🔒 100% Private</span></div>`;
     } else {
-      detailLine = `🤝 मेरे चैंबर का सहयोगी • ${viewOn}/12 देखना • ${actOn}/14 कार्य${a.lastSeenAt ? ' • आखिरी ऑनलाइन: ' + fmtShortStamp(a.lastSeenAt) : ''}`;
-      const topAllowed = ASSOC_PERMS_DEF.filter(p => a.perms && a.perms[p.key]).slice(0, 5).map(p => `<span class="perm-chip-yes">✔ ${escapeHtml(p.label.split('(')[0].trim())}</span>`).join('');
-      const moreCnt = Math.max(0, (viewOn + actOn) - 5);
-      badgesHtml = `<div class="assoc-perm-badge-grid">${topAllowed}${moreCnt > 0 ? `<span class="pill-tag">+${moreCnt} अन्य</span>` : ''}${viewOn + actOn === 0 ? '<span class="perm-chip-no">कोई अधिकार नहीं</span>' : ''}</div>`;
+      detailLine = `🤝 मेरे चैंबर का सहयोगी • ${viewOn}/12 देखना • ${actOn}/14 कार्य${a.lastSeenAt ? ' • ऑनलाइन: ' + fmtShortStamp(a.lastSeenAt) : ''}`;
+      const topAllowed = ASSOC_PERMS_DEF.filter(p => a.perms && a.perms[p.key]).slice(0, 4).map(p => `<span class="perm-chip-yes">✔ ${escapeHtml(p.label.split('(')[0].trim())}</span>`).join('');
+      const moreCnt = Math.max(0, (viewOn + actOn) - 4);
+      badgesHtml = `<div class="assoc-perm-badge-grid">${trialBadge}${topAllowed}${moreCnt > 0 ? `<span class="pill-tag">+${moreCnt} अन्य</span>` : ''}</div>`;
     }
 
-    return `<div class="assoc-card ${isAct ? '' : 'suspended'}">
+    return `<div class="assoc-card ${(isAct && !ti.isExpired) ? '' : 'suspended'}">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
         <div style="min-width:0;">
           <div style="font-weight:800; font-size:0.98rem; color:var(--text-strong);">${idx + 1}. ${escapeHtml(a.name)}</div>
           <div style="font-size:0.80rem; color:var(--muted);">${escapeHtml(a.designation || (isIndep ? 'Independent Advocate' : 'Associate Advocate'))}${a.phone ? ' • ' + escapeHtml(a.phone) : ''}${a.pin ? ' • PIN Lock' : ''}</div>
           <div style="font-size:0.77rem; color:var(--primary); font-weight:700; margin-top:2px;">${detailLine}</div>
         </div>
-        <span class="pill-tag ${isAct ? 'saved' : 'red'}">${isAct ? '● Active' : '⛔ बंद (Killed)'}</span>
+        <span class="pill-tag ${(isAct && !ti.isExpired) ? 'saved' : 'red'}">${!isAct ? '⛔ बंद (Killed)' : (ti.isExpired ? '⏳ ट्रायल समाप्त' : '● Active')}</span>
       </div>
       ${badgesHtml}
       <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:11px;">
-        <button type="button" class="btn btn-primary btn-sm" onclick="openAssociateEditorModal('${escapeHtml(a.id)}')">${isIndep ? '⚙ संपादित करें' : '⚙ अधिकार (26)'}</button>
         <button type="button" class="btn btn-wa btn-sm" onclick="openAssocShareModal('${escapeHtml(a.id)}')">📲 इंस्टॉल लिंक</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="openAssociateEditorModal('${escapeHtml(a.id)}')">${isIndep ? '⚙ संपादित' : '⚙ अधिकार (26)'}</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="quickExtendAssociateTrial('${escapeHtml(a.id)}', 30)">+30 दिन</button>
+        <button type="button" class="btn btn-soft btn-sm" onclick="quickToggleAssociateUnlimited('${escapeHtml(a.id)}')">${ti.isUnlimited ? '⏳ 30-दिन करें' : '♾️ Unlimited'}</button>
         ${!isIndep ? `<button type="button" class="btn btn-soft btn-sm" onclick="openAssocAuditModal('${escapeHtml(a.id)}')">📋 लॉग (${logCnt})</button>` : ''}
         <button type="button" class="btn ${isAct ? 'btn-danger' : 'btn-outline'} btn-sm" onclick="toggleAssociateStatus('${escapeHtml(a.id)}')">${isAct ? '⛔ बंद करें (Kill)' : '✔ चालू करें'}</button>
         <button type="button" class="btn btn-soft btn-sm" onclick="deleteAssociate('${escapeHtml(a.id)}')">${SVG.trash}</button>
@@ -7094,9 +7237,21 @@ function openAssociateEditorModal(assocId) {
   document.getElementById('aeRole').value = existing ? (existing.designation || 'Advocate') : 'Advocate';
   document.getElementById('aePhone').value = existing ? (existing.phone || '') : '';
   document.getElementById('aePin').value = existing ? (existing.pin || '') : '';
+  setAeSaveStatus('');
+
+  const btn = document.getElementById('aeSaveBtn');
+  if (btn) { btn.disabled = false; btn.textContent = '✔ सेव करें व तुरंत इंस्टॉल लिंक बनाएँ'; }
 
   const curMode = existing ? (existing.mode || 'shared') : 'independent';
   setAssocEditorMode(curMode);
+
+  const curLic = existing ? (existing.licenseType || (existing.expiresAt ? 'trial30' : 'unlimited')) : 'trial30';
+  setAssocLicenseType(curLic);
+  if (existing && existing.expiresAt && curLic === 'trial30') {
+    const ti = getAssocTrialInfo(existing);
+    const noteEl = document.getElementById('aeTrialExpiryNote');
+    if (noteEl) noteEl.innerHTML = `वर्तमान ट्रायल स्थिति: <b>${escapeHtml(ti.expText)}</b> (सेव करने पर सुरक्षित रहेगा; आगे बढ़ाने के लिए सूची में "+30 दिन" दबाएँ)।`;
+  }
 
   const curPerms = existing ? { ...makeBlankPerms(false), ...(existing.perms || {}) } : { ...ASSOC_PRESETS.clerk };
   renderAssocPermsCheckboxes(curPerms);
@@ -7159,6 +7314,7 @@ async function saveAssociateFromEditor() {
   const name = document.getElementById('aeName').value.trim();
   if (!name) { showToast('अधिवक्ता का नाम लिखें।'); return; }
   const mode = editingAssocMode === 'shared' ? 'shared' : 'independent';
+  const licenseType = editingAssocLicenseType === 'unlimited' ? 'unlimited' : 'trial30';
   const designation = document.getElementById('aeRole').value.trim() || (mode === 'independent' ? 'Independent Advocate' : 'Associate Advocate');
   const phone = document.getElementById('aePhone').value.trim();
   const pin = document.getElementById('aePin').value.trim();
@@ -7166,7 +7322,11 @@ async function saveAssociateFromEditor() {
 
   hapticTap(14);
   const btn = document.getElementById('aeSaveBtn');
-  if (btn) { btn.disabled = true; btn.textContent = 'सेव व रियल-टाइम सिंक हो रहा है...'; }
+  if (btn) { btn.disabled = true; btn.textContent = 'सेव हो रहा है...'; }
+  setAeSaveStatus('⏳ 1/2 अधिवक्ता प्रोफ़ाइल व लाइसेंस सेव हो रहा है...');
+
+  const nowIso = new Date().toISOString();
+  const default30Exp = new Date(Date.now() + 30 * 86400000).toISOString();
 
   let assoc = editingAssocId ? associates.find(a => a.id === editingAssocId) : null;
   if (assoc) {
@@ -7176,12 +7336,22 @@ async function saveAssociateFromEditor() {
     assoc.phone = phone;
     assoc.pin = pin;
     assoc.perms = perms;
-    assoc.updatedAt = new Date().toISOString();
+    assoc.licenseType = licenseType;
+    if (licenseType === 'unlimited') {
+      assoc.expiresAt = '';
+    } else if (!assoc.expiresAt) {
+      assoc.trialStartAt = nowIso;
+      assoc.expiresAt = default30Exp;
+    }
+    assoc.updatedAt = nowIso;
   } else {
     assoc = {
       id: 'assoc_' + Date.now() + '_' + randomHex(4),
       name,
       mode,
+      licenseType,
+      trialStartAt: nowIso,
+      expiresAt: licenseType === 'unlimited' ? '' : default30Exp,
       designation,
       phone,
       pin,
@@ -7191,8 +7361,8 @@ async function saveAssociateFromEditor() {
       encKey: randomHex(32),
       perms,
       activityLog: [],
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
+      createdAt: nowIso,
+      updatedAt: nowIso,
       lastSeenAt: ''
     };
     associates.push(assoc);
@@ -7202,27 +7372,84 @@ async function saveAssociateFromEditor() {
   renderAssociateManagerList();
 
   try {
+    const licLbl = licenseType === 'unlimited' ? '♾️ Unlimited' : '⏳ 30-Day Trial';
     if (isCloudConfigured()) {
+      setAeSaveStatus('⏳ 2/2 एन्क्रिप्टेड क्लाउड लाइसेंस लिंक तैयार हो रहा है...');
       await publishAssociateToCloud(assoc, true);
-      await saveChamberToGitHub();
+      // Save chamber DB in background so Save button NEVER hangs!
+      saveChamberToGitHub().catch(() => {});
       connectPrincipalAssociateStream();
-      recordPrincipalAudit('admin', mode === 'independent'
-        ? `🏛️ स्वतंत्र चैंबर लाइसेंस जारी/अपडेट किया: ${assoc.name}`
-        : `🤝 सहयोगी अधिकार सेव किए: ${assoc.name} (${ASSOC_PERMS_DEF.filter(p => assoc.perms[p.key]).length}/26)`, null, assoc.name);
-      showToast(mode === 'independent'
-        ? `✔ ${assoc.name} के लिए स्वतंत्र चैंबर लाइसेंस तैयार! अब इंस्टॉल लिंक भेजें।`
-        : `✔ ${assoc.name} के अधिकार सेव होकर रियल-टाइम में लागू हो गए!`);
+      setAeSaveStatus('✔ पूर्ण! क्लाउड लाइसेंस लिंक तैयार है।');
     } else {
-      showToast(`✔ ${assoc.name} सेव हो गए! लाइव लाइसेंस व Kill-Switch हेतु Cloud Sync चालू करें।`);
+      setAeSaveStatus('⏳ 2/2 तुरंत इंस्टॉल लिंक (Instant License) तैयार हो रहा है...');
+      await pushAssociateLicenseSignal(assoc);
+      setAeSaveStatus('✔ पूर्ण! तुरंत इंस्टॉल लिंक तैयार है।');
     }
+    recordPrincipalAudit('admin', mode === 'independent'
+      ? `🏛️ स्वतंत्र चैंबर लाइसेंस (${licLbl}): ${assoc.name}`
+      : `🤝 सहयोगी अधिकार सेव (${licLbl}): ${assoc.name}`, null, assoc.name);
+    showToast(`✔ ${assoc.name} (${licLbl}) सेव होकर लिंक तैयार है!`);
     closeModal('assocEditorModal');
-    if (!editingAssocId) openAssocShareModal(assoc.id);
+    // Open Share Modal immediately showing the ready link (0 extra cloud wait!)
+    openAssocShareModal(assoc.id, true);
   } catch (e) {
-    showToast('सेव हुआ, पर क्लाउड सिंक में त्रुटि: ' + e.message);
+    // Even if Cloud Gist had a temporary error, STILL open Share Modal with Instant License Link!
+    setAeSaveStatus(`⚠ क्लाउड त्रुटि (${escapeHtml(e.message)}) — तुरंत ऑफलाइन/इंस्टेंट लिंक तैयार किया गया है!`, true);
+    showToast('सेव हुआ! तुरंत इंस्टॉल लिंक तैयार किया गया (क्लाउड रीट्राई बाद में करें)।');
     closeModal('assocEditorModal');
+    openAssocShareModal(assoc.id, true);
   } finally {
-    if (btn) { btn.disabled = false; btn.textContent = '✔ सेव करें व तुरंत रियल-टाइम लागू करें'; }
+    if (btn) { btn.disabled = false; btn.textContent = '✔ सेव करें व तुरंत इंस्टॉल लिंक बनाएँ'; }
   }
+}
+
+async function quickExtendAssociateTrial(assocId, addDays = 30) {
+  if (!requireMasterOwnerOnly()) return;
+  const a = associates.find(x => x.id === assocId); if (!a) return;
+  hapticTap(12);
+  const baseMs = (a.expiresAt && new Date(a.expiresAt).getTime() > Date.now()) ? new Date(a.expiresAt).getTime() : Date.now();
+  a.licenseType = 'trial30';
+  a.expiresAt = new Date(baseMs + addDays * 86400000).toISOString();
+  a.active = true;
+  a.updatedAt = new Date().toISOString();
+  storeSet('asr_v27_associates', associates);
+  updateAssocCountBadge();
+  renderAssociateManagerList();
+
+  try {
+    if (isCloudConfigured()) { await publishAssociateToCloud(a, true); saveChamberToGitHub().catch(() => {}); }
+    else { await pushAssociateLicenseSignal(a); }
+    recordPrincipalAudit('admin', `⏳ ट्रायल +${addDays} दिन बढ़ाया: ${a.name} (${niceDate(formatDateObj(new Date(a.expiresAt)))} तक)`, null, a.name);
+    showToast(`✔ ${a.name} का ट्रायल +${addDays} दिन बढ़ गया (${niceDate(formatDateObj(new Date(a.expiresAt)))} तक)!`);
+  } catch (e) { showToast('अपडेट सेव हुआ (सिंक त्रुटि: ' + e.message + ')'); }
+}
+
+async function quickToggleAssociateUnlimited(assocId) {
+  if (!requireMasterOwnerOnly()) return;
+  const a = associates.find(x => x.id === assocId); if (!a) return;
+  hapticTap(12);
+  const currentlyUnlim = (a.licenseType === 'unlimited' || !a.expiresAt);
+  if (currentlyUnlim) {
+    a.licenseType = 'trial30';
+    a.trialStartAt = new Date().toISOString();
+    a.expiresAt = new Date(Date.now() + 30 * 86400000).toISOString();
+  } else {
+    a.licenseType = 'unlimited';
+    a.expiresAt = '';
+    a.active = true;
+  }
+  a.updatedAt = new Date().toISOString();
+  storeSet('asr_v27_associates', associates);
+  updateAssocCountBadge();
+  renderAssociateManagerList();
+
+  try {
+    if (isCloudConfigured()) { await publishAssociateToCloud(a, true); saveChamberToGitHub().catch(() => {}); }
+    else { await pushAssociateLicenseSignal(a); }
+    const lbl = a.licenseType === 'unlimited' ? '♾️ Unlimited कर दिया गया!' : '⏳ 30-दिन ट्रायल मोड में बदला गया!';
+    recordPrincipalAudit('admin', `${a.name}: ${lbl}`, null, a.name);
+    showToast(`✔ ${a.name} — ${lbl}`);
+  } catch (e) { showToast('सेव हुआ (सिंक त्रुटि: ' + e.message + ')'); }
 }
 
 async function toggleAssociateStatus(assocId) {
@@ -7237,8 +7464,10 @@ async function toggleAssociateStatus(assocId) {
   try {
     if (isCloudConfigured()) {
       await publishAssociateToCloud(a, true);
-      await saveChamberToGitHub();
+      saveChamberToGitHub().catch(() => {});
       connectPrincipalAssociateStream();
+    } else {
+      await pushAssociateLicenseSignal(a);
     }
     recordPrincipalAudit('admin', a.active ? `लाइसेंस / एक्सेस पुनः चालू किया: ${a.name}` : `⛔ Kill-Switch: ऐप एक्सेस तुरंत बंद किया (${a.name})`, null, a.name);
     showToast(a.active ? `✔ ${a.name} का ऐप पुनः चालू कर दिया गया!` : `⛔ ${a.name} का ऐप 1 सेकंड में बंद (Kill-Switch Locked) कर दिया गया!`);
@@ -7253,9 +7482,8 @@ async function deleteAssociate(assocId) {
   if (!confirm(`${a.name} को स्थायी रूप से हटाकर उनका ऐप एक्सेस समाप्त कर दें?`)) return;
   a.active = false;
   try {
-    if (isCloudConfigured()) {
-      await publishAssociateToCloud(a, false);
-    }
+    if (isCloudConfigured()) await publishAssociateToCloud(a, false);
+    else await pushAssociateLicenseSignal(a);
   } catch (e) {}
   associates = associates.filter(x => x.id !== assocId);
   storeSet('asr_v27_associates', associates);
@@ -7267,54 +7495,98 @@ async function deleteAssociate(assocId) {
   showToast(`${a.name} का एक्सेस स्थायी रूप से समाप्त कर दिया गया।`);
 }
 
-function buildAssociateInviteUrl(assoc) {
+// DUAL-MODE INVITE URL BUILDER:
+// 1) Cloud Gist URL if Cloud Sync is connected and gistId exists
+// 2) ZERO-CONFIG ENCRYPTED INSTANT LICENSE URL (#lic=...&ak=...) ALWAYS AVAILABLE IMMEDIATELY!
+async function buildAssociateInviteUrlAsync(assoc) {
   const base = getBaseSiteUrl();
   if (isCloudConfigured() && assoc.gistId) {
     const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-    return `${base}index.html?v=38&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`;
+    return {
+      url: `${base}index.html?v=39&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`,
+      kind: 'cloud'
+    };
   }
-  return '';
+  // Instant Encrypted Self-Contained License Link (Works 100% immediately WITHOUT Cloud Sync!)
+  const licObj = buildAssociateFilteredPayload(assoc);
+  // Keep URL compact for shared mode if huge; for independent mode it's tiny (<600 chars!)
+  if (licObj.mode === 'shared') {
+    licObj.tasks = (licObj.tasks || []).slice(0, 25);
+    licObj.feeLedger = []; licObj.expenseLedger = []; licObj.cashbook = []; licObj.chamberDirectory = [];
+  }
+  const cipherStr = await e2eEncryptObj(licObj, assoc.encKey);
+  const licB64 = encodeBase64Utf8(cipherStr);
+  return {
+    url: `${base}index.html?v=39&indep=1&c=${encodeURIComponent(assoc.channelId)}#lic=${encodeURIComponent(licB64)}&ak=${encodeURIComponent(assoc.encKey)}`,
+    kind: 'instant'
+  };
 }
 
-async function openAssocShareModal(assocId) {
+async function openAssocShareModal(assocId, skipRePublish = false) {
   if (!requireMasterOwnerOnly()) return;
   const a = associates.find(x => x.id === assocId); if (!a) return;
   sharingAssocId = assocId;
   const isIndep = (a.mode === 'independent');
-  document.getElementById('asAssocTitle').textContent = `${a.name} (${isIndep ? '🏛️ स्वतंत्र चैंबर लाइसेंस' : (a.designation || 'Associate Advocate')})`;
+  const ti = getAssocTrialInfo(a);
+  document.getElementById('asAssocTitle').textContent = `${a.name} (${isIndep ? '🏛️ स्वतंत्र चैंबर' : '🤝 सहयोगी'} • ${ti.isUnlimited ? '♾️ Unlimited' : ti.expText})`;
   const info = document.getElementById('asSyncInfo');
   openModal('assocShareModal');
 
-  if (isCloudConfigured()) {
-    info.innerHTML = 'एन्क्रिप्टेड लाइव लाइसेंस लिंक तैयार हो रहा है...';
+  // If Cloud Sync is ON and this associate has NO gistId yet, create it once quickly
+  if (isCloudConfigured() && !a.gistId && !skipRePublish) {
+    info.innerHTML = '⏳ एन्क्रिप्टेड क्लाउड लाइसेंस लिंक तैयार हो रहा है...';
     try {
       await publishAssociateToCloud(a, true);
-      await saveChamberToGitHub();
-      const url = buildAssociateInviteUrl(a);
-      document.getElementById('asLinkInput').value = url;
-      renderQrInto(document.getElementById('asQrBox'), url);
-      info.innerHTML = isIndep
-        ? `<b>✔ 100% स्वतंत्र चैंबर ऐप लिंक तैयार!</b> इस लिंक को ${escapeHtml(a.name)} को WhatsApp करें। लिंक खोलते ही ऊपर <b>📲 इंस्टॉल</b> बटन दिखेगा — उनका पूरा चैंबर डेटा उनके लिए 100% गुप्त रहेगा और कंट्रोल (Kill-Switch) केवल आपके पास रहेगा।${a.pin ? `<br><b>सुरक्षा PIN:</b> ${escapeHtml(a.pin)}` : ''}`
-        : `<b>✔ एन्क्रिप्टेड सहयोगी लिंक तैयार!</b> इस लिंक को ${escapeHtml(a.name)} को WhatsApp करें। वे इसे Chrome में खोलकर ऊपर <b>📲 इंस्टॉल</b> बटन से अपने फोन में ऐप इंस्टॉल कर सकते हैं।${a.pin ? `<br><b>सुरक्षा PIN:</b> ${escapeHtml(a.pin)}` : ''}`;
-    } catch (e) {
-      info.innerHTML = `<b style="color:var(--danger);">सिंक त्रुटि:</b> ${escapeHtml(e.message)}`;
-    }
-  } else {
-    document.getElementById('asLinkInput').value = '';
-    document.getElementById('asQrBox').innerHTML = '<div style="font-size:0.78rem; padding:10px; text-align:center; color:#64748B;">Cloud Sync आवश्यक</div>';
-    info.innerHTML = `<b style="color:var(--danger);">पहले Settings → Admin Cloud Vault में Cloud Sync Token कनेक्ट करें</b> ताकि लाइव लाइसेंस और Kill-Switch काम कर सके।`;
+      saveChamberToGitHub().catch(() => {});
+    } catch (e) {}
   }
+
+  // ALWAYS build a 100% working URL (Cloud OR Instant Encrypted License!)
+  const built = await buildAssociateInviteUrlAsync(a);
+  document.getElementById('asLinkInput').value = built.url;
+  renderQrInto(document.getElementById('asQrBox'), built.url);
+
+  const trialNote = ti.isUnlimited
+    ? `<b>वैधता:</b> ♾️ अनलिमिटेड (आप कभी भी Kill-Switch से बंद कर सकते हैं)`
+    : `<b>वैधता:</b> ${escapeHtml(ti.expText)} (समय पूरा होते ही ऐप अपने आप लॉक हो जाएगा)`;
+
+  if (built.kind === 'cloud') {
+    info.className = 'alert-box alert-green';
+    info.innerHTML = `<b>✔ क्लाउड लाइव इंस्टॉल लिंक तैयार!</b> इसे ${escapeHtml(a.name)} को WhatsApp करें — वे Chrome में खोलकर ऊपर <b>📲 इंस्टॉल</b> बटन से ऐप इंस्टॉल कर लेंगे।<br>${trialNote}${a.pin ? `<br><b>सुरक्षा PIN:</b> ${escapeHtml(a.pin)}` : ''}`;
+  } else {
+    info.className = 'alert-box alert-blue';
+    info.innerHTML = `<b>⚡ तुरंत इंस्टॉल लिंक तैयार (Instant License Mode)!</b> इसे अभी ${escapeHtml(a.name)} को WhatsApp करें या नीचे <b>प्रीव्यू</b> से खुद टेस्ट करें।<br>${trialNote}${a.pin ? `<br><b>सुरक्षा PIN:</b> ${escapeHtml(a.pin)}` : ''}<br><small>• इस लिंक में <b>फुल पावर + 100% गुप्त चैंबर + 30 दिन ट्रायल ऑटो-लॉक + लाइव Kill-Switch</b> सब चालू है। (स्थायी क्लाउड बैकअप के लिए Settings → Admin Cloud Vault में Cloud Sync Token बाद में भी जोड़ सकते हैं।)</small>`;
+  }
+}
+
+async function refreshAssocShareLinkNow() {
+  if (!sharingAssocId) return;
+  const a = associates.find(x => x.id === sharingAssocId); if (!a) return;
+  const info = document.getElementById('asSyncInfo');
+  if (info) info.innerHTML = '⏳ लिंक रिफ्रेश व सिंक किया जा रहा है...';
+  try {
+    if (isCloudConfigured()) {
+      await publishAssociateToCloud(a, true);
+      saveChamberToGitHub().catch(() => {});
+    } else {
+      await pushAssociateLicenseSignal(a);
+    }
+  } catch (e) {}
+  await openAssocShareModal(a.id, true);
+  showToast('✔ इंस्टॉल लिंक ताज़ा हो गया!');
 }
 
 function sendAssocInviteWA() {
   const a = associates.find(x => x.id === sharingAssocId); if (!a) return;
   const link = document.getElementById('asLinkInput').value;
-  if (!link) { showToast('पहले Cloud Sync चालू करके लाइव लिंक बनाएँ।'); return; }
+  if (!link) { showToast('लिंक तैयार हो रहा है — कृपया 1 सेकंड रुकें।'); return; }
   const pinLine = a.pin ? `\nसुरक्षा पिन (PIN): *${a.pin}*` : '';
+  const ti = getAssocTrialInfo(a);
+  const trialLine = ti.isUnlimited ? `\nलाइसेंस वैधता: *♾️ अनलिमिटेड (VIP)*` : `\nलाइसेंस अवधि: *⏳ 30 दिन ट्रायल (${niceDate(ti.expIso)} तक)*`;
   const isIndep = (a.mode === 'independent');
   const msg = isIndep
-    ? `*🏛️ स्वतंत्र डिजिटल चैंबर एप्लीकेशन — ASR Smart Junior*\nअधिवक्ता: *${a.name}*\n_(प्रदत्त एवं अधिकृत: राजवर्धन एंड एसोसिएट्स)_\n\nआपको अपने स्वतंत्र वकालत चैंबर को मैनेज करने हेतु पूर्ण-अधिकारयुक्त (100% निजी व गुप्त) एप्लीकेशन लाइसेंस प्रदान किया गया है। इसमें आपके मुकदमे, फीस, क्लाइंट पोर्टल व पेशी पर्ची पूर्णतः केवल आपके पास गुप्त रहेंगे।\n\nनीचे दिया गया लिंक Chrome में खोलकर ऊपर *📲 इंस्टॉल* बटन से अपने फोन में इंस्टॉल कर लें:\n\n${link}${pinLine}\n\n— *${settings.vcAdvName || 'Adv. Ankur S. Rajvardhan'}*\n_Managing Partner, Rajvardhan & Associates_`
-    : `*अधिकृत सहयोगी अधिवक्ता डेस्क — राजवर्धन एंड एसोसिएट्स*\nसहयोगी अधिवक्ता: *${a.name}*\n\nनीचे दिया गया आपका व्यक्तिगत चैंबर ऐप लिंक Chrome में खोलकर ऊपर *📲 इंस्टॉल* बटन से फोन में इंस्टॉल कर लें:\n\n${link}${pinLine}\n\n— *${settings.vcAdvName || 'Adv. Ankur S. Rajvardhan'}*`;
+    ? `*🏛️ स्वतंत्र डिजिटल चैंबर एप्लीकेशन — ASR Smart Junior*\nअधिवक्ता: *${a.name}*\n_(प्रदत्त एवं अधिकृत: राजवर्धन एंड एसोसिएट्स)_${trialLine}\n\nआपको अपने स्वतंत्र वकालत चैंबर को मैनेज करने हेतु पूर्ण-अधिकारयुक्त (100% निजी व गुप्त) एप्लीकेशन लाइसेंस प्रदान किया गया है। इसमें आपके मुकदमे, फीस, क्लाइंट पोर्टल व पेशी पर्ची पूर्णतः केवल आपके पास गुप्त रहेंगे।\n\nनीचे दिया गया लिंक Chrome में खोलकर ऊपर *📲 इंस्टॉल* बटन से अपने फोन में इंस्टॉल कर लें:\n\n${link}${pinLine}\n\n— *${settings.vcAdvName || 'Adv. Ankur S. Rajvardhan'}*\n_Managing Partner, Rajvardhan & Associates_`
+    : `*अधिकृत सहयोगी अधिवक्ता डेस्क — राजवर्धन एंड एसोसिएट्स*\nसहयोगी अधिवक्ता: *${a.name}*${trialLine}\n\nनीचे दिया गया आपका व्यक्तिगत चैंबर ऐप लिंक Chrome में खोलकर ऊपर *📲 इंस्टॉल* बटन से फोन में इंस्टॉल कर लें:\n\n${link}${pinLine}\n\n— *${settings.vcAdvName || 'Adv. Ankur S. Rajvardhan'}*`;
   const ph = cleanPhone(a.phone);
   window.open(ph ? `https://wa.me/${ph}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
 }
@@ -7325,7 +7597,7 @@ function copyAssocInviteLink() {
 }
 function previewAssocDesk() {
   const link = document.getElementById('asLinkInput').value;
-  if (!link) { showToast('पहले Cloud Sync चालू करें।'); return; }
+  if (!link) { showToast('लिंक तैयार हो रहा है — कृपया रिफ्रेश दबाएँ।'); return; }
   window.open(link, '_blank');
 }
 
@@ -7352,14 +7624,18 @@ function openAssocAuditModal(assocId) {
 // ==================== 22B. ZERO-LEAK LICENSE / FILTERED PAYLOAD BUILDER (PRINCIPAL SIDE) ====================
 function buildAssociateFilteredPayload(assoc) {
   const mode = (assoc && assoc.mode === 'independent') ? 'independent' : 'shared';
+  const licenseType = (assoc && (assoc.licenseType === 'unlimited' || !assoc.expiresAt)) ? 'unlimited' : 'trial30';
+  const expiresAt = licenseType === 'unlimited' ? '' : (assoc.expiresAt || new Date(Date.now() + 30 * 86400000).toISOString());
 
-  // MODE 1: INDEPENDENT FULL-FLEDGED CHAMBER LICENSE -> ZERO PRINCIPAL DATA SENT! ONLY LICENSE + KILL-SWITCH!
+  // MODE 1: INDEPENDENT FULL-FLEDGED CHAMBER LICENSE -> ZERO PRINCIPAL DATA SENT! ONLY LICENSE + TRIAL + KILL-SWITCH!
   if (mode === 'independent') {
     return {
       isAssociatePayload: true,
       mode: 'independent',
-      version: 38,
+      version: 39,
       revoked: Boolean(!assoc || assoc.active === false),
+      licenseType,
+      expiresAt,
       assocId: assoc ? assoc.id : '',
       name: assoc ? assoc.name : 'Advocate',
       designation: assoc ? (assoc.designation || 'Independent Advocate') : 'Advocate',
@@ -7377,8 +7653,10 @@ function buildAssociateFilteredPayload(assoc) {
     return {
       isAssociatePayload: true,
       mode: 'shared',
-      version: 38,
+      version: 39,
       revoked: true,
+      licenseType,
+      expiresAt,
       assocId: assoc ? assoc.id : '',
       name: assoc ? assoc.name : '',
       designation: assoc ? assoc.designation : '',
@@ -7403,11 +7681,11 @@ function buildAssociateFilteredPayload(assoc) {
       if (!p.view_files_notes) { delete clone.witnesses; clone.voiceNoteCount = 0; }
       if (p.act_share_portal && t.type === 'court') {
         if (t.clientGistId && t.channelId && t.encKey) {
-          clone.clientShareUrl = `${base}client.html?v=38&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+          clone.clientShareUrl = `${base}client.html?v=39&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
         }
         if (p.act_manage_portfolio && t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
           const pf = clientPortfolios[t.portfolioKey];
-          clone.portfolioShareUrl = `${base}client.html?v=38&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+          clone.portfolioShareUrl = `${base}client.html?v=39&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
         }
       }
       if (!p.view_messages && !p.act_send_notice && !p.act_share_portal) {
@@ -7427,8 +7705,10 @@ function buildAssociateFilteredPayload(assoc) {
   return {
     isAssociatePayload: true,
     mode: 'shared',
-    version: 38,
+    version: 39,
     revoked: false,
+    licenseType,
+    expiresAt,
     assocId: assoc.id,
     name: assoc.name,
     designation: assoc.designation || 'Associate Advocate',
@@ -7462,6 +7742,28 @@ function buildAssociateFilteredPayload(assoc) {
   };
 }
 
+// INSTANT (<1 SEC) REMOTE KILL-SWITCH / TRIAL EXTENSION SIGNAL (4.5s TIMEOUT — NEVER HANGS!)
+async function pushAssociateLicenseSignal(assoc) {
+  if (!assoc || !assoc.channelId || !assoc.encKey) return;
+  try {
+    const payload = buildAssociateFilteredPayload(assoc);
+    const signalObj = {
+      type: payload.revoked ? 'assoc_revoke' : 'assoc_perms_sync',
+      mode: payload.mode,
+      revoked: Boolean(payload.revoked),
+      licenseType: payload.licenseType,
+      expiresAt: payload.expiresAt || '',
+      perms: payload.perms,
+      name: assoc.name,
+      designation: assoc.designation,
+      pin: assoc.pin || '',
+      updatedAt: payload.updatedAt
+    };
+    const sigCipher = await e2eEncryptObj(signalObj, assoc.encKey);
+    await fetchWithTimeout(`${RELAY_BASE}/${encodeURIComponent(assoc.channelId + '_s')}`, { method: 'POST', body: sigCipher }, 4500);
+  } catch (e) {}
+}
+
 async function publishAssociateToCloud(assoc, createIfMissing = false) {
   if (!isCloudConfigured() || !assoc) return '';
   const payload = buildAssociateFilteredPayload(assoc);
@@ -7493,27 +7795,13 @@ async function publishAssociateToCloud(assoc, createIfMissing = false) {
     storeSet('asr_v27_associates', associates);
   }
 
-  // Push INSTANT (<1 sec) Remote Kill-Switch / License Sync over SSE!
-  try {
-    const signalObj = {
-      type: payload.revoked ? 'assoc_revoke' : 'assoc_perms_sync',
-      mode: payload.mode,
-      revoked: Boolean(payload.revoked),
-      perms: payload.perms,
-      name: assoc.name,
-      designation: assoc.designation,
-      pin: assoc.pin || '',
-      updatedAt: payload.updatedAt
-    };
-    const sigCipher = await e2eEncryptObj(signalObj, assoc.encKey);
-    await fetch(`${RELAY_BASE}/${encodeURIComponent(assoc.channelId + '_s')}`, { method: 'POST', body: sigCipher });
-  } catch (e) {}
+  // Push real-time Kill-Switch / Trial Extension signal with strict 4.5s timeout!
+  await pushAssociateLicenseSignal(assoc);
   return gid;
 }
 
 function scheduleSyncAllAssociates() {
   if (isAssociateMode() || !isCloudConfigured() || !associates.length) return;
-  // Only Shared Chamber Associates need chamber-data sync; Independent Chambers have 0 Principal data!
   if (!associates.some(a => a && a.gistId && a.mode !== 'independent')) return;
   clearTimeout(_assocSyncTimer);
   _assocSyncTimer = setTimeout(() => { syncAllAssociatesNow(true); }, 1800);
@@ -7524,7 +7812,7 @@ async function syncAllAssociatesNow(silent = false) {
   const targets = silent
     ? associates.filter(a => a && a.gistId && a.mode !== 'independent')
     : associates.filter(a => a && a.gistId);
-  if (!targets.length) { if (!silent) showToast('कोई लाइव अधिवक्ता अभी लिंक नहीं है।'); return; }
+  if (!targets.length) { if (!silent) showToast('कोई क्लाउड-लिंक अधिवक्ता अभी नहीं है।'); return; }
   for (const a of targets) {
     try { await publishAssociateToCloud(a, false); } catch (e) {}
   }
@@ -7807,13 +8095,13 @@ async function persistAssocSessionVault(cp, sessionMeta) {
     }
   } catch (e) {}
   try {
-    if (cp && cp.gistId) document.cookie = `asr_assoc_cp=${encodeURIComponent(JSON.stringify(cp))}; max-age=31536000; path=/; SameSite=Lax`;
+    if (cp && (cp.gistId || cp.channelId)) document.cookie = `asr_assoc_cp=${encodeURIComponent(JSON.stringify(cp))}; max-age=31536000; path=/; SameSite=Lax`;
   } catch (e) {}
 }
 
 async function restoreAssocSessionVault() {
   const ls = storeGet('asr_v27_assoc_session_vault', null);
-  if (ls && ls.cloudParams && ls.cloudParams.gistId) return ls;
+  if (ls && ls.cloudParams && (ls.cloudParams.gistId || ls.cloudParams.licB64)) return ls;
   try {
     const idbRec = await dbGet('reminders_sync', 'assoc_vault');
     if (idbRec && idbRec.value && idbRec.value.cloudParams) return idbRec.value;
@@ -7911,16 +8199,45 @@ function ensureValidAccountSubTab() {
   }
 }
 
+// ANTI-CLOCK-ROLLBACK & OFFLINE-PROOF 30-DAY TRIAL EXPIRY GUARD
+function getMonotonicNowMs(assocId) {
+  const k = 'asr_v39_clk_' + String(assocId || 'x');
+  let prev = 0;
+  try { prev = Number(localStorage.getItem(k) || 0); } catch (e) {}
+  const cur = Math.max(Date.now(), prev);
+  try { localStorage.setItem(k, String(cur)); } catch (e) {}
+  return cur;
+}
+
+function isAssocSessionTrialExpired() {
+  if (!assocSession || !assocSession.isAssociate) return false;
+  if (assocSession.licenseType === 'unlimited' || !assocSession.expiresAt) return false;
+  const expMs = new Date(assocSession.expiresAt).getTime();
+  if (!Number.isFinite(expMs)) return false;
+  return getMonotonicNowMs(assocSession.assocId) > expMs;
+}
+
+function getAssocSessionTrialLabel() {
+  if (!assocSession) return '';
+  if (assocSession.licenseType === 'unlimited' || !assocSession.expiresAt) return '♾️ Unlimited License';
+  const expMs = new Date(assocSession.expiresAt).getTime();
+  const diffMs = expMs - getMonotonicNowMs(assocSession.assocId);
+  if (diffMs <= 0) return '⛔ 30-दिन ट्रायल समाप्त';
+  const days = Math.max(1, Math.ceil(diffMs / 86400000));
+  return `⏳ ट्रायल शेष: ${days} दिन (${niceDate(formatDateObj(new Date(expMs)))} तक)`;
+}
+
 function renderAssociateSelfCard() {
   if (!isAssociateMode()) return;
   const box = document.getElementById('assocSelfDetailsBox');
   if (!box) return;
+  const licStatusText = getAssocSessionTrialLabel();
   if (isIndependentChamber()) {
     box.innerHTML = `
       <div style="font-weight:800; font-size:1.04rem; color:var(--text-strong);">🏛️ ${escapeHtml(assocSession.name)}</div>
-      <div style="font-size:0.83rem; color:var(--primary); font-weight:700; margin-bottom:8px;">स्वतंत्र चैंबर लाइसेंस (100% Full Power • 100% निजी डेटा)</div>
+      <div style="font-size:0.83rem; color:var(--primary); font-weight:800; margin:2px 0 8px;">स्वतंत्र चैंबर (100% Full Power) • ${escapeHtml(licStatusText)}</div>
       <div class="alert-box alert-green" style="padding:10px 12px; font-size:0.82rem; margin-bottom:0;">
-        • आपके सभी मुकदमे, फीस, क्लाइंट नंबर और बैकअप <b>100% केवल आपके पास गुप्त</b> रहते हैं — कोई अन्य चैंबर इन्हें नहीं देख सकता।<br>
+        • आपके सभी मुकदमे, फीस, क्लाइंट नंबर, पेशी पर्ची व बैकअप <b>100% केवल आपके पास गुप्त</b> रहते हैं — कोई अन्य चैंबर इन्हें नहीं देख सकता।<br>
         • नीचे <b>Admin Cloud &amp; System Vault</b> और <b>Chamber Profile</b> में आप अपनी खुद की Cloud Sync, AI Key, UPI ID व नाम भर सकते हैं।<br>
         • अधिकृत लाइसेंस प्रदाता: <b>${escapeHtml(assocSession.sponsorFirm || 'Rajvardhan & Associates')}</b>
       </div>`;
@@ -7931,7 +8248,7 @@ function renderAssociateSelfCard() {
   const denied = ASSOC_PERMS_DEF.filter(p => !hasPerm(p.key));
   box.innerHTML = `
     <div style="font-weight:800; font-size:1.02rem; color:var(--text-strong);">${escapeHtml(assocSession.name)}</div>
-    <div style="font-size:0.83rem; color:var(--muted); margin-bottom:10px;">${escapeHtml(assocSession.designation || 'Associate Advocate')} • Rajvardhan &amp; Associates</div>
+    <div style="font-size:0.83rem; color:var(--muted); margin-bottom:10px;">${escapeHtml(assocSession.designation || 'Associate Advocate')} • ${escapeHtml(licStatusText)}</div>
     <div style="font-size:0.80rem; font-weight:800; color:var(--ok); margin-bottom:5px;">✔ सक्रिय अधिकार (${allowed.length} / 26):</div>
     <div class="assoc-perm-badge-grid" style="margin-bottom:12px;">${allowed.map(p => `<span class="perm-chip-yes">✔ ${escapeHtml(p.label)}</span>`).join('') || '<span class="perm-chip-no">कोई अधिकार सक्रिय नहीं</span>'}</div>
     <div style="font-size:0.80rem; font-weight:800; color:var(--danger); margin-bottom:5px;">✖ प्रतिबंधित अधिकार (${denied.length} / 26):</div>
@@ -7946,9 +8263,8 @@ function hydrateIndependentChamberLocalState(payload) {
   if (!aid || _hydratedIndepAssocId === aid) return;
   _hydratedIndepAssocId = aid;
 
-  // Read strictly from THIS advocate's private `indep_<aid>_*` namespace!
   const defaultIndepSettings = {
-    brandName: 'ASR Smart Junior',
+    brandName: payload.name ? `${payload.name} Chamber` : 'ASR Smart Junior',
     provider: 'auto',
     apiKey: '',
     groqKey: '',
@@ -7994,12 +8310,11 @@ function hydrateIndependentChamberLocalState(payload) {
   clientPortfolios = storeGet('asr_v18_portfolios', {});
   trashBin = storeGet('asr_v25_trash', []);
   permanentAuditLog = storeGet('asr_v28_perm_audit', []);
-  associates = []; // Independent chambers never see or manage Principal's associates!
+  associates = []; // Never access Principal's associates!
 
   applyTheme();
   applyAppFont();
   applyFontSize();
-  // Sync Settings form inputs to THIS Independent Advocate's own settings!
   const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
   setVal('brandInput', settings.brandName);
   setVal('vcAdvName', settings.vcAdvName);
@@ -8015,9 +8330,10 @@ function hydrateIndependentChamberLocalState(payload) {
   setVal('orKeyInput', settings.orKey);
   updateCloudBadge();
   renderLockState();
+  autoRecoverFromSafeVaultIfNeeded();
 }
 
-// MASTER RBAC & KILL-SWITCH ENFORCER — RUNS ON STARTUP + EVERY REAL-TIME LICENSE UPDATE (<1 SEC)!
+// MASTER RBAC, 30-DAY TRIAL EXPIRY & KILL-SWITCH ENFORCER!
 function applyAssociateRBAC() {
   const isAssoc = isAssociateMode();
   const isIndep = isIndependentChamber();
@@ -8025,7 +8341,7 @@ function applyAssociateRBAC() {
   document.body.classList.toggle('indep-chamber', isIndep);
   if (!isAssoc) return;
 
-  // 1. INSTANT UNBYPASSABLE KILL-SWITCH CHECK (WORKS FOR BOTH INDEPENDENT & SHARED ASSOCIATES!)
+  // 1. INSTANT UNBYPASSABLE KILL-SWITCH CHECK
   if (assocSession.revoked) {
     if (!isIndep) {
       tasks = []; feeLedger = []; expenseLedger = []; cashbook = []; chamberDirectory = []; trashBin = [];
@@ -8042,7 +8358,19 @@ function applyAssociateRBAC() {
     return;
   }
 
-  // 2. Optional PIN Gate Check
+  // 2. OFFLINE-PROOF 30-DAY TRIAL AUTO-EXPIRY CHECK
+  if (isAssocSessionTrialExpired()) {
+    document.querySelectorAll('.modal-bg.open').forEach(m => m.classList.remove('open'));
+    closeChatSheet();
+    showAssocGate(
+      'revoked',
+      '⏳ 30-दिवसीय ट्रायल अवधि पूर्ण (Trial Expired)',
+      `आपकी 30 दिन की ट्रायल अवधि समाप्त हो गई है। आपका सारा चैंबर डेटा सुरक्षित है — ट्रायल आगे बढ़ाने या अनलिमिटेड (Unlimited) लाइसेंस चालू कराने हेतु कृपया प्रमुख अधिवक्ता महोदय (${assocSession.sponsorFirm || 'Rajvardhan & Associates'}) से संपर्क करें।`
+    );
+    return;
+  }
+
+  // 3. Optional PIN Gate Check
   if (assocSession.pin && !assocPinUnlocked) {
     let saved = ''; try { saved = sessionStorage.getItem('asr_apin_' + assocSession.assocId) || ''; } catch (e) {}
     if (saved === String(assocSession.pin)) { assocPinUnlocked = true; hideAssocGate(); }
@@ -8051,11 +8379,12 @@ function applyAssociateRBAC() {
     hideAssocGate();
   }
 
-  // 3. Update Top Bar (Includes 📲 इंस्टॉल Button!)
+  // 4. Update Top Session Bar (Includes Trial Countdown + 📲 इंस्टॉल Button!)
   const tEl = document.getElementById('assocBarTitle'), sEl = document.getElementById('assocBarSub');
+  const licLabel = getAssocSessionTrialLabel();
   if (isIndep) {
     if (tEl) tEl.textContent = `🏛️ ${assocSession.name} — स्वतंत्र चैंबर`;
-    if (sEl) sEl.textContent = `100% निजी चैंबर • Licensed by Rajvardhan & Associates`;
+    if (sEl) sEl.textContent = `${licLabel} • By Rajvardhan & Associates`;
     document.querySelectorAll('[data-perm], [data-perm-any]').forEach(el => { el.style.display = ''; });
     const dashWrap = document.getElementById('home-view-dashboard');
     if (dashWrap) {
@@ -8069,11 +8398,11 @@ function applyAssociateRBAC() {
     return;
   }
 
-  // 4. Shared Associate Granular 26-Permission Enforcement
+  // 5. Shared Associate Granular 26-Permission Enforcement
   enforceDataWipeForUnpermitted();
   const activePermCnt = ASSOC_PERMS_DEF.filter(p => hasPerm(p.key)).length;
   if (tEl) tEl.textContent = `👥 ${assocSession.name} (${assocSession.designation || 'Associate'})`;
-  if (sEl) sEl.textContent = `लाइव अधिकार सक्रिय: ${activePermCnt}/26 • Rajvardhan & Associates`;
+  if (sEl) sEl.textContent = `अधिकार: ${activePermCnt}/26 • ${licLabel}`;
 
   document.querySelectorAll('[data-perm]').forEach(el => {
     const req = el.getAttribute('data-perm');
@@ -8132,10 +8461,14 @@ async function applyAssociatePayload(payload, showUpdatedToast = false) {
   const prevPermsStr = assocSession ? JSON.stringify(assocSession.perms || {}) : '';
   const prevRevoked = Boolean(assocSession && assocSession.revoked);
   const mode = payload.mode === 'independent' ? 'independent' : 'shared';
+  const licenseType = (payload.licenseType === 'unlimited' || !payload.expiresAt) ? 'unlimited' : 'trial30';
+  const expiresAt = licenseType === 'unlimited' ? '' : (payload.expiresAt || '');
 
   assocSession = {
     isAssociate: true,
     mode,
+    licenseType,
+    expiresAt,
     assocId: payload.assocId,
     name: payload.name || 'Advocate',
     designation: payload.designation || (mode === 'independent' ? 'Independent Advocate' : 'Associate Advocate'),
@@ -8146,25 +8479,25 @@ async function applyAssociatePayload(payload, showUpdatedToast = false) {
     updatedAt: payload.updatedAt
   };
 
-  // Persist revoked state in Quad-Layer Vault so offline bypass is IMPOSSIBLE!
   await persistAssocSessionVault(assocCloudParams, {
     assocId: assocSession.assocId,
     name: assocSession.name,
     mode: assocSession.mode,
+    licenseType: assocSession.licenseType,
+    expiresAt: assocSession.expiresAt,
+    pin: assocSession.pin,
     revoked: assocSession.revoked
   });
 
-  if (payload.revoked) {
+  if (payload.revoked || isAssocSessionTrialExpired()) {
     applyAssociateRBAC();
     return;
   }
 
   if (mode === 'independent') {
-    // INDEPENDENT CHAMBER: Hydrate strictly from THIS advocate's own isolated private local storage!
     hydrateIndependentChamberLocalState(payload);
     connectAdvocateLiveInboxStream();
   } else {
-    // SHARED ASSOCIATE: Hydrate strictly filtered chamber data from Principal's payload!
     tasks = Array.isArray(payload.tasks) ? payload.tasks : [];
     feeLedger = Array.isArray(payload.feeLedger) ? payload.feeLedger : [];
     expenseLedger = Array.isArray(payload.expenseLedger) ? payload.expenseLedger : [];
@@ -8217,20 +8550,87 @@ async function applyAssociatePayload(payload, showUpdatedToast = false) {
   }
 }
 
+async function applyIncomingLicenseSignal(sig, silent = false) {
+  if (!sig || !assocSession) return;
+  if (sig.type === 'assoc_revoke' || sig.revoked) {
+    assocSession.revoked = true;
+    await persistAssocSessionVault(assocCloudParams, {
+      assocId: assocSession.assocId, name: assocSession.name, mode: assocSession.mode,
+      licenseType: assocSession.licenseType, expiresAt: assocSession.expiresAt, pin: assocSession.pin, revoked: true
+    });
+    applyAssociateRBAC();
+    return;
+  }
+  if (sig.type === 'assoc_perms_sync') {
+    const wasLocked = Boolean(assocSession.revoked || isAssocSessionTrialExpired());
+    if (sig.mode) assocSession.mode = sig.mode;
+    if (sig.perms) assocSession.perms = sig.perms;
+    if (sig.name) assocSession.name = sig.name;
+    if (sig.designation) assocSession.designation = sig.designation;
+    if (sig.pin !== undefined) assocSession.pin = sig.pin;
+    if (sig.licenseType) assocSession.licenseType = sig.licenseType;
+    if (sig.expiresAt !== undefined) assocSession.expiresAt = sig.expiresAt;
+    assocSession.revoked = false;
+    await persistAssocSessionVault(assocCloudParams, {
+      assocId: assocSession.assocId, name: assocSession.name, mode: assocSession.mode,
+      licenseType: assocSession.licenseType, expiresAt: assocSession.expiresAt, pin: assocSession.pin, revoked: false
+    });
+    applyAssociateRBAC();
+    renderDashboard(); renderDiary(); renderAccountsAll(); renderClientActionBanner(); renderClientInboxBanner();
+    if (!silent) {
+      playReminderSound();
+      showToast(wasLocked ? '✔ आपका लाइसेंस पुनः चालू / नवीनीकृत कर दिया गया है!' : 'प्रमुख अधिवक्ता द्वारा आपका लाइसेंस अपडेट किया गया!');
+    }
+  }
+}
+
+// POLL LATEST KILL-SWITCH / TRIAL-EXTENSION SIGNALS FROM RELAY (WORKS EVEN IN INSTANT MODE WITHOUT GIST!)
+async function pollAssociateLicenseSignals(isSilent = true) {
+  if (!assocCloudParams || !assocCloudParams.channelId || !assocCloudParams.encKey) return false;
+  try {
+    const res = await fetchWithTimeout(`${RELAY_BASE}/${encodeURIComponent(assocCloudParams.channelId + '_s')}/json?poll=1&since=all`, { cache: 'no-store' }, 7000);
+    if (!res.ok) return false;
+    const raw = await res.text();
+    if (!raw.trim()) return false;
+    let latestSig = null;
+    for (const ln of raw.trim().split('\n')) {
+      try {
+        const row = JSON.parse(ln);
+        if (row && row.event === 'message' && row.message) {
+          const dec = await e2eDecryptObj(row.message, assocCloudParams.encKey);
+          if (dec && (dec.type === 'assoc_revoke' || dec.type === 'assoc_perms_sync')) latestSig = dec;
+        }
+      } catch (e) {}
+    }
+    if (latestSig) {
+      await applyIncomingLicenseSignal(latestSig, isSilent);
+      return true;
+    }
+  } catch (e) {}
+  return false;
+}
+
 async function syncAssociateFromCloud(isSilent = false) {
-  if (!assocCloudParams || !assocCloudParams.gistId || !assocCloudParams.encKey) return;
+  if (!assocCloudParams || !assocCloudParams.encKey) return;
+  // Always check relay signals too (handles Instant Mode without Gist!)
+  if (!assocCloudParams.gistId) {
+    const gotSig = await pollAssociateLicenseSignals(isSilent);
+    applyAssociateRBAC();
+    if (!isSilent) showToast(gotSig ? '✔ लाइसेंस स्थिति ताज़ा हो गई!' : '✔ लोकल लाइसेंस सत्यापित है!');
+    return;
+  }
+
   const ts = Date.now();
   let cipherText = '';
-
   if (assocCloudParams.user) {
     try {
-      const r1 = await fetchWithTimeout(`https://gist.githubusercontent.com/${encodeURIComponent(assocCloudParams.user)}/${encodeURIComponent(assocCloudParams.gistId)}/raw/${ASSOC_GIST_FILE}?t=${ts}`, { cache: 'no-store' }, 12000);
+      const r1 = await fetchWithTimeout(`https://gist.githubusercontent.com/${encodeURIComponent(assocCloudParams.user)}/${encodeURIComponent(assocCloudParams.gistId)}/raw/${ASSOC_GIST_FILE}?t=${ts}`, { cache: 'no-store' }, 10000);
       if (r1.ok) cipherText = await r1.text();
     } catch (e) {}
   }
   if (!cipherText) {
     try {
-      const r2 = await fetchWithTimeout(`https://api.github.com/gists/${encodeURIComponent(assocCloudParams.gistId)}?t=${ts}`, { cache: 'no-store' }, 12000);
+      const r2 = await fetchWithTimeout(`https://api.github.com/gists/${encodeURIComponent(assocCloudParams.gistId)}?t=${ts}`, { cache: 'no-store' }, 10000);
       if (r2.ok) {
         const g = await r2.json();
         const fObj = g?.files?.[ASSOC_GIST_FILE] || Object.values(g?.files || {})[0];
@@ -8243,6 +8643,7 @@ async function syncAssociateFromCloud(isSilent = false) {
   }
 
   if (!cipherText) {
+    await pollAssociateLicenseSignals(isSilent);
     if (!isSilent) showToast('नेटवर्क व्यस्त — कृपया पुनः प्रयास करें।');
     return;
   }
@@ -8266,27 +8667,8 @@ function connectAssociateLiveStream() {
         if (!row || row.event !== 'message' || !row.message) return;
         const sig = await e2eDecryptObj(row.message, assocCloudParams.encKey);
         if (!sig) return;
-        if (sig.type === 'assoc_revoke' || sig.revoked) {
-          if (assocSession) {
-            assocSession.revoked = true;
-            await persistAssocSessionVault(assocCloudParams, { assocId: assocSession.assocId, name: assocSession.name, mode: assocSession.mode, revoked: true });
-          }
-          applyAssociateRBAC();
-          return;
-        }
-        if (sig.type === 'assoc_perms_sync' && assocSession) {
-          const wasRevoked = Boolean(assocSession.revoked);
-          if (sig.mode) assocSession.mode = sig.mode;
-          if (sig.perms) assocSession.perms = sig.perms;
-          if (sig.name) assocSession.name = sig.name;
-          if (sig.designation) assocSession.designation = sig.designation;
-          if (sig.pin !== undefined) assocSession.pin = sig.pin;
-          assocSession.revoked = false;
-          await persistAssocSessionVault(assocCloudParams, { assocId: assocSession.assocId, name: assocSession.name, mode: assocSession.mode, revoked: false });
-          applyAssociateRBAC();
-          renderDashboard(); renderDiary(); renderAccountsAll(); renderClientActionBanner(); renderClientInboxBanner();
-          playReminderSound();
-          showToast(wasRevoked ? '✔ आपका लाइसेंस पुनः चालू कर दिया गया है!' : 'प्रमुख अधिवक्ता द्वारा आपका लाइसेंस/अधिकार अपडेट हो गया!');
+        await applyIncomingLicenseSignal(sig, false);
+        if (assocCloudParams.gistId && sig.type === 'assoc_perms_sync') {
           setTimeout(() => syncAssociateFromCloud(true), 1200);
         }
       } catch (e) {}
@@ -8294,16 +8676,49 @@ function connectAssociateLiveStream() {
   } catch (e) {}
 }
 
+function decodeBase64Utf8Safe(b64) {
+  const bin = atob(String(b64 || '').replace(/-/g, '+').replace(/_/g, '/'));
+  return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)));
+}
+
 // ==================== 22E. STARTUP BOOTSTRAP FOR PRINCIPAL, INDEPENDENT CHAMBERS & SHARED ASSOCIATES ====================
 (async function bootstrapAssociateOrPrincipalMode() {
   const qs = new URLSearchParams(location.search);
-  const assocGist = qs.get('assoc'), u = qs.get('u') || '', c = qs.get('c') || '';
+  const assocGist = qs.get('assoc') || '', isIndepUrl = qs.get('indep') === '1';
+  const u = qs.get('u') || '', c = qs.get('c') || '';
   const hashStr = location.hash || '';
-  const ak = hashStr.startsWith('#ak=') ? decodeURIComponent(hashStr.slice(4)) : '';
+  const hashParams = new URLSearchParams(hashStr.startsWith('#') ? hashStr.slice(1) : '');
+  const ak = hashParams.get('ak') || (hashStr.startsWith('#ak=') ? decodeURIComponent(hashStr.slice(4)) : '');
+  const licB64 = hashParams.get('lic') || '';
 
+  // ZERO-LEAK IMMEDIATE IN-MEMORY WIPE BEFORE ANY ASYNC CALL!
+  if ((assocGist && ak) || (isIndepUrl && licB64 && ak)) {
+    tasks = []; feeLedger = []; expenseLedger = []; cashbook = []; chamberDirectory = []; associates = []; trashBin = [];
+  }
+
+  // CASE 1: INSTANT ENCRYPTED LICENSE URL (?indep=1&c=...#lic=...&ak=...) — WORKS WITHOUT CLOUD SYNC!
+  if (isIndepUrl && licB64 && ak) {
+    assocCloudParams = { gistId: '', user: '', channelId: c, encKey: ak, licB64 };
+    document.body.classList.add('assoc-mode');
+    try {
+      const cipherStr = decodeBase64Utf8Safe(licB64);
+      const payload = await e2eDecryptObj(cipherStr, ak);
+      if (payload && payload.isAssociatePayload) {
+        await applyAssociatePayload(payload, false);
+        await pollAssociateLicenseSignals(true);
+        connectAssociateLiveStream();
+        sendAssociateActionToPrincipal('', 'assoc_heartbeat', {}, 'Online');
+        setInterval(() => { if (!document.hidden) { pollAssociateLicenseSignals(true); applyAssociateRBAC(); } }, 35000);
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) { pollAssociateLicenseSignals(true); applyAssociateRBAC(); } });
+        return;
+      }
+    } catch (e) {}
+  }
+
+  // CASE 2: CLOUD GIST LICENSE URL (?assoc=<gistId>&u=...&c=...#ak=...)
   if (assocGist && ak) {
     assocCloudParams = { gistId: assocGist, user: u, channelId: c, encKey: ak };
-    assocSession = { isAssociate: true, mode: 'shared', assocId: 'loading', name: 'Advocate', designation: 'Advocate', perms: makeBlankPerms(false), revoked: false };
+    assocSession = { isAssociate: true, mode: 'shared', licenseType: 'trial30', expiresAt: '', assocId: 'loading', name: 'Advocate', designation: 'Advocate', perms: makeBlankPerms(false), revoked: false };
     document.body.classList.add('assoc-mode');
     updateAssocInstallUi();
     await syncAssociateFromCloud(false);
@@ -8314,37 +8729,40 @@ function connectAssociateLiveStream() {
     return;
   }
 
-  // Check if launched from an INSTALLED ASSOCIATE / INDEPENDENT CHAMBER PWA icon (without ?assoc= in URL)
+  // CASE 3: LAUNCHED FROM INSTALLED ASSOCIATE / INDEPENDENT CHAMBER PWA ICON
   let isPrincipalDev = false;
   try { isPrincipalDev = localStorage.getItem('asr_v27_principal_marker') === '1'; } catch (e) {}
   const savedVault = !isPrincipalDev ? await restoreAssocSessionVault() : null;
-  if (savedVault && savedVault.cloudParams && savedVault.cloudParams.gistId && savedVault.cloudParams.encKey) {
+  if (savedVault && savedVault.cloudParams && savedVault.cloudParams.encKey && (savedVault.cloudParams.gistId || savedVault.cloudParams.licB64)) {
+    tasks = []; feeLedger = []; expenseLedger = []; cashbook = []; chamberDirectory = []; associates = []; trashBin = [];
     assocCloudParams = savedVault.cloudParams;
     const savedMeta = savedVault.sessionMeta || {};
     assocSession = {
       isAssociate: true,
-      mode: savedMeta.mode || 'shared',
+      mode: savedMeta.mode || 'independent',
+      licenseType: savedMeta.licenseType || (savedMeta.expiresAt ? 'trial30' : 'unlimited'),
+      expiresAt: savedMeta.expiresAt || '',
       assocId: savedMeta.assocId || 'loading',
       name: savedMeta.name || 'Advocate',
       designation: savedMeta.mode === 'independent' ? 'Independent Advocate' : 'Associate',
+      pin: savedMeta.pin || '',
       perms: savedMeta.mode === 'independent' ? makeBlankPerms(!savedMeta.revoked) : makeBlankPerms(false),
       revoked: Boolean(savedMeta.revoked)
     };
     document.body.classList.add('assoc-mode');
     if (assocSession.mode === 'independent') {
       document.body.classList.add('indep-chamber');
-      if (!assocSession.revoked && assocSession.assocId && assocSession.assocId !== 'loading') {
+      if (!assocSession.revoked && !isAssocSessionTrialExpired() && assocSession.assocId && assocSession.assocId !== 'loading') {
         hydrateIndependentChamberLocalState({ assocId: assocSession.assocId, name: assocSession.name });
         renderDashboard(); renderDiary(); renderAccountsAll();
       }
     }
     applyAssociateRBAC();
-    try {
-      const uStr = assocCloudParams.user ? `&u=${encodeURIComponent(assocCloudParams.user)}` : '';
-      const cStr = assocCloudParams.channelId ? `&c=${encodeURIComponent(assocCloudParams.channelId)}` : '';
-      history.replaceState({}, '', `index.html?v=38&assoc=${encodeURIComponent(assocCloudParams.gistId)}${uStr}${cStr}#ak=${encodeURIComponent(assocCloudParams.encKey)}`);
-    } catch (e) {}
-    await syncAssociateFromCloud(true);
+    if (assocCloudParams.gistId) {
+      await syncAssociateFromCloud(true);
+    } else {
+      await pollAssociateLicenseSignals(true);
+    }
     connectAssociateLiveStream();
     sendAssociateActionToPrincipal('', 'assoc_heartbeat', {}, 'Online');
     setInterval(() => { if (!document.hidden) syncAssociateFromCloud(true); }, 35000);
@@ -8352,8 +8770,10 @@ function connectAssociateLiveStream() {
     return;
   }
 
-  // MASTER PRINCIPAL MODE: Mark Principal device so preview tabs never hijack Principal's PWA!
+  // CASE 4: MASTER PRINCIPAL MODE
   try { localStorage.setItem('asr_v27_principal_marker', '1'); } catch (e) {}
+  await autoRecoverFromSafeVaultIfNeeded();
+  mirrorChamberToSafeVault(true);
   updateAssocCountBadge();
   connectPrincipalAssociateStream();
   setTimeout(pollAllAssociateActions, 2500);
@@ -8807,7 +9227,7 @@ function buildPeshiParchiCanvasDataUrl(t, focusClientName = '') {
   setGlassInkGlow(true);
   ctx.fillStyle = '#0B1026';
   ctx.font = `800 72px ${F}`;
-  ctx.fillText('RAJVARDHAN & ASSOCIATES', 380, 234);
+  canvasFitFillText(ctx, isIndependentChamber() ? (settings.brandName && settings.brandName !== 'ASR Smart Junior' ? settings.brandName : (settings.vcAdvName || 'ADVOCATE CHAMBER')).toUpperCase() : 'RAJVARDHAN & ASSOCIATES', 380, 234, 1620, 72, 42, '800', F);
 
   ctx.fillStyle = '#312E81';
   ctx.font = `700 30px ${F}`;
@@ -8990,7 +9410,7 @@ function buildPeshiParchiCanvasDataUrl(t, focusClientName = '') {
   ctx.stroke();
   ctx.restore();
 
-  const rawAdv = (settings.vcAdvName || 'Ankur S. Rajvardhan').replace(/^Adv\.?\s*/i, '').trim();
+  const rawAdv = (settings.vcAdvName || (isIndependentChamber() && assocSession ? assocSession.name : 'Ankur S. Rajvardhan')).replace(/^Adv\.?\s*/i, '').trim();
   const signedByLine = /advocate/i.test(rawAdv) ? `Digitally Signed by ${rawAdv}` : `Digitally Signed by ${rawAdv}, Advocate`;
 
   setGlassInkGlow(true);
@@ -9001,7 +9421,7 @@ function buildPeshiParchiCanvasDataUrl(t, focusClientName = '') {
   canvasFitFillText(ctx, signedByLine, 376, sigY + 144, 1130, 50, 34, '800', F);
 
   ctx.fillStyle = '#312E81'; ctx.font = `700 28px ${F}`;
-  ctx.fillText(`Managing Partner • Rajvardhan & Associates   |   ${stampIst}`, 376, sigY + 200);
+  ctx.fillText(`${isIndependentChamber() ? (settings.vcRole || 'Advocate Chamber') : 'Managing Partner • Rajvardhan & Associates'}   |   ${stampIst}`, 376, sigY + 200);
   setGlassInkGlow(false);
 
   canvasRoundRect(ctx, 156, sigY + 234, W - 312, 72, 18);
@@ -9029,10 +9449,10 @@ function getLivePortalLinkForCase(t, autoOpenParchi = false) {
   const pFlag = autoOpenParchi ? '&parchi=1' : '';
   if (t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
     const pf = clientPortfolios[t.portfolioKey];
-    return `${base}client.html?v=38&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
+    return `${base}client.html?v=39&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
   }
   if (t.clientGistId && t.channelId && t.encKey) {
-    return `${base}client.html?v=38&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
+    return `${base}client.html?v=39&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
   }
   if (t.clientShareUrl) return t.clientShareUrl;
   return '';
@@ -9347,7 +9767,7 @@ function openEditFromPeshiParchi() {
 
 
 // ============================================================================
-// 24. v38.0 PRACTICAL INDIAN TRIAL-COURT TOOLS (1-TAP HINDI DRAFTS & MUNSHI LIST)
+// 24. v39.0 PRACTICAL INDIAN TRIAL-COURT TOOLS (1-TAP HINDI DRAFTS & MUNSHI LIST)
 // ============================================================================
 function buildCourtApplicationDraftText(t, kind = 'haziri', customReason = '') {
   const courtName = (t && t.court) ? t.court : 'मुख्य न्यायिक मजिस्ट्रेट (CJM), मुज़फ्फरनगर';
