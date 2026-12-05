@@ -12,8 +12,8 @@
 <link rel="apple-touch-icon" href="icon-192.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Amita:wght@400;700&family=Baloo+2:wght@500;600;700;800&family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Gotu&family=Khand:wght@600;700&family=Laila:wght@600;700&family=Lora:wght@600;700&family=Modak&family=Noto+Sans+Devanagari:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Poppins:wght@500;600;700;800&family=Rozha+One&family=Sora:wght@600;700;800&family=Tiro+Devanagari+Hindi&family=Yatra+One&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=48" />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@600;700;800&family=Hind:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Eczar:wght@600;700;800&family=Amita:wght@400;700&family=Baloo+2:wght@500;600;700;800&family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Gotu&family=Khand:wght@600;700&family=Laila:wght@600;700&family=Lora:wght@600;700&family=Modak&family=Noto+Sans+Devanagari:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Poppins:wght@500;600;700;800&family=Rozha+One&family=Sora:wght@600;700;800&family=Tiro+Devanagari+Hindi&family=Yatra+One&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css?v=49" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -152,6 +152,7 @@
             <button type="button" class="today-sort-btn active" id="todaySortTimeBtn" onclick="setTodaySortMode('time')">समय</button>
             <button type="button" class="today-sort-btn" id="todaySortCourtBtn" onclick="setTodaySortMode('court')">कोर्ट-वार</button>
           </div>
+          <button class="btn btn-outline btn-sm" onclick="openPocketCourtSheetModal()">🖨 कोर्ट शीट</button>
           <button class="btn btn-soft btn-sm" onclick="shareTodayListWhatsApp()">Share</button>
           <button class="btn btn-primary btn-sm" data-perm="act_add_case" onclick="openAddTaskModal('court')">+ Add</button>
         </div>
@@ -753,7 +754,7 @@
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v48.0 8K-Pure-Glass-5Layouts</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v49.0 Living-Legend-Crystal-Engine</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -1189,7 +1190,7 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v48</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v49</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -1218,7 +1219,7 @@
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendFromSheet();}"></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn" onclick="sendFromSheet()">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v48 तैयार है (Offline Senior Engine + Cloud AI).</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v49 तैयार है (Offline Senior Engine + Cloud AI).</div>
     </div>
   </div>
 </div>
@@ -1332,6 +1333,10 @@
       <div class="row">
         <div><label>Police Station / थाना</label><input type="text" id="tPoliceStation" class="smart-type" list="dlPoliceStations" placeholder="e.g., PS Jansath / Civil Lines" /></div>
         <div><label>Crime No. / अपराध संख्या</label><input type="text" id="tCrimeNo" class="smart-type" placeholder="e.g., 142/2025" /></div>
+      </div>
+      <div class="row">
+        <div><label>जेल / गिरफ्तारी तिथि (Default Bail गार्ड — वैकल्पिक)</label><input type="date" id="tCustodyDate" /></div>
+        <div><label>चार्जशीट सीमा (Sec. 187 BNSS / 167 CrPC)</label><select id="tBailLimitDays"><option value="60">60 दिन (10 वर्ष से कम)</option><option value="90">90 दिन (मृत्यु / आजीवन / ≥10 वर्ष)</option></select></div>
       </div>
       <div class="party-contacts-box">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:7px; flex-wrap:wrap;">
@@ -1452,6 +1457,10 @@
     <div class="row">
       <div><label>Police Station / थाना</label><input type="text" id="edPoliceStation" class="smart-type" list="dlPoliceStations" placeholder="e.g., PS Jansath / Civil Lines" /></div>
       <div><label>Crime No. / अपराध संख्या</label><input type="text" id="edCrimeNo" class="smart-type" placeholder="e.g., 142/2025" /></div>
+    </div>
+    <div class="row">
+      <div><label>जेल / गिरफ्तारी तिथि (Default Bail गार्ड)</label><input type="date" id="edCustodyDate" /></div>
+      <div><label>चार्जशीट सीमा (Sec. 187 BNSS)</label><select id="edBailLimitDays"><option value="60">60 दिन</option><option value="90">90 दिन</option></select></div>
     </div>
     <div class="row">
       <div><label>Primary Client</label><input type="text" id="edPerson" class="smart-type" /></div>
@@ -1853,42 +1862,41 @@
     <!-- 5 LIGHT CRYSTAL-GLASS THEMES + 6 SPECIAL FONTS + 4K/8K QUALITY STUDIO -->
     <div class="pp-studio-box">
       <div class="pp-studio-lbl">
-        <span>💎 5 बिल्कुल अलग लाइट कांच थीम (0% लहरें • अलग लेआउट व फॉंट • 3D इम्बोस)</span>
-        <span id="ppActiveThemeName" style="color:var(--ok);">🤍 शुद्ध सफेद कांच</span>
+        <span>💎 5 अल्ट्रा-लाइट क्रिस्टल कांच थीम्स (0% लहरें • असली कांच पारदर्शिता • 3D इम्बोस)</span>
+        <span id="ppActiveThemeName" style="color:var(--ok);">🥂 शाही आइवरी कांच</span>
       </div>
       <div class="pp-theme-rail" id="ppThemeRail">
-        <button type="button" class="pp-theme-pill active" data-pt="pure_white" onclick="setParchiTheme('pure_white')">
-          <span class="pp-theme-orb" style="background:linear-gradient(135deg,#FFFFFF,#F1F5F9,#E2E8F0);"></span>शुद्ध सफेद<br>कांच
+        <button type="button" class="pp-theme-pill active" data-pt="ivory_champagne" onclick="setParchiTheme('ivory_champagne')">
+          <span class="pp-theme-orb" style="background:linear-gradient(135deg,#FFFDF7,#FDEEC8,#E7C888);"></span>शाही आइवरी<br>क्रिस्टल
+        </button>
+        <button type="button" class="pp-theme-pill" data-pt="pure_white" onclick="setParchiTheme('pure_white')">
+          <span class="pp-theme-orb" style="background:linear-gradient(135deg,#FFFFFF,#E8EEF6,#CBD5E1);"></span>शुद्ध डायमंड<br>कांच
         </button>
         <button type="button" class="pp-theme-pill" data-pt="ice_sky" onclick="setParchiTheme('ice_sky')">
-          <span class="pp-theme-orb" style="background:linear-gradient(135deg,#FFFFFF,#EFF6FF,#DBEAFE);"></span>हल्का आइस<br>कांच
-        </button>
-        <button type="button" class="pp-theme-pill" data-pt="ivory_champagne" onclick="setParchiTheme('ivory_champagne')">
-          <span class="pp-theme-orb" style="background:linear-gradient(135deg,#FFFFFF,#FEFCE8,#FEF3C7);"></span>हल्का आइवरी<br>शैंपेन
+          <span class="pp-theme-orb" style="background:linear-gradient(135deg,#FFFFFF,#DBEAFE,#93C5FD);"></span>सफायर मिस्ट<br>कांच
         </button>
         <button type="button" class="pp-theme-pill" data-pt="mint_pearl" onclick="setParchiTheme('mint_pearl')">
-          <span class="pp-theme-orb" style="background:linear-gradient(135deg,#FFFFFF,#ECFDF5,#D1FAE5);"></span>हल्का मिंट<br>पर्ल कांच
+          <span class="pp-theme-orb" style="background:linear-gradient(135deg,#FFFFFF,#D1FAE5,#6EE7B7);"></span>जेड पर्ल<br>क्रिस्टल
         </button>
         <button type="button" class="pp-theme-pill" data-pt="rose_blush" onclick="setParchiTheme('rose_blush')">
-          <span class="pp-theme-orb" style="background:linear-gradient(135deg,#FFFFFF,#FDF2F8,#FCE7F3);"></span>हल्का गुलाब<br>मोती कांच
+          <span class="pp-theme-orb" style="background:linear-gradient(135deg,#FFFFFF,#FCE7F3,#F9A8D4);"></span>सैंडलवुड<br>रोज़ कांच
         </button>
       </div>
 
       <div class="pp-studio-lbl" style="margin-top:2px;">
-        <span>🖋 फॉंट बदलें (हर थीम का अपना अलग फॉंट ऑटो-सेट होता है, चाहें तो यहाँ से बदलें)</span>
+        <span>🖋 5 शाही व सुपर-क्लियर फॉंट्स (हर थीम का अपना अलग फॉंट व लेआउट)</span>
       </div>
       <div class="pp-font-rail" id="ppFontRail">
-        <button type="button" class="pp-font-pill active" data-pf="royal_court" onclick="setParchiFont('royal_court')" style="font-family:'Rozha One','Cinzel',serif !important;">👑 शाही कोर्ट</button>
-        <button type="button" class="pp-font-pill" data-pf="khand_8k" onclick="setParchiFont('khand_8k')" style="font-family:'Khand','Sora',sans-serif !important;">⚡ 8K स्विस बोल्ड</button>
-        <button type="button" class="pp-font-pill" data-pf="gotu_palace" onclick="setParchiFont('gotu_palace')" style="font-family:'Gotu','Cormorant Garamond',serif !important;">✨ महल सिल्क</button>
-        <button type="button" class="pp-font-pill" data-pf="baloo_round" onclick="setParchiFont('baloo_round')" style="font-family:'Baloo 2','Sora',sans-serif !important;">🫧 राउंडेड क्रिस्टल</button>
-        <button type="button" class="pp-font-pill" data-pf="amita_sulekh" onclick="setParchiFont('amita_sulekh')" style="font-family:'Amita','Lora',serif !important;">✒️ सुंदर सुलेख</button>
-        <button type="button" class="pp-font-pill" data-pf="yatra_art" onclick="setParchiFont('yatra_art')" style="font-family:'Yatra One','Playfair Display',serif !important;">🎨 कलात्मक शाही</button>
+        <button type="button" class="pp-font-pill active" data-pf="royal_judicial" onclick="setParchiFont('royal_judicial')" style="font-family:'Noto Serif Devanagari','Cinzel',serif !important;">👑 शाही न्याय</button>
+        <button type="button" class="pp-font-pill" data-pf="apple_crystal" onclick="setParchiFont('apple_crystal')" style="font-family:'Noto Sans Devanagari','Plus Jakarta Sans',sans-serif !important;">✨ एप्पल क्रिस्टल</button>
+        <button type="button" class="pp-font-pill" data-pf="swiss_exec" onclick="setParchiFont('swiss_exec')" style="font-family:'Hind','Sora',sans-serif !important;">⚡ स्विस प्रो</button>
+        <button type="button" class="pp-font-pill" data-pf="heritage_serif" onclick="setParchiFont('heritage_serif')" style="font-family:'Eczar','Playfair Display',serif !important;">📜 हेरीटेज कोर्ट</button>
+        <button type="button" class="pp-font-pill" data-pf="soft_pearl" onclick="setParchiFont('soft_pearl')" style="font-family:'Baloo 2','Poppins',sans-serif !important;">🫧 सॉफ्ट पर्ल</button>
       </div>
 
       <div class="pp-res-bar">
-        <button type="button" class="pp-res-btn active" id="ppRes8kBtn" onclick="setParchiQuality('8k')">💎 8K मास्टर (4320×5760 HD)</button>
-        <button type="button" class="pp-res-btn" id="ppRes4kBtn" onclick="setParchiQuality('4k')">⚡ 4K अल्ट्रा-फास्ट (2880×3840)</button>
+        <button type="button" class="pp-res-btn active" id="ppResHdBtn" onclick="setParchiQuality('hd')">⚡ WhatsApp Crystal HD (जीरो-लैग)</button>
+        <button type="button" class="pp-res-btn" id="ppRes4kBtn" onclick="setParchiQuality('4k')">💎 Print Master 4K (दस्तावेज़/प्रिंट)</button>
       </div>
     </div>
 
@@ -1905,9 +1913,12 @@
     <!-- ACTIVE CLIENT 1-CLICK SEND PANEL (ONLY PESHI PARCHI — ZERO TEXT MESSAGE!) -->
     <div class="pp-active-client-panel" id="ppActiveClientPanel"></div>
 
-    <!-- LIVE 8K 3D EMBOSSED CRYSTAL-GLASS PESHI PARCHI PREVIEW -->
-    <img id="ppPreviewImg" class="parchi-preview-img" alt="8K 3D Embossed Transparent Crystal Glass Peshi Parchi" />
-    <div id="ppQualityBadgeLine" style="text-align:center; font-size:0.73rem; font-weight:800; color:var(--primary); margin:-4px 0 9px;">💎 8K Master PNG तैयार — WhatsApp पर ऊपर 'HD' टैप करें या Document रूप में भेजें (0% पिक्सेल लॉस)</div>
+    <!-- FEATHERWEIGHT INSTANT LIVE CRYSTAL-GLASS CANVAS (ZERO HANG ON ANY PHONE!) -->
+    <div class="pp-live-stage">
+      <canvas id="ppLiveCanvas" width="900" height="1200"></canvas>
+      <span class="pp-render-chip" id="ppRenderChip">⚡ Instant Crystal</span>
+    </div>
+    <div id="ppQualityBadgeLine" style="text-align:center; font-size:0.73rem; font-weight:800; color:var(--primary); margin:-4px 0 9px;">⚡ WhatsApp Crystal HD (1500×2000) — हर मोबाइल पर तुरंत खुलती है और WhatsApp पर 100% चमकदार दिखती है</div>
 
     <!-- QUICK UTILITIES -->
     <div class="row" style="margin-bottom:10px;">
@@ -2461,6 +2472,26 @@
   </div>
 </div>
 
+<!-- ==================== v49 POCKET COURT CAUSE-LIST SHEET MODAL (PRINT / PDF / WA) ==================== -->
+<div class="modal-bg no-print" id="courtSheetModal">
+  <div class="modal-box" style="max-width:680px; max-height:94vh;">
+    <div class="card-head" style="margin-bottom:8px;">
+      <h2>🖨 पॉकेट कोर्ट कोज़-लिस्ट शीट (Courtroom Ready)</h2>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('courtSheetModal')">✕ बंद करें</button>
+    </div>
+    <div class="seg-bar no-print" style="margin-bottom:10px;">
+      <button type="button" class="seg-btn active" id="csSheetTodayBtn" onclick="renderPocketCourtSheet('today')">📅 आज की कोज़-लिस्ट</button>
+      <button type="button" class="seg-btn" id="csSheetTmrwBtn" onclick="renderPocketCourtSheet('tomorrow')">📆 कल की कोज़-लिस्ट</button>
+      <button type="button" class="seg-btn" id="csSheetWeekBtn" onclick="renderPocketCourtSheet('week')">🗓 आगामी 7 दिन</button>
+    </div>
+    <div id="courtSheetPaper" class="court-sheet-paper"></div>
+    <div class="row no-print" style="margin-top:12px;">
+      <button type="button" class="btn btn-primary btn-sm" onclick="printPocketCourtSheet()">🖨 प्रिंट / PDF सेव करें</button>
+      <button type="button" class="btn btn-wa btn-sm" onclick="sharePocketCourtSheetWA()">📲 WhatsApp (मुंशी / जूनियर)</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-bg center no-print" id="exitConfirmModal">
   <div class="modal-box" style="text-align:center;">
     <div style="color:var(--primary); margin-bottom:8px;"><svg class="ico-svg lg" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M8 21h8"/><path d="M5 7l-2.5 6a3 3 0 0 0 5 0L5 7z"/><path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7z"/></svg></div>
@@ -2482,6 +2513,6 @@
   <button onclick="openTab('settings', this)"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
 </nav>
 
-<script src="app.js?v=48"></script>
+<script src="app.js?v=49"></script>
 </body>
 </html>

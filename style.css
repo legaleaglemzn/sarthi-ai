@@ -3759,3 +3759,136 @@ body.indep-chamber #tab-settings .footer-brand {
   border: 2.5px solid rgba(255, 255, 255, 0.98) !important;
   box-shadow: 0 22px 54px rgba(15, 35, 75, 0.18), 0 0 0 1px rgba(147, 197, 253, 0.45) !important;
 }
+
+
+/* ==================== v49 LIVING LEGEND — ZERO-LAG 60FPS BUDGET-PHONE GLASS ENGINE ==================== */
+/* Replace GPU-heavy animated filter:blur(68px) with zero-cost pure soft radial gradients (60fps even on 2GB RAM!) */
+.aurora-orb {
+  filter: none !important;
+  opacity: 0.68 !important;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+.aurora-orb.o1 {
+  width: 420px; height: 420px;
+  background: radial-gradient(circle, var(--orb-1) 0%, transparent 70%) !important;
+}
+.aurora-orb.o2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, var(--orb-2) 0%, transparent 70%) !important;
+}
+.aurora-orb.o3 {
+  width: 340px; height: 340px;
+  background: radial-gradient(circle, var(--orb-1) 0%, transparent 70%) !important;
+}
+/* Crisp, lightweight 10px optical blur on top surfaces only; remove redundant blur on every list row! */
+.card, .kpi-box, .cmd-telemetry-bar, .home-mode-bar, header, nav {
+  backdrop-filter: blur(10px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(165%) !important;
+}
+.intl-row-wrap, .day-group-block, .modal-box {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.card {
+  contain: layout style;
+}
+html.lite-gpu .card, html.lite-gpu .kpi-box {
+  backdrop-filter: blur(6px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(6px) saturate(135%) !important;
+}
+html.lite-gpu .aurora-orb.o3, html.lite-gpu #advBg3dCanvas {
+  display: none !important;
+}
+
+/* VIP Pinned Case Star, Statutory Bail Custody Guard & Client Arrived Badge */
+.pin-star-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--muted);
+  border-radius: 9px;
+  width: 28px; height: 28px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 0.80rem; cursor: pointer; padding: 0;
+}
+.pin-star-btn.pinned {
+  background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+  border-color: #D97706;
+  color: #B45309;
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.22);
+}
+.custody-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 8px; border-radius: 99px;
+  font-size: 0.72rem; font-weight: 800;
+  background: var(--warn-bg); color: var(--warn-text);
+  border: 1px solid var(--warn-border);
+}
+.custody-pill.urgent {
+  background: var(--err-bg); color: var(--danger);
+  border-color: var(--err-border);
+}
+.arrived-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 8px; border-radius: 99px;
+  font-size: 0.72rem; font-weight: 800;
+  background: var(--ok-bg); color: var(--ok-text);
+  border: 1px solid var(--ok);
+}
+
+/* Pocket Printable Court Cause-List Sheet Modal */
+.court-sheet-paper {
+  background: #FFFFFF;
+  color: #0F172A;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 16px;
+  padding: 14px;
+  font-size: 0.82rem;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+.court-sheet-tbl {
+  width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.78rem;
+}
+.court-sheet-tbl th, .court-sheet-tbl td {
+  border: 1px solid #CBD5E1; padding: 6px 7px; text-align: left; vertical-align: top;
+}
+.court-sheet-tbl th {
+  background: #EEF2FF; color: #1E3A8A; font-weight: 800;
+}
+
+/* Featherweight Peshi Parchi Live Canvas Container (Instant <50ms Render!) */
+.pp-live-stage {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  margin: 0 auto 12px;
+  border-radius: 30px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 16px 38px rgba(15, 35, 75, 0.14);
+  background: #F6F7FA;
+}
+.pp-live-stage canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.pp-render-chip {
+  position: absolute;
+  top: 10px; right: 12px;
+  background: rgba(255, 255, 255, 0.86);
+  color: #047857;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: 99px;
+  padding: 2px 9px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  pointer-events: none;
+}
+
+@media print {
+  body.printing-court-sheet > *:not(#courtSheetModal) { display: none !important; }
+  body.printing-court-sheet #courtSheetModal { position: static !important; background: #FFFFFF !important; display: block !important; }
+  body.printing-court-sheet .court-sheet-paper { max-height: none !important; overflow: visible !important; border: none !important; padding: 0 !important; }
+}

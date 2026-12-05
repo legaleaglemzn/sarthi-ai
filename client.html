@@ -47,7 +47,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Amita:wght@400;700&family=Baloo+2:wght@500;600;700;800&family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Eczar:wght@500;600;700;800&family=Gotu&family=Kalam:wght@400;700&family=Khand:wght@500;600;700&family=Laila:wght@500;600;700&family=Lora:wght@500;600;700&family=Modak&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700;800&family=Quicksand:wght@500;600;700&family=Rajdhani:wght@500;600;700&family=Rozha+One&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&family=Tiro+Devanagari+Hindi:ital@0;1&family=Yatra+One&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@600;700;800&family=Hind:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Amita:wght@400;700&family=Baloo+2:wght@500;600;700;800&family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Eczar:wght@500;600;700;800&family=Gotu&family=Kalam:wght@400;700&family=Khand:wght@500;600;700&family=Laila:wght@500;600;700&family=Lora:wght@500;600;700&family=Modak&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700;800&family=Quicksand:wght@500;600;700&family=Rajdhani:wght@500;600;700&family=Rozha+One&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&family=Tiro+Devanagari+Hindi:ital@0;1&family=Yatra+One&display=swap" rel="stylesheet" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>राजवर्धन एंड एसोसिएट्स — अधिकृत VIP केस पोर्टल</title>
 <style>
@@ -1664,7 +1664,7 @@ function isStandaloneMode() {
   return Boolean(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true);
 }
 
-const RUNNING_PORTAL_VERSION = 48;
+const RUNNING_PORTAL_VERSION = 49;
 let _cSwReloaded = false;
 async function checkForSilentAppUpdate(isResume = false) {
   if (_cSwReloaded || !navigator.onLine) return;
@@ -2110,7 +2110,7 @@ function openHearingSlip() {
   const signName = /advocate/i.test(advNameEn) ? advNameEn.replace(/^Adv\.?\s*/i, '') : `${advNameEn.replace(/^Adv\.?\s*/i, '')}, Advocate`;
 
   document.getElementById('slipPaperBody').innerHTML = `
-    <div class="slip-cut-guide cyber-slip pt-${esc(d.parchiTheme || 'pure_white')}">
+    <div class="slip-cut-guide cyber-slip pt-${esc(d.parchiTheme || 'ivory_champagne')}">
       <div class="slip-cut-note">✦ 8K 3D EMBOSSED CRYSTAL-GLASS HEARING PASS • Quarter-A4 Print Ready</div>
       <div class="slip-card">
         <div class="slip-top-band">
@@ -2177,7 +2177,8 @@ function openHearingSlip() {
     </div>
 
     <div class="row no-print" style="margin-top:12px;">
-      <button type="button" class="btn btn-royal" onclick="printHearingSlip()">🖨 प्रिंट / PDF सेव करें</button>
+      <button type="button" class="btn btn-royal" onclick="downloadClientSlipPng()">📥 HD फोटो सेव</button>
+      <button type="button" class="btn btn-pearl" onclick="printHearingSlip()">🖨 प्रिंट / PDF</button>
       <button type="button" class="btn btn-glass" onclick="closeHearingSlip()">बंद करें</button>
     </div>`;
 
@@ -2934,6 +2935,7 @@ function renderClientPortal() {
         <button type="button" class="btn btn-wa" style="min-height:39px; font-size:0.81rem;" onclick="sendAttendanceRSVP('coming')">${T('rsvpComing')}</button>
         <button type="button" class="btn btn-glass" style="min-height:39px; font-size:0.81rem; border-color:rgba(251,113,133,0.55); color:#BE123C;" onclick="sendAttendanceRSVP('absent')">${T('rsvpAbsent')}</button>
       </div>
+      ${remDays <= 1 ? `<button type="button" class="btn btn-royal" style="width:100%; margin-top:8px; min-height:40px; font-size:0.82rem;" onclick="sendClientArrivedCheckIn()">📍 मैं कोर्ट / चैंबर पहुँच गया हूँ (अधिवक्ता को सूचित करें)</button>` : ''}
     </div>`;
   }
 
@@ -3357,6 +3359,134 @@ function bindClient3DAnimations() {
   }
 }
 
+
+// ==================== v49 CLIENT PORTAL: LIVE ARRIVAL CHECK-IN, 1-TAP HD PARCHI PNG & NATIVE BACK BUTTON ====================
+async function sendClientArrivedCheckIn() {
+  const c = getActiveCase(); if (!c) return;
+  const who = (document.getElementById('partyNameInput')?.value || getSavedPartyName(c) || c.person || 'पक्षकार').trim();
+  const creds = await getCaseCryptoCredentials(c);
+  const ev = {
+    id: 'arr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+    type: 'client_arrived',
+    hearingDate: fmtIso(new Date()),
+    party: who,
+    place: 'कोर्ट / चैंबर',
+    at: new Date().toISOString()
+  };
+  if (creds.channelId && creds.encKey) {
+    try {
+      const cipher = await e2eEncryptObj(ev, creds.encKey);
+      await fetch(`${RELAY_BASE}/${encodeURIComponent(creds.channelId + '_a')}`, { method: 'POST', body: cipher });
+    } catch (e) {}
+  }
+  showClientToast(clientLang === 'en' ? '✔ Arrival Check-In sent to your Advocate!' : '✔ आपके कोर्ट पहुँचने की लाइव सूचना अधिवक्ता महोदय को भेज दी गई!');
+}
+
+function downloadClientSlipPng() {
+  const d = getActiveCase(); if (!d) return;
+  const W = 1200, H = 1600;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d'); if (!ctx) return;
+  const dObj = parseD(d.date);
+  const thKey = d.parchiTheme || 'ivory_champagne';
+  const pals = {
+    ivory_champagne: { bg1: '#FFFBF0', bg2: '#F2E5C9', rim: '#D4AF6A', ink: '#231405', acc: '#854D0E' },
+    pure_white:      { bg1: '#F8FAFD', bg2: '#E2EAF4', rim: '#BAC8DA', ink: '#0F172A', acc: '#1E3A8A' },
+    ice_sky:         { bg1: '#F5FAFF', bg2: '#D8EAFC', rim: '#93C5FD', ink: '#0A1E38', acc: '#0369A1' },
+    mint_pearl:      { bg1: '#F4FCF9', bg2: '#D6F0E5', rim: '#86DCBE', ink: '#062B22', acc: '#047857' },
+    rose_blush:      { bg1: '#FFF7FA', bg2: '#F2DFE8', rim: '#ECB6D0', ink: '#2D0A1C', acc: '#9D174D' }
+  };
+  const P = pals[thKey] || pals.ivory_champagne;
+  const rr = (x, y, w, h, r) => {
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  };
+  const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, P.bg1); g.addColorStop(1, P.bg2);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // Glass card
+  rr(42, 42, W - 84, H - 84, 60); ctx.fillStyle = 'rgba(255,255,255,0.68)'; ctx.fill();
+  ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 5; ctx.stroke();
+  rr(52, 52, W - 104, H - 104, 52); ctx.strokeStyle = P.rim; ctx.lineWidth = 2; ctx.stroke();
+  // Header
+  ctx.textAlign = 'center'; ctx.fillStyle = P.acc; ctx.font = '800 36px Georgia, serif';
+  ctx.fillText(portalFirmEn(d).toUpperCase(), W / 2, 132);
+  ctx.fillStyle = P.ink; ctx.font = '700 22px sans-serif';
+  ctx.fillText('✦ अधिकृत पेशी पर्ची • OFFICIAL HEARING PASS ✦', W / 2, 174);
+  // Date capsule
+  rr(86, 212, 240, 220, 44); ctx.fillStyle = 'rgba(255,255,255,0.86)'; ctx.fill(); ctx.strokeStyle = P.rim; ctx.lineWidth = 2.5; ctx.stroke();
+  ctx.fillStyle = P.acc; ctx.font = '800 24px sans-serif'; ctx.fillText(`${HI_MONTHS[dObj.getMonth()]} ${dObj.getFullYear()}`, 206, 260);
+  ctx.fillStyle = P.ink; ctx.font = '800 96px Georgia, serif'; ctx.fillText(String(dObj.getDate()), 206, 356);
+  ctx.fillStyle = P.acc; ctx.font = '800 24px sans-serif'; ctx.fillText(HI_DAYS[dObj.getDay()], 206, 404);
+  // Title
+  ctx.textAlign = 'left'; ctx.fillStyle = P.acc; ctx.font = '800 20px sans-serif'; ctx.fillText('मुकदमा शीर्षक (CASE TITLE)', 358, 258);
+  ctx.fillStyle = P.ink; ctx.font = '800 38px sans-serif'; ctx.fillText(String(d.title || 'Court Case').slice(0, 32), 358, 314);
+  ctx.fillStyle = P.acc; ctx.font = '800 24px sans-serif'; ctx.fillText('⏰ चैंबर समय: प्रातः 10:30 बजे', 358, 368);
+  ctx.fillStyle = P.ink; ctx.font = '700 22px sans-serif'; ctx.fillText('📅 ' + niceHindiD(d.date), 358, 412);
+  // Specs
+  const rows = [
+    ['माननीय न्यायालय', d.court || '-'],
+    ['मुकदमा सं. / CNR', d.caseNo || '-'],
+    ['संबंधित धारा', d.section || 'पत्रावली अनुसार'],
+    ['थाना व अपराध सं.', [d.policeStation, d.crimeNo ? 'Cr. ' + d.crimeNo : ''].filter(Boolean).join(' • ') || '-'],
+    ['वर्तमान स्तर', d.stage || 'पेशी'],
+    ['पक्षकार', getSavedPartyName(d) || d.person || '-']
+  ];
+  let sy = 472;
+  for (let i = 0; i < rows.length; i += 2) {
+    for (let c = 0; c < 2; c++) {
+      const bx = c === 0 ? 86 : 614, bw = 500;
+      rr(bx, sy, bw, 130, 32); ctx.fillStyle = 'rgba(255,255,255,0.82)'; ctx.fill(); ctx.strokeStyle = P.rim; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = P.acc; ctx.font = '800 19px sans-serif'; ctx.fillText(rows[i + c][0], bx + 26, sy + 44);
+      ctx.fillStyle = P.ink; ctx.font = '800 27px sans-serif'; ctx.fillText(String(rows[i + c][1]).slice(0, 28), bx + 26, sy + 96);
+    }
+    sy += 150;
+  }
+  // Instructions & Digital Signature
+  rr(86, sy + 10, W - 172, 190, 34); ctx.fillStyle = 'rgba(255,255,255,0.82)'; ctx.fill(); ctx.strokeStyle = P.rim; ctx.stroke();
+  ctx.fillStyle = P.acc; ctx.font = '800 22px sans-serif'; ctx.fillText('अनिवार्य निर्देश:', 118, sy + 52);
+  ctx.fillStyle = P.ink; ctx.font = '700 22px sans-serif';
+  ctx.fillText('1. चैंबर पर प्रातः 10:30 बजे से पूर्व उपस्थित हों।', 118, sy + 96);
+  ctx.fillText('2. अपना मूल आधार कार्ड व केस के कागजात साथ लाएँ।', 118, sy + 136);
+  ctx.fillText('3. तारीख से 1 दिन पूर्व अधिवक्ता महोदय से पुष्टि कर लें।', 118, sy + 176);
+
+  rr(86, H - 270, W - 172, 180, 38); ctx.fillStyle = 'rgba(236,253,245,0.84)'; ctx.fill(); ctx.strokeStyle = '#10B981'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = '#047857'; ctx.font = '800 22px sans-serif'; ctx.fillText('✔ DIGITALLY VERIFIED HEARING PASS', 120, H - 220);
+  ctx.fillStyle = P.ink; ctx.font = '800 30px Georgia, serif'; ctx.fillText(`Digitally Signed by ${d.advName || 'Adv. Ankur S. Rajvardhan'}`, 120, H - 172);
+  ctx.fillStyle = P.acc; ctx.font = '700 20px sans-serif'; ctx.fillText(`कार्यालय: ${portalOfficeHi(d).slice(0, 62)}`, 120, H - 122);
+
+  if (cv.toBlob) {
+    cv.toBlob((blob) => {
+      if (!blob) return;
+      const u = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = u;
+      a.download = `Peshi_Parchi_${String(d.date || 'Hearing')}.png`; a.click();
+      setTimeout(() => URL.revokeObjectURL(u), 3000);
+      showClientToast('✔ क्रिस्टल पेशी पर्ची आपकी गैलरी में सेव हो गई!');
+    }, 'image/png');
+  }
+}
+
+// Native Back-Button Handling for Client Portal Overlays (Never kicks client out when closing Peshi Parchi or Fee Receipt!)
+(function initClientBackGuard() {
+  try {
+    history.pushState({ cliSentinel: true }, '');
+    window.addEventListener('popstate', () => {
+      const slip = document.getElementById('slipOverlay');
+      const rcpt = document.getElementById('rcptOverlay');
+      if (slip && slip.classList.contains('open')) {
+        closeHearingSlip();
+        history.pushState({ cliSentinel: true }, '');
+        return;
+      }
+      if (rcpt && rcpt.classList.contains('open')) {
+        closeOfficialFeeReceipt();
+        history.pushState({ cliSentinel: true }, '');
+        return;
+      }
+    });
+  } catch (e) {}
+})();
+
 // ==================== 6. INITIALIZE CLIENT PORTAL (100% BULLETPROOF PWA RESTORE!) ====================
 (async function initClientApp() {
   const qs = new URLSearchParams(location.search);
@@ -3404,7 +3534,7 @@ function bindClient3DAnimations() {
         const uStr = cloudParams.user ? `&u=${encodeURIComponent(cloudParams.user)}` : '';
         const cStr = cloudParams.channelId ? `&c=${encodeURIComponent(cloudParams.channelId)}` : '';
         const kStr = cloudParams.encKey ? `#k=${encodeURIComponent(cloudParams.encKey)}` : '';
-        history.replaceState({}, '', `client.html?v=48&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
+        history.replaceState({}, '', `client.html?v=49&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
       } catch (e) {}
       await fetchLiveCloudCase(false);
       connectRealTimePushStream();
