@@ -1214,6 +1214,41 @@
     border: 1.6px solid rgba(255, 255, 255, 0.98) !important;
     border-radius: 22px !important;
   }
+
+  /* ==================== v47 5-THEME 3D EMBOSSED TRANSPARENT CRYSTAL GLASS PESHI PARCHI (CLIENT PORTAL) ==================== */
+  .slip-cut-guide.cyber-slip { border-radius: 38px !important; padding: 14px !important; }
+  .slip-card { border-radius: 32px !important; }
+  .slip-top-band, .slip-hero-row, .slip-inst-box, .slip-dsig-box, .slip-foot {
+    border-radius: 26px !important;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08), inset 0 2px 0 rgba(255,255,255,0.96), inset 0 -2px 4px rgba(15,23,42,0.06) !important;
+  }
+  .slip-cell {
+    border-radius: 22px !important;
+    box-shadow: 0 5px 14px rgba(15,23,42,0.06), inset 0 1.5px 0 rgba(255,255,255,0.95) !important;
+  }
+  .slip-date-monolith {
+    border-radius: 26px !important;
+    box-shadow: 0 10px 22px rgba(15,23,42,0.10), inset 0 2px 0 #FFFFFF, inset 0 -2px 5px rgba(15,23,42,0.08) !important;
+  }
+  .slip-case-name, .slip-date-d, .slip-firm-en {
+    text-shadow: 0 2px 4px rgba(15, 23, 42, 0.14), 0 -1px 0 rgba(255, 255, 255, 0.92);
+  }
+  .slip-cut-guide.pt-diamond {
+    background: radial-gradient(circle at 12% 10%, rgba(125,211,252,0.62) 0%, transparent 48%), radial-gradient(circle at 88% 85%, rgba(165,180,252,0.58) 0%, transparent 48%), linear-gradient(145deg, rgba(240,249,255,0.55), rgba(224,242,254,0.36)) !important;
+  }
+  .slip-cut-guide.pt-pearl_gold {
+    background: radial-gradient(circle at 12% 10%, rgba(253,224,139,0.65) 0%, transparent 48%), radial-gradient(circle at 88% 85%, rgba(254,215,170,0.60) 0%, transparent 48%), linear-gradient(145deg, rgba(255,252,244,0.58), rgba(254,243,199,0.36)) !important;
+  }
+  .slip-cut-guide.pt-rose_quartz {
+    background: radial-gradient(circle at 12% 10%, rgba(251,207,232,0.68) 0%, transparent 48%), radial-gradient(circle at 88% 85%, rgba(233,213,255,0.60) 0%, transparent 48%), linear-gradient(145deg, rgba(255,246,251,0.58), rgba(252,231,243,0.38)) !important;
+  }
+  .slip-cut-guide.pt-emerald_dew {
+    background: radial-gradient(circle at 12% 10%, rgba(167,243,208,0.66) 0%, transparent 48%), radial-gradient(circle at 88% 85%, rgba(165,243,252,0.60) 0%, transparent 48%), linear-gradient(145deg, rgba(242,253,249,0.58), rgba(209,250,229,0.36)) !important;
+  }
+  .slip-cut-guide.pt-lavender_opal {
+    background: radial-gradient(circle at 12% 10%, rgba(221,214,254,0.68) 0%, transparent 48%), radial-gradient(circle at 88% 85%, rgba(251,207,232,0.60) 0%, transparent 48%), linear-gradient(145deg, rgba(250,247,255,0.58), rgba(237,233,254,0.38)) !important;
+  }
+
 </style>
 </head>
 <body>
@@ -1611,7 +1646,7 @@ function isStandaloneMode() {
   return Boolean(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true);
 }
 
-const RUNNING_PORTAL_VERSION = 46;
+const RUNNING_PORTAL_VERSION = 47;
 let _cSwReloaded = false;
 async function checkForSilentAppUpdate(isResume = false) {
   if (_cSwReloaded || !navigator.onLine) return;
@@ -2057,8 +2092,8 @@ function openHearingSlip() {
   const signName = /advocate/i.test(advNameEn) ? advNameEn.replace(/^Adv\.?\s*/i, '') : `${advNameEn.replace(/^Adv\.?\s*/i, '')}, Advocate`;
 
   document.getElementById('slipPaperBody').innerHTML = `
-    <div class="slip-cut-guide cyber-slip">
-      <div class="slip-cut-note">✦ 4K CRYSTAL-GLASS HEARING PASS • Quarter-A4 Print Ready</div>
+    <div class="slip-cut-guide cyber-slip pt-${esc(d.parchiTheme || 'diamond')}">
+      <div class="slip-cut-note">✦ 8K 3D EMBOSSED CRYSTAL-GLASS HEARING PASS • Quarter-A4 Print Ready</div>
       <div class="slip-card">
         <div class="slip-top-band">
           <div style="display:flex; align-items:center; gap:7px; min-width:0;">
@@ -3351,7 +3386,7 @@ function bindClient3DAnimations() {
         const uStr = cloudParams.user ? `&u=${encodeURIComponent(cloudParams.user)}` : '';
         const cStr = cloudParams.channelId ? `&c=${encodeURIComponent(cloudParams.channelId)}` : '';
         const kStr = cloudParams.encKey ? `#k=${encodeURIComponent(cloudParams.encKey)}` : '';
-        history.replaceState({}, '', `client.html?v=46&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
+        history.replaceState({}, '', `client.html?v=47&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
       } catch (e) {}
       await fetchLiveCloudCase(false);
       connectRealTimePushStream();

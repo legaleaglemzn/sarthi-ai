@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v46.0 — CA-GRADE CHAMBER ACCOUNTING, KHARCHA PRAPTI INCOME & MONTHLY/FY ENGINE)
+   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v47.0 — 8K 3D EMBOSSED CRYSTAL-GLASS PESHI PARCHI STUDIO (5 LIGHT THEMES & 6 SPECIAL FONTS))
    Creation Of Rajvardhan And Associates
    - Step A: 3D Tilt/Gyro, 180° 3D Flip Visiting Cards (4 Designs + vCard QR),
              Soft Haptics, UPI QR in Statements, 1-Tap Court Drafts & Vakalatnama,
@@ -186,6 +186,9 @@ const _oldThemeMap = { ivory: 'arctic', jade: 'champagne', obsidian: 'quantum', 
 if (_oldThemeMap[settings.theme]) settings.theme = _oldThemeMap[settings.theme];
 if (!['arctic', 'champagne', 'midnight', 'quantum', 'nebula'].includes(settings.theme)) settings.theme = 'quantum';
 if (!settings.fontFamily || !['rajdhani','rozha','yatra','kalam','gotu','amita','modak','laila','eczar','khand'].includes(settings.fontFamily)) settings.fontFamily = 'rajdhani';
+if (!settings.parchiTheme || !['diamond','pearl_gold','rose_quartz','emerald_dew','lavender_opal'].includes(settings.parchiTheme)) settings.parchiTheme = 'diamond';
+if (!settings.parchiFont || !['royal_court','yatra_art','amita_sulekh','gotu_palace','baloo_round','khand_8k'].includes(settings.parchiFont)) settings.parchiFont = 'royal_court';
+if (!settings.parchiQuality || !['8k','4k'].includes(settings.parchiQuality)) settings.parchiQuality = '8k';
 if (typeof settings.smartTyping !== 'boolean') settings.smartTyping = true;
 if (typeof settings.waWebhookUrl !== 'string') settings.waWebhookUrl = '';
 if (!settings.landConfig || typeof settings.landConfig !== 'object') settings.landConfig = { kacchaSqm: 843.09, kacchaInputVal: 843.09, kacchaInputUnit: 'sqm', puccaRatio: 3, biswaPerBigha: 20, biswansiPerBiswa: 20, gathaInches: 99 };
@@ -364,12 +367,12 @@ const FEATURE_HELP_HINDI = {
     ]
   },
   peshi_parchi: {
-    title: '🎫 वर्ल्ड-क्लास क्रिस्टल-ग्लास पेशी पर्ची',
-    what: 'कांच जैसी अल्ट्रा-ट्रांसपेरेंट लाइट पैलेस-ग्लास डिज़ाइन में डिजिटल हस्ताक्षरित पेशी पर्ची बनाती है, जिसे आप 1 टैप में प्रत्येक क्लाइंट को बिना किसी अतिरिक्त टेक्स्ट मैसेज के सीधे WhatsApp कर सकते हैं।',
+    title: '💎 8K 3D इम्बोस क्रिस्टल कांच पेशी पर्ची स्टूडियो',
+    what: '5 अल्ट्रा-लग्ज़री लाइट क्रिस्टल कांच थीम्स, 6 स्पेशल आकर्षक फॉंट्स, 100% राउंडेड कोने और 3D इम्बोस इफ़ेक्ट के साथ 8K (4320×5760) क्वालिटी में डिजिटल हस्ताक्षरित पेशी पर्ची बनाती है।',
     steps: [
-      'ऊपर दिए क्लाइंट टैब से जिस पक्षकार को पर्ची भेजनी है उसे चुनें।',
-      '"🎫 केवल पेशी पर्ची भेजें" दबाएँ — सिर्फ़ 4K क्रिस्टल ग्लास पर्ची की इमेज शेयर होगी।',
-      'क्लाइंट पोर्टल वाले फोन पर नोटिफिकेशन भेजने हेतु "🔔 पोर्टल फोन पर पुश" दबाएँ।'
+      'ऊपर 5 लाइट कांच थीम (डायमंड, शाही पर्ल गोल्ड, गुलाब क्वार्ट्ज़, एमरल्ड मिंट, लैवेंडर ओपल) और 6 स्पेशल फॉंट्स में से अपनी पसंद चुनें।',
+      '8K मास्टर (4320×5760) या 4K अल्ट्रा-फास्ट चुनकर हर क्लाइंट के अलग टैब से सीधे WhatsApp भेजें।',
+      'WhatsApp पर 0% पिक्सेल लॉस हेतु सेंड स्क्रीन पर ऊपर "HD" टैप करें या "💎 8K PNG सेव" करके Document रूप में भेजें।'
     ]
   },
   bare_acts: {
@@ -435,7 +438,7 @@ const FEATURE_HELP_HINDI = {
   }
 };
 
-const GOOGLE_DRIVE_APPS_SCRIPT_CODE = `// ASR Smart Junior v46 — Error-Free Personal Google Drive Auto-Backup, Live Ping & 1-Click Restore
+const GOOGLE_DRIVE_APPS_SCRIPT_CODE = `// ASR Smart Junior v47 — Error-Free Personal Google Drive Auto-Backup, Live Ping & 1-Click Restore
 // Steps: script.google.com -> New Project -> Paste -> Deploy -> New deployment -> Web app
 // Execute as: Me (स्वयं) | Who has access: Anyone (कोई भी) -> Deploy -> Copy /exec URL
 function getBackupFolder_() {
@@ -1339,7 +1342,7 @@ function stayInApp() { document.getElementById('exitConfirmModal').classList.rem
 function confirmExitApp() { allowRealExit = true; document.getElementById('exitConfirmModal').classList.remove('open'); history.go(-2); setTimeout(() => window.close(), 150); }
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 46;
+const RUNNING_APP_VERSION = 47;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -1950,6 +1953,7 @@ async function buildClientCaseItem(t, overrideEncKey = null) {
     isIndependent: isIndependentChamber(),
     firm: getActiveFirmEn(),
     fontFamily: settings.fontFamily || 'poppins',
+    parchiTheme: settings.parchiTheme || 'diamond',
     advName: getActiveAdvName(),
     advRole: settings.vcRole || 'Criminal, Civil & Revenue Law Specialist',
     advPhone: settings.vcPhone || '',
@@ -2505,7 +2509,7 @@ async function rebuildClientShareLink() {
     const selIds = getSelectedPortfolioCaseIds(t);
     if (isCloudConfigured() && pf && pf.gistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=46&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      url = `${base}client.html?v=47&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portal (${selIds.length} मुकदमे एक जगह):</b> क्लाइंट को एक ही लिंक में अपने सभी <b>${selIds.length} चुने हुए मुकदमे</b> (तारीख, धारा, थाना, अपराध सं. व फीस सहित) लाइव दिखेंगे।</div>`;
     } else {
       const items = [];
@@ -2515,19 +2519,19 @@ async function rebuildClientShareLink() {
       }
       const snap = encodeBase64Utf8(JSON.stringify({ isPortfolio: true, pin: t.clientPin || '', isIndependent: isIndependentChamber(),
     firm: getActiveFirmEn(), advName: settings.vcAdvName, advRole: settings.vcRole, advPhone: settings.vcPhone, advAddr: settings.vcAddr, upi: (settings.vcUpi || '').trim(), cases: items }));
-      url = `${base}client.html?v=46#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=47#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-violet" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Link (${selIds.length} मुकदमे):</b> ${isCloudConfigured() ? 'लाइव पोर्टल सेव हो रहा है...' : 'ऑटो-अपडेट हेतु Settings → Admin Vault में Cloud Sync चालू करें।'}</div>`;
     }
   } else {
     const pCnt = getCasePartiesList(t).length;
     if (isCloudConfigured() && t.clientGistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=46&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      url = `${base}client.html?v=47&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>`;
     } else {
       const payload = await buildClientCaseItem(t);
       const snap = encodeBase64Utf8(JSON.stringify(payload));
-      url = `${base}client.html?v=46#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=47#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-blue" style="padding:10px 13px; font-size:0.84rem;"><b>${isCloudConfigured() ? 'Live लिंक तैयार हो रहा है...' : 'Instant Mode Active (Single Case)'}</b></div>`;
     }
   }
@@ -2659,7 +2663,7 @@ function renderPortfolioManagerList() {
     const validCases = pf.caseIds.map(id => tasks.find(x => x.id === Number(id))).filter(Boolean);
     if (!validCases.length) return '';
     const firstId = validCases[0].id;
-    const liveUrl = pf.gistId ? `${base}client.html?v=46&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
+    const liveUrl = pf.gistId ? `${base}client.html?v=47&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
     return `<div class="item-card today" style="padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
         <b>${escapeHtml(pf.label || validCases[0].person || validCases[0].title)}</b>
@@ -4113,7 +4117,7 @@ async function forceRefreshAppCache() {
       await Promise.all(regs.map(r => r.unregister()));
     }
   } catch (e) {}
-  setTimeout(() => { location.replace(location.pathname + '?v=46&r=' + Date.now()); }, 250);
+  setTimeout(() => { location.replace(location.pathname + '?v=47&r=' + Date.now()); }, 250);
 }
 
 // SELF-HEALING CHAT SHEET UPGRADER (v41 — ANDROID IME-SAFE, ZERO VANISHING MESSAGES!)
@@ -4125,7 +4129,7 @@ function ensureV35ChatSheetDOM() {
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v46</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v47</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -4134,7 +4138,7 @@ function ensureV35ChatSheetDOM() {
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Local Senior Engine v46: ON</span>
+      <span id="aiBrainBadge">⚡ Local Senior Engine v47: ON</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -4154,7 +4158,7 @@ function ensureV35ChatSheetDOM() {
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..."></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v46 तैयार है (Offline Senior Engine + Cloud AI).</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v47 तैयार है (Offline Senior Engine + Cloud AI).</div>
     </div>
   </div>`;
 
@@ -4208,8 +4212,8 @@ function updateAiBrainBadge() {
   if (cleanKey(settings.groqKey)) engines.push('Groq');
   if (cleanKey(settings.orKey)) engines.push('DeepSeek');
   el.textContent = engines.length
-    ? `⚡ v46 Local + ☁ ${engines.join(' + ')} (Active)`
-    : `⚡ v46 Local Senior AI: ON (Cloud हेतु ⚙ AI Key)`;
+    ? `⚡ v47 Local + ☁ ${engines.join(' + ')} (Active)`
+    : `⚡ v47 Local Senior AI: ON (Cloud हेतु ⚙ AI Key)`;
 }
 
 function syncChatSheetViewportHeight() {
@@ -4300,7 +4304,7 @@ async function runAiQuickSelfTest() {
 
   chatHistory.push({ role: 'user', html: '🧪 Test AI System', plain: 'Test AI System' });
   const report = [
-    `<b>🧪 ASR Smart Junior v46 लाइव जाँच रिपोर्ट:</b>`,
+    `<b>🧪 ASR Smart Junior v47 लाइव जाँच रिपोर्ट:</b>`,
     `• Local Chamber Engine: <b style="color:var(--ok);">✔ सक्रिय (${tasks.length} केस, ${feeLedger.length} फीस खाते, ${expenseLedger.length} एक्सपेंस, ${cashbook.length} कैशबुक)</b>`,
     `• BNS→IPC & BNSS→CrPC One-Way Engine: <b style="color:var(--ok);">✔ सक्रिय (${SECTION_CONVERTER.length} धाराएँ)</b>`,
     `• Google Gemini Key: ${hasG ? `<b style="color:var(--ok);">✔ सेव है (${escapeHtml(getActiveGoogleModel())})</b>` : `<b style="color:var(--danger);">✖ खाली (Settings → AI Key में डालें)</b>`}`,
@@ -4319,7 +4323,7 @@ async function runAiQuickSelfTest() {
   chatHistory.push({ role: 'bot', html: report.join('<br>'), plain: 'AI Self-Test Report' });
   storeSet('sarthi_v3_chat', chatHistory);
   renderChatHistory();
-  if (st) st.textContent = 'जाँच पूर्ण (v46).';
+  if (st) st.textContent = 'जाँच पूर्ण (v47).';
 }
 
 // ==================== 11B. ULTRA-SMOOTH INSTANT JUMP-TO-TOP SEARCH ENGINE (ZERO BUTTON NEEDED!) ====================
@@ -7168,7 +7172,7 @@ function renderChatHistory() {
   if (!box) return;
   if (!Array.isArray(chatHistory)) chatHistory = [];
   if (!chatHistory.length) {
-    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior v46 (Local Senior + Cloud AI)</b> तैयार है।<br><br>आप कुछ भी सीधे पूछें या आदेश दें:<br>• <i>"1 दिसंबर को कितने पैसे आए?"</i> या <i>"पिछली तारीख में कितने पैसे आए?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
+    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior v47 (Local Senior + Cloud AI)</b> तैयार है।<br><br>आप कुछ भी सीधे पूछें या आदेश दें:<br>• <i>"1 दिसंबर को कितने पैसे आए?"</i> या <i>"पिछली तारीख में कितने पैसे आए?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
     box.scrollTop = 0;
     return;
   }
@@ -8294,7 +8298,7 @@ async function buildAssociateInviteUrlAsync(assoc) {
   if (isCloudConfigured() && assoc.gistId) {
     const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
     return {
-      url: `${base}index.html?v=46&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`,
+      url: `${base}index.html?v=47&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`,
       kind: 'cloud'
     };
   }
@@ -8308,7 +8312,7 @@ async function buildAssociateInviteUrlAsync(assoc) {
   const cipherStr = await e2eEncryptObj(licObj, assoc.encKey);
   const licB64 = encodeBase64Utf8(cipherStr);
   return {
-    url: `${base}index.html?v=46&indep=1&c=${encodeURIComponent(assoc.channelId)}#lic=${encodeURIComponent(licB64)}&ak=${encodeURIComponent(assoc.encKey)}`,
+    url: `${base}index.html?v=47&indep=1&c=${encodeURIComponent(assoc.channelId)}#lic=${encodeURIComponent(licB64)}&ak=${encodeURIComponent(assoc.encKey)}`,
     kind: 'instant'
   };
 }
@@ -8475,11 +8479,11 @@ function buildAssociateFilteredPayload(assoc) {
       if (!p.view_files_notes) { delete clone.witnesses; clone.voiceNoteCount = 0; }
       if (p.act_share_portal && t.type === 'court') {
         if (t.clientGistId && t.channelId && t.encKey) {
-          clone.clientShareUrl = `${base}client.html?v=46&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+          clone.clientShareUrl = `${base}client.html?v=47&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
         }
         if (p.act_manage_portfolio && t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
           const pf = clientPortfolios[t.portfolioKey];
-          clone.portfolioShareUrl = `${base}client.html?v=46&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+          clone.portfolioShareUrl = `${base}client.html?v=47&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
         }
       }
       if (!p.view_messages && !p.act_send_notice && !p.act_share_portal) {
@@ -9924,20 +9928,214 @@ function canvasFitFillText(ctx, text, x, y, maxW, startPx, minPx, weight, family
   ctx.fillText(str, x, y);
 }
 
-function drawOfflineQrOnCanvas(ctx, qrText, x, y, boxSize) {
-  // Ultra-Transparent Floating Crystal Medallion QR Frame (ALL 4 CORNERS SOFTLY ROUNDED — ZERO SQUARE BOX!)
+// ==================== v47 8K 3D EMBOSSED TRANSPARENT CRYSTAL-GLASS PESHI PARCHI STUDIO ====================
+const PARCHI_GLASS_THEMES = {
+  diamond: {
+    nameHi: '💎 डायमंड कांच',
+    canvasBg: '#EEF7FF',
+    bgStops: ['#F7FBFF', '#DFF1FF', '#E9EEFF', '#E2F7FA', '#F4F7FF'],
+    orbs: [
+      [250, 290, 680, 'rgba(56, 189, 248, 0.46)'],
+      [1930, 360, 720, 'rgba(99, 102, 241, 0.36)'],
+      [1860, 1460, 760, 'rgba(14, 165, 233, 0.40)'],
+      [260, 1680, 700, 'rgba(45, 212, 191, 0.38)'],
+      [1720, 2560, 740, 'rgba(129, 140, 248, 0.38)'],
+      [340, 2580, 680, 'rgba(56, 189, 248, 0.42)']
+    ],
+    waveColors: ['rgba(56, 189, 248, 0.34)', 'rgba(129, 140, 248, 0.28)', 'rgba(34, 211, 238, 0.30)'],
+    glassGlaze: 0.14,
+    glassTint: 'rgba(224, 242, 254, 0.14)',
+    pillTint: 'rgba(224, 242, 254, 0.26)',
+    dateTint: 'rgba(186, 230, 253, 0.32)',
+    causticShadow: 'rgba(2, 132, 199, 0.22)',
+    rimDeep: 'rgba(37, 99, 235, 0.34)',
+    iridA: 'rgba(56, 189, 248, 0.68)',
+    iridB: 'rgba(129, 140, 248, 0.62)',
+    titleTop: '#0C4A6E', titleBot: '#1D4ED8',
+    primaryInk: '#0B1F3A',
+    accentInk: '#0369A1',
+    subInk: '#334E68',
+    embossShadow: 'rgba(12, 74, 110, 0.26)',
+    embossBevel: 'rgba(3, 105, 161, 0.42)',
+    qrColor: '#0F294D',
+    watermark: '#0284C7',
+    specPalette: ['#0369A1', '#4338CA', '#0E7490', '#047857', '#1D4ED8', '#6D28D9']
+  },
+  pearl_gold: {
+    nameHi: '🥂 शाही पर्ल गोल्ड',
+    canvasBg: '#FFFBF2',
+    bgStops: ['#FFFDF7', '#FEF0D4', '#FFF5E8', '#FDEBD0', '#FFF9F0'],
+    orbs: [
+      [250, 280, 700, 'rgba(245, 158, 11, 0.38)'],
+      [1930, 360, 720, 'rgba(251, 146, 60, 0.34)'],
+      [1860, 1460, 760, 'rgba(251, 191, 36, 0.36)'],
+      [260, 1680, 700, 'rgba(244, 114, 182, 0.26)'],
+      [1720, 2560, 740, 'rgba(234, 179, 8, 0.34)'],
+      [340, 2580, 680, 'rgba(251, 146, 60, 0.34)']
+    ],
+    waveColors: ['rgba(245, 158, 11, 0.30)', 'rgba(251, 146, 60, 0.26)', 'rgba(234, 179, 8, 0.28)'],
+    glassGlaze: 0.15,
+    glassTint: 'rgba(254, 243, 199, 0.14)',
+    pillTint: 'rgba(254, 243, 199, 0.30)',
+    dateTint: 'rgba(253, 230, 138, 0.34)',
+    causticShadow: 'rgba(180, 83, 9, 0.20)',
+    rimDeep: 'rgba(180, 83, 9, 0.34)',
+    iridA: 'rgba(245, 158, 11, 0.68)',
+    iridB: 'rgba(249, 115, 22, 0.56)',
+    titleTop: '#78350F', titleBot: '#B45309',
+    primaryInk: '#291507',
+    accentInk: '#9A4B0A',
+    subInk: '#6B4423',
+    embossShadow: 'rgba(120, 53, 15, 0.26)',
+    embossBevel: 'rgba(146, 64, 14, 0.42)',
+    qrColor: '#3B1D0A',
+    watermark: '#B45309',
+    specPalette: ['#9A4B0A', '#7C2D12', '#B45309', '#047857', '#92400E', '#9D174D']
+  },
+  rose_quartz: {
+    nameHi: '🌸 गुलाब क्वार्ट्ज़',
+    canvasBg: '#FFF4F9',
+    bgStops: ['#FFF9FC', '#FCE0EE', '#F3E4FF', '#FDE7F3', '#FFF5FA'],
+    orbs: [
+      [250, 280, 700, 'rgba(244, 114, 182, 0.42)'],
+      [1930, 360, 720, 'rgba(192, 132, 252, 0.38)'],
+      [1860, 1460, 760, 'rgba(236, 72, 153, 0.34)'],
+      [260, 1680, 700, 'rgba(251, 146, 60, 0.28)'],
+      [1720, 2560, 740, 'rgba(168, 85, 247, 0.34)'],
+      [340, 2580, 680, 'rgba(244, 114, 182, 0.38)']
+    ],
+    waveColors: ['rgba(244, 114, 182, 0.32)', 'rgba(192, 132, 252, 0.28)', 'rgba(251, 113, 133, 0.28)'],
+    glassGlaze: 0.14,
+    glassTint: 'rgba(252, 231, 243, 0.15)',
+    pillTint: 'rgba(252, 231, 243, 0.30)',
+    dateTint: 'rgba(251, 207, 232, 0.34)',
+    causticShadow: 'rgba(190, 24, 93, 0.20)',
+    rimDeep: 'rgba(190, 24, 93, 0.32)',
+    iridA: 'rgba(244, 114, 182, 0.68)',
+    iridB: 'rgba(168, 85, 247, 0.58)',
+    titleTop: '#831843', titleBot: '#BE185D',
+    primaryInk: '#310B20',
+    accentInk: '#9D174D',
+    subInk: '#6E2D52',
+    embossShadow: 'rgba(131, 24, 67, 0.26)',
+    embossBevel: 'rgba(157, 23, 77, 0.40)',
+    qrColor: '#4A0E2E',
+    watermark: '#BE185D',
+    specPalette: ['#9D174D', '#7E22CE', '#BE123C', '#0F766E', '#A21CAF', '#B45309']
+  },
+  emerald_dew: {
+    nameHi: '🌿 एमरल्ड मिंट कांच',
+    canvasBg: '#EFFDF7',
+    bgStops: ['#F5FFFB', '#D2F8E8', '#DBF6FE', '#D9F9EE', '#F3FDFB'],
+    orbs: [
+      [250, 280, 700, 'rgba(16, 185, 129, 0.40)'],
+      [1930, 360, 720, 'rgba(34, 211, 238, 0.40)'],
+      [1860, 1460, 760, 'rgba(52, 211, 153, 0.38)'],
+      [260, 1680, 700, 'rgba(56, 189, 248, 0.36)'],
+      [1720, 2560, 740, 'rgba(20, 184, 166, 0.38)'],
+      [340, 2580, 680, 'rgba(16, 185, 129, 0.38)']
+    ],
+    waveColors: ['rgba(16, 185, 129, 0.30)', 'rgba(6, 182, 212, 0.28)', 'rgba(52, 211, 153, 0.30)'],
+    glassGlaze: 0.14,
+    glassTint: 'rgba(209, 250, 229, 0.15)',
+    pillTint: 'rgba(209, 250, 229, 0.28)',
+    dateTint: 'rgba(167, 243, 208, 0.34)',
+    causticShadow: 'rgba(4, 120, 87, 0.20)',
+    rimDeep: 'rgba(5, 150, 105, 0.34)',
+    iridA: 'rgba(16, 185, 129, 0.68)',
+    iridB: 'rgba(14, 165, 233, 0.60)',
+    titleTop: '#064E3B', titleBot: '#047857',
+    primaryInk: '#062B22',
+    accentInk: '#047857',
+    subInk: '#1F5C4E',
+    embossShadow: 'rgba(6, 78, 59, 0.26)',
+    embossBevel: 'rgba(4, 120, 87, 0.42)',
+    qrColor: '#063B2D',
+    watermark: '#059669',
+    specPalette: ['#047857', '#0369A1', '#0F766E', '#15803D', '#0E7490', '#4338CA']
+  },
+  lavender_opal: {
+    nameHi: '🔮 लैवेंडर ओपल',
+    canvasBg: '#F6F2FF',
+    bgStops: ['#FBF9FF', '#E8DFFF', '#FCE3F3', '#E3EDFF', '#F8F4FF'],
+    orbs: [
+      [250, 280, 700, 'rgba(139, 92, 246, 0.40)'],
+      [1930, 360, 720, 'rgba(236, 72, 153, 0.34)'],
+      [1860, 1460, 760, 'rgba(99, 102, 241, 0.38)'],
+      [260, 1680, 700, 'rgba(56, 189, 248, 0.34)'],
+      [1720, 2560, 740, 'rgba(168, 85, 247, 0.38)'],
+      [340, 2580, 680, 'rgba(244, 114, 182, 0.34)']
+    ],
+    waveColors: ['rgba(139, 92, 246, 0.32)', 'rgba(244, 114, 182, 0.26)', 'rgba(99, 102, 241, 0.28)'],
+    glassGlaze: 0.14,
+    glassTint: 'rgba(237, 233, 254, 0.16)',
+    pillTint: 'rgba(237, 233, 254, 0.30)',
+    dateTint: 'rgba(221, 214, 254, 0.36)',
+    causticShadow: 'rgba(109, 40, 217, 0.22)',
+    rimDeep: 'rgba(109, 40, 217, 0.34)',
+    iridA: 'rgba(139, 92, 246, 0.68)',
+    iridB: 'rgba(236, 72, 153, 0.58)',
+    titleTop: '#3B0764', titleBot: '#6D28D9',
+    primaryInk: '#1D0F40',
+    accentInk: '#5B21B6',
+    subInk: '#4C3673',
+    embossShadow: 'rgba(59, 7, 100, 0.26)',
+    embossBevel: 'rgba(91, 33, 182, 0.42)',
+    qrColor: '#2E1065',
+    watermark: '#7C3AED',
+    specPalette: ['#5B21B6', '#3730A3', '#9D174D', '#0369A1', '#6D28D9', '#047857']
+  }
+};
+
+const PARCHI_SPECIAL_FONTS = {
+  royal_court:  { label: '👑 शाही कोर्ट',     head: "'Rozha One', 'Cinzel', 'Noto Sans Devanagari', serif",        body: "'Tiro Devanagari Hindi', 'Playfair Display', 'Noto Sans Devanagari', serif", load: ["700 48px 'Rozha One'", "700 48px 'Cinzel'", "400 36px 'Tiro Devanagari Hindi'"] },
+  yatra_art:    { label: '🎨 कलात्मक शाही',   head: "'Yatra One', 'Playfair Display', 'Noto Sans Devanagari', serif", body: "'Baloo 2', 'Playfair Display', 'Noto Sans Devanagari', sans-serif",        load: ["400 48px 'Yatra One'", "700 48px 'Playfair Display'", "700 36px 'Baloo 2'"] },
+  amita_sulekh: { label: '✒️ सुंदर सुलेख',    head: "'Amita', 'Lora', 'Noto Sans Devanagari', serif",              body: "'Laila', 'Lora', 'Noto Sans Devanagari', serif",                           load: ["700 48px 'Amita'", "700 48px 'Lora'", "700 36px 'Laila'"] },
+  gotu_palace:  { label: '✨ महल सिल्क',      head: "'Gotu', 'Cormorant Garamond', 'Noto Sans Devanagari', serif",  body: "'Poppins', 'Gotu', 'Noto Sans Devanagari', sans-serif",                    load: ["400 48px 'Gotu'", "700 48px 'Cormorant Garamond'", "700 36px 'Poppins'"] },
+  baloo_round:  { label: '🫧 राउंडेड क्रिस्टल', head: "'Baloo 2', 'Sora', 'Noto Sans Devanagari', sans-serif",       body: "'Baloo 2', 'Sora', 'Noto Sans Devanagari', sans-serif",                    load: ["800 48px 'Baloo 2'", "800 48px 'Sora'"] },
+  khand_8k:     { label: '⚡ 8K स्विस बोल्ड',  head: "'Khand', 'Sora', 'Noto Sans Devanagari', sans-serif",         body: "'Khand', 'Poppins', 'Noto Sans Devanagari', sans-serif",                   load: ["700 48px 'Khand'", "800 48px 'Sora'", "700 36px 'Poppins'"] }
+};
+
+async function ensureParchiFontsLoaded(fontKey) {
+  try {
+    if (!document.fonts || !document.fonts.load) return;
+    const fObj = PARCHI_SPECIAL_FONTS[fontKey] || PARCHI_SPECIAL_FONTS.royal_court;
+    await Promise.race([
+      Promise.all([...(fObj.load || []).map(spec => document.fonts.load(spec).catch(() => {})), document.fonts.ready]),
+      new Promise(r => setTimeout(r, 550))
+    ]);
+  } catch (e) {}
+}
+
+// 100% ROUNDED CRYSTAL QR MEDALLION (ROUNDED FRAME + ROUNDED MODULES + 3D BEVEL — ZERO SQUARE CORNERS!)
+function drawOfflineQrOnCanvas(ctx, qrText, x, y, boxSize, themeObj = null) {
+  const th = themeObj || PARCHI_GLASS_THEMES.diamond;
+  const rad = 64;
   ctx.save();
-  ctx.shadowColor = 'rgba(180, 145, 95, 0.14)';
-  ctx.shadowBlur = 32; ctx.shadowOffsetY = 12;
-  canvasRoundRect(ctx, x, y, boxSize, boxSize, 52);
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.66)';
+  ctx.shadowColor = th.causticShadow;
+  ctx.shadowBlur = 38; ctx.shadowOffsetX = 6; ctx.shadowOffsetY = 16;
+  canvasRoundRect(ctx, x, y, boxSize, boxSize, rad);
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
   ctx.fill();
   ctx.restore();
 
-  canvasRoundRect(ctx, x, y, boxSize, boxSize, 52);
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.98)';
-  ctx.lineWidth = 3.5;
-  ctx.stroke();
+  // Soft 3D inner top bevel glow
+  ctx.save();
+  canvasRoundRect(ctx, x, y, boxSize, boxSize, rad);
+  ctx.clip();
+  const qg = ctx.createLinearGradient(x, y, x + boxSize, y + boxSize);
+  qg.addColorStop(0, 'rgba(255, 255, 255, 0.92)');
+  qg.addColorStop(0.45, 'rgba(255, 255, 255, 0.64)');
+  qg.addColorStop(1, th.glassTint);
+  ctx.fillStyle = qg;
+  ctx.fillRect(x, y, boxSize, boxSize);
+  ctx.restore();
+
+  // Outer 3D crystal rim (bottom-right depth + top-left white highlight)
+  canvasRoundRect(ctx, x + 2, y + 3, boxSize, boxSize, rad);
+  ctx.strokeStyle = th.rimDeep; ctx.lineWidth = 3; ctx.stroke();
+  canvasRoundRect(ctx, x, y, boxSize, boxSize, rad);
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.98)'; ctx.lineWidth = 4.2; ctx.stroke();
 
   try {
     if (typeof window.qrcode === 'function' && qrText) {
@@ -9945,16 +10143,16 @@ function drawOfflineQrOnCanvas(ctx, qrText, x, y, boxSize) {
       qr.addData(qrText);
       qr.make();
       const cnt = qr.getModuleCount();
-      const pad = 28;
+      const pad = 32;
       const cell = (boxSize - pad * 2) / cnt;
-      ctx.fillStyle = '#334155';
+      ctx.fillStyle = th.qrColor || '#1E293B';
       for (let r = 0; r < cnt; r++) {
         for (let c = 0; c < cnt; c++) {
           if (qr.isDark(r, c)) {
             const mx = x + pad + c * cell;
             const my = y + pad + r * cell;
-            const ms = Math.ceil(cell);
-            canvasRoundRect(ctx, mx, my, ms, ms, Math.max(1.4, cell * 0.36));
+            const ms = Math.max(2, cell * 0.92);
+            canvasRoundRect(ctx, mx, my, ms, ms, Math.max(1.8, cell * 0.46));
             ctx.fill();
           }
         }
@@ -9962,7 +10160,7 @@ function drawOfflineQrOnCanvas(ctx, qrText, x, y, boxSize) {
       return;
     }
   } catch (e) {}
-  ctx.fillStyle = '#64748B';
+  ctx.fillStyle = th.accentInk;
   ctx.font = 'bold 26px sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText('VERIFIED', x + boxSize / 2, y + boxSize / 2 - 4);
@@ -9970,20 +10168,104 @@ function drawOfflineQrOnCanvas(ctx, qrText, x, y, boxSize) {
   ctx.textAlign = 'left';
 }
 
-// v41 WORLD-CLASS FREE-FLOW PALACE-GLASS CRYSTAL PESHI PARCHI (2160 x 2840 — 4K VISIONOS TIFFANY CRYSTAL!)
-// ULTRA-TRANSPARENT KAANCH (ONLY 6%-9% FROSTED GLAZE!) • LIGHT PALACE IVORY-PEARL-CHAMPAGNE-AQUA PALETTE
-// FREE-FLOWING OPEN-AIR LAYOUT (NO CLUNKY BOXES • EVERY ELEMENT PILL-ROUNDED • ZERO DARK ANYWHERE!)
-function buildPeshiParchiCanvasDataUrl(t, focusClientName = '') {
-  const W = 2160, H = 2840;
-  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-  const ctx = cv.getContext('2d');
-  const F = getActiveCanvasFont();
+// TRUE 4-PASS 3D EMBOSSED TYPOGRAPHY ENGINE (RAISED BEVEL + SPECULAR TOP RIM + GLOSSY GRADIENT FACE!)
+function draw3DEmbossedText(ctx, text, x, y, opts = {}) {
+  const {
+    font = '800 48px sans-serif',
+    topColor = '#0C4A6E',
+    botColor = '#1D4ED8',
+    shadowColor = 'rgba(15, 23, 42, 0.24)',
+    bevelColor = 'rgba(15, 23, 42, 0.36)',
+    align = 'left',
+    depth = 1.0,
+    fontSize = 48
+  } = opts;
+
+  ctx.save();
+  ctx.font = font;
+  ctx.textAlign = align;
+  ctx.textBaseline = 'alphabetic';
+
+  // Pass 1: Soft directional floating elevation shadow (gives unmistakable 3D lift!)
+  ctx.save();
+  ctx.shadowColor = shadowColor;
+  ctx.shadowBlur = 10 * depth;
+  ctx.shadowOffsetX = 3.2 * depth;
+  ctx.shadowOffsetY = 5.4 * depth;
+  ctx.fillStyle = bevelColor;
+  ctx.fillText(text, x, y);
+  ctx.restore();
+
+  // Pass 2: Tight lower-right physical extrusion bevel
+  ctx.fillStyle = bevelColor;
+  ctx.fillText(text, x + 1.8 * depth, y + 2.4 * depth);
+
+  // Pass 3: Razor-sharp top-left white specular highlight (makes letter look physically embossed!)
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+  ctx.fillText(text, x - 1.4 * depth, y - 1.5 * depth);
+
+  // Pass 4: Glossy jewel-toned gradient face fill
+  const fg = ctx.createLinearGradient(0, y - fontSize * 0.85, 0, y + fontSize * 0.15);
+  fg.addColorStop(0.0, topColor);
+  fg.addColorStop(0.55, botColor);
+  fg.addColorStop(1.0, topColor);
+  ctx.fillStyle = fg;
+  ctx.fillText(text, x, y);
+  ctx.restore();
+}
+
+function draw3DEmbossedFitText(ctx, text, x, y, maxW, startPx, minPx, weight, family, embossOpts = {}) {
+  let str = String(text || '-');
+  let sz = startPx;
+  while (sz > minPx) {
+    ctx.font = `${weight} ${sz}px ${family}`;
+    if (ctx.measureText(str).width <= maxW) break;
+    sz -= 2;
+  }
+  ctx.font = `${weight} ${sz}px ${family}`;
+  while (str.length > 4 && ctx.measureText(str).width > maxW) {
+    str = str.slice(0, -2) + '…';
+  }
+  draw3DEmbossedText(ctx, str, x, y, {
+    ...embossOpts,
+    font: `${weight} ${sz}px ${family}`,
+    fontSize: sz
+  });
+}
+
+// CORE v47 8K / 4K 3D EMBOSSED TRANSPARENT CRYSTAL-GLASS PESHI PARCHI RENDERER!
+// resScale: 1.0 = fast preview (2160x2880), 1.3333 = 4K Ultra-HD (2880x3840), 2.0 = TRUE 8K MASTER (4320x5760)!
+function buildPeshiParchiCanvasDataUrl(t, focusClientName = '', resScale = 1.0) {
+  const BASE_W = 2160, BASE_H = 2880;
+  const themeKey = PARCHI_GLASS_THEMES[settings.parchiTheme] ? settings.parchiTheme : 'diamond';
+  const fontKey = PARCHI_SPECIAL_FONTS[settings.parchiFont] ? settings.parchiFont : 'royal_court';
+  const TH = PARCHI_GLASS_THEMES[themeKey];
+  const PF = PARCHI_SPECIAL_FONTS[fontKey];
+  const FH = PF.head;
+  const FB = PF.body;
+
+  // Hardware-safe 8K allocation with graceful fallback on memory-limited mobile browsers
+  let actualScale = Number(resScale || 1.0);
+  let cv = document.createElement('canvas');
+  let ctx = null;
+  for (const tryScale of [actualScale, Math.min(actualScale, 1.5), Math.min(actualScale, 1.25), 1.0]) {
+    const tw = Math.round(BASE_W * tryScale), th = Math.round(BASE_H * tryScale);
+    cv.width = tw; cv.height = th;
+    const testCtx = cv.getContext('2d');
+    if (testCtx && cv.width === tw && cv.height === th) {
+      actualScale = tryScale;
+      ctx = testCtx;
+      break;
+    }
+  }
+  if (!ctx) return '';
+
+  const W = BASE_W, H = BASE_H;
   const dObj = parseLocalDate(t.date || todayStr(0));
   const serialId = `${getActiveFirmMonogram()}-${String(t.id || '2026').slice(-5)}`;
   const authHash = 'DSIG-' + String(t.id || '2026').slice(-4) + '-' + String(t.date || '2026').replace(/-/g, '').slice(-4);
   const nowObj = new Date();
   const stampIst = `${nowObj.getDate()} ${EN_MONTHS[nowObj.getMonth()]} ${nowObj.getFullYear()}, ${formatTime12(`${String(nowObj.getHours()).padStart(2, '0')}:${String(nowObj.getMinutes()).padStart(2, '0')}`)} IST`;
-
   const firmTop = getActiveFirmEn().toUpperCase();
   const firmSub = isIndependentChamber()
     ? (settings.vcRole || 'ADVOCATE & LEGAL CONSULTANT').toUpperCase()
@@ -9991,250 +10273,334 @@ function buildPeshiParchiCanvasDataUrl(t, focusClientName = '') {
   const advDisplayName = getActiveAdvName();
   const officeLine = getActiveChamberAddrHi();
 
-  // STEP 1: LUMINOUS SUNLIT ROYAL IVORY-PEARL PALACE BACKDROP (SO REAL GLASS TRANSPARENCY GLOWS THROUGH!)
+  // ==================== LAYER 1: SUNLIT LUMINOUS STUDIO SCENE BEHIND THE GLASS ====================
+  // Drawn at 1.0x base buffer (2160x2880) so optical glass refraction stays ultra-fast even in 8K master export!
   const bgCv = document.createElement('canvas'); bgCv.width = W; bgCv.height = H;
   const bctx = bgCv.getContext('2d');
 
   const bgGrad = bctx.createLinearGradient(0, 0, W, H);
-  bgGrad.addColorStop(0.00, '#FFFDF9');  // Royal Ivory Pearl
-  bgGrad.addColorStop(0.26, '#F4F9FF');  // Crystal Diamond Sky
-  bgGrad.addColorStop(0.54, '#FFF8F3');  // Palace Champagne Blush
-  bgGrad.addColorStop(0.80, '#F2FBF9');  // Airy Seafoam Glass
-  bgGrad.addColorStop(1.00, '#FAF5FF');  // Whisper Lavender Silk
+  bgGrad.addColorStop(0.00, TH.bgStops[0]);
+  bgGrad.addColorStop(0.25, TH.bgStops[1]);
+  bgGrad.addColorStop(0.50, TH.bgStops[2]);
+  bgGrad.addColorStop(0.75, TH.bgStops[3]);
+  bgGrad.addColorStop(1.00, TH.bgStops[4]);
   bctx.fillStyle = bgGrad;
   bctx.fillRect(0, 0, W, H);
 
-  // Soft Glowing Pastel Light Pools behind the clear glass (creating unmistakable optical depth!)
-  const addHalo = (ox, oy, r, col) => {
-    const g = bctx.createRadialGradient(ox, oy, r * 0.04, ox, oy, r);
+  // Soft Glowing Pastel Orbs behind the glass
+  for (const [ox, oy, r, col] of TH.orbs) {
+    const g = bctx.createRadialGradient(ox, oy, r * 0.05, ox, oy, r);
     g.addColorStop(0, col); g.addColorStop(1, 'rgba(255,255,255,0)');
     bctx.fillStyle = g; bctx.beginPath(); bctx.arc(ox, oy, r, 0, Math.PI * 2); bctx.fill();
-  };
-  addHalo(260, 260, 820, 'rgba(253, 224, 171, 0.56)');   // Warm Palace Gold-Champagne Light
-  addHalo(1920, 340, 840, 'rgba(186, 230, 253, 0.58)');  // Pure Crystal Sky Light
-  addHalo(1840, 1480, 860, 'rgba(251, 207, 232, 0.46)'); // Delicate Rose Pearl
-  addHalo(280, 1660, 820, 'rgba(167, 243, 208, 0.48)');  // Luminous Mint Breeze
-  addHalo(1660, 2520, 840, 'rgba(221, 214, 254, 0.48)'); // Soft Lilac Crystal
-  addHalo(380, 2540, 780, 'rgba(254, 215, 170, 0.48)');  // Sunlit Ivory Dawn
+  }
 
-  // Flowing Translucent Organic Glass Rings & Light Ribbons Behind Sheet (FREE-FLOW — ZERO SHARP CORNERS!)
-  const drawFloatingOrb = (cx, cy, r, fillC, strokeC) => {
+  // Flowing Translucent Pastel Silk Ribbons curving BEHIND the glass sheet (proves real optical transparency!)
+  const drawSilkWave = (yStart, cp1x, cp1y, cp2x, cp2y, yEnd, thick, col) => {
+    bctx.save();
+    bctx.strokeStyle = col;
+    bctx.lineWidth = thick;
+    bctx.lineCap = 'round';
+    bctx.beginPath();
+    bctx.moveTo(-120, yStart);
+    bctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, W + 120, yEnd);
+    bctx.stroke();
+    bctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+    bctx.lineWidth = thick * 0.24;
+    bctx.beginPath();
+    bctx.moveTo(-120, yStart - thick * 0.22);
+    bctx.bezierCurveTo(cp1x, cp1y - thick * 0.22, cp2x, cp2y - thick * 0.22, W + 120, yEnd - thick * 0.22);
+    bctx.stroke();
+    bctx.restore();
+  };
+  drawSilkWave(540, 620, 180, 1520, 960, 420, 150, TH.waveColors[0]);
+  drawSilkWave(1520, 680, 1140, 1480, 1980, 1340, 185, TH.waveColors[1]);
+  drawSilkWave(2480, 560, 2120, 1560, 2760, 2240, 165, TH.waveColors[2]);
+
+  // Crisp Luminous Crystal Rings partially crossing UNDER the outer glass edge (instant visual proof of kaanch!)
+  const drawBackdropRing = (cx, cy, r, strokeC, fillC) => {
     bctx.save();
     bctx.beginPath(); bctx.arc(cx, cy, r, 0, Math.PI * 2);
     bctx.fillStyle = fillC; bctx.fill();
-    bctx.strokeStyle = strokeC; bctx.lineWidth = 3; bctx.stroke();
+    bctx.strokeStyle = strokeC; bctx.lineWidth = 7; bctx.stroke();
+    bctx.beginPath(); bctx.arc(cx - r * 0.28, cy - r * 0.28, r * 0.16, 0, Math.PI * 2);
+    bctx.fillStyle = 'rgba(255,255,255,0.72)'; bctx.fill();
     bctx.restore();
   };
-  drawFloatingOrb(1820, 420, 340, 'rgba(255, 255, 255, 0.28)', 'rgba(255, 255, 255, 0.88)');
-  drawFloatingOrb(320, 1180, 290, 'rgba(255, 255, 255, 0.24)', 'rgba(255, 255, 255, 0.84)');
-  drawFloatingOrb(1740, 2160, 360, 'rgba(255, 255, 255, 0.26)', 'rgba(255, 255, 255, 0.86)');
+  drawBackdropRing(1940, 310, 250, 'rgba(255,255,255,0.92)', TH.waveColors[0]);
+  drawBackdropRing(165, 1120, 220, 'rgba(255,255,255,0.88)', TH.waveColors[1]);
+  drawBackdropRing(1980, 2260, 270, 'rgba(255,255,255,0.90)', TH.waveColors[2]);
+  drawBackdropRing(220, 2680, 200, 'rgba(255,255,255,0.86)', TH.waveColors[0]);
 
-  // Gentle Diagonal Sunbeam Caustics passing across the Palace Glass
+  // Sunlit Diagonal Optical Caustic Beams
   bctx.save();
   bctx.translate(W / 2, H / 2);
-  bctx.rotate(-0.42);
+  bctx.rotate(-0.46);
   const beam = bctx.createLinearGradient(-W, 0, W, 0);
   beam.addColorStop(0.00, 'rgba(255,255,255,0)');
-  beam.addColorStop(0.32, 'rgba(255,255,255,0.42)');
-  beam.addColorStop(0.38, 'rgba(255,255,255,0)');
-  beam.addColorStop(0.64, 'rgba(255,255,255,0.34)');
-  beam.addColorStop(0.70, 'rgba(255,255,255,0)');
+  beam.addColorStop(0.24, 'rgba(255,255,255,0.52)');
+  beam.addColorStop(0.30, 'rgba(255,255,255,0)');
+  beam.addColorStop(0.58, 'rgba(255,255,255,0.44)');
+  beam.addColorStop(0.65, 'rgba(255,255,255,0)');
+  beam.addColorStop(0.84, 'rgba(255,255,255,0.34)');
+  beam.addColorStop(0.90, 'rgba(255,255,255,0)');
   bctx.fillStyle = beam;
-  bctx.fillRect(-W * 1.4, -H, W * 2.8, H * 2);
+  bctx.fillRect(-W * 1.5, -H, W * 3, H * 2);
   bctx.restore();
 
-  // Outer Airy Canvas with generously rounded outer crystal sheet frame
-  ctx.fillStyle = '#FCFBF8';
-  ctx.fillRect(0, 0, W, H);
-  ctx.save();
-  canvasRoundRect(ctx, 18, 18, W - 36, H - 36, 108);
-  ctx.clip();
-  ctx.drawImage(bgCv, 0, 0);
-  ctx.restore();
-
-  // STEP 2: ULTRA-LIGHT OPTICAL REFRACTION BUFFER (5px CRYSTAL CLARITY -> LOOKS 100% SEE-THROUGH!)
+  // ==================== LAYER 2: REAL OPTICAL REFRACTION BUFFER (SNELL'S LAW SHIFT + FROST!) ====================
   const frostCv = document.createElement('canvas'); frostCv.width = W; frostCv.height = H;
   const fctx = frostCv.getContext('2d');
   fctx.save();
-  try { fctx.filter = 'blur(5px) saturate(135%) brightness(1.03)'; } catch (e) {}
-  fctx.drawImage(bgCv, -10, -10, W + 20, H + 20);
+  try { fctx.filter = 'blur(10px) saturate(155%) brightness(1.04)'; } catch (e) {}
+  // Slight optical magnification & shift (+12px) so lines visibly refract at the crystal glass edge!
+  fctx.drawImage(bgCv, -18, -18, W + 36, H + 36);
   fctx.restore();
 
-  // Helper: ULTRA-SHEER FLOATING CRYSTAL GLASS PILL/SLAB (ONLY 6%-11% GLAZE!)
-  const drawPalaceGlass = (x, y, w, h, r, alpha = 0.08, tint = 'rgba(255,255,255,0)', isMainSheet = false) => {
-    if (isMainSheet) {
-      ctx.save();
-      ctx.shadowColor = 'rgba(148, 118, 74, 0.14)';
-      ctx.shadowBlur = 82; ctx.shadowOffsetY = 28;
-      canvasRoundRect(ctx, x, y, w, h, r);
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
-      ctx.fill();
-      ctx.restore();
-    }
+  // Scale main canvas to TRUE 4K / 8K vector resolution!
+  ctx.save();
+  ctx.scale(actualScale, actualScale);
+
+  // Soft Rounded Outer Studio Canvas (ZERO sharp corners even at outermost boundary!)
+  ctx.fillStyle = TH.canvasBg;
+  ctx.fillRect(0, 0, W, H);
+  ctx.save();
+  canvasRoundRect(ctx, 18, 18, W - 36, H - 36, 126);
+  ctx.clip();
+  ctx.drawImage(bgCv, 0, 0, W, H);
+  ctx.restore();
+
+  // ==================== HELPER: 3D EMBOSSED THICK-BEVELED CRYSTAL GLASS CAPSULE ====================
+  const drawEmbossedGlass = (x, y, w, h, r, opts = {}) => {
+    const {
+      glaze = TH.glassGlaze,
+      tint = TH.glassTint,
+      isMain = false,
+      bevelThickness = isMain ? 12 : 6,
+      domeHighlight = true
+    } = opts;
+
+    // 1. Multi-layer Floating Elevation + Colored Caustic Shadow beneath glass
+    ctx.save();
+    ctx.shadowColor = TH.causticShadow;
+    ctx.shadowBlur = isMain ? 92 : 36;
+    ctx.shadowOffsetX = isMain ? 12 : 6;
+    ctx.shadowOffsetY = isMain ? 34 : 15;
+    canvasRoundRect(ctx, x, y, w, h, r);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
+    ctx.fill();
+    ctx.restore();
+
+    // 2. Physical 3D Extruded Crystal Thickness Lip (lower-right thick glass edge!)
+    ctx.save();
+    canvasRoundRect(ctx, x + bevelThickness * 0.65, y + bevelThickness * 0.85, w, h, r);
+    const lipG = ctx.createLinearGradient(x, y, x + w, y + h);
+    lipG.addColorStop(0, 'rgba(255,255,255,0.65)');
+    lipG.addColorStop(0.5, TH.rimDeep);
+    lipG.addColorStop(1, TH.iridA);
+    ctx.fillStyle = lipG;
+    ctx.fill();
+    ctx.restore();
+
+    // 3. Upper-left subtle white 3D raised glow
+    ctx.save();
+    ctx.shadowColor = 'rgba(255, 255, 255, 0.92)';
+    ctx.shadowBlur = isMain ? 24 : 14;
+    ctx.shadowOffsetX = -4; ctx.shadowOffsetY = -4;
+    canvasRoundRect(ctx, x, y, w, h, r);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+    ctx.fill();
+    ctx.restore();
+
+    // 4. Clipped Optically Refracted Transparent Glass Interior
     ctx.save();
     canvasRoundRect(ctx, x, y, w, h, r);
     ctx.clip();
     ctx.drawImage(frostCv, x, y, w, h, x, y, w, h);
-    ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+
+    // Ultra-sheer milky crystal glaze (LOW alpha so background waves & rings shine straight through!)
+    ctx.fillStyle = `rgba(255, 255, 255, ${glaze})`;
     ctx.fillRect(x, y, w, h);
-    if (tint && tint !== 'rgba(255,255,255,0)') {
+    if (tint) {
       ctx.fillStyle = tint;
       ctx.fillRect(x, y, w, h);
     }
-    // Razor-sharp diagonal crystal glass gleam
+
+    // Sweeping Curved Studio Glass Reflection Arc (Real Photograph-of-Crystal-Glass Specular Glint!)
+    if (domeHighlight) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(x + w * 0.28, y - h * 0.10, w * 0.92, h * 0.44, -0.14, 0, Math.PI * 2);
+      const arcG = ctx.createLinearGradient(x, y, x, y + h * 0.45);
+      arcG.addColorStop(0.0, 'rgba(255, 255, 255, 0.62)');
+      arcG.addColorStop(0.65, 'rgba(255, 255, 255, 0.16)');
+      arcG.addColorStop(1.0, 'rgba(255, 255, 255, 0.00)');
+      ctx.fillStyle = arcG;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Crisp diagonal crystal light sheen
     const sheen = ctx.createLinearGradient(x, y, x + w, y + h);
     sheen.addColorStop(0.00, 'rgba(255, 255, 255, 0.56)');
-    sheen.addColorStop(0.15, 'rgba(255, 255, 255, 0.03)');
-    sheen.addColorStop(0.42, 'rgba(255, 255, 255, 0.26)');
-    sheen.addColorStop(0.47, 'rgba(255, 255, 255, 0.00)');
-    sheen.addColorStop(0.84, 'rgba(255, 255, 255, 0.22)');
-    sheen.addColorStop(1.00, 'rgba(255, 255, 255, 0.06)');
+    sheen.addColorStop(0.18, 'rgba(255, 255, 255, 0.02)');
+    sheen.addColorStop(0.46, 'rgba(255, 255, 255, 0.28)');
+    sheen.addColorStop(0.51, 'rgba(255, 255, 255, 0.00)');
+    sheen.addColorStop(0.86, 'rgba(255, 255, 255, 0.24)');
+    sheen.addColorStop(1.00, 'rgba(255, 255, 255, 0.08)');
     ctx.fillStyle = sheen;
     ctx.fillRect(x, y, w, h);
-    // Luminous curved top glass rim reflection
-    const rimTop = ctx.createLinearGradient(x, y, x, y + 32);
-    rimTop.addColorStop(0, 'rgba(255, 255, 255, 0.78)');
-    rimTop.addColorStop(1, 'rgba(255, 255, 255, 0)');
-    ctx.fillStyle = rimTop;
-    ctx.fillRect(x, y, w, 32);
+
+    // Subtle bottom-right inner recessed bevel shadow for authentic 3D molded glass feel
+    canvasRoundRect(ctx, x - 3, y - 3, w, h, r);
+    ctx.strokeStyle = TH.rimDeep;
+    ctx.lineWidth = isMain ? 6 : 3.5;
+    ctx.stroke();
+
+    // Bright top-left inner catch-light bevel
+    canvasRoundRect(ctx, x + 3, y + 3, w, h, r);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+    ctx.lineWidth = isMain ? 5 : 3;
+    ctx.stroke();
     ctx.restore();
 
+    // 5. Razor-Sharp Prismatic Outer Crystal Rim
     canvasRoundRect(ctx, x, y, w, h, r);
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.97)';
-    ctx.lineWidth = isMainSheet ? 4.5 : 2.6;
+    const rimG = ctx.createLinearGradient(x, y, x + w, y + h);
+    rimG.addColorStop(0.00, 'rgba(255, 255, 255, 1.00)');
+    rimG.addColorStop(0.32, TH.iridA);
+    rimG.addColorStop(0.55, 'rgba(255, 255, 255, 0.98)');
+    rimG.addColorStop(0.82, TH.iridB);
+    rimG.addColorStop(1.00, 'rgba(255, 255, 255, 0.96)');
+    ctx.strokeStyle = rimG;
+    ctx.lineWidth = isMain ? 5.2 : 3.2;
     ctx.stroke();
   };
 
-  // Delicate luminous glass divider hairline (for airy free-flow sections — NO heavy boxes!)
+  // Delicate luminous curved crystal divider (ZERO harsh horizontal bars!)
   const drawCrystalDivider = (x1, y1, x2) => {
     const dg = ctx.createLinearGradient(x1, y1, x2, y1);
     dg.addColorStop(0.00, 'rgba(255, 255, 255, 0)');
-    dg.addColorStop(0.18, 'rgba(180, 145, 95, 0.34)');
-    dg.addColorStop(0.50, 'rgba(255, 255, 255, 0.96)');
-    dg.addColorStop(0.82, 'rgba(56, 189, 248, 0.36)');
+    dg.addColorStop(0.22, TH.iridA);
+    dg.addColorStop(0.50, 'rgba(255, 255, 255, 0.98)');
+    dg.addColorStop(0.78, TH.iridB);
     dg.addColorStop(1.00, 'rgba(255, 255, 255, 0)');
     ctx.save();
-    ctx.strokeStyle = dg;
-    ctx.lineWidth = 2.6;
+    ctx.strokeStyle = dg; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y1); ctx.stroke();
     ctx.restore();
   };
 
-  const setHalo = (on) => {
-    ctx.shadowColor = on ? 'rgba(255, 255, 255, 0.95)' : 'transparent';
-    ctx.shadowBlur = on ? 14 : 0;
-  };
+  // ==================== LAYER 3: MAIN 3D BEVELED CRYSTAL GLASS PLAQUE (r = 114 — 100% ROUNDED!) ====================
+  const gx = 70, gy = 68, gw = W - 140, gh = H - 136, gr = 114;
+  drawEmbossedGlass(gx, gy, gw, gh, gr, { glaze: TH.glassGlaze, tint: TH.glassTint, isMain: true, bevelThickness: 14 });
 
-  // STEP 3: ONE SINGLE LEVITATING ULTRA-TRANSPARENT CRYSTAL GLASS SHEET (ONLY 6% GLAZE!)
-  const gx = 66, gy = 66, gw = W - 132, gh = H - 132, gr = 96;
-  drawPalaceGlass(gx, gy, gw, gh, gr, 0.06, 'rgba(255, 253, 248, 0.06)', true);
+  // Inner Chamfered Mirror-Bevel Frame (18px inset, fully rounded r = 98!)
+  canvasRoundRect(ctx, gx + 20, gy + 20, gw - 40, gh - 40, gr - 16);
+  const innerIrid = ctx.createLinearGradient(gx, gy, gx + gw, gy + gh);
+  innerIrid.addColorStop(0.00, 'rgba(255,255,255,0.96)');
+  innerIrid.addColorStop(0.28, TH.iridA);
+  innerIrid.addColorStop(0.55, 'rgba(255,255,255,0.95)');
+  innerIrid.addColorStop(0.84, TH.iridB);
+  innerIrid.addColorStop(1.00, 'rgba(255,255,255,0.96)');
+  ctx.strokeStyle = innerIrid; ctx.lineWidth = 2.6; ctx.stroke();
 
-  // Subtle Champagne-Gold × Crystal-Sky Iridescent Inner Edge (r = 82)
-  canvasRoundRect(ctx, gx + 18, gy + 18, gw - 36, gh - 36, gr - 14);
-  const irid = ctx.createLinearGradient(gx, gy, gx + gw, gy + gh);
-  irid.addColorStop(0.00, 'rgba(217, 168, 92, 0.48)');
-  irid.addColorStop(0.35, 'rgba(255, 255, 255, 0.96)');
-  irid.addColorStop(0.70, 'rgba(125, 211, 252, 0.56)');
-  irid.addColorStop(1.00, 'rgba(217, 168, 92, 0.48)');
-  ctx.strokeStyle = irid; ctx.lineWidth = 2.4; ctx.stroke();
-
-  // Subtle Palace Watermark Scales in Center Background (3.5% opacity — museum luxury!)
+  // Subtle 3D Engraved Justice Scales Watermark in Glass Center (4.5% opacity)
   ctx.save();
-  ctx.translate(W / 2, H * 0.48);
-  ctx.globalAlpha = 0.05;
-  ctx.strokeStyle = '#B48232'; ctx.lineWidth = 10; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.moveTo(0, -280); ctx.lineTo(0, 260); ctx.moveTo(-210, -160); ctx.lineTo(210, -160); ctx.moveTo(-140, 260); ctx.lineTo(140, 260); ctx.stroke();
-  ctx.beginPath(); ctx.arc(0, -295, 26, 0, Math.PI * 2); ctx.stroke();
+  ctx.translate(W / 2, H * 0.49);
+  ctx.globalAlpha = 0.055;
+  ctx.strokeStyle = TH.watermark; ctx.lineWidth = 11; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(0, -290); ctx.lineTo(0, 260); ctx.moveTo(-220, -165); ctx.lineTo(220, -165); ctx.moveTo(-145, 260); ctx.lineTo(145, 260); ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, -308, 28, 0, Math.PI * 2); ctx.stroke();
   ctx.restore();
 
-  // STEP 4: FREE-FLOW OPEN-AIR CRYSTAL HEADER (NO BOX AROUND HEADER — FLOATS DIRECTLY ON THE GLASS!)
-  // Translucent Pearl-Gold Emblem Medallion (Circle — 100% Organic!)
+  // ==================== LAYER 4: 3D EMBOSSED CRYSTAL CREST & HEADER ====================
+  // 3D Sculpted Crystal Glass Justice Medallion (Pure Circle!)
   ctx.save();
-  ctx.beginPath(); ctx.arc(246, 264, 96, 0, Math.PI * 2);
-  const medG = ctx.createLinearGradient(150, 168, 342, 360);
-  medG.addColorStop(0, 'rgba(255, 255, 255, 0.68)');
-  medG.addColorStop(1, 'rgba(254, 243, 199, 0.44)');
+  ctx.shadowColor = TH.causticShadow; ctx.shadowBlur = 32; ctx.shadowOffsetX = 6; ctx.shadowOffsetY = 14;
+  ctx.beginPath(); ctx.arc(248, 264, 102, 0, Math.PI * 2);
+  const medG = ctx.createRadialGradient(212, 224, 14, 248, 264, 104);
+  medG.addColorStop(0.0, 'rgba(255, 255, 255, 0.94)');
+  medG.addColorStop(0.55, TH.dateTint);
+  medG.addColorStop(1.0, 'rgba(255, 255, 255, 0.52)');
   ctx.fillStyle = medG; ctx.fill();
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.98)'; ctx.lineWidth = 4.5; ctx.stroke();
-  ctx.strokeStyle = '#B47B2B'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  ctx.beginPath(); ctx.moveTo(246, 206); ctx.lineTo(246, 316); ctx.moveTo(202, 234); ctx.lineTo(290, 234); ctx.moveTo(216, 316); ctx.lineTo(276, 316); ctx.stroke();
-  ctx.fillStyle = '#0284C7'; ctx.beginPath(); ctx.arc(246, 198, 9, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = '#0284C7'; ctx.lineWidth = 4.2;
-  ctx.beginPath(); ctx.moveTo(202, 234); ctx.lineTo(186, 276); ctx.lineTo(218, 276); ctx.closePath(); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(290, 234); ctx.lineTo(274, 276); ctx.lineTo(306, 276); ctx.closePath(); ctx.stroke();
+  ctx.restore();
+  ctx.beginPath(); ctx.arc(248, 264, 102, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(255,255,255,0.98)'; ctx.lineWidth = 5; ctx.stroke();
+  ctx.beginPath(); ctx.arc(248, 264, 89, 0, Math.PI * 2);
+  ctx.strokeStyle = TH.iridA; ctx.lineWidth = 2.4; ctx.stroke();
+
+  // 3D Embossed Scales inside Medallion
+  ctx.save();
+  ctx.shadowColor = TH.embossShadow; ctx.shadowBlur = 6; ctx.shadowOffsetX = 2; ctx.shadowOffsetY = 3;
+  ctx.strokeStyle = TH.titleTop; ctx.lineWidth = 6.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(248, 202); ctx.lineTo(248, 320); ctx.moveTo(200, 232); ctx.lineTo(296, 232); ctx.moveTo(214, 320); ctx.lineTo(282, 320); ctx.stroke();
+  ctx.fillStyle = TH.titleBot; ctx.beginPath(); ctx.arc(248, 194, 10, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = TH.titleBot; ctx.lineWidth = 4.6;
+  ctx.beginPath(); ctx.moveTo(200, 232); ctx.lineTo(182, 278); ctx.lineTo(218, 278); ctx.closePath(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(296, 232); ctx.lineTo(278, 278); ctx.lineTo(314, 278); ctx.closePath(); ctx.stroke();
   ctx.restore();
 
-  setHalo(true);
-  ctx.fillStyle = '#1E293B';
-  canvasFitFillText(ctx, firmTop, 384, 234, 1600, 74, 42, '800', F);
-  ctx.fillStyle = '#78572B';
-  ctx.font = `700 29px ${F}`;
-  ctx.fillText(firmSub, 384, 288);
-  setHalo(false);
+  // 3D Embossed Firm Name & Subtitle
+  draw3DEmbossedFitText(ctx, firmTop, 386, 236, 1590, 74, 42, '800', FH, {
+    topColor: TH.titleTop, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 1.15
+  });
+  draw3DEmbossedText(ctx, firmSub, 386, 290, {
+    font: `700 29px ${FB}`, fontSize: 29, topColor: TH.subInk, botColor: TH.accentInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.4)', depth: 0.65
+  });
 
-  // Floating Crystal Pill Tag + Serial Pill (Fully Capsule-Rounded!)
-  drawPalaceGlass(384, 318, 760, 64, 32, 0.22, 'rgba(254, 243, 199, 0.24)');
-  setHalo(true);
-  ctx.fillStyle = '#92400E'; ctx.font = `800 28px ${F}`;
-  ctx.fillText('✦ अधिकृत पेशी पर्ची  •  CRYSTAL PASS', 426, 360);
-  setHalo(false);
+  // Capsule-Rounded Crystal Title Pill + Serial Pill (100% Capsule Radius r = 35!)
+  drawEmbossedGlass(386, 320, 810, 70, 35, { glaze: 0.24, tint: TH.pillTint, bevelThickness: 5 });
+  draw3DEmbossedText(ctx, `✦ अधिकृत पेशी पर्ची  •  ${TH.nameHi.replace(/^[^\s]+\s*/, '')}`, 426, 366, {
+    font: `800 30px ${FB}`, fontSize: 30, topColor: TH.titleTop, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.72
+  });
 
-  drawPalaceGlass(W - 462, 318, 308, 64, 32, 0.22, 'rgba(224, 242, 254, 0.26)');
-  setHalo(true);
-  ctx.fillStyle = '#334155'; ctx.font = 'bold 30px monospace'; ctx.textAlign = 'center';
-  ctx.fillText(serialId, W - 308, 360);
-  ctx.textAlign = 'left';
-  setHalo(false);
+  drawEmbossedGlass(W - 472, 320, 322, 70, 35, { glaze: 0.24, tint: TH.dateTint, bevelThickness: 5 });
+  draw3DEmbossedText(ctx, serialId, W - 311, 366, {
+    font: '800 31px monospace', fontSize: 31, align: 'center', topColor: TH.primaryInk, botColor: TH.accentInk, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.7
+  });
 
-  drawCrystalDivider(136, 434, W - 136);
+  drawCrystalDivider(142, 442, W - 142);
 
-  // STEP 5: FREE-FLOW HERO DATE CRYSTAL CAPSULE + CASE TITLE + ROUNDED QR MEDALLION
-  // Translucent Champagne-Pearl Glass Date Capsule (r = 56 • ZERO DARK!)
-  drawPalaceGlass(144, 480, 382, 356, 56, 0.24, 'rgba(254, 243, 199, 0.26)');
-  ctx.textAlign = 'center';
-  setHalo(true);
-  ctx.fillStyle = '#9A6324'; ctx.font = `800 36px ${F}`;
-  ctx.fillText(`${HI_MONTHS_APP[dObj.getMonth()]} ${dObj.getFullYear()}`, 335, 548);
-  ctx.fillStyle = '#0F172A'; ctx.font = `800 168px ${F}`;
-  ctx.fillText(String(dObj.getDate()), 335, 710);
-  setHalo(false);
+  // ==================== LAYER 5: 3D EMBOSSED DATE CRYSTAL CAPSULE + CASE TITLE + ROUNDED QR ====================
+  drawEmbossedGlass(146, 486, 390, 366, 72, { glaze: 0.22, tint: TH.dateTint, bevelThickness: 9 });
+  draw3DEmbossedText(ctx, `${HI_MONTHS_APP[dObj.getMonth()]} ${dObj.getFullYear()}`, 341, 554, {
+    font: `800 37px ${FB}`, fontSize: 37, align: 'center', topColor: TH.accentInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.8
+  });
+  draw3DEmbossedText(ctx, String(dObj.getDate()), 341, 718, {
+    font: `800 176px ${FH}`, fontSize: 176, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 1.55
+  });
+  drawEmbossedGlass(192, 752, 298, 66, 33, { glaze: 0.34, tint: TH.pillTint, bevelThickness: 4 });
+  draw3DEmbossedText(ctx, HI_DAYS_APP[dObj.getDay()], 341, 797, {
+    font: `800 35px ${FB}`, fontSize: 35, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.72
+  });
 
-  // Pill-Rounded Day Ribbon
-  drawPalaceGlass(188, 744, 294, 62, 31, 0.34, 'rgba(224, 242, 254, 0.36)');
-  ctx.fillStyle = '#0369A1'; ctx.font = `800 34px ${F}`;
-  ctx.fillText(HI_DAYS_APP[dObj.getDay()], 335, 787);
-  ctx.textAlign = 'left';
+  // Hero Case Title & Hearing Time Capsule
+  draw3DEmbossedText(ctx, 'आगामी नियत तिथि  •  NEXT HEARING PASS', 580, 552, {
+    font: `800 29px ${FB}`, fontSize: 29, topColor: TH.accentInk, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.35)', depth: 0.65
+  });
+  draw3DEmbossedFitText(ctx, t.title || 'Court Case', 580, 646, 1004, 70, 38, '800', FH, {
+    topColor: TH.primaryInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 1.15
+  });
 
-  setHalo(true);
-  ctx.fillStyle = '#9A6324'; ctx.font = `800 28px ${F}`;
-  ctx.fillText('आगामी नियत तिथि  •  NEXT HEARING DATE', 574, 548);
+  drawEmbossedGlass(580, 688, 820, 74, 37, { glaze: 0.26, tint: 'rgba(209, 250, 229, 0.34)', bevelThickness: 5 });
+  draw3DEmbossedText(ctx, `⏰ चैंबर उपस्थिति समय: प्रातः ${formatTime12(t.time || '10:30')}`, 620, 736, {
+    font: `800 34px ${FB}`, fontSize: 34, topColor: '#064E3B', botColor: '#047857', shadowColor: 'rgba(6,78,59,0.22)', bevelColor: 'rgba(6,78,59,0.34)', depth: 0.72
+  });
 
-  ctx.fillStyle = '#0F172A';
-  canvasFitFillText(ctx, t.title || 'Court Case', 574, 642, 1020, 68, 38, '800', F);
-  setHalo(false);
+  draw3DEmbossedText(ctx, `📅 ${niceHindiFullDate(t.date)}`, 580, 826, {
+    font: `800 37px ${FB}`, fontSize: 37, topColor: TH.primaryInk, botColor: TH.accentInk, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.8
+  });
 
-  // Soft Floating Mint-Glass Time Pill (r = 36)
-  drawPalaceGlass(574, 684, 796, 72, 36, 0.24, 'rgba(209, 250, 229, 0.34)');
-  setHalo(true);
-  ctx.fillStyle = '#065F46'; ctx.font = `800 33px ${F}`;
-  ctx.fillText(`⏰ चैंबर उपस्थिति समय: प्रातः ${formatTime12(t.time || '10:30')}`, 612, 731);
-
-  ctx.fillStyle = '#334155'; ctx.font = `800 35px ${F}`;
-  ctx.fillText(`📅 ${niceHindiFullDate(t.date)}`, 574, 818);
-  setHalo(false);
-
-  // Floating Crystal QR Medallion (r = 52)
+  // Rounded Crystal QR Medallion
   const qrLink = getLivePortalLinkForCase(t, true) || `BEGIN:VCARD\nVERSION:3.0\nFN:${advDisplayName}\nORG:${getActiveFirmEn()}\n${settings.vcPhone ? 'TEL:' + settings.vcPhone + '\n' : ''}END:VCARD`;
-  drawOfflineQrOnCanvas(ctx, qrLink, W - 460, 488, 304);
-  setHalo(true);
-  ctx.fillStyle = '#78572B'; ctx.font = `800 23px ${F}`; ctx.textAlign = 'center';
-  ctx.fillText('SCAN LIVE PORTAL', W - 308, 830);
-  ctx.textAlign = 'left';
-  setHalo(false);
+  drawOfflineQrOnCanvas(ctx, qrLink, W - 462, 492, 310, TH);
+  draw3DEmbossedText(ctx, 'SCAN LIVE PORTAL', W - 307, 842, {
+    font: `800 24px ${FB}`, fontSize: 24, align: 'center', topColor: TH.accentInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.4)', depth: 0.55
+  });
 
-  drawCrystalDivider(136, 888, W - 136);
+  drawCrystalDivider(142, 898, W - 142);
 
-  // STEP 6: FREE-FLOW OPEN-AIR 2-COLUMN CRYSTAL TYPOGRAPHY (NO HEAVY CLUNKY BOXES — PURE FLOATING TRANSPARENCY!)
+  // ==================== LAYER 6: 6 ROUNDED 3D EMBOSSED GLASS SPEC CAPSULES (ZERO SQUARE CORNERS!) ====================
   const allContacts = getAllCaseClientContacts(t);
   const clientDisp = focusClientName
     ? focusClientName
@@ -10246,112 +10612,112 @@ function buildPeshiParchiCanvasDataUrl(t, focusClientName = '') {
   const secValText = t.section ? (secConv ? `${t.section}  [⇄ ${secConv.compactBadge}]` : t.section) : 'पत्रावली अनुसार';
 
   const specs = [
-    ['माननीय न्यायालय  (HON\'BLE COURT)', t.court || '-', '#0369A1'],
-    ['मुकदमा सं. / CNR  (CASE NUMBER)', t.caseNo || '-', '#7C3AED'],
-    ['संबंधित धारा  (UNDER SECTION)', secValText, '#B45309'],
-    ['थाना व अपराध सं.  (PS / CRIME NO.)', [t.policeStation, t.crimeNo ? 'Cr. ' + t.crimeNo : ''].filter(Boolean).join(' • ') || '-', '#047857'],
-    ['वर्तमान स्तर  (HEARING STAGE)', t.stage || 'पेशी / सुनवाई', '#2563EB'],
-    ['पक्षकार / मुवक्किल  (CLIENT)', clientDisp, '#BE185D']
+    ['माननीय न्यायालय  (HON\'BLE COURT)', t.court || '-', TH.specPalette[0]],
+    ['मुकदमा सं. / CNR  (CASE NUMBER)', t.caseNo || '-', TH.specPalette[1]],
+    ['संबंधित धारा  (UNDER SECTION)', secValText, TH.specPalette[2]],
+    ['थाना व अपराध सं.  (PS / CRIME NO.)', [t.policeStation, t.crimeNo ? 'Cr. ' + t.crimeNo : ''].filter(Boolean).join(' • ') || '-', TH.specPalette[3]],
+    ['वर्तमान स्तर  (HEARING STAGE)', t.stage || 'पेशी / सुनवाई', TH.specPalette[4]],
+    ['पक्षकार / मुवक्किल  (CLIENT)', clientDisp, TH.specPalette[5]]
   ];
 
-  // Whisper-light vertical center hairline between columns
-  ctx.save();
-  const vDiv = ctx.createLinearGradient(0, 930, 0, 1580);
-  vDiv.addColorStop(0, 'rgba(255,255,255,0)');
-  vDiv.addColorStop(0.5, 'rgba(255,255,255,0.88)');
-  vDiv.addColorStop(1, 'rgba(255,255,255,0)');
-  ctx.strokeStyle = vDiv; ctx.lineWidth = 2.5;
-  ctx.beginPath(); ctx.moveTo(W / 2, 930); ctx.lineTo(W / 2, 1580); ctx.stroke();
-  ctx.restore();
-
-  let sy = 928;
+  let sy = 936;
   for (let i = 0; i < specs.length; i += 2) {
     for (let col = 0; col < 2; col++) {
       const [lbl, val, accent] = specs[i + col];
-      const bx = col === 0 ? 148 : 1122;
-      const bw = 900;
+      const bx = col === 0 ? 148 : 1114;
+      const bw = 898;
 
-      // Soft translucent rounded glass glow pillow behind each pair (ultra-sheer 10%!)
-      drawPalaceGlass(bx, sy, bw, 194, 48, 0.10, 'rgba(255,255,255,0.06)');
+      drawEmbossedGlass(bx, sy, bw, 198, 62, { glaze: 0.16, tint: TH.pillTint, bevelThickness: 6 });
 
-      // Delicate pearl accent dot
-      ctx.fillStyle = accent; ctx.globalAlpha = 0.78;
-      ctx.beginPath(); ctx.arc(bx + 44, sy + 64, 10, 0, Math.PI * 2); ctx.fill();
-      ctx.globalAlpha = 1;
+      // 3D Sculpted Jewel Dot Orb
+      ctx.save();
+      ctx.shadowColor = TH.causticShadow; ctx.shadowBlur = 10; ctx.shadowOffsetY = 4;
+      ctx.fillStyle = accent;
+      ctx.beginPath(); ctx.arc(bx + 54, sy + 64, 13, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.75)';
+      ctx.beginPath(); ctx.arc(bx + 50, sy + 60, 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
 
-      setHalo(true);
-      ctx.fillStyle = accent; ctx.font = `800 27px ${F}`;
-      ctx.fillText(lbl, bx + 72, sy + 74);
+      draw3DEmbossedText(ctx, lbl, bx + 84, sy + 75, {
+        font: `800 28px ${FB}`, fontSize: 28, topColor: accent, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.55
+      });
 
-      ctx.fillStyle = '#0F172A';
-      canvasFitFillText(ctx, val, bx + 42, sy + 148, bw - 76, 46, 28, '800', F);
-      setHalo(false);
+      draw3DEmbossedFitText(ctx, val, bx + 48, sy + 152, bw - 88, 48, 30, '800', FH, {
+        topColor: TH.primaryInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.92
+      });
     }
-    sy += 218;
+    sy += 220;
   }
 
-  // STEP 7: LAST ORDER SUMMARY FLOATING PILL STRIP (ONLY IF PRESENT)
+  // ==================== LAYER 7: LAST ORDER SUMMARY ROUNDED GLASS CAPSULE ====================
   if (t.lastOrderSummary) {
-    drawPalaceGlass(148, sy, W - 296, 138, 48, 0.12, 'rgba(209, 250, 229, 0.16)');
-    setHalo(true);
-    ctx.fillStyle = '#047857'; ctx.font = `800 28px ${F}`;
-    ctx.fillText('📋 अंतिम कार्यवाही / आदेश सारांश:', 198, sy + 54);
-    ctx.fillStyle = '#0F172A';
-    canvasFitFillText(ctx, t.lastOrderSummary, 198, sy + 106, W - 396, 35, 25, '700', F);
-    setHalo(false);
+    drawEmbossedGlass(148, sy, W - 296, 140, 56, { glaze: 0.18, tint: 'rgba(209, 250, 229, 0.24)', bevelThickness: 6 });
+    draw3DEmbossedText(ctx, '📋 अंतिम कार्यवाही / आदेश सारांश:', 202, sy + 54, {
+      font: `800 29px ${FB}`, fontSize: 29, topColor: '#065F46', botColor: '#047857', shadowColor: 'rgba(6,78,59,0.2)', bevelColor: 'rgba(255,255,255,0.4)', depth: 0.6
+    });
+    draw3DEmbossedFitText(ctx, t.lastOrderSummary, 202, sy + 108, W - 404, 37, 26, '700', FB, {
+      topColor: TH.primaryInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.4)', depth: 0.65
+    });
     sy += 164;
   }
 
   drawCrystalDivider(148, sy + 8, W - 148);
   sy += 34;
 
-  // STEP 8: FREE-FLOW MANDATORY COURT INSTRUCTIONS (WRITTEN DIRECTLY ON CLEAR PALACE GLASS!)
-  setHalo(true);
-  ctx.fillStyle = '#78572B'; ctx.font = `800 32px ${F}`;
-  ctx.fillText('न्यायालय आने हेतु अनिवार्य निर्देश  (MANDATORY INSTRUCTIONS)', 166, sy + 44);
-  setHalo(false);
-
-  const instRows = [
-    ['1', '#0369A1', 'rgba(224, 242, 254, 0.72)', 'चैंबर पर पहुँचने का समय प्रातः 10:30 बजे है — समय से पूर्व उपस्थित हों।'],
-    ['2', '#047857', 'rgba(209, 250, 229, 0.72)', 'अपना मूल आधार कार्ड व मुकदमे से संबंधित समस्त आवश्यक कागजात साथ लाएँ।'],
-    ['3', '#BE185D', 'rgba(252, 231, 243, 0.72)', 'तारीख से 1 दिन पूर्व अधिवक्ता महोदय से समय व उपस्थिति की पुष्टि कर लें।']
-  ];
-  instRows.forEach(([num, col, bgC, txt], rIdx) => {
-    const ry = sy + 116 + rIdx * 72;
-    ctx.fillStyle = bgC;
-    ctx.beginPath(); ctx.arc(194, ry - 12, 25, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 3; ctx.stroke();
-    ctx.fillStyle = col; ctx.font = `800 28px ${F}`; ctx.textAlign = 'center';
-    ctx.fillText(num, 194, ry - 2);
-    ctx.textAlign = 'left';
-    setHalo(true);
-    ctx.fillStyle = '#1E293B';
-    canvasFitFillText(ctx, txt, 240, ry, W - 380, 35, 26, '700', F);
-    setHalo(false);
+  // ==================== LAYER 8: MANDATORY COURT INSTRUCTIONS WITH 3D GLASS ORB NUMBERS ====================
+  draw3DEmbossedText(ctx, 'न्यायालय आने हेतु अनिवार्य निर्देश  (MANDATORY INSTRUCTIONS)', 166, sy + 44, {
+    font: `800 34px ${FH}`, fontSize: 34, topColor: TH.titleTop, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.85
   });
 
-  // STEP 9: FLOATING CRYSTAL VERIFIED DIGITAL SIGNATURE MEDALLION
-  const sigY = Math.max(sy + 318, H - 614);
-  drawPalaceGlass(148, sigY, W - 296, 310, 56, 0.14, 'rgba(236, 253, 245, 0.18)');
+  const instRows = [
+    ['1', TH.specPalette[0], 'चैंबर पर पहुँचने का समय प्रातः 10:30 बजे है — समय से पूर्व उपस्थित हों।'],
+    ['2', TH.specPalette[3], 'अपना मूल आधार कार्ड व मुकदमे से संबंधित समस्त आवश्यक कागजात साथ लाएँ।'],
+    ['3', TH.specPalette[5], 'तारीख से 1 दिन पूर्व अधिवक्ता महोदय से समय व उपस्थिति की पुष्टि कर लें।']
+  ];
+  instRows.forEach(([num, col, txt], rIdx) => {
+    const ry = sy + 116 + rIdx * 74;
+    ctx.save();
+    ctx.shadowColor = TH.causticShadow; ctx.shadowBlur = 14; ctx.shadowOffsetY = 5;
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.84)';
+    ctx.beginPath(); ctx.arc(198, ry - 12, 27, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = col; ctx.lineWidth = 3.5; ctx.stroke();
+    ctx.restore();
+    draw3DEmbossedText(ctx, num, 198, ry - 1, {
+      font: `800 30px ${FH}`, fontSize: 30, align: 'center', topColor: col, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.5)', depth: 0.55
+    });
+    draw3DEmbossedFitText(ctx, txt, 246, ry, W - 392, 36, 26, '700', FB, {
+      topColor: TH.primaryInk, botColor: TH.subInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.55
+    });
+  });
 
+  // ==================== LAYER 9: 3D EMBOSSED DIGITAL VERIFICATION PLAQUE ====================
+  const sigY = Math.max(sy + 324, H - 624);
+  drawEmbossedGlass(148, sigY, W - 296, 316, 68, { glaze: 0.20, tint: 'rgba(236, 253, 245, 0.24)', bevelThickness: 7 });
+
+  // 3D Crystal Green Seal Orb
   ctx.save();
   ctx.translate(274, sigY + 116);
-  ctx.fillStyle = 'rgba(209, 250, 229, 0.64)';
-  ctx.beginPath(); ctx.arc(0, 0, 72, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 4.5; ctx.stroke();
-  ctx.strokeStyle = '#059669'; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  ctx.beginPath(); ctx.moveTo(-28, 4); ctx.lineTo(-8, 24); ctx.lineTo(32, -22); ctx.stroke();
+  ctx.shadowColor = 'rgba(4, 120, 87, 0.26)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 10;
+  const sealG = ctx.createRadialGradient(-20, -24, 10, 0, 0, 74);
+  sealG.addColorStop(0, 'rgba(255,255,255,0.95)');
+  sealG.addColorStop(0.6, 'rgba(167, 243, 208, 0.72)');
+  sealG.addColorStop(1, 'rgba(16, 185, 129, 0.32)');
+  ctx.fillStyle = sealG;
+  ctx.beginPath(); ctx.arc(0, 0, 74, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 5; ctx.stroke();
+  ctx.strokeStyle = '#047857'; ctx.lineWidth = 11; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(-28, 4); ctx.lineTo(-8, 25); ctx.lineTo(34, -22); ctx.stroke();
   ctx.restore();
 
-  // Elegant Free-Flow Calligraphic Signature Flourish
+  // Elegant 3D Calligraphic Signature Flourish
   ctx.save();
-  ctx.strokeStyle = 'rgba(146, 98, 36, 0.56)';
-  ctx.lineWidth = 4.5; ctx.lineCap = 'round';
+  ctx.shadowColor = TH.embossShadow; ctx.shadowBlur = 8; ctx.shadowOffsetY = 4;
+  ctx.strokeStyle = TH.titleBot; ctx.globalAlpha = 0.65; ctx.lineWidth = 5; ctx.lineCap = 'round';
   ctx.beginPath();
-  ctx.moveTo(1532, sigY + 146);
-  ctx.bezierCurveTo(1592, sigY + 48, 1660, sigY + 174, 1730, sigY + 92);
+  ctx.moveTo(1532, sigY + 148);
+  ctx.bezierCurveTo(1592, sigY + 46, 1660, sigY + 176, 1730, sigY + 92);
   ctx.bezierCurveTo(1788, sigY + 34, 1838, sigY + 144, 1924, sigY + 86);
-  ctx.moveTo(1524, sigY + 172); ctx.lineTo(1936, sigY + 164);
+  ctx.moveTo(1524, sigY + 174); ctx.lineTo(1936, sigY + 166);
   ctx.stroke();
   ctx.restore();
 
@@ -10361,34 +10727,90 @@ function buildPeshiParchiCanvasDataUrl(t, focusClientName = '') {
     ? `${settings.vcRole || 'Advocate Chamber'}   |   ${stampIst}`
     : `Managing Partner • Rajvardhan & Associates   |   ${stampIst}`;
 
-  setHalo(true);
-  ctx.fillStyle = '#047857'; ctx.font = `800 28px ${F}`;
-  ctx.fillText(`✔ DIGITALLY VERIFIED & AUTHENTICATED   •   ${authHash}`, 382, sigY + 68);
+  draw3DEmbossedText(ctx, `✔ DIGITALLY VERIFIED & AUTHENTICATED   •   ${authHash}`, 382, sigY + 70, {
+    font: `800 28px ${FB}`, fontSize: 28, topColor: '#065F46', botColor: '#047857', shadowColor: 'rgba(6,78,59,0.2)', bevelColor: 'rgba(255,255,255,0.5)', depth: 0.65
+  });
+  draw3DEmbossedFitText(ctx, signedByLine, 382, sigY + 138, 1110, 50, 34, '800', FH, {
+    topColor: TH.primaryInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 1.0
+  });
+  draw3DEmbossedText(ctx, roleLine, 382, sigY + 192, {
+    font: `700 27px ${FB}`, fontSize: 27, topColor: TH.subInk, botColor: TH.accentInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.55
+  });
 
-  ctx.fillStyle = '#0F172A';
-  canvasFitFillText(ctx, signedByLine, 382, sigY + 136, 1110, 48, 34, '800', F);
+  drawEmbossedGlass(192, sigY + 224, W - 384, 68, 34, { glaze: 0.30, tint: 'rgba(255, 255, 255, 0.22)', bevelThickness: 4 });
+  draw3DEmbossedText(ctx, 'This is a system-generated Official Hearing Slip (Peshi Parchi). No physical signature is required.', W / 2, sigY + 268, {
+    font: `700 28px ${FB}`, fontSize: 28, align: 'center', topColor: TH.primaryInk, botColor: TH.subInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.5)', depth: 0.5
+  });
 
-  ctx.fillStyle = '#64748B'; ctx.font = `700 27px ${F}`;
-  ctx.fillText(roleLine, 382, sigY + 190);
-  setHalo(false);
+  // ==================== LAYER 10: 3D ROUNDED CRYSTAL FOOTER CAPSULE ====================
+  drawEmbossedGlass(148, H - 270, W - 296, 152, 66, { glaze: 0.20, tint: TH.dateTint, bevelThickness: 7 });
+  draw3DEmbossedText(ctx, `${advDisplayName}${settings.vcPhone ? '   •   📞 ' + settings.vcPhone : ''}`, 206, H - 196, {
+    font: `800 38px ${FH}`, fontSize: 38, topColor: TH.titleTop, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.9
+  });
+  draw3DEmbossedFitText(ctx, `कार्यालय: ${officeLine}`, 206, H - 142, W - 412, 31, 23, '700', FB, {
+    topColor: TH.primaryInk, botColor: TH.subInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.6
+  });
 
-  drawPalaceGlass(192, sigY + 220, W - 384, 66, 33, 0.24, 'rgba(255, 255, 255, 0.16)');
-  setHalo(true);
-  ctx.fillStyle = '#334155'; ctx.font = `700 28px ${F}`; ctx.textAlign = 'center';
-  ctx.fillText('This is a system-generated Official Hearing Slip (Peshi Parchi). No physical signature is required.', W / 2, sigY + 263);
-  ctx.textAlign = 'left';
-  setHalo(false);
-
-  // STEP 10: AIRY ROUNDED PALACE FOOTER PILL
-  drawPalaceGlass(148, H - 268, W - 296, 146, 56, 0.14, 'rgba(254, 243, 199, 0.18)');
-  setHalo(true);
-  ctx.fillStyle = '#1E293B'; ctx.font = `800 36px ${F}`;
-  ctx.fillText(`${advDisplayName}${settings.vcPhone ? '   •   📞 ' + settings.vcPhone : ''}`, 202, H - 196);
-  ctx.fillStyle = '#78572B'; ctx.font = `700 30px ${F}`;
-  canvasFitFillText(ctx, `कार्यालय: ${officeLine}`, 202, H - 144, W - 404, 30, 23, '700', F);
-  setHalo(false);
-
+  ctx.restore();
   return cv.toDataURL('image/png');
+}
+
+async function buildPeshiParchiExportDataUrl(t, focusClientName = '', qualityOverride = null) {
+  const q = qualityOverride || settings.parchiQuality || '8k';
+  await ensureParchiFontsLoaded(settings.parchiFont || 'royal_court');
+  const scale = (q === '8k') ? 2.0 : 1.3333;
+  return buildPeshiParchiCanvasDataUrl(t, focusClientName, scale);
+}
+
+function setParchiTheme(themeKey) {
+  if (!PARCHI_GLASS_THEMES[themeKey]) return;
+  hapticTap(9);
+  settings.parchiTheme = themeKey;
+  storeSet('sarthi_v3_settings', settings);
+  syncParchiStudioControls();
+  renderPeshiParchiTabsAndPreview();
+  showToast(`✨ पेशी पर्ची थीम: ${PARCHI_GLASS_THEMES[themeKey].nameHi}`);
+}
+
+function setParchiFont(fontKey) {
+  if (!PARCHI_SPECIAL_FONTS[fontKey]) return;
+  hapticTap(9);
+  settings.parchiFont = fontKey;
+  storeSet('sarthi_v3_settings', settings);
+  syncParchiStudioControls();
+  renderPeshiParchiTabsAndPreview();
+  showToast(`🖋 पेशी पर्ची फॉंट: ${PARCHI_SPECIAL_FONTS[fontKey].label}`);
+}
+
+function setParchiQuality(q) {
+  hapticTap(8);
+  settings.parchiQuality = (q === '4k') ? '4k' : '8k';
+  storeSet('sarthi_v3_settings', settings);
+  syncParchiStudioControls();
+  showToast(settings.parchiQuality === '8k' ? '💎 8K मास्टर क्वालिटी (4320×5760) सक्रिय!' : '⚡ 4K अल्ट्रा-फास्ट (2880×3840) सक्रिय!');
+}
+
+function syncParchiStudioControls() {
+  const tk = PARCHI_GLASS_THEMES[settings.parchiTheme] ? settings.parchiTheme : 'diamond';
+  const fk = PARCHI_SPECIAL_FONTS[settings.parchiFont] ? settings.parchiFont : 'royal_court';
+  const q = settings.parchiQuality === '4k' ? '4k' : '8k';
+
+  document.querySelectorAll('#ppThemeRail .pp-theme-pill').forEach(b => b.classList.toggle('active', b.getAttribute('data-pt') === tk));
+  document.querySelectorAll('#ppFontRail .pp-font-pill').forEach(b => b.classList.toggle('active', b.getAttribute('data-pf') === fk));
+  const nmEl = document.getElementById('ppActiveThemeName');
+  if (nmEl) nmEl.textContent = PARCHI_GLASS_THEMES[tk].nameHi;
+  document.getElementById('ppRes8kBtn')?.classList.toggle('active', q === '8k');
+  document.getElementById('ppRes4kBtn')?.classList.toggle('active', q === '4k');
+  const qLine = document.getElementById('ppQualityBadgeLine');
+  if (qLine) {
+    qLine.textContent = q === '8k'
+      ? '💎 8K Master PNG (4320×5760) — WhatsApp पर ऊपर "HD" टैप करें या Document भेजें (0% पिक्सेल लॉस)'
+      : '⚡ 4K Ultra-HD PNG (2880×3840) — तेज़ WhatsApp HD शेयरिंग के लिए तैयार';
+  }
+}
+
+function refreshPeshiParchiPreview() {
+  if (activePeshiParchiCaseId) renderPeshiParchiTabsAndPreview();
 }
 
 function getLivePortalLinkForCase(t, autoOpenParchi = false) {
@@ -10397,10 +10819,10 @@ function getLivePortalLinkForCase(t, autoOpenParchi = false) {
   const pFlag = autoOpenParchi ? '&parchi=1' : '';
   if (t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
     const pf = clientPortfolios[t.portfolioKey];
-    return `${base}client.html?v=46&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
+    return `${base}client.html?v=47&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
   }
   if (t.clientGistId && t.channelId && t.encKey) {
-    return `${base}client.html?v=46&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
+    return `${base}client.html?v=47&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
   }
   if (t.clientShareUrl) return t.clientShareUrl;
   return '';
@@ -10417,7 +10839,6 @@ function openPeshiParchiModal(caseId) {
   activePeshiParchiCaseId = t.id;
 
   const contacts = getAllCaseClientContacts(t);
-  // Automatically select first unsent client tab (or 0)
   const firstUnsent = contacts.findIndex(c => cleanPhone(c.phone) && !parchiSentMap[getParchiSentKey(t.id, t.date, cleanPhone(c.phone))]);
   activePeshiClientIdx = firstUnsent >= 0 ? firstUnsent : 0;
 
@@ -10429,6 +10850,7 @@ function openPeshiParchiModal(caseId) {
   const whBtn = document.getElementById('ppWebhookApiBtn');
   if (whBtn) whBtn.style.display = (settings.waWebhookUrl && settings.waWebhookUrl.trim()) ? 'inline-flex' : 'none';
 
+  syncParchiStudioControls();
   renderPeshiParchiTabsAndPreview();
   openModal('peshiParchiModal');
 }
@@ -10439,7 +10861,7 @@ function selectPeshiClientTab(idx) {
   renderPeshiParchiTabsAndPreview();
 }
 
-function renderPeshiParchiTabsAndPreview() {
+async function renderPeshiParchiTabsAndPreview() {
   const t = tasks.find(x => x.id === activePeshiParchiCaseId); if (!t) return;
   const contacts = getAllCaseClientContacts(t);
   if (activePeshiClientIdx >= contacts.length) activePeshiClientIdx = 0;
@@ -10451,13 +10873,16 @@ function renderPeshiParchiTabsAndPreview() {
   if (progEl) progEl.textContent = `${sentCnt}/${withPhone.length} भेजा गया`;
 
   const activeClient = contacts[activePeshiClientIdx] || null;
+  syncParchiStudioControls();
 
-  // Render crisp 4K Light Crystal-Glass Peshi Parchi personalized with activeClient's name!
-  activePeshiParchiDataUrl = buildPeshiParchiCanvasDataUrl(t, activeClient ? activeClient.name : '');
+  // Wait for chosen special designer font to load so Canvas renders authentic calligraphy/serif (never Arial fallback!)
+  await ensureParchiFontsLoaded(settings.parchiFont || 'royal_court');
+
+  // Instant 2K/3K studio preview (renders in ~180ms for silky-smooth theme & font switching)
+  activePeshiParchiDataUrl = buildPeshiParchiCanvasDataUrl(t, activeClient ? activeClient.name : '', 1.0);
   const imgEl = document.getElementById('ppPreviewImg');
   if (imgEl) imgEl.src = activePeshiParchiDataUrl;
 
-  // 1. Render Individual Client Tabs Rail (Client 1: Nakul | Client 2: Suresh | Client 3: ...)
   const rail = document.getElementById('ppClientTabsRail');
   if (rail) {
     if (!contacts.length) {
@@ -10472,13 +10897,13 @@ function renderPeshiParchiTabsAndPreview() {
     }
   }
 
-  // 2. Render Active Client Dedicated 1-Click Send Panel (ONLY PESHI PARCHI — ZERO TEXT MESSAGE!)
   const panel = document.getElementById('ppActiveClientPanel');
   if (!panel) return;
+  const qLbl = settings.parchiQuality === '4k' ? '4K HD' : '8K मास्टर';
   if (!activeClient) {
     panel.innerHTML = `
-      <div style="font-weight:800; font-size:0.90rem; margin-bottom:8px;">🎫 4K क्रिस्टल-ग्लास पेशी पर्ची तैयार</div>
-      <button type="button" class="btn btn-wa btn-full" onclick="sendOnlyParchiPhotoForClient(-1)">🎫 1-क्लिक में सिर्फ़ पेशी पर्ची (WhatsApp) भेजें</button>`;
+      <div style="font-weight:800; font-size:0.90rem; margin-bottom:8px;">💎 ${qLbl} 3D इम्बोस कांच पेशी पर्ची तैयार</div>
+      <button type="button" class="btn btn-wa btn-full" onclick="sendOnlyParchiPhotoForClient(-1)">💎 1-क्लिक में ${qLbl} पेशी पर्ची (WhatsApp) भेजें</button>`;
     return;
   }
 
@@ -10495,19 +10920,24 @@ function renderPeshiParchiTabsAndPreview() {
       ${nextUnsentIdx >= 0 ? `<button type="button" class="btn btn-soft btn-sm" style="min-height:30px; padding:4px 10px; font-size:0.75rem;" onclick="selectPeshiClientTab(${nextUnsentIdx})">अगला: ${escapeHtml(contacts[nextUnsentIdx].name)} ➔</button>` : ''}
     </div>
     <div style="display:flex; flex-direction:column; gap:7px;">
-      <button type="button" class="btn btn-wa btn-full" onclick="sendOnlyParchiPhotoForClient(${activePeshiClientIdx})">🎫 ${escapeHtml(activeClient.name)} को सिर्फ़ पेशी पर्ची भेजें (बिना मैसेज)</button>
-      ${ph ? `<button type="button" class="btn btn-primary btn-full btn-sm" onclick="openDirectClientWhatsAppForParchi(${activePeshiClientIdx})">💬 सीधे ${escapeHtml(activeClient.name)} की WhatsApp चैट खोलें (फोटो कॉपी)</button>` : ''}
+      <button type="button" class="btn btn-wa btn-full" onclick="sendOnlyParchiPhotoForClient(${activePeshiClientIdx})">💎 ${escapeHtml(activeClient.name)} को ${qLbl} पेशी पर्ची भेजें (बिना मैसेज)</button>
+      ${ph ? `<button type="button" class="btn btn-primary btn-full btn-sm" onclick="openDirectClientWhatsAppForParchi(${activePeshiClientIdx})">💬 सीधे ${escapeHtml(activeClient.name)} की WhatsApp चैट खोलें (${qLbl} कॉपी)</button>` : ''}
     </div>`;
 }
 
-// PURE IMAGE-ONLY PESHI PARCHI SHARE (ZERO TEXT MESSAGE!)
+// PURE IMAGE-ONLY 8K/4K MASTER PESHI PARCHI SHARE (ZERO TEXT MESSAGE!)
 async function sendOnlyParchiPhotoForClient(idx) {
   const t = tasks.find(x => x.id === activePeshiParchiCaseId); if (!t) return;
   const contacts = getAllCaseClientContacts(t);
   const c = (idx >= 0 && contacts[idx]) ? contacts[idx] : null;
   const ph = c ? cleanPhone(c.phone) : '';
   const cname = c ? c.name : (t.person || 'Client');
+  const qTag = settings.parchiQuality === '4k' ? '4K' : '8K';
   hapticTap(14);
+  showToast(`💎 ${qTag} 3D इम्बोस कांच पेशी पर्ची तैयार की जा रही है...`);
+
+  const hdUrl = await buildPeshiParchiExportDataUrl(t, c ? c.name : '');
+  if (hdUrl) activePeshiParchiDataUrl = hdUrl;
 
   if (c && ph) {
     parchiSentMap[getParchiSentKey(t.id, t.date, ph)] = Date.now();
@@ -10521,55 +10951,57 @@ async function sendOnlyParchiPhotoForClient(idx) {
     const res = await fetch(activePeshiParchiDataUrl);
     const blob = await res.blob();
     const safeClient = cname.replace(/[^a-zA-Z0-9]/g, '_').slice(0, 18) || 'Client';
-    const file = new File([blob], `Peshi_Parchi_${safeClient}_${t.date}.png`, { type: 'image/png' });
+    const file = new File([blob], `Peshi_Parchi_${qTag}_${safeClient}_${t.date}.png`, { type: 'image/png' });
 
-    // Mobile Android/iOS Native Share -> Sends ONLY the 4K Crystal-Glass Peshi Parchi image file (ZERO message text!)
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       await navigator.share({ files: [file] });
-      if (!isSharedAssociateMode()) recordPrincipalAudit('comm', `4K ग्लास पेशी पर्ची भेजी: ${cname} (${t.title})`, t.id, t.title);
+      if (!isSharedAssociateMode()) recordPrincipalAudit('comm', `${qTag} 3D कांच पेशी पर्ची भेजी: ${cname} (${t.title})`, t.id, t.title);
       autoAdvanceToNextUnsentClientTab();
-      showToast(`✔ ${cname} के लिए सिर्फ़ 4K पेशी पर्ची शेयर हो गई!`);
+      showToast(`✔ ${cname} को ${qTag} पेशी पर्ची शेयर हो गई! (WhatsApp में ऊपर HD टैप करें)`);
       return;
     }
   } catch (e) {
     if (e && e.name === 'AbortError') return;
   }
 
-  // Desktop / Fallback: Copy 4K PNG to clipboard + download + open exact client's direct WhatsApp chat with ZERO text!
-  await copyPeshiParchiImageToClipboard(true);
-  downloadPeshiParchiPNG(cname);
+  await copyPeshiParchiImageToClipboard(true, activePeshiParchiDataUrl);
+  triggerDirectParchiDownload(activePeshiParchiDataUrl, cname, t.date, qTag);
   if (ph) {
     window.open(`https://wa.me/${ph}`, '_blank');
-    showToast(`✔ ${cname} की WhatsApp चैट खुली + 4K पर्ची कॉपी हो गई — सीधे Paste (Ctrl+V) करके भेज दें!`);
+    showToast(`✔ ${cname} की WhatsApp चैट खुली + ${qTag} PNG सेव व कॉपी हो गई!`);
   } else {
-    showToast('✔ 4K क्रिस्टल-ग्लास पेशी पर्ची सेव व कॉपी हो गई!');
+    showToast(`✔ ${qTag} 3D इम्बोस क्रिस्टल कांच पेशी पर्ची सेव हो गई!`);
   }
-  if (!isSharedAssociateMode()) recordPrincipalAudit('comm', `4K ग्लास पेशी पर्ची भेजी: ${cname} (${t.title})`, t.id, t.title);
+  if (!isSharedAssociateMode()) recordPrincipalAudit('comm', `${qTag} 3D कांच पेशी पर्ची भेजी: ${cname} (${t.title})`, t.id, t.title);
   autoAdvanceToNextUnsentClientTab();
 }
 
-// DIRECT CLIENT WHATSAPP CHAT (ZERO TEXT MESSAGE — COPIES 4K PNG TO CLIPBOARD & OPENS EXACT CLIENT CHAT!)
 async function openDirectClientWhatsAppForParchi(idx) {
   const t = tasks.find(x => x.id === activePeshiParchiCaseId); if (!t) return;
   const contacts = getAllCaseClientContacts(t);
   const c = contacts[idx]; if (!c) return;
   const ph = cleanPhone(c.phone);
   if (!ph) { showToast('इस क्लाइंट का WhatsApp नंबर दर्ज नहीं है।'); return; }
+  const qTag = settings.parchiQuality === '4k' ? '4K' : '8K';
   hapticTap(12);
+  showToast(`💎 ${qTag} 3D कांच पेशी पर्ची तैयार हो रही है...`);
+
+  const hdUrl = await buildPeshiParchiExportDataUrl(t, c.name);
+  if (hdUrl) activePeshiParchiDataUrl = hdUrl;
 
   parchiSentMap[getParchiSentKey(t.id, t.date, ph)] = Date.now();
   storeSet('asr_v29_parchi_sent', parchiSentMap);
   window._awaitingParchiReturn = true;
 
-  const copied = await copyPeshiParchiImageToClipboard(true);
-  if (!copied) downloadPeshiParchiPNG(c.name);
+  const copied = await copyPeshiParchiImageToClipboard(true, activePeshiParchiDataUrl);
+  if (!copied) triggerDirectParchiDownload(activePeshiParchiDataUrl, c.name, t.date, qTag);
   window.open(`https://wa.me/${ph}`, '_blank');
 
   renderPeshiParchiTabsAndPreview();
   renderDemandAndQueues();
   render7DayCourtPreview();
-  if (!isSharedAssociateMode()) recordPrincipalAudit('comm', `सीधे WhatsApp पर 4K पेशी पर्ची: ${c.name} (${t.title})`, t.id, t.title);
-  showToast(copied ? `✔ ${c.name} का WhatsApp खुला — 4K पर्ची कॉपी है, सीधे Paste करके भेज दें!` : `✔ ${c.name} का WhatsApp खुला + 4K पर्ची सेव हो गई!`);
+  if (!isSharedAssociateMode()) recordPrincipalAudit('comm', `सीधे WhatsApp पर ${qTag} पेशी पर्ची: ${c.name} (${t.title})`, t.id, t.title);
+  showToast(copied ? `✔ ${c.name} का WhatsApp खुला — ${qTag} पर्ची कॉपी है, सीधे Paste करें!` : `✔ ${c.name} का WhatsApp खुला + ${qTag} PNG सेव हो गई!`);
 }
 
 function autoAdvanceToNextUnsentClientTab() {
@@ -10580,7 +11012,6 @@ function autoAdvanceToNextUnsentClientTab() {
   renderPeshiParchiTabsAndPreview();
 }
 
-// Auto-advance to the next unsent client tab the instant you return from WhatsApp!
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden && window._awaitingParchiReturn && document.getElementById('peshiParchiModal')?.classList.contains('open')) {
     window._awaitingParchiReturn = false;
@@ -10632,29 +11063,44 @@ function resetPeshiParchiSentForCase() {
   showToast('सभी क्लाइंट टैब रीसेट हो गए।');
 }
 
-async function copyPeshiParchiImageToClipboard(silent = false) {
-  if (!activePeshiParchiDataUrl) return false;
+function triggerDirectParchiDownload(dataUrl, labelName, dateIso, qTag) {
+  const a = document.createElement('a');
+  a.href = dataUrl;
+  const tag = String(labelName || 'Case').replace(/[^a-zA-Z0-9]/g, '_').slice(0, 22);
+  a.download = `Peshi_Parchi_${qTag}_${tag}_${dateIso || todayStr(0)}.png`;
+  a.click();
+}
+
+async function copyPeshiParchiImageToClipboard(silent = false, overrideDataUrl = '') {
+  const t = tasks.find(x => x.id === activePeshiParchiCaseId);
+  const contacts = t ? getAllCaseClientContacts(t) : [];
+  const activeClient = contacts[activePeshiClientIdx] || null;
+  const urlToUse = overrideDataUrl || (t ? await buildPeshiParchiExportDataUrl(t, activeClient ? activeClient.name : '') : activePeshiParchiDataUrl);
+  if (!urlToUse) return false;
   try {
     if (navigator.clipboard && window.ClipboardItem) {
-      const res = await fetch(activePeshiParchiDataUrl);
+      const res = await fetch(urlToUse);
       const blob = await res.blob();
       await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-      if (!silent) showToast('✔ 4K क्रिस्टल-ग्लास पेशी पर्ची कॉपी हो गई — WhatsApp में Paste करें!');
+      if (!silent) showToast('✔ 8K 3D इम्बोस कांच पेशी पर्ची कॉपी हो गई — WhatsApp में Paste करें!');
       return true;
     }
   } catch (e) {}
-  if (!silent) showToast('"⬇ 4K PNG सेव" दबाकर फोटो सेव करें।');
+  if (!silent) showToast('"💎 8K PNG सेव" दबाकर फोटो सेव करें।');
   return false;
 }
 
-function downloadPeshiParchiPNG(customClientName = '') {
-  const t = tasks.find(x => x.id === activePeshiParchiCaseId); if (!t || !activePeshiParchiDataUrl) return;
-  const a = document.createElement('a');
-  a.href = activePeshiParchiDataUrl;
-  const tag = (customClientName || t.title || 'Case').replace(/[^a-zA-Z0-9]/g, '_').slice(0, 22);
-  a.download = `Peshi_Parchi_4K_${tag}_${t.date}.png`;
-  a.click();
-  showToast('4K क्रिस्टल-ग्लास पेशी पर्ची PNG डाउनलोड हो गई!');
+async function downloadPeshiParchiPNG(customClientName = '') {
+  const t = tasks.find(x => x.id === activePeshiParchiCaseId); if (!t) return;
+  const contacts = getAllCaseClientContacts(t);
+  const activeClient = contacts[activePeshiClientIdx] || null;
+  const targetName = customClientName || (activeClient ? activeClient.name : '');
+  const qTag = settings.parchiQuality === '4k' ? '4K' : '8K';
+  showToast(`💎 ${qTag} मास्टर PNG रेंडर हो रही है...`);
+  const hdUrl = await buildPeshiParchiExportDataUrl(t, targetName);
+  if (!hdUrl) return;
+  triggerDirectParchiDownload(hdUrl, targetName || t.title, t.date, qTag);
+  showToast(`✔ ${qTag} 3D इम्बोस क्रिस्टल कांच पेशी पर्ची डाउनलोड हो गई! (WhatsApp Document रूप में भेजने पर 100% 8K रहेगी)`);
 }
 
 async function pushDigitalPeshiParchiToPortals() {

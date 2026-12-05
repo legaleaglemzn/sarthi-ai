@@ -10,7 +10,10 @@
 <!-- Real HTTPS manifest.json kept active so Chrome Android native PWA Install works 100% in Associate & Independent Chamber Modes! -->
 <link rel="icon" type="image/png" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-192.png" />
-<link rel="stylesheet" href="style.css?v=46" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amita:wght@400;700&family=Baloo+2:wght@500;600;700;800&family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Gotu&family=Khand:wght@600;700&family=Laila:wght@600;700&family=Lora:wght@600;700&family=Modak&family=Noto+Sans+Devanagari:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Poppins:wght@500;600;700;800&family=Rozha+One&family=Sora:wght@600;700;800&family=Tiro+Devanagari+Hindi&family=Yatra+One&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css?v=47" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -750,7 +753,7 @@
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v46.0 CA-Accounts</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v47.0 8K-Glass-Parchi</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -1186,7 +1189,7 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v46</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v47</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -1215,7 +1218,7 @@
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendFromSheet();}"></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn" onclick="sendFromSheet()">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v46 तैयार है (Offline Senior Engine + Cloud AI).</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v47 तैयार है (Offline Senior Engine + Cloud AI).</div>
     </div>
   </div>
 </div>
@@ -1838,16 +1841,58 @@
   </div>
 </div>
 
-<!-- ==================== 4K 3D CRYSTAL-GLASS PESHI PARCHI + PER-CLIENT INDIVIDUAL TABS (ZERO MESSAGE TEXT!) ==================== -->
+<!-- ==================== v47 8K 3D EMBOSSED CRYSTAL-GLASS PESHI PARCHI STUDIO (5 LIGHT THEMES • 6 FONTS • 100% ROUNDED!) ==================== -->
 <div class="modal-bg no-print" id="peshiParchiModal">
   <div class="modal-box" style="max-height:95vh;">
     <div class="card-head">
-      <h2>🎫 वर्ल्ड-क्लास क्रिस्टल-ग्लास पेशी पर्ची <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('peshi_parchi')" title="यह क्या है?">!</button></h2>
+      <h2>💎 8K 3D इम्बोस कांच पेशी पर्ची <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('peshi_parchi')" title="यह क्या है?">!</button></h2>
       <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('peshiParchiModal')">✕ Close</button>
     </div>
     <p id="ppCaseTitle" style="font-weight:800; margin:0 0 8px 0; color:var(--text-strong);"></p>
 
-    <!-- INDIVIDUAL CLIENT TABS (Client A: नकुल | Client B: सुरेश | Client C: ...) -->
+    <!-- 5 LIGHT CRYSTAL-GLASS THEMES + 6 SPECIAL FONTS + 4K/8K QUALITY STUDIO -->
+    <div class="pp-studio-box">
+      <div class="pp-studio-lbl">
+        <span>✨ 5 लाइट क्रिस्टल कांच थीम चुनें (100% पारदर्शी • 3D इम्बोस)</span>
+        <span id="ppActiveThemeName" style="color:var(--ok);">डायमंड कांच</span>
+      </div>
+      <div class="pp-theme-rail" id="ppThemeRail">
+        <button type="button" class="pp-theme-pill active" data-pt="diamond" onclick="setParchiTheme('diamond')">
+          <span class="pp-theme-orb" style="background:linear-gradient(135deg,#E0F2FE,#38BDF8,#818CF8);"></span>डायमंड<br>कांच
+        </button>
+        <button type="button" class="pp-theme-pill" data-pt="pearl_gold" onclick="setParchiTheme('pearl_gold')">
+          <span class="pp-theme-orb" style="background:linear-gradient(135deg,#FEF3C7,#FBBF24,#FB923C);"></span>शाही पर्ल<br>गोल्ड
+        </button>
+        <button type="button" class="pp-theme-pill" data-pt="rose_quartz" onclick="setParchiTheme('rose_quartz')">
+          <span class="pp-theme-orb" style="background:linear-gradient(135deg,#FCE7F3,#F472B6,#C084FC);"></span>गुलाब<br>क्वार्ट्ज़
+        </button>
+        <button type="button" class="pp-theme-pill" data-pt="emerald_dew" onclick="setParchiTheme('emerald_dew')">
+          <span class="pp-theme-orb" style="background:linear-gradient(135deg,#D1FAE5,#34D399,#22D3EE);"></span>एमरल्ड<br>मिंट कांच
+        </button>
+        <button type="button" class="pp-theme-pill" data-pt="lavender_opal" onclick="setParchiTheme('lavender_opal')">
+          <span class="pp-theme-orb" style="background:linear-gradient(135deg,#EDE9FE,#A78BFA,#F9A8D4);"></span>लैवेंडर<br>ओपल
+        </button>
+      </div>
+
+      <div class="pp-studio-lbl" style="margin-top:2px;">
+        <span>🖋 6 स्पेशल आकर्षक फॉंट्स (3D इम्बोस क्रिस्टल टाइपोग्राफी)</span>
+      </div>
+      <div class="pp-font-rail" id="ppFontRail">
+        <button type="button" class="pp-font-pill active" data-pf="royal_court" onclick="setParchiFont('royal_court')" style="font-family:'Rozha One','Cinzel',serif !important;">👑 शाही कोर्ट</button>
+        <button type="button" class="pp-font-pill" data-pf="yatra_art" onclick="setParchiFont('yatra_art')" style="font-family:'Yatra One','Playfair Display',serif !important;">🎨 कलात्मक शाही</button>
+        <button type="button" class="pp-font-pill" data-pf="amita_sulekh" onclick="setParchiFont('amita_sulekh')" style="font-family:'Amita','Lora',serif !important;">✒️ सुंदर सुलेख</button>
+        <button type="button" class="pp-font-pill" data-pf="gotu_palace" onclick="setParchiFont('gotu_palace')" style="font-family:'Gotu','Cormorant Garamond',serif !important;">✨ महल सिल्क</button>
+        <button type="button" class="pp-font-pill" data-pf="baloo_round" onclick="setParchiFont('baloo_round')" style="font-family:'Baloo 2','Sora',sans-serif !important;">🫧 राउंडेड क्रिस्टल</button>
+        <button type="button" class="pp-font-pill" data-pf="khand_8k" onclick="setParchiFont('khand_8k')" style="font-family:'Khand','Sora',sans-serif !important;">⚡ 8K स्विस बोल्ड</button>
+      </div>
+
+      <div class="pp-res-bar">
+        <button type="button" class="pp-res-btn active" id="ppRes8kBtn" onclick="setParchiQuality('8k')">💎 8K मास्टर (4320×5760 HD)</button>
+        <button type="button" class="pp-res-btn" id="ppRes4kBtn" onclick="setParchiQuality('4k')">⚡ 4K अल्ट्रा-फास्ट (2880×3840)</button>
+      </div>
+    </div>
+
+    <!-- INDIVIDUAL CLIENT TABS (Client A | Client B | Client C) -->
     <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px; flex-wrap:wrap;">
       <span style="font-size:0.80rem; font-weight:800; color:var(--muted);">किस क्लाइंट को भेजनी है? अलग-अलग टैब चुनें (<span id="ppProgressBadge">0/0</span>):</span>
       <div style="display:flex; gap:5px;">
@@ -1860,13 +1905,14 @@
     <!-- ACTIVE CLIENT 1-CLICK SEND PANEL (ONLY PESHI PARCHI — ZERO TEXT MESSAGE!) -->
     <div class="pp-active-client-panel" id="ppActiveClientPanel"></div>
 
-    <!-- LIVE 4K LIGHT CRYSTAL-GLASS PESHI PARCHI PREVIEW (PERSONALIZED FOR ACTIVE CLIENT TAB!) -->
-    <img id="ppPreviewImg" class="parchi-preview-img" alt="4K Crystal Glass Digitally Signed Peshi Parchi" />
+    <!-- LIVE 8K 3D EMBOSSED CRYSTAL-GLASS PESHI PARCHI PREVIEW -->
+    <img id="ppPreviewImg" class="parchi-preview-img" alt="8K 3D Embossed Transparent Crystal Glass Peshi Parchi" />
+    <div id="ppQualityBadgeLine" style="text-align:center; font-size:0.73rem; font-weight:800; color:var(--primary); margin:-4px 0 9px;">💎 8K Master PNG तैयार — WhatsApp पर ऊपर 'HD' टैप करें या Document रूप में भेजें (0% पिक्सेल लॉस)</div>
 
     <!-- QUICK UTILITIES -->
     <div class="row" style="margin-bottom:10px;">
-      <button type="button" class="btn btn-outline btn-sm" onclick="pushDigitalPeshiParchiToPortals()">🔔 पोर्टल फोन पर पुश</button>
-      <button type="button" class="btn btn-soft btn-sm" onclick="downloadPeshiParchiPNG()">⬇ 4K PNG सेव</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="pushDigitalPeshiParchiToPortals()">🔔 पोर्टल पर पुश</button>
+      <button type="button" class="btn btn-primary btn-sm" onclick="downloadPeshiParchiPNG()">💎 8K PNG सेव</button>
       <button type="button" class="btn btn-soft btn-sm" onclick="copyPeshiParchiImageToClipboard()">📋 फोटो कॉपी</button>
     </div>
     <button type="button" class="btn btn-primary btn-full btn-sm" id="ppWebhookApiBtn" style="display:none; margin-bottom:10px;" onclick="broadcastPeshiParchiViaWebhook()">⚡ WhatsApp API से सभी क्लाइंट्स को ऑटो-सेंड</button>
@@ -2436,6 +2482,6 @@
   <button onclick="openTab('settings', this)"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
 </nav>
 
-<script src="app.js?v=46"></script>
+<script src="app.js?v=47"></script>
 </body>
 </html>

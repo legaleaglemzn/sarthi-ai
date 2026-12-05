@@ -3674,3 +3674,88 @@ body.indep-chamber #tab-settings .footer-brand {
   font-size: 0.82rem; font-weight: 800; padding-bottom: 6px; margin-bottom: 7px;
   border-bottom: 1px dashed var(--border);
 }
+
+
+/* ==================== v47 8K 3D EMBOSSED CRYSTAL-GLASS PESHI PARCHI STUDIO ==================== */
+.pp-studio-box {
+  background: rgba(255, 255, 255, 0.56);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  border-radius: 22px;
+  padding: 11px 12px;
+  margin-bottom: 11px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06), inset 0 1.5px 0 #FFFFFF;
+}
+.pp-studio-lbl {
+  font-size: 0.75rem; font-weight: 800; color: var(--primary);
+  margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; gap: 6px;
+}
+.pp-theme-rail {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 9px;
+}
+.pp-theme-pill {
+  border: 1.8px solid rgba(255, 255, 255, 0.92);
+  border-radius: 18px;
+  padding: 7px 3px 6px;
+  cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--text-strong);
+  font-size: 0.67rem; font-weight: 800; line-height: 1.15; text-align: center;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06), inset 0 1px 0 #FFFFFF;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+.pp-theme-pill:active { transform: scale(0.94); }
+.pp-theme-pill.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  box-shadow: 0 6px 18px rgba(67, 56, 202, 0.22), inset 0 1px 0 #FFFFFF;
+  transform: translateY(-1.5px);
+}
+.pp-theme-orb {
+  width: 26px; height: 26px; border-radius: 50%;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.16), inset 0 2px 3px rgba(255,255,255,0.85);
+}
+.pp-font-rail {
+  display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 8px;
+  scrollbar-width: none;
+}
+.pp-font-rail::-webkit-scrollbar { display: none; }
+.pp-font-pill {
+  flex: 0 0 auto;
+  border: 1.5px solid var(--border);
+  background: rgba(255, 255, 255, 0.76);
+  color: var(--text-strong);
+  border-radius: 99px;
+  padding: 6px 12px;
+  font-size: 0.76rem; font-weight: 800;
+  cursor: pointer; white-space: nowrap;
+  transition: all 0.15s ease;
+}
+.pp-font-pill.active {
+  background: var(--primary-grad); color: #FFFFFF; border-color: transparent;
+  box-shadow: 0 4px 12px rgba(67, 56, 202, 0.24);
+}
+.pp-res-bar {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+}
+.pp-res-btn {
+  border: 1.5px solid var(--border);
+  background: rgba(255, 255, 255, 0.76);
+  color: var(--muted);
+  border-radius: 99px;
+  padding: 6px 10px;
+  font-size: 0.73rem; font-weight: 800;
+  cursor: pointer; text-align: center;
+  transition: all 0.15s ease;
+}
+.pp-res-btn.active {
+  background: linear-gradient(135deg, #0284C7 0%, #4F46E5 55%, #9333EA 100%);
+  color: #FFFFFF; border-color: transparent;
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.28);
+}
+.parchi-preview-img {
+  border-radius: 34px !important;
+  border: 2.5px solid rgba(255, 255, 255, 0.98) !important;
+  box-shadow: 0 22px 54px rgba(15, 35, 75, 0.18), 0 0 0 1px rgba(147, 197, 253, 0.45) !important;
+}
