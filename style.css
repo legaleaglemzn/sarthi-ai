@@ -3605,25 +3605,72 @@ body.indep-chamber #tab-settings .footer-brand {
   padding: 13px;
 }
 
-/* ==================== v46 EVENING 5-TAB BAR & SEPARATE INCOME vs OUTFLOW COLUMNS ==================== */
-.v46-5tab-bar { display:grid !important; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:4px; padding:4px; }
-.v46-5tab-bar .seg-btn { padding:7px 2px; font-size:0.70rem; line-height:1.18; white-space:normal; word-break:break-word; }
-.eih-split-kpis { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:6px; }
-.eih-sk-box { padding:7px 9px; border-radius:10px; background:rgba(255,255,255,0.72); border:1px solid var(--border); display:flex; flex-direction:column; gap:2px; }
-.eih-sk-box span { font-size:0.70rem; font-weight:800; color:var(--muted); }
-.eih-sk-box b { font-size:0.90rem; font-weight:800; }
-.eih-sk-box.inc { border-left:3.5px solid var(--ok); }
-.eih-sk-box.out { border-left:3.5px solid var(--danger); }
-.eih-sk-box.net { border-left:3.5px solid var(--primary); }
-.eih-2col-ledger { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
-.eih-col-card { background:var(--surface-soft); border:1.5px solid var(--border); border-radius:13px; overflow:hidden; display:flex; flex-direction:column; }
-.eih-col-card.inc { border-color:rgba(5,150,105,0.38); }
-.eih-col-card.out { border-color:rgba(225,29,72,0.34); }
-.eih-col-hdr { display:flex; justify-content:space-between; align-items:center; gap:5px; padding:7px 9px; font-size:0.76rem; font-weight:800; border-bottom:1px solid var(--border); flex-wrap:wrap; }
-.eih-col-card.inc .eih-col-hdr { background:var(--ok-bg); color:var(--ok-text); }
-.eih-col-card.out .eih-col-hdr { background:var(--err-bg); color:var(--err-text); }
-.eih-col-body { padding:6px; max-height:210px; overflow-y:auto; }
-@media (max-width: 560px) {
-  .eih-2col-ledger { grid-template-columns:1fr; }
-  .v46-5tab-bar { grid-template-columns:repeat(3, minmax(0, 1fr)); }
+
+/* ==================== v46 CA-GRADE CHAMBER ACCOUNTING SUITE ==================== */
+.ca-period-bar {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+  background: rgba(255,255,255,0.68); border: 1.5px solid var(--border-strong);
+  border-radius: 14px; padding: 5px; margin-bottom: 10px;
+}
+@media (min-width: 600px) { .ca-period-bar { grid-template-columns: repeat(6, 1fr); } }
+.ca-period-btn {
+  border: 1px solid transparent; background: transparent; color: var(--muted);
+  border-radius: 10px; padding: 8px 4px; font-weight: 800; font-size: 0.77rem;
+  cursor: pointer; transition: 0.18s; text-align: center; line-height: 1.2;
+}
+.ca-period-btn.active {
+  background: var(--primary); color: #FFFFFF; box-shadow: 0 3px 10px rgba(79,70,229,0.28);
+}
+.ca-kpi-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 11px;
+}
+@media (min-width: 620px) { .ca-kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+.ca-kpi-card {
+  background: rgba(255,255,255,0.82); border: 1.5px solid var(--border);
+  border-radius: 14px; padding: 11px 12px; cursor: pointer; transition: 0.18s;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.ca-kpi-card:hover { transform: translateY(-2px); border-color: var(--primary); box-shadow: 0 6px 16px rgba(15,23,42,0.08); }
+.ca-kpi-card.ca-inc { border-left: 4px solid var(--ok); }
+.ca-kpi-card.ca-kharcha { border-left: 4px solid var(--primary); }
+.ca-kpi-card.ca-out { border-left: 4px solid var(--danger); }
+.ca-kpi-card.ca-net { border-left: 4px solid #7C3AED; background: linear-gradient(135deg, rgba(245,243,255,0.92), rgba(255,255,255,0.90)); }
+.ca-kpi-lbl { font-size: 0.73rem; font-weight: 800; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+.ca-kpi-val { font-size: 1.28rem; font-weight: 900; line-height: 1.2; }
+.ca-kpi-sub { font-size: 0.71rem; color: var(--muted); font-weight: 700; line-height: 1.3; }
+.ca-month-table-wrap {
+  overflow-x: auto; border-radius: 13px; border: 1.5px solid var(--border);
+  background: rgba(255,255,255,0.88); margin-bottom: 10px;
+}
+.ca-month-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+.ca-month-table th {
+  background: var(--primary-soft); color: var(--primary); font-weight: 800;
+  padding: 8px 6px; text-align: right; border-bottom: 1.5px solid var(--border-strong); white-space: nowrap;
+}
+.ca-month-table th:first-child, .ca-month-table td:first-child { text-align: left; padding-left: 10px; }
+.ca-month-table td {
+  padding: 8px 6px; text-align: right; border-bottom: 1px dashed var(--border); font-weight: 700; white-space: nowrap;
+}
+.ca-month-table tr.ca-m-row { cursor: pointer; transition: background 0.14s; }
+.ca-month-table tr.ca-m-row:hover { background: rgba(79,70,229,0.08); }
+.ca-month-table tr.ca-m-cur { background: rgba(16,185,129,0.09); }
+.ca-month-table tr.ca-m-total td {
+  background: var(--primary-soft); color: var(--text-strong); font-weight: 900;
+  border-top: 2px solid var(--primary); border-bottom: none; padding: 9px 6px;
+}
+.v46-5tab-bar { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+@media (min-width: 520px) { .v46-5tab-bar { grid-template-columns: repeat(5, 1fr); } }
+.v46-5tab-bar .seg-btn { font-size: 0.76rem; padding: 8px 4px; min-height: 36px; }
+.eih-dual-ledger { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 640px) { .eih-dual-ledger { grid-template-columns: 1fr 1fr; } }
+.eih-col-box {
+  background: rgba(255,255,255,0.78); border: 1.5px solid var(--border);
+  border-radius: 13px; padding: 10px;
+}
+.eih-col-box.inc-col { border-top: 3.5px solid var(--ok); }
+.eih-col-box.out-col { border-top: 3.5px solid var(--danger); }
+.eih-col-hdr {
+  display: flex; justify-content: space-between; align-items: center; gap: 6px;
+  font-size: 0.82rem; font-weight: 800; padding-bottom: 6px; margin-bottom: 7px;
+  border-bottom: 1px dashed var(--border);
 }

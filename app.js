@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v46.0 — COMPLETE CHAMBER CASH LEDGER, UP COURT FEES & RAZOR LAND SUITE)
+   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v46.0 — CA-GRADE CHAMBER ACCOUNTING, KHARCHA PRAPTI INCOME & MONTHLY/FY ENGINE)
    Creation Of Rajvardhan And Associates
    - Step A: 3D Tilt/Gyro, 180° 3D Flip Visiting Cards (4 Designs + vCard QR),
              Soft Haptics, UPI QR in Statements, 1-Tap Court Drafts & Vakalatnama,
@@ -248,7 +248,12 @@ let permanentAuditLog = storeGet('asr_v28_perm_audit', []);
 let visitorLeads = storeGet('asr_v41_leads', []);
 let feePromises = storeGet('asr_v43_promises', []);
 let _eihTargetDate = '';
-let _eihActiveTab = 'income';
+let _eihActiveTab = 'kharcha_in';
+let _caPeriod = 'today';
+let _ccdPeriodStart = '';
+let _ccdPeriodEnd = '';
+let _ccdPeriodLabel = '';
+let _moneyActionLockMs = 0;
 let _eihPromRemMode = 'next_hearing';
 let _eihTargetTotal = 0;
 let _eihSessionEntries = [];
@@ -403,12 +408,12 @@ const FEATURE_HELP_HINDI = {
     ]
   },
   fees_accounts: {
-    title: '💰 चैंबर कैश, फीस व एक्सपेंस प्राप्त',
-    what: 'हर मुवक्किल की तय फीस, प्राप्त किश्तें, बकाया फीस, तिथिवार प्राप्त खर्चा (हाजिरी माफी/नकल) और दफ़्तर की आमदनी-खर्चा अलग-अलग सुरक्षित रखता है।',
+    title: '📊 चैंबर CA अकाउंट्स, खर्चा प्राप्ति (दैनिक आय) व व्यय खाता',
+    what: 'मुवक्किल से वसूला गया खर्चा (हाजिरी माफी, नकल, ड्राफ्टिंग) + फीस + अन्य आय = आपकी कुल चैंबर आय, और दफ़्तर व्यय अलग घटकर सटीक शुद्ध बचत (Net Cash) दिखाता है।',
     steps: [
-      'ऊपर सर्च बॉक्स में केस का नाम लिखकर क्लाइंट चुनें और प्राप्त राशि दर्ज करें।',
-      'फीस सेव होते ही क्लाइंट के लाइव पोर्टल पर भी तुरंत अपडेट हो जाती है।',
-      '"Statement" टैब से UPI QR कोड सहित पूरा खाता-विवरण WhatsApp या प्रिंट करें।'
+      'ऊपर 6 बटन से आज, 7 दिन, इस माह, माह-वार टेबल, भारतीय वित्तीय वर्ष (1 अप्रैल–31 मार्च) या संपूर्ण हिसाब 1 क्लिक में देखें।',
+      'किसी भी कार्ड या महीने की पंक्ति पर टैप करें — उस अवधि की हर प्रविष्टि तुरंत खुलेगी और एडिट/डिलीट तुरंत लाइव अपडेट होगी।',
+      '"⬇ CSV" दबाकर चुनी हुई अवधि या पूरे वित्तीय वर्ष की एक्सेल शीट सीधे डाउनलोड करें।'
     ]
   },
   chamber_tools: {
@@ -430,7 +435,7 @@ const FEATURE_HELP_HINDI = {
   }
 };
 
-const GOOGLE_DRIVE_APPS_SCRIPT_CODE = `// ASR Smart Junior v45 — Error-Free Personal Google Drive Auto-Backup, Live Ping & 1-Click Restore
+const GOOGLE_DRIVE_APPS_SCRIPT_CODE = `// ASR Smart Junior v46 — Error-Free Personal Google Drive Auto-Backup, Live Ping & 1-Click Restore
 // Steps: script.google.com -> New Project -> Paste -> Deploy -> New deployment -> Web app
 // Execute as: Me (स्वयं) | Who has access: Anyone (कोई भी) -> Deploy -> Copy /exec URL
 function getBackupFolder_() {
@@ -3480,17 +3485,9 @@ function renderAnalyticsModal() {
   }).length;
   const hearingsInMonth = courtCases.filter(t => (t.date || '').startsWith(ym)).length;
 
-  let monthFeesRec = 0;
-  for (const f of feeLedger) {
-    if (Array.isArray(f.payments) && f.payments.length) {
-      for (const p of f.payments) { if ((p.date || '').startsWith(ym)) monthFeesRec += Number(p.amt || 0); }
-    } else if ((f.date || '').startsWith(ym)) {
-      monthFeesRec += Number(f.receivedFee || 0);
-    }
-  }
-  const monthExpRec = (expenseLedger || []).filter(e => e && e.status === 'paid' && (e.date || '').startsWith(ym)).reduce((s, e) => s + Number(e.amount || 0), 0);
-  const monthCbIn = (cashbook || []).filter(c => c && c.type === 'in' && (c.date || '').startsWith(ym)).reduce((s, c) => s + Number(c.amount || 0), 0);
-  const monthTotalIncome = monthExpRec + monthFeesRec + monthCbIn;
+  const _anaRows = getAllChamberCashEntries().filter(r => (r.date || '').startsWith(ym));
+  const _anaSum = summarizeCashEntries(_anaRows);
+  const monthFeesRec = _anaSum.totalIncome;
   const totAcc = getAccountTotals();
   const ovStats = getClientStatsOverview();
 
@@ -3520,8 +3517,8 @@ function renderAnalyticsModal() {
       <div class="stat-mini-box"><span>निस्तारित (Decided)</span><b style="font-size:1.25rem; color:var(--ok);">${decidedMonth}</b></div>
       <div class="stat-mini-box"><span>कुल सक्रिय कोर्ट केस</span><b style="font-size:1.25rem;">${activeCount}</b></div>
       <div class="stat-mini-box"><span>इस माह नियत पेशियाँ</span><b style="font-size:1.25rem; color:var(--accent);">${hearingsInMonth}</b></div>
-      <div class="stat-mini-box"><span>इस माह कुल आय (खर्चा ₹${monthExpRec.toLocaleString('en-IN')} + फीस ₹${monthFeesRec.toLocaleString('en-IN')})</span><b style="font-size:1.15rem; color:var(--ok);">₹${monthTotalIncome.toLocaleString('en-IN')}</b></div>
-      <div class="stat-mini-box"><span>कुल बकाया फीस</span><b style="font-size:1.15rem; color:var(--danger);">₹${totAcc.feeDue.toLocaleString('en-IN')}</b></div>
+      <div class="stat-mini-box"><span>इस माह कुल आय (खर्चा+फीस)</span><b style="font-size:1.15rem; color:var(--ok);">₹${monthFeesRec.toLocaleString('en-IN')}</b></div>
+      <div class="stat-mini-box"><span>इस माह शुद्ध बचत (व्यय घटाकर)</span><b style="font-size:1.15rem; color:var(--danger);">₹${_anaSum.netCash.toLocaleString('en-IN')}</b></div>
     </div>
     <div style="font-weight:800; font-size:0.9rem; margin:12px 0 8px;">न्यायालय-वार कार्यभार (Court-Wise Distribution):</div>
     ${barsHtml}
@@ -5719,25 +5716,103 @@ function filterAccountClientDropdown(searchInputId, selectId) {
   }
 }
 
-function renderAccountsAll() {
-  const tot = getAccountTotals();
-  const cbIn = cashbook.filter(c => c.type === 'in').reduce((s, c) => s + Number(c.amount || 0), 0);
-  const cbOut = cashbook.filter(c => c.type === 'out').reduce((s, c) => s + Number(c.amount || 0), 0);
-  const totalChamberIncome = tot.expRec + tot.feeRec + cbIn;
-  const chamberCashNet = totalChamberIncome - cbOut;
-
-  const ccEl = document.getElementById('statChamberCash');
-  if (ccEl) ccEl.textContent = `₹${chamberCashNet.toLocaleString('en-IN')}`;
-  const ccSub = document.getElementById('statChamberCashSub');
-  if (ccSub) ccSub.textContent = `कुल आय: ₹${totalChamberIncome.toLocaleString('en-IN')} (खर्चा ₹${tot.expRec.toLocaleString('en-IN')} + फीस ₹${tot.feeRec.toLocaleString('en-IN')}${cbIn > 0 ? ' + अन्य ₹' + cbIn.toLocaleString('en-IN') : ''}) • व्यय: ₹${cbOut.toLocaleString('en-IN')}`;
-
-  const erEl = document.getElementById('statExpRec');
-  if (erEl) erEl.textContent = `₹${tot.expRec.toLocaleString('en-IN')}`;
-  const erSub = document.getElementById('statExpSub');
-  if (erSub) erSub.textContent = tot.expDue > 0 ? `चैंबर आय में शामिल ✔ (बकाया: ₹${tot.expDue.toLocaleString('en-IN')})` : `चैंबर की मुख्य दैनिक आय में शामिल ✔`;
-
-  renderFeeList(); renderExpenseList(); renderCashbook();
+// ==================== v46 CA-GRADE EXACT MONEY PARSING, ANTI-CORRUPTION & LEDGER INTEGRITY ====================
+function parseMoneyAmount(rawVal) {
+  if (rawVal === null || rawVal === undefined) return 0;
+  let s = String(rawVal).trim();
+  if (!s) return 0;
+  const devMap = { '०':'0','१':'1','२':'2','३':'3','४':'4','५':'5','६':'6','७':'7','८':'8','९':'9' };
+  s = s.replace(/[०-९]/g, ch => devMap[ch] || ch).replace(/[₹,\s]/g, '');
+  const n = Number(s);
+  if (!Number.isFinite(n) || n < 0) return 0;
+  return Math.round(n * 100) / 100;
 }
+
+function acquireMoneyLock() {
+  const now = Date.now();
+  if (now - _moneyActionLockMs < 450) return false;
+  _moneyActionLockMs = now;
+  return true;
+}
+
+// SINGLE SOURCE OF TRUTH SANITIZER: Ensures receivedFee ALWAYS equals sum(payments[]) — ZERO DRIFT, ZERO 500->5000 BUG!
+function reconcileLedgerIntegrity(persistIfChanged = false) {
+  let dirty = false;
+  feeLedger = Array.isArray(feeLedger) ? feeLedger.filter(Boolean) : [];
+  for (const f of feeLedger) {
+    const cleanTot = parseMoneyAmount(f.totalFee);
+    const cleanRec = parseMoneyAmount(f.receivedFee);
+    if (f.totalFee !== cleanTot) { f.totalFee = cleanTot; dirty = true; }
+    if (Array.isArray(f.payments) && f.payments.length > 0) {
+      const cleanPays = [];
+      for (const p of f.payments) {
+        if (!p) continue;
+        const pa = parseMoneyAmount(p.amt);
+        if (pa > 0) cleanPays.push({ ...p, amt: pa, date: p.date || f.date || todayStr(0), mode: p.mode || f.mode || 'Cash' });
+        else dirty = true;
+      }
+      f.payments = cleanPays;
+      const sumP = Math.round(cleanPays.reduce((s, p) => s + p.amt, 0) * 100) / 100;
+      if (f.receivedFee !== sumP) { f.receivedFee = sumP; dirty = true; }
+    } else if (cleanRec > 0) {
+      f.receivedFee = cleanRec;
+      f.payments = [{ date: f.date || todayStr(0), recordedAt: f.recordedAt || '', amt: cleanRec, mode: f.mode || 'Cash', note: f.note || 'Fee Received' }];
+      dirty = true;
+    } else {
+      if (f.receivedFee !== 0) { f.receivedFee = 0; dirty = true; }
+      if (!Array.isArray(f.payments)) { f.payments = []; dirty = true; }
+    }
+    if (f.totalFee < f.receivedFee) { f.totalFee = f.receivedFee; dirty = true; }
+  }
+
+  expenseLedger = Array.isArray(expenseLedger) ? expenseLedger.filter(Boolean) : [];
+  for (const e of expenseLedger) {
+    const ea = parseMoneyAmount(e.amount);
+    if (e.amount !== ea) { e.amount = ea; dirty = true; }
+    if (!e.status) { e.status = 'paid'; dirty = true; }
+    if (!e.date) { e.date = todayStr(0); dirty = true; }
+  }
+
+  cashbook = Array.isArray(cashbook) ? cashbook.filter(Boolean) : [];
+  for (const c of cashbook) {
+    const ca = parseMoneyAmount(c.amount);
+    if (c.amount !== ca) { c.amount = ca; dirty = true; }
+    if (c.type !== 'in' && c.type !== 'out') { c.type = 'out'; dirty = true; }
+    if (!c.date) { c.date = todayStr(0); dirty = true; }
+  }
+
+  if (dirty && persistIfChanged) {
+    storeSet('asr_v5_fees', feeLedger);
+    storeSet('asr_v5_expenses', expenseLedger);
+    storeSet('asr_v8_cashbook', cashbook);
+  }
+}
+
+// Prevents accidental scroll-wheel changes & auto-selects edit number inputs so typing 400 replaces 500 cleanly (never 500400/5000)!
+function attachNumberInputSafetyGuards() {
+  if (window._asrNumGuardAttached) return;
+  window._asrNumGuardAttached = true;
+  document.addEventListener('wheel', (ev) => {
+    const el = document.activeElement;
+    if (el && el.tagName === 'INPUT' && el.type === 'number') el.blur();
+  }, { passive: true });
+  const editNumIds = new Set(['qmeAmtInput', 'edFeeTotal', 'edFeeRec', 'feePayAmt', 'cfqTotal', 'cfqAddPaid', 'eihTargetTotalInput']);
+  document.addEventListener('focusin', (ev) => {
+    const el = ev.target;
+    if (el && el.tagName === 'INPUT' && el.type === 'number' && editNumIds.has(el.id)) {
+      setTimeout(() => { try { el.select(); } catch (e) {} }, 25);
+    }
+  });
+}
+
+function renderAccountsAll() {
+  reconcileLedgerIntegrity(false);
+  renderCaAccountsDashboard();
+  renderFeeList();
+  renderExpenseList();
+  renderCashbook();
+}
+
 function openQuickCaseFeeModal(caseId) {
   if (!requirePerm('act_add_fee')) return;
   const t = tasks.find(x => x.id === caseId); if (!t) return;
@@ -5756,9 +5831,10 @@ function openQuickCaseFeeModal(caseId) {
 
 async function saveQuickCaseFee() {
   if (!requirePerm('act_add_fee')) return;
+  if (!acquireMoneyLock()) return;
   const t = tasks.find(x => x.id === quickCaseFeeId); if (!t) return;
-  const newTotal = Number(document.getElementById('cfqTotal').value || 0);
-  const addPaid = Number(document.getElementById('cfqAddPaid').value || 0);
+  const newTotal = parseMoneyAmount(document.getElementById('cfqTotal').value);
+  const addPaid = parseMoneyAmount(document.getElementById('cfqAddPaid').value);
   const mode = document.getElementById('cfqMode').value || 'Cash';
   const dt = document.getElementById('cfqDate').value || todayStr(0);
   const note = document.getElementById('cfqNote').value.trim() || 'Case Fee Update';
@@ -5770,13 +5846,14 @@ async function saveQuickCaseFee() {
   if (existing.length) {
     const primary = existing[0];
     primary.caseId = t.id;
-    const otherTotals = existing.slice(1).reduce((s, f) => s + Number(f.totalFee || 0), 0);
-    if (newTotal > 0) primary.totalFee = Math.max(0, newTotal - otherTotals);
+    const otherTotals = existing.slice(1).reduce((s, f) => s + parseMoneyAmount(f.totalFee), 0);
+    primary.payments = Array.isArray(primary.payments) ? primary.payments : [];
     if (addPaid > 0) {
-      primary.receivedFee = Number(primary.receivedFee || 0) + addPaid;
-      primary.payments = primary.payments || [];
       primary.payments.push({ date: dt, recordedAt: new Date().toISOString(), amt: addPaid, mode, note });
+      primary.receivedFee = Math.round(primary.payments.reduce((s, p) => s + parseMoneyAmount(p.amt), 0) * 100) / 100;
     }
+    if (newTotal > 0) primary.totalFee = Math.max(primary.receivedFee, Math.max(0, newTotal - otherTotals));
+    else if (primary.totalFee < primary.receivedFee) primary.totalFee = primary.receivedFee;
     if (!primary.phone && t.phone) primary.phone = t.phone;
   } else {
     feeLedger.unshift({
@@ -5785,34 +5862,41 @@ async function saveQuickCaseFee() {
       client: t.title,
       miscDetail: '',
       phone: t.phone || '',
-      totalFee: newTotal > 0 ? newTotal : addPaid,
+      totalFee: Math.max(newTotal, addPaid),
       receivedFee: addPaid,
       date: dt,
+      recordedAt: new Date().toISOString(),
       mode,
       note,
-      payments: addPaid > 0 ? [{ date: dt, amt: addPaid, mode, note }] : []
+      payments: addPaid > 0 ? [{ date: dt, recordedAt: new Date().toISOString(), amt: addPaid, mode, note }] : []
     });
   }
 
   storeSet('asr_v5_fees', feeLedger);
   closeModal('caseFeeQuickModal');
-  renderAccountsAll(); renderDashboard(); renderDiary(); refreshClientDropdowns();
-  if (isSharedAssociateMode()) { sendAssociateActionToPrincipal('act_add_fee', 'quick_fee', { caseId: t.id, newTotal, addPaid, mode, dt, note }, `${t.title} की फीस अपडेट की (तय ₹${newTotal}, जमा +₹${addPaid})`); showToast('फीस प्रमुख अधिवक्ता को लाइव सिंक भेज दी गई!'); }
-  else { recordPrincipalAudit('finance', `केस फीस अपडेट की: ${t.title} (तय ₹${newTotal}, आज जमा ₹${addPaid})`, t.id, t.title); await syncFeeUpdateToClients(t.id, t.title, t.phone); }
+  refreshAllAfterMoneyMutation();
+  if (isSharedAssociateMode()) {
+    sendAssociateActionToPrincipal('act_add_fee', 'quick_fee', { caseId: t.id, newTotal, addPaid, mode, dt, note }, `${t.title} की फीस अपडेट की (तय ₹${newTotal}, जमा +₹${addPaid})`);
+    showToast('फीस प्रमुख अधिवक्ता को लाइव सिंक भेज दी गई!');
+  } else {
+    recordPrincipalAudit('finance', `केस फीस अपडेट की: ${t.title} (तय ₹${newTotal}, आज जमा ₹${addPaid})`, t.id, t.title);
+    showToast(`✔ फीस अपडेट: ₹${addPaid.toLocaleString('en-IN')} दर्ज!`);
+    syncFeeUpdateToClients(t.id, t.title, t.phone);
+  }
 }
 
 function openEditFeeModal(id) {
   if (!requirePerm('act_edit_fee')) return;
-  const f = feeLedger.find(x => x.id === id); if (!f) return;
+  const f = feeLedger.find(x => Number(x.id) === Number(id)); if (!f) return;
   hapticTap(10);
-  editFeeId = id;
+  editFeeId = f.id;
   document.getElementById('edFeeTitle').textContent = f.miscDetail || f.client;
   const sel = document.getElementById('edFeeCaseSelect');
   const courtCases = tasks.filter(x => x.type === 'court');
   sel.innerHTML = `<option value="">-- Name/Phone से ऑटो-लिंक --</option>` +
     courtCases.map(c => `<option value="${c.id}" ${Number(f.caseId) === c.id ? 'selected' : ''}>${escapeHtml(c.title)}${c.person ? ' (' + escapeHtml(c.person) + ')' : ''}</option>`).join('');
-  document.getElementById('edFeeTotal').value = Number(f.totalFee || 0);
-  document.getElementById('edFeeRec').value = Number(f.receivedFee || 0);
+  document.getElementById('edFeeTotal').value = parseMoneyAmount(f.totalFee);
+  document.getElementById('edFeeRec').value = parseMoneyAmount(f.receivedFee);
   document.getElementById('edFeeMode').value = f.mode || 'Cash';
   document.getElementById('edFeePhone').value = f.phone || '';
   document.getElementById('edFeeNote').value = f.note || '';
@@ -5821,31 +5905,58 @@ function openEditFeeModal(id) {
 
 async function saveEditFee() {
   if (!requirePerm('act_edit_fee')) return;
-  const f = feeLedger.find(x => x.id === editFeeId); if (!f) return;
+  if (!acquireMoneyLock()) return;
+  const f = feeLedger.find(x => Number(x.id) === Number(editFeeId)); if (!f) return;
   hapticTap(14);
-  const oldRec = Number(f.receivedFee || 0);
-  const newTotal = Number(document.getElementById('edFeeTotal').value || 0);
-  const newRec = Number(document.getElementById('edFeeRec').value || 0);
+  const newTotal = parseMoneyAmount(document.getElementById('edFeeTotal').value);
+  const newRec = parseMoneyAmount(document.getElementById('edFeeRec').value);
   const linkedCaseVal = document.getElementById('edFeeCaseSelect').value;
   f.caseId = linkedCaseVal ? Number(linkedCaseVal) : null;
-  f.totalFee = newTotal;
-  f.receivedFee = newRec;
   f.mode = document.getElementById('edFeeMode').value || 'Cash';
   f.phone = document.getElementById('edFeePhone').value.trim();
   f.note = document.getElementById('edFeeNote').value.trim();
-  if (newRec > oldRec) {
-    f.payments = f.payments || [];
-    f.payments.push({ date: todayStr(0), amt: newRec - oldRec, mode: f.mode, note: f.note || 'Updated Payment' });
+
+  // EXACT SINGLE-SOURCE-OF-TRUTH RECONCILIATION FOR payments[] (FIXES 500->400/4000 DRIFT FOREVER!)
+  f.payments = Array.isArray(f.payments) ? f.payments.filter(p => p && parseMoneyAmount(p.amt) > 0) : [];
+  if (newRec <= 0) {
+    f.payments = [];
+  } else if (f.payments.length <= 1) {
+    const keepDate = (f.payments[0] && f.payments[0].date) ? f.payments[0].date : (f.date || todayStr(0));
+    const keepTs = (f.payments[0] && f.payments[0].recordedAt) ? f.payments[0].recordedAt : new Date().toISOString();
+    f.payments = [{ date: keepDate, recordedAt: keepTs, amt: newRec, mode: f.mode, note: f.note || 'Fee Received' }];
+  } else {
+    const curSum = Math.round(f.payments.reduce((s, p) => s + parseMoneyAmount(p.amt), 0) * 100) / 100;
+    const diff = Math.round((newRec - curSum) * 100) / 100;
+    if (diff > 0) {
+      f.payments.push({ date: todayStr(0), recordedAt: new Date().toISOString(), amt: diff, mode: f.mode, note: f.note || 'Updated Payment' });
+    } else if (diff < 0) {
+      let toCut = Math.abs(diff);
+      for (let i = f.payments.length - 1; i >= 0 && toCut > 0; i--) {
+        const curA = parseMoneyAmount(f.payments[i].amt);
+        if (curA <= toCut) { toCut = Math.round((toCut - curA) * 100) / 100; f.payments.splice(i, 1); }
+        else { f.payments[i].amt = Math.round((curA - toCut) * 100) / 100; toCut = 0; }
+      }
+    }
   }
+  f.receivedFee = Math.round(f.payments.reduce((s, p) => s + parseMoneyAmount(p.amt), 0) * 100) / 100;
+  f.totalFee = Math.max(newTotal, f.receivedFee);
+
   storeSet('asr_v5_fees', feeLedger);
   closeModal('editFeeModal');
-  renderAccountsAll(); renderDashboard(); renderDiary();
-  if (isSharedAssociateMode()) { sendAssociateActionToPrincipal('act_edit_fee', 'edit_fee', { feeId: f.id, patch: { caseId: f.caseId, totalFee: f.totalFee, receivedFee: f.receivedFee, mode: f.mode, phone: f.phone, note: f.note } }, `फीस एडिट की: ${f.client}`); showToast('फीस बदलाव लाइव सिंक हो गया!'); }
-  else { recordPrincipalAudit('finance', `फीस एडिट की: ${f.client} (जमा ₹${f.receivedFee} / तय ₹${f.totalFee})`, f.caseId, f.client); await syncFeeUpdateToClients(f.caseId, f.client, f.phone); }
+  refreshAllAfterMoneyMutation();
+  if (isSharedAssociateMode()) {
+    sendAssociateActionToPrincipal('act_edit_fee', 'edit_fee', { feeId: f.id, patch: { caseId: f.caseId, totalFee: f.totalFee, receivedFee: f.receivedFee, payments: f.payments, mode: f.mode, phone: f.phone, note: f.note } }, `फीस एडिट की: ${f.client}`);
+    showToast('फीस बदलाव लाइव सिंक हो गया!');
+  } else {
+    recordPrincipalAudit('finance', `फीस एडिट की: ${f.client} (जमा ₹${f.receivedFee} / तय ₹${f.totalFee})`, f.caseId, f.client);
+    showToast(`✔ फीस अपडेट: जमा ₹${f.receivedFee.toLocaleString('en-IN')} / तय ₹${f.totalFee.toLocaleString('en-IN')}`);
+    syncFeeUpdateToClients(f.caseId, f.client, f.phone);
+  }
 }
 
 async function addFeeEntry() {
   if (!requirePerm('act_add_fee')) return;
+  if (!acquireMoneyLock()) return;
   const selVal = document.getElementById('feeClientSelect').value;
   let client = '', miscDetail = '', linkedCaseId = null, note = document.getElementById('feeNote').value.trim();
   if (selVal === '__MISC__') {
@@ -5864,25 +5975,37 @@ async function addFeeEntry() {
     if (matchedC) linkedCaseId = matchedC.id;
   } else { showToast('पहले क्लाइंट या Miscellaneous चुनें।'); return; }
 
-  const totalFee = Number(document.getElementById('feeTotal').value || 0), receivedFee = Number(document.getElementById('feePaid').value || 0);
+  const totalFee = parseMoneyAmount(document.getElementById('feeTotal').value);
+  const receivedFee = parseMoneyAmount(document.getElementById('feePaid').value);
   const date = document.getElementById('feeDate').value || todayStr(0), mode = document.getElementById('feeMode').value, phone = document.getElementById('feePhone').value.trim();
-  if (!totalFee && !receivedFee) { showToast('राशि भरें।'); return; }
+  if (totalFee <= 0 && receivedFee <= 0) { showToast('राशि भरें।'); return; }
   hapticTap(14);
-  const finalTotal = totalFee > 0 ? totalFee : receivedFee;
-  feeLedger.unshift({ id: Date.now(), caseId: linkedCaseId, client, miscDetail, phone, totalFee: finalTotal, receivedFee, date, mode, note, payments: receivedFee > 0 ? [{ date, recordedAt: new Date().toISOString(), amt: receivedFee, mode, note: note || 'Fee Received' }] : [] });
+  const finalTotal = Math.max(totalFee, receivedFee);
+  const nowIso = new Date().toISOString();
+  feeLedger.unshift({
+    id: Date.now(), caseId: linkedCaseId, client, miscDetail, phone,
+    totalFee: finalTotal, receivedFee, date, recordedAt: nowIso, mode, note,
+    payments: receivedFee > 0 ? [{ date, recordedAt: nowIso, amt: receivedFee, mode, note: note || 'Fee Received' }] : []
+  });
   storeSet('asr_v5_fees', feeLedger);
-  ['feeClientNew', 'feeMiscDesc', 'feeMiscPerson', 'feePhone', 'feeTotal', 'feePaid', 'feeNote'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  ['feeClientNew', 'feeMiscDesc', 'feeMiscPerson', 'feePhone', 'feeTotal', 'feePaid', 'feeNote', 'feeClientSearch'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
   document.getElementById('feeDate').value = todayStr(0); document.getElementById('feeClientSelect').value = ''; onFeeClientSelectChange();
-  renderAccountsAll(); renderDashboard(); renderDiary(); refreshClientDropdowns();
+  refreshAllAfterMoneyMutation();
   if (receivedFee > 0) showReceiptBanner(miscDetail || client, phone, receivedFee, Math.max(0, finalTotal - receivedFee), 'Professional Fee', date);
-  if (isSharedAssociateMode()) { sendAssociateActionToPrincipal('act_add_fee', 'add_fee', { entry: feeLedger[0] }, `नई फीस दर्ज की: ${client} (₹${receivedFee}/${finalTotal})`); showToast('फीस प्रमुख अधिवक्ता को लाइव सिंक भेज दी गई!'); }
-  else { recordPrincipalAudit('finance', `फीस दर्ज की: ${client} (प्राप्त ₹${receivedFee} / तय ₹${finalTotal})`, linkedCaseId, client); await syncFeeUpdateToClients(linkedCaseId, client, phone); }
+  if (isSharedAssociateMode()) {
+    sendAssociateActionToPrincipal('act_add_fee', 'add_fee', { entry: feeLedger[0] }, `नई फीस दर्ज की: ${client} (₹${receivedFee}/${finalTotal})`);
+    showToast('फीस प्रमुख अधिवक्ता को लाइव सिंक भेज दी गई!');
+  } else {
+    recordPrincipalAudit('finance', `फीस दर्ज की: ${client} (प्राप्त ₹${receivedFee} / तय ₹${finalTotal})`, linkedCaseId, client);
+    showToast(`✔ फीस दर्ज: ₹${receivedFee.toLocaleString('en-IN')}`);
+    syncFeeUpdateToClients(linkedCaseId, client, phone);
+  }
 }
 
 function openFeePayModal(id) {
   if (!requirePerm('act_add_fee')) return;
-  const f = feeLedger.find(x => x.id === id); if (!f) return; activeFeePayId = id;
-  const due = Math.max(0, f.totalFee - f.receivedFee);
+  const f = feeLedger.find(x => Number(x.id) === Number(id)); if (!f) return; activeFeePayId = f.id;
+  const due = Math.max(0, parseMoneyAmount(f.totalFee) - parseMoneyAmount(f.receivedFee));
   document.getElementById('feePayTitle').textContent = `${f.miscDetail || f.client} — Pending Fee: ₹${due.toLocaleString('en-IN')}`;
   document.getElementById('feePayAmt').value = due; document.getElementById('feePayDate').value = todayStr(0); document.getElementById('feePayNote').value = '';
   openModal('feePayModal');
@@ -5890,112 +6013,170 @@ function openFeePayModal(id) {
 
 async function confirmFeeInstallment() {
   if (!requirePerm('act_add_fee')) return;
-  const f = feeLedger.find(x => x.id === activeFeePayId); if (!f) return;
-  const amt = Number(document.getElementById('feePayAmt').value || 0), dt = document.getElementById('feePayDate').value || todayStr(0), note = document.getElementById('feePayNote').value.trim() || 'Installment';
-  if (amt <= 0) { showToast('Enter valid amount.'); return; }
+  if (!acquireMoneyLock()) return;
+  const f = feeLedger.find(x => Number(x.id) === Number(activeFeePayId)); if (!f) return;
+  const amt = parseMoneyAmount(document.getElementById('feePayAmt').value);
+  const dt = document.getElementById('feePayDate').value || todayStr(0);
+  const note = document.getElementById('feePayNote').value.trim() || 'Installment';
+  if (amt <= 0) { showToast('सही राशि (₹) भरें।'); return; }
   hapticTap(14);
-  f.receivedFee = Number(f.receivedFee || 0) + amt; f.payments = f.payments || []; f.payments.push({ date: dt, recordedAt: new Date().toISOString(), amt, mode: 'Cash/UPI', note });
-  storeSet('asr_v5_fees', feeLedger); closeModal('feePayModal'); renderAccountsAll(); renderDashboard(); renderDiary();
+  f.payments = Array.isArray(f.payments) ? f.payments : [];
+  f.payments.push({ date: dt, recordedAt: new Date().toISOString(), amt, mode: 'Cash/UPI', note });
+  f.receivedFee = Math.round(f.payments.reduce((s, p) => s + parseMoneyAmount(p.amt), 0) * 100) / 100;
+  if (parseMoneyAmount(f.totalFee) < f.receivedFee) f.totalFee = f.receivedFee;
+  storeSet('asr_v5_fees', feeLedger); closeModal('feePayModal');
+  refreshAllAfterMoneyMutation();
   showReceiptBanner(f.miscDetail || f.client, f.phone, amt, Math.max(0, f.totalFee - f.receivedFee), 'Professional Fee', dt);
-  if (isSharedAssociateMode()) { sendAssociateActionToPrincipal('act_add_fee', 'fee_installment', { feeId: f.id, amt, dt, note }, `किश्त चढ़ाई: ${f.client} (₹${amt})`); showToast('किश्त प्रमुख अधिवक्ता को लाइव सिंक भेज दी गई!'); }
-  else { recordPrincipalAudit('finance', `फीस किश्त दर्ज की: ${f.client} (+₹${amt})`, f.caseId, f.client); await syncFeeUpdateToClients(f.caseId, f.client, f.phone); }
+  if (isSharedAssociateMode()) {
+    sendAssociateActionToPrincipal('act_add_fee', 'fee_installment', { feeId: f.id, amt, dt, note }, `किश्त चढ़ाई: ${f.client} (₹${amt})`);
+    showToast('किश्त प्रमुख अधिवक्ता को लाइव सिंक भेज दी गई!');
+  } else {
+    recordPrincipalAudit('finance', `फीस किश्त दर्ज की: ${f.client} (+₹${amt})`, f.caseId, f.client);
+    showToast(`✔ ₹${amt.toLocaleString('en-IN')} फीस किश्त दर्ज!`);
+    syncFeeUpdateToClients(f.caseId, f.client, f.phone);
+  }
 }
 
 async function deleteFeeEntry(id) {
   if (!requirePerm('act_edit_fee')) return;
   if (!confirm('क्या आप इस फीस एंट्री को डिलीट करना चाहते हैं?')) return;
-  const old = feeLedger.find(x => x.id === id);
+  const old = feeLedger.find(x => Number(x.id) === Number(id));
   if (old) softDeleteToTrash('fee', old);
-  feeLedger = feeLedger.filter(x => x.id !== id);
+  feeLedger = feeLedger.filter(x => Number(x.id) !== Number(id));
   storeSet('asr_v5_fees', feeLedger);
-  renderAccountsAll(); renderDashboard(); renderDiary(); refreshClientDropdowns();
-  if (isSharedAssociateMode() && old) { sendAssociateActionToPrincipal('act_edit_fee', 'delete_fee', { feeId: id }, `फीस डिलीट की: ${old.client}`); }
-  else { if (old) recordPrincipalAudit('finance', `फीस Trash में भेजी: ${old.client}`, old.caseId, old.client); await syncFeeUpdateToClients(old ? old.caseId : null, old ? old.client : null, old ? old.phone : null); }
+  refreshAllAfterMoneyMutation();
+  if (isSharedAssociateMode() && old) {
+    sendAssociateActionToPrincipal('act_edit_fee', 'delete_fee', { feeId: id }, `फीस डिलीट की: ${old.client}`);
+  } else {
+    if (old) recordPrincipalAudit('finance', `फीस Trash में भेजी: ${old.client}`, old.caseId, old.client);
+    showToast('🗑 फीस प्रविष्टि हटा दी गई!');
+    syncFeeUpdateToClients(old ? old.caseId : null, old ? old.client : null, old ? old.phone : null);
+  }
 }
 
 function renderFeeList() {
-  const box = document.getElementById('feeListBox');
-  if (!feeLedger.length) { box.innerHTML = '<p class="sub-note">No fee records yet.</p>'; return; }
+  const box = document.getElementById('feeListBox'); if (!box) return;
+  if (!feeLedger.length) { box.innerHTML = '<p class="sub-note">अभी कोई फीस रिकॉर्ड दर्ज नहीं है।</p>'; return; }
   box.innerHTML = feeLedger.map(f => {
-    const due = Math.max(0, Number(f.totalFee) - Number(f.receivedFee)), paid = due === 0;
+    const totF = parseMoneyAmount(f.totalFee), recF = parseMoneyAmount(f.receivedFee);
+    const due = Math.max(0, totF - recF), paid = due === 0;
     const displayClient = f.client === 'Miscellaneous' ? `Miscellaneous${f.miscDetail ? ' — ' + f.miscDetail : ''}` : f.client;
-    const msg = `*अधिकृत फीस विवरण — ${getActiveFirmHi()}*\nपक्षकार: ${displayClient}\nतय कुल फीस: ₹${Number(f.totalFee).toLocaleString('en-IN')} | प्राप्त फीस: ₹${Number(f.receivedFee).toLocaleString('en-IN')} | *बकाया फीस: ₹${due.toLocaleString('en-IN')}*\nकृपया बकाया फीस समय पर जमा कराना सुनिश्चित करें।`;
+    const msg = `*अधिकृत फीस विवरण — ${getActiveFirmHi()}*\nपक्षकार: ${displayClient}\nतय कुल फीस: ₹${totF.toLocaleString('en-IN')} | प्राप्त फीस: ₹${recF.toLocaleString('en-IN')} | *बकाया फीस: ₹${due.toLocaleString('en-IN')}*\nकृपया बकाया फीस समय पर जमा कराना सुनिश्चित करें।`;
     const ph = cleanPhone(f.phone), waHref = ph ? `https://wa.me/${ph}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-    const payHist = (f.payments || []).map(p => `• ${niceDate(p.date)}: ₹${Number(p.amt).toLocaleString('en-IN')} (${escapeHtml(p.note || '')})`).join('<br>');
-    return `<div class="item-card ${paid ? 'done-today' : 'soon'}"><div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;"><div class="item-title" style="margin:0;">${escapeHtml(displayClient)}</div><span class="pill-tag ${paid ? 'saved' : 'red'}">${paid ? 'Settled' : 'Due ₹' + due.toLocaleString('en-IN')}</span></div><div class="item-meta" style="margin-top:6px;">Agreed: ₹${Number(f.totalFee).toLocaleString('en-IN')} • Received: ₹${Number(f.receivedFee).toLocaleString('en-IN')} • ${niceDate(f.date)}${payHist ? '<br>' + payHist : ''}</div><div class="item-actions">${(!paid && hasPerm('act_add_fee')) ? `<button class="btn btn-primary btn-sm" onclick="openFeePayModal(${f.id})">${SVG.wallet} + Receive</button>` : ''}${hasPerm('act_edit_fee') ? `<button class="btn btn-soft btn-sm" onclick="openEditFeeModal(${f.id})">${SVG.edit} Edit</button>` : ''}${(hasPerm('act_share_portal') && hasPerm('view_client_phones')) ? `<a class="btn btn-wa btn-sm" href="${waHref}" target="_blank">${SVG.wa} WhatsApp</a>` : ''}${hasPerm('act_edit_fee') ? `<button class="btn btn-soft btn-sm" onclick="deleteFeeEntry(${f.id})">${SVG.trash}</button>` : ''}</div></div>`;
+    const payHist = (f.payments || []).map((p, pIdx) => `• ${niceDate(p.date)}: <b>₹${parseMoneyAmount(p.amt).toLocaleString('en-IN')}</b> (${escapeHtml(p.mode || 'Cash')}${p.note ? ' — ' + escapeHtml(p.note) : ''}) ${hasPerm('act_edit_fee') ? `<button type="button" class="v44-mini-ico-btn" style="height:22px; min-width:22px; font-size:0.68rem;" onclick="openQuickMoneyEditModal('fee', ${f.id}, ${pIdx})">✏️</button>` : ''}`).join('<br>');
+    return `<div class="item-card ${paid ? 'done-today' : 'soon'}"><div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;"><div class="item-title" style="margin:0;">${escapeHtml(displayClient)}</div><span class="pill-tag ${paid ? 'saved' : 'red'}">${paid ? 'Settled' : 'Due ₹' + due.toLocaleString('en-IN')}</span></div><div class="item-meta" style="margin-top:6px;">तय: ₹${totF.toLocaleString('en-IN')} • प्राप्त: ₹${recF.toLocaleString('en-IN')} • ${niceDate(f.date)}${payHist ? '<br>' + payHist : ''}</div><div class="item-actions">${(!paid && hasPerm('act_add_fee')) ? `<button class="btn btn-primary btn-sm" onclick="openFeePayModal(${f.id})">${SVG.wallet} + Receive</button>` : ''}${hasPerm('act_edit_fee') ? `<button class="btn btn-soft btn-sm" onclick="openEditFeeModal(${f.id})">${SVG.edit} Edit</button>` : ''}${(hasPerm('act_share_portal') && hasPerm('view_client_phones')) ? `<a class="btn btn-wa btn-sm" href="${waHref}" target="_blank">${SVG.wa} WhatsApp</a>` : ''}${hasPerm('act_edit_fee') ? `<button class="btn btn-soft btn-sm" onclick="deleteFeeEntry(${f.id})">${SVG.trash}</button>` : ''}</div></div>`;
   }).join('');
 }
 
 function pickExpType(label, btn) { document.querySelectorAll('#expPresetChips .chip').forEach(c => c.classList.remove('active-filter')); if (btn) btn.classList.add('active-filter'); const inp = document.getElementById('expHead'); inp.value = label; if (!label) inp.focus(); }
+
 function addExpenseEntry() {
   if (!requirePerm('act_manage_expense')) return;
-  const selVal = document.getElementById('expClientSelect').value; let client = '', miscDetail = '';
+  if (!acquireMoneyLock()) return;
+  const selVal = document.getElementById('expClientSelect').value; let client = '', miscDetail = '', linkedCaseId = null;
   if (selVal === '__MISC__') { miscDetail = document.getElementById('expMiscDesc').value.trim(); if (!miscDetail) { showToast('Miscellaneous कार्य का नाम लिखें।'); return; } client = 'Miscellaneous'; }
   else if (selVal === '__NEW__') { client = document.getElementById('expClientNew').value.trim(); if (!client) { showToast('नए क्लाइंट का नाम लिखें।'); return; } }
-  else if (selVal && selVal.startsWith('CASEID:')) { const mc = tasks.find(x => x.id === Number(selVal.slice(7))); client = mc ? mc.title : selVal; }
-  else if (selVal) { client = selVal; } else { showToast('पहले क्लाइंट या Miscellaneous चुनें।'); return; }
-  const head = document.getElementById('expHead').value.trim(), amount = Number(document.getElementById('expAmt').value || 0), date = document.getElementById('expDate').value || todayStr(0), status = document.getElementById('expStatus').value, phone = document.getElementById('expPhone').value.trim();
-  if (!head || !amount) { showToast('खर्चे का विवरण और राशि भरें।'); return; }
+  else if (selVal && selVal.startsWith('CASEID:')) { const mc = tasks.find(x => x.id === Number(selVal.slice(7))); client = mc ? mc.title : selVal; if (mc) linkedCaseId = mc.id; }
+  else if (selVal) {
+    client = selVal;
+    const mc = tasks.find(x => x.type === 'court' && (normalizeMatchStr(x.title) === normalizeMatchStr(selVal) || normalizeMatchStr(x.person) === normalizeMatchStr(selVal)));
+    if (mc) linkedCaseId = mc.id;
+  } else { showToast('पहले क्लाइंट या Miscellaneous चुनें।'); return; }
+
+  const head = document.getElementById('expHead').value.trim();
+  const amount = parseMoneyAmount(document.getElementById('expAmt').value);
+  const date = document.getElementById('expDate').value || todayStr(0);
+  const status = document.getElementById('expStatus').value || 'paid';
+  const phone = document.getElementById('expPhone').value.trim();
+  if (!head || amount <= 0) { showToast('खर्चा प्राप्ति का विवरण और सही राशि (₹) भरें।'); return; }
   hapticTap(14);
-  expenseLedger.unshift({ id: Date.now(), client, miscDetail, phone, head, amount, date, recordedAt: new Date().toISOString(), status });
+  expenseLedger.unshift({ id: Date.now(), caseId: linkedCaseId, client, miscDetail, phone, head, amount, date, recordedAt: new Date().toISOString(), status, mode: 'Cash' });
   storeSet('asr_v5_expenses', expenseLedger);
-  ['expClientNew', 'expMiscDesc', 'expAmt', 'expPhone'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
-  document.getElementById('expDate').value = todayStr(0); document.getElementById('expStatus').value = 'paid'; if(document.getElementById('expClientSearch')) document.getElementById('expClientSearch').value=''; refreshClientDropdowns(); document.getElementById('expClientSelect').value = ''; onExpClientSelectChange();
-  renderAccountsAll(); renderDashboard(); refreshClientDropdowns();
-  if (isSharedAssociateMode()) { sendAssociateActionToPrincipal('act_manage_expense', 'add_expense', { entry: expenseLedger[0] }, `खर्चा दर्ज किया: ${head} (₹${amount})`); }
-  else { recordPrincipalAudit('finance', `केस खर्चा दर्ज किया: ${head} — ₹${amount} (${client})`, null, client); autoSyncToCloud(); }
-  showToast(`Expense Received "${head}" सेव हो गया!`);
-}
-function toggleExpenseStatus(id) {
-  if (!requirePerm('act_manage_expense')) return; const e = expenseLedger.find(x => x.id === id); if (!e) return; e.status = e.status === 'paid' ? 'due' : 'paid'; storeSet('asr_v5_expenses', expenseLedger); renderAccountsAll(); renderDashboard();
-  if (isSharedAssociateMode()) { sendAssociateActionToPrincipal('act_manage_expense', 'toggle_expense', { expId: id, status: e.status }, `खर्चा स्थिति बदली: ${e.head} -> ${e.status}`); }
-  else { recordPrincipalAudit('finance', `खर्चा स्थिति एडिट की: ${e.head} (₹${e.amount}) → ${e.status === 'paid' ? 'प्राप्त' : 'बकाया'}`, null, e.client || ''); autoSyncToCloud(); }
-}
-function deleteExpenseEntry(id) {
-  if (!requirePerm('act_manage_expense')) return; if (!confirm('क्या आप इस एक्सपेंस एंट्री को डिलीट करना चाहते हैं?')) return; const oldE = expenseLedger.find(x => x.id === id); if (oldE) softDeleteToTrash('expense', oldE); expenseLedger = expenseLedger.filter(x => x.id !== id); storeSet('asr_v5_expenses', expenseLedger); renderAccountsAll(); renderDashboard(); refreshClientDropdowns();
-  if (isSharedAssociateMode() && oldE) { sendAssociateActionToPrincipal('act_manage_expense', 'delete_expense', { expId: id }, `खर्चा डिलीट किया: ${oldE.head}`); }
-  else { if (oldE) recordPrincipalAudit('finance', `खर्चा हटाया (डिलीट): ${oldE.head} — ₹${oldE.amount}`, null, oldE.client || ''); autoSyncToCloud(); }
-}
-function renderExpenseList() {
-  const box = document.getElementById('expenseListBox');
-  if (!expenseLedger.length) { box.innerHTML = '<p class="sub-note">अभी कोई एक्सपेंस प्राप्त (Expense Received) दर्ज नहीं है।</p>'; return; }
-  box.innerHTML = [...expenseLedger].sort((a, b) => (b.date || '').localeCompare(a.date || '')).map(e => {
-    const isPaid = e.status === 'paid', who = e.client === 'Miscellaneous' ? `Miscellaneous${e.miscDetail ? ' — ' + e.miscDetail : ''}` : e.client;
-    return `<div class="item-card ${isPaid ? 'done-today' : 'soon'}"><div style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><div class="item-title" style="margin:0;">${escapeHtml(e.head)}</div><b style="color:${isPaid ? 'var(--ok)' : 'var(--primary)'};">₹${Number(e.amount).toLocaleString('en-IN')}</b></div><div class="item-meta" style="margin-top:5px;"><b>${escapeHtml(who)}</b> • ${niceDate(e.date)} • <b>${isPaid ? '✔ Expense Received (एक्सपेंस प्राप्त)' : 'Pending / बकाया'}</b></div>${hasPerm('act_manage_expense') ? `<div class="item-actions"><button class="btn btn-soft btn-sm" onclick="openQuickMoneyEditModal('expense_rec', ${e.id})">${SVG.edit} Edit</button><button class="btn btn-soft btn-sm" onclick="toggleExpenseStatus(${e.id})">${isPaid ? 'Mark Pending' : '✔ Mark Received'}</button><button class="btn btn-soft btn-sm" onclick="deleteExpenseEntry(${e.id})">${SVG.trash}</button></div>` : ''}</div>`;
-  }).join('');
-}
-function addCashbookEntry() {
-  if (!requirePerm('act_manage_cashbook')) return;
-  const type = document.getElementById('cbType').value, date = document.getElementById('cbDate').value || todayStr(0), title = document.getElementById('cbTitle').value.trim(), amount = Number(document.getElementById('cbAmt').value || 0);
-  if (!title || !amount) { showToast('Enter details and amount.'); return; }
-  cashbook.unshift({ id: Date.now(), type, date, recordedAt: new Date().toISOString(), title, amount }); storeSet('asr_v8_cashbook', cashbook);
-  document.getElementById('cbTitle').value = ''; document.getElementById('cbAmt').value = ''; renderCashbook();
-  if (isSharedAssociateMode()) { sendAssociateActionToPrincipal('act_manage_cashbook', 'add_cashbook', { entry: cashbook[0] }, `कैशबुक एंट्री: ${title} (₹${amount})`); }
-  else { recordPrincipalAudit('finance', `कैशबुक (${type === 'in' ? 'आमदनी' : 'खर्चा'}): ${title} — ₹${amount}`, null, ''); autoSyncToCloud(); }
-  showToast('Recorded in Chamber Cashbook!');
-}
-function deleteCashbook(id) {
-  if (!requirePerm('act_manage_cashbook')) return;
-  if (!confirm('क्या आप इस एंट्री को डिलीट करना चाहते हैं?')) return; const oldCb = cashbook.find(x => x.id === id); cashbook = cashbook.filter(x => x.id !== id); storeSet('asr_v8_cashbook', cashbook); renderCashbook();
-  if (isSharedAssociateMode()) { sendAssociateActionToPrincipal('act_manage_cashbook', 'delete_cashbook', { cbId: id }, `कैशबुक एंट्री हटाई`); }
-  else { recordPrincipalAudit('finance', `कैशबुक एंट्री हटाई (डिलीट): ${oldCb ? oldCb.title + ' (₹' + oldCb.amount + ')' : ''}`, null, ''); autoSyncToCloud(); }
-}
-function renderCashbook() {
-  const feeIn = feeLedger.reduce((s, f) => s + Number(f.receivedFee || 0), 0);
-  const expRecIn = expenseLedger.filter(e => e.status === 'paid').reduce((s, e) => s + Number(e.amount || 0), 0);
-  const cbIn = cashbook.filter(c => c.type === 'in').reduce((s, c) => s + Number(c.amount || 0), 0);
-  const cbOut = cashbook.filter(c => c.type === 'out').reduce((s, c) => s + Number(c.amount || 0), 0);
-  document.getElementById('cbTotalIn').textContent = '₹' + (expRecIn + feeIn + cbIn).toLocaleString('en-IN');
-  document.getElementById('cbTotalOut').textContent = '₹' + cbOut.toLocaleString('en-IN');
-  const box = document.getElementById('cashbookListBox');
-  const allRows = getAllChamberCashEntries().filter(r => r.bucket !== 'expense_rec' || r.status === 'paid');
-  if (!allRows.length) { box.innerHTML = '<p class="sub-note">अभी चैंबर कैशबुक में कोई आय या व्यय दर्ज नहीं है।</p>'; return; }
-  box.innerHTML = `<div style="font-size:0.80rem; font-weight:800; color:var(--primary); margin-bottom:8px;">📋 कुल आय (खर्चा प्राप्त + फीस + अन्य) व व्यय का तिथिवार विवरण (${allRows.length} प्रविष्टियाँ):</div>`
-    + allRows.slice(0, 60).map(r => buildChamberCashRowHtml(r)).join('')
-    + (allRows.length > 60 ? `<button type="button" class="btn btn-outline btn-full btn-sm" style="margin-top:6px;" onclick="openChamberCashDetailModal('all')">सभी ${allRows.length} प्रविष्टियाँ देखें</button>` : '');
+  ['expClientNew', 'expMiscDesc', 'expAmt', 'expPhone', 'expClientSearch'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  document.getElementById('expDate').value = todayStr(0); document.getElementById('expStatus').value = 'paid';
+  document.getElementById('expClientSelect').value = ''; onExpClientSelectChange();
+  refreshAllAfterMoneyMutation();
+  if (isSharedAssociateMode()) { sendAssociateActionToPrincipal('act_manage_expense', 'add_expense', { entry: expenseLedger[0] }, `खर्चा प्राप्ति दर्ज की: ${head} (₹${amount})`); }
+  else { recordPrincipalAudit('finance', `खर्चा प्राप्ति (दैनिक आय): ${head} — +₹${amount} (${client})`, linkedCaseId, client); autoSyncToCloud(); }
+  showToast(`✔ खर्चा प्राप्ति (आय) +₹${amount.toLocaleString('en-IN')} सेव हो गई!`);
 }
 
-let latestStatementText = '';
+function toggleExpenseStatus(id) {
+  if (!requirePerm('act_manage_expense')) return;
+  const e = expenseLedger.find(x => Number(x.id) === Number(id)); if (!e) return;
+  e.status = e.status === 'paid' ? 'due' : 'paid';
+  storeSet('asr_v5_expenses', expenseLedger);
+  refreshAllAfterMoneyMutation();
+  if (isSharedAssociateMode()) { sendAssociateActionToPrincipal('act_manage_expense', 'toggle_expense', { expId: id, status: e.status }, `खर्चा प्राप्ति स्थिति बदली: ${e.head} -> ${e.status}`); }
+  else { recordPrincipalAudit('finance', `खर्चा प्राप्ति स्थिति बदली: ${e.head} (₹${e.amount}) → ${e.status === 'paid' ? 'प्राप्त (आय)' : 'बकाया'}`, e.caseId, e.client || ''); autoSyncToCloud(); }
+}
+
+function deleteExpenseEntry(id) {
+  if (!requirePerm('act_manage_expense')) return;
+  if (!confirm('क्या आप इस खर्चा प्राप्ति एंट्री को डिलीट करना चाहते हैं?')) return;
+  const oldE = expenseLedger.find(x => Number(x.id) === Number(id));
+  if (oldE) softDeleteToTrash('expense', oldE);
+  expenseLedger = expenseLedger.filter(x => Number(x.id) !== Number(id));
+  storeSet('asr_v5_expenses', expenseLedger);
+  refreshAllAfterMoneyMutation();
+  if (isSharedAssociateMode() && oldE) { sendAssociateActionToPrincipal('act_manage_expense', 'delete_expense', { expId: id }, `खर्चा प्राप्ति डिलीट की: ${oldE.head}`); }
+  else { if (oldE) recordPrincipalAudit('finance', `खर्चा प्राप्ति हटाई (डिलीट): ${oldE.head} — ₹${oldE.amount}`, oldE.caseId, oldE.client || ''); autoSyncToCloud(); }
+  showToast('🗑 खर्चा प्राप्ति हटा दी गई!');
+}
+
+function renderExpenseList() {
+  const box = document.getElementById('expenseListBox'); if (!box) return;
+  if (!expenseLedger.length) { box.innerHTML = '<p class="sub-note">अभी कोई खर्चा प्राप्ति (दैनिक आय) दर्ज नहीं है।</p>'; return; }
+  box.innerHTML = [...expenseLedger].sort((a, b) => (b.date || '').localeCompare(a.date || '') || Number(b.id || 0) - Number(a.id || 0)).map(e => {
+    const isPaid = e.status === 'paid', who = e.client === 'Miscellaneous' ? `Miscellaneous${e.miscDetail ? ' — ' + e.miscDetail : ''}` : e.client;
+    const dtFull = formatEntryDateDayTime(e.date, e.recordedAt, e.id);
+    return `<div class="item-card ${isPaid ? 'done-today' : 'soon'}"><div style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><div class="item-title" style="margin:0;">${escapeHtml(e.head)}</div><b style="color:${isPaid ? 'var(--ok)' : 'var(--accent)'};">${isPaid ? '+' : ''}₹${parseMoneyAmount(e.amount).toLocaleString('en-IN')}</b></div><div class="item-meta" style="margin-top:5px;"><b>${escapeHtml(who)}</b> • ${escapeHtml(dtFull)} • <b>${isPaid ? '✔ खर्चा प्राप्ति (दैनिक आय में शामिल)' : '⏳ बकाया'}</b></div>${hasPerm('act_manage_expense') ? `<div class="item-actions"><button class="btn btn-soft btn-sm" onclick="openQuickMoneyEditModal('expense_rec', ${e.id})">${SVG.edit} Edit</button><button class="btn btn-soft btn-sm" onclick="toggleExpenseStatus(${e.id})">${isPaid ? 'Mark Pending' : '✔ Mark Received'}</button><button class="btn btn-soft btn-sm" onclick="deleteExpenseEntry(${e.id})">${SVG.trash}</button></div>` : ''}</div>`;
+  }).join('');
+}
+
+function addCashbookEntry() {
+  if (!requirePerm('act_manage_cashbook')) return;
+  if (!acquireMoneyLock()) return;
+  const type = document.getElementById('cbType').value === 'in' ? 'in' : 'out';
+  const date = document.getElementById('cbDate').value || todayStr(0);
+  const title = document.getElementById('cbTitle').value.trim();
+  const amount = parseMoneyAmount(document.getElementById('cbAmt').value);
+  if (!title || amount <= 0) { showToast('विवरण और सही राशि (₹) भरें।'); return; }
+  cashbook.unshift({ id: Date.now(), type, date, recordedAt: new Date().toISOString(), title, amount });
+  storeSet('asr_v8_cashbook', cashbook);
+  document.getElementById('cbTitle').value = ''; document.getElementById('cbAmt').value = '';
+  refreshAllAfterMoneyMutation();
+  if (isSharedAssociateMode()) { sendAssociateActionToPrincipal('act_manage_cashbook', 'add_cashbook', { entry: cashbook[0] }, `कैशबुक एंट्री: ${title} (₹${amount})`); }
+  else { recordPrincipalAudit('finance', `कैशबुक (${type === 'in' ? 'अन्य आय' : 'दफ़्तर व्यय'}): ${title} — ₹${amount}`, null, ''); autoSyncToCloud(); }
+  showToast(type === 'out' ? `✔ दफ़्तर व्यय −₹${amount.toLocaleString('en-IN')} दर्ज!` : `✔ अन्य आय +₹${amount.toLocaleString('en-IN')} दर्ज!`);
+}
+
+function deleteCashbook(id) {
+  if (!requirePerm('act_manage_cashbook')) return;
+  if (!confirm('क्या आप इस एंट्री को डिलीट करना चाहते हैं?')) return;
+  const oldCb = cashbook.find(x => Number(x.id) === Number(id));
+  cashbook = cashbook.filter(x => Number(x.id) !== Number(id));
+  storeSet('asr_v8_cashbook', cashbook);
+  refreshAllAfterMoneyMutation();
+  if (isSharedAssociateMode()) { sendAssociateActionToPrincipal('act_manage_cashbook', 'delete_cashbook', { cbId: id }, `कैशबुक एंट्री हटाई`); }
+  else { recordPrincipalAudit('finance', `कैशबुक एंट्री हटाई (डिलीट): ${oldCb ? oldCb.title + ' (₹' + oldCb.amount + ')' : ''}`, null, ''); autoSyncToCloud(); }
+  showToast('🗑 एंट्री हटा दी गई!');
+}
+
+function renderCashbook() {
+  const all = getAllChamberCashEntries();
+  const totalIn = all.filter(r => r.isIncome).reduce((s, r) => s + r.amount, 0);
+  const totalOut = all.filter(r => r.bucket === 'out').reduce((s, r) => s + r.amount, 0);
+  const cbInEl = document.getElementById('cbTotalIn');
+  if (cbInEl) cbInEl.textContent = '₹' + totalIn.toLocaleString('en-IN');
+  const cbOutEl = document.getElementById('cbTotalOut');
+  if (cbOutEl) cbOutEl.textContent = '₹' + totalOut.toLocaleString('en-IN');
+  const box = document.getElementById('cashbookListBox'); if (!box) return;
+  const rows = all.filter(r => r.bucket === 'out' || r.bucket === 'cb_in');
+  if (!rows.length) { box.innerHTML = '<p class="sub-note">अभी कोई दफ़्तर व्यय या अन्य विविध आय दर्ज नहीं है।</p>'; return; }
+  box.innerHTML = rows.slice(0, 60).map(r => buildChamberCashRowHtml(r)).join('');
+}
+
 function renderClientStatement() {
   const client = document.getElementById('stmtClientSelect').value, out = document.getElementById('stmtOutputBox');
   if (!client) { out.innerHTML = '<p class="sub-note">Select a Client / Case / Miscellaneous above.</p>'; latestStatementText = ''; return; }
@@ -6925,14 +7106,13 @@ async function tryLocalCommand(text) {
     const tot = getAccountTotals();
     const cbIn = cashbook.filter(c => c.type === 'in').reduce((s, c) => s + Number(c.amount || 0), 0);
     const cbOut = cashbook.filter(c => c.type === 'out').reduce((s, c) => s + Number(c.amount || 0), 0);
-    const totalIncomeAll = tot.expRec + tot.feeRec + cbIn;
-    const netCash = totalIncomeAll - cbOut;
+    const netCash = (tot.feeRec + cbIn) - cbOut;
     const recentDates = getAllRecordedTransactionDates().slice(0, 5);
     const dailySnap = recentDates.map(iso => {
       const mb = getDateMoneyBreakdown(iso);
-      return `• <b>${niceDate(iso)}:</b> कुल आय ₹${mb.totalIn.toLocaleString('en-IN')} (खर्चा प्राप्त ₹${mb.expRecSum.toLocaleString('en-IN')} + फीस/अन्य ₹${(mb.feeSum + mb.cbInSum).toLocaleString('en-IN')})${mb.cbOutSum > 0 ? ` | व्यय ₹${mb.cbOutSum.toLocaleString('en-IN')}` : ''}`;
+      return `• <b>${niceDate(iso)}:</b> कुल प्राप्त ₹${mb.totalIn.toLocaleString('en-IN')}${mb.cbOutSum > 0 ? ` (खर्चा ₹${mb.cbOutSum.toLocaleString('en-IN')})` : ''}`;
     }).join('<br>');
-    const outHtml = `<b>💰 चैंबर कैश व दैनिक आय सारांश:</b><br>• <b>शुद्ध चैंबर कैश (Net):</b> ₹${netCash.toLocaleString('en-IN')}<br>• <b>कुल आय (Total Income):</b> ₹${totalIncomeAll.toLocaleString('en-IN')} (खर्चा प्राप्त: ₹${tot.expRec.toLocaleString('en-IN')} + फीस: ₹${tot.feeRec.toLocaleString('en-IN')} + अन्य: ₹${cbIn.toLocaleString('en-IN')})<br>• <b>कुल व्यय (दफ़्तर / जेब खर्च):</b> ₹${cbOut.toLocaleString('en-IN')}${dailySnap ? '<br><br><b>तिथिवार हालिया आय-व्यय:</b><br>' + dailySnap : ''}`;
+    const outHtml = `<b>💰 चैंबर कैश व एक्सपेंस प्राप्त सारांश:</b><br>• <b>चैंबर कैश (Net):</b> ₹${netCash.toLocaleString('en-IN')}<br>• कुल प्राप्त फीस + आमदनी: ₹${(tot.feeRec + cbIn).toLocaleString('en-IN')}<br>• दफ़्तर खर्चा: ₹${cbOut.toLocaleString('en-IN')}<br>• <b>एक्सपेंस प्राप्त (Expense Received):</b> ₹${tot.expRec.toLocaleString('en-IN')}${dailySnap ? '<br><br><b>तिथिवार हालिया आमदनी:</b><br>' + dailySnap : ''}`;
     return { handled: true, reply: outHtml.replace(/<[^>]+>/g, '\n'), html: outHtml };
   }
 
@@ -6988,7 +7168,7 @@ function renderChatHistory() {
   if (!box) return;
   if (!Array.isArray(chatHistory)) chatHistory = [];
   if (!chatHistory.length) {
-    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior v45 (Local Senior + Cloud AI)</b> तैयार है।<br><br>आप कुछ भी सीधे पूछें या आदेश दें:<br>• <i>"1 दिसंबर को कितने पैसे आए?"</i> या <i>"पिछली तारीख में कितने पैसे आए?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
+    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior v46 (Local Senior + Cloud AI)</b> तैयार है।<br><br>आप कुछ भी सीधे पूछें या आदेश दें:<br>• <i>"1 दिसंबर को कितने पैसे आए?"</i> या <i>"पिछली तारीख में कितने पैसे आए?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
     box.scrollTop = 0;
     return;
   }
@@ -7176,7 +7356,7 @@ async function sendChat(audioPart = null, displayLabel = null) {
   const today = todayStr(0), tot = getAccountTotals(), isHindiInput = /[\u0900-\u097F]/.test(userText);
   const cbIn = cashbook.filter(c => c.type === 'in').reduce((s, c) => s + Number(c.amount || 0), 0);
   const cbOut = cashbook.filter(c => c.type === 'out').reduce((s, c) => s + Number(c.amount || 0), 0);
-  const netChamberCash = (tot.expRec + tot.feeRec + cbIn) - cbOut;
+  const netChamberCash = (tot.feeRec + cbIn) - cbOut;
 
   const allCasesKnowledge = tasks.map(t => {
     const fSum = t.type === 'court' ? getCaseFinancialHistory(t) : null;
@@ -7214,7 +7394,7 @@ CRITICAL INTELLIGENCE RULES:
 4. FEES & EXPENSE RULES: Never create duplicate cases when updating fees. Expenses default to status "paid" (Expense Received). You can also dispose cases via "dispose_cases".
 5. ADVOCATE-TO-CLIENT DIGNITY: Never write "Namaste" in notices/drafts; use formal "अधिकृत चैंबर सूचना — ${getActiveFirmHi()}".
 Today: ${today} (${niceDate(today)}).
-Chamber Cash (Net): ₹${netChamberCash} | Total Income: ₹${tot.expRec + tot.feeRec + cbIn} (Kharcha Received Daily Income: ₹${tot.expRec}, Fees: ₹${tot.feeRec}, Other: ₹${cbIn}) | Total Outflow/Spent: ₹${cbOut}.
+Chamber Cash (Net): ₹${netChamberCash} | Expense Received: ₹${tot.expRec}.
 COMPLETE CHAMBER CASES & FULL PAST HISTORY (${tasks.length} total):
 ${allCasesKnowledge}
 DATE-WISE MONEY TRANSACTIONS (FEES + EXPENSE RECEIVED + CASHBOOK):
@@ -11070,214 +11250,6 @@ window.addEventListener('pagehide', () => {
   }
 });
 
-// -------------------- 24C. POST-COURT 30-SECOND VOICE UPDATE ENGINE --------------------
-
-function togglePostCourtVoiceUpdate() {
-  if (!requirePerm('act_update_date')) return;
-  hapticTap(14);
-  const btn = document.getElementById('pcvMicBtn');
-  const titleEl = document.getElementById('pcvMicTitle');
-  const subEl = document.getElementById('pcvMicSub');
-
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) {
-    const inp = document.getElementById('pcvManualInput');
-    if (inp) { inp.focus(); showToast('इस ब्राउज़र में लाइव स्पीच API नहीं है — नीचे बॉक्स में कीबोर्ड माइक से बोलें और "समझें" दबाएँ।'); }
-    return;
-  }
-  if (_pcvListening && _pcvRecognition) {
-    try { _pcvRecognition.stop(); } catch (e) {}
-    return;
-  }
-  try {
-    _pcvRecognition = new SR();
-    _pcvRecognition.lang = 'hi-IN';
-    _pcvRecognition.interimResults = true;
-    _pcvRecognition.maxAlternatives = 1;
-    let finalTranscript = '';
-
-    _pcvRecognition.onstart = () => {
-      _pcvListening = true;
-      if (btn) btn.classList.add('recording');
-      if (titleEl) titleEl.textContent = '🔴 सुन रहा हूँ... कोर्ट का अपडेट बोलें (30 सेकंड)';
-      if (subEl) subEl.textContent = 'बोलने के बाद रुकें या दोबारा टैप करें...';
-    };
-    _pcvRecognition.onresult = (ev) => {
-      let interim = '';
-      for (let i = ev.resultIndex; i < ev.results.length; i++) {
-        const tr = ev.results[i][0].transcript;
-        if (ev.results[i].isFinal) finalTranscript += ' ' + tr;
-        else interim += tr;
-      }
-      const combined = (finalTranscript + ' ' + interim).trim();
-      const inp = document.getElementById('pcvManualInput');
-      if (inp && combined) inp.value = combined;
-      if (subEl && combined) subEl.textContent = 'सुना गया: "' + combined + '"';
-    };
-    _pcvRecognition.onerror = () => {
-      _pcvListening = false;
-      if (btn) btn.classList.remove('recording');
-      if (titleEl) titleEl.textContent = 'कोर्ट से निकलते ही दबाएँ और बोलें (30 सेकंड)';
-    };
-    _pcvRecognition.onend = () => {
-      _pcvListening = false;
-      if (btn) btn.classList.remove('recording');
-      if (titleEl) titleEl.textContent = 'कोर्ट से निकलते ही दबाएँ और बोलें (30 सेकंड)';
-      if (subEl) subEl.textContent = 'जैसे: "रामलाल वाले में अगली तारीख 18 लगी, गवाह नहीं आया, 300 खर्चा मिला"';
-      if ((document.getElementById('pcvManualInput')?.value || '').trim()) {
-        parsePostCourtVoiceText();
-      }
-    };
-    _pcvRecognition.start();
-    // Auto-stop at 30 seconds
-    setTimeout(() => { if (_pcvListening && _pcvRecognition) { try { _pcvRecognition.stop(); } catch (e) {} } }, 30000);
-  } catch (e) {
-    showToast('माइक शुरू नहीं हो सका — नीचे बॉक्स में बोलें/लिखें।');
-  }
-}
-
-function smartParseNextDateFromVoice(rawText) {
-  const txt = convertDevanagariDigits(rawText);
-  const exact = extractQueryDatesFromText(txt);
-  if (exact.length) return exact[0];
-  if (/(?:परसों|day after tomorrow)/i.test(txt)) return todayStr(2);
-  if (/(?:^|\s)(?:कल|tomorrow)(?:\s|$)/i.test(txt)) return todayStr(1);
-  if (/(?:अगले हफ्ते|अगले सप्ताह|next week)/i.test(txt)) return todayStr(7);
-  // Match relative "15 दिन बाद" / "10 days"
-  const relM = txt.match(/(\d{1,2})\s*(?:दिन|day|days)\s*(?:बाद|later|ahead)?/i);
-  if (relM) return todayStr(Number(relM[1]));
-  // Match standalone day number after "तारीख" / "date" / "लगी" (e.g. "अगली तारीख 18 लगी" or "date 24")
-  const dayOnlyM = txt.match(/(?:तारीख|तिथि|date|next)\s*(?:लगी\s*)?(\d{1,2})\b/i) || txt.match(/\b(\d{1,2})\s*(?:तारीख|तिथि|लगी|लग गई|पड़ी)\b/i);
-  if (dayOnlyM) {
-    const dy = Number(dayOnlyM[1]);
-    if (dy >= 1 && dy <= 31) {
-      const now = new Date();
-      let yr = now.getFullYear(), mo = now.getMonth();
-      if (dy <= now.getDate()) { mo += 1; if (mo > 11) { mo = 0; yr += 1; } }
-      return `${yr}-${String(mo + 1).padStart(2, '0')}-${String(dy).padStart(2, '0')}`;
-    }
-  }
-  return getNext7WorkingDays(todayStr(0), false)[0].iso;
-}
-
-function parsePostCourtVoiceText() {
-  const raw = (document.getElementById('pcvManualInput')?.value || '').trim();
-  const box = document.getElementById('pcvPreviewBox');
-  if (!raw || !box) { showToast('पहले बोलें या अपडेट लिखें।'); return; }
-
-  const txt = convertDevanagariDigits(raw);
-  const activeCases = tasks.filter(t => t.type === 'court' && t.status === 'pending');
-  const allCourtCases = activeCases.length ? activeCases : tasks.filter(t => t.type === 'court');
-  const matched = findBestCaseInQuery(txt) || allCourtCases[0] || null;
-  const nextDate = smartParseNextDateFromVoice(txt);
-
-  // Extract money (Expense Received vs Fee)
-  let amt = 0, moneyKind = 'none';
-  const moneyM = txt.match(/(\d{2,6})\s*(?:रुपए|रुपये|₹|rs\.?)?\s*(?:खर्चा|एक्सपेंस|expense|हाजिरी|नकल|फीस|fee|मिला|मिले|जमा|आए|प्राप्त)/i)
-    || txt.match(/(?:खर्चा|एक्सपेंस|expense|फीस|fee)\s*(?:₹|rs\.?)?\s*(\d{2,6})/i);
-  if (moneyM) {
-    amt = Number(moneyM[1] || 0);
-    moneyKind = /(?:फीस|fee)/i.test(moneyM[0]) ? 'fee' : 'expense';
-  }
-
-  // Extract Stage hint
-  let stage = '';
-  if (/जिरह|cross/i.test(txt)) stage = 'Cross Examination';
-  else if (/साक्ष्य|गवाह|evidence/i.test(txt)) stage = 'Evidence';
-  else if (/बहस|argument/i.test(txt)) stage = 'Arguments';
-  else if (/जमानत|bail/i.test(txt)) stage = 'Bail Hearing';
-  else if (/आदेश|निर्णय|order|judgment/i.test(txt)) stage = 'Order / Judgment';
-  else if (/आरोप|charge/i.test(txt)) stage = 'Charge';
-  else if (/समन|summon/i.test(txt)) stage = 'Summons';
-
-  // Extract clean Order Summary
-  const ordSummary = raw.replace(/\s+/g, ' ').trim();
-
-  _pcvParsedObj = { caseId: matched ? matched.id : 0, nextDate, stage, orderSummary: ordSummary, amt, moneyKind };
-
-  const caseOpts = allCourtCases.map(c => `<option value="${c.id}" ${matched && c.id === matched.id ? 'selected' : ''}>${escapeHtml(c.title)}${c.court ? ' (' + escapeHtml(c.court) + ')' : ''}</option>`).join('');
-
-  box.innerHTML = `
-    <div style="font-weight:800; font-size:0.86rem; color:var(--ok-text); margin-bottom:8px;">⚡ पहचाना गया पोस्ट-कोर्ट अपडेट (जाँचकर 1 क्लिक में लागू करें):</div>
-    <label>मुकदमा (Case)</label>
-    <select id="pcvCaseSel" style="margin-bottom:8px; padding:8px 10px;">${caseOpts || '<option value="">कोई सक्रिय केस नहीं</option>'}</select>
-    <div class="row">
-      <div><label>अगली तारीख</label><input type="date" id="pcvDateInp" value="${escapeHtml(nextDate)}" style="margin-bottom:8px; padding:8px 10px;" /></div>
-      <div><label>स्तर (Stage)</label><input type="text" id="pcvStageInp" value="${escapeHtml(stage || (matched ? matched.stage || '' : ''))}" placeholder="Evidence / Cross" style="margin-bottom:8px; padding:8px 10px;" /></div>
-    </div>
-    <label>आज की कार्यवाही / आदेश सारांश (Order Summary)</label>
-    <input type="text" id="pcvOrderInp" value="${escapeHtml(ordSummary)}" style="margin-bottom:8px; padding:8px 10px;" />
-    <div class="row">
-      <div><label>प्राप्त राशि (₹ — यदि मिली)</label><input type="number" id="pcvAmtInp" value="${amt || ''}" placeholder="0" style="margin-bottom:8px; padding:8px 10px;" /></div>
-      <div><label>राशि मद</label><select id="pcvMoneyKindSel" style="margin-bottom:8px; padding:8px 10px;"><option value="expense" ${moneyKind === 'expense' ? 'selected' : ''}>एक्सपेंस प्राप्त (हाजिरी/नकल)</option><option value="fee" ${moneyKind === 'fee' ? 'selected' : ''}>क्लाइंट फीस किश्त</option></select></div>
-    </div>
-    <div class="row">
-      <button type="button" class="btn btn-primary btn-sm" onclick="applyPostCourtVoiceUpdate(true)">✔ अपडेट करें + 🎫 पेशी पर्ची खोलें</button>
-      <button type="button" class="btn btn-soft btn-sm" style="flex:0.45;" onclick="document.getElementById('pcvPreviewBox').classList.remove('open')">रद्द</button>
-    </div>`;
-  box.classList.add('open');
-}
-
-async function applyPostCourtVoiceUpdate(openParchiAfter = true) {
-  if (!requirePerm('act_update_date')) return;
-  const cid = Number(document.getElementById('pcvCaseSel')?.value || 0);
-  const nd = document.getElementById('pcvDateInp')?.value || '';
-  const stg = (document.getElementById('pcvStageInp')?.value || '').trim();
-  const ord = (document.getElementById('pcvOrderInp')?.value || '').trim();
-  const amt = Number(document.getElementById('pcvAmtInp')?.value || 0);
-  const mk = document.getElementById('pcvMoneyKindSel')?.value || 'expense';
-
-  const t = tasks.find(x => x.id === cid);
-  if (!t || !nd) { showToast('सही केस व अगली तारीख चुनें।'); return; }
-  hapticTap(16);
-  ensureCaseSecurityKeys(t);
-
-  t.history = Array.isArray(t.history) ? t.history : [];
-  if (t.date && !t.history.some(h => h && h.date === t.date)) {
-    t.history.push({ date: t.date, stage: t.stage || 'Previous Hearing', orderSummary: ord });
-  }
-  t.history.push({ date: nd, stage: stg || 'Next Date (Voice)', orderSummary: ord });
-  t.date = nd;
-  if (stg) t.stage = stg;
-  if (ord) t.lastOrderSummary = ord;
-  t.status = 'pending';
-  storeSet('sarthi_v3_tasks', tasks);
-
-  if (amt > 0) {
-    if (mk === 'fee' && hasPerm('act_add_fee')) {
-      const existing = getFeesForCase(t);
-      if (existing.length) {
-        existing[0].receivedFee = Number(existing[0].receivedFee || 0) + amt;
-        existing[0].payments = existing[0].payments || [];
-        existing[0].payments.push({ date: todayStr(0), amt, mode: 'Cash', note: 'Post-Court Voice Update' });
-      } else {
-        feeLedger.unshift({ id: Date.now() + 3, caseId: t.id, client: t.title, miscDetail: '', phone: t.phone || '', totalFee: amt, receivedFee: amt, date: todayStr(0), mode: 'Cash', note: 'Post-Court Voice Update', payments: [{ date: todayStr(0), amt, mode: 'Cash', note: 'Post-Court Voice' }] });
-      }
-      storeSet('asr_v5_fees', feeLedger);
-      recordPrincipalAudit('finance', `पोस्ट-कोर्ट वॉइस से फीस दर्ज: ${t.title} (+₹${amt})`, t.id, t.title);
-    } else if (hasPerm('act_manage_expense')) {
-      expenseLedger.unshift({ id: Date.now() + 4, client: t.title, miscDetail: '', phone: t.phone || '', head: 'पोस्ट-कोर्ट खर्चा प्राप्त', amount: amt, date: todayStr(0), status: 'paid' });
-      storeSet('asr_v5_expenses', expenseLedger);
-      recordPrincipalAudit('finance', `पोस्ट-कोर्ट वॉइस से खर्चा प्राप्त: ${t.title} (₹${amt})`, t.id, t.title);
-    }
-  }
-
-  document.getElementById('pcvPreviewBox').classList.remove('open');
-  document.getElementById('pcvManualInput').value = '';
-  renderDashboard(); renderDemandAndQueues(); renderDiary(); renderAccountsAll();
-  syncRemindersToSW();
-  if (isSharedAssociateMode()) {
-    sendAssociateActionToPrincipal('act_update_date', 'update_date', { caseId: t.id, date: nd, stage: stg, orderSummary: ord }, `वॉइस अपडेट: ${t.title} → ${niceDate(nd)}`);
-  } else {
-    recordPrincipalAudit('case', `🎙 पोस्ट-कोर्ट वॉइस अपडेट: ${t.title} → ${niceDate(nd)}${amt > 0 ? ` (+₹${amt})` : ''}`, t.id, t.title);
-    autoSyncToCloud(t.id, null, { type: 'date_update', caseTitle: t.title, date: nd, stage: t.stage || '', at: new Date().toISOString() });
-  }
-  showToast(`✔ ${t.title} की तारीख${amt > 0 ? ' व ₹' + amt : ''} तुरंत अपडेट हो गई!`);
-  if (openParchiAfter && hasPerm('act_share_portal')) {
-    setTimeout(() => openPeshiParchiModal(t.id), 180);
-  }
-}
-
 // -------------------- 24D. INCOMPLETE FILE & MISSING DETAILS SCANNER --------------------
 async function renderIncompleteFileScanner(showToastOnClean = false) {
   const box = document.getElementById('incompleteFileScannerList');
@@ -11341,879 +11313,7 @@ async function renderIncompleteFileScanner(showToastOnClean = false) {
   if (showToastOnClean) showToast(`🔍 स्कैन पूर्ण: ${incomplete.length} फाइलों में अधूरे विवरण मिले!`);
 }
 
-// -------------------- 24E. INTELLIGENT REVENUE LAND AREA (CUSTOM LOCAL KACCHA BIGHA) & COURT FEE CALCULATOR --------------------
-function switchRevenueCalcTab(tab) {
-  hapticTap(7);
-  document.getElementById('revPaneLand').style.display = tab === 'land' ? 'block' : 'none';
-  document.getElementById('revPaneCourtFee').style.display = tab === 'courtfee' ? 'block' : 'none';
-  document.getElementById('revTabLandBtn')?.classList.toggle('active', tab === 'land');
-  document.getElementById('revTabFeeBtn')?.classList.toggle('active', tab === 'courtfee');
-}
-
-function toggleLandParamEditor() {
-  const box = document.getElementById('landParamEditorBox');
-  if (!box) return;
-  const opening = box.style.display === 'none';
-  box.style.display = opening ? 'block' : 'none';
-  if (opening) {
-    const cfg = getLandConfigSafe();
-    const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = String(v); };
-    setV('lpKacchaVal', cfg.kacchaInputVal);
-    setV('lpKacchaUnit', cfg.kacchaInputUnit);
-    setV('lpPuccaRatio', cfg.puccaRatio);
-    setV('lpBiswaPerBigha', cfg.biswaPerBigha);
-    setV('lpBiswansiPerBiswa', cfg.biswansiPerBiswa);
-    setV('lpGathaInches', cfg.gathaInches);
-  }
-}
-
-function applyLandPreset(code) {
-  hapticTap(8);
-  const vEl = document.getElementById('lpKacchaVal');
-  const uEl = document.getElementById('lpKacchaUnit');
-  const rEl = document.getElementById('lpPuccaRatio');
-  const bEl = document.getElementById('lpBiswaPerBigha');
-  const bwEl = document.getElementById('lpBiswansiPerBiswa');
-  const gEl = document.getElementById('lpGathaInches');
-  if (code === 'mzn') {
-    if (vEl) vEl.value = '843.09'; if (uEl) uEl.value = 'sqm'; if (rEl) rEl.value = '3'; if (bEl) bEl.value = '20'; if (bwEl) bwEl.value = '20'; if (gEl) gEl.value = '99';
-  } else if (code === 'west_up_809') {
-    if (vEl) vEl.value = '809.37'; if (uEl) uEl.value = 'sqm'; if (rEl) rEl.value = '3'; if (bEl) bEl.value = '20'; if (bwEl) bwEl.value = '20'; if (gEl) gEl.value = '99';
-  } else if (code === 'pucca_half') {
-    if (vEl) vEl.value = '1264.64'; if (uEl) uEl.value = 'sqm'; if (rEl) rEl.value = '2'; if (bEl) bEl.value = '20'; if (bwEl) bwEl.value = '20'; if (gEl) gEl.value = '99';
-  } else if (code === 'east_up') {
-    if (vEl) vEl.value = '843.10'; if (uEl) uEl.value = 'sqm'; if (rEl) rEl.value = '3'; if (bEl) bEl.value = '20'; if (bwEl) bwEl.value = '20'; if (gEl) gEl.value = '99';
-  }
-}
-
-function saveLandParameters() {
-  const val = Number(document.getElementById('lpKacchaVal')?.value || 0);
-  const unit = document.getElementById('lpKacchaUnit')?.value || 'sqm';
-  const puccaRatio = Math.max(0.1, Number(document.getElementById('lpPuccaRatio')?.value || 3));
-  const biswaPerBigha = Math.max(1, Number(document.getElementById('lpBiswaPerBigha')?.value || 20));
-  const biswansiPerBiswa = Math.max(1, Number(document.getElementById('lpBiswansiPerBiswa')?.value || 20));
-  const gathaInches = Math.max(10, Number(document.getElementById('lpGathaInches')?.value || 99));
-  if (val <= 0) { showToast('1 कच्चा बीघा का सही मान भरें।'); return; }
-
-  let sqm = val;
-  if (unit === 'sqyd') sqm = val * 0.83612736;
-  else if (unit === 'sqft') sqm = val * 0.09290304;
-  else if (unit === 'sqin') sqm = val * 0.00064516;
-  else if (unit === 'hectare') sqm = val * 10000;
-
-  settings.landConfig = {
-    kacchaSqm: Number(sqm.toFixed(6)),
-    kacchaInputVal: val,
-    kacchaInputUnit: unit,
-    puccaRatio,
-    biswaPerBigha,
-    biswansiPerBiswa,
-    gathaInches
-  };
-  storeSet('sarthi_v3_settings', settings);
-  document.getElementById('landParamEditorBox').style.display = 'none';
-  initRevenueLandCalcUi();
-  autoSyncToCloud();
-  showToast(`✔ आपका स्थानीय मानक स्थायी सेव: 1 कच्चा बीघा = ${sqm.toFixed(2)} m² (गट्ठा ${gathaInches}")`);
-}
-
-function getLandConfigSafe() {
-  const c = settings.landConfig || {};
-  return {
-    kacchaSqm: Number(c.kacchaSqm || 843.09),
-    kacchaInputVal: Number(c.kacchaInputVal || c.kacchaSqm || 843.09),
-    kacchaInputUnit: c.kacchaInputUnit || 'sqm',
-    puccaRatio: Number(c.puccaRatio || 3),
-    biswaPerBigha: Number(c.biswaPerBigha || 20),
-    biswansiPerBiswa: Number(c.biswansiPerBiswa || 20),
-    gathaInches: Number(c.gathaInches || 99)
-  };
-}
-
-function switchLandSubMode(mode) {
-  hapticTap(7);
-  _landSubMode = ['area', 'plot', 'length'].includes(mode) ? mode : 'area';
-  const aEl = document.getElementById('landSubArea');
-  const pEl = document.getElementById('landSubPlot');
-  const lEl = document.getElementById('landSubLength');
-  if (aEl) aEl.style.display = _landSubMode === 'area' ? 'block' : 'none';
-  if (pEl) pEl.style.display = _landSubMode === 'plot' ? 'block' : 'none';
-  if (lEl) lEl.style.display = _landSubMode === 'length' ? 'block' : 'none';
-  document.getElementById('landModeAreaBtn')?.classList.toggle('active', _landSubMode === 'area');
-  document.getElementById('landModePlotBtn')?.classList.toggle('active', _landSubMode === 'plot');
-  document.getElementById('landModeLenBtn')?.classList.toggle('active', _landSubMode === 'length');
-  if (_landSubMode === 'area') runIntelligentLandCalc();
-  else if (_landSubMode === 'plot') runPlotDimensionCalc();
-  else runLinearLengthCalc();
-}
-
-function initRevenueLandCalcUi() {
-  const cfg = getLandConfigSafe();
-  const kSqm = cfg.kacchaSqm;
-  const kSqyd = kSqm / 0.83612736;
-  const kSqft = kSqm / 0.09290304;
-  const sumTxt = document.getElementById('landParamSummaryText');
-  if (sumTxt) {
-    sumTxt.textContent = `मानक: 1 कच्चा बीघा = ${kSqm.toFixed(2)} m² (${kSqyd.toFixed(1)} गज / ${kSqft.toFixed(0)} ft²) • ${cfg.puccaRatio} कच्चा = 1 पक्का • गट्ठा ${cfg.gathaInches}"`;
-  }
-  const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = String(v); };
-  setV('lpKacchaVal', cfg.kacchaInputVal);
-  setV('lpKacchaUnit', cfg.kacchaInputUnit);
-  setV('lpPuccaRatio', cfg.puccaRatio);
-  setV('lpBiswaPerBigha', cfg.biswaPerBigha);
-  setV('lpBiswansiPerBiswa', cfg.biswansiPerBiswa);
-  setV('lpGathaInches', cfg.gathaInches);
-  runIntelligentLandCalc();
-  runPlotDimensionCalc();
-  runLinearLengthCalc();
-  onCourtFeeTypeChange();
-  renderVerifiedCourtFeeCitationsDirectory();
-}
-
-function formatLandBighaBreakdown(totalBigha, biswaPerBigha = 20, biswansiPerBiswa = 20) {
-  const wholeBigha = Math.floor(totalBigha + 1e-9);
-  const remBiswa = (totalBigha - wholeBigha) * biswaPerBigha;
-  const wholeBiswa = Math.floor(remBiswa + 1e-9);
-  const biswansi = (remBiswa - wholeBiswa) * biswansiPerBiswa;
-  return `${wholeBigha} बीघा, ${wholeBiswa} बिस्वा, ${biswansi.toFixed(2)} बिस्वांसी`;
-}
-
-function formatFeetInches(totalFeet) {
-  const ft = Math.floor(totalFeet + 1e-9);
-  const inch = (totalFeet - ft) * 12;
-  return `${ft}' ${inch.toFixed(1)}"`;
-}
-
-function buildAreaReportFromSqm(sqm, sourceLabel = '') {
-  const cfg = getLandConfigSafe();
-  const kacchaSqm = cfg.kacchaSqm;
-  const puccaSqm = kacchaSqm * cfg.puccaRatio;
-  const kacchaBiswaSqm = kacchaSqm / cfg.biswaPerBigha;
-  const puccaBiswaSqm = puccaSqm / cfg.biswaPerBigha;
-  const biswansiSqm = kacchaBiswaSqm / cfg.biswansiPerBiswa;
-  const gathaMeters = cfg.gathaInches * 0.0254;
-  const sqGathaSqm = gathaMeters * gathaMeters;
-  const sqChainSqm = 20.1168 * 20.1168; // 66 ft × 66 ft = 404.68564224 m²
-
-  const hectare = sqm / 10000;
-  const kacchaBigha = sqm / kacchaSqm;
-  const puccaBigha = sqm / puccaSqm;
-  const kacchaBiswa = sqm / kacchaBiswaSqm;
-  const puccaBiswa = sqm / puccaBiswaSqm;
-  const biswansi = sqm / biswansiSqm;
-  const acre = sqm / 4046.8564224;
-  const sqyd = sqm / 0.83612736;
-  const sqft = sqm / 0.09290304;
-  const sqin = sqm / 0.00064516;
-  const areVal = sqm / 100;
-  const decimal = sqm / 40.468564224;
-  const sqGatha = sqm / sqGathaSqm;
-  const sqChain = sqm / sqChainSqm;
-  const sideMeter = Math.sqrt(sqm);
-  const sideFeet = sideMeter / 0.3048;
-  const sideGatha = sideMeter / gathaMeters;
-
-  const kBreak = formatLandBighaBreakdown(kacchaBigha, cfg.biswaPerBigha, cfg.biswansiPerBiswa);
-  const pBreak = formatLandBighaBreakdown(puccaBigha, cfg.biswaPerBigha, cfg.biswansiPerBiswa);
-
-  _lastLandSummaryText = `*सटीक राजस्व भूमि रकबा रिपोर्ट (${getActiveFirmHi()})*\n`
-    + (sourceLabel ? `• इनपुट: ${sourceLabel}\n` : '')
-    + `• हेक्टेयर (खतौनी): ${hectare.toFixed(6)} हे.\n`
-    + `• कच्चा बीघा: ${kacchaBigha.toFixed(4)} (${kBreak})\n`
-    + `• पक्का बीघा: ${puccaBigha.toFixed(4)} (${pBreak})\n`
-    + `• एकड़ (Acre): ${acre.toFixed(4)} | एयर: ${areVal.toFixed(3)} | डिसमिल: ${decimal.toFixed(3)}\n`
-    + `• वर्ग मीटर (m²): ${sqm.toFixed(3)} | वर्ग गज: ${sqyd.toFixed(3)}\n`
-    + `• वर्ग फुट (ft²): ${sqft.toFixed(2)} | वर्ग इंच (in²): ${Math.round(sqin).toLocaleString('en-IN')}\n`
-    + `• वर्ग गट्ठा: ${sqGatha.toFixed(2)} | वर्गाकार भुजा: ${sideMeter.toFixed(2)} मी. (${formatFeetInches(sideFeet)})\n`
-    + `_(मानक: 1 कच्चा बीघा = ${kacchaSqm.toFixed(2)} m², गट्ठा = ${cfg.gathaInches}")_`;
-
-  return `
-    <div class="alert-box alert-green" style="padding:9px 12px; font-size:0.83rem; margin:8px 0 6px;">
-      <b>कच्चा बीघा विवरण:</b> ${escapeHtml(kBreak)}<br>
-      <b>पक्का बीघा विवरण:</b> ${escapeHtml(pBreak)}<br>
-      <small>वर्गाकार भूखंड भुजा: ≈ <b>${sideMeter.toFixed(2)} मी.</b> (${formatFeetInches(sideFeet)} • ${sideGatha.toFixed(2)} गट्ठा)</small>
-    </div>
-    <div class="land-result-grid">
-      <div class="land-res-tile"><span>हेक्टेयर (खतौनी)</span><b>${hectare.toFixed(6)} हे.</b></div>
-      <div class="land-res-tile"><span>कच्चा बीघा</span><b>${kacchaBigha.toFixed(4)}</b></div>
-      <div class="land-res-tile"><span>पक्का बीघा</span><b>${puccaBigha.toFixed(4)}</b></div>
-      <div class="land-res-tile"><span>कच्चा बिस्वा</span><b>${kacchaBiswa.toFixed(3)}</b></div>
-      <div class="land-res-tile"><span>पक्का बिस्वा</span><b>${puccaBiswa.toFixed(3)}</b></div>
-      <div class="land-res-tile"><span>बिस्वांसी</span><b>${biswansi.toFixed(2)}</b></div>
-      <div class="land-res-tile"><span>वर्ग मीटर (m²)</span><b>${sqm.toFixed(3)}</b></div>
-      <div class="land-res-tile"><span>वर्ग गज (yd²)</span><b>${sqyd.toFixed(3)}</b></div>
-      <div class="land-res-tile"><span>वर्ग फुट (ft²)</span><b>${sqft.toFixed(2)}</b></div>
-      <div class="land-res-tile"><span>वर्ग इंच (in²)</span><b>${Math.round(sqin).toLocaleString('en-IN')}</b></div>
-      <div class="land-res-tile"><span>एकड़ (Acre)</span><b>${acre.toFixed(4)}</b></div>
-      <div class="land-res-tile"><span>एयर / डिसमिल</span><b>${areVal.toFixed(2)} / ${decimal.toFixed(2)}</b></div>
-      <div class="land-res-tile"><span>वर्ग गट्ठा (${cfg.gathaInches}")</span><b>${sqGatha.toFixed(2)}</b></div>
-      <div class="land-res-tile"><span>वर्ग जरीब (Chain²)</span><b>${sqChain.toFixed(4)}</b></div>
-    </div>
-    <div class="row" style="margin-top:9px;">
-      <button type="button" class="btn btn-soft btn-sm" onclick="copyLandReportText()">📋 कॉपी करें</button>
-      <button type="button" class="btn btn-wa btn-sm" onclick="shareLandReportWA()">WhatsApp भेजें</button>
-    </div>`;
-}
-
-function runIntelligentLandCalc() {
-  const out = document.getElementById('landCalcOutput');
-  if (!out) return;
-  const val = Number(document.getElementById('landInputVal')?.value || 0);
-  const unit = document.getElementById('landInputUnit')?.value || 'hectare';
-  if (!val || val < 0) {
-    out.innerHTML = '<div class="sub-note" style="margin:6px 0 0;">ऊपर कोई भी संख्या डालें — सभी 16 राजस्व इकाइयों में तुरंत सटीक परिणाम दिखेगा।</div>';
-    return;
-  }
-  const cfg = getLandConfigSafe();
-  const kacchaSqm = cfg.kacchaSqm;
-  const puccaSqm = kacchaSqm * cfg.puccaRatio;
-  const kacchaBiswaSqm = kacchaSqm / cfg.biswaPerBigha;
-  const puccaBiswaSqm = puccaSqm / cfg.biswaPerBigha;
-  const biswansiSqm = kacchaBiswaSqm / cfg.biswansiPerBiswa;
-  const gathaM = cfg.gathaInches * 0.0254;
-
-  let sqm = 0;
-  if (unit === 'hectare') sqm = val * 10000;
-  else if (unit === 'kaccha_bigha') sqm = val * kacchaSqm;
-  else if (unit === 'pucca_bigha') sqm = val * puccaSqm;
-  else if (unit === 'kaccha_biswa') sqm = val * kacchaBiswaSqm;
-  else if (unit === 'pucca_biswa') sqm = val * puccaBiswaSqm;
-  else if (unit === 'biswansi') sqm = val * biswansiSqm;
-  else if (unit === 'acre') sqm = val * 4046.8564224;
-  else if (unit === 'sqm') sqm = val;
-  else if (unit === 'sqyd') sqm = val * 0.83612736;
-  else if (unit === 'sqft') sqm = val * 0.09290304;
-  else if (unit === 'sqin') sqm = val * 0.00064516;
-  else if (unit === 'are') sqm = val * 100;
-  else if (unit === 'decimal') sqm = val * 40.468564224;
-  else if (unit === 'sq_gatha') sqm = val * gathaM * gathaM;
-  else if (unit === 'sq_chain') sqm = val * 404.68564224;
-  else if (unit === 'sqkm') sqm = val * 1000000;
-
-  out.innerHTML = buildAreaReportFromSqm(sqm, `${val} ${unit}`);
-}
-
-function onPlotUnitChange() {
-  const u = document.getElementById('plotUnitSelect')?.value || 'ft_in';
-  const fi = document.getElementById('plotFtInRow');
-  const sp = document.getElementById('plotSimpleRow');
-  if (fi) fi.style.display = u === 'ft_in' ? 'block' : 'none';
-  if (sp) sp.style.display = u === 'ft_in' ? 'none' : 'block';
-  const lblMap = { meter: 'मीटर', yard: 'गज', gatha: 'गट्ठा', kari: 'कड़ी' };
-  const l1 = document.getElementById('plotSimpleLenLbl'), l2 = document.getElementById('plotSimpleWidLbl');
-  if (l1) l1.textContent = `लंबाई (${lblMap[u] || ''})`;
-  if (l2) l2.textContent = `चौड़ाई (${lblMap[u] || ''})`;
-  runPlotDimensionCalc();
-}
-
-function runPlotDimensionCalc() {
-  const out = document.getElementById('plotCalcOutput'); if (!out) return;
-  const u = document.getElementById('plotUnitSelect')?.value || 'ft_in';
-  const cfg = getLandConfigSafe();
-  let lenM = 0, widM = 0, lbl = '';
-  if (u === 'ft_in') {
-    const lf = Number(document.getElementById('plotLenFt')?.value || 0);
-    const li = Number(document.getElementById('plotLenIn')?.value || 0);
-    const wf = Number(document.getElementById('plotWidFt')?.value || 0);
-    const wi = Number(document.getElementById('plotWidIn')?.value || 0);
-    lenM = (lf * 12 + li) * 0.0254;
-    widM = (wf * 12 + wi) * 0.0254;
-    lbl = `${lf}' ${li}" × ${wf}' ${wi}"`;
-  } else {
-    const l = Number(document.getElementById('plotSimpleLen')?.value || 0);
-    const w = Number(document.getElementById('plotSimpleWid')?.value || 0);
-    const mult = u === 'meter' ? 1 : (u === 'yard' ? 0.9144 : (u === 'gatha' ? cfg.gathaInches * 0.0254 : 0.201168));
-    lenM = l * mult; widM = w * mult;
-    lbl = `${l} × ${w} (${u})`;
-  }
-  const sqm = lenM * widM;
-  if (sqm <= 0) { out.innerHTML = '<div class="sub-note">सही लंबाई व चौड़ाई भरें।</div>'; return; }
-  out.innerHTML = buildAreaReportFromSqm(sqm, lbl);
-}
-
-function runLinearLengthCalc() {
-  const out = document.getElementById('lenCalcOutput'); if (!out) return;
-  const val = Number(document.getElementById('lenInputVal')?.value || 0);
-  const unit = document.getElementById('lenInputUnit')?.value || 'feet';
-  if (!val || val < 0) { out.innerHTML = ''; return; }
-  const cfg = getLandConfigSafe();
-  const gathaM = cfg.gathaInches * 0.0254;
-
-  let m = 0;
-  if (unit === 'feet') m = val * 0.3048;
-  else if (unit === 'inch') m = val * 0.0254;
-  else if (unit === 'meter') m = val;
-  else if (unit === 'cm') m = val * 0.01;
-  else if (unit === 'yard') m = val * 0.9144;
-  else if (unit === 'gatha') m = val * gathaM;
-  else if (unit === 'kari') m = val * 0.201168;
-  else if (unit === 'chain') m = val * 20.1168;
-
-  const feet = m / 0.3048;
-  const inch = m / 0.0254;
-  const yard = m / 0.9144;
-  const cm = m * 100;
-  const gatha = m / gathaM;
-  const kari = m / 0.201168;
-  const chain = m / 20.1168;
-
-  out.innerHTML = `
-    <div class="alert-box alert-green" style="padding:8px 11px; font-size:0.84rem; margin:0 0 7px;">
-      <b>सटीक फुट–इंच मान:</b> <b style="color:var(--primary); font-size:1.0rem;">${formatFeetInches(feet)}</b> (${inch.toFixed(2)} कुल इंच)
-    </div>
-    <div class="land-result-grid">
-      <div class="land-res-tile"><span>फुट (Feet)</span><b>${feet.toFixed(4)} ft</b></div>
-      <div class="land-res-tile"><span>इंच (Inches)</span><b>${inch.toFixed(3)} in</b></div>
-      <div class="land-res-tile"><span>मीटर (Meters)</span><b>${m.toFixed(4)} m</b></div>
-      <div class="land-res-tile"><span>सेंटीमीटर (cm)</span><b>${cm.toFixed(2)} cm</b></div>
-      <div class="land-res-tile"><span>गज (Yards)</span><b>${yard.toFixed(4)} yd</b></div>
-      <div class="land-res-tile"><span>गट्ठा (${cfg.gathaInches}")</span><b>${gatha.toFixed(4)}</b></div>
-      <div class="land-res-tile"><span>कड़ी (Kari/Link)</span><b>${kari.toFixed(3)}</b></div>
-      <div class="land-res-tile"><span>जरीब (Chain 66')</span><b>${chain.toFixed(4)}</b></div>
-    </div>`;
-}
-
-function copyLandReportText() {
-  if (!_lastLandSummaryText) return;
-  navigator.clipboard?.writeText(_lastLandSummaryText).then(() => showToast('📋 भूमि रकबा रिपोर्ट कॉपी हो गई!'));
-}
-function shareLandReportWA() {
-  if (!_lastLandSummaryText) return;
-  window.open(`https://wa.me/?text=${encodeURIComponent(_lastLandSummaryText)}`, '_blank');
-}
-
-// ==================== v45 COMPLETE UP COURT FEES, SUITS VALUATION & STAMP DUTY ENGINE (18 CATEGORIES + VERIFIED SC/AHC CITATIONS!) ====================
-const VERIFIED_CF_STATUTES = [
-  {
-    title: 'मूल अधिनियम: The Court-Fees Act, 1870 (Act No. 7 of 1870)',
-    detail: 'धारा 7 (Ad-Valorem गणना), अनुसूची I (मूल्य-आधारित स्लैब) एवं अनुसूची II (नियत कोर्ट फीस)।',
-    url: 'https://www.indiacode.nic.in/handle/123456789/2335',
-    urlLabel: 'IndiaCode आधिकारिक एक्ट ↗'
-  },
-  {
-    title: 'मूल अधिनियम व नियम: Suits Valuation Act, 1887 & U.P. Suits Valuation Rules, 1942',
-    detail: 'धारा 3, 4 व 8 — क्षेत्राधिकार (Jurisdiction) व कोर्ट फीस के लिए वाद मूल्यांकन के उत्तर प्रदेश नियम।',
-    url: 'https://www.indiacode.nic.in/handle/123456789/2336',
-    urlLabel: 'IndiaCode Suits Valuation ↗'
-  },
-  {
-    title: 'U.P. State Amendments (उ.प्र. संशोधन): U.P. Act XIX of 1938, U.P. Act 44 of 1958 & U.P. Amendment Acts',
-    detail: 'उत्तर प्रदेश में धारा 7(iv-A) (दस्तावेज़/डिक्री निरस्तीकरण), धारा 7(iv-B) (निषेधाज्ञा 1/5th), धारा 7(vi-A) (बंटवारा 1/4th) तथा Schedule II Art. 17 के नियत शुल्क (₹200/₹500) जोड़े व संशोधित किए गए।',
-    url: 'https://indiankanoon.org/search/?formInput=Uttar+Pradesh+Court+Fees+Act+7+iv-A+7+iv-B',
-    urlLabel: 'UP Amendments जाँचें ↗'
-  },
-  {
-    title: 'U.P. Stamp Duty & Registration (IGRSUP Official Portal)',
-    detail: 'बैनामा स्टाम्प (पुरुष 7%, महिला को ₹10 लाख तक 1% छूट — अधिकतम ₹10,000), रजिस्ट्रेशन 1% एवं पारिवारिक दान पत्र (रक्त संबंध ₹5,000 स्टाम्प)।',
-    url: 'https://igrsup.gov.in/',
-    urlLabel: 'IGRSUP पोर्टल खोलें ↗'
-  }
-];
-
-const VERIFIED_CF_JUDGMENTS = {
-  shailendra_2013: {
-    name: 'Shailendra Bhardwaj & Ors. v. Chandra Pal & Anr.',
-    cite: '(2013) 1 SCC 579 (Supreme Court of India)',
-    rule: 'उत्तर प्रदेश में वसीयत / बैनामा निरस्तीकरण (Cancellation) के वाद पर U.P. धारा 7(iv-A) लागू होगी, न कि अनुसूची II Art. 17(iii)।'
-  },
-  suhrid_2010: {
-    name: 'Suhrid Singh @ Sardool Singh v. Randhir Singh & Ors.',
-    cite: '(2010) 12 SCC 112 (Supreme Court of India)',
-    rule: 'बैनामा का निष्पादक (Executant) निरस्तीकरण माँगता है तो Ad-Valorem फीस देगा; गैर-निष्पादक (Non-Executant) केवल घोषणा/आंशिक फीस का अधिकारी है (UP में Sec. 7(iv-A)(2) के अधीन 1/5th)।'
-  },
-  indu_prabha_1998: {
-    name: 'Chief Inspector of Stamps, U.P. v. Indu Prabha Vachaspati (Smt.)',
-    cite: '(1998) 9 SCC 157 (Supreme Court of India)',
-    rule: 'U.P. Court Fees Act की धारा 7(iv-A) के तहत दस्तावेज़ निरस्तीकरण व संपत्ति मूल्यांकन पर कोर्ट फीस गणना का प्रमुख निर्णय।'
-  },
-  sathappa_1958: {
-    name: 'S. Rm. Ar. S. Sp. Sathappa Chettiar v. S. Rm. Ar. Rm. Ramanathan Chettiar',
-    cite: 'AIR 1958 SC 245 (Supreme Court Constitution Bench)',
-    rule: 'धारा 7(iv) के वादों में कोर्ट फीस के लिए वादी द्वारा किया गया मूल्यांकन और धारा 8 Suits Valuation Act के अधीन क्षेत्राधिकार मूल्यांकन एक समान होगा।'
-  },
-  neelavathi_1980: {
-    name: 'Neelavathi & Ors. v. N. Natarajan & Ors.',
-    cite: '(1980) 2 SCC 247 (Supreme Court of India)',
-    rule: 'बंटवारा (Partition) वाद में कोर्ट फीस का निर्धारण केवल वाद-पत्र (Plaint) के कथनों से होता है; जब तक वादी का पूर्ण बेदखल (Ouster) स्पष्ट न हो, संयुक्त कब्ज़ा माना जाएगा।'
-  },
-  kailash_chand_ahc: {
-    name: 'Kailash Chand v. Vth Additional District Judge, Meerut & Ors.',
-    cite: '1999 (1) AWC 213 (Allahabad High Court)',
-    rule: 'U.P. Court Fees Act धारा 7(iv-B)(b) — अचल संपत्ति के संबंध में स्थायी निषेधाज्ञा वाद का मूल्यांकन व कोर्ट फीस (बाजार मूल्य के कम से कम 1/5th पर)।'
-  },
-  ramkrishan_1970: {
-    name: 'State of U.P. v. Ramkrishan Burman',
-    cite: '(1970) 1 SCC 80 (Supreme Court of India)',
-    rule: 'U.P. Court Fees Act के अंतर्गत शुद्ध घोषणात्मक वाद (Art. 17(iii)) बनाम आनुषंगिक अनुतोष सहित वाद (Sec. 7(iv)(a)) में अंतर।'
-  }
-};
-
-function buildJudgmentCheckCardHtml(jKey) {
-  const j = VERIFIED_CF_JUDGMENTS[jKey]; if (!j) return '';
-  const ikSearch = `https://indiankanoon.org/search/?formInput=${encodeURIComponent(j.name + ' ' + j.cite.split('(')[0].trim())}`;
-  const escrUrl = j.cite.includes('Allahabad')
-    ? 'https://elegalix.allahabadhighcourt.in/'
-    : 'https://judgments.ecourts.gov.in/';
-  return `<div class="cite-card">
-    <div style="font-weight:800; color:var(--text-strong);">⚖️ ${escapeHtml(j.name)}</div>
-    <div style="font-weight:800; color:var(--primary); font-size:0.78rem;">Citation: ${escapeHtml(j.cite)}</div>
-    <div style="margin-top:3px;">${escapeHtml(j.rule)}</div>
-    <div class="cite-links-row">
-      <a class="cite-link-pill" href="${escapeHtml(ikSearch)}" target="_blank" rel="noopener noreferrer">🔍 IndianKanoon पर जाँचें ↗</a>
-      <a class="cite-link-pill" href="${escapeHtml(escrUrl)}" target="_blank" rel="noopener noreferrer">${j.cite.includes('Allahabad') ? '🏛️ Allahabad HC eLegalix ↗' : '🏛️ SC e-SCR पोर्टल ↗'}</a>
-    </div>
-  </div>`;
-}
-
-function renderVerifiedCourtFeeCitationsDirectory() {
-  const box = document.getElementById('cfVerifiedCitationsBox'); if (!box) return;
-  const statHtml = VERIFIED_CF_STATUTES.map(s => `<div class="cite-card" style="border-left-color:var(--ok);">
-    <div style="font-weight:800; color:var(--ok-text);">📜 ${escapeHtml(s.title)}</div>
-    <div style="margin-top:2px;">${escapeHtml(s.detail)}</div>
-    <div class="cite-links-row"><a class="cite-link-pill" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.urlLabel)}</a></div>
-  </div>`).join('');
-  const judHtml = Object.keys(VERIFIED_CF_JUDGMENTS).map(k => buildJudgmentCheckCardHtml(k)).join('');
-  box.innerHTML = `<div style="font-weight:800; font-size:0.80rem; color:var(--ok-text); margin-bottom:5px;">1. मूल अधिनियम व U.P. राज्य संशोधन:</div>${statHtml}`
-    + `<div style="font-weight:800; font-size:0.80rem; color:var(--primary); margin:10px 0 5px;">2. सुप्रीम कोर्ट एवं इलाहाबाद हाईकोर्ट के प्रमुख निर्णय (Verified Citations):</div>${judHtml}`;
-}
-
-// Accurate U.P. Court-Fees Act Schedule I Ad-Valorem Slab Formula (UP Act 44 of 1958 progressive slab structure)
-function computeUpAdValoremCourtFee(amount) {
-  const v = Math.max(0, Number(amount || 0));
-  if (v <= 0) return 0;
-  let fee = 0;
-  if (v <= 500) {
-    fee = Math.max(15, Math.ceil(v / 100) * 10);
-  } else if (v <= 1000) {
-    fee = 50 + (v - 500) * 0.15; // approx ₹125 at ₹1,000
-  } else if (v <= 5000) {
-    fee = 125 + (v - 1000) * 0.10; // ₹525 at ₹5,000
-  } else if (v <= 10000) {
-    fee = 525 + (v - 5000) * 0.085; // ₹950 at ₹10,000
-  } else if (v <= 50000) {
-    fee = 950 + (v - 10000) * 0.075; // ₹3,950 at ₹50,000
-  } else {
-    fee = 3950 + (v - 50000) * 0.075;
-  }
-  return Math.ceil(fee);
-}
-
-function onCourtFeeTypeChange() {
-  const typ = document.getElementById('cfTypeSelect')?.value || 'money';
-  const valWrap = document.getElementById('cfValWrap');
-  const valLbl = document.getElementById('cfValLabel');
-  const extWrap = document.getElementById('cfExtraWrap');
-  const extLbl = document.getElementById('cfExtraLabel');
-  const subWrap = document.getElementById('cfSubOptWrap');
-  const subLbl = document.getElementById('cfSubOptLabel');
-  const subSel = document.getElementById('cfSubOptSelect');
-
-  if (valWrap) valWrap.style.display = 'block';
-  if (extWrap) extWrap.style.display = 'none';
-  if (subWrap) subWrap.style.display = 'none';
-
-  const setSubOpts = (label, opts) => {
-    if (subWrap) subWrap.style.display = 'block';
-    if (subLbl) subLbl.textContent = label;
-    if (subSel) subSel.innerHTML = opts.map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
-  };
-
-  if (typ === 'temp_injunction') {
-    if (valLbl) valLbl.textContent = 'मुख्य वाद का मूल्यांकन ₹ (जानकारी हेतु)';
-    setSubOpts('न्यायालय स्तर चुनें:', [
-      ['lower', 'सिविल जज (जूनियर / सीनियर डिवीजन)'],
-      ['district', 'जिला जज / ADJ (अपील में O.39 R.1-2)'],
-      ['highcourt', 'माननीय इलाहाबाद हाईकोर्ट (Misc. Application)']
-    ]);
-  } else if (typ === 'perm_injunction' || typ === 'mand_injunction') {
-    if (valLbl) valLbl.textContent = 'अचल संपत्ति का बाजार मूल्य / वाद मूल्यांकन (₹)';
-  } else if (typ === 'decl_pure') {
-    if (valLbl) valLbl.textContent = 'संपत्ति का मूल्यांकन ₹ (क्षेत्राधिकार हेतु — फीस नियत)';
-  } else if (typ === 'poss_agri') {
-    if (valLbl) valLbl.textContent = 'वार्षिक मालगुज़ारी / भू-राजस्व (Annual Land Revenue ₹)';
-    const vi = document.getElementById('cfValuationInput');
-    if (vi && Number(vi.value) > 50000) vi.value = '100';
-  } else if (typ === 'partition') {
-    if (valLbl) valLbl.textContent = 'वादी के हिस्से (Plaintiff Share) का बाजार मूल्य (₹)';
-    setSubOpts('कब्ज़ा स्थिति (Possession):', [
-      ['joint', 'संयुक्त कब्ज़े में (Joint Possession — 1/4th पर फीस)'],
-      ['ousted', 'कब्ज़े से बाहर / बेदखल (Ousted — पूर्ण हिस्से पर Ad-Valorem)']
-    ]);
-  } else if (typ === 'eviction') {
-    if (valLbl) valLbl.textContent = 'मासिक किराया (Monthly Rent ₹)';
-    const vi = document.getElementById('cfValuationInput');
-    if (vi && Number(vi.value) > 100000) vi.value = '5000';
-    if (extWrap) extWrap.style.display = 'block';
-    if (extLbl) extLbl.textContent = 'बकाया किराया / क्षतिपूर्ति (Arrears ₹)';
-  } else if (typ === 'matrimonial_ni') {
-    if (valWrap) valWrap.style.display = 'none';
-    setSubOpts('प्रकरण का प्रकार चुनें:', [
-      ['hma_divorce', 'हिंदू विवाह अधिनियम (तलाक Sec. 13 / Sec. 9 RCR — Family Court)'],
-      ['bnss_144', 'भरण-पोषण प्रार्थना पत्र (Sec. 144 BNSS / 125 CrPC)'],
-      ['ni_138', 'चेक बाउंस परिवाद (Sec. 138 N.I. Act — आपराधिक न्यायालय)']
-    ]);
-  } else if (typ === 'succession_appeal') {
-    if (valLbl) valLbl.textContent = 'संपत्ति / ऋण / विवादित डिक्री राशि (₹)';
-    setSubOpts('वाद / अपील प्रकार:', [
-      ['succession', 'उत्तराधिकार प्रमाण-पत्र (Succession Certificate — Sch. I Art. 12)'],
-      ['civil_appeal', 'दीवानी प्रथम / द्वितीय अपील (Ad-Valorem विवादित राशि पर)'],
-      ['civil_rev', 'दीवानी पुनरीक्षण (Civil Revision u/s 115 CPC — Fixed Fee)']
-    ]);
-  } else if (typ === 'mortgage_accounts') {
-    if (valLbl) valLbl.textContent = 'मूलधन / अनुमानित लेखा / संपत्ति मूल्य (₹)';
-    setSubOpts('वाद प्रकार चुनें:', [
-      ['mortgage', 'बंधक मोचन / पुरोबंध वाद (Mortgage Redemption — Sec. 7(ix))'],
-      ['accounts', 'लेखा-जोखा वाद (Suit for Accounts — Sec. 7(iv)(b) वादी मूल्यांकन)'],
-      ['preemption', 'पूर्वक्रयाधिकार वाद (Pre-emption — Sec. 7(vi))']
-    ]);
-  } else if (typ === 'up_revenue_code') {
-    if (valWrap) valWrap.style.display = 'none';
-    setSubOpts('उ.प्र. राजस्व संहिता, 2006 प्रकरण चुनें:', [
-      ['uprc_116', 'धारा 116 — सहखातेदारी कृषि भूमि बंटवारा (SDM न्यायालय)'],
-      ['uprc_144', 'धारा 144 — भूमिधरी अधिकार घोषणा वाद (Declaratory Suit)'],
-      ['uprc_24', 'धारा 24 — मेड़बंदी / सीमांकन (Boundary Demarcation — ₹1,000 प्रति गाटा)'],
-      ['uprc_34', 'धारा 34 / 35 — नामांतरण / दाखिल-खारिज (Mutation — तहसीलदार)'],
-      ['uprc_80', 'धारा 80 — अकृषिक घोषणा (कृषि से आबादी/व्यावसायिक परिवर्तन)']
-    ]);
-  } else if (typ === 'sale_male') {
-    if (valLbl) valLbl.textContent = 'संपत्ति का सर्किल रेट / विक्रय मूल्य (₹)';
-    setSubOpts('क्षेत्र चुनें (UP Stamp Act Art. 23):', [
-      ['urban', 'शहरी / विकास प्राधिकरण क्षेत्र (7% स्टाम्प + 1% रजिस्ट्रेशन)'],
-      ['rural', 'ग्रामीण क्षेत्र — विकास प्राधिकरण के बाहर (5% स्टाम्प + 1% रजिस्ट्रेशन)']
-    ]);
-  } else if (typ === 'gift_family') {
-    if (valLbl) valLbl.textContent = 'दान की जा रही संपत्ति का सर्किल रेट मूल्य (₹)';
-  } else {
-    if (valLbl) valLbl.textContent = 'वाद मूल्यांकन / विक्रय मूल्य / दावा राशि (₹)';
-  }
-  runCourtFeeStampCalc();
-}
-
-function runCourtFeeStampCalc() {
-  const val = Number(document.getElementById('cfValuationInput')?.value || 0);
-  const extraVal = Number(document.getElementById('cfExtraInput')?.value || 0);
-  const typ = document.getElementById('cfTypeSelect')?.value || 'money';
-  const subOpt = document.getElementById('cfSubOptSelect')?.value || '';
-  const out = document.getElementById('cfCalcOutput');
-  if (!out) return;
-
-  let title = '', secRef = '', amendRef = '', bodyLines = [], citeKeys = [];
-
-  if (typ === 'money') {
-    const fee = computeUpAdValoremCourtFee(val);
-    title = 'धन वसूली / क्षतिपूर्ति वाद (Money Recovery Suit)';
-    secRef = 'Court-Fees Act, 1870 — धारा 7(i) एवं अनुसूची I, अनुच्छेद 1 (Ad-Valorem)';
-    amendRef = 'U.P. Act No. 44 of 1958 द्वारा संशोधित उत्तर प्रदेश Ad-Valorem स्लैब लागू।';
-    bodyLines = [
-      `• दावा राशि (Claimed Amount): <b>₹${val.toLocaleString('en-IN')}</b>`,
-      `• अनुमानित U.P. Ad-Valorem कोर्ट फीस: <b style="color:var(--primary); font-size:1.08rem;">₹${fee.toLocaleString('en-IN')}</b>`
-    ];
-    citeKeys = ['sathappa_1958'];
-  } else if (typ === 'temp_injunction') {
-    const appStamp = subOpt === 'highcourt' ? 20 : (subOpt === 'district' ? 10 : 5);
-    const affStamp = subOpt === 'highcourt' ? 20 : 10;
-    const vakStamp = subOpt === 'highcourt' ? 10 : 5;
-    const tot = appStamp + affStamp + vakStamp;
-    title = 'अस्थायी निषेधाज्ञा प्रार्थना पत्र (Temporary Injunction — Order 39 Rule 1 & 2 CPC)';
-    secRef = 'Court-Fees Act, 1870 — अनुसूची II, अनुच्छेद 1(b) / 1(d) (Interlocutory Application Fixed Fee)';
-    amendRef = 'महत्वपूर्ण विधिक नियम: अस्थायी निषेधाज्ञा (Order 39 R.1-2 / 6C2) मुख्य वाद के साथ अंतरिम प्रार्थना पत्र के रूप में दाखिल होता है — इस पर Ad-Valorem फीस नहीं लगती, बल्कि केवल नियत आवेदन कोर्ट फीस स्टाम्प + शपथ-पत्र स्टाम्प लगता है। (मुख्य वाद की कोर्ट फीस स्थायी निषेधाज्ञा/मुख्य अनुतोष के अनुसार अलग से देय होती है।)';
-    bodyLines = [
-      `• प्रार्थना पत्र (6C2 / O.39 R.1-2) कोर्ट फीस स्टाम्प: <b>₹${appStamp}</b>`,
-      `• शपथ-पत्र (Affidavit) कोर्ट फीस स्टाम्प: <b>₹${affStamp}</b>`,
-      `• वकालतनामा स्टाम्प (यदि पृथक): <b>₹${vakStamp}</b>`,
-      `• कुल अंतरिम प्रार्थना पत्र स्टाम्प व्यय: <b style="color:var(--primary); font-size:1.05rem;">≈ ₹${tot}</b> <small>(नोट: मुख्य वाद के लिए "स्थायी निषेधाज्ञा" या मुख्य वाद प्रकार अलग चुनें)</small>`
-    ];
-    citeKeys = ['kailash_chand_ahc'];
-  } else if (typ === 'perm_injunction' || typ === 'mand_injunction') {
-    const oneFifth = Math.round(val * 0.20);
-    const fee = Math.max(500, computeUpAdValoremCourtFee(oneFifth));
-    title = typ === 'mand_injunction' ? 'आदेशात्मक निषेधाज्ञा वाद (Mandatory Injunction)' : 'स्थायी निषेधाज्ञा वाद (Permanent Injunction)';
-    secRef = 'Court-Fees Act, 1870 — धारा 7(iv-B)(b) (U.P. State Amendment)';
-    amendRef = 'U.P. Act XIX of 1938 एवं उत्तर प्रदेश संशोधन के अनुसार अचल संपत्ति के निषेधाज्ञा वाद में कोर्ट फीस संपत्ति के बाजार मूल्य के कम से कम 1/5 भाग (20%) पर (न्यूनतम ₹500) देय होती है। यदि संपत्ति का कोई बाजार मूल्य न हो तो न्यूनतम नियत मूल्यांकन लागू होता है।';
-    bodyLines = [
-      `• अचल संपत्ति का बाजार मूल्य: <b>₹${val.toLocaleString('en-IN')}</b>`,
-      `• 1/5वाँ (20%) मूल्यांकन आधार: <b>₹${oneFifth.toLocaleString('en-IN')}</b>`,
-      `• अनुमानित U.P. कोर्ट फीस (न्यूनतम ₹500): <b style="color:var(--primary); font-size:1.08rem;">₹${fee.toLocaleString('en-IN')}</b>`
-    ];
-    citeKeys = ['kailash_chand_ahc', 'sathappa_1958'];
-  } else if (typ === 'decl_pure') {
-    title = 'केवल घोषणात्मक वाद (Pure Declaratory Suit without Consequential Relief)';
-    secRef = 'Court-Fees Act, 1870 — अनुसूची II, अनुच्छेद 17(iii) (U.P. Amendment)';
-    amendRef = 'U.P. Amendment के बाद बिना किसी आनुषंगिक अनुतोष (Consequential Relief) के शुद्ध घोषणात्मक वाद पर नियत कोर्ट फीस ₹200 देय है (मूल्यांकन केवल क्षेत्राधिकार हेतु)।';
-    bodyLines = [
-      `• क्षेत्राधिकार मूल्यांकन (Jurisdictional Value): <b>₹${val.toLocaleString('en-IN')}</b>`,
-      `• नियत U.P. कोर्ट फीस (Fixed Fee): <b style="color:var(--primary); font-size:1.08rem;">₹200</b>`
-    ];
-    citeKeys = ['ramkrishan_1970', 'suhrid_2010'];
-  } else if (typ === 'decl_conseq') {
-    const fee = computeUpAdValoremCourtFee(val);
-    title = 'घोषणात्मक वाद + आनुषंगिक अनुतोष (Declaration + Consequential Relief)';
-    secRef = 'Court-Fees Act, 1870 — धारा 7(iv)(a) (U.P. Amendment)';
-    amendRef = 'U.P. Amendment के अनुसार यदि घोषणा के साथ कब्ज़ा/निषेधाज्ञा आदि आनुषंगिक अनुतोष माँगा गया है तो संपत्ति/अधिकार के मूल्य पर Ad-Valorem कोर्ट फीस देय होती है।';
-    bodyLines = [
-      `• वाद मूल्यांकन: <b>₹${val.toLocaleString('en-IN')}</b>`,
-      `• अनुमानित U.P. Ad-Valorem कोर्ट फीस: <b style="color:var(--primary); font-size:1.08rem;">₹${fee.toLocaleString('en-IN')}</b>`
-    ];
-    citeKeys = ['ramkrishan_1970', 'sathappa_1958'];
-  } else if (typ === 'cancel_exec') {
-    const fee = computeUpAdValoremCourtFee(val);
-    title = 'बैनामा / दस्तावेज़ निरस्तीकरण — पक्षकार/निष्पादक द्वारा (Cancellation by Executant)';
-    secRef = 'Court-Fees Act, 1870 — धारा 7(iv-A)(1) (U.P. State Amendment)';
-    amendRef = 'U.P. Act XIX of 1938 द्वारा अंतःस्थापित धारा 7(iv-A)(1): यदि वादी स्वयं दस्तावेज़ का पक्षकार या उसके माध्यम से दावा करने वाला है, तो दस्तावेज़ में उल्लिखित प्रतिफल / संपत्ति के पूर्ण मूल्य पर Ad-Valorem कोर्ट फीस देय होगी।';
-    bodyLines = [
-      `• दस्तावेज़ का मूल्य / प्रतिफल: <b>₹${val.toLocaleString('en-IN')}</b>`,
-      `• अनुमानित U.P. कोर्ट फीस (Full Ad-Valorem): <b style="color:var(--primary); font-size:1.08rem;">₹${fee.toLocaleString('en-IN')}</b>`
-    ];
-    citeKeys = ['shailendra_2013', 'suhrid_2010', 'indu_prabha_1998'];
-  } else if (typ === 'cancel_nonexec') {
-    const oneFifth = Math.round(val * 0.20);
-    const fee = computeUpAdValoremCourtFee(oneFifth);
-    title = 'बैनामा / दस्तावेज़ निरस्तीकरण — गैर-पक्षकार द्वारा (Cancellation by Non-Executant)';
-    secRef = 'Court-Fees Act, 1870 — धारा 7(iv-A)(2) (U.P. State Amendment)';
-    amendRef = 'उत्तर प्रदेश धारा 7(iv-A)(2): यदि वादी दस्तावेज़ का पक्षकार नहीं है, तो विषय-वस्तु के बाजार मूल्य के 1/5 भाग (20%) पर Ad-Valorem कोर्ट फीस देय होती है।';
-    bodyLines = [
-      `• दस्तावेज़ / संपत्ति का मूल्य: <b>₹${val.toLocaleString('en-IN')}</b>`,
-      `• 1/5वाँ (20%) गणना आधार: <b>₹${oneFifth.toLocaleString('en-IN')}</b>`,
-      `• अनुमानित U.P. कोर्ट फीस: <b style="color:var(--primary); font-size:1.08rem;">₹${fee.toLocaleString('en-IN')}</b>`
-    ];
-    citeKeys = ['shailendra_2013', 'suhrid_2010', 'indu_prabha_1998'];
-  } else if (typ === 'spec_perf') {
-    const fee = computeUpAdValoremCourtFee(val);
-    title = 'विनिर्दिष्ट अनुपालन वाद (Suit for Specific Performance of Agreement to Sell)';
-    secRef = 'Court-Fees Act, 1870 — धारा 7(x)(a)';
-    amendRef = 'विक्रय अनुबंध (Agreement to Sell) में तय कुल विक्रय प्रतिफल (Sale Consideration) पर Ad-Valorem कोर्ट फीस देय होती है।';
-    bodyLines = [
-      `• अनुबंध में तय कुल प्रतिफल: <b>₹${val.toLocaleString('en-IN')}</b>`,
-      `• अनुमानित U.P. कोर्ट फीस: <b style="color:var(--primary); font-size:1.08rem;">₹${fee.toLocaleString('en-IN')}</b>`
-    ];
-    citeKeys = ['sathappa_1958'];
-  } else if (typ === 'poss_building') {
-    const fee = computeUpAdValoremCourtFee(val);
-    title = 'अचल संपत्ति / मकान / प्लॉट कब्ज़ा वाद (Suit for Possession of Building/Land)';
-    secRef = 'Court-Fees Act, 1870 — धारा 7(v)(II) (U.P. Amendment)';
-    amendRef = 'आबादी / भवन / उद्यान के कब्ज़ा वाद में संपत्ति के बाजार मूल्य (Market Value) पर Ad-Valorem कोर्ट फीस देय है।';
-    bodyLines = [
-      `• संपत्ति का बाजार मूल्य: <b>₹${val.toLocaleString('en-IN')}</b>`,
-      `• अनुमानित U.P. कोर्ट फीस: <b style="color:var(--primary); font-size:1.08rem;">₹${fee.toLocaleString('en-IN')}</b>`
-    ];
-    citeKeys = ['sathappa_1958'];
-  } else if (typ === 'poss_agri') {
-    const val30x = val * 30;
-    const fee = computeUpAdValoremCourtFee(val30x);
-    title = 'कृषि भूमि कब्ज़ा वाद — राजस्व देय भूमि (Revenue-Paying Agricultural Land)';
-    secRef = 'Court-Fees Act, 1870 — धारा 7(v)(I) (U.P. Amendment) एवं U.P. Suits Valuation Rules, 1942';
-    amendRef = 'उत्तर प्रदेश संशोधन के अनुसार मालगुज़ारी (Land Revenue) देने वाली कृषि भूमि के कब्ज़ा वाद में मूल्यांकन वार्षिक भू-राजस्व के 30 गुना पर किया जाता है।';
-    bodyLines = [
-      `• वार्षिक मालगुज़ारी (Land Revenue): <b>₹${val.toLocaleString('en-IN')}</b>`,
-      `• 30 गुना वाद मूल्यांकन: <b>₹${val30x.toLocaleString('en-IN')}</b>`,
-      `• अनुमानित U.P. कोर्ट फीस: <b style="color:var(--primary); font-size:1.08rem;">₹${fee.toLocaleString('en-IN')}</b>`
-    ];
-    citeKeys = ['sathappa_1958'];
-  } else if (typ === 'partition') {
-    const isJoint = subOpt !== 'ousted';
-    const baseVal = isJoint ? Math.round(val * 0.25) : val;
-    const fee = computeUpAdValoremCourtFee(baseVal);
-    title = `बंटवारा / विभाजन वाद (${isJoint ? 'संयुक्त कब्ज़ा — 1/4th' : 'बेदखल — पूर्ण हिस्सा'})`;
-    secRef = 'Court-Fees Act, 1870 — धारा 7(vi-A) (U.P. State Amendment)';
-    amendRef = 'U.P. धारा 7(vi-A): यदि वादी संयुक्त कब्ज़े में है तो अपने हिस्से के मूल्य के 1/4 भाग (25%) पर कोर्ट फीस देय है; यदि वादी को कब्ज़े से बाहर (Ousted) किया गया है तो उसके संपूर्ण हिस्से पर Ad-Valorem फीस लगेगी।';
-    bodyLines = [
-      `• वादी के हिस्से का बाजार मूल्य: <b>₹${val.toLocaleString('en-IN')}</b>`,
-      `• गणना आधार (${isJoint ? '1/4 हिस्सा' : 'पूर्ण हिस्सा'}): <b>₹${baseVal.toLocaleString('en-IN')}</b>`,
-      `• अनुमानित U.P. कोर्ट फीस: <b style="color:var(--primary); font-size:1.08rem;">₹${fee.toLocaleString('en-IN')}</b>`
-    ];
-    citeKeys = ['neelavathi_1980'];
-  } else if (typ === 'eviction') {
-    const annualRent = val * 12;
-    const feeEvict = computeUpAdValoremCourtFee(annualRent);
-    const feeArr = extraVal > 0 ? computeUpAdValoremCourtFee(extraVal) : 0;
-    const tot = feeEvict + feeArr;
-    title = 'मकान मालिक–किरायेदार बेदखली व बकाया किराया वाद (JSCC / Eviction)';
-    secRef = 'Court-Fees Act, 1870 — धारा 7(xi)(cc) (बेदखली) एवं धारा 7(i) (बकाया किराया)';
-    amendRef = 'बेदखली अनुतोष पर 12 माह के वार्षिक किराये पर Ad-Valorem कोर्ट फीस तथा बकाया किराया / क्षतिपूर्ति पर पृथक Ad-Valorem कोर्ट फीस देय होती है।';
-    bodyLines = [
-      `• वार्षिक किराया (₹${val.toLocaleString('en-IN')} × 12): <b>₹${annualRent.toLocaleString('en-IN')}</b> → बेदखली फीस: <b>₹${feeEvict.toLocaleString('en-IN')}</b>`,
-      `• बकाया किराया / मीन प्रॉफिट: <b>₹${extraVal.toLocaleString('en-IN')}</b> → बकाया फीस: <b>₹${feeArr.toLocaleString('en-IN')}</b>`,
-      `• कुल अनुमानित U.P. कोर्ट फीस: <b style="color:var(--primary); font-size:1.08rem;">₹${tot.toLocaleString('en-IN')}</b>`
-    ];
-    citeKeys = ['sathappa_1958'];
-  } else if (typ === 'matrimonial_ni') {
-    if (subOpt === 'bnss_144') {
-      title = 'भरण-पोषण प्रार्थना पत्र (Sec. 144 BNSS / पूर्व Sec. 125 CrPC)';
-      secRef = 'BNSS, 2023 धारा 144 (CrPC धारा 125) एवं Court-Fees Act अनुसूची II';
-      amendRef = 'फैमिली कोर्ट में Sec. 144 BNSS के भरण-पोषण प्रार्थना पत्र पर कोई Ad-Valorem कोर्ट फीस नहीं लगती — केवल नाममात्र आवेदन/वकालतनामा स्टाम्प (₹5–₹20) लागू है।';
-      bodyLines = [`• कोर्ट फीस: <b style="color:var(--ok); font-size:1.05rem;">नाममात्र / मुक्त (लगभग ₹10–₹20 आवेदन व शपथ-पत्र स्टाम्प)</b>`];
-    } else if (subOpt === 'ni_138') {
-      title = 'चेक बाउंस परिवाद (Sec. 138 Negotiable Instruments Act, 1881)';
-      secRef = 'N.I. Act धारा 138 व 142 (आपराधिक परिवाद — मजिस्ट्रेट कोर्ट)';
-      amendRef = 'चेक बाउंस (Sec. 138 NI Act) आपराधिक परिवाद है — इस पर चेक राशि के अनुसार कोई Ad-Valorem सिविल कोर्ट फीस नहीं लगती, केवल नाममात्र परिवाद व तलबाना स्टाम्प (₹10–₹50) लगता है।';
-      bodyLines = [`• परिवाद कोर्ट फीस: <b style="color:var(--ok); font-size:1.05rem;">कोई Ad-Valorem फीस नहीं (नाममात्र ₹10–₹50 परिवाद व प्रक्रिया शुल्क)</b>`];
-    } else {
-      title = 'वैवाहिक / तलाक याचिका (Hindu Marriage Act — Sec. 13 / Sec. 9 / Sec. 13B)';
-      secRef = 'Court-Fees Act, 1870 — अनुसूची II, अनुच्छेद 21-A (U.P. Amendment)';
-      amendRef = 'उत्तर प्रदेश में फैमिली कोर्ट के समक्ष हिंदू विवाह अधिनियम के अंतर्गत तलाक / दाम्पत्य पुनर्स्थापना याचिका पर नियत (Fixed) कोर्ट फीस लागू होती है।';
-      bodyLines = [`• नियत याचिका कोर्ट फीस (U.P. Family Court): <b style="color:var(--primary); font-size:1.05rem;">₹37.50 / ₹50 नियत (+ शपथ-पत्र व वकालतनामा स्टाम्प ≈ ₹75–₹100)</b>`];
-    }
-    citeKeys = [];
-  } else if (typ === 'succession_appeal') {
-    if (subOpt === 'civil_rev') {
-      title = 'दीवानी पुनरीक्षण (Civil Revision — Sec. 115 CPC)';
-      secRef = 'Court-Fees Act, 1870 — अनुसूची II (U.P. Amendment)';
-      amendRef = 'दीवानी पुनरीक्षण (Sec. 115 CPC) पर मूल्य-आधारित नहीं बल्कि नियत (Fixed) कोर्ट फीस लागू होती है।';
-      bodyLines = [`• नियत U.P. रिवीज़न कोर्ट फीस: <b style="color:var(--primary); font-size:1.05rem;">जिला न्यायालय ≈ ₹50–₹100 | उच्च न्यायालय ≈ ₹200–₹500 (अद्यतन अनुसूची अनुसार)</b>`];
-      citeKeys = ['sathappa_1958'];
-    } else if (subOpt === 'civil_appeal') {
-      const fee = computeUpAdValoremCourtFee(val);
-      title = 'दीवानी अपील (First / Second Appeal — Sec. 96 / Sec. 100 CPC)';
-      secRef = 'Court-Fees Act, 1870 — अनुसूची I, अनुच्छेद 1';
-      amendRef = 'दीवानी अपील में अपील किए गए विवादित मूल्य (Disputed Amount / Decreed Relief) पर वही Ad-Valorem स्लैब लागू होता है जो वाद-पत्र पर लागू होता है।';
-      bodyLines = [
-        `• अपील का विवादित मूल्य: <b>₹${val.toLocaleString('en-IN')}</b>`,
-        `• अनुमानित U.P. अपील कोर्ट फीस: <b style="color:var(--primary); font-size:1.08rem;">₹${fee.toLocaleString('en-IN')}</b>`
-      ];
-      citeKeys = ['sathappa_1958'];
-    } else {
-      let sf = 0;
-      if (val <= 1000) sf = val * 0.02;
-      else if (val <= 5000) sf = 20 + (val - 1000) * 0.03;
-      else if (val <= 10000) sf = 140 + (val - 5000) * 0.04;
-      else if (val <= 25000) sf = 340 + (val - 10000) * 0.05;
-      else if (val <= 50000) sf = 1090 + (val - 25000) * 0.06;
-      else sf = 2590 + (val - 50000) * 0.075;
-      title = 'उत्तराधिकार प्रमाण-पत्र (Succession Certificate — Indian Succession Act Sec. 372)';
-      secRef = 'Court-Fees Act, 1870 — अनुसूची I, अनुच्छेद 12 (U.P. Amendment)';
-      amendRef = 'बैंक खाते, एफडी, शेयर व प्रतिभूतियों के उत्तराधिकार प्रमाण-पत्र पर U.P. अनुसूची I अनुच्छेद 12 के क्रमिक स्लैब (2% से 7.5%) से कोर्ट फीस देय होती है।';
-      bodyLines = [
-        `• कुल ऋण / बैंक / प्रतिभूति मूल्य: <b>₹${val.toLocaleString('en-IN')}</b>`,
-        `• अनुमानित उत्तराधिकार कोर्ट फीस: <b style="color:var(--primary); font-size:1.08rem;">₹${Math.ceil(sf).toLocaleString('en-IN')}</b>`
-      ];
-      citeKeys = [];
-    }
-  } else if (typ === 'mortgage_accounts') {
-    const fee = computeUpAdValoremCourtFee(val);
-    if (subOpt === 'accounts') {
-      title = 'लेखा-जोखा वाद (Suit for Accounts — Sec. 7(iv)(b))';
-      secRef = 'Court-Fees Act, 1870 — धारा 7(iv)(b) एवं धारा 11 (अंतिम डिक्री पर अतिरिक्त फीस)';
-      amendRef = 'वादी द्वारा वाद-पत्र में आकलित अनंतिम राशि पर प्रारंभिक Ad-Valorem कोर्ट फीस देय होती है; अंतिम डिक्री में अधिक राशि तय होने पर शेष फीस धारा 11 के अधीन देय होगी।';
-    } else if (subOpt === 'preemption') {
-      title = 'पूर्वक्रयाधिकार वाद (Suit for Pre-emption — Sec. 7(vi))';
-      secRef = 'Court-Fees Act, 1870 — धारा 7(vi) एवं धारा 7(v) मूल्यांकन नियम';
-      amendRef = 'भूमि/भवन के मूल्यांकन (धारा 7(v) के नियम) पर Ad-Valorem कोर्ट फीस देय है।';
-    } else {
-      title = 'बंधक मोचन / पुरोबंध वाद (Mortgage Redemption / Foreclosure — Sec. 7(ix))';
-      secRef = 'Court-Fees Act, 1870 — धारा 7(ix)';
-      amendRef = 'बंधक विलेख (Mortgage Deed) द्वारा प्रतिभूत मूलधन राशि (Principal Money Secured) पर Ad-Valorem कोर्ट फीस देय होती है।';
-    }
-    bodyLines = [
-      `• आधार राशि (मूलधन / मूल्यांकन): <b>₹${val.toLocaleString('en-IN')}</b>`,
-      `• अनुमानित U.P. Ad-Valorem कोर्ट फीस: <b style="color:var(--primary); font-size:1.08rem;">₹${fee.toLocaleString('en-IN')}</b>`
-    ];
-    citeKeys = ['sathappa_1958'];
-  } else if (typ === 'up_revenue_code') {
-    if (subOpt === 'uprc_24') {
-      title = 'उ.प्र. राजस्व संहिता धारा 24 — मेड़बंदी / सीमांकन प्रार्थना पत्र (SDM कोर्ट)';
-      secRef = 'U.P. Revenue Code, 2006 — धारा 24 एवं U.P. Revenue Code Rules, 2016 नियम 22';
-      amendRef = 'नियम 22 U.P. Revenue Code Rules, 2016 के अनुसार सीमांकन शुल्क ₹1,000 प्रति गाटा/सर्वे नंबर (चालान द्वारा कोषागार में जमा) + नाममात्र आवेदन कोर्ट फीस स्टाम्प।';
-      bodyLines = [
-        `• सरकारी सीमांकन शुल्क (नियम 22): <b style="color:var(--primary); font-size:1.08rem;">₹1,000 प्रति गाटा (ट्रेज़री चालान)</b>`,
-        `• आवेदन व वकालतनामा कोर्ट फीस स्टाम्प: <b>≈ ₹10–₹20</b>`
-      ];
-    } else if (subOpt === 'uprc_34') {
-      title = 'उ.प्र. राजस्व संहिता धारा 34/35 — नामांतरण / दाखिल-खारिज (तहसीलदार कोर्ट)';
-      secRef = 'U.P. Revenue Code, 2006 — धारा 34, 35 एवं U.P. Revenue Code Rules, 2016';
-      amendRef = 'नामांतरण रिपोर्ट पर कोई Ad-Valorem कोर्ट फीस नहीं लगती — केवल नाममात्र आवेदन स्टाम्प व इश्तिहार/नोटिस शुल्क लागू है।';
-      bodyLines = [`• कोर्ट फीस: <b style="color:var(--ok); font-size:1.05rem;">कोई Ad-Valorem फीस नहीं (नाममात्र आवेदन/नोटिस स्टाम्प ≈ ₹10–₹25)</b>`];
-    } else if (subOpt === 'uprc_80') {
-      title = 'उ.प्र. राजस्व संहिता धारा 80 — अकृषिक घोषणा (कृषि भूमि से गैर-कृषि)';
-      secRef = 'U.P. Revenue Code, 2006 — धारा 80 एवं U.P. Revenue Code Rules, 2016 नियम 85–88';
-      amendRef = 'सर्किल रेट के अनुसार निर्धारित घोषणा शुल्क (आमतौर पर सर्किल रेट मूल्य का 1% + न्यायिक शुल्क) SDM न्यायालय के आदेशानुसार जमा होता है।';
-      bodyLines = [`• शुल्क आधार: <b style="color:var(--primary); font-size:1.05rem;">उ.प्र. राजस्व संहिता नियमावली 2016 (नियम 85–88) अनुसार सर्किल रेट का 1% + प्रोसेसिंग स्टाम्प</b>`];
-    } else if (subOpt === 'uprc_144') {
-      title = 'उ.प्र. राजस्व संहिता धारा 144 — भूमिधरी अधिकार घोषणात्मक वाद (SDM कोर्ट)';
-      secRef = 'U.P. Revenue Code, 2006 — धारा 144 एवं U.P. Revenue Code Rules, 2016 (Third Schedule / Court Fees)';
-      amendRef = 'राजस्व न्यायालय में धारा 144 घोषणा वाद पर नियत/अनुसूची अनुसार नाममात्र कोर्ट फीस (वार्षिक मालगुज़ारी आधार या नियत कोर्ट फीस) लागू होती है — सिविल कोर्ट जैसी भारी Ad-Valorem फीस नहीं लगती।';
-      bodyLines = [`• कोर्ट फीस (राजस्व न्यायालय): <b style="color:var(--primary); font-size:1.05rem;">नियत / नाममात्र राजस्व कोर्ट फीस (लगभग ₹20–₹50 स्टाम्प + समन तलबाना — अहलमद/पेशकार से सत्यापित करें)</b>`];
-    } else {
-      title = 'उ.प्र. राजस्व संहिता धारा 116 — कृषि भूमि बंटवारा / कुर्रा वाद (SDM कोर्ट)';
-      secRef = 'U.P. Revenue Code, 2006 — धारा 116, 117 एवं U.P. Revenue Code Rules, 2016 नियम 107–109';
-      amendRef = 'प्रारंभिक वाद दाखिल करने पर नाममात्र कोर्ट फीस; अंतिम कुर्रा डिक्री (Final Decree) बनने पर स्टाम्प अधिनियम के अनुसार विभाजित हिस्से पर गैर-न्यायिक स्टाम्प पेपर देना होता है।';
-      bodyLines = [
-        `• प्रारंभिक वाद कोर्ट फीस: <b style="color:var(--primary); font-size:1.05rem;">नाममात्र (वार्षिक मालगुज़ारी आधारित / लगभग ₹20–₹50 स्टाम्प)</b>`,
-        `• अंतिम कुर्रा डिक्री (Final Decree): <b>सबसे बड़े हिस्से को छोड़कर शेष हिस्सों पर U.P. Stamp Act Art. 45 अनुसार स्टाम्प</b>`
-      ];
-    }
-    citeKeys = [];
-  } else if (typ === 'gift_family') {
-    const stamp = 5000;
-    const reg = 1000;
-    title = 'U.P. पारिवारिक दान पत्र स्टाम्प ड्यूटी (Family Gift Deed — रक्त संबंध)';
-    secRef = 'Indian Stamp Act, 1899 (U.P. Amendment) — उ.प्र. शासन अधिसूचना (रक्त संबंधी दान पत्र)';
-    amendRef = 'उत्तर प्रदेश सरकार की अधिसूचना के अनुसार निर्दिष्ट पारिवारिक सदस्यों (माता-पिता, पति-पत्नी, पुत्र-पुत्री, पुत्रवधू, सगे भाई-बहन, दामाद/नाती आदि) के पक्ष में आवासीय/कृषि संपत्ति के दान पत्र पर ₹5,000 स्टाम्प शुल्क + ₹1,000 निबंधन शुल्क लागू (अद्यतन शर्तें IGRSUP पर सत्यापित करें)।';
-    bodyLines = [
-      `• संपत्ति का सर्किल मूल्य: <b>₹${val.toLocaleString('en-IN')}</b>`,
-      `• स्टाम्प ड्यूटी (निर्दिष्ट पारिवारिक संबंध): <b style="color:var(--primary);">₹${stamp.toLocaleString('en-IN')}</b>`,
-      `• निबंधन शुल्क (Registration): <b>₹${reg.toLocaleString('en-IN')}</b>`,
-      `• कुल सरकारी खर्च: <b style="color:var(--ok); font-size:1.08rem;">₹${(stamp + reg).toLocaleString('en-IN')}</b>`
-    ];
-    citeKeys = [];
-  } else {
-    const isFem = typ === 'sale_female';
-    const isRural = (!isFem && subOpt === 'rural');
-    const ratePct = isRural ? 0.05 : 0.07;
-    const rebate = isFem ? Math.min(10000, Math.round(val * 0.01)) : 0;
-    const stamp = Math.max(0, Math.ceil(val * ratePct) - rebate);
-    const regFee = Math.ceil(val * 0.01);
-    title = isFem
-      ? 'U.P. बैनामा स्टाम्प व रजिस्ट्रेशन (महिला क्रेता — ₹10 लाख तक 1% छूट)'
-      : (isRural ? 'U.P. बैनामा स्टाम्प व रजिस्ट्रेशन (ग्रामीण क्षेत्र — 5% + 1%)' : 'U.P. बैनामा स्टाम्प व रजिस्ट्रेशन (शहरी/प्राधिकरण क्षेत्र — 7% + 1%)');
-    secRef = 'Indian Stamp Act, 1899 (U.P. Amendment), Article 23 एवं Registration Act, 1908';
-    amendRef = isFem
-      ? 'उ.प्र. स्टाम्प अधिसूचना के अनुसार महिला क्रेता को ₹10,00,000 तक के मूल्य पर 1% स्टाम्प छूट (अधिकतम ₹10,000) मिलती है (शहरी 7% आधार)।'
-      : (isRural ? 'विकास प्राधिकरण / नगर पालिका सीमा से बाहर स्थित ग्रामीण क्षेत्र की संपत्ति पर 5% स्टाम्प ड्यूटी + 1% रजिस्ट्रेशन लागू होता है।' : 'शहरी / नगर पालिका / विकास प्राधिकरण क्षेत्र में 7% स्टाम्प ड्यूटी (5% मूल + 2% विकास शुल्क) + 1% रजिस्ट्रेशन लागू होता है।');
-    bodyLines = [
-      `• सर्किल / विक्रय मूल्य: <b>₹${val.toLocaleString('en-IN')}</b>`,
-      `• स्टाम्प ड्यूटी (${Math.round(ratePct * 100)}%): <b style="color:var(--primary);">₹${stamp.toLocaleString('en-IN')}</b>${isFem ? ` (₹${rebate.toLocaleString('en-IN')} महिला छूट घटकर)` : ''}`,
-      `• रजिस्ट्रेशन शुल्क (1%): <b>₹${regFee.toLocaleString('en-IN')}</b>`,
-      `• कुल सरकारी व्यय: <b style="color:var(--ok); font-size:1.08rem;">₹${(stamp + regFee).toLocaleString('en-IN')}</b>`
-    ];
-    citeKeys = [];
-  }
-
-  _lastCourtFeeSummaryText = `*${title} — ${getActiveFirmHi()}*\n`
-    + bodyLines.map(l => l.replace(/<[^>]+>/g, '')).join('\n')
-    + `\n• विधिक आधार: ${secRef}\n• U.P. संशोधन: ${amendRef}`;
-
-  const matchedCitesHtml = citeKeys.length
-    ? `<div style="margin-top:8px;"><div style="font-size:0.76rem; font-weight:800; color:var(--primary); margin-bottom:4px;">⚖️ लागू सुप्रीम कोर्ट / इलाहाबाद हाईकोर्ट निर्णय (जाँच लिंक सहित):</div>${citeKeys.map(k => buildJudgmentCheckCardHtml(k)).join('')}</div>`
-    : '';
-
-  out.innerHTML = `<div class="alert-box alert-blue" style="margin-bottom:0;">
-    <div style="font-weight:800; color:var(--text-strong); margin-bottom:5px;">${escapeHtml(title)}</div>
-    <div style="line-height:1.6;">${bodyLines.join('<br>')}</div>
-    <div style="margin-top:7px; padding-top:7px; border-top:1px dashed var(--border-strong); font-size:0.79rem; line-height:1.5;">
-      <b>📜 मूल अधिनियम व धारा:</b> ${escapeHtml(secRef)}<br>
-      <b>📌 U.P. राज्य संशोधन व नियम:</b> ${escapeHtml(amendRef)}
-    </div>
-    ${matchedCitesHtml}
-    <div class="cite-links-row" style="margin-top:8px;">
-      <a class="cite-link-pill" href="https://www.indiacode.nic.in/handle/123456789/2335" target="_blank" rel="noopener">📜 Court-Fees Act ↗</a>
-      <a class="cite-link-pill" href="https://igrsup.gov.in/" target="_blank" rel="noopener">🏛️ IGRSUP ↗</a>
-      <button type="button" class="cite-link-pill" style="cursor:pointer;" onclick="copyCourtFeeSummaryText()">📋 कॉपी</button>
-      <button type="button" class="cite-link-pill" style="cursor:pointer; background:var(--ok-bg); color:var(--ok-text);" onclick="shareCourtFeeSummaryWA()">📲 WhatsApp</button>
-    </div>
-    <div style="font-size:0.72rem; color:var(--muted); margin-top:6px;">नोट: अंतिम दाखिला से पूर्व संबंधित न्यायालय के मुंसरिम (Munsarim) रिपोर्ट से अद्यतन स्लैब का सत्यापन अवश्य करें।</div>
-  </div>`;
-}
-
-function copyCourtFeeSummaryText() {
-  if (!_lastCourtFeeSummaryText) return;
-  navigator.clipboard?.writeText(_lastCourtFeeSummaryText).then(() => showToast('📋 कोर्ट फीस व विधिक रेफरेंस कॉपी हो गया!'));
-}
-function shareCourtFeeSummaryWA() {
-  if (!_lastCourtFeeSummaryText) return;
-  window.open(`https://wa.me/?text=${encodeURIComponent(_lastCourtFeeSummaryText)}`, '_blank');
-}
-
-// ==================== v45 CHAMBER CASH, TOTAL INCOME & EXPENSE RECEIVED MASTER LEDGER MODAL ====================
+// ==================== v46 CA-GRADE CHAMBER ACCOUNTING ENGINE (DAILY / WEEKLY / MONTHLY / MONTH-BY-MONTH / INDIAN FY) ====================
 function formatEntryDateDayTime(isoDate, recordedAtIso, fallbackId = 0) {
   const dayStr = isoDate ? niceHindiFullDate(isoDate) : '-';
   let timeStr = '';
@@ -12237,16 +11337,46 @@ function formatEntryDateDayTime(isoDate, recordedAtIso, fallbackId = 0) {
   return timeStr ? `${dayStr} • 🕒 ${timeStr}` : dayStr;
 }
 
+// SINGLE SOURCE OF TRUTH LEDGER STREAM (KHARCHA PRAPTI = TRUE DAILY INCOME!)
 function getAllChamberCashEntries() {
   const rows = [];
-  // 1. All Fee Payments (itemized per installment!)
+  // 1. All Client Expense Received (खर्चा प्राप्ति — ग्रामीण चैंबर की मुख्य दैनिक आय!)
+  for (const e of (expenseLedger || [])) {
+    if (!e) continue;
+    const amt = parseMoneyAmount(e.amount);
+    if (amt <= 0) continue;
+    const isPaid = (e.status || 'paid') === 'paid';
+    const dt = e.date || todayStr(0);
+    const who = e.client === 'Miscellaneous' ? `Miscellaneous${e.miscDetail ? ' — ' + e.miscDetail : ''}` : (e.client || 'पक्षकार');
+    rows.push({
+      bucket: isPaid ? 'expense_rec' : 'expense_due',
+      isIncome: isPaid,
+      kind: 'expense_rec',
+      id: e.id,
+      payIdx: -1,
+      caseId: e.caseId || null,
+      date: dt,
+      recordedAt: e.recordedAt || '',
+      sortKey: (dt || '0000-00-00') + 'T' + (e.recordedAt ? e.recordedAt.slice(11, 19) : '12:00:00'),
+      title: who,
+      detail: `${e.head || 'खर्चा प्राप्ति'}${isPaid ? '' : ' (बकाया ⏳)'}`,
+      mode: e.mode || 'Cash',
+      amount: amt,
+      status: e.status || 'paid',
+      badge: isPaid ? '🧾 खर्चा प्राप्ति (आय)' : '⏳ खर्चा बकाया'
+    });
+  }
+
+  // 2. All Professional Fee Receipts (itemized per payment installment!)
   for (const f of (feeLedger || [])) {
     if (!f) continue;
     const clientLbl = f.client === 'Miscellaneous' ? `Miscellaneous${f.miscDetail ? ' — ' + f.miscDetail : ''}` : (f.client || 'Client');
     if (Array.isArray(f.payments) && f.payments.length) {
       f.payments.forEach((p, idx) => {
-        if (!p || Number(p.amt || 0) <= 0) return;
-        const dt = p.date || f.date || '';
+        if (!p) return;
+        const amt = parseMoneyAmount(p.amt);
+        if (amt <= 0) return;
+        const dt = p.date || f.date || todayStr(0);
         rows.push({
           bucket: 'fee',
           isIncome: true,
@@ -12258,37 +11388,43 @@ function getAllChamberCashEntries() {
           recordedAt: p.recordedAt || '',
           sortKey: (dt || '0000-00-00') + 'T' + (p.recordedAt ? p.recordedAt.slice(11, 19) : '12:00:00'),
           title: clientLbl,
-          detail: p.note || f.note || 'मुकदमा फीस प्राप्त',
+          detail: p.note || f.note || 'मुकदमा फीस प्राप्ति',
           mode: p.mode || f.mode || 'Cash',
-          amount: Number(p.amt || 0),
-          badge: '⚖️ मुकदमा फीस'
+          amount: amt,
+          badge: '💵 मुकदमा फीस'
         });
       });
-    } else if (Number(f.receivedFee || 0) > 0) {
-      const dt = f.date || '';
-      rows.push({
-        bucket: 'fee',
-        isIncome: true,
-        kind: 'fee',
-        id: f.id,
-        payIdx: -1,
-        caseId: f.caseId || null,
-        date: dt,
-        recordedAt: f.recordedAt || '',
-        sortKey: (dt || '0000-00-00') + 'T12:00:00',
-        title: clientLbl,
-        detail: f.note || 'मुकदमा फीस प्राप्त',
-        mode: f.mode || 'Cash',
-        amount: Number(f.receivedFee || 0),
-        badge: '⚖️ मुकदमा फीस'
-      });
+    } else {
+      const amt = parseMoneyAmount(f.receivedFee);
+      if (amt > 0) {
+        const dt = f.date || todayStr(0);
+        rows.push({
+          bucket: 'fee',
+          isIncome: true,
+          kind: 'fee',
+          id: f.id,
+          payIdx: -1,
+          caseId: f.caseId || null,
+          date: dt,
+          recordedAt: f.recordedAt || '',
+          sortKey: (dt || '0000-00-00') + 'T12:00:00',
+          title: clientLbl,
+          detail: f.note || 'मुकदमा फीस प्राप्ति',
+          mode: f.mode || 'Cash',
+          amount: amt,
+          badge: '💵 मुकदमा फीस'
+        });
+      }
     }
   }
-  // 2. All Cashbook Entries (Income & Office/Case Expense)
+
+  // 3. All Cashbook Entries (Other Income vs Actual Chamber/Office Outflow!)
   for (const c of (cashbook || [])) {
-    if (!c || Number(c.amount || 0) <= 0) continue;
+    if (!c) continue;
+    const amt = parseMoneyAmount(c.amount);
+    if (amt <= 0) continue;
     const isIn = c.type === 'in';
-    const dt = c.date || '';
+    const dt = c.date || todayStr(0);
     rows.push({
       bucket: isIn ? 'cb_in' : 'out',
       isIncome: isIn,
@@ -12299,45 +11435,232 @@ function getAllChamberCashEntries() {
       date: dt,
       recordedAt: c.recordedAt || '',
       sortKey: (dt || '0000-00-00') + 'T' + (c.recordedAt ? c.recordedAt.slice(11, 19) : '12:00:00'),
-      title: c.caseTitle || c.title || (isIn ? 'चैंबर आय' : 'कार्यालय व्यय'),
+      title: c.caseTitle || c.title || (isIn ? 'अन्य आय' : 'दफ़्तर व्यय'),
       detail: c.caseTitle ? (c.title || '') : (c.client || ''),
       mode: /upi/i.test(c.title || '') ? 'UPI' : 'Cash',
-      amount: Number(c.amount || 0),
-      badge: isIn ? '💰 विविध आय' : '💸 दफ़्तर/केस व्यय'
+      amount: amt,
+      badge: isIn ? '💰 अन्य आय' : '💸 दफ़्तर/आज का व्यय'
     });
   }
-  // 3. All Expense Received Entries (एक्सपेंस प्राप्त)
-  for (const e of (expenseLedger || [])) {
-    if (!e || Number(e.amount || 0) <= 0) continue;
-    const isPaid = e.status === 'paid';
-    const dt = e.date || '';
-    const who = e.client === 'Miscellaneous' ? `Miscellaneous${e.miscDetail ? ' — ' + e.miscDetail : ''}` : (e.client || 'Client');
-    rows.push({
-      bucket: 'expense_rec',
-      isIncome: isPaid,
-      kind: 'expense_rec',
-      id: e.id,
-      payIdx: -1,
-      caseId: e.caseId || null,
-      date: dt,
-      recordedAt: e.recordedAt || '',
-      sortKey: (dt || '0000-00-00') + 'T' + (e.recordedAt ? e.recordedAt.slice(11, 19) : '12:00:00'),
-      title: who,
-      detail: `${e.head || 'तारीख खर्चा'} (${isPaid ? 'दैनिक आय ✔' : 'बकाया ⏳'})`,
-      mode: e.mode || 'Cash',
-      amount: Number(e.amount || 0),
-      status: e.status,
-      badge: isPaid ? '🧾 खर्चा प्राप्त (आय)' : '⏳ खर्चा बकाया'
-    });
-  }
+
   rows.sort((a, b) => (b.sortKey || '').localeCompare(a.sortKey || '') || Number(b.id || 0) - Number(a.id || 0));
   return rows;
 }
 
+function summarizeCashEntries(list) {
+  let kharchaIn = 0, feeIn = 0, otherIn = 0, outflow = 0, kharchaDue = 0;
+  for (const r of list) {
+    if (r.bucket === 'expense_rec') kharchaIn += r.amount;
+    else if (r.bucket === 'fee') feeIn += r.amount;
+    else if (r.bucket === 'cb_in') otherIn += r.amount;
+    else if (r.bucket === 'out') outflow += r.amount;
+    else if (r.bucket === 'expense_due') kharchaDue += r.amount;
+  }
+  const r2 = (v) => Math.round(v * 100) / 100;
+  kharchaIn = r2(kharchaIn); feeIn = r2(feeIn); otherIn = r2(otherIn); outflow = r2(outflow); kharchaDue = r2(kharchaDue);
+  const totalIncome = r2(kharchaIn + feeIn + otherIn);
+  const netCash = r2(totalIncome - outflow);
+  return { kharchaIn, feeIn, otherIn, totalIncome, outflow, netCash, kharchaDue, count: list.length };
+}
+
+function getIndianFyForDate(isoDate) {
+  const d = parseLocalDate(isoDate || todayStr(0));
+  const y = d.getFullYear(), m = d.getMonth() + 1;
+  return m >= 4 ? y : (y - 1);
+}
+
+function formatMonthLabelHi(ym) {
+  if (!ym || !ym.includes('-')) return ym || '-';
+  const [y, m] = ym.split('-').map(Number);
+  return `${HI_MONTHS_APP[(m || 1) - 1] || ''} ${y}`;
+}
+
+function getCaPeriodBounds() {
+  const t0 = todayStr(0);
+  if (_caPeriod === 'today') {
+    return { start: t0, end: t0, label: `आज (${niceHindiFullDate(t0)})` };
+  }
+  if (_caPeriod === 'week') {
+    const s7 = todayStr(-6);
+    return { start: s7, end: t0, label: `पिछले 7 दिन (${niceDate(s7)} – ${niceDate(t0)})` };
+  }
+  if (_caPeriod === 'month') {
+    const ym = (document.getElementById('caMonthInput')?.value || t0.slice(0, 7));
+    const [y, m] = ym.split('-').map(Number);
+    const lastDay = new Date(y, m, 0).getDate();
+    return { start: `${ym}-01`, end: `${ym}-${String(lastDay).padStart(2, '0')}`, label: `मासिक खाता — ${formatMonthLabelHi(ym)}` };
+  }
+  if (_caPeriod === 'fy') {
+    const fyStartYr = Number(document.getElementById('caFySelect')?.value || getIndianFyForDate(t0));
+    return { start: `${fyStartYr}-04-01`, end: `${fyStartYr + 1}-03-31`, label: `वित्तीय वर्ष FY ${fyStartYr}-${String(fyStartYr + 1).slice(-2)} (1 अप्रैल ${fyStartYr} – 31 मार्च ${fyStartYr + 1})`, fyStartYr };
+  }
+  if (_caPeriod === 'monthly_table') {
+    return { start: '0000-01-01', end: '9999-12-31', label: 'माह-वार संपूर्ण चैंबर आय-व्यय रजिस्टर (हर महीने का अलग हिसाब)' };
+  }
+  return { start: '0000-01-01', end: '9999-12-31', label: 'संपूर्ण चैंबर खाता (All Time Ledger)' };
+}
+
+function setCaPeriod(p) {
+  hapticTap(7);
+  _caPeriod = ['today', 'week', 'month', 'monthly_table', 'fy', 'all'].includes(p) ? p : 'today';
+  renderCaAccountsDashboard();
+}
+
+function populateCaPeriodSelectors(allEntries) {
+  const mInp = document.getElementById('caMonthInput');
+  if (mInp && !mInp.value) mInp.value = todayStr(0).slice(0, 7);
+
+  const fySel = document.getElementById('caFySelect');
+  if (fySel) {
+    const curFy = getIndianFyForDate(todayStr(0));
+    const fySet = new Set([curFy, curFy - 1]);
+    for (const r of allEntries) {
+      if (r.date && /^\d{4}-\d{2}-\d{2}$/.test(r.date)) fySet.add(getIndianFyForDate(r.date));
+    }
+    const prev = fySel.value;
+    const sortedFys = [...fySet].sort((a, b) => b - a);
+    fySel.innerHTML = sortedFys.map(y => `<option value="${y}">FY ${y}-${String(y + 1).slice(-2)} (अप्रैल ${y} – मार्च ${y + 1})</option>`).join('');
+    fySel.value = (prev && fySet.has(Number(prev))) ? prev : String(curFy);
+  }
+}
+
+function openCaMonthDrilldown(ym) {
+  if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return;
+  const [y, m] = ym.split('-').map(Number);
+  const lastDay = new Date(y, m, 0).getDate();
+  openChamberCashDetailModal('all', `${ym}-01`, `${ym}-${String(lastDay).padStart(2, '0')}`, `माह-वार विवरण: ${formatMonthLabelHi(ym)}`);
+}
+
+function openCaPeriodLedger(filter = 'all') {
+  const b = getCaPeriodBounds();
+  if (_caPeriod === 'all' || _caPeriod === 'monthly_table') {
+    openChamberCashDetailModal(filter, '', '', '');
+  } else {
+    openChamberCashDetailModal(filter, b.start, b.end, b.label);
+  }
+}
+
+function renderCaAccountsDashboard() {
+  const card = document.getElementById('caAccountsDashCard'); if (!card) return;
+  const all = getAllChamberCashEntries();
+  populateCaPeriodSelectors(all);
+
+  // Highlight active period button
+  document.querySelectorAll('#caPeriodBar .ca-period-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-p') === _caPeriod));
+
+  const pickerRow = document.getElementById('caPeriodPickerRow');
+  const mWrap = document.getElementById('caMonthPickerWrap');
+  const fyWrap = document.getElementById('caFyPickerWrap');
+  if (pickerRow) pickerRow.style.display = (_caPeriod === 'month' || _caPeriod === 'fy') ? 'flex' : 'none';
+  if (mWrap) mWrap.style.display = _caPeriod === 'month' ? 'block' : 'none';
+  if (fyWrap) fyWrap.style.display = _caPeriod === 'fy' ? 'block' : 'none';
+
+  const b = getCaPeriodBounds();
+  const subEl = document.getElementById('caPeriodSubtitle');
+  if (subEl) subEl.textContent = b.label;
+
+  const periodRows = all.filter(r => r.date >= b.start && r.date <= b.end);
+  const s = summarizeCashEntries(periodRows);
+
+  const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  setTxt('caValTotalIncome', `₹${s.totalIncome.toLocaleString('en-IN')}`);
+  setTxt('caSubTotalIncome', `खर्चा ₹${s.kharchaIn.toLocaleString('en-IN')} + फीस ₹${s.feeIn.toLocaleString('en-IN')} + अन्य ₹${s.otherIn.toLocaleString('en-IN')}`);
+  setTxt('caValKharchaIn', `₹${s.kharchaIn.toLocaleString('en-IN')}`);
+  setTxt('caSubKharchaIn', s.kharchaDue > 0 ? `प्राप्त (अन्य बकाया: ₹${s.kharchaDue.toLocaleString('en-IN')})` : `मुख्य दैनिक चैंबर आय`);
+  setTxt('caValOutflow', `₹${s.outflow.toLocaleString('en-IN')}`);
+  setTxt('caSubOutflow', `चैंबर / दफ़्तर से खर्च हुआ`);
+  const netEl = document.getElementById('caValNetCash');
+  if (netEl) {
+    netEl.textContent = `${s.netCash < 0 ? '−' : ''}₹${Math.abs(s.netCash).toLocaleString('en-IN')}`;
+    netEl.style.color = s.netCash < 0 ? 'var(--danger)' : '#6D28D9';
+  }
+  setTxt('caSubNetCash', `कुल ${s.count} प्रविष्टियाँ (टैप कर खाता देखें)`);
+
+  // Render Month-by-Month CA Register in 'monthly_table' OR 'fy' mode!
+  const regBox = document.getElementById('caMonthlyRegisterBox');
+  if (!regBox) return;
+  if (_caPeriod !== 'monthly_table' && _caPeriod !== 'fy') {
+    regBox.style.display = 'none';
+    regBox.innerHTML = '';
+    return;
+  }
+
+  let monthsOrder = [];
+  if (_caPeriod === 'fy') {
+    const fyY = b.fyStartYr || getIndianFyForDate(todayStr(0));
+    for (let m = 4; m <= 12; m++) monthsOrder.push(`${fyY}-${String(m).padStart(2, '0')}`);
+    for (let m = 1; m <= 3; m++) monthsOrder.push(`${fyY + 1}-${String(m).padStart(2, '0')}`);
+  } else {
+    const mSet = new Set([todayStr(0).slice(0, 7)]);
+    for (const r of all) {
+      if (r.date && /^\d{4}-\d{2}/.test(r.date)) mSet.add(r.date.slice(0, 7));
+    }
+    monthsOrder = [...mSet].sort((a, b2) => b2.localeCompare(a));
+  }
+
+  const curYm = todayStr(0).slice(0, 7);
+  const trs = monthsOrder.map(ym => {
+    const mRows = periodRows.filter(r => (r.date || '').startsWith(ym));
+    const ms = summarizeCashEntries(mRows);
+    const isCur = ym === curYm;
+    return `<tr class="ca-m-row ${isCur ? 'ca-m-cur' : ''}" onclick="openCaMonthDrilldown('${ym}')">
+      <td><b>${escapeHtml(formatMonthLabelHi(ym))}</b>${isCur ? ' <span style="color:var(--ok); font-size:0.68rem;">●</span>' : ''}</td>
+      <td style="color:var(--primary);">₹${ms.kharchaIn.toLocaleString('en-IN')}</td>
+      <td>₹${ms.feeIn.toLocaleString('en-IN')}</td>
+      <td>₹${ms.otherIn.toLocaleString('en-IN')}</td>
+      <td style="color:var(--ok); font-weight:800;">₹${ms.totalIncome.toLocaleString('en-IN')}</td>
+      <td style="color:var(--danger);">₹${ms.outflow.toLocaleString('en-IN')}</td>
+      <td style="color:${ms.netCash < 0 ? 'var(--danger)' : '#6D28D9'}; font-weight:900;">${ms.netCash < 0 ? '−' : ''}₹${Math.abs(ms.netCash).toLocaleString('en-IN')}</td>
+    </tr>`;
+  }).join('');
+
+  regBox.style.display = 'block';
+  regBox.innerHTML = `<div style="font-size:0.75rem; font-weight:800; color:var(--primary); margin-bottom:5px;">📊 ${_caPeriod === 'fy' ? `वित्तीय वर्ष (${b.fyStartYr}-${String(b.fyStartYr + 1).slice(-2)}) का 12-माही CA विवरण` : 'माह-वार संपूर्ण विवरण'} (किसी भी महीने पर टैप करें → उस माह का पूरा खाता खुलेगा):</div>
+    <div class="ca-month-table-wrap"><table class="ca-month-table">
+      <thead><tr><th>माह</th><th>खर्चा प्राप्ति</th><th>फीस</th><th>अन्य</th><th>कुल आय</th><th>व्यय</th><th>शुद्ध बचत</th></tr></thead>
+      <tbody>
+        ${trs}
+        <tr class="ca-m-total">
+          <td>कुल योग</td>
+          <td>₹${s.kharchaIn.toLocaleString('en-IN')}</td>
+          <td>₹${s.feeIn.toLocaleString('en-IN')}</td>
+          <td>₹${s.otherIn.toLocaleString('en-IN')}</td>
+          <td style="color:var(--ok);">₹${s.totalIncome.toLocaleString('en-IN')}</td>
+          <td style="color:var(--danger);">₹${s.outflow.toLocaleString('en-IN')}</td>
+          <td style="color:${s.netCash < 0 ? 'var(--danger)' : '#6D28D9'};">${s.netCash < 0 ? '−' : ''}₹${Math.abs(s.netCash).toLocaleString('en-IN')}</td>
+        </tr>
+      </tbody>
+    </table></div>`;
+}
+
+function exportCaPeriodCSV() {
+  const b = getCaPeriodBounds();
+  const rows = getAllChamberCashEntries().filter(r => r.date >= b.start && r.date <= b.end);
+  if (!rows.length) { showToast('इस अवधि में डाउनलोड करने के लिए कोई रिकॉर्ड नहीं है।'); return; }
+  const s = summarizeCashEntries(rows);
+  const escCsv = (v) => '"' + String(v || '').replace(/"/g, '""') + '"';
+  const lines = [
+    ['Date_Day_Time', 'Category', 'Title_Case', 'Detail', 'Mode', 'Income_INR', 'Outflow_INR'].join(',')
+  ];
+  rows.forEach(r => {
+    lines.push([
+      escCsv(formatEntryDateDayTime(r.date, r.recordedAt, r.id)),
+      escCsv(r.badge), escCsv(r.title), escCsv(r.detail), escCsv(r.mode),
+      r.isIncome ? r.amount : 0,
+      r.bucket === 'out' ? r.amount : 0
+    ].join(','));
+  });
+  lines.push(['TOTAL', escCsv(b.label), '', '', '', s.totalIncome, s.outflow].join(','));
+  lines.push(['NET_CASH', 'Total Income - Total Outflow', '', '', '', s.netCash, ''].join(','));
+  const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `ASR_CA_Accounts_${_caPeriod}_${todayStr(0)}.csv`; a.click();
+  showToast(`✔ ${rows.length} CA अकाउंट्स रिकॉर्ड CSV में डाउनलोड हो गए!`);
+}
+
 function buildChamberCashRowHtml(r) {
-  const cls = r.bucket === 'out' ? 'out' : (r.bucket === 'expense_rec' && r.status !== 'paid' ? 'exp_rec' : 'inc');
-  const sign = r.bucket === 'out' ? '−' : '+';
-  const clr = r.bucket === 'out' ? 'var(--danger)' : (r.bucket === 'expense_rec' && r.status !== 'paid' ? 'var(--muted)' : 'var(--ok)');
+  const cls = r.bucket === 'out' ? 'out' : (r.bucket === 'expense_rec' ? 'exp_rec' : 'inc');
+  const sign = r.bucket === 'out' ? '−' : (r.bucket === 'expense_due' ? '' : '+');
+  const clr = r.bucket === 'out' ? 'var(--danger)' : (r.bucket === 'expense_rec' ? 'var(--primary)' : (r.bucket === 'expense_due' ? 'var(--accent)' : 'var(--ok)'));
   const dtFull = formatEntryDateDayTime(r.date, r.recordedAt, r.id);
   const canEdit = (r.kind === 'fee' && hasPerm('act_edit_fee')) || (r.kind === 'expense_rec' && hasPerm('act_manage_expense')) || ((r.kind === 'cb_in' || r.kind === 'cb_out') && hasPerm('act_manage_cashbook'));
   const caseJump = r.caseId ? `onclick="closeModal('chamberCashDetailModal'); focusSingleCaseInDiary(${r.caseId})" style="cursor:pointer; text-decoration:underline;"` : '';
@@ -12357,14 +11680,22 @@ function buildChamberCashRowHtml(r) {
   </div>`;
 }
 
-function openChamberCashDetailModal(initialFilter = 'all') {
+function openChamberCashDetailModal(initialFilter = 'all', startIso = '', endIso = '', periodLabel = '') {
   if (!(hasPerm('view_fees') || hasPerm('view_expenses') || hasPerm('view_cashbook'))) { requirePerm('view_fees'); return; }
   hapticTap(10);
   _ccdFilter = initialFilter || 'all';
+  _ccdPeriodStart = startIso || '';
+  _ccdPeriodEnd = endIso || '';
+  _ccdPeriodLabel = periodLabel || '';
   const sEl = document.getElementById('ccdSearchInput'); if (sEl) sEl.value = '';
   const dEl = document.getElementById('ccdDateFilter'); if (dEl) dEl.value = '';
   setCcdFilter(_ccdFilter);
   openModal('chamberCashDetailModal');
+}
+
+function clearCcdPeriodRange() {
+  _ccdPeriodStart = ''; _ccdPeriodEnd = ''; _ccdPeriodLabel = '';
+  renderChamberCashDetailBody();
 }
 
 function setCcdFilter(f) {
@@ -12379,10 +11710,23 @@ function renderChamberCashDetailBody() {
   const dtF = (document.getElementById('ccdDateFilter')?.value || '').trim();
   const toks = q ? q.split(' ').filter(Boolean) : [];
 
+  const pBan = document.getElementById('ccdPeriodBanner');
+  const pTxt = document.getElementById('ccdPeriodText');
+  if (pBan && pTxt) {
+    if (_ccdPeriodStart && _ccdPeriodEnd) {
+      pBan.style.display = 'flex';
+      pTxt.textContent = `📅 अवधि: ${_ccdPeriodLabel || (_ccdPeriodStart + ' → ' + _ccdPeriodEnd)}`;
+    } else {
+      pBan.style.display = 'none';
+    }
+  }
+
   const filtered = all.filter(r => {
-    if (_ccdFilter === 'income' && !(r.bucket === 'fee' || r.bucket === 'cb_in' || (r.bucket === 'expense_rec' && r.status === 'paid'))) return false;
+    if (_ccdPeriodStart && r.date < _ccdPeriodStart) return false;
+    if (_ccdPeriodEnd && r.date > _ccdPeriodEnd) return false;
+    if (_ccdFilter === 'income' && !r.isIncome) return false;
     if (_ccdFilter === 'fee' && r.bucket !== 'fee') return false;
-    if (_ccdFilter === 'expense_rec' && r.bucket !== 'expense_rec') return false;
+    if (_ccdFilter === 'expense_rec' && !(r.bucket === 'expense_rec' || r.bucket === 'expense_due')) return false;
     if (_ccdFilter === 'out' && r.bucket !== 'out') return false;
     if (dtF && r.date !== dtF) return false;
     if (toks.length) {
@@ -12392,45 +11736,38 @@ function renderChamberCashDetailBody() {
     return true;
   });
 
-  const feeSum = filtered.filter(r => r.bucket === 'fee').reduce((s, r) => s + r.amount, 0);
-  const cbInSum = filtered.filter(r => r.bucket === 'cb_in').reduce((s, r) => s + r.amount, 0);
-  const expRecSum = filtered.filter(r => r.bucket === 'expense_rec' && r.status === 'paid').reduce((s, r) => s + r.amount, 0);
-  const outSum = filtered.filter(r => r.bucket === 'out').reduce((s, r) => s + r.amount, 0);
-  const totalInAll = expRecSum + feeSum + cbInSum;
-  const netCash = totalInAll - outSum;
-
+  const s = summarizeCashEntries(filtered);
   const kpiEl = document.getElementById('ccdSummaryKpis');
   if (kpiEl) {
     kpiEl.innerHTML = `
-      <div class="stat-mini-box"><span>कुल आय (खर्चा ₹${expRecSum.toLocaleString('en-IN')} + फीस ₹${feeSum.toLocaleString('en-IN')}${cbInSum > 0 ? ' + अन्य ₹' + cbInSum.toLocaleString('en-IN') : ''})</span><b style="color:var(--ok); font-size:1.1rem;">₹${totalInAll.toLocaleString('en-IN')}</b></div>
-      <div class="stat-mini-box"><span>शुद्ध चैंबर कैश (व्यय घटाकर)</span><b style="color:var(--primary); font-size:1.1rem;">₹${netCash.toLocaleString('en-IN')}</b></div>
-      <div class="stat-mini-box"><span>🧾 खर्चा प्राप्त (दैनिक आय)</span><b style="color:var(--ok); font-size:1.05rem;">₹${expRecSum.toLocaleString('en-IN')}</b></div>
-      <div class="stat-mini-box"><span>💸 आज / दफ़्तर व्यय (${filtered.length} रिकॉर्ड)</span><b style="color:var(--danger); font-size:1.05rem;">₹${outSum.toLocaleString('en-IN')}</b></div>`;
+      <div class="stat-mini-box"><span>कुल आय (खर्चा ₹${s.kharchaIn.toLocaleString('en-IN')} + फीस ₹${s.feeIn.toLocaleString('en-IN')} + अन्य ₹${s.otherIn.toLocaleString('en-IN')})</span><b style="color:var(--ok); font-size:1.1rem;">₹${s.totalIncome.toLocaleString('en-IN')}</b></div>
+      <div class="stat-mini-box"><span>शुद्ध बचत (व्यय ₹${s.outflow.toLocaleString('en-IN')} घटाकर)</span><b style="color:${s.netCash < 0 ? 'var(--danger)' : '#6D28D9'}; font-size:1.1rem;">${s.netCash < 0 ? '−' : ''}₹${Math.abs(s.netCash).toLocaleString('en-IN')}</b></div>
+      <div class="stat-mini-box"><span>खर्चा प्राप्ति (दैनिक आय)</span><b style="color:var(--primary); font-size:1.05rem;">₹${s.kharchaIn.toLocaleString('en-IN')}</b></div>
+      <div class="stat-mini-box"><span>कुल व्यय (दफ़्तर/केस खर्चा)</span><b style="color:var(--danger); font-size:1.05rem;">₹${s.outflow.toLocaleString('en-IN')}</b></div>`;
   }
 
   const listEl = document.getElementById('ccdEntriesList');
   if (listEl) {
     listEl.innerHTML = filtered.length
       ? filtered.map(r => buildChamberCashRowHtml(r)).join('')
-      : '<p class="sub-note" style="text-align:center; padding:16px 0;">इस फ़िल्टर में कोई लेन-देन नहीं मिला।</p>';
+      : '<p class="sub-note" style="text-align:center; padding:16px 0;">इस फ़िल्टर / अवधि में कोई लेन-देन नहीं मिला।</p>';
   }
 }
 
 function exportChamberCashCSV() {
-  const all = getAllChamberCashEntries();
+  const all = getAllChamberCashEntries().filter(r => (!_ccdPeriodStart || r.date >= _ccdPeriodStart) && (!_ccdPeriodEnd || r.date <= _ccdPeriodEnd));
   if (!all.length) { showToast('डाउनलोड करने के लिए कोई रिकॉर्ड नहीं है।'); return; }
   const escCsv = (v) => '"' + String(v || '').replace(/"/g, '""') + '"';
-  const rows = [['Date_Day_Time', 'Category', 'Title_Case', 'Detail', 'Mode', 'Amount_INR'].join(',')];
+  const rows = [['Date_Day_Time', 'Category', 'Title_Case', 'Detail', 'Mode', 'Income_INR', 'Outflow_INR'].join(',')];
   all.forEach(r => {
-    const sign = r.bucket === 'out' ? -r.amount : r.amount;
-    rows.push([escCsv(formatEntryDateDayTime(r.date, r.recordedAt, r.id)), escCsv(r.badge), escCsv(r.title), escCsv(r.detail), escCsv(r.mode), sign].join(','));
+    rows.push([escCsv(formatEntryDateDayTime(r.date, r.recordedAt, r.id)), escCsv(r.badge), escCsv(r.title), escCsv(r.detail), escCsv(r.mode), r.isIncome ? r.amount : 0, r.bucket === 'out' ? r.amount : 0].join(','));
   });
   const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `ASR_Chamber_Cash_Ledger_${todayStr(0)}.csv`; a.click();
   showToast(`✔ ${all.length} वित्तीय रिकॉर्ड CSV में डाउनलोड हो गए!`);
 }
 
-// ==================== v45 UNIVERSAL QUICK-JUMP NAVIGATOR & HOME MODULE CUSTOMIZER ====================
+// ==================== v46 UNIVERSAL QUICK-JUMP NAVIGATOR & HOME MODULE CUSTOMIZER ====================
 const HOME_MODULES_META = [
   { key: 'safety_heartbeat', elId: 'dataSafetyHeartbeatBar', label: '🛡 3-लेयर डेटा सुरक्षा हार्टबीट पट्टी' },
   { key: 'incomplete_scanner', elId: 'incompleteFileScannerCard', label: '🔍 अधूरी फाइल व गायब विवरण स्कैनर' },
@@ -12469,19 +11806,19 @@ function switchQuickJumpTab(tab) {
 function renderHomeCustomizerChecks() {
   const box = document.getElementById('homeCustomizerChecksBox'); if (!box) return;
   const vm = settings.visibleModules || {};
-  box.innerHTML = HOME_MODULES_META.map(m => `
-    <label class="assoc-perm-item" style="margin-bottom:7px;">
-      <input type="checkbox" ${vm[m.key] !== false ? 'checked' : ''} onchange="toggleHomeModuleVis('${m.key}', this.checked)" />
-      <div><div class="assoc-perm-lbl">${escapeHtml(m.label)}</div></div>
-    </label>`).join('');
+  box.innerHTML = HOME_MODULES_META.map(m => {
+    const on = vm[m.key] !== false;
+    return `<label class="assoc-perm-item"><input type="checkbox" ${on ? 'checked' : ''} onchange="toggleHomeModule('${m.key}', this.checked)" /><div class="assoc-perm-lbl">${escapeHtml(m.label)}</div></label>`;
+  }).join('');
 }
 
-function toggleHomeModuleVis(key, show) {
+function toggleHomeModule(key, isOn) {
+  hapticTap(8);
   settings.visibleModules = settings.visibleModules || {};
-  settings.visibleModules[key] = Boolean(show);
+  settings.visibleModules[key] = Boolean(isOn);
   storeSet('sarthi_v3_settings', settings);
   applyHomeModuleVisibility();
-  showToast(show ? '✔ मॉड्यूल होम स्क्रीन पर चालू किया गया!' : 'मॉड्यूल होम स्क्रीन से छिपाया गया (🧭 जंप से कभी भी खोलें)।');
+  showToast(isOn ? '✔ मॉड्यूल होम स्क्रीन पर चालू किया गया!' : 'मॉड्यूल होम स्क्रीन से छिपाया गया।');
 }
 
 function resetHomeModulesToDefault() {
@@ -12490,7 +11827,7 @@ function resetHomeModulesToDefault() {
   storeSet('sarthi_v3_settings', settings);
   applyHomeModuleVisibility();
   renderHomeCustomizerChecks();
-  showToast('✔ सभी होम स्क्रीन मॉड्यूल पुनः चालू कर दिए गए!');
+  showToast('✔ सभी होम मॉड्यूल डिफ़ॉल्ट (चालू) कर दिए गए!');
 }
 
 function quickJumpTo(dest) {
@@ -12517,6 +11854,8 @@ function quickJumpTo(dest) {
   else if (dest === 'fees') jumpToAccounts('fees');
   else if (dest === 'statement') jumpToAccounts('statement');
   else if (dest === 'analytics') openAnalyticsModal();
+  else if (dest === 'ca_monthly') { openTab('accounts', navBtns[2]); setCaPeriod('monthly_table'); }
+  else if (dest === 'ca_fy') { openTab('accounts', navBtns[2]); setCaPeriod('fy'); }
   else if (dest === 'bare_acts') { openTab('library', navBtns[3]); switchLibrarySub('acts', document.querySelector('#tab-library .seg-btn:nth-child(1)')); }
   else if (dest === 'ipc_bns') { openTab('library', navBtns[3]); switchLibrarySub('sections', document.querySelector('#tab-library .seg-btn:nth-child(2)')); }
   else if (dest === 'cal_2027') { openTab('library', navBtns[3]); switchLibrarySub('cal2027', document.querySelector('#tab-library .seg-btn:nth-child(3)')); }
@@ -12524,7 +11863,10 @@ function quickJumpTo(dest) {
   else if (dest === 'stats_4sec') { openTab('home', navBtns[0]); switchHomeSubView('stats'); }
   else if (dest === 'leads') goHomeAndScroll('visitorLeadCard');
   else if (dest === 'victory') goHomeAndScroll('victoryCounterCard');
-  else if (dest === 'drive_backup') { openTab('settings', navBtns[4]); setTimeout(() => document.getElementById('googleDriveSafetyCard')?.scrollIntoView({ behavior: 'smooth' }), 100); }
+  else if (dest === 'drive_backup') {
+    openTab('settings', navBtns[4]);
+    setTimeout(() => document.getElementById('googleDriveSafetyCard')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+  }
   else if (dest === 'assoc_mgr') openAssociateManagerModal();
   else if (dest === 'themes_fonts') openThemeModal();
 }
@@ -12960,12 +12302,12 @@ function getPriorityCasesForDate(targetIso, rawSearch = '') {
 }
 
 function populateEihCaseDropdown(pane, preselectCaseId = null) {
-  const cfg = pane === 'kharcha'
-    ? { srch: 'eihKhCaseSearch', sel: 'eihKhCaseSelect', otherVal: '__MISC__', otherLbl: '📌 फुटकर / अन्य पक्षकार से खर्चा प्राप्त (Miscellaneous)' }
+  const cfg = pane === 'kharcha_in'
+    ? { srch: 'eihKhCaseSearch', sel: 'eihKhCaseSelect', otherVal: '__MISC__', otherLbl: '📌 अन्य / फुटकर खर्चा प्राप्ति (प्रार्थना पत्र, नकल, शपथ-पत्र)' }
     : pane === 'income'
-      ? { srch: 'eihIncCaseSearch', sel: 'eihIncCaseSelect', otherVal: '__MISC__', otherLbl: '📌 अन्य / विविध आय (Miscellaneous — सलाह, नोटिस, शपथ-पत्र आदि)' }
+      ? { srch: 'eihIncCaseSearch', sel: 'eihIncCaseSelect', otherVal: '__MISC__', otherLbl: '📌 अन्य / विविध आय (सलाह, नोटिस, रजिस्ट्री कार्य आदि)' }
       : pane === 'expense'
-        ? { srch: 'eihExpCaseSearch', sel: 'eihExpCaseSelect', otherVal: '__OTHER_EXP__', otherLbl: '🏢 अन्य / कार्यालय व्यय (Office / General Expense)' }
+        ? { srch: 'eihExpCaseSearch', sel: 'eihExpCaseSelect', otherVal: '__OTHER_EXP__', otherLbl: '🏢 दफ़्तर / दैनिक व्यय (Office / General Outflow)' }
         : pane === 'proceeding'
           ? { srch: 'eihProcCaseSearch', sel: 'eihProcCaseSelect', otherVal: '', otherLbl: '' }
           : { srch: 'eihPromCaseSearch', sel: 'eihPromCaseSelect', otherVal: '__OTHER_PROM__', otherLbl: '📌 अन्य / गैर-दर्ज पक्षकार (Other Client)' };
@@ -12979,36 +12321,21 @@ function populateEihCaseDropdown(pane, preselectCaseId = null) {
 
   const fmtOpt = (c) => `<option value="CASE:${c.id}">${escapeHtml(c.title)}${c.person ? ' — ' + escapeHtml(c.person) : ''}${c.court ? ' (' + escapeHtml(c.court) + ')' : ''}</option>`;
   let html = '';
-  if (pane === 'expense') {
-    html += `<option value="${cfg.otherVal}">${cfg.otherLbl}</option>`;
-  }
-  if (listedOnDate.length) {
-    html += `<optgroup label="⭐ ${escapeHtml(dayWord)} की पेशी वाले मुकदमे (${listedOnDate.length} — सर्वाधिक संभावित)">` + listedOnDate.map(fmtOpt).join('') + `</optgroup>`;
-  }
-  if (otherActive.length) {
-    html += `<optgroup label="📁 अन्य सक्रिय मुकदमे (${otherActive.length})">` + otherActive.map(fmtOpt).join('') + `</optgroup>`;
-  }
-  if (otherClosed.length && q) {
-    html += `<optgroup label="⚖️ निस्तारित मुकदमे (${otherClosed.length})">` + otherClosed.map(fmtOpt).join('') + `</optgroup>`;
-  }
-  if (pane !== 'expense' && cfg.otherVal) {
-    html += `<option value="${cfg.otherVal}">${cfg.otherLbl}</option>`;
-  }
-  if (!html) html = `<option value="">-- अभी कोई कोर्ट केस दर्ज नहीं है --</option>`;
-
+  if (pane === 'expense') html += `<option value="${cfg.otherVal}">${cfg.otherLbl}</option>`;
+  if (listedOnDate.length) html += `<optgroup label="⭐ ${escapeHtml(dayWord)} की पेशी वाले मुकदमे (${listedOnDate.length})">${listedOnDate.map(fmtOpt).join('')}</optgroup>`;
+  if (otherActive.length) html += `<optgroup label="⚖️ अन्य सक्रिय मुकदमे (${otherActive.length})">${otherActive.map(fmtOpt).join('')}</optgroup>`;
+  if (otherClosed.length) html += `<optgroup label="📁 निस्तारित / पूर्ण मुकदमे (${otherClosed.length})">${otherClosed.map(fmtOpt).join('')}</optgroup>`;
+  if (pane !== 'expense' && cfg.otherVal) html += `<option value="${cfg.otherVal}">${cfg.otherLbl}</option>`;
+  if (!html) html = `<option value="">-- कोई मुकदमा नहीं मिला --</option>`;
   sel.innerHTML = html;
-  if (prev && Array.from(sel.options).some(o => o.value === prev)) {
-    sel.value = prev;
-  } else if (q && (listedOnDate.length || otherActive.length || otherClosed.length)) {
-    const firstC = listedOnDate[0] || otherActive[0] || otherClosed[0];
-    sel.value = 'CASE:' + firstC.id;
-  } else if (pane !== 'expense' && listedOnDate.length) {
-    sel.value = 'CASE:' + listedOnDate[0].id;
-  } else if (pane === 'expense') {
-    sel.value = cfg.otherVal;
-  }
 
-  if (pane === 'kharcha') onEihKhCaseChange();
+  if (prev && Array.from(sel.options).some(o => o.value === prev)) sel.value = prev;
+  else if (pane === 'expense') sel.value = '__OTHER_EXP__';
+  else if (listedOnDate.length) sel.value = 'CASE:' + listedOnDate[0].id;
+  else if (otherActive.length) sel.value = 'CASE:' + otherActive[0].id;
+  else if (cfg.otherVal) sel.value = cfg.otherVal;
+
+  if (pane === 'kharcha_in') onEihKhCaseChange();
   else if (pane === 'income') onEihIncCaseChange();
   else if (pane === 'expense') onEihExpCaseChange();
   else if (pane === 'proceeding') onEihProcCaseChange();
@@ -13017,125 +12344,75 @@ function populateEihCaseDropdown(pane, preselectCaseId = null) {
 
 function onEihKhCaseChange() {
   const val = document.getElementById('eihKhCaseSelect')?.value || '__MISC__';
-  const isMisc = val === '__MISC__';
-  document.getElementById('eihKhMiscBox')?.classList.toggle('open', isMisc);
-  const cliEl = document.getElementById('eihKhClientInput');
-  if (!isMisc && val.startsWith('CASE:')) {
-    const c = tasks.find(x => x.id === Number(val.slice(5)));
-    if (c && cliEl) cliEl.value = c.person || c.title || '';
-  }
-}
-
-function addEihKharchaReceivedItem() {
-  const iso = _eihTargetDate || todayStr(0);
-  const selVal = document.getElementById('eihKhCaseSelect')?.value || '__MISC__';
-  const head = (document.getElementById('eihKhHeadInput')?.value || '').trim() || 'तारीख खर्चा';
-  const amt = Number(document.getElementById('eihKhAmtInput')?.value || 0);
-  const mode = document.getElementById('eihKhModeSelect')?.value || 'Cash';
-  const clientInp = (document.getElementById('eihKhClientInput')?.value || '').trim();
-  const miscDesc = (document.getElementById('eihKhMiscDesc')?.value || '').trim();
-
-  if (amt <= 0) { showToast('कृपया प्राप्त खर्चा राशि (₹) भरें।'); document.getElementById('eihKhAmtInput')?.focus(); return; }
-
-  let cObj = null;
-  if (selVal.startsWith('CASE:')) cObj = tasks.find(x => x.id === Number(selVal.slice(5))) || null;
-  if (!cObj && !miscDesc && !clientInp) {
-    showToast('कृपया मुकदमा चुनें या फुटकर पक्षकार का नाम/विवरण लिखें।');
-    document.getElementById('eihKhMiscDesc')?.focus();
-    return;
-  }
-
-  hapticTap(14);
-  const labelName = cObj ? cObj.title : (miscDesc || clientInp || 'फुटकर पक्षकार');
-  expenseLedger.unshift({
-    id: Date.now(),
-    caseId: cObj ? cObj.id : null,
-    client: cObj ? cObj.title : 'Miscellaneous',
-    miscDetail: cObj ? '' : [miscDesc, clientInp].filter(Boolean).join(' — '),
-    phone: cObj ? (cObj.phone || '') : '',
-    head: `${head} (${mode})`,
-    amount: amt,
-    date: iso,
-    recordedAt: new Date().toISOString(),
-    status: 'paid',
-    mode
-  });
-  storeSet('asr_v5_expenses', expenseLedger);
-  recordPrincipalAudit('finance', `दैनिक मिलान — खर्चा प्राप्त (दैनिक आय): ${labelName} — ${head} (+₹${amt}, ${mode})`, cObj ? cObj.id : null, labelName);
-  autoSyncToCloud();
-
-  ['eihKhAmtInput', 'eihKhMiscDesc', 'eihKhCaseSearch'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
-  renderAccountsAll(); renderDashboard(); renderDiary();
-  refreshEihUiState();
-
-  const curTotal = Number(getDateMoneyBreakdown(iso).totalIn || 0);
-  if (_eihTargetTotal > 0 && curTotal >= _eihTargetTotal) {
-    showToast(`🎉 ₹${_eihTargetTotal.toLocaleString('en-IN')} का पूरा मिलान हो गया!`);
-  } else {
-    showToast(`✔ खर्चा प्राप्त (आय) ₹${amt.toLocaleString('en-IN')} — ${labelName} जुड़ गया!`);
-  }
+  const miscBox = document.getElementById('eihKhMiscBox');
+  if (miscBox) miscBox.classList.toggle('open', val === '__MISC__');
 }
 
 function onEihIncCaseChange() {
   const val = document.getElementById('eihIncCaseSelect')?.value || '__MISC__';
-  const isMisc = val === '__MISC__';
-  document.getElementById('eihIncMiscBox')?.classList.toggle('open', isMisc);
-  const cliEl = document.getElementById('eihIncClientInput');
-  const headEl = document.getElementById('eihIncHeadSelect');
-  if (!isMisc && val.startsWith('CASE:')) {
+  const miscBox = document.getElementById('eihIncMiscBox');
+  const cliInp = document.getElementById('eihIncClientInput');
+  const headSel = document.getElementById('eihIncHeadSelect');
+  if (val.startsWith('CASE:')) {
+    if (miscBox) miscBox.classList.remove('open');
     const c = tasks.find(x => x.id === Number(val.slice(5)));
-    if (c && cliEl) cliEl.value = c.person || c.title || '';
-    if (headEl && headEl.value === 'cashbook') headEl.value = 'fee';
+    if (c && cliInp) cliInp.value = c.person || c.title || '';
+    if (headSel) headSel.value = 'fee';
   } else {
-    if (headEl) headEl.value = 'cashbook';
+    if (miscBox) miscBox.classList.add('open');
+    if (headSel) headSel.value = 'cashbook';
   }
 }
 
 function onEihExpCaseChange() {
   const val = document.getElementById('eihExpCaseSelect')?.value || '__OTHER_EXP__';
-  const isOther = val === '__OTHER_EXP__';
-  document.getElementById('eihExpOtherBox')?.classList.toggle('open', isOther);
+  const box = document.getElementById('eihExpOtherBox');
+  if (box) box.classList.toggle('open', val === '__OTHER_EXP__');
 }
 
 function onEihPromCaseChange() {
   const val = document.getElementById('eihPromCaseSelect')?.value || '__OTHER_PROM__';
-  const cliEl = document.getElementById('eihPromClientInput');
-  const infoEl = document.getElementById('eihPromNextHearingInfo');
+  const cliInp = document.getElementById('eihPromClientInput');
+  const info = document.getElementById('eihPromNextHearingInfo');
   if (val.startsWith('CASE:')) {
     const c = tasks.find(x => x.id === Number(val.slice(5)));
     if (c) {
-      if (cliEl) cliEl.value = c.person || c.title || '';
-      if (infoEl) infoEl.textContent = `⚖️ चुने गए मुकदमे की अगली नियत तिथि: ${niceHindiFullDate(c.date || todayStr(0))} (इसी दिन स्वतः याद दिलाया जाएगा)`;
+      if (cliInp) cliInp.value = c.person || c.title || '';
+      if (info) info.textContent = c.date ? `⚖️ इस मुकदमे की अगली नियत तिथि: ${niceHindiFullDate(c.date)} (इसी तिथि पर रिमाइंडर दिखेगा)` : 'इस मुकदमे की अगली तिथि अभी दर्ज नहीं है — नीचे विशेष तिथि चुनें।';
     }
   } else {
-    if (infoEl) infoEl.textContent = 'अन्य पक्षकार के लिए कृपया नीचे "मध्यवर्ती विशेष तिथि" चुनें।';
+    if (info) info.textContent = 'अन्य पक्षकार के लिए नीचे विशेष रिमाइंडर तिथि चुनें।';
+    setEihPromReminderMode('custom_date');
   }
 }
 
 function setEihPromReminderMode(mode) {
-  hapticTap(7);
   _eihPromRemMode = mode === 'custom_date' ? 'custom_date' : 'next_hearing';
   document.getElementById('eihPromRemNextBtn')?.classList.toggle('active', _eihPromRemMode === 'next_hearing');
   document.getElementById('eihPromRemCustomBtn')?.classList.toggle('active', _eihPromRemMode === 'custom_date');
   const cw = document.getElementById('eihPromCustomDateWrap');
   if (cw) cw.style.display = _eihPromRemMode === 'custom_date' ? 'block' : 'none';
-  const cd = document.getElementById('eihPromCustomDate');
-  if (cd && !cd.value) cd.value = todayStr(3);
   const ni = document.getElementById('eihPromNextHearingInfo');
   if (ni) ni.style.display = _eihPromRemMode === 'next_hearing' ? 'block' : 'none';
+  const cd = document.getElementById('eihPromCustomDate');
+  if (cd && !cd.value) cd.value = todayStr(3);
 }
 
 function switchEihWorkspaceTab(tab) {
   hapticTap(7);
-  _eihActiveTab = ['kharcha', 'income', 'expense', 'promise', 'proceeding'].includes(tab) ? tab : 'kharcha';
-  const khEl = document.getElementById('eihPaneKharcha');
-  if (khEl) khEl.style.display = _eihActiveTab === 'kharcha' ? 'block' : 'none';
-  document.getElementById('eihPaneIncome').style.display = _eihActiveTab === 'income' ? 'block' : 'none';
-  document.getElementById('eihPaneExpense').style.display = _eihActiveTab === 'expense' ? 'block' : 'none';
-  document.getElementById('eihPanePromise').style.display = _eihActiveTab === 'promise' ? 'block' : 'none';
+  _eihActiveTab = ['kharcha_in', 'income', 'expense', 'promise', 'proceeding'].includes(tab) ? tab : 'kharcha_in';
+  const pKh = document.getElementById('eihPaneKharcha');
+  if (pKh) pKh.style.display = _eihActiveTab === 'kharcha_in' ? 'block' : 'none';
+  const pInc = document.getElementById('eihPaneIncome');
+  if (pInc) pInc.style.display = _eihActiveTab === 'income' ? 'block' : 'none';
+  const pExp = document.getElementById('eihPaneExpense');
+  if (pExp) pExp.style.display = _eihActiveTab === 'expense' ? 'block' : 'none';
+  const pProm = document.getElementById('eihPanePromise');
+  if (pProm) pProm.style.display = _eihActiveTab === 'promise' ? 'block' : 'none';
   const procEl = document.getElementById('eihPaneProceeding');
   if (procEl) procEl.style.display = _eihActiveTab === 'proceeding' ? 'block' : 'none';
-  document.getElementById('eihTabKharchaBtn')?.classList.toggle('active', _eihActiveTab === 'kharcha');
+
+  document.getElementById('eihTabKharchaBtn')?.classList.toggle('active', _eihActiveTab === 'kharcha_in');
   document.getElementById('eihTabIncBtn')?.classList.toggle('active', _eihActiveTab === 'income');
   document.getElementById('eihTabExpBtn')?.classList.toggle('active', _eihActiveTab === 'expense');
   document.getElementById('eihTabPromBtn')?.classList.toggle('active', _eihActiveTab === 'promise');
@@ -13144,7 +12421,7 @@ function switchEihWorkspaceTab(tab) {
 }
 
 function onEihTargetTotalChange() {
-  _eihTargetTotal = Math.max(0, Number(document.getElementById('eihTargetTotalInput')?.value || 0));
+  _eihTargetTotal = parseMoneyAmount(document.getElementById('eihTargetTotalInput')?.value);
   refreshEihUiState();
 }
 
@@ -13157,7 +12434,7 @@ function clearEihTargetTotal() {
 
 function setEihTargetToAlreadyRecorded() {
   const mb = getDateMoneyBreakdown(_eihTargetDate || todayStr(0));
-  _eihTargetTotal = Number(mb.totalIn || 0);
+  _eihTargetTotal = parseMoneyAmount(mb.totalIn);
   const inp = document.getElementById('eihTargetTotalInput');
   if (inp) inp.value = _eihTargetTotal > 0 ? String(_eihTargetTotal) : '';
   refreshEihUiState();
@@ -13172,7 +12449,7 @@ function switchEihTargetDate(which) {
   if (tInp) tInp.value = '';
   document.getElementById('eihSwPrevBtn')?.classList.toggle('active', which === 'yesterday');
   document.getElementById('eihSwTodayBtn')?.classList.toggle('active', which === 'today');
-  populateEihCaseDropdown('kharcha');
+  populateEihCaseDropdown('kharcha_in');
   populateEihCaseDropdown('income');
   populateEihCaseDropdown('expense');
   populateEihCaseDropdown('promise');
@@ -13185,44 +12462,46 @@ function refreshEihUiState() {
   const isYesterday = iso === todayStr(-1);
   const dayLabel = isYesterday ? `कल (${niceHindiFullDate(iso)})` : `आज (${niceHindiFullDate(iso)})`;
   const bd = getDateMoneyBreakdownWithIds(iso);
-  const totalIn = Number(bd.totalIn || 0);
-  const totalOut = Number(bd.cbOutSum || 0);
+  const kharchaIn = parseMoneyAmount(bd.expRecSum);
+  const feeOtherIn = Math.round((parseMoneyAmount(bd.feeSum) + parseMoneyAmount(bd.cbInSum)) * 100) / 100;
+  const totalIn = parseMoneyAmount(bd.totalIn);
+  const totalOut = parseMoneyAmount(bd.cbOutSum);
+  const netDay = Math.round((totalIn - totalOut) * 100) / 100;
   const promCnt = bd.promEntries.length;
 
   const hEl = document.getElementById('eihMainHeading');
-  if (hEl) hEl.textContent = isYesterday ? '⚠ लंबित पिछले दिन का आय-व्यय मिलान' : '📒 दैनिक आय-व्यय व बकाया मिलान';
+  if (hEl) hEl.textContent = isYesterday ? '⚠ लंबित पिछले दिन का CA आय-व्यय मिलान' : '📒 दैनिक खर्चा प्राप्ति, आय व व्यय मिलान';
   const subEl = document.getElementById('eihDateSubLine');
-  if (subEl) subEl.textContent = `${dayLabel} • चैंबर दैनिक क्लोज़िंग डेस्क`;
+  if (subEl) subEl.textContent = `${dayLabel} • खर्चा प्राप्ति (दैनिक आय) व आज का व्यय अलग कॉलम`;
 
   const pendAlert = document.getElementById('eihPendingDayAlert');
   if (pendAlert) {
     pendAlert.innerHTML = isYesterday
-      ? `<div class="alert-box alert-red" style="padding:9px 11px; font-size:0.81rem; margin-bottom:9px;"><b>लंबित पिछला दिवस:</b> आपने कल (<b>${niceDate(iso)}</b>) का आय-व्यय विवरण या शून्य-आय पुष्टि दर्ज नहीं की थी। कृपया पहले कल का हिसाब पूर्ण करें (या ज़रूरी कार्य हेतु 10 मिनट पॉज करें)।</div>`
+      ? `<div class="alert-box alert-red" style="padding:9px 11px; font-size:0.81rem; margin-bottom:9px;"><b>लंबित पिछला दिवस:</b> आपने कल (<b>${niceDate(iso)}</b>) का आय-व्यय विवरण या शून्य-आय पुष्टि दर्ज नहीं की थी। कृपया पहले कल का हिसाब पूर्ण करें (या 10 मिनट पॉज करें)।</div>`
       : '';
   }
 
-  const khRecSum = Number(bd.expRecSum || 0);
-  const feeOtherSum = Number(bd.feeSum || 0) + Number(bd.cbInSum || 0);
-  const netDayCash = totalIn - totalOut;
   const sumBox = document.getElementById('eihTodaySummaryBox');
   if (sumBox) {
-    sumBox.className = (totalIn > 0 || totalOut > 0) ? 'alert-box alert-green' : 'alert-box alert-blue';
-    sumBox.innerHTML = `<div style="font-weight:800; font-size:0.81rem; margin-bottom:6px;">📊 ${dayLabel} — आय व व्यय का अलग-अलग हिसाब${promCnt ? ` • आश्वासन: ${promCnt}` : ''}:</div>
-      <div class="eih-split-kpis">
-        <div class="eih-sk-box inc"><span>🧾 खर्चा प्राप्त (आय)</span><b style="color:var(--ok);">+₹${khRecSum.toLocaleString('en-IN')}</b></div>
-        <div class="eih-sk-box inc"><span>⚖️ फीस / अन्य आय</span><b style="color:var(--ok);">+₹${feeOtherSum.toLocaleString('en-IN')}</b></div>
-        <div class="eih-sk-box out"><span>💸 आज का व्यय</span><b style="color:var(--danger);">−₹${totalOut.toLocaleString('en-IN')}</b></div>
-        <div class="eih-sk-box net"><span>💰 कुल आय / शेष</span><b style="color:var(--primary);">₹${totalIn.toLocaleString('en-IN')} / ₹${netDayCash.toLocaleString('en-IN')}</b></div>
+    if (totalIn > 0 || totalOut > 0) {
+      sumBox.className = 'alert-box alert-green';
+      sumBox.innerHTML = `<div style="line-height:1.5;">
+        <b>✔ ${dayLabel}:</b> खर्चा प्राप्ति <b>₹${kharchaIn.toLocaleString('en-IN')}</b> + फीस/अन्य <b>₹${feeOtherIn.toLocaleString('en-IN')}</b> = कुल आय <b style="color:var(--ok);">₹${totalIn.toLocaleString('en-IN')}</b><br>
+        <b>💸 आज का व्यय:</b> <b style="color:var(--danger);">₹${totalOut.toLocaleString('en-IN')}</b> &nbsp;|&nbsp; <b>🏦 शुद्ध बचत:</b> <b style="color:#6D28D9;">${netDay < 0 ? '−' : ''}₹${Math.abs(netDay).toLocaleString('en-IN')}</b>${promCnt ? ` | 🤝 आश्वासन: <b>${promCnt}</b>` : ''}
       </div>`;
+    } else {
+      sumBox.className = 'alert-box alert-blue';
+      sumBox.innerHTML = `<b>${dayLabel}:</b> अभी तक ₹0 आय व ₹0 व्यय दर्ज है। नीचे <b>🧾 खर्चा प्राप्ति</b>, <b>💵 फीस/आय</b> या <b>💸 आज का व्यय</b> भरें।`;
+    }
   }
 
-  // Tally Progress Bar (e.g. Goal ₹5,000 -> Allocated ₹3,000 -> Remaining ₹2,000)
+  // Tally Progress Bar (Goal -> Allocated -> Remaining)
   const progArea = document.getElementById('eihTallyProgressArea');
   const compBanner = document.getElementById('eihTallyCompleteBanner');
   if (progArea) {
     if (_eihTargetTotal > 0) {
       progArea.style.display = 'block';
-      const rem = Math.max(0, _eihTargetTotal - totalIn);
+      const rem = Math.max(0, Math.round((_eihTargetTotal - totalIn) * 100) / 100);
       const pct = Math.min(100, Math.round((totalIn / _eihTargetTotal) * 100));
       document.getElementById('eihTallyGoal').textContent = `₹${_eihTargetTotal.toLocaleString('en-IN')}`;
       document.getElementById('eihTallyAlloc').textContent = `₹${totalIn.toLocaleString('en-IN')}`;
@@ -13234,19 +12513,16 @@ function refreshEihUiState() {
       const bar = document.getElementById('eihTallyBarFill');
       if (bar) bar.style.width = `${pct}%`;
 
-      const amtInp = document.getElementById('eihIncAmtInput');
-      if (amtInp && !amtInp.value && rem > 0) amtInp.placeholder = `शेष मिलान राशि: ₹${rem}`;
-
       if (compBanner) {
         if (totalIn > _eihTargetTotal) {
-          const excess = totalIn - _eihTargetTotal;
+          const excess = Math.round((totalIn - _eihTargetTotal) * 100) / 100;
           compBanner.style.display = 'block';
           compBanner.className = 'alert-box alert-violet';
           compBanner.innerHTML = `<b>⚠ दर्ज आय लक्ष्य से ₹${excess.toLocaleString('en-IN')} अधिक है!</b> (दर्ज ₹${totalIn.toLocaleString('en-IN')} बनाम लक्ष्य ₹${_eihTargetTotal.toLocaleString('en-IN')})<br><div style="margin-top:6px; display:flex; gap:6px; flex-wrap:wrap;"><button type="button" class="btn btn-primary btn-sm" style="min-height:28px; padding:3px 9px; font-size:0.73rem;" onclick="setEihTargetToAlreadyRecorded()">✔ नया लक्ष्य ₹${totalIn.toLocaleString('en-IN')} स्वीकार करें</button><small style="align-self:center;">या नीचे प्रविष्टि ✏️ Edit / 🗑 Delete करें</small></div>`;
         } else if (rem === 0) {
           compBanner.style.display = 'block';
           compBanner.className = 'alert-box alert-green';
-          compBanner.innerHTML = `<b>✔ लक्ष्य ₹${_eihTargetTotal.toLocaleString('en-IN')} का 100% मिलान पूर्ण!</b><br><small>क्या आज का कोई खर्चा, आश्वासन या केस कार्यवाही/स्टेज दर्ज करना है? यदि नहीं, तो नीचे <b>"दैनिक मिलान पूर्ण करें व बंद करें"</b> दबाएँ।</small>`;
+          compBanner.innerHTML = `<b>✔ लक्ष्य ₹${_eihTargetTotal.toLocaleString('en-IN')} का 100% मिलान पूर्ण!</b>`;
           const chk = document.getElementById('eihFinalConfirmChk');
           if (chk) chk.checked = true;
         } else {
@@ -13259,46 +12535,45 @@ function refreshEihUiState() {
     }
   }
 
-  // Update Professional Confirmation Checkbox Label dynamically
   const cLbl = document.getElementById('eihFinalConfirmLabel');
   if (cLbl) {
     cLbl.innerHTML = totalIn > 0
-      ? `<b>मैं पुष्टि करता हूँ कि ${dayLabel} की संपूर्ण आय (₹${totalIn.toLocaleString('en-IN')}) दर्ज हो चुकी है — इसके अतिरिक्त कोई आय नहीं हुई।</b>`
-      : `<b>मैं पुष्टि करता हूँ कि ${dayLabel} को कोई व्यावसायिक आय प्राप्त नहीं हुई (₹0)।</b>`;
+      ? `<b>मैं पुष्टि करता हूँ कि ${dayLabel} की संपूर्ण आय (₹${totalIn.toLocaleString('en-IN')}) व व्यय (₹${totalOut.toLocaleString('en-IN')}) दर्ज हो चुके हैं।</b>`
+      : `<b>मैं पुष्टि करता हूँ कि ${dayLabel} को कोई आय प्राप्त नहीं हुई (₹0)।</b>`;
   }
 
-  // Live List in TWO SEPARATE COLUMNS: [1. 🧾 खर्चा प्राप्त व आय (INCOME)] vs [2. 💸 आज का व्यय (OUTFLOW)]
+  // SEPARATE 2-COLUMN LIVE LEDGER: LEFT = खर्चा प्राप्ति + फीस/आय (INCOME) | RIGHT = आज का व्यय (OUTFLOW)!
   const listBox = document.getElementById('eihDayEntriesList');
   if (listBox) {
     const incRows = [];
-    bd.expRecEntries.forEach(x => incRows.push(`<div class="v43-entry-row inc"><div style="flex:1; min-width:0;"><b>🧾 खर्चा प्राप्त: ${escapeHtml(x.title)}</b><br><small style="color:var(--muted);">${escapeHtml(x.head)}</small></div><div class="v43-entry-actions"><b style="color:var(--ok);">+₹${x.amt.toLocaleString('en-IN')}</b><button type="button" class="v44-mini-ico-btn" title="एडिट" onclick="openQuickMoneyEditModal('expense_rec', ${x.id})">✏️</button><button type="button" class="v44-mini-ico-btn del" title="डिलीट" onclick="deleteQuickMoneyEntry('expense_rec', ${x.id})">🗑</button></div></div>`));
-    bd.feeEntries.forEach(x => incRows.push(`<div class="v43-entry-row inc"><div style="flex:1; min-width:0;"><b>⚖️ फीस: ${escapeHtml(x.title)}</b> <small>(${escapeHtml(x.mode)})</small>${x.note ? '<br><small style="color:var(--muted);">' + escapeHtml(x.note) + '</small>' : ''}</div><div class="v43-entry-actions"><b style="color:var(--ok);">+₹${x.amt.toLocaleString('en-IN')}</b><button type="button" class="v44-mini-ico-btn" title="एडिट" onclick="openQuickMoneyEditModal('fee', ${x.feeId}, ${x.payIdx})">✏️</button><button type="button" class="v44-mini-ico-btn del" title="डिलीट" onclick="deleteQuickMoneyEntry('fee', ${x.feeId}, ${x.payIdx})">🗑</button></div></div>`));
+    bd.expRecEntries.forEach(x => incRows.push(`<div class="v43-entry-row inc"><div style="flex:1; min-width:0;"><b>🧾 खर्चा प्राप्ति: ${escapeHtml(x.title)}</b><br><small style="color:var(--muted);">${escapeHtml(x.head)}${x.mode ? ' • ' + escapeHtml(x.mode) : ''}</small></div><div class="v43-entry-actions"><b style="color:var(--ok);">+₹${x.amt.toLocaleString('en-IN')}</b><button type="button" class="v44-mini-ico-btn" title="एडिट" onclick="openQuickMoneyEditModal('expense_rec', ${x.id})">✏️</button><button type="button" class="v44-mini-ico-btn del" title="डिलीट" onclick="deleteQuickMoneyEntry('expense_rec', ${x.id})">🗑</button></div></div>`));
+    bd.feeEntries.forEach(x => incRows.push(`<div class="v43-entry-row inc"><div style="flex:1; min-width:0;"><b>💵 फीस: ${escapeHtml(x.title)}</b> <small>(${escapeHtml(x.mode)})</small>${x.note ? '<br><small style="color:var(--muted);">' + escapeHtml(x.note) + '</small>' : ''}</div><div class="v43-entry-actions"><b style="color:var(--ok);">+₹${x.amt.toLocaleString('en-IN')}</b><button type="button" class="v44-mini-ico-btn" title="एडिट" onclick="openQuickMoneyEditModal('fee', ${x.feeId}, ${x.payIdx})">✏️</button><button type="button" class="v44-mini-ico-btn del" title="डिलीट" onclick="deleteQuickMoneyEntry('fee', ${x.feeId}, ${x.payIdx})">🗑</button></div></div>`));
     bd.cbInEntries.forEach(x => incRows.push(`<div class="v43-entry-row inc"><div style="flex:1; min-width:0;"><b>💰 अन्य आय: ${escapeHtml(x.detail)}</b></div><div class="v43-entry-actions"><b style="color:var(--ok);">+₹${x.amt.toLocaleString('en-IN')}</b><button type="button" class="v44-mini-ico-btn" title="एडिट" onclick="openQuickMoneyEditModal('cb_in', ${x.id})">✏️</button><button type="button" class="v44-mini-ico-btn del" title="डिलीट" onclick="deleteQuickMoneyEntry('cb_in', ${x.id})">🗑</button></div></div>`));
 
     const outRows = [];
     bd.cbOutEntries.forEach(x => outRows.push(`<div class="v43-entry-row exp"><div style="flex:1; min-width:0;"><b>💸 व्यय: ${escapeHtml(x.detail)}</b></div><div class="v43-entry-actions"><b style="color:var(--danger);">−₹${x.amt.toLocaleString('en-IN')}</b><button type="button" class="v44-mini-ico-btn" title="एडिट" onclick="openQuickMoneyEditModal('cb_out', ${x.id})">✏️</button><button type="button" class="v44-mini-ico-btn del" title="डिलीट" onclick="deleteQuickMoneyEntry('cb_out', ${x.id})">🗑</button></div></div>`));
 
-    const otherRows = [];
-    bd.promEntries.forEach(p => otherRows.push(`<div class="v43-entry-row prom"><div style="flex:1; min-width:0;"><b>🤝 आश्वासन: ${escapeHtml(p.caseTitle || p.client)}</b><br><small style="color:var(--muted);">रिमाइंडर: ${niceDate(p.remindDate)}${p.note ? ' • ' + escapeHtml(p.note) : ''}</small></div><div class="v43-entry-actions"><b style="color:var(--accent);">₹${Number(p.amount).toLocaleString('en-IN')}</b><button type="button" class="v44-mini-ico-btn" title="एडिट" onclick="openQuickMoneyEditModal('promise', '${escapeHtml(p.id)}')">✏️</button><button type="button" class="v44-mini-ico-btn del" title="डिलीट" onclick="deleteQuickMoneyEntry('promise', '${escapeHtml(p.id)}')">🗑</button></div></div>`));
+    const extraRows = [];
+    bd.promEntries.forEach(p => extraRows.push(`<div class="v43-entry-row prom"><div style="flex:1; min-width:0;"><b>🤝 आश्वासन: ${escapeHtml(p.caseTitle || p.client)}</b><br><small style="color:var(--muted);">रिमाइंडर: ${niceDate(p.remindDate)}${p.note ? ' • ' + escapeHtml(p.note) : ''}</small></div><div class="v43-entry-actions"><b style="color:var(--accent);">₹${parseMoneyAmount(p.amount).toLocaleString('en-IN')}</b><button type="button" class="v44-mini-ico-btn" title="एडिट" onclick="openQuickMoneyEditModal('promise', '${escapeHtml(p.id)}')">✏️</button><button type="button" class="v44-mini-ico-btn del" title="डिलीट" onclick="deleteQuickMoneyEntry('promise', '${escapeHtml(p.id)}')">🗑</button></div></div>`));
     for (const c of tasks.filter(x => x && x.type === 'court' && Array.isArray(x.history))) {
       c.history.forEach((h, hIdx) => {
         if (h && h.date === iso && h.isProceeding) {
-          otherRows.push(`<div class="v43-entry-row" style="border-left:3.5px solid var(--primary);"><div style="flex:1; min-width:0;"><b>⚖️ कार्यवाही: ${escapeHtml(c.title)}</b><br><small style="color:var(--muted);">${escapeHtml(h.todayWork || h.orderSummary || '')}${h.stage ? ' • नई स्टेज: ' + escapeHtml(h.stage) : ''}${h.nextDate ? ' → ' + niceDate(h.nextDate) : ''}</small></div><div class="v43-entry-actions"><button type="button" class="v44-mini-ico-btn" title="एडिट" onclick="openCaseProceedingModal(${c.id}, ${hIdx})">✏️</button><button type="button" class="v44-mini-ico-btn del" title="डिलीट" onclick="deleteProceedingHistoryItem(${c.id}, ${hIdx})">🗑</button></div></div>`);
+          extraRows.push(`<div class="v43-entry-row" style="border-left:3.5px solid var(--primary);"><div style="flex:1; min-width:0;"><b>⚖️ कार्यवाही: ${escapeHtml(c.title)}</b><br><small style="color:var(--muted);">${escapeHtml(h.todayWork || h.orderSummary || '')}${h.stage ? ' • नई स्टेज: ' + escapeHtml(h.stage) : ''}${h.nextDate ? ' → ' + niceDate(h.nextDate) : ''}</small></div><div class="v43-entry-actions"><button type="button" class="v44-mini-ico-btn" title="एडिट" onclick="openCaseProceedingModal(${c.id}, ${hIdx})">✏️</button><button type="button" class="v44-mini-ico-btn del" title="डिलीट" onclick="deleteProceedingHistoryItem(${c.id}, ${hIdx})">🗑</button></div></div>`);
         }
       });
     }
 
-    if (incRows.length || outRows.length || otherRows.length) {
-      listBox.innerHTML = `<div class="eih-2col-ledger">
-        <div class="eih-col-card inc">
-          <div class="eih-col-hdr"><span>🟢 खर्चा प्राप्त व कुल आय (${incRows.length})</span><b style="color:var(--ok);">+₹${totalIn.toLocaleString('en-IN')}</b></div>
-          <div class="eih-col-body">${incRows.length ? incRows.join('') : '<div style="font-size:0.76rem; color:var(--muted); text-align:center; padding:8px 0;">अभी कोई आय दर्ज नहीं</div>'}</div>
+    if (incRows.length || outRows.length || extraRows.length) {
+      listBox.innerHTML = `<div class="eih-dual-ledger">
+        <div class="eih-col-box inc-col">
+          <div class="eih-col-hdr"><span style="color:var(--ok);">💰 आय (खर्चा प्राप्ति + फीस)</span><b style="color:var(--ok);">+₹${totalIn.toLocaleString('en-IN')}</b></div>
+          <div style="max-height:175px; overflow-y:auto;">${incRows.length ? incRows.join('') : '<div style="font-size:0.78rem; color:var(--muted);">कोई आय दर्ज नहीं</div>'}</div>
         </div>
-        <div class="eih-col-card out">
-          <div class="eih-col-hdr"><span>🔴 आज का व्यय (${outRows.length})</span><b style="color:var(--danger);">−₹${totalOut.toLocaleString('en-IN')}</b></div>
-          <div class="eih-col-body">${outRows.length ? outRows.join('') : '<div style="font-size:0.76rem; color:var(--muted); text-align:center; padding:8px 0;">आज कोई व्यय दर्ज नहीं</div>'}</div>
+        <div class="eih-col-box out-col">
+          <div class="eih-col-hdr"><span style="color:var(--danger);">💸 आज का व्यय (अलग कॉलम)</span><b style="color:var(--danger);">−₹${totalOut.toLocaleString('en-IN')}</b></div>
+          <div style="max-height:175px; overflow-y:auto;">${outRows.length ? outRows.join('') : '<div style="font-size:0.78rem; color:var(--muted);">कोई व्यय दर्ज नहीं</div>'}</div>
         </div>
-      </div>` + (otherRows.length ? `<div style="margin-top:8px;">${otherRows.join('')}</div>` : '');
+      </div>${extraRows.length ? `<div style="margin-top:8px;">${extraRows.join('')}</div>` : ''}`;
     } else {
       listBox.innerHTML = '';
     }
@@ -13306,11 +12581,54 @@ function refreshEihUiState() {
   renderEihProcDayChecklist();
 }
 
+function addEihKharchaPraptiItem() {
+  if (!acquireMoneyLock()) return;
+  const iso = _eihTargetDate || todayStr(0);
+  const selVal = document.getElementById('eihKhCaseSelect')?.value || '__MISC__';
+  const head = (document.getElementById('eihKhHeadInput')?.value || '').trim() || 'पेशी खर्चा प्राप्ति';
+  const amt = parseMoneyAmount(document.getElementById('eihKhAmtInput')?.value);
+  const mode = document.getElementById('eihKhModeSelect')?.value || 'Cash';
+  const miscDesc = (document.getElementById('eihKhMiscDesc')?.value || '').trim();
+
+  if (amt <= 0) { showToast('कृपया प्राप्त खर्चा राशि (₹) भरें।'); document.getElementById('eihKhAmtInput')?.focus(); return; }
+
+  let cObj = null;
+  if (selVal.startsWith('CASE:')) cObj = tasks.find(x => x.id === Number(selVal.slice(5))) || null;
+  if (!cObj && !miscDesc) {
+    showToast('कृपया पक्षकार / फुटकर कार्य का नाम लिखें।');
+    document.getElementById('eihKhMiscDesc')?.focus();
+    return;
+  }
+
+  hapticTap(14);
+  const labelName = cObj ? cObj.title : miscDesc;
+  expenseLedger.unshift({
+    id: Date.now(),
+    caseId: cObj ? cObj.id : null,
+    client: cObj ? cObj.title : 'Miscellaneous',
+    miscDetail: cObj ? '' : miscDesc,
+    phone: cObj ? (cObj.phone || '') : '',
+    head,
+    amount: amt,
+    date: iso,
+    recordedAt: new Date().toISOString(),
+    status: 'paid',
+    mode
+  });
+  storeSet('asr_v5_expenses', expenseLedger);
+  ['eihKhAmtInput', 'eihKhMiscDesc', 'eihKhCaseSearch'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  recordPrincipalAudit('finance', `दैनिक मिलान — खर्चा प्राप्ति (आय): ${labelName} — ${head} (+₹${amt}, ${mode})`, cObj ? cObj.id : null, labelName);
+  refreshAllAfterMoneyMutation();
+  autoSyncToCloud();
+  showToast(`✔ खर्चा प्राप्ति (दैनिक आय) +₹${amt.toLocaleString('en-IN')} दर्ज!`);
+}
+
 async function addEihIncomeItem() {
+  if (!acquireMoneyLock()) return;
   const iso = _eihTargetDate || todayStr(0);
   const selVal = document.getElementById('eihIncCaseSelect')?.value || '__MISC__';
   const head = document.getElementById('eihIncHeadSelect')?.value || 'fee';
-  const amt = Number(document.getElementById('eihIncAmtInput')?.value || 0);
+  const amt = parseMoneyAmount(document.getElementById('eihIncAmtInput')?.value);
   const mode = document.getElementById('eihIncModeSelect')?.value || 'Cash';
   const clientInp = (document.getElementById('eihIncClientInput')?.value || '').trim();
   const noteInp = (document.getElementById('eihIncNoteInput')?.value || '').trim();
@@ -13334,63 +12652,45 @@ async function addEihIncomeItem() {
     const existing = getFeesForCase(cObj);
     if (existing.length) {
       existing[0].caseId = cObj.id;
-      existing[0].receivedFee = Number(existing[0].receivedFee || 0) + amt;
-      existing[0].payments = existing[0].payments || [];
+      existing[0].payments = Array.isArray(existing[0].payments) ? existing[0].payments : [];
       existing[0].payments.push({ date: iso, recordedAt: new Date().toISOString(), amt, mode, note: noteInp || `दैनिक मिलान (${partyLabel})` });
+      existing[0].receivedFee = Math.round(existing[0].payments.reduce((s, p) => s + parseMoneyAmount(p.amt), 0) * 100) / 100;
+      if (parseMoneyAmount(existing[0].totalFee) < existing[0].receivedFee) existing[0].totalFee = existing[0].receivedFee;
     } else {
       feeLedger.unshift({
         id: Date.now(), caseId: cObj.id, client: cObj.title, miscDetail: '', phone: cObj.phone || '',
-        totalFee: amt, receivedFee: amt, date: iso, mode, note: noteInp || `दैनिक मिलान (${partyLabel})`,
+        totalFee: amt, receivedFee: amt, date: iso, recordedAt: new Date().toISOString(), mode, note: noteInp || `दैनिक मिलान (${partyLabel})`,
         payments: [{ date: iso, recordedAt: new Date().toISOString(), amt, mode, note: noteInp || `दैनिक मिलान (${partyLabel})` }]
       });
     }
     storeSet('asr_v5_fees', feeLedger);
     recordPrincipalAudit('finance', `दैनिक मिलान — फीस प्राप्त: ${cObj.title} (+₹${amt}, ${mode})`, cObj.id, cObj.title);
     syncFeeUpdateToClients(cObj.id, cObj.title, cObj.phone);
-  } else if (head === 'expense_rec') {
-    expenseLedger.unshift({
-      id: Date.now(), caseId: cObj ? cObj.id : null,
-      client: cObj ? cObj.title : 'Miscellaneous',
-      miscDetail: cObj ? '' : [miscDesc, clientInp].filter(Boolean).join(' — '),
-      phone: cObj ? (cObj.phone || '') : '',
-      head: noteInp || `केस खर्चा प्राप्ति (${mode})`,
-      amount: amt, date: iso, recordedAt: new Date().toISOString(), status: 'paid', mode
-    });
-    storeSet('asr_v5_expenses', expenseLedger);
-    recordPrincipalAudit('finance', `दैनिक मिलान — केस खर्चा प्राप्ति: ${labelName} (+₹${amt})`, cObj ? cObj.id : null, labelName);
-    autoSyncToCloud();
   } else {
     const titleStr = cObj
       ? `${cObj.title} — ${noteInp || 'चैंबर आय'} (${mode})`
       : `${miscDesc || 'विविध आय'}${clientInp ? ' — ' + clientInp : ''}${noteInp ? ' (' + noteInp + ')' : ''} (${mode})`;
     cashbook.unshift({
-      id: Date.now(), type: 'in', date: iso,
+      id: Date.now(), type: 'in', date: iso, recordedAt: new Date().toISOString(),
       caseId: cObj ? cObj.id : null, caseTitle: cObj ? cObj.title : '', client: partyLabel,
       title: titleStr, amount: amt
     });
     storeSet('asr_v8_cashbook', cashbook);
-    recordPrincipalAudit('finance', `दैनिक मिलान — आय दर्ज: ${titleStr} (+₹${amt})`, cObj ? cObj.id : null, labelName);
+    recordPrincipalAudit('finance', `दैनिक मिलान — अन्य आय दर्ज: ${titleStr} (+₹${amt})`, cObj ? cObj.id : null, labelName);
     autoSyncToCloud();
   }
 
-  // Clear inputs smoothly for next entry
   ['eihIncAmtInput', 'eihIncNoteInput', 'eihIncMiscDesc', 'eihIncCaseSearch'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
-  renderAccountsAll(); renderDashboard(); renderDiary();
-  refreshEihUiState();
-
-  const curTotal = Number(getDateMoneyBreakdown(iso).totalIn || 0);
-  if (_eihTargetTotal > 0 && curTotal >= _eihTargetTotal) {
-    showToast(`🎉 ₹${_eihTargetTotal.toLocaleString('en-IN')} का पूरा मिलान हो गया! कोई खर्चा/आश्वासन न हो तो अब बंद करें।`);
-  } else {
-    showToast(`✔ ₹${amt.toLocaleString('en-IN')} (${labelName}) दर्ज हो गया!`);
-  }
+  refreshAllAfterMoneyMutation();
+  showToast(`✔ ₹${amt.toLocaleString('en-IN')} (${labelName}) दर्ज हो गया!`);
 }
 
 function addEihExpenseItem() {
+  if (!acquireMoneyLock()) return;
   const iso = _eihTargetDate || todayStr(0);
   const selVal = document.getElementById('eihExpCaseSelect')?.value || '__OTHER_EXP__';
   const otherDesc = (document.getElementById('eihExpOtherDesc')?.value || '').trim();
-  const amt = Number(document.getElementById('eihExpAmtInput')?.value || 0);
+  const amt = parseMoneyAmount(document.getElementById('eihExpAmtInput')?.value);
   const note = (document.getElementById('eihExpNoteInput')?.value || '').trim();
 
   if (amt <= 0) { showToast('कृपया व्यय राशि (₹) भरें।'); document.getElementById('eihExpAmtInput')?.focus(); return; }
@@ -13398,7 +12698,7 @@ function addEihExpenseItem() {
   let cObj = null;
   if (selVal.startsWith('CASE:')) cObj = tasks.find(x => x.id === Number(selVal.slice(5))) || null;
   if (!cObj && !otherDesc) {
-    showToast('कृपया अन्य / कार्यालय व्यय का विवरण लिखें।');
+    showToast('कृपया आज के व्यय का विवरण लिखें।');
     document.getElementById('eihExpOtherDesc')?.focus();
     return;
   }
@@ -13409,17 +12709,16 @@ function addEihExpenseItem() {
     : `${otherDesc}${note ? ' (' + note + ')' : ''}`;
 
   cashbook.unshift({
-    id: Date.now() + 1, type: 'out', date: iso,
+    id: Date.now() + 1, type: 'out', date: iso, recordedAt: new Date().toISOString(),
     caseId: cObj ? cObj.id : null, caseTitle: cObj ? cObj.title : '',
     title: titleStr, amount: amt
   });
   storeSet('asr_v8_cashbook', cashbook);
   ['eihExpAmtInput', 'eihExpNoteInput', 'eihExpOtherDesc', 'eihExpCaseSearch'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
-  renderAccountsAll(); renderDashboard();
-  recordPrincipalAudit('finance', `दैनिक मिलान — व्यय दर्ज: ${titleStr} (−₹${amt})`, cObj ? cObj.id : null, cObj ? cObj.title : otherDesc);
+  recordPrincipalAudit('finance', `दैनिक मिलान — आज का व्यय दर्ज: ${titleStr} (−₹${amt})`, cObj ? cObj.id : null, cObj ? cObj.title : otherDesc);
+  refreshAllAfterMoneyMutation();
   autoSyncToCloud();
-  refreshEihUiState();
-  showToast(`✔ ₹${amt.toLocaleString('en-IN')} व्यय दर्ज हो गया!`);
+  showToast(`✔ आज का व्यय −₹${amt.toLocaleString('en-IN')} दर्ज हो गया!`);
 }
 
 function addEihFeePromise() {
@@ -13567,13 +12866,14 @@ function openEveningIncomeHoldModal(manual = false, forceDate = null, preselectC
     if (bTod) bTod.classList.toggle('active', _eihTargetDate === today);
   }
 
-  ['eihKhCaseSearch', 'eihKhAmtInput', 'eihKhMiscDesc', 'eihIncCaseSearch', 'eihExpCaseSearch', 'eihPromCaseSearch', 'eihIncAmtInput', 'eihIncNoteInput', 'eihIncMiscDesc', 'eihExpAmtInput', 'eihExpNoteInput', 'eihExpOtherDesc', 'eihPromAmtInput', 'eihPromNoteInput'].forEach(id => {
+  ['eihIncCaseSearch', 'eihExpCaseSearch', 'eihPromCaseSearch', 'eihIncAmtInput', 'eihIncNoteInput', 'eihIncMiscDesc', 'eihExpAmtInput', 'eihExpNoteInput', 'eihExpOtherDesc', 'eihPromAmtInput', 'eihPromNoteInput'].forEach(id => {
     const el = document.getElementById(id); if (el) el.value = '';
   });
 
-  switchEihWorkspaceTab('kharcha');
+  ['eihKhCaseSearch', 'eihKhAmtInput', 'eihKhMiscDesc'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  switchEihWorkspaceTab('kharcha_in');
   setEihPromReminderMode('next_hearing');
-  populateEihCaseDropdown('kharcha', preselectCaseId);
+  populateEihCaseDropdown('kharcha_in', preselectCaseId);
   populateEihCaseDropdown('income', preselectCaseId);
   populateEihCaseDropdown('expense', preselectCaseId);
   populateEihCaseDropdown('promise', preselectCaseId);
@@ -13763,46 +13063,49 @@ function openQuickMoneyEditModal(kind, id, payIdx = -1) {
     const p = (payIdx >= 0 && Array.isArray(f.payments) && f.payments[payIdx]) ? f.payments[payIdx] : null;
     hEl.textContent = '✏️ फीस प्रविष्टि एडिट करें';
     subEl.textContent = `मुकदमा / पक्षकार: ${f.miscDetail || f.client}`;
-    amtEl.value = p ? Number(p.amt || 0) : Number(f.receivedFee || 0);
+    amtEl.value = p ? parseMoneyAmount(p.amt) : parseMoneyAmount(f.receivedFee);
     dtEl.value = (p ? p.date : f.date) || todayStr(0);
     modeWrap.style.display = 'block';
     modeSel.value = (p ? p.mode : f.mode) || 'Cash';
     descEl.value = (p ? p.note : f.note) || '';
   } else if (kind === 'expense_rec') {
     const e = expenseLedger.find(x => Number(x.id) === Number(id)); if (!e) return;
-    hEl.textContent = '✏️ केस खर्चा प्राप्ति एडिट करें';
+    hEl.textContent = '✏️ खर्चा प्राप्ति (दैनिक आय) एडिट करें';
     subEl.textContent = `पक्षकार: ${e.miscDetail || e.client}`;
-    amtEl.value = Number(e.amount || 0);
+    amtEl.value = parseMoneyAmount(e.amount);
     dtEl.value = e.date || todayStr(0);
-    descLbl.textContent = 'खर्चा विवरण (Head)';
+    modeWrap.style.display = 'block';
+    modeSel.value = e.mode || 'Cash';
+    descLbl.textContent = 'खर्चा प्राप्ति विवरण (Head)';
     descEl.value = e.head || '';
   } else if (kind === 'cb_in' || kind === 'cb_out') {
     const c = cashbook.find(x => Number(x.id) === Number(id)); if (!c) return;
-    hEl.textContent = kind === 'cb_in' ? '✏️ चैंबर आय एडिट करें' : '✏️ चैंबर / मुकदमा व्यय एडिट करें';
-    subEl.textContent = c.caseTitle ? `मुकदमा: ${c.caseTitle}` : (kind === 'cb_in' ? 'चैंबर विविध आय' : 'कार्यालय / दैनिक व्यय');
-    amtEl.value = Number(c.amount || 0);
+    hEl.textContent = kind === 'cb_in' ? '✏️ अन्य चैंबर आय एडिट करें' : '✏️ आज / दफ़्तर व्यय एडिट करें';
+    subEl.textContent = c.caseTitle ? `मुकदमा: ${c.caseTitle}` : (kind === 'cb_in' ? 'अन्य विविध आय' : 'दफ़्तर / दैनिक व्यय');
+    amtEl.value = parseMoneyAmount(c.amount);
     dtEl.value = c.date || todayStr(0);
     descLbl.textContent = 'विवरण (Particulars)';
     descEl.value = c.title || '';
   } else if (kind === 'promise') {
     const p = (feePromises || []).find(x => String(x.id) === String(id)); if (!p) return;
-    hEl.textContent = '✏️ बकाया भुगतान आश्वासन एडिट करें';
-    subEl.textContent = p.caseTitle ? `मुकदमा: ${p.caseTitle}` : 'अन्य पक्षकार आश्वासन';
-    amtEl.value = Number(p.amount || 0);
-    dtLbl.textContent = 'रिमाइंडर तिथि (Remind Date)';
-    dtEl.value = p.remindDate || todayStr(3);
+    hEl.textContent = '✏️ बकाया आश्वासन एडिट करें';
+    subEl.textContent = p.caseTitle ? `मुकदमा: ${p.caseTitle}` : 'भुगतान आश्वासन';
+    amtEl.value = parseMoneyAmount(p.amount);
+    dtLbl.textContent = 'रिमाइंडर तिथि';
+    dtEl.value = p.remindDate || todayStr(0);
     cliWrap.style.display = 'block';
     cliEl.value = p.client || '';
-    descLbl.textContent = 'आश्वासन विवरण';
     descEl.value = p.note || '';
   }
   openModal('quickMoneyEditModal');
+  setTimeout(() => { try { amtEl.focus(); amtEl.select(); } catch (e) {} }, 60);
 }
 
 async function saveQuickMoneyEdit() {
   if (!_qmeCtx) return;
+  if (!acquireMoneyLock()) return;
   const { kind, id, payIdx } = _qmeCtx;
-  const newAmt = Number(document.getElementById('qmeAmtInput')?.value || 0);
+  const newAmt = parseMoneyAmount(document.getElementById('qmeAmtInput')?.value);
   const newDate = document.getElementById('qmeDateInput')?.value || todayStr(0);
   const newMode = document.getElementById('qmeModeSelect')?.value || 'Cash';
   const newDesc = (document.getElementById('qmeDescInput')?.value || '').trim();
@@ -13818,29 +13121,34 @@ async function saveQuickMoneyEdit() {
       f.payments[payIdx].date = newDate;
       f.payments[payIdx].mode = newMode;
       f.payments[payIdx].note = newDesc;
-      f.receivedFee = f.payments.reduce((s, p) => s + Number(p.amt || 0), 0);
-      if (Number(f.totalFee || 0) < f.receivedFee) f.totalFee = f.receivedFee;
     } else {
-      f.receivedFee = newAmt;
-      if (Number(f.totalFee || 0) < newAmt) f.totalFee = newAmt;
+      f.payments = [{ date: newDate, recordedAt: new Date().toISOString(), amt: newAmt, mode: newMode, note: newDesc || 'Fee Received' }];
       f.date = newDate;
       f.mode = newMode;
       f.note = newDesc;
     }
+    f.receivedFee = Math.round(f.payments.reduce((s, p) => s + parseMoneyAmount(p.amt), 0) * 100) / 100;
+    if (parseMoneyAmount(f.totalFee) < f.receivedFee) f.totalFee = f.receivedFee;
     storeSet('asr_v5_fees', feeLedger);
     recordPrincipalAudit('finance', `✏️ फीस प्रविष्टि एडिट की: ${f.client} → ₹${newAmt} (${niceDate(newDate)})`, f.caseId, f.client);
     closeModal('quickMoneyEditModal');
     refreshAllAfterMoneyMutation();
-    await syncFeeUpdateToClients(f.caseId, f.client, f.phone);
+    showToast(`✔ फीस अपडेट: ₹${newAmt.toLocaleString('en-IN')} तुरंत लागू!`);
+    syncFeeUpdateToClients(f.caseId, f.client, f.phone);
     return;
   } else if (kind === 'expense_rec') {
     const e = expenseLedger.find(x => Number(x.id) === Number(id)); if (!e) return;
-    e.amount = newAmt; e.date = newDate; if (newDesc) e.head = newDesc;
+    e.amount = newAmt;
+    e.date = newDate;
+    e.mode = newMode;
+    if (newDesc) e.head = newDesc;
     storeSet('asr_v5_expenses', expenseLedger);
-    recordPrincipalAudit('finance', `✏️ केस खर्चा प्राप्ति एडिट की: ${e.head} → ₹${newAmt}`, e.caseId, e.client);
+    recordPrincipalAudit('finance', `✏️ खर्चा प्राप्ति एडिट की: ${e.head} → ₹${newAmt}`, e.caseId, e.client);
   } else if (kind === 'cb_in' || kind === 'cb_out') {
     const c = cashbook.find(x => Number(x.id) === Number(id)); if (!c) return;
-    c.amount = newAmt; c.date = newDate; if (newDesc) c.title = newDesc;
+    c.amount = newAmt;
+    c.date = newDate;
+    if (newDesc) c.title = newDesc;
     storeSet('asr_v8_cashbook', cashbook);
     recordPrincipalAudit('finance', `✏️ कैशबुक प्रविष्टि एडिट की: ${c.title} → ₹${newAmt}`, c.caseId, c.caseTitle || c.title);
   } else if (kind === 'promise') {
@@ -13853,7 +13161,7 @@ async function saveQuickMoneyEdit() {
   closeModal('quickMoneyEditModal');
   refreshAllAfterMoneyMutation();
   autoSyncToCloud();
-  showToast('✔ प्रविष्टि सफलतापूर्वक अपडेट हो गई!');
+  showToast(`✔ प्रविष्टि ₹${newAmt.toLocaleString('en-IN')} तुरंत अपडेट हो गई!`);
 }
 
 async function deleteQuickMoneyEntry(kind, id, payIdx = -1) {
@@ -13863,15 +13171,15 @@ async function deleteQuickMoneyEntry(kind, id, payIdx = -1) {
     const f = feeLedger.find(x => Number(x.id) === Number(id)); if (!f) return;
     let removedAmt = 0;
     if (payIdx >= 0 && Array.isArray(f.payments) && f.payments[payIdx]) {
-      removedAmt = Number(f.payments[payIdx].amt || 0);
+      removedAmt = parseMoneyAmount(f.payments[payIdx].amt);
       f.payments.splice(payIdx, 1);
-      f.receivedFee = f.payments.reduce((s, p) => s + Number(p.amt || 0), 0);
-      if (f.payments.length === 0 && Number(f.totalFee || 0) === removedAmt) {
+      f.receivedFee = Math.round(f.payments.reduce((s, p) => s + parseMoneyAmount(p.amt), 0) * 100) / 100;
+      if (f.payments.length === 0 && parseMoneyAmount(f.totalFee) <= removedAmt) {
         softDeleteToTrash('fee', f);
         feeLedger = feeLedger.filter(x => Number(x.id) !== Number(id));
       }
     } else {
-      removedAmt = Number(f.receivedFee || 0);
+      removedAmt = parseMoneyAmount(f.receivedFee);
       softDeleteToTrash('fee', f);
       feeLedger = feeLedger.filter(x => Number(x.id) !== Number(id));
     }
@@ -13879,30 +13187,31 @@ async function deleteQuickMoneyEntry(kind, id, payIdx = -1) {
     recordPrincipalAudit('finance', `🗑 फीस प्रविष्टि डिलीट की: ${f.client} (−₹${removedAmt})`, f.caseId, f.client);
     closeModal('quickMoneyEditModal');
     refreshAllAfterMoneyMutation();
-    await syncFeeUpdateToClients(f.caseId, f.client, f.phone);
-    showToast(`🗑 ₹${removedAmt.toLocaleString('en-IN')} फीस प्रविष्टि हटा दी गई!`);
+    showToast(`🗑 ₹${removedAmt.toLocaleString('en-IN')} फीस प्रविष्टि तुरंत हटा दी गई!`);
+    syncFeeUpdateToClients(f.caseId, f.client, f.phone);
     return;
   } else if (kind === 'expense_rec') {
     const oldE = expenseLedger.find(x => Number(x.id) === Number(id));
     if (oldE) softDeleteToTrash('expense', oldE);
     expenseLedger = expenseLedger.filter(x => Number(x.id) !== Number(id));
     storeSet('asr_v5_expenses', expenseLedger);
-    if (oldE) recordPrincipalAudit('finance', `🗑 केस खर्चा प्राप्ति डिलीट की: ${oldE.head} (₹${oldE.amount})`, oldE.caseId, oldE.client);
+    recordPrincipalAudit('finance', `🗑 खर्चा प्राप्ति डिलीट की: ${oldE ? oldE.head : ''} (−₹${oldE ? oldE.amount : 0})`, oldE?.caseId, oldE?.client || '');
   } else if (kind === 'cb_in' || kind === 'cb_out') {
     const oldC = cashbook.find(x => Number(x.id) === Number(id));
     cashbook = cashbook.filter(x => Number(x.id) !== Number(id));
     storeSet('asr_v8_cashbook', cashbook);
-    if (oldC) recordPrincipalAudit('finance', `🗑 कैशबुक प्रविष्टि डिलीट की: ${oldC.title} (₹${oldC.amount})`, oldC.caseId, oldC.caseTitle || oldC.title);
+    recordPrincipalAudit('finance', `🗑 कैशबुक प्रविष्टि डिलीट की: ${oldC ? oldC.title : ''} (₹${oldC ? oldC.amount : 0})`, oldC?.caseId, oldC?.caseTitle || '');
   } else if (kind === 'promise') {
     const oldP = (feePromises || []).find(x => String(x.id) === String(id));
     feePromises = (feePromises || []).filter(x => String(x.id) !== String(id));
     storeSet('asr_v43_promises', feePromises);
-    if (oldP) recordPrincipalAudit('finance', `🗑 बकाया आश्वासन हटाया: ${oldP.caseTitle || oldP.client} (₹${oldP.amount})`, oldP.caseId, oldP.caseTitle || oldP.client);
+    recordPrincipalAudit('finance', `🗑 बकाया आश्वासन हटाया: ${oldP ? (oldP.caseTitle || oldP.client) : ''}`, oldP?.caseId, oldP?.caseTitle || '');
   }
+
   closeModal('quickMoneyEditModal');
   refreshAllAfterMoneyMutation();
   autoSyncToCloud();
-  showToast('🗑 प्रविष्टि हटा दी गई व टोटल अपडेट हो गया!');
+  showToast('🗑 प्रविष्टि तुरंत हटा दी गई!');
 }
 
 function deleteActiveQuickMoneyEntry() {
@@ -13910,10 +13219,18 @@ function deleteActiveQuickMoneyEntry() {
   deleteQuickMoneyEntry(_qmeCtx.kind, _qmeCtx.id, _qmeCtx.payIdx);
 }
 
+// 0ms INSTANT LIVE REFRESH ACROSS EVERY OPEN VIEW & MODAL (NEVER NEEDS CLOSE-AND-REOPEN!)
 function refreshAllAfterMoneyMutation() {
-  renderAccountsAll(); renderDashboard(); renderDiary(); refreshClientDropdowns();
+  reconcileLedgerIntegrity(false);
+  renderAccountsAll();
+  renderDashboard();
+  renderDiary();
+  refreshClientDropdowns();
+  if (document.getElementById('chamberCashDetailModal')?.classList.contains('open')) renderChamberCashDetailBody();
   if (document.getElementById('eveningIncomeHoldOverlay')?.classList.contains('open')) refreshEihUiState();
   if (document.getElementById('caseLedgerModal')?.classList.contains('open') && _activeCaseLedgerId) openCaseFinancialLedgerModal(_activeCaseLedgerId);
+  if (document.getElementById('analyticsModal')?.classList.contains('open')) renderAnalyticsModal();
+  if (document.getElementById('acc-sub-statement')?.style.display !== 'none') renderClientStatement();
 }
 
 // ==================== CASE PROCEEDING & STAGE PROGRESSION TIMELINE MODAL ====================
@@ -14374,6 +13691,8 @@ function bootAsrSmartJunior() {
   safeBootStep('updateTelemetryStrip', updateTelemetryStrip);
   safeBootStep('renderBackupStatus', renderBackupStatus);
   safeBootStep('refreshClientDropdowns', refreshClientDropdowns);
+  safeBootStep('reconcileLedgerIntegrity', () => reconcileLedgerIntegrity(true));
+  safeBootStep('attachNumberInputSafetyGuards', attachNumberInputSafetyGuards);
   safeBootStep('purgeExpiredTrash', purgeExpiredTrash);
   safeBootStep('hydrateGoogleDriveAndHoldInputs', hydrateGoogleDriveAndHoldInputs);
   safeBootStep('renderDashboard', renderDashboard);

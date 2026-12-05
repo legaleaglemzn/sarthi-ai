@@ -386,33 +386,89 @@
     <div class="footer-brand">Creation Of Rajvardhan And Associates</div>
   </section>
 
-  <!-- ==================== TAB 3: CHAMBER CASH, FEES & EXPENSE RECEIVED ==================== -->
+  <!-- ==================== TAB 3: CA-GRADE CHAMBER ACCOUNTS, KHARCHA PRAPTI & FEES ==================== -->
   <section id="tab-accounts" class="tab-panel">
     <div id="lastReceiptBox"></div>
 
-    <div class="kpi-grid">
-      <div class="kpi-box tilt-3d" data-perm-any="view_fees,view_expenses,view_cashbook" onclick="openChamberCashDetailModal('all')" style="padding:15px;">
-        <div class="kpi-label"><span>Chamber Cash (शुद्ध आय)</span><span class="pill-tag saved" style="font-size:0.68rem; padding:2px 7px;">क्लिक करें ↗</span></div>
-        <div class="kpi-val" id="statChamberCash" style="font-size:1.38rem; color:var(--ok);">₹0</div>
-        <div class="kpi-sub" id="statChamberCashSub">खर्चा प्राप्त + फीस + अन्य − व्यय</div>
+    <!-- EXECUTIVE CA-GRADE PERIOD & MONTH-WISE CHAMBER ACCOUNTING DASHBOARD -->
+    <div class="card" id="caAccountsDashCard">
+      <div class="card-head" style="margin-bottom:8px;">
+        <div>
+          <h2 style="margin-bottom:2px;">📊 चैंबर CA अकाउंट्स व आय-व्यय खाता <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('fees_accounts')" title="यह क्या है?">!</button></h2>
+          <div id="caPeriodSubtitle" style="font-size:0.76rem; color:var(--primary); font-weight:800;">खर्चा प्राप्ति + फीस + अन्य आय = कुल चैंबर आय | − दफ़्तर व्यय = शुद्ध बचत</div>
+        </div>
+        <div style="display:flex; gap:5px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" style="min-height:30px; padding:4px 9px; font-size:0.74rem;" onclick="openEveningIncomeHoldModal(true)">+ आज का हिसाब</button>
+          <button type="button" class="btn btn-outline btn-sm" style="min-height:30px; padding:4px 9px; font-size:0.74rem;" onclick="exportCaPeriodCSV()">⬇ CSV</button>
+        </div>
       </div>
-      <div class="kpi-box tilt-3d" data-perm="view_expenses" onclick="openChamberCashDetailModal('expense_rec')" style="padding:15px;">
-        <div class="kpi-label"><span>खर्चा प्राप्त (दैनिक आय)</span><span class="pill-tag saved" style="font-size:0.68rem; padding:2px 7px;">आय में शामिल ↗</span></div>
-        <div class="kpi-val" id="statExpRec" style="font-size:1.38rem; color:var(--ok);">₹0</div>
-        <div class="kpi-sub" id="statExpSub">क्लाइंट खर्चा — दैनिक चैंबर आय</div>
+
+      <!-- 6-PERIOD SWITCHER: TODAY | THIS WEEK | MONTHLY | MONTH-BY-MONTH | FINANCIAL YEAR | ALL TIME -->
+      <div class="ca-period-bar no-print" id="caPeriodBar">
+        <button type="button" class="ca-period-btn active" data-p="today" onclick="setCaPeriod('today')">📅 आज</button>
+        <button type="button" class="ca-period-btn" data-p="week" onclick="setCaPeriod('week')">📆 7 दिन</button>
+        <button type="button" class="ca-period-btn" data-p="month" onclick="setCaPeriod('month')">🗓 इस माह</button>
+        <button type="button" class="ca-period-btn" data-p="monthly_table" onclick="setCaPeriod('monthly_table')">📊 माह-वार</button>
+        <button type="button" class="ca-period-btn" data-p="fy" onclick="setCaPeriod('fy')">🏛 वित्तीय वर्ष</button>
+        <button type="button" class="ca-period-btn" data-p="all" onclick="setCaPeriod('all')">♾ संपूर्ण</button>
+      </div>
+
+      <!-- CONTEXTUAL MONTH / FINANCIAL YEAR PICKER -->
+      <div id="caPeriodPickerRow" class="row no-print" style="display:none; margin-bottom:9px; align-items:center;">
+        <div id="caMonthPickerWrap" style="display:none;">
+          <label style="margin-bottom:3px;">महीना चुनें (Select Month):</label>
+          <input type="month" id="caMonthInput" onchange="renderCaAccountsDashboard()" style="margin:0; padding:7px 10px;" />
+        </div>
+        <div id="caFyPickerWrap" style="display:none;">
+          <label style="margin-bottom:3px;">वित्तीय वर्ष चुनें (Indian Financial Year: 1 अप्रैल – 31 मार्च):</label>
+          <select id="caFySelect" onchange="renderCaAccountsDashboard()" style="margin:0; padding:8px 10px;"></select>
+        </div>
+      </div>
+
+      <!-- 4 CLICKABLE CA KPI CARDS FOR SELECTED PERIOD -->
+      <div class="ca-kpi-grid" id="caKpiGrid">
+        <div class="ca-kpi-card ca-inc" onclick="openCaPeriodLedger('income')">
+          <div class="ca-kpi-lbl"><span>💰 कुल चैंबर आय</span><span>↗</span></div>
+          <div class="ca-kpi-val" id="caValTotalIncome" style="color:var(--ok);">₹0</div>
+          <div class="ca-kpi-sub" id="caSubTotalIncome">खर्चा प्राप्ति + फीस + अन्य</div>
+        </div>
+        <div class="ca-kpi-card ca-kharcha" onclick="openCaPeriodLedger('expense_rec')">
+          <div class="ca-kpi-lbl"><span>🧾 खर्चा प्राप्ति (दैनिक आय)</span><span>↗</span></div>
+          <div class="ca-kpi-val" id="caValKharchaIn" style="color:var(--primary);">₹0</div>
+          <div class="ca-kpi-sub" id="caSubKharchaIn">हाजिरी / नकल / ड्राफ्टिंग</div>
+        </div>
+        <div class="ca-kpi-card ca-out" onclick="openCaPeriodLedger('out')">
+          <div class="ca-kpi-lbl"><span>💸 कुल व्यय (दफ़्तर खर्चा)</span><span>↗</span></div>
+          <div class="ca-kpi-val" id="caValOutflow" style="color:var(--danger);">₹0</div>
+          <div class="ca-kpi-sub" id="caSubOutflow">चैंबर से बाहर गया व्यय</div>
+        </div>
+        <div class="ca-kpi-card ca-net" onclick="openCaPeriodLedger('all')">
+          <div class="ca-kpi-lbl"><span>🏦 शुद्ध बचत (Net Cash)</span><span>↗</span></div>
+          <div class="ca-kpi-val" id="caValNetCash" style="color:#6D28D9;">₹0</div>
+          <div class="ca-kpi-sub" id="caSubNetCash">कुल आय − कुल व्यय</div>
+        </div>
+      </div>
+
+      <!-- MONTH-BY-MONTH CA REGISTER (SHOWN IN 'माह-वार' & 'वित्तीय वर्ष' MODES) -->
+      <div id="caMonthlyRegisterBox" style="display:none;"></div>
+
+      <!-- QUICK BAR: OPEN FULL PERIOD LEDGER -->
+      <div class="row no-print" style="margin-top:4px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="openCaPeriodLedger('all')">📋 इस अवधि का पूरा खाता देखें व एडिट करें</button>
+        <button type="button" class="btn btn-soft btn-sm" style="flex:0.7;" onclick="openChamberCashDetailModal('all')">♾ संपूर्ण खाता</button>
       </div>
     </div>
 
     <div class="card">
       <div class="seg-bar">
-        <button class="seg-btn active" id="segFeesBtn" data-perm="view_fees" onclick="switchAccountSub('fees', this)">फीस</button>
-        <button class="seg-btn" id="segExpBtn" data-perm="view_expenses" onclick="switchAccountSub('expenses', this)">खर्चा प्राप्त (आय)</button>
-        <button class="seg-btn" id="segIncBtn" data-perm="view_cashbook" onclick="switchAccountSub('income', this)">चैंबर कैश</button>
-        <button class="seg-btn" id="segStmtBtn" data-perm-any="view_fees,view_expenses" onclick="switchAccountSub('statement', this)">स्टेटमेंट</button>
+        <button class="seg-btn active" id="segExpBtn" data-perm="view_expenses" onclick="switchAccountSub('expenses', this)">🧾 खर्चा प्राप्ति (आय)</button>
+        <button class="seg-btn" id="segFeesBtn" data-perm="view_fees" onclick="switchAccountSub('fees', this)">💵 फीस प्राप्ति</button>
+        <button class="seg-btn" id="segIncBtn" data-perm="view_cashbook" onclick="switchAccountSub('income', this)">💸 दफ़्तर व्यय / अन्य</button>
+        <button class="seg-btn" id="segStmtBtn" data-perm-any="view_fees,view_expenses" onclick="switchAccountSub('statement', this)">📄 Statement</button>
       </div>
 
       <!-- PART A: RECORD CLIENT FEE -->
-      <div id="acc-sub-fees">
+      <div id="acc-sub-fees" style="display:none;">
         <div id="feeAddFormWrap" data-perm="act_add_fee">
         <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M16 12h5.5"/><circle cx="16.5" cy="12" r="1"/></svg> Record Client Fee (क्लाइंट फीस) <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('fees_accounts')" title="यह क्या है?">!</button></h2></div>
         <label>मुकदमा / क्लाइंट खोजें (Search Case / Client)</label>
@@ -474,9 +530,9 @@
       </div>
 
       <!-- PART B: RECORD EXPENSE RECEIVED (एक्सपेंस प्राप्त) -->
-      <div id="acc-sub-expenses" style="display:none;">
+      <div id="acc-sub-expenses">
         <div id="expAddFormWrap" data-perm="act_manage_expense">
-        <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M5 2.5h14v19l-2.5-1.8L14 21.5l-2-1.8-2 1.8-2.5-1.8L5 21.5v-19z"/><path d="M8.5 8h7"/><path d="M8.5 12h7"/><path d="M8.5 16h4"/></svg> खर्चा प्राप्त दर्ज करें — दैनिक चैंबर आय (Expense Rec.)</h2></div>
+        <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M5 2.5h14v19l-2.5-1.8L14 21.5l-2-1.8-2 1.8-2.5-1.8L5 21.5v-19z"/><path d="M8.5 8h7"/><path d="M8.5 12h7"/><path d="M8.5 16h4"/></svg> खर्चा प्राप्ति दर्ज करें (दैनिक चैंबर आय — हाजिरी / नकल / ड्राफ्टिंग)</h2></div>
         <label>मुकदमा / क्लाइंट खोजें (तुरंत सर्च करें)</label>
         <div class="acc-search-filter">
           <svg class="ico-svg sm" style="color:var(--primary);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="M20 20l-3.8-3.8"/></svg>
@@ -501,8 +557,7 @@
 
         <label>Expense Received Type (प्राप्त खर्चे का प्रकार)</label>
         <div class="chips" id="expPresetChips">
-          <button type="button" class="chip active-filter" onclick="pickExpType('तारीख खर्चा (Date Expense)', this)">तारीख खर्चा</button>
-          <button type="button" class="chip" onclick="pickExpType('हाजिरी माफी (Haziri Mafi)', this)">हाजिरी माफी</button>
+          <button type="button" class="chip active-filter" onclick="pickExpType('हाजिरी माफी (Haziri Mafi)', this)">हाजिरी माफी</button>
           <button type="button" class="chip" onclick="pickExpType('ड्राफ्टिंग शुल्क (Drafting Fee)', this)">ड्राफ्टिंग शुल्क</button>
           <button type="button" class="chip" onclick="pickExpType('नकल शुल्क (Copying/Nakal)', this)">नकल शुल्क</button>
           <button type="button" class="chip" onclick="pickExpType('कोर्ट फीस / स्टाम्प (Court Fee)', this)">कोर्ट फीस / स्टाम्प</button>
@@ -511,7 +566,7 @@
         </div>
 
         <label>Expense Received Detail / विवरण</label>
-        <input type="text" id="expHead" value="तारीख खर्चा (Date Expense)" placeholder="प्राप्त खर्चे का विवरण लिखें" />
+        <input type="text" id="expHead" value="हाजिरी माफी (Haziri Mafi)" placeholder="प्राप्त खर्चे का विवरण लिखें" />
 
         <div class="row">
           <div><label>Amount Received / प्राप्त राशि (₹)</label><input type="number" id="expAmt" placeholder="200" /></div>
@@ -521,21 +576,21 @@
           <div><label>Status</label><select id="expStatus"><option value="paid" selected>Expense Received (एक्सपेंस प्राप्त)</option><option value="due">Pending / बकाया</option></select></div>
           <div><label>Client WhatsApp (Optional)</label><input type="tel" id="expPhone" placeholder="98XXXXXXXX" /></div>
         </div>
-        <button class="btn btn-primary btn-full" onclick="addExpenseEntry()"><svg class="ico-svg sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Save Expense Received</button>
+        <button class="btn btn-primary btn-full" onclick="addExpenseEntry()"><svg class="ico-svg sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> ✔ खर्चा प्राप्ति (आय) सेव करें</button>
 
         </div>
         <hr style="border:none; border-top:1px solid var(--border); margin:20px 0;" />
-        <div class="card-head"><h2>Date-Wise Expense Received Ledger</h2></div>
+        <div class="card-head"><h2>तिथिवार खर्चा प्राप्ति खाता (दैनिक आय रजिस्टर)</h2></div>
         <div id="expenseListBox"></div>
       </div>
 
       <!-- PART C: CHAMBER CASHBOOK -->
       <div id="acc-sub-income" style="display:none;">
-        <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M16 12h5.5"/><circle cx="16.5" cy="12" r="1"/></svg> Chamber Income &amp; Office Expense</h2></div>
+        <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M16 12h5.5"/><circle cx="16.5" cy="12" r="1"/></svg> दफ़्तर व्यय (Outflow) व अन्य विविध चैंबर आय</h2></div>
         <p class="sub-note">दैनिक आमदनी और दफ़्तर के खर्चे (किराया, बिजली, क्लर्क, स्टेशनरी) का अलग हिसाब रखें।</p>
         <div class="kpi-grid" style="margin-bottom:12px;">
-          <div class="kpi-box" style="padding:13px; cursor:pointer;" onclick="openChamberCashDetailModal('income')"><div class="kpi-label"><span>कुल आय (खर्चा प्राप्त+फीस+अन्य)</span><small style="color:var(--primary);">विवरण ↗</small></div><div class="kpi-val" id="cbTotalIn" style="font-size:1.3rem; color:var(--ok);">₹0</div></div>
-          <div class="kpi-box" style="padding:13px; cursor:pointer;" onclick="openChamberCashDetailModal('out')"><div class="kpi-label"><span>आज / कुल व्यय (दफ़्तर खर्च)</span><small style="color:var(--danger);">विवरण ↗</small></div><div class="kpi-val" id="cbTotalOut" style="font-size:1.3rem; color:var(--danger);">₹0</div></div>
+          <div class="kpi-box" style="padding:13px; cursor:pointer;" onclick="openChamberCashDetailModal('income')"><div class="kpi-label"><span>कुल आय (Total Income)</span><small style="color:var(--primary);">विवरण ↗</small></div><div class="kpi-val" id="cbTotalIn" style="font-size:1.3rem; color:var(--ok);">₹0</div></div>
+          <div class="kpi-box" style="padding:13px; cursor:pointer;" onclick="openChamberCashDetailModal('out')"><div class="kpi-label"><span>दफ़्तर / केस व्यय</span><small style="color:var(--danger);">विवरण ↗</small></div><div class="kpi-val" id="cbTotalOut" style="font-size:1.3rem; color:var(--danger);">₹0</div></div>
         </div>
         <div class="row" style="margin-bottom:10px;">
           <button type="button" class="btn btn-outline btn-sm" onclick="openChamberCashDetailModal('all')">📊 पूरा डेट-डे-टाइम खाता देखें</button>
@@ -543,7 +598,7 @@
         </div>
         <div id="cbAddFormWrap" data-perm="act_manage_cashbook">
         <div class="row">
-          <div><label>Entry Type</label><select id="cbType"><option value="in">Income Received (आमदनी)</option><option value="out">Office Expense (दफ़्तर खर्चा)</option></select></div>
+          <div><label>Entry Type</label><select id="cbType"><option value="out" selected>चैंबर / दफ़्तर व्यय (पैसा बाहर गया)</option><option value="in">अन्य / परामर्श आय (पैसा अंदर आया)</option></select></div>
           <div><label>Date</label><input type="date" id="cbDate" /></div>
         </div>
         <div class="row">
@@ -695,7 +750,7 @@
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v46.0</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v46.0 CA-Accounts</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -1140,7 +1195,7 @@
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Local Senior Engine v46: ON</span>
+      <span id="aiBrainBadge">⚡ Local Senior Engine v45: ON</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -1871,45 +1926,45 @@
       </div>
     </div>
 
-    <!-- 5-TAB COMPLETE DAILY CLOSING WORKSPACE: KHARCHA RECEIVED (INCOME) | FEES/OTHER | TODAY'S OUTFLOW EXPENSE | PROMISE | PROCEEDINGS -->
+    <!-- 5-TAB COMPLETE CA DAILY CLOSING WORKSPACE: खर्चा प्राप्ति (आय) | फीस/आय | आज का व्यय | आश्वासन | कार्यवाही -->
     <div class="seg-bar v46-5tab-bar" style="margin-bottom:10px;">
-      <button type="button" class="seg-btn active" id="eihTabKharchaBtn" onclick="switchEihWorkspaceTab('kharcha')">🧾 खर्चा प्राप्त</button>
-      <button type="button" class="seg-btn" id="eihTabIncBtn" onclick="switchEihWorkspaceTab('income')">💰 फीस/अन्य</button>
+      <button type="button" class="seg-btn active" id="eihTabKharchaBtn" onclick="switchEihWorkspaceTab('kharcha_in')">🧾 खर्चा प्राप्ति</button>
+      <button type="button" class="seg-btn" id="eihTabIncBtn" onclick="switchEihWorkspaceTab('income')">💵 फीस / आय</button>
       <button type="button" class="seg-btn" id="eihTabExpBtn" onclick="switchEihWorkspaceTab('expense')">💸 आज का व्यय</button>
       <button type="button" class="seg-btn" id="eihTabPromBtn" onclick="switchEihWorkspaceTab('promise')">🤝 आश्वासन</button>
       <button type="button" class="seg-btn" id="eihTabProcBtn" onclick="switchEihWorkspaceTab('proceeding')">⚖️ कार्यवाही</button>
     </div>
 
-    <!-- TAB 1: DEDICATED KHARCHA RECEIVED (क्लाइंट से खर्चा प्राप्ति = दैनिक चैंबर आय!) -->
-    <div id="eihPaneKharcha" class="v43-pane" style="border-color:rgba(5,150,105,0.35);">
-      <div style="font-size:0.77rem; font-weight:800; color:var(--ok-text); background:var(--ok-bg); padding:6px 9px; border-radius:9px; margin-bottom:8px;">🧾 क्लाइंट से प्राप्त खर्चा (तारीख / हाजिरी / नकल / ड्राफ्टिंग) — यह सीधे आपकी दैनिक चैंबर आय में जुड़ेगा।</div>
+    <!-- TAB 1 (DEFAULT): KHARCHA PRAPTI — CLIENT EXPENSE RECEIVED (TRUE DAILY CHAMBER INCOME!) -->
+    <div id="eihPaneKharcha" class="v43-pane">
+      <div style="font-size:0.78rem; color:var(--ok-text); background:var(--ok-bg); padding:6px 9px; border-radius:9px; font-weight:700; margin-bottom:8px;">
+        ✔ मुवक्किल से वसूला गया खर्चा (हाजिरी माफी, नकल, ड्राफ्टिंग, तलबाना आदि) सीधे आपकी <b>कुल दैनिक आय</b> में जुड़ेगा।
+      </div>
       <div class="acc-search-filter" style="margin-bottom:7px;">
         <svg class="ico-svg sm" style="color:var(--primary);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="M20 20l-3.8-3.8"/></svg>
-        <input type="search" id="eihKhCaseSearch" autocomplete="off" placeholder="🔍 मुकदमा, केस नं. या पक्षकार खोजें (आज के केस सबसे ऊपर)..." oninput="populateEihCaseDropdown('kharcha')" />
+        <input type="search" id="eihKhCaseSearch" autocomplete="off" placeholder="🔍 मुकदमा, केस नं. या पक्षकार खोजें (आज के केस सबसे ऊपर)..." oninput="populateEihCaseDropdown('kharcha_in')" />
       </div>
-      <label>मुकदमा / पक्षकार चुनें:</label>
+      <label>मुकदमा / पक्षकार चुनें (आज की पेशी वाले सबसे ऊपर):</label>
       <select id="eihKhCaseSelect" onchange="onEihKhCaseChange()" style="margin-bottom:8px;"></select>
 
-      <div id="eihKhMiscBox" class="misc-box" style="margin:0 0 8px; padding:9px 10px 2px;">
+      <div id="eihKhMiscBox" class="misc-box" style="margin:0 0 8px; padding:9px 11px 2px;">
         <div class="misc-box-title">फुटकर / अन्य पक्षकार विवरण</div>
-        <input type="text" id="eihKhMiscDesc" class="smart-type" placeholder="जैसे: श्री रमेश — प्रार्थना पत्र / शपथ-पत्र / सलाह खर्चा" style="margin-bottom:7px; padding:8px 10px; font-size:0.86rem;" />
+        <input type="text" id="eihKhMiscDesc" class="smart-type" placeholder="व्यक्ति / कार्य का नाम (जैसे: रमेश जी — प्रार्थना पत्र)" style="margin-bottom:7px; padding:8px 10px; font-size:0.85rem;" />
       </div>
 
-      <label>खर्चा प्राप्ति का प्रकार (1-टैप चुनें):</label>
+      <label>खर्चा प्राप्ति का प्रकार चुनें:</label>
       <div class="chips" style="margin:0 0 7px;">
-        <button type="button" class="chip" onclick="document.getElementById('eihKhHeadInput').value='तारीख खर्चा'">तारीख खर्चा</button>
         <button type="button" class="chip" onclick="document.getElementById('eihKhHeadInput').value='हाजिरी माफी'">हाजिरी माफी</button>
-        <button type="button" class="chip" onclick="document.getElementById('eihKhHeadInput').value='ड्राफ्टिंग / प्रार्थना पत्र'">ड्राफ्टिंग/अर्जी</button>
-        <button type="button" class="chip" onclick="document.getElementById('eihKhHeadInput').value='नकल / मुआयना'">नकल/मुआयना</button>
-        <button type="button" class="chip" onclick="document.getElementById('eihKhHeadInput').value='कोर्ट टिकट / तलबाना'">टिकट/तलबाना</button>
-        <button type="button" class="chip" onclick="document.getElementById('eihKhHeadInput').value='जमानत / बहस खर्चा'">जमानत/बहस</button>
+        <button type="button" class="chip" onclick="document.getElementById('eihKhHeadInput').value='ड्राफ्टिंग शुल्क'">ड्राफ्टिंग</button>
+        <button type="button" class="chip" onclick="document.getElementById('eihKhHeadInput').value='नकल शुल्क'">नकल शुल्क</button>
+        <button type="button" class="chip" onclick="document.getElementById('eihKhHeadInput').value='तलबाना / समन'">तलबाना</button>
+        <button type="button" class="chip" onclick="document.getElementById('eihKhHeadInput').value='कोर्ट फीस / स्टाम्प'">स्टाम्प/कोर्ट फीस</button>
+        <button type="button" class="chip" onclick="document.getElementById('eihKhHeadInput').value='पेशी खर्चा प्राप्ति'">पेशी खर्चा</button>
       </div>
+      <input type="text" id="eihKhHeadInput" value="पेशी खर्चा प्राप्ति" placeholder="खर्चा प्राप्ति का विवरण लिखें" style="margin-bottom:8px; padding:8px 10px; font-size:0.85rem;" />
+
       <div class="row">
-        <div><label>खर्चा विवरण *</label><input type="text" id="eihKhHeadInput" value="तारीख खर्चा" placeholder="जैसे: तारीख खर्चा / हाजिरी माफी" style="margin-bottom:8px; padding:8px 10px; font-size:0.86rem;" /></div>
-        <div><label>पक्षकार नाम</label><input type="text" id="eihKhClientInput" class="smart-type" placeholder="पक्षकार का नाम" style="margin-bottom:8px; padding:8px 10px; font-size:0.86rem;" /></div>
-      </div>
-      <div class="row">
-        <div><label>प्राप्त राशि (₹) *</label><input type="number" id="eihKhAmtInput" placeholder="जैसे: 500" style="margin-bottom:8px; padding:8px 10px; font-size:0.92rem; font-weight:800;" /></div>
+        <div><label>प्राप्त खर्चा राशि (₹) *</label><input type="number" inputmode="numeric" id="eihKhAmtInput" placeholder="जैसे: 500" style="margin-bottom:8px; padding:8px 10px; font-size:0.92rem; font-weight:800;" /></div>
         <div><label>भुगतान माध्यम</label>
           <select id="eihKhModeSelect" style="margin-bottom:8px; padding:8px 10px; font-size:0.85rem;">
             <option value="Cash">Cash (नकद)</option>
@@ -1918,7 +1973,7 @@
           </select>
         </div>
       </div>
-      <button type="button" class="btn btn-primary btn-full btn-sm" onclick="addEihKharchaReceivedItem()">✔ खर्चा प्राप्त (आय) जोड़ें (+₹)</button>
+      <button type="button" class="btn btn-primary btn-full btn-sm" onclick="addEihKharchaPraptiItem()">✔ खर्चा प्राप्ति (दैनिक आय) जोड़ें</button>
     </div>
 
     <!-- TAB 2: FEE / OTHER CHAMBER INCOME ENTRY -->
@@ -1940,13 +1995,12 @@
         <div><label>मद (Head)</label>
           <select id="eihIncHeadSelect" style="margin-bottom:8px; padding:8px 10px; font-size:0.85rem;">
             <option value="fee">मुकदमा फीस (Professional Fee)</option>
-            <option value="expense_rec">केस खर्चा प्राप्ति (हाजिरी/नकल)</option>
-            <option value="cashbook">परामर्श / विविध आय (Chamber Income)</option>
+            <option value="cashbook">परामर्श / विविध आय (Other Income)</option>
           </select>
         </div>
       </div>
       <div class="row">
-        <div><label>प्राप्त राशि (₹) *</label><input type="number" id="eihIncAmtInput" placeholder="जैसे: 2000" style="margin-bottom:8px; padding:8px 10px; font-size:0.90rem; font-weight:800;" /></div>
+        <div><label>प्राप्त राशि (₹) *</label><input type="number" inputmode="numeric" id="eihIncAmtInput" placeholder="जैसे: 2000" style="margin-bottom:8px; padding:8px 10px; font-size:0.90rem; font-weight:800;" /></div>
         <div><label>भुगतान माध्यम</label>
           <select id="eihIncModeSelect" style="margin-bottom:8px; padding:8px 10px; font-size:0.85rem;">
             <option value="Cash">Cash (नकद)</option>
@@ -1957,21 +2011,23 @@
         </div>
       </div>
       <input type="text" id="eihIncNoteInput" placeholder="संक्षिप्त टिप्पणी (वैकल्पिक — जैसे: जमानत किश्त / बहस शुल्क)" style="margin-bottom:9px; padding:8px 10px; font-size:0.84rem;" />
-      <button type="button" class="btn btn-primary btn-full btn-sm" onclick="addEihIncomeItem()">+ यह आय प्रविष्टि जोड़ें (Add Income)</button>
+      <button type="button" class="btn btn-primary btn-full btn-sm" onclick="addEihIncomeItem()">+ फीस / अन्य आय जोड़ें</button>
     </div>
 
-    <!-- TAB 2: ITEMIZED EXPENSE ENTRY (SEARCH + CASE OR OFFICE EXPENSE) -->
+    <!-- TAB 3: TODAY'S ACTUAL OUTFLOW / CHAMBER EXPENSE (अलग कॉलम — आज का व्यय) -->
     <div id="eihPaneExpense" class="v43-pane" style="display:none;">
+      <div style="font-size:0.78rem; color:var(--err-text); background:var(--err-bg); padding:6px 9px; border-radius:9px; font-weight:700; margin-bottom:8px;">
+        📤 यहाँ केवल वही पैसा भरें जो <b>आपकी जेब / चैंबर से खर्च हुआ (व्यय)</b> — यह कुल आय से घटकर शुद्ध बचत दिखाएगा।
+      </div>
       <div class="acc-search-filter" style="margin-bottom:7px;">
         <svg class="ico-svg sm" style="color:var(--primary);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="M20 20l-3.8-3.8"/></svg>
-        <input type="search" id="eihExpCaseSearch" autocomplete="off" placeholder="🔍 मुकदमा खोजें या अन्य/कार्यालय व्यय चुनें..." oninput="populateEihCaseDropdown('expense')" />
+        <input type="search" id="eihExpCaseSearch" autocomplete="off" placeholder="🔍 मुकदमा खोजें या कार्यालय व्यय चुनें..." oninput="populateEihCaseDropdown('expense')" />
       </div>
-      <div style="font-size:0.77rem; font-weight:800; color:var(--err-text); background:var(--err-bg); padding:6px 9px; border-radius:9px; margin-bottom:8px;">💸 आज का व्यय — जो पैसा आपकी जेब/चैंबर से खर्च हुआ (चाय, फोटोकॉपी, स्टाम्प, पेट्रोल, मुंशी आदि)।</div>
-      <label>किस मद या मुकदमे में व्यय (Outflow) हुआ?</label>
+      <label>व्यय का स्रोत चुनें (कार्यालय या किसी केस पर किया गया व्यय):</label>
       <select id="eihExpCaseSelect" onchange="onEihExpCaseChange()" style="margin-bottom:8px;"></select>
 
       <div id="eihExpOtherBox" class="misc-box open" style="margin:0 0 9px; padding:10px 11px 4px;">
-        <div class="misc-box-title">अन्य / कार्यालय व्यय का विवरण</div>
+        <div class="misc-box-title">आज के व्यय का विवरण (चैंबर से बाहर गया खर्चा)</div>
         <div class="chips" style="margin:0 0 7px;">
           <button type="button" class="chip" onclick="document.getElementById('eihExpOtherDesc').value='चाय-नाश्ता व आतिथ्य'">चाय-नाश्ता</button>
           <button type="button" class="chip" onclick="document.getElementById('eihExpOtherDesc').value='फोटोकॉपी व प्रिंटिंग'">फोटोकॉपी/प्रिंट</button>
@@ -1980,17 +2036,17 @@
           <button type="button" class="chip" onclick="document.getElementById('eihExpOtherDesc').value='यात्रा / पेट्रोल व्यय'">पेट्रोल/यात्रा</button>
           <button type="button" class="chip" onclick="document.getElementById('eihExpOtherDesc').value='क्लर्क / मुंशी / स्टाफ व्यय'">स्टाफ/मुंशी</button>
         </div>
-        <input type="text" id="eihExpOtherDesc" placeholder="खर्चे का स्पष्ट विवरण लिखें *" style="margin-bottom:6px; padding:8px 10px; font-size:0.86rem;" />
+        <input type="text" id="eihExpOtherDesc" placeholder="व्यय का स्पष्ट विवरण लिखें *" style="margin-bottom:6px; padding:8px 10px; font-size:0.86rem;" />
       </div>
 
       <div class="row">
-        <div><label>व्यय राशि (₹) *</label><input type="number" id="eihExpAmtInput" placeholder="जैसे: 350" style="margin-bottom:8px; padding:8px 10px; font-size:0.90rem; font-weight:800;" /></div>
+        <div><label>व्यय राशि (₹) *</label><input type="number" inputmode="numeric" id="eihExpAmtInput" placeholder="जैसे: 350" style="margin-bottom:8px; padding:8px 10px; font-size:0.90rem; font-weight:800;" /></div>
         <div><label>टिप्पणी (वैकल्पिक)</label><input type="text" id="eihExpNoteInput" placeholder="जैसे: नकल सवाल / फाइल कवर" style="margin-bottom:8px; padding:8px 10px; font-size:0.85rem;" /></div>
       </div>
       <button type="button" class="btn btn-danger btn-full btn-sm" onclick="addEihExpenseItem()">− आज का व्यय दर्ज करें (Outflow)</button>
     </div>
 
-    <!-- TAB 3: FUTURE FEE PROMISE / PAYMENT COMMITMENT (बकाया भुगतान आश्वासन) -->
+    <!-- TAB 4: FUTURE FEE PROMISE / PAYMENT COMMITMENT (बकाया भुगतान आश्वासन) -->
     <div id="eihPanePromise" class="v43-pane" style="display:none;">
       <div style="font-size:0.80rem; color:var(--muted); font-weight:600; margin-bottom:8px;">यदि किसी मुवक्किल पर आज कोई राशि बकाया रह गई है या भविष्य में भुगतान का आश्वासन मिला है, तो यहाँ दर्ज करें — ऐप निर्धारित तिथि पर आपको स्वयं स्मरण कराएगा।</div>
       <div class="acc-search-filter" style="margin-bottom:7px;">
@@ -2002,7 +2058,7 @@
 
       <div class="row">
         <div><label>मुवक्किल का नाम *</label><input type="text" id="eihPromClientInput" class="smart-type" placeholder="पक्षकार का नाम" style="margin-bottom:8px; padding:8px 10px; font-size:0.86rem;" /></div>
-        <div><label>बकाया / आश्वासित राशि (₹) *</label><input type="number" id="eihPromAmtInput" placeholder="जैसे: 3000" style="margin-bottom:8px; padding:8px 10px; font-size:0.90rem; font-weight:800;" /></div>
+        <div><label>बकाया / आश्वासित राशि (₹) *</label><input type="number" inputmode="numeric" id="eihPromAmtInput" placeholder="जैसे: 3000" style="margin-bottom:8px; padding:8px 10px; font-size:0.90rem; font-weight:800;" /></div>
       </div>
       <input type="text" id="eihPromNoteInput" placeholder="आश्वासन विवरण (जैसे: अगली पेशी पर शेष फीस देने का वादा किया)" style="margin-bottom:8px; padding:8px 10px; font-size:0.85rem;" />
 
@@ -2019,7 +2075,7 @@
       <button type="button" class="btn btn-accent btn-full btn-sm" onclick="addEihFeePromise()">🤝 भुगतान आश्वासन व रिमाइंडर सहेजें</button>
     </div>
 
-    <!-- TAB 4: TODAY'S CASE PROCEEDINGS & STAGE PROGRESSION (आज क्या किया + नई स्टेज + अगली तारीख) -->
+    <!-- TAB 5: TODAY'S CASE PROCEEDINGS & STAGE PROGRESSION (आज क्या किया + नई स्टेज + अगली तारीख) -->
     <div id="eihPaneProceeding" class="v43-pane" style="display:none;">
       <div id="eihProcDayChecklist" style="margin-bottom:8px;"></div>
       <div class="acc-search-filter" style="margin-bottom:7px;">
@@ -2108,7 +2164,7 @@
     </div>
     <div id="qmeSubLabel" style="font-size:0.80rem; font-weight:700; color:var(--primary); margin-bottom:9px;"></div>
     <div class="row">
-      <div><label>राशि (₹) *</label><input type="number" id="qmeAmtInput" style="margin-bottom:8px; font-weight:800;" /></div>
+      <div><label>राशि (₹) *</label><input type="number" inputmode="numeric" id="qmeAmtInput" style="margin-bottom:8px; font-weight:800;" /></div>
       <div><label id="qmeDateLabel">तिथि (Date)</label><input type="date" id="qmeDateInput" style="margin-bottom:8px;" /></div>
     </div>
     <div id="qmeModeWrap">
@@ -2260,12 +2316,16 @@
       </div>
     </div>
     <div id="ccdSummaryKpis" class="stat-grid-2" style="margin-bottom:10px;"></div>
+    <div id="ccdPeriodBanner" style="display:none; font-size:0.78rem; font-weight:800; padding:6px 10px; border-radius:10px; background:var(--primary-soft); color:var(--primary); margin-bottom:8px; justify-content:space-between; align-items:center; gap:6px;">
+      <span id="ccdPeriodText"></span>
+      <button type="button" class="btn btn-soft btn-sm" style="min-height:24px; padding:2px 8px; font-size:0.71rem;" onclick="clearCcdPeriodRange()">संपूर्ण दिखाएँ</button>
+    </div>
     <div class="chips" id="ccdFilterChips" style="margin-top:0; margin-bottom:9px;">
       <button type="button" class="chip active-filter" data-f="all" onclick="setCcdFilter('all')">सभी लेन-देन</button>
       <button type="button" class="chip" data-f="income" onclick="setCcdFilter('income')">💰 कुल आय (खर्चा+फीस+अन्य)</button>
-      <button type="button" class="chip" data-f="expense_rec" onclick="setCcdFilter('expense_rec')">🧾 खर्चा प्राप्त (दैनिक आय)</button>
-      <button type="button" class="chip" data-f="fee" onclick="setCcdFilter('fee')">⚖️ केवल फीस</button>
-      <button type="button" class="chip" data-f="out" onclick="setCcdFilter('out')">💸 आज / दफ़्तर व्यय</button>
+      <button type="button" class="chip" data-f="expense_rec" onclick="setCcdFilter('expense_rec')">🧾 खर्चा प्राप्ति (आय)</button>
+      <button type="button" class="chip" data-f="fee" onclick="setCcdFilter('fee')">💵 केवल फीस</button>
+      <button type="button" class="chip" data-f="out" onclick="setCcdFilter('out')">💸 आज/दफ़्तर व्यय</button>
     </div>
     <div class="row" style="margin-bottom:9px;">
       <div style="flex:1.4;"><input type="search" id="ccdSearchInput" placeholder="🔍 केस, क्लाइंट, माध्यम, तारीख या दिन खोजें..." oninput="renderChamberCashDetailBody()" style="margin:0; padding:8px 11px; font-size:0.86rem;" /></div>
@@ -2303,14 +2363,16 @@
       <div class="qj-group-title">💰 संपूर्ण वित्त व हिसाब</div>
       <div class="qj-grid">
         <button type="button" class="qj-btn" onclick="quickJumpTo('cash_detail')">💰 चैंबर कैश खाता</button>
-        <button type="button" class="qj-btn" onclick="quickJumpTo('exp_rec_detail')">🧾 खर्चा प्राप्त (आय)</button>
+        <button type="button" class="qj-btn" onclick="quickJumpTo('exp_rec_detail')">🧾 खर्चा प्राप्ति (आय)</button>
         <button type="button" class="qj-btn" onclick="quickJumpTo('daily_closing')">📒 दैनिक मिलान</button>
         <button type="button" class="qj-btn" onclick="quickJumpTo('fees')">💵 क्लाइंट फीस</button>
         <button type="button" class="qj-btn" onclick="quickJumpTo('statement')">📄 स्टेटमेंट &amp; QR</button>
         <button type="button" class="qj-btn" onclick="quickJumpTo('analytics')">📈 मासिक रिपोर्ट</button>
       </div>
-      <div class="qj-group-title">📖 कानून, ड्राफ्ट व संदर्भ</div>
+      <div class="qj-group-title">📏 कैलकुलेटर, कानून व संदर्भ</div>
       <div class="qj-grid">
+        <button type="button" class="qj-btn" onclick="quickJumpTo('ca_monthly')">📊 माह-वार आय-व्यय</button>
+        <button type="button" class="qj-btn" onclick="quickJumpTo('ca_fy')">🏛 वित्तीय वर्ष खाता</button>
         <button type="button" class="qj-btn" onclick="quickJumpTo('bare_acts')">📖 Bare Acts PDF</button>
         <button type="button" class="qj-btn" onclick="quickJumpTo('ipc_bns')">🔄 IPC ↔ BNS</button>
         <button type="button" class="qj-btn" onclick="quickJumpTo('cal_2027')">📅 2027 कैलेंडर</button>
