@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v47.0 — 8K 3D EMBOSSED CRYSTAL-GLASS PESHI PARCHI STUDIO (5 LIGHT THEMES & 6 SPECIAL FONTS))
+   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v48.0 — 8K PURE TRANSPARENT CRYSTAL-GLASS PESHI PARCHI (5 DISTINCT ZERO-WAVE LAYOUTS & FONTS))
    Creation Of Rajvardhan And Associates
    - Step A: 3D Tilt/Gyro, 180° 3D Flip Visiting Cards (4 Designs + vCard QR),
              Soft Haptics, UPI QR in Statements, 1-Tap Court Drafts & Vakalatnama,
@@ -186,7 +186,7 @@ const _oldThemeMap = { ivory: 'arctic', jade: 'champagne', obsidian: 'quantum', 
 if (_oldThemeMap[settings.theme]) settings.theme = _oldThemeMap[settings.theme];
 if (!['arctic', 'champagne', 'midnight', 'quantum', 'nebula'].includes(settings.theme)) settings.theme = 'quantum';
 if (!settings.fontFamily || !['rajdhani','rozha','yatra','kalam','gotu','amita','modak','laila','eczar','khand'].includes(settings.fontFamily)) settings.fontFamily = 'rajdhani';
-if (!settings.parchiTheme || !['diamond','pearl_gold','rose_quartz','emerald_dew','lavender_opal'].includes(settings.parchiTheme)) settings.parchiTheme = 'diamond';
+if (!settings.parchiTheme || !['pure_white','ice_sky','ivory_champagne','mint_pearl','rose_blush'].includes(settings.parchiTheme)) settings.parchiTheme = 'pure_white';
 if (!settings.parchiFont || !['royal_court','yatra_art','amita_sulekh','gotu_palace','baloo_round','khand_8k'].includes(settings.parchiFont)) settings.parchiFont = 'royal_court';
 if (!settings.parchiQuality || !['8k','4k'].includes(settings.parchiQuality)) settings.parchiQuality = '8k';
 if (typeof settings.smartTyping !== 'boolean') settings.smartTyping = true;
@@ -438,7 +438,7 @@ const FEATURE_HELP_HINDI = {
   }
 };
 
-const GOOGLE_DRIVE_APPS_SCRIPT_CODE = `// ASR Smart Junior v47 — Error-Free Personal Google Drive Auto-Backup, Live Ping & 1-Click Restore
+const GOOGLE_DRIVE_APPS_SCRIPT_CODE = `// ASR Smart Junior v48 — Error-Free Personal Google Drive Auto-Backup, Live Ping & 1-Click Restore
 // Steps: script.google.com -> New Project -> Paste -> Deploy -> New deployment -> Web app
 // Execute as: Me (स्वयं) | Who has access: Anyone (कोई भी) -> Deploy -> Copy /exec URL
 function getBackupFolder_() {
@@ -1342,7 +1342,7 @@ function stayInApp() { document.getElementById('exitConfirmModal').classList.rem
 function confirmExitApp() { allowRealExit = true; document.getElementById('exitConfirmModal').classList.remove('open'); history.go(-2); setTimeout(() => window.close(), 150); }
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 47;
+const RUNNING_APP_VERSION = 48;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -1953,7 +1953,7 @@ async function buildClientCaseItem(t, overrideEncKey = null) {
     isIndependent: isIndependentChamber(),
     firm: getActiveFirmEn(),
     fontFamily: settings.fontFamily || 'poppins',
-    parchiTheme: settings.parchiTheme || 'diamond',
+    parchiTheme: settings.parchiTheme || 'pure_white',
     advName: getActiveAdvName(),
     advRole: settings.vcRole || 'Criminal, Civil & Revenue Law Specialist',
     advPhone: settings.vcPhone || '',
@@ -2509,7 +2509,7 @@ async function rebuildClientShareLink() {
     const selIds = getSelectedPortfolioCaseIds(t);
     if (isCloudConfigured() && pf && pf.gistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=47&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      url = `${base}client.html?v=48&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portal (${selIds.length} मुकदमे एक जगह):</b> क्लाइंट को एक ही लिंक में अपने सभी <b>${selIds.length} चुने हुए मुकदमे</b> (तारीख, धारा, थाना, अपराध सं. व फीस सहित) लाइव दिखेंगे।</div>`;
     } else {
       const items = [];
@@ -2519,19 +2519,19 @@ async function rebuildClientShareLink() {
       }
       const snap = encodeBase64Utf8(JSON.stringify({ isPortfolio: true, pin: t.clientPin || '', isIndependent: isIndependentChamber(),
     firm: getActiveFirmEn(), advName: settings.vcAdvName, advRole: settings.vcRole, advPhone: settings.vcPhone, advAddr: settings.vcAddr, upi: (settings.vcUpi || '').trim(), cases: items }));
-      url = `${base}client.html?v=47#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=48#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-violet" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Link (${selIds.length} मुकदमे):</b> ${isCloudConfigured() ? 'लाइव पोर्टल सेव हो रहा है...' : 'ऑटो-अपडेट हेतु Settings → Admin Vault में Cloud Sync चालू करें।'}</div>`;
     }
   } else {
     const pCnt = getCasePartiesList(t).length;
     if (isCloudConfigured() && t.clientGistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=47&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      url = `${base}client.html?v=48&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>`;
     } else {
       const payload = await buildClientCaseItem(t);
       const snap = encodeBase64Utf8(JSON.stringify(payload));
-      url = `${base}client.html?v=47#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=48#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-blue" style="padding:10px 13px; font-size:0.84rem;"><b>${isCloudConfigured() ? 'Live लिंक तैयार हो रहा है...' : 'Instant Mode Active (Single Case)'}</b></div>`;
     }
   }
@@ -2663,7 +2663,7 @@ function renderPortfolioManagerList() {
     const validCases = pf.caseIds.map(id => tasks.find(x => x.id === Number(id))).filter(Boolean);
     if (!validCases.length) return '';
     const firstId = validCases[0].id;
-    const liveUrl = pf.gistId ? `${base}client.html?v=47&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
+    const liveUrl = pf.gistId ? `${base}client.html?v=48&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
     return `<div class="item-card today" style="padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
         <b>${escapeHtml(pf.label || validCases[0].person || validCases[0].title)}</b>
@@ -4117,7 +4117,7 @@ async function forceRefreshAppCache() {
       await Promise.all(regs.map(r => r.unregister()));
     }
   } catch (e) {}
-  setTimeout(() => { location.replace(location.pathname + '?v=47&r=' + Date.now()); }, 250);
+  setTimeout(() => { location.replace(location.pathname + '?v=48&r=' + Date.now()); }, 250);
 }
 
 // SELF-HEALING CHAT SHEET UPGRADER (v41 — ANDROID IME-SAFE, ZERO VANISHING MESSAGES!)
@@ -4129,7 +4129,7 @@ function ensureV35ChatSheetDOM() {
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v47</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v48</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -4138,7 +4138,7 @@ function ensureV35ChatSheetDOM() {
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Local Senior Engine v47: ON</span>
+      <span id="aiBrainBadge">⚡ Local Senior Engine v48: ON</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -4158,7 +4158,7 @@ function ensureV35ChatSheetDOM() {
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..."></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v47 तैयार है (Offline Senior Engine + Cloud AI).</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v48 तैयार है (Offline Senior Engine + Cloud AI).</div>
     </div>
   </div>`;
 
@@ -4212,8 +4212,8 @@ function updateAiBrainBadge() {
   if (cleanKey(settings.groqKey)) engines.push('Groq');
   if (cleanKey(settings.orKey)) engines.push('DeepSeek');
   el.textContent = engines.length
-    ? `⚡ v47 Local + ☁ ${engines.join(' + ')} (Active)`
-    : `⚡ v47 Local Senior AI: ON (Cloud हेतु ⚙ AI Key)`;
+    ? `⚡ v48 Local + ☁ ${engines.join(' + ')} (Active)`
+    : `⚡ v48 Local Senior AI: ON (Cloud हेतु ⚙ AI Key)`;
 }
 
 function syncChatSheetViewportHeight() {
@@ -4304,7 +4304,7 @@ async function runAiQuickSelfTest() {
 
   chatHistory.push({ role: 'user', html: '🧪 Test AI System', plain: 'Test AI System' });
   const report = [
-    `<b>🧪 ASR Smart Junior v47 लाइव जाँच रिपोर्ट:</b>`,
+    `<b>🧪 ASR Smart Junior v48 लाइव जाँच रिपोर्ट:</b>`,
     `• Local Chamber Engine: <b style="color:var(--ok);">✔ सक्रिय (${tasks.length} केस, ${feeLedger.length} फीस खाते, ${expenseLedger.length} एक्सपेंस, ${cashbook.length} कैशबुक)</b>`,
     `• BNS→IPC & BNSS→CrPC One-Way Engine: <b style="color:var(--ok);">✔ सक्रिय (${SECTION_CONVERTER.length} धाराएँ)</b>`,
     `• Google Gemini Key: ${hasG ? `<b style="color:var(--ok);">✔ सेव है (${escapeHtml(getActiveGoogleModel())})</b>` : `<b style="color:var(--danger);">✖ खाली (Settings → AI Key में डालें)</b>`}`,
@@ -4323,7 +4323,7 @@ async function runAiQuickSelfTest() {
   chatHistory.push({ role: 'bot', html: report.join('<br>'), plain: 'AI Self-Test Report' });
   storeSet('sarthi_v3_chat', chatHistory);
   renderChatHistory();
-  if (st) st.textContent = 'जाँच पूर्ण (v47).';
+  if (st) st.textContent = 'जाँच पूर्ण (v48).';
 }
 
 // ==================== 11B. ULTRA-SMOOTH INSTANT JUMP-TO-TOP SEARCH ENGINE (ZERO BUTTON NEEDED!) ====================
@@ -7172,7 +7172,7 @@ function renderChatHistory() {
   if (!box) return;
   if (!Array.isArray(chatHistory)) chatHistory = [];
   if (!chatHistory.length) {
-    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior v47 (Local Senior + Cloud AI)</b> तैयार है।<br><br>आप कुछ भी सीधे पूछें या आदेश दें:<br>• <i>"1 दिसंबर को कितने पैसे आए?"</i> या <i>"पिछली तारीख में कितने पैसे आए?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
+    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior v48 (Local Senior + Cloud AI)</b> तैयार है।<br><br>आप कुछ भी सीधे पूछें या आदेश दें:<br>• <i>"1 दिसंबर को कितने पैसे आए?"</i> या <i>"पिछली तारीख में कितने पैसे आए?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
     box.scrollTop = 0;
     return;
   }
@@ -8298,7 +8298,7 @@ async function buildAssociateInviteUrlAsync(assoc) {
   if (isCloudConfigured() && assoc.gistId) {
     const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
     return {
-      url: `${base}index.html?v=47&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`,
+      url: `${base}index.html?v=48&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`,
       kind: 'cloud'
     };
   }
@@ -8312,7 +8312,7 @@ async function buildAssociateInviteUrlAsync(assoc) {
   const cipherStr = await e2eEncryptObj(licObj, assoc.encKey);
   const licB64 = encodeBase64Utf8(cipherStr);
   return {
-    url: `${base}index.html?v=47&indep=1&c=${encodeURIComponent(assoc.channelId)}#lic=${encodeURIComponent(licB64)}&ak=${encodeURIComponent(assoc.encKey)}`,
+    url: `${base}index.html?v=48&indep=1&c=${encodeURIComponent(assoc.channelId)}#lic=${encodeURIComponent(licB64)}&ak=${encodeURIComponent(assoc.encKey)}`,
     kind: 'instant'
   };
 }
@@ -8479,11 +8479,11 @@ function buildAssociateFilteredPayload(assoc) {
       if (!p.view_files_notes) { delete clone.witnesses; clone.voiceNoteCount = 0; }
       if (p.act_share_portal && t.type === 'court') {
         if (t.clientGistId && t.channelId && t.encKey) {
-          clone.clientShareUrl = `${base}client.html?v=47&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+          clone.clientShareUrl = `${base}client.html?v=48&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
         }
         if (p.act_manage_portfolio && t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
           const pf = clientPortfolios[t.portfolioKey];
-          clone.portfolioShareUrl = `${base}client.html?v=47&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+          clone.portfolioShareUrl = `${base}client.html?v=48&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
         }
       }
       if (!p.view_messages && !p.act_send_notice && !p.act_share_portal) {
@@ -9928,172 +9928,157 @@ function canvasFitFillText(ctx, text, x, y, maxW, startPx, minPx, weight, family
   ctx.fillText(str, x, y);
 }
 
-// ==================== v47 8K 3D EMBOSSED TRANSPARENT CRYSTAL-GLASS PESHI PARCHI STUDIO ====================
+// ==================== v48 8K PURE TRANSPARENT CRYSTAL-GLASS PESHI PARCHI STUDIO (0% WAVES • 5 DISTINCT LAYOUTS & FONTS) ====================
 const PARCHI_GLASS_THEMES = {
-  diamond: {
-    nameHi: '💎 डायमंड कांच',
-    canvasBg: '#EEF7FF',
-    bgStops: ['#F7FBFF', '#DFF1FF', '#E9EEFF', '#E2F7FA', '#F4F7FF'],
-    orbs: [
-      [250, 290, 680, 'rgba(56, 189, 248, 0.46)'],
-      [1930, 360, 720, 'rgba(99, 102, 241, 0.36)'],
-      [1860, 1460, 760, 'rgba(14, 165, 233, 0.40)'],
-      [260, 1680, 700, 'rgba(45, 212, 191, 0.38)'],
-      [1720, 2560, 740, 'rgba(129, 140, 248, 0.38)'],
-      [340, 2580, 680, 'rgba(56, 189, 248, 0.42)']
-    ],
-    waveColors: ['rgba(56, 189, 248, 0.34)', 'rgba(129, 140, 248, 0.28)', 'rgba(34, 211, 238, 0.30)'],
-    glassGlaze: 0.14,
-    glassTint: 'rgba(224, 242, 254, 0.14)',
-    pillTint: 'rgba(224, 242, 254, 0.26)',
-    dateTint: 'rgba(186, 230, 253, 0.32)',
-    causticShadow: 'rgba(2, 132, 199, 0.22)',
-    rimDeep: 'rgba(37, 99, 235, 0.34)',
-    iridA: 'rgba(56, 189, 248, 0.68)',
-    iridB: 'rgba(129, 140, 248, 0.62)',
+  pure_white: {
+    nameHi: '🤍 शुद्ध सफेद कांच',
+    defaultFont: 'royal_court',
+    layout: 'sovereign_center',
+    canvasBg: '#F4F6F9',
+    studioTop: '#FFFFFF',
+    studioMid: '#F5F7FA',
+    studioBot: '#ECEFF4',
+    glassFillTop: 'rgba(255, 255, 255, 0.72)',
+    glassFillBot: 'rgba(255, 255, 255, 0.44)',
+    pillFillTop: 'rgba(255, 255, 255, 0.86)',
+    pillFillBot: 'rgba(248, 250, 252, 0.62)',
+    accentGlass: 'rgba(241, 245, 249, 0.56)',
+    bevelLip: 'rgba(148, 163, 184, 0.34)',
+    edgeHighlight: 'rgba(255, 255, 255, 1.0)',
+    edgeTint: 'rgba(203, 213, 225, 0.88)',
+    dropShadow: 'rgba(15, 23, 42, 0.12)',
+    innerShadow: 'rgba(100, 116, 139, 0.16)',
+    titleTop: '#0F172A', titleBot: '#334155',
+    primaryInk: '#0F172A',
+    accentInk: '#334155',
+    subInk: '#475569',
+    embossShadow: 'rgba(15, 23, 42, 0.22)',
+    embossBevel: 'rgba(71, 85, 105, 0.34)',
+    qrColor: '#0F172A',
+    watermark: '#64748B',
+    specAccent: '#1E293B'
+  },
+  ice_sky: {
+    nameHi: '❄️ हल्का आइस कांच',
+    defaultFont: 'khand_8k',
+    layout: 'executive_split',
+    canvasBg: '#F1F7FD',
+    studioTop: '#FFFFFF',
+    studioMid: '#F2F8FE',
+    studioBot: '#E8F2FC',
+    glassFillTop: 'rgba(255, 255, 255, 0.70)',
+    glassFillBot: 'rgba(239, 248, 255, 0.46)',
+    pillFillTop: 'rgba(255, 255, 255, 0.86)',
+    pillFillBot: 'rgba(236, 246, 255, 0.64)',
+    accentGlass: 'rgba(224, 242, 254, 0.44)',
+    bevelLip: 'rgba(125, 179, 224, 0.34)',
+    edgeHighlight: 'rgba(255, 255, 255, 1.0)',
+    edgeTint: 'rgba(186, 220, 250, 0.86)',
+    dropShadow: 'rgba(12, 74, 110, 0.11)',
+    innerShadow: 'rgba(56, 130, 196, 0.15)',
     titleTop: '#0C4A6E', titleBot: '#1D4ED8',
     primaryInk: '#0B1F3A',
     accentInk: '#0369A1',
-    subInk: '#334E68',
-    embossShadow: 'rgba(12, 74, 110, 0.26)',
-    embossBevel: 'rgba(3, 105, 161, 0.42)',
-    qrColor: '#0F294D',
+    subInk: '#335370',
+    embossShadow: 'rgba(12, 74, 110, 0.22)',
+    embossBevel: 'rgba(3, 105, 161, 0.34)',
+    qrColor: '#0C3458',
     watermark: '#0284C7',
-    specPalette: ['#0369A1', '#4338CA', '#0E7490', '#047857', '#1D4ED8', '#6D28D9']
+    specAccent: '#0369A1'
   },
-  pearl_gold: {
-    nameHi: '🥂 शाही पर्ल गोल्ड',
-    canvasBg: '#FFFBF2',
-    bgStops: ['#FFFDF7', '#FEF0D4', '#FFF5E8', '#FDEBD0', '#FFF9F0'],
-    orbs: [
-      [250, 280, 700, 'rgba(245, 158, 11, 0.38)'],
-      [1930, 360, 720, 'rgba(251, 146, 60, 0.34)'],
-      [1860, 1460, 760, 'rgba(251, 191, 36, 0.36)'],
-      [260, 1680, 700, 'rgba(244, 114, 182, 0.26)'],
-      [1720, 2560, 740, 'rgba(234, 179, 8, 0.34)'],
-      [340, 2580, 680, 'rgba(251, 146, 60, 0.34)']
-    ],
-    waveColors: ['rgba(245, 158, 11, 0.30)', 'rgba(251, 146, 60, 0.26)', 'rgba(234, 179, 8, 0.28)'],
-    glassGlaze: 0.15,
-    glassTint: 'rgba(254, 243, 199, 0.14)',
-    pillTint: 'rgba(254, 243, 199, 0.30)',
-    dateTint: 'rgba(253, 230, 138, 0.34)',
-    causticShadow: 'rgba(180, 83, 9, 0.20)',
-    rimDeep: 'rgba(180, 83, 9, 0.34)',
-    iridA: 'rgba(245, 158, 11, 0.68)',
-    iridB: 'rgba(249, 115, 22, 0.56)',
-    titleTop: '#78350F', titleBot: '#B45309',
-    primaryInk: '#291507',
-    accentInk: '#9A4B0A',
-    subInk: '#6B4423',
-    embossShadow: 'rgba(120, 53, 15, 0.26)',
-    embossBevel: 'rgba(146, 64, 14, 0.42)',
-    qrColor: '#3B1D0A',
+  ivory_champagne: {
+    nameHi: '🥂 हल्का आइवरी शैंपेन',
+    defaultFont: 'gotu_palace',
+    layout: 'sidebar_ticket',
+    canvasBg: '#FAF7F0',
+    studioTop: '#FFFFFF',
+    studioMid: '#FCF9F2',
+    studioBot: '#F5EFE2',
+    glassFillTop: 'rgba(255, 255, 255, 0.72)',
+    glassFillBot: 'rgba(254, 249, 237, 0.48)',
+    pillFillTop: 'rgba(255, 255, 255, 0.86)',
+    pillFillBot: 'rgba(253, 246, 230, 0.64)',
+    accentGlass: 'rgba(254, 243, 199, 0.38)',
+    bevelLip: 'rgba(196, 160, 102, 0.34)',
+    edgeHighlight: 'rgba(255, 255, 255, 1.0)',
+    edgeTint: 'rgba(232, 211, 168, 0.86)',
+    dropShadow: 'rgba(120, 72, 18, 0.11)',
+    innerShadow: 'rgba(166, 124, 56, 0.15)',
+    titleTop: '#713F12', titleBot: '#A16207',
+    primaryInk: '#291808',
+    accentInk: '#854D0E',
+    subInk: '#6B4F2C',
+    embossShadow: 'rgba(113, 63, 18, 0.22)',
+    embossBevel: 'rgba(133, 77, 14, 0.34)',
+    qrColor: '#3B230A',
     watermark: '#B45309',
-    specPalette: ['#9A4B0A', '#7C2D12', '#B45309', '#047857', '#92400E', '#9D174D']
+    specAccent: '#92400E'
   },
-  rose_quartz: {
-    nameHi: '🌸 गुलाब क्वार्ट्ज़',
-    canvasBg: '#FFF4F9',
-    bgStops: ['#FFF9FC', '#FCE0EE', '#F3E4FF', '#FDE7F3', '#FFF5FA'],
-    orbs: [
-      [250, 280, 700, 'rgba(244, 114, 182, 0.42)'],
-      [1930, 360, 720, 'rgba(192, 132, 252, 0.38)'],
-      [1860, 1460, 760, 'rgba(236, 72, 153, 0.34)'],
-      [260, 1680, 700, 'rgba(251, 146, 60, 0.28)'],
-      [1720, 2560, 740, 'rgba(168, 85, 247, 0.34)'],
-      [340, 2580, 680, 'rgba(244, 114, 182, 0.38)']
-    ],
-    waveColors: ['rgba(244, 114, 182, 0.32)', 'rgba(192, 132, 252, 0.28)', 'rgba(251, 113, 133, 0.28)'],
-    glassGlaze: 0.14,
-    glassTint: 'rgba(252, 231, 243, 0.15)',
-    pillTint: 'rgba(252, 231, 243, 0.30)',
-    dateTint: 'rgba(251, 207, 232, 0.34)',
-    causticShadow: 'rgba(190, 24, 93, 0.20)',
-    rimDeep: 'rgba(190, 24, 93, 0.32)',
-    iridA: 'rgba(244, 114, 182, 0.68)',
-    iridB: 'rgba(168, 85, 247, 0.58)',
-    titleTop: '#831843', titleBot: '#BE185D',
-    primaryInk: '#310B20',
-    accentInk: '#9D174D',
-    subInk: '#6E2D52',
-    embossShadow: 'rgba(131, 24, 67, 0.26)',
-    embossBevel: 'rgba(157, 23, 77, 0.40)',
-    qrColor: '#4A0E2E',
-    watermark: '#BE185D',
-    specPalette: ['#9D174D', '#7E22CE', '#BE123C', '#0F766E', '#A21CAF', '#B45309']
-  },
-  emerald_dew: {
-    nameHi: '🌿 एमरल्ड मिंट कांच',
-    canvasBg: '#EFFDF7',
-    bgStops: ['#F5FFFB', '#D2F8E8', '#DBF6FE', '#D9F9EE', '#F3FDFB'],
-    orbs: [
-      [250, 280, 700, 'rgba(16, 185, 129, 0.40)'],
-      [1930, 360, 720, 'rgba(34, 211, 238, 0.40)'],
-      [1860, 1460, 760, 'rgba(52, 211, 153, 0.38)'],
-      [260, 1680, 700, 'rgba(56, 189, 248, 0.36)'],
-      [1720, 2560, 740, 'rgba(20, 184, 166, 0.38)'],
-      [340, 2580, 680, 'rgba(16, 185, 129, 0.38)']
-    ],
-    waveColors: ['rgba(16, 185, 129, 0.30)', 'rgba(6, 182, 212, 0.28)', 'rgba(52, 211, 153, 0.30)'],
-    glassGlaze: 0.14,
-    glassTint: 'rgba(209, 250, 229, 0.15)',
-    pillTint: 'rgba(209, 250, 229, 0.28)',
-    dateTint: 'rgba(167, 243, 208, 0.34)',
-    causticShadow: 'rgba(4, 120, 87, 0.20)',
-    rimDeep: 'rgba(5, 150, 105, 0.34)',
-    iridA: 'rgba(16, 185, 129, 0.68)',
-    iridB: 'rgba(14, 165, 233, 0.60)',
+  mint_pearl: {
+    nameHi: '🌿 हल्का मिंट पर्ल',
+    defaultFont: 'baloo_round',
+    layout: 'bento_modern',
+    canvasBg: '#F1FAF6',
+    studioTop: '#FFFFFF',
+    studioMid: '#F2FBF7',
+    studioBot: '#E7F6EF',
+    glassFillTop: 'rgba(255, 255, 255, 0.70)',
+    glassFillBot: 'rgba(238, 252, 246, 0.46)',
+    pillFillTop: 'rgba(255, 255, 255, 0.86)',
+    pillFillBot: 'rgba(232, 250, 242, 0.62)',
+    accentGlass: 'rgba(209, 250, 229, 0.42)',
+    bevelLip: 'rgba(110, 194, 164, 0.34)',
+    edgeHighlight: 'rgba(255, 255, 255, 1.0)',
+    edgeTint: 'rgba(167, 232, 206, 0.86)',
+    dropShadow: 'rgba(6, 78, 59, 0.11)',
+    innerShadow: 'rgba(16, 145, 108, 0.15)',
     titleTop: '#064E3B', titleBot: '#047857',
     primaryInk: '#062B22',
     accentInk: '#047857',
-    subInk: '#1F5C4E',
-    embossShadow: 'rgba(6, 78, 59, 0.26)',
-    embossBevel: 'rgba(4, 120, 87, 0.42)',
+    subInk: '#275E50',
+    embossShadow: 'rgba(6, 78, 59, 0.22)',
+    embossBevel: 'rgba(4, 120, 87, 0.34)',
     qrColor: '#063B2D',
     watermark: '#059669',
-    specPalette: ['#047857', '#0369A1', '#0F766E', '#15803D', '#0E7490', '#4338CA']
+    specAccent: '#047857'
   },
-  lavender_opal: {
-    nameHi: '🔮 लैवेंडर ओपल',
-    canvasBg: '#F6F2FF',
-    bgStops: ['#FBF9FF', '#E8DFFF', '#FCE3F3', '#E3EDFF', '#F8F4FF'],
-    orbs: [
-      [250, 280, 700, 'rgba(139, 92, 246, 0.40)'],
-      [1930, 360, 720, 'rgba(236, 72, 153, 0.34)'],
-      [1860, 1460, 760, 'rgba(99, 102, 241, 0.38)'],
-      [260, 1680, 700, 'rgba(56, 189, 248, 0.34)'],
-      [1720, 2560, 740, 'rgba(168, 85, 247, 0.38)'],
-      [340, 2580, 680, 'rgba(244, 114, 182, 0.34)']
-    ],
-    waveColors: ['rgba(139, 92, 246, 0.32)', 'rgba(244, 114, 182, 0.26)', 'rgba(99, 102, 241, 0.28)'],
-    glassGlaze: 0.14,
-    glassTint: 'rgba(237, 233, 254, 0.16)',
-    pillTint: 'rgba(237, 233, 254, 0.30)',
-    dateTint: 'rgba(221, 214, 254, 0.36)',
-    causticShadow: 'rgba(109, 40, 217, 0.22)',
-    rimDeep: 'rgba(109, 40, 217, 0.34)',
-    iridA: 'rgba(139, 92, 246, 0.68)',
-    iridB: 'rgba(236, 72, 153, 0.58)',
-    titleTop: '#3B0764', titleBot: '#6D28D9',
-    primaryInk: '#1D0F40',
-    accentInk: '#5B21B6',
-    subInk: '#4C3673',
-    embossShadow: 'rgba(59, 7, 100, 0.26)',
-    embossBevel: 'rgba(91, 33, 182, 0.42)',
-    qrColor: '#2E1065',
-    watermark: '#7C3AED',
-    specPalette: ['#5B21B6', '#3730A3', '#9D174D', '#0369A1', '#6D28D9', '#047857']
+  rose_blush: {
+    nameHi: '🌸 हल्का गुलाब मोती',
+    defaultFont: 'amita_sulekh',
+    layout: 'heritage_cert',
+    canvasBg: '#FCF3F7',
+    studioTop: '#FFFFFF',
+    studioMid: '#FDF5F9',
+    studioBot: '#F7EAF0',
+    glassFillTop: 'rgba(255, 255, 255, 0.72)',
+    glassFillBot: 'rgba(253, 242, 248, 0.48)',
+    pillFillTop: 'rgba(255, 255, 255, 0.86)',
+    pillFillBot: 'rgba(252, 238, 246, 0.64)',
+    accentGlass: 'rgba(252, 231, 243, 0.42)',
+    bevelLip: 'rgba(216, 146, 178, 0.34)',
+    edgeHighlight: 'rgba(255, 255, 255, 1.0)',
+    edgeTint: 'rgba(244, 198, 222, 0.86)',
+    dropShadow: 'rgba(131, 24, 67, 0.11)',
+    innerShadow: 'rgba(190, 62, 118, 0.15)',
+    titleTop: '#831843', titleBot: '#BE185D',
+    primaryInk: '#310C20',
+    accentInk: '#9D174D',
+    subInk: '#6E3252',
+    embossShadow: 'rgba(131, 24, 67, 0.22)',
+    embossBevel: 'rgba(157, 23, 77, 0.34)',
+    qrColor: '#4A0E2E',
+    watermark: '#BE185D',
+    specAccent: '#9D174D'
   }
 };
 
 const PARCHI_SPECIAL_FONTS = {
-  royal_court:  { label: '👑 शाही कोर्ट',     head: "'Rozha One', 'Cinzel', 'Noto Sans Devanagari', serif",        body: "'Tiro Devanagari Hindi', 'Playfair Display', 'Noto Sans Devanagari', serif", load: ["700 48px 'Rozha One'", "700 48px 'Cinzel'", "400 36px 'Tiro Devanagari Hindi'"] },
-  yatra_art:    { label: '🎨 कलात्मक शाही',   head: "'Yatra One', 'Playfair Display', 'Noto Sans Devanagari', serif", body: "'Baloo 2', 'Playfair Display', 'Noto Sans Devanagari', sans-serif",        load: ["400 48px 'Yatra One'", "700 48px 'Playfair Display'", "700 36px 'Baloo 2'"] },
-  amita_sulekh: { label: '✒️ सुंदर सुलेख',    head: "'Amita', 'Lora', 'Noto Sans Devanagari', serif",              body: "'Laila', 'Lora', 'Noto Sans Devanagari', serif",                           load: ["700 48px 'Amita'", "700 48px 'Lora'", "700 36px 'Laila'"] },
+  royal_court:  { label: '👑 शाही कोर्ट',     head: "'Rozha One', 'Cinzel', 'Noto Sans Devanagari', serif",        body: "'Tiro Devanagari Hindi', 'Playfair Display', 'Noto Sans Devanagari', serif", load: ["400 48px 'Rozha One'", "700 48px 'Cinzel'", "400 36px 'Tiro Devanagari Hindi'"] },
+  khand_8k:     { label: '⚡ 8K स्विस बोल्ड',  head: "'Khand', 'Sora', 'Noto Sans Devanagari', sans-serif",         body: "'Khand', 'Poppins', 'Noto Sans Devanagari', sans-serif",                   load: ["700 48px 'Khand'", "800 48px 'Sora'", "700 36px 'Poppins'"] },
   gotu_palace:  { label: '✨ महल सिल्क',      head: "'Gotu', 'Cormorant Garamond', 'Noto Sans Devanagari', serif",  body: "'Poppins', 'Gotu', 'Noto Sans Devanagari', sans-serif",                    load: ["400 48px 'Gotu'", "700 48px 'Cormorant Garamond'", "700 36px 'Poppins'"] },
   baloo_round:  { label: '🫧 राउंडेड क्रिस्टल', head: "'Baloo 2', 'Sora', 'Noto Sans Devanagari', sans-serif",       body: "'Baloo 2', 'Sora', 'Noto Sans Devanagari', sans-serif",                    load: ["800 48px 'Baloo 2'", "800 48px 'Sora'"] },
-  khand_8k:     { label: '⚡ 8K स्विस बोल्ड',  head: "'Khand', 'Sora', 'Noto Sans Devanagari', sans-serif",         body: "'Khand', 'Poppins', 'Noto Sans Devanagari', sans-serif",                   load: ["700 48px 'Khand'", "800 48px 'Sora'", "700 36px 'Poppins'"] }
+  amita_sulekh: { label: '✒️ सुंदर सुलेख',    head: "'Amita', 'Lora', 'Noto Sans Devanagari', serif",              body: "'Laila', 'Lora', 'Noto Sans Devanagari', serif",                           load: ["700 48px 'Amita'", "700 48px 'Lora'", "700 36px 'Laila'"] },
+  yatra_art:    { label: '🎨 कलात्मक शाही',   head: "'Yatra One', 'Playfair Display', 'Noto Sans Devanagari', serif", body: "'Baloo 2', 'Playfair Display', 'Noto Sans Devanagari', sans-serif",        load: ["400 48px 'Yatra One'", "700 48px 'Playfair Display'", "700 36px 'Baloo 2'"] }
 };
 
 async function ensureParchiFontsLoaded(fontKey) {
@@ -10102,40 +10087,27 @@ async function ensureParchiFontsLoaded(fontKey) {
     const fObj = PARCHI_SPECIAL_FONTS[fontKey] || PARCHI_SPECIAL_FONTS.royal_court;
     await Promise.race([
       Promise.all([...(fObj.load || []).map(spec => document.fonts.load(spec).catch(() => {})), document.fonts.ready]),
-      new Promise(r => setTimeout(r, 550))
+      new Promise(r => setTimeout(r, 600))
     ]);
   } catch (e) {}
 }
 
-// 100% ROUNDED CRYSTAL QR MEDALLION (ROUNDED FRAME + ROUNDED MODULES + 3D BEVEL — ZERO SQUARE CORNERS!)
+// 100% ROUNDED CRYSTAL QR MEDALLION (ZERO SQUARE CORNERS — ROUNDED FRAME + ROUNDED MODULES + 3D BEVEL!)
 function drawOfflineQrOnCanvas(ctx, qrText, x, y, boxSize, themeObj = null) {
-  const th = themeObj || PARCHI_GLASS_THEMES.diamond;
-  const rad = 64;
+  const th = themeObj || PARCHI_GLASS_THEMES.pure_white;
+  const rad = Math.min(68, Math.round(boxSize * 0.22));
   ctx.save();
-  ctx.shadowColor = th.causticShadow;
-  ctx.shadowBlur = 38; ctx.shadowOffsetX = 6; ctx.shadowOffsetY = 16;
+  ctx.shadowColor = th.dropShadow;
+  ctx.shadowBlur = 32; ctx.shadowOffsetX = 4; ctx.shadowOffsetY = 12;
   canvasRoundRect(ctx, x, y, boxSize, boxSize, rad);
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
   ctx.fill();
   ctx.restore();
 
-  // Soft 3D inner top bevel glow
-  ctx.save();
-  canvasRoundRect(ctx, x, y, boxSize, boxSize, rad);
-  ctx.clip();
-  const qg = ctx.createLinearGradient(x, y, x + boxSize, y + boxSize);
-  qg.addColorStop(0, 'rgba(255, 255, 255, 0.92)');
-  qg.addColorStop(0.45, 'rgba(255, 255, 255, 0.64)');
-  qg.addColorStop(1, th.glassTint);
-  ctx.fillStyle = qg;
-  ctx.fillRect(x, y, boxSize, boxSize);
-  ctx.restore();
-
-  // Outer 3D crystal rim (bottom-right depth + top-left white highlight)
   canvasRoundRect(ctx, x + 2, y + 3, boxSize, boxSize, rad);
-  ctx.strokeStyle = th.rimDeep; ctx.lineWidth = 3; ctx.stroke();
+  ctx.strokeStyle = th.bevelLip; ctx.lineWidth = 3; ctx.stroke();
   canvasRoundRect(ctx, x, y, boxSize, boxSize, rad);
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.98)'; ctx.lineWidth = 4.2; ctx.stroke();
+  ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 4; ctx.stroke();
 
   try {
     if (typeof window.qrcode === 'function' && qrText) {
@@ -10143,16 +10115,16 @@ function drawOfflineQrOnCanvas(ctx, qrText, x, y, boxSize, themeObj = null) {
       qr.addData(qrText);
       qr.make();
       const cnt = qr.getModuleCount();
-      const pad = 32;
+      const pad = Math.round(boxSize * 0.11);
       const cell = (boxSize - pad * 2) / cnt;
-      ctx.fillStyle = th.qrColor || '#1E293B';
+      ctx.fillStyle = th.qrColor || '#0F172A';
       for (let r = 0; r < cnt; r++) {
         for (let c = 0; c < cnt; c++) {
           if (qr.isDark(r, c)) {
             const mx = x + pad + c * cell;
             const my = y + pad + r * cell;
-            const ms = Math.max(2, cell * 0.92);
-            canvasRoundRect(ctx, mx, my, ms, ms, Math.max(1.8, cell * 0.46));
+            const ms = Math.max(2, cell * 0.90);
+            canvasRoundRect(ctx, mx, my, ms, ms, Math.max(1.8, cell * 0.45));
             ctx.fill();
           }
         }
@@ -10161,21 +10133,21 @@ function drawOfflineQrOnCanvas(ctx, qrText, x, y, boxSize, themeObj = null) {
     }
   } catch (e) {}
   ctx.fillStyle = th.accentInk;
-  ctx.font = 'bold 26px sans-serif';
+  ctx.font = 'bold 24px sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText('VERIFIED', x + boxSize / 2, y + boxSize / 2 - 4);
-  ctx.fillText('PORTAL', x + boxSize / 2, y + boxSize / 2 + 28);
+  ctx.fillText('PORTAL', x + boxSize / 2, y + boxSize / 2 + 26);
   ctx.textAlign = 'left';
 }
 
-// TRUE 4-PASS 3D EMBOSSED TYPOGRAPHY ENGINE (RAISED BEVEL + SPECULAR TOP RIM + GLOSSY GRADIENT FACE!)
+// TRUE 4-PASS 3D EMBOSSED TYPOGRAPHY (CRISP TOP-LEFT WHITE SPECULAR EDGE + RAISED BEVEL + FLOATING DEPTH)
 function draw3DEmbossedText(ctx, text, x, y, opts = {}) {
   const {
     font = '800 48px sans-serif',
-    topColor = '#0C4A6E',
-    botColor = '#1D4ED8',
-    shadowColor = 'rgba(15, 23, 42, 0.24)',
-    bevelColor = 'rgba(15, 23, 42, 0.36)',
+    topColor = '#0F172A',
+    botColor = '#334155',
+    shadowColor = 'rgba(15, 23, 42, 0.22)',
+    bevelColor = 'rgba(71, 85, 105, 0.34)',
     align = 'left',
     depth = 1.0,
     fontSize = 48
@@ -10186,25 +10158,25 @@ function draw3DEmbossedText(ctx, text, x, y, opts = {}) {
   ctx.textAlign = align;
   ctx.textBaseline = 'alphabetic';
 
-  // Pass 1: Soft directional floating elevation shadow (gives unmistakable 3D lift!)
+  // Pass 1: Soft directional elevation shadow
   ctx.save();
   ctx.shadowColor = shadowColor;
-  ctx.shadowBlur = 10 * depth;
-  ctx.shadowOffsetX = 3.2 * depth;
-  ctx.shadowOffsetY = 5.4 * depth;
+  ctx.shadowBlur = 9 * depth;
+  ctx.shadowOffsetX = 2.6 * depth;
+  ctx.shadowOffsetY = 4.6 * depth;
   ctx.fillStyle = bevelColor;
   ctx.fillText(text, x, y);
   ctx.restore();
 
-  // Pass 2: Tight lower-right physical extrusion bevel
+  // Pass 2: Tight lower-right embossed extrusion rim
   ctx.fillStyle = bevelColor;
-  ctx.fillText(text, x + 1.8 * depth, y + 2.4 * depth);
+  ctx.fillText(text, x + 1.6 * depth, y + 2.2 * depth);
 
-  // Pass 3: Razor-sharp top-left white specular highlight (makes letter look physically embossed!)
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
-  ctx.fillText(text, x - 1.4 * depth, y - 1.5 * depth);
+  // Pass 3: Razor-sharp top-left white highlight (authentic 3D embossed lift!)
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
+  ctx.fillText(text, x - 1.3 * depth, y - 1.4 * depth);
 
-  // Pass 4: Glossy jewel-toned gradient face fill
+  // Pass 4: Crisp rich ink gradient face
   const fg = ctx.createLinearGradient(0, y - fontSize * 0.85, 0, y + fontSize * 0.15);
   fg.addColorStop(0.0, topColor);
   fg.addColorStop(0.55, botColor);
@@ -10233,18 +10205,17 @@ function draw3DEmbossedFitText(ctx, text, x, y, maxW, startPx, minPx, weight, fa
   });
 }
 
-// CORE v47 8K / 4K 3D EMBOSSED TRANSPARENT CRYSTAL-GLASS PESHI PARCHI RENDERER!
-// resScale: 1.0 = fast preview (2160x2880), 1.3333 = 4K Ultra-HD (2880x3840), 2.0 = TRUE 8K MASTER (4320x5760)!
+// CLEAN ARCHITECTURAL STUDIO GLASS RENDERER (0% WAVES • 0% BLOBS • 100% ROUNDED • 5 DISTINCT LAYOUTS!)
 function buildPeshiParchiCanvasDataUrl(t, focusClientName = '', resScale = 1.0) {
   const BASE_W = 2160, BASE_H = 2880;
-  const themeKey = PARCHI_GLASS_THEMES[settings.parchiTheme] ? settings.parchiTheme : 'diamond';
-  const fontKey = PARCHI_SPECIAL_FONTS[settings.parchiFont] ? settings.parchiFont : 'royal_court';
+  const themeKey = PARCHI_GLASS_THEMES[settings.parchiTheme] ? settings.parchiTheme : 'pure_white';
   const TH = PARCHI_GLASS_THEMES[themeKey];
+  const fontKey = PARCHI_SPECIAL_FONTS[settings.parchiFont] ? settings.parchiFont : (TH.defaultFont || 'royal_court');
   const PF = PARCHI_SPECIAL_FONTS[fontKey];
   const FH = PF.head;
   const FB = PF.body;
 
-  // Hardware-safe 8K allocation with graceful fallback on memory-limited mobile browsers
+  // Hardware-safe 8K allocation (4320x5760) with graceful fallback on low-RAM phones
   let actualScale = Number(resScale || 1.0);
   let cv = document.createElement('canvas');
   let ctx = null;
@@ -10272,484 +10243,726 @@ function buildPeshiParchiCanvasDataUrl(t, focusClientName = '', resScale = 1.0) 
     : 'ADVOCATES & LEGAL CONSULTANTS   •   MUZAFFARNAGAR & JANSATH';
   const advDisplayName = getActiveAdvName();
   const officeLine = getActiveChamberAddrHi();
-
-  // ==================== LAYER 1: SUNLIT LUMINOUS STUDIO SCENE BEHIND THE GLASS ====================
-  // Drawn at 1.0x base buffer (2160x2880) so optical glass refraction stays ultra-fast even in 8K master export!
-  const bgCv = document.createElement('canvas'); bgCv.width = W; bgCv.height = H;
-  const bctx = bgCv.getContext('2d');
-
-  const bgGrad = bctx.createLinearGradient(0, 0, W, H);
-  bgGrad.addColorStop(0.00, TH.bgStops[0]);
-  bgGrad.addColorStop(0.25, TH.bgStops[1]);
-  bgGrad.addColorStop(0.50, TH.bgStops[2]);
-  bgGrad.addColorStop(0.75, TH.bgStops[3]);
-  bgGrad.addColorStop(1.00, TH.bgStops[4]);
-  bctx.fillStyle = bgGrad;
-  bctx.fillRect(0, 0, W, H);
-
-  // Soft Glowing Pastel Orbs behind the glass
-  for (const [ox, oy, r, col] of TH.orbs) {
-    const g = bctx.createRadialGradient(ox, oy, r * 0.05, ox, oy, r);
-    g.addColorStop(0, col); g.addColorStop(1, 'rgba(255,255,255,0)');
-    bctx.fillStyle = g; bctx.beginPath(); bctx.arc(ox, oy, r, 0, Math.PI * 2); bctx.fill();
-  }
-
-  // Flowing Translucent Pastel Silk Ribbons curving BEHIND the glass sheet (proves real optical transparency!)
-  const drawSilkWave = (yStart, cp1x, cp1y, cp2x, cp2y, yEnd, thick, col) => {
-    bctx.save();
-    bctx.strokeStyle = col;
-    bctx.lineWidth = thick;
-    bctx.lineCap = 'round';
-    bctx.beginPath();
-    bctx.moveTo(-120, yStart);
-    bctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, W + 120, yEnd);
-    bctx.stroke();
-    bctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
-    bctx.lineWidth = thick * 0.24;
-    bctx.beginPath();
-    bctx.moveTo(-120, yStart - thick * 0.22);
-    bctx.bezierCurveTo(cp1x, cp1y - thick * 0.22, cp2x, cp2y - thick * 0.22, W + 120, yEnd - thick * 0.22);
-    bctx.stroke();
-    bctx.restore();
-  };
-  drawSilkWave(540, 620, 180, 1520, 960, 420, 150, TH.waveColors[0]);
-  drawSilkWave(1520, 680, 1140, 1480, 1980, 1340, 185, TH.waveColors[1]);
-  drawSilkWave(2480, 560, 2120, 1560, 2760, 2240, 165, TH.waveColors[2]);
-
-  // Crisp Luminous Crystal Rings partially crossing UNDER the outer glass edge (instant visual proof of kaanch!)
-  const drawBackdropRing = (cx, cy, r, strokeC, fillC) => {
-    bctx.save();
-    bctx.beginPath(); bctx.arc(cx, cy, r, 0, Math.PI * 2);
-    bctx.fillStyle = fillC; bctx.fill();
-    bctx.strokeStyle = strokeC; bctx.lineWidth = 7; bctx.stroke();
-    bctx.beginPath(); bctx.arc(cx - r * 0.28, cy - r * 0.28, r * 0.16, 0, Math.PI * 2);
-    bctx.fillStyle = 'rgba(255,255,255,0.72)'; bctx.fill();
-    bctx.restore();
-  };
-  drawBackdropRing(1940, 310, 250, 'rgba(255,255,255,0.92)', TH.waveColors[0]);
-  drawBackdropRing(165, 1120, 220, 'rgba(255,255,255,0.88)', TH.waveColors[1]);
-  drawBackdropRing(1980, 2260, 270, 'rgba(255,255,255,0.90)', TH.waveColors[2]);
-  drawBackdropRing(220, 2680, 200, 'rgba(255,255,255,0.86)', TH.waveColors[0]);
-
-  // Sunlit Diagonal Optical Caustic Beams
-  bctx.save();
-  bctx.translate(W / 2, H / 2);
-  bctx.rotate(-0.46);
-  const beam = bctx.createLinearGradient(-W, 0, W, 0);
-  beam.addColorStop(0.00, 'rgba(255,255,255,0)');
-  beam.addColorStop(0.24, 'rgba(255,255,255,0.52)');
-  beam.addColorStop(0.30, 'rgba(255,255,255,0)');
-  beam.addColorStop(0.58, 'rgba(255,255,255,0.44)');
-  beam.addColorStop(0.65, 'rgba(255,255,255,0)');
-  beam.addColorStop(0.84, 'rgba(255,255,255,0.34)');
-  beam.addColorStop(0.90, 'rgba(255,255,255,0)');
-  bctx.fillStyle = beam;
-  bctx.fillRect(-W * 1.5, -H, W * 3, H * 2);
-  bctx.restore();
-
-  // ==================== LAYER 2: REAL OPTICAL REFRACTION BUFFER (SNELL'S LAW SHIFT + FROST!) ====================
-  const frostCv = document.createElement('canvas'); frostCv.width = W; frostCv.height = H;
-  const fctx = frostCv.getContext('2d');
-  fctx.save();
-  try { fctx.filter = 'blur(10px) saturate(155%) brightness(1.04)'; } catch (e) {}
-  // Slight optical magnification & shift (+12px) so lines visibly refract at the crystal glass edge!
-  fctx.drawImage(bgCv, -18, -18, W + 36, H + 36);
-  fctx.restore();
-
-  // Scale main canvas to TRUE 4K / 8K vector resolution!
-  ctx.save();
-  ctx.scale(actualScale, actualScale);
-
-  // Soft Rounded Outer Studio Canvas (ZERO sharp corners even at outermost boundary!)
-  ctx.fillStyle = TH.canvasBg;
-  ctx.fillRect(0, 0, W, H);
-  ctx.save();
-  canvasRoundRect(ctx, 18, 18, W - 36, H - 36, 126);
-  ctx.clip();
-  ctx.drawImage(bgCv, 0, 0, W, H);
-  ctx.restore();
-
-  // ==================== HELPER: 3D EMBOSSED THICK-BEVELED CRYSTAL GLASS CAPSULE ====================
-  const drawEmbossedGlass = (x, y, w, h, r, opts = {}) => {
-    const {
-      glaze = TH.glassGlaze,
-      tint = TH.glassTint,
-      isMain = false,
-      bevelThickness = isMain ? 12 : 6,
-      domeHighlight = true
-    } = opts;
-
-    // 1. Multi-layer Floating Elevation + Colored Caustic Shadow beneath glass
-    ctx.save();
-    ctx.shadowColor = TH.causticShadow;
-    ctx.shadowBlur = isMain ? 92 : 36;
-    ctx.shadowOffsetX = isMain ? 12 : 6;
-    ctx.shadowOffsetY = isMain ? 34 : 15;
-    canvasRoundRect(ctx, x, y, w, h, r);
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
-    ctx.fill();
-    ctx.restore();
-
-    // 2. Physical 3D Extruded Crystal Thickness Lip (lower-right thick glass edge!)
-    ctx.save();
-    canvasRoundRect(ctx, x + bevelThickness * 0.65, y + bevelThickness * 0.85, w, h, r);
-    const lipG = ctx.createLinearGradient(x, y, x + w, y + h);
-    lipG.addColorStop(0, 'rgba(255,255,255,0.65)');
-    lipG.addColorStop(0.5, TH.rimDeep);
-    lipG.addColorStop(1, TH.iridA);
-    ctx.fillStyle = lipG;
-    ctx.fill();
-    ctx.restore();
-
-    // 3. Upper-left subtle white 3D raised glow
-    ctx.save();
-    ctx.shadowColor = 'rgba(255, 255, 255, 0.92)';
-    ctx.shadowBlur = isMain ? 24 : 14;
-    ctx.shadowOffsetX = -4; ctx.shadowOffsetY = -4;
-    canvasRoundRect(ctx, x, y, w, h, r);
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
-    ctx.fill();
-    ctx.restore();
-
-    // 4. Clipped Optically Refracted Transparent Glass Interior
-    ctx.save();
-    canvasRoundRect(ctx, x, y, w, h, r);
-    ctx.clip();
-    ctx.drawImage(frostCv, x, y, w, h, x, y, w, h);
-
-    // Ultra-sheer milky crystal glaze (LOW alpha so background waves & rings shine straight through!)
-    ctx.fillStyle = `rgba(255, 255, 255, ${glaze})`;
-    ctx.fillRect(x, y, w, h);
-    if (tint) {
-      ctx.fillStyle = tint;
-      ctx.fillRect(x, y, w, h);
-    }
-
-    // Sweeping Curved Studio Glass Reflection Arc (Real Photograph-of-Crystal-Glass Specular Glint!)
-    if (domeHighlight) {
-      ctx.save();
-      ctx.beginPath();
-      ctx.ellipse(x + w * 0.28, y - h * 0.10, w * 0.92, h * 0.44, -0.14, 0, Math.PI * 2);
-      const arcG = ctx.createLinearGradient(x, y, x, y + h * 0.45);
-      arcG.addColorStop(0.0, 'rgba(255, 255, 255, 0.62)');
-      arcG.addColorStop(0.65, 'rgba(255, 255, 255, 0.16)');
-      arcG.addColorStop(1.0, 'rgba(255, 255, 255, 0.00)');
-      ctx.fillStyle = arcG;
-      ctx.fill();
-      ctx.restore();
-    }
-
-    // Crisp diagonal crystal light sheen
-    const sheen = ctx.createLinearGradient(x, y, x + w, y + h);
-    sheen.addColorStop(0.00, 'rgba(255, 255, 255, 0.56)');
-    sheen.addColorStop(0.18, 'rgba(255, 255, 255, 0.02)');
-    sheen.addColorStop(0.46, 'rgba(255, 255, 255, 0.28)');
-    sheen.addColorStop(0.51, 'rgba(255, 255, 255, 0.00)');
-    sheen.addColorStop(0.86, 'rgba(255, 255, 255, 0.24)');
-    sheen.addColorStop(1.00, 'rgba(255, 255, 255, 0.08)');
-    ctx.fillStyle = sheen;
-    ctx.fillRect(x, y, w, h);
-
-    // Subtle bottom-right inner recessed bevel shadow for authentic 3D molded glass feel
-    canvasRoundRect(ctx, x - 3, y - 3, w, h, r);
-    ctx.strokeStyle = TH.rimDeep;
-    ctx.lineWidth = isMain ? 6 : 3.5;
-    ctx.stroke();
-
-    // Bright top-left inner catch-light bevel
-    canvasRoundRect(ctx, x + 3, y + 3, w, h, r);
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
-    ctx.lineWidth = isMain ? 5 : 3;
-    ctx.stroke();
-    ctx.restore();
-
-    // 5. Razor-Sharp Prismatic Outer Crystal Rim
-    canvasRoundRect(ctx, x, y, w, h, r);
-    const rimG = ctx.createLinearGradient(x, y, x + w, y + h);
-    rimG.addColorStop(0.00, 'rgba(255, 255, 255, 1.00)');
-    rimG.addColorStop(0.32, TH.iridA);
-    rimG.addColorStop(0.55, 'rgba(255, 255, 255, 0.98)');
-    rimG.addColorStop(0.82, TH.iridB);
-    rimG.addColorStop(1.00, 'rgba(255, 255, 255, 0.96)');
-    ctx.strokeStyle = rimG;
-    ctx.lineWidth = isMain ? 5.2 : 3.2;
-    ctx.stroke();
-  };
-
-  // Delicate luminous curved crystal divider (ZERO harsh horizontal bars!)
-  const drawCrystalDivider = (x1, y1, x2) => {
-    const dg = ctx.createLinearGradient(x1, y1, x2, y1);
-    dg.addColorStop(0.00, 'rgba(255, 255, 255, 0)');
-    dg.addColorStop(0.22, TH.iridA);
-    dg.addColorStop(0.50, 'rgba(255, 255, 255, 0.98)');
-    dg.addColorStop(0.78, TH.iridB);
-    dg.addColorStop(1.00, 'rgba(255, 255, 255, 0)');
-    ctx.save();
-    ctx.strokeStyle = dg; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y1); ctx.stroke();
-    ctx.restore();
-  };
-
-  // ==================== LAYER 3: MAIN 3D BEVELED CRYSTAL GLASS PLAQUE (r = 114 — 100% ROUNDED!) ====================
-  const gx = 70, gy = 68, gw = W - 140, gh = H - 136, gr = 114;
-  drawEmbossedGlass(gx, gy, gw, gh, gr, { glaze: TH.glassGlaze, tint: TH.glassTint, isMain: true, bevelThickness: 14 });
-
-  // Inner Chamfered Mirror-Bevel Frame (18px inset, fully rounded r = 98!)
-  canvasRoundRect(ctx, gx + 20, gy + 20, gw - 40, gh - 40, gr - 16);
-  const innerIrid = ctx.createLinearGradient(gx, gy, gx + gw, gy + gh);
-  innerIrid.addColorStop(0.00, 'rgba(255,255,255,0.96)');
-  innerIrid.addColorStop(0.28, TH.iridA);
-  innerIrid.addColorStop(0.55, 'rgba(255,255,255,0.95)');
-  innerIrid.addColorStop(0.84, TH.iridB);
-  innerIrid.addColorStop(1.00, 'rgba(255,255,255,0.96)');
-  ctx.strokeStyle = innerIrid; ctx.lineWidth = 2.6; ctx.stroke();
-
-  // Subtle 3D Engraved Justice Scales Watermark in Glass Center (4.5% opacity)
-  ctx.save();
-  ctx.translate(W / 2, H * 0.49);
-  ctx.globalAlpha = 0.055;
-  ctx.strokeStyle = TH.watermark; ctx.lineWidth = 11; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  ctx.beginPath(); ctx.moveTo(0, -290); ctx.lineTo(0, 260); ctx.moveTo(-220, -165); ctx.lineTo(220, -165); ctx.moveTo(-145, 260); ctx.lineTo(145, 260); ctx.stroke();
-  ctx.beginPath(); ctx.arc(0, -308, 28, 0, Math.PI * 2); ctx.stroke();
-  ctx.restore();
-
-  // ==================== LAYER 4: 3D EMBOSSED CRYSTAL CREST & HEADER ====================
-  // 3D Sculpted Crystal Glass Justice Medallion (Pure Circle!)
-  ctx.save();
-  ctx.shadowColor = TH.causticShadow; ctx.shadowBlur = 32; ctx.shadowOffsetX = 6; ctx.shadowOffsetY = 14;
-  ctx.beginPath(); ctx.arc(248, 264, 102, 0, Math.PI * 2);
-  const medG = ctx.createRadialGradient(212, 224, 14, 248, 264, 104);
-  medG.addColorStop(0.0, 'rgba(255, 255, 255, 0.94)');
-  medG.addColorStop(0.55, TH.dateTint);
-  medG.addColorStop(1.0, 'rgba(255, 255, 255, 0.52)');
-  ctx.fillStyle = medG; ctx.fill();
-  ctx.restore();
-  ctx.beginPath(); ctx.arc(248, 264, 102, 0, Math.PI * 2);
-  ctx.strokeStyle = 'rgba(255,255,255,0.98)'; ctx.lineWidth = 5; ctx.stroke();
-  ctx.beginPath(); ctx.arc(248, 264, 89, 0, Math.PI * 2);
-  ctx.strokeStyle = TH.iridA; ctx.lineWidth = 2.4; ctx.stroke();
-
-  // 3D Embossed Scales inside Medallion
-  ctx.save();
-  ctx.shadowColor = TH.embossShadow; ctx.shadowBlur = 6; ctx.shadowOffsetX = 2; ctx.shadowOffsetY = 3;
-  ctx.strokeStyle = TH.titleTop; ctx.lineWidth = 6.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  ctx.beginPath(); ctx.moveTo(248, 202); ctx.lineTo(248, 320); ctx.moveTo(200, 232); ctx.lineTo(296, 232); ctx.moveTo(214, 320); ctx.lineTo(282, 320); ctx.stroke();
-  ctx.fillStyle = TH.titleBot; ctx.beginPath(); ctx.arc(248, 194, 10, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = TH.titleBot; ctx.lineWidth = 4.6;
-  ctx.beginPath(); ctx.moveTo(200, 232); ctx.lineTo(182, 278); ctx.lineTo(218, 278); ctx.closePath(); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(296, 232); ctx.lineTo(278, 278); ctx.lineTo(314, 278); ctx.closePath(); ctx.stroke();
-  ctx.restore();
-
-  // 3D Embossed Firm Name & Subtitle
-  draw3DEmbossedFitText(ctx, firmTop, 386, 236, 1590, 74, 42, '800', FH, {
-    topColor: TH.titleTop, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 1.15
-  });
-  draw3DEmbossedText(ctx, firmSub, 386, 290, {
-    font: `700 29px ${FB}`, fontSize: 29, topColor: TH.subInk, botColor: TH.accentInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.4)', depth: 0.65
-  });
-
-  // Capsule-Rounded Crystal Title Pill + Serial Pill (100% Capsule Radius r = 35!)
-  drawEmbossedGlass(386, 320, 810, 70, 35, { glaze: 0.24, tint: TH.pillTint, bevelThickness: 5 });
-  draw3DEmbossedText(ctx, `✦ अधिकृत पेशी पर्ची  •  ${TH.nameHi.replace(/^[^\s]+\s*/, '')}`, 426, 366, {
-    font: `800 30px ${FB}`, fontSize: 30, topColor: TH.titleTop, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.72
-  });
-
-  drawEmbossedGlass(W - 472, 320, 322, 70, 35, { glaze: 0.24, tint: TH.dateTint, bevelThickness: 5 });
-  draw3DEmbossedText(ctx, serialId, W - 311, 366, {
-    font: '800 31px monospace', fontSize: 31, align: 'center', topColor: TH.primaryInk, botColor: TH.accentInk, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.7
-  });
-
-  drawCrystalDivider(142, 442, W - 142);
-
-  // ==================== LAYER 5: 3D EMBOSSED DATE CRYSTAL CAPSULE + CASE TITLE + ROUNDED QR ====================
-  drawEmbossedGlass(146, 486, 390, 366, 72, { glaze: 0.22, tint: TH.dateTint, bevelThickness: 9 });
-  draw3DEmbossedText(ctx, `${HI_MONTHS_APP[dObj.getMonth()]} ${dObj.getFullYear()}`, 341, 554, {
-    font: `800 37px ${FB}`, fontSize: 37, align: 'center', topColor: TH.accentInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.8
-  });
-  draw3DEmbossedText(ctx, String(dObj.getDate()), 341, 718, {
-    font: `800 176px ${FH}`, fontSize: 176, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 1.55
-  });
-  drawEmbossedGlass(192, 752, 298, 66, 33, { glaze: 0.34, tint: TH.pillTint, bevelThickness: 4 });
-  draw3DEmbossedText(ctx, HI_DAYS_APP[dObj.getDay()], 341, 797, {
-    font: `800 35px ${FB}`, fontSize: 35, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.72
-  });
-
-  // Hero Case Title & Hearing Time Capsule
-  draw3DEmbossedText(ctx, 'आगामी नियत तिथि  •  NEXT HEARING PASS', 580, 552, {
-    font: `800 29px ${FB}`, fontSize: 29, topColor: TH.accentInk, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.35)', depth: 0.65
-  });
-  draw3DEmbossedFitText(ctx, t.title || 'Court Case', 580, 646, 1004, 70, 38, '800', FH, {
-    topColor: TH.primaryInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 1.15
-  });
-
-  drawEmbossedGlass(580, 688, 820, 74, 37, { glaze: 0.26, tint: 'rgba(209, 250, 229, 0.34)', bevelThickness: 5 });
-  draw3DEmbossedText(ctx, `⏰ चैंबर उपस्थिति समय: प्रातः ${formatTime12(t.time || '10:30')}`, 620, 736, {
-    font: `800 34px ${FB}`, fontSize: 34, topColor: '#064E3B', botColor: '#047857', shadowColor: 'rgba(6,78,59,0.22)', bevelColor: 'rgba(6,78,59,0.34)', depth: 0.72
-  });
-
-  draw3DEmbossedText(ctx, `📅 ${niceHindiFullDate(t.date)}`, 580, 826, {
-    font: `800 37px ${FB}`, fontSize: 37, topColor: TH.primaryInk, botColor: TH.accentInk, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.8
-  });
-
-  // Rounded Crystal QR Medallion
-  const qrLink = getLivePortalLinkForCase(t, true) || `BEGIN:VCARD\nVERSION:3.0\nFN:${advDisplayName}\nORG:${getActiveFirmEn()}\n${settings.vcPhone ? 'TEL:' + settings.vcPhone + '\n' : ''}END:VCARD`;
-  drawOfflineQrOnCanvas(ctx, qrLink, W - 462, 492, 310, TH);
-  draw3DEmbossedText(ctx, 'SCAN LIVE PORTAL', W - 307, 842, {
-    font: `800 24px ${FB}`, fontSize: 24, align: 'center', topColor: TH.accentInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.4)', depth: 0.55
-  });
-
-  drawCrystalDivider(142, 898, W - 142);
-
-  // ==================== LAYER 6: 6 ROUNDED 3D EMBOSSED GLASS SPEC CAPSULES (ZERO SQUARE CORNERS!) ====================
-  const allContacts = getAllCaseClientContacts(t);
-  const clientDisp = focusClientName
-    ? focusClientName
-    : (allContacts.length > 1
-        ? `${allContacts[0].name} + ${allContacts.length - 1} अन्य`
-        : (t.person || (allContacts[0] ? allContacts[0].name : '-')));
-
-  const secConv = t.section ? convertLegalSectionsSerial(t.section, false) : null;
-  const secValText = t.section ? (secConv ? `${t.section}  [⇄ ${secConv.compactBadge}]` : t.section) : 'पत्रावली अनुसार';
-
-  const specs = [
-    ['माननीय न्यायालय  (HON\'BLE COURT)', t.court || '-', TH.specPalette[0]],
-    ['मुकदमा सं. / CNR  (CASE NUMBER)', t.caseNo || '-', TH.specPalette[1]],
-    ['संबंधित धारा  (UNDER SECTION)', secValText, TH.specPalette[2]],
-    ['थाना व अपराध सं.  (PS / CRIME NO.)', [t.policeStation, t.crimeNo ? 'Cr. ' + t.crimeNo : ''].filter(Boolean).join(' • ') || '-', TH.specPalette[3]],
-    ['वर्तमान स्तर  (HEARING STAGE)', t.stage || 'पेशी / सुनवाई', TH.specPalette[4]],
-    ['पक्षकार / मुवक्किल  (CLIENT)', clientDisp, TH.specPalette[5]]
-  ];
-
-  let sy = 936;
-  for (let i = 0; i < specs.length; i += 2) {
-    for (let col = 0; col < 2; col++) {
-      const [lbl, val, accent] = specs[i + col];
-      const bx = col === 0 ? 148 : 1114;
-      const bw = 898;
-
-      drawEmbossedGlass(bx, sy, bw, 198, 62, { glaze: 0.16, tint: TH.pillTint, bevelThickness: 6 });
-
-      // 3D Sculpted Jewel Dot Orb
-      ctx.save();
-      ctx.shadowColor = TH.causticShadow; ctx.shadowBlur = 10; ctx.shadowOffsetY = 4;
-      ctx.fillStyle = accent;
-      ctx.beginPath(); ctx.arc(bx + 54, sy + 64, 13, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = 'rgba(255,255,255,0.75)';
-      ctx.beginPath(); ctx.arc(bx + 50, sy + 60, 4.5, 0, Math.PI * 2); ctx.fill();
-      ctx.restore();
-
-      draw3DEmbossedText(ctx, lbl, bx + 84, sy + 75, {
-        font: `800 28px ${FB}`, fontSize: 28, topColor: accent, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.55
-      });
-
-      draw3DEmbossedFitText(ctx, val, bx + 48, sy + 152, bw - 88, 48, 30, '800', FH, {
-        topColor: TH.primaryInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.92
-      });
-    }
-    sy += 220;
-  }
-
-  // ==================== LAYER 7: LAST ORDER SUMMARY ROUNDED GLASS CAPSULE ====================
-  if (t.lastOrderSummary) {
-    drawEmbossedGlass(148, sy, W - 296, 140, 56, { glaze: 0.18, tint: 'rgba(209, 250, 229, 0.24)', bevelThickness: 6 });
-    draw3DEmbossedText(ctx, '📋 अंतिम कार्यवाही / आदेश सारांश:', 202, sy + 54, {
-      font: `800 29px ${FB}`, fontSize: 29, topColor: '#065F46', botColor: '#047857', shadowColor: 'rgba(6,78,59,0.2)', bevelColor: 'rgba(255,255,255,0.4)', depth: 0.6
-    });
-    draw3DEmbossedFitText(ctx, t.lastOrderSummary, 202, sy + 108, W - 404, 37, 26, '700', FB, {
-      topColor: TH.primaryInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.4)', depth: 0.65
-    });
-    sy += 164;
-  }
-
-  drawCrystalDivider(148, sy + 8, W - 148);
-  sy += 34;
-
-  // ==================== LAYER 8: MANDATORY COURT INSTRUCTIONS WITH 3D GLASS ORB NUMBERS ====================
-  draw3DEmbossedText(ctx, 'न्यायालय आने हेतु अनिवार्य निर्देश  (MANDATORY INSTRUCTIONS)', 166, sy + 44, {
-    font: `800 34px ${FH}`, fontSize: 34, topColor: TH.titleTop, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.85
-  });
-
-  const instRows = [
-    ['1', TH.specPalette[0], 'चैंबर पर पहुँचने का समय प्रातः 10:30 बजे है — समय से पूर्व उपस्थित हों।'],
-    ['2', TH.specPalette[3], 'अपना मूल आधार कार्ड व मुकदमे से संबंधित समस्त आवश्यक कागजात साथ लाएँ।'],
-    ['3', TH.specPalette[5], 'तारीख से 1 दिन पूर्व अधिवक्ता महोदय से समय व उपस्थिति की पुष्टि कर लें।']
-  ];
-  instRows.forEach(([num, col, txt], rIdx) => {
-    const ry = sy + 116 + rIdx * 74;
-    ctx.save();
-    ctx.shadowColor = TH.causticShadow; ctx.shadowBlur = 14; ctx.shadowOffsetY = 5;
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.84)';
-    ctx.beginPath(); ctx.arc(198, ry - 12, 27, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = col; ctx.lineWidth = 3.5; ctx.stroke();
-    ctx.restore();
-    draw3DEmbossedText(ctx, num, 198, ry - 1, {
-      font: `800 30px ${FH}`, fontSize: 30, align: 'center', topColor: col, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.5)', depth: 0.55
-    });
-    draw3DEmbossedFitText(ctx, txt, 246, ry, W - 392, 36, 26, '700', FB, {
-      topColor: TH.primaryInk, botColor: TH.subInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.55
-    });
-  });
-
-  // ==================== LAYER 9: 3D EMBOSSED DIGITAL VERIFICATION PLAQUE ====================
-  const sigY = Math.max(sy + 324, H - 624);
-  drawEmbossedGlass(148, sigY, W - 296, 316, 68, { glaze: 0.20, tint: 'rgba(236, 253, 245, 0.24)', bevelThickness: 7 });
-
-  // 3D Crystal Green Seal Orb
-  ctx.save();
-  ctx.translate(274, sigY + 116);
-  ctx.shadowColor = 'rgba(4, 120, 87, 0.26)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 10;
-  const sealG = ctx.createRadialGradient(-20, -24, 10, 0, 0, 74);
-  sealG.addColorStop(0, 'rgba(255,255,255,0.95)');
-  sealG.addColorStop(0.6, 'rgba(167, 243, 208, 0.72)');
-  sealG.addColorStop(1, 'rgba(16, 185, 129, 0.32)');
-  ctx.fillStyle = sealG;
-  ctx.beginPath(); ctx.arc(0, 0, 74, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 5; ctx.stroke();
-  ctx.strokeStyle = '#047857'; ctx.lineWidth = 11; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  ctx.beginPath(); ctx.moveTo(-28, 4); ctx.lineTo(-8, 25); ctx.lineTo(34, -22); ctx.stroke();
-  ctx.restore();
-
-  // Elegant 3D Calligraphic Signature Flourish
-  ctx.save();
-  ctx.shadowColor = TH.embossShadow; ctx.shadowBlur = 8; ctx.shadowOffsetY = 4;
-  ctx.strokeStyle = TH.titleBot; ctx.globalAlpha = 0.65; ctx.lineWidth = 5; ctx.lineCap = 'round';
-  ctx.beginPath();
-  ctx.moveTo(1532, sigY + 148);
-  ctx.bezierCurveTo(1592, sigY + 46, 1660, sigY + 176, 1730, sigY + 92);
-  ctx.bezierCurveTo(1788, sigY + 34, 1838, sigY + 144, 1924, sigY + 86);
-  ctx.moveTo(1524, sigY + 174); ctx.lineTo(1936, sigY + 166);
-  ctx.stroke();
-  ctx.restore();
-
   const rawAdv = advDisplayName.replace(/^Adv\.?\s*/i, '').trim();
   const signedByLine = /advocate/i.test(rawAdv) ? `Digitally Signed by ${rawAdv}` : `Digitally Signed by ${rawAdv}, Advocate`;
   const roleLine = isIndependentChamber()
     ? `${settings.vcRole || 'Advocate Chamber'}   |   ${stampIst}`
     : `Managing Partner • Rajvardhan & Associates   |   ${stampIst}`;
 
-  draw3DEmbossedText(ctx, `✔ DIGITALLY VERIFIED & AUTHENTICATED   •   ${authHash}`, 382, sigY + 70, {
-    font: `800 28px ${FB}`, fontSize: 28, topColor: '#065F46', botColor: '#047857', shadowColor: 'rgba(6,78,59,0.2)', bevelColor: 'rgba(255,255,255,0.5)', depth: 0.65
-  });
-  draw3DEmbossedFitText(ctx, signedByLine, 382, sigY + 138, 1110, 50, 34, '800', FH, {
-    topColor: TH.primaryInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 1.0
-  });
-  draw3DEmbossedText(ctx, roleLine, 382, sigY + 192, {
-    font: `700 27px ${FB}`, fontSize: 27, topColor: TH.subInk, botColor: TH.accentInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.55
-  });
+  const allContacts = getAllCaseClientContacts(t);
+  const clientDisp = focusClientName
+    ? focusClientName
+    : (allContacts.length > 1
+        ? `${allContacts[0].name} + ${allContacts.length - 1} अन्य`
+        : (t.person || (allContacts[0] ? allContacts[0].name : '-')));
+  const secConv = t.section ? convertLegalSectionsSerial(t.section, false) : null;
+  const secValText = t.section ? (secConv ? `${t.section}  [⇄ ${secConv.compactBadge}]` : t.section) : 'पत्रावली अनुसार';
+  const psCrimeVal = [t.policeStation, t.crimeNo ? 'Cr. ' + t.crimeNo : ''].filter(Boolean).join(' • ') || '-';
+  const qrLink = getLivePortalLinkForCase(t, true) || `BEGIN:VCARD\nVERSION:3.0\nFN:${advDisplayName}\nORG:${getActiveFirmEn()}\n${settings.vcPhone ? 'TEL:' + settings.vcPhone + '\n' : ''}END:VCARD`;
 
-  drawEmbossedGlass(192, sigY + 224, W - 384, 68, 34, { glaze: 0.30, tint: 'rgba(255, 255, 255, 0.22)', bevelThickness: 4 });
-  draw3DEmbossedText(ctx, 'This is a system-generated Official Hearing Slip (Peshi Parchi). No physical signature is required.', W / 2, sigY + 268, {
-    font: `700 28px ${FB}`, fontSize: 28, align: 'center', topColor: TH.primaryInk, botColor: TH.subInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.5)', depth: 0.5
-  });
+  const specs = [
+    ['माननीय न्यायालय  (COURT)', t.court || '-'],
+    ['मुकदमा सं. / CNR  (CASE NO.)', t.caseNo || '-'],
+    ['संबंधित धारा  (SECTION)', secValText],
+    ['थाना व अपराध सं.  (PS / CRIME)', psCrimeVal],
+    ['वर्तमान स्तर  (STAGE)', t.stage || 'पेशी / सुनवाई'],
+    ['पक्षकार / मुवक्किल  (CLIENT)', clientDisp]
+  ];
+  const instLines = [
+    'चैंबर पर पहुँचने का समय प्रातः 10:30 बजे है — समय से पूर्व उपस्थित हों।',
+    'अपना मूल आधार कार्ड व मुकदमे से संबंधित समस्त आवश्यक कागजात साथ लाएँ।',
+    'तारीख से 1 दिन पूर्व अधिवक्ता महोदय से समय व उपस्थिति की पुष्टि कर लें।'
+  ];
 
-  // ==================== LAYER 10: 3D ROUNDED CRYSTAL FOOTER CAPSULE ====================
-  drawEmbossedGlass(148, H - 270, W - 296, 152, 66, { glaze: 0.20, tint: TH.dateTint, bevelThickness: 7 });
-  draw3DEmbossedText(ctx, `${advDisplayName}${settings.vcPhone ? '   •   📞 ' + settings.vcPhone : ''}`, 206, H - 196, {
-    font: `800 38px ${FH}`, fontSize: 38, topColor: TH.titleTop, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.9
-  });
-  draw3DEmbossedFitText(ctx, `कार्यालय: ${officeLine}`, 206, H - 142, W - 412, 31, 23, '700', FB, {
-    topColor: TH.primaryInk, botColor: TH.subInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.6
-  });
+  // Scale canvas to true 8K / 4K vector resolution
+  ctx.save();
+  ctx.scale(actualScale, actualScale);
+
+  // ==================== STEP 1: CRYSTAL-CLEAN ARCHITECTURAL STUDIO BACKDROP (ZERO WAVES, ZERO BLOBS!) ====================
+  ctx.fillStyle = TH.canvasBg;
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.save();
+  canvasRoundRect(ctx, 18, 18, W - 36, H - 36, 132);
+  ctx.clip();
+  const sBg = ctx.createLinearGradient(0, 0, W, H);
+  sBg.addColorStop(0.0, TH.studioTop);
+  sBg.addColorStop(0.5, TH.studioMid);
+  sBg.addColorStop(1.0, TH.studioBot);
+  ctx.fillStyle = sBg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Ultra-subtle straight architectural window light sheen behind the clear glass (proves real transparency with ZERO waves!)
+  ctx.save();
+  ctx.translate(W * 0.5, H * 0.5);
+  ctx.rotate(-0.48);
+  const wLight = ctx.createLinearGradient(-W, 0, W, 0);
+  wLight.addColorStop(0.00, 'rgba(255,255,255,0)');
+  wLight.addColorStop(0.28, 'rgba(255,255,255,0.68)');
+  wLight.addColorStop(0.36, 'rgba(255,255,255,0)');
+  wLight.addColorStop(0.62, 'rgba(255,255,255,0.48)');
+  wLight.addColorStop(0.70, 'rgba(255,255,255,0)');
+  ctx.fillStyle = wLight;
+  ctx.fillRect(-W * 1.4, -H, W * 2.8, H * 2);
+  ctx.restore();
+  ctx.restore();
+
+  // ==================== HELPER: PURE 3D BEVELED CLEAR CRYSTAL GLASS SLAB (100% ROUNDED) ====================
+  const drawPureGlass = (x, y, w, h, r, opts = {}) => {
+    const {
+      isMain = false,
+      accent = false,
+      bevel = isMain ? 12 : 6,
+      doubleRim = false
+    } = opts;
+    const rad = Math.min(r, w / 2, h / 2);
+
+    // 1. Clean soft studio elevation shadow beneath the glass slab
+    ctx.save();
+    ctx.shadowColor = TH.dropShadow;
+    ctx.shadowBlur = isMain ? 84 : 30;
+    ctx.shadowOffsetX = isMain ? 8 : 4;
+    ctx.shadowOffsetY = isMain ? 28 : 12;
+    canvasRoundRect(ctx, x, y, w, h, rad);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
+    ctx.fill();
+    ctx.restore();
+
+    // 2. Physical 3D Thick Cut-Glass Extrusion Edge (Bottom-Right Bevel)
+    ctx.save();
+    canvasRoundRect(ctx, x + bevel * 0.55, y + bevel * 0.78, w, h, rad);
+    ctx.fillStyle = TH.bevelLip;
+    ctx.fill();
+    ctx.restore();
+
+    // 3. Upper-Left Crisp White 3D Raised Catch-Light
+    ctx.save();
+    ctx.shadowColor = 'rgba(255, 255, 255, 0.98)';
+    ctx.shadowBlur = isMain ? 22 : 12;
+    ctx.shadowOffsetX = -4; ctx.shadowOffsetY = -4;
+    canvasRoundRect(ctx, x, y, w, h, rad);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+    ctx.fill();
+    ctx.restore();
+
+    // 4. Transparent Pure Glass Interior + Straight Studio Mirror Reflection
+    ctx.save();
+    canvasRoundRect(ctx, x, y, w, h, rad);
+    ctx.clip();
+
+    const gFill = ctx.createLinearGradient(x, y, x + w * 0.4, y + h);
+    gFill.addColorStop(0.0, isMain ? TH.glassFillTop : TH.pillFillTop);
+    gFill.addColorStop(1.0, isMain ? TH.glassFillBot : TH.pillFillBot);
+    ctx.fillStyle = gFill;
+    ctx.fillRect(x, y, w, h);
+
+    if (accent) {
+      ctx.fillStyle = TH.accentGlass;
+      ctx.fillRect(x, y, w, h);
+    }
+
+    // Crisp diagonal real-glass sheen (clean linear reflection across smooth plate glass)
+    const sheen = ctx.createLinearGradient(x, y, x + w, y + h);
+    sheen.addColorStop(0.00, 'rgba(255, 255, 255, 0.74)');
+    sheen.addColorStop(0.22, 'rgba(255, 255, 255, 0.08)');
+    sheen.addColorStop(0.47, 'rgba(255, 255, 255, 0.34)');
+    sheen.addColorStop(0.51, 'rgba(255, 255, 255, 0.00)');
+    sheen.addColorStop(0.88, 'rgba(255, 255, 255, 0.22)');
+    sheen.addColorStop(1.00, 'rgba(255, 255, 255, 0.06)');
+    ctx.fillStyle = sheen;
+    ctx.fillRect(x, y, w, h);
+
+    // Top inner bright gloss edge
+    const topRim = ctx.createLinearGradient(x, y, x, y + Math.min(48, h * 0.28));
+    topRim.addColorStop(0, 'rgba(255, 255, 255, 0.88)');
+    topRim.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    ctx.fillStyle = topRim;
+    ctx.fillRect(x, y, w, Math.min(48, h * 0.28));
+
+    // Inner recessed bevel shadow (bottom-right) + inner white lip (top-left)
+    canvasRoundRect(ctx, x - 3, y - 3, w, h, rad);
+    ctx.strokeStyle = TH.innerShadow;
+    ctx.lineWidth = isMain ? 5 : 3;
+    ctx.stroke();
+    canvasRoundRect(ctx, x + 3, y + 3, w, h, rad);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.96)';
+    ctx.lineWidth = isMain ? 4.5 : 2.8;
+    ctx.stroke();
+    ctx.restore();
+
+    // 5. Outer Razor-Crisp Crystal Rim
+    canvasRoundRect(ctx, x, y, w, h, rad);
+    const rimG = ctx.createLinearGradient(x, y, x + w, y + h);
+    rimG.addColorStop(0.0, TH.edgeHighlight);
+    rimG.addColorStop(0.45, TH.edgeTint);
+    rimG.addColorStop(0.75, TH.edgeHighlight);
+    rimG.addColorStop(1.0, TH.edgeTint);
+    ctx.strokeStyle = rimG;
+    ctx.lineWidth = isMain ? 4.8 : 3.0;
+    ctx.stroke();
+
+    if (doubleRim && w > 80 && h > 80) {
+      canvasRoundRect(ctx, x + 18, y + 18, w - 36, h - 36, Math.max(24, rad - 16));
+      ctx.strokeStyle = TH.edgeTint;
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+    }
+  };
+
+  const drawGlassLine = (x1, y1, x2, y2) => {
+    const g = ctx.createLinearGradient(x1, y1, x2, y2);
+    g.addColorStop(0.0, 'rgba(255,255,255,0)');
+    g.addColorStop(0.2, TH.edgeTint);
+    g.addColorStop(0.5, '#FFFFFF');
+    g.addColorStop(0.8, TH.edgeTint);
+    g.addColorStop(1.0, 'rgba(255,255,255,0)');
+    ctx.save();
+    ctx.strokeStyle = g; ctx.lineWidth = 2.8; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.restore();
+  };
+
+  const drawJusticeCrest = (cx, cy, r) => {
+    ctx.save();
+    ctx.shadowColor = TH.dropShadow; ctx.shadowBlur = 24; ctx.shadowOffsetX = 4; ctx.shadowOffsetY = 10;
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    const cg = ctx.createRadialGradient(cx - r * 0.3, cy - r * 0.3, r * 0.1, cx, cy, r);
+    cg.addColorStop(0, '#FFFFFF');
+    cg.addColorStop(0.7, TH.pillFillBot);
+    cg.addColorStop(1, TH.accentGlass);
+    ctx.fillStyle = cg; ctx.fill();
+    ctx.restore();
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 4.5; ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, r - 10, 0, Math.PI * 2);
+    ctx.strokeStyle = TH.edgeTint; ctx.lineWidth = 2.2; ctx.stroke();
+
+    const s = r / 96;
+    ctx.save();
+    ctx.shadowColor = TH.embossShadow; ctx.shadowBlur = 5; ctx.shadowOffsetX = 1.5; ctx.shadowOffsetY = 2.5;
+    ctx.strokeStyle = TH.titleTop; ctx.lineWidth = 6 * s; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - 54 * s); ctx.lineTo(cx, cy + 54 * s);
+    ctx.moveTo(cx - 46 * s, cy - 26 * s); ctx.lineTo(cx + 46 * s, cy - 26 * s);
+    ctx.moveTo(cx - 32 * s, cy + 54 * s); ctx.lineTo(cx + 32 * s, cy + 54 * s);
+    ctx.stroke();
+    ctx.fillStyle = TH.titleBot;
+    ctx.beginPath(); ctx.arc(cx, cy - 62 * s, 9 * s, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = TH.titleBot; ctx.lineWidth = 4.2 * s;
+    ctx.beginPath(); ctx.moveTo(cx - 46 * s, cy - 26 * s); ctx.lineTo(cx - 62 * s, cy + 16 * s); ctx.lineTo(cx - 30 * s, cy + 16 * s); ctx.closePath(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx + 46 * s, cy - 26 * s); ctx.lineTo(cx + 30 * s, cy + 16 * s); ctx.lineTo(cx + 62 * s, cy + 16 * s); ctx.closePath(); ctx.stroke();
+    ctx.restore();
+  };
+
+  const drawWatermark = (cx, cy) => {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.globalAlpha = 0.04;
+    ctx.strokeStyle = TH.watermark; ctx.lineWidth = 10; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(0, -260); ctx.lineTo(0, 240); ctx.moveTo(-200, -145); ctx.lineTo(200, -145); ctx.moveTo(-130, 240); ctx.lineTo(130, 240); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, -278, 24, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+  };
+
+  const drawCommonSignatureAndFooter = (sigY) => {
+    // Verified Digital Signature Plaque (100% Rounded)
+    drawPureGlass(144, sigY, W - 288, 296, 68, { accent: true, bevel: 6 });
+
+    ctx.save();
+    ctx.translate(264, sigY + 110);
+    ctx.shadowColor = TH.dropShadow; ctx.shadowBlur = 18; ctx.shadowOffsetY = 8;
+    const sg = ctx.createRadialGradient(-18, -20, 8, 0, 0, 68);
+    sg.addColorStop(0, '#FFFFFF');
+    sg.addColorStop(0.7, 'rgba(209, 250, 229, 0.72)');
+    sg.addColorStop(1, 'rgba(16, 185, 129, 0.24)');
+    ctx.fillStyle = sg;
+    ctx.beginPath(); ctx.arc(0, 0, 68, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 4.5; ctx.stroke();
+    ctx.strokeStyle = '#047857'; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(-26, 4); ctx.lineTo(-7, 23); ctx.lineTo(31, -20); ctx.stroke();
+    ctx.restore();
+
+    // Calligraphic signature flourish
+    ctx.save();
+    ctx.strokeStyle = TH.accentInk; ctx.globalAlpha = 0.55; ctx.lineWidth = 4.5; ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(1540, sigY + 138);
+    ctx.bezierCurveTo(1598, sigY + 46, 1664, sigY + 164, 1732, sigY + 86);
+    ctx.bezierCurveTo(1788, sigY + 34, 1838, sigY + 136, 1922, sigY + 82);
+    ctx.moveTo(1532, sigY + 162); ctx.lineTo(1934, sigY + 156);
+    ctx.stroke();
+    ctx.restore();
+
+    draw3DEmbossedText(ctx, `✔ DIGITALLY VERIFIED & AUTHENTICATED   •   ${authHash}`, 368, sigY + 66, {
+      font: `800 27px ${FB}`, fontSize: 27, topColor: '#065F46', botColor: '#047857', shadowColor: TH.embossShadow, bevelColor: 'rgba(6,95,70,0.28)', depth: 0.65
+    });
+    draw3DEmbossedFitText(ctx, signedByLine, 368, sigY + 132, 1130, 48, 32, '800', FH, {
+      topColor: TH.primaryInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.95
+    });
+    draw3DEmbossedText(ctx, roleLine, 368, sigY + 184, {
+      font: `700 26px ${FB}`, fontSize: 26, topColor: TH.subInk, botColor: TH.accentInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.4)', depth: 0.5
+    });
+
+    drawPureGlass(188, sigY + 212, W - 376, 62, 31, { bevel: 4 });
+    draw3DEmbossedText(ctx, 'System-generated Official Hearing Slip (Peshi Parchi) — No physical signature required.', W / 2, sigY + 252, {
+      font: `700 27px ${FB}`, fontSize: 27, align: 'center', topColor: TH.primaryInk, botColor: TH.subInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.5)', depth: 0.45
+    });
+
+    // Footer Capsule (100% Rounded)
+    drawPureGlass(144, H - 266, W - 288, 146, 66, { bevel: 6 });
+    draw3DEmbossedText(ctx, `${advDisplayName}${settings.vcPhone ? '   •   📞 ' + settings.vcPhone : ''}`, 202, H - 196, {
+      font: `800 36px ${FH}`, fontSize: 36, topColor: TH.titleTop, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.85
+    });
+    draw3DEmbossedFitText(ctx, `कार्यालय: ${officeLine}`, 202, H - 144, W - 404, 30, 22, '700', FB, {
+      topColor: TH.primaryInk, botColor: TH.subInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5
+    });
+  };
+
+  const drawVerticalInstructions = (startY) => {
+    draw3DEmbossedText(ctx, 'न्यायालय आने हेतु अनिवार्य निर्देश (MANDATORY INSTRUCTIONS)', 164, startY + 38, {
+      font: `800 32px ${FH}`, fontSize: 32, topColor: TH.titleTop, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.78
+    });
+    instLines.forEach((txt, rIdx) => {
+      const ry = startY + 104 + rIdx * 68;
+      drawPureGlass(164, ry - 38, 52, 52, 26, { accent: true, bevel: 3 });
+      draw3DEmbossedText(ctx, String(rIdx + 1), 190, ry - 2, {
+        font: `800 28px ${FH}`, fontSize: 28, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.5)', depth: 0.5
+      });
+      draw3DEmbossedFitText(ctx, txt, 236, ry - 2, W - 384, 34, 24, '700', FB, {
+        topColor: TH.primaryInk, botColor: TH.subInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5
+      });
+    });
+  };
+
+  // ==================== MAIN TRANSPARENT CRYSTAL GLASS PLAQUE (r = 116) ====================
+  drawPureGlass(68, 66, W - 136, H - 132, 116, { isMain: true, bevel: 13, doubleRim: true });
+  drawWatermark(W / 2, H * 0.50);
+
+  // ==================== 5 COMPLETELY DIFFERENT ARRANGEMENTS & STYLINGS ====================
+  if (TH.layout === 'sovereign_center') {
+    // -------- LAYOUT 1 (शुद्ध सफेद कांच): SOVEREIGN CENTERED CREST + 3-COLUMN HERO + 2x3 EQUAL CAPSULES --------
+    drawJusticeCrest(W / 2, 198, 78);
+    draw3DEmbossedFitText(ctx, firmTop, W / 2, 336, 1740, 70, 40, '800', FH, {
+      align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 1.15
+    });
+    draw3DEmbossedText(ctx, firmSub, W / 2, 384, {
+      font: `700 27px ${FB}`, fontSize: 27, align: 'center', topColor: TH.subInk, botColor: TH.accentInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.5)', depth: 0.55
+    });
+
+    // Centered Pass Tag Pill & Serial Pill
+    drawPureGlass(W / 2 - 480, 412, 620, 62, 31, { accent: true, bevel: 4 });
+    draw3DEmbossedText(ctx, '✦ अधिकृत पेशी पर्ची • PURE CRYSTAL PASS', W / 2 - 170, 452, {
+      font: `800 26px ${FB}`, fontSize: 26, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.65
+    });
+    drawPureGlass(W / 2 + 162, 412, 318, 62, 31, { bevel: 4 });
+    draw3DEmbossedText(ctx, serialId, W / 2 + 321, 453, {
+      font: '800 29px monospace', fontSize: 29, align: 'center', topColor: TH.primaryInk, botColor: TH.accentInk, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.65
+    });
+
+    drawGlassLine(152, 508, W - 152, 508);
+
+    // 3-Column Symmetric Hero (Left Date Pill | Center Title + Time | Right QR)
+    drawPureGlass(148, 542, 370, 350, 74, { accent: true, bevel: 8 });
+    draw3DEmbossedText(ctx, `${HI_MONTHS_APP[dObj.getMonth()]} ${dObj.getFullYear()}`, 333, 608, {
+      font: `800 34px ${FB}`, fontSize: 34, align: 'center', topColor: TH.accentInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.75
+    });
+    draw3DEmbossedText(ctx, String(dObj.getDate()), 333, 766, {
+      font: `800 168px ${FH}`, fontSize: 168, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 1.5
+    });
+    drawPureGlass(192, 800, 282, 62, 31, { bevel: 4 });
+    draw3DEmbossedText(ctx, HI_DAYS_APP[dObj.getDay()], 333, 842, {
+      font: `800 32px ${FB}`, fontSize: 32, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.65
+    });
+
+    draw3DEmbossedText(ctx, 'आगामी नियत तिथि  •  NEXT HEARING', 558, 602, {
+      font: `800 27px ${FB}`, fontSize: 27, topColor: TH.accentInk, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.4)', depth: 0.6
+    });
+    draw3DEmbossedFitText(ctx, t.title || 'Court Case', 558, 694, 1020, 68, 38, '800', FH, {
+      topColor: TH.primaryInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 1.15
+    });
+    drawPureGlass(558, 734, 836, 70, 35, { accent: true, bevel: 4 });
+    draw3DEmbossedText(ctx, `⏰ चैंबर उपस्थिति समय: प्रातः ${formatTime12(t.time || '10:30')}`, 596, 779, {
+      font: `800 32px ${FB}`, fontSize: 32, topColor: TH.titleTop, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.65
+    });
+    draw3DEmbossedText(ctx, `📅 ${niceHindiFullDate(t.date)}`, 558, 864, {
+      font: `800 34px ${FB}`, fontSize: 34, topColor: TH.primaryInk, botColor: TH.subInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.7
+    });
+
+    drawOfflineQrOnCanvas(ctx, qrLink, W - 456, 548, 304, TH);
+    draw3DEmbossedText(ctx, 'SCAN LIVE PORTAL', W - 304, 886, {
+      font: `800 22px ${FB}`, fontSize: 22, align: 'center', topColor: TH.subInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.5)', depth: 0.5
+    });
+
+    drawGlassLine(152, 932, W - 152, 932);
+
+    // 2x3 Equal Crystal Capsules
+    let sy = 970;
+    for (let i = 0; i < specs.length; i += 2) {
+      for (let col = 0; col < 2; col++) {
+        const [lbl, val] = specs[i + col];
+        const bx = col === 0 ? 148 : 1114, bw = 898;
+        drawPureGlass(bx, sy, bw, 192, 58, { bevel: 5 });
+        draw3DEmbossedText(ctx, lbl, bx + 48, sy + 68, {
+          font: `800 26px ${FB}`, fontSize: 26, topColor: TH.specAccent, botColor: TH.subInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.55
+        });
+        draw3DEmbossedFitText(ctx, val, bx + 48, sy + 144, bw - 92, 46, 28, '800', FH, {
+          topColor: TH.primaryInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.9
+        });
+      }
+      sy += 214;
+    }
+
+    if (t.lastOrderSummary) {
+      drawPureGlass(148, sy, W - 296, 128, 52, { accent: true, bevel: 5 });
+      draw3DEmbossedText(ctx, '📋 अंतिम आदेश सारांश:', 198, sy + 50, { font: `800 27px ${FB}`, fontSize: 27, topColor: TH.accentInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.55 });
+      draw3DEmbossedFitText(ctx, t.lastOrderSummary, 198, sy + 98, W - 396, 35, 24, '700', FB, { topColor: TH.primaryInk, botColor: TH.subInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.55 });
+      sy += 152;
+    }
+    drawGlassLine(152, sy + 8, W - 152, sy + 8);
+    drawVerticalInstructions(sy + 34);
+    drawCommonSignatureAndFooter(Math.max(sy + 318, H - 602));
+
+  } else if (TH.layout === 'executive_split') {
+    // -------- LAYOUT 2 (हल्का आइस कांच): EXECUTIVE SPLIT HEADER (DATE IN TOP-RIGHT!) + QR-LEFT HERO + WIDE-COURT ASYMMETRIC GRID --------
+    drawJusticeCrest(234, 242, 82);
+    draw3DEmbossedFitText(ctx, firmTop, 350, 214, 1080, 66, 38, '800', FH, {
+      topColor: TH.titleTop, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 1.1
+    });
+    draw3DEmbossedText(ctx, firmSub, 350, 266, {
+      font: `700 26px ${FB}`, fontSize: 26, topColor: TH.subInk, botColor: TH.accentInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.55
+    });
+    drawPureGlass(350, 294, 580, 58, 29, { accent: true, bevel: 4 });
+    draw3DEmbossedText(ctx, `✦ पेशी पर्ची • ${serialId}`, 386, 333, {
+      font: `800 27px ${FB}`, fontSize: 27, topColor: TH.titleTop, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.65
+    });
+
+    // Horizontal Executive Date Capsule right inside Top-Right Header!
+    drawPureGlass(W - 650, 146, 502, 216, 68, { accent: true, bevel: 7 });
+    draw3DEmbossedText(ctx, String(dObj.getDate()), W - 548, 294, {
+      font: `800 144px ${FH}`, fontSize: 144, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 1.4
+    });
+    draw3DEmbossedText(ctx, `${HI_MONTHS_APP[dObj.getMonth()]} ${dObj.getFullYear()}`, W - 432, 224, {
+      font: `800 34px ${FB}`, fontSize: 34, topColor: TH.primaryInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.7
+    });
+    drawPureGlass(W - 434, 248, 250, 58, 29, { bevel: 4 });
+    draw3DEmbossedText(ctx, HI_DAYS_APP[dObj.getDay()], W - 309, 288, {
+      font: `800 31px ${FB}`, fontSize: 31, align: 'center', topColor: TH.accentInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.65
+    });
+
+    drawGlassLine(148, 412, W - 148, 412);
+
+    // Full-Width Hero Capsule with QR on LEFT + Case Title & Time on RIGHT
+    drawPureGlass(148, 448, W - 296, 366, 72, { bevel: 7 });
+    drawOfflineQrOnCanvas(ctx, qrLink, 192, 480, 296, TH);
+    draw3DEmbossedText(ctx, 'मुकदमा शीर्षक  •  CASE TITLE & TIME', 536, 528, {
+      font: `800 27px ${FB}`, fontSize: 27, topColor: TH.accentInk, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.6
+    });
+    draw3DEmbossedFitText(ctx, t.title || 'Court Case', 536, 616, 1430, 72, 40, '800', FH, {
+      topColor: TH.primaryInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 1.2
+    });
+    drawPureGlass(536, 658, 720, 68, 34, { accent: true, bevel: 4 });
+    draw3DEmbossedText(ctx, `⏰ उपस्थिति समय: प्रातः ${formatTime12(t.time || '10:30')}`, 574, 702, {
+      font: `800 32px ${FB}`, fontSize: 32, topColor: TH.titleTop, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.65
+    });
+    draw3DEmbossedText(ctx, `📅 ${niceHindiFullDate(t.date)}`, 536, 780, {
+      font: `800 34px ${FB}`, fontSize: 34, topColor: TH.primaryInk, botColor: TH.subInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.7
+    });
+
+    // Asymmetric Wide-Grid: Row 1 Full-Width Court | Row 2 & 3 2x2 Grid | Row 4 Full-Width Client!
+    let sy = 852;
+    drawPureGlass(148, sy, W - 296, 166, 54, { accent: true, bevel: 5 });
+    draw3DEmbossedText(ctx, specs[0][0], 198, sy + 58, { font: `800 26px ${FB}`, fontSize: 26, topColor: TH.specAccent, botColor: TH.subInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.55 });
+    draw3DEmbossedFitText(ctx, specs[0][1], 198, sy + 128, W - 396, 50, 30, '800', FH, { topColor: TH.primaryInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.95 });
+    sy += 190;
+
+    const mid4 = [specs[1], specs[2], specs[3], specs[4]];
+    for (let i = 0; i < 4; i += 2) {
+      for (let col = 0; col < 2; col++) {
+        const [lbl, val] = mid4[i + col];
+        const bx = col === 0 ? 148 : 1114, bw = 898;
+        drawPureGlass(bx, sy, bw, 178, 54, { bevel: 5 });
+        draw3DEmbossedText(ctx, lbl, bx + 44, sy + 62, { font: `800 26px ${FB}`, fontSize: 26, topColor: TH.specAccent, botColor: TH.subInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.55 });
+        draw3DEmbossedFitText(ctx, val, bx + 44, sy + 134, bw - 88, 45, 27, '800', FH, { topColor: TH.primaryInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.88 });
+      }
+      sy += 200;
+    }
+
+    drawPureGlass(148, sy, W - 296, 160, 54, { accent: true, bevel: 5 });
+    draw3DEmbossedText(ctx, specs[5][0], 198, sy + 56, { font: `800 26px ${FB}`, fontSize: 26, topColor: TH.specAccent, botColor: TH.subInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.55 });
+    draw3DEmbossedFitText(ctx, specs[5][1], 198, sy + 124, W - 396, 48, 28, '800', FH, { topColor: TH.primaryInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.92 });
+    sy += 186;
+
+    if (t.lastOrderSummary) {
+      drawPureGlass(148, sy, W - 296, 114, 46, { bevel: 4 });
+      draw3DEmbossedFitText(ctx, `📋 अंतिम आदेश: ${t.lastOrderSummary}`, 194, sy + 70, W - 388, 34, 24, '700', FB, { topColor: TH.primaryInk, botColor: TH.subInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.55 });
+      sy += 136;
+    }
+    drawGlassLine(152, sy + 6, W - 152, sy + 6);
+    drawVerticalInstructions(sy + 30);
+    drawCommonSignatureAndFooter(Math.max(sy + 312, H - 602));
+
+  } else if (TH.layout === 'sidebar_ticket') {
+    // -------- LAYOUT 3 (हल्का आइवरी शैंपेन): PALACE VERTICAL SIDEBAR TICKET PASS (LEFT CRYSTAL PILLAR + RIGHT STACKED BARS) --------
+    drawPureGlass(148, 134, W - 296, 224, 72, { accent: true, bevel: 6 });
+    drawJusticeCrest(264, 246, 76);
+    draw3DEmbossedFitText(ctx, firmTop, 378, 224, 1260, 66, 38, '800', FH, {
+      topColor: TH.titleTop, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 1.15
+    });
+    draw3DEmbossedText(ctx, firmSub, 378, 276, {
+      font: `700 27px ${FB}`, fontSize: 27, topColor: TH.subInk, botColor: TH.accentInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.55
+    });
+    drawPureGlass(W - 470, 214, 286, 64, 32, { bevel: 4 });
+    draw3DEmbossedText(ctx, serialId, W - 327, 256, {
+      font: '800 28px monospace', fontSize: 28, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.65
+    });
+
+    // LEFT VERTICAL CRYSTAL PILLAR (x=148, w=510, y=400, h=1370)
+    const lx = 148, lw = 510, ly = 400, lh = 1360;
+    drawPureGlass(lx, ly, lw, lh, 84, { accent: true, bevel: 8 });
+
+    draw3DEmbossedText(ctx, 'आगामी पेशी तिथि', lx + lw / 2, ly + 86, {
+      font: `800 32px ${FB}`, fontSize: 32, align: 'center', topColor: TH.accentInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.5)', depth: 0.65
+    });
+    // Floating Circular Date Emblem inside Sidebar
+    drawPureGlass(lx + 75, ly + 126, 360, 360, 180, { bevel: 7 });
+    draw3DEmbossedText(ctx, `${HI_MONTHS_APP[dObj.getMonth()]}`, lx + lw / 2, ly + 220, {
+      font: `800 36px ${FB}`, fontSize: 36, align: 'center', topColor: TH.accentInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.7
+    });
+    draw3DEmbossedText(ctx, String(dObj.getDate()), lx + lw / 2, ly + 368, {
+      font: `800 170px ${FH}`, fontSize: 170, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 1.5
+    });
+    draw3DEmbossedText(ctx, String(dObj.getFullYear()), lx + lw / 2, ly + 432, {
+      font: `800 34px ${FB}`, fontSize: 34, align: 'center', topColor: TH.subInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.5)', depth: 0.6
+    });
+
+    // Day Pill & Time Pill stacked in Sidebar
+    drawPureGlass(lx + 56, ly + 526, lw - 112, 74, 37, { bevel: 4 });
+    draw3DEmbossedText(ctx, HI_DAYS_APP[dObj.getDay()], lx + lw / 2, ly + 574, {
+      font: `800 36px ${FB}`, fontSize: 36, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.7
+    });
+
+    drawPureGlass(lx + 42, ly + 634, lw - 84, 128, 48, { bevel: 4 });
+    draw3DEmbossedText(ctx, '⏰ चैंबर उपस्थिति समय', lx + lw / 2, ly + 686, {
+      font: `800 26px ${FB}`, fontSize: 26, align: 'center', topColor: TH.subInk, botColor: TH.accentInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.5)', depth: 0.55
+    });
+    draw3DEmbossedText(ctx, `प्रातः ${formatTime12(t.time || '10:30')}`, lx + lw / 2, ly + 738, {
+      font: `800 38px ${FH}`, fontSize: 38, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.8
+    });
+
+    drawGlassLine(lx + 60, ly + 810, lx + lw - 60, ly + 810);
+
+    // Rounded QR at Bottom of Sidebar
+    drawOfflineQrOnCanvas(ctx, qrLink, lx + (lw - 336) / 2, ly + 862, 336, TH);
+    draw3DEmbossedText(ctx, 'SCAN LIVE CASE PORTAL', lx + lw / 2, ly + 1252, {
+      font: `800 24px ${FB}`, fontSize: 24, align: 'center', topColor: TH.accentInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.5)', depth: 0.55
+    });
+    draw3DEmbossedText(ctx, '✦ अधिकृत पेशी पर्ची', lx + lw / 2, ly + 1312, {
+      font: `800 27px ${FB}`, fontSize: 27, align: 'center', topColor: TH.subInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.5)', depth: 0.55
+    });
+
+    // RIGHT MAIN COLUMN (x=698, w=1314): Case Title Hero + 6 Clean Stacked Horizontal Spec Pills!
+    const rx = 698, rw = W - 148 - rx;
+    drawPureGlass(rx, ly, rw, 212, 64, { bevel: 6 });
+    draw3DEmbossedText(ctx, 'मुकदमा विवरण  •  OFFICIAL CASE PASS', rx + 46, ly + 66, {
+      font: `800 27px ${FB}`, fontSize: 27, topColor: TH.accentInk, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.6
+    });
+    draw3DEmbossedFitText(ctx, t.title || 'Court Case', rx + 46, ly + 152, rw - 92, 66, 36, '800', FH, {
+      topColor: TH.primaryInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 1.15
+    });
+
+    let ry = ly + 236;
+    for (const [lbl, val] of specs) {
+      drawPureGlass(rx, ry, rw, 166, 52, { bevel: 5 });
+      draw3DEmbossedText(ctx, lbl, rx + 44, ry + 58, {
+        font: `800 25px ${FB}`, fontSize: 25, topColor: TH.specAccent, botColor: TH.subInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.55
+      });
+      draw3DEmbossedFitText(ctx, val, rx + 44, ry + 126, rw - 88, 45, 27, '800', FH, {
+        topColor: TH.primaryInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.9
+      });
+      ry += 188;
+    }
+
+    let instY = ly + lh + 32;
+    if (t.lastOrderSummary) {
+      drawPureGlass(148, instY, W - 296, 108, 46, { bevel: 4 });
+      draw3DEmbossedFitText(ctx, `📋 अंतिम आदेश: ${t.lastOrderSummary}`, 196, instY + 66, W - 392, 33, 24, '700', FB, { topColor: TH.primaryInk, botColor: TH.subInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.55 });
+      instY += 126;
+    }
+    drawGlassLine(152, instY + 4, W - 152, instY + 4);
+    drawVerticalInstructions(instY + 26);
+    drawCommonSignatureAndFooter(Math.max(instY + 306, H - 602));
+
+  } else if (TH.layout === 'bento_modern') {
+    // -------- LAYOUT 4 (हल्का मिंट पर्ल): MODERN BENTO CAPSULE GRID + FULL HORIZONTAL DATE RIBBON + 3 HORIZONTAL INSTRUCTION PILLS --------
+    // Compact Top Header Bar
+    drawJusticeCrest(222, 224, 72);
+    draw3DEmbossedFitText(ctx, firmTop, 326, 206, 1280, 64, 38, '800', FH, {
+      topColor: TH.titleTop, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 1.1
+    });
+    draw3DEmbossedText(ctx, firmSub, 326, 256, {
+      font: `700 26px ${FB}`, fontSize: 26, topColor: TH.subInk, botColor: TH.accentInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.55
+    });
+    drawPureGlass(W - 448, 178, 300, 74, 37, { accent: true, bevel: 5 });
+    draw3DEmbossedText(ctx, serialId, W - 298, 226, {
+      font: '800 30px monospace', fontSize: 30, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.65
+    });
+
+    // FULL-WIDTH HORIZONTAL DATE & QR RIBBON (BIG DATE LEFT | MONTH-DAY-TIME CENTER | QR RIGHT)
+    drawPureGlass(148, 328, W - 296, 332, 84, { accent: true, bevel: 8 });
+    drawPureGlass(184, 360, 290, 268, 72, { bevel: 5 });
+    draw3DEmbossedText(ctx, String(dObj.getDate()), 329, 550, {
+      font: `800 176px ${FH}`, fontSize: 176, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 1.5
+    });
+
+    draw3DEmbossedText(ctx, '✦ अधिकृत पेशी पर्ची • NEXT HEARING DATE', 514, 412, {
+      font: `800 27px ${FB}`, fontSize: 27, topColor: TH.accentInk, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.6
+    });
+    draw3DEmbossedText(ctx, niceHindiFullDate(t.date), 514, 492, {
+      font: `800 50px ${FH}`, fontSize: 50, topColor: TH.primaryInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 1.05
+    });
+    drawPureGlass(514, 530, 690, 76, 38, { bevel: 4 });
+    draw3DEmbossedText(ctx, `⏰ चैंबर समय: प्रातः ${formatTime12(t.time || '10:30')}`, 558, 580, {
+      font: `800 34px ${FB}`, fontSize: 34, topColor: TH.titleTop, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.7
+    });
+
+    drawOfflineQrOnCanvas(ctx, qrLink, W - 456, 354, 280, TH);
+
+    // Floating Centered Case Title Capsule
+    drawPureGlass(148, 698, W - 296, 178, 64, { bevel: 6 });
+    draw3DEmbossedText(ctx, 'मुकदमा शीर्षक (CASE TITLE)', W / 2, 756, {
+      font: `800 25px ${FB}`, fontSize: 25, align: 'center', topColor: TH.accentInk, botColor: TH.subInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.55
+    });
+    draw3DEmbossedFitText(ctx, t.title || 'Court Case', W / 2, 834, W - 380, 68, 38, '800', FH, {
+      align: 'center', topColor: TH.primaryInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 1.15
+    });
+
+    // ALTERNATING BENTO GRID (Asymmetric 60/40, 62/38, 48/52)
+    const bentoRows = [
+      [specs[0], specs[1], 0.58],
+      [specs[2], specs[4], 0.62],
+      [specs[3], specs[5], 0.48]
+    ];
+    let sy = 912;
+    const totalW = W - 296, gap = 28;
+    for (const [leftS, rightS, ratio] of bentoRows) {
+      const w1 = Math.round((totalW - gap) * ratio);
+      const w2 = totalW - gap - w1;
+      drawPureGlass(148, sy, w1, 196, 62, { bevel: 5 });
+      draw3DEmbossedText(ctx, leftS[0], 194, sy + 68, { font: `800 25px ${FB}`, fontSize: 25, topColor: TH.specAccent, botColor: TH.subInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.55 });
+      draw3DEmbossedFitText(ctx, leftS[1], 194, sy + 146, w1 - 88, 46, 27, '800', FH, { topColor: TH.primaryInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.9 });
+
+      drawPureGlass(148 + w1 + gap, sy, w2, 196, 62, { accent: true, bevel: 5 });
+      draw3DEmbossedText(ctx, rightS[0], 148 + w1 + gap + 42, sy + 68, { font: `800 25px ${FB}`, fontSize: 25, topColor: TH.specAccent, botColor: TH.subInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.55 });
+      draw3DEmbossedFitText(ctx, rightS[1], 148 + w1 + gap + 42, sy + 146, w2 - 84, 46, 27, '800', FH, { topColor: TH.primaryInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.9 });
+      sy += 222;
+    }
+
+    if (t.lastOrderSummary) {
+      drawPureGlass(148, sy, totalW, 122, 48, { bevel: 4 });
+      draw3DEmbossedFitText(ctx, `📋 अंतिम आदेश: ${t.lastOrderSummary}`, 196, sy + 74, totalW - 96, 34, 24, '700', FB, { topColor: TH.primaryInk, botColor: TH.subInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.55 });
+      sy += 148;
+    }
+
+    // 3 SIDE-BY-SIDE INSTRUCTION CARDS IN A HORIZONTAL BENTO ROW!
+    const icW = Math.round((totalW - 44) / 3);
+    const shortInsts = [
+      ['1. समय पालन', 'प्रातः 10:30 बजे से पूर्व', 'चैंबर पर उपस्थित हों'],
+      ['2. आवश्यक कागजात', 'मूल आधार कार्ड व केस', 'फ़ाइल साथ लाएँ'],
+      ['3. पूर्व पुष्टि', 'तारीख से 1 दिन पूर्व', 'अधिवक्ता से पुष्टि करें']
+    ];
+    shortInsts.forEach(([hd, l1, l2], idx) => {
+      const ix = 148 + idx * (icW + 22);
+      drawPureGlass(ix, sy + 16, icW, 212, 54, { bevel: 5 });
+      draw3DEmbossedText(ctx, hd, ix + icW / 2, sy + 80, { font: `800 30px ${FH}`, fontSize: 30, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.7 });
+      draw3DEmbossedText(ctx, l1, ix + icW / 2, sy + 136, { font: `700 26px ${FB}`, fontSize: 26, align: 'center', topColor: TH.primaryInk, botColor: TH.subInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.45 });
+      draw3DEmbossedText(ctx, l2, ix + icW / 2, sy + 180, { font: `700 26px ${FB}`, fontSize: 26, align: 'center', topColor: TH.primaryInk, botColor: TH.subInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.45 });
+    });
+
+    drawCommonSignatureAndFooter(Math.max(sy + 266, H - 602));
+
+  } else {
+    // -------- LAYOUT 5 (हल्का गुलाब मोती): CALLIGRAPHIC HERITAGE CERTIFICATE (CREST LEFT + CENTER FIRM + QR TOP-RIGHT + CENTER DATE MEDALLION + UNIFIED ETCHED GLASS TABLE) --------
+    drawJusticeCrest(242, 246, 86);
+    drawOfflineQrOnCanvas(ctx, qrLink, W - 386, 134, 232, TH);
+
+    draw3DEmbossedFitText(ctx, firmTop, W / 2 - 14, 216, 1140, 66, 36, '800', FH, {
+      align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 1.15
+    });
+    draw3DEmbossedText(ctx, firmSub, W / 2 - 14, 268, {
+      font: `700 25px ${FB}`, fontSize: 25, align: 'center', topColor: TH.subInk, botColor: TH.accentInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.5)', depth: 0.5
+    });
+    drawPureGlass(W / 2 - 330, 298, 632, 60, 30, { accent: true, bevel: 4 });
+    draw3DEmbossedText(ctx, `✦ अधिकृत पेशी पर्ची  •  ${serialId}`, W / 2 - 14, 338, {
+      font: `800 27px ${FB}`, fontSize: 27, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.65
+    });
+
+    drawGlassLine(156, 398, W - 156, 398);
+
+    // CENTER FLOATING CIRCULAR DATE MEDALLION FLANKED SYMMETRICALLY BY TIME (LEFT) & STAGE (RIGHT)
+    drawPureGlass(154, 514, 620, 178, 62, { bevel: 5 });
+    draw3DEmbossedText(ctx, '⏰ चैंबर उपस्थिति समय', 464, 578, {
+      font: `800 26px ${FB}`, fontSize: 26, align: 'center', topColor: TH.accentInk, botColor: TH.subInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.55
+    });
+    draw3DEmbossedText(ctx, `प्रातः ${formatTime12(t.time || '10:30')}`, 464, 646, {
+      font: `800 44px ${FH}`, fontSize: 44, align: 'center', topColor: TH.primaryInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.9
+    });
+
+    drawPureGlass(W - 774, 514, 620, 178, 62, { bevel: 5 });
+    draw3DEmbossedText(ctx, '⚖️ वर्तमान स्तर (STAGE)', W - 464, 578, {
+      font: `800 26px ${FB}`, fontSize: 26, align: 'center', topColor: TH.accentInk, botColor: TH.subInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.55
+    });
+    draw3DEmbossedFitText(ctx, t.stage || 'पेशी / सुनवाई', W - 464, 646, 540, 42, 26, '800', FH, {
+      align: 'center', topColor: TH.primaryInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.9
+    });
+
+    // Center Circular Date Medallion
+    drawPureGlass(W / 2 - 204, 434, 408, 356, 178, { accent: true, bevel: 9 });
+    draw3DEmbossedText(ctx, `${HI_MONTHS_APP[dObj.getMonth()]} ${dObj.getFullYear()}`, W / 2, 516, {
+      font: `800 32px ${FB}`, fontSize: 32, align: 'center', topColor: TH.accentInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.7
+    });
+    draw3DEmbossedText(ctx, String(dObj.getDate()), W / 2, 668, {
+      font: `800 166px ${FH}`, fontSize: 166, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 1.5
+    });
+    draw3DEmbossedText(ctx, HI_DAYS_APP[dObj.getDay()], W / 2, 742, {
+      font: `800 34px ${FB}`, fontSize: 34, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.7
+    });
+
+    // Centered Case Title Plaque
+    drawPureGlass(154, 826, W - 308, 152, 60, { accent: true, bevel: 6 });
+    draw3DEmbossedFitText(ctx, t.title || 'Court Case', W / 2, 922, W - 390, 64, 36, '800', FH, {
+      align: 'center', topColor: TH.primaryInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 1.15
+    });
+
+    // ONE SINGLE UNIFIED ETCHED CRYSTAL GLASS TABLE (NO HEAVY INNER BOXES — PURE ELEGANT GLASS HAIRLINES!)
+    const tx = 154, ty = 1014, tw = W - 308, th = 620;
+    drawPureGlass(tx, ty, tw, th, 72, { bevel: 6 });
+    drawGlassLine(W / 2, ty + 34, W / 2, ty + th - 34);
+    drawGlassLine(tx + 44, ty + 206, tx + tw - 44, ty + 206);
+    drawGlassLine(tx + 44, ty + 412, tx + tw - 44, ty + 412);
+
+    for (let i = 0; i < specs.length; i++) {
+      const r = Math.floor(i / 2), c = i % 2;
+      const cx = c === 0 ? tx + 54 : W / 2 + 54;
+      const cy = ty + r * 206;
+      const cw = tw / 2 - 104;
+      draw3DEmbossedText(ctx, specs[i][0], cx, cy + 72, {
+        font: `800 25px ${FB}`, fontSize: 25, topColor: TH.specAccent, botColor: TH.subInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.55
+      });
+      draw3DEmbossedFitText(ctx, specs[i][1], cx, cy + 148, cw, 45, 27, '800', FH, {
+        topColor: TH.primaryInk, botColor: TH.titleTop, shadowColor: TH.embossShadow, bevelColor: TH.embossBevel, depth: 0.9
+      });
+    }
+
+    let sy = ty + th + 28;
+    if (t.lastOrderSummary) {
+      drawPureGlass(154, sy, tw, 114, 46, { bevel: 4 });
+      draw3DEmbossedFitText(ctx, `📋 अंतिम आदेश: ${t.lastOrderSummary}`, 202, sy + 70, tw - 96, 33, 24, '700', FB, { topColor: TH.primaryInk, botColor: TH.subInk, shadowColor: TH.embossShadow, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.55 });
+      sy += 136;
+    }
+    drawGlassLine(156, sy + 6, W - 156, sy + 6);
+    drawVerticalInstructions(sy + 30);
+    drawCommonSignatureAndFooter(Math.max(sy + 312, H - 602));
+  }
 
   ctx.restore();
   return cv.toDataURL('image/png');
@@ -10757,7 +10970,8 @@ function buildPeshiParchiCanvasDataUrl(t, focusClientName = '', resScale = 1.0) 
 
 async function buildPeshiParchiExportDataUrl(t, focusClientName = '', qualityOverride = null) {
   const q = qualityOverride || settings.parchiQuality || '8k';
-  await ensureParchiFontsLoaded(settings.parchiFont || 'royal_court');
+  const th = PARCHI_GLASS_THEMES[settings.parchiTheme] || PARCHI_GLASS_THEMES.pure_white;
+  await ensureParchiFontsLoaded(settings.parchiFont || th.defaultFont || 'royal_court');
   const scale = (q === '8k') ? 2.0 : 1.3333;
   return buildPeshiParchiCanvasDataUrl(t, focusClientName, scale);
 }
@@ -10766,10 +10980,14 @@ function setParchiTheme(themeKey) {
   if (!PARCHI_GLASS_THEMES[themeKey]) return;
   hapticTap(9);
   settings.parchiTheme = themeKey;
+  // Automatically pair each theme with its own distinct signature font!
+  if (PARCHI_GLASS_THEMES[themeKey].defaultFont) {
+    settings.parchiFont = PARCHI_GLASS_THEMES[themeKey].defaultFont;
+  }
   storeSet('sarthi_v3_settings', settings);
   syncParchiStudioControls();
   renderPeshiParchiTabsAndPreview();
-  showToast(`✨ पेशी पर्ची थीम: ${PARCHI_GLASS_THEMES[themeKey].nameHi}`);
+  showToast(`✨ थीम व लेआउट बदला: ${PARCHI_GLASS_THEMES[themeKey].nameHi}`);
 }
 
 function setParchiFont(fontKey) {
@@ -10791,8 +11009,8 @@ function setParchiQuality(q) {
 }
 
 function syncParchiStudioControls() {
-  const tk = PARCHI_GLASS_THEMES[settings.parchiTheme] ? settings.parchiTheme : 'diamond';
-  const fk = PARCHI_SPECIAL_FONTS[settings.parchiFont] ? settings.parchiFont : 'royal_court';
+  const tk = PARCHI_GLASS_THEMES[settings.parchiTheme] ? settings.parchiTheme : 'pure_white';
+  const fk = PARCHI_SPECIAL_FONTS[settings.parchiFont] ? settings.parchiFont : (PARCHI_GLASS_THEMES[tk].defaultFont || 'royal_court');
   const q = settings.parchiQuality === '4k' ? '4k' : '8k';
 
   document.querySelectorAll('#ppThemeRail .pp-theme-pill').forEach(b => b.classList.toggle('active', b.getAttribute('data-pt') === tk));
@@ -10819,10 +11037,10 @@ function getLivePortalLinkForCase(t, autoOpenParchi = false) {
   const pFlag = autoOpenParchi ? '&parchi=1' : '';
   if (t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
     const pf = clientPortfolios[t.portfolioKey];
-    return `${base}client.html?v=47&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
+    return `${base}client.html?v=48&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
   }
   if (t.clientGistId && t.channelId && t.encKey) {
-    return `${base}client.html?v=47&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
+    return `${base}client.html?v=48&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
   }
   if (t.clientShareUrl) return t.clientShareUrl;
   return '';
