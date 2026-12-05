@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v45.0 — COMPLETE CHAMBER CASH LEDGER, UP COURT FEES & RAZOR LAND SUITE)
+   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v46.0 — COMPLETE CHAMBER CASH LEDGER, UP COURT FEES & RAZOR LAND SUITE)
    Creation Of Rajvardhan And Associates
    - Step A: 3D Tilt/Gyro, 180° 3D Flip Visiting Cards (4 Designs + vCard QR),
              Soft Haptics, UPI QR in Statements, 1-Tap Court Drafts & Vakalatnama,
@@ -192,8 +192,8 @@ if (!settings.landConfig || typeof settings.landConfig !== 'object') settings.la
 if (!settings.landConfig.biswansiPerBiswa) settings.landConfig.biswansiPerBiswa = 20;
 if (!settings.landConfig.gathaInches) settings.landConfig.gathaInches = 99;
 if (!settings.visibleModules || typeof settings.visibleModules !== 'object') settings.visibleModules = {
-  safety_heartbeat: true, post_court_voice: true, incomplete_scanner: true,
-  revenue_calc: true, visitor_leads: true, victory_board: true, daily_habits: true, chamber_tools: true
+  safety_heartbeat: true, incomplete_scanner: true,
+  visitor_leads: true, victory_board: true, daily_habits: true, chamber_tools: true
 };
 if (typeof settings.eveningHoldEnabled !== 'boolean') settings.eveningHoldEnabled = true;
 if (!settings.eveningHoldTime) settings.eveningHoldTime = '18:00';
@@ -1334,7 +1334,7 @@ function stayInApp() { document.getElementById('exitConfirmModal').classList.rem
 function confirmExitApp() { allowRealExit = true; document.getElementById('exitConfirmModal').classList.remove('open'); history.go(-2); setTimeout(() => window.close(), 150); }
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 45;
+const RUNNING_APP_VERSION = 46;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -2500,7 +2500,7 @@ async function rebuildClientShareLink() {
     const selIds = getSelectedPortfolioCaseIds(t);
     if (isCloudConfigured() && pf && pf.gistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=45&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      url = `${base}client.html?v=46&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portal (${selIds.length} मुकदमे एक जगह):</b> क्लाइंट को एक ही लिंक में अपने सभी <b>${selIds.length} चुने हुए मुकदमे</b> (तारीख, धारा, थाना, अपराध सं. व फीस सहित) लाइव दिखेंगे।</div>`;
     } else {
       const items = [];
@@ -2510,19 +2510,19 @@ async function rebuildClientShareLink() {
       }
       const snap = encodeBase64Utf8(JSON.stringify({ isPortfolio: true, pin: t.clientPin || '', isIndependent: isIndependentChamber(),
     firm: getActiveFirmEn(), advName: settings.vcAdvName, advRole: settings.vcRole, advPhone: settings.vcPhone, advAddr: settings.vcAddr, upi: (settings.vcUpi || '').trim(), cases: items }));
-      url = `${base}client.html?v=45#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=46#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-violet" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Link (${selIds.length} मुकदमे):</b> ${isCloudConfigured() ? 'लाइव पोर्टल सेव हो रहा है...' : 'ऑटो-अपडेट हेतु Settings → Admin Vault में Cloud Sync चालू करें।'}</div>`;
     }
   } else {
     const pCnt = getCasePartiesList(t).length;
     if (isCloudConfigured() && t.clientGistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=45&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      url = `${base}client.html?v=46&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>`;
     } else {
       const payload = await buildClientCaseItem(t);
       const snap = encodeBase64Utf8(JSON.stringify(payload));
-      url = `${base}client.html?v=45#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=46#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-blue" style="padding:10px 13px; font-size:0.84rem;"><b>${isCloudConfigured() ? 'Live लिंक तैयार हो रहा है...' : 'Instant Mode Active (Single Case)'}</b></div>`;
     }
   }
@@ -2654,7 +2654,7 @@ function renderPortfolioManagerList() {
     const validCases = pf.caseIds.map(id => tasks.find(x => x.id === Number(id))).filter(Boolean);
     if (!validCases.length) return '';
     const firstId = validCases[0].id;
-    const liveUrl = pf.gistId ? `${base}client.html?v=45&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
+    const liveUrl = pf.gistId ? `${base}client.html?v=46&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
     return `<div class="item-card today" style="padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
         <b>${escapeHtml(pf.label || validCases[0].person || validCases[0].title)}</b>
@@ -3488,6 +3488,9 @@ function renderAnalyticsModal() {
       monthFeesRec += Number(f.receivedFee || 0);
     }
   }
+  const monthExpRec = (expenseLedger || []).filter(e => e && e.status === 'paid' && (e.date || '').startsWith(ym)).reduce((s, e) => s + Number(e.amount || 0), 0);
+  const monthCbIn = (cashbook || []).filter(c => c && c.type === 'in' && (c.date || '').startsWith(ym)).reduce((s, c) => s + Number(c.amount || 0), 0);
+  const monthTotalIncome = monthExpRec + monthFeesRec + monthCbIn;
   const totAcc = getAccountTotals();
   const ovStats = getClientStatsOverview();
 
@@ -3517,7 +3520,7 @@ function renderAnalyticsModal() {
       <div class="stat-mini-box"><span>निस्तारित (Decided)</span><b style="font-size:1.25rem; color:var(--ok);">${decidedMonth}</b></div>
       <div class="stat-mini-box"><span>कुल सक्रिय कोर्ट केस</span><b style="font-size:1.25rem;">${activeCount}</b></div>
       <div class="stat-mini-box"><span>इस माह नियत पेशियाँ</span><b style="font-size:1.25rem; color:var(--accent);">${hearingsInMonth}</b></div>
-      <div class="stat-mini-box"><span>इस माह फीस प्राप्त</span><b style="font-size:1.15rem; color:var(--ok);">₹${monthFeesRec.toLocaleString('en-IN')}</b></div>
+      <div class="stat-mini-box"><span>इस माह कुल आय (खर्चा ₹${monthExpRec.toLocaleString('en-IN')} + फीस ₹${monthFeesRec.toLocaleString('en-IN')})</span><b style="font-size:1.15rem; color:var(--ok);">₹${monthTotalIncome.toLocaleString('en-IN')}</b></div>
       <div class="stat-mini-box"><span>कुल बकाया फीस</span><b style="font-size:1.15rem; color:var(--danger);">₹${totAcc.feeDue.toLocaleString('en-IN')}</b></div>
     </div>
     <div style="font-weight:800; font-size:0.9rem; margin:12px 0 8px;">न्यायालय-वार कार्यभार (Court-Wise Distribution):</div>
@@ -4113,7 +4116,7 @@ async function forceRefreshAppCache() {
       await Promise.all(regs.map(r => r.unregister()));
     }
   } catch (e) {}
-  setTimeout(() => { location.replace(location.pathname + '?v=45&r=' + Date.now()); }, 250);
+  setTimeout(() => { location.replace(location.pathname + '?v=46&r=' + Date.now()); }, 250);
 }
 
 // SELF-HEALING CHAT SHEET UPGRADER (v41 — ANDROID IME-SAFE, ZERO VANISHING MESSAGES!)
@@ -4125,7 +4128,7 @@ function ensureV35ChatSheetDOM() {
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v45</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v46</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -4134,7 +4137,7 @@ function ensureV35ChatSheetDOM() {
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Local Senior Engine v45: ON</span>
+      <span id="aiBrainBadge">⚡ Local Senior Engine v46: ON</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -4154,7 +4157,7 @@ function ensureV35ChatSheetDOM() {
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..."></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v45 तैयार है (Offline Senior Engine + Cloud AI).</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v46 तैयार है (Offline Senior Engine + Cloud AI).</div>
     </div>
   </div>`;
 
@@ -4208,8 +4211,8 @@ function updateAiBrainBadge() {
   if (cleanKey(settings.groqKey)) engines.push('Groq');
   if (cleanKey(settings.orKey)) engines.push('DeepSeek');
   el.textContent = engines.length
-    ? `⚡ v45 Local + ☁ ${engines.join(' + ')} (Active)`
-    : `⚡ v45 Local Senior AI: ON (Cloud हेतु ⚙ AI Key)`;
+    ? `⚡ v46 Local + ☁ ${engines.join(' + ')} (Active)`
+    : `⚡ v46 Local Senior AI: ON (Cloud हेतु ⚙ AI Key)`;
 }
 
 function syncChatSheetViewportHeight() {
@@ -4300,7 +4303,7 @@ async function runAiQuickSelfTest() {
 
   chatHistory.push({ role: 'user', html: '🧪 Test AI System', plain: 'Test AI System' });
   const report = [
-    `<b>🧪 ASR Smart Junior v45 लाइव जाँच रिपोर्ट:</b>`,
+    `<b>🧪 ASR Smart Junior v46 लाइव जाँच रिपोर्ट:</b>`,
     `• Local Chamber Engine: <b style="color:var(--ok);">✔ सक्रिय (${tasks.length} केस, ${feeLedger.length} फीस खाते, ${expenseLedger.length} एक्सपेंस, ${cashbook.length} कैशबुक)</b>`,
     `• BNS→IPC & BNSS→CrPC One-Way Engine: <b style="color:var(--ok);">✔ सक्रिय (${SECTION_CONVERTER.length} धाराएँ)</b>`,
     `• Google Gemini Key: ${hasG ? `<b style="color:var(--ok);">✔ सेव है (${escapeHtml(getActiveGoogleModel())})</b>` : `<b style="color:var(--danger);">✖ खाली (Settings → AI Key में डालें)</b>`}`,
@@ -4319,7 +4322,7 @@ async function runAiQuickSelfTest() {
   chatHistory.push({ role: 'bot', html: report.join('<br>'), plain: 'AI Self-Test Report' });
   storeSet('sarthi_v3_chat', chatHistory);
   renderChatHistory();
-  if (st) st.textContent = 'जाँच पूर्ण (v45).';
+  if (st) st.textContent = 'जाँच पूर्ण (v46).';
 }
 
 // ==================== 11B. ULTRA-SMOOTH INSTANT JUMP-TO-TOP SEARCH ENGINE (ZERO BUTTON NEEDED!) ====================
@@ -5261,7 +5264,6 @@ function renderDashboard() {
   renderVisitorLeads();
   renderVictoryBoard();
   renderFeePromiseBanner();
-  initRevenueLandCalcUi();
 }
 function toggleDailyHabit(id) { hapticTap(10); const t = tasks.find(x => x.id === id); if (!t) return; const today = todayStr(0); t.lastCompletedDate = (t.lastCompletedDate === today) ? null : today; storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDiary(); syncRemindersToSW(); autoSyncToCloud(); }
 
@@ -5721,17 +5723,18 @@ function renderAccountsAll() {
   const tot = getAccountTotals();
   const cbIn = cashbook.filter(c => c.type === 'in').reduce((s, c) => s + Number(c.amount || 0), 0);
   const cbOut = cashbook.filter(c => c.type === 'out').reduce((s, c) => s + Number(c.amount || 0), 0);
-  const chamberCashNet = (tot.feeRec + cbIn) - cbOut;
+  const totalChamberIncome = tot.expRec + tot.feeRec + cbIn;
+  const chamberCashNet = totalChamberIncome - cbOut;
 
   const ccEl = document.getElementById('statChamberCash');
   if (ccEl) ccEl.textContent = `₹${chamberCashNet.toLocaleString('en-IN')}`;
   const ccSub = document.getElementById('statChamberCashSub');
-  if (ccSub) ccSub.textContent = `प्राप्त: ₹${(tot.feeRec + cbIn).toLocaleString('en-IN')} • दफ़्तर खर्चा: ₹${cbOut.toLocaleString('en-IN')}`;
+  if (ccSub) ccSub.textContent = `कुल आय: ₹${totalChamberIncome.toLocaleString('en-IN')} (खर्चा ₹${tot.expRec.toLocaleString('en-IN')} + फीस ₹${tot.feeRec.toLocaleString('en-IN')}${cbIn > 0 ? ' + अन्य ₹' + cbIn.toLocaleString('en-IN') : ''}) • व्यय: ₹${cbOut.toLocaleString('en-IN')}`;
 
   const erEl = document.getElementById('statExpRec');
   if (erEl) erEl.textContent = `₹${tot.expRec.toLocaleString('en-IN')}`;
   const erSub = document.getElementById('statExpSub');
-  if (erSub) erSub.textContent = tot.expDue > 0 ? `प्राप्त खर्चा (अन्य बकाया: ₹${tot.expDue.toLocaleString('en-IN')})` : `तिथिवार कुल एक्सपेंस प्राप्त`;
+  if (erSub) erSub.textContent = tot.expDue > 0 ? `चैंबर आय में शामिल ✔ (बकाया: ₹${tot.expDue.toLocaleString('en-IN')})` : `चैंबर की मुख्य दैनिक आय में शामिल ✔`;
 
   renderFeeList(); renderExpenseList(); renderCashbook();
 }
@@ -5978,13 +5981,16 @@ function deleteCashbook(id) {
   else { recordPrincipalAudit('finance', `कैशबुक एंट्री हटाई (डिलीट): ${oldCb ? oldCb.title + ' (₹' + oldCb.amount + ')' : ''}`, null, ''); autoSyncToCloud(); }
 }
 function renderCashbook() {
-  const feeIn = feeLedger.reduce((s, f) => s + Number(f.receivedFee || 0), 0), cbIn = cashbook.filter(c => c.type === 'in').reduce((s, c) => s + Number(c.amount || 0), 0), cbOut = cashbook.filter(c => c.type === 'out').reduce((s, c) => s + Number(c.amount || 0), 0);
-  document.getElementById('cbTotalIn').textContent = '₹' + (feeIn + cbIn).toLocaleString('en-IN');
+  const feeIn = feeLedger.reduce((s, f) => s + Number(f.receivedFee || 0), 0);
+  const expRecIn = expenseLedger.filter(e => e.status === 'paid').reduce((s, e) => s + Number(e.amount || 0), 0);
+  const cbIn = cashbook.filter(c => c.type === 'in').reduce((s, c) => s + Number(c.amount || 0), 0);
+  const cbOut = cashbook.filter(c => c.type === 'out').reduce((s, c) => s + Number(c.amount || 0), 0);
+  document.getElementById('cbTotalIn').textContent = '₹' + (expRecIn + feeIn + cbIn).toLocaleString('en-IN');
   document.getElementById('cbTotalOut').textContent = '₹' + cbOut.toLocaleString('en-IN');
   const box = document.getElementById('cashbookListBox');
-  const allRows = getAllChamberCashEntries().filter(r => r.bucket !== 'expense_rec');
+  const allRows = getAllChamberCashEntries().filter(r => r.bucket !== 'expense_rec' || r.status === 'paid');
   if (!allRows.length) { box.innerHTML = '<p class="sub-note">अभी चैंबर कैशबुक में कोई आय या व्यय दर्ज नहीं है।</p>'; return; }
-  box.innerHTML = `<div style="font-size:0.80rem; font-weight:800; color:var(--primary); margin-bottom:8px;">📋 कुल आय व व्यय का तिथिवार पूर्ण विवरण (${allRows.length} प्रविष्टियाँ — तारीख, दिन व समय सहित):</div>`
+  box.innerHTML = `<div style="font-size:0.80rem; font-weight:800; color:var(--primary); margin-bottom:8px;">📋 कुल आय (खर्चा प्राप्त + फीस + अन्य) व व्यय का तिथिवार विवरण (${allRows.length} प्रविष्टियाँ):</div>`
     + allRows.slice(0, 60).map(r => buildChamberCashRowHtml(r)).join('')
     + (allRows.length > 60 ? `<button type="button" class="btn btn-outline btn-full btn-sm" style="margin-top:6px;" onclick="openChamberCashDetailModal('all')">सभी ${allRows.length} प्रविष्टियाँ देखें</button>` : '');
 }
@@ -6919,13 +6925,14 @@ async function tryLocalCommand(text) {
     const tot = getAccountTotals();
     const cbIn = cashbook.filter(c => c.type === 'in').reduce((s, c) => s + Number(c.amount || 0), 0);
     const cbOut = cashbook.filter(c => c.type === 'out').reduce((s, c) => s + Number(c.amount || 0), 0);
-    const netCash = (tot.feeRec + cbIn) - cbOut;
+    const totalIncomeAll = tot.expRec + tot.feeRec + cbIn;
+    const netCash = totalIncomeAll - cbOut;
     const recentDates = getAllRecordedTransactionDates().slice(0, 5);
     const dailySnap = recentDates.map(iso => {
       const mb = getDateMoneyBreakdown(iso);
-      return `• <b>${niceDate(iso)}:</b> कुल प्राप्त ₹${mb.totalIn.toLocaleString('en-IN')}${mb.cbOutSum > 0 ? ` (खर्चा ₹${mb.cbOutSum.toLocaleString('en-IN')})` : ''}`;
+      return `• <b>${niceDate(iso)}:</b> कुल आय ₹${mb.totalIn.toLocaleString('en-IN')} (खर्चा प्राप्त ₹${mb.expRecSum.toLocaleString('en-IN')} + फीस/अन्य ₹${(mb.feeSum + mb.cbInSum).toLocaleString('en-IN')})${mb.cbOutSum > 0 ? ` | व्यय ₹${mb.cbOutSum.toLocaleString('en-IN')}` : ''}`;
     }).join('<br>');
-    const outHtml = `<b>💰 चैंबर कैश व एक्सपेंस प्राप्त सारांश:</b><br>• <b>चैंबर कैश (Net):</b> ₹${netCash.toLocaleString('en-IN')}<br>• कुल प्राप्त फीस + आमदनी: ₹${(tot.feeRec + cbIn).toLocaleString('en-IN')}<br>• दफ़्तर खर्चा: ₹${cbOut.toLocaleString('en-IN')}<br>• <b>एक्सपेंस प्राप्त (Expense Received):</b> ₹${tot.expRec.toLocaleString('en-IN')}${dailySnap ? '<br><br><b>तिथिवार हालिया आमदनी:</b><br>' + dailySnap : ''}`;
+    const outHtml = `<b>💰 चैंबर कैश व दैनिक आय सारांश:</b><br>• <b>शुद्ध चैंबर कैश (Net):</b> ₹${netCash.toLocaleString('en-IN')}<br>• <b>कुल आय (Total Income):</b> ₹${totalIncomeAll.toLocaleString('en-IN')} (खर्चा प्राप्त: ₹${tot.expRec.toLocaleString('en-IN')} + फीस: ₹${tot.feeRec.toLocaleString('en-IN')} + अन्य: ₹${cbIn.toLocaleString('en-IN')})<br>• <b>कुल व्यय (दफ़्तर / जेब खर्च):</b> ₹${cbOut.toLocaleString('en-IN')}${dailySnap ? '<br><br><b>तिथिवार हालिया आय-व्यय:</b><br>' + dailySnap : ''}`;
     return { handled: true, reply: outHtml.replace(/<[^>]+>/g, '\n'), html: outHtml };
   }
 
@@ -7169,7 +7176,7 @@ async function sendChat(audioPart = null, displayLabel = null) {
   const today = todayStr(0), tot = getAccountTotals(), isHindiInput = /[\u0900-\u097F]/.test(userText);
   const cbIn = cashbook.filter(c => c.type === 'in').reduce((s, c) => s + Number(c.amount || 0), 0);
   const cbOut = cashbook.filter(c => c.type === 'out').reduce((s, c) => s + Number(c.amount || 0), 0);
-  const netChamberCash = (tot.feeRec + cbIn) - cbOut;
+  const netChamberCash = (tot.expRec + tot.feeRec + cbIn) - cbOut;
 
   const allCasesKnowledge = tasks.map(t => {
     const fSum = t.type === 'court' ? getCaseFinancialHistory(t) : null;
@@ -7207,7 +7214,7 @@ CRITICAL INTELLIGENCE RULES:
 4. FEES & EXPENSE RULES: Never create duplicate cases when updating fees. Expenses default to status "paid" (Expense Received). You can also dispose cases via "dispose_cases".
 5. ADVOCATE-TO-CLIENT DIGNITY: Never write "Namaste" in notices/drafts; use formal "अधिकृत चैंबर सूचना — ${getActiveFirmHi()}".
 Today: ${today} (${niceDate(today)}).
-Chamber Cash (Net): ₹${netChamberCash} | Expense Received: ₹${tot.expRec}.
+Chamber Cash (Net): ₹${netChamberCash} | Total Income: ₹${tot.expRec + tot.feeRec + cbIn} (Kharcha Received Daily Income: ₹${tot.expRec}, Fees: ₹${tot.feeRec}, Other: ₹${cbIn}) | Total Outflow/Spent: ₹${cbOut}.
 COMPLETE CHAMBER CASES & FULL PAST HISTORY (${tasks.length} total):
 ${allCasesKnowledge}
 DATE-WISE MONEY TRANSACTIONS (FEES + EXPENSE RECEIVED + CASHBOOK):
@@ -8107,7 +8114,7 @@ async function buildAssociateInviteUrlAsync(assoc) {
   if (isCloudConfigured() && assoc.gistId) {
     const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
     return {
-      url: `${base}index.html?v=45&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`,
+      url: `${base}index.html?v=46&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`,
       kind: 'cloud'
     };
   }
@@ -8121,7 +8128,7 @@ async function buildAssociateInviteUrlAsync(assoc) {
   const cipherStr = await e2eEncryptObj(licObj, assoc.encKey);
   const licB64 = encodeBase64Utf8(cipherStr);
   return {
-    url: `${base}index.html?v=45&indep=1&c=${encodeURIComponent(assoc.channelId)}#lic=${encodeURIComponent(licB64)}&ak=${encodeURIComponent(assoc.encKey)}`,
+    url: `${base}index.html?v=46&indep=1&c=${encodeURIComponent(assoc.channelId)}#lic=${encodeURIComponent(licB64)}&ak=${encodeURIComponent(assoc.encKey)}`,
     kind: 'instant'
   };
 }
@@ -8288,11 +8295,11 @@ function buildAssociateFilteredPayload(assoc) {
       if (!p.view_files_notes) { delete clone.witnesses; clone.voiceNoteCount = 0; }
       if (p.act_share_portal && t.type === 'court') {
         if (t.clientGistId && t.channelId && t.encKey) {
-          clone.clientShareUrl = `${base}client.html?v=45&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+          clone.clientShareUrl = `${base}client.html?v=46&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
         }
         if (p.act_manage_portfolio && t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
           const pf = clientPortfolios[t.portfolioKey];
-          clone.portfolioShareUrl = `${base}client.html?v=45&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+          clone.portfolioShareUrl = `${base}client.html?v=46&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
         }
       }
       if (!p.view_messages && !p.act_send_notice && !p.act_share_portal) {
@@ -10210,10 +10217,10 @@ function getLivePortalLinkForCase(t, autoOpenParchi = false) {
   const pFlag = autoOpenParchi ? '&parchi=1' : '';
   if (t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
     const pf = clientPortfolios[t.portfolioKey];
-    return `${base}client.html?v=45&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
+    return `${base}client.html?v=46&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
   }
   if (t.clientGistId && t.channelId && t.encKey) {
-    return `${base}client.html?v=45&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
+    return `${base}client.html?v=46&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
   }
   if (t.clientShareUrl) return t.clientShareUrl;
   return '';
@@ -12307,7 +12314,7 @@ function getAllChamberCashEntries() {
     const who = e.client === 'Miscellaneous' ? `Miscellaneous${e.miscDetail ? ' — ' + e.miscDetail : ''}` : (e.client || 'Client');
     rows.push({
       bucket: 'expense_rec',
-      isIncome: false,
+      isIncome: isPaid,
       kind: 'expense_rec',
       id: e.id,
       payIdx: -1,
@@ -12316,11 +12323,11 @@ function getAllChamberCashEntries() {
       recordedAt: e.recordedAt || '',
       sortKey: (dt || '0000-00-00') + 'T' + (e.recordedAt ? e.recordedAt.slice(11, 19) : '12:00:00'),
       title: who,
-      detail: `${e.head || 'एक्सपेंस प्राप्त'} (${isPaid ? 'प्राप्त ✔' : 'बकाया ⏳'})`,
+      detail: `${e.head || 'तारीख खर्चा'} (${isPaid ? 'दैनिक आय ✔' : 'बकाया ⏳'})`,
       mode: e.mode || 'Cash',
       amount: Number(e.amount || 0),
       status: e.status,
-      badge: isPaid ? '🧾 एक्सपेंस प्राप्त' : '⏳ एक्सपेंस बकाया'
+      badge: isPaid ? '🧾 खर्चा प्राप्त (आय)' : '⏳ खर्चा बकाया'
     });
   }
   rows.sort((a, b) => (b.sortKey || '').localeCompare(a.sortKey || '') || Number(b.id || 0) - Number(a.id || 0));
@@ -12328,9 +12335,9 @@ function getAllChamberCashEntries() {
 }
 
 function buildChamberCashRowHtml(r) {
-  const cls = r.bucket === 'out' ? 'out' : (r.bucket === 'expense_rec' ? 'exp_rec' : 'inc');
+  const cls = r.bucket === 'out' ? 'out' : (r.bucket === 'expense_rec' && r.status !== 'paid' ? 'exp_rec' : 'inc');
   const sign = r.bucket === 'out' ? '−' : '+';
-  const clr = r.bucket === 'out' ? 'var(--danger)' : (r.bucket === 'expense_rec' ? 'var(--primary)' : 'var(--ok)');
+  const clr = r.bucket === 'out' ? 'var(--danger)' : (r.bucket === 'expense_rec' && r.status !== 'paid' ? 'var(--muted)' : 'var(--ok)');
   const dtFull = formatEntryDateDayTime(r.date, r.recordedAt, r.id);
   const canEdit = (r.kind === 'fee' && hasPerm('act_edit_fee')) || (r.kind === 'expense_rec' && hasPerm('act_manage_expense')) || ((r.kind === 'cb_in' || r.kind === 'cb_out') && hasPerm('act_manage_cashbook'));
   const caseJump = r.caseId ? `onclick="closeModal('chamberCashDetailModal'); focusSingleCaseInDiary(${r.caseId})" style="cursor:pointer; text-decoration:underline;"` : '';
@@ -12373,7 +12380,7 @@ function renderChamberCashDetailBody() {
   const toks = q ? q.split(' ').filter(Boolean) : [];
 
   const filtered = all.filter(r => {
-    if (_ccdFilter === 'income' && !(r.bucket === 'fee' || r.bucket === 'cb_in')) return false;
+    if (_ccdFilter === 'income' && !(r.bucket === 'fee' || r.bucket === 'cb_in' || (r.bucket === 'expense_rec' && r.status === 'paid'))) return false;
     if (_ccdFilter === 'fee' && r.bucket !== 'fee') return false;
     if (_ccdFilter === 'expense_rec' && r.bucket !== 'expense_rec') return false;
     if (_ccdFilter === 'out' && r.bucket !== 'out') return false;
@@ -12389,15 +12396,16 @@ function renderChamberCashDetailBody() {
   const cbInSum = filtered.filter(r => r.bucket === 'cb_in').reduce((s, r) => s + r.amount, 0);
   const expRecSum = filtered.filter(r => r.bucket === 'expense_rec' && r.status === 'paid').reduce((s, r) => s + r.amount, 0);
   const outSum = filtered.filter(r => r.bucket === 'out').reduce((s, r) => s + r.amount, 0);
-  const netCash = (feeSum + cbInSum) - outSum;
+  const totalInAll = expRecSum + feeSum + cbInSum;
+  const netCash = totalInAll - outSum;
 
   const kpiEl = document.getElementById('ccdSummaryKpis');
   if (kpiEl) {
     kpiEl.innerHTML = `
-      <div class="stat-mini-box"><span>कुल आय (फीस ₹${feeSum.toLocaleString('en-IN')} + कैश ₹${cbInSum.toLocaleString('en-IN')})</span><b style="color:var(--ok); font-size:1.1rem;">₹${(feeSum + cbInSum).toLocaleString('en-IN')}</b></div>
-      <div class="stat-mini-box"><span>शुद्ध चैंबर कैश (व्यय ₹${outSum.toLocaleString('en-IN')} घटाकर)</span><b style="color:var(--primary); font-size:1.1rem;">₹${netCash.toLocaleString('en-IN')}</b></div>
-      <div class="stat-mini-box"><span>एक्सपेंस प्राप्त (Expense Received)</span><b style="color:var(--accent); font-size:1.05rem;">₹${expRecSum.toLocaleString('en-IN')}</b></div>
-      <div class="stat-mini-box"><span>दिखाई जा रही प्रविष्टियाँ</span><b style="font-size:1.05rem;">${filtered.length} रिकॉर्ड</b></div>`;
+      <div class="stat-mini-box"><span>कुल आय (खर्चा ₹${expRecSum.toLocaleString('en-IN')} + फीस ₹${feeSum.toLocaleString('en-IN')}${cbInSum > 0 ? ' + अन्य ₹' + cbInSum.toLocaleString('en-IN') : ''})</span><b style="color:var(--ok); font-size:1.1rem;">₹${totalInAll.toLocaleString('en-IN')}</b></div>
+      <div class="stat-mini-box"><span>शुद्ध चैंबर कैश (व्यय घटाकर)</span><b style="color:var(--primary); font-size:1.1rem;">₹${netCash.toLocaleString('en-IN')}</b></div>
+      <div class="stat-mini-box"><span>🧾 खर्चा प्राप्त (दैनिक आय)</span><b style="color:var(--ok); font-size:1.05rem;">₹${expRecSum.toLocaleString('en-IN')}</b></div>
+      <div class="stat-mini-box"><span>💸 आज / दफ़्तर व्यय (${filtered.length} रिकॉर्ड)</span><b style="color:var(--danger); font-size:1.05rem;">₹${outSum.toLocaleString('en-IN')}</b></div>`;
   }
 
   const listEl = document.getElementById('ccdEntriesList');
@@ -12425,9 +12433,7 @@ function exportChamberCashCSV() {
 // ==================== v45 UNIVERSAL QUICK-JUMP NAVIGATOR & HOME MODULE CUSTOMIZER ====================
 const HOME_MODULES_META = [
   { key: 'safety_heartbeat', elId: 'dataSafetyHeartbeatBar', label: '🛡 3-लेयर डेटा सुरक्षा हार्टबीट पट्टी' },
-  { key: 'post_court_voice', elId: 'postCourtVoiceCard', label: '🎙 पोस्ट-कोर्ट 30-सेकंड वॉइस अपडेट' },
   { key: 'incomplete_scanner', elId: 'incompleteFileScannerCard', label: '🔍 अधूरी फाइल व गायब विवरण स्कैनर' },
-  { key: 'revenue_calc', elId: 'revenueCourtFeeCard', label: '📏 भूमि कन्वर्टर व UP कोर्ट-फीस कैलकुलेटर' },
   { key: 'visitor_leads', elId: 'visitorLeadCard', label: '🤝 नए परामर्श (विज़िटर इनटेक) लीड बॉक्स' },
   { key: 'victory_board', elId: 'victoryCounterCard', label: '🏆 डिस्पोज़ल व जीत का गौरव बोर्ड' },
   { key: 'daily_habits', elId: 'dailyHabitsCard', label: '⏰ दैनिक रिमाइंडर व रूटीन' },
@@ -12504,7 +12510,6 @@ function quickJumpTo(dest) {
   else if (dest === 'cases') openTab('cases', navBtns[1]);
   else if (dest === 'add_case') openAddTaskModal('court');
   else if (dest === 'bulk_ocr') openBulkModal();
-  else if (dest === 'voice_update') goHomeAndScroll('postCourtVoiceCard');
   else if (dest === 'inc_scanner') goHomeAndScroll('incompleteFileScannerCard');
   else if (dest === 'cash_detail') openChamberCashDetailModal('all');
   else if (dest === 'exp_rec_detail') openChamberCashDetailModal('expense_rec');
@@ -12512,8 +12517,6 @@ function quickJumpTo(dest) {
   else if (dest === 'fees') jumpToAccounts('fees');
   else if (dest === 'statement') jumpToAccounts('statement');
   else if (dest === 'analytics') openAnalyticsModal();
-  else if (dest === 'land_calc') { goHomeAndScroll('revenueCourtFeeCard'); switchRevenueCalcTab('land'); }
-  else if (dest === 'courtfee_calc') { goHomeAndScroll('revenueCourtFeeCard'); switchRevenueCalcTab('courtfee'); }
   else if (dest === 'bare_acts') { openTab('library', navBtns[3]); switchLibrarySub('acts', document.querySelector('#tab-library .seg-btn:nth-child(1)')); }
   else if (dest === 'ipc_bns') { openTab('library', navBtns[3]); switchLibrarySub('sections', document.querySelector('#tab-library .seg-btn:nth-child(2)')); }
   else if (dest === 'cal_2027') { openTab('library', navBtns[3]); switchLibrarySub('cal2027', document.querySelector('#tab-library .seg-btn:nth-child(3)')); }
@@ -12957,13 +12960,15 @@ function getPriorityCasesForDate(targetIso, rawSearch = '') {
 }
 
 function populateEihCaseDropdown(pane, preselectCaseId = null) {
-  const cfg = pane === 'income'
-    ? { srch: 'eihIncCaseSearch', sel: 'eihIncCaseSelect', otherVal: '__MISC__', otherLbl: '📌 अन्य / विविध आय (Miscellaneous — सलाह, नोटिस, शपथ-पत्र आदि)' }
-    : pane === 'expense'
-      ? { srch: 'eihExpCaseSearch', sel: 'eihExpCaseSelect', otherVal: '__OTHER_EXP__', otherLbl: '🏢 अन्य / कार्यालय व्यय (Office / General Expense)' }
-      : pane === 'proceeding'
-        ? { srch: 'eihProcCaseSearch', sel: 'eihProcCaseSelect', otherVal: '', otherLbl: '' }
-        : { srch: 'eihPromCaseSearch', sel: 'eihPromCaseSelect', otherVal: '__OTHER_PROM__', otherLbl: '📌 अन्य / गैर-दर्ज पक्षकार (Other Client)' };
+  const cfg = pane === 'kharcha'
+    ? { srch: 'eihKhCaseSearch', sel: 'eihKhCaseSelect', otherVal: '__MISC__', otherLbl: '📌 फुटकर / अन्य पक्षकार से खर्चा प्राप्त (Miscellaneous)' }
+    : pane === 'income'
+      ? { srch: 'eihIncCaseSearch', sel: 'eihIncCaseSelect', otherVal: '__MISC__', otherLbl: '📌 अन्य / विविध आय (Miscellaneous — सलाह, नोटिस, शपथ-पत्र आदि)' }
+      : pane === 'expense'
+        ? { srch: 'eihExpCaseSearch', sel: 'eihExpCaseSelect', otherVal: '__OTHER_EXP__', otherLbl: '🏢 अन्य / कार्यालय व्यय (Office / General Expense)' }
+        : pane === 'proceeding'
+          ? { srch: 'eihProcCaseSearch', sel: 'eihProcCaseSelect', otherVal: '', otherLbl: '' }
+          : { srch: 'eihPromCaseSearch', sel: 'eihPromCaseSelect', otherVal: '__OTHER_PROM__', otherLbl: '📌 अन्य / गैर-दर्ज पक्षकार (Other Client)' };
 
   const sel = document.getElementById(cfg.sel); if (!sel) return;
   const q = (document.getElementById(cfg.srch)?.value || '').trim();
@@ -13003,10 +13008,72 @@ function populateEihCaseDropdown(pane, preselectCaseId = null) {
     sel.value = cfg.otherVal;
   }
 
-  if (pane === 'income') onEihIncCaseChange();
+  if (pane === 'kharcha') onEihKhCaseChange();
+  else if (pane === 'income') onEihIncCaseChange();
   else if (pane === 'expense') onEihExpCaseChange();
   else if (pane === 'proceeding') onEihProcCaseChange();
   else onEihPromCaseChange();
+}
+
+function onEihKhCaseChange() {
+  const val = document.getElementById('eihKhCaseSelect')?.value || '__MISC__';
+  const isMisc = val === '__MISC__';
+  document.getElementById('eihKhMiscBox')?.classList.toggle('open', isMisc);
+  const cliEl = document.getElementById('eihKhClientInput');
+  if (!isMisc && val.startsWith('CASE:')) {
+    const c = tasks.find(x => x.id === Number(val.slice(5)));
+    if (c && cliEl) cliEl.value = c.person || c.title || '';
+  }
+}
+
+function addEihKharchaReceivedItem() {
+  const iso = _eihTargetDate || todayStr(0);
+  const selVal = document.getElementById('eihKhCaseSelect')?.value || '__MISC__';
+  const head = (document.getElementById('eihKhHeadInput')?.value || '').trim() || 'तारीख खर्चा';
+  const amt = Number(document.getElementById('eihKhAmtInput')?.value || 0);
+  const mode = document.getElementById('eihKhModeSelect')?.value || 'Cash';
+  const clientInp = (document.getElementById('eihKhClientInput')?.value || '').trim();
+  const miscDesc = (document.getElementById('eihKhMiscDesc')?.value || '').trim();
+
+  if (amt <= 0) { showToast('कृपया प्राप्त खर्चा राशि (₹) भरें।'); document.getElementById('eihKhAmtInput')?.focus(); return; }
+
+  let cObj = null;
+  if (selVal.startsWith('CASE:')) cObj = tasks.find(x => x.id === Number(selVal.slice(5))) || null;
+  if (!cObj && !miscDesc && !clientInp) {
+    showToast('कृपया मुकदमा चुनें या फुटकर पक्षकार का नाम/विवरण लिखें।');
+    document.getElementById('eihKhMiscDesc')?.focus();
+    return;
+  }
+
+  hapticTap(14);
+  const labelName = cObj ? cObj.title : (miscDesc || clientInp || 'फुटकर पक्षकार');
+  expenseLedger.unshift({
+    id: Date.now(),
+    caseId: cObj ? cObj.id : null,
+    client: cObj ? cObj.title : 'Miscellaneous',
+    miscDetail: cObj ? '' : [miscDesc, clientInp].filter(Boolean).join(' — '),
+    phone: cObj ? (cObj.phone || '') : '',
+    head: `${head} (${mode})`,
+    amount: amt,
+    date: iso,
+    recordedAt: new Date().toISOString(),
+    status: 'paid',
+    mode
+  });
+  storeSet('asr_v5_expenses', expenseLedger);
+  recordPrincipalAudit('finance', `दैनिक मिलान — खर्चा प्राप्त (दैनिक आय): ${labelName} — ${head} (+₹${amt}, ${mode})`, cObj ? cObj.id : null, labelName);
+  autoSyncToCloud();
+
+  ['eihKhAmtInput', 'eihKhMiscDesc', 'eihKhCaseSearch'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  renderAccountsAll(); renderDashboard(); renderDiary();
+  refreshEihUiState();
+
+  const curTotal = Number(getDateMoneyBreakdown(iso).totalIn || 0);
+  if (_eihTargetTotal > 0 && curTotal >= _eihTargetTotal) {
+    showToast(`🎉 ₹${_eihTargetTotal.toLocaleString('en-IN')} का पूरा मिलान हो गया!`);
+  } else {
+    showToast(`✔ खर्चा प्राप्त (आय) ₹${amt.toLocaleString('en-IN')} — ${labelName} जुड़ गया!`);
+  }
 }
 
 function onEihIncCaseChange() {
@@ -13060,12 +13127,15 @@ function setEihPromReminderMode(mode) {
 
 function switchEihWorkspaceTab(tab) {
   hapticTap(7);
-  _eihActiveTab = ['income', 'expense', 'promise', 'proceeding'].includes(tab) ? tab : 'income';
+  _eihActiveTab = ['kharcha', 'income', 'expense', 'promise', 'proceeding'].includes(tab) ? tab : 'kharcha';
+  const khEl = document.getElementById('eihPaneKharcha');
+  if (khEl) khEl.style.display = _eihActiveTab === 'kharcha' ? 'block' : 'none';
   document.getElementById('eihPaneIncome').style.display = _eihActiveTab === 'income' ? 'block' : 'none';
   document.getElementById('eihPaneExpense').style.display = _eihActiveTab === 'expense' ? 'block' : 'none';
   document.getElementById('eihPanePromise').style.display = _eihActiveTab === 'promise' ? 'block' : 'none';
   const procEl = document.getElementById('eihPaneProceeding');
   if (procEl) procEl.style.display = _eihActiveTab === 'proceeding' ? 'block' : 'none';
+  document.getElementById('eihTabKharchaBtn')?.classList.toggle('active', _eihActiveTab === 'kharcha');
   document.getElementById('eihTabIncBtn')?.classList.toggle('active', _eihActiveTab === 'income');
   document.getElementById('eihTabExpBtn')?.classList.toggle('active', _eihActiveTab === 'expense');
   document.getElementById('eihTabPromBtn')?.classList.toggle('active', _eihActiveTab === 'promise');
@@ -13102,6 +13172,7 @@ function switchEihTargetDate(which) {
   if (tInp) tInp.value = '';
   document.getElementById('eihSwPrevBtn')?.classList.toggle('active', which === 'yesterday');
   document.getElementById('eihSwTodayBtn')?.classList.toggle('active', which === 'today');
+  populateEihCaseDropdown('kharcha');
   populateEihCaseDropdown('income');
   populateEihCaseDropdown('expense');
   populateEihCaseDropdown('promise');
@@ -13130,18 +13201,19 @@ function refreshEihUiState() {
       : '';
   }
 
+  const khRecSum = Number(bd.expRecSum || 0);
+  const feeOtherSum = Number(bd.feeSum || 0) + Number(bd.cbInSum || 0);
+  const netDayCash = totalIn - totalOut;
   const sumBox = document.getElementById('eihTodaySummaryBox');
   if (sumBox) {
-    if (totalIn > 0 || totalOut > 0) {
-      sumBox.className = 'alert-box alert-green';
-      sumBox.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
-        <div><b>✔ ${dayLabel} — अब तक दर्ज:</b> आय <b>₹${totalIn.toLocaleString('en-IN')}</b> | व्यय <b>₹${totalOut.toLocaleString('en-IN')}</b>${promCnt ? ` | आश्वासन: <b>${promCnt}</b>` : ''}</div>
-      </div>
-      <div style="font-size:0.78rem; margin-top:4px;">क्या इससे अधिक कोई आय हुई? यदि नहीं, तो नीचे <b>"इससे अतिरिक्त कोई आय नहीं हुई"</b> की पुष्टि कर मिलान पूर्ण करें।</div>`;
-    } else {
-      sumBox.className = 'alert-box alert-blue';
-      sumBox.innerHTML = `<b>${dayLabel}:</b> अभी तक ₹0 आय व ₹0 व्यय दर्ज है। नीचे कुल प्राप्त राशि डालकर केस-वार विवरण भरें या शून्य आय की पुष्टि करें।`;
-    }
+    sumBox.className = (totalIn > 0 || totalOut > 0) ? 'alert-box alert-green' : 'alert-box alert-blue';
+    sumBox.innerHTML = `<div style="font-weight:800; font-size:0.81rem; margin-bottom:6px;">📊 ${dayLabel} — आय व व्यय का अलग-अलग हिसाब${promCnt ? ` • आश्वासन: ${promCnt}` : ''}:</div>
+      <div class="eih-split-kpis">
+        <div class="eih-sk-box inc"><span>🧾 खर्चा प्राप्त (आय)</span><b style="color:var(--ok);">+₹${khRecSum.toLocaleString('en-IN')}</b></div>
+        <div class="eih-sk-box inc"><span>⚖️ फीस / अन्य आय</span><b style="color:var(--ok);">+₹${feeOtherSum.toLocaleString('en-IN')}</b></div>
+        <div class="eih-sk-box out"><span>💸 आज का व्यय</span><b style="color:var(--danger);">−₹${totalOut.toLocaleString('en-IN')}</b></div>
+        <div class="eih-sk-box net"><span>💰 कुल आय / शेष</span><b style="color:var(--primary);">₹${totalIn.toLocaleString('en-IN')} / ₹${netDayCash.toLocaleString('en-IN')}</b></div>
+      </div>`;
   }
 
   // Tally Progress Bar (e.g. Goal ₹5,000 -> Allocated ₹3,000 -> Remaining ₹2,000)
@@ -13195,28 +13267,41 @@ function refreshEihUiState() {
       : `<b>मैं पुष्टि करता हूँ कि ${dayLabel} को कोई व्यावसायिक आय प्राप्त नहीं हुई (₹0)।</b>`;
   }
 
-  // Live List of ALL Entries Recorded for this Date (WITH ✏️ EDIT & 🗑 DELETE ON EVERY SINGLE ITEM!)
+  // Live List in TWO SEPARATE COLUMNS: [1. 🧾 खर्चा प्राप्त व आय (INCOME)] vs [2. 💸 आज का व्यय (OUTFLOW)]
   const listBox = document.getElementById('eihDayEntriesList');
   if (listBox) {
-    const rows = [];
-    bd.feeEntries.forEach(x => rows.push(`<div class="v43-entry-row inc"><div style="flex:1; min-width:0;"><b>💰 फीस: ${escapeHtml(x.title)}</b> <small>(${escapeHtml(x.mode)})</small>${x.note ? '<br><small style="color:var(--muted);">' + escapeHtml(x.note) + '</small>' : ''}</div><div class="v43-entry-actions"><b style="color:var(--ok);">+₹${x.amt.toLocaleString('en-IN')}</b><button type="button" class="v44-mini-ico-btn" title="एडिट" onclick="openQuickMoneyEditModal('fee', ${x.feeId}, ${x.payIdx})">✏️</button><button type="button" class="v44-mini-ico-btn del" title="डिलीट" onclick="deleteQuickMoneyEntry('fee', ${x.feeId}, ${x.payIdx})">🗑</button></div></div>`));
-    bd.expRecEntries.forEach(x => rows.push(`<div class="v43-entry-row inc"><div style="flex:1; min-width:0;"><b>💰 खर्चा प्राप्ति: ${escapeHtml(x.title)}</b><br><small style="color:var(--muted);">${escapeHtml(x.head)}</small></div><div class="v43-entry-actions"><b style="color:var(--ok);">+₹${x.amt.toLocaleString('en-IN')}</b><button type="button" class="v44-mini-ico-btn" title="एडिट" onclick="openQuickMoneyEditModal('expense_rec', ${x.id})">✏️</button><button type="button" class="v44-mini-ico-btn del" title="डिलीट" onclick="deleteQuickMoneyEntry('expense_rec', ${x.id})">🗑</button></div></div>`));
-    bd.cbInEntries.forEach(x => rows.push(`<div class="v43-entry-row inc"><div style="flex:1; min-width:0;"><b>💰 विविध आय: ${escapeHtml(x.detail)}</b></div><div class="v43-entry-actions"><b style="color:var(--ok);">+₹${x.amt.toLocaleString('en-IN')}</b><button type="button" class="v44-mini-ico-btn" title="एडिट" onclick="openQuickMoneyEditModal('cb_in', ${x.id})">✏️</button><button type="button" class="v44-mini-ico-btn del" title="डिलीट" onclick="deleteQuickMoneyEntry('cb_in', ${x.id})">🗑</button></div></div>`));
-    bd.cbOutEntries.forEach(x => rows.push(`<div class="v43-entry-row exp"><div style="flex:1; min-width:0;"><b>💸 व्यय: ${escapeHtml(x.detail)}</b></div><div class="v43-entry-actions"><b style="color:var(--danger);">−₹${x.amt.toLocaleString('en-IN')}</b><button type="button" class="v44-mini-ico-btn" title="एडिट" onclick="openQuickMoneyEditModal('cb_out', ${x.id})">✏️</button><button type="button" class="v44-mini-ico-btn del" title="डिलीट" onclick="deleteQuickMoneyEntry('cb_out', ${x.id})">🗑</button></div></div>`));
-    bd.promEntries.forEach(p => rows.push(`<div class="v43-entry-row prom"><div style="flex:1; min-width:0;"><b>🤝 आश्वासन: ${escapeHtml(p.caseTitle || p.client)}</b><br><small style="color:var(--muted);">रिमाइंडर: ${niceDate(p.remindDate)}${p.note ? ' • ' + escapeHtml(p.note) : ''}</small></div><div class="v43-entry-actions"><b style="color:var(--accent);">₹${Number(p.amount).toLocaleString('en-IN')}</b><button type="button" class="v44-mini-ico-btn" title="एडिट" onclick="openQuickMoneyEditModal('promise', '${escapeHtml(p.id)}')">✏️</button><button type="button" class="v44-mini-ico-btn del" title="डिलीट" onclick="deleteQuickMoneyEntry('promise', '${escapeHtml(p.id)}')">🗑</button></div></div>`));
+    const incRows = [];
+    bd.expRecEntries.forEach(x => incRows.push(`<div class="v43-entry-row inc"><div style="flex:1; min-width:0;"><b>🧾 खर्चा प्राप्त: ${escapeHtml(x.title)}</b><br><small style="color:var(--muted);">${escapeHtml(x.head)}</small></div><div class="v43-entry-actions"><b style="color:var(--ok);">+₹${x.amt.toLocaleString('en-IN')}</b><button type="button" class="v44-mini-ico-btn" title="एडिट" onclick="openQuickMoneyEditModal('expense_rec', ${x.id})">✏️</button><button type="button" class="v44-mini-ico-btn del" title="डिलीट" onclick="deleteQuickMoneyEntry('expense_rec', ${x.id})">🗑</button></div></div>`));
+    bd.feeEntries.forEach(x => incRows.push(`<div class="v43-entry-row inc"><div style="flex:1; min-width:0;"><b>⚖️ फीस: ${escapeHtml(x.title)}</b> <small>(${escapeHtml(x.mode)})</small>${x.note ? '<br><small style="color:var(--muted);">' + escapeHtml(x.note) + '</small>' : ''}</div><div class="v43-entry-actions"><b style="color:var(--ok);">+₹${x.amt.toLocaleString('en-IN')}</b><button type="button" class="v44-mini-ico-btn" title="एडिट" onclick="openQuickMoneyEditModal('fee', ${x.feeId}, ${x.payIdx})">✏️</button><button type="button" class="v44-mini-ico-btn del" title="डिलीट" onclick="deleteQuickMoneyEntry('fee', ${x.feeId}, ${x.payIdx})">🗑</button></div></div>`));
+    bd.cbInEntries.forEach(x => incRows.push(`<div class="v43-entry-row inc"><div style="flex:1; min-width:0;"><b>💰 अन्य आय: ${escapeHtml(x.detail)}</b></div><div class="v43-entry-actions"><b style="color:var(--ok);">+₹${x.amt.toLocaleString('en-IN')}</b><button type="button" class="v44-mini-ico-btn" title="एडिट" onclick="openQuickMoneyEditModal('cb_in', ${x.id})">✏️</button><button type="button" class="v44-mini-ico-btn del" title="डिलीट" onclick="deleteQuickMoneyEntry('cb_in', ${x.id})">🗑</button></div></div>`));
 
-    // Also show today's recorded Case Proceeding & Stage Updates with ✏️ Edit & 🗑 Delete!
+    const outRows = [];
+    bd.cbOutEntries.forEach(x => outRows.push(`<div class="v43-entry-row exp"><div style="flex:1; min-width:0;"><b>💸 व्यय: ${escapeHtml(x.detail)}</b></div><div class="v43-entry-actions"><b style="color:var(--danger);">−₹${x.amt.toLocaleString('en-IN')}</b><button type="button" class="v44-mini-ico-btn" title="एडिट" onclick="openQuickMoneyEditModal('cb_out', ${x.id})">✏️</button><button type="button" class="v44-mini-ico-btn del" title="डिलीट" onclick="deleteQuickMoneyEntry('cb_out', ${x.id})">🗑</button></div></div>`));
+
+    const otherRows = [];
+    bd.promEntries.forEach(p => otherRows.push(`<div class="v43-entry-row prom"><div style="flex:1; min-width:0;"><b>🤝 आश्वासन: ${escapeHtml(p.caseTitle || p.client)}</b><br><small style="color:var(--muted);">रिमाइंडर: ${niceDate(p.remindDate)}${p.note ? ' • ' + escapeHtml(p.note) : ''}</small></div><div class="v43-entry-actions"><b style="color:var(--accent);">₹${Number(p.amount).toLocaleString('en-IN')}</b><button type="button" class="v44-mini-ico-btn" title="एडिट" onclick="openQuickMoneyEditModal('promise', '${escapeHtml(p.id)}')">✏️</button><button type="button" class="v44-mini-ico-btn del" title="डिलीट" onclick="deleteQuickMoneyEntry('promise', '${escapeHtml(p.id)}')">🗑</button></div></div>`));
     for (const c of tasks.filter(x => x && x.type === 'court' && Array.isArray(x.history))) {
       c.history.forEach((h, hIdx) => {
         if (h && h.date === iso && h.isProceeding) {
-          rows.push(`<div class="v43-entry-row" style="border-left:3.5px solid var(--primary);"><div style="flex:1; min-width:0;"><b>⚖️ कार्यवाही: ${escapeHtml(c.title)}</b><br><small style="color:var(--muted);">${escapeHtml(h.todayWork || h.orderSummary || '')}${h.stage ? ' • नई स्टेज: ' + escapeHtml(h.stage) : ''}${h.nextDate ? ' → ' + niceDate(h.nextDate) : ''}</small></div><div class="v43-entry-actions"><button type="button" class="v44-mini-ico-btn" title="एडिट" onclick="openCaseProceedingModal(${c.id}, ${hIdx})">✏️</button><button type="button" class="v44-mini-ico-btn del" title="डिलीट" onclick="deleteProceedingHistoryItem(${c.id}, ${hIdx})">🗑</button></div></div>`);
+          otherRows.push(`<div class="v43-entry-row" style="border-left:3.5px solid var(--primary);"><div style="flex:1; min-width:0;"><b>⚖️ कार्यवाही: ${escapeHtml(c.title)}</b><br><small style="color:var(--muted);">${escapeHtml(h.todayWork || h.orderSummary || '')}${h.stage ? ' • नई स्टेज: ' + escapeHtml(h.stage) : ''}${h.nextDate ? ' → ' + niceDate(h.nextDate) : ''}</small></div><div class="v43-entry-actions"><button type="button" class="v44-mini-ico-btn" title="एडिट" onclick="openCaseProceedingModal(${c.id}, ${hIdx})">✏️</button><button type="button" class="v44-mini-ico-btn del" title="डिलीट" onclick="deleteProceedingHistoryItem(${c.id}, ${hIdx})">🗑</button></div></div>`);
         }
       });
     }
 
-    listBox.innerHTML = rows.length
-      ? `<details open style="background:var(--surface-soft); border:1px solid var(--border); border-radius:14px; padding:8px 10px;"><summary style="font-size:0.81rem; font-weight:800; color:var(--primary); cursor:pointer;">📋 इस तिथि की दर्ज प्रविष्टियाँ (${rows.length}) — ✏️ एडिट / 🗑 डिलीट करें ▾</summary><div style="margin-top:7px; max-height:200px; overflow-y:auto;">${rows.join('')}</div></details>`
-      : '';
+    if (incRows.length || outRows.length || otherRows.length) {
+      listBox.innerHTML = `<div class="eih-2col-ledger">
+        <div class="eih-col-card inc">
+          <div class="eih-col-hdr"><span>🟢 खर्चा प्राप्त व कुल आय (${incRows.length})</span><b style="color:var(--ok);">+₹${totalIn.toLocaleString('en-IN')}</b></div>
+          <div class="eih-col-body">${incRows.length ? incRows.join('') : '<div style="font-size:0.76rem; color:var(--muted); text-align:center; padding:8px 0;">अभी कोई आय दर्ज नहीं</div>'}</div>
+        </div>
+        <div class="eih-col-card out">
+          <div class="eih-col-hdr"><span>🔴 आज का व्यय (${outRows.length})</span><b style="color:var(--danger);">−₹${totalOut.toLocaleString('en-IN')}</b></div>
+          <div class="eih-col-body">${outRows.length ? outRows.join('') : '<div style="font-size:0.76rem; color:var(--muted); text-align:center; padding:8px 0;">आज कोई व्यय दर्ज नहीं</div>'}</div>
+        </div>
+      </div>` + (otherRows.length ? `<div style="margin-top:8px;">${otherRows.join('')}</div>` : '');
+    } else {
+      listBox.innerHTML = '';
+    }
   }
   renderEihProcDayChecklist();
 }
@@ -13482,12 +13567,13 @@ function openEveningIncomeHoldModal(manual = false, forceDate = null, preselectC
     if (bTod) bTod.classList.toggle('active', _eihTargetDate === today);
   }
 
-  ['eihIncCaseSearch', 'eihExpCaseSearch', 'eihPromCaseSearch', 'eihIncAmtInput', 'eihIncNoteInput', 'eihIncMiscDesc', 'eihExpAmtInput', 'eihExpNoteInput', 'eihExpOtherDesc', 'eihPromAmtInput', 'eihPromNoteInput'].forEach(id => {
+  ['eihKhCaseSearch', 'eihKhAmtInput', 'eihKhMiscDesc', 'eihIncCaseSearch', 'eihExpCaseSearch', 'eihPromCaseSearch', 'eihIncAmtInput', 'eihIncNoteInput', 'eihIncMiscDesc', 'eihExpAmtInput', 'eihExpNoteInput', 'eihExpOtherDesc', 'eihPromAmtInput', 'eihPromNoteInput'].forEach(id => {
     const el = document.getElementById(id); if (el) el.value = '';
   });
 
-  switchEihWorkspaceTab('income');
+  switchEihWorkspaceTab('kharcha');
   setEihPromReminderMode('next_hearing');
+  populateEihCaseDropdown('kharcha', preselectCaseId);
   populateEihCaseDropdown('income', preselectCaseId);
   populateEihCaseDropdown('expense', preselectCaseId);
   populateEihCaseDropdown('promise', preselectCaseId);

@@ -3604,3 +3604,26 @@ body.indep-chamber #tab-settings .footer-brand {
   border-radius: 16px;
   padding: 13px;
 }
+
+/* ==================== v46 EVENING 5-TAB BAR & SEPARATE INCOME vs OUTFLOW COLUMNS ==================== */
+.v46-5tab-bar { display:grid !important; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:4px; padding:4px; }
+.v46-5tab-bar .seg-btn { padding:7px 2px; font-size:0.70rem; line-height:1.18; white-space:normal; word-break:break-word; }
+.eih-split-kpis { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:6px; }
+.eih-sk-box { padding:7px 9px; border-radius:10px; background:rgba(255,255,255,0.72); border:1px solid var(--border); display:flex; flex-direction:column; gap:2px; }
+.eih-sk-box span { font-size:0.70rem; font-weight:800; color:var(--muted); }
+.eih-sk-box b { font-size:0.90rem; font-weight:800; }
+.eih-sk-box.inc { border-left:3.5px solid var(--ok); }
+.eih-sk-box.out { border-left:3.5px solid var(--danger); }
+.eih-sk-box.net { border-left:3.5px solid var(--primary); }
+.eih-2col-ledger { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
+.eih-col-card { background:var(--surface-soft); border:1.5px solid var(--border); border-radius:13px; overflow:hidden; display:flex; flex-direction:column; }
+.eih-col-card.inc { border-color:rgba(5,150,105,0.38); }
+.eih-col-card.out { border-color:rgba(225,29,72,0.34); }
+.eih-col-hdr { display:flex; justify-content:space-between; align-items:center; gap:5px; padding:7px 9px; font-size:0.76rem; font-weight:800; border-bottom:1px solid var(--border); flex-wrap:wrap; }
+.eih-col-card.inc .eih-col-hdr { background:var(--ok-bg); color:var(--ok-text); }
+.eih-col-card.out .eih-col-hdr { background:var(--err-bg); color:var(--err-text); }
+.eih-col-body { padding:6px; max-height:210px; overflow-y:auto; }
+@media (max-width: 560px) {
+  .eih-2col-ledger { grid-template-columns:1fr; }
+  .v46-5tab-bar { grid-template-columns:repeat(3, minmax(0, 1fr)); }
+}
