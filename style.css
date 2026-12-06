@@ -7,7 +7,7 @@
    - Maha-Premium Editorial Case Cards + Print-Ready Court Application Sheets
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Amita:wght@400;700&family=Baloo+2:wght@500;600;700;800&family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Eczar:wght@500;600;700;800&family=Gotu&family=Kalam:wght@400;700&family=Khand:wght@500;600;700&family=Laila:wght@500;600;700&family=Lora:wght@500;600;700&family=Modak&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700;800&family=Quicksand:wght@500;600;700&family=Rajdhani:wght@500;600;700&family=Rozha+One&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&family=Tiro+Devanagari+Hindi:ital@0;1&family=Yatra+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Gotu&family=Hind:wght@500;600;700&family=Khand:wght@600;700&family=Laila:wght@500;600;700&family=Lora:wght@500;600;700&family=Mukta:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&family=Rozha+One&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap');
 
 /* --------------------------------------------------------------------------
    1. FIVE CURATED WORLD-CLASS THEMES (2 POSITIVE LIGHT + 3 LUXURY DARK)
@@ -3891,4 +3891,167 @@ html.lite-gpu .aurora-orb.o3, html.lite-gpu #advBg3dCanvas {
   body.printing-court-sheet > *:not(#courtSheetModal) { display: none !important; }
   body.printing-court-sheet #courtSheetModal { position: static !important; background: #FFFFFF !important; display: block !important; }
   body.printing-court-sheet .court-sheet-paper { max-height: none !important; overflow: visible !important; border: none !important; padding: 0 !important; }
+}
+
+
+/* ==================== v50 MASTERPIECE: SWIPE/LONG-PRESS STATS DELETE, DIRECT PDF READER & GEMINI NEON AI ==================== */
+.stat-swipe-wrap {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px dashed var(--border);
+  border-radius: 12px;
+  margin-bottom: 2px;
+  touch-action: pan-y;
+}
+.stat-swipe-wrap:last-child { border-bottom: none; }
+.stat-swipe-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 40%, #E11D48 100%);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 16px;
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 0.80rem;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.14s ease;
+}
+.stat-swipe-wrap.swiping .stat-swipe-bg,
+.stat-swipe-wrap.swipe-open .stat-swipe-bg {
+  opacity: 1;
+}
+.stat-swipe-content {
+  position: relative;
+  z-index: 2;
+  background: var(--surface-solid, #FFFFFF);
+  padding: 10px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.stat-swipe-wrap.swiping .stat-swipe-content { transition: none; }
+.stat-swipe-wrap.stat-selected .stat-swipe-content {
+  background: var(--err-bg) !important;
+  box-shadow: inset 3.5px 0 0 var(--danger);
+}
+.stat-row-del-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  width: 24px; height: 24px;
+  border-radius: 7px;
+  font-size: 0.85rem; font-weight: 800;
+  cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.stat-row-del-btn:hover, .stat-row-del-btn:active {
+  background: var(--err-bg);
+  color: var(--danger);
+}
+.stats-bulk-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  margin-bottom: 10px;
+  border-radius: 14px;
+  background: var(--err-bg);
+  border: 1.5px solid var(--err-border);
+  color: var(--err-text);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+.stats-bulk-bar.open { display: flex; }
+
+/* In-App Zero-Black-Screen PDF Reader */
+.pdf-reader-frame-wrap {
+  position: relative;
+  width: 100%;
+  height: 62vh;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid var(--border-strong);
+  background: #FFFFFF;
+}
+.pdf-reader-frame-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: #FFFFFF;
+}
+.pdf-reader-loader {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.94);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #1E3A8A;
+  font-weight: 800;
+  font-size: 0.86rem;
+  z-index: 3;
+  text-align: center;
+  padding: 16px;
+}
+.pdf-canvas-pages {
+  max-height: 62vh;
+  overflow-y: auto;
+  background: #E2E8F0;
+  padding: 10px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+.pdf-canvas-pages canvas {
+  max-width: 100%;
+  height: auto;
+  background: #FFFFFF;
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+}
+
+/* AI Chat Inline API Key Manager & Deep Pro Mode Toggle */
+.ai-key-drawer {
+  display: none;
+  padding: 12px 14px;
+  background: var(--surface-solid, #FFFFFF);
+  border-bottom: 1.5px solid var(--border-strong);
+  max-height: 55vh;
+  overflow-y: auto;
+}
+.ai-key-drawer.open { display: block; }
+.ai-mode-pill-bar {
+  display: inline-flex;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 99px;
+  padding: 2px;
+  gap: 2px;
+}
+.ai-mode-pill {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.71rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 99px;
+  cursor: pointer;
+}
+.ai-mode-pill.active {
+  background: var(--primary-grad);
+  color: #FFFFFF;
 }

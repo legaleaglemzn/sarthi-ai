@@ -47,7 +47,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@600;700;800&family=Hind:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Amita:wght@400;700&family=Baloo+2:wght@500;600;700;800&family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Eczar:wght@500;600;700;800&family=Gotu&family=Kalam:wght@400;700&family=Khand:wght@500;600;700&family=Laila:wght@500;600;700&family=Lora:wght@500;600;700&family=Modak&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700;800&family=Quicksand:wght@500;600;700&family=Rajdhani:wght@500;600;700&family=Rozha+One&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&family=Tiro+Devanagari+Hindi:ital@0;1&family=Yatra+One&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Gotu&family=Hind:wght@500;600;700&family=Khand:wght@600;700&family=Laila:wght@500;600;700&family=Lora:wght@500;600;700&family=Mukta:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&family=Rozha+One&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>राजवर्धन एंड एसोसिएट्स — अधिकृत VIP केस पोर्टल</title>
 <style>
@@ -1652,7 +1652,7 @@ function portalFirmHi(d) { return isPortalIndependent(d) ? portalFirmEn(d) : '�
 function portalOfficeHi(d) { return isPortalIndependent(d) ? ((d && d.advAddr) || 'न्यायालय चैंबर') : JANSATH_OFFICE_HI; }
 function portalOfficeEn(d) { return isPortalIndependent(d) ? ((d && d.advAddr) || 'Advocate Chamber') : JANSATH_OFFICE_EN; }
 
-let portalRoot = null, activeCaseIdx = 0, cloudParams = null, pinVerified = false;
+let portalRoot = null, activeCaseIdx = Number(sessionStorage.getItem('asr_cli_active_case_idx') || 0), cloudParams = null, pinVerified = false;
 let deferredInstall = null, cdInterval = null, sseSource = null, showAccusedPicker = false;
 let decryptedMsgsCache = {}, localPendingMsgs = {}, localReadIds = {}, pendingQrQueue = [], prepStateMap = {};
 let viewLoggedThisSession = false;
@@ -1664,7 +1664,7 @@ function isStandaloneMode() {
   return Boolean(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true);
 }
 
-const RUNNING_PORTAL_VERSION = 49;
+const RUNNING_PORTAL_VERSION = 50;
 let _cSwReloaded = false;
 async function checkForSilentAppUpdate(isResume = false) {
   if (_cSwReloaded || !navigator.onLine) return;
@@ -1727,11 +1727,35 @@ window.addEventListener('appinstalled', () => {
   reportClientTelemetry('portal_install');
 });
 
+function detectAdvocateSelfViewer() {
+  try {
+    const qs = new URLSearchParams(location.search);
+    if (qs.get('adv_preview') === '1') {
+      return { isSelf: true, advName: qs.get('viewer') || (portalRoot && portalRoot.advName) || 'Advocate (Self View)' };
+    }
+    const rawDev = localStorage.getItem('asr_v50_principal_device');
+    if (rawDev) {
+      const obj = JSON.parse(rawDev);
+      if (obj && obj.isPrincipal) return { isSelf: true, advName: obj.advName || (portalRoot && portalRoot.advName) || 'Advocate (Self View)' };
+    }
+    if (localStorage.getItem('asr_v27_principal_marker') === '1') {
+      return { isSelf: true, advName: (portalRoot && portalRoot.advName) || 'Advocate (Self View)' };
+    }
+  } catch (e) {}
+  return { isSelf: false, advName: '' };
+}
+
 async function reportClientTelemetry(eventType) {
   const list = getAllCases();
   if (!list.length) return;
   const nowIso = new Date().toISOString();
-  const modeLabel = isStandaloneMode() ? 'Installed App' : 'Browser';
+  const selfInfo = detectAdvocateSelfViewer();
+  const modeLabel = selfInfo.isSelf
+    ? 'Advocate Self View'
+    : (isStandaloneMode() ? 'Installed App' : 'Sent Link (Browser)');
+
+  // Never send fake 'portal_install' when Advocate themselves opens the link on their own device!
+  if (selfInfo.isSelf && eventType === 'portal_install') return;
 
   for (const c of list) {
     const cid = String(c.caseId || c.token || '0');
@@ -1744,15 +1768,17 @@ async function reportClientTelemetry(eventType) {
       try { localStorage.setItem(flagKey, nowIso); } catch (e) {}
     }
 
-    const who = getSavedPartyName(c) || c.person || 'Client';
+    const who = selfInfo.isSelf ? (selfInfo.advName || c.advName || 'Advocate') : (getSavedPartyName(c) || c.person || 'Client');
     const payload = {
       id: `${eventType === 'portal_install' ? 'inst' : 'vw'}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
       type: eventType,
       caseId: cid,
       caseTitle: c.title || '',
       party: who,
+      isAdvocateSelf: Boolean(selfInfo.isSelf),
+      viewerRole: selfInfo.isSelf ? 'principal' : 'client',
       mode: modeLabel,
-      device: isStandaloneMode() ? 'Installed App (PWA)' : 'Mobile Browser Install',
+      device: isStandaloneMode() ? 'Installed App (PWA)' : 'Mobile Browser Link',
       at: nowIso
     };
     try {
@@ -1855,20 +1881,20 @@ let clientGlassMode = 'day';
 try { clientGlassMode = localStorage.getItem('asr_cli_glass_mode') || 'day'; } catch (e) {}
 
 const CLI_FONT_MAP = {
-  rajdhani: { body: "'Rajdhani', 'Noto Sans Devanagari', sans-serif", head: "'Rajdhani', 'Noto Sans Devanagari', sans-serif" },
-  rozha:    { body: "'Tiro Devanagari Hindi', 'Playfair Display', Georgia, serif", head: "'Rozha One', 'Playfair Display', serif" },
-  yatra:    { body: "'Yatra One', 'Cinzel', serif", head: "'Yatra One', 'Cinzel', serif" },
-  kalam:    { body: "'Kalam', cursive, sans-serif", head: "'Kalam', cursive, sans-serif" },
-  gotu:     { body: "'Gotu', 'Cormorant Garamond', serif", head: "'Cormorant Garamond', 'Gotu', serif" },
-  amita:    { body: "'Amita', 'Lora', serif", head: "'Amita', 'Lora', serif" },
-  modak:    { body: "'Baloo 2', sans-serif", head: "'Modak', 'Baloo 2', sans-serif" },
-  laila:    { body: "'Laila', 'Quicksand', sans-serif", head: "'Laila', 'Quicksand', sans-serif" },
-  eczar:    { body: "'Eczar', 'Syne', serif", head: "'Syne', 'Eczar', serif" },
-  khand:    { body: "'Khand', 'Space Grotesk', sans-serif", head: "'Khand', 'Space Grotesk', sans-serif" },
-  poppins:  { body: "'Poppins', 'Noto Sans Devanagari', sans-serif", head: "'Poppins', 'Noto Sans Devanagari', sans-serif" }
+  royal_serif:     { body: "'Noto Serif Devanagari', 'Cinzel', Georgia, serif",          head: "'Cinzel', 'Noto Serif Devanagari', serif" },
+  tiro_court:      { body: "'Tiro Devanagari Hindi', 'Playfair Display', Georgia, serif", head: "'Playfair Display', 'Tiro Devanagari Hindi', serif" },
+  rozha_imperial:  { body: "'Noto Serif Devanagari', 'Cormorant Garamond', serif",        head: "'Rozha One', 'Cormorant Garamond', serif" },
+  mukta_executive: { body: "'Mukta', 'Plus Jakarta Sans', sans-serif",                    head: "'Plus Jakarta Sans', 'Mukta', sans-serif" },
+  hind_chambers:   { body: "'Hind', 'Sora', sans-serif",                                  head: "'Sora', 'Hind', sans-serif" },
+  rajdhani_pro:    { body: "'Rajdhani', 'Noto Sans Devanagari', sans-serif",              head: "'Rajdhani', 'Noto Sans Devanagari', sans-serif" },
+  gotu_palace:     { body: "'Gotu', 'Cormorant Garamond', serif",                         head: "'Cormorant Garamond', 'Gotu', serif" },
+  laila_regal:     { body: "'Laila', 'Lora', serif",                                      head: "'Lora', 'Laila', serif" },
+  khand_swiss:     { body: "'Khand', 'Space Grotesk', sans-serif",                        head: "'Khand', 'Space Grotesk', sans-serif" },
+  noto_crystal:    { body: "'Noto Sans Devanagari', 'Poppins', sans-serif",               head: "'Poppins', 'Noto Sans Devanagari', sans-serif" },
+  poppins:         { body: "'Poppins', 'Noto Sans Devanagari', sans-serif",               head: "'Poppins', 'Noto Sans Devanagari', sans-serif" }
 };
 function applySyncedClientFont(fk) {
-  const key = CLI_FONT_MAP[fk] ? fk : 'poppins';
+  const key = CLI_FONT_MAP[fk] ? fk : 'royal_serif';
   const f = CLI_FONT_MAP[key];
   document.documentElement.style.setProperty('--cli-font', f.body);
   document.documentElement.style.setProperty('--cli-head-font', f.head);
@@ -2789,6 +2815,7 @@ function showCaseOrPin() {
 
 function selectPortfolioCase(idx) {
   activeCaseIdx = idx;
+  try { sessionStorage.setItem('asr_cli_active_case_idx', String(idx)); } catch (e) {}
   renderClientPortal();
   const el = document.getElementById('sec-dashboard');
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -3023,7 +3050,12 @@ function renderClientPortal() {
       </div>`
     : '';
 
+  const _advSelf = detectAdvocateSelfViewer();
+  const advSelfBannerHtml = _advSelf.isSelf
+    ? `<div class="no-print" style="padding:8px 13px; border-radius:14px; margin-bottom:11px; background:rgba(219,234,254,0.88); border:1.5px solid #2563EB; color:#1E3A8A; font-size:0.79rem; font-weight:800; display:flex; justify-content:space-between; align-items:center; gap:8px;"><span>👨‍⚖️ एडवोकेट प्रीव्यू: ${esc(_advSelf.advName)} (आप स्वयं देख रहे हैं — यह क्लाइंट स्टैट्स में नहीं जुड़ेगा)</span></div>`
+    : '';
   view.innerHTML = `
+    ${advSelfBannerHtml}
     ${accusedIdentityHtml}
     ${multiCaseBarHtml}
     ${disposalBannerHtml}
@@ -3390,13 +3422,13 @@ function downloadClientSlipPng() {
   const dObj = parseD(d.date);
   const thKey = d.parchiTheme || 'ivory_champagne';
   const pals = {
-    ivory_champagne: { bg1: '#FFFBF0', bg2: '#F2E5C9', rim: '#D4AF6A', ink: '#231405', acc: '#854D0E' },
-    pure_white:      { bg1: '#F8FAFD', bg2: '#E2EAF4', rim: '#BAC8DA', ink: '#0F172A', acc: '#1E3A8A' },
-    ice_sky:         { bg1: '#F5FAFF', bg2: '#D8EAFC', rim: '#93C5FD', ink: '#0A1E38', acc: '#0369A1' },
-    mint_pearl:      { bg1: '#F4FCF9', bg2: '#D6F0E5', rim: '#86DCBE', ink: '#062B22', acc: '#047857' },
-    rose_blush:      { bg1: '#FFF7FA', bg2: '#F2DFE8', rim: '#ECB6D0', ink: '#2D0A1C', acc: '#9D174D' }
+    pure_crystal:    { bg1: '#F4F7FB', bg2: '#D7E2EE', rim: '#94A3B8', ink: '#090E1A', acc: '#1E3A8A' },
+    ivory_champagne: { bg1: '#FAF5E8', bg2: '#E6D8B8', rim: '#D4AF66', ink: '#1F1103', acc: '#784208' },
+    sapphire_mist:   { bg1: '#EEF6FF', bg2: '#C6DEF7', rim: '#60A5FA', ink: '#08182E', acc: '#0369A1' },
+    emerald_glass:   { bg1: '#ECFBF4', bg2: '#C3E8D8', rim: '#34D399', ink: '#04221B', acc: '#047857' },
+    rose_alabaster:  { bg1: '#FCF2F7', bg2: '#E9CDDB', rim: '#F472B6', ink: '#260816', acc: '#9D174D' }
   };
-  const P = pals[thKey] || pals.ivory_champagne;
+  const P = pals[thKey] || pals.pure_crystal;
   const rr = (x, y, w, h, r) => {
     ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
     ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
@@ -3534,7 +3566,7 @@ function downloadClientSlipPng() {
         const uStr = cloudParams.user ? `&u=${encodeURIComponent(cloudParams.user)}` : '';
         const cStr = cloudParams.channelId ? `&c=${encodeURIComponent(cloudParams.channelId)}` : '';
         const kStr = cloudParams.encKey ? `#k=${encodeURIComponent(cloudParams.encKey)}` : '';
-        history.replaceState({}, '', `client.html?v=49&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
+        history.replaceState({}, '', `client.html?v=50&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
       } catch (e) {}
       await fetchLiveCloudCase(false);
       connectRealTimePushStream();

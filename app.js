@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v49.0 — LIVING LEGEND ULTRA-LIGHT CRYSTAL-GLASS ENGINE + NATIVE BACK NAV + COURT SHEET + DEFAULT BAIL GUARD)
+   ASR SMART JUNIOR — ENTERPRISE 3D + LIVE CLOUD ENGINE (v50.0 — SOVEREIGN CRYSTAL GLASS PRO + DIRECT PDF READER + SWIPE STATS DELETE + EXACT NAV + GEMINI 2.5 PRO AI)
    Creation Of Rajvardhan And Associates
    - Step A: 3D Tilt/Gyro, 180° 3D Flip Visiting Cards (4 Designs + vCard QR),
              Soft Haptics, UPI QR in Statements, 1-Tap Court Drafts & Vakalatnama,
@@ -98,7 +98,7 @@ async function mirrorChamberToSafeVault(silent = true) {
     const snap = {
       savedAt: new Date().toISOString(),
       tasks, feeLedger, expenseLedger, cashbook, customActs, localHolidays,
-      chamberDirectory, clientPortfolios, trashBin, associates, permanentAuditLog, visitorLeads, feePromises, settings
+      chamberDirectory, clientPortfolios, trashBin, associates, permanentAuditLog, deletedStatsIds: [...deletedStatsIds], visitorLeads, feePromises, settings
     };
     await dbPut('reminders_sync', { key: getSafeVaultMirrorKey(), value: snap });
     if (!silent) showToast('✔ सेफ़्टी वॉल्ट (IndexedDB Mirror) तुरंत अपडेट व सुरक्षित हो गया!');
@@ -169,7 +169,7 @@ let settings = storeGet('sarthi_v3_settings', {
   reminderSound: 'bell',
   theme: 'quantum',
   fontScale: '1',
-  fontFamily: 'rajdhani',
+  fontFamily: 'royal_serif',
   adminPin: '',
   isLocked: false,
   discoveredModels: [],
@@ -185,12 +185,18 @@ if (!settings.brandName || settings.brandName.includes('E-Junior') || settings.b
 const _oldThemeMap = { ivory: 'arctic', jade: 'champagne', obsidian: 'quantum', carbon: 'quantum', emerald: 'midnight', velvet: 'nebula', dark: 'midnight', light: 'arctic' };
 if (_oldThemeMap[settings.theme]) settings.theme = _oldThemeMap[settings.theme];
 if (!['arctic', 'champagne', 'midnight', 'quantum', 'nebula'].includes(settings.theme)) settings.theme = 'quantum';
-if (!settings.fontFamily || !['rajdhani','rozha','yatra','kalam','gotu','amita','modak','laila','eczar','khand'].includes(settings.fontFamily)) settings.fontFamily = 'rajdhani';
-if (!settings.parchiTheme || !['ivory_champagne','pure_white','ice_sky','mint_pearl','rose_blush'].includes(settings.parchiTheme)) settings.parchiTheme = 'ivory_champagne';
-if (!settings.parchiFont || !['royal_judicial','apple_crystal','swiss_exec','heritage_serif','soft_pearl'].includes(settings.parchiFont)) settings.parchiFont = 'royal_judicial';
+const _v50FontMig = { yatra: 'royal_serif', eczar: 'tiro_court', modak: 'mukta_executive', amita: 'tiro_court', kalam: 'laila_regal', rajdhani: 'rajdhani_pro', rozha: 'rozha_imperial', gotu: 'gotu_palace', laila: 'laila_regal', khand: 'khand_swiss', poppins: 'noto_crystal' };
+if (_v50FontMig[settings.fontFamily]) settings.fontFamily = _v50FontMig[settings.fontFamily];
+if (!settings.fontFamily || !['royal_serif','tiro_court','rozha_imperial','mukta_executive','hind_chambers','rajdhani_pro','gotu_palace','laila_regal','khand_swiss','noto_crystal'].includes(settings.fontFamily)) settings.fontFamily = 'royal_serif';
+const _v50PtMig = { pure_white: 'pure_crystal', ice_sky: 'sapphire_mist', mint_pearl: 'emerald_glass', rose_blush: 'rose_alabaster' };
+if (_v50PtMig[settings.parchiTheme]) settings.parchiTheme = _v50PtMig[settings.parchiTheme];
+if (!settings.parchiTheme || !['pure_crystal','ivory_champagne','sapphire_mist','emerald_glass','rose_alabaster'].includes(settings.parchiTheme)) settings.parchiTheme = 'pure_crystal';
+if (settings.parchiFont === 'soft_pearl') settings.parchiFont = 'palace_silk';
+if (!settings.parchiFont || !['royal_judicial','heritage_serif','palace_silk','apple_crystal','swiss_exec'].includes(settings.parchiFont)) settings.parchiFont = 'royal_judicial';
 if (!settings.parchiQuality || !['hd','4k'].includes(settings.parchiQuality)) settings.parchiQuality = 'hd';
 if (typeof settings.smartTyping !== 'boolean') settings.smartTyping = true;
 if (typeof settings.waWebhookUrl !== 'string') settings.waWebhookUrl = '';
+if (!settings.aiDepth || !['fast','pro'].includes(settings.aiDepth)) settings.aiDepth = 'pro';
 if (!settings.landConfig || typeof settings.landConfig !== 'object') settings.landConfig = { kacchaSqm: 843.09, kacchaInputVal: 843.09, kacchaInputUnit: 'sqm', puccaRatio: 3, biswaPerBigha: 20, biswansiPerBiswa: 20, gathaInches: 99 };
 if (!settings.landConfig.biswansiPerBiswa) settings.landConfig.biswansiPerBiswa = 20;
 if (!settings.landConfig.gathaInches) settings.landConfig.gathaInches = 99;
@@ -248,6 +254,9 @@ let activeWitnessCaseId = null, activeVnCaseId = null, vnRecorder = null, vnStre
 let homeSubView = 'dashboard', homeStatsFilter = 'all', advInboxSseList = [];
 let associates = storeGet('asr_v27_associates', []);
 let permanentAuditLog = storeGet('asr_v28_perm_audit', []);
+let deletedStatsIds = new Set(storeGet('asr_v50_deleted_stats', []));
+let selectedStatsIds = new Set();
+let statsSelectMode = false;
 let visitorLeads = storeGet('asr_v41_leads', []);
 let feePromises = storeGet('asr_v43_promises', []);
 let _eihTargetDate = '';
@@ -394,7 +403,7 @@ const FEATURE_HELP_HINDI = {
     ]
   },
   stats_4sec: {
-    title: '📊 संपूर्ण स्थायी स्टैटिस्टिक्स (4 अलग सेक्शन)',
+    title: '📊 Statistics',
     what: 'प्रमुख अधिवक्ता, चैंबर के सहयोगी अधिवक्ता, स्वतंत्र चैंबर अधिवक्ता और सभी क्लाइंट्स — चारों की पूरी गतिविधि तारीख, दिन, समय और केस नाम सहित अलग-अलग सेक्शन में स्थायी सुरक्षित रहती है।',
     steps: [
       'सहयोगी (चैंबर) या स्वतंत्र अधिवक्ता सेक्शन में ऊपर दिए ड्रॉपडाउन मेनू से "सभी एक साथ" या किसी 1 विशेष अधिवक्ता की पूरी रिपोर्ट देखें।',
@@ -438,7 +447,7 @@ const FEATURE_HELP_HINDI = {
   }
 };
 
-const GOOGLE_DRIVE_APPS_SCRIPT_CODE = `// ASR Smart Junior v49 — Error-Free Personal Google Drive Auto-Backup, Live Ping & 1-Click Restore
+const GOOGLE_DRIVE_APPS_SCRIPT_CODE = `// ASR Smart Junior v50 — Error-Free Personal Google Drive Auto-Backup, Live Ping & 1-Click Restore
 // Steps: script.google.com -> New Project -> Paste -> Deploy -> New deployment -> Web app
 // Execute as: Me (स्वयं) | Who has access: Anyone (कोई भी) -> Deploy -> Copy /exec URL
 function getBackupFolder_() {
@@ -1169,18 +1178,17 @@ const THEME_META = {
 };
 
 const FONT_META = {
-  rajdhani: { label: 'Rajdhani Tech (शार्प जियोमेट्रिक)', css: "'Rajdhani', 'Noto Sans Devanagari', sans-serif", head: "'Rajdhani', 'Noto Sans Devanagari', sans-serif", canvas: "'Rajdhani', 'Noto Sans Devanagari', sans-serif" },
-  rozha:    { label: 'Rozha Royal Court (शाही हाईकोर्ट)', css: "'Tiro Devanagari Hindi', 'Playfair Display', Georgia, serif", head: "'Rozha One', 'Playfair Display', serif", canvas: "'Rozha One', 'Playfair Display', serif" },
-  yatra:    { label: 'Yatra Brush Art (कलात्मक शैली)', css: "'Yatra One', 'Cinzel', serif", head: "'Yatra One', 'Cinzel', serif", canvas: "'Yatra One', 'Cinzel', serif" },
-  kalam:    { label: 'Kalam Handwritten (हस्तलिखित डायरी)', css: "'Kalam', cursive, sans-serif", head: "'Kalam', cursive, sans-serif", canvas: "'Kalam', cursive" },
-  gotu:     { label: 'Gotu Luxury Silk (स्लिम महल स्टाइल)', css: "'Gotu', 'Cormorant Garamond', serif", head: "'Cormorant Garamond', 'Gotu', serif", canvas: "'Gotu', 'Cormorant Garamond', serif" },
-  amita:    { label: 'Amita Calligraphy (सुंदर सुलेख)', css: "'Amita', 'Lora', serif", head: "'Amita', 'Lora', serif", canvas: "'Amita', 'Lora', serif" },
-  modak:    { label: 'Modak Bold Pop (राउंडेड मॉडर्न)', css: "'Baloo 2', sans-serif", head: "'Modak', 'Baloo 2', sans-serif", canvas: "'Baloo 2', 'Modak', sans-serif" },
-  laila:    { label: 'Laila Boutique (मॉडर्न कर्व सेरिफ़)', css: "'Laila', 'Quicksand', sans-serif", head: "'Laila', 'Quicksand', sans-serif", canvas: "'Laila', 'Quicksand', sans-serif" },
-  eczar:    { label: 'Eczar Editorial (दमदार मैगज़ीन)', css: "'Eczar', 'Syne', serif", head: "'Syne', 'Eczar', serif", canvas: "'Eczar', 'Syne', serif" },
-  khand:    { label: 'Khand Swiss Pro (टॉल स्विज़ प्रो)', css: "'Khand', 'Space Grotesk', sans-serif", head: "'Khand', 'Space Grotesk', sans-serif", canvas: "'Khand', 'Space Grotesk', sans-serif" }
+  royal_serif:     { label: 'Royal Judicial Serif (सुप्रीम कोर्ट सेरिफ़)', css: "'Noto Serif Devanagari', 'Cinzel', Georgia, serif",          head: "'Cinzel', 'Noto Serif Devanagari', serif",               canvas: "'Noto Serif Devanagari', 'Cinzel', serif" },
+  tiro_court:      { label: 'Tiro Heritage Court (शाही न्यायिक गज़ट)',   css: "'Tiro Devanagari Hindi', 'Playfair Display', Georgia, serif", head: "'Playfair Display', 'Tiro Devanagari Hindi', serif",     canvas: "'Tiro Devanagari Hindi', 'Playfair Display', serif" },
+  rozha_imperial:  { label: 'Rozha Imperial (शाही हाईकोर्ट)',            css: "'Noto Serif Devanagari', 'Cormorant Garamond', serif",        head: "'Rozha One', 'Cormorant Garamond', serif",               canvas: "'Rozha One', 'Cormorant Garamond', serif" },
+  mukta_executive: { label: 'Mukta Executive (क्रिस्टल मॉडर्न)',         css: "'Mukta', 'Plus Jakarta Sans', sans-serif",                    head: "'Plus Jakarta Sans', 'Mukta', sans-serif",               canvas: "'Mukta', 'Plus Jakarta Sans', sans-serif" },
+  hind_chambers:   { label: 'Hind Sovereign (चैंबर प्रोफ़ेशनल)',          css: "'Hind', 'Sora', sans-serif",                                  head: "'Sora', 'Hind', sans-serif",                             canvas: "'Hind', 'Sora', sans-serif" },
+  rajdhani_pro:    { label: 'Rajdhani Precision (शार्प जियोमेट्रिक)',     css: "'Rajdhani', 'Noto Sans Devanagari', sans-serif",              head: "'Rajdhani', 'Noto Sans Devanagari', sans-serif",         canvas: "'Rajdhani', 'Noto Sans Devanagari', sans-serif" },
+  gotu_palace:     { label: 'Gotu Palace Silk (स्लिम रॉयल शैली)',        css: "'Gotu', 'Cormorant Garamond', serif",                         head: "'Cormorant Garamond', 'Gotu', serif",                    canvas: "'Gotu', 'Cormorant Garamond', serif" },
+  laila_regal:     { label: 'Laila Regal (क्लासिक कर्व सेरिफ़)',         css: "'Laila', 'Lora', serif",                                      head: "'Lora', 'Laila', serif",                                 canvas: "'Laila', 'Lora', serif" },
+  khand_swiss:     { label: 'Khand Swiss Pro (टॉल स्विज़ प्रो)',         css: "'Khand', 'Space Grotesk', sans-serif",                        head: "'Khand', 'Space Grotesk', sans-serif",                   canvas: "'Khand', 'Space Grotesk', sans-serif" },
+  noto_crystal:    { label: 'Noto Crystal Clean (अल्ट्रा-क्लियर)',       css: "'Noto Sans Devanagari', 'Poppins', sans-serif",               head: "'Poppins', 'Noto Sans Devanagari', sans-serif",          canvas: "'Noto Sans Devanagari', 'Poppins', sans-serif" }
 };
-
 
 // ==================== STRICT INDEPENDENT ADVOCATE WHITE-LABELING HELPERS ====================
 function getActiveAdvName() {
@@ -1228,12 +1236,12 @@ function getActiveFirmMonogram() {
 }
 
 function getActiveCanvasFont() {
-  const f = FONT_META[settings.fontFamily] || FONT_META.rajdhani;
+  const f = FONT_META[settings.fontFamily] || FONT_META.royal_serif;
   return f.canvas;
 }
 
 function applyAppFont() {
-  const fk = FONT_META[settings.fontFamily] ? settings.fontFamily : 'rajdhani';
+  const fk = FONT_META[settings.fontFamily] ? settings.fontFamily : 'royal_serif';
   const f = FONT_META[fk];
   document.documentElement.style.setProperty('--app-font', f.css);
   document.documentElement.style.setProperty('--app-head-font', f.head);
@@ -1327,13 +1335,15 @@ function init3DTilt() {
   }
 }
 
-// ==================== 6B. BULLETPROOF NATIVE ANDROID-GRADE BACK-BUTTON & HISTORY MANAGER (v49) ====================
+// ==================== 6B. v50 EXACT-PAGE RELOAD PERSISTENCE & STEP-BY-STEP BACK STACK ====================
 let allowRealExit = false;
 let _lastBackPressAt = 0;
-let _tabHistoryStack = [];
+let _navHistoryStack = [];
 let _sentinelPushed = false;
+let _activeAccSub = 'expenses';
+let _activeLibSub = 'acts';
+let _restoringNav = false;
 
-// Auto-detect budget/low-RAM phones so UI stays 60fps buttery smooth everywhere
 (function detectHardwareTier() {
   try {
     const mem = Number(navigator.deviceMemory || 4);
@@ -1342,6 +1352,97 @@ let _sentinelPushed = false;
     if (reduce || mem <= 4 || cores <= 4) document.documentElement.classList.add('lite-gpu');
   } catch (e) {}
 })();
+
+function getCurrentNavSnapshot() {
+  return {
+    tab: activeTab || 'home',
+    homeSub: homeSubView || 'dashboard',
+    accSub: _activeAccSub || 'expenses',
+    libSub: _activeLibSub || 'acts',
+    homeScope: homeCaseScope || 'today',
+    diaryFilter: diaryFilter || 'all',
+    focusedCaseId: focusedCaseId || null,
+    scrollY: Math.round(window.scrollY || 0)
+  };
+}
+
+function isSameNavSnap(a, b) {
+  if (!a || !b) return false;
+  return a.tab === b.tab && a.homeSub === b.homeSub && a.accSub === b.accSub && a.libSub === b.libSub && a.focusedCaseId === b.focusedCaseId;
+}
+
+function saveCurrentNavState(pushPrevSnap = null) {
+  if (_restoringNav) return;
+  try {
+    if (pushPrevSnap) {
+      const cur = getCurrentNavSnapshot();
+      if (!isSameNavSnap(pushPrevSnap, cur)) {
+        const last = _navHistoryStack[_navHistoryStack.length - 1];
+        if (!isSameNavSnap(last, pushPrevSnap)) {
+          _navHistoryStack.push(pushPrevSnap);
+          if (_navHistoryStack.length > 25) _navHistoryStack.shift();
+        }
+      }
+    }
+    const snap = getCurrentNavSnapshot();
+    sessionStorage.setItem('asr_v50_nav_state', JSON.stringify(snap));
+    sessionStorage.setItem('asr_v50_nav_stack', JSON.stringify(_navHistoryStack.slice(-15)));
+  } catch (e) {}
+}
+
+let _scrollSaveTm = null;
+window.addEventListener('scroll', () => {
+  clearTimeout(_scrollSaveTm);
+  _scrollSaveTm = setTimeout(() => { saveCurrentNavState(null); }, 250);
+}, { passive: true });
+
+function applyNavSnapshot(snap) {
+  if (!snap || !snap.tab) return;
+  _restoringNav = true;
+  try {
+    const idxMap = { home: 0, cases: 1, accounts: 2, library: 3, settings: 4 };
+    const navBtns = document.querySelectorAll('nav button');
+    const targetTab = (snap.tab in idxMap) ? snap.tab : 'home';
+    if (snap.homeScope) homeCaseScope = snap.homeScope;
+    if (snap.diaryFilter) diaryFilter = snap.diaryFilter;
+    focusedCaseId = snap.focusedCaseId || null;
+
+    openTab(targetTab, navBtns[idxMap[targetTab]] || null, true);
+
+    if (targetTab === 'home') {
+      switchHomeSubView(snap.homeSub === 'stats' ? 'stats' : 'dashboard', true);
+    } else if (targetTab === 'accounts') {
+      const aMap = { fees: 'segFeesBtn', expenses: 'segExpBtn', income: 'segIncBtn', statement: 'segStmtBtn' };
+      const sub = aMap[snap.accSub] ? snap.accSub : 'expenses';
+      const btn = document.getElementById(aMap[sub]);
+      if (btn) switchAccountSub(sub, btn, true);
+    } else if (targetTab === 'library') {
+      const lIdx = { acts: 1, sections: 2, cal2027: 3 }[snap.libSub] || 1;
+      const btn = document.querySelector(`#tab-library .seg-btn:nth-child(${lIdx})`);
+      if (btn) switchLibrarySub(snap.libSub || 'acts', btn, true);
+    }
+    if (typeof snap.scrollY === 'number' && snap.scrollY > 0) {
+      setTimeout(() => { try { window.scrollTo({ top: snap.scrollY, behavior: 'instant' }); } catch (e) { window.scrollTo(0, snap.scrollY); } }, 60);
+    }
+  } finally {
+    _restoringNav = false;
+    saveCurrentNavState(null);
+  }
+}
+
+function restoreSavedNavOnBoot() {
+  try {
+    const rawStack = sessionStorage.getItem('asr_v50_nav_stack');
+    if (rawStack) {
+      const arr = JSON.parse(rawStack);
+      if (Array.isArray(arr)) _navHistoryStack = arr;
+    }
+    const raw = sessionStorage.getItem('asr_v50_nav_state');
+    if (!raw) return;
+    const snap = JSON.parse(raw);
+    if (snap && snap.tab) applyNavSnapshot(snap);
+  } catch (e) {}
+}
 
 function ensureBackSentinel() {
   try {
@@ -1355,13 +1456,9 @@ function ensureBackSentinel() {
   } catch (e) {}
 }
 
-function pushBackGuard() {
-  // Single clean sentinel model: never bloat browser history stack with orphaned modal states!
-  ensureBackSentinel();
-}
+function pushBackGuard() { ensureBackSentinel(); }
 
 function getTopmostOpenModal() {
-  // Priority order matches visual z-index stacking (highest z-index closes FIRST!)
   const priorityIds = [
     'quickMoneyEditModal',
     'featureHelpModal',
@@ -1384,66 +1481,43 @@ function getTopmostOpenModal() {
 }
 
 function handleNativeBackAction() {
-  // 1. Close highest-z-index open modal first
+  // 1. Exit Statistics Multi-Select Mode first if active
+  if (statsSelectMode) { clearStatsSelection(); return true; }
+  // 2. Close highest-z-index open modal
   const topM = getTopmostOpenModal();
   if (topM && topM.id !== 'exitConfirmModal') {
     if (topM.id === 'voiceNoteModal' && typeof closeVoiceNoteModal === 'function') closeVoiceNoteModal();
     else topM.classList.remove('open');
     return true;
   }
-  // 2. Close AI Chat Sheet if open
+  // 3. Close AI Chat Sheet if open
   const chatBg = document.getElementById('chatSheetBg');
-  if (chatBg && chatBg.classList.contains('open')) {
-    closeChatSheet();
-    return true;
-  }
-  // 3. Close Global Search Dropdown if open
+  if (chatBg && chatBg.classList.contains('open')) { closeChatSheet(); return true; }
+  // 4. Close Global Search Dropdown if open
   const gsr = document.getElementById('globalSearchResults');
-  if (gsr && gsr.style.display !== 'none' && gsr.style.display !== '') {
-    clearGlobalSearch();
-    return true;
-  }
-  // 4. Close Evening Reconciliation Overlay ONLY if opened manually (mandatory hold uses Snooze)
+  if (gsr && gsr.style.display !== 'none' && gsr.style.display !== '') { clearGlobalSearch(); return true; }
+  // 5. Close Evening Hold only if manually opened
   const eih = document.getElementById('eveningIncomeHoldOverlay');
   if (eih && eih.classList.contains('open')) {
-    if (_eihManualOpen && typeof closeEveningIncomeHoldModal === 'function') {
-      closeEveningIncomeHoldModal();
-    } else {
-      showToast('⏳ अस्थायी पॉज के लिए ऊपर "10 मिनट पॉज" बटन दबाएँ।');
-    }
+    if (_eihManualOpen && typeof closeEveningIncomeHoldModal === 'function') closeEveningIncomeHoldModal();
+    else showToast('⏳ अस्थायी पॉज के लिए ऊपर "10 मिनट पॉज" बटन दबाएँ।');
     return true;
   }
-  // 5. Close Exit Confirm Modal if open
+  // 6. Close Exit Confirm Modal if open
   const exM = document.getElementById('exitConfirmModal');
-  if (exM && exM.classList.contains('open')) {
-    exM.classList.remove('open');
-    return true;
-  }
-  // 6. If on Home -> Statistics sub-view, go back to Home Dashboard
-  if (activeTab === 'home' && homeSubView === 'stats') {
-    switchHomeSubView('dashboard');
-    return true;
-  }
-  // 7. If on Cases tab with focused case or active search, clear that first
-  if (activeTab === 'cases' && (focusedCaseId || diarySearchQuery)) {
-    clearDiaryFocus();
-    return true;
-  }
-  // 8. Step back cleanly through visited Tab History Stack
-  while (_tabHistoryStack.length > 0) {
-    const prevTab = _tabHistoryStack.pop();
-    if (prevTab && prevTab !== activeTab) {
-      const idxMap = { home: 0, cases: 1, accounts: 2, library: 3, settings: 4 };
-      const navBtns = document.querySelectorAll('nav button');
-      openTab(prevTab, navBtns[idxMap[prevTab]] || null, true);
+  if (exM && exM.classList.contains('open')) { exM.classList.remove('open'); return true; }
+  // 7. POP EXACT PREVIOUS SCREEN FROM CHRONOLOGICAL NAVIGATION STACK!
+  while (_navHistoryStack.length > 0) {
+    const prev = _navHistoryStack.pop();
+    if (prev && !isSameNavSnap(prev, getCurrentNavSnapshot())) {
+      applyNavSnapshot(prev);
       return true;
     }
   }
-  // 9. If on any non-Home tab, return smoothly to Home Dashboard
-  if (activeTab !== 'home') {
-    openTab('home', document.querySelectorAll('nav button')[0], true);
-    return true;
-  }
+  // 8. Fallback step-back to root dashboard if currently not on Home Dashboard
+  if (activeTab === 'home' && homeSubView === 'stats') { switchHomeSubView('dashboard', true); return true; }
+  if (activeTab === 'cases' && (focusedCaseId || diarySearchQuery)) { clearDiaryFocus(); return true; }
+  if (activeTab !== 'home') { applyNavSnapshot({ tab: 'home', homeSub: 'dashboard' }); return true; }
   return false;
 }
 
@@ -1452,11 +1526,7 @@ window.addEventListener('load', () => { ensureBackSentinel(); init3DTilt(); });
 window.addEventListener('popstate', () => {
   if (allowRealExit) return;
   const handled = handleNativeBackAction();
-  if (handled) {
-    ensureBackSentinel();
-    return;
-  }
-  // Already cleanly on Home Dashboard: Native Android Double-Back-to-Exit (2.2s window)!
+  if (handled) { ensureBackSentinel(); return; }
   const now = Date.now();
   if (now - _lastBackPressAt < 2200) {
     allowRealExit = true;
@@ -1473,7 +1543,7 @@ function stayInApp() { document.getElementById('exitConfirmModal')?.classList.re
 function confirmExitApp() { allowRealExit = true; document.getElementById('exitConfirmModal')?.classList.remove('open'); try { history.go(-2); } catch (e) {} setTimeout(() => window.close(), 150); }
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 49;
+const RUNNING_APP_VERSION = 50;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -1876,7 +1946,7 @@ function buildChamberSnapshotObj() {
   return {
     version: 18,
     updatedAt: new Date().toISOString(),
-    tasks, feeLedger, expenseLedger, cashbook, customActs, localHolidays, chamberDirectory, clientPortfolios, trashBin, associates, permanentAuditLog, visitorLeads, feePromises, landConfig: settings.landConfig,
+    tasks, feeLedger, expenseLedger, cashbook, customActs, localHolidays, chamberDirectory, clientPortfolios, trashBin, associates, permanentAuditLog, deletedStatsIds: [...deletedStatsIds], visitorLeads, feePromises, landConfig: settings.landConfig,
     vcAdvName: settings.vcAdvName, vcRole: settings.vcRole, vcPhone: settings.vcPhone, vcUpi: settings.vcUpi, vcAddr: settings.vcAddr, fontFamily: settings.fontFamily || 'poppins'
   };
 }
@@ -2377,6 +2447,7 @@ async function pullFromCloud() {
     if (obj.clientPortfolios) { clientPortfolios = obj.clientPortfolios; storeSet('asr_v18_portfolios', clientPortfolios); }
     if (Array.isArray(obj.trashBin)) { trashBin = obj.trashBin; storeSet('asr_v25_trash', trashBin); }
     if (Array.isArray(obj.associates)) { associates = obj.associates; storeSet('asr_v27_associates', associates); }
+    if (Array.isArray(obj.deletedStatsIds)) { obj.deletedStatsIds.forEach(x => deletedStatsIds.add(x)); storeSet('asr_v50_deleted_stats', [...deletedStatsIds]); }
     if (Array.isArray(obj.permanentAuditLog)) { mergePermanentAuditLogs(obj.permanentAuditLog); }
     if (Array.isArray(obj.visitorLeads)) { visitorLeads = obj.visitorLeads; storeSet('asr_v41_leads', visitorLeads); }
     if (Array.isArray(obj.feePromises)) { feePromises = obj.feePromises; storeSet('asr_v43_promises', feePromises); }
@@ -2640,7 +2711,7 @@ async function rebuildClientShareLink() {
     const selIds = getSelectedPortfolioCaseIds(t);
     if (isCloudConfigured() && pf && pf.gistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=49&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      url = `${base}client.html?v=50&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portal (${selIds.length} मुकदमे एक जगह):</b> क्लाइंट को एक ही लिंक में अपने सभी <b>${selIds.length} चुने हुए मुकदमे</b> (तारीख, धारा, थाना, अपराध सं. व फीस सहित) लाइव दिखेंगे।</div>`;
     } else {
       const items = [];
@@ -2650,19 +2721,19 @@ async function rebuildClientShareLink() {
       }
       const snap = encodeBase64Utf8(JSON.stringify({ isPortfolio: true, pin: t.clientPin || '', isIndependent: isIndependentChamber(),
     firm: getActiveFirmEn(), advName: settings.vcAdvName, advRole: settings.vcRole, advPhone: settings.vcPhone, advAddr: settings.vcAddr, upi: (settings.vcUpi || '').trim(), cases: items }));
-      url = `${base}client.html?v=49#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=50#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-violet" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Link (${selIds.length} मुकदमे):</b> ${isCloudConfigured() ? 'लाइव पोर्टल सेव हो रहा है...' : 'ऑटो-अपडेट हेतु Settings → Admin Vault में Cloud Sync चालू करें।'}</div>`;
     }
   } else {
     const pCnt = getCasePartiesList(t).length;
     if (isCloudConfigured() && t.clientGistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=49&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      url = `${base}client.html?v=50&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>`;
     } else {
       const payload = await buildClientCaseItem(t);
       const snap = encodeBase64Utf8(JSON.stringify(payload));
-      url = `${base}client.html?v=49#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=50#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-blue" style="padding:10px 13px; font-size:0.84rem;"><b>${isCloudConfigured() ? 'Live लिंक तैयार हो रहा है...' : 'Instant Mode Active (Single Case)'}</b></div>`;
     }
   }
@@ -2752,10 +2823,17 @@ async function copyClientShareLink() {
   const link = document.getElementById('csLinkInput').value;
   navigator.clipboard?.writeText(link).then(() => showToast('Client Portal Link Copied!'));
 }
+function appendAdvPreviewParams(rawUrl) {
+  if (!rawUrl) return '';
+  const advNm = encodeURIComponent(getActiveAdvName());
+  const parts = rawUrl.split('#');
+  const sep = parts[0].includes('?') ? '&' : '?';
+  return parts[0] + `${sep}adv_preview=1&viewer=${advNm}` + (parts[1] ? '#' + parts[1] : '');
+}
 async function previewClientApp() {
   await ensureSharePublishedBeforeAction();
   const link = document.getElementById('csLinkInput').value;
-  if (link) window.open(link, '_blank');
+  if (link) window.open(appendAdvPreviewParams(link), '_blank');
 }
 
 // DEDICATED MULTI-CASE PORTFOLIO MANAGER (3, 4, 5, 7+ CASES IN ONE VIEW!)
@@ -2794,7 +2872,7 @@ function renderPortfolioManagerList() {
     const validCases = pf.caseIds.map(id => tasks.find(x => x.id === Number(id))).filter(Boolean);
     if (!validCases.length) return '';
     const firstId = validCases[0].id;
-    const liveUrl = pf.gistId ? `${base}client.html?v=49&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
+    const liveUrl = pf.gistId ? `${base}client.html?v=50&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
     return `<div class="item-card today" style="padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
         <b>${escapeHtml(pf.label || validCases[0].person || validCases[0].title)}</b>
@@ -2803,7 +2881,7 @@ function renderPortfolioManagerList() {
       <div class="item-meta" style="margin-bottom:8px;">${validCases.map((c, i) => `${i + 1}. <b>${escapeHtml(c.title)}</b> (${niceDate(c.date)})`).join('<br>')}</div>
       <div class="item-actions" style="margin-top:6px; padding-top:8px;">
         <button class="btn btn-primary btn-sm" onclick="closeModal('portfolioManagerModal'); openClientShareModal(${firstId}, 'portfolio')">Edit / Add Cases</button>
-        ${liveUrl ? `<button class="btn btn-outline btn-sm" onclick="window.open('${liveUrl}','_blank')">Preview</button><button class="btn btn-soft btn-sm" onclick="navigator.clipboard?.writeText('${liveUrl}').then(()=>showToast('Multi-Case Link Copied!'))">Copy Link</button>` : ''}
+        ${liveUrl ? `<button class="btn btn-outline btn-sm" onclick="window.open(appendAdvPreviewParams('${liveUrl}'),'_blank')">Preview</button><button class="btn btn-soft btn-sm" onclick="navigator.clipboard?.writeText('${liveUrl}').then(()=>showToast('Multi-Case Link Copied!'))">Copy Link</button>` : ''}
         <button class="btn btn-soft btn-sm" onclick="deleteSavedPortfolio('${escapeHtml(pKey)}')">${SVG.trash}</button>
       </div>
     </div>`;
@@ -3005,6 +3083,8 @@ async function ingestDecryptedInboxEvent(t, data) {
       }
     }
   } else if (data.type === 'portal_install' && data.at) {
+    if (data.isAdvocateSelf || data.viewerRole === 'principal') return false;
+    if (deletedStatsIds.has(data.id || ('inst_' + data.at))) return false;
     t.clientStats = t.clientStats || { installs: [], views: [] };
     t.clientStats.installs = Array.isArray(t.clientStats.installs) ? t.clientStats.installs : [];
     const evId = data.id || ('inst_' + data.at);
@@ -3020,19 +3100,27 @@ async function ingestDecryptedInboxEvent(t, data) {
       recordPermanentAudit('client', data.party || t.person || 'Client', 'case:' + t.id, 'portal', `मोबाइल में क्लाइंट ऐप इंस्टॉल किया (${data.device || 'PWA'})`, t.id, t.title, evId, data.at);
     }
   } else if (data.type === 'portal_view' && data.at) {
-    t.clientStats = t.clientStats || { installs: [], views: [] };
-    t.clientStats.views = Array.isArray(t.clientStats.views) ? t.clientStats.views : [];
     const evId = data.id || ('vw_' + data.at);
-    if (!t.clientStats.views.some(x => x.id === evId)) {
-      t.clientStats.views.unshift({
-        id: evId,
-        party: data.party || t.person || 'Client',
-        at: data.at,
-        mode: data.mode || 'Browser'
-      });
-      // Permanent retention — never truncated
+    if (deletedStatsIds.has(evId)) return false;
+    // STRICT ATTRIBUTION: If opened by Advocate themselves (Preview or Advocate's own phone), NEVER log under Client!
+    if (data.isAdvocateSelf || data.viewerRole === 'principal') {
+      const advWho = data.party || getActiveAdvName();
+      recordPermanentAudit('principal', advWho, 'principal', 'portal', `👁 स्वयं क्लाइंट पोर्टल खोलकर देखा (${data.mode || 'Advocate Preview'})`, t.id, t.title, 'adv_vw_' + evId, data.at);
       changed = true;
-      recordPermanentAudit('client', data.party || t.person || 'Client', 'case:' + t.id, 'portal', `क्लाइंट पोर्टल टच / तारीख देखी (${data.mode || 'Browser'})`, t.id, t.title, evId, data.at);
+    } else {
+      t.clientStats = t.clientStats || { installs: [], views: [] };
+      t.clientStats.views = Array.isArray(t.clientStats.views) ? t.clientStats.views : [];
+      if (!t.clientStats.views.some(x => x.id === evId)) {
+        t.clientStats.views.unshift({
+          id: evId,
+          party: data.party || t.person || 'Client',
+          at: data.at,
+          mode: data.mode || 'Browser'
+        });
+        changed = true;
+        const viaLbl = data.mode === 'Installed App' ? 'डाउनलोडेड ऐप से देखा' : 'भेजे गए लिंक से देखा';
+        recordPermanentAudit('client', data.party || t.person || 'Client', 'case:' + t.id, 'portal', `क्लाइंट पोर्टल देखा (${viaLbl})`, t.id, t.title, evId, data.at);
+      }
     }
   } else if (data.type === 'attendance_rsvp' && data.at) {
     const evId = data.id || ('rsvp_' + data.at);
@@ -3690,10 +3778,12 @@ function isCasePortalShared(c) {
   return (Array.isArray(st.installs) && st.installs.length > 0) || (Array.isArray(st.views) && st.views.length > 0);
 }
 
-function switchHomeSubView(mode) {
+function switchHomeSubView(mode, fromBack = false) {
   if (mode === 'stats' && !requirePerm('view_stats')) return;
+  const _prevSnap = (!fromBack && !_restoringNav && homeSubView !== mode) ? getCurrentNavSnapshot() : null;
   hapticTap(10);
   homeSubView = (mode === 'stats') ? 'stats' : 'dashboard';
+  saveCurrentNavState(_prevSnap);
   const dEl = document.getElementById('home-view-dashboard');
   const sEl = document.getElementById('home-view-stats');
   if (dEl) dEl.style.display = homeSubView === 'dashboard' ? 'block' : 'none';
@@ -3785,6 +3875,7 @@ function recordPrincipalAudit(category, summary, caseId = null, caseTitle = '') 
 async function hydratePermanentAuditFromIDB() {
   if (isSharedAssociateMode()) return;
   try {
+    const delRec = await dbGet('reminders_sync', 'deleted_stats_ids'); if (delRec && Array.isArray(delRec.value)) { delRec.value.forEach(x => deletedStatsIds.add(x)); }
     const rec = await dbGet('reminders_sync', 'perm_audit_log');
     if (rec && Array.isArray(rec.value) && rec.value.length) {
       mergePermanentAuditLogs(rec.value);
@@ -3792,24 +3883,181 @@ async function hydratePermanentAuditFromIDB() {
   } catch (e) {}
 }
 
+function persistDeletedStatsIds() {
+  storeSet('asr_v50_deleted_stats', [...deletedStatsIds]);
+  dbPut('reminders_sync', { key: 'deleted_stats_ids', value: [...deletedStatsIds] }).catch(() => {});
+}
+
+function deleteStatEventById(evId, silent = false) {
+  if (!evId) return;
+  hapticTap(12);
+  deletedStatsIds.add(evId);
+  selectedStatsIds.delete(evId);
+  permanentAuditLog = (permanentAuditLog || []).filter(x => x && x.id !== evId);
+  storeSet('asr_v28_perm_audit', permanentAuditLog);
+  dbPut('reminders_sync', { key: 'perm_audit_log', value: permanentAuditLog }).catch(() => {});
+
+  // Also remove from clientStats & associate activityLogs so counts match 100%
+  let tasksChanged = false;
+  for (const c of tasks) {
+    if (!c || !c.clientStats) continue;
+    const i0 = (c.clientStats.installs || []).length, v0 = (c.clientStats.views || []).length;
+    if (Array.isArray(c.clientStats.installs)) c.clientStats.installs = c.clientStats.installs.filter(x => (x.id || ('inst_' + c.id + '_' + x.at)) !== evId);
+    if (Array.isArray(c.clientStats.views)) c.clientStats.views = c.clientStats.views.filter(x => (x.id || ('vw_' + c.id + '_' + x.at)) !== evId);
+    if ((c.clientStats.installs || []).length !== i0 || (c.clientStats.views || []).length !== v0) tasksChanged = true;
+  }
+  if (tasksChanged) storeSet('sarthi_v3_tasks', tasks);
+
+  let assocChanged = false;
+  for (const a of (associates || [])) {
+    if (!a || !Array.isArray(a.activityLog)) continue;
+    const l0 = a.activityLog.length;
+    const pfx = a.mode === 'independent' ? 'iaud_' : 'aact_';
+    a.activityLog = a.activityLog.filter(lg => (pfx + (lg.id || (a.id + '_' + lg.at))) !== evId && ('aact_' + lg.id) !== evId && ('iaud_' + lg.id) !== evId);
+    if (a.activityLog.length !== l0) assocChanged = true;
+  }
+  if (assocChanged) storeSet('asr_v27_associates', associates);
+
+  persistDeletedStatsIds();
+  if (!silent) {
+    updateStatsBulkBar();
+    renderHomeStatsTab();
+    renderDashboard();
+    if (document.getElementById('clientStatsModal')?.classList.contains('open')) renderClientStatsModal();
+    autoSyncToCloud();
+    showToast('🗑 रिकॉर्ड स्टैटिस्टिक्स से डिलीट कर दिया गया।');
+  }
+}
+
+function updateStatsBulkBar() {
+  const bar = document.getElementById('statsBulkBar');
+  const cnt = document.getElementById('statsSelCount');
+  if (!selectedStatsIds.size) statsSelectMode = false;
+  if (cnt) cnt.textContent = String(selectedStatsIds.size);
+  if (bar) bar.classList.toggle('open', statsSelectMode && selectedStatsIds.size > 0);
+}
+
+function toggleStatSelect(evId) {
+  if (!evId) return;
+  hapticTap(10);
+  if (selectedStatsIds.has(evId)) selectedStatsIds.delete(evId);
+  else { selectedStatsIds.add(evId); statsSelectMode = true; }
+  updateStatsBulkBar();
+  document.querySelectorAll(`.stat-swipe-wrap[data-evid="${CSS.escape(evId)}"]`).forEach(el => {
+    el.classList.toggle('stat-selected', selectedStatsIds.has(evId));
+  });
+}
+
+function selectAllVisibleStatsItems() {
+  document.querySelectorAll('#stats3ColGrid .stat-swipe-wrap[data-evid]').forEach(el => {
+    const id = el.getAttribute('data-evid');
+    if (id && el.offsetParent !== null) {
+      selectedStatsIds.add(id);
+      el.classList.add('stat-selected');
+    }
+  });
+  statsSelectMode = selectedStatsIds.size > 0;
+  updateStatsBulkBar();
+}
+
+function clearStatsSelection() {
+  selectedStatsIds.clear();
+  statsSelectMode = false;
+  updateStatsBulkBar();
+  document.querySelectorAll('.stat-swipe-wrap.stat-selected').forEach(el => el.classList.remove('stat-selected'));
+}
+
+function deleteSelectedStatsItems() {
+  const ids = [...selectedStatsIds];
+  if (!ids.length) return;
+  if (!confirm(`क्या आप चुने गए ${ids.length} स्टैटिस्टिक्स रिकॉर्ड डिलीट करना चाहते हैं?`)) return;
+  ids.forEach(id => deleteStatEventById(id, true));
+  clearStatsSelection();
+  renderHomeStatsTab();
+  renderDashboard();
+  autoSyncToCloud();
+  showToast(`🗑 ${ids.length} रिकॉर्ड डिलीट कर दिए गए!`);
+}
+
+// TOUCH SWIPE-LEFT + LONG-PRESS (550ms) GESTURE ENGINE FOR EVERY STATS ROW!
+function bindStatsSwipeAndLongPress(containerEl) {
+  if (!containerEl || containerEl.dataset.gesturesBound === '1') return;
+  containerEl.dataset.gesturesBound = '1';
+  let startX = 0, startY = 0, curDx = 0, activeWrap = null, activeContent = null, lpTimer = null, longPressed = false;
+
+  containerEl.addEventListener('touchstart', (e) => {
+    const wrap = e.target.closest('.stat-swipe-wrap');
+    if (!wrap || e.target.closest('button')) return;
+    activeWrap = wrap;
+    activeContent = wrap.querySelector('.stat-swipe-content');
+    const t = e.touches[0];
+    startX = t.clientX; startY = t.clientY; curDx = 0; longPressed = false;
+    clearTimeout(lpTimer);
+    lpTimer = setTimeout(() => {
+      longPressed = true;
+      const evId = wrap.getAttribute('data-evid');
+      if (evId) toggleStatSelect(evId);
+    }, 520);
+  }, { passive: true });
+
+  containerEl.addEventListener('touchmove', (e) => {
+    if (!activeWrap || !activeContent) return;
+    const t = e.touches[0];
+    const dx = t.clientX - startX;
+    const dy = t.clientY - startY;
+    if (Math.abs(dx) > 10 || Math.abs(dy) > 10) clearTimeout(lpTimer);
+    if (dx < -14 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+      curDx = Math.max(-135, dx);
+      activeWrap.classList.add('swiping');
+      activeContent.style.transform = `translateX(${curDx}px)`;
+    }
+  }, { passive: true });
+
+  const endGesture = () => {
+    clearTimeout(lpTimer);
+    if (!activeWrap || !activeContent) return;
+    activeWrap.classList.remove('swiping');
+    const evId = activeWrap.getAttribute('data-evid');
+    if (curDx <= -88 && evId) {
+      activeContent.style.transform = 'translateX(-110%)';
+      const delId = evId;
+      setTimeout(() => deleteStatEventById(delId), 140);
+    } else {
+      activeContent.style.transform = '';
+    }
+    activeWrap = null; activeContent = null; curDx = 0;
+  };
+  containerEl.addEventListener('touchend', endGesture, { passive: true });
+  containerEl.addEventListener('touchcancel', endGesture, { passive: true });
+
+  // Support desktop right-click / long-click & multi-select tap
+  containerEl.addEventListener('click', (e) => {
+    if (longPressed) { longPressed = false; e.preventDefault(); e.stopPropagation(); return; }
+    if (!statsSelectMode) return;
+    const wrap = e.target.closest('.stat-swipe-wrap');
+    if (!wrap || e.target.closest('button')) return;
+    e.preventDefault(); e.stopPropagation();
+    const evId = wrap.getAttribute('data-evid');
+    if (evId) toggleStatSelect(evId);
+  }, true);
+}
+
 function getAllUnifiedPermanentEvents() {
   const byId = new Map();
   const indepIdSet = new Set((associates || []).filter(a => a && a.mode === 'independent').map(a => a.id));
 
-  // 1. All permanentAuditLog entries (Principal + Shared Associates + Independent Advocates + Clients)
   for (const ev of (permanentAuditLog || [])) {
-    if (ev && ev.id) {
+    if (ev && ev.id && !deletedStatsIds.has(ev.id)) {
       let role = ev.actorRole || 'principal';
       if (role === 'associate' && indepIdSet.has(ev.actorId)) role = 'independent';
       byId.set(ev.id, { ...ev, actorRole: role });
     }
   }
-  // 2. Backfill historical Client install/view logs seamlessly (deduplicated)
   for (const c of tasks.filter(t => t.type === 'court')) {
     const st = c.clientStats || { installs: [], views: [] };
     (st.installs || []).forEach(ev => {
       const id = ev.id || ('inst_' + c.id + '_' + ev.at);
-      if (!byId.has(id)) {
+      if (!byId.has(id) && !deletedStatsIds.has(id)) {
         byId.set(id, {
           id, actorRole: 'client', actorName: ev.party || c.person || 'Client', actorId: 'case:' + c.id,
           category: 'portal', summary: `मोबाइल में क्लाइंट ऐप इंस्टॉल किया (${ev.device || 'PWA'})`,
@@ -3819,21 +4067,20 @@ function getAllUnifiedPermanentEvents() {
     });
     (st.views || []).forEach(ev => {
       const id = ev.id || ('vw_' + c.id + '_' + ev.at);
-      if (!byId.has(id)) {
+      if (!byId.has(id) && !deletedStatsIds.has(id)) {
         byId.set(id, {
           id, actorRole: 'client', actorName: ev.party || c.person || 'Client', actorId: 'case:' + c.id,
-          category: 'portal', summary: `क्लाइंट पोर्टल टच / तारीख देखी (${ev.mode || 'Browser'})`,
+          category: 'portal', summary: `क्लाइंट पोर्टल देखा (${ev.mode === 'Installed App' ? 'डाउनलोडेड ऐप से' : 'भेजे गए लिंक से'})`,
           caseId: c.id, caseTitle: c.title, at: ev.at, blocked: false
         });
       }
     });
   }
-  // 3. Backfill historical Shared Associate & Independent Advocate activity logs seamlessly (deduplicated)
   for (const a of (associates || [])) {
     const aRole = (a && a.mode === 'independent') ? 'independent' : 'associate';
     (a.activityLog || []).forEach(lg => {
       const id = (aRole === 'independent' ? 'iaud_' : 'aact_') + (lg.id || (a.id + '_' + lg.at));
-      if (!byId.has(id) && !byId.has('ablk_' + lg.id) && !byId.has('aact_' + lg.id)) {
+      if (!byId.has(id) && !byId.has('ablk_' + lg.id) && !byId.has('aact_' + lg.id) && !deletedStatsIds.has(id)) {
         byId.set(id, {
           id, actorRole: aRole, actorName: a.name, actorId: a.id,
           category: lg.blocked ? 'admin' : (lg.category || inferAuditCategory(lg.actionType)),
@@ -3857,17 +4104,8 @@ function setMobileStatsCol(col) {
   document.getElementById('stColBtnClient')?.classList.toggle('active', mobileStatsCol === 'client');
 }
 
-function onStatsSharedAssocChange(val) {
-  hapticTap(6);
-  statsSharedAssocFilter = val || 'all';
-  renderHomeStatsTab();
-}
-
-function onStatsIndepAssocChange(val) {
-  hapticTap(6);
-  statsIndepAssocFilter = val || 'all';
-  renderHomeStatsTab();
-}
+function onStatsSharedAssocChange(val) { hapticTap(6); statsSharedAssocFilter = val || 'all'; renderHomeStatsTab(); }
+function onStatsIndepAssocChange(val) { hapticTap(6); statsIndepAssocFilter = val || 'all'; renderHomeStatsTab(); }
 
 function getFilteredPermanentStatsEvents() {
   const allEvents = getAllUnifiedPermanentEvents();
@@ -3889,27 +4127,28 @@ function exportPermanentStatsCSV() {
   evs.forEach(e => {
     const roleLbl = e.actorRole === 'principal' ? 'प्रमुख अधिवक्ता'
       : (e.actorRole === 'independent' ? 'स्वतंत्र अधिवक्ता'
-        : (e.actorRole === 'associate' ? 'सहयोगी अधिवक्ता (चैंबर)' : 'सभी क्लाइंट्स'));
+        : (e.actorRole === 'associate' ? 'सहयोगी अधिवक्ता' : 'सभी क्लाइंट्स'));
     rows.push([escCsv(fmtStatsDateTimeExact(e.at)), escCsv(roleLbl), escCsv(e.actorName), escCsv(e.caseTitle), escCsv(e.summary), escCsv(e.blocked ? 'BLOCKED' : 'RECORDED')].join(','));
   });
   const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `ASR_4Sec_Statistics_${todayStr(0)}.csv`; a.click();
-  showToast(`✔ ${evs.length} स्थायी स्टैटिस्टिक्स रिकॉर्ड CSV में डाउनलोड हो गए!`);
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `ASR_Statistics_${todayStr(0)}.csv`; a.click();
+  showToast(`✔ ${evs.length} Statistics रिकॉर्ड CSV में डाउनलोड हो गए!`);
 }
 
 function getStatsActionVerbTag(summary) {
   const s = String(summary || '');
   if (/हटाया|डिलीट|Trash|बंद|समाप्त/i.test(s)) return `<span class="stats-act-tag del">🗑 हटाया</span>`;
-  if (/एडिट|बदला|बदली|अपडेट|तारीख|डिस्पोज़|Restore/i.test(s)) return `<span class="stats-act-tag edit">✏️ एडिट / अपडेट</span>`;
+  if (/एडिट|बदला|बदली|अपडेट|तारीख|डिस्पोज़|Restore/i.test(s)) return `<span class="stats-act-tag edit">✏️ अपडेट</span>`;
   if (/जोड़ा|दर्ज|नई|नया|किश्त|बनाया/i.test(s)) return `<span class="stats-act-tag add">➕ जोड़ा</span>`;
-  if (/पर्ची|सूचना|संदेश|RSVP|भेंट/i.test(s)) return `<span class="stats-act-tag">🎫 पर्ची / संदेश</span>`;
-  if (/ऑनलाइन|खोला|इंस्टॉल|देखी/i.test(s)) return `<span class="stats-act-tag">👁 एक्टिव</span>`;
+  if (/पर्ची|सूचना|संदेश|RSVP|भेंट/i.test(s)) return `<span class="stats-act-tag">🎫 संदेश</span>`;
+  if (/ऑनलाइन|खोला|इंस्टॉल|देखी|देखा/i.test(s)) return `<span class="stats-act-tag">👁 देखा</span>`;
   return '';
 }
 
 function renderSingleStatsColumn(containerId, list, emptyMsg, roleType) {
   const el = document.getElementById(containerId);
   if (!el) return;
+  bindStatsSwipeAndLongPress(el);
   if (!list.length) {
     el.innerHTML = `<div style="text-align:center; padding:18px 8px; color:var(--muted); font-size:0.84rem;">${emptyMsg}</div>`;
     return;
@@ -3920,17 +4159,25 @@ function renderSingleStatsColumn(containerId, list, emptyMsg, roleType) {
     const verbBadge = getStatsActionVerbTag(ev.summary);
     const caseChip = ev.caseTitle ? `<span class="stats-case-chip">📁 ${escapeHtml(ev.caseTitle)}</span>` : '';
     const whoLine = roleType === 'principal'
-      ? (ev.caseTitle ? `<b style="color:var(--primary);">📁 ${escapeHtml(ev.caseTitle)}</b>` : `<b style="color:var(--primary);">${actorPrefix}${escapeHtml(ev.actorName)}</b>`)
+      ? `<b style="color:var(--primary);">${actorPrefix}${escapeHtml(ev.actorName)}</b>`
       : `<b>${actorPrefix}${escapeHtml(ev.actorName)}</b>`;
+    const isSel = selectedStatsIds.has(ev.id);
+    const safeIdAttr = escapeHtml(ev.id).replace(/'/g, '');
 
-    return `<div class="perm-feed-row" style="flex-direction:column; gap:4px; padding:10px 0;">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; width:100%; flex-wrap:wrap; ${canJumpCase ? 'cursor:pointer;' : ''}" ${canJumpCase ? `onclick="focusSingleCaseInDiary(${ev.caseId})"` : ''}>
-        <div style="font-size:0.84rem; line-height:1.35;">${whoLine}${ev.blocked ? ' <span class="actor-badge blocked">⛔ Blocked</span>' : ''}</div>
-        ${verbBadge}
+    return `<div class="stat-swipe-wrap ${isSel ? 'stat-selected' : ''}" data-evid="${escapeHtml(ev.id)}">
+      <div class="stat-swipe-bg">🗑 डिलीट</div>
+      <div class="stat-swipe-content">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; width:100%;">
+          <div style="font-size:0.84rem; line-height:1.35; flex:1; min-width:0; ${canJumpCase ? 'cursor:pointer;' : ''}" ${canJumpCase ? `onclick="if(!statsSelectMode) focusSingleCaseInDiary(${ev.caseId})"` : ''}>${whoLine}${ev.blocked ? ' <span class="actor-badge blocked">⛔ Blocked</span>' : ''}</div>
+          <div style="display:flex; align-items:center; gap:4px; flex-shrink:0;">
+            ${verbBadge}
+            <button type="button" class="stat-row-del-btn" title="डिलीट करें" onclick="event.stopPropagation(); deleteStatEventById('${safeIdAttr}')">×</button>
+          </div>
+        </div>
+        ${caseChip ? `<div>${caseChip}</div>` : ''}
+        <div style="font-size:0.84rem; font-weight:700; color:var(--text); line-height:1.42;">${escapeHtml(ev.summary)}</div>
+        <div style="font-size:0.74rem; font-weight:800; color:var(--muted);">🕒 ${fmtStatsDateTimeExact(ev.at)}</div>
       </div>
-      ${(roleType !== 'principal' && caseChip) ? `<div>${caseChip}</div>` : ''}
-      <div style="font-size:0.84rem; font-weight:700; color:var(--text); line-height:1.42;">${escapeHtml(ev.summary)}</div>
-      <div style="font-size:0.74rem; font-weight:800; color:var(--muted);">🕒 ${fmtStatsDateTimeExact(ev.at)}</div>
     </div>`;
   }).join('');
 }
@@ -3944,17 +4191,15 @@ function populateStatsDropdown(selectId, allLabel, assocList, eventsList, curren
     countById[k] = (countById[k] || 0) + 1;
   }
   const seen = new Set();
-  const opts = [`<option value="all">${escapeHtml(allLabel)} (${eventsList.length} कुल रिकॉर्ड)</option>`];
+  const opts = [`<option value="all">${escapeHtml(allLabel)} (${eventsList.length})</option>`];
   for (const a of assocList) {
     seen.add(a.id);
-    const cnt = countById[a.id] || 0;
-    opts.push(`<option value="${escapeHtml(a.id)}">${escapeHtml(a.name)} (${cnt} रिकॉर्ड)</option>`);
+    opts.push(`<option value="${escapeHtml(a.id)}">${escapeHtml(a.name)} (${countById[a.id] || 0})</option>`);
   }
-  // Include any historical actor IDs present in events even if associate was later deleted
   for (const e of eventsList) {
     if (e.actorId && !seen.has(e.actorId)) {
       seen.add(e.actorId);
-      opts.push(`<option value="${escapeHtml(e.actorId)}">${escapeHtml(e.actorName)} (${countById[e.actorId] || 0} रिकॉर्ड)</option>`);
+      opts.push(`<option value="${escapeHtml(e.actorId)}">${escapeHtml(e.actorName)} (${countById[e.actorId] || 0})</option>`);
     }
   }
   sel.innerHTML = opts.join('');
@@ -3974,15 +4219,11 @@ function renderHomeStatsTab() {
   const sharedAssocs = (associates || []).filter(a => a && a.mode !== 'independent');
   const indepAssocs = (associates || []).filter(a => a && a.mode === 'independent');
 
-  statsSharedAssocFilter = populateStatsDropdown('statsSharedAssocFilter', 'सभी सहयोगी अधिवक्ता (एक साथ)', sharedAssocs, allSharedList, statsSharedAssocFilter);
-  statsIndepAssocFilter = populateStatsDropdown('statsIndepAssocFilter', 'सभी स्वतंत्र अधिवक्ता (एक साथ)', indepAssocs, allIndepList, statsIndepAssocFilter);
+  statsSharedAssocFilter = populateStatsDropdown('statsSharedAssocFilter', 'सभी सहयोगी अधिवक्ता', sharedAssocs, allSharedList, statsSharedAssocFilter);
+  statsIndepAssocFilter = populateStatsDropdown('statsIndepAssocFilter', 'सभी स्वतंत्र अधिवक्ता', indepAssocs, allIndepList, statsIndepAssocFilter);
 
-  const sharedShown = statsSharedAssocFilter === 'all'
-    ? allSharedList
-    : allSharedList.filter(e => e.actorId === statsSharedAssocFilter);
-  const indepShown = statsIndepAssocFilter === 'all'
-    ? allIndepList
-    : allIndepList.filter(e => e.actorId === statsIndepAssocFilter);
+  const sharedShown = statsSharedAssocFilter === 'all' ? allSharedList : allSharedList.filter(e => e.actorId === statsSharedAssocFilter);
+  const indepShown = statsIndepAssocFilter === 'all' ? allIndepList : allIndepList.filter(e => e.actorId === statsIndepAssocFilter);
 
   const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   setTxt('stColCntPrincipal', `(${principalList.length})`);
@@ -3995,13 +4236,14 @@ function renderHomeStatsTab() {
   setTxt('stHeadIndependent', String(indepShown.length));
   setTxt('stHeadClient', String(clientList.length));
 
-  renderSingleStatsColumn('statsColPrincipal', principalList, 'प्रमुख अधिवक्ता का अभी कोई कार्य रिकॉर्ड नहीं।', 'principal');
-  renderSingleStatsColumn('statsColAssociate', sharedShown, 'सहयोगी अधिवक्ताओं (चैंबर सेक्शन) का अभी कोई कार्य रिकॉर्ड नहीं।', 'associate');
-  renderSingleStatsColumn('statsColIndependent', indepShown, 'स्वतंत्र अधिवक्ताओं का अभी कोई कार्य रिकॉर्ड नहीं। जैसे ही वे कोई केस जोड़ेंगे, एडिट या हटाएँगे — पूरा विवरण यहाँ लाइव दिखेगा।', 'independent');
-  renderSingleStatsColumn('statsColClient', clientList, 'सभी क्लाइंट्स की अभी कोई गतिविधि दर्ज नहीं।', 'client');
+  renderSingleStatsColumn('statsColPrincipal', principalList, 'प्रमुख अधिवक्ता का अभी कोई रिकॉर्ड नहीं।', 'principal');
+  renderSingleStatsColumn('statsColAssociate', sharedShown, 'सहयोगी अधिवक्ताओं का अभी कोई रिकॉर्ड नहीं।', 'associate');
+  renderSingleStatsColumn('statsColIndependent', indepShown, 'स्वतंत्र अधिवक्ताओं का अभी कोई रिकॉर्ड नहीं।', 'independent');
+  renderSingleStatsColumn('statsColClient', clientList, 'क्लाइंट्स की अभी कोई गतिविधि दर्ज नहीं।', 'client');
 
   const grid = document.getElementById('stats3ColGrid');
   if (grid) grid.setAttribute('data-mobile-col', mobileStatsCol);
+  updateStatsBulkBar();
 }
 
 // ==================== 8C. CLIENT PORTAL STATISTICS (INSTALL + VIEW DATE/DAY/TIME) ====================
@@ -4212,12 +4454,7 @@ function openFileScanModal() {
   if (!requirePerm('act_use_ai')) return; openModal('fileScanModal'); }
 
 function openTab(name, btn, fromBack = false) {
-  if (!fromBack && activeTab && activeTab !== name) {
-    if (_tabHistoryStack[_tabHistoryStack.length - 1] !== activeTab) {
-      _tabHistoryStack.push(activeTab);
-      if (_tabHistoryStack.length > 10) _tabHistoryStack.shift();
-    }
-  }
+  const _prevSnap = (!fromBack && !_restoringNav && activeTab !== name) ? getCurrentNavSnapshot() : null;
   if (isSharedAssociateMode()) {
     if (name === 'cases' && !requirePerm('view_cases')) return;
     if (name === 'accounts' && !(hasPerm('view_fees') || hasPerm('view_expenses') || hasPerm('view_cashbook'))) { requirePerm('view_fees'); return; }
@@ -4237,6 +4474,7 @@ function openTab(name, btn, fromBack = false) {
   if (name === 'settings') { applyTheme(); applyAppFont(); renderLockState(); updateCloudBadge(); renderBackupStatus(); updateAssocCountBadge(); renderAssociateSelfCard(); hydrateGoogleDriveAndHoldInputs(); }
   if (name === 'accounts' && isSharedAssociateMode()) ensureValidAccountSubTab();
   applyAssociateRBAC();
+  saveCurrentNavState(_prevSnap);
 }
 
 function jumpToAccounts(sub) {
@@ -4262,48 +4500,82 @@ async function forceRefreshAppCache() {
       await Promise.all(regs.map(r => r.unregister()));
     }
   } catch (e) {}
-  setTimeout(() => { location.replace(location.pathname + '?v=49&r=' + Date.now()); }, 250);
+  setTimeout(() => { location.replace(location.pathname + '?v=50&r=' + Date.now()); }, 250);
 }
 
 // SELF-HEALING CHAT SHEET UPGRADER (v41 — ANDROID IME-SAFE, ZERO VANISHING MESSAGES!)
 function ensureV35ChatSheetDOM() {
   const bg = document.getElementById('chatSheetBg');
-  if (!bg || bg.dataset.v41Upgraded === '1') return;
-  bg.dataset.v41Upgraded = '1';
+  if (!bg || bg.dataset.v50Upgraded === '1') return;
+  bg.dataset.v50Upgraded = '1';
   bg.innerHTML = `
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v49</span></div>
-        <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
+        <div style="font-weight:800; font-size:1.05rem;">ASR Smart Junior AI <span class="v35-ver-pill">v50 PRO</span></div>
+        <div style="font-size:0.73rem; color:var(--primary); font-weight:700;">Gemini 2.5 Pro / Flash • Groq • OpenRouter</div>
       </div>
-      <div style="display:flex; gap:6px;">
-        <button type="button" class="btn btn-soft btn-sm" onclick="clearChatHistory()">Clear</button>
-        <button type="button" class="btn btn-soft btn-sm" onclick="closeChatSheet()">✕ Close</button>
+      <div style="display:flex; gap:5px; align-items:center;">
+        <button type="button" class="btn btn-soft btn-sm" style="min-height:30px; padding:3px 9px; font-size:0.73rem;" onclick="clearChatHistory()">Clear</button>
+        <button type="button" class="btn btn-soft btn-sm" style="min-height:30px; padding:3px 9px; font-size:0.73rem;" onclick="closeChatSheet()">✕</button>
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Local Senior Engine v49: ON</span>
-      <div style="display:flex; gap:5px;">
-        <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
-        <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
+      <span id="aiBrainBadge">⚡ AI Ready</span>
+      <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
+        <div class="ai-mode-pill-bar">
+          <button type="button" class="ai-mode-pill" id="aiDepthFastBtn" onclick="setAiDepthMode('fast')">⚡ Fast</button>
+          <button type="button" class="ai-mode-pill active" id="aiDepthProBtn" onclick="setAiDepthMode('pro')">🧠 Senior Pro</button>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" style="min-height:26px; padding:2px 9px; font-size:0.71rem;" onclick="toggleInlineAiKeyDrawer()">🔑 API Keys</button>
+        <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test</button>
       </div>
     </div>
+    <!-- INLINE 1-CLICK API KEY MANAGER RIGHT INSIDE AI CHAT! -->
+    <div class="ai-key-drawer" id="aiInlineKeyDrawer">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;">
+        <b style="font-size:0.86rem; color:var(--primary);">🔑 रियल Gemini Pro / Groq / OpenRouter API Keys बदलें</b>
+        <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.72rem;" onclick="toggleInlineAiKeyDrawer(false)">✕ बंद</button>
+      </div>
+      <div style="font-size:0.76rem; color:var(--muted); margin-bottom:8px; line-height:1.45;">
+        100% फ्री रियल Gemini Key 30 सेकंड में पाने हेतु: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--primary); font-weight:800;">aistudio.google.com/apikey ↗</a> &nbsp;|&nbsp;
+        Groq (Llama-3.3-70B): <a href="https://console.groq.com/keys" target="_blank" rel="noopener" style="color:var(--primary); font-weight:800;">console.groq.com ↗</a> &nbsp;|&nbsp;
+        OpenRouter (DeepSeek R1): <a href="https://openrouter.ai/keys" target="_blank" rel="noopener" style="color:var(--primary); font-weight:800;">openrouter.ai ↗</a>
+      </div>
+      <label style="margin-bottom:3px; font-size:0.77rem;">1. Google Gemini API Key (AIzaSy... — सबसे स्मार्ट Gemini 2.5 Pro/Flash):</label>
+      <input type="password" id="inlineGeminiKey" placeholder="AIzaSy... यहाँ पेस्ट करें" style="margin-bottom:7px; padding:8px 10px; font-size:0.85rem;" />
+      <div class="row" style="gap:7px;">
+        <div>
+          <label style="margin-bottom:3px; font-size:0.77rem;">2. Groq API Key (gsk_... अल्ट्रा-फास्ट):</label>
+          <input type="password" id="inlineGroqKey" placeholder="gsk_... (वैकल्पिक)" style="margin-bottom:7px; padding:8px 10px; font-size:0.84rem;" />
+        </div>
+        <div>
+          <label style="margin-bottom:3px; font-size:0.77rem;">3. OpenRouter Key (sk-or-...):</label>
+          <input type="password" id="inlineOrKey" placeholder="sk-or-v1-... (वैकल्पिक)" style="margin-bottom:7px; padding:8px 10px; font-size:0.84rem;" />
+        </div>
+      </div>
+      <div class="row" style="gap:7px;">
+        <button type="button" class="btn btn-primary btn-sm" id="inlineAiSaveBtn" onclick="saveAndConnectInlineAiKeys()">⚡ सेव करें व लाइव कनेक्ट जाँचें</button>
+        <button type="button" class="btn btn-soft btn-sm" style="flex:0.55;" onclick="toggleInlineAiKeyDrawer(false)">बंद करें</button>
+      </div>
+      <div id="inlineAiKeyStatus" style="font-size:0.78rem; font-weight:700; margin-top:6px;"></div>
+    </div>
+
     <div class="chat-messages" id="chatBox"></div>
     <div class="chat-footer">
       <div class="chips" style="margin-top:0; margin-bottom:7px;">
         <button type="button" class="chip" onclick="quickChat('पिछली तारीख के सभी मुकदमे दिखाओ')">पिछली तारीखें</button>
-        <button type="button" class="chip" onclick="quickChat('पिछली तारीख में कितने पैसे आए?')">पिछले पैसे</button>
-        <button type="button" class="chip" onclick="quickChat('आगामी 7 दिन की कोर्ट सूची दिखाओ')">आगामी 7 दिन</button>
+        <button type="button" class="chip" onclick="quickChat('आज की पेशियों की पूरी रिपोर्ट दो')">आज के केस</button>
+        <button type="button" class="chip" onclick="quickChat('धारा 482 BNSS अग्रिम जमानत के सबसे मज़बूत ग्राउंड्स बताओ')">जमानत रणनीति</button>
+        <button type="button" class="chip" onclick="quickChat('PW-1 गवाह से जिरह के 15 तीखे सवाल तैयार करो')">जिरह सवाल</button>
         <button type="button" class="chip" onclick="quickChat('115(2), 352, 351(2), 109 BNS')">BNS→IPC</button>
-        <button type="button" class="chip" onclick="quickChat('173(4), 187, 482 BNSS')">BNSS→CrPC</button>
       </div>
       <div class="chat-form-row">
         <button type="button" class="omni-btn omni-mic" style="border:1px solid var(--border); background:var(--surface-soft);" id="sheetMicBtn" onclick="toggleVoiceRecorder('sheet')" title="Voice Command">${SVG.mic}</button>
-        <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..."></textarea>
+        <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="कानूनी रणनीति, जिरह सवाल, ड्राफ्ट या केस आदेश सीधे लिखें..."></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v49 तैयार है (Offline Senior Engine + Cloud AI).</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v50 PRO तैयार है — असली Gemini 2.5 Pro/Flash + चैंबर मेमोरी सक्रिय।</div>
     </div>
   </div>`;
 
@@ -4317,48 +4589,96 @@ function ensureV35ChatSheetDOM() {
     };
     inp.addEventListener('input', syncDraft);
     inp.addEventListener('change', syncDraft);
-    inp.addEventListener('compositionupdate', (e) => {
-      if (e.data) _liveChatDraft = inp.value || e.data;
-    });
+    inp.addEventListener('compositionupdate', (e) => { if (e.data) _liveChatDraft = inp.value || e.data; });
     inp.addEventListener('compositionend', syncDraft);
-    inp.addEventListener('beforeinput', (e) => {
-      if (e.inputType === 'insertLineBreak') {
-        e.preventDefault();
-        setTimeout(() => sendFromSheet(), 10);
-      }
-    });
-    inp.addEventListener('keydown', (e) => {
-      if ((e.key === 'Enter' || e.keyCode === 13) && !e.shiftKey) {
-        e.preventDefault();
-        setTimeout(() => sendFromSheet(), 10);
-      }
-    });
+    inp.addEventListener('beforeinput', (e) => { if (e.inputType === 'insertLineBreak') { e.preventDefault(); setTimeout(() => sendFromSheet(), 10); } });
+    inp.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.keyCode === 13) && !e.shiftKey) { e.preventDefault(); setTimeout(() => sendFromSheet(), 10); } });
   }
   if (sendBtn) {
-    // CRITICAL ANDROID CHROME FIX:
-    // Prevent button tap from blurring textarea (which closes keyboard and shifts footer out from under finger!).
-    // Fire immediately on pointerdown AND keep click as deduped fallback!
-    sendBtn.addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      sendFromSheet();
-    });
-    sendBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      sendFromSheet();
-    });
+    sendBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); sendFromSheet(); });
+    sendBtn.addEventListener('click', (e) => { e.preventDefault(); sendFromSheet(); });
+  }
+}
+
+function setAiDepthMode(mode) {
+  hapticTap(8);
+  settings.aiDepth = (mode === 'fast') ? 'fast' : 'pro';
+  if (settings.aiDepth === 'pro' && (!settings.model || settings.model === 'gemini-2.5-flash' || settings.model === 'gemini-flash-latest')) {
+    settings.model = 'gemini-2.5-pro';
+  } else if (settings.aiDepth === 'fast') {
+    settings.model = 'gemini-2.5-flash';
+  }
+  storeSet('sarthi_v3_settings', settings);
+  updateAiBrainBadge();
+  showToast(settings.aiDepth === 'pro' ? '🧠 Senior Pro (Gemini 2.5 Pro) मोड सक्रिय!' : '⚡ Ultra-Fast (Gemini 2.5 Flash) मोड सक्रिय!');
+}
+
+function toggleInlineAiKeyDrawer(forceState = null) {
+  const dr = document.getElementById('aiInlineKeyDrawer'); if (!dr) return;
+  const open = (typeof forceState === 'boolean') ? forceState : !dr.classList.contains('open');
+  dr.classList.toggle('open', open);
+  if (open) {
+    const gEl = document.getElementById('inlineGeminiKey'); if (gEl) gEl.value = settings.apiKey || '';
+    const qEl = document.getElementById('inlineGroqKey'); if (qEl) qEl.value = settings.groqKey || '';
+    const oEl = document.getElementById('inlineOrKey'); if (oEl) oEl.value = settings.orKey || '';
+    const st = document.getElementById('inlineAiKeyStatus'); if (st) st.textContent = '';
+  }
+}
+
+async function saveAndConnectInlineAiKeys() {
+  const gK = cleanKey(document.getElementById('inlineGeminiKey')?.value || '');
+  const qK = cleanKey(document.getElementById('inlineGroqKey')?.value || '');
+  const oK = cleanKey(document.getElementById('inlineOrKey')?.value || '');
+  const st = document.getElementById('inlineAiKeyStatus');
+  const btn = document.getElementById('inlineAiSaveBtn');
+  if (!gK && !qK && !oK) {
+    if (st) { st.style.color = 'var(--danger)'; st.textContent = 'कम से कम 1 API Key (Google Gemini, Groq या OpenRouter) पेस्ट करें।'; }
+    return;
+  }
+  settings.apiKey = gK; settings.groqKey = qK; settings.orKey = oK;
+  settings.provider = 'auto';
+  if (gK) settings.model = (settings.aiDepth === 'fast') ? 'gemini-2.5-flash' : 'gemini-2.5-pro';
+  storeSet('sarthi_v3_settings', settings);
+  setValSafe('apiKeyInput', gK); setValSafe('groqKeyInput', qK); setValSafe('orKeyInput', oK);
+  updateAiBrainBadge();
+
+  if (btn) btn.disabled = true;
+  if (st) { st.style.color = 'var(--primary)'; st.textContent = '⏳ लाइव मॉडल खोजकर कनेक्शन सत्यापित किया जा रहा है...'; }
+  try {
+    if (gK) {
+      const mRes = await fetchWithTimeout(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(gK)}`, {}, 10000);
+      if (mRes.ok) {
+        const live = ((await mRes.json()).models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.replace('models/', '')).filter(n => n.includes('gemini') && !/embedding|tts|image|vision|audio/i.test(n));
+        settings.discoveredModels = live;
+        populateModelDropdown(live);
+        storeSet('sarthi_v3_settings', settings);
+      }
+    }
+    const reply = await callCloudFast('Reply in 1 short Hindi sentence: "मैं लाइव हूँ और आपकी वकालत में सहायता के लिए तैयार हूँ।"', 'Ping', [], null, []);
+    if (st) { st.style.color = 'var(--ok)'; st.textContent = '✔ 100% लाइव कनेक्टेड! ' + reply.slice(0, 80); }
+    updateAiBrainBadge();
+    showToast('✔ रियल AI इंजन 100% लाइव कनेक्ट हो गया!');
+    setTimeout(() => toggleInlineAiKeyDrawer(false), 1200);
+  } catch (e) {
+    if (st) { st.style.color = 'var(--danger)'; st.textContent = '✖ त्रुटि: ' + e.message; }
+  } finally {
+    if (btn) btn.disabled = false;
   }
 }
 
 function updateAiBrainBadge() {
   const el = document.getElementById('aiBrainBadge');
+  const isPro = (settings.aiDepth || 'pro') === 'pro';
+  document.getElementById('aiDepthFastBtn')?.classList.toggle('active', !isPro);
+  document.getElementById('aiDepthProBtn')?.classList.toggle('active', isPro);
   if (!el) return;
   const engines = [];
-  if (cleanKey(settings.apiKey)) engines.push('Gemini');
-  if (cleanKey(settings.groqKey)) engines.push('Groq');
+  if (cleanKey(settings.apiKey)) engines.push(isPro ? 'Gemini 2.5 Pro' : 'Gemini 2.5 Flash');
+  if (cleanKey(settings.groqKey)) engines.push('Groq 70B');
   if (cleanKey(settings.orKey)) engines.push('DeepSeek');
   el.textContent = engines.length
-    ? `⚡ v49 Local + ☁ ${engines.join(' + ')} (Active)`
-    : `⚡ v49 Local Senior AI: ON (Cloud हेतु ⚙ AI Key)`;
+    ? `🧠 LIVE: ${engines.join(' + ')}`
+    : `⚠ Offline Mode — 🔑 API Keys जोड़ें`;
 }
 
 function syncChatSheetViewportHeight() {
@@ -4449,7 +4769,7 @@ async function runAiQuickSelfTest() {
 
   chatHistory.push({ role: 'user', html: '🧪 Test AI System', plain: 'Test AI System' });
   const report = [
-    `<b>🧪 ASR Smart Junior v49 लाइव जाँच रिपोर्ट:</b>`,
+    `<b>🧪 ASR Smart Junior v50 लाइव जाँच रिपोर्ट:</b>`,
     `• Local Chamber Engine: <b style="color:var(--ok);">✔ सक्रिय (${tasks.length} केस, ${feeLedger.length} फीस खाते, ${expenseLedger.length} एक्सपेंस, ${cashbook.length} कैशबुक)</b>`,
     `• BNS→IPC & BNSS→CrPC One-Way Engine: <b style="color:var(--ok);">✔ सक्रिय (${SECTION_CONVERTER.length} धाराएँ)</b>`,
     `• Google Gemini Key: ${hasG ? `<b style="color:var(--ok);">✔ सेव है (${escapeHtml(getActiveGoogleModel())})</b>` : `<b style="color:var(--danger);">✖ खाली (Settings → AI Key में डालें)</b>`}`,
@@ -4468,7 +4788,7 @@ async function runAiQuickSelfTest() {
   chatHistory.push({ role: 'bot', html: report.join('<br>'), plain: 'AI Self-Test Report' });
   storeSet('sarthi_v3_chat', chatHistory);
   renderChatHistory();
-  if (st) st.textContent = 'जाँच पूर्ण (v49).';
+  if (st) st.textContent = 'जाँच पूर्ण (v50).';
 }
 
 // ==================== 11B. ULTRA-SMOOTH INSTANT JUMP-TO-TOP SEARCH ENGINE (ZERO BUTTON NEEDED!) ====================
@@ -5636,7 +5956,109 @@ async function renderCaseDocsList() { const mine = (await dbGetAll('case_docs'))
 async function deleteCaseDoc(docId) {
   if (!requirePerm('act_manage_files')) return;
   if (!confirm('क्या आप इस दस्तावेज़ को डिलीट करना चाहते हैं?')) return; await dbDelete('case_docs', docId); renderCaseDocsList(); }
-async function openStoredBlob(s, k) { const rec = await dbGet(s, k); if (!rec || !rec.blob) { showToast('File not found.'); return; } window.open(URL.createObjectURL(rec.blob), '_blank'); }
+let _pdfJsPromise = null;
+function loadPdfJsLib() {
+  if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  if (_pdfJsPromise) return _pdfJsPromise;
+  _pdfJsPromise = new Promise((resolve, reject) => {
+    const sc = document.createElement('script');
+    sc.src = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js';
+    sc.onload = () => {
+      if (window.pdfjsLib) {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+        resolve(window.pdfjsLib);
+      } else reject(new Error('PDF.js unavailable'));
+    };
+    sc.onerror = () => reject(new Error('Offline'));
+    document.head.appendChild(sc);
+  });
+  return _pdfJsPromise;
+}
+
+async function openStoredBlob(s, k) {
+  const rec = await dbGet(s, k);
+  if (!rec || !rec.blob) { showToast('File not found.'); return; }
+  const blob = rec.blob;
+  const fname = rec.name || 'Document.pdf';
+  const isPdf = (blob.type && blob.type.includes('pdf')) || /\.pdf$/i.test(fname);
+  const isImg = (blob.type && blob.type.startsWith('image/')) || /\.(png|jpe?g|webp|gif)$/i.test(fname);
+  const blobUrl = URL.createObjectURL(blob);
+
+  const titleEl = document.getElementById('baPdfModalTitle');
+  const metaEl = document.getElementById('baPdfModalMeta');
+  const bodyEl = document.getElementById('baPdfBodyBox');
+  const prevWrap = document.getElementById('baInlinePreviewWrap');
+  if (prevWrap) prevWrap.style.display = 'none';
+  if (titleEl) titleEl.textContent = isPdf ? `📄 ${fname}` : `🖼 ${fname}`;
+  if (metaEl) metaEl.textContent = `ऑफलाइन सेव फ़ाइल (${(blob.size / 1024).toFixed(0)} KB)`;
+
+  window._activeOfflineBlob = { blob, fname, blobUrl };
+
+  if (isImg && bodyEl) {
+    bodyEl.innerHTML = `<div style="text-align:center;">
+      <img src="${blobUrl}" style="max-width:100%; max-height:60vh; border-radius:12px; border:1px solid var(--border);" />
+      <div class="row" style="margin-top:10px;">
+        <a class="btn btn-primary btn-sm" href="${blobUrl}" download="${escapeHtml(fname)}">📥 डाउनलोड करें</a>
+        <button type="button" class="btn btn-outline btn-sm" onclick="shareActiveOfflineBlob()">📲 शेयर / अन्य ऐप में खोलें</button>
+      </div>
+    </div>`;
+    openModal('bareActPdfModal');
+    return;
+  }
+
+  if (isPdf && bodyEl) {
+    bodyEl.innerHTML = `<div class="row" style="margin-bottom:9px;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="shareActiveOfflineBlob()">📲 फोन PDF रीडर में खोलें</button>
+        <a class="btn btn-outline btn-sm" href="${blobUrl}" download="${escapeHtml(fname)}">📥 डाउनलोड PDF</a>
+      </div>
+      <div class="pdf-canvas-pages" id="offlinePdfCanvasBox"><div style="padding:20px; color:#1E3A8A; font-weight:800;">📄 PDF पेज लोड हो रहे हैं...</div></div>`;
+    openModal('bareActPdfModal');
+    try {
+      const pdfjs = await loadPdfJsLib();
+      const buf = await blob.arrayBuffer();
+      const pdf = await pdfjs.getDocument({ data: buf }).promise;
+      const box = document.getElementById('offlinePdfCanvasBox');
+      if (!box) return;
+      box.innerHTML = '';
+      const maxPages = Math.min(pdf.numPages, 25);
+      for (let pNum = 1; pNum <= maxPages; pNum++) {
+        const page = await pdf.getPage(pNum);
+        const vp = page.getViewport({ scale: 1.35 });
+        const cv = document.createElement('canvas');
+        cv.width = vp.width; cv.height = vp.height;
+        await page.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+        box.appendChild(cv);
+      }
+      if (pdf.numPages > maxPages) {
+        const note = document.createElement('div');
+        note.style.cssText = 'padding:10px; font-weight:800; color:#1E3A8A; font-size:0.82rem;';
+        note.textContent = `कुल ${pdf.numPages} पेज — पूरे PDF को ज़ूम कर पढ़ने हेतु ऊपर "📲 फोन PDF रीडर में खोलें" दबाएँ।`;
+        box.appendChild(note);
+      }
+    } catch (err) {
+      const box = document.getElementById('offlinePdfCanvasBox');
+      if (box) box.innerHTML = `<div style="padding:18px; text-align:center; color:#0F172A; font-weight:700;">ऑफलाइन मोड में ऊपर <b>"📲 फोन PDF रीडर में खोलें"</b> या <b>"📥 डाउनलोड PDF"</b> दबाकर अपने फोन के PDF रीडर में सीधे पढ़ें।</div>`;
+    }
+    return;
+  }
+
+  // Generic non-PDF/image file: direct download
+  const a = document.createElement('a'); a.href = blobUrl; a.download = fname; a.click();
+}
+
+async function shareActiveOfflineBlob() {
+  const rec = window._activeOfflineBlob;
+  if (!rec || !rec.blob) return;
+  try {
+    const file = new File([rec.blob], rec.fname, { type: rec.blob.type || 'application/pdf' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], title: rec.fname });
+      return;
+    }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = rec.blobUrl; a.download = rec.fname; a.click();
+  showToast('📥 फ़ाइल डाउनलोड हो गई — अपने PDF रीडर में खोलें!');
+}
 
 function renderDiary() {
   const list = document.getElementById('diaryList'), focusBanner = document.getElementById('diaryFocusBanner');
@@ -5782,12 +6204,15 @@ function downloadVisitingCardPNG() {
 }
 
 // ==================== 15. CLIENT DROPDOWN + MISC + UPI QR STATEMENT ====================
-function switchAccountSub(sub, btn) {
+function switchAccountSub(sub, btn, fromBack = false) {
+  const _prevSnap = (!fromBack && !_restoringNav && _activeAccSub !== sub) ? getCurrentNavSnapshot() : null;
   hapticTap(8);
+  _activeAccSub = sub;
   ['fees', 'expenses', 'income', 'statement'].forEach(s => document.getElementById('acc-sub-' + s).style.display = s === sub ? 'block' : 'none');
-  btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active');
+  if (btn && btn.parentElement) { btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
   if (sub === 'statement') renderClientStatement();
   if (sub === 'income') renderCashbook();
+  saveCurrentNavState(_prevSnap);
 }
 function getClientPhoneLookup() {
   const map = {};
@@ -6378,7 +6803,7 @@ function showReceiptBanner(client, phone, got, due, label, dt) {
 }
 
 // ==================== 16. BARE ACTS, 2027 HC CALENDAR & SMART SEC. 4 LIMITATION CALCULATOR ====================
-function switchLibrarySub(sub, btn) { ['acts', 'sections', 'cal2027'].forEach(s => document.getElementById('lib-sub-' + s).style.display = s === sub ? 'block' : 'none'); btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); if (sub === 'cal2027') render2027Calendar(); }
+function switchLibrarySub(sub, btn, fromBack = false) { const _prevSnap = (!fromBack && !_restoringNav && _activeLibSub !== sub) ? getCurrentNavSnapshot() : null; _activeLibSub = sub; ['acts', 'sections', 'cal2027'].forEach(s => document.getElementById('lib-sub-' + s).style.display = s === sub ? 'block' : 'none'); if (btn && btn.parentElement) { btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); } if (sub === 'cal2027') render2027Calendar(); saveCurrentNavState(_prevSnap); }
 async function refreshSavedPdfIds() { savedPdfIds = new Set((await dbGetAll('bare_acts')).map(x => x.id)); }
 function filterActs(cat, btn) { actCategoryFilter = cat; document.querySelectorAll('#actCatChips .chip').forEach(c => c.classList.remove('active-filter')); if (btn) btn.classList.add('active-filter'); renderBareActs(); }
 let _activeBareActModalObj = null;
@@ -6421,24 +6846,49 @@ function renderActiveBareActPdfModal() {
   if (frameEl) frameEl.src = 'about:blank';
 
   if (titleEl) titleEl.textContent = isRules ? `📜 ${act.rulesName || 'संबंधित नियमावली (Rules)'}` : `📖 ${act.en}`;
-  if (metaEl) metaEl.textContent = isRules ? `${act.en} — अधिकृत नियमावली (Authorized Rules)` : `${act.hi}`;
+  if (metaEl) metaEl.textContent = isRules ? `${act.en} — अधिकृत नियमावली (Rules)` : `${act.hi}`;
 
   const isSaved = savedPdfIds.has(act.id);
+  const gviewUrl = pdfUrl ? `https://docs.google.com/gview?embedded=1&url=${encodeURIComponent(pdfUrl)}` : '';
+
   if (bodyEl) {
-    bodyEl.innerHTML = `<div class="ba-launch-box">
-      <div style="font-size:0.83rem; font-weight:700; color:var(--text-strong); margin-bottom:10px; line-height:1.5;">
-        सरकारी PDF फाइलें (IndiaCode / High Court) मोबाइल ब्राउज़र में सीधे खोलने पर सबसे तेज़ और बिना काली स्क्रीन के खुलती हैं — नीचे अपनी सुविधा का विकल्प चुनें:
+    bodyEl.innerHTML = `
+      <div class="row" style="margin-bottom:9px; gap:6px;">
+        ${pdfUrl ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(pdfUrl)}" download target="_blank" rel="noopener noreferrer">📥 सीधा डाउनलोड PDF</a>` : ''}
+        <a class="btn btn-wa btn-sm" href="${escapeHtml(ikUrl)}" target="_blank" rel="noopener noreferrer">📖 धाराएँ पढ़ें</a>
+        ${act.rulesUrl ? `<button type="button" class="btn btn-accent btn-sm" onclick="switchBareActModalToRules()">${isRules ? '📖 मुख्य एक्ट' : '📜 नियमावली'}</button>` : ''}
       </div>
-      ${isSaved && !isRules ? `<button type="button" class="btn btn-primary btn-full btn-sm" style="margin-bottom:8px;" onclick="openStoredBlob('bare_acts','${escapeHtml(act.id)}')">📂 फोन में सेव ऑफलाइन PDF खोलें (बिना इंटरनेट)</button>` : ''}
-      ${pdfUrl ? `<a class="btn btn-primary btn-full btn-sm" style="margin-bottom:8px;" href="${escapeHtml(pdfUrl)}" target="_blank" rel="noopener noreferrer">📄 1. सीधा आधिकारिक PDF खोलें / डाउनलोड (100% खुलेगा)</a>` : ''}
-      <a class="btn btn-wa btn-full btn-sm" style="margin-bottom:8px;" href="${escapeHtml(ikUrl)}" target="_blank" rel="noopener noreferrer">📖 2. IndianKanoon पर सभी धाराएँ तुरंत पढ़ें (1 सेकंड — हल्का)</a>
-      <a class="btn btn-outline btn-full btn-sm" style="margin-bottom:8px;" href="${escapeHtml(indiaCodePage)}" target="_blank" rel="noopener noreferrer">🌐 3. IndiaCode (भारत सरकार) आधिकारिक पेज खोलें</a>
-      <div class="row" style="margin-top:4px;">
-        ${act.rulesUrl ? `<button type="button" class="btn btn-accent btn-sm" onclick="switchBareActModalToRules()">${isRules ? '📖 मुख्य एक्ट देखें' : '📜 नियमावली (Rules)'}</button>` : ''}
-        <button type="button" class="btn btn-soft btn-sm" onclick="triggerSaveBareActPdf('${escapeHtml(act.id)}')">💾 ऑफलाइन PDF सेव करें</button>
-      </div>
-    </div>`;
+      ${isSaved && !isRules ? `<button type="button" class="btn btn-outline btn-full btn-sm" style="margin-bottom:9px;" onclick="openStoredBlob('bare_acts','${escapeHtml(act.id)}')">📂 फोन में सेव ऑफलाइन PDF खोलें (बिना इंटरनेट)</button>` : ''}
+      ${gviewUrl ? `
+        <div class="pdf-reader-frame-wrap">
+          <div class="pdf-reader-loader" id="baLivePdfLoader">
+            <div>📄 PDF लोड हो रहा है... (0% काली स्क्रीन)</div>
+            <small style="color:#475569; font-weight:600;">सरकारी सर्वर से PDF सीधे सफेद रीडर में खुल रहा है</small>
+            <div style="display:flex; gap:6px; margin-top:6px;">
+              <button type="button" class="btn btn-soft btn-sm" onclick="reloadLiveBareActIframe()">↻ पुनः लोड</button>
+              <a class="btn btn-primary btn-sm" href="${escapeHtml(pdfUrl)}" target="_blank" rel="noopener noreferrer">📥 ब्राउज़र में डाउनलोड</a>
+            </div>
+          </div>
+          <iframe id="baLiveGviewFrame" src="${escapeHtml(gviewUrl)}" title="Direct PDF Reader" onload="document.getElementById('baLivePdfLoader')?.remove()"></iframe>
+        </div>
+        <div class="row" style="margin-top:8px; gap:6px;">
+          <button type="button" class="btn btn-soft btn-sm" onclick="reloadLiveBareActIframe()">↻ PDF रिफ्रेश</button>
+          <a class="btn btn-soft btn-sm" href="${escapeHtml(indiaCodePage)}" target="_blank" rel="noopener noreferrer">🌐 IndiaCode पेज</a>
+          <button type="button" class="btn btn-soft btn-sm" onclick="triggerSaveBareActPdf('${escapeHtml(act.id)}')">💾 Save Offline</button>
+        </div>`
+      : `<div class="ba-launch-box">
+          <a class="btn btn-wa btn-full btn-sm" style="margin-bottom:8px;" href="${escapeHtml(ikUrl)}" target="_blank" rel="noopener noreferrer">📖 IndianKanoon पर सभी धाराएँ पढ़ें</a>
+          <a class="btn btn-outline btn-full btn-sm" href="${escapeHtml(indiaCodePage)}" target="_blank" rel="noopener noreferrer">🌐 IndiaCode आधिकारिक पेज</a>
+        </div>`}`;
   }
+}
+
+function reloadLiveBareActIframe() {
+  const fr = document.getElementById('baLiveGviewFrame');
+  if (!fr) return;
+  const cur = fr.getAttribute('src') || '';
+  fr.src = 'about:blank';
+  setTimeout(() => { fr.src = cur; }, 120);
 }
 
 function switchBareActModalToRules() {
@@ -6456,7 +6906,6 @@ async function renderBareActs() {
   box.innerHTML = allActs.map(a => {
     const isSaved = savedPdfIds.has(a.id);
     const hasRules = Boolean(a.rulesUrl);
-    const hasDirectPdf = Boolean(a.pdfUrl);
     const links = getBareActFallbackLinks(a, false);
     return `<div class="item-card ${isSaved ? 'done-today' : ''}">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
@@ -6466,11 +6915,10 @@ async function renderBareActs() {
       <div class="item-meta" style="margin-top:4px; margin-bottom:8px;">${escapeHtml(a.hi)}${hasRules ? `<br><span style="color:var(--primary); font-weight:700; font-size:0.80rem;">📜 नियमावली: ${escapeHtml(a.rulesName)}</span>` : ''}</div>
       <div class="item-actions">
         ${isSaved
-          ? `<button class="btn btn-primary btn-sm" onclick="openStoredBlob('bare_acts','${a.id}')">${SVG.book} ऑफलाइन PDF खोलें</button>`
-          : (hasDirectPdf ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(a.pdfUrl)}" target="_blank" rel="noopener noreferrer">${SVG.book} सीधा PDF खोलें</a>` : '')}
+          ? `<button class="btn btn-primary btn-sm" onclick="openStoredBlob('bare_acts','${a.id}')">${SVG.book} ऑफलाइन PDF पढ़ें</button>`
+          : `<button class="btn btn-primary btn-sm" onclick="openBareActPdfViewer('${a.id}', false)">${SVG.book} सीधा PDF पढ़ें</button>`}
         <a class="btn btn-wa btn-sm" href="${escapeHtml(links.ikUrl)}" target="_blank" rel="noopener noreferrer">📖 धाराएँ पढ़ें</a>
-        ${hasRules ? `<button class="btn btn-accent btn-sm" onclick="openBareActPdfViewer('${a.id}', true)">📜 नियमावली</button>` : ''}
-        <button class="btn btn-outline btn-sm" onclick="openBareActPdfViewer('${a.id}', false)">🌐 सभी लिंक</button>
+        ${hasRules ? `<button class="btn btn-accent btn-sm" onclick="openBareActPdfViewer('${a.id}', true)">📜 नियमावली PDF</button>` : ''}
         <button class="btn btn-soft btn-sm" onclick="triggerSaveBareActPdf('${a.id}')">${isSaved ? 'Replace PDF' : 'Save Offline'}</button>
         ${a.isCustom ? `<button class="btn btn-soft btn-sm" onclick="deleteCustomAct('${a.id}')">${SVG.trash}</button>` : ''}
       </div>
@@ -6570,14 +7018,30 @@ async function fetchWithTimeout(url, options = {}, timeoutMs = 14000) {
   try { const res = await fetch(url, { ...options, signal: ctrl.signal }); clearTimeout(timer); return res; }
   catch (e) { clearTimeout(timer); if (e.name === 'AbortError') throw new Error('TIMEOUT'); throw e; }
 }
-async function callGoogleNonStream(modelId, combinedText, extraParts) {
+function buildGeminiContentsPayload(userPrompt, extraParts, turnsHistory = []) {
+  const contents = [];
+  for (const h of (turnsHistory || []).slice(-12)) {
+    const txt = String(h.text || '').trim();
+    if (!txt) continue;
+    contents.push({ role: h.role === 'model' ? 'model' : 'user', parts: [{ text: txt.slice(0, 2000) }] });
+  }
+  contents.push({ role: 'user', parts: [...(extraParts || []), { text: userPrompt }] });
+  return contents;
+}
+
+async function callGoogleNonStream(modelId, systemText, userPrompt, extraParts, turnsHistory = []) {
   const key = cleanKey(settings.apiKey);
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(key)}`;
+  const bodyObj = {
+    systemInstruction: { parts: [{ text: systemText }] },
+    contents: buildGeminiContentsPayload(userPrompt, extraParts, turnsHistory),
+    generationConfig: { temperature: 0.32, topP: 0.92, maxOutputTokens: 4096 }
+  };
   const res = await fetchWithTimeout(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ contents: [{ role: 'user', parts: [...(extraParts || []), { text: combinedText }] }] })
-  }, 25000);
+    body: JSON.stringify(bodyObj)
+  }, 45000);
   if (!res.ok) { let em = ''; try { const j = await res.json(); em = j?.error?.message || ''; } catch (e) {} return { ok: false, status: res.status, errMsg: em }; }
   const j = await res.json();
   const parts = j?.candidates?.[0]?.content?.parts || [];
@@ -6585,12 +7049,18 @@ async function callGoogleNonStream(modelId, combinedText, extraParts) {
   return { ok: Boolean(txt), status: 200, text: txt, errMsg: txt ? '' : 'Empty response' };
 }
 
-async function streamGoogleModel(modelId, combinedText, extraParts, onChunk) {
-  const key = cleanKey(settings.apiKey), url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(key)}`;
-  const res = await fetchWithTimeout(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ role: 'user', parts: [...(extraParts || []), { text: combinedText }] }] }) }, 25000);
+async function streamGoogleModel(modelId, systemText, userPrompt, extraParts, onChunk, turnsHistory = []) {
+  const key = cleanKey(settings.apiKey);
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(key)}`;
+  const bodyObj = {
+    systemInstruction: { parts: [{ text: systemText }] },
+    contents: buildGeminiContentsPayload(userPrompt, extraParts, turnsHistory),
+    generationConfig: { temperature: 0.32, topP: 0.92, maxOutputTokens: 4096 }
+  };
+  const res = await fetchWithTimeout(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(bodyObj) }, 45000);
   if (!res.ok) { let em = ''; try { const j = await res.json(); em = j?.error?.message || ''; } catch (e) {} return { ok: false, status: res.status, errMsg: em }; }
   if (!res.body || !res.body.getReader) {
-    const fb = await callGoogleNonStream(modelId, combinedText, extraParts);
+    const fb = await callGoogleNonStream(modelId, systemText, userPrompt, extraParts, turnsHistory);
     if (fb.ok && onChunk) onChunk(fb.text);
     return fb;
   }
@@ -6598,10 +7068,17 @@ async function streamGoogleModel(modelId, combinedText, extraParts, onChunk) {
   while (true) {
     const { done, value } = await reader.read(); if (done) break;
     buf += decoder.decode(value, { stream: true }); const lines = buf.split('\n'); buf = lines.pop();
-    for (const ln of lines) { if (!ln.startsWith('data:')) continue; const payload = ln.slice(5).trim(); if (!payload || payload === '[DONE]') continue; try { const parts = JSON.parse(payload)?.candidates?.[0]?.content?.parts || []; for (const p of parts) { if (p.text && !p.thought) { full += p.text; if (onChunk) onChunk(full); } } } catch (e) {} }
+    for (const ln of lines) {
+      if (!ln.startsWith('data:')) continue;
+      const payload = ln.slice(5).trim(); if (!payload || payload === '[DONE]') continue;
+      try {
+        const parts = JSON.parse(payload)?.candidates?.[0]?.content?.parts || [];
+        for (const p of parts) { if (p.text && !p.thought) { full += p.text; if (onChunk) onChunk(full); } }
+      } catch (e) {}
+    }
   }
   if (!full.trim()) {
-    const fb = await callGoogleNonStream(modelId, combinedText, extraParts);
+    const fb = await callGoogleNonStream(modelId, systemText, userPrompt, extraParts, turnsHistory);
     if (fb.ok && onChunk) onChunk(fb.text);
     return fb;
   }
@@ -6612,10 +7089,10 @@ async function discoverLiveGroqModels(gKey) {
   const res = await fetchWithTimeout('https://api.groq.com/openai/v1/models', { headers: { 'Authorization': `Bearer ${gKey}` } }, 12000);
   if (!res.ok) { let em = ''; try { const j = await res.json(); em = j?.error?.message || ''; } catch (e) {} throw new Error(`Groq Key Error (${res.status}): ${em}`); }
   const ids = ((await res.json()).data || []).map(m => m.id).filter(id => !/whisper|guard|tts|playai|audio|vision|prompt-guard|safeguard/i.test(id));
-  return [...new Set([...ids.filter(i => i.includes('llama-3.3-70b-versatile')), ...ids.filter(i => i.includes('llama-3.1-8b-instant')), ...ids.filter(i => /llama-4|qwen|gpt-oss/i.test(i)), ...ids])];
+  return [...new Set([...ids.filter(i => i.includes('llama-3.3-70b-versatile')), ...ids.filter(i => /deepseek|qwen|llama-4|gpt-oss/i.test(i)), ...ids.filter(i => i.includes('llama-3.1-8b-instant')), ...ids])];
 }
 
-async function streamGroqCloud(systemText, userPrompt, onChunk) {
+async function streamGroqCloud(systemText, userPrompt, onChunk, turnsHistory = []) {
   const gKey = cleanKey(settings.groqKey); if (!gKey) return { ok: false, status: 0, errMsg: 'No Groq key.' };
   let modelId = settings.groqModel;
   if (!modelId || modelId === 'auto') {
@@ -6623,9 +7100,17 @@ async function streamGroqCloud(systemText, userPrompt, onChunk) {
     if (!live.length) return { ok: false, status: 404, errMsg: 'No active chat models on Groq key.' };
     settings.groqDiscovered = live; settings.groqModel = live[0]; modelId = live[0]; storeSet('sarthi_v3_settings', settings); populateGroqDropdown(live);
   }
-  // Keep Groq system context safely within free TPM limits so it NEVER fails with HTTP 413!
-  const safeSys = systemText.length > 11500 ? (systemText.slice(0, 11000) + '\n...[truncated for speed]') : systemText;
-  const res = await fetchWithTimeout('https://api.groq.com/openai/v1/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${gKey}` }, body: JSON.stringify({ model: modelId, stream: true, temperature: 0.25, messages: [{ role: 'system', content: safeSys }, { role: 'user', content: userPrompt }] }) }, 20000);
+  const safeSys = systemText.length > 13000 ? (systemText.slice(0, 12500) + '\n...[compact]') : systemText;
+  const msgs = [{ role: 'system', content: safeSys }];
+  for (const h of (turnsHistory || []).slice(-8)) {
+    if (h && h.text) msgs.push({ role: h.role === 'model' ? 'assistant' : 'user', content: String(h.text).slice(0, 1400) });
+  }
+  msgs.push({ role: 'user', content: userPrompt });
+  const res = await fetchWithTimeout('https://api.groq.com/openai/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${gKey}` },
+    body: JSON.stringify({ model: modelId, stream: true, temperature: 0.28, max_tokens: 3072, messages: msgs })
+  }, 30000);
   if (!res.ok) { let em = ''; try { const j = await res.json(); em = j?.error?.message || ''; } catch (e) {} return { ok: false, status: res.status, errMsg: em }; }
   const reader = res.body.getReader(), decoder = new TextDecoder('utf-8'); let full = '', buf = '';
   while (true) {
@@ -6636,48 +7121,65 @@ async function streamGroqCloud(systemText, userPrompt, onChunk) {
   return { ok: Boolean(full.trim()), status: 200, text: full.trim() };
 }
 
-async function callCloudFast(systemText, userPrompt, extraParts = [], onChunk = null) {
-  const mode = settings.provider || 'auto', combined = `${systemText}\n\n---\nUSER:\n${userPrompt}`, hasMedia = extraParts && extraParts.length > 0; let errs = [];
-  if (mode === 'groq' && !hasMedia) { const gr = await streamGroqCloud(systemText, userPrompt, onChunk); if (gr.ok) return gr.text; throw new Error(`Groq Error (${gr.status}): ${gr.errMsg}`); }
+async function callCloudFast(systemText, userPrompt, extraParts = [], onChunk = null, turnsHistory = []) {
+  const mode = settings.provider || 'auto';
+  const isProDepth = (settings.aiDepth || 'pro') === 'pro';
+  const hasMedia = extraParts && extraParts.length > 0;
+  let errs = [];
+  if (mode === 'groq' && !hasMedia) {
+    const gr = await streamGroqCloud(systemText, userPrompt, onChunk, turnsHistory);
+    if (gr.ok) return gr.text;
+    throw new Error(`Groq Error (${gr.status}): ${gr.errMsg}`);
+  }
   if (cleanKey(settings.apiKey) && mode !== 'groq') {
     const activeG = getActiveGoogleModel();
+    const discovered = (settings.discoveredModels || []);
+    const proPref = isProDepth ? ['gemini-2.5-pro', ...discovered.filter(m => /2\.5-pro|pro-latest/i.test(m)).slice(0, 2)] : [];
     const chain = [...new Set([
+      ...proPref,
       ...(activeG && activeG !== 'gemini-3.8-flash' ? [activeG] : []),
       'gemini-2.5-flash',
       'gemini-flash-latest',
+      'gemini-2.5-pro',
       'gemini-2.5-flash-lite',
       'gemini-2.0-flash',
-      ...(settings.discoveredModels || []).filter(m => /flash/i.test(m)).slice(0, 2)
+      ...discovered.filter(m => /flash|pro/i.test(m)).slice(0, 3)
     ])];
     for (const mId of chain) {
       try {
-        const r = await streamGoogleModel(mId, combined, extraParts, onChunk);
+        const r = await streamGoogleModel(mId, systemText, userPrompt, extraParts, onChunk, turnsHistory);
         if (r.ok) return r.text;
-        errs.push(`${mId} (${r.status}${r.errMsg ? ': ' + r.errMsg.slice(0, 60) : ''})`);
+        errs.push(`${mId} (${r.status}${r.errMsg ? ': ' + r.errMsg.slice(0, 65) : ''})`);
         if (r.status === 401 || r.status === 403) break;
       } catch (e) { errs.push(`${mId} (${e.message})`); }
     }
   }
   if (cleanKey(settings.groqKey) && !hasMedia) {
-    try { const gr = await streamGroqCloud(systemText, userPrompt, onChunk); if (gr.ok) return gr.text; errs.push(`Groq (${gr.status}${gr.errMsg ? ': ' + gr.errMsg.slice(0, 60) : ''})`); } catch (e) { errs.push(`Groq (${e.message})`); }
+    try { const gr = await streamGroqCloud(systemText, userPrompt, onChunk, turnsHistory); if (gr.ok) return gr.text; errs.push(`Groq (${gr.status}${gr.errMsg ? ': ' + gr.errMsg.slice(0, 60) : ''})`); } catch (e) { errs.push(`Groq (${e.message})`); }
   }
   if (cleanKey(settings.orKey) && !hasMedia) {
-    for (const orModel of ['deepseek/deepseek-chat-v3-0324:free', 'meta-llama/llama-3.3-70b-instruct:free']) {
+    const orMsgs = [{ role: 'system', content: systemText.slice(0, 15000) }];
+    for (const h of (turnsHistory || []).slice(-8)) {
+      if (h && h.text) orMsgs.push({ role: h.role === 'model' ? 'assistant' : 'user', content: String(h.text).slice(0, 1400) });
+    }
+    orMsgs.push({ role: 'user', content: userPrompt });
+    const orModels = ['google/gemini-2.5-pro-exp-03-25:free', 'deepseek/deepseek-r1:free', 'deepseek/deepseek-chat-v3-0324:free', 'meta-llama/llama-3.3-70b-instruct:free'];
+    for (const orModel of orModels) {
       try {
         const orRes = await fetchWithTimeout('https://openrouter.ai/api/v1/chat/completions', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${cleanKey(settings.orKey)}` },
-          body: JSON.stringify({ model: orModel, temperature: 0.25, messages: [{ role: 'system', content: systemText.slice(0, 14000) }, { role: 'user', content: userPrompt }] })
-        }, 22000);
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${cleanKey(settings.orKey)}`, 'HTTP-Referer': location.origin, 'X-Title': 'ASR Smart Junior' },
+          body: JSON.stringify({ model: orModel, temperature: 0.28, max_tokens: 3072, messages: orMsgs })
+        }, 35000);
         if (orRes.ok) {
           const j = await orRes.json();
           const txt = j?.choices?.[0]?.message?.content || '';
           if (txt.trim()) { if (onChunk) onChunk(txt.trim()); return txt.trim(); }
-        } else errs.push(`OpenRouter (${orRes.status})`);
+        } else errs.push(`OpenRouter ${orModel.split('/')[1]} (${orRes.status})`);
       } catch (e) { errs.push(`OpenRouter (${e.message})`); }
     }
   }
-  throw new Error(`Cloud Engine जवाब नहीं दे पाया (${errs.join(' | ') || 'कोई AI Key सेव नहीं'}). ऊपर "🧪 Test AI" या "⚙ AI Key" दबाएँ।`);
+  throw new Error(`Cloud AI जवाब नहीं दे पाया (${errs.join(' | ') || 'कोई AI Key सेव नहीं'})। ऊपर "🔑 API Keys" दबाकर नई फ्री Google Gemini / Groq Key डालें।`);
 }
 async function autoFindGoogleModel() {
   saveSettings(); const diag = document.getElementById('diagBox'); diag.style.display = 'block';
@@ -6691,14 +7193,14 @@ async function autoFindGoogleModel() {
     const toTest = [...new Set([...live.filter(m => m === 'gemini-2.5-flash'), ...live.filter(m => m === 'gemini-flash-latest'), ...live.filter(m => m === 'gemini-2.5-flash-lite'), ...live.filter(m => m === 'gemini-2.0-flash'), ...live.filter(m => m.includes('flash') && !m.includes('exp')), ...live])].slice(0, 5);
     let logs = [`${live.length} मॉडल मिले। लाइव जाँच...`]; diag.innerHTML = logs.join('<br>');
     for (const mId of toTest) {
-      const r = await streamGoogleModel(mId, 'Reply with OK', [], null);
+      const r = await streamGoogleModel(mId, 'Reply OK', 'Ping', [], null, []);
       if (r.ok) { settings.model = mId; storeSet('sarthi_v3_settings', settings); document.getElementById('modelSelect').value = mId; toggleCustomModel(); logs.push(`<b style="color:var(--ok);">${mId} → Connected & Saved!</b>`); diag.innerHTML = logs.join('<br>'); showToast(`Connected: ${mId}`); return; }
       else { logs.push(`• ${mId} → HTTP ${r.status}`); diag.innerHTML = logs.join('<br>'); }
     }
     logs.push('Google व्यस्त है — Groq Auto-Connect आज़माएँ।'); diag.innerHTML = logs.join('<br>');
   } catch (e) { diag.innerHTML = escapeHtml(e.message); }
 }
-async function testGoogleSelected() { saveSettings(); const diag = document.getElementById('diagBox'); diag.style.display = 'block'; const mId = getActiveGoogleModel(); diag.innerHTML = `Checking <b>${escapeHtml(mId)}</b>...`; try { const r = await streamGoogleModel(mId, 'Reply with OK', [], null); diag.innerHTML = r.ok ? `<b style="color:var(--ok);">${escapeHtml(mId)} Connected & Fast!</b>` : `HTTP ${r.status}: ${escapeHtml(r.errMsg)}`; } catch (e) { diag.innerHTML = escapeHtml(e.message); } }
+async function testGoogleSelected() { saveSettings(); const diag = document.getElementById('diagBox'); diag.style.display = 'block'; const mId = getActiveGoogleModel(); diag.innerHTML = `Checking <b>${escapeHtml(mId)}</b>...`; try { const r = await streamGoogleModel(mId, 'Reply OK', 'Ping', [], null, []); diag.innerHTML = r.ok ? `<b style="color:var(--ok);">${escapeHtml(mId)} Connected & Fast!</b>` : `HTTP ${r.status}: ${escapeHtml(r.errMsg)}`; } catch (e) { diag.innerHTML = escapeHtml(e.message); } }
 async function autoFindGroqModel() {
   saveSettings(); const diag = document.getElementById('diagBox'); diag.style.display = 'block';
   const gKey = cleanKey(settings.groqKey); if (!gKey) { diag.innerHTML = 'पहले Groq Key पेस्ट करें।'; return; }
@@ -6710,7 +7212,7 @@ async function autoFindGroqModel() {
     for (const mId of live.slice(0, 4)) { settings.groqModel = mId; const r = await streamGroqCloud('Reply OK.', 'Say OK', null); if (r.ok) { storeSet('sarthi_v3_settings', settings); document.getElementById('groqModelSelect').value = mId; logs.push(`<b style="color:var(--ok);">${mId} → Active & Saved!</b>`); diag.innerHTML = logs.join('<br>'); showToast(`Groq Active: ${mId}`); return; } else { logs.push(`• ${mId} → HTTP ${r.status}`); diag.innerHTML = logs.join('<br>'); } }
   } catch (e) { diag.innerHTML = escapeHtml(e.message); }
 }
-function populateModelDropdown(list) { const sel = document.getElementById('modelSelect'), cur = settings.model || 'gemini-flash-latest', merged = [...new Set(['gemini-flash-latest', 'gemini-3.8-flash', ...(list || [])])]; sel.innerHTML = merged.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('') + `<option value="custom">Custom Model ID</option>`; sel.value = merged.includes(cur) ? cur : 'custom'; toggleCustomModel(); }
+function populateModelDropdown(list) { const sel = document.getElementById('modelSelect'), cur = settings.model || 'gemini-flash-latest', merged = [...new Set(['gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-flash-latest', ...(list || [])])]; sel.innerHTML = merged.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('') + `<option value="custom">Custom Model ID</option>`; sel.value = merged.includes(cur) ? cur : 'custom'; toggleCustomModel(); }
 function populateGroqDropdown(list) { const sel = document.getElementById('groqModelSelect'), cur = settings.groqModel || 'auto'; sel.innerHTML = `<option value="auto">Auto-Detect Live Groq Model</option>` + (list || []).map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join(''); sel.value = (list || []).includes(cur) ? cur : 'auto'; }
 
 // ==================== 18. ULTRA-INTELLIGENT FREE CHAMBER AI (PAST / PRESENT / FUTURE • ZERO FREEZE • INTERACTIVE CARDS) ====================
@@ -7318,7 +7820,7 @@ function renderChatHistory() {
   if (!box) return;
   if (!Array.isArray(chatHistory)) chatHistory = [];
   if (!chatHistory.length) {
-    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior v49 (Local Senior + Cloud AI)</b> तैयार है।<br><br>आप कुछ भी सीधे पूछें या आदेश दें:<br>• <i>"1 दिसंबर को कितने पैसे आए?"</i> या <i>"पिछली तारीख में कितने पैसे आए?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
+    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior v50 (Local Senior + Cloud AI)</b> तैयार है।<br><br>आप कुछ भी सीधे पूछें या आदेश दें:<br>• <i>"1 दिसंबर को कितने पैसे आए?"</i> या <i>"पिछली तारीख में कितने पैसे आए?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
     box.scrollTop = 0;
     return;
   }
@@ -7465,8 +7967,10 @@ async function sendChat(audioPart = null, displayLabel = null) {
   if (st) st.textContent = 'प्रोसेस हो रहा है...';
 
   // STEP 2: RUN ULTRA-FAST 100% FREE LOCAL INTELLIGENCE ENGINE INSIDE SAFE TRY/CATCH!
+  const hasCloudAi = Boolean(cleanKey(settings.apiKey) || cleanKey(settings.groqKey) || cleanKey(settings.orKey));
+  const isDeepLegalAsk = /(जिरह|cross[\s\-]?exam|सवाल बना|बहस|argument|रणनीति|strategy|सुप्रीम कोर्ट|हाईकोर्ट|citation|नज़ीर|judgment|जजमेंट|बचाव|defence|defense|क्यों|कैसे करें|विस्तार|explain|draft an application|प्रार्थना पत्र तैयार|bail ground|जमानत आधार|quash|482|528|173\(4\)|156\(3\)|313|351|227|250)/i.test(userText);
   try {
-    if (!audioPart) {
+    if (!audioPart && !(hasCloudAi && isDeepLegalAsk)) {
       const localRes = await tryLocalCommand(userText);
       if (localRes && localRes.handled) {
         chatHistory.push({
@@ -7559,9 +8063,10 @@ ONLY when the user asks to perform an action (add/update/dispose case, record fe
 <<<END>>>`;
 
   try {
+    const turnsHist = chatHistory.slice(-15, -1).map(m => ({ role: m.role === 'user' ? 'user' : 'model', text: String(m.plain || (m.html || '').replace(/<[^>]+>/g, ' ')).trim() })).filter(x => x.text);
     const raw = await callCloudFast(sysText, audioPart ? 'Listen to the attached voice command and reply in the same language.' : userText, audioPart ? [audioPart] : [], (partial) => {
       const visible = partial.split('<<<ACTION>>>')[0].trim(); if (visible) { liveDiv.innerHTML = formatAiRichHtml(visible); if (box) box.scrollTop = box.scrollHeight; }
-    });
+    }, turnsHist);
     let displayTxt = raw, actionObj = null;
     const match = raw.match(/<<<ACTION>>>([\s\S]*?)<<<END>>>/);
     if (match) { displayTxt = raw.replace(match[0], '').trim(); try { actionObj = JSON.parse(match[1].replace(/```json|```/gi, '').trim()); } catch (e) {} }
@@ -7837,7 +8342,7 @@ function shareQuickTextBackupWA() {
 function exportBackup() {
   if (!requirePrincipalOnly()) return;
   const nowIso = new Date().toISOString();
-  const payload = { version: 45, exportedAt: nowIso, tasks, feeLedger, expenseLedger, cashbook, customActs, localHolidays, chamberDirectory, clientPortfolios, trashBin, associates, permanentAuditLog, visitorLeads, feePromises, landConfig: settings.landConfig };
+  const payload = { version: 45, exportedAt: nowIso, tasks, feeLedger, expenseLedger, cashbook, customActs, localHolidays, chamberDirectory, clientPortfolios, trashBin, associates, permanentAuditLog, deletedStatsIds: [...deletedStatsIds], visitorLeads, feePromises, landConfig: settings.landConfig };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${getActiveFirmEn().replace(/[^a-zA-Z0-9]+/g,'_')}_Backup_${todayStr(0)}.json`; a.click();
   settings.lastBackupAt = nowIso;
@@ -7863,6 +8368,7 @@ function importBackup(ev) {
     if (obj.clientPortfolios) { clientPortfolios = obj.clientPortfolios; storeSet('asr_v18_portfolios', clientPortfolios); }
     if (Array.isArray(obj.trashBin)) { trashBin = obj.trashBin; storeSet('asr_v25_trash', trashBin); }
     if (Array.isArray(obj.associates)) { associates = obj.associates; storeSet('asr_v27_associates', associates); }
+    if (Array.isArray(obj.deletedStatsIds)) { obj.deletedStatsIds.forEach(x => deletedStatsIds.add(x)); storeSet('asr_v50_deleted_stats', [...deletedStatsIds]); }
     if (Array.isArray(obj.permanentAuditLog)) { mergePermanentAuditLogs(obj.permanentAuditLog); }
       if (Array.isArray(obj.visitorLeads)) { visitorLeads = obj.visitorLeads; storeSet('asr_v41_leads', visitorLeads); }
     if (Array.isArray(obj.feePromises)) { feePromises = obj.feePromises; storeSet('asr_v43_promises', feePromises); }
@@ -8426,7 +8932,7 @@ async function buildAssociateInviteUrlAsync(assoc) {
   if (isCloudConfigured() && assoc.gistId) {
     const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
     return {
-      url: `${base}index.html?v=49&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`,
+      url: `${base}index.html?v=50&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`,
       kind: 'cloud'
     };
   }
@@ -8440,7 +8946,7 @@ async function buildAssociateInviteUrlAsync(assoc) {
   const cipherStr = await e2eEncryptObj(licObj, assoc.encKey);
   const licB64 = encodeBase64Utf8(cipherStr);
   return {
-    url: `${base}index.html?v=49&indep=1&c=${encodeURIComponent(assoc.channelId)}#lic=${encodeURIComponent(licB64)}&ak=${encodeURIComponent(assoc.encKey)}`,
+    url: `${base}index.html?v=50&indep=1&c=${encodeURIComponent(assoc.channelId)}#lic=${encodeURIComponent(licB64)}&ak=${encodeURIComponent(assoc.encKey)}`,
     kind: 'instant'
   };
 }
@@ -8607,11 +9113,11 @@ function buildAssociateFilteredPayload(assoc) {
       if (!p.view_files_notes) { delete clone.witnesses; clone.voiceNoteCount = 0; }
       if (p.act_share_portal && t.type === 'court') {
         if (t.clientGistId && t.channelId && t.encKey) {
-          clone.clientShareUrl = `${base}client.html?v=49&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+          clone.clientShareUrl = `${base}client.html?v=50&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
         }
         if (p.act_manage_portfolio && t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
           const pf = clientPortfolios[t.portfolioKey];
-          clone.portfolioShareUrl = `${base}client.html?v=49&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+          clone.portfolioShareUrl = `${base}client.html?v=50&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
         }
       }
       if (!p.view_messages && !p.act_send_notice && !p.act_share_portal) {
@@ -9302,7 +9808,7 @@ function hydrateIndependentChamberLocalState(payload) {
     reminderSound: 'bell',
     theme: 'quantum',
     fontScale: '1',
-    fontFamily: 'rajdhani',
+    fontFamily: 'royal_serif',
     adminPin: '',
     isLocked: false,
     discoveredModels: [],
@@ -10056,153 +10562,159 @@ function canvasFitFillText(ctx, text, x, y, maxW, startPx, minPx, weight, family
   ctx.fillText(str, x, y);
 }
 
-// ==================== v49 LIVING LEGEND FEATHERWEIGHT 3D EMBOSSED OPTICAL CRYSTAL-GLASS PESHI PARCHI ENGINE ====================
-// Engineered for <45ms instant preview on 2GB RAM phones + zero-crash async Blob WhatsApp Crystal HD (1500x2000) & Print Master 4K (2250x3000)
+// ==================== v50 TRUE OPTICAL TRANSPARENT CUT-GLASS PESHI PARCHI ENGINE ("शीशे पर लिखा है" • 0% WAVES • <40ms!) ====================
 const PARCHI_GLASS_THEMES = {
-  ivory_champagne: {
-    nameHi: '🥂 शाही आइवरी क्रिस्टल',
+  pure_crystal: {
+    nameHi: '💎 शुद्ध क्लियर कांच',
     defaultFont: 'royal_judicial',
-    layout: 'sidebar_ticket',
-    canvasBg: '#F4ECDC',
-    studioA: '#FFFBF0',
-    studioB: '#F2E5C9',
-    studioC: '#FBF4E4',
-    prismA: 'rgba(217, 165, 76, 0.20)',
-    prismB: 'rgba(255, 255, 255, 0.72)',
-    prismLine: 'rgba(180, 128, 42, 0.16)',
-    glassTop: 'rgba(255, 254, 250, 0.62)',
-    glassBot: 'rgba(255, 250, 238, 0.36)',
-    pillTop: 'rgba(255, 255, 255, 0.78)',
-    pillBot: 'rgba(254, 248, 234, 0.54)',
-    accentTint: 'rgba(253, 235, 192, 0.34)',
-    bevelEdge: 'rgba(168, 122, 48, 0.28)',
-    rimTint: 'rgba(218, 184, 120, 0.85)',
-    dropShadow: 'rgba(92, 58, 12, 0.14)',
-    titleTop: '#5E3408', titleBot: '#9A5B13',
-    primaryInk: '#231405',
-    accentInk: '#854D0E',
-    subInk: '#5C4222',
-    embossBevel: 'rgba(113, 63, 18, 0.26)',
-    qrColor: '#361E07',
-    watermark: '#B45309'
-  },
-  pure_white: {
-    nameHi: '💎 शुद्ध डायमंड कांच',
-    defaultFont: 'apple_crystal',
     layout: 'sovereign_center',
-    canvasBg: '#E6EDF5',
-    studioA: '#F8FAFD',
-    studioB: '#E2EAF4',
-    studioC: '#F1F5FA',
-    prismA: 'rgba(100, 116, 139, 0.16)',
-    prismB: 'rgba(255, 255, 255, 0.80)',
-    prismLine: 'rgba(71, 85, 105, 0.14)',
-    glassTop: 'rgba(255, 255, 255, 0.62)',
-    glassBot: 'rgba(255, 255, 255, 0.34)',
-    pillTop: 'rgba(255, 255, 255, 0.78)',
-    pillBot: 'rgba(248, 250, 252, 0.54)',
-    accentTint: 'rgba(226, 232, 240, 0.34)',
-    bevelEdge: 'rgba(100, 116, 139, 0.28)',
-    rimTint: 'rgba(186, 200, 218, 0.88)',
-    dropShadow: 'rgba(15, 23, 42, 0.13)',
-    titleTop: '#0F172A', titleBot: '#334155',
-    primaryInk: '#0B1324',
+    // Sunlit marble-crystal architectural studio BEHIND the clear glass sheet (visibly shines THROUGH the glass!)
+    bgBase: '#DCE5F0',
+    bgTop: '#F4F7FB',
+    bgMid: '#D7E2EE',
+    bgBot: '#EDF2F7',
+    lightRayA: 'rgba(255, 255, 255, 0.92)',
+    lightRayB: 'rgba(148, 163, 184, 0.22)',
+    archLine: 'rgba(71, 85, 105, 0.14)',
+    archAccent: 'rgba(100, 116, 139, 0.18)',
+    // TRUE SEE-THROUGH GLASS SLAB (Low opacity so backdrop sunlight & geometry pass right through!)
+    glassTop: 'rgba(255, 255, 255, 0.34)',
+    glassBot: 'rgba(241, 245, 249, 0.18)',
+    pillTop: 'rgba(255, 255, 255, 0.44)',
+    pillBot: 'rgba(248, 250, 252, 0.22)',
+    accentTint: 'rgba(226, 232, 240, 0.24)',
+    glassThickness: 'rgba(71, 85, 105, 0.34)',
+    causticRim: 'rgba(148, 163, 184, 0.82)',
+    castShadow: 'rgba(15, 23, 42, 0.18)',
+    titleTop: '#0F172A', titleBot: '#1E293B',
+    primaryInk: '#090E1A',
     accentInk: '#1E3A8A',
-    subInk: '#475569',
-    embossBevel: 'rgba(30, 41, 59, 0.24)',
+    subInk: '#334155',
+    etchShadow: 'rgba(15, 23, 42, 0.22)',
     qrColor: '#0F172A',
     watermark: '#475569'
   },
-  ice_sky: {
-    nameHi: '❄️ सफायर मिस्ट कांच',
+  ivory_champagne: {
+    nameHi: '🥂 शाही आइवरी कांच',
+    defaultFont: 'heritage_serif',
+    layout: 'sidebar_ticket',
+    bgBase: '#E9DFC9',
+    bgTop: '#FAF5E8',
+    bgMid: '#E6D8B8',
+    bgBot: '#F7EFE0',
+    lightRayA: 'rgba(255, 253, 245, 0.92)',
+    lightRayB: 'rgba(180, 128, 42, 0.22)',
+    archLine: 'rgba(146, 100, 28, 0.15)',
+    archAccent: 'rgba(180, 128, 42, 0.18)',
+    glassTop: 'rgba(255, 253, 248, 0.34)',
+    glassBot: 'rgba(254, 248, 234, 0.18)',
+    pillTop: 'rgba(255, 254, 250, 0.44)',
+    pillBot: 'rgba(253, 245, 224, 0.24)',
+    accentTint: 'rgba(245, 222, 170, 0.24)',
+    glassThickness: 'rgba(146, 98, 24, 0.34)',
+    causticRim: 'rgba(212, 175, 102, 0.86)',
+    castShadow: 'rgba(84, 52, 8, 0.18)',
+    titleTop: '#592E05', titleBot: '#8A4F0B',
+    primaryInk: '#1F1103',
+    accentInk: '#784208',
+    subInk: '#52381A',
+    etchShadow: 'rgba(113, 63, 18, 0.24)',
+    qrColor: '#361E07',
+    watermark: '#9A5B13'
+  },
+  sapphire_mist: {
+    nameHi: '❄️ सफायर क्रिस्टल कांच',
     defaultFont: 'swiss_exec',
     layout: 'executive_split',
-    canvasBg: '#DCEBF9',
-    studioA: '#F5FAFF',
-    studioB: '#D8EAFC',
-    studioC: '#EDF6FF',
-    prismA: 'rgba(56, 149, 238, 0.18)',
-    prismB: 'rgba(255, 255, 255, 0.76)',
-    prismLine: 'rgba(14, 116, 198, 0.15)',
-    glassTop: 'rgba(255, 255, 255, 0.60)',
-    glassBot: 'rgba(235, 246, 255, 0.34)',
-    pillTop: 'rgba(255, 255, 255, 0.78)',
-    pillBot: 'rgba(234, 245, 255, 0.54)',
-    accentTint: 'rgba(191, 226, 254, 0.34)',
-    bevelEdge: 'rgba(59, 130, 214, 0.28)',
-    rimTint: 'rgba(147, 197, 253, 0.88)',
-    dropShadow: 'rgba(12, 74, 110, 0.14)',
-    titleTop: '#0C3B6E', titleBot: '#1D4ED8',
-    primaryInk: '#0A1E38',
+    bgBase: '#CCE1F6',
+    bgTop: '#EEF6FF',
+    bgMid: '#C6DEF7',
+    bgBot: '#E6F2FF',
+    lightRayA: 'rgba(255, 255, 255, 0.92)',
+    lightRayB: 'rgba(37, 99, 235, 0.20)',
+    archLine: 'rgba(29, 78, 216, 0.14)',
+    archAccent: 'rgba(59, 130, 246, 0.18)',
+    glassTop: 'rgba(255, 255, 255, 0.34)',
+    glassBot: 'rgba(224, 242, 254, 0.18)',
+    pillTop: 'rgba(255, 255, 255, 0.44)',
+    pillBot: 'rgba(219, 234, 254, 0.24)',
+    accentTint: 'rgba(147, 197, 253, 0.22)',
+    glassThickness: 'rgba(29, 78, 216, 0.32)',
+    causticRim: 'rgba(96, 165, 250, 0.86)',
+    castShadow: 'rgba(12, 62, 118, 0.18)',
+    titleTop: '#0A3161', titleBot: '#1D4ED8',
+    primaryInk: '#08182E',
     accentInk: '#0369A1',
-    subInk: '#2E5070',
-    embossBevel: 'rgba(12, 74, 110, 0.24)',
-    qrColor: '#0C3458',
-    watermark: '#0284C7'
+    subInk: '#244666',
+    etchShadow: 'rgba(12, 74, 110, 0.24)',
+    qrColor: '#0A2E52',
+    watermark: '#1D4ED8'
   },
-  mint_pearl: {
-    nameHi: '🌿 जेड पर्ल क्रिस्टल',
-    defaultFont: 'soft_pearl',
+  emerald_glass: {
+    nameHi: '🌿 जेड क्रिस्टल कांच',
+    defaultFont: 'apple_crystal',
     layout: 'bento_modern',
-    canvasBg: '#DCF3EA',
-    studioA: '#F4FCF9',
-    studioB: '#D6F0E5',
-    studioC: '#ECF9F4',
-    prismA: 'rgba(16, 165, 120, 0.18)',
-    prismB: 'rgba(255, 255, 255, 0.76)',
-    prismLine: 'rgba(5, 122, 85, 0.15)',
-    glassTop: 'rgba(255, 255, 255, 0.60)',
-    glassBot: 'rgba(236, 252, 245, 0.35)',
-    pillTop: 'rgba(255, 255, 255, 0.78)',
-    pillBot: 'rgba(232, 250, 242, 0.54)',
-    accentTint: 'rgba(187, 247, 224, 0.34)',
-    bevelEdge: 'rgba(16, 145, 108, 0.28)',
-    rimTint: 'rgba(134, 220, 190, 0.86)',
-    dropShadow: 'rgba(6, 78, 59, 0.13)',
-    titleTop: '#064E3B', titleBot: '#047857',
-    primaryInk: '#062B22',
+    bgBase: '#C8EBDD',
+    bgTop: '#ECFBF4',
+    bgMid: '#C3E8D8',
+    bgBot: '#E3F7EE',
+    lightRayA: 'rgba(255, 255, 255, 0.92)',
+    lightRayB: 'rgba(5, 150, 105, 0.20)',
+    archLine: 'rgba(4, 120, 87, 0.14)',
+    archAccent: 'rgba(16, 185, 129, 0.18)',
+    glassTop: 'rgba(255, 255, 255, 0.34)',
+    glassBot: 'rgba(209, 250, 229, 0.18)',
+    pillTop: 'rgba(255, 255, 255, 0.44)',
+    pillBot: 'rgba(209, 250, 229, 0.24)',
+    accentTint: 'rgba(110, 231, 183, 0.22)',
+    glassThickness: 'rgba(4, 120, 87, 0.32)',
+    causticRim: 'rgba(52, 211, 153, 0.84)',
+    castShadow: 'rgba(6, 78, 59, 0.18)',
+    titleTop: '#054030', titleBot: '#047857',
+    primaryInk: '#04221B',
     accentInk: '#047857',
-    subInk: '#24584B',
-    embossBevel: 'rgba(6, 78, 59, 0.24)',
-    qrColor: '#063B2D',
+    subInk: '#1F4F42',
+    etchShadow: 'rgba(6, 78, 59, 0.24)',
+    qrColor: '#05382B',
     watermark: '#059669'
   },
-  rose_blush: {
-    nameHi: '🌸 सैंडलवुड रोज़ कांच',
-    defaultFont: 'heritage_serif',
+  rose_alabaster: {
+    nameHi: '🌸 रोज़ क्वार्ट्ज़ कांच',
+    defaultFont: 'palace_silk',
     layout: 'heritage_cert',
-    canvasBg: '#F4E4EB',
-    studioA: '#FFF7FA',
-    studioB: '#F2DFE8',
-    studioC: '#FBF0F5',
-    prismA: 'rgba(204, 102, 148, 0.18)',
-    prismB: 'rgba(255, 255, 255, 0.76)',
-    prismLine: 'rgba(157, 23, 77, 0.14)',
-    glassTop: 'rgba(255, 255, 255, 0.62)',
-    glassBot: 'rgba(253, 240, 247, 0.36)',
-    pillTop: 'rgba(255, 255, 255, 0.78)',
-    pillBot: 'rgba(252, 236, 244, 0.54)',
-    accentTint: 'rgba(250, 214, 232, 0.34)',
-    bevelEdge: 'rgba(184, 96, 136, 0.28)',
-    rimTint: 'rgba(236, 182, 208, 0.86)',
-    dropShadow: 'rgba(131, 24, 67, 0.13)',
-    titleTop: '#7C153F', titleBot: '#B41B5B',
-    primaryInk: '#2D0A1C',
+    bgBase: '#ECD3DF',
+    bgTop: '#FCF2F7',
+    bgMid: '#E9CDDB',
+    bgBot: '#F7E7EF',
+    lightRayA: 'rgba(255, 255, 255, 0.92)',
+    lightRayB: 'rgba(190, 24, 93, 0.18)',
+    archLine: 'rgba(157, 23, 77, 0.14)',
+    archAccent: 'rgba(219, 39, 119, 0.16)',
+    glassTop: 'rgba(255, 255, 255, 0.34)',
+    glassBot: 'rgba(252, 231, 243, 0.18)',
+    pillTop: 'rgba(255, 255, 255, 0.44)',
+    pillBot: 'rgba(252, 231, 243, 0.24)',
+    accentTint: 'rgba(249, 168, 212, 0.22)',
+    glassThickness: 'rgba(157, 23, 77, 0.30)',
+    causticRim: 'rgba(244, 114, 182, 0.82)',
+    castShadow: 'rgba(112, 18, 58, 0.17)',
+    titleTop: '#6D1036', titleBot: '#A61753',
+    primaryInk: '#260816',
     accentInk: '#9D174D',
-    subInk: '#682D4C',
-    embossBevel: 'rgba(131, 24, 67, 0.24)',
-    qrColor: '#4A0E2E',
+    subInk: '#5E2643',
+    etchShadow: 'rgba(131, 24, 67, 0.22)',
+    qrColor: '#450B29',
     watermark: '#BE185D'
   }
 };
 
-// 5 ULTRA-CRISP, HIGH-LEGIBILITY ROYAL LEGAL FONTS (ZERO UGLY/SQUIGGLY DECORATIVE FONTS!)
+// 5 REALISTIC ROYAL JUDICIAL FONTS (HIGH-LEGIBILITY LEGAL TYPOGRAPHY)
 const PARCHI_SPECIAL_FONTS = {
-  royal_judicial: { label: '👑 शाही न्याय',    head: "'Noto Serif Devanagari', 'Cinzel', Georgia, serif",                body: "'Tiro Devanagari Hindi', 'Noto Serif Devanagari', serif",         load: ["700 40px 'Noto Serif Devanagari'", "700 40px 'Cinzel'"] },
-  apple_crystal:  { label: '✨ एप्पल क्रिस्टल', head: "'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif",          body: "'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif",         load: ["800 40px 'Noto Sans Devanagari'", "700 40px 'Plus Jakarta Sans'"] },
-  swiss_exec:     { label: '⚡ स्विस प्रो',      head: "'Khand', 'Sora', 'Noto Sans Devanagari', sans-serif",              body: "'Hind', 'Sora', 'Noto Sans Devanagari', sans-serif",              load: ["700 40px 'Khand'", "600 32px 'Hind'", "700 40px 'Sora'"] },
-  heritage_serif: { label: '📜 हेरीटेज कोर्ट',  head: "'Eczar', 'Playfair Display', 'Noto Serif Devanagari', serif",      body: "'Noto Serif Devanagari', 'Playfair Display', serif",              load: ["700 40px 'Eczar'", "700 40px 'Playfair Display'"] },
-  soft_pearl:     { label: '🫧 सॉफ्ट पर्ल',     head: "'Baloo 2', 'Poppins', 'Noto Sans Devanagari', sans-serif",         body: "'Poppins', 'Baloo 2', 'Noto Sans Devanagari', sans-serif",        load: ["700 40px 'Baloo 2'", "600 32px 'Poppins'"] }
+  royal_judicial: { label: '👑 शाही न्याय',      head: "'Noto Serif Devanagari', 'Cinzel', Georgia, serif",                body: "'Tiro Devanagari Hindi', 'Noto Serif Devanagari', serif",         load: ["700 40px 'Noto Serif Devanagari'", "700 40px 'Cinzel'"] },
+  heritage_serif: { label: '📜 हेरीटेज कोर्ट',    head: "'Tiro Devanagari Hindi', 'Playfair Display', Georgia, serif",      body: "'Noto Serif Devanagari', 'Playfair Display', serif",              load: ["700 40px 'Playfair Display'", "400 32px 'Tiro Devanagari Hindi'"] },
+  palace_silk:    { label: '🏛 पैलेस सिल्क',      head: "'Gotu', 'Cormorant Garamond', 'Noto Serif Devanagari', serif",     body: "'Lora', 'Noto Serif Devanagari', serif",                          load: ["700 40px 'Cormorant Garamond'", "400 32px 'Gotu'"] },
+  apple_crystal:  { label: '✨ क्रिस्टल प्रो',    head: "'Mukta', 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif", body: "'Mukta', 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif", load: ["700 40px 'Mukta'", "700 40px 'Plus Jakarta Sans'"] },
+  swiss_exec:     { label: '⚡ स्विस एग्ज़ेक्यूटिव', head: "'Hind', 'Sora', 'Noto Sans Devanagari', sans-serif",               body: "'Hind', 'Sora', 'Noto Sans Devanagari', sans-serif",              load: ["700 40px 'Hind'", "700 40px 'Sora'"] }
 };
 
 async function ensureParchiFontsLoaded(fontKey) {
@@ -10211,24 +10723,22 @@ async function ensureParchiFontsLoaded(fontKey) {
     const fObj = PARCHI_SPECIAL_FONTS[fontKey] || PARCHI_SPECIAL_FONTS.royal_judicial;
     await Promise.race([
       Promise.all((fObj.load || []).map(spec => document.fonts.load(spec).catch(() => {}))),
-      new Promise(r => setTimeout(r, 280))
+      new Promise(r => setTimeout(r, 260))
     ]);
   } catch (e) {}
 }
 
-// FAST, 100% ROUNDED CRYSTAL QR MEDALLION (ZERO HEAVY BLUR — INSTANT RENDER!)
 function drawOfflineQrOnCanvas(ctx, qrText, x, y, boxSize, themeObj = null) {
-  const th = themeObj || PARCHI_GLASS_THEMES.ivory_champagne;
-  const rad = Math.min(34, Math.round(boxSize * 0.22));
-  // Fast bevel shadow (no expensive shadowBlur!)
-  canvasRoundRect(ctx, x + 3, y + 6, boxSize, boxSize, rad);
-  ctx.fillStyle = th.dropShadow; ctx.fill();
+  const th = themeObj || PARCHI_GLASS_THEMES.pure_crystal;
+  const rad = Math.min(30, Math.round(boxSize * 0.20));
+  canvasRoundRect(ctx, x + 4, y + 7, boxSize, boxSize, rad);
+  ctx.fillStyle = th.castShadow; ctx.fill();
 
   canvasRoundRect(ctx, x, y, boxSize, boxSize, rad);
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.90)'; ctx.fill();
-  ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 3; ctx.stroke();
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.88)'; ctx.fill();
+  ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2.6; ctx.stroke();
   canvasRoundRect(ctx, x + 1.5, y + 1.5, boxSize - 3, boxSize - 3, Math.max(8, rad - 1));
-  ctx.strokeStyle = th.rimTint; ctx.lineWidth = 1.6; ctx.stroke();
+  ctx.strokeStyle = th.causticRim; ctx.lineWidth = 1.4; ctx.stroke();
 
   try {
     if (typeof window.qrcode === 'function' && qrText) {
@@ -10239,7 +10749,7 @@ function drawOfflineQrOnCanvas(ctx, qrText, x, y, boxSize, themeObj = null) {
       const pad = Math.round(boxSize * 0.11);
       const cell = (boxSize - pad * 2) / cnt;
       ctx.fillStyle = th.qrColor || '#0F172A';
-      const rMod = Math.max(1.2, cell * 0.36);
+      const rMod = Math.max(1.2, cell * 0.34);
       for (let r = 0; r < cnt; r++) {
         for (let c = 0; c < cnt; c++) {
           if (qr.isDark(r, c)) {
@@ -10251,43 +10761,24 @@ function drawOfflineQrOnCanvas(ctx, qrText, x, y, boxSize, themeObj = null) {
       return;
     }
   } catch (e) {}
-  ctx.fillStyle = th.accentInk;
-  ctx.font = 'bold 14px sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('PORTAL QR', x + boxSize / 2, y + boxSize / 2 + 5);
-  ctx.textAlign = 'left';
+  ctx.fillStyle = th.accentInk; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('PORTAL QR', x + boxSize / 2, y + boxSize / 2 + 5); ctx.textAlign = 'left';
 }
 
-// ULTRA-FAST 3-PASS 3D EMBOSSED LETTERPRESS TYPOGRAPHY (0% GPU STALL — CRISP ON EVERY PHONE!)
+// ETCHED-ON-GLASS 3D RAISED TYPOGRAPHY (Crisp dark ink etched on clear glass with upper specular lip & glass-depth drop!)
 function draw3DEmbossedText(ctx, text, x, y, opts = {}) {
-  const {
-    font = '800 28px sans-serif',
-    topColor = '#0F172A',
-    botColor = '#334155',
-    bevelColor = 'rgba(30, 41, 59, 0.24)',
-    align = 'left',
-    depth = 1.0,
-    fontSize = 28
-  } = opts;
-
+  const { font = '800 28px sans-serif', topColor = '#0F172A', botColor = '#1E293B', bevelColor = 'rgba(15, 23, 42, 0.22)', align = 'left', depth = 1.0, fontSize = 28 } = opts;
   ctx.save();
-  ctx.font = font;
-  ctx.textAlign = align;
-  ctx.textBaseline = 'alphabetic';
-
-  // Pass 1: Tactile lower-right 3D embossed drop bevel (pure vector offset, zero heavy blur!)
+  ctx.font = font; ctx.textAlign = align; ctx.textBaseline = 'alphabetic';
+  // Glass thickness cast shadow underneath text
   ctx.fillStyle = bevelColor;
-  ctx.fillText(text, x + 1.2 * depth, y + 1.8 * depth);
-
-  // Pass 2: Razor-sharp top-left white highlight (authentic raised porcelain 3D emboss!)
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
-  ctx.fillText(text, x - 0.9 * depth, y - 1.0 * depth);
-
-  // Pass 3: Deep crisp ink face gradient
+  ctx.fillText(text, x + 1.3 * depth, y + 2.0 * depth);
+  // Crisp white top specular highlight (makes letters look etched & raised ON the glass!)
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
+  ctx.fillText(text, x - 0.8 * depth, y - 0.9 * depth);
+  // Deep high-contrast royal ink face
   const fg = ctx.createLinearGradient(0, y - fontSize * 0.82, 0, y + fontSize * 0.14);
-  fg.addColorStop(0.0, topColor);
-  fg.addColorStop(0.6, botColor);
-  fg.addColorStop(1.0, topColor);
+  fg.addColorStop(0.0, topColor); fg.addColorStop(0.65, botColor); fg.addColorStop(1.0, topColor);
   ctx.fillStyle = fg;
   ctx.fillText(text, x, y);
   ctx.restore();
@@ -10302,17 +10793,15 @@ function draw3DEmbossedFitText(ctx, text, x, y, maxW, startPx, minPx, weight, fa
     sz -= 1.5;
   }
   ctx.font = `${weight} ${sz}px ${family}`;
-  while (str.length > 4 && ctx.measureText(str).width > maxW) {
-    str = str.slice(0, -2) + '…';
-  }
+  while (str.length > 4 && ctx.measureText(str).width > maxW) str = str.slice(0, -2) + '…';
   draw3DEmbossedText(ctx, str, x, y, { ...embossOpts, font: `${weight} ${sz}px ${family}`, fontSize: sz });
 }
 
-// CORE FEATHERWEIGHT VECTOR RENDERER (BASE LOGICAL COORDINATE: 900x1200 -> SCALES CLEANLY TO 1500x2000 HD OR 2250x3000 4K!)
+// TRUE OPTICAL TRANSPARENT CUT-GLASS RENDERER (900x1200 logical -> 1500x2000 HD / 2250x3000 4K!)
 function renderPeshiParchiOnCanvas(canvasEl, t, focusClientName = '', targetW = 900, targetH = 1200) {
   if (!canvasEl || !t) return false;
   const W = 900, H = 1200;
-  const themeKey = PARCHI_GLASS_THEMES[settings.parchiTheme] ? settings.parchiTheme : 'ivory_champagne';
+  const themeKey = PARCHI_GLASS_THEMES[settings.parchiTheme] ? settings.parchiTheme : 'pure_crystal';
   const TH = PARCHI_GLASS_THEMES[themeKey];
   const fontKey = PARCHI_SPECIAL_FONTS[settings.parchiFont] ? settings.parchiFont : (TH.defaultFont || 'royal_judicial');
   const PF = PARCHI_SPECIAL_FONTS[fontKey];
@@ -10369,93 +10858,89 @@ function renderPeshiParchiOnCanvas(canvasEl, t, focusClientName = '', targetW = 
   ctx.save();
   ctx.scale(scaleX, scaleY);
 
-  // ==================== STEP 1: ARCHITECTURAL SUNLIT OPTICAL PRISM STUDIO (0% WAVES — REAL VISIBLE TRANSPARENCY!) ====================
-  ctx.fillStyle = TH.canvasBg;
+  // ==================== STEP 1: SUNLIT ARCHITECTURAL STUDIO BACKDROP (VISIBLY SEEN *THROUGH* THE CLEAR GLASS!) ====================
+  ctx.fillStyle = TH.bgBase;
   ctx.fillRect(0, 0, W, H);
 
-  ctx.save();
-  canvasRoundRect(ctx, 8, 8, W - 16, H - 16, 56);
-  ctx.clip();
-
   const sBg = ctx.createLinearGradient(0, 0, W, H);
-  sBg.addColorStop(0.0, TH.studioA);
-  sBg.addColorStop(0.48, TH.studioB);
-  sBg.addColorStop(1.0, TH.studioC);
+  sBg.addColorStop(0.0, TH.bgTop);
+  sBg.addColorStop(0.50, TH.bgMid);
+  sBg.addColorStop(1.0, TH.bgBot);
   ctx.fillStyle = sBg;
   ctx.fillRect(0, 0, W, H);
 
-  // Soft sunlit crystal prism facets BEHIND the glass slab (proves real optical glass transparency with ZERO ugly waves!)
-  const drawSoftGlow = (cx, cy, r, col) => {
-    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
-    g.addColorStop(0, col);
-    g.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.fillStyle = g;
-    ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
-  };
-  drawSoftGlow(140, 150, 320, TH.prismA);
-  drawSoftGlow(770, 260, 340, TH.prismA);
-  drawSoftGlow(170, 980, 340, TH.prismA);
-  drawSoftGlow(760, 1020, 320, TH.prismA);
-
-  // Clean architectural cut-crystal diagonal refraction bands & micro-etched lines visible THROUGH the translucent glass!
+  // Crisp architectural sunlit window-pane light shafts & subtle drafting geometry ON THE TABLE SURFACE BELOW THE GLASS!
+  // Because the glass slab above is truly transparent (20%-34%), you literally see these light shafts & lines passing RIGHT THROUGH the glass!
   ctx.save();
-  ctx.translate(W * 0.5, H * 0.5);
-  ctx.rotate(-0.56);
-  const beamG = ctx.createLinearGradient(-W, 0, W, 0);
-  beamG.addColorStop(0.00, 'rgba(255,255,255,0)');
-  beamG.addColorStop(0.24, TH.prismB);
-  beamG.addColorStop(0.30, 'rgba(255,255,255,0)');
-  beamG.addColorStop(0.55, TH.prismA);
-  beamG.addColorStop(0.64, TH.prismB);
-  beamG.addColorStop(0.72, 'rgba(255,255,255,0)');
-  ctx.fillStyle = beamG;
-  ctx.fillRect(-W * 1.4, -H, W * 2.8, H * 2);
+  // Diagonal sunlit window beams (ZERO waves — pure straight architectural sunlight!)
+  const drawWindowRay = (x1, y1, wRay, col) => {
+    ctx.save();
+    ctx.translate(x1, y1);
+    ctx.rotate(-0.62);
+    const rg = ctx.createLinearGradient(-wRay, 0, wRay, 0);
+    rg.addColorStop(0.0, 'rgba(255,255,255,0)');
+    rg.addColorStop(0.35, col);
+    rg.addColorStop(0.65, col);
+    rg.addColorStop(1.0, 'rgba(255,255,255,0)');
+    ctx.fillStyle = rg;
+    ctx.fillRect(-wRay, -1600, wRay * 2, 3200);
+    ctx.restore();
+  };
+  drawWindowRay(220, 320, 175, TH.lightRayA);
+  drawWindowRay(540, 520, 110, TH.lightRayB);
+  drawWindowRay(760, 860, 165, TH.lightRayA);
+  drawWindowRay(150, 960, 120, TH.lightRayB);
 
-  // Crisp subtle crystal facet hairlines (refracted architectural geometry behind the glass)
-  ctx.strokeStyle = TH.prismLine;
-  ctx.lineWidth = 1.2;
-  for (let gx = -900; gx <= 900; gx += 120) {
-    ctx.beginPath(); ctx.moveTo(gx, -900); ctx.lineTo(gx, 900); ctx.stroke();
+  // Crisp subtle architectural diamond/tile drafting grid on the sunlit surface beneath the glass slab
+  ctx.strokeStyle = TH.archLine;
+  ctx.lineWidth = 1.15;
+  for (let gx = 45; gx < W; gx += 90) {
+    ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
   }
-  ctx.restore();
+  for (let gy = 45; gy < H; gy += 90) {
+    ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+  }
+  // Subtle geometric corner architectural facets (proves real optical glass depth!)
+  ctx.fillStyle = TH.archAccent;
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(340, 0); ctx.lineTo(0, 360); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(W, H); ctx.lineTo(W - 340, H); ctx.lineTo(W, H - 360); ctx.closePath(); ctx.fill();
   ctx.restore();
 
-  // ==================== HELPER: ULTRA-FAST REAL 3D BEVELED CRYSTAL GLASS SLAB (100% ROUNDED, ZERO HEAVY BLUR!) ====================
-  const drawPureGlass = (x, y, w, h, r, opts = {}) => {
-    const { isMain = false, accent = false, bevel = isMain ? 5.5 : 3.0, doubleRim = false } = opts;
+  // ==================== HELPER: REAL OPTICAL CUT-CRYSTAL PLATE GLASS SLAB ("असली पारदर्शी कांच") ====================
+  const drawRealGlass = (x, y, w, h, r, opts = {}) => {
+    const { isMain = false, accent = false, thickness = isMain ? 7.5 : 3.2, doubleRim = false } = opts;
     const rad = Math.min(r, w / 2, h / 2);
 
-    // 1. Multi-layer soft vector elevation shadow (30x faster than shadowBlur=84, ZERO lag on 2GB RAM!)
-    const layers = isMain ? [[5, 14, 0.14], [3, 8, 0.12], [1, 4, 0.10]] : [[3, 7, 0.11], [1, 3, 0.09]];
-    for (const [ox, oy, alpha] of layers) {
+    // 1. Floating Cast Shadow ON the sunlit table below (separates glass slab cleanly in 3D space!)
+    const sLayers = isMain
+      ? [[10, 22, 0.14], [6, 13, 0.12], [2, 6, 0.10]]
+      : [[3, 7, 0.10], [1, 3, 0.08]];
+    for (const [ox, oy, al] of sLayers) {
       ctx.save();
-      ctx.globalAlpha = alpha;
+      ctx.globalAlpha = al;
       canvasRoundRect(ctx, x + ox, y + oy, w, h, rad);
-      ctx.fillStyle = TH.titleTop;
+      ctx.fillStyle = TH.castShadow;
       ctx.fill();
       ctx.restore();
     }
 
-    // 2. Physical 3D Cut-Glass Beveled Thickness Rim (lower-right extruded crystal edge!)
-    canvasRoundRect(ctx, x + bevel * 0.65, y + bevel * 0.85, w, h, rad);
-    ctx.fillStyle = TH.bevelEdge;
+    // 2. Physical 3D Cut-Glass Beveled Edge Thickness (bottom-right refracted glass rim — unmistakable solid glass slab!)
+    canvasRoundRect(ctx, x + thickness * 0.58, y + thickness * 0.78, w, h, rad);
+    ctx.fillStyle = TH.glassThickness;
+    ctx.fill();
+    canvasRoundRect(ctx, x + thickness * 0.30, y + thickness * 0.42, w, h, rad);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
     ctx.fill();
 
-    // 3. Top-Left Crisp White 3D Raised Catch-Light Edge
-    canvasRoundRect(ctx, x - 1.2, y - 1.2, w, h, rad);
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.96)';
-    ctx.lineWidth = isMain ? 2.6 : 1.8;
-    ctx.stroke();
-
-    // 4. Translucent Optical Plate-Glass Body + Specular Mirror Sheen
+    // 3. True Transparent Optical Glass Body (Ultra-clear 20%-42% fill so background rays & grid shine RIGHT THROUGH!)
     ctx.save();
     canvasRoundRect(ctx, x, y, w, h, rad);
     ctx.clip();
 
-    const gFill = ctx.createLinearGradient(x, y, x + w * 0.35, y + h);
-    gFill.addColorStop(0.0, isMain ? TH.glassTop : TH.pillTop);
-    gFill.addColorStop(1.0, isMain ? TH.glassBot : TH.pillBot);
-    ctx.fillStyle = gFill;
+    const bodyG = ctx.createLinearGradient(x, y, x + w * 0.25, y + h);
+    bodyG.addColorStop(0.0, isMain ? TH.glassTop : TH.pillTop);
+    bodyG.addColorStop(1.0, isMain ? TH.glassBot : TH.pillBot);
+    ctx.fillStyle = bodyG;
     ctx.fillRect(x, y, w, h);
 
     if (accent) {
@@ -10463,46 +10948,50 @@ function renderPeshiParchiOnCanvas(canvasEl, t, focusClientName = '', targetW = 
       ctx.fillRect(x, y, w, h);
     }
 
-    // Authentic smooth diagonal cut-glass specular reflection (proves glass surface!)
-    const sheen = ctx.createLinearGradient(x, y, x + w, y + h);
-    sheen.addColorStop(0.00, 'rgba(255, 255, 255, 0.66)');
-    sheen.addColorStop(0.24, 'rgba(255, 255, 255, 0.06)');
-    sheen.addColorStop(0.46, 'rgba(255, 255, 255, 0.30)');
-    sheen.addColorStop(0.50, 'rgba(255, 255, 255, 0.00)');
-    sheen.addColorStop(0.86, 'rgba(255, 255, 255, 0.22)');
-    sheen.addColorStop(1.00, 'rgba(255, 255, 255, 0.04)');
-    ctx.fillStyle = sheen;
+    // 4. RAZOR-SHARP POLISHED GLASS SPECULAR DIAGONAL REFLECTION (The #1 visual signature of real plate glass!)
+    const glassRefl = ctx.createLinearGradient(x, y, x + w, y + h);
+    glassRefl.addColorStop(0.00, 'rgba(255, 255, 255, 0.68)');
+    glassRefl.addColorStop(0.14, 'rgba(255, 255, 255, 0.22)');
+    glassRefl.addColorStop(0.16, 'rgba(255, 255, 255, 0.02)');
+    glassRefl.addColorStop(0.41, 'rgba(255, 255, 255, 0.04)');
+    glassRefl.addColorStop(0.42, 'rgba(255, 255, 255, 0.46)');
+    glassRefl.addColorStop(0.49, 'rgba(255, 255, 255, 0.34)');
+    glassRefl.addColorStop(0.50, 'rgba(255, 255, 255, 0.00)');
+    glassRefl.addColorStop(0.84, 'rgba(255, 255, 255, 0.03)');
+    glassRefl.addColorStop(0.85, 'rgba(255, 255, 255, 0.28)');
+    glassRefl.addColorStop(1.00, 'rgba(255, 255, 255, 0.08)');
+    ctx.fillStyle = glassRefl;
     ctx.fillRect(x, y, w, h);
 
-    // Top inner bright gloss edge
-    const topLip = ctx.createLinearGradient(x, y, x, y + Math.min(22, h * 0.26));
-    topLip.addColorStop(0, 'rgba(255, 255, 255, 0.84)');
+    // Top bright polished glass catch-light lip
+    const topLip = ctx.createLinearGradient(x, y, x, y + Math.min(26, h * 0.25));
+    topLip.addColorStop(0, 'rgba(255, 255, 255, 0.88)');
     topLip.addColorStop(1, 'rgba(255, 255, 255, 0)');
     ctx.fillStyle = topLip;
-    ctx.fillRect(x, y, w, Math.min(22, h * 0.26));
+    ctx.fillRect(x, y, w, Math.min(26, h * 0.25));
 
-    // Inner recessed bevel highlight
-    canvasRoundRect(ctx, x + 1.5, y + 1.5, w - 3, h - 3, Math.max(6, rad - 1.5));
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.90)';
-    ctx.lineWidth = isMain ? 2.0 : 1.3;
+    // Inner bright bevel frost edge
+    canvasRoundRect(ctx, x + 2, y + 2, w - 4, h - 4, Math.max(6, rad - 2));
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+    ctx.lineWidth = isMain ? 2.4 : 1.4;
     ctx.stroke();
     ctx.restore();
 
-    // 5. Crisp Outer Crystal Rim
+    // 5. Crisp Outer Diamond-Cut Glass Perimeter Rim
     canvasRoundRect(ctx, x, y, w, h, rad);
     const rimG = ctx.createLinearGradient(x, y, x + w, y + h);
     rimG.addColorStop(0.0, '#FFFFFF');
-    rimG.addColorStop(0.45, TH.rimTint);
-    rimG.addColorStop(0.75, '#FFFFFF');
-    rimG.addColorStop(1.0, TH.rimTint);
+    rimG.addColorStop(0.35, TH.causticRim);
+    rimG.addColorStop(0.68, '#FFFFFF');
+    rimG.addColorStop(1.0, TH.causticRim);
     ctx.strokeStyle = rimG;
-    ctx.lineWidth = isMain ? 2.2 : 1.5;
+    ctx.lineWidth = isMain ? 2.6 : 1.6;
     ctx.stroke();
 
-    if (doubleRim && w > 60 && h > 60) {
-      canvasRoundRect(ctx, x + 8, y + 8, w - 16, h - 16, Math.max(12, rad - 7));
-      ctx.strokeStyle = TH.rimTint;
-      ctx.lineWidth = 1.0;
+    if (doubleRim && w > 80 && h > 80) {
+      canvasRoundRect(ctx, x + 10, y + 10, w - 20, h - 20, Math.max(12, rad - 8));
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+      ctx.lineWidth = 1.2;
       ctx.stroke();
     }
   };
@@ -10510,12 +10999,12 @@ function renderPeshiParchiOnCanvas(canvasEl, t, focusClientName = '', targetW = 
   const drawGlassLine = (x1, y1, x2, y2) => {
     const g = ctx.createLinearGradient(x1, y1, x2, y2);
     g.addColorStop(0.0, 'rgba(255,255,255,0)');
-    g.addColorStop(0.2, TH.rimTint);
+    g.addColorStop(0.18, TH.causticRim);
     g.addColorStop(0.5, '#FFFFFF');
-    g.addColorStop(0.8, TH.rimTint);
+    g.addColorStop(0.82, TH.causticRim);
     g.addColorStop(1.0, 'rgba(255,255,255,0)');
     ctx.save();
-    ctx.strokeStyle = g; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
+    ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
     ctx.restore();
   };
@@ -10523,17 +11012,17 @@ function renderPeshiParchiOnCanvas(canvasEl, t, focusClientName = '', targetW = 
   const drawJusticeCrest = (cx, cy, r) => {
     ctx.save();
     ctx.beginPath(); ctx.arc(cx + 2, cy + 5, r, 0, Math.PI * 2);
-    ctx.fillStyle = TH.dropShadow; ctx.fill();
+    ctx.fillStyle = TH.castShadow; ctx.fill();
     ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    const cg = ctx.createRadialGradient(cx - r * 0.3, cy - r * 0.3, r * 0.1, cx, cy, r);
-    cg.addColorStop(0, '#FFFFFF'); cg.addColorStop(0.7, TH.pillBot); cg.addColorStop(1, TH.accentTint);
+    const cg = ctx.createRadialGradient(cx - r * 0.3, cy - r * 0.3, r * 0.08, cx, cy, r);
+    cg.addColorStop(0, 'rgba(255,255,255,0.88)'); cg.addColorStop(0.65, TH.pillTop); cg.addColorStop(1, TH.accentTint);
     ctx.fillStyle = cg; ctx.fill();
-    ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2.2; ctx.stroke();
+    ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2.4; ctx.stroke();
     ctx.beginPath(); ctx.arc(cx, cy, r - 4.5, 0, Math.PI * 2);
-    ctx.strokeStyle = TH.rimTint; ctx.lineWidth = 1.1; ctx.stroke();
+    ctx.strokeStyle = TH.causticRim; ctx.lineWidth = 1.2; ctx.stroke();
 
     const s = r / 42;
-    ctx.strokeStyle = TH.titleTop; ctx.lineWidth = 2.6 * s; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.strokeStyle = TH.titleTop; ctx.lineWidth = 2.7 * s; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     ctx.beginPath();
     ctx.moveTo(cx, cy - 23 * s); ctx.lineTo(cx, cy + 23 * s);
     ctx.moveTo(cx - 20 * s, cy - 11 * s); ctx.lineTo(cx + 20 * s, cy - 11 * s);
@@ -10550,7 +11039,7 @@ function renderPeshiParchiOnCanvas(canvasEl, t, focusClientName = '', targetW = 
   const drawWatermark = (cx, cy) => {
     ctx.save();
     ctx.translate(cx, cy);
-    ctx.globalAlpha = 0.045;
+    ctx.globalAlpha = 0.05;
     ctx.strokeStyle = TH.watermark; ctx.lineWidth = 4.5; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(0, -110); ctx.lineTo(0, 100); ctx.moveTo(-84, -60); ctx.lineTo(84, -60); ctx.moveTo(-54, 100); ctx.lineTo(54, 100); ctx.stroke();
     ctx.beginPath(); ctx.arc(0, -118, 10, 0, Math.PI * 2); ctx.stroke();
@@ -10559,38 +11048,36 @@ function renderPeshiParchiOnCanvas(canvasEl, t, focusClientName = '', targetW = 
 
   const drawVerticalInstructions = (startY) => {
     draw3DEmbossedText(ctx, 'न्यायालय आने हेतु अनिवार्य निर्देश (MANDATORY INSTRUCTIONS)', 68, startY + 16, {
-      font: `800 13.5px ${FH}`, fontSize: 13.5, topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.embossBevel, depth: 0.75
+      font: `800 13.5px ${FH}`, fontSize: 13.5, topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 0.75
     });
     instLines.forEach((txt, rIdx) => {
       const ry = startY + 44 + rIdx * 28;
-      drawPureGlass(68, ry - 16, 22, 22, 11, { accent: true, bevel: 1.5 });
+      drawRealGlass(68, ry - 16, 22, 22, 11, { accent: true, thickness: 1.5 });
       draw3DEmbossedText(ctx, String(rIdx + 1), 79, ry - 1, {
-        font: `800 12px ${FH}`, fontSize: 12, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: 'rgba(255,255,255,0.4)', depth: 0.5
+        font: `800 12px ${FH}`, fontSize: 12, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: 'rgba(255,255,255,0.5)', depth: 0.5
       });
       draw3DEmbossedFitText(ctx, txt, 98, ry - 1, W - 162, 14, 10.5, '700', FB, {
-        topColor: TH.primaryInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.4)', depth: 0.45
+        topColor: TH.primaryInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.45
       });
     });
   };
 
   const drawCommonSignatureAndFooter = (sigY) => {
-    drawPureGlass(60, sigY, W - 120, 124, 28, { accent: true, bevel: 3.0 });
+    drawRealGlass(60, sigY, W - 120, 124, 28, { accent: true, thickness: 3.0 });
 
-    // Verified Green Seal
     ctx.save();
     ctx.translate(110, sigY + 46);
     ctx.beginPath(); ctx.arc(0, 0, 28, 0, Math.PI * 2);
     const sg = ctx.createRadialGradient(-8, -8, 4, 0, 0, 28);
-    sg.addColorStop(0, '#FFFFFF'); sg.addColorStop(0.7, 'rgba(209,250,229,0.75)'); sg.addColorStop(1, 'rgba(16,185,129,0.28)');
+    sg.addColorStop(0, 'rgba(255,255,255,0.92)'); sg.addColorStop(0.7, 'rgba(209,250,229,0.68)'); sg.addColorStop(1, 'rgba(16,185,129,0.28)');
     ctx.fillStyle = sg; ctx.fill();
     ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2.0; ctx.stroke();
     ctx.strokeStyle = '#047857'; ctx.lineWidth = 4.2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     ctx.beginPath(); ctx.moveTo(-11, 2); ctx.lineTo(-3, 10); ctx.lineTo(13, -8); ctx.stroke();
     ctx.restore();
 
-    // Calligraphic signature flourish
     ctx.save();
-    ctx.strokeStyle = TH.accentInk; ctx.globalAlpha = 0.55; ctx.lineWidth = 2.0; ctx.lineCap = 'round';
+    ctx.strokeStyle = TH.accentInk; ctx.globalAlpha = 0.58; ctx.lineWidth = 2.0; ctx.lineCap = 'round';
     ctx.beginPath();
     ctx.moveTo(642, sigY + 58);
     ctx.bezierCurveTo(666, sigY + 20, 694, sigY + 68, 722, sigY + 36);
@@ -10603,111 +11090,55 @@ function renderPeshiParchiOnCanvas(canvasEl, t, focusClientName = '', targetW = 
       font: `800 11.5px ${FB}`, fontSize: 11.5, topColor: '#065F46', botColor: '#047857', bevelColor: 'rgba(6,95,70,0.22)', depth: 0.55
     });
     draw3DEmbossedFitText(ctx, signedByLine, 154, sigY + 55, 470, 20, 13.5, '800', FH, {
-      topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.embossBevel, depth: 0.85
+      topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 0.85
     });
     draw3DEmbossedText(ctx, roleLine, 154, sigY + 77, {
-      font: `700 11px ${FB}`, fontSize: 11, topColor: TH.subInk, botColor: TH.accentInk, bevelColor: 'rgba(255,255,255,0.4)', depth: 0.45
+      font: `700 11px ${FB}`, fontSize: 11, topColor: TH.subInk, botColor: TH.accentInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.45
     });
 
-    drawPureGlass(78, sigY + 89, W - 156, 26, 13, { bevel: 1.5 });
+    drawRealGlass(78, sigY + 89, W - 156, 26, 13, { thickness: 1.5 });
     draw3DEmbossedText(ctx, 'System-generated Official Hearing Slip (Peshi Parchi) — No physical signature required.', W / 2, sigY + 106, {
-      font: `700 11px ${FB}`, fontSize: 11, align: 'center', topColor: TH.primaryInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.4
+      font: `700 11px ${FB}`, fontSize: 11, align: 'center', topColor: TH.primaryInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.5)', depth: 0.4
     });
 
-    // Footer Capsule (100% Rounded)
-    drawPureGlass(60, H - 110, W - 120, 62, 28, { bevel: 3.0 });
+    drawRealGlass(60, H - 110, W - 120, 62, 28, { thickness: 3.0 });
     draw3DEmbossedText(ctx, `${advDisplayName}${settings.vcPhone ? '   •   📞 ' + settings.vcPhone : ''}`, 84, H - 80, {
-      font: `800 15px ${FH}`, fontSize: 15, topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.embossBevel, depth: 0.75
+      font: `800 15px ${FH}`, fontSize: 15, topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 0.75
     });
     draw3DEmbossedFitText(ctx, `कार्यालय: ${officeLine}`, 84, H - 59, W - 168, 12.5, 9.5, '700', FB, {
-      topColor: TH.primaryInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.4)', depth: 0.45
+      topColor: TH.primaryInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.45
     });
   };
 
-  // ==================== MAIN TRANSPARENT CRYSTAL GLASS PLAQUE (100% ROUNDED) ====================
-  drawPureGlass(28, 28, W - 56, H - 56, 48, { isMain: true, bevel: 5.5, doubleRim: true });
+  // ==================== MAIN FLOATING TRANSPARENT PLATE-GLASS PLAQUE ====================
+  drawRealGlass(28, 28, W - 56, H - 56, 48, { isMain: true, thickness: 7.5, doubleRim: true });
   drawWatermark(W / 2, H * 0.50);
 
-  // ==================== 5 COMPLETELY DIFFERENT ARCHITECTURAL LAYOUTS ====================
-  if (TH.layout === 'sidebar_ticket') {
-    // THEME 1 (🥂 शाही आइवरी क्रिस्टल): PALACE VERTICAL SIDEBAR TICKET PASS
-    drawPureGlass(60, 56, W - 120, 92, 30, { accent: true, bevel: 3.0 });
-    drawJusticeCrest(108, 102, 32);
-    draw3DEmbossedFitText(ctx, firmTop, 156, 93, 520, 27, 16, '800', FH, { topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.embossBevel, depth: 1.0 });
-    draw3DEmbossedText(ctx, firmSub, 156, 115, { font: `700 11px ${FB}`, fontSize: 11, topColor: TH.subInk, botColor: TH.accentInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
-    drawPureGlass(W - 196, 88, 120, 28, 14, { bevel: 1.8 });
-    draw3DEmbossedText(ctx, serialId, W - 136, 106, { font: '800 12px monospace', fontSize: 12, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.embossBevel, depth: 0.55 });
-
-    // LEFT CRYSTAL SIDEBAR PILLAR
-    const lx = 60, lw = 214, ly = 164, lh = 568;
-    drawPureGlass(lx, ly, lw, lh, 36, { accent: true, bevel: 3.5 });
-    draw3DEmbossedText(ctx, 'आगामी पेशी तिथि', lx + lw / 2, ly + 36, { font: `800 13.5px ${FB}`, fontSize: 13.5, align: 'center', topColor: TH.accentInk, botColor: TH.titleTop, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.6 });
-
-    drawPureGlass(lx + 32, ly + 52, 150, 150, 75, { bevel: 3.0 });
-    draw3DEmbossedText(ctx, `${HI_MONTHS_APP[dObj.getMonth()]}`, lx + lw / 2, ly + 92, { font: `800 15px ${FB}`, fontSize: 15, align: 'center', topColor: TH.accentInk, botColor: TH.titleTop, bevelColor: TH.embossBevel, depth: 0.65 });
-    draw3DEmbossedText(ctx, String(dObj.getDate()), lx + lw / 2, ly + 154, { font: `800 70px ${FH}`, fontSize: 70, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.embossBevel, depth: 1.35 });
-    draw3DEmbossedText(ctx, String(dObj.getFullYear()), lx + lw / 2, ly + 180, { font: `800 14px ${FB}`, fontSize: 14, align: 'center', topColor: TH.subInk, botColor: TH.titleTop, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.55 });
-
-    drawPureGlass(lx + 24, ly + 220, lw - 48, 32, 16, { bevel: 2.0 });
-    draw3DEmbossedText(ctx, HI_DAYS_APP[dObj.getDay()], lx + lw / 2, ly + 241, { font: `800 15px ${FB}`, fontSize: 15, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.embossBevel, depth: 0.65 });
-
-    drawPureGlass(lx + 18, ly + 266, lw - 36, 54, 20, { bevel: 2.0 });
-    draw3DEmbossedText(ctx, '⏰ चैंबर उपस्थिति समय', lx + lw / 2, ly + 288, { font: `800 11px ${FB}`, fontSize: 11, align: 'center', topColor: TH.subInk, botColor: TH.accentInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
-    draw3DEmbossedText(ctx, `प्रातः ${formatTime12(t.time || '10:30')}`, lx + lw / 2, ly + 310, { font: `800 16px ${FH}`, fontSize: 16, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.embossBevel, depth: 0.75 });
-
-    drawGlassLine(lx + 26, ly + 338, lx + lw - 26, ly + 338);
-    drawOfflineQrOnCanvas(ctx, qrLink, lx + (lw - 140) / 2, ly + 360, 140, TH);
-    draw3DEmbossedText(ctx, 'SCAN LIVE CASE PORTAL', lx + lw / 2, ly + 522, { font: `800 10px ${FB}`, fontSize: 10, align: 'center', topColor: TH.accentInk, botColor: TH.titleTop, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
-    draw3DEmbossedText(ctx, '✦ अधिकृत पेशी पर्ची', lx + lw / 2, ly + 548, { font: `800 11.5px ${FB}`, fontSize: 11.5, align: 'center', topColor: TH.subInk, botColor: TH.titleTop, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
-
-    // RIGHT STACKED CRYSTAL SPEC PILLS
-    const rx = 290, rw = W - 60 - rx;
-    drawPureGlass(rx, ly, rw, 88, 28, { bevel: 2.8 });
-    draw3DEmbossedText(ctx, 'मुकदमा विवरण  •  OFFICIAL CASE PASS', rx + 20, ly + 28, { font: `800 11px ${FB}`, fontSize: 11, topColor: TH.accentInk, botColor: TH.titleBot, bevelColor: 'rgba(255,255,255,0.4)', depth: 0.55 });
-    draw3DEmbossedFitText(ctx, t.title || 'Court Case', rx + 20, ly + 64, rw - 40, 27, 15, '800', FH, { topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.embossBevel, depth: 1.0 });
-
-    let ry = ly + 98;
-    for (const [lbl, val] of specs) {
-      drawPureGlass(rx, ry, rw, 70, 22, { bevel: 2.2 });
-      draw3DEmbossedText(ctx, lbl, rx + 18, ry + 24, { font: `800 10.5px ${FB}`, fontSize: 10.5, topColor: TH.accentInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
-      draw3DEmbossedFitText(ctx, val, rx + 18, ry + 53, rw - 36, 18.5, 11.5, '800', FH, { topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.embossBevel, depth: 0.8 });
-      ry += 78.5;
-    }
-
-    let instY = ly + lh + 14;
-    if (t.lastOrderSummary) {
-      drawPureGlass(60, instY, W - 120, 46, 20, { bevel: 2.0 });
-      draw3DEmbossedFitText(ctx, `📋 अंतिम आदेश: ${t.lastOrderSummary}`, 80, instY + 28, W - 160, 14, 10.5, '700', FB, { topColor: TH.primaryInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.4)', depth: 0.5 });
-      instY += 54;
-    }
-    drawGlassLine(64, instY + 2, W - 64, instY + 2);
-    drawVerticalInstructions(instY + 12);
-    drawCommonSignatureAndFooter(Math.max(instY + 132, H - 250));
-
-  } else if (TH.layout === 'sovereign_center') {
-    // THEME 2 (💎 शुद्ध डायमंड कांच): SOVEREIGN CENTERED CREST + 3-COL HERO + 2x3 EQUAL CAPSULES
+  // ==================== 5 COMPLETELY DIFFERENT ROYAL ARCHITECTURAL ARRANGEMENTS ====================
+  if (TH.layout === 'sovereign_center') {
+    // THEME 1 (💎 शुद्ध क्लियर कांच): IMPERIAL CENTERED CREST + 3-COL GLASS HERO + 2x3 ETCHED CAPSULES
     drawJusticeCrest(W / 2, 82, 33);
-    draw3DEmbossedFitText(ctx, firmTop, W / 2, 140, 720, 29, 17, '800', FH, { align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.embossBevel, depth: 1.05 });
-    draw3DEmbossedText(ctx, firmSub, W / 2, 160, { font: `700 11px ${FB}`, fontSize: 11, align: 'center', topColor: TH.subInk, botColor: TH.accentInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
+    draw3DEmbossedFitText(ctx, firmTop, W / 2, 140, 720, 29, 17, '800', FH, { align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 1.05 });
+    draw3DEmbossedText(ctx, firmSub, W / 2, 160, { font: `700 11px ${FB}`, fontSize: 11, align: 'center', topColor: TH.subInk, botColor: TH.accentInk, bevelColor: 'rgba(255,255,255,0.5)', depth: 0.5 });
 
-    drawPureGlass(W / 2 - 200, 172, 260, 26, 13, { accent: true, bevel: 1.8 });
-    draw3DEmbossedText(ctx, '✦ अधिकृत पेशी पर्ची • CRYSTAL PASS', W / 2 - 70, 189, { font: `800 11px ${FB}`, fontSize: 11, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.embossBevel, depth: 0.55 });
-    drawPureGlass(W / 2 + 68, 172, 132, 26, 13, { bevel: 1.8 });
-    draw3DEmbossedText(ctx, serialId, W / 2 + 134, 189, { font: '800 12px monospace', fontSize: 12, align: 'center', topColor: TH.primaryInk, botColor: TH.accentInk, bevelColor: TH.embossBevel, depth: 0.55 });
+    drawRealGlass(W / 2 - 200, 172, 260, 26, 13, { accent: true, thickness: 1.8 });
+    draw3DEmbossedText(ctx, '✦ अधिकृत पेशी पर्ची • CRYSTAL PASS', W / 2 - 70, 189, { font: `800 11px ${FB}`, fontSize: 11, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 0.55 });
+    drawRealGlass(W / 2 + 68, 172, 132, 26, 13, { thickness: 1.8 });
+    draw3DEmbossedText(ctx, serialId, W / 2 + 134, 189, { font: '800 12px monospace', fontSize: 12, align: 'center', topColor: TH.primaryInk, botColor: TH.accentInk, bevelColor: TH.etchShadow, depth: 0.55 });
 
     drawGlassLine(64, 212, W - 64, 212);
 
-    drawPureGlass(62, 226, 154, 146, 32, { accent: true, bevel: 3.5 });
-    draw3DEmbossedText(ctx, `${HI_MONTHS_APP[dObj.getMonth()]} ${dObj.getFullYear()}`, 139, 254, { font: `800 14px ${FB}`, fontSize: 14, align: 'center', topColor: TH.accentInk, botColor: TH.titleTop, bevelColor: TH.embossBevel, depth: 0.65 });
-    draw3DEmbossedText(ctx, String(dObj.getDate()), 139, 320, { font: `800 68px ${FH}`, fontSize: 68, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.embossBevel, depth: 1.35 });
-    drawPureGlass(80, 334, 118, 26, 13, { bevel: 1.8 });
-    draw3DEmbossedText(ctx, HI_DAYS_APP[dObj.getDay()], 139, 352, { font: `800 13.5px ${FB}`, fontSize: 13.5, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.embossBevel, depth: 0.55 });
+    drawRealGlass(62, 226, 154, 146, 32, { accent: true, thickness: 3.8 });
+    draw3DEmbossedText(ctx, `${HI_MONTHS_APP[dObj.getMonth()]} ${dObj.getFullYear()}`, 139, 254, { font: `800 14px ${FB}`, fontSize: 14, align: 'center', topColor: TH.accentInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 0.65 });
+    draw3DEmbossedText(ctx, String(dObj.getDate()), 139, 320, { font: `800 68px ${FH}`, fontSize: 68, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 1.35 });
+    drawRealGlass(80, 334, 118, 26, 13, { thickness: 1.8 });
+    draw3DEmbossedText(ctx, HI_DAYS_APP[dObj.getDay()], 139, 352, { font: `800 13.5px ${FB}`, fontSize: 13.5, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 0.55 });
 
-    draw3DEmbossedText(ctx, 'आगामी नियत तिथि  •  NEXT HEARING', 232, 252, { font: `800 11.5px ${FB}`, fontSize: 11.5, topColor: TH.accentInk, botColor: TH.titleBot, bevelColor: 'rgba(255,255,255,0.4)', depth: 0.55 });
-    draw3DEmbossedFitText(ctx, t.title || 'Court Case', 232, 290, 424, 28, 16, '800', FH, { topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.embossBevel, depth: 1.05 });
-    drawPureGlass(232, 306, 350, 30, 15, { accent: true, bevel: 2.0 });
-    draw3DEmbossedText(ctx, `⏰ चैंबर उपस्थिति समय: प्रातः ${formatTime12(t.time || '10:30')}`, 248, 326, { font: `800 13.5px ${FB}`, fontSize: 13.5, topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.embossBevel, depth: 0.6 });
-    draw3DEmbossedText(ctx, `📅 ${niceHindiFullDate(t.date)}`, 232, 360, { font: `800 14px ${FB}`, fontSize: 14, topColor: TH.primaryInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.4)', depth: 0.6 });
+    draw3DEmbossedText(ctx, 'आगामी नियत तिथि  •  NEXT HEARING', 232, 252, { font: `800 11.5px ${FB}`, fontSize: 11.5, topColor: TH.accentInk, botColor: TH.titleBot, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.55 });
+    draw3DEmbossedFitText(ctx, t.title || 'Court Case', 232, 290, 424, 28, 16, '800', FH, { topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 1.05 });
+    drawRealGlass(232, 306, 350, 30, 15, { accent: true, thickness: 2.0 });
+    draw3DEmbossedText(ctx, `⏰ चैंबर उपस्थिति समय: प्रातः ${formatTime12(t.time || '10:30')}`, 248, 326, { font: `800 13.5px ${FB}`, fontSize: 13.5, topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 0.6 });
+    draw3DEmbossedText(ctx, `📅 ${niceHindiFullDate(t.date)}`, 232, 360, { font: `800 14px ${FB}`, fontSize: 14, topColor: TH.primaryInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.6 });
 
     drawOfflineQrOnCanvas(ctx, qrLink, W - 190, 228, 128, TH);
     draw3DEmbossedText(ctx, 'SCAN LIVE PORTAL', W - 126, 370, { font: `800 9.5px ${FB}`, fontSize: 9.5, align: 'center', topColor: TH.subInk, botColor: TH.titleTop, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.45 });
@@ -10719,50 +11150,103 @@ function renderPeshiParchiOnCanvas(canvasEl, t, focusClientName = '', targetW = 
       for (let col = 0; col < 2; col++) {
         const [lbl, val] = specs[i + col];
         const bx = col === 0 ? 62 : 464, bw = 374;
-        drawPureGlass(bx, sy, bw, 80, 24, { bevel: 2.4 });
-        draw3DEmbossedText(ctx, lbl, bx + 20, sy + 28, { font: `800 10.5px ${FB}`, fontSize: 10.5, topColor: TH.accentInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.4)', depth: 0.5 });
-        draw3DEmbossedFitText(ctx, val, bx + 20, sy + 60, bw - 38, 19, 12, '800', FH, { topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.embossBevel, depth: 0.8 });
+        drawRealGlass(bx, sy, bw, 80, 24, { thickness: 2.4 });
+        draw3DEmbossedText(ctx, lbl, bx + 20, sy + 28, { font: `800 10.5px ${FB}`, fontSize: 10.5, topColor: TH.accentInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
+        draw3DEmbossedFitText(ctx, val, bx + 20, sy + 60, bw - 38, 19, 12, '800', FH, { topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 0.8 });
       }
       sy += 90;
     }
     if (t.lastOrderSummary) {
-      drawPureGlass(62, sy, W - 124, 52, 22, { accent: true, bevel: 2.2 });
-      draw3DEmbossedText(ctx, '📋 अंतिम आदेश सारांश:', 82, sy + 21, { font: `800 11px ${FB}`, fontSize: 11, topColor: TH.accentInk, botColor: TH.titleTop, bevelColor: 'rgba(255,255,255,0.4)', depth: 0.5 });
-      draw3DEmbossedFitText(ctx, t.lastOrderSummary, 82, sy + 41, W - 164, 14, 10.5, '700', FB, { topColor: TH.primaryInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.4)', depth: 0.5 });
+      drawRealGlass(62, sy, W - 124, 52, 22, { accent: true, thickness: 2.2 });
+      draw3DEmbossedText(ctx, '📋 अंतिम आदेश सारांश:', 82, sy + 21, { font: `800 11px ${FB}`, fontSize: 11, topColor: TH.accentInk, botColor: TH.titleTop, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
+      draw3DEmbossedFitText(ctx, t.lastOrderSummary, 82, sy + 41, W - 164, 14, 10.5, '700', FB, { topColor: TH.primaryInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
       sy += 62;
     }
     drawGlassLine(64, sy + 4, W - 64, sy + 4);
     drawVerticalInstructions(sy + 14);
     drawCommonSignatureAndFooter(Math.max(sy + 132, H - 250));
 
-  } else if (TH.layout === 'executive_split') {
-    // THEME 3 (❄️ सफायर मिस्ट कांच): EXECUTIVE SPLIT TOP-DATE + QR-LEFT HERO + WIDE COURT/CLIENT
-    drawJusticeCrest(98, 100, 34);
-    draw3DEmbossedFitText(ctx, firmTop, 146, 89, 450, 27, 16, '800', FH, { topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.embossBevel, depth: 1.0 });
-    draw3DEmbossedText(ctx, firmSub, 146, 111, { font: `700 10.5px ${FB}`, fontSize: 10.5, topColor: TH.subInk, botColor: TH.accentInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
-    drawPureGlass(146, 122, 240, 24, 12, { accent: true, bevel: 1.8 });
-    draw3DEmbossedText(ctx, `✦ पेशी पर्ची • ${serialId}`, 160, 138, { font: `800 11px ${FB}`, fontSize: 11, topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.embossBevel, depth: 0.55 });
+  } else if (TH.layout === 'sidebar_ticket') {
+    // THEME 2 (🥂 शाही आइवरी कांच): PALACE VERTICAL CUT-GLASS SIDEBAR PILLAR + RIGHT STACKED GLASS BARS
+    drawRealGlass(60, 56, W - 120, 92, 30, { accent: true, thickness: 3.0 });
+    drawJusticeCrest(108, 102, 32);
+    draw3DEmbossedFitText(ctx, firmTop, 156, 93, 520, 27, 16, '800', FH, { topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 1.0 });
+    draw3DEmbossedText(ctx, firmSub, 156, 115, { font: `700 11px ${FB}`, fontSize: 11, topColor: TH.subInk, botColor: TH.accentInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
+    drawRealGlass(W - 196, 88, 120, 28, 14, { thickness: 1.8 });
+    draw3DEmbossedText(ctx, serialId, W - 136, 106, { font: '800 12px monospace', fontSize: 12, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 0.55 });
 
-    drawPureGlass(W - 270, 60, 208, 90, 28, { accent: true, bevel: 3.0 });
-    draw3DEmbossedText(ctx, String(dObj.getDate()), W - 228, 123, { font: `800 58px ${FH}`, fontSize: 58, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.embossBevel, depth: 1.3 });
-    draw3DEmbossedText(ctx, `${HI_MONTHS_APP[dObj.getMonth()]} ${dObj.getFullYear()}`, W - 180, 93, { font: `800 14px ${FB}`, fontSize: 14, topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.embossBevel, depth: 0.65 });
-    drawPureGlass(W - 180, 104, 104, 24, 12, { bevel: 1.6 });
-    draw3DEmbossedText(ctx, HI_DAYS_APP[dObj.getDay()], W - 128, 120, { font: `800 12.5px ${FB}`, fontSize: 12.5, align: 'center', topColor: TH.accentInk, botColor: TH.titleTop, bevelColor: TH.embossBevel, depth: 0.55 });
+    const lx = 60, lw = 214, ly = 164, lh = 568;
+    drawRealGlass(lx, ly, lw, lh, 36, { accent: true, thickness: 3.8 });
+    draw3DEmbossedText(ctx, 'आगामी पेशी तिथि', lx + lw / 2, ly + 36, { font: `800 13.5px ${FB}`, fontSize: 13.5, align: 'center', topColor: TH.accentInk, botColor: TH.titleTop, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.6 });
+
+    drawRealGlass(lx + 32, ly + 52, 150, 150, 75, { thickness: 3.0 });
+    draw3DEmbossedText(ctx, `${HI_MONTHS_APP[dObj.getMonth()]}`, lx + lw / 2, ly + 92, { font: `800 15px ${FB}`, fontSize: 15, align: 'center', topColor: TH.accentInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 0.65 });
+    draw3DEmbossedText(ctx, String(dObj.getDate()), lx + lw / 2, ly + 154, { font: `800 70px ${FH}`, fontSize: 70, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 1.35 });
+    draw3DEmbossedText(ctx, String(dObj.getFullYear()), lx + lw / 2, ly + 180, { font: `800 14px ${FB}`, fontSize: 14, align: 'center', topColor: TH.subInk, botColor: TH.titleTop, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.55 });
+
+    drawRealGlass(lx + 24, ly + 220, lw - 48, 32, 16, { thickness: 2.0 });
+    draw3DEmbossedText(ctx, HI_DAYS_APP[dObj.getDay()], lx + lw / 2, ly + 241, { font: `800 15px ${FB}`, fontSize: 15, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 0.65 });
+
+    drawRealGlass(lx + 18, ly + 266, lw - 36, 54, 20, { thickness: 2.0 });
+    draw3DEmbossedText(ctx, '⏰ चैंबर उपस्थिति समय', lx + lw / 2, ly + 288, { font: `800 11px ${FB}`, fontSize: 11, align: 'center', topColor: TH.subInk, botColor: TH.accentInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
+    draw3DEmbossedText(ctx, `प्रातः ${formatTime12(t.time || '10:30')}`, lx + lw / 2, ly + 310, { font: `800 16px ${FH}`, fontSize: 16, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 0.75 });
+
+    drawGlassLine(lx + 26, ly + 338, lx + lw - 26, ly + 338);
+    drawOfflineQrOnCanvas(ctx, qrLink, lx + (lw - 140) / 2, ly + 360, 140, TH);
+    draw3DEmbossedText(ctx, 'SCAN LIVE CASE PORTAL', lx + lw / 2, ly + 522, { font: `800 10px ${FB}`, fontSize: 10, align: 'center', topColor: TH.accentInk, botColor: TH.titleTop, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
+    draw3DEmbossedText(ctx, '✦ अधिकृत पेशी पर्ची', lx + lw / 2, ly + 548, { font: `800 11.5px ${FB}`, fontSize: 11.5, align: 'center', topColor: TH.subInk, botColor: TH.titleTop, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
+
+    const rx = 290, rw = W - 60 - rx;
+    drawRealGlass(rx, ly, rw, 88, 28, { thickness: 2.8 });
+    draw3DEmbossedText(ctx, 'मुकदमा विवरण  •  OFFICIAL CASE PASS', rx + 20, ly + 28, { font: `800 11px ${FB}`, fontSize: 11, topColor: TH.accentInk, botColor: TH.titleBot, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.55 });
+    draw3DEmbossedFitText(ctx, t.title || 'Court Case', rx + 20, ly + 64, rw - 40, 27, 15, '800', FH, { topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 1.0 });
+
+    let ry = ly + 98;
+    for (const [lbl, val] of specs) {
+      drawRealGlass(rx, ry, rw, 70, 22, { thickness: 2.2 });
+      draw3DEmbossedText(ctx, lbl, rx + 18, ry + 24, { font: `800 10.5px ${FB}`, fontSize: 10.5, topColor: TH.accentInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
+      draw3DEmbossedFitText(ctx, val, rx + 18, ry + 53, rw - 36, 18.5, 11.5, '800', FH, { topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 0.8 });
+      ry += 78.5;
+    }
+
+    let instY = ly + lh + 14;
+    if (t.lastOrderSummary) {
+      drawRealGlass(60, instY, W - 120, 46, 20, { thickness: 2.0 });
+      draw3DEmbossedFitText(ctx, `📋 अंतिम आदेश: ${t.lastOrderSummary}`, 80, instY + 28, W - 160, 14, 10.5, '700', FB, { topColor: TH.primaryInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
+      instY += 54;
+    }
+    drawGlassLine(64, instY + 2, W - 64, instY + 2);
+    drawVerticalInstructions(instY + 12);
+    drawCommonSignatureAndFooter(Math.max(instY + 132, H - 250));
+
+  } else if (TH.layout === 'executive_split') {
+    // THEME 3 (❄️ सफायर क्रिस्टल कांच): SUPREME COURT EXECUTIVE SPLIT + TOP-RIGHT GLASS DATE + QR-LEFT WIDE HERO
+    drawJusticeCrest(98, 100, 34);
+    draw3DEmbossedFitText(ctx, firmTop, 146, 89, 450, 27, 16, '800', FH, { topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 1.0 });
+    draw3DEmbossedText(ctx, firmSub, 146, 111, { font: `700 10.5px ${FB}`, fontSize: 10.5, topColor: TH.subInk, botColor: TH.accentInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
+    drawRealGlass(146, 122, 240, 24, 12, { accent: true, thickness: 1.8 });
+    draw3DEmbossedText(ctx, `✦ पेशी पर्ची • ${serialId}`, 160, 138, { font: `800 11px ${FB}`, fontSize: 11, topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 0.55 });
+
+    drawRealGlass(W - 270, 60, 208, 90, 28, { accent: true, thickness: 3.2 });
+    draw3DEmbossedText(ctx, String(dObj.getDate()), W - 228, 123, { font: `800 58px ${FH}`, fontSize: 58, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 1.3 });
+    draw3DEmbossedText(ctx, `${HI_MONTHS_APP[dObj.getMonth()]} ${dObj.getFullYear()}`, W - 180, 93, { font: `800 14px ${FB}`, fontSize: 14, topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 0.65 });
+    drawRealGlass(W - 180, 104, 104, 24, 12, { thickness: 1.6 });
+    draw3DEmbossedText(ctx, HI_DAYS_APP[dObj.getDay()], W - 128, 120, { font: `800 12.5px ${FB}`, fontSize: 12.5, align: 'center', topColor: TH.accentInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 0.55 });
 
     drawGlassLine(62, 172, W - 62, 172);
 
-    drawPureGlass(62, 186, W - 124, 152, 30, { bevel: 3.0 });
+    drawRealGlass(62, 186, W - 124, 152, 30, { thickness: 3.2 });
     drawOfflineQrOnCanvas(ctx, qrLink, 80, 199, 124, TH);
-    draw3DEmbossedText(ctx, 'मुकदमा शीर्षक  •  CASE TITLE & TIME', 224, 220, { font: `800 11px ${FB}`, fontSize: 11, topColor: TH.accentInk, botColor: TH.titleBot, bevelColor: 'rgba(255,255,255,0.4)', depth: 0.55 });
-    draw3DEmbossedFitText(ctx, t.title || 'Court Case', 224, 256, 594, 30, 17, '800', FH, { topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.embossBevel, depth: 1.05 });
-    drawPureGlass(224, 274, 300, 28, 14, { accent: true, bevel: 1.8 });
-    draw3DEmbossedText(ctx, `⏰ उपस्थिति समय: प्रातः ${formatTime12(t.time || '10:30')}`, 240, 293, { font: `800 13.5px ${FB}`, fontSize: 13.5, topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.embossBevel, depth: 0.6 });
-    draw3DEmbossedText(ctx, `📅 ${niceHindiFullDate(t.date)}`, 224, 325, { font: `800 14px ${FB}`, fontSize: 14, topColor: TH.primaryInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.4)', depth: 0.6 });
+    draw3DEmbossedText(ctx, 'मुकदमा शीर्षक  •  CASE TITLE & TIME', 224, 220, { font: `800 11px ${FB}`, fontSize: 11, topColor: TH.accentInk, botColor: TH.titleBot, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.55 });
+    draw3DEmbossedFitText(ctx, t.title || 'Court Case', 224, 256, 594, 30, 17, '800', FH, { topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 1.05 });
+    drawRealGlass(224, 274, 300, 28, 14, { accent: true, thickness: 1.8 });
+    draw3DEmbossedText(ctx, `⏰ उपस्थिति समय: प्रातः ${formatTime12(t.time || '10:30')}`, 240, 293, { font: `800 13.5px ${FB}`, fontSize: 13.5, topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 0.6 });
+    draw3DEmbossedText(ctx, `📅 ${niceHindiFullDate(t.date)}`, 224, 325, { font: `800 14px ${FB}`, fontSize: 14, topColor: TH.primaryInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.6 });
 
     let sy = 354;
-    drawPureGlass(62, sy, W - 124, 70, 24, { accent: true, bevel: 2.2 });
-    draw3DEmbossedText(ctx, specs[0][0], 82, sy + 24, { font: `800 10.5px ${FB}`, fontSize: 10.5, topColor: TH.accentInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.4)', depth: 0.5 });
-    draw3DEmbossedFitText(ctx, specs[0][1], 82, sy + 53, W - 164, 20.5, 13, '800', FH, { topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.embossBevel, depth: 0.85 });
+    drawRealGlass(62, sy, W - 124, 70, 24, { accent: true, thickness: 2.4 });
+    draw3DEmbossedText(ctx, specs[0][0], 82, sy + 24, { font: `800 10.5px ${FB}`, fontSize: 10.5, topColor: TH.accentInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
+    draw3DEmbossedFitText(ctx, specs[0][1], 82, sy + 53, W - 164, 20.5, 13, '800', FH, { topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 0.85 });
     sy += 80;
 
     const mid4 = [specs[1], specs[2], specs[3], specs[4]];
@@ -10770,21 +11254,21 @@ function renderPeshiParchiOnCanvas(canvasEl, t, focusClientName = '', targetW = 
       for (let col = 0; col < 2; col++) {
         const [lbl, val] = mid4[i + col];
         const bx = col === 0 ? 62 : 464, bw = 374;
-        drawPureGlass(bx, sy, bw, 74, 24, { bevel: 2.2 });
-        draw3DEmbossedText(ctx, lbl, bx + 18, sy + 26, { font: `800 10.5px ${FB}`, fontSize: 10.5, topColor: TH.accentInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.4)', depth: 0.5 });
-        draw3DEmbossedFitText(ctx, val, bx + 18, sy + 56, bw - 36, 18.5, 11.5, '800', FH, { topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.embossBevel, depth: 0.8 });
+        drawRealGlass(bx, sy, bw, 74, 24, { thickness: 2.2 });
+        draw3DEmbossedText(ctx, lbl, bx + 18, sy + 26, { font: `800 10.5px ${FB}`, fontSize: 10.5, topColor: TH.accentInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
+        draw3DEmbossedFitText(ctx, val, bx + 18, sy + 56, bw - 36, 18.5, 11.5, '800', FH, { topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 0.8 });
       }
       sy += 84;
     }
 
-    drawPureGlass(62, sy, W - 124, 68, 24, { accent: true, bevel: 2.2 });
-    draw3DEmbossedText(ctx, specs[5][0], 82, sy + 24, { font: `800 10.5px ${FB}`, fontSize: 10.5, topColor: TH.accentInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.4)', depth: 0.5 });
-    draw3DEmbossedFitText(ctx, specs[5][1], 82, sy + 52, W - 164, 20, 12, '800', FH, { topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.embossBevel, depth: 0.85 });
+    drawRealGlass(62, sy, W - 124, 68, 24, { accent: true, thickness: 2.4 });
+    draw3DEmbossedText(ctx, specs[5][0], 82, sy + 24, { font: `800 10.5px ${FB}`, fontSize: 10.5, topColor: TH.accentInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
+    draw3DEmbossedFitText(ctx, specs[5][1], 82, sy + 52, W - 164, 20, 12, '800', FH, { topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 0.85 });
     sy += 78;
 
     if (t.lastOrderSummary) {
-      drawPureGlass(62, sy, W - 124, 46, 20, { bevel: 1.8 });
-      draw3DEmbossedFitText(ctx, `📋 अंतिम आदेश: ${t.lastOrderSummary}`, 80, sy + 28, W - 160, 14, 10.5, '700', FB, { topColor: TH.primaryInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.4)', depth: 0.5 });
+      drawRealGlass(62, sy, W - 124, 46, 20, { thickness: 1.8 });
+      draw3DEmbossedFitText(ctx, `📋 अंतिम आदेश: ${t.lastOrderSummary}`, 80, sy + 28, W - 160, 14, 10.5, '700', FB, { topColor: TH.primaryInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
       sy += 54;
     }
     drawGlassLine(64, sy + 3, W - 64, sy + 3);
@@ -10792,46 +11276,45 @@ function renderPeshiParchiOnCanvas(canvasEl, t, focusClientName = '', targetW = 
     drawCommonSignatureAndFooter(Math.max(sy + 130, H - 250));
 
   } else if (TH.layout === 'bento_modern') {
-    // THEME 4 (🌿 जेड पर्ल क्रिस्टल): MODERN ASYMMETRIC BENTO GRID + HORIZONTAL RIBBON + 3-COL INSTRUCTIONS
+    // THEME 4 (🌿 जेड क्रिस्टल कांच): MODERN ROYAL BENTO GLASS + HORIZONTAL RIBBON + 3-COL GLASS INSTRUCTION TILES
     drawJusticeCrest(92, 92, 30);
-    draw3DEmbossedFitText(ctx, firmTop, 136, 86, 530, 26, 16, '800', FH, { topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.embossBevel, depth: 1.0 });
+    draw3DEmbossedFitText(ctx, firmTop, 136, 86, 530, 26, 16, '800', FH, { topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 1.0 });
     draw3DEmbossedText(ctx, firmSub, 136, 107, { font: `700 10.5px ${FB}`, fontSize: 10.5, topColor: TH.subInk, botColor: TH.accentInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
-    drawPureGlass(W - 186, 74, 124, 30, 15, { accent: true, bevel: 2.0 });
-    draw3DEmbossedText(ctx, serialId, W - 124, 94, { font: '800 12.5px monospace', fontSize: 12.5, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.embossBevel, depth: 0.55 });
+    drawRealGlass(W - 186, 74, 124, 30, 15, { accent: true, thickness: 2.0 });
+    draw3DEmbossedText(ctx, serialId, W - 124, 94, { font: '800 12.5px monospace', fontSize: 12.5, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 0.55 });
 
-    // Full-Width Horizontal Date & QR Ribbon
-    drawPureGlass(62, 136, W - 124, 138, 36, { accent: true, bevel: 3.5 });
-    drawPureGlass(76, 150, 122, 110, 30, { bevel: 2.2 });
-    draw3DEmbossedText(ctx, String(dObj.getDate()), 137, 228, { font: `800 72px ${FH}`, fontSize: 72, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.embossBevel, depth: 1.35 });
+    drawRealGlass(62, 136, W - 124, 138, 36, { accent: true, thickness: 3.6 });
+    drawRealGlass(76, 150, 122, 110, 30, { thickness: 2.2 });
+    draw3DEmbossedText(ctx, String(dObj.getDate()), 137, 228, { font: `800 72px ${FH}`, fontSize: 72, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 1.35 });
 
     draw3DEmbossedText(ctx, '✦ अधिकृत पेशी पर्ची • NEXT HEARING DATE', 214, 172, { font: `800 11px ${FB}`, fontSize: 11, topColor: TH.accentInk, botColor: TH.titleBot, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.55 });
-    draw3DEmbossedText(ctx, niceHindiFullDate(t.date), 214, 205, { font: `800 21px ${FH}`, fontSize: 21, topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.embossBevel, depth: 0.95 });
-    drawPureGlass(214, 220, 286, 32, 16, { bevel: 1.8 });
-    draw3DEmbossedText(ctx, `⏰ चैंबर समय: प्रातः ${formatTime12(t.time || '10:30')}`, 232, 241, { font: `800 14px ${FB}`, fontSize: 14, topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.embossBevel, depth: 0.6 });
+    draw3DEmbossedText(ctx, niceHindiFullDate(t.date), 214, 205, { font: `800 21px ${FH}`, fontSize: 21, topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 0.95 });
+    drawRealGlass(214, 220, 286, 32, 16, { thickness: 1.8 });
+    draw3DEmbossedText(ctx, `⏰ चैंबर समय: प्रातः ${formatTime12(t.time || '10:30')}`, 232, 241, { font: `800 14px ${FB}`, fontSize: 14, topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 0.6 });
     drawOfflineQrOnCanvas(ctx, qrLink, W - 190, 147, 116, TH);
 
-    drawPureGlass(62, 290, W - 124, 74, 28, { bevel: 2.6 });
+    drawRealGlass(62, 290, W - 124, 74, 28, { thickness: 2.8 });
     draw3DEmbossedText(ctx, 'मुकदमा शीर्षक (CASE TITLE)', W / 2, 314, { font: `800 10.5px ${FB}`, fontSize: 10.5, align: 'center', topColor: TH.accentInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
-    draw3DEmbossedFitText(ctx, t.title || 'Court Case', W / 2, 347, W - 160, 28, 16, '800', FH, { align: 'center', topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.embossBevel, depth: 1.05 });
+    draw3DEmbossedFitText(ctx, t.title || 'Court Case', W / 2, 347, W - 160, 28, 16, '800', FH, { align: 'center', topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 1.05 });
 
     const bentoRows = [[specs[0], specs[1], 0.58], [specs[2], specs[4], 0.62], [specs[3], specs[5], 0.48]];
     let sy = 380;
     const totalW = W - 124, gap = 12;
     for (const [leftS, rightS, ratio] of bentoRows) {
       const w1 = Math.round((totalW - gap) * ratio), w2 = totalW - gap - w1;
-      drawPureGlass(62, sy, w1, 82, 26, { bevel: 2.2 });
-      draw3DEmbossedText(ctx, leftS[0], 80, sy + 28, { font: `800 10.5px ${FB}`, fontSize: 10.5, topColor: TH.accentInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.4)', depth: 0.5 });
-      draw3DEmbossedFitText(ctx, leftS[1], 80, sy + 61, w1 - 36, 19, 11.5, '800', FH, { topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.embossBevel, depth: 0.8 });
+      drawRealGlass(62, sy, w1, 82, 26, { thickness: 2.2 });
+      draw3DEmbossedText(ctx, leftS[0], 80, sy + 28, { font: `800 10.5px ${FB}`, fontSize: 10.5, topColor: TH.accentInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
+      draw3DEmbossedFitText(ctx, leftS[1], 80, sy + 61, w1 - 36, 19, 11.5, '800', FH, { topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 0.8 });
 
-      drawPureGlass(62 + w1 + gap, sy, w2, 82, 26, { accent: true, bevel: 2.2 });
-      draw3DEmbossedText(ctx, rightS[0], 62 + w1 + gap + 18, sy + 28, { font: `800 10.5px ${FB}`, fontSize: 10.5, topColor: TH.accentInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.4)', depth: 0.5 });
-      draw3DEmbossedFitText(ctx, rightS[1], 62 + w1 + gap + 18, sy + 61, w2 - 34, 19, 11.5, '800', FH, { topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.embossBevel, depth: 0.8 });
+      drawRealGlass(62 + w1 + gap, sy, w2, 82, 26, { accent: true, thickness: 2.2 });
+      draw3DEmbossedText(ctx, rightS[0], 62 + w1 + gap + 18, sy + 28, { font: `800 10.5px ${FB}`, fontSize: 10.5, topColor: TH.accentInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
+      draw3DEmbossedFitText(ctx, rightS[1], 62 + w1 + gap + 18, sy + 61, w2 - 34, 19, 11.5, '800', FH, { topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 0.8 });
       sy += 92;
     }
 
     if (t.lastOrderSummary) {
-      drawPureGlass(62, sy, totalW, 50, 20, { bevel: 1.8 });
-      draw3DEmbossedFitText(ctx, `📋 अंतिम आदेश: ${t.lastOrderSummary}`, 82, sy + 30, totalW - 40, 14, 10.5, '700', FB, { topColor: TH.primaryInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.4)', depth: 0.5 });
+      drawRealGlass(62, sy, totalW, 50, 20, { thickness: 1.8 });
+      draw3DEmbossedFitText(ctx, `📋 अंतिम आदेश: ${t.lastOrderSummary}`, 82, sy + 30, totalW - 40, 14, 10.5, '700', FB, { topColor: TH.primaryInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
       sy += 60;
     }
 
@@ -10843,44 +11326,44 @@ function renderPeshiParchiOnCanvas(canvasEl, t, focusClientName = '', targetW = 
     ];
     shortInsts.forEach(([hd, l1, l2], idx) => {
       const ix = 62 + idx * (icW + 9);
-      drawPureGlass(ix, sy + 8, icW, 88, 22, { bevel: 2.2 });
-      draw3DEmbossedText(ctx, hd, ix + icW / 2, sy + 34, { font: `800 12.5px ${FH}`, fontSize: 12.5, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.embossBevel, depth: 0.65 });
-      draw3DEmbossedText(ctx, l1, ix + icW / 2, sy + 57, { font: `700 11px ${FB}`, fontSize: 11, align: 'center', topColor: TH.primaryInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.4)', depth: 0.4 });
-      draw3DEmbossedText(ctx, l2, ix + icW / 2, sy + 75, { font: `700 11px ${FB}`, fontSize: 11, align: 'center', topColor: TH.primaryInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.4)', depth: 0.4 });
+      drawRealGlass(ix, sy + 8, icW, 88, 22, { thickness: 2.2 });
+      draw3DEmbossedText(ctx, hd, ix + icW / 2, sy + 34, { font: `800 12.5px ${FH}`, fontSize: 12.5, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 0.65 });
+      draw3DEmbossedText(ctx, l1, ix + icW / 2, sy + 57, { font: `700 11px ${FB}`, fontSize: 11, align: 'center', topColor: TH.primaryInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.4 });
+      draw3DEmbossedText(ctx, l2, ix + icW / 2, sy + 75, { font: `700 11px ${FB}`, fontSize: 11, align: 'center', topColor: TH.primaryInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.4 });
     });
 
     drawCommonSignatureAndFooter(Math.max(sy + 110, H - 250));
 
   } else {
-    // THEME 5 (🌸 सैंडलवुड रोज़ कांच): HERITAGE CERTIFICATE + CENTER MEDALLION + UNIFIED ETCHED GLASS TABLE
+    // THEME 5 (🌸 रोज़ क्वार्ट्ज़ कांच): HERITAGE JUDICIAL CERTIFICATE + FLOATING CENTER MEDALLION + SINGLE ETCHED GLASS SHEET
     drawJusticeCrest(100, 102, 35);
     drawOfflineQrOnCanvas(ctx, qrLink, W - 160, 56, 96, TH);
 
-    draw3DEmbossedFitText(ctx, firmTop, W / 2 - 6, 90, 476, 27, 15, '800', FH, { align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.embossBevel, depth: 1.0 });
+    draw3DEmbossedFitText(ctx, firmTop, W / 2 - 6, 90, 476, 27, 15, '800', FH, { align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 1.0 });
     draw3DEmbossedText(ctx, firmSub, W / 2 - 6, 112, { font: `700 10.5px ${FB}`, fontSize: 10.5, align: 'center', topColor: TH.subInk, botColor: TH.accentInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.45 });
-    drawPureGlass(W / 2 - 138, 124, 264, 25, 12.5, { accent: true, bevel: 1.8 });
-    draw3DEmbossedText(ctx, `✦ अधिकृत पेशी पर्ची  •  ${serialId}`, W / 2 - 6, 141, { font: `800 11px ${FB}`, fontSize: 11, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.embossBevel, depth: 0.55 });
+    drawRealGlass(W / 2 - 138, 124, 264, 25, 12.5, { accent: true, thickness: 1.8 });
+    draw3DEmbossedText(ctx, `✦ अधिकृत पेशी पर्ची  •  ${serialId}`, W / 2 - 6, 141, { font: `800 11px ${FB}`, fontSize: 11, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 0.55 });
 
     drawGlassLine(64, 166, W - 64, 166);
 
-    drawPureGlass(64, 214, 258, 74, 26, { bevel: 2.2 });
-    draw3DEmbossedText(ctx, '⏰ चैंबर उपस्थिति समय', 193, 241, { font: `800 11px ${FB}`, fontSize: 11, align: 'center', topColor: TH.accentInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.4)', depth: 0.5 });
-    draw3DEmbossedText(ctx, `प्रातः ${formatTime12(t.time || '10:30')}`, 193, 269, { font: `800 18.5px ${FH}`, fontSize: 18.5, align: 'center', topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.embossBevel, depth: 0.8 });
+    drawRealGlass(64, 214, 258, 74, 26, { thickness: 2.2 });
+    draw3DEmbossedText(ctx, '⏰ चैंबर उपस्थिति समय', 193, 241, { font: `800 11px ${FB}`, fontSize: 11, align: 'center', topColor: TH.accentInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
+    draw3DEmbossedText(ctx, `प्रातः ${formatTime12(t.time || '10:30')}`, 193, 269, { font: `800 18.5px ${FH}`, fontSize: 18.5, align: 'center', topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 0.8 });
 
-    drawPureGlass(W - 322, 214, 258, 74, 26, { bevel: 2.2 });
-    draw3DEmbossedText(ctx, '⚖️ वर्तमान स्तर (STAGE)', W - 193, 241, { font: `800 11px ${FB}`, fontSize: 11, align: 'center', topColor: TH.accentInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.4)', depth: 0.5 });
-    draw3DEmbossedFitText(ctx, t.stage || 'पेशी / सुनवाई', W - 193, 269, 224, 17.5, 11, '800', FH, { align: 'center', topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.embossBevel, depth: 0.8 });
+    drawRealGlass(W - 322, 214, 258, 74, 26, { thickness: 2.2 });
+    draw3DEmbossedText(ctx, '⚖️ वर्तमान स्तर (STAGE)', W - 193, 241, { font: `800 11px ${FB}`, fontSize: 11, align: 'center', topColor: TH.accentInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
+    draw3DEmbossedFitText(ctx, t.stage || 'पेशी / सुनवाई', W - 193, 269, 224, 17.5, 11, '800', FH, { align: 'center', topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 0.8 });
 
-    drawPureGlass(W / 2 - 85, 180, 170, 148, 74, { accent: true, bevel: 3.8 });
-    draw3DEmbossedText(ctx, `${HI_MONTHS_APP[dObj.getMonth()]} ${dObj.getFullYear()}`, W / 2, 214, { font: `800 13px ${FB}`, fontSize: 13, align: 'center', topColor: TH.accentInk, botColor: TH.titleTop, bevelColor: TH.embossBevel, depth: 0.6 });
-    draw3DEmbossedText(ctx, String(dObj.getDate()), W / 2, 278, { font: `800 68px ${FH}`, fontSize: 68, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.embossBevel, depth: 1.35 });
-    draw3DEmbossedText(ctx, HI_DAYS_APP[dObj.getDay()], W / 2, 309, { font: `800 14px ${FB}`, fontSize: 14, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.embossBevel, depth: 0.65 });
+    drawRealGlass(W / 2 - 85, 180, 170, 148, 74, { accent: true, thickness: 4.0 });
+    draw3DEmbossedText(ctx, `${HI_MONTHS_APP[dObj.getMonth()]} ${dObj.getFullYear()}`, W / 2, 214, { font: `800 13px ${FB}`, fontSize: 13, align: 'center', topColor: TH.accentInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 0.6 });
+    draw3DEmbossedText(ctx, String(dObj.getDate()), W / 2, 278, { font: `800 68px ${FH}`, fontSize: 68, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 1.35 });
+    draw3DEmbossedText(ctx, HI_DAYS_APP[dObj.getDay()], W / 2, 309, { font: `800 14px ${FB}`, fontSize: 14, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 0.65 });
 
-    drawPureGlass(64, 344, W - 128, 64, 26, { accent: true, bevel: 2.5 });
-    draw3DEmbossedFitText(ctx, t.title || 'Court Case', W / 2, 384, W - 164, 27, 15, '800', FH, { align: 'center', topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.embossBevel, depth: 1.0 });
+    drawRealGlass(64, 344, W - 128, 64, 26, { accent: true, thickness: 2.6 });
+    draw3DEmbossedFitText(ctx, t.title || 'Court Case', W / 2, 384, W - 164, 27, 15, '800', FH, { align: 'center', topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 1.0 });
 
     const tx = 64, ty = 422, tw = W - 128, th = 258;
-    drawPureGlass(tx, ty, tw, th, 30, { bevel: 2.6 });
+    drawRealGlass(tx, ty, tw, th, 30, { thickness: 2.8 });
     drawGlassLine(W / 2, ty + 14, W / 2, ty + th - 14);
     drawGlassLine(tx + 18, ty + 86, tx + tw - 18, ty + 86);
     drawGlassLine(tx + 18, ty + 172, tx + tw - 18, ty + 172);
@@ -10888,14 +11371,14 @@ function renderPeshiParchiOnCanvas(canvasEl, t, focusClientName = '', targetW = 
     for (let i = 0; i < specs.length; i++) {
       const r = Math.floor(i / 2), c = i % 2;
       const cx = c === 0 ? tx + 22 : W / 2 + 22, cy = ty + r * 86, cw = tw / 2 - 42;
-      draw3DEmbossedText(ctx, specs[i][0], cx, cy + 30, { font: `800 10.5px ${FB}`, fontSize: 10.5, topColor: TH.accentInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.4)', depth: 0.5 });
-      draw3DEmbossedFitText(ctx, specs[i][1], cx, cy + 62, cw, 18.5, 11.5, '800', FH, { topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.embossBevel, depth: 0.8 });
+      draw3DEmbossedText(ctx, specs[i][0], cx, cy + 30, { font: `800 10.5px ${FB}`, fontSize: 10.5, topColor: TH.accentInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
+      draw3DEmbossedFitText(ctx, specs[i][1], cx, cy + 62, cw, 18.5, 11.5, '800', FH, { topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 0.8 });
     }
 
     let sy = ty + th + 12;
     if (t.lastOrderSummary) {
-      drawPureGlass(64, sy, tw, 46, 20, { bevel: 1.8 });
-      draw3DEmbossedFitText(ctx, `📋 अंतिम आदेश: ${t.lastOrderSummary}`, 84, sy + 28, tw - 40, 14, 10.5, '700', FB, { topColor: TH.primaryInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.4)', depth: 0.5 });
+      drawRealGlass(64, sy, tw, 46, 20, { thickness: 1.8 });
+      draw3DEmbossedFitText(ctx, `📋 अंतिम आदेश: ${t.lastOrderSummary}`, 84, sy + 28, tw - 40, 14, 10.5, '700', FB, { topColor: TH.primaryInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
       sy += 54;
     }
     drawGlassLine(64, sy + 3, W - 64, sy + 3);
@@ -10907,14 +11390,10 @@ function renderPeshiParchiOnCanvas(canvasEl, t, focusClientName = '', targetW = 
   return true;
 }
 
-// ZERO-CRASH ASYNC BLOB EXPORT ENGINE (NEVER ALLOCATES 30MB BASE64 STRINGS!)
 async function buildPeshiParchiExportBlob(t, focusClientName = '', qualityOverride = null) {
   const q = qualityOverride || settings.parchiQuality || 'hd';
-  const th = PARCHI_GLASS_THEMES[settings.parchiTheme] || PARCHI_GLASS_THEMES.ivory_champagne;
+  const th = PARCHI_GLASS_THEMES[settings.parchiTheme] || PARCHI_GLASS_THEMES.pure_crystal;
   await ensureParchiFontsLoaded(settings.parchiFont || th.defaultFont || 'royal_judicial');
-
-  // WhatsApp Crystal HD: 1500x2000 (3M px — WhatsApp's exact HD sweet spot, <12MB RAM, ZERO crash on 2GB RAM phones!)
-  // Print Master 4K: 2250x3000 (6.75M px — Razor sharp A6/A4 print & WhatsApp Document)
   const dims = (q === '4k') ? [[2250, 3000], [1800, 2400], [1500, 2000]] : [[1500, 2000], [1200, 1600]];
   const offCv = document.createElement('canvas');
   for (const [tw, thPx] of dims) {
@@ -10926,7 +11405,6 @@ async function buildPeshiParchiExportBlob(t, focusClientName = '', qualityOverri
         else resolve(null);
       });
       if (blob && blob.size > 1000) {
-        // Release GPU backing immediately!
         offCv.width = 1; offCv.height = 1;
         return blob;
       }
@@ -10939,13 +11417,11 @@ function setParchiTheme(themeKey) {
   if (!PARCHI_GLASS_THEMES[themeKey]) return;
   hapticTap(8);
   settings.parchiTheme = themeKey;
-  if (PARCHI_GLASS_THEMES[themeKey].defaultFont) {
-    settings.parchiFont = PARCHI_GLASS_THEMES[themeKey].defaultFont;
-  }
+  if (PARCHI_GLASS_THEMES[themeKey].defaultFont) settings.parchiFont = PARCHI_GLASS_THEMES[themeKey].defaultFont;
   storeSet('sarthi_v3_settings', settings);
   syncParchiStudioControls();
   renderPeshiParchiTabsAndPreview();
-  showToast(`✨ थीम व लेआउट: ${PARCHI_GLASS_THEMES[themeKey].nameHi}`);
+  showToast(`✨ थीम व रॉयल लेआउट: ${PARCHI_GLASS_THEMES[themeKey].nameHi}`);
 }
 
 function setParchiFont(fontKey) {
@@ -10955,7 +11431,7 @@ function setParchiFont(fontKey) {
   storeSet('sarthi_v3_settings', settings);
   syncParchiStudioControls();
   renderPeshiParchiTabsAndPreview();
-  showToast(`🖋 फॉंट: ${PARCHI_SPECIAL_FONTS[fontKey].label}`);
+  showToast(`🖋 रॉयल फॉंट: ${PARCHI_SPECIAL_FONTS[fontKey].label}`);
 }
 
 function setParchiQuality(q) {
@@ -10967,10 +11443,9 @@ function setParchiQuality(q) {
 }
 
 function syncParchiStudioControls() {
-  const tk = PARCHI_GLASS_THEMES[settings.parchiTheme] ? settings.parchiTheme : 'ivory_champagne';
+  const tk = PARCHI_GLASS_THEMES[settings.parchiTheme] ? settings.parchiTheme : 'pure_crystal';
   const fk = PARCHI_SPECIAL_FONTS[settings.parchiFont] ? settings.parchiFont : (PARCHI_GLASS_THEMES[tk].defaultFont || 'royal_judicial');
   const q = settings.parchiQuality === '4k' ? '4k' : 'hd';
-
   document.querySelectorAll('#ppThemeRail .pp-theme-pill').forEach(b => b.classList.toggle('active', b.getAttribute('data-pt') === tk));
   document.querySelectorAll('#ppFontRail .pp-font-pill').forEach(b => b.classList.toggle('active', b.getAttribute('data-pf') === fk));
   const nmEl = document.getElementById('ppActiveThemeName');
@@ -10981,7 +11456,7 @@ function syncParchiStudioControls() {
   if (qLine) {
     qLine.textContent = q === '4k'
       ? '💎 Print Master 4K (2250×3000 PNG) — प्रिंट व WhatsApp Document के लिए अल्ट्रा-शार्प'
-      : '⚡ WhatsApp Crystal HD (1500×2000 PNG) — हल्के फोन पर भी तुरंत खुलती है व WhatsApp पर 100% चमकदार!';
+      : '⚡ WhatsApp Crystal HD (1500×2000 PNG) — हर मोबाइल पर तुरंत खुलती है व असली कांच की तरह चमकती है!';
   }
 }
 
@@ -11100,10 +11575,10 @@ function getLivePortalLinkForCase(t, autoOpenParchi = false) {
   const pFlag = autoOpenParchi ? '&parchi=1' : '';
   if (t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
     const pf = clientPortfolios[t.portfolioKey];
-    return `${base}client.html?v=49&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
+    return `${base}client.html?v=50&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
   }
   if (t.clientGistId && t.channelId && t.encKey) {
-    return `${base}client.html?v=49&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
+    return `${base}client.html?v=50&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
   }
   if (t.clientShareUrl) return t.clientShareUrl;
   return '';
@@ -11895,6 +12370,7 @@ async function restoreFromGoogleDriveNow() {
     if (Array.isArray(obj.trashBin)) { trashBin = obj.trashBin; storeSet('asr_v25_trash', trashBin); }
     if (Array.isArray(obj.visitorLeads)) { visitorLeads = obj.visitorLeads; storeSet('asr_v41_leads', visitorLeads); }
     if (Array.isArray(obj.feePromises)) { feePromises = obj.feePromises; storeSet('asr_v43_promises', feePromises); }
+    if (Array.isArray(obj.deletedStatsIds)) { obj.deletedStatsIds.forEach(x => deletedStatsIds.add(x)); storeSet('asr_v50_deleted_stats', [...deletedStatsIds]); }
     if (Array.isArray(obj.permanentAuditLog)) { mergePermanentAuditLogs(obj.permanentAuditLog); }
     if (!isIndependentChamber() && Array.isArray(obj.associates)) { associates = obj.associates; storeSet('asr_v27_associates', associates); }
     if (obj.landConfig) settings.landConfig = { ...settings.landConfig, ...obj.landConfig };
@@ -14453,7 +14929,13 @@ function bootAsrSmartJunior() {
       }
     }, 90000);
   });
-  safeBootStep('independentWhiteLabel', () => {
+  safeBootStep('markPrincipalDeviceForPortal', () => {
+    if (!isSharedAssociateMode()) {
+      try { localStorage.setItem('asr_v50_principal_device', JSON.stringify({ isPrincipal: true, advName: getActiveAdvName(), at: Date.now() })); } catch (e) {}
+    }
+  });
+  safeBootStep('restoreSavedNavOnBoot', restoreSavedNavOnBoot);
+    safeBootStep('independentWhiteLabel', () => {
     if (isIndependentChamber()) {
       const _subTxt = document.getElementById('brandSubText');
       if (_subTxt) _subTxt.textContent = settings.vcRole || `${getActiveAdvName()} • स्वतंत्र चैंबर`;
