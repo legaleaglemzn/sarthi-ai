@@ -188,12 +188,19 @@ if (!['arctic', 'champagne', 'midnight', 'quantum', 'nebula'].includes(settings.
 const _v50FontMig = { yatra: 'royal_serif', eczar: 'tiro_court', modak: 'mukta_executive', amita: 'tiro_court', kalam: 'laila_regal', rajdhani: 'rajdhani_pro', rozha: 'rozha_imperial', gotu: 'gotu_palace', laila: 'laila_regal', khand: 'khand_swiss', poppins: 'noto_crystal' };
 if (_v50FontMig[settings.fontFamily]) settings.fontFamily = _v50FontMig[settings.fontFamily];
 if (!settings.fontFamily || !['royal_serif','tiro_court','rozha_imperial','mukta_executive','hind_chambers','rajdhani_pro','gotu_palace','laila_regal','khand_swiss','noto_crystal'].includes(settings.fontFamily)) settings.fontFamily = 'royal_serif';
-const _v50PtMig = { pure_white: 'pure_crystal', ice_sky: 'sapphire_mist', mint_pearl: 'emerald_glass', rose_blush: 'rose_alabaster' };
-if (_v50PtMig[settings.parchiTheme]) settings.parchiTheme = _v50PtMig[settings.parchiTheme];
-if (!settings.parchiTheme || !['pure_crystal','ivory_champagne','sapphire_mist','emerald_glass','rose_alabaster'].includes(settings.parchiTheme)) settings.parchiTheme = 'pure_crystal';
-if (settings.parchiFont === 'soft_pearl') settings.parchiFont = 'palace_silk';
-if (!settings.parchiFont || !['royal_judicial','heritage_serif','palace_silk','apple_crystal','swiss_exec'].includes(settings.parchiFont)) settings.parchiFont = 'royal_judicial';
-if (!settings.parchiQuality || !['hd','4k'].includes(settings.parchiQuality)) settings.parchiQuality = 'hd';
+const _v51PtMig = {
+  pure_white: 'supreme_emboss', pure_crystal: 'supreme_emboss',
+  ivory_champagne: 'heritage_gold',
+  ice_sky: 'minimal_swiss', sapphire_mist: 'minimal_swiss',
+  mint_pearl: 'chambers_emerald', emerald_glass: 'chambers_emerald',
+  rose_blush: 'executive_charcoal', rose_alabaster: 'executive_charcoal'
+};
+if (_v51PtMig[settings.parchiTheme]) settings.parchiTheme = _v51PtMig[settings.parchiTheme];
+if (!settings.parchiTheme || !['supreme_emboss','executive_charcoal','heritage_gold','chambers_emerald','minimal_swiss'].includes(settings.parchiTheme)) settings.parchiTheme = 'supreme_emboss';
+const _v51PfMig = { royal_judicial: 'judicial_serif', heritage_serif: 'gazette_classic', palace_silk: 'formal_devanagari', soft_pearl: 'formal_devanagari', apple_crystal: 'executive_sans', swiss_exec: 'precision_pro' };
+if (_v51PfMig[settings.parchiFont]) settings.parchiFont = _v51PfMig[settings.parchiFont];
+if (!settings.parchiFont || !['judicial_serif','gazette_classic','formal_devanagari','executive_sans','precision_pro'].includes(settings.parchiFont)) settings.parchiFont = 'judicial_serif';
+if (!settings.parchiQuality || !['hd','4k','8k'].includes(settings.parchiQuality)) settings.parchiQuality = 'hd';
 if (typeof settings.smartTyping !== 'boolean') settings.smartTyping = true;
 if (typeof settings.waWebhookUrl !== 'string') settings.waWebhookUrl = '';
 if (!settings.aiDepth || !['fast','pro'].includes(settings.aiDepth)) settings.aiDepth = 'pro';
@@ -670,121 +677,187 @@ const MAJOR_BARE_ACTS = [
     id: 'bns_2023', cat: 'criminal',
     en: 'Bharatiya Nyaya Sanhita (BNS), 2023', hi: 'भारतीय न्याय संहिता, 2023 (Act No. 45 of 2023)',
     pdfUrl: 'https://www.indiacode.nic.in/bitstream/123456789/20062/1/a2023-45.pdf',
-    rulesName: 'BNS Official Notification & Commencement Rules (2024)',
-    rulesUrl: 'https://www.mha.gov.in/sites/default/files/250883_english_01042024.pdf'
+    altPdfUrl: 'https://www.mha.gov.in/sites/default/files/250883_english_01042024.pdf',
+    indiaCodeUrl: 'https://www.indiacode.nic.in/handle/123456789/20062',
+    ikUrl: 'https://indiankanoon.org/search/?formInput=Bharatiya+Nyaya+Sanhita+2023',
+    rulesName: 'BNS Official Gazette Notification (MHA)',
+    rulesUrl: 'https://www.mha.gov.in/sites/default/files/250883_english_01042024.pdf',
+    altRulesUrl: 'https://www.indiacode.nic.in/handle/123456789/20062'
   },
   {
     id: 'bnss_2023', cat: 'criminal',
     en: 'Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023', hi: 'भारतीय नागरिक सुरक्षा संहिता, 2023 (Act No. 46 of 2023)',
     pdfUrl: 'https://www.indiacode.nic.in/bitstream/123456789/20099/3/aa2023-46.pdf',
-    rulesName: 'General Rules (Criminal) & BNSS e-Summons / Audio-Video Rules (UP)',
-    rulesUrl: 'https://www.allahabadhighcourt.in/rules/GeneralRulesCriminal.pdf'
+    altPdfUrl: 'https://www.mha.gov.in/sites/default/files/250884_2_english_01042024.pdf',
+    indiaCodeUrl: 'https://www.indiacode.nic.in/handle/123456789/20099',
+    ikUrl: 'https://indiankanoon.org/search/?formInput=Bharatiya+Nagarik+Suraksha+Sanhita+2023',
+    rulesName: 'General Rules (Criminal), Allahabad High Court',
+    rulesUrl: 'https://www.allahabadhighcourt.in/rules/GeneralRulesCriminal.pdf',
+    altRulesUrl: 'https://www.allahabadhighcourt.in/rules/rules.html'
   },
   {
     id: 'bsa_2023', cat: 'criminal',
     en: 'Bharatiya Sakshya Adhiniyam (BSA), 2023', hi: 'भारतीय साक्ष्य अधिनियम, 2023 (Act No. 47 of 2023)',
     pdfUrl: 'https://www.indiacode.nic.in/bitstream/123456789/20063/1/aa2023-47.pdf',
-    rulesName: 'BSA Schedule (Sec. 63(4) Electronic Evidence Certificate Format)',
-    rulesUrl: 'https://www.mha.gov.in/sites/default/files/250882_english_01042024.pdf'
+    altPdfUrl: 'https://www.mha.gov.in/sites/default/files/250882_english_01042024.pdf',
+    indiaCodeUrl: 'https://www.indiacode.nic.in/handle/123456789/20063',
+    ikUrl: 'https://indiankanoon.org/search/?formInput=Bharatiya+Sakshya+Adhiniyam+2023',
+    rulesName: 'BSA Schedule & Sec. 63(4) Certificate (Official Gazette)',
+    rulesUrl: 'https://www.mha.gov.in/sites/default/files/250882_english_01042024.pdf',
+    altRulesUrl: 'https://www.indiacode.nic.in/handle/123456789/20063'
   },
   {
     id: 'ipc_1860', cat: 'criminal',
     en: 'Indian Penal Code (IPC), 1860', hi: 'भारतीय दंड संहिता, 1860 (Act No. 45 of 1860)',
     pdfUrl: 'https://www.indiacode.nic.in/bitstream/123456789/2263/1/A1860-45.pdf',
+    altPdfUrl: 'https://legislative.gov.in/sites/default/files/A1860-45.pdf',
+    indiaCodeUrl: 'https://www.indiacode.nic.in/handle/123456789/2263',
+    ikUrl: 'https://indiankanoon.org/doc/1569253/',
     rulesName: '', rulesUrl: ''
   },
   {
     id: 'crpc_1973', cat: 'criminal',
     en: 'Code of Criminal Procedure (CrPC), 1973', hi: 'दंड प्रक्रिया संहिता, 1973 (Act No. 2 of 1974)',
     pdfUrl: 'https://www.indiacode.nic.in/bitstream/123456789/16225/1/a1974-02.pdf',
+    altPdfUrl: 'https://www.indiacode.nic.in/bitstream/123456789/15272/1/the_code_of_criminal_procedure%2C_1973.pdf',
+    indiaCodeUrl: 'https://www.indiacode.nic.in/handle/123456789/16225',
+    ikUrl: 'https://indiankanoon.org/doc/445276/',
     rulesName: 'General Rules (Criminal), Allahabad High Court',
-    rulesUrl: 'https://www.allahabadhighcourt.in/rules/GeneralRulesCriminal.pdf'
+    rulesUrl: 'https://www.allahabadhighcourt.in/rules/GeneralRulesCriminal.pdf',
+    altRulesUrl: 'https://www.allahabadhighcourt.in/rules/rules.html'
   },
   {
     id: 'iea_1872', cat: 'criminal',
     en: 'Indian Evidence Act, 1872', hi: 'भारतीय साक्ष्य अधिनियम, 1872 (Act No. 1 of 1872)',
     pdfUrl: 'https://www.indiacode.nic.in/bitstream/123456789/15351/1/iea_1872.pdf',
+    altPdfUrl: 'https://www.indiacode.nic.in/bitstream/123456789/2188/1/A1872-01.pdf',
+    indiaCodeUrl: 'https://www.indiacode.nic.in/handle/123456789/2188',
+    ikUrl: 'https://indiankanoon.org/doc/1953529/',
     rulesName: '', rulesUrl: ''
   },
   {
     id: 'cpc_1908', cat: 'civil',
     en: 'Code of Civil Procedure (CPC), 1908', hi: 'सिविल प्रक्रिया संहिता, 1908 (Act No. 5 of 1908)',
     pdfUrl: 'https://www.indiacode.nic.in/bitstream/123456789/2191/1/A1908-05.pdf',
+    altPdfUrl: 'https://www.indiacode.nic.in/bitstream/123456789/13813/1/the_code_of_civil_procedure%2C_1908.pdf',
+    indiaCodeUrl: 'https://www.indiacode.nic.in/handle/123456789/2191',
+    ikUrl: 'https://indiankanoon.org/doc/161831507/',
     rulesName: 'General Rules (Civil), Allahabad High Court (नियमावली)',
-    rulesUrl: 'https://www.allahabadhighcourt.in/rules/GeneralRulesCivil.pdf'
+    rulesUrl: 'https://www.allahabadhighcourt.in/rules/GeneralRulesCivil.pdf',
+    altRulesUrl: 'https://www.allahabadhighcourt.in/rules/rules.html'
   },
   {
     id: 'tpa_1882', cat: 'civil',
     en: 'Transfer of Property Act (TPA), 1882', hi: 'संपत्ति अंतरण अधिनियम, 1882',
     pdfUrl: 'https://www.indiacode.nic.in/bitstream/123456789/2338/1/A1882-04.pdf',
+    altPdfUrl: 'https://legislative.gov.in/sites/default/files/A1882-04.pdf',
+    indiaCodeUrl: 'https://www.indiacode.nic.in/handle/123456789/2338',
+    ikUrl: 'https://indiankanoon.org/doc/515323/',
     rulesName: 'Registration Act, 1908 (संबंधित पंजीकरण अधिनियम)',
-    rulesUrl: 'https://www.indiacode.nic.in/bitstream/123456789/15937/1/the_registration_act%2C1908.pdf'
+    rulesUrl: 'https://www.indiacode.nic.in/bitstream/123456789/15937/1/the_registration_act%2C1908.pdf',
+    altRulesUrl: 'https://www.indiacode.nic.in/handle/123456789/15937'
   },
   {
     id: 'sra_1963', cat: 'civil',
     en: 'Specific Relief Act (SRA), 1963', hi: 'विनिर्दिष्ट अनुतोष अधिनियम, 1963',
     pdfUrl: 'https://www.indiacode.nic.in/bitstream/123456789/1583/1/A1963-47.pdf',
+    altPdfUrl: 'https://legislative.gov.in/sites/default/files/A1963-47.pdf',
+    indiaCodeUrl: 'https://www.indiacode.nic.in/handle/123456789/1583',
+    ikUrl: 'https://indiankanoon.org/doc/1671917/',
     rulesName: '', rulesUrl: ''
   },
   {
     id: 'ica_1872', cat: 'civil',
     en: 'Indian Contract Act, 1872', hi: 'भारतीय संविदा अधिनियम, 1872',
     pdfUrl: 'https://www.indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf',
+    altPdfUrl: 'https://legislative.gov.in/sites/default/files/A1872-09.pdf',
+    indiaCodeUrl: 'https://www.indiacode.nic.in/handle/123456789/2187',
+    ikUrl: 'https://indiankanoon.org/doc/171398/',
     rulesName: '', rulesUrl: ''
   },
   {
     id: 'lim_1963', cat: 'civil',
     en: 'Limitation Act, 1963', hi: 'परिसीमा अधिनियम, 1963 (अनुसूची सहित)',
     pdfUrl: 'https://www.indiacode.nic.in/bitstream/123456789/1565/1/a1963-36.pdf',
+    altPdfUrl: 'https://legislative.gov.in/sites/default/files/A1963-36.pdf',
+    indiaCodeUrl: 'https://www.indiacode.nic.in/handle/123456789/1565',
+    ikUrl: 'https://indiankanoon.org/doc/1317393/',
     rulesName: '', rulesUrl: ''
   },
   {
     id: 'hma_1955', cat: 'civil',
     en: 'Hindu Marriage Act, 1955', hi: 'हिंदू विवाह अधिनियम, 1955',
     pdfUrl: 'https://www.indiacode.nic.in/bitstream/123456789/1560/1/A1955-25.pdf',
+    altPdfUrl: 'https://legislative.gov.in/sites/default/files/A1955-25.pdf',
+    indiaCodeUrl: 'https://www.indiacode.nic.in/handle/123456789/1560',
+    ikUrl: 'https://indiankanoon.org/doc/590166/',
     rulesName: 'Family Courts Act, 1984 (कुटुंब न्यायालय अधिनियम)',
-    rulesUrl: 'https://www.indiacode.nic.in/bitstream/123456789/1832/1/A1984-66.pdf'
+    rulesUrl: 'https://www.indiacode.nic.in/bitstream/123456789/1832/1/A1984-66.pdf',
+    altRulesUrl: 'https://www.indiacode.nic.in/handle/123456789/1832'
   },
   {
     id: 'ni_1881', cat: 'special',
     en: 'Negotiable Instruments Act, 1881', hi: 'परक्राम्य लिखत अधिनियम, 1881 (धारा 138 चेक बाउंस)',
     pdfUrl: 'https://www.indiacode.nic.in/bitstream/123456789/2189/1/A1881-26.pdf',
+    altPdfUrl: 'https://legislative.gov.in/sites/default/files/A1881-26.pdf',
+    indiaCodeUrl: 'https://www.indiacode.nic.in/handle/123456789/2189',
+    ikUrl: 'https://indiankanoon.org/doc/1132672/',
     rulesName: '', rulesUrl: ''
   },
   {
     id: 'ndps_1985', cat: 'special',
     en: 'NDPS Act, 1985', hi: 'स्वापक औषधि एवं मनःप्रभावी पदार्थ अधिनियम, 1985',
     pdfUrl: 'https://www.indiacode.nic.in/bitstream/123456789/18974/1/narcotic-drugs-and-psychotropic-substances-act-1985.pdf',
+    altPdfUrl: 'https://www.indiacode.nic.in/bitstream/123456789/1791/1/A1985-61.pdf',
+    indiaCodeUrl: 'https://www.indiacode.nic.in/handle/123456789/1791',
+    ikUrl: 'https://indiankanoon.org/doc/1727139/',
     rulesName: 'NDPS (Seizure, Storage, Sampling & Disposal) Rules, 2022',
-    rulesUrl: 'https://www.indiacode.nic.in/handle/123456789/1791'
+    rulesUrl: 'https://dor.gov.in/sites/default/files/NDPS%20%28Seizure%2C%20Storage%2C%20Sampling%20and%20Disposal%29%20Rules%2C%202022.pdf',
+    altRulesUrl: 'https://www.indiacode.nic.in/handle/123456789/1791'
   },
   {
     id: 'arms_1959', cat: 'special',
     en: 'Arms Act, 1959', hi: 'आयुध अधिनियम, 1959',
     pdfUrl: 'https://www.indiacode.nic.in/bitstream/123456789/10486/1/arms_act_1959.pdf',
+    altPdfUrl: 'https://www.indiacode.nic.in/bitstream/123456789/1398/1/A1959-54.pdf',
+    indiaCodeUrl: 'https://www.indiacode.nic.in/handle/123456789/1398',
+    ikUrl: 'https://indiankanoon.org/doc/1934415/',
     rulesName: 'Arms Rules, 2016 (आयुध नियमावली, 2016)',
-    rulesUrl: 'https://www.mha.gov.in/sites/default/files/ArmsRules2016_0.pdf'
+    rulesUrl: 'https://www.mha.gov.in/sites/default/files/ArmsRules2016_0.pdf',
+    altRulesUrl: 'https://www.indiacode.nic.in/handle/123456789/1398'
   },
   {
     id: 'dv_2005', cat: 'special',
     en: 'Domestic Violence Act, 2005', hi: 'घरेलू हिंसा से महिला संरक्षण अधिनियम, 2005',
     pdfUrl: 'https://www.indiacode.nic.in/bitstream/123456789/15436/1/protection_of_women_from_domestic_violence_act%2C_2005.pdf',
+    altPdfUrl: 'https://www.indiacode.nic.in/bitstream/123456789/2021/1/A2005-43.pdf',
+    indiaCodeUrl: 'https://www.indiacode.nic.in/handle/123456789/2021',
+    ikUrl: 'https://indiankanoon.org/doc/542601/',
     rulesName: 'PWDV Rules, 2006 (घरेलू हिंसा संरक्षण नियमावली, 2006)',
-    rulesUrl: 'https://wcd.nic.in/sites/default/files/wdvact.pdf'
+    rulesUrl: 'https://www.indiacode.nic.in/bitstream/123456789/15436/1/protection_of_women_from_domestic_violence_act%2C_2005.pdf',
+    altRulesUrl: 'https://indiankanoon.org/search/?formInput=Protection+of+Women+from+Domestic+Violence+Rules+2006'
   },
   {
     id: 'mv_1988', cat: 'special',
     en: 'Motor Vehicles Act, 1988', hi: 'मोटर यान अधिनियम, 1988',
     pdfUrl: 'https://www.indiacode.nic.in/bitstream/123456789/9460/1/a1988-59.pdf',
+    altPdfUrl: 'https://www.indiacode.nic.in/bitstream/123456789/1798/1/A1988-59.pdf',
+    indiaCodeUrl: 'https://www.indiacode.nic.in/handle/123456789/1798',
+    ikUrl: 'https://indiankanoon.org/doc/785258/',
     rulesName: 'Central Motor Vehicles Rules, 1989 (केंद्रीय मोटर यान नियमावली)',
-    rulesUrl: 'https://morth.nic.in/sites/default/files/CMVR_1989.pdf'
+    rulesUrl: 'https://parivahan.gov.in/parivahan/sites/default/files/NOTIFICATION%26ADVISORY/CMVR%201989.pdf',
+    altRulesUrl: 'https://indiankanoon.org/search/?formInput=Central+Motor+Vehicles+Rules+1989'
   },
   {
     id: 'uprc_2006', cat: 'special',
     en: 'UP Revenue Code, 2006', hi: 'उत्तर प्रदेश राजस्व संहिता, 2006',
     pdfUrl: 'https://www.indiacode.nic.in/bitstream/123456789/19244/1/up_revenue_code_2006.pdf',
+    altPdfUrl: 'https://bor.up.nic.in/pdfs/UP_Revenue_Code_2006.pdf',
+    indiaCodeUrl: 'https://www.indiacode.nic.in/handle/123456789/19244',
+    ikUrl: 'https://indiankanoon.org/search/?formInput=Uttar+Pradesh+Revenue+Code+2006',
     rulesName: 'UP Revenue Code Rules, 2016 (उ.प्र. राजस्व संहिता नियमावली, 2016)',
-    rulesUrl: 'https://bor.up.nic.in/pdfs/UP_Revenue_Code_Rules_2016.pdf'
+    rulesUrl: 'https://bor.up.nic.in/pdfs/UP_Revenue_Code_Rules_2016.pdf',
+    altRulesUrl: 'https://indiankanoon.org/search/?formInput=Uttar+Pradesh+Revenue+Code+Rules+2016'
   }
 ];
 
@@ -1170,24 +1243,24 @@ function updateLiveSectionConvPreview(inputId, previewId) {
 
 // ==================== 6. 3D TILT + THEMES + FONT + EXIT GUARD ====================
 const THEME_META = {
-  quantum:   { label: 'Ivory Pearl — Sunrise Peach & Lavender Glass', bar: '#E5E0FA' },
-  arctic:    { label: 'Rose Quartz — Cute Sakura & Lilac Glass', bar: '#FCE0EC' },
-  champagne: { label: 'Mint Sorbet — Pastel Mint & Cream Glass', bar: '#D5F5EA' },
-  midnight:  { label: 'Sky Macaron — Baby Sky & Cloud Lilac Glass', bar: '#D5E8FF' },
-  nebula:    { label: 'Peach Blossom — Apricot & Rose Gold Glass', bar: '#FDE5D4' }
+  quantum:   { label: 'Classic Ivory — Chambers Standard', bar: '#E5E0FA' },
+  arctic:    { label: 'Burgundy Tint — Senior Counsel', bar: '#FCE0EC' },
+  champagne: { label: 'Sage Parchment — Judicial Ledger', bar: '#D5F5EA' },
+  midnight:  { label: 'Courtroom Blue — High Court Edition', bar: '#D5E8FF' },
+  nebula:    { label: 'Warm Sandstone — Legal Archive', bar: '#FDE5D4' }
 };
 
 const FONT_META = {
-  royal_serif:     { label: 'Royal Judicial Serif (सुप्रीम कोर्ट सेरिफ़)', css: "'Noto Serif Devanagari', 'Cinzel', Georgia, serif",          head: "'Cinzel', 'Noto Serif Devanagari', serif",               canvas: "'Noto Serif Devanagari', 'Cinzel', serif" },
-  tiro_court:      { label: 'Tiro Heritage Court (शाही न्यायिक गज़ट)',   css: "'Tiro Devanagari Hindi', 'Playfair Display', Georgia, serif", head: "'Playfair Display', 'Tiro Devanagari Hindi', serif",     canvas: "'Tiro Devanagari Hindi', 'Playfair Display', serif" },
-  rozha_imperial:  { label: 'Rozha Imperial (शाही हाईकोर्ट)',            css: "'Noto Serif Devanagari', 'Cormorant Garamond', serif",        head: "'Rozha One', 'Cormorant Garamond', serif",               canvas: "'Rozha One', 'Cormorant Garamond', serif" },
-  mukta_executive: { label: 'Mukta Executive (क्रिस्टल मॉडर्न)',         css: "'Mukta', 'Plus Jakarta Sans', sans-serif",                    head: "'Plus Jakarta Sans', 'Mukta', sans-serif",               canvas: "'Mukta', 'Plus Jakarta Sans', sans-serif" },
-  hind_chambers:   { label: 'Hind Sovereign (चैंबर प्रोफ़ेशनल)',          css: "'Hind', 'Sora', sans-serif",                                  head: "'Sora', 'Hind', sans-serif",                             canvas: "'Hind', 'Sora', sans-serif" },
-  rajdhani_pro:    { label: 'Rajdhani Precision (शार्प जियोमेट्रिक)',     css: "'Rajdhani', 'Noto Sans Devanagari', sans-serif",              head: "'Rajdhani', 'Noto Sans Devanagari', sans-serif",         canvas: "'Rajdhani', 'Noto Sans Devanagari', sans-serif" },
-  gotu_palace:     { label: 'Gotu Palace Silk (स्लिम रॉयल शैली)',        css: "'Gotu', 'Cormorant Garamond', serif",                         head: "'Cormorant Garamond', 'Gotu', serif",                    canvas: "'Gotu', 'Cormorant Garamond', serif" },
-  laila_regal:     { label: 'Laila Regal (क्लासिक कर्व सेरिफ़)',         css: "'Laila', 'Lora', serif",                                      head: "'Lora', 'Laila', serif",                                 canvas: "'Laila', 'Lora', serif" },
-  khand_swiss:     { label: 'Khand Swiss Pro (टॉल स्विज़ प्रो)',         css: "'Khand', 'Space Grotesk', sans-serif",                        head: "'Khand', 'Space Grotesk', sans-serif",                   canvas: "'Khand', 'Space Grotesk', sans-serif" },
-  noto_crystal:    { label: 'Noto Crystal Clean (अल्ट्रा-क्लियर)',       css: "'Noto Sans Devanagari', 'Poppins', sans-serif",               head: "'Poppins', 'Noto Sans Devanagari', sans-serif",          canvas: "'Noto Sans Devanagari', 'Poppins', sans-serif" }
+  royal_serif:     { label: 'Judicial Serif (न्यायालय मानक सेरिफ़)',      css: "'Noto Serif Devanagari', 'Cinzel', Georgia, serif",          head: "'Cinzel', 'Noto Serif Devanagari', serif",               canvas: "'Noto Serif Devanagari', 'Cinzel', serif" },
+  tiro_court:      { label: 'Tiro Gazette (आधिकारिक गज़ट शैली)',         css: "'Tiro Devanagari Hindi', 'Playfair Display', Georgia, serif", head: "'Playfair Display', 'Tiro Devanagari Hindi', serif",     canvas: "'Tiro Devanagari Hindi', 'Playfair Display', serif" },
+  rozha_imperial:  { label: 'High Court Classic (उच्च न्यायालय शीर्षक)',  css: "'Noto Serif Devanagari', 'Cormorant Garamond', serif",        head: "'Rozha One', 'Cormorant Garamond', serif",               canvas: "'Rozha One', 'Cormorant Garamond', serif" },
+  mukta_executive: { label: 'Mukta Executive (आधुनिक स्पष्ट अक्षर)',      css: "'Mukta', 'Plus Jakarta Sans', sans-serif",                    head: "'Plus Jakarta Sans', 'Mukta', sans-serif",               canvas: "'Mukta', 'Plus Jakarta Sans', sans-serif" },
+  hind_chambers:   { label: 'Hind Chambers (चैंबर प्रोफ़ेशनल)',           css: "'Hind', 'Sora', sans-serif",                                  head: "'Sora', 'Hind', sans-serif",                             canvas: "'Hind', 'Sora', sans-serif" },
+  rajdhani_pro:    { label: 'Rajdhani Precision (सटीक ज्यामितीय शैली)',   css: "'Rajdhani', 'Noto Sans Devanagari', sans-serif",              head: "'Rajdhani', 'Noto Sans Devanagari', sans-serif",         canvas: "'Rajdhani', 'Noto Sans Devanagari', sans-serif" },
+  gotu_palace:     { label: 'Gotu Formal (औपचारिक देवनागरी)',            css: "'Gotu', 'Cormorant Garamond', serif",                         head: "'Cormorant Garamond', 'Gotu', serif",                    canvas: "'Gotu', 'Cormorant Garamond', serif" },
+  laila_regal:     { label: 'Laila Classic (क्लासिक दस्तावेज़ शैली)',     css: "'Laila', 'Lora', serif",                                      head: "'Lora', 'Laila', serif",                                 canvas: "'Laila', 'Lora', serif" },
+  khand_swiss:     { label: 'Khand Condensed (स्पष्ट संक्षिप्त शीर्षक)',  css: "'Khand', 'Space Grotesk', sans-serif",                        head: "'Khand', 'Space Grotesk', sans-serif",                   canvas: "'Khand', 'Space Grotesk', sans-serif" },
+  noto_crystal:    { label: 'Noto Standard (यूनिकोड मानक स्पष्ट)',        css: "'Noto Sans Devanagari', 'Poppins', sans-serif",               head: "'Poppins', 'Noto Sans Devanagari', sans-serif",          canvas: "'Noto Sans Devanagari', 'Poppins', sans-serif" }
 };
 
 // ==================== STRICT INDEPENDENT ADVOCATE WHITE-LABELING HELPERS ====================
@@ -1543,7 +1616,7 @@ function stayInApp() { document.getElementById('exitConfirmModal')?.classList.re
 function confirmExitApp() { allowRealExit = true; document.getElementById('exitConfirmModal')?.classList.remove('open'); try { history.go(-2); } catch (e) {} setTimeout(() => window.close(), 150); }
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 50;
+const RUNNING_APP_VERSION = 51;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -2711,7 +2784,7 @@ async function rebuildClientShareLink() {
     const selIds = getSelectedPortfolioCaseIds(t);
     if (isCloudConfigured() && pf && pf.gistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=50&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      url = `${base}client.html?v=51&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portal (${selIds.length} मुकदमे एक जगह):</b> क्लाइंट को एक ही लिंक में अपने सभी <b>${selIds.length} चुने हुए मुकदमे</b> (तारीख, धारा, थाना, अपराध सं. व फीस सहित) लाइव दिखेंगे।</div>`;
     } else {
       const items = [];
@@ -2728,7 +2801,7 @@ async function rebuildClientShareLink() {
     const pCnt = getCasePartiesList(t).length;
     if (isCloudConfigured() && t.clientGistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=50&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      url = `${base}client.html?v=51&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>`;
     } else {
       const payload = await buildClientCaseItem(t);
@@ -2872,7 +2945,7 @@ function renderPortfolioManagerList() {
     const validCases = pf.caseIds.map(id => tasks.find(x => x.id === Number(id))).filter(Boolean);
     if (!validCases.length) return '';
     const firstId = validCases[0].id;
-    const liveUrl = pf.gistId ? `${base}client.html?v=50&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
+    const liveUrl = pf.gistId ? `${base}client.html?v=51&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
     return `<div class="item-card today" style="padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
         <b>${escapeHtml(pf.label || validCases[0].person || validCases[0].title)}</b>
@@ -4500,20 +4573,20 @@ async function forceRefreshAppCache() {
       await Promise.all(regs.map(r => r.unregister()));
     }
   } catch (e) {}
-  setTimeout(() => { location.replace(location.pathname + '?v=50&r=' + Date.now()); }, 250);
+  setTimeout(() => { location.replace(location.pathname + '?v=51&r=' + Date.now()); }, 250);
 }
 
-// SELF-HEALING CHAT SHEET UPGRADER (v41 — ANDROID IME-SAFE, ZERO VANISHING MESSAGES!)
+// SELF-HEALING CHAT SHEET UPGRADER (v51 — ZERO DOUBLE-FIRE, 100% VISIBLE USER QUESTIONS + DIRECT MIC!)
 function ensureV35ChatSheetDOM() {
   const bg = document.getElementById('chatSheetBg');
-  if (!bg || bg.dataset.v50Upgraded === '1') return;
-  bg.dataset.v50Upgraded = '1';
+  if (!bg || bg.dataset.v51Upgraded === '1') return;
+  bg.dataset.v51Upgraded = '1';
   bg.innerHTML = `
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.05rem;">ASR Smart Junior AI <span class="v35-ver-pill">v50 PRO</span></div>
-        <div style="font-size:0.73rem; color:var(--primary); font-weight:700;">Gemini 2.5 Pro / Flash • Groq • OpenRouter</div>
+        <div style="font-weight:800; font-size:1.05rem;">ASR Smart Junior AI <span class="v35-ver-pill">v51</span></div>
+        <div style="font-size:0.73rem; color:var(--primary); font-weight:700;">Chamber Intelligence • Gemini • Groq • OpenRouter</div>
       </div>
       <div style="display:flex; gap:5px; align-items:center;">
         <button type="button" class="btn btn-soft btn-sm" style="min-height:30px; padding:3px 9px; font-size:0.73rem;" onclick="clearChatHistory()">Clear</button>
@@ -4531,22 +4604,21 @@ function ensureV35ChatSheetDOM() {
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test</button>
       </div>
     </div>
-    <!-- INLINE 1-CLICK API KEY MANAGER RIGHT INSIDE AI CHAT! -->
     <div class="ai-key-drawer" id="aiInlineKeyDrawer">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;">
-        <b style="font-size:0.86rem; color:var(--primary);">🔑 रियल Gemini Pro / Groq / OpenRouter API Keys बदलें</b>
+        <b style="font-size:0.86rem; color:var(--primary);">🔑 Google Gemini / Groq / OpenRouter API Keys प्रबंधन</b>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.72rem;" onclick="toggleInlineAiKeyDrawer(false)">✕ बंद</button>
       </div>
       <div style="font-size:0.76rem; color:var(--muted); margin-bottom:8px; line-height:1.45;">
-        100% फ्री रियल Gemini Key 30 सेकंड में पाने हेतु: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--primary); font-weight:800;">aistudio.google.com/apikey ↗</a> &nbsp;|&nbsp;
-        Groq (Llama-3.3-70B): <a href="https://console.groq.com/keys" target="_blank" rel="noopener" style="color:var(--primary); font-weight:800;">console.groq.com ↗</a> &nbsp;|&nbsp;
-        OpenRouter (DeepSeek R1): <a href="https://openrouter.ai/keys" target="_blank" rel="noopener" style="color:var(--primary); font-weight:800;">openrouter.ai ↗</a>
+        फ्री Gemini Key: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--primary); font-weight:800;">aistudio.google.com/apikey ↗</a> &nbsp;|&nbsp;
+        Groq Key: <a href="https://console.groq.com/keys" target="_blank" rel="noopener" style="color:var(--primary); font-weight:800;">console.groq.com ↗</a> &nbsp;|&nbsp;
+        OpenRouter: <a href="https://openrouter.ai/keys" target="_blank" rel="noopener" style="color:var(--primary); font-weight:800;">openrouter.ai ↗</a>
       </div>
-      <label style="margin-bottom:3px; font-size:0.77rem;">1. Google Gemini API Key (AIzaSy... — सबसे स्मार्ट Gemini 2.5 Pro/Flash):</label>
+      <label style="margin-bottom:3px; font-size:0.77rem;">1. Google Gemini API Key (AIzaSy...):</label>
       <input type="password" id="inlineGeminiKey" placeholder="AIzaSy... यहाँ पेस्ट करें" style="margin-bottom:7px; padding:8px 10px; font-size:0.85rem;" />
       <div class="row" style="gap:7px;">
         <div>
-          <label style="margin-bottom:3px; font-size:0.77rem;">2. Groq API Key (gsk_... अल्ट्रा-फास्ट):</label>
+          <label style="margin-bottom:3px; font-size:0.77rem;">2. Groq API Key (gsk_... बैकअप):</label>
           <input type="password" id="inlineGroqKey" placeholder="gsk_... (वैकल्पिक)" style="margin-bottom:7px; padding:8px 10px; font-size:0.84rem;" />
         </div>
         <div>
@@ -4571,11 +4643,11 @@ function ensureV35ChatSheetDOM() {
         <button type="button" class="chip" onclick="quickChat('115(2), 352, 351(2), 109 BNS')">BNS→IPC</button>
       </div>
       <div class="chat-form-row">
-        <button type="button" class="omni-btn omni-mic" style="border:1px solid var(--border); background:var(--surface-soft);" id="sheetMicBtn" onclick="toggleVoiceRecorder('sheet')" title="Voice Command">${SVG.mic}</button>
-        <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="कानूनी रणनीति, जिरह सवाल, ड्राफ्ट या केस आदेश सीधे लिखें..."></textarea>
+        <button type="button" class="omni-btn omni-mic" style="border:1px solid var(--border); background:var(--surface-soft);" id="sheetMicBtn" onclick="toggleVoiceRecorder('sheet')" title="सीधे बोलें (Direct Mic)">${SVG.mic}</button>
+        <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="किसी क्लाइंट के केस, तारीखें, पैसा या कानूनी सवाल बोलें या लिखें..."></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v50 PRO तैयार है — असली Gemini 2.5 Pro/Flash + चैंबर मेमोरी सक्रिय।</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v51 AI तैयार है — चैंबर डेटाबेस (हिंदी/English) + डायरेक्ट माइक + क्लाउड AI सक्रिय।</div>
     </div>
   </div>`;
 
@@ -4589,13 +4661,16 @@ function ensureV35ChatSheetDOM() {
     };
     inp.addEventListener('input', syncDraft);
     inp.addEventListener('change', syncDraft);
-    inp.addEventListener('compositionupdate', (e) => { if (e.data) _liveChatDraft = inp.value || e.data; });
     inp.addEventListener('compositionend', syncDraft);
-    inp.addEventListener('beforeinput', (e) => { if (e.inputType === 'insertLineBreak') { e.preventDefault(); setTimeout(() => sendFromSheet(), 10); } });
-    inp.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.keyCode === 13) && !e.shiftKey) { e.preventDefault(); setTimeout(() => sendFromSheet(), 10); } });
+    inp.addEventListener('keydown', (e) => {
+      if (e.isComposing) return;
+      if ((e.key === 'Enter' || e.keyCode === 13) && !e.shiftKey) {
+        e.preventDefault();
+        sendFromSheet();
+      }
+    });
   }
   if (sendBtn) {
-    sendBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); sendFromSheet(); });
     sendBtn.addEventListener('click', (e) => { e.preventDefault(); sendFromSheet(); });
   }
 }
@@ -4769,7 +4844,7 @@ async function runAiQuickSelfTest() {
 
   chatHistory.push({ role: 'user', html: '🧪 Test AI System', plain: 'Test AI System' });
   const report = [
-    `<b>🧪 ASR Smart Junior v50 लाइव जाँच रिपोर्ट:</b>`,
+    `<b>🧪 ASR Smart Junior v51 लाइव जाँच रिपोर्ट:</b>`,
     `• Local Chamber Engine: <b style="color:var(--ok);">✔ सक्रिय (${tasks.length} केस, ${feeLedger.length} फीस खाते, ${expenseLedger.length} एक्सपेंस, ${cashbook.length} कैशबुक)</b>`,
     `• BNS→IPC & BNSS→CrPC One-Way Engine: <b style="color:var(--ok);">✔ सक्रिय (${SECTION_CONVERTER.length} धाराएँ)</b>`,
     `• Google Gemini Key: ${hasG ? `<b style="color:var(--ok);">✔ सेव है (${escapeHtml(getActiveGoogleModel())})</b>` : `<b style="color:var(--danger);">✖ खाली (Settings → AI Key में डालें)</b>`}`,
@@ -4788,7 +4863,7 @@ async function runAiQuickSelfTest() {
   chatHistory.push({ role: 'bot', html: report.join('<br>'), plain: 'AI Self-Test Report' });
   storeSet('sarthi_v3_chat', chatHistory);
   renderChatHistory();
-  if (st) st.textContent = 'जाँच पूर्ण (v50).';
+  if (st) st.textContent = 'जाँच पूर्ण (v51).';
 }
 
 // ==================== 11B. ULTRA-SMOOTH INSTANT JUMP-TO-TOP SEARCH ENGINE (ZERO BUTTON NEEDED!) ====================
@@ -4808,38 +4883,94 @@ function highlightMatchHtml(text, rawQuery) {
   } catch (e) { return safe; }
 }
 
+// ==================== v51 HINDI (DEVANAGARI) <-> ENGLISH PHONETIC MATCHING ENGINE ====================
+function devanagariToLatin(input) {
+  const s = String(input || '');
+  if (!/[ऀ-ॿ]/.test(s)) return s.toLowerCase();
+  const cons = {
+    'क':'k','ख':'kh','ग':'g','घ':'gh','ङ':'n','च':'ch','छ':'chh','ज':'j','झ':'jh','ञ':'n',
+    'ट':'t','ठ':'th','ड':'d','ढ':'dh','ण':'n','त':'t','थ':'th','द':'d','ध':'dh','न':'n',
+    'प':'p','फ':'ph','ब':'b','भ':'bh','म':'m','य':'y','र':'r','ल':'l','व':'v','श':'sh','ष':'sh','स':'s','ह':'h',
+    'क़':'q','ख़':'kh','ग़':'g','ज़':'z','ड़':'r','ढ़':'rh','फ़':'f','ळ':'l'
+  };
+  const indepVow = { 'अ':'a','आ':'aa','इ':'i','ई':'ee','उ':'u','ऊ':'oo','ऋ':'ri','ए':'e','ऐ':'ai','ओ':'o','औ':'au','ऑ':'o','ॲ':'a' };
+  const matra = { 'ा':'a','ि':'i','ी':'i','ु':'u','ू':'u','ृ':'ri','े':'e','ै':'ai','ो':'o','ौ':'au','ॉ':'o','ॅ':'a' };
+  const nuktaMap = { 'क':'क़','ख':'ख़','ग':'ग़','ज':'ज़','ड':'ड़','ढ':'ढ़','फ':'फ़' };
+  const chars = Array.from(s);
+  let out = '';
+  for (let i = 0; i < chars.length; i++) {
+    let ch = chars[i];
+    if (chars[i + 1] === '़' && nuktaMap[ch]) { ch = nuktaMap[ch]; i++; }
+    if (cons[ch]) {
+      out += cons[ch];
+      const next = chars[i + 1] || '';
+      if (next === '्') { i++; }
+      else if (matra[next]) { out += matra[next]; i++; }
+      else if (next && /[ऀ-ॿ]/.test(next) && next !== 'ं' && next !== 'ँ' && next !== 'ः') { out += 'a'; }
+      else if (next === 'ं' || next === 'ँ') { out += 'an'; i++; }
+    } else if (indepVow[ch]) { out += indepVow[ch]; }
+    else if (matra[ch]) { out += matra[ch]; }
+    else if (ch === 'ं' || ch === 'ँ') { out += 'n'; }
+    else if (ch === 'ः') { out += 'h'; }
+    else if (ch === '्' || ch === '़') { /* skip */ }
+    else { out += ch.toLowerCase(); }
+  }
+  return out;
+}
+
+function normalizePhoneticWord(w) {
+  let x = devanagariToLatin(String(w || '')).toLowerCase().replace(/[^a-z0-9]/g, '');
+  if (!x) return '';
+  x = x.replace(/aa+/g, 'a').replace(/ee+|ii+/g, 'i').replace(/oo+|uu+/g, 'u')
+       .replace(/ph/g, 'f').replace(/w/g, 'v').replace(/sh/g, 's').replace(/z/g, 'j')
+       .replace(/q/g, 'k').replace(/c(?=[eiy])/g, 's').replace(/c/g, 'k').replace(/([a-z])+/g, '$1');
+  if (x.length > 3 && x.endsWith('a')) x = x.slice(0, -1);
+  return x;
+}
+
+function textMatchesQueryToken(haystackClean, haystackPhonWords, rawToken) {
+  const tk = cleanSearchTokenStr(rawToken);
+  if (!tk) return false;
+  if (haystackClean.includes(tk)) return true;
+  const lat = devanagariToLatin(tk).replace(/[^a-z0-9]/g, '');
+  if (lat.length >= 2 && haystackClean.includes(lat)) return true;
+  const ph = normalizePhoneticWord(tk);
+  if (ph.length >= 2) {
+    for (const hw of haystackPhonWords) {
+      if (!hw) continue;
+      if (hw === ph || (ph.length >= 3 && (hw.startsWith(ph) || hw.includes(ph)))) return true;
+    }
+  }
+  return false;
+}
+
+function getPhoneticWords(str) {
+  return cleanSearchTokenStr(str).split(' ').map(normalizePhoneticWord).filter(Boolean);
+}
+
 function scoreTaskSearch(t, rawQuery) {
   const qClean = cleanSearchTokenStr(rawQuery);
   if (!qClean) return 0;
   const tokens = qClean.split(' ').filter(Boolean);
   if (!tokens.length) return 0;
-
-  const title = cleanSearchTokenStr(t.title);
-  const person = cleanSearchTokenStr(t.person);
-  const coParties = cleanSearchTokenStr(t.coParties);
+  const title = cleanSearchTokenStr(t.title), person = cleanSearchTokenStr(t.person), coParties = cleanSearchTokenStr(t.coParties);
   const coPhones = Array.isArray(t.coPartyContacts) ? cleanSearchTokenStr(t.coPartyContacts.map(x => `${x.name || ''} ${x.phone || ''}`).join(' ')) : '';
-  const caseNo = cleanSearchTokenStr(t.caseNo);
-  const court = cleanSearchTokenStr(t.court);
-  const section = cleanSearchTokenStr(t.section);
-  const ps = cleanSearchTokenStr(t.policeStation);
-  const crimeNo = cleanSearchTokenStr(t.crimeNo);
-  const phone = cleanSearchTokenStr(t.phone);
-  const stage = cleanSearchTokenStr(t.stage);
+  const caseNo = cleanSearchTokenStr(t.caseNo), court = cleanSearchTokenStr(t.court), section = cleanSearchTokenStr(t.section);
+  const ps = cleanSearchTokenStr(t.policeStation), crimeNo = cleanSearchTokenStr(t.crimeNo), phone = cleanSearchTokenStr(t.phone), stage = cleanSearchTokenStr(t.stage);
   const combined = `${title} ${person} ${coParties} ${coPhones} ${caseNo} ${court} ${section} ${ps} ${crimeNo} ${phone} ${stage}`;
+  const phonWords = getPhoneticWords(combined);
+  if (!tokens.every(tok => textMatchesQueryToken(combined, phonWords, tok))) return 0;
 
-  if (!tokens.every(tok => combined.includes(tok))) return 0;
-
-  let score = 15;
-  // Exact & Prefix Jump-to-Top Boost (first letter punch immediately jumps matching cases to #1!)
-  if (caseNo === qClean || title === qClean) score += 200;
-  else if (title.startsWith(qClean) || caseNo.startsWith(qClean)) score += 130;
-  else if (person.startsWith(qClean) || section.startsWith(qClean)) score += 105;
-  else if (title.split(' ').some(w => w.startsWith(qClean))) score += 85;
-  else if (title.includes(qClean)) score += 65;
-
+  const qLat = cleanSearchTokenStr(devanagariToLatin(qClean));
+  let score = 25;
+  if (caseNo === qClean || title === qClean || title === qLat) score += 200;
+  else if (title.startsWith(qClean) || title.startsWith(qLat) || caseNo.startsWith(qClean)) score += 130;
+  else if (person.startsWith(qClean) || person.startsWith(qLat) || section.startsWith(qClean)) score += 105;
+  else if (title.split(' ').some(w => w.startsWith(qClean) || (qLat && w.startsWith(qLat)))) score += 85;
+  else if (title.includes(qClean) || (qLat && title.includes(qLat))) score += 65;
   if (caseNo.includes(qClean)) score += 55;
   if (section.includes(qClean)) score += 45;
-  if (person.includes(qClean) || coParties.includes(qClean)) score += 38;
+  if (person.includes(qClean) || (qLat && person.includes(qLat)) || coParties.includes(qClean) || (qLat && coParties.includes(qLat))) score += 42;
   if (crimeNo.includes(qClean) || ps.includes(qClean) || court.includes(qClean)) score += 28;
   if (t.status === 'pending') score += 8;
   return score;
@@ -5960,26 +6091,58 @@ let _pdfJsPromise = null;
 function loadPdfJsLib() {
   if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
   if (_pdfJsPromise) return _pdfJsPromise;
-  _pdfJsPromise = new Promise((resolve, reject) => {
-    const sc = document.createElement('script');
-    sc.src = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js';
-    sc.onload = () => {
-      if (window.pdfjsLib) {
-        window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
-        resolve(window.pdfjsLib);
-      } else reject(new Error('PDF.js unavailable'));
-    };
-    sc.onerror = () => reject(new Error('Offline'));
-    document.head.appendChild(sc);
-  });
+  const cdns = [
+    { lib: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js', worker: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js' },
+    { lib: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js', worker: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js' }
+  ];
+  _pdfJsPromise = (async () => {
+    for (const c of cdns) {
+      try {
+        await new Promise((resolve, reject) => {
+          const sc = document.createElement('script'); sc.src = c.lib;
+          sc.onload = () => resolve(); sc.onerror = () => reject(new Error('CDN failed'));
+          document.head.appendChild(sc);
+        });
+        if (window.pdfjsLib) { window.pdfjsLib.GlobalWorkerOptions.workerSrc = c.worker; return window.pdfjsLib; }
+      } catch (e) {}
+    }
+    _pdfJsPromise = null;
+    throw new Error('PDF.js offline');
+  })();
   return _pdfJsPromise;
+}
+
+window._offlinePdfState = { pdf: null, renderedUpTo: 0 };
+
+async function renderNextOfflinePdfBatch(batchSize = 20) {
+  const st = window._offlinePdfState;
+  const box = document.getElementById('offlinePdfCanvasBox');
+  if (!st || !st.pdf || !box) return;
+  document.getElementById('offlinePdfMoreBtn')?.remove();
+  const startP = st.renderedUpTo + 1;
+  const endP = Math.min(st.pdf.numPages, st.renderedUpTo + batchSize);
+  for (let pNum = startP; pNum <= endP; pNum++) {
+    const page = await st.pdf.getPage(pNum);
+    const vp = page.getViewport({ scale: 1.4 });
+    const cv = document.createElement('canvas');
+    cv.width = vp.width; cv.height = vp.height;
+    await page.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+    box.appendChild(cv);
+    st.renderedUpTo = pNum;
+  }
+  if (st.renderedUpTo < st.pdf.numPages) {
+    const more = document.createElement('button');
+    more.id = 'offlinePdfMoreBtn'; more.type = 'button'; more.className = 'btn btn-primary btn-sm'; more.style.marginTop = '8px';
+    more.textContent = `अगले पेज लोड करें (${st.renderedUpTo}/${st.pdf.numPages} पेज)`;
+    more.onclick = () => renderNextOfflinePdfBatch(20);
+    box.appendChild(more);
+  }
 }
 
 async function openStoredBlob(s, k) {
   const rec = await dbGet(s, k);
-  if (!rec || !rec.blob) { showToast('File not found.'); return; }
-  const blob = rec.blob;
-  const fname = rec.name || 'Document.pdf';
+  if (!rec || !rec.blob) { showToast('फ़ाइल नहीं मिली।'); return; }
+  const blob = rec.blob, fname = rec.name || 'Document.pdf';
   const isPdf = (blob.type && blob.type.includes('pdf')) || /\.pdf$/i.test(fname);
   const isImg = (blob.type && blob.type.startsWith('image/')) || /\.(png|jpe?g|webp|gif)$/i.test(fname);
   const blobUrl = URL.createObjectURL(blob);
@@ -5991,7 +6154,6 @@ async function openStoredBlob(s, k) {
   if (prevWrap) prevWrap.style.display = 'none';
   if (titleEl) titleEl.textContent = isPdf ? `📄 ${fname}` : `🖼 ${fname}`;
   if (metaEl) metaEl.textContent = `ऑफलाइन सेव फ़ाइल (${(blob.size / 1024).toFixed(0)} KB)`;
-
   window._activeOfflineBlob = { blob, fname, blobUrl };
 
   if (isImg && bodyEl) {
@@ -5999,9 +6161,8 @@ async function openStoredBlob(s, k) {
       <img src="${blobUrl}" style="max-width:100%; max-height:60vh; border-radius:12px; border:1px solid var(--border);" />
       <div class="row" style="margin-top:10px;">
         <a class="btn btn-primary btn-sm" href="${blobUrl}" download="${escapeHtml(fname)}">📥 डाउनलोड करें</a>
-        <button type="button" class="btn btn-outline btn-sm" onclick="shareActiveOfflineBlob()">📲 शेयर / अन्य ऐप में खोलें</button>
-      </div>
-    </div>`;
+        <button type="button" class="btn btn-outline btn-sm" onclick="shareActiveOfflineBlob()">📲 अन्य ऐप में खोलें</button>
+      </div></div>`;
     openModal('bareActPdfModal');
     return;
   }
@@ -6011,7 +6172,7 @@ async function openStoredBlob(s, k) {
         <button type="button" class="btn btn-primary btn-sm" onclick="shareActiveOfflineBlob()">📲 फोन PDF रीडर में खोलें</button>
         <a class="btn btn-outline btn-sm" href="${blobUrl}" download="${escapeHtml(fname)}">📥 डाउनलोड PDF</a>
       </div>
-      <div class="pdf-canvas-pages" id="offlinePdfCanvasBox"><div style="padding:20px; color:#1E3A8A; font-weight:800;">📄 PDF पेज लोड हो रहे हैं...</div></div>`;
+      <div class="pdf-canvas-pages" id="offlinePdfCanvasBox"><div style="padding:20px; color:#1E3A8A; font-weight:800;">📄 ऑफलाइन PDF सफेद पेजों पर खुल रहा है...</div></div>`;
     openModal('bareActPdfModal');
     try {
       const pdfjs = await loadPdfJsLib();
@@ -6020,29 +6181,14 @@ async function openStoredBlob(s, k) {
       const box = document.getElementById('offlinePdfCanvasBox');
       if (!box) return;
       box.innerHTML = '';
-      const maxPages = Math.min(pdf.numPages, 25);
-      for (let pNum = 1; pNum <= maxPages; pNum++) {
-        const page = await pdf.getPage(pNum);
-        const vp = page.getViewport({ scale: 1.35 });
-        const cv = document.createElement('canvas');
-        cv.width = vp.width; cv.height = vp.height;
-        await page.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
-        box.appendChild(cv);
-      }
-      if (pdf.numPages > maxPages) {
-        const note = document.createElement('div');
-        note.style.cssText = 'padding:10px; font-weight:800; color:#1E3A8A; font-size:0.82rem;';
-        note.textContent = `कुल ${pdf.numPages} पेज — पूरे PDF को ज़ूम कर पढ़ने हेतु ऊपर "📲 फोन PDF रीडर में खोलें" दबाएँ।`;
-        box.appendChild(note);
-      }
+      window._offlinePdfState = { pdf, renderedUpTo: 0 };
+      await renderNextOfflinePdfBatch(20);
     } catch (err) {
       const box = document.getElementById('offlinePdfCanvasBox');
       if (box) box.innerHTML = `<div style="padding:18px; text-align:center; color:#0F172A; font-weight:700;">ऑफलाइन मोड में ऊपर <b>"📲 फोन PDF रीडर में खोलें"</b> या <b>"📥 डाउनलोड PDF"</b> दबाकर अपने फोन के PDF रीडर में सीधे पढ़ें।</div>`;
     }
     return;
   }
-
-  // Generic non-PDF/image file: direct download
   const a = document.createElement('a'); a.href = blobUrl; a.download = fname; a.click();
 }
 
@@ -6808,16 +6954,18 @@ async function refreshSavedPdfIds() { savedPdfIds = new Set((await dbGetAll('bar
 function filterActs(cat, btn) { actCategoryFilter = cat; document.querySelectorAll('#actCatChips .chip').forEach(c => c.classList.remove('active-filter')); if (btn) btn.classList.add('active-filter'); renderBareActs(); }
 let _activeBareActModalObj = null;
 let _activeBareActViewingRules = false;
+let _activeBareActEngine = 'gview';
+let _baPdfWatchdogTimer = null;
 
 function getBareActFallbackLinks(act, isRules = false) {
   const nameQ = isRules ? (act.rulesName || (act.en + ' Rules')) : act.en;
   const pdfUrl = isRules ? (act.rulesUrl || '') : (act.pdfUrl || '');
-  const ikUrl = `https://indiankanoon.org/search/?formInput=${encodeURIComponent(nameQ)}`;
-  // Extract official IndiaCode handle page from bitstream URL if present!
-  let indiaCodePage = `https://www.indiacode.nic.in/simple-search?query=${encodeURIComponent(act.en.replace(/\([^)]*\)/g, '').trim())}`;
+  const altPdfUrl = isRules ? (act.altRulesUrl || '') : (act.altPdfUrl || '');
+  const ikUrl = (!isRules && act.ikUrl) ? act.ikUrl : `https://indiankanoon.org/search/?formInput=${encodeURIComponent(nameQ)}`;
+  let indiaCodePage = (!isRules && act.indiaCodeUrl) ? act.indiaCodeUrl : `https://www.indiacode.nic.in/simple-search?query=${encodeURIComponent(act.en.replace(/\([^)]*\)/g, '').trim())}`;
   const m = String(act.pdfUrl || '').match(/bitstream\/(\d+\/\d+)/);
-  if (m && !isRules) indiaCodePage = `https://www.indiacode.nic.in/handle/${m[1]}`;
-  return { pdfUrl, ikUrl, indiaCodePage, nameQ };
+  if (m && !isRules && !act.indiaCodeUrl) indiaCodePage = `https://www.indiacode.nic.in/handle/${m[1]}`;
+  return { pdfUrl, altPdfUrl, ikUrl, indiaCodePage, nameQ };
 }
 
 function openBareActPdfViewer(actId, showRules = false) {
@@ -6827,15 +6975,28 @@ function openBareActPdfViewer(actId, showRules = false) {
   if (!act) return;
   _activeBareActModalObj = act;
   _activeBareActViewingRules = Boolean(showRules && act.rulesUrl);
+  _activeBareActEngine = 'gview';
   renderActiveBareActPdfModal();
   openModal('bareActPdfModal');
+}
+
+function setBareActPdfEngine(eng) { _activeBareActEngine = eng || 'gview'; renderActiveBareActPdfModal(); }
+
+function getBareActViewerFrameUrl(engine, primaryPdf, altPdf) {
+  const target = (engine === 'alt_gview' && altPdf) ? altPdf : primaryPdf;
+  if (!target) return '';
+  if (engine === 'mozilla_pdfjs' && /\.pdf(\?|$|#)/i.test(target)) {
+    return `https://mozilla.github.io/pdf.js/web/viewer.html?file=${encodeURIComponent(target)}`;
+  }
+  return `https://docs.google.com/viewer?url=${encodeURIComponent(target)}&embedded=true`;
 }
 
 function renderActiveBareActPdfModal() {
   const act = _activeBareActModalObj;
   if (!act) return;
+  if (_baPdfWatchdogTimer) { clearTimeout(_baPdfWatchdogTimer); _baPdfWatchdogTimer = null; }
   const isRules = _activeBareActViewingRules && Boolean(act.rulesUrl);
-  const { pdfUrl, ikUrl, indiaCodePage } = getBareActFallbackLinks(act, isRules);
+  const { pdfUrl, altPdfUrl, ikUrl, indiaCodePage } = getBareActFallbackLinks(act, isRules);
   const titleEl = document.getElementById('baPdfModalTitle');
   const metaEl = document.getElementById('baPdfModalMeta');
   const bodyEl = document.getElementById('baPdfBodyBox');
@@ -6844,56 +7005,76 @@ function renderActiveBareActPdfModal() {
 
   if (prevWrap) prevWrap.style.display = 'none';
   if (frameEl) frameEl.src = 'about:blank';
-
   if (titleEl) titleEl.textContent = isRules ? `📜 ${act.rulesName || 'संबंधित नियमावली (Rules)'}` : `📖 ${act.en}`;
   if (metaEl) metaEl.textContent = isRules ? `${act.en} — अधिकृत नियमावली (Rules)` : `${act.hi}`;
 
   const isSaved = savedPdfIds.has(act.id);
-  const gviewUrl = pdfUrl ? `https://docs.google.com/gview?embedded=1&url=${encodeURIComponent(pdfUrl)}` : '';
+  const activeUrl = (_activeBareActEngine === 'alt_gview' && altPdfUrl) ? altPdfUrl : pdfUrl;
+  const frameUrl = getBareActViewerFrameUrl(_activeBareActEngine, pdfUrl, altPdfUrl);
 
   if (bodyEl) {
     bodyEl.innerHTML = `
-      <div class="row" style="margin-bottom:9px; gap:6px;">
-        ${pdfUrl ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(pdfUrl)}" download target="_blank" rel="noopener noreferrer">📥 सीधा डाउनलोड PDF</a>` : ''}
-        <a class="btn btn-wa btn-sm" href="${escapeHtml(ikUrl)}" target="_blank" rel="noopener noreferrer">📖 धाराएँ पढ़ें</a>
+      <div class="row" style="margin-bottom:8px; gap:6px;">
+        ${pdfUrl ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(pdfUrl)}" target="_blank" rel="noopener noreferrer">📄 सीधा फोन में PDF खोलें</a>` : ''}
+        ${altPdfUrl && altPdfUrl !== pdfUrl ? `<a class="btn btn-outline btn-sm" href="${escapeHtml(altPdfUrl)}" target="_blank" rel="noopener noreferrer">🔗 वैकल्पिक PDF लिंक</a>` : ''}
+        <a class="btn btn-wa btn-sm" href="${escapeHtml(ikUrl)}" target="_blank" rel="noopener noreferrer">📖 सभी धाराएँ पढ़ें</a>
         ${act.rulesUrl ? `<button type="button" class="btn btn-accent btn-sm" onclick="switchBareActModalToRules()">${isRules ? '📖 मुख्य एक्ट' : '📜 नियमावली'}</button>` : ''}
       </div>
-      ${isSaved && !isRules ? `<button type="button" class="btn btn-outline btn-full btn-sm" style="margin-bottom:9px;" onclick="openStoredBlob('bare_acts','${escapeHtml(act.id)}')">📂 फोन में सेव ऑफलाइन PDF खोलें (बिना इंटरनेट)</button>` : ''}
-      ${gviewUrl ? `
+      ${isSaved && !isRules ? `<button type="button" class="btn btn-outline btn-full btn-sm" style="margin-bottom:8px;" onclick="openStoredBlob('bare_acts','${escapeHtml(act.id)}')">📂 फोन में सेव ऑफलाइन PDF खोलें (100% बिना इंटरनेट)</button>` : ''}
+      ${frameUrl ? `
+        <div class="pdf-engine-tabs">
+          <button type="button" class="pdf-engine-tab ${_activeBareActEngine === 'gview' ? 'active' : ''}" onclick="setBareActPdfEngine('gview')">रीडर 1 (Google PDF)</button>
+          ${altPdfUrl && /\.pdf(\?|$|#)/i.test(altPdfUrl) ? `<button type="button" class="pdf-engine-tab ${_activeBareActEngine === 'alt_gview' ? 'active' : ''}" onclick="setBareActPdfEngine('alt_gview')">रीडर 2 (Mirror PDF)</button>` : ''}
+          <button type="button" class="pdf-engine-tab ${_activeBareActEngine === 'mozilla_pdfjs' ? 'active' : ''}" onclick="setBareActPdfEngine('mozilla_pdfjs')">रीडर 3 (PDF.js)</button>
+          <button type="button" class="pdf-engine-tab" onclick="reloadLiveBareActIframe()">↻ रिफ्रेश</button>
+        </div>
+        <div class="pdf-fallback-banner" id="baPdfSlowNotice" style="display:none;">
+          <b>सरकारी सर्वर (.nic.in / .gov.in) ऐप के भीतर प्रीव्यू रोक रहा हो तो ऊपर "📄 सीधा फोन में PDF खोलें" दबाएँ या रीडर 2 / रीडर 3 चुनें — फोन के असली PDF रीडर में 100% खुलेगा।</b>
+        </div>
         <div class="pdf-reader-frame-wrap">
           <div class="pdf-reader-loader" id="baLivePdfLoader">
-            <div>📄 PDF लोड हो रहा है... (0% काली स्क्रीन)</div>
-            <small style="color:#475569; font-weight:600;">सरकारी सर्वर से PDF सीधे सफेद रीडर में खुल रहा है</small>
-            <div style="display:flex; gap:6px; margin-top:6px;">
+            <div>📄 PDF लोड हो रहा है...</div>
+            <small style="color:#475569; font-weight:600;">तुरंत पढ़ने हेतु सीधे फोन PDF रीडर बटन भी दबा सकते हैं</small>
+            <div style="display:flex; gap:6px; margin-top:6px; flex-wrap:wrap; justify-content:center;">
+              <a class="btn btn-primary btn-sm" href="${escapeHtml(activeUrl)}" target="_blank" rel="noopener noreferrer">📄 सीधा फोन PDF रीडर में खोलें</a>
               <button type="button" class="btn btn-soft btn-sm" onclick="reloadLiveBareActIframe()">↻ पुनः लोड</button>
-              <a class="btn btn-primary btn-sm" href="${escapeHtml(pdfUrl)}" target="_blank" rel="noopener noreferrer">📥 ब्राउज़र में डाउनलोड</a>
             </div>
           </div>
-          <iframe id="baLiveGviewFrame" src="${escapeHtml(gviewUrl)}" title="Direct PDF Reader" onload="document.getElementById('baLivePdfLoader')?.remove()"></iframe>
+          <iframe id="baLiveGviewFrame" src="${escapeHtml(frameUrl)}" title="Official Bare Act PDF Reader" onload="onBareActIframeLoaded()"></iframe>
         </div>
         <div class="row" style="margin-top:8px; gap:6px;">
-          <button type="button" class="btn btn-soft btn-sm" onclick="reloadLiveBareActIframe()">↻ PDF रिफ्रेश</button>
-          <a class="btn btn-soft btn-sm" href="${escapeHtml(indiaCodePage)}" target="_blank" rel="noopener noreferrer">🌐 IndiaCode पेज</a>
-          <button type="button" class="btn btn-soft btn-sm" onclick="triggerSaveBareActPdf('${escapeHtml(act.id)}')">💾 Save Offline</button>
+          <a class="btn btn-soft btn-sm" href="${escapeHtml(indiaCodePage)}" target="_blank" rel="noopener noreferrer">🌐 IndiaCode आधिकारिक पेज</a>
+          <button type="button" class="btn btn-soft btn-sm" onclick="triggerSaveBareActPdf('${escapeHtml(act.id)}')">💾 ऑफलाइन सेव करें</button>
         </div>`
       : `<div class="ba-launch-box">
           <a class="btn btn-wa btn-full btn-sm" style="margin-bottom:8px;" href="${escapeHtml(ikUrl)}" target="_blank" rel="noopener noreferrer">📖 IndianKanoon पर सभी धाराएँ पढ़ें</a>
           <a class="btn btn-outline btn-full btn-sm" href="${escapeHtml(indiaCodePage)}" target="_blank" rel="noopener noreferrer">🌐 IndiaCode आधिकारिक पेज</a>
         </div>`}`;
+
+    if (frameUrl) {
+      _baPdfWatchdogTimer = setTimeout(() => {
+        document.getElementById('baLivePdfLoader')?.remove();
+        const notice = document.getElementById('baPdfSlowNotice');
+        if (notice) notice.style.display = 'block';
+      }, 6000);
+    }
   }
 }
 
-function reloadLiveBareActIframe() {
-  const fr = document.getElementById('baLiveGviewFrame');
-  if (!fr) return;
-  const cur = fr.getAttribute('src') || '';
-  fr.src = 'about:blank';
-  setTimeout(() => { fr.src = cur; }, 120);
+function onBareActIframeLoaded() {
+  document.getElementById('baLivePdfLoader')?.remove();
+  if (_baPdfWatchdogTimer) { clearTimeout(_baPdfWatchdogTimer); _baPdfWatchdogTimer = null; }
+  const notice = document.getElementById('baPdfSlowNotice');
+  if (notice) notice.style.display = 'block';
 }
-
+function reloadLiveBareActIframe() {
+  const fr = document.getElementById('baLiveGviewFrame'); if (!fr) return;
+  const cur = fr.getAttribute('src') || ''; fr.src = 'about:blank'; setTimeout(() => { fr.src = cur; }, 120);
+}
 function switchBareActModalToRules() {
   if (!_activeBareActModalObj || !_activeBareActModalObj.rulesUrl) return;
   _activeBareActViewingRules = !_activeBareActViewingRules;
+  _activeBareActEngine = 'gview';
   renderActiveBareActPdfModal();
 }
 
@@ -6902,7 +7083,7 @@ async function renderBareActs() {
   const q = (document.getElementById('actSearchInput').value || '').trim().toLowerCase();
   const allActs = [...MAJOR_BARE_ACTS, ...customActs].filter(a => (actCategoryFilter === 'all' || a.cat === actCategoryFilter) && (!q || `${a.en} ${a.hi} ${a.rulesName || ''}`.toLowerCase().includes(q)));
   const box = document.getElementById('bareActsList');
-  if (!allActs.length) { box.innerHTML = '<p class="sub-note">No matching act found.</p>'; return; }
+  if (!allActs.length) { box.innerHTML = '<p class="sub-note">कोई संबंधित अधिनियम नहीं मिला।</p>'; return; }
   box.innerHTML = allActs.map(a => {
     const isSaved = savedPdfIds.has(a.id);
     const hasRules = Boolean(a.rulesUrl);
@@ -6916,7 +7097,8 @@ async function renderBareActs() {
       <div class="item-actions">
         ${isSaved
           ? `<button class="btn btn-primary btn-sm" onclick="openStoredBlob('bare_acts','${a.id}')">${SVG.book} ऑफलाइन PDF पढ़ें</button>`
-          : `<button class="btn btn-primary btn-sm" onclick="openBareActPdfViewer('${a.id}', false)">${SVG.book} सीधा PDF पढ़ें</button>`}
+          : `<a class="btn btn-primary btn-sm" href="${escapeHtml(links.pdfUrl || links.indiaCodePage)}" target="_blank" rel="noopener noreferrer">${SVG.book} सीधा PDF खोलें</a>`}
+        ${!isSaved ? `<button class="btn btn-outline btn-sm" onclick="openBareActPdfViewer('${a.id}', false)">📄 ऐप रीडर / विकल्प</button>` : ''}
         <a class="btn btn-wa btn-sm" href="${escapeHtml(links.ikUrl)}" target="_blank" rel="noopener noreferrer">📖 धाराएँ पढ़ें</a>
         ${hasRules ? `<button class="btn btn-accent btn-sm" onclick="openBareActPdfViewer('${a.id}', true)">📜 नियमावली PDF</button>` : ''}
         <button class="btn btn-soft btn-sm" onclick="triggerSaveBareActPdf('${a.id}')">${isSaved ? 'Replace PDF' : 'Save Offline'}</button>
@@ -6944,10 +7126,209 @@ async function deleteCustomAct(id) {
   autoSyncToCloud();
   showToast('कस्टम एक्ट हटा दिया गया।');
 }
+
+// ==================== v51 MAGNA CARTA LEGAL COMPARATOR (IPC<->BNS • CrPC<->BNSS • IEA<->BSA) ====================
+const LEGAL_MAGNA_CARTA_CORE = [["ipc_bns", "IPC 2", "BNS 1(3)", "Intra-territorial jurisdiction (भारत के भीतर किए गए अपराधों का दंड)", "same", "भारत के भीतर किए गए प्रत्येक कार्य या लोप के लिए हर व्यक्ति IPC के अधीन दंडनीय होगा।", "भारत के भीतर किए गए प्रत्येक कार्य या लोप के लिए हर व्यक्ति BNS के अधीन दंडनीय होगा।", "धारा संख्या बदली (1(3) BNS); सार तत्व यथावत।"], ["ipc_bns", "IPC 6–52A", "BNS 2(1)–(39)", "Definitions (सामान्य परिभाषाएँ — एक ही धारा 2 में संकलित)", "changed", "IPC में परिभाषाएँ धारा 6 से 52A तक अलग-अलग 47 धाराओं में बिखरी थीं।", "BNS में सभी 39 परिभाषाएँ वर्णानुक्रम (Alphabetical) में एक ही धारा 2 के उपखंडों में एकत्र हैं; \"Child\" (18 वर्ष से कम) व \"Transgender\" की स्पष्ट परिभाषा जुड़ी।", "इलेक्ट्रॉनिक व डिजिटल रिकॉर्ड को \"Document\" (धारा 2(8)) में स्पष्ट शामिल किया गया और \"Child\" (धारा 2(3)) जोड़ा गया।"], ["ipc_bns", "IPC 34", "BNS 3(5)", "Common Intention (सामान्य आशय के अग्रसरण में कई व्यक्तियों द्वारा कार्य)", "same", "जब कोई आपराधिक कार्य सबके सामान्य आशय को अग्रसर करने में कई व्यक्तियों द्वारा किया जाता है, तो प्रत्येक व्यक्ति उसी प्रकार दायी है मानो वह कार्य अकेले उसी ने किया हो।", "धारा 3(5) BNS में सामान्य आशय का सिद्धांत यथावत रखा गया है — प्रत्येक सह-अभियुक्त का समान संयुक्त दायित्व।", "धारा संख्या 34 IPC से बदलकर 3(5) BNS हुई; विधिक तत्व समान।"], ["ipc_bns", "IPC 53", "BNS 4", "Punishments (दंड के प्रकार — सामुदायिक सेवा नया दंड)", "changed", "IPC धारा 53 में 5 प्रकार के दंड थे: मृत्युदंड, आजीवन कारावास, कारावास (कठोर/सादा), संपत्ति समपहरण और जुर्माना।", "BNS धारा 4(f) में छठा नया दंड \"सामुदायिक सेवा (Community Service)\" जोड़ा गया है।", "छोटे अपराधों (जैसे मानहानि, लोक सेवक के कार्य में बाधा, छोटी चोरी, नशे में दुर्व्यवहार) में जेल की जगह सामुदायिक सेवा का नया विकल्प।"], ["ipc_bns", "IPC 76–106", "BNS 14–44", "General Exceptions & Private Defence (साधारण अपवाद व निजी प्रतिरक्षा का अधिकार)", "changed", "तथ्य की भूल, न्यायिक कार्य, दुर्घटना, 7 वर्ष से कम शिशु, चित्तविकृति, मत्तता और शरीर/संपत्ति की निजी प्रतिरक्षा (IPC 96–106)।", "BNS धारा 14 से 44 तक सभी साधारण अपवाद संकलित; धारा 22 BNS में \"unsoundness of mind\" (चित्तविकृति) और धारा 34–44 में निजी प्रतिरक्षा।", "मानसिक रोग/चित्तविकृति की आधुनिक शब्दावली व व्यवस्थित क्रम।"], ["ipc_bns", "IPC 107–109", "BNS 45–49", "Abetment & Punishment (दुष्प्रेरण व उसका दंड)", "changed", "किसी बात को करने के लिए उकसाना, षड्यंत्र में सम्मिलित होना या साशय सहायता देना दुष्प्रेरण है (IPC 107); दंड IPC 109।", "BNS धारा 45–49 में दुष्प्रेरण परिभाषित; धारा 48 में भारत के बाहर से भारत में अपराध के दुष्प्रेरण को भी स्पष्ट दंडनीय बनाया गया।", "धारा 48 BNS के रूप में विदेश से भारत में अपराध के दुष्प्रेरण पर नया प्रावधान जुड़ा।"], ["ipc_bns", "IPC 120A–120B", "BNS 61", "Criminal Conspiracy (आपराधिक षड्यंत्र व दंड)", "same", "दो या अधिक व्यक्तियों द्वारा अवैध कार्य या अवैध साधनों से वैध कार्य करने की सहमति आपराधिक षड्यंत्र है; दंड IPC 120B।", "BNS धारा 61(1) में परिभाषा तथा 61(2) में दंड — मृत्यु/आजीवन/2+ वर्ष के अपराध हेतु दुष्प्रेरण समान दंड, अन्य में 6 माह तक कारावास या जुर्माना।", "दो धाराएँ (120A, 120B) मिलाकर एक धारा 61 BNS में समाहित।"], ["ipc_bns", "IPC 121", "BNS 147", "Waging War against Government of India (भारत सरकार के विरुद्ध युद्ध)", "same", "भारत सरकार के विरुद्ध युद्ध करना, प्रयत्न या दुष्प्रेरण — मृत्युदंड या आजीवन कारावास व जुर्माना।", "BNS धारा 147 में समान प्रावधान — मृत्युदंड या आजीवन कारावास एवं जुर्माना।", "धारा संख्या 121 से 147 BNS हुई।"], ["ipc_bns", "IPC 124A", "Omitted (Ref: BNS 152)", "Sedition Repealed — Replaced by Act Endangering Sovereignty (राजद्रोह समाप्त)", "omitted", "IPC 124A (राजद्रोह): सरकार के प्रति घृणा, अवमानना या असंतोष (Disaffection) भड़काना आजीवन कारावास तक दंडनीय था।", "BNS में राजद्रोह (Sedition) शब्द हटाया गया; नई धारा 152 BNS में भारत की संप्रभुता, एकता व अखंडता को खतरे में डालने वाले अलगाववादी/सशस्त्र कृत्य दंडनीय हैं (7 वर्ष से आजीवन कारावास)।", "औपनिवेशिक राजद्रोह (124A) समाप्त; धारा 152 BNS में स्पष्टीकरण जोड़ा कि वैध आलोचना अपराध नहीं है।"], ["ipc_bns", "New in BNS", "BNS 152", "Act Endangering Sovereignty, Unity & Integrity of India (संप्रभुता व अखंडता को खतरा)", "new", "IPC में इस रूप में पृथक धारा नहीं थी (पूर्व में 124A राजद्रोह लागू होता था)।", "शब्दों, संकेतों, इलेक्ट्रॉनिक संचार या वित्तीय साधनों से अलगाव, सशस्त्र विद्रोह या विध्वंसक गतिविधियों को उकसाना — आजीवन कारावास या 7 वर्ष तक कारावास व जुर्माना।", "नई धारा — इसमें इलेक्ट्रॉनिक माध्यम व वित्तीय सहायता को भी स्पष्ट शामिल किया गया है।"], ["ipc_bns", "IPC 141–143", "BNS 189(1)–(2)", "Unlawful Assembly (विधिविरुद्ध जमाव)", "same", "पाँच या अधिक व्यक्तियों का सामान्य उद्देश्य से गैर-कानूनी जमाव (IPC 141); सदस्य होने पर 6 माह तक कारावास (IPC 143)।", "BNS धारा 189(1) में परिभाषा तथा 189(2) में 6 माह तक कारावास या जुर्माना या दोनों।", "विधिविरुद्ध जमाव से जुड़े सभी प्रावधान एक ही धारा 189 के उपखंडों में समाहित।"], ["ipc_bns", "IPC 147–148", "BNS 191(2)–(3)", "Rioting & Rioting with Deadly Weapon (बलवा व घातक आयुध से बलवा)", "same", "बलवा करने पर 2 वर्ष तक कारावास (IPC 147); घातक हथियार से बलवा करने पर 3 वर्ष तक कारावास (IPC 148)।", "BNS 191(2) में 2 वर्ष तक कारावास/जुर्माना; 191(3) में घातक आयुध से बलवा करने पर 5 वर्ष तक कारावास या जुर्माना (दंड बढ़ा)।", "घातक हथियार से बलवा (191(3) BNS) में अधिकतम सजा 3 वर्ष से बढ़ाकर 5 वर्ष की गई।"], ["ipc_bns", "IPC 149", "BNS 190", "Every Member of Unlawful Assembly Guilty (सामान्य उद्देश्य का संयुक्त दायित्व)", "same", "विधिविरुद्ध जमाव के किसी सदस्य द्वारा सामान्य उद्देश्य के अग्रसरण में किया गया अपराध उस समय के प्रत्येक सदस्य का अपराध माना जाता है।", "BNS धारा 190 में समान संयुक्त दायित्व (Vicarious Liability) का सिद्धांत।", "धारा संख्या 149 IPC से 190 BNS हुई।"], ["ipc_bns", "IPC 153A", "BNS 196", "Promoting Enmity Between Different Groups (समूहों में शत्रुता बढ़ाना)", "changed", "धर्म, मूलवंश, जन्मस्थान, निवास, भाषा आदि के आधार पर शत्रुता बढ़ाना — 3 वर्ष (धार्मिक स्थान में 5 वर्ष)।", "BNS 196 में इलेक्ट्रॉनिक संचार (Social Media/Digital) द्वारा शत्रुता फैलाना भी स्पष्ट रूप से शामिल किया गया है।", "डिजिटल/इलेक्ट्रॉनिक माध्यमों से नफ़रत फैलाने को स्पष्ट रूप से दायरे में लाया गया।"], ["ipc_bns", "IPC 160", "BNS 194(2)", "Affray (सार्वजनिक स्थान पर दंगा करना)", "changed", "दो या अधिक व्यक्तियों द्वारा सार्वजनिक स्थान पर लड़कर लोक शांति भंग करना — 1 माह कारावास या ₹100 जुर्माना।", "BNS 194(2) में 1 माह तक कारावास या ₹1,000 तक जुर्माना या दोनों।", "जुर्माना ₹100 से बढ़ाकर ₹1,000 किया गया।"], ["ipc_bns", "IPC 186", "BNS 221", "Obstructing Public Servant (लोक सेवक के लोक कृत्यों के निर्वहन में बाधा)", "changed", "लोक सेवक के कार्य में स्वेच्छया बाधा डालना — 3 माह तक कारावास या ₹500 जुर्माना।", "BNS 221 में 3 माह तक कारावास या ₹2,500 तक जुर्माना या दोनों।", "जुर्माना ₹500 से बढ़ाकर ₹2,500 किया गया।"], ["ipc_bns", "IPC 188", "BNS 223", "Disobedience to Order Promulgated by Public Servant (लोक सेवक के आदेश की अवज्ञा)", "changed", "विधिक आदेश की अवज्ञा — 1 माह/₹200; यदि मानव जीवन/स्वास्थ्य को खतरा हो तो 6 माह/₹1,000।", "BNS 223 में 6 माह तक सादा कारावास या ₹2,500 जुर्माना; मानव जीवन को संकट होने पर 1 वर्ष तक कारावास या ₹5,000 जुर्माना।", "सजा और जुर्माना दोनों में उल्लेखनीय वृद्धि की गई।"], ["ipc_bns", "IPC 193", "BNS 229", "Punishment for False Evidence / Perjury (मिथ्या साक्ष्य देना)", "changed", "न्यायिक कार्यवाही में जानबूझकर झूठा साक्ष्य देना — 7 वर्ष तक कारावास व जुर्माना; अन्य मामलों में 3 वर्ष।", "BNS 229 में न्यायिक कार्यवाही में 7 वर्ष तक कारावास व ₹10,000 तक जुर्माना; अन्य में 3 वर्ष व ₹5,000 जुर्माना।", "जुर्माने की स्पष्ट ऊपरी सीमा (₹10,000 / ₹5,000) तय की गई।"], ["ipc_bns", "IPC 201", "BNS 238", "Causing Disappearance of Evidence (अपराध के साक्ष्य का विलोपन / झूठी सूचना)", "same", "अपराधी को बचाने हेतु साक्ष्य मिटाना — मृत्युदंडनीय अपराध में 7 वर्ष, आजीवन/10 वर्ष वाले में 3 वर्ष, अन्य में एक-चौथाई दंड।", "BNS धारा 238 में समान श्रेणीबद्ध दंड व्यवस्था यथावत।", "धारा संख्या 201 IPC से 238 BNS हुई।"], ["ipc_bns", "IPC 228A", "BNS 72", "Disclosure of Identity of Victim of Certain Offences (पीड़िता की पहचान उजागर करना)", "same", "बलात्कार आदि अपराधों की पीड़िता का नाम या पहचान प्रकाशित करना — 2 वर्ष तक कारावास व जुर्माना।", "BNS धारा 72 में वही 2 वर्ष तक कारावास व जुर्माना; धारा 73 में अदालत की अनुमति बिना कार्यवाही प्रकाशन पर भी दंड।", "महिला अपराध अध्याय (अध्याय V) में स्थानांतरित।"], ["ipc_bns", "IPC 272–273", "BNS 274–275", "Adulteration & Sale of Noxious Food/Drink (खाद्य अपमिश्रण व हानिकारक विक्रय)", "changed", "खाद्य/पेय पदार्थ में अपमिश्रण या अपायकर भोजन बेचना — 6 माह तक कारावास या ₹1,000 जुर्माना (यूपी संशोधन में आजीवन तक)।", "BNS 274–275 में केंद्रीय स्तर पर 6 माह तक कारावास या ₹5,000 तक जुर्माना (राज्यों के स्थानीय संशोधन लागू रहते हैं)।", "केंद्रीय जुर्माना ₹1,000 से बढ़ाकर ₹5,000 किया गया।"], ["ipc_bns", "IPC 279", "BNS 281", "Rash Driving on Public Way (लोक मार्ग पर उतावलेपन/लापरवाही से वाहन चलाना)", "same", "मानव जीवन को संकट में डालने वाले ढंग से उतावलेपन से वाहन चलाना — 6 माह तक कारावास या ₹1,000 जुर्माना।", "BNS 281 में 6 माह तक कारावास या ₹1,000 तक जुर्माना या दोनों।", "धारा संख्या 279 से 281 BNS हुई; तत्व समान।"], ["ipc_bns", "IPC 294", "BNS 296", "Obscene Acts and Songs (सार्वजनिक स्थान पर अश्लील कार्य व गाने)", "same", "सार्वजनिक स्थान पर दूसरों को क्षोभ कारित करने वाले अश्लील कार्य/गीत — 3 माह तक कारावास या जुर्माना।", "BNS 296 में 3 माह तक कारावास या ₹1,000 तक जुर्माना या दोनों।", "धारा संख्या 294 से 296 BNS; ₹1,000 जुर्माना निर्दिष्ट।"], ["ipc_bns", "IPC 295A", "BNS 299", "Deliberate Acts Outraging Religious Feelings (धार्मिक भावनाओं को आहत करना)", "changed", "विमर्शित व विद्वेषपूर्ण आशय से धार्मिक भावनाएँ आहत करना — 3 वर्ष तक कारावास या जुर्माना।", "BNS 299 में इलेक्ट्रॉनिक माध्यमों (Electronic Means) को स्पष्ट जोड़ा गया — 3 वर्ष तक कारावास या जुर्माना।", "ऑनलाइन/सोशल मीडिया पोस्ट स्पष्ट रूप से शामिल।"], ["ipc_bns", "IPC 299–300", "BNS 100–101", "Culpable Homicide & Murder Definition (आपराधिक मानव वध व हत्या की परिभाषा)", "same", "IPC 299 में आपराधिक मानव वध तथा IPC 300 में हत्या (4 खंड व 5 अपवाद) परिभाषित थी।", "BNS 100 में आपराधिक मानव वध व BNS 101 में हत्या की परिभाषा, 4 खंड व 5 अपवाद यथावत रखे गए हैं।", "धारा संख्या 299–300 से 100–101 BNS हुई।"], ["ipc_bns", "IPC 302", "BNS 103(1)", "Punishment for Murder (हत्या के लिए दंड)", "changed", "जो कोई हत्या करेगा वह मृत्युदंड या आजीवन कारावास से दंडनीय होगा और जुर्माने का भी दायी होगा।", "BNS 103(1) में हत्या हेतु मृत्युदंड या आजीवन कारावास व जुर्माना; साथ ही नया उपखंड 103(2) मॉब लिंचिंग (भीड़ द्वारा हत्या) हेतु जोड़ा गया।", "103(2) BNS में 5 या अधिक व्यक्तियों द्वारा जाति, धर्म, समुदाय, भाषा आदि के आधार पर सामूहिक हत्या (Mob Lynching) पर अलग से मृत्युदंड या आजीवन कारावास का प्रावधान जुड़ा।"], ["ipc_bns", "New in BNS", "BNS 103(2)", "Mob Lynching — Murder by Group of 5 or More (भीड़ द्वारा सामूहिक हत्या)", "new", "IPC में मॉब लिंचिंग के लिए कोई पृथक विशेष धारा नहीं थी।", "5 या अधिक व्यक्तियों के समूह द्वारा नस्ल, जाति, समुदाय, लिंग, जन्मस्थान, भाषा या व्यक्तिगत विश्वास के आधार पर हत्या करने पर प्रत्येक सदस्य को मृत्युदंड या आजीवन कारावास व जुर्माना।", "BNS 2023 में पहली बार मॉब लिंचिंग को स्वतंत्र जघन्य अपराध बनाया गया।"], ["ipc_bns", "IPC 304", "BNS 105", "Culpable Homicide Not Amounting to Murder (गैर-इरादतन हत्या का दंड)", "changed", "प्रथम भाग (आशय सहित): आजीवन कारावास या 10 वर्ष तक कारावास व जुर्माना; द्वितीय भाग (ज्ञान सहित): 10 वर्ष तक कारावास।", "BNS 105 के प्रथम भाग में न्यूनतम 5 वर्ष की सजा (5 से 10 वर्ष या आजीवन कारावास) व जुर्माना तय की गई; द्वितीय भाग में 10 वर्ष तक कारावास।", "भाग-1 में न्यूनतम 5 वर्ष कारावास की अनिवार्य सीमा जोड़ी गई।"], ["ipc_bns", "IPC 304A", "BNS 106(1)–(2)", "Causing Death by Negligence & Hit-and-Run (उपेक्षा से मृत्यु व हिट-एंड-रन)", "changed", "उतावलेपन या उपेक्षा से मृत्यु (जो आपराधिक मानव वध न हो) — 2 वर्ष तक कारावास या जुर्माना।", "BNS 106(1): 5 वर्ष तक कारावास व जुर्माना (पंजीकृत चिकित्सक द्वारा चिकित्सीय लापरवाही में 2 वर्ष तक)। BNS 106(2): हिट-एंड-रन कर भाग जाने व पुलिस/मजिस्ट्रेट को सूचना न देने पर 10 वर्ष तक कारावास (नोट: 106(2) का प्रवर्तन केंद्र सरकार की पृथक अधिसूचना के अधीन है)।", "सजा 2 वर्ष से बढ़ाकर 5 वर्ष की गई; डॉक्टरों के लिए अलग उपबंध व हिट-एंड-रन (106(2)) जोड़ा गया।"], ["ipc_bns", "IPC 304B", "BNS 80", "Dowry Death (दहेज मृत्यु)", "same", "विवाह के 7 वर्ष के भीतर असामान्य मृत्यु व दहेज हेतु क्रूरता — न्यूनतम 7 वर्ष से आजीवन कारावास।", "BNS धारा 80 में वही 7 वर्ष की सीमा, परिभाषा तथा न्यूनतम 7 वर्ष से आजीवन कारावास का दंड।", "धारा 304B IPC से 80 BNS हुई; महिला अपराध अध्याय में स्थानांतरित।"], ["ipc_bns", "IPC 306", "BNS 108", "Abetment of Suicide (आत्महत्या का दुष्प्रेरण)", "same", "किसी व्यक्ति को आत्महत्या के लिए दुष्प्रेरित करना — 10 वर्ष तक कारावास व जुर्माना।", "BNS धारा 108 में 10 वर्ष तक कारावास व जुर्माना (नाबालिग/चित्तविकृत हेतु BNS 107 में मृत्युदंड या आजीवन तक)।", "धारा 306 से 108 BNS हुई।"], ["ipc_bns", "IPC 307", "BNS 109(1)", "Attempt to Murder (हत्या का प्रयास)", "same", "हत्या के आशय/ज्ञान से कार्य — 10 वर्ष तक कारावास व जुर्माना; यदि चोट आए तो आजीवन कारावास तक।", "BNS 109(1) में समान 10 वर्ष / चोट आने पर आजीवन कारावास व जुर्माना; 109(2) में आजीवन कैदी द्वारा चोट पहुँचाने पर मृत्युदंड या शेष जीवन कारावास।", "धारा 307 से 109 BNS हुई।"], ["ipc_bns", "IPC 308", "BNS 110", "Attempt to Commit Culpable Homicide (आपराधिक मानव वध का प्रयास)", "same", "3 वर्ष तक कारावास या जुर्माना; यदि चोट आए तो 7 वर्ष तक कारावास या जुर्माना।", "BNS धारा 110 में समान दंड (3 वर्ष / चोट आने पर 7 वर्ष व जुर्माना)।", "धारा 308 से 110 BNS हुई।"], ["ipc_bns", "IPC 309", "Omitted (Ref: BNS 226)", "Attempt to Commit Suicide Decriminalised (आत्महत्या का प्रयास निरस्त)", "omitted", "IPC 309 में आत्महत्या का प्रयास 1 वर्ष तक सादा कारावास से दंडनीय अपराध था।", "सामान्य आत्महत्या का प्रयास BNS से हटाया गया; केवल लोक सेवक को कर्तव्य से रोकने के लिए आत्महत्या का प्रयास BNS धारा 226 में दंडनीय (1 वर्ष या सामुदायिक सेवा)।", "सामान्य आत्महत्या के प्रयास को अपराध मुक्त किया गया; केवल लोक सेवक पर दबाव बनाने हेतु 226 BNS सीमित।"], ["ipc_bns", "New in BNS", "BNS 111", "Organised Crime (संगठित अपराध — सिंडिकेट/गिरोह)", "new", "IPC में संगठित अपराध की कोई केंद्रीय धारा नहीं थी (राज्य कानून जैसे UP Gangsters Act/MCOCA लागू होते थे)।", "अपहरण, लूट, साइबर क्राइम, मानव/मादक तस्करी, अवैध वसूली करने वाले सिंडिकेट का अपराध — मृत्यु होने पर मृत्युदंड/आजीवन, अन्य मामलों में न्यूनतम 5 वर्ष से आजीवन कारावास व ₹5 लाख+ जुर्माना।", "पहली बार केंद्रीय दंड संहिता में संगठित अपराध व सिंडिकेट की संपत्ति जब्ती शामिल।"], ["ipc_bns", "New in BNS", "BNS 112", "Petty Organised Crime (छोटे संगठित अपराध — जेबकतरी/गैंग चोरी)", "new", "IPC में पृथक धारा नहीं थी।", "गिरोह या समूह बनाकर जेबकतरी, झपटमारी, वाहन चोरी, एटीएम/टिकट ठगी या परीक्षा पेपर लीक जैसे संगठित अपराध — 1 से 7 वर्ष तक कारावास व जुर्माना।", "नया अपराध जोड़ा गया; न्यूनतम 1 वर्ष कारावास का प्रावधान।"], ["ipc_bns", "New in BNS", "BNS 113", "Terrorist Act (आतंकवादी कृत्य)", "new", "IPC में नहीं था (केवल UAPA विशेष अधिनियम में था)।", "भारत की एकता, अखंडता, आर्थिक सुरक्षा (नकली मुद्रा सहित) को खतरे में डालने वाला हिंसक/बम/साइबर आतंकवादी कृत्य — मृत्यु होने पर मृत्युदंड/आजीवन; अन्यथा न्यूनतम 5 वर्ष से आजीवन।", "BNS में आतंकवादी कृत्य परिभाषित; SP रैंक अधिकारी तय करेगा कि केस BNS 113 में चले या UAPA में।"], ["ipc_bns", "IPC 319–323", "BNS 114–115(2)", "Voluntarily Causing Hurt (स्वेच्छया उपहति / साधारण मारपीट)", "changed", "शारीरिक पीड़ा, रोग या अंगशैथिल्य कारित करना उपहति है; दंड IPC 323 में 1 वर्ष तक कारावास या ₹1,000 जुर्माना।", "BNS 115(2) में 1 वर्ष तक कारावास या ₹10,000 तक जुर्माना या दोनों।", "जुर्माना ₹1,000 से बढ़ाकर ₹10,000 किया गया।"], ["ipc_bns", "IPC 324", "BNS 118(1)", "Voluntarily Causing Hurt by Dangerous Weapons (घातक हथियार से चोट)", "changed", "धारदार हथियार, अग्नि, विष या खतरनाक साधन से साधारण चोट — 3 वर्ष तक कारावास या जुर्माना।", "BNS 118(1) में 3 वर्ष तक कारावास या ₹20,000 तक जुर्माना या दोनों।", "जुर्माना ₹20,000 तक स्पष्ट निर्दिष्ट।"], ["ipc_bns", "IPC 320 & 325", "BNS 116 & 117(2)", "Grievous Hurt (घोर उपहति — हड्डी टूटना/स्थायी क्षति)", "changed", "8 श्रेणियों की गंभीर चोट (20 दिन तीव्र शारीरिक पीड़ा सहित) घोर उपहति (IPC 320); दंड IPC 325 में 7 वर्ष तक कारावास व जुर्माना।", "BNS 116 में तीव्र शारीरिक पीड़ा की अवधि 20 दिन से घटाकर **15 दिन** की गई; दंड 117(2) में 7 वर्ष तक। धारा 117(3) में स्थायी विकलांगता/ब्रेन-डेड करने पर न्यूनतम 10 वर्ष से आजीवन कारावास!", "अस्पताल/पीड़ा अवधि 20 से 15 दिन हुई और स्थायी विकलांगता पर 117(3) में कठोर सजा जुड़ी।"], ["ipc_bns", "IPC 326", "BNS 118(2)", "Grievous Hurt by Dangerous Weapons (घातक हथियार से गंभीर चोट)", "changed", "आजीवन कारावास या 10 वर्ष तक कारावास व जुर्माना।", "BNS 118(2) में आजीवन कारावास या न्यूनतम 1 वर्ष से 10 वर्ष तक कारावास व जुर्माना।", "न्यूनतम 1 वर्ष कारावास की सीमा जोड़ी गई।"], ["ipc_bns", "IPC 326A–326B", "BNS 124(1)–(2)", "Acid Attack & Attempt (तेज़ाब हमला व प्रयास)", "same", "तेज़ाब से गंभीर क्षति: न्यूनतम 10 वर्ष से आजीवन कारावास व चिकित्सा व्यय हेतु जुर्माना (326A); प्रयास पर 5–7 वर्ष (326B)।", "BNS 124(1) व 124(2) में समान कठोर दंड व पीड़िता को प्रत्यक्ष जुर्माना भुगतान।", "धारा 326A–B से 124(1)–(2) BNS हुई।"], ["ipc_bns", "IPC 332–333", "BNS 121(1)–(2)", "Hurt / Grievous Hurt to Deter Public Servant (लोक सेवक से मारपीट)", "changed", "लोक सेवक को कर्तव्य से रोकने हेतु साधारण चोट: 3 वर्ष (IPC 332); गंभीर चोट: 10 वर्ष (IPC 333)।", "BNS 121(1): 5 वर्ष तक कारावास; BNS 121(2): न्यूनतम 1 वर्ष से 10 वर्ष तक कारावास।", "साधारण चोट पर सजा 3 से बढ़ाकर 5 वर्ष और गंभीर चोट में न्यूनतम 1 वर्ष तय।"], ["ipc_bns", "IPC 337–338", "BNS 125(a)–(b)", "Act Endangering Life / Rash Injury (लापरवाही से चोट या गंभीर चोट)", "changed", "IPC 336 (संकट): 3 माह/₹250; IPC 337 (चोट): 6 माह/₹500; IPC 338 (गंभीर चोट): 2 वर्ष/₹1,000।", "BNS 125: संकट 3 माह/₹2,500; 125(a) चोट: 6 माह/₹5,000; 125(b) गंभीर चोट: 3 वर्ष/₹10,000।", "तीनों धाराएँ (336–338) मिलाकर धारा 125 BNS बनी; गंभीर चोट में सजा 2 से 3 वर्ष व जुर्माना बढ़ा।"], ["ipc_bns", "IPC 341–342", "BNS 126(2) & 127(2)", "Wrongful Restraint & Confinement (सदोष अवरोध व परिरोध)", "changed", "रास्ता रोकना (IPC 341): 1 माह/₹500; बंधक बनाना (IPC 342): 1 वर्ष/₹1,000।", "BNS 126(2): 1 माह/₹5,000; BNS 127(2): 1 वर्ष/₹5,000 (3+ दिन पर 3 वर्ष, 10+ दिन पर 5 वर्ष)।", "जुर्माना बढ़ाकर ₹5,000 व अधिक दिन बंधक रखने पर सजा बढ़ाई गई।"], ["ipc_bns", "IPC 353", "BNS 132", "Assault/Criminal Force to Deter Public Servant (लोक सेवक पर हमला/आपराधिक बल)", "same", "लोक सेवक को कर्तव्य निर्वहन से रोकने हेतु हमला या आपराधिक बल — 2 वर्ष तक कारावास या जुर्माना।", "BNS धारा 132 में समान 2 वर्ष तक कारावास या जुर्माना या दोनों।", "धारा 353 से 132 BNS हुई।"], ["ipc_bns", "IPC 354", "BNS 74", "Assault to Outrage Modesty of Woman (महिला की लज्जा भंग करना)", "same", "महिला की लज्जा भंग करने के आशय से हमला/आपराधिक बल — 1 से 5 वर्ष तक कारावास व जुर्माना।", "BNS धारा 74 में समान 1 से 5 वर्ष तक कारावास व जुर्माना।", "धारा 354 से 74 BNS हुई।"], ["ipc_bns", "IPC 354A–354D", "BNS 75–78", "Sexual Harassment, Disrobing, Voyeurism, Stalking (यौन उत्पीड़न, वस्त्रहरण, ताक-झांक, पीछा करना)", "changed", "354A (यौन उत्पीड़न), 354B (वस्त्रहरण 3–7 वर्ष), 354C (ताक-झांक 1–3 वर्ष), 354D (पीछा करना 3 वर्ष)।", "BNS 75, 76, 77 व 78 में क्रमशः वही अपराध व दंड; धारा 76 व 77 को Gender-neutral (\"whoever\") बनाया गया।", "धारा 76 (वस्त्रहरण) व 77 (ताक-झांक) में \"any man\" की जगह \"whoever\" (कोई भी व्यक्ति) किया गया।"], ["ipc_bns", "IPC 363 & 366", "BNS 137(2) & 87", "Kidnapping & Abduction for Marriage (व्यपहरण व विवाह हेतु अपहरण)", "changed", "IPC 361 में आयु सीमा लड़के हेतु 16 व लड़की हेतु 18 वर्ष थी; दंड IPC 363 में 7 वर्ष; विवाह हेतु अपहरण IPC 366 में 10 वर्ष।", "BNS 137 में लड़के व लड़की दोनों के लिए आयु सीमा समान रूप से **18 वर्ष (Child)** कर दी गई; दंड 7 वर्ष; विवाह हेतु अपहरण BNS 87 में 10 वर्ष।", "व्यपहरण में लड़के की आयु सीमा 16 से बढ़ाकर 18 वर्ष (लैंगिक समानता) की गई।"], ["ipc_bns", "IPC 364A", "BNS 140(2)", "Kidnapping for Ransom (फिरौती के लिए अपहरण)", "same", "फिरौती के लिए अपहरण व जीवन को खतरा — मृत्युदंड या आजीवन कारावास व जुर्माना।", "BNS 140(2) में समान मृत्युदंड या आजीवन कारावास व जुर्माना।", "धारा 364A से 140(2) BNS हुई।"], ["ipc_bns", "IPC 375–376", "BNS 63–64", "Rape Definition & Punishment (बलात्कार की परिभाषा व दंड)", "changed", "IPC 375 अपवाद-2 में पत्नी की आयु 15 वर्ष लिखी थी (सुप्रीम कोर्ट ने 18 की); दंड IPC 376 में न्यूनतम 10 वर्ष से आजीवन कारावास।", "BNS 63 अपवाद-2 में पत्नी की आयु वैधानिक रूप से **18 वर्ष** कर दी गई; BNS 64 में न्यूनतम 10 वर्ष से आजीवन कारावास। BNS 70(2) में 18 वर्ष से कम से सामूहिक बलात्कार पर मृत्युदंड या शेष जीवन कारावास।", "पत्नी की आयु 18 वर्ष संहिताबद्ध; 18 वर्ष से कम पीड़िता से सामूहिक बलात्कार पर कठोरतम दंड (70(2) BNS)।"], ["ipc_bns", "New in BNS", "BNS 69", "Sexual Intercourse by Deceitful Means / False Promise to Marry (छलपूर्वक / विवाह का झूठा वादा कर संबंध)", "new", "IPC में इसके लिए अलग धारा नहीं थी; न्यायालय इसे IPC 376 (बलात्कार) व धारा 90 के अंतर्गत देखते थे।", "विवाह करने के बिना आशय झूठा वादा कर, या पदोन्नति/रोज़गार/पहचान छिपाकर छल से यौन संबंध बनाना (जो बलात्कार की कोटि में न आए) — 10 वर्ष तक कारावास व जुर्माना।", "बलात्कार से पृथक एक नई विशेष धारा 69 BNS जोड़ी गई।"], ["ipc_bns", "IPC 377", "Omitted in BNS", "Unnatural Offences (अप्राकृतिक अपराध — निरस्त)", "omitted", "IPC 377 में प्रकृति की व्यवस्था के विरुद्ध स्वेच्छया शारीरिक संबंध दंडनीय था (सुप्रीम कोर्ट ने वयस्क सहमति को Navtej Johar में निरस्त किया था)।", "BNS 2023 में IPC 377 के समकक्ष कोई धारा नहीं रखी गई है (महिलाओं व बच्चों के विरुद्ध यौन अपराध BNS 63 व POCSO में आच्छादित हैं)।", "IPC 377 को पूर्णतः हटा दिया गया।"], ["ipc_bns", "IPC 378–380", "BNS 303 & 305", "Theft & Theft in Dwelling House (चोरी व घर में चोरी)", "changed", "चोरी (IPC 379): 3 वर्ष तक कारावास या जुर्माना; घर में चोरी (IPC 380): 7 वर्ष तक।", "BNS 303(2): प्रथम बार ₹5,000 से कम की चोरी में संपत्ति वापस करने पर **सामुदायिक सेवा**; दूसरी बार दोषसिद्धि पर न्यूनतम 1 से 5 वर्ष कारावास! BNS 305 में घर/वाहन/पूजा स्थल/सरकारी संपत्ति से चोरी पर 7 वर्ष।", "₹5,000 से कम की पहली चोरी में सामुदायिक सेवा तथा दोबारा चोरी पर कठोर न्यूनतम 1 वर्ष सजा।"], ["ipc_bns", "New in BNS", "BNS 304", "Snatching (झपटमारी — चेन/मोबाइल छीनना)", "new", "IPC में झपटमारी के लिए अलग धारा नहीं थी (इसे साधारण चोरी या लूट में दर्ज किया जाता था)।", "किसी व्यक्ति के कब्जे से अचानक, शीघ्रता या बलपूर्वक किसी चल संपत्ति (जैसे मोबाइल/चेन/पर्स) को झपटना — 3 वर्ष तक कारावास व जुर्माना।", "पहली बार \"Snatching\" (झपटमारी) को अलग अपराध के रूप में संहिताबद्ध किया गया।"], ["ipc_bns", "IPC 383–384", "BNS 308(1)–(2)", "Extortion (उद्दापन / रंगदारी वसूली)", "changed", "भय दिखाकर संपत्ति परिदत्त कराना — IPC 384 में 3 वर्ष तक कारावास या जुर्माना।", "BNS 308(2) में सजा बढ़ाकर **7 वर्ष तक कारावास** या जुर्माना या दोनों कर दी गई।", "उद्दापन की अधिकतम सजा 3 वर्ष से बढ़ाकर 7 वर्ष की गई।"], ["ipc_bns", "IPC 390–392", "BNS 309(1)–(4)", "Robbery (लूट)", "same", "चोरी या उद्दापन में तत्काल मृत्यु/चोट/अवरोध का भय — 10 वर्ष तक कठोर कारावास (राजमार्ग पर सूर्यास्त से सूर्योदय के बीच 14 वर्ष)।", "BNS 309(4) में समान 10 वर्ष / राजमार्ग पर रात्रि लूट में 14 वर्ष तक कठोर कारावास व जुर्माना।", "लूट व लूट के प्रयास/चोट की सभी धाराएँ एक ही धारा 309 में संकलित।"], ["ipc_bns", "IPC 391 & 395", "BNS 310(1)–(2)", "Dacoity (डकैती — 5 या अधिक व्यक्तियों द्वारा लूट)", "same", "5 या अधिक व्यक्तियों द्वारा संयुक्त रूप से लूट — आजीवन कारावास या 10 वर्ष तक कठोर कारावास व जुर्माना।", "BNS 310(2) में समान दंड; 310(3) में डकैती के साथ हत्या पर मृत्युदंड या आजीवन कारावास।", "IPC 391, 395, 396, 399, 402 को एक ही धारा 310 BNS में एकत्र किया गया।"], ["ipc_bns", "IPC 405–406", "BNS 316(1)–(2)", "Criminal Breach of Trust (आपराधिक न्यासभंग)", "changed", "सौंपी गई संपत्ति का बेईमानी से दुर्विनियोग — IPC 406 में 3 वर्ष तक कारावास या जुर्माना।", "BNS 316(2) में सजा बढ़ाकर **5 वर्ष तक कारावास** या जुर्माना या दोनों कर दी गई।", "आपराधिक न्यासभंग की सजा 3 वर्ष से बढ़ाकर 5 वर्ष की गई।"], ["ipc_bns", "IPC 409", "BNS 316(5)", "CBT by Public Servant / Banker / Agent (लोक सेवक/बैंकर द्वारा न्यासभंग)", "same", "आजीवन कारावास या 10 वर्ष तक कारावास व जुर्माना।", "BNS 316(5) में समान आजीवन कारावास या 10 वर्ष तक कारावास व जुर्माना।", "धारा 409 को धारा 316(5) BNS में समाहित किया गया।"], ["ipc_bns", "IPC 411", "BNS 317(2)", "Dishonestly Receiving Stolen Property (चोरी की संपत्ति बेईमानी से प्राप्त करना)", "same", "चुराई हुई संपत्ति जानते हुए प्राप्त या प्रतिधारित करना — 3 वर्ष तक कारावास या जुर्माना।", "BNS 317(2) में समान 3 वर्ष तक कारावास या जुर्माना।", "धारा 410–414 IPC मिलाकर एक धारा 317 BNS बनी।"], ["ipc_bns", "IPC 415–417", "BNS 318(1)–(2)", "Cheating — Simple (छल / धोखाधड़ी)", "changed", "प्रवंचना कर कपटपूर्वक संपत्ति सौंपने को उत्प्रेरित करना — IPC 417 में 1 वर्ष तक कारावास या जुर्माना।", "BNS 318(2) में सजा बढ़ाकर **3 वर्ष तक कारावास** या जुर्माना या दोनों।", "साधारण छल (417 IPC) की सजा 1 वर्ष से बढ़ाकर 3 वर्ष की गई।"], ["ipc_bns", "IPC 420", "BNS 318(4)", "Cheating and Dishonestly Inducing Delivery of Property (छल कर संपत्ति परिदत्त कराना)", "same", "धोखाधड़ी कर किसी व्यक्ति से संपत्ति दिलवाना या मूल्यवान प्रतिभूति बनवाना/नष्ट कराना — 7 वर्ष तक कारावास व जुर्माना।", "BNS 318(4) में समान तत्व एवं 7 वर्ष तक कारावास व जुर्माना।", "सबसे चर्चित धारा IPC 420 अब **BNS 318(4)** हो गई है।"], ["ipc_bns", "IPC 425–427", "BNS 324(1)–(4)", "Mischief (रिष्टि / संपत्ति को नुकसान पहुँचाना)", "changed", "IPC 426 में 3 माह; IPC 427 में ₹50 या अधिक की हानि पर 2 वर्ष तक कारावास।", "BNS 324(2) में 6 माह; 324(4) में ₹20,000 से ₹1 लाख की हानि पर 2 वर्ष; 324(5) में ₹1 लाख से अधिक हानि पर **5 वर्ष तक कारावास**।", "₹50 की पुरानी सीमा हटाकर ₹20,000 व ₹1 लाख के नए आधुनिक स्लैब और 5 वर्ष तक दंड।"], ["ipc_bns", "IPC 441–448", "BNS 329(1)–(4)", "Criminal Trespass & House Trespass (आपराधिक अतिचार व गृह-अतिचार)", "changed", "IPC 447 (अतिचार): 3 माह/₹500; IPC 448 (गृह-अतिचार): 1 वर्ष/₹1,000।", "BNS 329(3): 3 माह या ₹5,000 जुर्माना; BNS 329(4): 1 वर्ष या ₹5,000 जुर्माना।", "जुर्माना बढ़ाकर ₹5,000 किया गया।"], ["ipc_bns", "IPC 452", "BNS 333", "House-Trespass After Preparation for Hurt/Assault (हमले की तैयारी के साथ घर में घुसना)", "same", "चोट, हमला या सदोष अवरोध की तैयारी कर गृह-अतिचार — 7 वर्ष तक कारावास व जुर्माना।", "BNS धारा 333 में समान 7 वर्ष तक कारावास व जुर्माना।", "धारा 452 IPC से 333 BNS हुई।"], ["ipc_bns", "IPC 463–465", "BNS 336(1)–(2)", "Forgery (कूटरचना / जाली दस्तावेज़ बनाना)", "same", "नुकसान पहुँचाने या कपट करने हेतु झूठा दस्तावेज़ या इलेक्ट्रॉनिक अभिलेख बनाना — 2 वर्ष तक कारावास या जुर्माना।", "BNS 336(1)–(2) में समान परिभाषा व 2 वर्ष तक कारावास या जुर्माना।", "धारा 463, 465, 468, 469 को धारा 336 के उपखंडों में संकलित किया गया।"], ["ipc_bns", "IPC 467", "BNS 338", "Forgery of Valuable Security / Will (मूल्यवान प्रतिभूति, वसीयत या बैनामे की कूटरचना)", "same", "वसीयत, बैनामा या मूल्यवान प्रतिभूति की कूटरचना — आजीवन कारावास या 10 वर्ष तक कारावास व जुर्माना।", "BNS धारा 338 में समान आजीवन कारावास या 10 वर्ष तक कारावास व जुर्माना।", "धारा 467 से 338 BNS हुई।"], ["ipc_bns", "IPC 468 & 471", "BNS 336(3) & 340(2)", "Forgery for Cheating & Using Forged Document (छल हेतु कूटरचना व जाली दस्तावेज़ उपयोग)", "same", "IPC 468 (छल हेतु कूटरचना): 7 वर्ष तक; IPC 471 (जाली को असली रूप में उपयोग): कूटरचना के समान दंड।", "BNS 336(3) में 7 वर्ष तक कारावास व जुर्माना; BNS 340(2) में जाली दस्तावेज़/इलेक्ट्रॉनिक रिकॉर्ड के उपयोग पर समान दंड।", "धारा 468→336(3) तथा 471→340(2) BNS हुई।"], ["ipc_bns", "IPC 494", "BNS 82(1)", "Bigamy — Marrying Again During Lifetime of Spouse (द्विविवाह)", "same", "पति या पत्नी के जीवित रहते दूसरा अमान्य विवाह करना — 7 वर्ष तक कारावास व जुर्माना।", "BNS 82(1) में समान 7 वर्ष तक कारावास व जुर्माना (पूर्व विवाह छिपाने पर 82(2) में 10 वर्ष)।", "धारा 494–495 को धारा 82 BNS में संकलित किया गया।"], ["ipc_bns", "IPC 497", "Omitted in BNS", "Adultery Repealed (जारकर्म — निरस्त)", "omitted", "IPC 497 में विवाहित महिला से संबंध दंडनीय था (Joseph Shine केस में सुप्रीम कोर्ट ने असंवैधानिक घोषित किया था)।", "BNS 2023 में धारा 497 को पूर्णतः समाप्त कर दिया गया है।", "सुप्रीम कोर्ट के निर्णय के अनुरूप पूर्णतः निरस्त।"], ["ipc_bns", "IPC 498A", "BNS 85 & 86", "Cruelty by Husband or Relatives of Husband (दहेज उत्पीड़न / क्रूरता)", "same", "पति या उसके नातेदारों द्वारा महिला के साथ क्रूरता — 3 वर्ष तक कारावास व जुर्माना।", "BNS 85 में 3 वर्ष तक कारावास व जुर्माना तथा BNS 86 में \"क्रूरता\" की परिभाषा अलग धारा के रूप में रखी गई है।", "धारा 498A को दो स्पष्ट धाराओं (85 दंड + 86 क्रूरता की परिभाषा) में बाँटा गया।"], ["ipc_bns", "IPC 499–500", "BNS 356(1)–(2)", "Defamation (मानहानि)", "changed", "किसी की ख्याति को हानि पहुँचाने वाला लांछन — IPC 500 में 2 वर्ष तक सादा कारावास या जुर्माना।", "BNS 356(2) में 2 वर्ष तक सादा कारावास या जुर्माना या **सामुदायिक सेवा (Community Service)**।", "मानहानि में पहली बार सामुदायिक सेवा का वैकल्पिक दंड जोड़ा गया।"], ["ipc_bns", "IPC 504", "BNS 352", "Intentional Insult to Provoke Breach of Peace (गाली-गलौज / लोक शांति भंग हेतु अपमान)", "same", "लोक शांति भंग करने को प्रकोपित करने के आशय से साशय अपमान — 2 वर्ष तक कारावास या जुर्माना।", "BNS धारा 352 में समान 2 वर्ष तक कारावास या जुर्माना या दोनों।", "धारा 504 IPC अब BNS 352 है।"], ["ipc_bns", "IPC 506", "BNS 351(2)–(3)", "Criminal Intimidation (आपराधिक अभित्रास / जान से मारने की धमकी)", "same", "सामान्य धमकी: 2 वर्ष तक; यदि धमकी मृत्यु, घोर उपहति या अग्नि से संपत्ति नाश की हो तो 7 वर्ष तक।", "BNS 351(2) में 2 वर्ष तक; BNS 351(3) में मृत्यु/घोर उपहति/अग्नि की धमकी पर 7 वर्ष तक कारावास।", "IPC 503 व 506 दोनों को एक ही धारा 351 BNS में समाहित किया गया।"], ["ipc_bns", "IPC 509", "BNS 79", "Word, Gesture or Act Intended to Insult Modesty of Woman (महिला के प्रति अश्लील शब्द/इशारा)", "same", "महिला की लज्जा का अनादर करने हेतु शब्द, ध्वनि, अंगविक्षेप या एकांतता में दखल — 3 वर्ष तक सादा कारावास व जुर्माना।", "BNS धारा 79 में समान 3 वर्ष तक सादा कारावास व जुर्माना।", "धारा 509 से 79 BNS हुई।"], ["ipc_bns", "IPC 511", "BNS 62", "Punishment for Attempting to Commit Offences (अपराध करने के प्रयत्न का दंड)", "same", "जहाँ प्रयत्न के लिए अलग दंड न हो, वहाँ मूल अपराध के अधिकतम कारावास के आधे तक कारावास या जुर्माना।", "BNS धारा 62 में समान सिद्धांत — अधिकतम दंड का आधा तक कारावास या जुर्माना।", "अंतिम धारा 511 की जगह अब अध्याय IV में धारा 62 BNS है।"], ["crpc_bnss", "CrPC 2", "BNSS 2", "Definitions — Audio-Video Electronic Means Added (परिभाषाएँ व इलेक्ट्रॉनिक साधन)", "changed", "CrPC धारा 2 में संज्ञेय, असंज्ञेय, जमानती, जाँच, अन्वेषण आदि परिभाषाएँ थीं; इलेक्ट्रॉनिक माध्यम परिभाषित नहीं था।", "BNSS 2(1)(a) में \"Audio-video electronic means\" तथा 2(1)(i) में \"Electronic communication\" की नई परिभाषाएँ जुड़ीं।", "पूरे ट्रायल, समन, साक्ष्य व बयान में वीडियो कॉन्फ्रेंसिंग व डिजिटल रिकॉर्डिंग को वैधानिक आधार मिला।"], ["crpc_bnss", "CrPC 29", "BNSS 23", "Sentences Which Magistrates May Pass (मजिस्ट्रेट की दंड शक्तियाँ)", "changed", "CJM: 7 वर्ष; JMFC (प्रथम वर्ग): 3 वर्ष व ₹10,000 जुर्माना; द्वितीय वर्ग: 1 वर्ष व ₹5,000 जुर्माना।", "BNSS 23: JMFC अब **₹50,000** तक जुर्माना या **सामुदायिक सेवा** दे सकते हैं; द्वितीय वर्ग **₹10,000** जुर्माना या सामुदायिक सेवा।", "मजिस्ट्रेटों की जुर्माना शक्ति 5 गुना बढ़ाई गई व सामुदायिक सेवा का अधिकार जुड़ा।"], ["crpc_bnss", "CrPC 41 & 41A", "BNSS 35(1)–(7)", "Arrest Without Warrant & Mandatory Notice (बिना वारंट गिरफ्तारी व 35(3) नोटिस)", "changed", "7 वर्ष तक सज़ा वाले अपराधों में गिरफ्तारी के बजाय धारा 41A नोटिस अनिवार्य (Arnesh Kumar नियम)।", "BNSS 35(3) में पूर्व 41A नोटिस यथावत; नया उपखंड 35(7) जुड़ा — 3 वर्ष से कम दंड वाले अपराध में **60 वर्ष से अधिक वृद्ध या अशक्त** व्यक्ति की गिरफ्तारी हेतु DSP रैंक की पूर्व अनुमति अनिवार्य!", "धारा 41A CrPC अब **BNSS 35(3)** है; वृद्ध व अशक्त व्यक्तियों के लिए DSP अनुमति का नया संरक्षण (35(7))।"], ["crpc_bnss", "CrPC 46", "BNSS 43", "Arrest How Made — Handcuffing Provision Added (गिरफ्तारी की रीति व हथकड़ी)", "changed", "CrPC 46 में हथकड़ी का प्रावधान नहीं था (सुप्रीम कोर्ट के दिशा-निर्देश लागू थे)।", "BNSS 43(3) में आदतन/फरार अपराधी या संगठित अपराध, आतंकवाद, हत्या, बलात्कार, एसिड अटैक, आर्थिक अपराध आदि गंभीर मामलों में पुलिस को हथकड़ी लगाने की स्पष्ट शक्ति दी गई।", "गंभीर जघन्य अपराधों में हथकड़ी का वैधानिक प्रावधान 43(3) BNSS में जोड़ा गया।"], ["crpc_bnss", "CrPC 61–69", "BNSS 63–71", "Summons & Electronic Summons (समन व ई-समन)", "changed", "CrPC में समन केवल कागज़ी रूप में दो प्रतियों में पुलिस/न्यायालय अधिकारी द्वारा तामील होता था।", "BNSS 63(ii) व 64(2) में इलेक्ट्रॉनिक रूप (WhatsApp/Email/SMS) से डिजिटल हस्ताक्षरित **e-Summons** भेजना वैध किया गया।", "ई-समन से तारीखों में होने वाली देरी को समाप्त करने का प्रावधान।"], ["crpc_bnss", "CrPC 82–83", "BNSS 84–85", "Proclamation & Attachment of Absconder Property (फरार अभियुक्त की उद्घोषणा व कुर्की)", "changed", "CrPC 82(4) में केवल सीमित धाराओं के अपराधियों को \"Proclaimed Offender\" घोषित किया जाता था।", "BNSS 84(4) में 10 वर्ष या अधिक कारावास/आजीवन/मृत्युदंड वाले किसी भी अपराध में फरार अभियुक्त को Proclaimed Offender घोषित किया जा सकता है; BNSS 86 में विदेश स्थित संपत्ति कुर्की भी जुड़ी।", "घोषित अपराधी का दायरा बढ़ा व विदेश स्थित संपत्ति कुर्की (धारा 86) जुड़ी।"], ["crpc_bnss", "CrPC 100", "BNSS 103 & 105", "Search & Mandatory Audio-Video Recording (तलाशी व अनिवार्य वीडियोग्राफी)", "changed", "CrPC 100 में दो स्वतंत्र गवाहों की उपस्थिति में तलाशी होती थी; वीडियोग्राफी अनिवार्य नहीं थी।", "BNSS 105 के अनुसार तलाशी व जब्ती (Recovery/Seizure) की संपूर्ण प्रक्रिया और जब्ती सूची की **ऑडियो-वीडियो रिकॉर्डिंग (मोबाइल से भी)** अनिवार्य है और उसे बिना देरी मजिस्ट्रेट को भेजना होगा!", "बरामदगी में फर्जी रिकवरी रोकने हेतु धारा 105 BNSS जिरह व जमानत का बड़ा हथियार बनी है।"], ["crpc_bnss", "New in BNSS", "BNSS 107", "Attachment & Forfeiture of Proceeds of Crime (अपराध की आय से अर्जित संपत्ति कुर्की व पीड़ित को वितरण)", "new", "CrPC में अपराध की आय से अर्जित संपत्ति को सीधे पीड़ितों में बाँटने की सामान्य धारा नहीं थी।", "SP की अनुमति से जांच अधिकारी कोर्ट में अर्जी देकर अपराध से अर्जित संपत्ति कुर्क करा सकता है और मजिस्ट्रेट उसे पीड़ितों को मुआवज़े में वितरित करा सकते हैं।", "धोखाधड़ी व आर्थिक अपराधों में पीड़ितों को पैसा वापस दिलाने का नया सशक्त प्रावधान।"], ["crpc_bnss", "CrPC 107 & 116", "BNSS 126 & 135", "Security for Keeping the Peace (शांति भंग की आशंका में पाबंदी — 107/116)", "same", "कार्यपालक मजिस्ट्रेट (SDM) द्वारा शांति बनाए रखने हेतु 1 वर्ष तक का बंधपत्र (Bond) लेना।", "BNSS 126 (पूर्व 107) व BNSS 135 (पूर्व 116) में वही पाबंदी व जाँच प्रक्रिया यथावत।", "तहसील/SDM कोर्ट की 107/116 अब **126/135 BNSS** हो गई है।"], ["crpc_bnss", "CrPC 125", "BNSS 144", "Order for Maintenance of Wives, Children and Parents (भरण-पोषण का आदेश)", "same", "पत्नी, संतान व माता-पिता के भरण-पोषण हेतु फैमिली कोर्ट / मजिस्ट्रेट द्वारा मासिक गुजारा भत्ता आदेश।", "BNSS धारा 144 में समान प्रावधान व अंतरिम भरण-पोषण हेतु 60 दिन का लक्ष्य यथावत।", "धारा 125 CrPC अब **BNSS 144** है।"], ["crpc_bnss", "CrPC 133", "BNSS 152", "Conditional Order for Removal of Public Nuisance (लोक न्यूसेंस / अतिक्रमण हटाना)", "same", "SDM/DM द्वारा सार्वजनिक मार्ग, नदी या स्थान से अवरोध व न्यूसेंस हटाने का सशर्त आदेश।", "BNSS धारा 152 में समान प्रावधान यथावत।", "धारा 133 CrPC अब BNSS 152 है।"], ["crpc_bnss", "CrPC 144", "BNSS 163", "Urgent Order in Cases of Nuisance / Apprehended Danger (निषेधाज्ञा धारा 144)", "same", "DM/SDM द्वारा तत्काल शांति व लोक व्यवस्था हेतु निषेधाज्ञा (2 माह तक, राज्य द्वारा 6 माह तक)।", "BNSS धारा 163 में समान शक्ति व अवधि यथावत।", "चर्चित धारा 144 CrPC अब **BNSS 163** हो गई है।"], ["crpc_bnss", "CrPC 145", "BNSS 164", "Dispute Concerning Land or Water (भूमि व जल कब्ज़ा विवाद — शांति भंग)", "same", "अचल संपत्ति के कब्ज़े को लेकर शांति भंग की आशंका पर SDM द्वारा वास्तविक कब्ज़े का निर्धारण।", "BNSS धारा 164 में समान प्रक्रिया व 165 में कुर्की (पूर्व 146 CrPC)।", "धारा 145–146 CrPC अब BNSS 164–165 हैं।"], ["crpc_bnss", "CrPC 151", "BNSS 170", "Arrest to Prevent Cognizable Offences (संज्ञेय अपराध रोकने हेतु निवारक गिरफ्तारी)", "same", "पुलिस द्वारा संज्ञेय अपराध की योजना रोकने हेतु बिना वारंट 24 घंटे तक निवारक गिरफ्तारी।", "BNSS धारा 170 में समान प्रावधान (साथ ही BNSS 172 में पुलिस के वैध निर्देशों का पालन अनिवार्य)।", "धारा 151 CrPC अब BNSS 170 है।"], ["crpc_bnss", "CrPC 154", "BNSS 173", "FIR, Zero FIR, e-FIR & Preliminary Enquiry (प्रथम सूचना रिपोर्ट)", "changed", "थाना क्षेत्र में संज्ञेय अपराध की सूचना पर FIR दर्ज करना; Zero FIR व e-FIR संहिता में सीधे नहीं लिखे थे।", "BNSS 173(1) में क्षेत्राधिकार से परे कहीं भी **Zero FIR** व इलेक्ट्रॉनिक रूप से **e-FIR** (3 दिन में हस्ताक्षर अनिवार्य) संहिताबद्ध। धारा 173(3) में 3 से 7 वर्ष सज़ा वाले अपराधों में DSP की अनुमति से 14 दिन में प्रारंभिक जाँच (Preliminary Enquiry) का प्रावधान। धारा 173(4) में SP को आवेदन के बाद मजिस्ट्रेट के समक्ष आवेदन।", "Zero FIR, e-FIR, 14-दिवसीय प्रारंभिक जाँच और SP के बाद मजिस्ट्रेट के पास जाने (173(4)) का स्पष्ट वैधानिक ढाँचा।"], ["crpc_bnss", "CrPC 156(3)", "BNSS 175(3)", "Magistrate Power to Order Police Investigation / FIR (मजिस्ट्रेट द्वारा FIR का आदेश)", "changed", "मजिस्ट्रेट संज्ञेय अपराध में पुलिस को विवेचना व FIR दर्ज करने का आदेश दे सकते थे (Priyanka Srivastava शपथ-पत्र नियम)।", "BNSS 175(3) में **173(4) आवेदन व शपथ-पत्र अनिवार्य** किया गया तथा मजिस्ट्रेट आवश्यक जाँच व पुलिस अधिकारी की रिपोर्ट/प्रस्तुति पर विचार करने के बाद आदेश देंगे; 175(4) में लोक सेवक के विरुद्ध वरिष्ठ अधिकारी की रिपोर्ट व सुनवाई अनिवार्य।", "मजिस्ट्रेट अब आदेश से पूर्व पुलिस से स्पष्टीकरण/रिपोर्ट पर विचार कर सकते हैं; लोक सेवक के विरुद्ध विशेष सुरक्षा (175(4))।"], ["crpc_bnss", "CrPC 157", "BNSS 176", "Procedure for Investigation & Mandatory Forensics (विवेचना व 7+ वर्ष अपराध में फॉरेंसिक अनिवार्य)", "changed", "विवेचना की सामान्य प्रक्रिया; फॉरेंसिक विशेषज्ञ का घटनास्थल पर जाना अनिवार्य नहीं था।", "BNSS 176(3) के अनुसार **7 वर्ष या अधिक सज़ा** वाले हर अपराध में फॉरेंसिक विशेषज्ञ का घटनास्थल पर जाकर साक्ष्य जुटाना व उसकी वीडियोग्राफी कराना अनिवार्य है!", "गंभीर अपराधों में फॉरेंसिक साक्ष्य व वीडियोग्राफी अनिवार्य (धारा 176(3))।"], ["crpc_bnss", "CrPC 161", "BNSS 180", "Examination of Witnesses by Police (पुलिस द्वारा गवाहों के बयान)", "changed", "विवेचक द्वारा गवाहों के मौखिक बयान लेखबद्ध करना (ऑडियो-वीडियो विकल्प सीमित)।", "BNSS 180(3) में पुलिस बयान **ऑडियो-वीडियो इलेक्ट्रॉनिक माध्यम** से भी दर्ज किए जा सकते हैं।", "धारा 161 CrPC अब BNSS 180 है।"], ["crpc_bnss", "CrPC 164", "BNSS 183", "Recording of Confessions & Statements by Magistrate (मजिस्ट्रेट के समक्ष 164 बयान)", "changed", "मजिस्ट्रेट द्वारा संस्वीकृति या गवाह का बयान दर्ज करना।", "BNSS 183(6)(a) में **10 वर्ष या अधिक सज़ा / आजीवन / मृत्युदंड** वाले सभी मामलों में गवाह का बयान मजिस्ट्रेट द्वारा दर्ज कराना अनिवार्य; महिला अपराध पीड़िता का बयान यथासंभव महिला मजिस्ट्रेट द्वारा।", "गंभीर अपराधों में मजिस्ट्रेट बयान (183 BNSS) का दायरा काफी बढ़ाया गया।"], ["crpc_bnss", "CrPC 167", "BNSS 187", "Remand & Default Statutory Bail — 60/90 Days (रिमांड व डिफ़ॉल्ट जमानत)", "changed", "अधिकतम 15 दिन पुलिस कस्टडी केवल पहले 15 दिनों के भीतर ही मिल सकती थी; 60/90 दिन में चार्जशीट न आने पर डिफ़ॉल्ट बेल।", "BNSS 187(2)–(3) में **15 दिन की पुलिस कस्टडी** अब कुल 60/90 दिन की अवधि के शुरुआती 40 या 60 दिनों के भीतर टुकड़ों में भी ली जा सकती है! 60/90 दिन की डिफ़ॉल्ट बेल अधिकार यथावत।", "पुलिस रिमांड अब पहले 15 दिन तक सीमित नहीं — 40/60 दिन के भीतर कुल 15 दिन तक टुकड़ों में संभव।"], ["crpc_bnss", "CrPC 173", "BNSS 193", "Police Report / Chargesheet & Victim Progress Update (चार्जशीट व 90-दिन सूचना)", "changed", "विवेचना पूर्ण होने पर अंतिम रिपोर्ट / चार्जशीट दाखिल करना; पीड़ित को प्रगति बताने की समय-सीमा नहीं थी।", "BNSS 193(3)(ii) में पुलिस को **90 दिनों के भीतर** पीड़ित/सूचनादाता को विवेचना की प्रगति (इलेक्ट्रॉनिक रूप से भी) बतानी होगी; चार्जशीट इलेक्ट्रॉनिक रूप में दाखिल होगी; 193(9) में ट्रायल के दौरान अग्रिम विवेचना 90 दिन में पूरी करनी होगी।", "पीड़ित को 90 दिन में अपडेट, डिजिटल चार्जशीट व अग्रिम विवेचना की समय-सीमा जुड़ी।"], ["crpc_bnss", "CrPC 190", "BNSS 210", "Cognizance of Offences by Magistrates (मजिस्ट्रेट द्वारा संज्ञान लेना)", "same", "परिवाद, पुलिस रिपोर्ट (चार्जशीट) या स्वयं की जानकारी पर मजिस्ट्रेट द्वारा संज्ञान लेना।", "BNSS 210 में समान प्रावधान (इलेक्ट्रॉनिक माध्यम से प्राप्त पुलिस रिपोर्ट पर भी संज्ञान)।", "धारा 190 CrPC अब BNSS 210 है।"], ["crpc_bnss", "CrPC 200", "BNSS 223", "Examination of Complainant — Pre-Cognizance Notice to Accused (परिवाद व संज्ञान से पूर्व अभियुक्त को सुनवाई)", "changed", "परिवाद पर परिवादी व गवाहों के बयान लेकर मजिस्ट्रेट सीधे संज्ञान ले लेते थे; संज्ञान से पहले अभियुक्त को नहीं सुना जाता था।", "BNSS 223(1) के प्रथम परंतुक के अनुसार **अभियुक्त को सुनवाई का अवसर दिए बिना** परिवाद पर कोई संज्ञान नहीं लिया जाएगा!", "बड़ा ऐतिहासिक बदलाव: परिवाद केस में अब संज्ञान से पहले अभियुक्त को नोटिस व सुनवाई का अधिकार अनिवार्य।"], ["crpc_bnss", "CrPC 209", "BNSS 232", "Commitment of Case to Court of Session (सत्र न्यायालय को मामला सुपुर्द करना)", "changed", "सत्र न्यायालय द्वारा विचारणीय मामले को मजिस्ट्रेट द्वारा सुपुर्द करना (समय-सीमा नहीं थी)।", "BNSS 232 में सुपुर्दगी की प्रक्रिया संज्ञान के **90 दिनों के भीतर** (अधिकतम 180 दिन) पूर्ण करनी होगी।", "कमिटल (सुपुर्दगी) के लिए 90 दिन की समय-सीमा तय।"], ["crpc_bnss", "CrPC 227 & 239", "BNSS 250 & 262", "Discharge of Accused (अभियुक्त को उन्मोचित / डिस्चार्ज करना)", "changed", "पर्याप्त आधार न होने पर सत्र कोर्ट (227) या मजिस्ट्रेट (239) द्वारा डिस्चार्ज; आवेदन की समय-सीमा नहीं थी।", "BNSS 250(1) व 262(1) में अभियुक्त को आरोप विरचना से पूर्व **60 दिनों के भीतर** डिस्चार्ज आवेदन दाखिल करने की स्पष्ट अवधि दी गई है।", "डिस्चार्ज आवेदन के लिए 60 दिन की समय-सीमा संहिताबद्ध।"], ["crpc_bnss", "CrPC 228 & 240", "BNSS 251 & 263", "Framing of Charge (आरोप विरचना)", "changed", "प्रथम दृष्टया मामला बनने पर आरोप तय करना (कोई समय-सीमा नहीं थी)।", "BNSS 251(1)(b) व 263(1) में पहली सुनवाई से **60 दिनों के भीतर** आरोप विरचना करनी होगी; ऑडियो-वीडियो से आरोप पढ़कर सुनाए जा सकते हैं।", "60 दिन में आरोप विरचना अनिवार्य।"], ["crpc_bnss", "CrPC 265A–265L", "BNSS 289–300", "Plea Bargaining (अभिवाक् सौदेबाज़ी)", "changed", "7 वर्ष तक सज़ा वाले मामलों में प्ली बार्गेनिंग (अवधि सीमा नहीं थी)।", "BNSS 290 में आरोप विरचना के **30 दिनों के भीतर** आवेदन करना होगा; पहली बार के अपराधी को न्यूनतम सजा का एक-चौथाई तक राहत संभव।", "30 दिन की आवेदन अवधि व प्रथम अपराधी को अधिक उदार सजा छूट।"], ["crpc_bnss", "CrPC 311", "BNSS 348", "Power to Summon Material Witness / Recall (आवश्यक गवाह को बुलाना या पुनः बुलाना)", "same", "न्यायसंगत विनिश्चय हेतु ट्रायल के किसी भी प्रक्रम पर किसी भी गवाह को तलब या पुनः परीक्षित करने की शक्ति।", "BNSS धारा 348 में समान विवेकाधीन शक्ति यथावत।", "धारा 311 CrPC अब **BNSS 348** है।"], ["crpc_bnss", "CrPC 313", "BNSS 351", "Power to Examine the Accused (अभियुक्त का बयान — 313)", "same", "अभियोजन साक्ष्य के बाद अभियुक्त के विरुद्ध आई परिस्थितियों पर उसका व्यक्तिगत स्पष्टीकरण।", "BNSS धारा 351 में समान प्रावधान यथावत।", "धारा 313 CrPC अब **BNSS 351** है।"], ["crpc_bnss", "CrPC 317", "BNSS 355", "Exemption from Personal Attendance (हाजिरी माफी — 317)", "same", "अभियुक्त की व्यक्तिगत उपस्थिति से छूट देकर अधिवक्ता के माध्यम से कार्यवाही चलाना।", "BNSS 355 में समान प्रावधान; इलेक्ट्रॉनिक ऑडियो-वीडियो से भी उपस्थिति की अनुमति।", "धारा 317 CrPC अब **BNSS 355** है।"], ["crpc_bnss", "New in BNSS", "BNSS 356", "Trial in Absentia of Proclaimed Offender (फरार घोषित अपराधी की अनुपस्थिति में ट्रायल)", "new", "CrPC में अभियुक्त की अनुपस्थिति में पूर्ण ट्रायल व दोषसिद्धि का प्रावधान नहीं था (केवल धारा 299 में साक्ष्य अभिलेखित होता था)।", "घोषित अपराधी (Proclaimed Offender) के फरार रहने पर 90 दिन बाद न्यायालय उसकी अनुपस्थिति में भी पूरा ट्रायल चलाकर निर्णय व दंड सुना सकता है।", "फरार अपराधियों के विरुद्ध ट्रायल रोकने की चाल खत्म करने हेतु नई ऐतिहासिक धारा।"], ["crpc_bnss", "CrPC 319", "BNSS 358", "Power to Proceed Against Other Persons Appearing Guilty (अतिरिक्त अभियुक्त को तलब करना)", "same", "साक्ष्य के दौरान किसी अन्य व्यक्ति की संलिप्तता दिखने पर उसे भी सह-अभियुक्त के रूप में समन करना।", "BNSS धारा 358 में समान प्रावधान यथावत।", "धारा 319 CrPC अब **BNSS 358** है।"], ["crpc_bnss", "CrPC 320", "BNSS 359", "Compounding of Offences (अपराधों का शमन / समझौता)", "same", "शमनीय अपराधों में न्यायालय की अनुमति के बिना या अनुमति से समझौता कर दोषमुक्ति।", "BNSS धारा 359 में BNS धाराओं के अनुरूप अद्यतन समझौता तालिका।", "धारा 320 CrPC अब **BNSS 359** है।"], ["crpc_bnss", "CrPC 321", "BNSS 360", "Withdrawal from Prosecution (अभियोजन से वापसी)", "changed", "लोक अभियोजक द्वारा न्यायालय की सहमति से मुकदमा वापस लेना (पीड़ित को सुनना अनिवार्य नहीं था)।", "BNSS 360 के परंतुक के अनुसार **पीड़ित को सुनवाई का अवसर दिए बिना** अभियोजन वापस लेने की अनुमति नहीं दी जाएगी!", "मुकदमा वापसी से पूर्व पीड़ित का पक्ष सुनना अनिवार्य किया गया।"], ["crpc_bnss", "CrPC 353", "BNSS 392", "Judgment — Mandatory 45 Days Timeline (निर्णय सुनाने की 45-दिवसीय समय-सीमा)", "changed", "बहस समाप्त होने के बाद निर्णय सुनाने की कोई कठोर समय-सीमा CrPC में नहीं थी।", "BNSS 392(1) के अनुसार विचारण समाप्त होने के **30 दिनों (अधिकतम 45 दिनों)** के भीतर निर्णय सुनाना तथा 7 दिन में पोर्टल पर अपलोड करना अनिवार्य है।", "निर्णय में देरी रोकने हेतु 45 दिन की समय-सीमा व ऑनलाइन अपलोड अनिवार्य।"], ["crpc_bnss", "CrPC 357 & 357A", "BNSS 395 & 396", "Order to Pay Compensation & Victim Compensation Scheme (पीड़ित प्रतिकर)", "same", "जुर्माने से पीड़ित को प्रतिकर एवं राज्य पीड़ित प्रतिकर योजना।", "BNSS 395–396 में समान प्रतिकर प्रावधान यथावत।", "धारा 357–357A CrPC अब BNSS 395–396 हैं।"], ["crpc_bnss", "CrPC 372–378", "BNSS 413–419", "Appeals — Victim Appeal & Appeal Against Acquittal (अपील के प्रावधान)", "same", "पीड़ित की अपील (372), दोषसिद्धि के विरुद्ध अपील (374), दोषमुक्ति के विरुद्ध अपील (378)।", "BNSS 413 (पीड़ित अपील), 415 (दोषसिद्धि अपील), 419 (दोषमुक्ति अपील) में समान व्यवस्था।", "अपील अध्याय में धारा संख्या बदली, अधिकार यथावत।"], ["crpc_bnss", "CrPC 397–401", "BNSS 438–442", "Revision Powers of Sessions Court & High Court (पुनरीक्षण शक्तियाँ)", "same", "अधीनस्थ न्यायालय के आदेश की वैधता व औचित्य की जाँच हेतु पुनरीक्षण (Revision)।", "BNSS 438 (सत्र/उच्च न्यायालय), 440 (सत्र जज), 442 (हाईकोर्ट) में समान प्रावधान।", "धारा 397–401 CrPC अब BNSS 438–442 हैं।"], ["crpc_bnss", "CrPC 436 & 436A", "BNSS 478 & 479", "Bail in Bailable Cases & Undertrial Maximum Detention (जमानती अपराध व विचाराधीन कैदी रिहाई)", "changed", "CrPC 436A में अधिकतम सजा की आधी अवधि जेल में बिताने पर जमानत।", "BNSS 479(1) के परंतुक में **प्रथम बार के अपराधी (First-Time Offender)** के लिए अधिकतम सजा की केवल **एक-तिहाई (1/3)** अवधि जेल में बिताने पर ही अनिवार्य जमानत! (मृत्यु/आजीवन को छोड़कर)।", "प्रथम अपराधी के लिए 1/2 से घटाकर 1/3 अवधि पर रिहाई का बड़ा लाभ; जेल अधीक्षक को आवेदन देना अनिवार्य।"], ["crpc_bnss", "CrPC 437", "BNSS 480", "Bail in Non-Bailable Offences by Magistrate (अजमानती अपराध में मजिस्ट्रेट द्वारा जमानत)", "same", "मजिस्ट्रेट द्वारा अजमानती अपराध में जमानत; महिला, बालक, रोगी या अशक्त को विशेष उदारता।", "BNSS 480 में समान प्रावधान (अठारह वर्ष से कम बालक, महिला या रोगी/अशक्त हेतु विशेष परंतुक)।", "धारा 437 CrPC अब **BNSS 480** है।"], ["crpc_bnss", "CrPC 438", "BNSS 482", "Anticipatory Bail (अग्रिम जमानत — गिरफ्तारी की आशंका में)", "changed", "गैर-जमानती अपराध में गिरफ्तारी की आशंका पर सत्र न्यायालय या हाईकोर्ट से अग्रिम जमानत (कुछ राज्यों में शर्तें भिन्न थीं)।", "BNSS 482 में अग्रिम जमानत की सरलीकृत एकरूप व्यवस्था (हालांकि सामूहिक बलात्कार/नाबालिग बलात्कार BNS 65, 70(2) में वर्जित)।", "धारा 438 CrPC अब **BNSS 482** हो गई है (ध्यान दें: CrPC 482 क्वैशिंग थी, BNSS 482 अग्रिम जमानत है!)।"], ["crpc_bnss", "CrPC 439", "BNSS 483", "Special Powers of Sessions Court / High Court Regarding Bail (सत्र व हाईकोर्ट से नियमित जमानत)", "same", "हिरासत में बंद अभियुक्त को सत्र न्यायालय या उच्च न्यायालय द्वारा नियमित जमानत।", "BNSS 483 में समान शक्तियाँ यथावत।", "धारा 439 CrPC अब **BNSS 483** है।"], ["crpc_bnss", "CrPC 451 & 457", "BNSS 497 & 503", "Superdari — Custody & Release of Seized Vehicle/Property (वाहन/संपत्ति सुपुर्दगी व रिलीज़)", "changed", "कोर्ट द्वारा जब्त वाहन/माल की अंतरिम सुपुर्दगी (451) व पुलिस जब्ती पर रिलीज़ (457); समय-सीमा नहीं थी।", "BNSS 497 में मजिस्ट्रेट को 14 दिनों के भीतर संपत्ति का विवरण व फोटो/वीडियो कराकर 30 दिनों के भीतर निस्तारण/सुपुर्दगी आदेश का स्पष्ट प्रावधान।", "थाने में सड़ने वाले वाहनों की त्वरित रिलीज़ व डिजिटल फोटो-वीडियो साक्ष्य नियम जुड़ा।"], ["crpc_bnss", "CrPC 468", "BNSS 514", "Bar to Taking Cognizance After Lapse of Limitation (परिसीमा काल के बाद संज्ञान वर्जित)", "changed", "केवल जुर्माना: 6 माह; 1 वर्ष तक कारावास: 1 वर्ष; 1–3 वर्ष कारावास: 3 वर्ष।", "BNSS 514 में समान अवधि; स्पष्टीकरण जुड़ा कि परिसीमा की गणना **परिवाद दाखिल करने या FIR दर्ज होने की तिथि** से होगी (संज्ञान की तिथि से नहीं)।", "Sarah Mathew सिद्धांत को स्पष्टीकरण के रूप में वैधानिक रूप दिया गया।"], ["crpc_bnss", "CrPC 482", "BNSS 528", "Saving of Inherent Powers of High Court (हाईकोर्ट की अंतर्निहित शक्तियाँ / FIR व कार्यवाही क्वैशिंग)", "same", "उच्च न्यायालय की किसी आदेश को प्रभावी करने, प्रक्रिया का दुरुपयोग रोकने या न्याय सुनिश्चित करने की अंतर्निहित शक्ति।", "BNSS धारा 528 में उच्च न्यायालय की अंतर्निहित शक्तियाँ शब्दशः यथावत।", "चर्चित धारा 482 CrPC अब **BNSS 528** हो गई है।"], ["iea_bsa", "IEA 3", "BSA 2", "Definitions — Electronic Records as Document (परिभाषाएँ व इलेक्ट्रॉनिक अभिलेख)", "changed", "IEA 3 में \"Document\" में कागज़ी/मुद्रित लेख थे; इलेक्ट्रॉनिक रिकॉर्ड को अलग श्रेणी में जोड़ा गया था।", "BSA 2(1)(d) में \"Document\" की परिभाषा के भीतर ही **इलेक्ट्रॉनिक व डिजिटल रिकॉर्ड (ईमेल, सर्वर लॉग, मोबाइल संदेश, लोकेशन, वॉइस मेल)** को स्पष्ट रूप से दस्तावेज़ माना गया है।", "डिजिटल साक्ष्य को अब कागज़ी दस्तावेज़ के बराबर का प्रत्यक्ष वैधानिक दर्जा मिला।"], ["iea_bsa", "IEA 6", "BSA 4", "Res Gestae — Relevancy of Facts Forming Part of Same Transaction (एक ही संव्यवहार के भाग तथ्य)", "same", "जो तथ्य विवाद्यक तथ्य से इस प्रकार जुड़े हों कि एक ही संव्यवहार के भाग हों, वे सुसंगत हैं।", "BSA धारा 4 में Res Gestae का नियम यथावत।", "धारा 6 IEA से 4 BSA हुई।"], ["iea_bsa", "IEA 8", "BSA 6", "Motive, Preparation & Previous/Subsequent Conduct (हेतु, तैयारी व पूर्व/पश्चात्वर्ती आचरण)", "same", "किसी विवाद्यक तथ्य का हेतु, तैयारी तथा पक्षकार/पीड़ित का पूर्व या बाद का आचरण सुसंगत है।", "BSA धारा 6 में समान प्रावधान यथावत।", "धारा 8 IEA से 6 BSA हुई।"], ["iea_bsa", "IEA 9", "BSA 7", "Facts Necessary to Explain / Test Identification Parade (TIP व पहचान के तथ्य)", "same", "पहचान परेड (TIP), समय-स्थान निर्धारित करने वाले व घटना को स्पष्ट करने वाले तथ्य सुसंगत हैं।", "BSA धारा 7 में समान प्रावधान यथावत।", "धारा 9 IEA से 7 BSA हुई।"], ["iea_bsa", "IEA 10", "BSA 8", "Things Said or Done by Conspirator (षड्यंत्रकारी द्वारा सामान्य परिकल्पना के बारे में कही/की गई बातें)", "same", "षड्यंत्र के अस्तित्व का युक्तियुक्त आधार होने पर किसी एक षड्यंत्रकारी का कथन/कार्य सबके विरुद्ध सुसंगत।", "BSA धारा 8 में समान प्रावधान यथावत।", "धारा 10 IEA से 8 BSA हुई।"], ["iea_bsa", "IEA 11", "BSA 9", "Plea of Alibi — Facts Inconsistent with Fact in Issue (अन्यत्र उपस्थिति का अभिवाक्)", "same", "जो तथ्य विवाद्यक तथ्य से असंगत हों या उसकी संभावना को अत्यधिक कम/अधिक बनाएँ (जैसे घटना समय कहीं और होना)।", "BSA धारा 9 में अन्यत्र उपस्थिति (Alibi) का नियम यथावत।", "धारा 11 IEA से 9 BSA हुई।"], ["iea_bsa", "IEA 17–21", "BSA 15–19", "Admissions (स्वीकृतियाँ व उनका प्रमाण)", "same", "मौखिक, दस्तावेज़ी या इलेक्ट्रॉनिक कथन जो किसी विवाद्यक तथ्य के बारे में अनुमान इंगित करे; स्वीकृति करने वाले के विरुद्ध साबित की जा सकती है।", "BSA 15–19 में समान नियम यथावत।", "धारा 17–21 IEA से 15–19 BSA हुई।"], ["iea_bsa", "IEA 24", "BSA 22", "Confession Caused by Inducement, Threat or Promise (उत्प्रेरणा, धमकी या वचन द्वारा संस्वीकृति विसंगत)", "changed", "प्राधिकारवान व्यक्ति की धमकी, उत्प्रेरणा या वचन से प्राप्त संस्वीकृति आपराधिक कार्यवाही में विसंगत।", "BSA धारा 22 में \"Coercion\" (प्रपीड़न) शब्द भी स्पष्ट जोड़ा गया है — प्रपीड़न से ली गई संस्वीकृति भी अग्राह्य होगी।", "धमकी/उत्प्रेरणा के साथ \"प्रपीड़न (Coercion)\" भी स्पष्ट शामिल।"], ["iea_bsa", "IEA 25, 26 & 27", "BSA 23(1)–(2)", "Confession to Police & Discovery Statement (पुलिस के समक्ष संस्वीकृति व बरामदगी)", "same", "पुलिस अधिकारी के समक्ष (25) या पुलिस अभिरक्षा में (26) संस्वीकृति साबित नहीं होगी; परंतुक 27 में उतनी जानकारी जिससे नया तथ्य/बरामदगी प्रकट हुई, साबित की जा सकती है।", "BSA धारा 23(1) में पुलिस के समक्ष व 23(2) में अभिरक्षा में संस्वीकृति वर्जित, तथा उसी के परंतुक में बरामदगी (Discovery) का नियम समाहित।", "तीनों धाराएँ (25, 26, 27 IEA) एक ही धारा **BSA 23** में समेटी गईं।"], ["iea_bsa", "IEA 30", "BSA 24", "Confession of Co-Accused in Joint Trial (सह-अभियुक्त की संस्वीकृति)", "changed", "एक ही अपराध के संयुक्त विचारण में एक अभियुक्त की संस्वीकृति दूसरे के विरुद्ध विचार में ली जा सकती थी।", "BSA 24 में नया स्पष्टीकरण-2 जुड़ा — यदि एक अभियुक्त फरार (Absconding) है या अनुपस्थित है, तब भी BNSS 356 के अधीन ट्रायल को संयुक्त विचारण माना जाएगा।", "फरार सह-अभियुक्त के संबंध में नया स्पष्टीकरण जोड़ा गया।"], ["iea_bsa", "IEA 32", "BSA 26", "Dying Declaration & Statements of Dead/Untraceable Persons (मृत्युकालिक कथन)", "same", "मृत या न मिलने वाले व्यक्ति के मृत्यु के कारण (32(1)), कारोबार के अनुक्रम आदि से जुड़े कथन सुसंगत।", "BSA धारा 26(a) में मृत्युकालिक कथन व अन्य खंड 26(b)–(h) यथावत।", "धारा 32 IEA अब **BSA 26** है।"], ["iea_bsa", "IEA 33", "BSA 27", "Relevancy of Certain Evidence in Subsequent Proceeding (पूर्ववर्ती कार्यवाही के साक्ष्य की सुसंगति)", "same", "जब गवाह मर गया हो या मिल न सके और विरोधी पक्ष को जिरह का अधिकार व अवसर मिला हो, तो पिछला बयान सुसंगत।", "BSA धारा 27 में समान शर्तें यथावत।", "धारा 33 IEA से 27 BSA हुई।"], ["iea_bsa", "IEA 45 & 45A", "BSA 39(1)–(2)", "Opinion of Experts & Examiner of Electronic Evidence (विशेषज्ञ व इलेक्ट्रॉनिक परीक्षक की राय)", "changed", "विदेशी विधि, विज्ञान, कला, हस्तलेख व अंगुली-चिह्न पर विशेषज्ञ की राय (45) व इलेक्ट्रॉनिक साक्ष्य परीक्षक (45A)।", "BSA 39(1) में विशेषज्ञ का दायरा व्यापक कर \"any other field\" (किसी भी अन्य क्षेत्र) जोड़ा गया; 39(2) में इलेक्ट्रॉनिक साक्ष्य परीक्षक।", "किसी भी विशेषज्ञता वाले नए क्षेत्र (जैसे फॉरेंसिक/साइबर) को 39(1) में शामिल किया गया।"], ["iea_bsa", "IEA 59–60", "BSA 54–55", "Oral Evidence Must Be Direct (मौखिक साक्ष्य प्रत्यक्ष होना चाहिए — Hearsay वर्जित)", "same", "दस्तावेज़ की अंतर्वस्तु को छोड़कर सभी तथ्य मौखिक साक्ष्य से साबित हो सकते हैं; मौखिक साक्ष्य प्रत्यक्ष (देखा/सुना/अनुभूत) होना चाहिए।", "BSA 54–55 में प्रत्यक्ष मौखिक साक्ष्य का नियम यथावत।", "धारा 59–60 IEA से 54–55 BSA हुई।"], ["iea_bsa", "IEA 62", "BSA 57", "Primary Evidence — 4 New Explanations for Electronic Records (प्राथमिक साक्ष्य)", "changed", "स्वयं मूल दस्तावेज़ का न्यायालय के निरीक्षण हेतु पेश किया जाना प्राथमिक साक्ष्य था।", "BSA 57 में इलेक्ट्रॉनिक/डिजिटल रिकॉर्ड के लिए **4 नए स्पष्टीकरण (Explanations 4–7)** जोड़े गए — अनेक फाइलों में निर्मित/संग्रहीत रिकॉर्ड, सही अभिरक्षा से पेश डिजिटल रिकॉर्ड, ऑटोमैटिक वीडियो ब्रॉडकास्ट व मल्टी-स्टोरेज रिकॉर्ड सभी **प्राथमिक साक्ष्य** होंगे!", "डिजिटल/वीडियो साक्ष्य को प्राथमिक साक्ष्य का दर्जा देने वाला सबसे महत्वपूर्ण परिवर्तन।"], ["iea_bsa", "IEA 63", "BSA 58", "Secondary Evidence (द्वितीयक साक्ष्य)", "changed", "प्रमाणित प्रतियाँ, यांत्रिक प्रतियाँ, मिलान की गई प्रतियाँ, प्रतिलेख और मौखिक वृत्तांत (5 श्रेणियाँ)।", "BSA 58 में **3 नई श्रेणियाँ** जुड़ीं: (vi) मौखिक स्वीकृतियाँ, (vii) लिखित स्वीकृतियाँ, और (viii) मूल दस्तावेज़ों की जाँच करने वाले कुशल व्यक्ति का साक्ष्य।", "द्वितीयक साक्ष्य का दायरा 5 से बढ़ाकर 8 श्रेणियों का किया गया।"], ["iea_bsa", "IEA 65A–65B", "BSA 62–63", "Admissibility of Electronic Records & Sec. 63(4) Hash Certificate (इलेक्ट्रॉनिक साक्ष्य व प्रमाण-पत्र)", "changed", "IEA 65B(4) में केवल डिवाइस के प्रभारी व्यक्ति का प्रमाण-पत्र मांगा जाता था; हैश वैल्यू व निर्धारित प्रपत्र नहीं था।", "BSA 63(4) में इलेक्ट्रॉनिक रिकॉर्ड (CDR, CCTV, WhatsApp, ऑडियो) के साथ **निर्धारित अनुसूची (Schedule) प्रपत्र में प्रमाण-पत्र** अनिवार्य है, जिसमें **डिवाइस विवरण, हैश वैल्यू (Hash Value — SHA256 आदि)** तथा **प्रभारी व्यक्ति व विशेषज्ञ (Expert) दोनों के हस्ताक्षर** का भाग A व भाग B शामिल है!", "जिरह का अचूक हथियार: बिना अनुसूची प्रपत्र व हैश वैल्यू वाले 63(4) BSA सर्टिफिकेट के इलेक्ट्रॉनिक साक्ष्य अग्राह्य (Arjun Panditrao Khotkar सिद्धांत संहिताबद्ध)।"], ["iea_bsa", "IEA 68", "BSA 67", "Proof of Execution of Attested Document / Will (अनुप्रमाणित दस्तावेज़ / वसीयत का साबित किया जाना)", "same", "विधि द्वारा अनुप्रमाणन अपेक्षित दस्तावेज़ (जैसे वसीयत/दानपत्र) को कम से कम एक जीवित अनुप्रमाणक साक्षी (Attesting Witness) से साबित करना अनिवार्य।", "BSA धारा 67 में समान नियम यथावत।", "धारा 68 IEA अब BSA 67 है।"], ["iea_bsa", "IEA 74–75", "BSA 74(1)–(2)", "Public Documents & Private Documents (लोक दस्तावेज़ व प्राइवेट दस्तावेज़)", "same", "संप्रभु प्राधिकारी, न्यायालय व लोक अधिकारियों के अभिलेख लोक दस्तावेज़ (74) तथा अन्य सभी प्राइवेट दस्तावेज़ (75)।", "BSA 74(1) में लोक दस्तावेज़ और 74(2) में प्राइवेट दस्तावेज़ — दोनों एक ही धारा 74 में।", "दोनों धाराएँ 74 BSA में समाहित।"], ["iea_bsa", "IEA 101–106", "BSA 104–109", "Burden of Proof (सबूत का भार — अभियोजन व विशेष ज्ञान का भार)", "same", "जो पक्ष न्यायालय से निर्णय चाहता है उस पर सबूत का भार (101); विशेष ज्ञान के तथ्य को साबित करने का भार उसी व्यक्ति पर (106)।", "BSA 104 से 109 तक सबूत के भार के सभी नियम यथावत (106 IEA अब 109 BSA है)।", "धारा 101–106 IEA अब BSA 104–109 हैं।"], ["iea_bsa", "IEA 113A & 113B", "BSA 117 & 118", "Presumption as to Abetment of Suicide & Dowry Death (आत्महत्या दुष्प्रेरण व दहेज मृत्यु उपधारणा)", "same", "विवाह के 7 वर्ष के भीतर क्रूरता पर आत्महत्या दुष्प्रेरण की उपधारणा (113A) व दहेज मृत्यु की अनिवार्य उपधारणा (113B)।", "BSA 117 (पूर्व 113A) व BSA 118 (पूर्व 113B) में समान उपधारणाएँ यथावत।", "धारा 113A–113B IEA अब BSA 117–118 हैं।"], ["iea_bsa", "IEA 114 & 114A", "BSA 119 & 120", "Presumption of Existence of Certain Facts & Absence of Consent in Rape (उपधारणाएँ)", "same", "स्वाभाविक घटनाक्रम की उपधारणा (114) व गंभीर बलात्कार मामलों में पीड़िता के कथन पर सहमति के अभाव की उपधारणा (114A)।", "BSA 119 व BSA 120 में समान प्रावधान यथावत।", "धारा 114–114A IEA अब BSA 119–120 हैं।"], ["iea_bsa", "IEA 115", "BSA 121", "Estoppel (विबंध का सिद्धांत)", "same", "जब एक व्यक्ति ने घोषणा या कार्य से दूसरे को विश्वास दिलाकर कार्य कराया हो, तो वह बाद में उस तथ्य से मुकर नहीं सकता।", "BSA धारा 121 में विबंध का सिद्धांत यथावत।", "धारा 115 IEA अब BSA 121 है।"], ["iea_bsa", "IEA 118 & 126", "BSA 124 & 132", "Who May Testify & Advocate-Client Privilege (साक्षी की सक्षमता व अधिवक्ता-मुवक्किल विशेषाधिकार)", "same", "प्रश्नों को समझने व युक्तिसंगत उत्तर देने वाला प्रत्येक व्यक्ति सक्षम साक्षी (118); अधिवक्ता मुवक्किल की सहमति बिना व्यावसायिक संसूचना प्रकट नहीं कर सकता (126)।", "BSA 124 (सक्षमता) व BSA 132 (अधिवक्ता-मुवक्किल विशेषाधिकार) यथावत।", "अधिवक्ता का गोपनीयता विशेषाधिकार (126 IEA) अब **BSA 132** है।"], ["iea_bsa", "IEA 133", "BSA 138", "Accomplice Witness (सह-अपराधी गवाह)", "same", "सह-अपराधी सक्षम साक्षी है और केवल असंपुष्ट परिसाक्ष्य पर दोषसिद्धि अवैध नहीं है (यद्यपि व्यवहार में BSA 119(b) संपुष्टि अपेक्षित है)।", "BSA धारा 138 में समान प्रावधान यथावत।", "धारा 133 IEA से 138 BSA हुई।"], ["iea_bsa", "IEA 137–138", "BSA 142–143", "Examination-in-Chief, Cross-Examination & Re-Examination (मुख्य परीक्षा, जिरह व पुनः परीक्षा)", "same", "गवाह की पहले मुख्य परीक्षा, फिर प्रतिपक्षी द्वारा जिरह (Cross-Examination), फिर बुलाने वाले पक्ष द्वारा पुनः परीक्षा।", "BSA 142–143 में परीक्षण की परिभाषा व क्रम यथावत।", "धारा 137–138 IEA अब **BSA 142–143** हैं।"], ["iea_bsa", "IEA 141–143", "BSA 146", "Leading Questions in Cross-Examination (सूचक प्रश्न — जिरह का मूल अस्त्र)", "same", "उत्तर सुझाने वाले सूचक प्रश्न मुख्य परीक्षा में वर्जित (142), परंतु **जिरह (Cross-Examination) में सदैव अनुमत** (143)।", "BSA 146(1)–(4) में तीनों धाराओं (141, 142, 143) को एक ही धारा 146 में समाहित किया गया है।", "जिरह के सूचक प्रश्न अब **BSA 146(4)** के अंतर्गत आते हैं।"], ["iea_bsa", "IEA 145", "BSA 148", "Cross-Examination as to Previous Statements in Writing (पिछले बयानों से विरोधाभास — Confrontation)", "same", "गवाह के पूर्व लिखित बयान (जैसे 161/180 बयान, FIR, शपथ-पत्र) से जिरह कर विरोधाभास साबित करना — खंडन करने से पहले गवाह का ध्यान उस अंश की ओर आकर्षित करना अनिवार्य।", "BSA धारा 148 में पूर्व कथनों से जिरह व विरोधाभास का नियम यथावत।", "जिरह की सबसे महत्वपूर्ण धारा 145 IEA अब **BSA 148** है।"], ["iea_bsa", "IEA 146", "BSA 149", "Questions Lawful in Cross-Examination (जिरह में विधिपूर्ण प्रश्न — सत्यवादिता की जाँच)", "same", "जिरह में गवाह की सत्यवादिता परखने, उसकी स्थिति जानने और चरित्र पर आक्षेप कर विश्वसनीयता हिलाने वाले प्रश्न विधिपूर्ण हैं (बलात्कार पीड़िता के पूर्व चरित्र पर प्रश्न वर्जित)।", "BSA धारा 149 में समान प्रावधान व पीड़िता सुरक्षा परंतुक यथावत।", "धारा 146 IEA अब BSA 149 है।"], ["iea_bsa", "IEA 154", "BSA 157", "Hostile Witness — Question by Party to Own Witness (पक्षद्रोही साक्षी)", "same", "न्यायालय के विवेक से जो पक्ष गवाह बुलाए वह भी अपने गवाह से जिरह जैसे प्रश्न पूछ सकता है (पक्षद्रोही गवाह)।", "BSA धारा 157 में समान प्रावधान यथावत।", "धारा 154 IEA अब **BSA 157** है।"], ["iea_bsa", "IEA 155", "BSA 158", "Impeaching Credit of Witness (साक्षी की विश्वसनीयता पर अधिक्षेप करना)", "same", "अविश्वसनीयता, रिश्वत या पूर्व असंगत कथनों के प्रमाण द्वारा गवाह की विश्वसनीयता समाप्त करना।", "BSA धारा 158 में समान प्रावधान यथावत।", "धारा 155 IEA अब BSA 158 है।"], ["iea_bsa", "IEA 157", "BSA 160", "Former Statements of Witness to Corroborate (संपुष्टि हेतु पूर्व कथन)", "same", "घटना के समय या तुरंत बाद दिए गए पूर्व कथन से गवाह की गवाही की संपुष्टि करना।", "BSA धारा 160 में समान प्रावधान यथावत।", "धारा 157 IEA से 160 BSA हुई।"], ["iea_bsa", "IEA 159", "BSA 162", "Refreshing Memory (स्मृति ताज़ा करना — केस डायरी/मेडिकल रिपोर्ट से)", "same", "गवाह (जैसे डॉक्टर या विवेचक) घटना समय या तुरंत बाद लिखे लेख से गवाही के दौरान स्मृति ताज़ा कर सकता है।", "BSA धारा 162 में समान प्रावधान यथावत।", "धारा 159 IEA से 162 BSA हुई।"], ["iea_bsa", "IEA 165", "BSA 168", "Judge Power to Put Questions or Order Production (न्यायाधीश की प्रश्न पूछने की शक्ति)", "same", "सुसंगत तथ्य खोजने या उचित प्रमाण पाने हेतु न्यायाधीश किसी भी समय किसी भी गवाह/पक्ष से कोई भी प्रश्न पूछ सकते हैं।", "BSA धारा 168 में समान शक्ति यथावत।", "धारा 165 IEA अब **BSA 168** है।"]];
+
+let _mcLawFilter = 'all';
+let _mcChangeFilter = 'all';
+let _mcExpandedIds = new Set();
+
+function buildUnifiedMagnaCartaList() {
+  if (window._cachedMagnaCartaList) return window._cachedMagnaCartaList;
+  const list = [];
+  const seenKey = new Set();
+
+  // 1. Add all rich Magna Carta entries with complete statutory definitions & changes
+  LEGAL_MAGNA_CARTA_CORE.forEach((e, idx) => {
+    const [law, oldSec, newSec, title, status, oldDef, newDef, changeNote] = e;
+    const k = `${oldSec}|${newSec}`.toLowerCase();
+    seenKey.add(k);
+    list.push({ id: 'mc_' + idx, law, oldSec, newSec, title, status, oldDef, newDef, changeNote });
+  });
+
+  // 2. Auto-merge EVERY remaining entry from SECTION_CONVERTER so NOT A SINGLE section is missed!
+  (SECTION_CONVERTER || []).forEach((r, idx) => {
+    const oldSec = String(r[0] || '').trim(), newSec = String(r[1] || '').trim(), title = String(r[2] || '').trim();
+    const k = `${oldSec}|${newSec}`.toLowerCase();
+    if (seenKey.has(k)) return;
+    // Also skip if exact oldSec number already represented in core
+    const oldNorm = oldSec.replace(/\s+/g, ' ').toLowerCase();
+    if (list.some(x => x.oldSec.toLowerCase() === oldNorm || x.newSec.toLowerCase() === newSec.toLowerCase())) return;
+    const law = /^CrPC/i.test(oldSec) ? 'crpc_bnss' : (/^IEA/i.test(oldSec) ? 'iea_bsa' : 'ipc_bns');
+    const actOldName = law === 'crpc_bnss' ? 'दंड प्रक्रिया संहिता, 1973 (CrPC)' : (law === 'iea_bsa' ? 'भारतीय साक्ष्य अधिनियम, 1872 (IEA)' : 'भारतीय दंड संहिता, 1860 (IPC)');
+    const actNewName = law === 'crpc_bnss' ? 'भारतीय नागरिक सुरक्षा संहिता, 2023 (BNSS)' : (law === 'iea_bsa' ? 'भारतीय साक्ष्य अधिनियम, 2023 (BSA)' : 'भारतीय न्याय संहिता, 2023 (BNS)');
+    list.push({
+      id: 'sc_' + idx,
+      law,
+      oldSec,
+      newSec,
+      title,
+      status: 'same',
+      oldDef: `${actOldName} की धारा ${oldSec} — ${title} के संबंध में विधिक प्रावधान एवं दंड/प्रक्रिया।`,
+      newDef: `${actNewName} की धारा ${newSec} — ${title} के संबंध में अद्यतन विधिक प्रावधान (1 जुलाई 2024 से प्रभावी)।`,
+      changeNote: `पुराने कानून की धारा ${oldSec} को नई संहिता 2023 में धारा ${newSec} के रूप में पुनर्संख्यांकित किया गया है।`
+    });
+  });
+
+  window._cachedMagnaCartaList = list;
+  return list;
+}
+
+function setMagnaCartaLaw(law, btn) {
+  hapticTap(7);
+  _mcLawFilter = law || 'all';
+  document.querySelectorAll('#mcLawTabs .mc-law-tab').forEach(b => b.classList.toggle('active', b.getAttribute('data-law') === _mcLawFilter));
+  renderSectionTable();
+}
+
+function setMagnaCartaChangeFilter(st, btn) {
+  hapticTap(7);
+  _mcChangeFilter = st || 'all';
+  document.querySelectorAll('#mcChangeChips .chip').forEach(c => c.classList.remove('active-filter'));
+  if (btn) btn.classList.add('active-filter');
+  renderSectionTable();
+}
+
+function clearMagnaCartaSearch() {
+  const inp = document.getElementById('secSearchInput');
+  if (inp) { inp.value = ''; inp.focus(); }
+  renderSectionTable();
+}
+
+function toggleMagnaCartaRow(itemId) {
+  hapticTap(6);
+  if (_mcExpandedIds.has(itemId)) _mcExpandedIds.delete(itemId);
+  else _mcExpandedIds.add(itemId);
+  renderSectionTable();
+}
+
+function copyMagnaCartaItem(itemId) {
+  const item = buildUnifiedMagnaCartaList().find(x => x.id === itemId);
+  if (!item) return;
+  const txt = `${item.oldSec} ⇄ ${item.newSec}\n${item.title}\n\nपुरानी संहिता (${item.oldSec}):\n${item.oldDef}\n\nनई संहिता 2023 (${item.newSec}):\n${item.newDef}\n\nप्रमुख बदलाव:\n${item.changeNote}`;
+  navigator.clipboard?.writeText(txt).then(() => showToast('✔ धारा व परिभाषा कॉपी हो गई!'));
+}
+
+function shareMagnaCartaWA(itemId) {
+  const item = buildUnifiedMagnaCartaList().find(x => x.id === itemId);
+  if (!item) return;
+  const txt = `*⚖️ संहिता तुलना — ${item.oldSec} ⇄ ${item.newSec}*\n*${item.title}*\n\n*पुरानी धारा (${item.oldSec}):*\n${item.oldDef}\n\n*नई धारा 2023 (${item.newSec}):*\n${item.newDef}\n\n*🔍 प्रमुख बदलाव:*\n${item.changeNote}\n\n— _${getActiveFirmEn()}_`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
+}
+
+function openMagnaCartaBareAct(law, isNew) {
+  const idMap = {
+    ipc_bns: isNew ? 'bns_2023' : 'ipc_1860',
+    crpc_bnss: isNew ? 'bnss_2023' : 'crpc_1973',
+    iea_bsa: isNew ? 'bsa_2023' : 'iea_1872'
+  };
+  openBareActPdfViewer(idMap[law] || 'bns_2023', false);
+}
+
 function renderSectionTable() {
-  const q = (document.getElementById('secSearchInput').value || '').trim().toLowerCase();
-  const rows = SECTION_CONVERTER.filter(r => !q || `${r[0]} ${r[1]} ${r[2]}`.toLowerCase().includes(q));
-  document.getElementById('secRefTable').innerHTML = `<tr><th>Old Law</th><th>New Law (2023)</th><th>Subject</th></tr>` + (rows.length ? rows.map(r => `<tr><td><b>${r[0]}</b></td><td><b style="color:var(--primary);">${r[1]}</b></td><td>${r[2]}</td></tr>`).join('') : `<tr><td colspan="3">No match found.</td></tr>`);
+  const box = document.getElementById('secRefTable');
+  if (!box) return;
+  const rawQ = (document.getElementById('secSearchInput')?.value || '').trim();
+  const qClean = cleanSearchTokenStr(convertDevanagariDigits(rawQ));
+  const qToks = qClean ? qClean.split(' ').filter(Boolean) : [];
+  const all = buildUnifiedMagnaCartaList();
+
+  const scored = [];
+  for (const item of all) {
+    if (_mcLawFilter !== 'all' && item.law !== _mcLawFilter) continue;
+    if (_mcChangeFilter !== 'all' && item.status !== _mcChangeFilter) continue;
+
+    if (!qToks.length) {
+      scored.push({ item, sc: 10 });
+      continue;
+    }
+    const hay = cleanSearchTokenStr(`${item.oldSec} ${item.newSec} ${item.title} ${item.oldDef} ${item.newDef} ${item.changeNote}`);
+    const phonH = getPhoneticWords(hay);
+    if (!qToks.every(tk => textMatchesQueryToken(hay, phonH, tk))) continue;
+
+    // Exact section number match jumps right to #1!
+    let sc = 20;
+    const oldNums = (item.oldSec.match(/\d+[a-z]?/gi) || []).map(x => x.toLowerCase());
+    const newNums = (item.newSec.match(/\d+[a-z]?/gi) || []).map(x => x.toLowerCase());
+    if (oldNums.includes(qClean) || newNums.includes(qClean)) sc += 250;
+    else if (item.oldSec.toLowerCase().includes(qClean) || item.newSec.toLowerCase().includes(qClean)) sc += 140;
+    else if (item.title.toLowerCase().includes(qClean)) sc += 80;
+    scored.push({ item, sc });
+  }
+
+  scored.sort((a, b) => b.sc - a.sc);
+  const cntEl = document.getElementById('mcResultCount');
+  if (cntEl) cntEl.textContent = `कुल मिली धाराएँ: ${scored.length} / ${all.length}`;
+
+  if (!scored.length) {
+    box.innerHTML = `<div class="item-card" style="text-align:center; padding:18px;">
+      <b>"${escapeHtml(rawQ)}" से संबंधित कोई धारा नहीं मिली।</b><br>
+      <small style="color:var(--muted);">उदाहरण: 302, 103, 420, 318, 438, 482, 173, 187, 65B, 63, हत्या, जमानत, FIR लिखें या ऊपर लॉ टैब "सभी" चुनें।</small>
+    </div>`;
+    return;
+  }
+
+  const tagMap = {
+    changed: ['प्रमुख बदलाव', 'mc-tag-changed'],
+    new: ['नई धारा 2023', 'mc-tag-new'],
+    omitted: ['निरस्त / हटाई गई', 'mc-tag-omitted'],
+    same: ['धारा रूपांतरण', 'mc-tag-same']
+  };
+  const lawLblOld = { ipc_bns: 'पुरानी IPC', crpc_bnss: 'पुरानी CrPC', iea_bsa: 'पुरानी IEA' };
+  const lawLblNew = { ipc_bns: 'नई BNS 2023', crpc_bnss: 'नई BNSS 2023', iea_bsa: 'नई BSA 2023' };
+
+  // Auto-expand top match if user searched a specific section number & got <= 3 matches!
+  const autoOpenSingle = Boolean(qClean && scored.length <= 2);
+
+  box.innerHTML = scored.map(({ item }) => {
+    const isOpen = autoOpenSingle || _mcExpandedIds.has(item.id);
+    const [tLbl, tCls] = tagMap[item.status] || tagMap.same;
+    const oldL = lawLblOld[item.law] || 'पुरानी धारा';
+    const newL = lawLblNew[item.law] || 'नई धारा';
+    return `<div class="mc-item ${isOpen ? 'is-open' : ''}">
+      <div class="mc-row-head" onclick="toggleMagnaCartaRow('${item.id}')">
+        <div class="mc-pair-grid">
+          <div class="mc-sec-box mc-sec-old">
+            <span class="mc-sec-lbl">${oldL}</span>
+            <span class="mc-sec-num">${highlightMatchHtml(item.oldSec, rawQ)}</span>
+          </div>
+          <div class="mc-arrow">⇄</div>
+          <div class="mc-sec-box mc-sec-new">
+            <span class="mc-sec-lbl">${newL}</span>
+            <span class="mc-sec-num">${highlightMatchHtml(item.newSec, rawQ)}</span>
+          </div>
+        </div>
+        <div class="mc-title-line">
+          <span class="mc-title-txt">${highlightMatchHtml(item.title, rawQ)}</span>
+          <div style="display:flex; align-items:center; gap:5px;">
+            <span class="mc-tag ${tCls}">${tLbl}</span>
+            <span style="font-size:0.75rem; color:var(--primary); font-weight:800;">${isOpen ? '▲ बंद' : '▼ परिभाषा'}</span>
+          </div>
+        </div>
+      </div>
+      ${isOpen ? `<div class="mc-drawer">
+        <div class="mc-def-grid">
+          <div class="mc-def-card mc-def-old">
+            <b style="color:#334155; display:block; margin-bottom:4px;">📜 ${escapeHtml(item.oldSec)} (${oldL} — वैधानिक परिभाषा व प्रावधान)</b>
+            <div>${highlightMatchHtml(item.oldDef, rawQ)}</div>
+          </div>
+          <div class="mc-def-card mc-def-new">
+            <b style="color:#1E3A8A; display:block; margin-bottom:4px;">⚖️ ${escapeHtml(item.newSec)} (${newL} — वैधानिक परिभाषा व प्रावधान)</b>
+            <div>${highlightMatchHtml(item.newDef, rawQ)}</div>
+          </div>
+        </div>
+        <div class="mc-change-box">
+          <b>🔍 क्या बदलाव हुआ (Statutory Change Analysis):</b> ${highlightMatchHtml(item.changeNote, rawQ)}
+        </div>
+        <div class="row" style="gap:6px;">
+          <button type="button" class="btn btn-soft btn-sm" onclick="copyMagnaCartaItem('${item.id}')">📋 कॉपी करें</button>
+          <button type="button" class="btn btn-wa btn-sm" onclick="shareMagnaCartaWA('${item.id}')">📲 WhatsApp शेयर</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="openMagnaCartaBareAct('${item.law}', true)">📖 नया एक्ट PDF</button>
+        </div>
+      </div>` : ''}
+    </div>`;
+  }).join('');
 }
 
 function initCalMonthSelect() { const sel = document.getElementById('calMonthSelect'); sel.innerHTML = FULL_MONTHS.map((m, i) => `<option value="${i}">${m} 2027</option>`).join(''); sel.value = calMonth; }
@@ -7134,16 +7515,13 @@ async function callCloudFast(systemText, userPrompt, extraParts = [], onChunk = 
   if (cleanKey(settings.apiKey) && mode !== 'groq') {
     const activeG = getActiveGoogleModel();
     const discovered = (settings.discoveredModels || []);
-    const proPref = isProDepth ? ['gemini-2.5-pro', ...discovered.filter(m => /2\.5-pro|pro-latest/i.test(m)).slice(0, 2)] : [];
+    const primaryChain = isProDepth
+      ? ['gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-flash-latest', 'gemini-2.0-flash', 'gemini-2.5-flash-lite']
+      : ['gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
     const chain = [...new Set([
-      ...proPref,
-      ...(activeG && activeG !== 'gemini-3.8-flash' ? [activeG] : []),
-      'gemini-2.5-flash',
-      'gemini-flash-latest',
-      'gemini-2.5-pro',
-      'gemini-2.5-flash-lite',
-      'gemini-2.0-flash',
-      ...discovered.filter(m => /flash|pro/i.test(m)).slice(0, 3)
+      ...(activeG && !/3\.8|exp/i.test(activeG) && activeG !== 'gemini-2.5-pro' ? [activeG] : []),
+      ...primaryChain,
+      ...discovered.filter(m => /flash|pro/i.test(m) && !/embedding|tts|image|audio/i.test(m)).slice(0, 4)
     ])];
     for (const mId of chain) {
       try {
@@ -7163,7 +7541,7 @@ async function callCloudFast(systemText, userPrompt, extraParts = [], onChunk = 
       if (h && h.text) orMsgs.push({ role: h.role === 'model' ? 'assistant' : 'user', content: String(h.text).slice(0, 1400) });
     }
     orMsgs.push({ role: 'user', content: userPrompt });
-    const orModels = ['google/gemini-2.5-pro-exp-03-25:free', 'deepseek/deepseek-r1:free', 'deepseek/deepseek-chat-v3-0324:free', 'meta-llama/llama-3.3-70b-instruct:free'];
+    const orModels = ['openrouter/free', 'meta-llama/llama-3.3-70b-instruct:free', 'deepseek/deepseek-r1-0528:free', 'google/gemma-3-27b-it:free'];
     for (const orModel of orModels) {
       try {
         const orRes = await fetchWithTimeout('https://openrouter.ai/api/v1/chat/completions', {
@@ -7175,11 +7553,11 @@ async function callCloudFast(systemText, userPrompt, extraParts = [], onChunk = 
           const j = await orRes.json();
           const txt = j?.choices?.[0]?.message?.content || '';
           if (txt.trim()) { if (onChunk) onChunk(txt.trim()); return txt.trim(); }
-        } else errs.push(`OpenRouter ${orModel.split('/')[1]} (${orRes.status})`);
+        } else errs.push(`OpenRouter ${orModel.split('/')[1] || orModel} (${orRes.status})`);
       } catch (e) { errs.push(`OpenRouter (${e.message})`); }
     }
   }
-  throw new Error(`Cloud AI जवाब नहीं दे पाया (${errs.join(' | ') || 'कोई AI Key सेव नहीं'})। ऊपर "🔑 API Keys" दबाकर नई फ्री Google Gemini / Groq Key डालें।`);
+  throw new Error(`Cloud AI जवाब नहीं दे पाया (${errs.join(' | ') || 'कोई AI Key सेव नहीं'})। ऊपर "🔑 API Keys" दबाकर अपनी Google Gemini / Groq Key जाँचें।`);
 }
 async function autoFindGoogleModel() {
   saveSettings(); const diag = document.getElementById('diagBox'); diag.style.display = 'block';
@@ -7492,19 +7870,212 @@ function findAllCasesForDate(isoDate) {
   return { hits: [...hitsMap.values()], auditHits, money };
 }
 
+function extractEntityNameTokens(raw) {
+  const stopWords = new Set([
+    'के','का','की','को','में','मे','पर','से','तक','ने','और','या','भी','ही','तो','यह','वह','इस','उस','इन','उन','अपना','अपने','हमारा','मेरा',
+    'कितनी','कितने','कितना','कौन','कब','कहाँ','क्यों','कैसे','क्या','लगी','लगा','लगे','हुई','हुआ','हुए','आया','आए','आई','मिला','मिले','मिली','दी','दिया','दिए',
+    'है','हैं','था','थे','थी','होगा','होगी','रहा','रही','रहे','गया','गई','गए','कर','करो','करें','दो','दे','बताओ','बताइए','दिखाओ','दिखाइए','लिखो','निकालो',
+    'डेट','डेट्स','तारीख','तारीखें','तारीखों','पेशी','पेशियां','पेशियाँ','पैसा','पैसे','रुपये','रुपए','फीस','खर्चा','हिसाब','बकाया','जमा','प्राप्त','कुल','सभी','सारे','सारी',
+    'मुकदमे','मुकदमा','मुकदमों','केस','केसों','फाइल','फाइलें','कोर्ट','न्यायालय','थाना','धारा','स्टेज','स्टेटस','विवरण','रिपोर्ट','इतिहास','रिकॉर्ड','सूची','लिस्ट',
+    'पिछली','पुरानी','अगली','आज','कल','परसों','महीने','साल','दिन','अब','अभी','तक','वाला','वाले','वाली','जी','साहब','भाई',
+    'the','a','an','of','in','on','for','to','from','with','by','and','or','is','are','was','were','has','have','had','how','many','much','what','which','when','where','who',
+    'case','cases','date','dates','hearing','hearings','money','amount','fee','fees','paid','received','due','balance','total','all','list','show','tell','give','report','status','detail','details','history','client','party','court','next','last','past','previous',
+    'ke','ka','ki','ko','me','mein','par','se','kitni','kitne','kitna','kaun','kab','kya','lagi','laga','lage','aaya','aaye','paise','paisa','rupaye','tarikh','tareekh','mukadme','mukadma','mukadmo','hisab','batao','dikhao','kul','sabhi','saare','hai','hain','tha','the'
+  ]);
+  const cleaned = cleanSearchTokenStr(raw);
+  const rawToks = cleaned.split(' ').filter(w => w && w.length >= 2 && !/^\d+$/.test(w));
+  const kept = [];
+  for (const w of rawToks) {
+    if (stopWords.has(w)) continue;
+    const lat = devanagariToLatin(w).replace(/[^a-z0-9]/g, '');
+    if (lat && stopWords.has(lat)) continue;
+    if (w.length >= 2) kept.push(w);
+  }
+  return [...new Set(kept)];
+}
+
 function findBestCaseInQuery(raw) {
   const lowRaw = cleanSearchTokenStr(raw);
+  const queryWords = extractEntityNameTokens(raw);
   let bestCase = null, bestScore = 0;
   for (const c of tasks.filter(x => x.type === 'court')) {
     let sc = 0;
-    const ct = cleanSearchTokenStr(c.title), cn = cleanSearchTokenStr(c.caseNo), cp = cleanSearchTokenStr(c.person);
+    const ct = cleanSearchTokenStr(c.title), cn = cleanSearchTokenStr(c.caseNo), cp = cleanSearchTokenStr(c.person), co = cleanSearchTokenStr(c.coParties || '');
+    const allTxt = `${ct} ${cn} ${cp} ${co}`;
+    const phonWords = getPhoneticWords(allTxt);
     if (ct && ct.length >= 3 && lowRaw.includes(ct)) sc += 120;
     if (cn && cn.length >= 2 && lowRaw.includes(cn)) sc += 100;
-    if (cp && cp.length >= 3 && lowRaw.includes(cp)) sc += 60;
+    if (cp && cp.length >= 3 && lowRaw.includes(cp)) sc += 70;
+    for (const qw of queryWords) { if (textMatchesQueryToken(allTxt, phonWords, qw)) sc += 36; }
     ct.split(' ').filter(w => w.length >= 3 && w !== 'state' && w !== 'vs').forEach(w => { if (lowRaw.includes(w)) sc += 22; });
     if (sc > bestScore) { bestScore = sc; bestCase = c; }
   }
   return bestScore >= 22 ? bestCase : null;
+}
+
+function findAllMatchingCasesAndRecordsForPerson(raw) {
+  const entityTokens = extractEntityNameTokens(raw);
+  if (!entityTokens.length) return { entityTokens: [], matchedCases: [], standaloneFees: [], standaloneExps: [], standaloneCb: [] };
+  const matchEntity = (textStr) => {
+    const cleanH = cleanSearchTokenStr(textStr);
+    if (!cleanH) return false;
+    const phonH = getPhoneticWords(cleanH);
+    if (entityTokens.every(tk => textMatchesQueryToken(cleanH, phonH, tk))) return true;
+    if (entityTokens.length > 1) {
+      const strong = entityTokens.filter(tk => devanagariToLatin(tk).replace(/[^a-z0-9]/g, '').length >= 3);
+      if (strong.length && strong.every(tk => textMatchesQueryToken(cleanH, phonH, tk))) return true;
+    }
+    return false;
+  };
+  const scoreEntityMatch = (textStr) => {
+    const cleanH = cleanSearchTokenStr(textStr);
+    if (!cleanH) return 0;
+    const phonH = getPhoneticWords(cleanH);
+    let hits = 0;
+    for (const tk of entityTokens) { if (textMatchesQueryToken(cleanH, phonH, tk)) hits++; }
+    return hits;
+  };
+  let matchedCases = tasks.filter(t => t.type === 'court').filter(t => {
+    const coNames = Array.isArray(t.coPartyContacts) ? t.coPartyContacts.map(x => `${x.name || ''} ${x.phone || ''}`).join(' ') : '';
+    return matchEntity(`${t.title || ''} ${t.person || ''} ${t.coParties || ''} ${coNames} ${t.caseNo || ''} ${t.crimeNo || ''}`);
+  });
+  if (!matchedCases.length && entityTokens.length > 1) {
+    const scored = tasks.filter(t => t.type === 'court').map(t => {
+      const coNames = Array.isArray(t.coPartyContacts) ? t.coPartyContacts.map(x => `${x.name || ''} ${x.phone || ''}`).join(' ') : '';
+      return { t, hits: scoreEntityMatch(`${t.title || ''} ${t.person || ''} ${t.coParties || ''} ${coNames}`) };
+    }).filter(x => x.hits >= 1);
+    if (scored.length) {
+      const maxH = Math.max(...scored.map(x => x.hits));
+      matchedCases = scored.filter(x => x.hits === maxH).map(x => x.t);
+    }
+  }
+  const matchedCaseIds = new Set(matchedCases.map(c => Number(c.id)));
+  const matchedTitlesNorm = new Set(matchedCases.map(c => normalizeMatchStr(c.title)).filter(Boolean));
+  const isLinked = (o) => {
+    if (!o) return false;
+    if (o.caseId && matchedCaseIds.has(Number(o.caseId))) return true;
+    const oc = normalizeMatchStr(o.caseTitle || o.client || o.title);
+    return Boolean(oc && matchedTitlesNorm.has(oc));
+  };
+  const standaloneFees = (feeLedger || []).filter(f => !isLinked(f) && (matchEntity(`${f.client || ''} ${f.miscDetail || ''}`) || scoreEntityMatch(`${f.client || ''} ${f.miscDetail || ''}`) >= 1));
+  const standaloneExps = (expenseLedger || []).filter(e => !isLinked(e) && (matchEntity(`${e.client || ''} ${e.miscDetail || ''}`) || scoreEntityMatch(`${e.client || ''} ${e.miscDetail || ''}`) >= 1));
+  const standaloneCb = (cashbook || []).filter(c => !isLinked(c) && (matchEntity(`${c.title || ''} ${c.note || ''}`) || scoreEntityMatch(`${c.title || ''}`) >= 1));
+  return { entityTokens, matchedCases, standaloneFees, standaloneExps, standaloneCb };
+}
+
+function getAllUniqueDatesForCase(c) {
+  const byIso = new Map();
+  const addDt = (iso, label, isCurrent = false) => {
+    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return;
+    if (!byIso.has(iso)) byIso.set(iso, { date: iso, notes: [], isCurrent });
+    const rec = byIso.get(iso);
+    if (isCurrent) rec.isCurrent = true;
+    if (label && !rec.notes.includes(label)) rec.notes.push(label);
+  };
+  if (Array.isArray(c.history)) {
+    for (const h of c.history) {
+      if (!h || !h.date) continue;
+      addDt(h.date, [h.stage || '', h.todayWork || h.orderSummary || ''].filter(Boolean).join(' — ') || 'पेशी / तारीख', false);
+    }
+  }
+  if (c.date) addDt(c.date, `${c.stage || 'नियत पेशी'} (वर्तमान/अगली तारीख)`, true);
+  if (c.disposalDate) addDt(c.disposalDate, `⚖️ निस्तारित (${c.disposalType || 'Disposed'})`, false);
+  return [...byIso.values()].sort((a, b) => a.date.localeCompare(b.date));
+}
+
+function buildPersonMultiCaseDossierResponse(raw) {
+  const { entityTokens, matchedCases, standaloneFees, standaloneExps, standaloneCb } = findAllMatchingCasesAndRecordsForPerson(raw);
+  if (!matchedCases.length && !standaloneFees.length && !standaloneExps.length && !standaloneCb.length) return null;
+  const labelName = entityTokens.join(' ');
+  const activeCount = matchedCases.filter(c => c.status !== 'disposed' && !c.disposed).length;
+  const dispCount = matchedCases.length - activeCount;
+  let grandDatesCount = 0, grandFeeAgreed = 0, grandFeePaid = 0, grandFeeDue = 0, grandExpRec = 0, grandCbIn = 0, grandCbOut = 0;
+  const caseHtmlBlocks = [], plainLines = [];
+
+  for (let idx = 0; idx < matchedCases.length; idx++) {
+    const c = matchedCases[idx];
+    const allDates = getAllUniqueDatesForCase(c);
+    const fh = getCaseFinancialHistory(c);
+    grandDatesCount += allDates.length; grandFeeAgreed += fh.feeTotal; grandFeePaid += fh.feeRec;
+    grandFeeDue += fh.feeDue; grandExpRec += fh.expRecTotal; grandCbIn += fh.cbInTotal; grandCbOut += fh.cbOutTotal;
+
+    const datesListHtml = allDates.length
+      ? allDates.map((d, di) => `<div style="font-size:0.79rem; padding:2px 0;">${di + 1}. <b>${niceDate(d.date)}</b> (${niceHindiFullDate(d.date)}) — ${escapeHtml(d.notes.join(' | '))}</div>`).join('')
+      : `<div style="font-size:0.79rem; color:var(--muted);">कोई तारीख दर्ज नहीं</div>`;
+    const payLogs = [
+      ...fh.feeLogs.map(x => `• ${niceDate(x.date)}: <b style="color:var(--ok);">₹${x.amt.toLocaleString('en-IN')}</b> (फीस • ${escapeHtml(x.mode || 'Cash')}${x.note ? ' • ' + escapeHtml(x.note) : ''})`),
+      ...fh.expLogs.map(x => `• ${niceDate(x.date)}: <b style="color:var(--primary);">₹${x.amt.toLocaleString('en-IN')}</b> (${escapeHtml(x.head)})`),
+      ...fh.cbInLogs.map(x => `• ${niceDate(x.date)}: <b style="color:var(--ok);">₹${x.amt.toLocaleString('en-IN')}</b> (${escapeHtml(x.title)})`)
+    ];
+    const stTag = (c.status === 'disposed' || c.disposed)
+      ? `<span class="pill-tag" style="background:#FEE2E2; color:#991B1B;">निस्तारित (${escapeHtml(c.disposalType || 'Disposed')})</span>`
+      : `<span class="pill-tag saved">सक्रिय</span>`;
+
+    caseHtmlBlocks.push(`
+      <div style="margin-top:9px; padding:10px 11px; border-radius:14px; background:var(--surface-soft); border:1.5px solid var(--border-strong);">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px; flex-wrap:wrap;">
+          <b style="color:var(--primary); font-size:0.92rem;">${idx + 1}. ${escapeHtml(c.title)}</b>${stTag}
+        </div>
+        <div style="font-size:0.79rem; color:var(--muted); margin-top:3px;">
+          न्यायालय: <b>${escapeHtml(c.court || '-')}</b> | केस नं.: <b>${escapeHtml(c.caseNo || '-')}</b> | धारा: <b>${escapeHtml(c.section || '-')}</b><br>
+          पक्षकार: <b>${escapeHtml(c.person || '-')}</b> | वर्तमान स्टेज: <b>${escapeHtml(c.stage || '-')}</b>
+        </div>
+        <div style="margin-top:7px; padding:7px 9px; border-radius:10px; background:var(--surface); border:1px solid var(--border);">
+          <b style="font-size:0.81rem; color:var(--text-strong);">📅 कुल तारीखें (Dates): ${allDates.length}</b>${datesListHtml}
+        </div>
+        <div style="margin-top:7px; padding:7px 9px; border-radius:10px; background:var(--ok-bg); border-left:3px solid var(--ok); font-size:0.80rem;">
+          <b>💰 इस केस का पैसा:</b> कुल प्राप्त <b style="color:var(--ok);">₹${fh.grandReceived.toLocaleString('en-IN')}</b>
+          (तय फीस ₹${fh.feeTotal.toLocaleString('en-IN')} | जमा ₹${fh.feeRec.toLocaleString('en-IN')} | बकाया <b style="color:${fh.feeDue > 0 ? 'var(--danger)' : 'var(--ok)'};">₹${fh.feeDue.toLocaleString('en-IN')}</b>${fh.expRecTotal > 0 ? ` | एक्सपेंस प्राप्त ₹${fh.expRecTotal.toLocaleString('en-IN')}` : ''})
+          ${payLogs.length ? `<div style="margin-top:4px; line-height:1.48;">${payLogs.join('<br>')}</div>` : `<div style="margin-top:3px; color:var(--muted);">इस केस में अभी कोई भुगतान प्रविष्टि दर्ज नहीं है।</div>`}
+        </div>
+        <div class="ai-mini-actions" style="margin-top:7px;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="closeChatSheet(); focusSingleCaseInDiary(${c.id})">📂 फाइल खोलें</button>
+          <button type="button" class="btn btn-soft btn-sm" onclick="closeChatSheet(); openCaseFinancialLedgerModal(${c.id})">📒 केस हिसाब</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeChatSheet(); openPeshiParchiModal(${c.id})">⚖️ पेशी पर्ची</button>
+        </div>
+      </div>`);
+    plainLines.push(`${idx + 1}. ${c.title} | Dates: ${allDates.length} (${allDates.map(d => d.date).join(', ')}) | Received: ₹${fh.grandReceived}, Due: ₹${fh.feeDue}`);
+  }
+
+  let extraMoneyHtml = '';
+  if (standaloneFees.length || standaloneExps.length || standaloneCb.length) {
+    const lines = [];
+    for (const f of standaloneFees) {
+      const rec = Number(f.receivedFee || 0), tot = Number(f.totalFee || 0), due = Math.max(0, tot - rec);
+      grandFeeAgreed += tot; grandFeePaid += rec; grandFeeDue += due;
+      lines.push(`• <b>अलग फीस खाता (${escapeHtml(f.miscDetail || f.client)}):</b> तय ₹${tot.toLocaleString('en-IN')} | जमा <b style="color:var(--ok);">₹${rec.toLocaleString('en-IN')}</b> | बकाया ₹${due.toLocaleString('en-IN')} (${niceDate(f.date)})`);
+    }
+    for (const e of standaloneExps) {
+      const amt = Number(e.amount || 0);
+      if (e.status === 'paid') grandExpRec += amt;
+      lines.push(`• <b>एक्सपेंस (${escapeHtml(e.client)} — ${escapeHtml(e.head || 'Expense')}):</b> ₹${amt.toLocaleString('en-IN')} [${e.status === 'paid' ? 'प्राप्त' : 'बकाया'}] (${niceDate(e.date)})`);
+    }
+    for (const c of standaloneCb) {
+      const amt = Number(c.amount || 0);
+      if (c.type === 'in') grandCbIn += amt; else grandCbOut += amt;
+      lines.push(`• <b>कैशबुक (${escapeHtml(c.title)}):</b> ${c.type === 'in' ? '+' : '-'}₹${amt.toLocaleString('en-IN')} (${niceDate(c.date)})`);
+    }
+    extraMoneyHtml = `<div style="margin-top:8px; padding:8px 10px; border-radius:12px; background:var(--surface-soft); border:1px dashed var(--border-strong); font-size:0.80rem;"><b>अतिरिक्त खाता प्रविष्टियाँ:</b><br>${lines.join('<br>')}</div>`;
+  }
+
+  const grandTotalReceived = grandFeePaid + grandExpRec + grandCbIn;
+  const headerHtml = `
+    <div style="padding:10px 12px; border-radius:13px; background:linear-gradient(135deg,#EFF6FF,#F8FAFC); border:1.5px solid #93C5FD; margin-bottom:6px;">
+      <b style="font-size:0.96rem; color:#1E3A8A;">📊 "${escapeHtml(labelName)}" — संपूर्ण केस, तारीखें व वित्तीय रिपोर्ट</b><br>
+      <div style="margin-top:5px; font-size:0.83rem; line-height:1.6; color:#0F172A;">
+        • <b>कुल मुकदमे:</b> <b>${matchedCases.length}</b> (सक्रिय: ${activeCount}${dispCount ? `, निस्तारित: ${dispCount}` : ''})<br>
+        • <b>कुल लगी तारीखें (All Dates):</b> <b>${grandDatesCount}</b><br>
+        • <b>कुल प्राप्त पैसा:</b> <b style="color:#15803D;">₹${grandTotalReceived.toLocaleString('en-IN')}</b> (फीस जमा ₹${grandFeePaid.toLocaleString('en-IN')} + एक्सपेंस ₹${grandExpRec.toLocaleString('en-IN')}${grandCbIn ? ` + अन्य ₹${grandCbIn.toLocaleString('en-IN')}` : ''})<br>
+        • <b>कुल तय फीस:</b> ₹${grandFeeAgreed.toLocaleString('en-IN')} | <b>कुल बकाया फीस:</b> <b style="color:${grandFeeDue > 0 ? '#B91C1C' : '#15803D'};">₹${grandFeeDue.toLocaleString('en-IN')}</b>
+      </div>
+    </div>`;
+  return {
+    handled: true,
+    reply: `${labelName}: कुल मुकदमे ${matchedCases.length}, कुल तारीखें ${grandDatesCount}, कुल प्राप्त ₹${grandTotalReceived}, बकाया ₹${grandFeeDue}
+` + plainLines.join('
+'),
+    html: headerHtml + caseHtmlBlocks.join('') + extraMoneyHtml
+  };
 }
 
 async function tryLocalCommand(text) {
@@ -7731,8 +8302,9 @@ async function tryLocalCommand(text) {
     };
   }
 
-  // 11. TOTAL / ALL ACTIVE CASES SUMMARY
-  if (/(कुल कितने केस|कुल मुकदमे|सभी केस|all cases|how many cases|kitne case|कितने मुकदमे)/i.test(low)) {
+  // 11. TOTAL / ALL ACTIVE CASES SUMMARY (ONLY when NO specific person/party is named!)
+  const _namedEntitiesInQ = extractEntityNameTokens(raw);
+  if (_namedEntitiesInQ.length === 0 && /(कुल कितने केस|कुल मुकदमे|सभी केस|all cases|how many cases|kitne case|कितने मुकदमे)/i.test(low)) {
     const act = tasks.filter(t => t.type === 'court' && t.status === 'pending');
     const disp = tasks.filter(t => t.status === 'disposed' || t.disposed);
     const done = tasks.filter(t => t.status === 'done');
@@ -7742,8 +8314,8 @@ async function tryLocalCommand(text) {
     return { handled: true, reply: `सक्रिय केस: ${act.length}, आज: ${todayCnt}, निस्तारित: ${disp.length}`, html: hdr + sample };
   }
 
-  // 12. CHAMBER CASH & EXPENSE RECEIVED SUMMARY + INDIVIDUAL CLIENT FEE LOOKUP
-  if (isMoneyQ && !isMutationVerb && !/\d{3,}/.test(raw)) {
+  // 12. CHAMBER CASH & EXPENSE RECEIVED SUMMARY (ONLY when NO specific person/party is named!)
+  if (_namedEntitiesInQ.length === 0 && isMoneyQ && !isMutationVerb && !/\d{3,}/.test(raw)) {
     const specificFees = feeLedger.filter(f => {
       const nm = cleanSearchTokenStr(f.miscDetail || f.client);
       return nm.length >= 3 && cleanSearchTokenStr(raw).includes(nm);
@@ -7820,7 +8392,7 @@ function renderChatHistory() {
   if (!box) return;
   if (!Array.isArray(chatHistory)) chatHistory = [];
   if (!chatHistory.length) {
-    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior v50 (Local Senior + Cloud AI)</b> तैयार है।<br><br>आप कुछ भी सीधे पूछें या आदेश दें:<br>• <i>"1 दिसंबर को कितने पैसे आए?"</i> या <i>"पिछली तारीख में कितने पैसे आए?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
+    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior AI v51</b> तैयार है।<br><br>आप किसी भी क्लाइंट, केस या कानून के बारे में सीधे बोलकर (🎙 माइक दबाएँ) या लिखकर पूछें:<br>• <i>"अनुज के कितने मुकदमे हैं, कौन-कौन सी तारीख लगी है और कितना पैसा आया?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
     box.scrollTop = 0;
     return;
   }
@@ -7829,17 +8401,18 @@ function renderChatHistory() {
     if (m.role === 'bot' && m.waHref) tools += `<a class="btn btn-wa btn-sm" href="${m.waHref}" target="_blank">${SVG.wa} Send WhatsApp</a>`;
     if (m.role === 'bot' && m.taskId) tools += `<button class="btn btn-outline btn-sm" onclick="addTaskToGoogleCal(${m.taskId})">${SVG.bell} Lock-Screen Alarm</button>`;
     if (m.role === 'bot' && m.needPerm) tools += `<button class="btn btn-primary btn-sm" onclick="testPhoneNotification()">Enable Notifications</button>`;
-    return `<div class="msg ${m.role === 'user' ? 'msg-user' : 'msg-bot'}">${m.html || escapeHtml(m.plain || '')}${tools ? `<div class="msg-tools">${tools}</div>` : ''}</div>`;
+    if (m.role === 'user') {
+      return `<div class="msg msg-user"><span class="msg-user-label">आपका सवाल</span>${m.html || escapeHtml(m.plain || '')}</div>`;
+    }
+    return `<div class="msg msg-bot">${m.html || escapeHtml(m.plain || '')}${tools ? `<div class="msg-tools">${tools}</div>` : ''}</div>`;
   }).join('');
-  // CRITICAL UX FIX: Scroll to the TOP of the LATEST USER QUESTION so long answers ALWAYS read from Line #1 (NEVER drop at bottom!)
   requestAnimationFrame(() => {
     const users = box.querySelectorAll('.msg-user');
     if (users.length) {
       const lastU = users[users.length - 1];
-      box.scrollTop = Math.max(0, lastU.offsetTop - 10);
-    } else {
-      box.scrollTop = 0;
-    }
+      try { lastU.scrollIntoView({ behavior: 'auto', block: 'start' }); }
+      catch (e) { box.scrollTop = Math.max(0, lastU.offsetTop - 10); }
+    } else { box.scrollTop = box.scrollHeight; }
   });
 }
 function clearChatHistory() { if (!confirm('क्या आप चैट हिस्ट्री को डिलीट करना चाहते हैं?')) return; chatHistory = []; storeSet('sarthi_v3_chat', chatHistory); renderChatHistory(); }
@@ -7993,7 +8566,11 @@ async function sendChat(audioPart = null, displayLabel = null) {
   // STEP 3: IF NO CLOUD KEY IS SAVED, GIVE HELPFUL FREE CHAMBER RESPONSE INSTEAD OF DEAD SILENCE!
   if (!cleanKey(settings.apiKey) && !cleanKey(settings.groqKey) && !cleanKey(settings.orKey)) {
     const _smartOffline = buildSuperIntelligentOfflineLegalReply(userText);
-    const helpHtml = _smartOffline || `<b>✦ ASR Smart Junior PRO (ऑफलाइन सीनियर इंजन):</b><br>आप सीधे ये कुछ भी पूछ या करवा सकते हैं:<br>• <b>डायरी/तारीख:</b> "अधूरी फाइलें दिखाओ", "नए परामर्श लीड", "जीते/डिस्पोज़ केस", "पिछले 7 दिन के केस"<br>• <b>कानूनी रणनीति:</b> "जिरह रणनीति", "जमानत आधार 480/482/483 BNSS", "173(4) BNSS ड्राफ्ट", "138 चेक बाउंस", "डिफ़ॉल्ट बेल 187 BNSS", "63(4) BSA इलेक्ट्रॉनिक साक्ष्य", "UP राजस्व धारा 24/34/116"<br>• <b>तुरंत कार्य:</b> "रामलाल में अगली तारीख 18 कर दो", "रामलाल की हाजिरी माफी लिखो", "5 कच्चा बीघा में कितने हेक्टेयर"<br><br><small style="color:var(--muted);">असीमित Cloud सुपर-AI हेतु Settings → Admin Vault में Google/Groq/OpenRouter Key जोड़ें।</small>`;
+    const _entLeft = extractEntityNameTokens(userText);
+    const _notFoundNote = (!_smartOffline && _entLeft.length && /(मुकदमे|मुकदमा|केस|डेट|तारीख|पैसा|पैसे|फीस|हिसाब|case|date|money|fee)/i.test(userText))
+      ? `<b>🔍 डायरी में "${escapeHtml(_entLeft.join(' '))}" नाम से कोई मुकदमा या खाता प्रविष्टि दर्ज नहीं मिली।</b><br><small style="color:var(--muted);">कृपया नाम की स्पेलिंग जाँचें या पहले डायरी में मुकदमा दर्ज करें। क्लाउड AI के लिए ऊपर 🔑 API Keys जोड़ें।</small>`
+      : '';
+    const helpHtml = _smartOffline || _notFoundNote || `<b>✦ ASR Smart Junior v51 (ऑफलाइन चैंबर इंजन):</b><br>आप सीधे ये कुछ भी पूछ या करवा सकते हैं:<br>• <b>डायरी/तारीख:</b> "अधूरी फाइलें दिखाओ", "नए परामर्श लीड", "जीते/डिस्पोज़ केस", "पिछले 7 दिन के केस"<br>• <b>कानूनी रणनीति:</b> "जिरह रणनीति", "जमानत आधार 480/482/483 BNSS", "173(4) BNSS ड्राफ्ट", "138 चेक बाउंस", "डिफ़ॉल्ट बेल 187 BNSS", "63(4) BSA इलेक्ट्रॉनिक साक्ष्य", "UP राजस्व धारा 24/34/116"<br>• <b>तुरंत कार्य:</b> "रामलाल में अगली तारीख 18 कर दो", "रामलाल की हाजिरी माफी लिखो", "5 कच्चा बीघा में कितने हेक्टेयर"<br><br><small style="color:var(--muted);">असीमित Cloud सुपर-AI हेतु Settings → Admin Vault में Google/Groq/OpenRouter Key जोड़ें।</small>`;
     chatHistory.push({ role: 'bot', html: helpHtml, plain: 'Local Chamber AI Help' });
     storeSet('sarthi_v3_chat', chatHistory);
     renderChatHistory();
@@ -8012,12 +8589,18 @@ async function sendChat(audioPart = null, displayLabel = null) {
   const cbOut = cashbook.filter(c => c.type === 'out').reduce((s, c) => s + Number(c.amount || 0), 0);
   const netChamberCash = (tot.feeRec + cbIn) - cbOut;
 
-  const allCasesKnowledge = tasks.map(t => {
+  const _qEnt = extractEntityNameTokens(userText);
+  const _sortedTasksForAi = [...tasks].sort((a, b) => {
+    if (!_qEnt.length) return 0;
+    const sa = _qEnt.reduce((acc, tk) => acc + (textMatchesQueryToken(cleanSearchTokenStr(`${a.title} ${a.person} ${a.coParties}`), getPhoneticWords(`${a.title} ${a.person} ${a.coParties}`), tk) ? 1 : 0), 0);
+    const sb = _qEnt.reduce((acc, tk) => acc + (textMatchesQueryToken(cleanSearchTokenStr(`${b.title} ${b.person} ${b.coParties}`), getPhoneticWords(`${b.title} ${b.person} ${b.coParties}`), tk) ? 1 : 0), 0);
+    return sb - sa;
+  });
+  const allCasesKnowledge = _sortedTasksForAi.map(t => {
     const fSum = t.type === 'court' ? getCaseFinancialHistory(t) : null;
     const fTxt = fSum ? ` | Money:FeePaid ₹${fSum.feeRec}/₹${fSum.feeTotal}(Due ₹${fSum.feeDue}),ExpRec ₹${fSum.expRecTotal},OtherIn ₹${fSum.cbInTotal},TotalReceived ₹${fSum.grandReceived},CaseSpent ₹${fSum.cbOutTotal}${fSum.pendingPromises.length ? ',Promises:[' + fSum.pendingPromises.map(p => `₹${p.amount}@${p.remindDate}`).join(';') + ']' : ''}` : '';
-    const histDates = (Array.isArray(t.history) && t.history.length)
-      ? ' | PastDates:[' + t.history.map(h => `${h.date}(${h.stage || ''}${h.orderSummary ? ':' + h.orderSummary.slice(0, 40) : ''})`).join(', ') + ']'
-      : '';
+    const allDts = t.type === 'court' ? getAllUniqueDatesForCase(t) : [];
+    const histDates = allDts.length ? ` | TotalDates:${allDts.length} AllDates:[` + allDts.map(d => `${d.date}(${d.notes.join(';').slice(0, 45)})`).join(', ') + ']' : '';
     const dispTxt = (t.status === 'disposed' || t.disposed) ? ` | DISPOSED:${t.disposalDate || t.date}(${t.disposalType || ''})` : '';
     return `[ID:${t.id}|${t.status}|${t.type}] ${t.title} | Court:${t.court || '-'} | No:${t.caseNo || '-'} | Sec:${t.section || '-'} | PS:${t.policeStation || '-'} | Cr:${t.crimeNo || '-'} | Stage:${t.stage || '-'} | Date:${t.date} | Client:${t.person || '-'}(${t.phone || '-'})${fTxt}${dispTxt}${histDates}`;
   }).join('\n') || 'None';
@@ -8204,20 +8787,235 @@ ONLY when the user asks to perform an action (add/update/dispose case, record fe
 
 // Voice Recorder + Doc Scan
 
-async function toggleVoiceRecorder(origin) {
-  if (!requirePerm('act_use_ai')) return;
+// ==================== v51 DIRECT LIVE MICROPHONE ENGINE (WEB SPEECH API + LIVE TRANSCRIPT BAR) ====================
+let _directVoiceRec = null;
+let _directVoiceActive = false;
+let _directVoiceTarget = 'sheet';
+let _directVoiceFinal = '';
+let _directVoiceInterim = '';
+let _directVoiceLang = storeGet('asr_v51_voice_lang', 'hi-IN');
+
+function updateVoiceLangButtonUi() {
+  const b = document.getElementById('voiceLangToggleBtn');
+  if (b) b.textContent = _directVoiceLang === 'en-IN' ? 'English (IN)' : 'हिं + En';
+}
+
+function toggleVoiceRecognitionLang() {
+  _directVoiceLang = (_directVoiceLang === 'en-IN') ? 'hi-IN' : 'en-IN';
+  storeSet('asr_v51_voice_lang', _directVoiceLang);
+  updateVoiceLangButtonUi();
+  showToast(_directVoiceLang === 'en-IN' ? '🎙 माइक भाषा: English (India)' : '🎙 माइक भाषा: हिंदी + English (hi-IN)');
+  if (_directVoiceActive) {
+    const curTarget = _directVoiceTarget;
+    stopDirectVoiceInput(false);
+    setTimeout(() => startDirectVoiceInput(curTarget), 220);
+  }
+}
+
+function setAllMicButtonsRecordingState(isRec, targetOrigin = '') {
+  document.querySelectorAll('.omni-mic, .srch-mic-btn').forEach(b => b.classList.remove('recording'));
+  if (!isRec) {
+    const oBtn = document.getElementById('omniMicBtn');
+    if (oBtn) oBtn.innerHTML = `${SVG.mic} बोलें`;
+    const sBtn = document.getElementById('sheetMicBtn');
+    if (sBtn) sBtn.innerHTML = SVG.mic;
+    return;
+  }
+  const map = { omni: 'omniMicBtn', sheet: 'sheetMicBtn', global_search: 'globalSearchMicBtn', sec_search: 'secSearchMicBtn' };
+  const el = document.getElementById(map[targetOrigin] || 'sheetMicBtn');
+  if (el) {
+    el.classList.add('recording');
+    if (targetOrigin === 'omni') el.innerHTML = `${SVG.stop} रोकें`;
+    else if (targetOrigin === 'sheet') el.innerHTML = SVG.stop;
+  }
+}
+
+function dispatchDirectVoiceText(target, rawText) {
+  const txt = String(rawText || '').trim();
+  if (!txt) return;
+  if (target === 'global_search') {
+    const gInp = document.getElementById('globalSearchInput');
+    if (gInp) { gInp.value = txt; gInp.focus(); runPureGlobalSearch(); }
+    return;
+  }
+  if (target === 'sec_search') {
+    const sInp = document.getElementById('secSearchInput');
+    if (sInp) {
+      // Convert spoken Hindi section words cleanly into searchable query
+      const cleaned = txt.replace(/^(धारा|सेक्शन|section|dhara|ipc|bns|crpc|bnss|bsa|iea)\s*/i, (m) => m).trim();
+      sInp.value = cleaned;
+      sInp.focus();
+      renderSectionTable();
+    }
+    return;
+  }
+  // omni or sheet -> Open AI Chat & send directly!
+  openChatSheet();
+  const inp = document.getElementById('sheetChatInput');
+  if (inp) inp.value = txt;
+  _liveChatDraft = txt;
+  setTimeout(() => { sendFromSheet(); }, 120);
+}
+
+function stopDirectVoiceInput(shouldSend = true) {
+  const combined = `${_directVoiceFinal} ${_directVoiceInterim}`.trim();
+  const target = _directVoiceTarget;
+  _directVoiceActive = false;
+  setAllMicButtonsRecordingState(false);
+  const bar = document.getElementById('voiceLiveBar');
+  if (bar) bar.classList.remove('open');
+  try { if (_directVoiceRec) { _directVoiceRec.onend = null; _directVoiceRec.stop(); } } catch (e) {}
+  _directVoiceRec = null;
+  _directVoiceFinal = '';
+  _directVoiceInterim = '';
+  if (shouldSend && combined) {
+    dispatchDirectVoiceText(target, combined);
+  }
+}
+
+async function startDirectVoiceInput(origin = 'sheet') {
+  if ((origin === 'omni' || origin === 'sheet') && !requirePerm('act_use_ai')) return;
+  hapticTap(10);
+
+  // If already listening, stop and dispatch what was spoken!
+  if (_directVoiceActive) {
+    stopDirectVoiceInput(true);
+    return;
+  }
+
+  // If non-HTTPS non-localhost, explain immediately
+  if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+    showToast('⚠ डायरेक्ट माइक के लिए HTTPS लिंक (GitHub Pages) पर ऐप खोलना आवश्यक है।');
+    return;
+  }
+
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    // Graceful fallback to audio recording if browser lacks Web Speech API
+    await fallbackMediaRecorderVoice(origin);
+    return;
+  }
+
+  // Explicitly warm up mic permission first so Android Chrome prompts cleanly & unlocks audio!
+  if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+    try {
+      const testStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      testStream.getTracks().forEach(tr => tr.stop());
+    } catch (permErr) {
+      const nm = (permErr && permErr.name) || '';
+      if (nm === 'NotAllowedError' || nm === 'PermissionDeniedError') {
+        showToast('🎙 माइक अनुमति बंद है — Chrome में ऊपर ताले (🔒) आइकन → Permissions → Microphone Allow करें।');
+      } else {
+        showToast('🎙 माइक्रोफ़ोन उपलब्ध नहीं मिला — फोन की माइक्रोफ़ोन सेटिंग जाँचें।');
+      }
+      return;
+    }
+  }
+
+  _directVoiceTarget = origin || 'sheet';
+  _directVoiceFinal = '';
+  _directVoiceInterim = '';
+  _directVoiceActive = true;
+  updateVoiceLangButtonUi();
+
+  const bar = document.getElementById('voiceLiveBar');
+  const tBox = document.getElementById('voiceLiveTranscript');
+  const titleEl = document.getElementById('voiceLiveTitle');
+  if (titleEl) {
+    titleEl.textContent = origin === 'sec_search' ? '🎙 धारा या विषय बोलें (जैसे: 302 IPC / हत्या)...'
+      : (origin === 'global_search' ? '🎙 केस या क्लाइंट का नाम बोलें...' : '🎙 सुन रहा है... अपना सवाल साफ़ बोलें');
+  }
+  if (tBox) tBox.textContent = 'माइक चालू है — अभी बोलिए...';
+  if (bar) bar.classList.add('open');
+  setAllMicButtonsRecordingState(true, origin);
+
+  try {
+    const rec = new SR();
+    _directVoiceRec = rec;
+    rec.lang = _directVoiceLang || 'hi-IN';
+    rec.continuous = false;
+    rec.interimResults = true;
+    rec.maxAlternatives = 1;
+
+    rec.onresult = (ev) => {
+      let fin = '', intr = '';
+      for (let i = 0; i < ev.results.length; i++) {
+        const res = ev.results[i];
+        if (res.isFinal) fin += res[0].transcript + ' ';
+        else intr += res[0].transcript;
+      }
+      _directVoiceFinal = fin.trim();
+      _directVoiceInterim = intr.trim();
+      const liveTxt = `${_directVoiceFinal} ${_directVoiceInterim}`.trim();
+      if (tBox) tBox.textContent = liveTxt || 'सुन रहा है...';
+      // Live preview right inside input box too!
+      if (_directVoiceTarget === 'sheet') {
+        const inp = document.getElementById('sheetChatInput');
+        if (inp && liveTxt) { inp.value = liveTxt; _liveChatDraft = liveTxt; }
+      } else if (_directVoiceTarget === 'global_search') {
+        const gInp = document.getElementById('globalSearchInput');
+        if (gInp && liveTxt) { gInp.value = liveTxt; runPureGlobalSearch(); }
+      } else if (_directVoiceTarget === 'sec_search') {
+        const sInp = document.getElementById('secSearchInput');
+        if (sInp && liveTxt) { sInp.value = liveTxt; renderSectionTable(); }
+      }
+    };
+
+    rec.onerror = (ev) => {
+      const code = (ev && ev.error) || '';
+      if (code === 'not-allowed' || code === 'service-not-allowed') {
+        showToast('🎙 Chrome Site Settings में Microphone को Allow करें।');
+      } else if (code === 'no-speech') {
+        showToast('🎙 कोई आवाज़ सुनाई नहीं दी — माइक के पास साफ़ बोलकर पुनः प्रयास करें।');
+      } else if (code === 'network') {
+        showToast('🎙 वॉइस पहचान के लिए इंटरनेट कनेक्शन आवश्यक है।');
+      } else if (code !== 'aborted') {
+        showToast('🎙 माइक त्रुटि: ' + code);
+      }
+      stopDirectVoiceInput(false);
+    };
+
+    rec.onend = () => {
+      if (!_directVoiceActive) return;
+      const spoken = `${_directVoiceFinal} ${_directVoiceInterim}`.trim();
+      stopDirectVoiceInput(Boolean(spoken));
+      if (!spoken) showToast('🎙 कोई शब्द सुनाई नहीं दिया — दोबारा माइक दबाकर बोलें।');
+    };
+
+    rec.start();
+  } catch (err) {
+    stopDirectVoiceInput(false);
+    showToast('🎙 माइक शुरू नहीं हो सका: ' + (err && err.message ? err.message : String(err)));
+  }
+}
+
+async function fallbackMediaRecorderVoice(origin) {
   const btn = document.getElementById(origin === 'omni' ? 'omniMicBtn' : 'sheetMicBtn');
-  if (mediaRecorder && mediaRecorder.state === 'recording') { mediaRecorder.stop(); document.querySelectorAll('.omni-mic').forEach(b => { b.classList.remove('recording'); b.innerHTML = SVG.mic; }); openChatSheet(); return; }
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { showToast('Use keyboard mic.'); return; }
+  if (mediaRecorder && mediaRecorder.state === 'recording') {
+    mediaRecorder.stop();
+    setAllMicButtonsRecordingState(false);
+    openChatSheet();
+    return;
+  }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    showToast('इस ब्राउज़र में डायरेक्ट माइक समर्थित नहीं है — कृपया Google Chrome इस्तेमाल करें।');
+    return;
+  }
   try {
     activeStream = await navigator.mediaDevices.getUserMedia({ audio: true }); audioChunks = [];
     const mime = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : 'audio/mp4';
     mediaRecorder = new MediaRecorder(activeStream, { mimeType: mime });
     mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) audioChunks.push(e.data); };
-    mediaRecorder.onstop = async () => { try { activeStream.getTracks().forEach(tr => tr.stop()); } catch (e) {} const b64 = await fileToBase64(new Blob(audioChunks, { type: mime })); openChatSheet(); sendChat({ inline_data: { mime_type: mime, data: b64 } }, 'Voice Command'); };
-    mediaRecorder.start(); btn.classList.add('recording'); btn.innerHTML = SVG.stop; showToast('Recording... Tap again to send.');
-  } catch (err) { showToast('Allow Mic in Chrome Site Settings or use keyboard mic.'); }
+    mediaRecorder.onstop = async () => { try { activeStream.getTracks().forEach(tr => tr.stop()); } catch (e) {} const b64 = await fileToBase64(new Blob(audioChunks, { type: mime })); openChatSheet(); sendChat({ inline_data: { mime_type: mime, data: b64 } }, '🎙 Voice Command'); };
+    mediaRecorder.start(); if (btn) { btn.classList.add('recording'); btn.innerHTML = SVG.stop; }
+    showToast('🎙 रिकॉर्डिंग जारी — पूरा बोलकर फिर से दबाएँ।');
+  } catch (err) { showToast('Chrome में Microphone Permission Allow करें।'); }
 }
+
+async function toggleVoiceRecorder(origin) {
+  return startDirectVoiceInput(origin || 'sheet');
+}
+
 function updateFilesPreview() { const fileEl = document.getElementById('docFiles'), names = [...sharedFilesBuffer.map(f => f.name), ...Array.from(fileEl.files).map(f => f.name)]; document.getElementById('selectedFilesPreview').textContent = names.length ? `Selected (${names.length}): ` + names.join(', ') : ''; document.getElementById('clearFilesBtn').style.display = names.length ? 'inline-flex' : 'none'; }
 document.getElementById('docFiles')?.addEventListener('change', updateFilesPreview);
 function clearSelectedDocs() { document.getElementById('docFiles').value = ''; sharedFilesBuffer = []; updateFilesPreview(); }
@@ -8932,7 +9730,7 @@ async function buildAssociateInviteUrlAsync(assoc) {
   if (isCloudConfigured() && assoc.gistId) {
     const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
     return {
-      url: `${base}index.html?v=50&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`,
+      url: `${base}index.html?v=51&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`,
       kind: 'cloud'
     };
   }
@@ -8946,7 +9744,7 @@ async function buildAssociateInviteUrlAsync(assoc) {
   const cipherStr = await e2eEncryptObj(licObj, assoc.encKey);
   const licB64 = encodeBase64Utf8(cipherStr);
   return {
-    url: `${base}index.html?v=50&indep=1&c=${encodeURIComponent(assoc.channelId)}#lic=${encodeURIComponent(licB64)}&ak=${encodeURIComponent(assoc.encKey)}`,
+    url: `${base}index.html?v=51&indep=1&c=${encodeURIComponent(assoc.channelId)}#lic=${encodeURIComponent(licB64)}&ak=${encodeURIComponent(assoc.encKey)}`,
     kind: 'instant'
   };
 }
@@ -9113,11 +9911,11 @@ function buildAssociateFilteredPayload(assoc) {
       if (!p.view_files_notes) { delete clone.witnesses; clone.voiceNoteCount = 0; }
       if (p.act_share_portal && t.type === 'court') {
         if (t.clientGistId && t.channelId && t.encKey) {
-          clone.clientShareUrl = `${base}client.html?v=50&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+          clone.clientShareUrl = `${base}client.html?v=51&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
         }
         if (p.act_manage_portfolio && t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
           const pf = clientPortfolios[t.portfolioKey];
-          clone.portfolioShareUrl = `${base}client.html?v=50&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+          clone.portfolioShareUrl = `${base}client.html?v=51&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
         }
       }
       if (!p.view_messages && !p.act_send_notice && !p.act_share_portal) {
@@ -10562,284 +11360,182 @@ function canvasFitFillText(ctx, text, x, y, maxW, startPx, minPx, weight, family
   ctx.fillText(str, x, y);
 }
 
-// ==================== v50 TRUE OPTICAL TRANSPARENT CUT-GLASS PESHI PARCHI ENGINE ("शीशे पर लिखा है" • 0% WAVES • <40ms!) ====================
+// ==================== v51 3D EMBOSSED HIGH-CLARITY FORMAL PESHI PARCHI ENGINE (<15ms LIGHTWEIGHT!) ====================
 const PARCHI_GLASS_THEMES = {
-  pure_crystal: {
-    nameHi: '💎 शुद्ध क्लियर कांच',
-    defaultFont: 'royal_judicial',
-    layout: 'sovereign_center',
-    // Sunlit marble-crystal architectural studio BEHIND the clear glass sheet (visibly shines THROUGH the glass!)
-    bgBase: '#DCE5F0',
-    bgTop: '#F4F7FB',
-    bgMid: '#D7E2EE',
-    bgBot: '#EDF2F7',
-    lightRayA: 'rgba(255, 255, 255, 0.92)',
-    lightRayB: 'rgba(148, 163, 184, 0.22)',
-    archLine: 'rgba(71, 85, 105, 0.14)',
-    archAccent: 'rgba(100, 116, 139, 0.18)',
-    // TRUE SEE-THROUGH GLASS SLAB (Low opacity so backdrop sunlight & geometry pass right through!)
-    glassTop: 'rgba(255, 255, 255, 0.34)',
-    glassBot: 'rgba(241, 245, 249, 0.18)',
-    pillTop: 'rgba(255, 255, 255, 0.44)',
-    pillBot: 'rgba(248, 250, 252, 0.22)',
-    accentTint: 'rgba(226, 232, 240, 0.24)',
-    glassThickness: 'rgba(71, 85, 105, 0.34)',
-    causticRim: 'rgba(148, 163, 184, 0.82)',
-    castShadow: 'rgba(15, 23, 42, 0.18)',
-    titleTop: '#0F172A', titleBot: '#1E293B',
-    primaryInk: '#090E1A',
-    accentInk: '#1E3A8A',
-    subInk: '#334155',
-    etchShadow: 'rgba(15, 23, 42, 0.22)',
-    qrColor: '#0F172A',
-    watermark: '#475569'
+  supreme_emboss: {
+    nameHi: 'सुप्रीम कोर्ट एम्बॉस', defaultFont: 'judicial_serif', layout: 'supreme_decree',
+    paperBase: '#F2EFE9', paperTop: '#FAF8F4', paperBot: '#EAE5DC', cardTop: '#FFFFFF', cardBot: '#F7F5F0',
+    plaqueTop: '#FFFFFF', plaqueBot: '#F3EFE6', headerTop: '#102447', headerBot: '#1E3A6D', headerText: '#FFFFFF',
+    headerSub: '#E2C98A', accentBar: '#B08938', accentSoft: '#FBF6E9', bevelLight: '#FFFFFF',
+    bevelDark: 'rgba(16, 36, 71, 0.22)', deepShadow: 'rgba(15, 23, 42, 0.14)', borderMain: '#1E3A6D', borderInner: '#C9A85C',
+    inkPrimary: '#0B162C', inkAccent: '#163266', inkMuted: '#475569', dateBgTop: '#102447', dateBgBot: '#1B3668',
+    dateInk: '#FFFFFF', dateGold: '#F3D89B', qrColor: '#0F1F3D'
   },
-  ivory_champagne: {
-    nameHi: '🥂 शाही आइवरी कांच',
-    defaultFont: 'heritage_serif',
-    layout: 'sidebar_ticket',
-    bgBase: '#E9DFC9',
-    bgTop: '#FAF5E8',
-    bgMid: '#E6D8B8',
-    bgBot: '#F7EFE0',
-    lightRayA: 'rgba(255, 253, 245, 0.92)',
-    lightRayB: 'rgba(180, 128, 42, 0.22)',
-    archLine: 'rgba(146, 100, 28, 0.15)',
-    archAccent: 'rgba(180, 128, 42, 0.18)',
-    glassTop: 'rgba(255, 253, 248, 0.34)',
-    glassBot: 'rgba(254, 248, 234, 0.18)',
-    pillTop: 'rgba(255, 254, 250, 0.44)',
-    pillBot: 'rgba(253, 245, 224, 0.24)',
-    accentTint: 'rgba(245, 222, 170, 0.24)',
-    glassThickness: 'rgba(146, 98, 24, 0.34)',
-    causticRim: 'rgba(212, 175, 102, 0.86)',
-    castShadow: 'rgba(84, 52, 8, 0.18)',
-    titleTop: '#592E05', titleBot: '#8A4F0B',
-    primaryInk: '#1F1103',
-    accentInk: '#784208',
-    subInk: '#52381A',
-    etchShadow: 'rgba(113, 63, 18, 0.24)',
-    qrColor: '#361E07',
-    watermark: '#9A5B13'
+  executive_charcoal: {
+    nameHi: 'प्लैटिनम स्लेट 3D', defaultFont: 'precision_pro', layout: 'executive_spine',
+    paperBase: '#E9EEF5', paperTop: '#F4F7FB', paperBot: '#DFE6F0', cardTop: '#FFFFFF', cardBot: '#F5F8FC',
+    plaqueTop: '#FFFFFF', plaqueBot: '#EDF2F8', headerTop: '#0F172A', headerBot: '#1E293B', headerText: '#FFFFFF',
+    headerSub: '#CBD5E1', accentBar: '#334155', accentSoft: '#F1F5F9', bevelLight: '#FFFFFF',
+    bevelDark: 'rgba(15, 23, 42, 0.24)', deepShadow: 'rgba(15, 23, 42, 0.16)', borderMain: '#1E293B', borderInner: '#94A3B8',
+    inkPrimary: '#090D16', inkAccent: '#1E293B', inkMuted: '#475569', dateBgTop: '#1E293B', dateBgBot: '#0F172A',
+    dateInk: '#FFFFFF', dateGold: '#93C5FD', qrColor: '#0F172A'
   },
-  sapphire_mist: {
-    nameHi: '❄️ सफायर क्रिस्टल कांच',
-    defaultFont: 'swiss_exec',
-    layout: 'executive_split',
-    bgBase: '#CCE1F6',
-    bgTop: '#EEF6FF',
-    bgMid: '#C6DEF7',
-    bgBot: '#E6F2FF',
-    lightRayA: 'rgba(255, 255, 255, 0.92)',
-    lightRayB: 'rgba(37, 99, 235, 0.20)',
-    archLine: 'rgba(29, 78, 216, 0.14)',
-    archAccent: 'rgba(59, 130, 246, 0.18)',
-    glassTop: 'rgba(255, 255, 255, 0.34)',
-    glassBot: 'rgba(224, 242, 254, 0.18)',
-    pillTop: 'rgba(255, 255, 255, 0.44)',
-    pillBot: 'rgba(219, 234, 254, 0.24)',
-    accentTint: 'rgba(147, 197, 253, 0.22)',
-    glassThickness: 'rgba(29, 78, 216, 0.32)',
-    causticRim: 'rgba(96, 165, 250, 0.86)',
-    castShadow: 'rgba(12, 62, 118, 0.18)',
-    titleTop: '#0A3161', titleBot: '#1D4ED8',
-    primaryInk: '#08182E',
-    accentInk: '#0369A1',
-    subInk: '#244666',
-    etchShadow: 'rgba(12, 74, 110, 0.24)',
-    qrColor: '#0A2E52',
-    watermark: '#1D4ED8'
+  heritage_gold: {
+    nameHi: 'हाईकोर्ट गज़ट 3D', defaultFont: 'gazette_classic', layout: 'gazette_certificate',
+    paperBase: '#EFE6D5', paperTop: '#FAF5EB', paperBot: '#E8DCC6', cardTop: '#FFFDF8', cardBot: '#F7F0E2',
+    plaqueTop: '#FFFFFF', plaqueBot: '#F5ECDA', headerTop: '#5C3409', headerBot: '#7C4A12', headerText: '#FFFDF7',
+    headerSub: '#F3D695', accentBar: '#9A6818', accentSoft: '#FBF3E0', bevelLight: '#FFFDF8',
+    bevelDark: 'rgba(92, 52, 9, 0.24)', deepShadow: 'rgba(69, 38, 6, 0.16)', borderMain: '#7C4A12', borderInner: '#C89B3C',
+    inkPrimary: '#1E1104', inkAccent: '#6B3E0B', inkMuted: '#5C4630', dateBgTop: '#6B3E0B', dateBgBot: '#4A2906',
+    dateInk: '#FFFDF7', dateGold: '#F5D896', qrColor: '#3B2105'
   },
-  emerald_glass: {
-    nameHi: '🌿 जेड क्रिस्टल कांच',
-    defaultFont: 'apple_crystal',
-    layout: 'bento_modern',
-    bgBase: '#C8EBDD',
-    bgTop: '#ECFBF4',
-    bgMid: '#C3E8D8',
-    bgBot: '#E3F7EE',
-    lightRayA: 'rgba(255, 255, 255, 0.92)',
-    lightRayB: 'rgba(5, 150, 105, 0.20)',
-    archLine: 'rgba(4, 120, 87, 0.14)',
-    archAccent: 'rgba(16, 185, 129, 0.18)',
-    glassTop: 'rgba(255, 255, 255, 0.34)',
-    glassBot: 'rgba(209, 250, 229, 0.18)',
-    pillTop: 'rgba(255, 255, 255, 0.44)',
-    pillBot: 'rgba(209, 250, 229, 0.24)',
-    accentTint: 'rgba(110, 231, 183, 0.22)',
-    glassThickness: 'rgba(4, 120, 87, 0.32)',
-    causticRim: 'rgba(52, 211, 153, 0.84)',
-    castShadow: 'rgba(6, 78, 59, 0.18)',
-    titleTop: '#054030', titleBot: '#047857',
-    primaryInk: '#04221B',
-    accentInk: '#047857',
-    subInk: '#1F4F42',
-    etchShadow: 'rgba(6, 78, 59, 0.24)',
-    qrColor: '#05382B',
-    watermark: '#059669'
+  chambers_emerald: {
+    nameHi: 'चैंबर एमरल्ड 3D', defaultFont: 'formal_devanagari', layout: 'diplomat_split',
+    paperBase: '#E5EFEA', paperTop: '#F3F9F6', paperBot: '#DCEAE3', cardTop: '#FFFFFF', cardBot: '#F3FAF6',
+    plaqueTop: '#FFFFFF', plaqueBot: '#EAF5EF', headerTop: '#063B2C', headerBot: '#0B5540', headerText: '#FFFFFF',
+    headerSub: '#D1FAE5', accentBar: '#0F766E', accentSoft: '#ECFDF5', bevelLight: '#FFFFFF',
+    bevelDark: 'rgba(6, 59, 44, 0.22)', deepShadow: 'rgba(6, 59, 44, 0.15)', borderMain: '#064E3B', borderInner: '#6EE7B7',
+    inkPrimary: '#041F17', inkAccent: '#065F46', inkMuted: '#3B5E53', dateBgTop: '#064E3B', dateBgBot: '#04372A',
+    dateInk: '#FFFFFF', dateGold: '#A7F3D0', qrColor: '#05382B'
   },
-  rose_alabaster: {
-    nameHi: '🌸 रोज़ क्वार्ट्ज़ कांच',
-    defaultFont: 'palace_silk',
-    layout: 'heritage_cert',
-    bgBase: '#ECD3DF',
-    bgTop: '#FCF2F7',
-    bgMid: '#E9CDDB',
-    bgBot: '#F7E7EF',
-    lightRayA: 'rgba(255, 255, 255, 0.92)',
-    lightRayB: 'rgba(190, 24, 93, 0.18)',
-    archLine: 'rgba(157, 23, 77, 0.14)',
-    archAccent: 'rgba(219, 39, 119, 0.16)',
-    glassTop: 'rgba(255, 255, 255, 0.34)',
-    glassBot: 'rgba(252, 231, 243, 0.18)',
-    pillTop: 'rgba(255, 255, 255, 0.44)',
-    pillBot: 'rgba(252, 231, 243, 0.24)',
-    accentTint: 'rgba(249, 168, 212, 0.22)',
-    glassThickness: 'rgba(157, 23, 77, 0.30)',
-    causticRim: 'rgba(244, 114, 182, 0.82)',
-    castShadow: 'rgba(112, 18, 58, 0.17)',
-    titleTop: '#6D1036', titleBot: '#A61753',
-    primaryInk: '#260816',
-    accentInk: '#9D174D',
-    subInk: '#5E2643',
-    etchShadow: 'rgba(131, 24, 67, 0.22)',
-    qrColor: '#450B29',
-    watermark: '#BE185D'
+  minimal_swiss: {
+    nameHi: 'मिनिमल कोबाल्ट 3D', defaultFont: 'executive_sans', layout: 'swiss_ledger',
+    paperBase: '#E8EDF5', paperTop: '#F7F9FC', paperBot: '#E4EAF3', cardTop: '#FFFFFF', cardBot: '#F8FAFD',
+    plaqueTop: '#FFFFFF', plaqueBot: '#F1F5FB', headerTop: '#163A7D', headerBot: '#1E40AF', headerText: '#FFFFFF',
+    headerSub: '#DBEAFE', accentBar: '#1D4ED8', accentSoft: '#EFF6FF', bevelLight: '#FFFFFF',
+    bevelDark: 'rgba(29, 78, 216, 0.20)', deepShadow: 'rgba(15, 23, 42, 0.13)', borderMain: '#1E40AF', borderInner: '#93C5FD',
+    inkPrimary: '#0B1220', inkAccent: '#1D4ED8', inkMuted: '#475569', dateBgTop: '#1E3A8A', dateBgBot: '#172554',
+    dateInk: '#FFFFFF', dateGold: '#BFDBFE', qrColor: '#0F172A'
   }
 };
 
-// 5 REALISTIC ROYAL JUDICIAL FONTS (HIGH-LEGIBILITY LEGAL TYPOGRAPHY)
 const PARCHI_SPECIAL_FONTS = {
-  royal_judicial: { label: '👑 शाही न्याय',      head: "'Noto Serif Devanagari', 'Cinzel', Georgia, serif",                body: "'Tiro Devanagari Hindi', 'Noto Serif Devanagari', serif",         load: ["700 40px 'Noto Serif Devanagari'", "700 40px 'Cinzel'"] },
-  heritage_serif: { label: '📜 हेरीटेज कोर्ट',    head: "'Tiro Devanagari Hindi', 'Playfair Display', Georgia, serif",      body: "'Noto Serif Devanagari', 'Playfair Display', serif",              load: ["700 40px 'Playfair Display'", "400 32px 'Tiro Devanagari Hindi'"] },
-  palace_silk:    { label: '🏛 पैलेस सिल्क',      head: "'Gotu', 'Cormorant Garamond', 'Noto Serif Devanagari', serif",     body: "'Lora', 'Noto Serif Devanagari', serif",                          load: ["700 40px 'Cormorant Garamond'", "400 32px 'Gotu'"] },
-  apple_crystal:  { label: '✨ क्रिस्टल प्रो',    head: "'Mukta', 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif", body: "'Mukta', 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif", load: ["700 40px 'Mukta'", "700 40px 'Plus Jakarta Sans'"] },
-  swiss_exec:     { label: '⚡ स्विस एग्ज़ेक्यूटिव', head: "'Hind', 'Sora', 'Noto Sans Devanagari', sans-serif",               body: "'Hind', 'Sora', 'Noto Sans Devanagari', sans-serif",              load: ["700 40px 'Hind'", "700 40px 'Sora'"] }
+  judicial_serif:    { label: 'न्यायिक सेरिफ़',       head: "'Noto Serif Devanagari', 'Cinzel', Georgia, serif",                body: "'Tiro Devanagari Hindi', 'Noto Serif Devanagari', serif",         load: ["700 40px 'Noto Serif Devanagari'", "700 40px 'Cinzel'"] },
+  gazette_classic:   { label: 'गज़ट क्लासिक',         head: "'Tiro Devanagari Hindi', 'Playfair Display', Georgia, serif",      body: "'Noto Serif Devanagari', 'Playfair Display', serif",              load: ["700 40px 'Playfair Display'", "400 32px 'Tiro Devanagari Hindi'"] },
+  formal_devanagari: { label: 'औपचारिक मानक',        head: "'Noto Sans Devanagari', 'Lora', Georgia, serif",                   body: "'Noto Sans Devanagari', 'Lora', sans-serif",                      load: ["700 40px 'Noto Sans Devanagari'", "700 36px 'Lora'"] },
+  executive_sans:    { label: 'एग्ज़ेक्यूटिव मॉडर्न', head: "'Mukta', 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif", body: "'Mukta', 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif", load: ["700 40px 'Mukta'", "700 40px 'Plus Jakarta Sans'"] },
+  precision_pro:     { label: 'प्रिसिजन प्रो',         head: "'Hind', 'Sora', 'Noto Sans Devanagari', sans-serif",               body: "'Hind', 'Sora', 'Noto Sans Devanagari', sans-serif",              load: ["700 40px 'Hind'", "700 40px 'Sora'"] }
 };
 
+function resolveParchiThemeKey(k) { return PARCHI_GLASS_THEMES[k] ? k : 'supreme_emboss'; }
+function resolveParchiFontKey(k, themeKey) {
+  if (PARCHI_SPECIAL_FONTS[k]) return k;
+  const th = PARCHI_GLASS_THEMES[resolveParchiThemeKey(themeKey)];
+  return (th && th.defaultFont) || 'judicial_serif';
+}
 async function ensureParchiFontsLoaded(fontKey) {
   try {
     if (!document.fonts || !document.fonts.load) return;
-    const fObj = PARCHI_SPECIAL_FONTS[fontKey] || PARCHI_SPECIAL_FONTS.royal_judicial;
-    await Promise.race([
-      Promise.all((fObj.load || []).map(spec => document.fonts.load(spec).catch(() => {}))),
-      new Promise(r => setTimeout(r, 260))
-    ]);
+    const fObj = PARCHI_SPECIAL_FONTS[resolveParchiFontKey(fontKey)] || PARCHI_SPECIAL_FONTS.judicial_serif;
+    await Promise.race([Promise.all((fObj.load || []).map(spec => document.fonts.load(spec).catch(() => {}))), new Promise(r => setTimeout(r, 240))]);
   } catch (e) {}
 }
 
 function drawOfflineQrOnCanvas(ctx, qrText, x, y, boxSize, themeObj = null) {
-  const th = themeObj || PARCHI_GLASS_THEMES.pure_crystal;
-  const rad = Math.min(30, Math.round(boxSize * 0.20));
-  canvasRoundRect(ctx, x + 4, y + 7, boxSize, boxSize, rad);
-  ctx.fillStyle = th.castShadow; ctx.fill();
-
-  canvasRoundRect(ctx, x, y, boxSize, boxSize, rad);
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.88)'; ctx.fill();
-  ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2.6; ctx.stroke();
-  canvasRoundRect(ctx, x + 1.5, y + 1.5, boxSize - 3, boxSize - 3, Math.max(8, rad - 1));
-  ctx.strokeStyle = th.causticRim; ctx.lineWidth = 1.4; ctx.stroke();
-
+  const th = themeObj || PARCHI_GLASS_THEMES.supreme_emboss;
+  const rad = Math.min(20, Math.round(boxSize * 0.14));
+  canvasRoundRect(ctx, x + 4, y + 6, boxSize, boxSize, rad); ctx.fillStyle = th.deepShadow; ctx.fill();
+  canvasRoundRect(ctx, x - 2, y - 2, boxSize, boxSize, rad); ctx.fillStyle = th.bevelLight; ctx.fill();
+  canvasRoundRect(ctx, x, y, boxSize, boxSize, rad); ctx.fillStyle = '#FFFFFF'; ctx.fill();
+  ctx.strokeStyle = th.borderInner; ctx.lineWidth = 2.0; ctx.stroke();
   try {
     if (typeof window.qrcode === 'function' && qrText) {
-      const qr = window.qrcode(0, 'M');
-      qr.addData(qrText);
-      qr.make();
-      const cnt = qr.getModuleCount();
-      const pad = Math.round(boxSize * 0.11);
-      const cell = (boxSize - pad * 2) / cnt;
+      const qr = window.qrcode(0, 'M'); qr.addData(qrText); qr.make();
+      const cnt = qr.getModuleCount(), pad = Math.round(boxSize * 0.10), cell = (boxSize - pad * 2) / cnt;
       ctx.fillStyle = th.qrColor || '#0F172A';
-      const rMod = Math.max(1.2, cell * 0.34);
-      for (let r = 0; r < cnt; r++) {
-        for (let c = 0; c < cnt; c++) {
-          if (qr.isDark(r, c)) {
-            canvasRoundRect(ctx, x + pad + c * cell, y + pad + r * cell, Math.max(1.5, cell * 0.88), Math.max(1.5, cell * 0.88), rMod);
-            ctx.fill();
-          }
-        }
-      }
+      for (let r = 0; r < cnt; r++) for (let c = 0; c < cnt; c++) if (qr.isDark(r, c)) ctx.fillRect(x + pad + c * cell, y + pad + r * cell, Math.ceil(cell * 0.94), Math.ceil(cell * 0.94));
       return;
     }
   } catch (e) {}
-  ctx.fillStyle = th.accentInk; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillStyle = th.inkAccent; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
   ctx.fillText('PORTAL QR', x + boxSize / 2, y + boxSize / 2 + 5); ctx.textAlign = 'left';
 }
 
-// ETCHED-ON-GLASS 3D RAISED TYPOGRAPHY (Crisp dark ink etched on clear glass with upper specular lip & glass-depth drop!)
 function draw3DEmbossedText(ctx, text, x, y, opts = {}) {
-  const { font = '800 28px sans-serif', topColor = '#0F172A', botColor = '#1E293B', bevelColor = 'rgba(15, 23, 42, 0.22)', align = 'left', depth = 1.0, fontSize = 28 } = opts;
+  const { font = '800 28px sans-serif', color = '#0B162C', topColor = null, botColor = null, highlight = 'rgba(255, 255, 255, 0.85)', shadow = 'rgba(15, 23, 42, 0.22)', align = 'left', depth = 1.0, fontSize = 28 } = opts;
   ctx.save();
   ctx.font = font; ctx.textAlign = align; ctx.textBaseline = 'alphabetic';
-  // Glass thickness cast shadow underneath text
-  ctx.fillStyle = bevelColor;
-  ctx.fillText(text, x + 1.3 * depth, y + 2.0 * depth);
-  // Crisp white top specular highlight (makes letters look etched & raised ON the glass!)
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
-  ctx.fillText(text, x - 0.8 * depth, y - 0.9 * depth);
-  // Deep high-contrast royal ink face
-  const fg = ctx.createLinearGradient(0, y - fontSize * 0.82, 0, y + fontSize * 0.14);
-  fg.addColorStop(0.0, topColor); fg.addColorStop(0.65, botColor); fg.addColorStop(1.0, topColor);
-  ctx.fillStyle = fg;
+  ctx.fillStyle = shadow; ctx.fillText(text, x + 1.2 * depth, y + 1.8 * depth);
+  if (highlight) { ctx.fillStyle = highlight; ctx.fillText(text, x - 0.7 * depth, y - 0.8 * depth); }
+  if (topColor && botColor) { const fg = ctx.createLinearGradient(0, y - fontSize * 0.82, 0, y + fontSize * 0.15); fg.addColorStop(0, topColor); fg.addColorStop(1, botColor); ctx.fillStyle = fg; }
+  else { ctx.fillStyle = color; }
   ctx.fillText(text, x, y);
   ctx.restore();
 }
 
 function draw3DEmbossedFitText(ctx, text, x, y, maxW, startPx, minPx, weight, family, embossOpts = {}) {
-  let str = String(text || '-');
-  let sz = startPx;
-  while (sz > minPx) {
-    ctx.font = `${weight} ${sz}px ${family}`;
-    if (ctx.measureText(str).width <= maxW) break;
-    sz -= 1.5;
-  }
+  let str = String(text || '-'), sz = startPx;
+  while (sz > minPx) { ctx.font = `${weight} ${sz}px ${family}`; if (ctx.measureText(str).width <= maxW) break; sz -= 1.2; }
   ctx.font = `${weight} ${sz}px ${family}`;
   while (str.length > 4 && ctx.measureText(str).width > maxW) str = str.slice(0, -2) + '…';
   draw3DEmbossedText(ctx, str, x, y, { ...embossOpts, font: `${weight} ${sz}px ${family}`, fontSize: sz });
+  return sz;
 }
 
-// TRUE OPTICAL TRANSPARENT CUT-GLASS RENDERER (900x1200 logical -> 1500x2000 HD / 2250x3000 4K!)
+function drawJudicialEmbossCrest(ctx, cx, cy, r, ringCol, fillCol, iconCol) {
+  ctx.save();
+  ctx.beginPath(); ctx.arc(cx + 3, cy + 5, r + 2, 0, Math.PI * 2); ctx.fillStyle = 'rgba(15, 23, 42, 0.22)'; ctx.fill();
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = fillCol; ctx.fill();
+  ctx.lineWidth = 3.2; ctx.strokeStyle = ringCol; ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx, cy, r - 6, 0, Math.PI * 2); ctx.lineWidth = 1.4; ctx.strokeStyle = 'rgba(255,255,255,0.65)'; ctx.stroke();
+  ctx.strokeStyle = iconCol; ctx.fillStyle = iconCol; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = 2.6;
+  ctx.beginPath(); ctx.moveTo(cx, cy - r * 0.48); ctx.lineTo(cx, cy + r * 0.42); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx - r * 0.30, cy + r * 0.42); ctx.lineTo(cx + r * 0.30, cy + r * 0.42); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx - r * 0.46, cy - r * 0.22); ctx.lineTo(cx + r * 0.46, cy - r * 0.22); ctx.stroke();
+  const drawPan = (px) => {
+    ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(px, cy - r * 0.22); ctx.lineTo(px - r * 0.16, cy + r * 0.12);
+    ctx.moveTo(px, cy - r * 0.22); ctx.lineTo(px + r * 0.16, cy + r * 0.12); ctx.stroke();
+    ctx.beginPath(); ctx.arc(px, cy + r * 0.12, r * 0.16, 0, Math.PI); ctx.stroke();
+  };
+  drawPan(cx - r * 0.42); drawPan(cx + r * 0.42);
+  ctx.beginPath(); ctx.arc(cx, cy - r * 0.48, 3.2, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+
 function renderPeshiParchiOnCanvas(canvasEl, t, focusClientName = '', targetW = 900, targetH = 1200) {
   if (!canvasEl || !t) return false;
   const W = 900, H = 1200;
-  const themeKey = PARCHI_GLASS_THEMES[settings.parchiTheme] ? settings.parchiTheme : 'pure_crystal';
+  const themeKey = resolveParchiThemeKey(settings.parchiTheme);
   const TH = PARCHI_GLASS_THEMES[themeKey];
-  const fontKey = PARCHI_SPECIAL_FONTS[settings.parchiFont] ? settings.parchiFont : (TH.defaultFont || 'royal_judicial');
+  const fontKey = resolveParchiFontKey(settings.parchiFont, themeKey);
   const PF = PARCHI_SPECIAL_FONTS[fontKey];
   const FH = PF.head, FB = PF.body;
 
-  canvasEl.width = targetW;
-  canvasEl.height = targetH;
+  canvasEl.width = targetW; canvasEl.height = targetH;
   const ctx = canvasEl.getContext('2d');
   if (!ctx) return false;
 
   const scaleX = targetW / W, scaleY = targetH / H;
   const dObj = parseLocalDate(t.date || todayStr(0));
   const serialId = `${getActiveFirmMonogram()}-${String(t.id || '2026').slice(-5)}`;
-  const authHash = 'DSIG-' + String(t.id || '2026').slice(-4) + '-' + String(t.date || '2026').replace(/-/g, '').slice(-4);
+  const authHash = 'VER-' + String(t.id || '2026').slice(-4) + '-' + String(t.date || '2026').replace(/-/g, '').slice(-4);
   const nowObj = new Date();
   const stampIst = `${nowObj.getDate()} ${EN_MONTHS[nowObj.getMonth()]} ${nowObj.getFullYear()}, ${formatTime12(`${String(nowObj.getHours()).padStart(2, '0')}:${String(nowObj.getMinutes()).padStart(2, '0')}`)} IST`;
   const firmTop = getActiveFirmEn().toUpperCase();
-  const firmSub = isIndependentChamber()
-    ? (settings.vcRole || 'ADVOCATE & LEGAL CONSULTANT').toUpperCase()
-    : 'ADVOCATES & LEGAL CONSULTANTS  •  MUZAFFARNAGAR & JANSATH';
-  const advDisplayName = getActiveAdvName();
-  const officeLine = getActiveChamberAddrHi();
+  const firmSub = isIndependentChamber() ? (settings.vcRole || 'ADVOCATE & LEGAL CONSULTANT').toUpperCase() : 'ADVOCATES & LEGAL CONSULTANTS  •  MUZAFFARNAGAR & JANSATH';
+  const advDisplayName = getActiveAdvName(), officeLine = getActiveChamberAddrHi();
   const rawAdv = advDisplayName.replace(/^Adv\.?\s*/i, '').trim();
-  const signedByLine = /advocate/i.test(rawAdv) ? `Digitally Signed by ${rawAdv}` : `Digitally Signed by ${rawAdv}, Advocate`;
-  const roleLine = isIndependentChamber()
-    ? `${settings.vcRole || 'Advocate Chamber'}  |  ${stampIst}`
-    : `Managing Partner • Rajvardhan & Associates  |  ${stampIst}`;
+  const signedByLine = /advocate/i.test(rawAdv) ? `Digitally Issued by ${rawAdv}` : `Digitally Issued by ${rawAdv}, Advocate`;
+  const roleLine = isIndependentChamber() ? `${settings.vcRole || 'Advocate Chamber'}  |  ${stampIst}` : `Managing Partner • Rajvardhan & Associates  |  ${stampIst}`;
 
   const allContacts = getAllCaseClientContacts(t);
-  const clientDisp = focusClientName
-    ? focusClientName
-    : (allContacts.length > 1
-        ? `${allContacts[0].name} + ${allContacts.length - 1} अन्य`
-        : (t.person || (allContacts[0] ? allContacts[0].name : '-')));
+  const clientDisp = focusClientName ? focusClientName : (allContacts.length > 1 ? `${allContacts[0].name} + ${allContacts.length - 1} अन्य` : (t.person || (allContacts[0] ? allContacts[0].name : '-')));
   const secConv = t.section ? convertLegalSectionsSerial(t.section, false) : null;
   const secValText = t.section ? (secConv ? `${t.section}  [⇄ ${secConv.compactBadge}]` : t.section) : 'पत्रावली अनुसार';
   const psCrimeVal = [t.policeStation, t.crimeNo ? 'Cr. ' + t.crimeNo : ''].filter(Boolean).join(' • ') || '-';
-  const qrLink = getLivePortalLinkForCase(t, true) || `BEGIN:VCARD\nVERSION:3.0\nFN:${advDisplayName}\nORG:${getActiveFirmEn()}\n${settings.vcPhone ? 'TEL:' + settings.vcPhone + '\n' : ''}END:VCARD`;
+  const qrLink = getLivePortalLinkForCase(t, true) || `BEGIN:VCARD
+VERSION:3.0
+FN:${advDisplayName}
+ORG:${getActiveFirmEn()}
+${settings.vcPhone ? 'TEL:' + settings.vcPhone + '
+' : ''}END:VCARD`;
+
+  const dayNumStr = String(dObj.getDate()).padStart(2, '0');
+  const monthYrHi = `${HI_MONTHS_APP[dObj.getMonth()]} ${dObj.getFullYear()}`;
+  const weekdayHi = HI_DAYS_APP[dObj.getDay()];
+  const fullDateHi = `${weekdayHi}, ${dObj.getDate()} ${HI_MONTHS_APP[dObj.getMonth()]} ${dObj.getFullYear()}`;
+  const fullDateEn = `${EN_DAYS[dObj.getDay()]}, ${dayNumStr} ${EN_MONTHS[dObj.getMonth()]} ${dObj.getFullYear()}`;
 
   const specs = [
     ['माननीय न्यायालय (COURT)', t.court || '-'],
@@ -10850,540 +11546,241 @@ function renderPeshiParchiOnCanvas(canvasEl, t, focusClientName = '', targetW = 
     ['पक्षकार / मुवक्किल (CLIENT)', clientDisp]
   ];
   const instLines = [
-    'चैंबर पर पहुँचने का समय प्रातः 10:30 बजे है — समय से पूर्व उपस्थित हों।',
-    'अपना मूल आधार कार्ड व मुकदमे से संबंधित समस्त आवश्यक कागजात साथ लाएँ।',
-    'तारीख से 1 दिन पूर्व अधिवक्ता महोदय से समय व उपस्थिति की पुष्टि कर लें।'
+    '1. चैंबर पर प्रातः 10:30 बजे से पूर्व अनिवार्य रूप से उपस्थित हों।',
+    '2. मूल आधार कार्ड व मुकदमे से संबंधित समस्त आवश्यक दस्तावेज़ साथ लाएँ।',
+    '3. नियत तिथि से 1 दिन पूर्व अधिवक्ता कार्यालय से समय की पुष्टि अवश्य कर लें।'
   ];
 
   ctx.save();
   ctx.scale(scaleX, scaleY);
 
-  // ==================== STEP 1: SUNLIT ARCHITECTURAL STUDIO BACKDROP (VISIBLY SEEN *THROUGH* THE CLEAR GLASS!) ====================
-  ctx.fillStyle = TH.bgBase;
-  ctx.fillRect(0, 0, W, H);
-
-  const sBg = ctx.createLinearGradient(0, 0, W, H);
-  sBg.addColorStop(0.0, TH.bgTop);
-  sBg.addColorStop(0.50, TH.bgMid);
-  sBg.addColorStop(1.0, TH.bgBot);
-  ctx.fillStyle = sBg;
-  ctx.fillRect(0, 0, W, H);
-
-  // Crisp architectural sunlit window-pane light shafts & subtle drafting geometry ON THE TABLE SURFACE BELOW THE GLASS!
-  // Because the glass slab above is truly transparent (20%-34%), you literally see these light shafts & lines passing RIGHT THROUGH the glass!
-  ctx.save();
-  // Diagonal sunlit window beams (ZERO waves — pure straight architectural sunlight!)
-  const drawWindowRay = (x1, y1, wRay, col) => {
-    ctx.save();
-    ctx.translate(x1, y1);
-    ctx.rotate(-0.62);
-    const rg = ctx.createLinearGradient(-wRay, 0, wRay, 0);
-    rg.addColorStop(0.0, 'rgba(255,255,255,0)');
-    rg.addColorStop(0.35, col);
-    rg.addColorStop(0.65, col);
-    rg.addColorStop(1.0, 'rgba(255,255,255,0)');
-    ctx.fillStyle = rg;
-    ctx.fillRect(-wRay, -1600, wRay * 2, 3200);
+  const drawEmbossedPlaque = (x, y, w, h, r, opts = {}) => {
+    const { topCol = TH.plaqueTop, botCol = TH.plaqueBot, borderCol = TH.borderInner, borderW = 1.6, elevation = 1, accentLeft = null } = opts;
+    const rad = Math.min(r, w / 2, h / 2), steps = elevation >= 2 ? 4 : 2;
+    for (let s = steps; s >= 1; s--) {
+      canvasRoundRect(ctx, x + s * 2.2, y + s * 3.0, w, h, rad);
+      ctx.fillStyle = s === 1 ? TH.bevelDark : TH.deepShadow; ctx.globalAlpha = 0.28 / s; ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    canvasRoundRect(ctx, x - 1.6 * elevation, y - 1.6 * elevation, w, h, rad); ctx.fillStyle = TH.bevelLight; ctx.fill();
+    const g = ctx.createLinearGradient(x, y, x, y + h); g.addColorStop(0, topCol); g.addColorStop(1, botCol);
+    canvasRoundRect(ctx, x, y, w, h, rad); ctx.fillStyle = g; ctx.fill();
+    ctx.save(); canvasRoundRect(ctx, x, y, w, h, rad); ctx.clip();
+    ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.fillRect(x, y, w, 2.5);
+    if (accentLeft) { ctx.fillStyle = accentLeft; ctx.fillRect(x, y, 7, h); }
     ctx.restore();
+    canvasRoundRect(ctx, x, y, w, h, rad); ctx.strokeStyle = borderCol; ctx.lineWidth = borderW; ctx.stroke();
   };
-  drawWindowRay(220, 320, 175, TH.lightRayA);
-  drawWindowRay(540, 520, 110, TH.lightRayB);
-  drawWindowRay(760, 860, 165, TH.lightRayA);
-  drawWindowRay(150, 960, 120, TH.lightRayB);
 
-  // Crisp subtle architectural diamond/tile drafting grid on the sunlit surface beneath the glass slab
-  ctx.strokeStyle = TH.archLine;
-  ctx.lineWidth = 1.15;
-  for (let gx = 45; gx < W; gx += 90) {
-    ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
-  }
-  for (let gy = 45; gy < H; gy += 90) {
-    ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
-  }
-  // Subtle geometric corner architectural facets (proves real optical glass depth!)
-  ctx.fillStyle = TH.archAccent;
-  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(340, 0); ctx.lineTo(0, 360); ctx.closePath(); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(W, H); ctx.lineTo(W - 340, H); ctx.lineTo(W, H - 360); ctx.closePath(); ctx.fill();
-  ctx.restore();
-
-  // ==================== HELPER: REAL OPTICAL CUT-CRYSTAL PLATE GLASS SLAB ("असली पारदर्शी कांच") ====================
-  const drawRealGlass = (x, y, w, h, r, opts = {}) => {
-    const { isMain = false, accent = false, thickness = isMain ? 7.5 : 3.2, doubleRim = false } = opts;
+  const drawEmbossedDarkBlock = (x, y, w, h, r, topCol = TH.headerTop, botCol = TH.headerBot) => {
     const rad = Math.min(r, w / 2, h / 2);
-
-    // 1. Floating Cast Shadow ON the sunlit table below (separates glass slab cleanly in 3D space!)
-    const sLayers = isMain
-      ? [[10, 22, 0.14], [6, 13, 0.12], [2, 6, 0.10]]
-      : [[3, 7, 0.10], [1, 3, 0.08]];
-    for (const [ox, oy, al] of sLayers) {
-      ctx.save();
-      ctx.globalAlpha = al;
-      canvasRoundRect(ctx, x + ox, y + oy, w, h, rad);
-      ctx.fillStyle = TH.castShadow;
-      ctx.fill();
-      ctx.restore();
-    }
-
-    // 2. Physical 3D Cut-Glass Beveled Edge Thickness (bottom-right refracted glass rim — unmistakable solid glass slab!)
-    canvasRoundRect(ctx, x + thickness * 0.58, y + thickness * 0.78, w, h, rad);
-    ctx.fillStyle = TH.glassThickness;
-    ctx.fill();
-    canvasRoundRect(ctx, x + thickness * 0.30, y + thickness * 0.42, w, h, rad);
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
-    ctx.fill();
-
-    // 3. True Transparent Optical Glass Body (Ultra-clear 20%-42% fill so background rays & grid shine RIGHT THROUGH!)
-    ctx.save();
-    canvasRoundRect(ctx, x, y, w, h, rad);
-    ctx.clip();
-
-    const bodyG = ctx.createLinearGradient(x, y, x + w * 0.25, y + h);
-    bodyG.addColorStop(0.0, isMain ? TH.glassTop : TH.pillTop);
-    bodyG.addColorStop(1.0, isMain ? TH.glassBot : TH.pillBot);
-    ctx.fillStyle = bodyG;
-    ctx.fillRect(x, y, w, h);
-
-    if (accent) {
-      ctx.fillStyle = TH.accentTint;
-      ctx.fillRect(x, y, w, h);
-    }
-
-    // 4. RAZOR-SHARP POLISHED GLASS SPECULAR DIAGONAL REFLECTION (The #1 visual signature of real plate glass!)
-    const glassRefl = ctx.createLinearGradient(x, y, x + w, y + h);
-    glassRefl.addColorStop(0.00, 'rgba(255, 255, 255, 0.68)');
-    glassRefl.addColorStop(0.14, 'rgba(255, 255, 255, 0.22)');
-    glassRefl.addColorStop(0.16, 'rgba(255, 255, 255, 0.02)');
-    glassRefl.addColorStop(0.41, 'rgba(255, 255, 255, 0.04)');
-    glassRefl.addColorStop(0.42, 'rgba(255, 255, 255, 0.46)');
-    glassRefl.addColorStop(0.49, 'rgba(255, 255, 255, 0.34)');
-    glassRefl.addColorStop(0.50, 'rgba(255, 255, 255, 0.00)');
-    glassRefl.addColorStop(0.84, 'rgba(255, 255, 255, 0.03)');
-    glassRefl.addColorStop(0.85, 'rgba(255, 255, 255, 0.28)');
-    glassRefl.addColorStop(1.00, 'rgba(255, 255, 255, 0.08)');
-    ctx.fillStyle = glassRefl;
-    ctx.fillRect(x, y, w, h);
-
-    // Top bright polished glass catch-light lip
-    const topLip = ctx.createLinearGradient(x, y, x, y + Math.min(26, h * 0.25));
-    topLip.addColorStop(0, 'rgba(255, 255, 255, 0.88)');
-    topLip.addColorStop(1, 'rgba(255, 255, 255, 0)');
-    ctx.fillStyle = topLip;
-    ctx.fillRect(x, y, w, Math.min(26, h * 0.25));
-
-    // Inner bright bevel frost edge
-    canvasRoundRect(ctx, x + 2, y + 2, w - 4, h - 4, Math.max(6, rad - 2));
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
-    ctx.lineWidth = isMain ? 2.4 : 1.4;
-    ctx.stroke();
-    ctx.restore();
-
-    // 5. Crisp Outer Diamond-Cut Glass Perimeter Rim
-    canvasRoundRect(ctx, x, y, w, h, rad);
-    const rimG = ctx.createLinearGradient(x, y, x + w, y + h);
-    rimG.addColorStop(0.0, '#FFFFFF');
-    rimG.addColorStop(0.35, TH.causticRim);
-    rimG.addColorStop(0.68, '#FFFFFF');
-    rimG.addColorStop(1.0, TH.causticRim);
-    ctx.strokeStyle = rimG;
-    ctx.lineWidth = isMain ? 2.6 : 1.6;
-    ctx.stroke();
-
-    if (doubleRim && w > 80 && h > 80) {
-      canvasRoundRect(ctx, x + 10, y + 10, w - 20, h - 20, Math.max(12, rad - 8));
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
-      ctx.lineWidth = 1.2;
-      ctx.stroke();
-    }
+    canvasRoundRect(ctx, x + 4, y + 6, w, h, rad); ctx.fillStyle = TH.bevelDark; ctx.fill();
+    const g = ctx.createLinearGradient(x, y, x + w * 0.4, y + h); g.addColorStop(0, topCol); g.addColorStop(1, botCol);
+    canvasRoundRect(ctx, x, y, w, h, rad); ctx.fillStyle = g; ctx.fill();
+    canvasRoundRect(ctx, x + 2.5, y + 2.5, w - 5, h - 5, Math.max(4, rad - 2)); ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)'; ctx.lineWidth = 1.4; ctx.stroke();
+    canvasRoundRect(ctx, x, y, w, h, rad); ctx.strokeStyle = TH.accentBar; ctx.lineWidth = 2.0; ctx.stroke();
   };
 
-  const drawGlassLine = (x1, y1, x2, y2) => {
-    const g = ctx.createLinearGradient(x1, y1, x2, y2);
-    g.addColorStop(0.0, 'rgba(255,255,255,0)');
-    g.addColorStop(0.18, TH.causticRim);
-    g.addColorStop(0.5, '#FFFFFF');
-    g.addColorStop(0.82, TH.causticRim);
-    g.addColorStop(1.0, 'rgba(255,255,255,0)');
-    ctx.save();
-    ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-    ctx.restore();
+  const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+  bgGrad.addColorStop(0, TH.paperTop); bgGrad.addColorStop(0.5, TH.paperBase); bgGrad.addColorStop(1, TH.paperBot);
+  ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = TH.borderInner; ctx.globalAlpha = 0.22; ctx.lineWidth = 1; ctx.strokeRect(14, 14, W - 28, H - 28); ctx.globalAlpha = 1;
+
+  drawEmbossedPlaque(28, 26, W - 56, H - 52, 26, { topCol: TH.cardTop, botCol: TH.cardBot, borderCol: TH.borderMain, borderW: 2.2, elevation: 2 });
+  canvasRoundRect(ctx, 38, 36, W - 76, H - 72, 20); ctx.strokeStyle = TH.borderInner; ctx.lineWidth = 1.3; ctx.stroke();
+
+  ctx.save(); ctx.translate(W / 2, H * 0.54); ctx.rotate(-0.26); ctx.font = `800 52px ${FH}`; ctx.textAlign = 'center';
+  ctx.fillStyle = TH.borderMain; ctx.globalAlpha = 0.032; ctx.fillText(firmTop, 0, 0); ctx.restore();
+
+  const drawFormalFooter = (fy) => {
+    const fx = 56, fw = W - 112, fh = H - fy - 48;
+    drawEmbossedPlaque(fx, fy, fw, fh, 18, { topCol: TH.plaqueTop, botCol: TH.plaqueBot, borderCol: TH.borderInner, borderW: 1.5 });
+    const qrSz = Math.min(126, fh - 22), qx = fx + fw - qrSz - 14, qy = fy + (fh - qrSz) / 2;
+    drawOfflineQrOnCanvas(ctx, qrLink, qx, qy, qrSz, TH);
+    const lx = fx + 18, lw = qx - lx - 16;
+    ctx.fillStyle = TH.accentBar; ctx.fillRect(lx, fy + 16, 46, 3.5);
+    draw3DEmbossedFitText(ctx, signedByLine, lx, fy + 44, lw, 22, 14, 800, FH, { color: TH.inkPrimary, depth: 0.7 });
+    draw3DEmbossedFitText(ctx, roleLine, lx, fy + 68, lw, 14.5, 11, 700, FB, { color: TH.inkAccent, highlight: null, shadow: 'rgba(0,0,0,0)', depth: 0 });
+    draw3DEmbossedFitText(ctx, `कार्यालय: ${officeLine}`, lx, fy + 94, lw, 14.5, 11, 600, FB, { color: TH.inkMuted, highlight: null, shadow: 'rgba(0,0,0,0)', depth: 0 });
+    draw3DEmbossedFitText(ctx, settings.vcPhone ? `संपर्क सूत्र: ${settings.vcPhone}  •  REF: ${serialId}  •  ${authHash}` : `REF: ${serialId}  •  AUTH: ${authHash}  •  लाइव स्टेटस हेतु QR स्कैन करें`, lx, fy + 118, lw, 13.5, 10.5, 700, FB, { color: TH.inkPrimary, highlight: null, shadow: 'rgba(0,0,0,0)', depth: 0 });
+    ctx.font = `700 10.5px ${FB}`; ctx.fillStyle = TH.inkMuted; ctx.textAlign = 'center';
+    ctx.fillText('LIVE CASE PORTAL', qx + qrSz / 2, qy + qrSz + 12); ctx.textAlign = 'left';
   };
 
-  const drawJusticeCrest = (cx, cy, r) => {
-    ctx.save();
-    ctx.beginPath(); ctx.arc(cx + 2, cy + 5, r, 0, Math.PI * 2);
-    ctx.fillStyle = TH.castShadow; ctx.fill();
-    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    const cg = ctx.createRadialGradient(cx - r * 0.3, cy - r * 0.3, r * 0.08, cx, cy, r);
-    cg.addColorStop(0, 'rgba(255,255,255,0.88)'); cg.addColorStop(0.65, TH.pillTop); cg.addColorStop(1, TH.accentTint);
-    ctx.fillStyle = cg; ctx.fill();
-    ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2.4; ctx.stroke();
-    ctx.beginPath(); ctx.arc(cx, cy, r - 4.5, 0, Math.PI * 2);
-    ctx.strokeStyle = TH.causticRim; ctx.lineWidth = 1.2; ctx.stroke();
-
-    const s = r / 42;
-    ctx.strokeStyle = TH.titleTop; ctx.lineWidth = 2.7 * s; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    ctx.beginPath();
-    ctx.moveTo(cx, cy - 23 * s); ctx.lineTo(cx, cy + 23 * s);
-    ctx.moveTo(cx - 20 * s, cy - 11 * s); ctx.lineTo(cx + 20 * s, cy - 11 * s);
-    ctx.moveTo(cx - 14 * s, cy + 23 * s); ctx.lineTo(cx + 14 * s, cy + 23 * s);
-    ctx.stroke();
-    ctx.fillStyle = TH.titleBot;
-    ctx.beginPath(); ctx.arc(cx, cy - 27 * s, 3.8 * s, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = TH.titleBot; ctx.lineWidth = 1.9 * s;
-    ctx.beginPath(); ctx.moveTo(cx - 20 * s, cy - 11 * s); ctx.lineTo(cx - 27 * s, cy + 7 * s); ctx.lineTo(cx - 13 * s, cy + 7 * s); ctx.closePath(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(cx + 20 * s, cy - 11 * s); ctx.lineTo(cx + 13 * s, cy + 7 * s); ctx.lineTo(cx + 27 * s, cy + 7 * s); ctx.closePath(); ctx.stroke();
-    ctx.restore();
+  const drawInstructionsBand = (iy, ih = 112) => {
+    const ix = 56, iw = W - 112;
+    drawEmbossedPlaque(ix, iy, iw, ih, 16, { topCol: TH.accentSoft, botCol: TH.plaqueTop, borderCol: TH.accentBar, borderW: 1.5, accentLeft: TH.accentBar });
+    ctx.font = `800 14.5px ${FB}`; ctx.fillStyle = TH.inkAccent;
+    ctx.fillText('आवश्यक निर्देश (IMPORTANT INSTRUCTIONS)', ix + 20, iy + 24);
+    let ly = iy + 47;
+    for (const ln of instLines) { draw3DEmbossedFitText(ctx, ln, ix + 20, ly, iw - 34, 15.5, 12, 700, FB, { color: TH.inkPrimary, highlight: null, shadow: 'rgba(0,0,0,0)', depth: 0 }); ly += 24; }
   };
 
-  const drawWatermark = (cx, cy) => {
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.globalAlpha = 0.05;
-    ctx.strokeStyle = TH.watermark; ctx.lineWidth = 4.5; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(0, -110); ctx.lineTo(0, 100); ctx.moveTo(-84, -60); ctx.lineTo(84, -60); ctx.moveTo(-54, 100); ctx.lineTo(54, 100); ctx.stroke();
-    ctx.beginPath(); ctx.arc(0, -118, 10, 0, Math.PI * 2); ctx.stroke();
-    ctx.restore();
-  };
+  if (TH.layout === 'supreme_decree') {
+    drawEmbossedDarkBlock(54, 52, W - 108, 138, 20);
+    drawJudicialEmbossCrest(ctx, 118, 121, 38, TH.dateGold, '#1B3668', TH.dateGold);
+    draw3DEmbossedFitText(ctx, firmTop, 174, 102, W - 260, 31, 20, 800, FH, { color: TH.headerText, highlight: null, shadow: 'rgba(0,0,0,0.45)', depth: 1.1 });
+    draw3DEmbossedFitText(ctx, firmSub, 174, 130, W - 260, 14, 10.5, 700, FB, { color: TH.headerSub, highlight: null, shadow: 'rgba(0,0,0,0.35)', depth: 0.6 });
+    draw3DEmbossedFitText(ctx, `आधिकारिक पेशी सूचना (HEARING NOTICE)  •  ${serialId}`, 174, 162, W - 260, 15.5, 12, 800, FB, { color: '#FFFFFF', highlight: null, shadow: 'rgba(0,0,0,0.35)', depth: 0.6 });
 
-  const drawVerticalInstructions = (startY) => {
-    draw3DEmbossedText(ctx, 'न्यायालय आने हेतु अनिवार्य निर्देश (MANDATORY INSTRUCTIONS)', 68, startY + 16, {
-      font: `800 13.5px ${FH}`, fontSize: 13.5, topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 0.75
+    drawEmbossedPlaque(56, 208, W - 112, 92, 18, { topCol: '#FFFFFF', botCol: TH.plaqueBot, borderCol: TH.borderMain, borderW: 1.8, elevation: 2, accentLeft: TH.borderMain });
+    ctx.font = `800 13px ${FB}`; ctx.fillStyle = TH.inkMuted; ctx.fillText('मुकदमा शीर्षक (CASE TITLE)', 80, 232);
+    draw3DEmbossedFitText(ctx, t.title || 'मुकदमा विवरण', 80, 276, W - 160, 34, 20, 800, FH, { color: TH.inkPrimary, depth: 0.9 });
+
+    drawEmbossedDarkBlock(56, 316, W - 112, 118, 20, TH.dateBgTop, TH.dateBgBot);
+    drawEmbossedPlaque(74, 330, 112, 90, 14, { topCol: '#FFFFFF', botCol: '#F3EFE6', borderCol: TH.dateGold, borderW: 2.0 });
+    draw3DEmbossedText(ctx, dayNumStr, 130, 388, { font: `900 48px ${FH}`, color: TH.borderMain, align: 'center', depth: 1.0, fontSize: 48 });
+    ctx.font = `800 13px ${FB}`; ctx.fillStyle = TH.inkAccent; ctx.textAlign = 'center'; ctx.fillText(weekdayHi, 130, 409); ctx.textAlign = 'left';
+
+    ctx.font = `800 14px ${FB}`; ctx.fillStyle = TH.dateGold; ctx.fillText('अग्रिम नियत पेशी तिथि (NEXT HEARING DATE)', 208, 348);
+    draw3DEmbossedFitText(ctx, fullDateHi, 208, 386, W - 290, 32, 20, 800, FH, { color: TH.dateInk, highlight: null, shadow: 'rgba(0,0,0,0.4)', depth: 1.0 });
+    draw3DEmbossedFitText(ctx, `${fullDateEn}  •  उपस्थिति समय: प्रातः 10:30 बजे`, 208, 416, W - 290, 16, 12, 700, FB, { color: TH.headerSub, highlight: null, shadow: 'rgba(0,0,0,0.3)', depth: 0.5 });
+
+    const gx = 56, gy = 452, gap = 16, cw = (W - 112 - gap) / 2, ch = 122;
+    specs.forEach(([lbl, val], i) => {
+      const col = i % 2, row = Math.floor(i / 2), bx = gx + col * (cw + gap), by = gy + row * (ch + 14);
+      drawEmbossedPlaque(bx, by, cw, ch, 16, { topCol: '#FFFFFF', botCol: TH.plaqueBot, borderCol: TH.borderInner, borderW: 1.6, elevation: 1, accentLeft: i === 5 ? TH.borderMain : TH.accentBar });
+      ctx.font = `800 13px ${FB}`; ctx.fillStyle = TH.inkMuted; ctx.fillText(lbl, bx + 20, by + 30);
+      ctx.fillStyle = TH.borderInner; ctx.globalAlpha = 0.45; ctx.fillRect(bx + 20, by + 39, cw - 36, 1.2); ctx.globalAlpha = 1;
+      draw3DEmbossedFitText(ctx, val, bx + 20, by + 84, cw - 34, 24, 14, 800, FB, { color: TH.inkPrimary, depth: 0.7 });
     });
-    instLines.forEach((txt, rIdx) => {
-      const ry = startY + 44 + rIdx * 28;
-      drawRealGlass(68, ry - 16, 22, 22, 11, { accent: true, thickness: 1.5 });
-      draw3DEmbossedText(ctx, String(rIdx + 1), 79, ry - 1, {
-        font: `800 12px ${FH}`, fontSize: 12, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: 'rgba(255,255,255,0.5)', depth: 0.5
-      });
-      draw3DEmbossedFitText(ctx, txt, 98, ry - 1, W - 162, 14, 10.5, '700', FB, {
-        topColor: TH.primaryInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.45
-      });
+    drawInstructionsBand(864, 114); drawFormalFooter(992);
+
+  } else if (TH.layout === 'executive_spine') {
+    drawEmbossedDarkBlock(54, 52, 224, H - 104, 20);
+    drawJudicialEmbossCrest(ctx, 166, 126, 44, '#CBD5E1', '#1E293B', '#F8FAFC');
+    draw3DEmbossedText(ctx, 'आधिकारिक', 166, 206, { font: `800 22px ${FH}`, color: '#FFFFFF', align: 'center', highlight: null, shadow: 'rgba(0,0,0,0.45)', depth: 0.9 });
+    draw3DEmbossedText(ctx, 'पेशी पर्ची', 166, 242, { font: `900 30px ${FH}`, color: '#93C5FD', align: 'center', highlight: null, shadow: 'rgba(0,0,0,0.45)', depth: 1.0 });
+
+    drawEmbossedPlaque(74, 274, 184, 178, 18, { topCol: '#FFFFFF', botCol: '#E2E8F0', borderCol: '#94A3B8', borderW: 2.0 });
+    ctx.font = `800 13px ${FB}`; ctx.fillStyle = '#475569'; ctx.textAlign = 'center'; ctx.fillText('नियत तिथि', 166, 300);
+    draw3DEmbossedText(ctx, dayNumStr, 166, 368, { font: `900 66px ${FH}`, color: '#0F172A', align: 'center', depth: 1.1, fontSize: 66 });
+    draw3DEmbossedFitText(ctx, monthYrHi, 166, 404, 164, 19, 13, 800, FB, { color: '#1E293B', align: 'center', highlight: null, shadow: 'rgba(0,0,0,0)', depth: 0 });
+    draw3DEmbossedFitText(ctx, weekdayHi, 166, 434, 164, 17, 13, 800, FB, { color: '#1D4ED8', align: 'center', highlight: null, shadow: 'rgba(0,0,0,0)', depth: 0 });
+    ctx.font = `800 13px ${FB}`; ctx.fillStyle = '#CBD5E1'; ctx.fillText('उपस्थिति समय', 166, 488);
+    ctx.font = `800 20px ${FB}`; ctx.fillStyle = '#FFFFFF'; ctx.fillText('प्रातः 10:30 बजे', 166, 516);
+    ctx.font = `700 12px ${FB}`; ctx.fillStyle = '#94A3B8'; ctx.fillText(serialId, 166, 548); ctx.textAlign = 'left';
+
+    drawOfflineQrOnCanvas(ctx, qrLink, 90, 586, 152, TH);
+    ctx.font = `700 12px ${FB}`; ctx.fillStyle = '#E2E8F0'; ctx.textAlign = 'center'; ctx.fillText('LIVE PORTAL QR', 166, 758);
+    ctx.fillStyle = '#94A3B8'; ctx.fillText(authHash, 166, 780);
+    draw3DEmbossedFitText(ctx, advDisplayName, 166, H - 102, 196, 17, 12, 800, FH, { color: '#FFFFFF', align: 'center', highlight: null, shadow: 'rgba(0,0,0,0.4)', depth: 0.6 });
+    draw3DEmbossedFitText(ctx, settings.vcPhone || 'LEGAL CHAMBERS', 166, H - 76, 196, 13.5, 10.5, 700, FB, { color: '#93C5FD', align: 'center', highlight: null, shadow: 'rgba(0,0,0,0.3)', depth: 0 });
+    ctx.textAlign = 'left';
+
+    const rx = 296, rw = W - rx - 52;
+    drawEmbossedPlaque(rx, 52, rw, 108, 18, { topCol: '#FFFFFF', botCol: TH.plaqueBot, borderCol: TH.borderMain, borderW: 1.8, elevation: 2 });
+    draw3DEmbossedFitText(ctx, firmTop, rx + 20, 96, rw - 40, 27, 18, 800, FH, { color: TH.inkPrimary, depth: 0.8 });
+    draw3DEmbossedFitText(ctx, firmSub, rx + 20, 124, rw - 40, 12.5, 10, 700, FB, { color: TH.inkMuted, highlight: null, shadow: 'rgba(0,0,0,0)', depth: 0 });
+    draw3DEmbossedFitText(ctx, officeLine, rx + 20, 146, rw - 40, 12.5, 10, 700, FB, { color: TH.inkAccent, highlight: null, shadow: 'rgba(0,0,0,0)', depth: 0 });
+
+    drawEmbossedPlaque(rx, 174, rw, 94, 16, { topCol: '#FFFFFF', botCol: '#EDF2F8', borderCol: '#1E293B', borderW: 1.8, accentLeft: '#0F172A' });
+    ctx.font = `800 12.5px ${FB}`; ctx.fillStyle = TH.inkMuted; ctx.fillText('मुकदमा शीर्षक (CASE TITLE)', rx + 20, 198);
+    draw3DEmbossedFitText(ctx, t.title || '-', rx + 20, 244, rw - 34, 29, 17, 800, FH, { color: TH.inkPrimary, depth: 0.8 });
+
+    let sy = 282;
+    specs.forEach(([lbl, val], i) => {
+      drawEmbossedPlaque(rx, sy, rw, 96, 14, { topCol: '#FFFFFF', botCol: TH.plaqueBot, borderCol: TH.borderInner, borderW: 1.5, accentLeft: i === 5 ? '#1D4ED8' : '#334155' });
+      ctx.font = `800 12.5px ${FB}`; ctx.fillStyle = TH.inkMuted; ctx.fillText(lbl, rx + 20, sy + 28);
+      draw3DEmbossedFitText(ctx, val, rx + 20, sy + 72, rw - 34, 23, 14, 800, FB, { color: TH.inkPrimary, depth: 0.6 });
+      sy += 108;
     });
-  };
+    drawEmbossedPlaque(rx, sy + 2, rw, H - sy - 54, 16, { topCol: '#F1F5F9', botCol: '#FFFFFF', borderCol: '#334155', borderW: 1.5 });
+    ctx.font = `800 13px ${FB}`; ctx.fillStyle = '#0F172A'; ctx.fillText('आवश्यक निर्देश व सत्यापन', rx + 18, sy + 26);
+    let ly = sy + 52;
+    for (const ln of instLines) { draw3DEmbossedFitText(ctx, ln, rx + 18, ly, rw - 32, 13.5, 10.5, 700, FB, { color: '#1E293B', highlight: null, shadow: 'rgba(0,0,0,0)', depth: 0 }); ly += 24; }
+    draw3DEmbossedFitText(ctx, `${signedByLine}  •  ${stampIst}`, rx + 18, H - 68, rw - 32, 12.5, 10, 800, FB, { color: '#1E293B', highlight: null, shadow: 'rgba(0,0,0,0)', depth: 0 });
 
-  const drawCommonSignatureAndFooter = (sigY) => {
-    drawRealGlass(60, sigY, W - 120, 124, 28, { accent: true, thickness: 3.0 });
+  } else if (TH.layout === 'gazette_certificate') {
+    ctx.strokeStyle = TH.borderMain; ctx.lineWidth = 3.2;
+    const drawCorner = (cx, cy, dx, dy) => { ctx.beginPath(); ctx.moveTo(cx, cy + dy * 28); ctx.lineTo(cx, cy); ctx.lineTo(cx + dx * 28, cy); ctx.stroke(); };
+    drawCorner(52, 50, 1, 1); drawCorner(W - 52, 50, -1, 1); drawCorner(52, H - 50, 1, -1); drawCorner(W - 52, H - 50, -1, -1);
 
-    ctx.save();
-    ctx.translate(110, sigY + 46);
-    ctx.beginPath(); ctx.arc(0, 0, 28, 0, Math.PI * 2);
-    const sg = ctx.createRadialGradient(-8, -8, 4, 0, 0, 28);
-    sg.addColorStop(0, 'rgba(255,255,255,0.92)'); sg.addColorStop(0.7, 'rgba(209,250,229,0.68)'); sg.addColorStop(1, 'rgba(16,185,129,0.28)');
-    ctx.fillStyle = sg; ctx.fill();
-    ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2.0; ctx.stroke();
-    ctx.strokeStyle = '#047857'; ctx.lineWidth = 4.2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    ctx.beginPath(); ctx.moveTo(-11, 2); ctx.lineTo(-3, 10); ctx.lineTo(13, -8); ctx.stroke();
-    ctx.restore();
+    drawJudicialEmbossCrest(ctx, W / 2, 104, 42, TH.borderInner, TH.headerTop, TH.dateGold);
+    draw3DEmbossedFitText(ctx, firmTop, W / 2, 184, W - 140, 34, 21, 800, FH, { color: TH.headerTop, align: 'center', depth: 1.0 });
+    draw3DEmbossedFitText(ctx, firmSub, W / 2, 212, W - 160, 14, 11, 700, FB, { color: TH.inkMuted, align: 'center', highlight: null, shadow: 'rgba(0,0,0,0)', depth: 0 });
 
-    ctx.save();
-    ctx.strokeStyle = TH.accentInk; ctx.globalAlpha = 0.58; ctx.lineWidth = 2.0; ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(642, sigY + 58);
-    ctx.bezierCurveTo(666, sigY + 20, 694, sigY + 68, 722, sigY + 36);
-    ctx.bezierCurveTo(746, sigY + 14, 768, sigY + 58, 800, sigY + 34);
-    ctx.moveTo(638, sigY + 68); ctx.lineTo(806, sigY + 65);
-    ctx.stroke();
-    ctx.restore();
+    drawEmbossedDarkBlock(210, 226, W - 420, 42, 21, TH.headerTop, TH.headerBot);
+    draw3DEmbossedText(ctx, 'आधिकारिक पेशी सूचना  •  HEARING NOTICE', W / 2, 253, { font: `800 16px ${FB}`, color: TH.dateGold, align: 'center', highlight: null, shadow: 'rgba(0,0,0,0.4)', depth: 0.6 });
 
-    draw3DEmbossedText(ctx, `✔ DIGITALLY VERIFIED & AUTHENTICATED  •  ${authHash}`, 154, sigY + 28, {
-      font: `800 11.5px ${FB}`, fontSize: 11.5, topColor: '#065F46', botColor: '#047857', bevelColor: 'rgba(6,95,70,0.22)', depth: 0.55
+    drawEmbossedPlaque(60, 286, W - 120, 152, 18, { topCol: '#FFFFFF', botCol: TH.plaqueBot, borderCol: TH.borderMain, borderW: 1.8, elevation: 2 });
+    ctx.font = `800 13px ${FB}`; ctx.fillStyle = TH.inkMuted; ctx.textAlign = 'center'; ctx.fillText('वाद / मुकदमा शीर्षक (CASE TITLE)', W / 2, 310);
+    draw3DEmbossedFitText(ctx, t.title || '-', W / 2, 350, W - 164, 32, 19, 800, FH, { color: TH.inkPrimary, align: 'center', depth: 0.9 });
+    ctx.fillStyle = TH.borderInner; ctx.fillRect(140, 366, W - 280, 1.8);
+    draw3DEmbossedFitText(ctx, `नियत पेशी तिथि: ${fullDateHi}  (${fullDateEn})`, W / 2, 404, W - 156, 24, 15, 800, FH, { color: TH.headerTop, align: 'center', depth: 0.7 });
+    ctx.font = `700 14px ${FB}`; ctx.fillStyle = TH.inkMuted; ctx.fillText(`उपस्थिति समय: प्रातः 10:30 बजे  •  पर्ची क्र.: ${serialId}`, W / 2, 428); ctx.textAlign = 'left';
+
+    drawEmbossedPlaque(60, 456, W - 120, 392, 18, { topCol: '#FFFFFF', botCol: TH.cardBot, borderCol: TH.borderInner, borderW: 1.8 });
+    let ry = 468;
+    specs.forEach(([lbl, val], i) => {
+      if (i % 2 === 1) { ctx.fillStyle = TH.accentSoft; ctx.fillRect(66, ry - 4, W - 132, 60); }
+      ctx.font = `800 14.5px ${FB}`; ctx.fillStyle = TH.inkAccent; ctx.fillText(lbl, 82, ry + 32);
+      draw3DEmbossedFitText(ctx, val, 366, ry + 34, W - 446, 22, 14, 800, FB, { color: TH.inkPrimary, depth: 0.5 });
+      if (i < specs.length - 1) { ctx.fillStyle = TH.borderInner; ctx.globalAlpha = 0.45; ctx.fillRect(76, ry + 56, W - 152, 1.2); ctx.globalAlpha = 1; }
+      ry += 62;
     });
-    draw3DEmbossedFitText(ctx, signedByLine, 154, sigY + 55, 470, 20, 13.5, '800', FH, {
-      topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 0.85
+    drawInstructionsBand(864, 114); drawFormalFooter(992);
+
+  } else if (TH.layout === 'diplomat_split') {
+    drawEmbossedDarkBlock(54, 52, W - 108, 116, 18);
+    draw3DEmbossedFitText(ctx, firmTop, 78, 98, W - 260, 31, 20, 800, FH, { color: '#FFFFFF', highlight: null, shadow: 'rgba(0,0,0,0.4)', depth: 1.0 });
+    draw3DEmbossedFitText(ctx, firmSub, 78, 126, W - 260, 13.5, 10.5, 700, FB, { color: TH.headerSub, highlight: null, shadow: 'rgba(0,0,0,0.3)', depth: 0.4 });
+    draw3DEmbossedFitText(ctx, `आधिकारिक पेशी पर्ची  •  ${serialId}`, 78, 152, W - 260, 14.5, 11, 800, FB, { color: TH.dateGold, highlight: null, shadow: 'rgba(0,0,0,0.3)', depth: 0.4 });
+    drawJudicialEmbossCrest(ctx, W - 114, 110, 36, TH.dateGold, '#064E3B', '#FFFFFF');
+
+    drawEmbossedDarkBlock(56, 186, 228, 226, 20, TH.dateBgTop, TH.dateBgBot);
+    ctx.font = `800 13.5px ${FB}`; ctx.fillStyle = TH.dateGold; ctx.textAlign = 'center'; ctx.fillText('अग्रिम पेशी तिथि', 170, 218);
+    draw3DEmbossedText(ctx, dayNumStr, 170, 304, { font: `900 84px ${FH}`, color: '#FFFFFF', align: 'center', highlight: null, shadow: 'rgba(0,0,0,0.45)', depth: 1.2, fontSize: 84 });
+    draw3DEmbossedFitText(ctx, monthYrHi, 170, 344, 200, 22, 14, 800, FB, { color: TH.dateGold, align: 'center', highlight: null, shadow: 'rgba(0,0,0,0.35)', depth: 0.5 });
+    draw3DEmbossedFitText(ctx, weekdayHi, 170, 376, 200, 18, 13, 800, FB, { color: '#FFFFFF', align: 'center', highlight: null, shadow: 'rgba(0,0,0,0.35)', depth: 0.4 });
+    ctx.font = `700 12.5px ${FB}`; ctx.fillStyle = '#A7F3D0'; ctx.fillText('प्रातः 10:30 बजे', 170, 400); ctx.textAlign = 'left';
+
+    const hx = 300, hw = W - hx - 56;
+    drawEmbossedPlaque(hx, 186, hw, 226, 20, { topCol: '#FFFFFF', botCol: TH.plaqueBot, borderCol: TH.borderMain, borderW: 1.8, elevation: 2 });
+    ctx.font = `800 13px ${FB}`; ctx.fillStyle = TH.inkAccent; ctx.fillText('मुकदमा शीर्षक (CASE TITLE)', hx + 22, 216);
+    draw3DEmbossedFitText(ctx, t.title || '-', hx + 22, 260, hw - 44, 32, 18, 800, FH, { color: TH.inkPrimary, depth: 0.9 });
+    ctx.fillStyle = TH.borderInner; ctx.fillRect(hx + 22, 282, hw - 44, 1.5);
+    ctx.font = `800 13px ${FB}`; ctx.fillStyle = TH.inkMuted; ctx.fillText('माननीय न्यायालय (COURT)', hx + 22, 310);
+    draw3DEmbossedFitText(ctx, t.court || '-', hx + 22, 344, hw - 44, 23, 14, 800, FB, { color: TH.inkAccent, depth: 0.6 });
+    ctx.font = `800 13px ${FB}`; ctx.fillStyle = TH.inkMuted; ctx.fillText(`दिनांक (English): ${fullDateEn}`, hx + 22, 386);
+
+    const gx = 56, gy = 432, gap = 16, cw = (W - 112 - gap) / 2, ch = 128;
+    specs.forEach(([lbl, val], i) => {
+      const col = i % 2, row = Math.floor(i / 2), bx = gx + col * (cw + gap), by = gy + row * (ch + 14);
+      drawEmbossedPlaque(bx, by, cw, ch, 16, { topCol: '#FFFFFF', botCol: TH.plaqueBot, borderCol: TH.borderInner, borderW: 1.6, accentLeft: TH.borderMain });
+      ctx.font = `800 13px ${FB}`; ctx.fillStyle = TH.inkAccent; ctx.fillText(lbl, bx + 20, by + 32);
+      draw3DEmbossedFitText(ctx, val, bx + 20, by + 88, cw - 34, 24, 14, 800, FB, { color: TH.inkPrimary, depth: 0.6 });
     });
-    draw3DEmbossedText(ctx, roleLine, 154, sigY + 77, {
-      font: `700 11px ${FB}`, fontSize: 11, topColor: TH.subInk, botColor: TH.accentInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.45
-    });
-
-    drawRealGlass(78, sigY + 89, W - 156, 26, 13, { thickness: 1.5 });
-    draw3DEmbossedText(ctx, 'System-generated Official Hearing Slip (Peshi Parchi) — No physical signature required.', W / 2, sigY + 106, {
-      font: `700 11px ${FB}`, fontSize: 11, align: 'center', topColor: TH.primaryInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.5)', depth: 0.4
-    });
-
-    drawRealGlass(60, H - 110, W - 120, 62, 28, { thickness: 3.0 });
-    draw3DEmbossedText(ctx, `${advDisplayName}${settings.vcPhone ? '   •   📞 ' + settings.vcPhone : ''}`, 84, H - 80, {
-      font: `800 15px ${FH}`, fontSize: 15, topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 0.75
-    });
-    draw3DEmbossedFitText(ctx, `कार्यालय: ${officeLine}`, 84, H - 59, W - 168, 12.5, 9.5, '700', FB, {
-      topColor: TH.primaryInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.45
-    });
-  };
-
-  // ==================== MAIN FLOATING TRANSPARENT PLATE-GLASS PLAQUE ====================
-  drawRealGlass(28, 28, W - 56, H - 56, 48, { isMain: true, thickness: 7.5, doubleRim: true });
-  drawWatermark(W / 2, H * 0.50);
-
-  // ==================== 5 COMPLETELY DIFFERENT ROYAL ARCHITECTURAL ARRANGEMENTS ====================
-  if (TH.layout === 'sovereign_center') {
-    // THEME 1 (💎 शुद्ध क्लियर कांच): IMPERIAL CENTERED CREST + 3-COL GLASS HERO + 2x3 ETCHED CAPSULES
-    drawJusticeCrest(W / 2, 82, 33);
-    draw3DEmbossedFitText(ctx, firmTop, W / 2, 140, 720, 29, 17, '800', FH, { align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 1.05 });
-    draw3DEmbossedText(ctx, firmSub, W / 2, 160, { font: `700 11px ${FB}`, fontSize: 11, align: 'center', topColor: TH.subInk, botColor: TH.accentInk, bevelColor: 'rgba(255,255,255,0.5)', depth: 0.5 });
-
-    drawRealGlass(W / 2 - 200, 172, 260, 26, 13, { accent: true, thickness: 1.8 });
-    draw3DEmbossedText(ctx, '✦ अधिकृत पेशी पर्ची • CRYSTAL PASS', W / 2 - 70, 189, { font: `800 11px ${FB}`, fontSize: 11, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 0.55 });
-    drawRealGlass(W / 2 + 68, 172, 132, 26, 13, { thickness: 1.8 });
-    draw3DEmbossedText(ctx, serialId, W / 2 + 134, 189, { font: '800 12px monospace', fontSize: 12, align: 'center', topColor: TH.primaryInk, botColor: TH.accentInk, bevelColor: TH.etchShadow, depth: 0.55 });
-
-    drawGlassLine(64, 212, W - 64, 212);
-
-    drawRealGlass(62, 226, 154, 146, 32, { accent: true, thickness: 3.8 });
-    draw3DEmbossedText(ctx, `${HI_MONTHS_APP[dObj.getMonth()]} ${dObj.getFullYear()}`, 139, 254, { font: `800 14px ${FB}`, fontSize: 14, align: 'center', topColor: TH.accentInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 0.65 });
-    draw3DEmbossedText(ctx, String(dObj.getDate()), 139, 320, { font: `800 68px ${FH}`, fontSize: 68, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 1.35 });
-    drawRealGlass(80, 334, 118, 26, 13, { thickness: 1.8 });
-    draw3DEmbossedText(ctx, HI_DAYS_APP[dObj.getDay()], 139, 352, { font: `800 13.5px ${FB}`, fontSize: 13.5, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 0.55 });
-
-    draw3DEmbossedText(ctx, 'आगामी नियत तिथि  •  NEXT HEARING', 232, 252, { font: `800 11.5px ${FB}`, fontSize: 11.5, topColor: TH.accentInk, botColor: TH.titleBot, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.55 });
-    draw3DEmbossedFitText(ctx, t.title || 'Court Case', 232, 290, 424, 28, 16, '800', FH, { topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 1.05 });
-    drawRealGlass(232, 306, 350, 30, 15, { accent: true, thickness: 2.0 });
-    draw3DEmbossedText(ctx, `⏰ चैंबर उपस्थिति समय: प्रातः ${formatTime12(t.time || '10:30')}`, 248, 326, { font: `800 13.5px ${FB}`, fontSize: 13.5, topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 0.6 });
-    draw3DEmbossedText(ctx, `📅 ${niceHindiFullDate(t.date)}`, 232, 360, { font: `800 14px ${FB}`, fontSize: 14, topColor: TH.primaryInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.6 });
-
-    drawOfflineQrOnCanvas(ctx, qrLink, W - 190, 228, 128, TH);
-    draw3DEmbossedText(ctx, 'SCAN LIVE PORTAL', W - 126, 370, { font: `800 9.5px ${FB}`, fontSize: 9.5, align: 'center', topColor: TH.subInk, botColor: TH.titleTop, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.45 });
-
-    drawGlassLine(64, 388, W - 64, 388);
-
-    let sy = 404;
-    for (let i = 0; i < specs.length; i += 2) {
-      for (let col = 0; col < 2; col++) {
-        const [lbl, val] = specs[i + col];
-        const bx = col === 0 ? 62 : 464, bw = 374;
-        drawRealGlass(bx, sy, bw, 80, 24, { thickness: 2.4 });
-        draw3DEmbossedText(ctx, lbl, bx + 20, sy + 28, { font: `800 10.5px ${FB}`, fontSize: 10.5, topColor: TH.accentInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
-        draw3DEmbossedFitText(ctx, val, bx + 20, sy + 60, bw - 38, 19, 12, '800', FH, { topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 0.8 });
-      }
-      sy += 90;
-    }
-    if (t.lastOrderSummary) {
-      drawRealGlass(62, sy, W - 124, 52, 22, { accent: true, thickness: 2.2 });
-      draw3DEmbossedText(ctx, '📋 अंतिम आदेश सारांश:', 82, sy + 21, { font: `800 11px ${FB}`, fontSize: 11, topColor: TH.accentInk, botColor: TH.titleTop, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
-      draw3DEmbossedFitText(ctx, t.lastOrderSummary, 82, sy + 41, W - 164, 14, 10.5, '700', FB, { topColor: TH.primaryInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
-      sy += 62;
-    }
-    drawGlassLine(64, sy + 4, W - 64, sy + 4);
-    drawVerticalInstructions(sy + 14);
-    drawCommonSignatureAndFooter(Math.max(sy + 132, H - 250));
-
-  } else if (TH.layout === 'sidebar_ticket') {
-    // THEME 2 (🥂 शाही आइवरी कांच): PALACE VERTICAL CUT-GLASS SIDEBAR PILLAR + RIGHT STACKED GLASS BARS
-    drawRealGlass(60, 56, W - 120, 92, 30, { accent: true, thickness: 3.0 });
-    drawJusticeCrest(108, 102, 32);
-    draw3DEmbossedFitText(ctx, firmTop, 156, 93, 520, 27, 16, '800', FH, { topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 1.0 });
-    draw3DEmbossedText(ctx, firmSub, 156, 115, { font: `700 11px ${FB}`, fontSize: 11, topColor: TH.subInk, botColor: TH.accentInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
-    drawRealGlass(W - 196, 88, 120, 28, 14, { thickness: 1.8 });
-    draw3DEmbossedText(ctx, serialId, W - 136, 106, { font: '800 12px monospace', fontSize: 12, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 0.55 });
-
-    const lx = 60, lw = 214, ly = 164, lh = 568;
-    drawRealGlass(lx, ly, lw, lh, 36, { accent: true, thickness: 3.8 });
-    draw3DEmbossedText(ctx, 'आगामी पेशी तिथि', lx + lw / 2, ly + 36, { font: `800 13.5px ${FB}`, fontSize: 13.5, align: 'center', topColor: TH.accentInk, botColor: TH.titleTop, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.6 });
-
-    drawRealGlass(lx + 32, ly + 52, 150, 150, 75, { thickness: 3.0 });
-    draw3DEmbossedText(ctx, `${HI_MONTHS_APP[dObj.getMonth()]}`, lx + lw / 2, ly + 92, { font: `800 15px ${FB}`, fontSize: 15, align: 'center', topColor: TH.accentInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 0.65 });
-    draw3DEmbossedText(ctx, String(dObj.getDate()), lx + lw / 2, ly + 154, { font: `800 70px ${FH}`, fontSize: 70, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 1.35 });
-    draw3DEmbossedText(ctx, String(dObj.getFullYear()), lx + lw / 2, ly + 180, { font: `800 14px ${FB}`, fontSize: 14, align: 'center', topColor: TH.subInk, botColor: TH.titleTop, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.55 });
-
-    drawRealGlass(lx + 24, ly + 220, lw - 48, 32, 16, { thickness: 2.0 });
-    draw3DEmbossedText(ctx, HI_DAYS_APP[dObj.getDay()], lx + lw / 2, ly + 241, { font: `800 15px ${FB}`, fontSize: 15, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 0.65 });
-
-    drawRealGlass(lx + 18, ly + 266, lw - 36, 54, 20, { thickness: 2.0 });
-    draw3DEmbossedText(ctx, '⏰ चैंबर उपस्थिति समय', lx + lw / 2, ly + 288, { font: `800 11px ${FB}`, fontSize: 11, align: 'center', topColor: TH.subInk, botColor: TH.accentInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
-    draw3DEmbossedText(ctx, `प्रातः ${formatTime12(t.time || '10:30')}`, lx + lw / 2, ly + 310, { font: `800 16px ${FH}`, fontSize: 16, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 0.75 });
-
-    drawGlassLine(lx + 26, ly + 338, lx + lw - 26, ly + 338);
-    drawOfflineQrOnCanvas(ctx, qrLink, lx + (lw - 140) / 2, ly + 360, 140, TH);
-    draw3DEmbossedText(ctx, 'SCAN LIVE CASE PORTAL', lx + lw / 2, ly + 522, { font: `800 10px ${FB}`, fontSize: 10, align: 'center', topColor: TH.accentInk, botColor: TH.titleTop, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
-    draw3DEmbossedText(ctx, '✦ अधिकृत पेशी पर्ची', lx + lw / 2, ly + 548, { font: `800 11.5px ${FB}`, fontSize: 11.5, align: 'center', topColor: TH.subInk, botColor: TH.titleTop, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
-
-    const rx = 290, rw = W - 60 - rx;
-    drawRealGlass(rx, ly, rw, 88, 28, { thickness: 2.8 });
-    draw3DEmbossedText(ctx, 'मुकदमा विवरण  •  OFFICIAL CASE PASS', rx + 20, ly + 28, { font: `800 11px ${FB}`, fontSize: 11, topColor: TH.accentInk, botColor: TH.titleBot, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.55 });
-    draw3DEmbossedFitText(ctx, t.title || 'Court Case', rx + 20, ly + 64, rw - 40, 27, 15, '800', FH, { topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 1.0 });
-
-    let ry = ly + 98;
-    for (const [lbl, val] of specs) {
-      drawRealGlass(rx, ry, rw, 70, 22, { thickness: 2.2 });
-      draw3DEmbossedText(ctx, lbl, rx + 18, ry + 24, { font: `800 10.5px ${FB}`, fontSize: 10.5, topColor: TH.accentInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
-      draw3DEmbossedFitText(ctx, val, rx + 18, ry + 53, rw - 36, 18.5, 11.5, '800', FH, { topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 0.8 });
-      ry += 78.5;
-    }
-
-    let instY = ly + lh + 14;
-    if (t.lastOrderSummary) {
-      drawRealGlass(60, instY, W - 120, 46, 20, { thickness: 2.0 });
-      draw3DEmbossedFitText(ctx, `📋 अंतिम आदेश: ${t.lastOrderSummary}`, 80, instY + 28, W - 160, 14, 10.5, '700', FB, { topColor: TH.primaryInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
-      instY += 54;
-    }
-    drawGlassLine(64, instY + 2, W - 64, instY + 2);
-    drawVerticalInstructions(instY + 12);
-    drawCommonSignatureAndFooter(Math.max(instY + 132, H - 250));
-
-  } else if (TH.layout === 'executive_split') {
-    // THEME 3 (❄️ सफायर क्रिस्टल कांच): SUPREME COURT EXECUTIVE SPLIT + TOP-RIGHT GLASS DATE + QR-LEFT WIDE HERO
-    drawJusticeCrest(98, 100, 34);
-    draw3DEmbossedFitText(ctx, firmTop, 146, 89, 450, 27, 16, '800', FH, { topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 1.0 });
-    draw3DEmbossedText(ctx, firmSub, 146, 111, { font: `700 10.5px ${FB}`, fontSize: 10.5, topColor: TH.subInk, botColor: TH.accentInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
-    drawRealGlass(146, 122, 240, 24, 12, { accent: true, thickness: 1.8 });
-    draw3DEmbossedText(ctx, `✦ पेशी पर्ची • ${serialId}`, 160, 138, { font: `800 11px ${FB}`, fontSize: 11, topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 0.55 });
-
-    drawRealGlass(W - 270, 60, 208, 90, 28, { accent: true, thickness: 3.2 });
-    draw3DEmbossedText(ctx, String(dObj.getDate()), W - 228, 123, { font: `800 58px ${FH}`, fontSize: 58, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 1.3 });
-    draw3DEmbossedText(ctx, `${HI_MONTHS_APP[dObj.getMonth()]} ${dObj.getFullYear()}`, W - 180, 93, { font: `800 14px ${FB}`, fontSize: 14, topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 0.65 });
-    drawRealGlass(W - 180, 104, 104, 24, 12, { thickness: 1.6 });
-    draw3DEmbossedText(ctx, HI_DAYS_APP[dObj.getDay()], W - 128, 120, { font: `800 12.5px ${FB}`, fontSize: 12.5, align: 'center', topColor: TH.accentInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 0.55 });
-
-    drawGlassLine(62, 172, W - 62, 172);
-
-    drawRealGlass(62, 186, W - 124, 152, 30, { thickness: 3.2 });
-    drawOfflineQrOnCanvas(ctx, qrLink, 80, 199, 124, TH);
-    draw3DEmbossedText(ctx, 'मुकदमा शीर्षक  •  CASE TITLE & TIME', 224, 220, { font: `800 11px ${FB}`, fontSize: 11, topColor: TH.accentInk, botColor: TH.titleBot, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.55 });
-    draw3DEmbossedFitText(ctx, t.title || 'Court Case', 224, 256, 594, 30, 17, '800', FH, { topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 1.05 });
-    drawRealGlass(224, 274, 300, 28, 14, { accent: true, thickness: 1.8 });
-    draw3DEmbossedText(ctx, `⏰ उपस्थिति समय: प्रातः ${formatTime12(t.time || '10:30')}`, 240, 293, { font: `800 13.5px ${FB}`, fontSize: 13.5, topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 0.6 });
-    draw3DEmbossedText(ctx, `📅 ${niceHindiFullDate(t.date)}`, 224, 325, { font: `800 14px ${FB}`, fontSize: 14, topColor: TH.primaryInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.6 });
-
-    let sy = 354;
-    drawRealGlass(62, sy, W - 124, 70, 24, { accent: true, thickness: 2.4 });
-    draw3DEmbossedText(ctx, specs[0][0], 82, sy + 24, { font: `800 10.5px ${FB}`, fontSize: 10.5, topColor: TH.accentInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
-    draw3DEmbossedFitText(ctx, specs[0][1], 82, sy + 53, W - 164, 20.5, 13, '800', FH, { topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 0.85 });
-    sy += 80;
-
-    const mid4 = [specs[1], specs[2], specs[3], specs[4]];
-    for (let i = 0; i < 4; i += 2) {
-      for (let col = 0; col < 2; col++) {
-        const [lbl, val] = mid4[i + col];
-        const bx = col === 0 ? 62 : 464, bw = 374;
-        drawRealGlass(bx, sy, bw, 74, 24, { thickness: 2.2 });
-        draw3DEmbossedText(ctx, lbl, bx + 18, sy + 26, { font: `800 10.5px ${FB}`, fontSize: 10.5, topColor: TH.accentInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
-        draw3DEmbossedFitText(ctx, val, bx + 18, sy + 56, bw - 36, 18.5, 11.5, '800', FH, { topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 0.8 });
-      }
-      sy += 84;
-    }
-
-    drawRealGlass(62, sy, W - 124, 68, 24, { accent: true, thickness: 2.4 });
-    draw3DEmbossedText(ctx, specs[5][0], 82, sy + 24, { font: `800 10.5px ${FB}`, fontSize: 10.5, topColor: TH.accentInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
-    draw3DEmbossedFitText(ctx, specs[5][1], 82, sy + 52, W - 164, 20, 12, '800', FH, { topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 0.85 });
-    sy += 78;
-
-    if (t.lastOrderSummary) {
-      drawRealGlass(62, sy, W - 124, 46, 20, { thickness: 1.8 });
-      draw3DEmbossedFitText(ctx, `📋 अंतिम आदेश: ${t.lastOrderSummary}`, 80, sy + 28, W - 160, 14, 10.5, '700', FB, { topColor: TH.primaryInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
-      sy += 54;
-    }
-    drawGlassLine(64, sy + 3, W - 64, sy + 3);
-    drawVerticalInstructions(sy + 13);
-    drawCommonSignatureAndFooter(Math.max(sy + 130, H - 250));
-
-  } else if (TH.layout === 'bento_modern') {
-    // THEME 4 (🌿 जेड क्रिस्टल कांच): MODERN ROYAL BENTO GLASS + HORIZONTAL RIBBON + 3-COL GLASS INSTRUCTION TILES
-    drawJusticeCrest(92, 92, 30);
-    draw3DEmbossedFitText(ctx, firmTop, 136, 86, 530, 26, 16, '800', FH, { topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 1.0 });
-    draw3DEmbossedText(ctx, firmSub, 136, 107, { font: `700 10.5px ${FB}`, fontSize: 10.5, topColor: TH.subInk, botColor: TH.accentInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
-    drawRealGlass(W - 186, 74, 124, 30, 15, { accent: true, thickness: 2.0 });
-    draw3DEmbossedText(ctx, serialId, W - 124, 94, { font: '800 12.5px monospace', fontSize: 12.5, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 0.55 });
-
-    drawRealGlass(62, 136, W - 124, 138, 36, { accent: true, thickness: 3.6 });
-    drawRealGlass(76, 150, 122, 110, 30, { thickness: 2.2 });
-    draw3DEmbossedText(ctx, String(dObj.getDate()), 137, 228, { font: `800 72px ${FH}`, fontSize: 72, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 1.35 });
-
-    draw3DEmbossedText(ctx, '✦ अधिकृत पेशी पर्ची • NEXT HEARING DATE', 214, 172, { font: `800 11px ${FB}`, fontSize: 11, topColor: TH.accentInk, botColor: TH.titleBot, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.55 });
-    draw3DEmbossedText(ctx, niceHindiFullDate(t.date), 214, 205, { font: `800 21px ${FH}`, fontSize: 21, topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 0.95 });
-    drawRealGlass(214, 220, 286, 32, 16, { thickness: 1.8 });
-    draw3DEmbossedText(ctx, `⏰ चैंबर समय: प्रातः ${formatTime12(t.time || '10:30')}`, 232, 241, { font: `800 14px ${FB}`, fontSize: 14, topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 0.6 });
-    drawOfflineQrOnCanvas(ctx, qrLink, W - 190, 147, 116, TH);
-
-    drawRealGlass(62, 290, W - 124, 74, 28, { thickness: 2.8 });
-    draw3DEmbossedText(ctx, 'मुकदमा शीर्षक (CASE TITLE)', W / 2, 314, { font: `800 10.5px ${FB}`, fontSize: 10.5, align: 'center', topColor: TH.accentInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
-    draw3DEmbossedFitText(ctx, t.title || 'Court Case', W / 2, 347, W - 160, 28, 16, '800', FH, { align: 'center', topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 1.05 });
-
-    const bentoRows = [[specs[0], specs[1], 0.58], [specs[2], specs[4], 0.62], [specs[3], specs[5], 0.48]];
-    let sy = 380;
-    const totalW = W - 124, gap = 12;
-    for (const [leftS, rightS, ratio] of bentoRows) {
-      const w1 = Math.round((totalW - gap) * ratio), w2 = totalW - gap - w1;
-      drawRealGlass(62, sy, w1, 82, 26, { thickness: 2.2 });
-      draw3DEmbossedText(ctx, leftS[0], 80, sy + 28, { font: `800 10.5px ${FB}`, fontSize: 10.5, topColor: TH.accentInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
-      draw3DEmbossedFitText(ctx, leftS[1], 80, sy + 61, w1 - 36, 19, 11.5, '800', FH, { topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 0.8 });
-
-      drawRealGlass(62 + w1 + gap, sy, w2, 82, 26, { accent: true, thickness: 2.2 });
-      draw3DEmbossedText(ctx, rightS[0], 62 + w1 + gap + 18, sy + 28, { font: `800 10.5px ${FB}`, fontSize: 10.5, topColor: TH.accentInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
-      draw3DEmbossedFitText(ctx, rightS[1], 62 + w1 + gap + 18, sy + 61, w2 - 34, 19, 11.5, '800', FH, { topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 0.8 });
-      sy += 92;
-    }
-
-    if (t.lastOrderSummary) {
-      drawRealGlass(62, sy, totalW, 50, 20, { thickness: 1.8 });
-      draw3DEmbossedFitText(ctx, `📋 अंतिम आदेश: ${t.lastOrderSummary}`, 82, sy + 30, totalW - 40, 14, 10.5, '700', FB, { topColor: TH.primaryInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
-      sy += 60;
-    }
-
-    const icW = Math.round((totalW - 18) / 3);
-    const shortInsts = [
-      ['1. समय पालन', 'प्रातः 10:30 बजे से पूर्व', 'चैंबर पर उपस्थित हों'],
-      ['2. आवश्यक कागजात', 'मूल आधार कार्ड व केस', 'फ़ाइल साथ लाएँ'],
-      ['3. पूर्व पुष्टि', 'तारीख से 1 दिन पूर्व', 'अधिवक्ता से पुष्टि करें']
-    ];
-    shortInsts.forEach(([hd, l1, l2], idx) => {
-      const ix = 62 + idx * (icW + 9);
-      drawRealGlass(ix, sy + 8, icW, 88, 22, { thickness: 2.2 });
-      draw3DEmbossedText(ctx, hd, ix + icW / 2, sy + 34, { font: `800 12.5px ${FH}`, fontSize: 12.5, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 0.65 });
-      draw3DEmbossedText(ctx, l1, ix + icW / 2, sy + 57, { font: `700 11px ${FB}`, fontSize: 11, align: 'center', topColor: TH.primaryInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.4 });
-      draw3DEmbossedText(ctx, l2, ix + icW / 2, sy + 75, { font: `700 11px ${FB}`, fontSize: 11, align: 'center', topColor: TH.primaryInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.4 });
-    });
-
-    drawCommonSignatureAndFooter(Math.max(sy + 110, H - 250));
+    drawInstructionsBand(864, 114); drawFormalFooter(992);
 
   } else {
-    // THEME 5 (🌸 रोज़ क्वार्ट्ज़ कांच): HERITAGE JUDICIAL CERTIFICATE + FLOATING CENTER MEDALLION + SINGLE ETCHED GLASS SHEET
-    drawJusticeCrest(100, 102, 35);
-    drawOfflineQrOnCanvas(ctx, qrLink, W - 160, 56, 96, TH);
+    drawEmbossedPlaque(56, 52, W - 112, 116, 18, { topCol: '#FFFFFF', botCol: '#F3F7FD', borderCol: TH.borderMain, borderW: 2.0, elevation: 2, accentLeft: TH.borderMain });
+    draw3DEmbossedFitText(ctx, firmTop, 82, 98, W - 260, 31, 20, 800, FH, { color: TH.borderMain, depth: 0.9 });
+    draw3DEmbossedFitText(ctx, firmSub, 82, 126, W - 260, 13.5, 10.5, 700, FB, { color: TH.inkMuted, highlight: null, shadow: 'rgba(0,0,0,0)', depth: 0 });
+    draw3DEmbossedFitText(ctx, `OFFICIAL HEARING SLIP  •  ${serialId}`, 82, 152, W - 260, 14, 11, 800, FB, { color: TH.inkAccent, highlight: null, shadow: 'rgba(0,0,0,0)', depth: 0 });
+    drawJudicialEmbossCrest(ctx, W - 114, 110, 35, TH.borderMain, '#EFF6FF', TH.borderMain);
 
-    draw3DEmbossedFitText(ctx, firmTop, W / 2 - 6, 90, 476, 27, 15, '800', FH, { align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 1.0 });
-    draw3DEmbossedText(ctx, firmSub, W / 2 - 6, 112, { font: `700 10.5px ${FB}`, fontSize: 10.5, align: 'center', topColor: TH.subInk, botColor: TH.accentInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.45 });
-    drawRealGlass(W / 2 - 138, 124, 264, 25, 12.5, { accent: true, thickness: 1.8 });
-    draw3DEmbossedText(ctx, `✦ अधिकृत पेशी पर्ची  •  ${serialId}`, W / 2 - 6, 141, { font: `800 11px ${FB}`, fontSize: 11, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 0.55 });
+    drawEmbossedPlaque(56, 184, W - 112, 102, 18, { topCol: '#FFFFFF', botCol: '#F4F7FC', borderCol: TH.borderInner, borderW: 1.8, elevation: 2 });
+    ctx.font = `800 13px ${FB}`; ctx.fillStyle = TH.inkAccent; ctx.fillText('मुकदमा शीर्षक (CASE TITLE)', 80, 210);
+    draw3DEmbossedFitText(ctx, t.title || '-', 80, 258, W - 160, 34, 20, 800, FH, { color: TH.inkPrimary, depth: 0.9 });
 
-    drawGlassLine(64, 166, W - 64, 166);
+    drawEmbossedDarkBlock(56, 302, W - 112, 116, 18, TH.dateBgTop, TH.dateBgBot);
+    ctx.font = `800 14px ${FB}`; ctx.fillStyle = TH.dateGold; ctx.fillText('नियत पेशी तिथि (NEXT HEARING DATE)', 82, 332);
+    draw3DEmbossedFitText(ctx, fullDateHi, 82, 374, W - 270, 33, 20, 800, FH, { color: '#FFFFFF', highlight: null, shadow: 'rgba(0,0,0,0.4)', depth: 1.0 });
+    draw3DEmbossedFitText(ctx, `${fullDateEn}  •  चैंबर उपस्थिति: प्रातः 10:30 बजे`, 82, 404, W - 270, 15.5, 12, 700, FB, { color: TH.dateGold, highlight: null, shadow: 'rgba(0,0,0,0.3)', depth: 0.4 });
+    drawEmbossedPlaque(W - 184, 316, 108, 88, 14, { topCol: '#FFFFFF', botCol: '#EFF6FF', borderCol: TH.dateGold, borderW: 2.0 });
+    draw3DEmbossedText(ctx, dayNumStr, W - 130, 372, { font: `900 46px ${FH}`, color: TH.borderMain, align: 'center', depth: 0.9, fontSize: 46 });
+    ctx.font = `800 13px ${FB}`; ctx.fillStyle = TH.inkAccent; ctx.textAlign = 'center'; ctx.fillText(EN_MONTHS[dObj.getMonth()].toUpperCase(), W - 130, 394); ctx.textAlign = 'left';
 
-    drawRealGlass(64, 214, 258, 74, 26, { thickness: 2.2 });
-    draw3DEmbossedText(ctx, '⏰ चैंबर उपस्थिति समय', 193, 241, { font: `800 11px ${FB}`, fontSize: 11, align: 'center', topColor: TH.accentInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
-    draw3DEmbossedText(ctx, `प्रातः ${formatTime12(t.time || '10:30')}`, 193, 269, { font: `800 18.5px ${FH}`, fontSize: 18.5, align: 'center', topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 0.8 });
-
-    drawRealGlass(W - 322, 214, 258, 74, 26, { thickness: 2.2 });
-    draw3DEmbossedText(ctx, '⚖️ वर्तमान स्तर (STAGE)', W - 193, 241, { font: `800 11px ${FB}`, fontSize: 11, align: 'center', topColor: TH.accentInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
-    draw3DEmbossedFitText(ctx, t.stage || 'पेशी / सुनवाई', W - 193, 269, 224, 17.5, 11, '800', FH, { align: 'center', topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 0.8 });
-
-    drawRealGlass(W / 2 - 85, 180, 170, 148, 74, { accent: true, thickness: 4.0 });
-    draw3DEmbossedText(ctx, `${HI_MONTHS_APP[dObj.getMonth()]} ${dObj.getFullYear()}`, W / 2, 214, { font: `800 13px ${FB}`, fontSize: 13, align: 'center', topColor: TH.accentInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 0.6 });
-    draw3DEmbossedText(ctx, String(dObj.getDate()), W / 2, 278, { font: `800 68px ${FH}`, fontSize: 68, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 1.35 });
-    draw3DEmbossedText(ctx, HI_DAYS_APP[dObj.getDay()], W / 2, 309, { font: `800 14px ${FB}`, fontSize: 14, align: 'center', topColor: TH.titleTop, botColor: TH.titleBot, bevelColor: TH.etchShadow, depth: 0.65 });
-
-    drawRealGlass(64, 344, W - 128, 64, 26, { accent: true, thickness: 2.6 });
-    draw3DEmbossedFitText(ctx, t.title || 'Court Case', W / 2, 384, W - 164, 27, 15, '800', FH, { align: 'center', topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 1.0 });
-
-    const tx = 64, ty = 422, tw = W - 128, th = 258;
-    drawRealGlass(tx, ty, tw, th, 30, { thickness: 2.8 });
-    drawGlassLine(W / 2, ty + 14, W / 2, ty + th - 14);
-    drawGlassLine(tx + 18, ty + 86, tx + tw - 18, ty + 86);
-    drawGlassLine(tx + 18, ty + 172, tx + tw - 18, ty + 172);
-
-    for (let i = 0; i < specs.length; i++) {
-      const r = Math.floor(i / 2), c = i % 2;
-      const cx = c === 0 ? tx + 22 : W / 2 + 22, cy = ty + r * 86, cw = tw / 2 - 42;
-      draw3DEmbossedText(ctx, specs[i][0], cx, cy + 30, { font: `800 10.5px ${FB}`, fontSize: 10.5, topColor: TH.accentInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
-      draw3DEmbossedFitText(ctx, specs[i][1], cx, cy + 62, cw, 18.5, 11.5, '800', FH, { topColor: TH.primaryInk, botColor: TH.titleTop, bevelColor: TH.etchShadow, depth: 0.8 });
-    }
-
-    let sy = ty + th + 12;
-    if (t.lastOrderSummary) {
-      drawRealGlass(64, sy, tw, 46, 20, { thickness: 1.8 });
-      draw3DEmbossedFitText(ctx, `📋 अंतिम आदेश: ${t.lastOrderSummary}`, 84, sy + 28, tw - 40, 14, 10.5, '700', FB, { topColor: TH.primaryInk, botColor: TH.subInk, bevelColor: 'rgba(255,255,255,0.45)', depth: 0.5 });
-      sy += 54;
-    }
-    drawGlassLine(64, sy + 3, W - 64, sy + 3);
-    drawVerticalInstructions(sy + 13);
-    drawCommonSignatureAndFooter(Math.max(sy + 130, H - 250));
+    const gx = 56, gy = 436, gap = 16, cw = (W - 112 - gap) / 2, ch = 128;
+    specs.forEach(([lbl, val], i) => {
+      const col = i % 2, row = Math.floor(i / 2), bx = gx + col * (cw + gap), by = gy + row * (ch + 14);
+      drawEmbossedPlaque(bx, by, cw, ch, 16, { topCol: '#FFFFFF', botCol: '#F3F6FB', borderCol: TH.borderInner, borderW: 1.6, elevation: 1 });
+      ctx.fillStyle = TH.borderMain; ctx.fillRect(bx + 18, by + 16, 36, 3.5);
+      ctx.font = `800 13px ${FB}`; ctx.fillStyle = TH.inkMuted; ctx.fillText(lbl, bx + 18, by + 40);
+      draw3DEmbossedFitText(ctx, val, bx + 18, by + 92, cw - 34, 24, 14, 800, FB, { color: TH.inkPrimary, depth: 0.6 });
+    });
+    drawInstructionsBand(864, 114); drawFormalFooter(992);
   }
 
   ctx.restore();
@@ -11392,77 +11789,50 @@ function renderPeshiParchiOnCanvas(canvasEl, t, focusClientName = '', targetW = 
 
 async function buildPeshiParchiExportBlob(t, focusClientName = '', qualityOverride = null) {
   const q = qualityOverride || settings.parchiQuality || 'hd';
-  const th = PARCHI_GLASS_THEMES[settings.parchiTheme] || PARCHI_GLASS_THEMES.pure_crystal;
-  await ensureParchiFontsLoaded(settings.parchiFont || th.defaultFont || 'royal_judicial');
-  const dims = (q === '4k') ? [[2250, 3000], [1800, 2400], [1500, 2000]] : [[1500, 2000], [1200, 1600]];
+  const tk = resolveParchiThemeKey(settings.parchiTheme);
+  await ensureParchiFontsLoaded(resolveParchiFontKey(settings.parchiFont, tk));
+  const dims = (q === '8k') ? [[3600, 4800], [2700, 3600], [2400, 3200], [1500, 2000]]
+    : (q === '4k' ? [[2400, 3200], [1800, 2400], [1500, 2000]] : [[1500, 2000], [1200, 1600]]);
   const offCv = document.createElement('canvas');
   for (const [tw, thPx] of dims) {
     try {
-      const ok = renderPeshiParchiOnCanvas(offCv, t, focusClientName, tw, thPx);
-      if (!ok) continue;
-      const blob = await new Promise((resolve) => {
-        if (offCv.toBlob) offCv.toBlob(b => resolve(b), 'image/png');
-        else resolve(null);
-      });
-      if (blob && blob.size > 1000) {
-        offCv.width = 1; offCv.height = 1;
-        return blob;
-      }
+      if (!renderPeshiParchiOnCanvas(offCv, t, focusClientName, tw, thPx)) continue;
+      const blob = await new Promise((resolve) => { if (offCv.toBlob) offCv.toBlob(b => resolve(b), 'image/png'); else resolve(null); });
+      if (blob && blob.size > 1000) { offCv.width = 1; offCv.height = 1; return blob; }
     } catch (e) {}
   }
   return null;
 }
 
 function setParchiTheme(themeKey) {
-  if (!PARCHI_GLASS_THEMES[themeKey]) return;
-  hapticTap(8);
-  settings.parchiTheme = themeKey;
-  if (PARCHI_GLASS_THEMES[themeKey].defaultFont) settings.parchiFont = PARCHI_GLASS_THEMES[themeKey].defaultFont;
-  storeSet('sarthi_v3_settings', settings);
-  syncParchiStudioControls();
-  renderPeshiParchiTabsAndPreview();
-  showToast(`✨ थीम व रॉयल लेआउट: ${PARCHI_GLASS_THEMES[themeKey].nameHi}`);
+  const tk = resolveParchiThemeKey(themeKey); hapticTap(8); settings.parchiTheme = tk;
+  if (PARCHI_GLASS_THEMES[tk].defaultFont) settings.parchiFont = PARCHI_GLASS_THEMES[tk].defaultFont;
+  storeSet('sarthi_v3_settings', settings); syncParchiStudioControls(); renderPeshiParchiTabsAndPreview();
+  showToast(`डिज़ाइन सक्रिय: ${PARCHI_GLASS_THEMES[tk].nameHi}`);
 }
-
 function setParchiFont(fontKey) {
-  if (!PARCHI_SPECIAL_FONTS[fontKey]) return;
-  hapticTap(8);
-  settings.parchiFont = fontKey;
-  storeSet('sarthi_v3_settings', settings);
-  syncParchiStudioControls();
-  renderPeshiParchiTabsAndPreview();
-  showToast(`🖋 रॉयल फॉंट: ${PARCHI_SPECIAL_FONTS[fontKey].label}`);
+  const fk = resolveParchiFontKey(fontKey, settings.parchiTheme); hapticTap(8); settings.parchiFont = fk;
+  storeSet('sarthi_v3_settings', settings); syncParchiStudioControls(); renderPeshiParchiTabsAndPreview();
+  showToast(`फॉंट सक्रिय: ${PARCHI_SPECIAL_FONTS[fk].label}`);
 }
-
 function setParchiQuality(q) {
-  hapticTap(8);
-  settings.parchiQuality = (q === '4k') ? '4k' : 'hd';
-  storeSet('sarthi_v3_settings', settings);
-  syncParchiStudioControls();
-  showToast(settings.parchiQuality === '4k' ? '💎 Print Master 4K (2250×3000) सक्रिय!' : '⚡ WhatsApp Crystal HD (1500×2000 • जीरो-लैग) सक्रिय!');
+  hapticTap(8); settings.parchiQuality = (q === '8k' || q === '4k') ? q : 'hd';
+  storeSet('sarthi_v3_settings', settings); syncParchiStudioControls();
+  showToast(settings.parchiQuality === '8k' ? '🏆 Ultra 8K Master (3600×4800 PNG) सक्रिय!' : (settings.parchiQuality === '4k' ? '📄 Print 4K (2400×3200 PNG) सक्रिय!' : '⚡ Instant HD (1500×2000 PNG) सक्रिय!'));
 }
-
 function syncParchiStudioControls() {
-  const tk = PARCHI_GLASS_THEMES[settings.parchiTheme] ? settings.parchiTheme : 'pure_crystal';
-  const fk = PARCHI_SPECIAL_FONTS[settings.parchiFont] ? settings.parchiFont : (PARCHI_GLASS_THEMES[tk].defaultFont || 'royal_judicial');
-  const q = settings.parchiQuality === '4k' ? '4k' : 'hd';
+  const tk = resolveParchiThemeKey(settings.parchiTheme), fk = resolveParchiFontKey(settings.parchiFont, tk);
+  const q = (settings.parchiQuality === '8k' || settings.parchiQuality === '4k') ? settings.parchiQuality : 'hd';
   document.querySelectorAll('#ppThemeRail .pp-theme-pill').forEach(b => b.classList.toggle('active', b.getAttribute('data-pt') === tk));
   document.querySelectorAll('#ppFontRail .pp-font-pill').forEach(b => b.classList.toggle('active', b.getAttribute('data-pf') === fk));
-  const nmEl = document.getElementById('ppActiveThemeName');
-  if (nmEl) nmEl.textContent = PARCHI_GLASS_THEMES[tk].nameHi;
+  const nmEl = document.getElementById('ppActiveThemeName'); if (nmEl) nmEl.textContent = PARCHI_GLASS_THEMES[tk].nameHi;
   document.getElementById('ppResHdBtn')?.classList.toggle('active', q === 'hd');
   document.getElementById('ppRes4kBtn')?.classList.toggle('active', q === '4k');
+  document.getElementById('ppRes8kBtn')?.classList.toggle('active', q === '8k');
   const qLine = document.getElementById('ppQualityBadgeLine');
-  if (qLine) {
-    qLine.textContent = q === '4k'
-      ? '💎 Print Master 4K (2250×3000 PNG) — प्रिंट व WhatsApp Document के लिए अल्ट्रा-शार्प'
-      : '⚡ WhatsApp Crystal HD (1500×2000 PNG) — हर मोबाइल पर तुरंत खुलती है व असली कांच की तरह चमकती है!';
-  }
+  if (qLine) qLine.textContent = q === '8k' ? '🏆 Ultra 8K Master (3600×4800 PNG) — सर्वोच्च क्रिस्टल-शार्प क्लैरिटी व बड़े प्रिंट हेतु' : (q === '4k' ? '📄 Print 4K (2400×3200 PNG) — प्रिंट व WhatsApp Document के लिए अल्ट्रा-शार्प' : '⚡ Instant HD (1500×2000 PNG) — सबसे हल्के फोन पर भी तुरंत खुलती है व WhatsApp पर स्पष्ट दिखती है');
 }
-
-function refreshPeshiParchiPreview() {
-  if (activePeshiParchiCaseId) renderPeshiParchiTabsAndPreview();
-}
+function refreshPeshiParchiPreview() { if (activePeshiParchiCaseId) renderPeshiParchiTabsAndPreview(); }
 
 // ==================== v49 LIVING-LEGEND PRACTICAL TOOLS (PIN, STATUTORY BAIL GUARD, CLIENT ARRIVED, POCKET COURT SHEET) ====================
 function toggleCasePin(caseId) {
@@ -11575,10 +11945,10 @@ function getLivePortalLinkForCase(t, autoOpenParchi = false) {
   const pFlag = autoOpenParchi ? '&parchi=1' : '';
   if (t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
     const pf = clientPortfolios[t.portfolioKey];
-    return `${base}client.html?v=50&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
+    return `${base}client.html?v=51&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
   }
   if (t.clientGistId && t.channelId && t.encKey) {
-    return `${base}client.html?v=50&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
+    return `${base}client.html?v=51&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
   }
   if (t.clientShareUrl) return t.clientShareUrl;
   return '';
@@ -11648,12 +12018,12 @@ async function renderPeshiParchiTabsAndPreview() {
   }
 
   const panel = document.getElementById('ppActiveClientPanel');
-  const qLbl = settings.parchiQuality === '4k' ? '4K Print' : 'Crystal HD';
+  const qLbl = settings.parchiQuality === '8k' ? 'Ultra 8K' : (settings.parchiQuality === '4k' ? 'Print 4K' : 'Instant HD');
   if (panel) {
     if (!activeClient) {
       panel.innerHTML = `
-        <div style="font-weight:800; font-size:0.90rem; margin-bottom:8px;">💎 ${qLbl} 3D इम्बोस कांच पेशी पर्ची तैयार</div>
-        <button type="button" class="btn btn-wa btn-full" onclick="sendOnlyParchiPhotoForClient(-1)">💎 1-क्लिक में ${qLbl} पेशी पर्ची (WhatsApp) भेजें</button>`;
+        <div style="font-weight:800; font-size:0.90rem; margin-bottom:8px;">⚖️ ${qLbl} 3D एम्बॉस्ड पेशी पर्ची तैयार</div>
+        <button type="button" class="btn btn-wa btn-full" onclick="sendOnlyParchiPhotoForClient(-1)">📲 1-क्लिक में ${qLbl} पेशी पर्ची (WhatsApp) भेजें</button>`;
     } else {
       const ph = cleanPhone(activeClient.phone);
       const isSent = ph ? Boolean(parchiSentMap[getParchiSentKey(t.id, t.date, ph)]) : false;
@@ -11667,7 +12037,7 @@ async function renderPeshiParchiTabsAndPreview() {
           ${nextUnsentIdx >= 0 ? `<button type="button" class="btn btn-soft btn-sm" style="min-height:30px; padding:4px 10px; font-size:0.75rem;" onclick="selectPeshiClientTab(${nextUnsentIdx})">अगला: ${escapeHtml(contacts[nextUnsentIdx].name)} ➔</button>` : ''}
         </div>
         <div style="display:flex; flex-direction:column; gap:7px;">
-          <button type="button" class="btn btn-wa btn-full" onclick="sendOnlyParchiPhotoForClient(${activePeshiClientIdx})">💎 ${escapeHtml(activeClient.name)} को ${qLbl} पेशी पर्ची भेजें (बिना मैसेज)</button>
+          <button type="button" class="btn btn-wa btn-full" onclick="sendOnlyParchiPhotoForClient(${activePeshiClientIdx})">📲 ${escapeHtml(activeClient.name)} को ${qLbl} पेशी पर्ची भेजें (बिना मैसेज)</button>
           ${ph ? `<button type="button" class="btn btn-primary btn-full btn-sm" onclick="openDirectClientWhatsAppForParchi(${activePeshiClientIdx})">💬 सीधे ${escapeHtml(activeClient.name)} की WhatsApp चैट खोलें (${qLbl} कॉपी)</button>` : ''}
         </div>`;
     }
@@ -11679,11 +12049,11 @@ async function renderPeshiParchiTabsAndPreview() {
     const t0 = performance.now();
     renderPeshiParchiOnCanvas(liveCv, t, activeClient ? activeClient.name : '', 900, 1200);
     // Re-render once font finishes loading (max 280ms wait, non-blocking!)
-    await ensureParchiFontsLoaded(settings.parchiFont || 'royal_judicial');
+    await ensureParchiFontsLoaded(resolveParchiFontKey(settings.parchiFont, settings.parchiTheme));
     renderPeshiParchiOnCanvas(liveCv, t, activeClient ? activeClient.name : '', 900, 1200);
     const ms = Math.max(1, Math.round(performance.now() - t0));
     const chip = document.getElementById('ppRenderChip');
-    if (chip) chip.textContent = `⚡ ${ms}ms • Crystal`;
+    if (chip) chip.textContent = `⚡ ${ms}ms • 3D Emboss`;
   }
 }
 
@@ -11694,9 +12064,9 @@ async function sendOnlyParchiPhotoForClient(idx) {
   const c = (idx >= 0 && contacts[idx]) ? contacts[idx] : null;
   const ph = c ? cleanPhone(c.phone) : '';
   const cname = c ? c.name : (t.person || 'Client');
-  const qTag = settings.parchiQuality === '4k' ? '4K' : 'HD';
+  const qTag = settings.parchiQuality === '8k' ? '8K' : (settings.parchiQuality === '4k' ? '4K' : 'HD');
   hapticTap(12);
-  showToast(`💎 ${qTag} क्रिस्टल कांच पेशी पर्ची तैयार हो रही है...`);
+  showToast(`⚖️ ${qTag} 3D एम्बॉस्ड पेशी पर्ची तैयार हो रही है...`);
 
   const blob = await buildPeshiParchiExportBlob(t, c ? c.name : '');
   if (!blob) { showToast('पर्ची तैयार करने में समस्या आई — कृपया पुनः प्रयास करें।'); return; }
@@ -11729,7 +12099,7 @@ async function sendOnlyParchiPhotoForClient(idx) {
     window.open(`https://wa.me/${ph}`, '_blank');
     showToast(`✔ ${cname} की WhatsApp चैट खुली + ${qTag} PNG सेव हो गई!`);
   } else {
-    showToast(`✔ ${qTag} क्रिस्टल कांच पेशी पर्ची सेव हो गई!`);
+    showToast(`✔ ${qTag} 3D एम्बॉस्ड पेशी पर्ची सेव हो गई!`);
   }
   if (!isSharedAssociateMode()) recordPrincipalAudit('comm', `${qTag} कांच पेशी पर्ची भेजी: ${cname} (${t.title})`, t.id, t.title);
   autoAdvanceToNextUnsentClientTab();
@@ -11741,7 +12111,7 @@ async function openDirectClientWhatsAppForParchi(idx) {
   const c = contacts[idx]; if (!c) return;
   const ph = cleanPhone(c.phone);
   if (!ph) { showToast('इस क्लाइंट का WhatsApp नंबर दर्ज नहीं है।'); return; }
-  const qTag = settings.parchiQuality === '4k' ? '4K' : 'HD';
+  const qTag = settings.parchiQuality === '8k' ? '8K' : (settings.parchiQuality === '4k' ? '4K' : 'HD');
   hapticTap(12);
   showToast(`💎 ${qTag} पेशी पर्ची तैयार हो रही है...`);
 
@@ -11837,7 +12207,7 @@ async function copyPeshiParchiBlobToClipboard(blob, silent = false) {
   try {
     if (navigator.clipboard && window.ClipboardItem) {
       await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-      if (!silent) showToast('✔ क्रिस्टल कांच पेशी पर्ची कॉपी हो गई — WhatsApp में Paste करें!');
+      if (!silent) showToast('✔ 3D एम्बॉस्ड पेशी पर्ची कॉपी हो गई — WhatsApp में Paste करें!');
       return true;
     }
   } catch (e) {}
@@ -11858,12 +12228,12 @@ async function downloadPeshiParchiPNG(customClientName = '') {
   const contacts = getAllCaseClientContacts(t);
   const activeClient = contacts[activePeshiClientIdx] || null;
   const targetName = customClientName || (activeClient ? activeClient.name : '');
-  const qTag = settings.parchiQuality === '4k' ? '4K' : 'HD';
-  showToast(`💎 ${qTag} क्रिस्टल कांच पेशी पर्ची तैयार हो रही है...`);
+  const qTag = settings.parchiQuality === '8k' ? '8K' : (settings.parchiQuality === '4k' ? '4K' : 'HD');
+  showToast(`⚖️ ${qTag} 3D एम्बॉस्ड पेशी पर्ची तैयार हो रही है...`);
   const blob = await buildPeshiParchiExportBlob(t, targetName);
   if (!blob) return;
   triggerDirectParchiBlobDownload(blob, targetName || t.title, t.date, qTag);
-  showToast(`✔ ${qTag} क्रिस्टल कांच पेशी पर्ची सेव हो गई!`);
+  showToast(`✔ ${qTag} 3D एम्बॉस्ड पेशी पर्ची सेव हो गई!`);
 }
 
 async function pushDigitalPeshiParchiToPortals() {
@@ -14638,6 +15008,15 @@ function formatAiRichHtml(rawText) {
 async function tryV41SuperLocalCommand(text) {
   const raw = (text || '').trim();
   const low = raw.toLowerCase();
+  const isMutation = /(नया केस|जोड़ो|जोड़ दो|डाल दो|अपडेट करो|बदलो|भर दो|सेव करो|डिस्पोज करो|अगली तारीख.*कर दो|रिमाइंडर लगा|हाजिरी माफी.*बना|हाजिरी माफी.*लिख|स्थगन.*लिख|add case|create case|update date|remind me)/i.test(raw);
+  const isDeepLaw = /(जिरह|cross[\s\-]?exam|रणनीति|strategy|सुप्रीम कोर्ट|हाईकोर्ट|citation|नज़ीर|judgment|जमानत आधार|bail ground|482|528|173\(4\)|156\(3\)|धारा.*कन्वर्जन|bns|bnss|bsa|ipc|crpc)/i.test(raw);
+  if (!isMutation && !isDeepLaw && !extractQueryDatesFromText(raw).length) {
+    const asksCaseOrDateOrMoney = /(मुकदमे|मुकदमा|मुकदमों|केस|डेट|तारीख|पेशी|पैसा|पैसे|फीस|हिसाब|बकाया|कितने|कितनी|कितना|कौन|रिपोर्ट|विवरण|स्टेटस|इतिहास|cases?|dates?|hearings?|money|fee|fees|paid|received|due|history|status|details?)/i.test(raw);
+    if (asksCaseOrDateOrMoney) {
+      const dossier = buildPersonMultiCaseDossierResponse(raw);
+      if (dossier && dossier.handled) return dossier;
+    }
+  }
 
   // 0A. Pending Fee Promises / Payment Commitments Query
   if (/(आश्वासन|प्रॉमिस|promise|बकाया वादा|देने का वादा|किस पर बकाया रह|बकाया क्लाइंट)/i.test(raw)) {
@@ -14761,7 +15140,7 @@ async function tryV41SuperLocalCommand(text) {
     const c = findBestCaseInQuery(raw);
     if (c) {
       setTimeout(() => { closeChatSheet(); openPeshiParchiModal(c.id); }, 250);
-      return { handled: true, html: `<b>🎫 ${escapeHtml(c.title)}</b> की वर्ल्ड-क्लास क्रिस्टल ग्लास पेशी पर्ची खोली जा रही है...`, reply: `Opening Peshi Parchi for ${c.title}` };
+      return { handled: true, html: `<b>🎫 ${escapeHtml(c.title)}</b> की 3D एम्बॉस्ड पेशी पर्ची खोली जा रही है...`, reply: `Opening Peshi Parchi for ${c.title}` };
     }
   }
 
@@ -14773,7 +15152,7 @@ async function tryV41SuperLocalCommand(text) {
     const comp = disp.filter(t => /compromise|समझौता/i.test(t.disposalType || '')).length;
     return {
       handled: true,
-      html: `<b>🏆 चैंबर डिस्पोज़ल व गौरव रिपोर्ट:</b><br>• कुल निस्तारित मुकदमे: <b>${disp.length}</b><br>• दोषमुक्त / बरी: <b style="color:var(--ok);">${acq}</b> | डिक्री / स्वीकृत: <b>${dec}</b> | समझौता: <b>${comp}</b>`,
+      html: `<b>⚖️ चैंबर निस्तारण (Disposal) रिपोर्ट:</b><br>• कुल निस्तारित मुकदमे: <b>${disp.length}</b><br>• दोषमुक्त / बरी: <b style="color:var(--ok);">${acq}</b> | डिक्री / स्वीकृत: <b>${dec}</b> | समझौता: <b>${comp}</b>`,
       reply: `Disposed: ${disp.length}, Acquitted: ${acq}`
     };
   }

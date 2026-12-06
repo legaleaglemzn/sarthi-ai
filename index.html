@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Gotu&family=Hind:wght@500;600;700&family=Khand:wght@600;700&family=Laila:wght@500;600;700&family=Lora:wght@500;600;700&family=Mukta:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&family=Rozha+One&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=50" />
+<link rel="stylesheet" href="style.css?v=51" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -28,6 +28,21 @@
 </div>
 
 <div class="toast no-print" id="toastBox"></div>
+
+<!-- LIVE DIRECT SPEECH-TO-TEXT MICROPHONE BAR (v51) -->
+<div class="voice-live-bar no-print" id="voiceLiveBar">
+  <div class="voice-live-head">
+    <div style="font-weight:800; font-size:0.86rem; display:flex; align-items:center;">
+      <span class="voice-live-dot"></span><span id="voiceLiveTitle">🎙 सुन रहा है... साफ़ बोलिए</span>
+    </div>
+    <div style="display:flex; gap:6px; align-items:center;">
+      <button type="button" class="btn btn-soft btn-sm" id="voiceLangToggleBtn" style="min-height:26px; padding:2px 8px; font-size:0.72rem;" onclick="toggleVoiceRecognitionLang()">हिं + En</button>
+      <button type="button" class="btn btn-primary btn-sm" style="min-height:26px; padding:2px 10px; font-size:0.72rem; background:#DC2626;" onclick="stopDirectVoiceInput(true)">✔ भेजें / रोकें</button>
+      <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.72rem;" onclick="stopDirectVoiceInput(false)">✕</button>
+    </div>
+  </div>
+  <div class="voice-live-transcript" id="voiceLiveTranscript">माइक चालू है — अभी बोलें...</div>
+</div>
 
 <div class="install-banner no-print" id="installBanner">
   <span><b>Install ASR Smart Junior:</b> Add standalone app on Home Screen.</span>
@@ -74,6 +89,7 @@
     <svg class="ico-svg sm" style="color:var(--primary);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="M20 20l-3.8-3.8"/></svg>
     <input type="search" id="globalSearchInput" autocomplete="off" placeholder="तुरंत खोजें — बस 1 अक्षर, केस नं., नाम या धारा लिखें (तुरंत ऊपर आएगा)..." oninput="runPureGlobalSearch()" onkeydown="if(event.key==='Enter') executeGlobalSearchJump()" />
     <span class="srch-live-pill" id="globalSearchCountPill">0</span>
+    <button type="button" class="srch-mic-btn" id="globalSearchMicBtn" onclick="startDirectVoiceInput('global_search')" title="बोलकर केस खोजें"><svg class="ico-svg sm" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 10.5a7 7 0 0 0 14 0"/><path d="M12 17.5V21.5"/><path d="M8.5 21.5h7"/></svg></button>
     <button type="button" class="search-clear-btn" id="globalSearchClear" onclick="clearGlobalSearch()" title="Clear">×</button>
   </div>
 </header>
@@ -230,7 +246,7 @@
       <div id="visitorLeadsListBox"></div>
     </div>
 
-    <!-- 2F. DISPOSAL & VICTORY TROPHY BOARD (गौरव बोर्ड) -->
+    <!-- 2F. CASE DISPOSAL RECORD -->
     <div class="card no-print" id="victoryCounterCard" data-perm="view_cases">
       <div class="card-head" style="margin-bottom:10px;">
         <h2>🏆 Disposal &amp; Results <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('victory_board')" title="यह क्या है?">!</button></h2>
@@ -704,9 +720,40 @@
       </div>
 
       <div id="lib-sub-sections" style="display:none;">
-        <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 6h18"/><path d="M7 22l-4-4 4-4"/><path d="M21 18H3"/></svg> Section Reference (Old ↔ New Laws)</h2></div>
-        <input type="search" id="secSearchInput" placeholder="Search section (e.g., 302, 420, 438, 154, 65B, bail)..." oninput="renderSectionTable()" />
-        <div style="overflow-x:auto;"><table class="clean-table" id="secRefTable"></table></div>
+        <div class="card-head" style="margin-bottom:8px;">
+          <div>
+            <h2 style="margin-bottom:2px;"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 6h18"/><path d="M7 22l-4-4 4-4"/><path d="M21 18H3"/></svg> संहिता तुलना — Magna Carta Reference</h2>
+            <div style="font-size:0.77rem; color:var(--muted); font-weight:700;">पुरानी बनाम नई धाराएँ (IPC⇄BNS • CrPC⇄BNSS • IEA⇄BSA) — किसी भी धारा पर टैप कर पूरी परिभाषा व बदलाव पढ़ें</div>
+          </div>
+        </div>
+
+        <div class="mc-law-tabs" id="mcLawTabs">
+          <button type="button" class="mc-law-tab active" data-law="all" onclick="setMagnaCartaLaw('all', this)">सभी<br><small>All Laws</small></button>
+          <button type="button" class="mc-law-tab" data-law="ipc_bns" onclick="setMagnaCartaLaw('ipc_bns', this)">IPC ⇄ BNS<br><small>दंड संहिता</small></button>
+          <button type="button" class="mc-law-tab" data-law="crpc_bnss" onclick="setMagnaCartaLaw('crpc_bnss', this)">CrPC ⇄ BNSS<br><small>दंड प्रक्रिया</small></button>
+          <button type="button" class="mc-law-tab" data-law="iea_bsa" onclick="setMagnaCartaLaw('iea_bsa', this)">IEA ⇄ BSA<br><small>साक्ष्य विधि</small></button>
+        </div>
+
+        <div class="mc-search-wrap">
+          <svg class="ico-svg sm" style="color:var(--primary);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="M20 20l-3.8-3.8"/></svg>
+          <input type="search" id="secSearchInput" autocomplete="off" placeholder="धारा नं. या विषय लिखें (जैसे: 302, 103, 420, 482, 173, 65B, हत्या, जमानत, FIR)..." oninput="renderSectionTable()" />
+          <button type="button" class="srch-mic-btn" id="secSearchMicBtn" onclick="startDirectVoiceInput('sec_search')" title="बोलकर धारा खोजें"><svg class="ico-svg sm" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 10.5a7 7 0 0 0 14 0"/><path d="M12 17.5V21.5"/><path d="M8.5 21.5h7"/></svg></button>
+          <button type="button" class="btn btn-soft btn-sm" style="min-height:28px; padding:2px 8px; font-size:0.74rem;" onclick="clearMagnaCartaSearch()">✕</button>
+        </div>
+
+        <div class="chips" id="mcChangeChips" style="margin-top:0; margin-bottom:8px;">
+          <button type="button" class="chip active-filter" onclick="setMagnaCartaChangeFilter('all', this)">सभी धाराएँ</button>
+          <button type="button" class="chip" onclick="setMagnaCartaChangeFilter('changed', this)">प्रमुख बदलाव</button>
+          <button type="button" class="chip" onclick="setMagnaCartaChangeFilter('new', this)">नई जुड़ी धाराएँ</button>
+          <button type="button" class="chip" onclick="setMagnaCartaChangeFilter('omitted', this)">निरस्त / हटाई गई</button>
+        </div>
+
+        <div class="mc-stat-strip">
+          <span id="mcResultCount">लोड हो रहा है...</span>
+          <span>किसी भी धारा पर टैप कर पूरी परिभाषा देखें</span>
+        </div>
+
+        <div id="secRefTable"></div>
       </div>
 
       <div id="lib-sub-cal2027" style="display:none;">
@@ -739,31 +786,31 @@
     <div class="card">
       <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0 0 19 2 2 0 0 0 2-2 1.8 1.8 0 0 0-.45-1.2 1.8 1.8 0 0 1 1.35-3h2.1A4.5 4.5 0 0 0 21.5 11C21.5 6.2 17.2 2.5 12 2.5z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="11.5" cy="7.5" r="1"/><circle cx="16" cy="9.5" r="1"/></svg> Appearance, 5 Themes &amp; 10 Designer Fonts <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('themes_fonts')" title="यह क्या है?">!</button></h2></div>
       <div class="theme-grid" id="settingsThemeGrid">
-        <button type="button" class="theme-swatch" data-theme="quantum" onclick="setTheme('quantum')"><span class="swatch-dot" style="background:linear-gradient(135deg,#FBD9C0,#D8D1FB,#6366F1);"></span>Ivory Pearl</button>
-        <button type="button" class="theme-swatch" data-theme="arctic" onclick="setTheme('arctic')"><span class="swatch-dot" style="background:linear-gradient(135deg,#FDE2EE,#E7DDFC,#EC4899);"></span>Rose Quartz</button>
-        <button type="button" class="theme-swatch" data-theme="champagne" onclick="setTheme('champagne')"><span class="swatch-dot" style="background:linear-gradient(135deg,#D9F7ED,#FDF2D8,#10B981);"></span>Mint Sorbet</button>
-        <button type="button" class="theme-swatch" data-theme="midnight" onclick="setTheme('midnight')"><span class="swatch-dot" style="background:linear-gradient(135deg,#D9EEFF,#DEE5FF,#38BDF8);"></span>Sky Macaron</button>
-        <button type="button" class="theme-swatch" data-theme="nebula" onclick="setTheme('nebula')"><span class="swatch-dot" style="background:linear-gradient(135deg,#FDE8D7,#FCE3EE,#F97316);"></span>Peach Blossom</button>
+        <button type="button" class="theme-swatch" data-theme="quantum" onclick="setTheme('quantum')"><span class="swatch-dot" style="background:linear-gradient(135deg,#FBD9C0,#D8D1FB,#6366F1);"></span>Classic Ivory</button>
+        <button type="button" class="theme-swatch" data-theme="arctic" onclick="setTheme('arctic')"><span class="swatch-dot" style="background:linear-gradient(135deg,#FDE2EE,#E7DDFC,#EC4899);"></span>Burgundy Tint</button>
+        <button type="button" class="theme-swatch" data-theme="champagne" onclick="setTheme('champagne')"><span class="swatch-dot" style="background:linear-gradient(135deg,#D9F7ED,#FDF2D8,#10B981);"></span>Sage Parchment</button>
+        <button type="button" class="theme-swatch" data-theme="midnight" onclick="setTheme('midnight')"><span class="swatch-dot" style="background:linear-gradient(135deg,#D9EEFF,#DEE5FF,#38BDF8);"></span>Courtroom Blue</button>
+        <button type="button" class="theme-swatch" data-theme="nebula" onclick="setTheme('nebula')"><span class="swatch-dot" style="background:linear-gradient(135deg,#FDE8D7,#FCE3EE,#F97316);"></span>Warm Sandstone</button>
       </div>
-      <label style="margin-top:12px;">✨ 10 बिल्कुल अलग डिज़ाइनर फॉंट चुनें (App + पेशी पर्ची + क्लाइंट पोर्टल — हर जगह लागू):</label>
+      <label style="margin-top:12px;">10 प्रोफ़ेशनल फॉंट चुनें (ऐप, पेशी पर्ची व क्लाइंट पोर्टल हेतु):</label>
       <div class="font-picker-grid" id="settingsFontGrid">
-        <button type="button" class="font-opt-btn" data-font="royal_serif" onclick="setAppFont('royal_serif')" style="font-family:'Noto Serif Devanagari','Cinzel',serif !important;"><span class="font-opt-name">1. Royal Judicial Serif</span><span class="font-opt-sample">राजवर्धन • सुप्रीम कोर्ट सेरिफ़</span></button>
-        <button type="button" class="font-opt-btn" data-font="tiro_court" onclick="setAppFont('tiro_court')" style="font-family:'Tiro Devanagari Hindi','Playfair Display',serif !important;"><span class="font-opt-name">2. Tiro Heritage Court</span><span class="font-opt-sample">राजवर्धन • शाही न्यायिक गज़ट</span></button>
-        <button type="button" class="font-opt-btn" data-font="rozha_imperial" onclick="setAppFont('rozha_imperial')" style="font-family:'Rozha One','Cormorant Garamond',serif !important;"><span class="font-opt-name">3. Rozha Imperial</span><span class="font-opt-sample">राजवर्धन • शाही हाईकोर्ट</span></button>
-        <button type="button" class="font-opt-btn" data-font="mukta_executive" onclick="setAppFont('mukta_executive')" style="font-family:'Mukta','Plus Jakarta Sans',sans-serif !important;"><span class="font-opt-name">4. Mukta Executive</span><span class="font-opt-sample">राजवर्धन • क्रिस्टल मॉडर्न</span></button>
-        <button type="button" class="font-opt-btn" data-font="hind_chambers" onclick="setAppFont('hind_chambers')" style="font-family:'Hind','Sora',sans-serif !important;"><span class="font-opt-name">5. Hind Sovereign</span><span class="font-opt-sample">राजवर्धन • चैंबर प्रोफ़ेशनल</span></button>
-        <button type="button" class="font-opt-btn" data-font="rajdhani_pro" onclick="setAppFont('rajdhani_pro')" style="font-family:'Rajdhani','Noto Sans Devanagari',sans-serif !important;"><span class="font-opt-name">6. Rajdhani Precision</span><span class="font-opt-sample">राजवर्धन • शार्प जियोमेट्रिक</span></button>
-        <button type="button" class="font-opt-btn" data-font="gotu_palace" onclick="setAppFont('gotu_palace')" style="font-family:'Gotu','Cormorant Garamond',serif !important;"><span class="font-opt-name">7. Gotu Palace Silk</span><span class="font-opt-sample">राजवर्धन • स्लिम रॉयल शैली</span></button>
-        <button type="button" class="font-opt-btn" data-font="laila_regal" onclick="setAppFont('laila_regal')" style="font-family:'Laila','Lora',serif !important;"><span class="font-opt-name">8. Laila Regal</span><span class="font-opt-sample">राजवर्धन • क्लासिक कर्व सेरिफ़</span></button>
-        <button type="button" class="font-opt-btn" data-font="khand_swiss" onclick="setAppFont('khand_swiss')" style="font-family:'Khand','Space Grotesk',sans-serif !important;"><span class="font-opt-name">9. Khand Swiss Pro</span><span class="font-opt-sample">राजवर्धन • टॉल स्विज़ प्रो</span></button>
-        <button type="button" class="font-opt-btn" data-font="noto_crystal" onclick="setAppFont('noto_crystal')" style="font-family:'Noto Sans Devanagari','Poppins',sans-serif !important;"><span class="font-opt-name">10. Noto Crystal Clean</span><span class="font-opt-sample">राजवर्धन • अल्ट्रा-क्लियर</span></button>
+        <button type="button" class="font-opt-btn" data-font="royal_serif" onclick="setAppFont('royal_serif')" style="font-family:'Noto Serif Devanagari','Cinzel',serif !important;"><span class="font-opt-name">1. Judicial Serif</span><span class="font-opt-sample">न्यायालय मानक सेरिफ़</span></button>
+        <button type="button" class="font-opt-btn" data-font="tiro_court" onclick="setAppFont('tiro_court')" style="font-family:'Tiro Devanagari Hindi','Playfair Display',serif !important;"><span class="font-opt-name">2. Tiro Gazette</span><span class="font-opt-sample">आधिकारिक गज़ट शैली</span></button>
+        <button type="button" class="font-opt-btn" data-font="rozha_imperial" onclick="setAppFont('rozha_imperial')" style="font-family:'Rozha One','Cormorant Garamond',serif !important;"><span class="font-opt-name">3. High Court Classic</span><span class="font-opt-sample">उच्च न्यायालय शीर्षक</span></button>
+        <button type="button" class="font-opt-btn" data-font="mukta_executive" onclick="setAppFont('mukta_executive')" style="font-family:'Mukta','Plus Jakarta Sans',sans-serif !important;"><span class="font-opt-name">4. Mukta Executive</span><span class="font-opt-sample">आधुनिक स्पष्ट अक्षर</span></button>
+        <button type="button" class="font-opt-btn" data-font="hind_chambers" onclick="setAppFont('hind_chambers')" style="font-family:'Hind','Sora',sans-serif !important;"><span class="font-opt-name">5. Hind Chambers</span><span class="font-opt-sample">चैंबर प्रोफ़ेशनल</span></button>
+        <button type="button" class="font-opt-btn" data-font="rajdhani_pro" onclick="setAppFont('rajdhani_pro')" style="font-family:'Rajdhani','Noto Sans Devanagari',sans-serif !important;"><span class="font-opt-name">6. Rajdhani Precision</span><span class="font-opt-sample">सटीक ज्यामितीय शैली</span></button>
+        <button type="button" class="font-opt-btn" data-font="gotu_palace" onclick="setAppFont('gotu_palace')" style="font-family:'Gotu','Cormorant Garamond',serif !important;"><span class="font-opt-name">7. Gotu Formal</span><span class="font-opt-sample">औपचारिक देवनागरी</span></button>
+        <button type="button" class="font-opt-btn" data-font="laila_regal" onclick="setAppFont('laila_regal')" style="font-family:'Laila','Lora',serif !important;"><span class="font-opt-name">8. Laila Classic</span><span class="font-opt-sample">क्लासिक दस्तावेज़ शैली</span></button>
+        <button type="button" class="font-opt-btn" data-font="khand_swiss" onclick="setAppFont('khand_swiss')" style="font-family:'Khand','Space Grotesk',sans-serif !important;"><span class="font-opt-name">9. Khand Condensed</span><span class="font-opt-sample">स्पष्ट संक्षिप्त शीर्षक</span></button>
+        <button type="button" class="font-opt-btn" data-font="noto_crystal" onclick="setAppFont('noto_crystal')" style="font-family:'Noto Sans Devanagari','Poppins',sans-serif !important;"><span class="font-opt-name">10. Noto Standard</span><span class="font-opt-sample">यूनिकोड मानक स्पष्ट</span></button>
       </div>
       <label class="privacy-toggle-row" style="background:var(--primary-soft); border-color:var(--border-strong); color:var(--text-strong); margin-top:10px; margin-bottom:0;">
         <input type="checkbox" id="smartTypingToggle" checked onchange="toggleSmartTypingSetting(this.checked)" />
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v50.0 Sovereign-Crystal-Pro</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v51.0 Legal Chambers Pro</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -1000,26 +1047,26 @@
       <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0 0 19 2 2 0 0 0 2-2 1.8 1.8 0 0 0-.45-1.2 1.8 1.8 0 0 1 1.35-3h2.1A4.5 4.5 0 0 0 21.5 11C21.5 6.2 17.2 2.5 12 2.5z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="11.5" cy="7.5" r="1"/><circle cx="16" cy="9.5" r="1"/></svg> Choose App Theme</h2>
       <button class="btn btn-soft btn-sm" onclick="closeModal('themeModal')"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg></button>
     </div>
-    <p class="sub-note">5 क्यूट पेस्टल क्रिस्टल ग्लास थीम्स (Ivory Pearl + 4 नई सुंदर लाइट ग्लास थीम्स):</p>
+    <p class="sub-note">5 प्रोफ़ेशनल चैंबर थीम्स (स्पष्ट, सौम्य व आधिकारिक लेआउट):</p>
     <div class="theme-grid" id="modalThemeGrid">
-      <button type="button" class="theme-swatch" data-theme="quantum" onclick="setTheme('quantum');"><span class="swatch-dot" style="background:linear-gradient(135deg,#FBD9C0,#D8D1FB,#6366F1);"></span>Ivory Pearl</button>
-      <button type="button" class="theme-swatch" data-theme="arctic" onclick="setTheme('arctic');"><span class="swatch-dot" style="background:linear-gradient(135deg,#FDE2EE,#E7DDFC,#EC4899);"></span>Rose Quartz</button>
-      <button type="button" class="theme-swatch" data-theme="champagne" onclick="setTheme('champagne');"><span class="swatch-dot" style="background:linear-gradient(135deg,#D9F7ED,#FDF2D8,#10B981);"></span>Mint Sorbet</button>
-      <button type="button" class="theme-swatch" data-theme="midnight" onclick="setTheme('midnight');"><span class="swatch-dot" style="background:linear-gradient(135deg,#D9EEFF,#DEE5FF,#38BDF8);"></span>Sky Macaron</button>
-      <button type="button" class="theme-swatch" data-theme="nebula" onclick="setTheme('nebula');"><span class="swatch-dot" style="background:linear-gradient(135deg,#FDE8D7,#FCE3EE,#F97316);"></span>Peach Blossom</button>
+      <button type="button" class="theme-swatch" data-theme="quantum" onclick="setTheme('quantum');"><span class="swatch-dot" style="background:linear-gradient(135deg,#FBD9C0,#D8D1FB,#6366F1);"></span>Classic Ivory</button>
+      <button type="button" class="theme-swatch" data-theme="arctic" onclick="setTheme('arctic');"><span class="swatch-dot" style="background:linear-gradient(135deg,#FDE2EE,#E7DDFC,#EC4899);"></span>Burgundy Tint</button>
+      <button type="button" class="theme-swatch" data-theme="champagne" onclick="setTheme('champagne');"><span class="swatch-dot" style="background:linear-gradient(135deg,#D9F7ED,#FDF2D8,#10B981);"></span>Sage Parchment</button>
+      <button type="button" class="theme-swatch" data-theme="midnight" onclick="setTheme('midnight');"><span class="swatch-dot" style="background:linear-gradient(135deg,#D9EEFF,#DEE5FF,#38BDF8);"></span>Courtroom Blue</button>
+      <button type="button" class="theme-swatch" data-theme="nebula" onclick="setTheme('nebula');"><span class="swatch-dot" style="background:linear-gradient(135deg,#FDE8D7,#FCE3EE,#F97316);"></span>Warm Sandstone</button>
     </div>
-    <label style="margin-top:8px;">✨ 10 बिल्कुल अलग डिज़ाइनर फॉंट (ऐप + पेशी पर्ची + क्लाइंट पोर्टल):</label>
+    <label style="margin-top:8px;">10 प्रोफ़ेशनल फॉंट (ऐप, पेशी पर्ची व क्लाइंट पोर्टल हेतु):</label>
     <div class="font-picker-grid" id="modalFontGrid">
-        <button type="button" class="font-opt-btn" data-font="royal_serif" onclick="setAppFont('royal_serif')" style="font-family:'Noto Serif Devanagari','Cinzel',serif !important;"><span class="font-opt-name">1. Royal Judicial Serif</span><span class="font-opt-sample">राजवर्धन • सुप्रीम कोर्ट सेरिफ़</span></button>
-        <button type="button" class="font-opt-btn" data-font="tiro_court" onclick="setAppFont('tiro_court')" style="font-family:'Tiro Devanagari Hindi','Playfair Display',serif !important;"><span class="font-opt-name">2. Tiro Heritage Court</span><span class="font-opt-sample">राजवर्धन • शाही न्यायिक गज़ट</span></button>
-        <button type="button" class="font-opt-btn" data-font="rozha_imperial" onclick="setAppFont('rozha_imperial')" style="font-family:'Rozha One','Cormorant Garamond',serif !important;"><span class="font-opt-name">3. Rozha Imperial</span><span class="font-opt-sample">राजवर्धन • शाही हाईकोर्ट</span></button>
-        <button type="button" class="font-opt-btn" data-font="mukta_executive" onclick="setAppFont('mukta_executive')" style="font-family:'Mukta','Plus Jakarta Sans',sans-serif !important;"><span class="font-opt-name">4. Mukta Executive</span><span class="font-opt-sample">राजवर्धन • क्रिस्टल मॉडर्न</span></button>
-        <button type="button" class="font-opt-btn" data-font="hind_chambers" onclick="setAppFont('hind_chambers')" style="font-family:'Hind','Sora',sans-serif !important;"><span class="font-opt-name">5. Hind Sovereign</span><span class="font-opt-sample">राजवर्धन • चैंबर प्रोफ़ेशनल</span></button>
-        <button type="button" class="font-opt-btn" data-font="rajdhani_pro" onclick="setAppFont('rajdhani_pro')" style="font-family:'Rajdhani','Noto Sans Devanagari',sans-serif !important;"><span class="font-opt-name">6. Rajdhani Precision</span><span class="font-opt-sample">राजवर्धन • शार्प जियोमेट्रिक</span></button>
-        <button type="button" class="font-opt-btn" data-font="gotu_palace" onclick="setAppFont('gotu_palace')" style="font-family:'Gotu','Cormorant Garamond',serif !important;"><span class="font-opt-name">7. Gotu Palace Silk</span><span class="font-opt-sample">राजवर्धन • स्लिम रॉयल शैली</span></button>
-        <button type="button" class="font-opt-btn" data-font="laila_regal" onclick="setAppFont('laila_regal')" style="font-family:'Laila','Lora',serif !important;"><span class="font-opt-name">8. Laila Regal</span><span class="font-opt-sample">राजवर्धन • क्लासिक कर्व सेरिफ़</span></button>
-        <button type="button" class="font-opt-btn" data-font="khand_swiss" onclick="setAppFont('khand_swiss')" style="font-family:'Khand','Space Grotesk',sans-serif !important;"><span class="font-opt-name">9. Khand Swiss Pro</span><span class="font-opt-sample">राजवर्धन • टॉल स्विज़ प्रो</span></button>
-        <button type="button" class="font-opt-btn" data-font="noto_crystal" onclick="setAppFont('noto_crystal')" style="font-family:'Noto Sans Devanagari','Poppins',sans-serif !important;"><span class="font-opt-name">10. Noto Crystal Clean</span><span class="font-opt-sample">राजवर्धन • अल्ट्रा-क्लियर</span></button>
+        <button type="button" class="font-opt-btn" data-font="royal_serif" onclick="setAppFont('royal_serif')" style="font-family:'Noto Serif Devanagari','Cinzel',serif !important;"><span class="font-opt-name">1. Judicial Serif</span><span class="font-opt-sample">न्यायालय मानक सेरिफ़</span></button>
+        <button type="button" class="font-opt-btn" data-font="tiro_court" onclick="setAppFont('tiro_court')" style="font-family:'Tiro Devanagari Hindi','Playfair Display',serif !important;"><span class="font-opt-name">2. Tiro Gazette</span><span class="font-opt-sample">आधिकारिक गज़ट शैली</span></button>
+        <button type="button" class="font-opt-btn" data-font="rozha_imperial" onclick="setAppFont('rozha_imperial')" style="font-family:'Rozha One','Cormorant Garamond',serif !important;"><span class="font-opt-name">3. High Court Classic</span><span class="font-opt-sample">उच्च न्यायालय शीर्षक</span></button>
+        <button type="button" class="font-opt-btn" data-font="mukta_executive" onclick="setAppFont('mukta_executive')" style="font-family:'Mukta','Plus Jakarta Sans',sans-serif !important;"><span class="font-opt-name">4. Mukta Executive</span><span class="font-opt-sample">आधुनिक स्पष्ट अक्षर</span></button>
+        <button type="button" class="font-opt-btn" data-font="hind_chambers" onclick="setAppFont('hind_chambers')" style="font-family:'Hind','Sora',sans-serif !important;"><span class="font-opt-name">5. Hind Chambers</span><span class="font-opt-sample">चैंबर प्रोफ़ेशनल</span></button>
+        <button type="button" class="font-opt-btn" data-font="rajdhani_pro" onclick="setAppFont('rajdhani_pro')" style="font-family:'Rajdhani','Noto Sans Devanagari',sans-serif !important;"><span class="font-opt-name">6. Rajdhani Precision</span><span class="font-opt-sample">सटीक ज्यामितीय शैली</span></button>
+        <button type="button" class="font-opt-btn" data-font="gotu_palace" onclick="setAppFont('gotu_palace')" style="font-family:'Gotu','Cormorant Garamond',serif !important;"><span class="font-opt-name">7. Gotu Formal</span><span class="font-opt-sample">औपचारिक देवनागरी</span></button>
+        <button type="button" class="font-opt-btn" data-font="laila_regal" onclick="setAppFont('laila_regal')" style="font-family:'Laila','Lora',serif !important;"><span class="font-opt-name">8. Laila Classic</span><span class="font-opt-sample">क्लासिक दस्तावेज़ शैली</span></button>
+        <button type="button" class="font-opt-btn" data-font="khand_swiss" onclick="setAppFont('khand_swiss')" style="font-family:'Khand','Space Grotesk',sans-serif !important;"><span class="font-opt-name">9. Khand Condensed</span><span class="font-opt-sample">स्पष्ट संक्षिप्त शीर्षक</span></button>
+        <button type="button" class="font-opt-btn" data-font="noto_crystal" onclick="setAppFont('noto_crystal')" style="font-family:'Noto Sans Devanagari','Poppins',sans-serif !important;"><span class="font-opt-name">10. Noto Standard</span><span class="font-opt-sample">यूनिकोड मानक स्पष्ट</span></button>
       </div>
   </div>
 </div>
@@ -1032,10 +1079,10 @@
       <button class="btn btn-soft btn-sm" onclick="closeModal('visitingCardModal')"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg> Close</button>
     </div>
     <div class="vc-switcher" id="vcSwitcher">
-      <button type="button" class="vc-tab active" data-vc="1" onclick="selectVisitingCard(1)">Royal Ivory</button>
-      <button type="button" class="vc-tab" data-vc="2" onclick="selectVisitingCard(2)">Obsidian</button>
-      <button type="button" class="vc-tab" data-vc="3" onclick="selectVisitingCard(3)">Emerald</button>
-      <button type="button" class="vc-tab" data-vc="4" onclick="selectVisitingCard(4)">Swiss Pro</button>
+      <button type="button" class="vc-tab active" data-vc="1" onclick="selectVisitingCard(1)">Chambers Ivory</button>
+      <button type="button" class="vc-tab" data-vc="2" onclick="selectVisitingCard(2)">Executive Slate</button>
+      <button type="button" class="vc-tab" data-vc="3" onclick="selectVisitingCard(3)">Judicial Emerald</button>
+      <button type="button" class="vc-tab" data-vc="4" onclick="selectVisitingCard(4)">Corporate Minimal</button>
     </div>
     <div class="vc-stage" id="vcStage" onclick="flipVisitingCard()">
       <div class="vc-flipper" id="visitingCardPreview"></div>
@@ -1200,7 +1247,7 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v50</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v51</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -1209,7 +1256,7 @@
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Local + Gemini Pro Engine v50: ON</span>
+      <span id="aiBrainBadge">⚡ Local + Cloud AI Engine v51: Active</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -1229,7 +1276,7 @@
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendFromSheet();}"></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn" onclick="sendFromSheet()">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v50 तैयार है (Offline Senior Engine + Cloud AI).</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v51 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
     </div>
   </div>
 </div>
@@ -1860,85 +1907,79 @@
   </div>
 </div>
 
-<!-- ==================== v47 8K 3D EMBOSSED CRYSTAL-GLASS PESHI PARCHI STUDIO (5 LIGHT THEMES • 6 FONTS • 100% ROUNDED!) ==================== -->
+<!-- ==================== v51 3D EMBOSSED HIGH-CLARITY PROFESSIONAL PESHI PARCHI STUDIO ==================== -->
 <div class="modal-bg no-print" id="peshiParchiModal">
   <div class="modal-box" style="max-height:95vh;">
     <div class="card-head">
-      <h2>💎 8K 3D इम्बोस कांच पेशी पर्ची <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('peshi_parchi')" title="यह क्या है?">!</button></h2>
-      <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('peshiParchiModal')">✕ Close</button>
+      <h2>⚖️ 3D एम्बॉस्ड आधिकारिक पेशी पर्ची <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('peshi_parchi')" title="यह क्या है?">!</button></h2>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('peshiParchiModal')">✕ बंद करें</button>
     </div>
     <p id="ppCaseTitle" style="font-weight:800; margin:0 0 8px 0; color:var(--text-strong);"></p>
 
-    <!-- 5 LIGHT CRYSTAL-GLASS THEMES + 6 SPECIAL FONTS + 4K/8K QUALITY STUDIO -->
     <div class="pp-studio-box">
       <div class="pp-studio-lbl">
-        <span>💎 5 असली पारदर्शी कांच थीम्स (0% लहरें • शीशे पर लिखा हुआ असली ग्लास इफ़ेक्ट • 5 अलग रॉयल लेआउट)</span>
-        <span id="ppActiveThemeName" style="color:var(--ok);">💎 शुद्ध क्लियर कांच</span>
+        <span>5 आधिकारिक 3D उभरे हुए (Embossed) प्रोफ़ेशनल डिज़ाइन</span>
+        <span id="ppActiveThemeName" style="color:var(--ok);">सुप्रीम कोर्ट एम्बॉस</span>
       </div>
       <div class="pp-theme-rail" id="ppThemeRail">
-        <button type="button" class="pp-theme-pill active" data-pt="pure_crystal" onclick="setParchiTheme('pure_crystal')">
-          <span class="pp-theme-orb" style="background:linear-gradient(135deg,#FFFFFF,#E2E8F0,#CBD5E1);"></span>शुद्ध क्लियर<br>कांच
+        <button type="button" class="pp-theme-pill active" data-pt="supreme_emboss" onclick="setParchiTheme('supreme_emboss')">
+          <span class="pp-theme-orb" style="background:linear-gradient(135deg,#FCFBF7,#D9C59A,#1B365D);"></span>सुप्रीम<br>एम्बॉस
         </button>
-        <button type="button" class="pp-theme-pill" data-pt="ivory_champagne" onclick="setParchiTheme('ivory_champagne')">
-          <span class="pp-theme-orb" style="background:linear-gradient(135deg,#FFFDF7,#FDEEC8,#D6B067);"></span>शाही आइवरी<br>कांच
+        <button type="button" class="pp-theme-pill" data-pt="executive_charcoal" onclick="setParchiTheme('executive_charcoal')">
+          <span class="pp-theme-orb" style="background:linear-gradient(135deg,#F1F5F9,#94A3B8,#1E293B);"></span>प्लैटिनम<br>स्लेट 3D
         </button>
-        <button type="button" class="pp-theme-pill" data-pt="sapphire_mist" onclick="setParchiTheme('sapphire_mist')">
-          <span class="pp-theme-orb" style="background:linear-gradient(135deg,#FFFFFF,#DBEAFE,#60A5FA);"></span>सफायर क्रिस्टल<br>कांच
+        <button type="button" class="pp-theme-pill" data-pt="heritage_gold" onclick="setParchiTheme('heritage_gold')">
+          <span class="pp-theme-orb" style="background:linear-gradient(135deg,#FDF8EE,#DFC07A,#7C4D12);"></span>हाईकोर्ट<br>गज़ट 3D
         </button>
-        <button type="button" class="pp-theme-pill" data-pt="emerald_glass" onclick="setParchiTheme('emerald_glass')">
-          <span class="pp-theme-orb" style="background:linear-gradient(135deg,#FFFFFF,#D1FAE5,#34D399);"></span>जेड क्रिस्टल<br>कांच
+        <button type="button" class="pp-theme-pill" data-pt="chambers_emerald" onclick="setParchiTheme('chambers_emerald')">
+          <span class="pp-theme-orb" style="background:linear-gradient(135deg,#F4FBF8,#6EE7B7,#064E3B);"></span>चैंबर<br>एमरल्ड 3D
         </button>
-        <button type="button" class="pp-theme-pill" data-pt="rose_alabaster" onclick="setParchiTheme('rose_alabaster')">
-          <span class="pp-theme-orb" style="background:linear-gradient(135deg,#FFFFFF,#FCE7F3,#F472B6);"></span>रोज़ क्वार्ट्ज़<br>कांच
+        <button type="button" class="pp-theme-pill" data-pt="minimal_swiss" onclick="setParchiTheme('minimal_swiss')">
+          <span class="pp-theme-orb" style="background:linear-gradient(135deg,#FFFFFF,#BFDBFE,#1D4ED8);"></span>मिनिमल<br>कोबाल्ट 3D
         </button>
       </div>
 
       <div class="pp-studio-lbl" style="margin-top:2px;">
-        <span>🖋 5 रियलिस्टिक रॉयल फॉंट्स (हर थीम का अपना अलग रॉयल लेआउट व फॉंट)</span>
+        <span>5 आधिकारिक कानूनी फॉंट्स (उच्च पठनीयता)</span>
       </div>
       <div class="pp-font-rail" id="ppFontRail">
-        <button type="button" class="pp-font-pill active" data-pf="royal_judicial" onclick="setParchiFont('royal_judicial')" style="font-family:'Noto Serif Devanagari','Cinzel',serif !important;">👑 शाही न्याय</button>
-        <button type="button" class="pp-font-pill" data-pf="heritage_serif" onclick="setParchiFont('heritage_serif')" style="font-family:'Tiro Devanagari Hindi','Playfair Display',serif !important;">📜 हेरीटेज कोर्ट</button>
-        <button type="button" class="pp-font-pill" data-pf="palace_silk" onclick="setParchiFont('palace_silk')" style="font-family:'Gotu','Cormorant Garamond',serif !important;">🏛 पैलेस सिल्क</button>
-        <button type="button" class="pp-font-pill" data-pf="apple_crystal" onclick="setParchiFont('apple_crystal')" style="font-family:'Mukta','Plus Jakarta Sans',sans-serif !important;">✨ क्रिस्टल प्रो</button>
-        <button type="button" class="pp-font-pill" data-pf="swiss_exec" onclick="setParchiFont('swiss_exec')" style="font-family:'Hind','Sora',sans-serif !important;">⚡ स्विस एग्ज़ेक्यूटिव</button>
+        <button type="button" class="pp-font-pill active" data-pf="judicial_serif" onclick="setParchiFont('judicial_serif')" style="font-family:'Noto Serif Devanagari','Cinzel',serif !important;">न्यायिक सेरिफ़</button>
+        <button type="button" class="pp-font-pill" data-pf="gazette_classic" onclick="setParchiFont('gazette_classic')" style="font-family:'Tiro Devanagari Hindi','Playfair Display',serif !important;">गज़ट क्लासिक</button>
+        <button type="button" class="pp-font-pill" data-pf="formal_devanagari" onclick="setParchiFont('formal_devanagari')" style="font-family:'Noto Sans Devanagari','Lora',serif !important;">औपचारिक मानक</button>
+        <button type="button" class="pp-font-pill" data-pf="executive_sans" onclick="setParchiFont('executive_sans')" style="font-family:'Mukta','Plus Jakarta Sans',sans-serif !important;">एग्ज़ेक्यूटिव मॉडर्न</button>
+        <button type="button" class="pp-font-pill" data-pf="precision_pro" onclick="setParchiFont('precision_pro')" style="font-family:'Hind','Sora',sans-serif !important;">प्रिसिजन प्रो</button>
       </div>
 
       <div class="pp-res-bar">
-        <button type="button" class="pp-res-btn active" id="ppResHdBtn" onclick="setParchiQuality('hd')">⚡ WhatsApp Crystal HD (जीरो-लैग)</button>
-        <button type="button" class="pp-res-btn" id="ppRes4kBtn" onclick="setParchiQuality('4k')">💎 Print Master 4K (दस्तावेज़/प्रिंट)</button>
+        <button type="button" class="pp-res-btn active" id="ppResHdBtn" onclick="setParchiQuality('hd')">⚡ Instant HD</button>
+        <button type="button" class="pp-res-btn" id="ppRes4kBtn" onclick="setParchiQuality('4k')">📄 Print 4K</button>
+        <button type="button" class="pp-res-btn" id="ppRes8kBtn" onclick="setParchiQuality('8k')">🏆 Ultra 8K</button>
       </div>
     </div>
 
-    <!-- INDIVIDUAL CLIENT TABS (Client A | Client B | Client C) -->
     <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px; flex-wrap:wrap;">
       <span style="font-size:0.80rem; font-weight:800; color:var(--muted);">किस क्लाइंट को भेजनी है? अलग-अलग टैब चुनें (<span id="ppProgressBadge">0/0</span>):</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.72rem;" onclick="resetPeshiParchiSentForCase()">↻ रीसेट</button>
-        <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.72rem;" onclick="openEditFromPeshiParchi()">Edit</button>
+        <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.72rem;" onclick="openEditFromPeshiParchi()">संपादित करें</button>
       </div>
     </div>
     <div class="pp-client-tabs-rail" id="ppClientTabsRail"></div>
-
-    <!-- ACTIVE CLIENT 1-CLICK SEND PANEL (ONLY PESHI PARCHI — ZERO TEXT MESSAGE!) -->
     <div class="pp-active-client-panel" id="ppActiveClientPanel"></div>
 
-    <!-- FEATHERWEIGHT INSTANT LIVE CRYSTAL-GLASS CANVAS (ZERO HANG ON ANY PHONE!) -->
     <div class="pp-live-stage">
       <canvas id="ppLiveCanvas" width="900" height="1200"></canvas>
-      <span class="pp-render-chip" id="ppRenderChip">⚡ Instant Crystal</span>
+      <span class="pp-render-chip" id="ppRenderChip">⚡ Instant 3D</span>
     </div>
-    <div id="ppQualityBadgeLine" style="text-align:center; font-size:0.73rem; font-weight:800; color:var(--primary); margin:-4px 0 9px;">⚡ WhatsApp Crystal HD (1500×2000) — हर मोबाइल पर तुरंत खुलती है और WhatsApp पर 100% चमकदार दिखती है</div>
+    <div id="ppQualityBadgeLine" style="text-align:center; font-size:0.73rem; font-weight:800; color:var(--primary); margin:-4px 0 9px;">⚡ Instant HD (1500×2000 PNG) — हर फोन पर तुरंत खुलती है व WhatsApp पर स्पष्ट दिखती है</div>
 
-    <!-- QUICK UTILITIES -->
     <div class="row" style="margin-bottom:10px;">
       <button type="button" class="btn btn-outline btn-sm" onclick="pushDigitalPeshiParchiToPortals()">🔔 पोर्टल पर पुश</button>
-      <button type="button" class="btn btn-primary btn-sm" onclick="downloadPeshiParchiPNG()">💎 8K PNG सेव</button>
+      <button type="button" class="btn btn-primary btn-sm" onclick="downloadPeshiParchiPNG()">📥 HD/8K PNG सेव</button>
       <button type="button" class="btn btn-soft btn-sm" onclick="copyPeshiParchiImageToClipboard()">📋 फोटो कॉपी</button>
     </div>
-    <button type="button" class="btn btn-primary btn-full btn-sm" id="ppWebhookApiBtn" style="display:none; margin-bottom:10px;" onclick="broadcastPeshiParchiViaWebhook()">⚡ WhatsApp API से सभी क्लाइंट्स को ऑटो-सेंड</button>
+    <button type="button" class="btn btn-primary btn-full btn-sm" id="ppWebhookApiBtn" style="display:none; margin-bottom:10px;" onclick="broadcastPeshiParchiViaWebhook()">⚡ WhatsApp API से सभी क्लाइंट्स को भेजें</button>
 
-    <!-- INLINE QUICK-ADD CLIENT NUMBER -->
     <div class="pp-quick-add-bar">
       <input type="text" id="ppQuickName" class="smart-type" placeholder="नया क्लाइंट (जैसे: नकुल)" style="flex:1.1;" />
       <input type="tel" id="ppQuickPhone" placeholder="WhatsApp 98XXXXXXXX" style="flex:1;" onkeydown="if(event.key==='Enter') quickAddClientInParchiModal()" />
@@ -2449,7 +2490,7 @@
       <div class="qj-grid">
         <button type="button" class="qj-btn" onclick="quickJumpTo('stats_4sec')">📊 Statistics</button>
         <button type="button" class="qj-btn" onclick="quickJumpTo('leads')">🤝 परामर्श लीड्स</button>
-        <button type="button" class="qj-btn" onclick="quickJumpTo('victory')">🏆 गौरव बोर्ड</button>
+        <button type="button" class="qj-btn" onclick="quickJumpTo('victory')">⚖️ निस्तारण रिकॉर्ड</button>
         <button type="button" class="qj-btn" onclick="quickJumpTo('drive_backup')">☁ Drive बैकअप</button>
         <button type="button" class="qj-btn" onclick="quickJumpTo('assoc_mgr')">👥 50+ सहयोगी</button>
         <button type="button" class="qj-btn" onclick="quickJumpTo('themes_fonts')">🎨 थीम व 10 फॉंट</button>
@@ -2523,6 +2564,6 @@
   <button onclick="openTab('settings', this)"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
 </nav>
 
-<script src="app.js?v=50"></script>
+<script src="app.js?v=51"></script>
 </body>
 </html>
