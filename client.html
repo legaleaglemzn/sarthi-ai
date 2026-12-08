@@ -10,40 +10,8 @@
 <link rel="icon" type="image/png" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-192.png" />
 <script>
-// CRITICAL PWA FIX: Bake the EXACT case URL (?g=...&u=...&c=...#k=...) directly into the dynamic manifest start_url!
-// This guarantees that installing the app on Android/Chrome/iOS ALWAYS launches straight into the client's case!
-(function injectDynamicCaseManifest() {
-  try {
-    var hasParams = (location.search.indexOf('g=') !== -1 || location.search.indexOf('p=') !== -1 || location.hash.indexOf('#snap=') === 0);
-    if (!hasParams) return;
-    var baseHref = new URL('./', location.href).href;
-    var icon192 = new URL('icon-192.png', location.href).href;
-    var icon512 = new URL('icon-512.png', location.href).href;
-    var qs = new URLSearchParams(location.search);
-    var cid = qs.get('p') || qs.get('g') || 'portal';
-    var dynManifest = {
-      id: baseHref + 'client.html?case=' + cid,
-      name: 'Rajvardhan & Associates — Case Portal',
-      short_name: 'Case Portal',
-      description: 'Authorized Live Case Tracker — Rajvardhan And Associates',
-      start_url: location.href,
-      scope: baseHref,
-      display: 'standalone',
-      orientation: 'portrait',
-      background_color: '#F3F7FD',
-      theme_color: '#FFFFFF',
-      lang: 'hi-IN',
-      icons: [
-        { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-        { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
-      ]
-    };
-    var linkEl = document.getElementById('clientManifestLink');
-    if (linkEl) {
-      linkEl.setAttribute('href', 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(dynManifest)));
-    }
-  } catch (e) {}
-})();
+// v54 PWA INSTALL FIX: Keep real HTTPS client-manifest.json active so Chrome Android ALWAYS shows native Install.
+// Quad-Layer Session Vault automatically restores the exact case on launch!
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1267,6 +1235,18 @@
     background: linear-gradient(155deg, rgba(255,255,255,0.66), rgba(253,242,248,0.46), rgba(255,249,252,0.62)) !important;
   }
 
+
+/* v54 ZERO-BLINK SMOOTH PERFORMANCE OVERRIDE (KEEPS ANIMATIONS, REMOVES GPU FLICKER!) */
+#sharpStarCanvas { opacity: 0.45 !important; transform: translateZ(0); }
+.card, .hero-card, .metric-pod, .fee-card, .rsvp-card, .cmsg, .install-bar, .bottom-dock, .modal-card {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
+}
+.top-bar, .sticky-head { backdrop-filter: blur(8px) !important; -webkit-backdrop-filter: blur(8px) !important; }
+.aurora-blob { filter: none !important; opacity: 0.48 !important; }
 </style>
 </head>
 <body>
@@ -1363,6 +1343,8 @@
 (function startUltraCrystalCanvas() {
   const canvas = document.getElementById('sharpStarCanvas');
   if (!canvas) return;
+  const _lowMem = Number(navigator.deviceMemory || 4) <= 4 || Number(navigator.hardwareConcurrency || 4) <= 4;
+  if (_lowMem) { canvas.style.display = 'none'; return; }
   const ctx = canvas.getContext('2d', { alpha: true });
   let W = 0, H = 0, dpr = 1;
 
@@ -1664,7 +1646,7 @@ function isStandaloneMode() {
   return Boolean(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true);
 }
 
-const RUNNING_PORTAL_VERSION = 50;
+const RUNNING_PORTAL_VERSION = 54;
 let _cSwReloaded = false;
 async function checkForSilentAppUpdate(isResume = false) {
   if (_cSwReloaded || !navigator.onLine) return;
@@ -1675,6 +1657,9 @@ async function checkForSilentAppUpdate(isResume = false) {
       const m = txt.match(/const\s+APP_VERSION\s*=\s*(\d+)/);
       const serverVer = m ? Number(m[1]) : 0;
       if (serverVer > RUNNING_PORTAL_VERSION) {
+        const lastRel = Number(sessionStorage.getItem('asr_cli_sw_rel_ts') || 0);
+        if (Date.now() - lastRel < 25000) return;
+        sessionStorage.setItem('asr_cli_sw_rel_ts', String(Date.now()));
         _cSwReloaded = true;
         if ('caches' in window) {
           const keys = await caches.keys();
@@ -1696,7 +1681,10 @@ async function checkForSilentAppUpdate(isResume = false) {
 
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (_cSwReloaded) return; _cSwReloaded = true; location.reload();
+    const lastRel = Number(sessionStorage.getItem('asr_cli_sw_rel_ts') || 0);
+    if (_cSwReloaded || (Date.now() - lastRel < 25000)) return;
+    sessionStorage.setItem('asr_cli_sw_rel_ts', String(Date.now()));
+    _cSwReloaded = true; location.reload();
   });
   navigator.serviceWorker.addEventListener('message', (ev) => {
     if (ev.data && ev.data.type === 'NEW_VERSION_ACTIVATED' && Number(ev.data.version || 0) > RUNNING_PORTAL_VERSION && !_cSwReloaded) {
@@ -1710,17 +1698,51 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 setTimeout(() => checkForSilentAppUpdate(false), 1800);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) checkForSilentAppUpdate(true); });
 
+async function handleSmartClientInstallClick() {
+  if (cloudParams || portalRoot) {
+    try { await persistClientSessionVault(cloudParams, portalRoot); } catch (e) {}
+  }
+  if (deferredInstall) {
+    try {
+      deferredInstall.prompt();
+      const ch = await deferredInstall.userChoice;
+      if (ch && ch.outcome === 'accepted') {
+        const bar = document.getElementById('cInstallBar');
+        if (bar) bar.style.display = 'none';
+        deferredInstall = null;
+        reportClientTelemetry('portal_install');
+        return;
+      }
+    } catch (e) {}
+  }
+  const isIOS = /iPad|iPhone|iPod/i.test(navigator.userAgent || '');
+  const msg = isIOS
+    ? 'iPhone में इंस्टॉल करने के लिए नीचे Share (↑) बटन दबाएँ → "Add to Home Screen" चुनें → "Add" दबाएँ।'
+    : 'ऐप इंस्टॉल करने के लिए ऊपर दाईं ओर तीन बिंदु (⋮) दबाएँ → "Add to Home screen" या "Install app" पर टैप करें।';
+  const existing = document.getElementById('cInstallGuideToast');
+  if (existing) existing.remove();
+  const box = document.createElement('div');
+  box.id = 'cInstallGuideToast';
+  box.style.cssText = 'position:fixed; left:14px; right:14px; bottom:78px; max-width:520px; margin:0 auto; z-index:999; background:#0F172A; color:#FFFFFF; border:2px solid #38BDF8; border-radius:16px; padding:14px 16px; box-shadow:0 16px 36px rgba(15,23,42,0.42); font-size:0.86rem; line-height:1.5;';
+  box.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><b style="color:#7DD3FC;">📲 फोन की होम स्क्रीन पर इंस्टॉल करें</b><button type="button" onclick="this.closest('#cInstallGuideToast').remove()" style="border:none; background:rgba(255,255,255,0.16); color:#fff; border-radius:8px; padding:3px 9px; font-weight:800; cursor:pointer;">✕</button></div><div>${msg}</div>`;
+  document.body.appendChild(box);
+}
+
+function initAlwaysVisibleClientInstallBar() {
+  const bar = document.getElementById('cInstallBar');
+  const btn = document.getElementById('cInstallBtn');
+  if (!bar || !btn) return;
+  if (isStandaloneMode()) { bar.style.display = 'none'; return; }
+  bar.style.display = 'flex';
+  btn.textContent = deferredInstall ? '📲 1-टैप इंस्टॉल' : '📲 इंस्टॉल करें';
+  btn.onclick = handleSmartClientInstallClick;
+}
+
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault(); deferredInstall = e;
-  document.getElementById('cInstallBar').style.display = 'flex';
-  document.getElementById('cInstallBtn').onclick = async () => {
-    if (cloudParams || portalRoot) await persistClientSessionVault(cloudParams, portalRoot);
-    deferredInstall.prompt();
-    const ch = await deferredInstall.userChoice;
-    document.getElementById('cInstallBar').style.display = 'none';
-    if (ch && ch.outcome === 'accepted') reportClientTelemetry('portal_install');
-  };
+  initAlwaysVisibleClientInstallBar();
 });
+window.addEventListener('DOMContentLoaded', () => { setTimeout(initAlwaysVisibleClientInstallBar, 350); });
 
 window.addEventListener('appinstalled', () => {
   if (cloudParams || portalRoot) persistClientSessionVault(cloudParams, portalRoot);

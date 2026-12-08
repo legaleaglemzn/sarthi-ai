@@ -1,10 +1,10 @@
-const APP_VERSION = 53;
-const CACHE_NAME = 'asr-smart-junior-v53';
+const APP_VERSION = 54;
+const CACHE_NAME = 'asr-smart-junior-v54';
 const ASSETS = [
   './',
   './index.html',
-  './style.css?v=53',
-  './app.js?v=53',
+  './style.css?v=54',
+  './app.js?v=54',
   './manifest.json',
   './client.html',
   './client-manifest.json',
@@ -16,7 +16,7 @@ const DB_NAME = 'ASR_EJunior_Vault';
 const DB_VERSION = 3;
 
 let swTasks = [];
-let swSettings = { courtBriefTime: '17:00', reminderSound: 'bell' };
+let swSettings = { pendingAlertTime: '14:00', courtBriefTime: '17:00', reminderSound: 'bell' };
 let swNotifiedKeys = new Set();
 let swTimers = [];
 
@@ -145,11 +145,13 @@ async function checkAndScheduleReminders() {
     }
   }
 
-  if (nowMins >= 840 && nowMins <= 870 && !swNotifiedKeys.has('2pm_' + today)) {
+  const [ph, pm] = (swSettings.pendingAlertTime || '14:00').split(':').map(Number);
+  const pendMins = (Number.isFinite(ph) ? ph : 14) * 60 + (Number.isFinite(pm) ? pm : 0);
+  if (nowMins >= pendMins && nowMins <= pendMins + 30 && !swNotifiedKeys.has('pend_' + today + '_' + pendMins)) {
     const pendingCount = swTasks.filter((t) => t.status === 'pending' && t.repeat === 'once' && t.type !== 'expiry' && t.date <= today).length;
     if (pendingCount > 0) {
-      await markNotified('2pm_' + today);
-      await showTrayNotification('2:00 PM Pending Court Dates', `${pendingCount} मुकदमे की अगली तारीख भरना बाकी है।`, null, '2pm_' + today);
+      await markNotified('pend_' + today + '_' + pendMins);
+      await showTrayNotification(`${fmtTime12(swSettings.pendingAlertTime || '14:00')} Pending Court Dates`, `${pendingCount} मुकदमे की अगली तारीख भरना बाकी है।`, null, 'pend_' + today);
     }
   }
 

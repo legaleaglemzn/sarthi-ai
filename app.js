@@ -74,7 +74,10 @@ let _safeVaultMirrorTm = null;
 const _CRITICAL_VAULT_KEYS = new Set(['sarthi_v3_tasks', 'asr_v5_fees', 'asr_v5_expenses', 'asr_v8_cashbook', 'asr_v27_associates', 'asr_v18_portfolios', 'asr_v28_perm_audit', 'sarthi_v3_settings', 'asr_v7_directory', 'asr_v25_trash', 'asr_v41_leads', 'asr_v43_promises']);
 let _gdDirtySinceLastSync = false;
 
+let _asrSalesDemoActive = false;
+function isSalesDemoModeActive() { return Boolean(_asrSalesDemoActive); }
 function storeSet(k, val) {
+  if (_asrSalesDemoActive && _CRITICAL_VAULT_KEYS.has(k)) return;
   const safeKey = getScopedStoreKey(k);
   memFallback[safeKey] = val;
   try { localStorage.setItem(safeKey, JSON.stringify(val)); } catch (e) {}
@@ -94,6 +97,7 @@ function getSafeVaultMirrorKey() {
 
 async function mirrorChamberToSafeVault(silent = true) {
   try {
+    if (_asrSalesDemoActive) return false;
     if (assocSession && assocSession.isAssociate && assocSession.mode !== 'independent') return false;
     const snap = {
       savedAt: new Date().toISOString(),
@@ -204,7 +208,9 @@ if (!settings.parchiQuality || !['hd','4k','8k'].includes(settings.parchiQuality
 if (typeof settings.smartTyping !== 'boolean') settings.smartTyping = true;
 if (typeof settings.waWebhookUrl !== 'string') settings.waWebhookUrl = '';
 if (!settings.aiDepth || !['fast','pro'].includes(settings.aiDepth)) settings.aiDepth = 'pro';
-if (!settings.landConfig || typeof settings.landConfig !== 'object') settings.landConfig = { kacchaSqm: 843.09, kacchaInputVal: 843.09, kacchaInputUnit: 'sqm', puccaRatio: 3, biswaPerBigha: 20, biswansiPerBiswa: 20, gathaInches: 99 };
+if (!settings.landConfig || typeof settings.landConfig !== 'object') settings.landConfig = { district: 'मुज़फ्फरनगर / जानसठ', kacchaSqm: 843.09, kacchaInputVal: 1008.33, kacchaInputUnit: 'sqyd', puccaRatio: 3, biswaPerBigha: 20, biswansiPerBiswa: 20, gathaInches: 99 };
+if (!settings.landConfig.district) settings.landConfig.district = 'मुज़फ्फरनगर / जानसठ';
+if (!settings.pendingAlertTime) settings.pendingAlertTime = '14:00';
 if (!settings.landConfig.biswansiPerBiswa) settings.landConfig.biswansiPerBiswa = 20;
 if (!settings.landConfig.gathaInches) settings.landConfig.gathaInches = 99;
 if (!settings.visibleModules || typeof settings.visibleModules !== 'object') settings.visibleModules = {
@@ -667,7 +673,13 @@ function isDateUpdatePending(t) {
   if (!t || t.status !== 'pending' || t.repeat !== 'once' || t.type === 'expiry') return false;
   const today = todayStr(0);
   if (t.date < today) return true;
-  if (t.date === today && new Date().getHours() >= 14) return true;
+  if (t.date === today) {
+    const [ph, pm] = (settings.pendingAlertTime || '14:00').split(':').map(Number);
+    const now = new Date();
+    const nowM = now.getHours() * 60 + now.getMinutes();
+    const targetM = (Number.isFinite(ph) ? ph : 14) * 60 + (Number.isFinite(pm) ? pm : 0);
+    if (nowM >= targetM) return true;
+  }
   return false;
 }
 
@@ -1490,7 +1502,7 @@ function applyNavSnapshot(snap) {
       const btn = document.getElementById(aMap[sub]);
       if (btn) switchAccountSub(sub, btn, true);
     } else if (targetTab === 'library') {
-      const lIdx = { acts: 1, sections: 2, cal2027: 3 }[snap.libSub] || 1;
+      const lIdx = { acts: 1, sections: 2, glossary: 3, cal2027: 4 }[snap.libSub] || 1;
       const btn = document.querySelector(`#tab-library .seg-btn:nth-child(${lIdx})`);
       if (btn) switchLibrarySub(snap.libSub || 'acts', btn, true);
     }
@@ -1542,6 +1554,9 @@ function getTopmostOpenModal() {
     'caseLedgerModal',
     'courtSheetModal',
     'bareActPdfModal',
+    'feeReceiptModal',
+    'stampStudioModal',
+    'batchParchiQueueModal',
     'peshiParchiModal',
     'exitConfirmModal'
   ];
@@ -1616,7 +1631,7 @@ function stayInApp() { document.getElementById('exitConfirmModal')?.classList.re
 function confirmExitApp() { allowRealExit = true; document.getElementById('exitConfirmModal')?.classList.remove('open'); try { history.go(-2); } catch (e) {} setTimeout(() => window.close(), 150); }
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 53;
+const RUNNING_APP_VERSION = 54;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -1627,6 +1642,9 @@ async function checkForSilentAdvAppUpdate(isResume = false) {
       const m = txt.match(/const\s+APP_VERSION\s*=\s*(\d+)/);
       const serverVer = m ? Number(m[1]) : 0;
       if (serverVer > RUNNING_APP_VERSION) {
+        const lastRel = Number(sessionStorage.getItem('asr_main_sw_rel_ts') || 0);
+        if (Date.now() - lastRel < 25000) return;
+        sessionStorage.setItem('asr_main_sw_rel_ts', String(Date.now()));
         _swRefreshing = true;
         if ('caches' in window) {
           const keys = await caches.keys();
@@ -1648,7 +1666,9 @@ async function checkForSilentAdvAppUpdate(isResume = false) {
 
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (_swRefreshing) return;
+    const lastRel = Number(sessionStorage.getItem('asr_main_sw_rel_ts') || 0);
+    if (_swRefreshing || (Date.now() - lastRel < 25000)) return;
+    sessionStorage.setItem('asr_main_sw_rel_ts', String(Date.now()));
     _swRefreshing = true;
     location.reload();
   });
@@ -1682,6 +1702,8 @@ function isRunningStandalonePWA() {
 
 function updateAssocInstallUi() {
   const installed = isRunningStandalonePWA();
+  const hBtn = document.getElementById('headerInstallBtn');
+  if (hBtn) { hBtn.style.display = installed ? 'none' : 'inline-flex'; hBtn.textContent = deferredInstallPrompt ? '📲 1-टैप इंस्टॉल' : '📲 इंस्टॉल'; }
   const b1 = document.getElementById('assocBarInstallBtn');
   const b2 = document.getElementById('assocCardInstallBtn');
   if (b1) b1.style.display = installed ? 'none' : 'inline-flex';
@@ -1820,10 +1842,11 @@ async function enableAdvocateNotifications() {
 async function syncRemindersToSW() {
   try {
     await dbPut('reminders_sync', { key: 'tasks', value: tasks });
-    await dbPut('reminders_sync', { key: 'settings', value: { courtBriefTime: settings.courtBriefTime || '17:00', reminderSound: settings.reminderSound || 'bell' } });
+    const _swCfg = { pendingAlertTime: settings.pendingAlertTime || '14:00', courtBriefTime: settings.courtBriefTime || '17:00', reminderSound: settings.reminderSound || 'bell' };
+    await dbPut('reminders_sync', { key: 'settings', value: _swCfg });
     if ('serviceWorker' in navigator) {
       const reg = await navigator.serviceWorker.ready, target = reg.active || navigator.serviceWorker.controller;
-      if (target) target.postMessage({ type: 'SYNC_REMINDERS', tasks, settings: { courtBriefTime: settings.courtBriefTime || '17:00', reminderSound: settings.reminderSound || 'bell' } });
+      if (target) target.postMessage({ type: 'SYNC_REMINDERS', tasks, settings: _swCfg });
     }
   } catch (e) {}
   scheduleExactPageTimers();
@@ -1887,14 +1910,17 @@ function scheduleExactPageTimers() {
 
 function checkDueRemindersNow() {
   const now = new Date(), hhmm = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`, today = todayStr(0);
-  if (hhmm === '14:00' && !notifiedHistory['2pm_' + today]) {
+  const pendTime = settings.pendingAlertTime || '14:00';
+  if (hhmm === pendTime && !notifiedHistory['pend_' + today + '_' + pendTime]) {
     renderDashboard(); renderDemandAndQueues(); renderDiary();
     const pendingCnt = tasks.filter(isDateUpdatePending).length;
-    if (pendingCnt > 0) fireSystemNotification('2:00 PM Pending Court Dates', `${pendingCnt} मुकदमे की अगली तारीख भरना बाकी है।`, null, '2pm_' + today);
+    if (pendingCnt > 0) fireSystemNotification(`${formatTime12(pendTime)} Pending Court Dates`, `${pendingCnt} मुकदमे की अगली तारीख भरना बाकी है।`, null, 'pend_' + today + '_' + pendTime);
   }
   const briefTime = settings.courtBriefTime || '17:00';
-  if (hhmm === briefTime && !notifiedHistory['brief_' + today]) {
-    fireSystemNotification(`${formatTime12(briefTime)} Cause List`, getCourtListPlainText().slice(0, 180), null, 'brief_' + today);
+  if (hhmm === briefTime && !notifiedHistory['brief_' + today + '_' + briefTime]) {
+    const tmrwCnt = tasks.filter(t => t.status === 'pending' && t.type === 'court' && t.date === todayStr(1)).length;
+    const msg = tmrwCnt > 0 ? `कल ${tmrwCnt} मुकदमों की पेशी है — बैच पेशी पर्ची क्यू से 1-टैप में भेजें।` : getCourtListPlainText().slice(0, 180);
+    fireSystemNotification(`${formatTime12(briefTime)} कल की पेशी व बैच पर्ची`, msg, null, 'brief_' + today + '_' + briefTime);
   }
   scheduleExactPageTimers();
   try { if ('serviceWorker' in navigator && navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage({ type: 'HEARTBEAT_CHECK' }); } catch (e) {}
@@ -2421,7 +2447,7 @@ function encodeBase64Utf8(str) {
 
 let _cloudSyncQueue = Promise.resolve();
 function autoSyncToCloud(changedCaseId = null, changedClientName = null, pushEvent = null) {
-  if (!isCloudConfigured()) return;
+  if (_asrSalesDemoActive || !isCloudConfigured()) return;
   _cloudSyncQueue = _cloudSyncQueue.then(async () => {
     try {
       if (changedCaseId) {
@@ -2784,7 +2810,7 @@ async function rebuildClientShareLink() {
     const selIds = getSelectedPortfolioCaseIds(t);
     if (isCloudConfigured() && pf && pf.gistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=53&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      url = `${base}client.html?v=54&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portal (${selIds.length} मुकदमे एक जगह):</b> क्लाइंट को एक ही लिंक में अपने सभी <b>${selIds.length} चुने हुए मुकदमे</b> (तारीख, धारा, थाना, अपराध सं. व फीस सहित) लाइव दिखेंगे।</div>`;
     } else {
       const items = [];
@@ -2801,7 +2827,7 @@ async function rebuildClientShareLink() {
     const pCnt = getCasePartiesList(t).length;
     if (isCloudConfigured() && t.clientGistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=53&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      url = `${base}client.html?v=54&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>`;
     } else {
       const payload = await buildClientCaseItem(t);
@@ -2945,7 +2971,7 @@ function renderPortfolioManagerList() {
     const validCases = pf.caseIds.map(id => tasks.find(x => x.id === Number(id))).filter(Boolean);
     if (!validCases.length) return '';
     const firstId = validCases[0].id;
-    const liveUrl = pf.gistId ? `${base}client.html?v=53&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
+    const liveUrl = pf.gistId ? `${base}client.html?v=54&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
     return `<div class="item-card today" style="padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
         <b>${escapeHtml(pf.label || validCases[0].person || validCases[0].title)}</b>
@@ -4517,7 +4543,7 @@ function openGoogleCalendarDirect(title, isoDate, hhmm, repeatCode, details) {
   window.open(url, '_blank');
 }
 function openDailyCourtInGoogleCal() { openGoogleCalendarDirect('ASR Smart Junior: Review Next 7 Working Days Schedule', todayStr(0), settings.courtBriefTime || '17:00', 'daily', 'Creation Of Rajvardhan And Associates'); }
-function open2PMAlarmInGoogleCal() { openGoogleCalendarDirect('ASR Smart Junior: 2:00 PM — आज की कोर्ट तारीखें अपडेट करें', todayStr(0), '14:00', 'daily', 'आज के मुकदमों की अगली तारीख ASR Smart Junior में दर्ज करें।'); }
+function open2PMAlarmInGoogleCal() { const tm = settings.pendingAlertTime || '14:00'; openGoogleCalendarDirect(`ASR Smart Junior: ${formatTime12(tm)} — आज की कोर्ट तारीखें अपडेट करें`, todayStr(0), tm, 'daily', 'आज के मुकदमों की अगली तारीख ASR Smart Junior में दर्ज करें।'); }
 function addTaskToGoogleCal(id) { const t = tasks.find(x => x.id === id); if (!t) return; openGoogleCalendarDirect(t.title, t.date, t.time || '10:00', t.repeat, `${t.court ? 'Court: ' + t.court + ' | ' : ''}${t.person ? 'Client: ' + t.person : ''}`); }
 
 // ==================== 11. NAVIGATION, OMNI BAR & SMART SHEET ====================
@@ -4573,7 +4599,7 @@ async function forceRefreshAppCache() {
       await Promise.all(regs.map(r => r.unregister()));
     }
   } catch (e) {}
-  setTimeout(() => { location.replace(location.pathname + '?v=53&r=' + Date.now()); }, 250);
+  setTimeout(() => { location.replace(location.pathname + '?v=54&r=' + Date.now()); }, 250);
 }
 
 // SELF-HEALING CHAT SHEET UPGRADER (v51 — ZERO DOUBLE-FIRE, 100% VISIBLE USER QUESTIONS + DIRECT MIC!)
@@ -4585,7 +4611,7 @@ function ensureV35ChatSheetDOM() {
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.05rem;">ASR Smart Junior AI <span class="v35-ver-pill">v53</span></div>
+        <div style="font-weight:800; font-size:1.05rem;">ASR Smart Junior AI <span class="v35-ver-pill">v54</span></div>
         <div style="font-size:0.73rem; color:var(--primary); font-weight:700;">Chamber Intelligence • Gemini • Groq • OpenRouter</div>
       </div>
       <div style="display:flex; gap:5px; align-items:center;">
@@ -4647,7 +4673,7 @@ function ensureV35ChatSheetDOM() {
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="किसी क्लाइंट के केस, तारीखें, पैसा या कानूनी सवाल बोलें या लिखें..."></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v53 AI तैयार है — चैंबर डेटाबेस (हिंदी/English) + डायरेक्ट माइक + क्लाउड AI सक्रिय।</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v54 AI तैयार है — चैंबर डेटाबेस (हिंदी/English) + डायरेक्ट माइक + क्लाउड AI सक्रिय।</div>
     </div>
   </div>`;
 
@@ -4844,7 +4870,7 @@ async function runAiQuickSelfTest() {
 
   chatHistory.push({ role: 'user', html: '🧪 Test AI System', plain: 'Test AI System' });
   const report = [
-    `<b>🧪 ASR Smart Junior v53 लाइव जाँच रिपोर्ट:</b>`,
+    `<b>🧪 ASR Smart Junior v54 लाइव जाँच रिपोर्ट:</b>`,
     `• Local Chamber Engine: <b style="color:var(--ok);">✔ सक्रिय (${tasks.length} केस, ${feeLedger.length} फीस खाते, ${expenseLedger.length} एक्सपेंस, ${cashbook.length} कैशबुक)</b>`,
     `• BNS→IPC & BNSS→CrPC One-Way Engine: <b style="color:var(--ok);">✔ सक्रिय (${SECTION_CONVERTER.length} धाराएँ)</b>`,
     `• Google Gemini Key: ${hasG ? `<b style="color:var(--ok);">✔ सेव है (${escapeHtml(getActiveGoogleModel())})</b>` : `<b style="color:var(--danger);">✖ खाली (Settings → AI Key में डालें)</b>`}`,
@@ -4863,7 +4889,7 @@ async function runAiQuickSelfTest() {
   chatHistory.push({ role: 'bot', html: report.join('<br>'), plain: 'AI Self-Test Report' });
   storeSet('sarthi_v3_chat', chatHistory);
   renderChatHistory();
-  if (st) st.textContent = 'जाँच पूर्ण (v53).';
+  if (st) st.textContent = 'जाँच पूर्ण (v54).';
 }
 
 // ==================== 11B. ULTRA-SMOOTH INSTANT JUMP-TO-TOP SEARCH ENGINE (ZERO BUTTON NEEDED!) ====================
@@ -6147,7 +6173,7 @@ async function openCaseDocsModal(caseId) {
   if (!requirePerm('view_files_notes')) return; const t = tasks.find(x => x.id === caseId); if (!t) return; activeCaseDocsId = caseId; document.getElementById('caseDocsTitle').textContent = t.title; document.getElementById('caseDocUpload').value = ''; await renderCaseDocsList(); openModal('caseDocsModal'); }
 async function saveCaseDocOffline(ev) {
   if (!requirePerm('act_manage_files')) return; const file = ev.target.files[0]; if (!file || !activeCaseDocsId) return; const ok = await dbPut('case_docs', { docId: `${activeCaseDocsId}_${Date.now()}`, caseId: activeCaseDocsId, name: file.name, type: file.type, date: todayStr(0), blob: file }); ev.target.value = ''; if (ok) { showToast('Saved offline!'); renderCaseDocsList(); } }
-async function renderCaseDocsList() { const mine = (await dbGetAll('case_docs')).filter(d => d.caseId === activeCaseDocsId); document.getElementById('caseDocsList').innerHTML = mine.length ? mine.map(d => `<div class="item-card" style="padding:12px;"><div class="item-title" style="font-size:0.92rem;">${escapeHtml(d.name)}</div><div class="item-actions"><button class="btn btn-primary btn-sm" onclick="openStoredBlob('case_docs','${d.docId}')">Open</button>${hasPerm('act_manage_files') ? `<button class="btn btn-soft btn-sm" onclick="deleteCaseDoc('${d.docId}')">${SVG.trash}</button>` : ''}</div></div>`).join('') : '<p class="sub-note">No files attached yet.</p>'; }
+async function renderCaseDocsList() { const mine = (await dbGetAll('case_docs')).filter(d => d.caseId === activeCaseDocsId); document.getElementById('caseDocsList').innerHTML = mine.length ? mine.map(d => `<div class="item-card" style="padding:12px;"><div class="item-title" style="font-size:0.92rem;">${escapeHtml(d.name)}</div><div class="item-actions"><button class="btn btn-primary btn-sm" onclick="openStoredBlob('case_docs','${d.docId}')">Open</button><button class="btn btn-outline btn-sm" onclick="openStampStudioFromVault('case_docs','${d.docId}')">🔖 स्टाम्प</button>${hasPerm('act_manage_files') ? `<button class="btn btn-soft btn-sm" onclick="deleteCaseDoc('${d.docId}')">${SVG.trash}</button>` : ''}</div></div>`).join('') : '<p class="sub-note">No files attached yet.</p>'; }
 async function deleteCaseDoc(docId) {
   if (!requirePerm('act_manage_files')) return;
   if (!confirm('क्या आप इस दस्तावेज़ को डिलीट करना चाहते हैं?')) return; await dbDelete('case_docs', docId); renderCaseDocsList(); }
@@ -7007,13 +7033,22 @@ function renderClientStatement() {
 }
 function shareStatementWhatsApp() { if (!latestStatementText) { showToast('Select a client first.'); return; } window.open(`https://wa.me/?text=${encodeURIComponent(latestStatementText)}`, '_blank'); }
 function showReceiptBanner(client, phone, got, due, label, dt) {
-  const msg = `*अधिकृत फीस रसीद — ${getActiveFirmHi()}*\nपक्षकार: ${client}\nदिनांक ${niceDate(dt)} को ${label} मद में ₹${Number(got).toLocaleString('en-IN')} प्राप्त हुए। शेष बकाया: ₹${Number(due).toLocaleString('en-IN')}।`;
-  const ph = cleanPhone(phone), href = ph ? `https://wa.me/${ph}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-  document.getElementById('lastReceiptBox').innerHTML = `<div class="alert-box alert-green"><b>₹${Number(got).toLocaleString('en-IN')} Recorded!</b> (Balance: ₹${Number(due).toLocaleString('en-IN')})<div style="margin-top:8px; display:flex; gap:7px;"><a class="btn btn-wa btn-sm" href="${href}" target="_blank">${SVG.wa} WhatsApp Receipt</a><button class="btn btn-soft btn-sm" onclick="document.getElementById('lastReceiptBox').innerHTML=''">Dismiss</button></div></div>`;
+  window._lastFeeReceiptPayload = {
+    receiptNo: 'RCP-' + String(Date.now()).slice(-6),
+    client: String(client || 'Client'),
+    phone: String(phone || ''),
+    receivedNow: Number(got || 0),
+    balanceDue: Math.max(0, Number(due || 0)),
+    totalAgreed: Number(got || 0) + Math.max(0, Number(due || 0)),
+    label: String(label || 'Professional Fee'),
+    date: dt || todayStr(0),
+    mode: 'Cash / UPI'
+  };
+  document.getElementById('lastReceiptBox').innerHTML = `<div class="alert-box alert-green"><b>✔ ₹${Number(got).toLocaleString('en-IN')} दर्ज हो गया!</b> (शेष बकाया: ₹${Number(due).toLocaleString('en-IN')})<div style="margin-top:8px; display:flex; gap:7px; flex-wrap:wrap;"><button type="button" class="btn btn-primary btn-sm" onclick="openFeeReceiptModal(window._lastFeeReceiptPayload)">🧾 डिजिटल फीस रसीद बनाएं (PNG/PDF)</button><button type="button" class="btn btn-soft btn-sm" onclick="document.getElementById('lastReceiptBox').innerHTML=''">बंद करें</button></div></div>`;
 }
 
 // ==================== 16. BARE ACTS, 2027 HC CALENDAR & SMART SEC. 4 LIMITATION CALCULATOR ====================
-function switchLibrarySub(sub, btn, fromBack = false) { const _prevSnap = (!fromBack && !_restoringNav && _activeLibSub !== sub) ? getCurrentNavSnapshot() : null; _activeLibSub = sub; ['acts', 'sections', 'cal2027'].forEach(s => document.getElementById('lib-sub-' + s).style.display = s === sub ? 'block' : 'none'); if (btn && btn.parentElement) { btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); } if (sub === 'cal2027') render2027Calendar(); saveCurrentNavState(_prevSnap); }
+function switchLibrarySub(sub, btn, fromBack = false) { const _prevSnap = (!fromBack && !_restoringNav && _activeLibSub !== sub) ? getCurrentNavSnapshot() : null; _activeLibSub = sub; ['acts', 'sections', 'glossary', 'cal2027'].forEach(s => { const el = document.getElementById('lib-sub-' + s); if (el) el.style.display = s === sub ? 'block' : 'none'; }); if (btn && btn.parentElement) { btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); } if (sub === 'cal2027') render2027Calendar(); if (sub === 'glossary') renderLegalGlossary(); saveCurrentNavState(_prevSnap); }
 async function refreshSavedPdfIds() { savedPdfIds = new Set((await dbGetAll('bare_acts')).map(x => x.id)); }
 function filterActs(cat, btn) { actCategoryFilter = cat; document.querySelectorAll('#actCatChips .chip').forEach(c => c.classList.remove('active-filter')); if (btn) btn.classList.add('active-filter'); renderBareActs(); }
 let _activeBareActModalObj = null;
@@ -8454,7 +8489,7 @@ function renderChatHistory() {
   if (!box) return;
   if (!Array.isArray(chatHistory)) chatHistory = [];
   if (!chatHistory.length) {
-    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior AI v53</b> तैयार है।<br><br>आप किसी भी क्लाइंट, केस या कानून के बारे में सीधे बोलकर (🎙 माइक दबाएँ) या लिखकर पूछें:<br>• <i>"अनुज के कितने मुकदमे हैं, कौन-कौन सी तारीख लगी है और कितना पैसा आया?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
+    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior AI v54</b> तैयार है।<br><br>आप किसी भी क्लाइंट, केस या कानून के बारे में सीधे बोलकर (🎙 माइक दबाएँ) या लिखकर पूछें:<br>• <i>"अनुज के कितने मुकदमे हैं, कौन-कौन सी तारीख लगी है और कितना पैसा आया?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
     box.scrollTop = 0;
     return;
   }
@@ -8632,7 +8667,7 @@ async function sendChat(audioPart = null, displayLabel = null) {
     const _notFoundNote = (!_smartOffline && _entLeft.length && /(मुकदमे|मुकदमा|केस|डेट|तारीख|पैसा|पैसे|फीस|हिसाब|case|date|money|fee)/i.test(userText))
       ? `<b>🔍 डायरी में "${escapeHtml(_entLeft.join(' '))}" नाम से कोई मुकदमा या खाता प्रविष्टि दर्ज नहीं मिली।</b><br><small style="color:var(--muted);">कृपया नाम की स्पेलिंग जाँचें या पहले डायरी में मुकदमा दर्ज करें। क्लाउड AI के लिए ऊपर 🔑 API Keys जोड़ें।</small>`
       : '';
-    const helpHtml = _smartOffline || _notFoundNote || `<b>✦ ASR Smart Junior v53 (ऑफलाइन चैंबर इंजन):</b><br>आप सीधे ये कुछ भी पूछ या करवा सकते हैं:<br>• <b>डायरी/तारीख:</b> "अधूरी फाइलें दिखाओ", "नए परामर्श लीड", "जीते/डिस्पोज़ केस", "पिछले 7 दिन के केस"<br>• <b>कानूनी रणनीति:</b> "जिरह रणनीति", "जमानत आधार 480/482/483 BNSS", "173(4) BNSS ड्राफ्ट", "138 चेक बाउंस", "डिफ़ॉल्ट बेल 187 BNSS", "63(4) BSA इलेक्ट्रॉनिक साक्ष्य", "UP राजस्व धारा 24/34/116"<br>• <b>तुरंत कार्य:</b> "रामलाल में अगली तारीख 18 कर दो", "रामलाल की हाजिरी माफी लिखो", "5 कच्चा बीघा में कितने हेक्टेयर"<br><br><small style="color:var(--muted);">असीमित Cloud सुपर-AI हेतु Settings → Admin Vault में Google/Groq/OpenRouter Key जोड़ें।</small>`;
+    const helpHtml = _smartOffline || _notFoundNote || `<b>✦ ASR Smart Junior v54 (ऑफलाइन चैंबर इंजन):</b><br>आप सीधे ये कुछ भी पूछ या करवा सकते हैं:<br>• <b>डायरी/तारीख:</b> "अधूरी फाइलें दिखाओ", "नए परामर्श लीड", "जीते/डिस्पोज़ केस", "पिछले 7 दिन के केस"<br>• <b>कानूनी रणनीति:</b> "जिरह रणनीति", "जमानत आधार 480/482/483 BNSS", "173(4) BNSS ड्राफ्ट", "138 चेक बाउंस", "डिफ़ॉल्ट बेल 187 BNSS", "63(4) BSA इलेक्ट्रॉनिक साक्ष्य", "UP राजस्व धारा 24/34/116"<br>• <b>तुरंत कार्य:</b> "रामलाल में अगली तारीख 18 कर दो", "रामलाल की हाजिरी माफी लिखो", "5 कच्चा बीघा में कितने हेक्टेयर"<br><br><small style="color:var(--muted);">असीमित Cloud सुपर-AI हेतु Settings → Admin Vault में Google/Groq/OpenRouter Key जोड़ें।</small>`;
     chatHistory.push({ role: 'bot', html: helpHtml, plain: 'Local Chamber AI Help' });
     storeSet('sarthi_v3_chat', chatHistory);
     renderChatHistory();
@@ -8883,7 +8918,7 @@ function setAllMicButtonsRecordingState(isRec, targetOrigin = '') {
     if (sBtn) sBtn.innerHTML = SVG.mic;
     return;
   }
-  const map = { omni: 'omniMicBtn', sheet: 'sheetMicBtn', global_search: 'globalSearchMicBtn', sec_search: 'secSearchMicBtn' };
+  const map = { omni: 'omniMicBtn', sheet: 'sheetMicBtn', global_search: 'globalSearchMicBtn', sec_search: 'secSearchMicBtn', glossary_search: 'glossaryMicBtn' };
   const el = document.getElementById(map[targetOrigin] || 'sheetMicBtn');
   if (el) {
     el.classList.add('recording');
@@ -8903,12 +8938,16 @@ function dispatchDirectVoiceText(target, rawText) {
   if (target === 'sec_search') {
     const sInp = document.getElementById('secSearchInput');
     if (sInp) {
-      // Convert spoken Hindi section words cleanly into searchable query
       const cleaned = txt.replace(/^(धारा|सेक्शन|section|dhara|ipc|bns|crpc|bnss|bsa|iea)\s*/i, (m) => m).trim();
       sInp.value = cleaned;
       sInp.focus();
       renderSectionTable();
     }
+    return;
+  }
+  if (target === 'glossary_search') {
+    const glInp = document.getElementById('glossarySearchInput');
+    if (glInp) { glInp.value = txt; glInp.focus(); renderLegalGlossary(); }
     return;
   }
   // omni or sheet -> Open AI Chat & send directly!
@@ -9153,14 +9192,23 @@ function saveGeneralSettings() {
   settings.vcPhone = document.getElementById('vcPhone').value.trim();
   settings.vcUpi = document.getElementById('vcUpi').value.trim();
   settings.vcAddr = document.getElementById('vcAddr').value.trim();
+  const pAtEl = document.getElementById('pendingAlertTime');
+  if (pAtEl && pAtEl.value) settings.pendingAlertTime = pAtEl.value;
   settings.courtBriefTime = document.getElementById('courtBriefTime').value || '17:00';
   settings.reminderSound = document.getElementById('reminderSoundSelect').value || 'bell';
   storeSet('sarthi_v3_settings', settings);
-  render7DayCourtPreview(); syncRemindersToSW(); syncAllPortalsAfterProfileUpdate();
-  showToast('Chamber Profile, UPI QR & Bell Sound saved!');
+  renderDashboard(); renderDemandAndQueues(); render7DayCourtPreview(); syncRemindersToSW(); syncAllPortalsAfterProfileUpdate();
+  showToast(`✔ प्रोफ़ाइल व कस्टम अलार्म सेव (${formatTime12(settings.pendingAlertTime || '14:00')} / ${formatTime12(settings.courtBriefTime)})!`);
 }
 
-function cleanPhone(p) { const d = (p || '').replace(/\D/g, ''); return !d ? '' : (d.length === 10 ? '91' + d : d); }
+function cleanPhone(p) {
+  let d = String(p || '').replace(/\D/g, '');
+  if (!d) return '';
+  if (d.startsWith('00')) d = d.slice(2);
+  while (d.length > 10 && d.startsWith('0')) d = d.slice(1);
+  if (d.length === 10) return '91' + d;
+  return d;
+}
 function buildWaButton(t, label = 'WhatsApp', sentKey = '') {
   const ph = cleanPhone(t.phone);
   const msg = t.type === 'court' ? `*अधिकृत चैंबर सूचना — ${getActiveFirmHi()}*\nपक्षकार: ${t.person || 'संबंधित पक्षकार'}\n\nआपके मुकदमे (${t.title}${t.court ? ', न्यायालय: ' + t.court : ''}${t.section ? ', धारा: ' + t.section : ''}) में दिनांक *${niceDate(t.date)}* को पेशी नियत है। चैंबर पर पहुँचने का समय प्रातः 10:30 बजे है। अपना मूल आधार कार्ड व मुकदमे के आवश्यक कागजात साथ लाना न भूलें।` : `*अधिकृत सूचना — राजवर्धन एंड एसोसिएट्स*\n${t.title} (${niceDate(t.date)}) के संबंध में आवश्यक स्मरण।`;
@@ -9792,7 +9840,7 @@ async function buildAssociateInviteUrlAsync(assoc) {
   if (isCloudConfigured() && assoc.gistId) {
     const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
     return {
-      url: `${base}index.html?v=53&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`,
+      url: `${base}index.html?v=54&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`,
       kind: 'cloud'
     };
   }
@@ -9806,7 +9854,7 @@ async function buildAssociateInviteUrlAsync(assoc) {
   const cipherStr = await e2eEncryptObj(licObj, assoc.encKey);
   const licB64 = encodeBase64Utf8(cipherStr);
   return {
-    url: `${base}index.html?v=53&indep=1&c=${encodeURIComponent(assoc.channelId)}#lic=${encodeURIComponent(licB64)}&ak=${encodeURIComponent(assoc.encKey)}`,
+    url: `${base}index.html?v=54&indep=1&c=${encodeURIComponent(assoc.channelId)}#lic=${encodeURIComponent(licB64)}&ak=${encodeURIComponent(assoc.encKey)}`,
     kind: 'instant'
   };
 }
@@ -9973,11 +10021,11 @@ function buildAssociateFilteredPayload(assoc) {
       if (!p.view_files_notes) { delete clone.witnesses; clone.voiceNoteCount = 0; }
       if (p.act_share_portal && t.type === 'court') {
         if (t.clientGistId && t.channelId && t.encKey) {
-          clone.clientShareUrl = `${base}client.html?v=53&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+          clone.clientShareUrl = `${base}client.html?v=54&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
         }
         if (p.act_manage_portfolio && t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
           const pf = clientPortfolios[t.portfolioKey];
-          clone.portfolioShareUrl = `${base}client.html?v=53&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+          clone.portfolioShareUrl = `${base}client.html?v=54&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
         }
       }
       if (!p.view_messages && !p.act_send_notice && !p.act_share_portal) {
@@ -12002,10 +12050,10 @@ function getLivePortalLinkForCase(t, autoOpenParchi = false) {
   const pFlag = autoOpenParchi ? '&parchi=1' : '';
   if (t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
     const pf = clientPortfolios[t.portfolioKey];
-    return `${base}client.html?v=53&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
+    return `${base}client.html?v=54&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
   }
   if (t.clientGistId && t.channelId && t.encKey) {
-    return `${base}client.html?v=53&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
+    return `${base}client.html?v=54&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
   }
   if (t.clientShareUrl) return t.clientShareUrl;
   return '';
@@ -12080,115 +12128,82 @@ async function renderPeshiParchiTabsAndPreview() {
     if (!activeClient) {
       panel.innerHTML = `
         <div style="font-weight:800; font-size:0.90rem; margin-bottom:8px;">⚖️ ${qLbl} 3D एम्बॉस्ड पेशी पर्ची तैयार</div>
-        <button type="button" class="btn btn-wa btn-full" onclick="sendOnlyParchiPhotoForClient(-1)">📲 1-क्लिक में ${qLbl} पेशी पर्ची (WhatsApp) भेजें</button>`;
+        <div class="row" style="gap:7px;">
+          <a class="btn btn-wa btn-sm" href="https://wa.me/" target="_blank" rel="noopener noreferrer" onclick="onDirectParchiWaClick(-1)">💬 सीधे WhatsApp खोलें</a>
+          <button type="button" class="btn btn-primary btn-sm" onclick="copyPeshiParchiImageToClipboard()">📋 पर्ची कॉपी करें</button>
+        </div>`;
     } else {
       const ph = cleanPhone(activeClient.phone);
       const isSent = ph ? Boolean(parchiSentMap[getParchiSentKey(t.id, t.date, ph)]) : false;
       const nextUnsentIdx = contacts.findIndex((c, i) => i !== activePeshiClientIdx && cleanPhone(c.phone) && !parchiSentMap[getParchiSentKey(t.id, t.date, cleanPhone(c.phone))]);
+      const directWaHref = ph ? `https://wa.me/${ph}` : 'https://wa.me/';
       panel.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:9px; flex-wrap:wrap;">
           <div>
             <div style="font-weight:800; font-size:0.98rem; color:var(--text-strong);">👤 ${escapeHtml(activeClient.name)} ${isSent ? '<span class="pill-tag saved" style="margin-left:4px;">✔ भेजा गया</span>' : ''}</div>
-            <div style="font-size:0.80rem; color:var(--muted); font-weight:700;">${ph ? 'WhatsApp: ' + escapeHtml(activeClient.phone) : 'WhatsApp नंबर दर्ज नहीं — नीचे जोड़ें'}</div>
+            <div style="font-size:0.80rem; color:var(--muted); font-weight:700;">${ph ? 'WhatsApp: +' + escapeHtml(ph) : 'WhatsApp नंबर दर्ज नहीं — नीचे जोड़ें'}</div>
           </div>
           ${nextUnsentIdx >= 0 ? `<button type="button" class="btn btn-soft btn-sm" style="min-height:30px; padding:4px 10px; font-size:0.75rem;" onclick="selectPeshiClientTab(${nextUnsentIdx})">अगला: ${escapeHtml(contacts[nextUnsentIdx].name)} ➔</button>` : ''}
         </div>
-        <div style="display:flex; flex-direction:column; gap:7px;">
-          <button type="button" class="btn btn-wa btn-full" onclick="sendOnlyParchiPhotoForClient(${activePeshiClientIdx})">📲 ${escapeHtml(activeClient.name)} को ${qLbl} पेशी पर्ची भेजें (बिना मैसेज)</button>
-          ${ph ? `<button type="button" class="btn btn-primary btn-full btn-sm" onclick="openDirectClientWhatsAppForParchi(${activePeshiClientIdx})">💬 सीधे ${escapeHtml(activeClient.name)} की WhatsApp चैट खोलें (${qLbl} कॉपी)</button>` : ''}
+        <div class="row" style="gap:7px;">
+          <a class="btn btn-wa btn-sm" style="flex:1.25;" href="${directWaHref}" target="_blank" rel="noopener noreferrer" onclick="onDirectParchiWaClick(${activePeshiClientIdx})">💬 सीधे WhatsApp खोलें</a>
+          <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="copyPeshiParchiImageToClipboard()">📋 पर्ची कॉपी करें</button>
         </div>`;
     }
   }
 
-  // Draw featherweight live preview DIRECTLY on #ppLiveCanvas (<40ms, ZERO base64 DataURL allocation!)
   const liveCv = document.getElementById('ppLiveCanvas');
   if (liveCv) {
     const t0 = performance.now();
     renderPeshiParchiOnCanvas(liveCv, t, activeClient ? activeClient.name : '', 900, 1200);
-    // Re-render once font finishes loading (max 280ms wait, non-blocking!)
     await ensureParchiFontsLoaded(resolveParchiFontKey(settings.parchiFont, settings.parchiTheme));
     renderPeshiParchiOnCanvas(liveCv, t, activeClient ? activeClient.name : '', 900, 1200);
     const ms = Math.max(1, Math.round(performance.now() - t0));
     const chip = document.getElementById('ppRenderChip');
     if (chip) chip.textContent = `⚡ ${ms}ms • 3D Emboss`;
+    window._cachedParchiBlobKey = `${t.id}_${activeClient ? activeClient.name : ''}_${settings.parchiTheme}_${settings.parchiFont}_${settings.parchiQuality}`;
+    window._cachedParchiBlob = null;
+    buildPeshiParchiExportBlob(t, activeClient ? activeClient.name : '').then(b => { if (b) window._cachedParchiBlob = b; }).catch(() => {});
   }
 }
 
-// ZERO-CRASH ASYNC BLOB SHARE (NO 30MB BASE64 STRINGS!)
-async function sendOnlyParchiPhotoForClient(idx) {
+function onDirectParchiWaClick(idx) {
   const t = tasks.find(x => x.id === activePeshiParchiCaseId); if (!t) return;
   const contacts = getAllCaseClientContacts(t);
   const c = (idx >= 0 && contacts[idx]) ? contacts[idx] : null;
   const ph = c ? cleanPhone(c.phone) : '';
   const cname = c ? c.name : (t.person || 'Client');
-  const qTag = settings.parchiQuality === '8k' ? '8K' : (settings.parchiQuality === '4k' ? '4K' : 'HD');
-  hapticTap(12);
-  showToast(`⚖️ ${qTag} 3D एम्बॉस्ड पेशी पर्ची तैयार हो रही है...`);
-
-  const blob = await buildPeshiParchiExportBlob(t, c ? c.name : '');
-  if (!blob) { showToast('पर्ची तैयार करने में समस्या आई — कृपया पुनः प्रयास करें।'); return; }
-
+  hapticTap(10);
   if (c && ph) {
     parchiSentMap[getParchiSentKey(t.id, t.date, ph)] = Date.now();
     storeSet('asr_v29_parchi_sent', parchiSentMap);
     window._awaitingParchiReturn = true;
     renderDemandAndQueues();
     render7DayCourtPreview();
+    if (document.getElementById('batchParchiQueueModal')?.classList.contains('open')) renderBatchParchiQueue();
   }
-
-  try {
-    const safeClient = cname.replace(/[^a-zA-Z0-9]/g, '_').slice(0, 18) || 'Client';
-    const file = new File([blob], `Peshi_Parchi_${qTag}_${safeClient}_${t.date}.png`, { type: 'image/png' });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      await navigator.share({ files: [file] });
-      if (!isSharedAssociateMode()) recordPrincipalAudit('comm', `${qTag} कांच पेशी पर्ची भेजी: ${cname} (${t.title})`, t.id, t.title);
-      autoAdvanceToNextUnsentClientTab();
-      showToast(`✔ ${cname} को ${qTag} पेशी पर्ची शेयर हो गई!`);
-      return;
-    }
-  } catch (e) {
-    if (e && e.name === 'AbortError') return;
-  }
-
-  await copyPeshiParchiBlobToClipboard(blob, true);
-  triggerDirectParchiBlobDownload(blob, cname, t.date, qTag);
-  if (ph) {
-    window.open(`https://wa.me/${ph}`, '_blank');
-    showToast(`✔ ${cname} की WhatsApp चैट खुली + ${qTag} PNG सेव हो गई!`);
+  if (!isSharedAssociateMode()) recordPrincipalAudit('comm', `सीधे WhatsApp पर पेशी पर्ची खोली: ${cname} (${t.title})`, t.id, t.title);
+  if (window._cachedParchiBlob && navigator.clipboard && window.ClipboardItem) {
+    navigator.clipboard.write([new ClipboardItem({ 'image/png': window._cachedParchiBlob })]).catch(() => {});
+    showToast(`✔ ${cname} की WhatsApp चैट खुल रही है — पर्ची कॉपी है, सीधे Paste करें!`);
   } else {
-    showToast(`✔ ${qTag} 3D एम्बॉस्ड पेशी पर्ची सेव हो गई!`);
+    const cv = document.getElementById('ppLiveCanvas');
+    if (cv && cv.toBlob && navigator.clipboard && window.ClipboardItem) {
+      cv.toBlob(b => { if (b) navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]).catch(() => {}); }, 'image/png');
+    }
+    showToast(`✔ ${cname} की WhatsApp चैट खुल रही है!`);
   }
-  if (!isSharedAssociateMode()) recordPrincipalAudit('comm', `${qTag} कांच पेशी पर्ची भेजी: ${cname} (${t.title})`, t.id, t.title);
-  autoAdvanceToNextUnsentClientTab();
 }
 
-async function openDirectClientWhatsAppForParchi(idx) {
+async function sendOnlyParchiPhotoForClient(idx) {
+  onDirectParchiWaClick(idx);
   const t = tasks.find(x => x.id === activePeshiParchiCaseId); if (!t) return;
   const contacts = getAllCaseClientContacts(t);
-  const c = contacts[idx]; if (!c) return;
-  const ph = cleanPhone(c.phone);
-  if (!ph) { showToast('इस क्लाइंट का WhatsApp नंबर दर्ज नहीं है।'); return; }
-  const qTag = settings.parchiQuality === '8k' ? '8K' : (settings.parchiQuality === '4k' ? '4K' : 'HD');
-  hapticTap(12);
-  showToast(`💎 ${qTag} पेशी पर्ची तैयार हो रही है...`);
-
-  const blob = await buildPeshiParchiExportBlob(t, c.name);
-  if (!blob) return;
-
-  parchiSentMap[getParchiSentKey(t.id, t.date, ph)] = Date.now();
-  storeSet('asr_v29_parchi_sent', parchiSentMap);
-  window._awaitingParchiReturn = true;
-
-  const copied = await copyPeshiParchiBlobToClipboard(blob, true);
-  if (!copied) triggerDirectParchiBlobDownload(blob, c.name, t.date, qTag);
-  window.open(`https://wa.me/${ph}`, '_blank');
-
-  renderPeshiParchiTabsAndPreview();
-  renderDemandAndQueues();
-  render7DayCourtPreview();
-  if (!isSharedAssociateMode()) recordPrincipalAudit('comm', `सीधे WhatsApp पर ${qTag} पेशी पर्ची: ${c.name} (${t.title})`, t.id, t.title);
-  showToast(copied ? `✔ ${c.name} का WhatsApp खुला — पर्ची कॉपी है, Paste करें!` : `✔ ${c.name} का WhatsApp खुला + ${qTag} PNG सेव हो गई!`);
+  const c = (idx >= 0 && contacts[idx]) ? contacts[idx] : null;
+  const ph = c ? cleanPhone(c.phone) : '';
+  window.open(ph ? `https://wa.me/${ph}` : 'https://wa.me/', '_blank', 'noopener');
 }
+async function openDirectClientWhatsAppForParchi(idx) { return sendOnlyParchiPhotoForClient(idx); }
 
 function autoAdvanceToNextUnsentClientTab() {
   const t = tasks.find(x => x.id === activePeshiParchiCaseId); if (!t) return;
@@ -12264,11 +12279,16 @@ async function copyPeshiParchiBlobToClipboard(blob, silent = false) {
   try {
     if (navigator.clipboard && window.ClipboardItem) {
       await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-      if (!silent) showToast('✔ 3D एम्बॉस्ड पेशी पर्ची कॉपी हो गई — WhatsApp में Paste करें!');
+      if (!silent) showToast('✔ 3D एम्बॉस्ड पेशी पर्ची कॉपी हो गई — अब सीधे WhatsApp में Paste करें!');
       return true;
     }
   } catch (e) {}
-  if (!silent) showToast('"💎 PNG सेव" दबाकर फोटो सेव करें।');
+  if (!silent) {
+    const t = tasks.find(x => x.id === activePeshiParchiCaseId);
+    const qTag = settings.parchiQuality === '8k' ? '8K' : (settings.parchiQuality === '4k' ? '4K' : 'HD');
+    triggerDirectParchiBlobDownload(blob, t ? t.title : 'Peshi_Parchi', t ? t.date : todayStr(0), qTag);
+    showToast('📥 इस फोन में इमेज कॉपी सीमित है — पर्ची PNG सेव कर दी गई है, WhatsApp में अटैच करें!');
+  }
   return false;
 }
 
@@ -15349,6 +15369,1298 @@ function initKeepScreenAwakeEngine() {
   document.addEventListener('click', onUserTouch, { passive: true });
 }
 
+
+// ============================================================================
+// 26. v54 COMPLETE LEGAL MODULES (DEMO MODE • STAMP STUDIO • BATCH PARCHI • FEE VOUCHER • 5-TAB LEGAL CALCULATORS)
+// ============================================================================
+
+// Register detailed legal (!) help entries for new v54 calculators
+Object.assign(FEATURE_HELP_HINDI, {
+  calc_ni138: {
+    title: '⚖️ धारा 138 NI Act (चेक बाउंस) — संपूर्ण विधिक समय-चक्र',
+    what: 'परक्राम्य लिखत अधिनियम, 1881 की धारा 138 व 142 के अनुसार हर चरण की सख्त कानूनी समय-सीमा होती है। एक दिन की भी चूक से परिवाद समय-बाधित (Time-Barred) हो सकता है।',
+    steps: [
+      '1. चेक वैधता (RBI नियम): चेक की तिथि से ठीक 3 माह के भीतर बैंक में प्रस्तुत होना अनिवार्य है।',
+      '2. कानूनी मांग नोटिस — धारा 138(b): बैंक से रिटर्न मेमो प्राप्त होने की तिथि (उस दिन को छोड़कर — Sec. 9 General Clauses Act) से 30 दिनों के भीतर लिखित मांग नोटिस भेजना अनिवार्य है।',
+      '3. भुगतान अवधि — धारा 138(c): अभियुक्त को नोटिस तामील होने के अगले दिन से पूरे 15 दिन भुगतान हेतु मिलते हैं। 16वें दिन वाद-हेतुक (Cause of Action) उत्पन्न होता है।',
+      '4. परिवाद दाखिला — धारा 142(1)(b): Cause of Action के दिन से ठीक 1 माह (30 दिन) के भीतर मजिस्ट्रेट कोर्ट में परिवाद दाखिल होना चाहिए (अवकाश होने पर अगला कार्यदिवस वैध)।'
+    ]
+  },
+  calc_mact: {
+    title: '🚗 MACT मुआवज़ा कैलकुलेटर — सुप्रीम कोर्ट के सभी सूत्र व मदें',
+    what: 'यह कैलकुलेटर मोटर यान अधिनियम, 1988 की धारा 166 व 164 (2019 संशोधन) के अंतर्गत माननीय सर्वोच्च न्यायालय के प्रमुख निर्णयों पर आधारित पूर्ण गणना करता है।',
+    steps: [
+      '1. गुणक (Multiplier) व निजी व्यय कटौती — Sarla Verma v. DTC (2009) 6 SCC 121: आयु के अनुसार गुणक (15–25 वर्ष: 18, 26–30: 17, 31–35: 16, 36–40: 15, 41–45: 14, 46–50: 13, 51–55: 11, 56–60: 9, 61–65: 7, 65+: 5)। अविवाहित में 50% कटौती; विवाहित में 2–3 आश्रित पर 1/3, 4–6 पर 1/4, 6 से अधिक पर 1/5।',
+      '2. भविष्य की संभावनाएँ (Future Prospects) — National Insurance Co. v. Pranay Sethi (2017) 16 SCC 680 (संविधान पीठ): स्थायी नौकरी (<40 वर्ष: +50%, 40–50: +30%, 50–60: +15%); स्व-नियोजित/निजी (<40: +40%, 40–50: +25%, 50–60: +10%)।',
+      '3. पारंपरिक मदें व हर 3 वर्ष में +10% वृद्धि (Pranay Sethi): संपदा हानि ₹15,000, अंत्येष्टि व्यय ₹15,000, कंसोर्टियम ₹40,000 (2017 बेस) जिस पर हर 3 वर्ष में 10% चक्रवृद्धि वृद्धि लागू होती है (2020 में +10%, 2023 में +21%, 2026 में +33.1%)।',
+      '4. प्रत्येक आश्रित को पृथक कंसोर्टियम — Magma General Insurance v. Nanu Ram (2018) व United India v. Satinder Kaur (2020): जीवनसाथी (Spousal), प्रत्येक संतान (Parental) और प्रत्येक माता-पिता (Filial) को अलग-अलग कंसोर्टियम देय है।',
+      '5. स्थायी विकलांगता — Raj Kumar v. Ajay Kumar (2011): शारीरिक नहीं बल्कि "कार्यात्मक विकलांगता (Functional Disability %)" के आधार पर भविष्य आय हानि + उपचार काल की आय हानि + मेडिकल बिल + परिचारक/आहार + पीड़ा/कष्ट व जीवन सुख हानि।',
+      '6. धारा 164 (MV Act 2019 संशोधन): बिना लापरवाही सिद्ध किए मृत्यु पर निश्चित ₹5,00,000 तथा गंभीर चोट पर ₹2,50,000। धारा 171 के अंतर्गत दावा तिथि से साधारण ब्याज (सामान्यतः 7.5% वार्षिक)।'
+    ]
+  },
+  calc_maint144: {
+    title: '👨‍👩‍👧 धारा 144 BNSS (पूर्व 125 CrPC) — भरण-पोषण बकाया व रिकवरी कानून',
+    what: 'भरण-पोषण बकाया (Arrears) और रिकवरी वारंट (धारा 144(3) BNSS / 125(3) CrPC) की गणना में सख्त विधिक नियम लागू होते हैं। यह कैलकुलेटर किसी भी अवैध या समय-पूर्व मांग को स्वतः रोककर चेतावनी देता है।',
+    steps: [
+      '1. कब से देय होगा (Rajnesh v. Neha, SC 2020): भरण-पोषण सामान्यतः आवेदन दाखिल करने की तिथि (Date of Application) से देय होता है, जब तक कि न्यायालय विशेष कारण लिखकर आदेश तिथि से न कहे।',
+      '2. "अब तक" व माह के बीच का नियम: भरण-पोषण मासिक भत्ता है। कोई माह तभी देय (Accrued) माना जाता है जब न्यायालय द्वारा नियत मासिक तिथि (जैसे प्रत्येक माह की 1, 5, 7 या 10 तारीख, या आवेदन तिथि की मासिक तारीख) बीत चुकी हो। भविष्य की तिथि या अपूर्ण चालू माह का बकाया मांगना अवैध है।',
+      '3. 1 वर्ष की कठोर परिसीमा (धारा 144(3) BNSS प्रथम परंतुक): रिकवरी वारंट केवल उसी बकाया राशि पर सीधे जारी होगा जो रिकवरी आवेदन से ठीक 1 वर्ष (12 माह) के भीतर देय हुई हो। 12 माह से अधिक पुराने बकाया के लिए अलग चेतावनी दिखती है।',
+      '4. अवयस्क संतान अपवाद (Poongodi v. Thangavel, SC 2013): यदि अवयस्क संतान का बकाया हो या पूर्ववर्ती इज़रा/स्टे लंबित रहा हो, तो न्यायालय न्यायहित में 1 वर्ष से अधिक का समायोजन/वसूली आदेश कर सकते हैं।',
+      '5. कारावास सीमा (धारा 144(3) BNSS): बिना पर्याप्त कारण भुगतान न करने पर प्रत्येक बकाया माह या उसके भाग के लिए अधिकतम 1 माह तक का कारावास हो सकता है।'
+    ]
+  }
+});
+
+// ==================== 26A. 1-CLICK SALES DEMO MODE (100% PROTECTS REAL CHAMBER DATA!) ====================
+let _realChamberBackupBeforeDemo = null;
+
+function toggleSalesDemoMode() {
+  if (_asrSalesDemoActive) { exitSalesDemoMode(); return; }
+  enterSalesDemoMode();
+}
+
+function enterSalesDemoMode() {
+  if (isAssociateMode()) { showToast('डेमो मोड केवल मुख्य अधिवक्ता खाते में उपलब्ध है।'); return; }
+  hapticTap(14);
+  _realChamberBackupBeforeDemo = {
+    tasks: JSON.parse(JSON.stringify(tasks || [])),
+    feeLedger: JSON.parse(JSON.stringify(feeLedger || [])),
+    expenseLedger: JSON.parse(JSON.stringify(expenseLedger || [])),
+    cashbook: JSON.parse(JSON.stringify(cashbook || [])),
+    visitorLeads: JSON.parse(JSON.stringify(visitorLeads || [])),
+    feePromises: JSON.parse(JSON.stringify(feePromises || []))
+  };
+  _asrSalesDemoActive = true;
+
+  const t0 = todayStr(0), t1 = todayStr(1), tPrev = todayStr(-2), tNext = todayStr(4), tPrev2 = todayStr(-15);
+  tasks = [
+    {
+      id: 990001, type: 'court', repeat: 'once', status: 'pending', pinned: true,
+      title: 'State vs Vikram Singh', court: 'ACJM-1, Muzaffarnagar', caseNo: 'CR-1142/2025',
+      section: '115(2), 352, 351(2) BNS', policeStation: 'PS Jansath', crimeNo: '184/2025',
+      stage: 'जिरह (Cross Examination — PW-1)', date: t0, time: '10:30',
+      person: 'Vikram Singh', phone: '9897000101', coParties: 'Rohan Singh',
+      coPartyContacts: [{ name: 'Rohan Singh', phone: '9897000102' }],
+      lastOrderSummary: 'PW-1 का मुख्य बयान पूर्ण, अगली तिथि जिरह हेतु नियत',
+      history: [
+        { date: tPrev2, stage: 'आरोप विरचन (Charge)', todayWork: 'आरोप विरचित हुए', orderSummary: 'आरोप विरचित हुए' },
+        { date: tPrev, stage: 'अभियोजन साक्ष्य (PE)', todayWork: 'PW-1 का मुख्य बयान पूर्ण', orderSummary: 'PW-1 का मुख्य बयान पूर्ण' }
+      ],
+      officialMessages: []
+    },
+    {
+      id: 990002, type: 'court', repeat: 'once', status: 'pending',
+      title: 'Ramesh Kumar vs Deepak Traders', court: 'Addl. Civil Judge (JD), Jansath', caseNo: 'COMP-408/2026',
+      section: 'Sec. 138 NI Act', policeStation: 'PS Mirapur', crimeNo: '',
+      stage: 'परिवादी साक्ष्य (Complainant Evidence)', date: t1, time: '11:00',
+      person: 'Ramesh Kumar', phone: '9897000201',
+      lastOrderSummary: 'अभियुक्त को जमानत मिली, अगली तिथि शपथ-पत्र साक्ष्य हेतु',
+      history: [{ date: tPrev2, stage: 'समन / जमानत', todayWork: 'अभियुक्त की जमानत स्वीकृत', orderSummary: 'अभियुक्त की जमानत स्वीकृत' }],
+      officialMessages: []
+    },
+    {
+      id: 990003, type: 'court', repeat: 'once', status: 'pending',
+      title: 'Smt. Kavita vs Rajesh Sharma', court: 'Principal Judge, Family Court', caseNo: 'MISC-219/2025',
+      section: '144 BNSS (125 CrPC)', policeStation: 'PS Kotwali', crimeNo: '',
+      stage: 'अंतरिम भरण-पोषण बहस', date: t1, time: '11:30',
+      person: 'Smt. Kavita', phone: '9897000301',
+      lastOrderSummary: 'दोनों पक्षों द्वारा आय शपथ-पत्र (Rajnesh v. Neha) दाखिल',
+      history: [{ date: tPrev2, stage: 'जवाबदावा', todayWork: 'आय शपथ-पत्र दाखिल', orderSummary: 'आय शपथ-पत्र दाखिल' }],
+      officialMessages: []
+    },
+    {
+      id: 990004, type: 'court', repeat: 'once', status: 'pending',
+      title: 'Harishchandra vs Gram Sabha & Ors', court: 'SDM Court, Jansath', caseNo: 'T202509550201142',
+      section: 'Sec. 116 UP Revenue Code', policeStation: 'Tehsil Jansath', crimeNo: '',
+      stage: 'लेखपाल कुर्रा फाट रिपोर्ट', date: tPrev, time: '10:30',
+      person: 'Harishchandra', phone: '9897000401',
+      lastOrderSummary: 'प्रारंभिक डिक्री पारित, कुर्रा फाट हेतु लेखपाल को निर्देश',
+      history: [{ date: tPrev2, stage: 'प्रारंभिक डिक्री', todayWork: 'अंश निर्धारण आदेश पारित', orderSummary: 'अंश निर्धारण आदेश पारित' }],
+      officialMessages: []
+    },
+    {
+      id: 990005, type: 'court', repeat: 'once', status: 'pending',
+      title: 'Mahesh Pal vs Suresh & Anr', court: 'Civil Judge (SD), Muzaffarnagar', caseNo: 'OS-612/2025',
+      section: 'Order 39 Rule 1 & 2 CPC', policeStation: '', crimeNo: '',
+      stage: 'स्थायी निषेधाज्ञा बहस (6C)', date: tNext, time: '10:30',
+      person: 'Mahesh Pal', phone: '9897000501',
+      lastOrderSummary: 'अमीन कमीशन आख्या दाखिल, 6C निस्तारण हेतु नियत',
+      history: [{ date: tPrev2, stage: 'अमीन कमीशन', todayWork: 'अमीन रिपोर्ट दाखिल', orderSummary: 'अमीन रिपोर्ट दाखिल' }],
+      officialMessages: []
+    }
+  ];
+
+  feeLedger = [
+    { id: 88001, caseId: 990001, client: 'State vs Vikram Singh', miscDetail: '', phone: '9897000101', totalFee: 35000, receivedFee: 20000, date: tPrev, mode: 'UPI', note: 'Trial Fee', payments: [{ date: tPrev2, amt: 10000, mode: 'Cash', note: 'Advance' }, { date: tPrev, amt: 10000, mode: 'UPI', note: '2nd Installment' }] },
+    { id: 88002, caseId: 990002, client: 'Ramesh Kumar vs Deepak Traders', miscDetail: '', phone: '9897000201', totalFee: 25000, receivedFee: 15000, date: t0, mode: 'Cash', note: '138 NI Filing', payments: [{ date: t0, amt: 15000, mode: 'Cash', note: 'Advance' }] },
+    { id: 88003, caseId: 990004, client: 'Harishchandra vs Gram Sabha & Ors', miscDetail: '', phone: '9897000401', totalFee: 20000, receivedFee: 20000, date: tPrev2, mode: 'UPI', note: 'Full Paid', payments: [{ date: tPrev2, amt: 20000, mode: 'UPI', note: 'Full Settlement' }] }
+  ];
+  expenseLedger = [
+    { id: 77001, caseId: 990001, client: 'State vs Vikram Singh', miscDetail: '', phone: '9897000101', head: 'हाजिरी माफी (Haziri Mafi)', amount: 500, date: t0, status: 'paid' },
+    { id: 77002, caseId: 990004, client: 'Harishchandra vs Gram Sabha & Ors', miscDetail: '', phone: '9897000401', head: 'नकल व खतौनी शुल्क', amount: 800, date: tPrev, status: 'paid' }
+  ];
+  cashbook = [
+    { id: 66001, type: 'in', date: t0, title: 'परामर्श शुल्क: नया क्लाइंट (डेमो)', amount: 1000 },
+    { id: 66002, type: 'out', date: t0, title: 'टाइपिंग व स्टाम्प व्यय (डेमो)', amount: 450 }
+  ];
+  visitorLeads = [
+    { id: 'vl_demo1', name: 'सुनील कुमार (डेमो)', phone: '9897000999', problem: 'चेक बाउंस ₹4.5 लाख कानूनी नोटिस', fee: 500, followDate: t1, createdAt: t0, status: 'open' }
+  ];
+  feePromises = [
+    { id: 'fp_demo1', caseId: 990001, caseTitle: 'State vs Vikram Singh', client: 'Vikram Singh', phone: '9897000101', amount: 5000, note: 'जिरह के दिन भुगतान आश्वासन', remindDate: t0, createdAt: tPrev, status: 'pending' }
+  ];
+
+  document.getElementById('demoModeTopBar')?.classList.add('open');
+  const dBtn = document.getElementById('homeSalesDemoBtn');
+  if (dBtn) dBtn.textContent = '↩ डेमो बंद करें (असली डेटा)';
+
+  refreshClientDropdowns(); renderDashboard(); renderDemandAndQueues(); render7DayCourtPreview(); renderDiary(); renderAccountsAll();
+  showToast('🎭 सेल्स डेमो मोड चालू — 5 सैंपल केस लोड हो गए (आपका असली डेटा 100% सुरक्षित है)!');
+}
+
+function exitSalesDemoMode() {
+  if (!_asrSalesDemoActive) return;
+  hapticTap(14);
+  _asrSalesDemoActive = false;
+  if (_realChamberBackupBeforeDemo) {
+    tasks = _realChamberBackupBeforeDemo.tasks;
+    feeLedger = _realChamberBackupBeforeDemo.feeLedger;
+    expenseLedger = _realChamberBackupBeforeDemo.expenseLedger;
+    cashbook = _realChamberBackupBeforeDemo.cashbook;
+    visitorLeads = _realChamberBackupBeforeDemo.visitorLeads;
+    feePromises = _realChamberBackupBeforeDemo.feePromises;
+    _realChamberBackupBeforeDemo = null;
+  }
+  document.getElementById('demoModeTopBar')?.classList.remove('open');
+  const dBtn = document.getElementById('homeSalesDemoBtn');
+  if (dBtn) dBtn.textContent = '🎭 सेल्स डेमो मोड';
+  refreshClientDropdowns(); renderDashboard(); renderDemandAndQueues(); render7DayCourtPreview(); renderDiary(); renderAccountsAll();
+  showToast('✔ आपका असली चैंबर डेटा वापस आ गया है!');
+}
+
+// ==================== 26B. 1-CLICK TRUE COPY / OFFICE COPY STAMP STUDIO (IMAGE + MULTI-PAGE PDF) ====================
+let _stampBaseCanvases = [];
+let _stampSourceFileName = 'Document';
+
+function openStampStudioModal() {
+  hapticTap(10);
+  const dtEl = document.getElementById('stampDateInput');
+  if (dtEl && !dtEl.value) dtEl.value = todayStr(0);
+  openModal('stampStudioModal');
+}
+
+async function openStampStudioFromVault(storeName, key) {
+  const rec = await dbGet(storeName, key);
+  if (!rec || !rec.blob) { showToast('फ़ाइल नहीं मिली।'); return; }
+  openStampStudioModal();
+  await loadBlobIntoStampStudio(rec.blob, rec.name || 'Document');
+}
+
+async function handleStampFileUpload(ev) {
+  const file = ev.target && ev.target.files ? ev.target.files[0] : null;
+  if (!file) return;
+  await loadBlobIntoStampStudio(file, file.name || 'Document');
+  ev.target.value = '';
+}
+
+async function loadBlobIntoStampStudio(blob, fname) {
+  _stampSourceFileName = String(fname || 'Document').replace(/\.[^.]+$/, '');
+  _stampBaseCanvases = [];
+  const stEl = document.getElementById('stampStatusLine');
+  const box = document.getElementById('stampPagesPreview');
+  if (box) box.innerHTML = '';
+  const isPdf = (blob.type && blob.type.includes('pdf')) || /\.pdf$/i.test(fname);
+  if (stEl) stEl.textContent = isPdf ? '⏳ PDF पेज लोड हो रहे हैं...' : '⏳ फोटो लोड हो रही है...';
+
+  try {
+    if (isPdf) {
+      const pdfjs = await loadPdfJsLib();
+      const buf = await blob.arrayBuffer();
+      const pdf = await pdfjs.getDocument({ data: buf }).promise;
+      const maxP = Math.min(pdf.numPages, 12);
+      for (let p = 1; p <= maxP; p++) {
+        const page = await pdf.getPage(p);
+        const vp = page.getViewport({ scale: 1.5 });
+        const baseCv = document.createElement('canvas');
+        baseCv.width = vp.width; baseCv.height = vp.height;
+        await page.render({ canvasContext: baseCv.getContext('2d'), viewport: vp }).promise;
+        _stampBaseCanvases.push(baseCv);
+      }
+      if (stEl) stEl.textContent = `✔ PDF के ${maxP}/${pdf.numPages} पेज लोड हो गए — स्टाम्प लग गया है!`;
+    } else {
+      const url = URL.createObjectURL(blob);
+      await new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 1800;
+          let w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+            else { w = Math.round(w * maxDim / h); h = maxDim; }
+          }
+          const baseCv = document.createElement('canvas');
+          baseCv.width = w; baseCv.height = h;
+          baseCv.getContext('2d').drawImage(img, 0, 0, w, h);
+          _stampBaseCanvases.push(baseCv);
+          URL.revokeObjectURL(url);
+          resolve();
+        };
+        img.onerror = (err) => { URL.revokeObjectURL(url); reject(err); };
+        img.src = url;
+      });
+      if (stEl) stEl.textContent = `✔ फोटो लोड हो गई — आधिकारिक मुहर लग गई है!`;
+    }
+    reapplyStampToLoadedDoc();
+  } catch (e) {
+    if (stEl) stEl.textContent = '⚠ फ़ाइल पढ़ने में त्रुटि (ऑफलाइन PDF हेतु इंटरनेट या फोटो चुनें): ' + (e.message || e);
+  }
+}
+
+function drawOfficialChamberStamp(ctx, w, h) {
+  const sType = document.getElementById('stampTypeSelect')?.value || 'TRUE COPY';
+  const sPos = document.getElementById('stampPosSelect')?.value || 'bottom_right';
+  const sCol = document.getElementById('stampColorSelect')?.value || '#1D4ED8';
+  const sDate = document.getElementById('stampDateInput')?.value || todayStr(0);
+  const advNm = getActiveAdvName();
+  const firmNm = getActiveFirmEn().toUpperCase();
+
+  const sw = Math.max(250, Math.min(430, Math.round(w * 0.36)));
+  const sh = Math.round(sw * 0.44);
+  let cx = w - sw / 2 - Math.round(w * 0.045);
+  let cy = h - sh / 2 - Math.round(h * 0.045);
+  let rot = -0.10;
+  if (sPos === 'top_right') { cy = sh / 2 + Math.round(h * 0.045); rot = -0.06; }
+  else if (sPos === 'center_diag') { cx = w / 2; cy = h / 2; rot = -0.34; }
+
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(rot);
+  ctx.globalAlpha = sPos === 'center_diag' ? 0.56 : 0.86;
+
+  // Crisp double-border rectangular advocate rubber stamp
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+  canvasRoundRect(ctx, -sw / 2, -sh / 2, sw, sh, 10);
+  ctx.fill();
+  ctx.strokeStyle = sCol;
+  ctx.lineWidth = Math.max(3, sw * 0.012);
+  ctx.stroke();
+
+  canvasRoundRect(ctx, -sw / 2 + 6, -sh / 2 + 6, sw - 12, sh - 12, 6);
+  ctx.lineWidth = Math.max(1.4, sw * 0.005);
+  ctx.stroke();
+
+  ctx.fillStyle = sCol;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+
+  const fitStampTxt = (txt, yOff, startPx, weight) => {
+    let sz = startPx;
+    while (sz > 9) {
+      ctx.font = `${weight} ${sz}px 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif`;
+      if (ctx.measureText(txt).width <= sw - 26) break;
+      sz -= 1;
+    }
+    ctx.fillText(txt, 0, yOff);
+  };
+
+  fitStampTxt(sType, -sh * 0.25, Math.round(sh * 0.24), 900);
+  ctx.beginPath(); ctx.moveTo(-sw / 2 + 16, -sh * 0.08); ctx.lineTo(sw / 2 - 16, -sh * 0.08);
+  ctx.lineWidth = 1.4; ctx.stroke();
+  fitStampTxt(advNm, sh * 0.06, Math.round(sh * 0.145), 800);
+  fitStampTxt(firmNm, sh * 0.22, Math.round(sh * 0.11), 700);
+  fitStampTxt(`DATE: ${niceDate(sDate)}`, sh * 0.36, Math.round(sh * 0.115), 800);
+  ctx.restore();
+}
+
+function reapplyStampToLoadedDoc() {
+  const box = document.getElementById('stampPagesPreview');
+  if (!box) return;
+  if (!_stampBaseCanvases.length) {
+    box.innerHTML = '<div style="padding:20px; text-align:center; color:#475569; font-weight:700; font-size:0.84rem;">ऊपर से कोई फोटो या PDF चुनें — स्टाम्प तुरंत यहाँ दिखेगा।</div>';
+    return;
+  }
+  box.innerHTML = '';
+  for (const baseCv of _stampBaseCanvases) {
+    const outCv = document.createElement('canvas');
+    outCv.width = baseCv.width; outCv.height = baseCv.height;
+    const oCtx = outCv.getContext('2d');
+    oCtx.drawImage(baseCv, 0, 0);
+    drawOfficialChamberStamp(oCtx, outCv.width, outCv.height);
+    box.appendChild(outCv);
+  }
+}
+
+function downloadStampedPagesPNG() {
+  const cvs = document.querySelectorAll('#stampPagesPreview canvas');
+  if (!cvs.length) { showToast('पहले कोई फोटो या PDF चुनें।'); return; }
+  const sType = (document.getElementById('stampTypeSelect')?.value || 'STAMP').replace(/\s+/g, '_');
+  cvs.forEach((cv, i) => {
+    const a = document.createElement('a');
+    a.href = cv.toDataURL('image/png');
+    a.download = `${_stampSourceFileName}_${sType}${cvs.length > 1 ? '_P' + (i + 1) : ''}.png`;
+    a.click();
+  });
+  showToast(`✔ ${cvs.length} स्टाम्प पेज PNG सेव हो गए!`);
+}
+
+function printStampedDocument() {
+  const cvs = document.querySelectorAll('#stampPagesPreview canvas');
+  if (!cvs.length) { showToast('पहले कोई फोटो या PDF चुनें।'); return; }
+  document.body.classList.add('printing-stamp-doc');
+  setTimeout(() => {
+    window.print();
+    setTimeout(() => document.body.classList.remove('printing-stamp-doc'), 900);
+  }, 80);
+}
+
+async function shareStampedFirstPage() {
+  const cv = document.querySelector('#stampPagesPreview canvas');
+  if (!cv) { showToast('पहले कोई फोटो या PDF चुनें।'); return; }
+  cv.toBlob(async (blob) => {
+    if (!blob) return;
+    try {
+      const f = new File([blob], `${_stampSourceFileName}_Stamped.png`, { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) {
+        await navigator.share({ files: [f], title: 'Stamped Legal Document' });
+        return;
+      }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    downloadStampedPagesPNG();
+  }, 'image/png');
+}
+
+// ==================== 26C. EVENING 5 PM TOMORROW BATCH PESHI PARCHI QUEUE ====================
+function openBatchParchiQueueModal() {
+  if (!requirePerm('act_share_portal')) return;
+  hapticTap(10);
+  renderBatchParchiQueue();
+  openModal('batchParchiQueueModal');
+}
+
+function renderBatchParchiQueue() {
+  const tmrw = todayStr(1);
+  const subEl = document.getElementById('bpqDateSub');
+  if (subEl) subEl.textContent = `${niceHindiFullDate(tmrw)} (${niceDate(tmrw)})`;
+  const progEl = document.getElementById('bpqProgressBar');
+  const box = document.getElementById('bpqListBox');
+  if (!box) return;
+
+  const tmrwCases = tasks.filter(t => t.status === 'pending' && t.type === 'court' && t.date === tmrw)
+    .sort((a, b) => (a.court || '').localeCompare(b.court || '') || (a.title || '').localeCompare(b.title || ''));
+
+  if (!tmrwCases.length) {
+    if (progEl) progEl.innerHTML = 'कल के लिए कोई न्यायालय पेशी दर्ज नहीं है।';
+    box.innerHTML = `<div style="text-align:center; padding:18px; color:var(--muted); font-weight:700;">कल (${niceDate(tmrw)}) किसी भी मुकदमे की पेशी नहीं है।</div>`;
+    return;
+  }
+
+  let totalTargets = 0, sentTargets = 0;
+  const cardsHtml = tmrwCases.map(t => {
+    const contacts = getAllCaseClientContacts(t);
+    const rows = contacts.length ? contacts : [{ name: t.person || 'पक्षकार', phone: t.phone || '' }];
+    const clientRowsHtml = rows.map((c, cIdx) => {
+      const ph = cleanPhone(c.phone);
+      const isSent = ph ? Boolean(parchiSentMap[getParchiSentKey(t.id, t.date, ph)]) : false;
+      totalTargets++;
+      if (isSent) sentTargets++;
+      const waHref = ph ? `https://wa.me/${ph}` : 'https://wa.me/';
+      return `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:7px 0; border-top:1px dashed var(--border); flex-wrap:wrap;">
+        <div style="min-width:0; flex:1;">
+          <b style="font-size:0.86rem; color:${isSent ? 'var(--ok-text)' : 'var(--text-strong)'};">${isSent ? '✔ ' : ''}${escapeHtml(c.name)}</b>
+          <div style="font-size:0.74rem; color:var(--muted);">${ph ? '+' + escapeHtml(ph) : 'नंबर दर्ज नहीं'}</div>
+        </div>
+        <div style="display:flex; gap:5px; flex-shrink:0;">
+          <a class="btn ${isSent ? 'btn-soft' : 'btn-wa'} btn-sm" style="min-height:30px; padding:3px 10px; font-size:0.75rem;" href="${waHref}" target="_blank" rel="noopener noreferrer" onclick="batchSendParchiForClient(${t.id}, ${cIdx})">${isSent ? '✔ पुनः खोलें' : '💬 WA + कॉपी'}</a>
+          <button type="button" class="btn btn-outline btn-sm" style="min-height:30px; padding:3px 9px; font-size:0.74rem;" onclick="closeModal('batchParchiQueueModal'); openPeshiParchiModal(${t.id})">पर्ची देखें</button>
+        </div>
+      </div>`;
+    }).join('');
+    return `<div class="item-card" style="padding:11px 12px; margin-bottom:9px;">
+      <div style="font-weight:800; color:var(--primary); font-size:0.92rem;">${escapeHtml(t.title)} ${t.caseNo ? `<span class="intl-caseno-tag">वाद सं. ${escapeHtml(t.caseNo)}</span>` : ''}</div>
+      <div style="font-size:0.76rem; color:var(--muted); margin:2px 0 5px;">${[t.court, t.section ? 'u/s ' + t.section : '', t.stage].filter(Boolean).map(escapeHtml).join(' • ')}</div>
+      ${clientRowsHtml}
+    </div>`;
+  }).join('');
+
+  if (progEl) {
+    progEl.innerHTML = `<b>प्रगति:</b> <b>${sentTargets} / ${totalTargets}</b> मुवक्किलों को कल की पेशी पर्ची भेजी जा चुकी है ${sentTargets === totalTargets ? '🎉 (100% पूर्ण!)' : '— बस "💬 WA + कॉपी" दबाएँ और चैट में Paste करें।'}`;
+  }
+  box.innerHTML = cardsHtml;
+}
+
+function batchSendParchiForClient(caseId, clientIdx) {
+  const t = tasks.find(x => x.id === Number(caseId)); if (!t) return;
+  const contacts = getAllCaseClientContacts(t);
+  const c = contacts[clientIdx] || { name: t.person || 'Client', phone: t.phone || '' };
+  const ph = cleanPhone(c.phone);
+  if (ph) {
+    parchiSentMap[getParchiSentKey(t.id, t.date, ph)] = Date.now();
+    storeSet('asr_v29_parchi_sent', parchiSentMap);
+  }
+  // Render crisp HD Parchi synchronously to offscreen canvas and trigger clipboard copy!
+  const off = document.createElement('canvas');
+  renderPeshiParchiOnCanvas(off, t, c.name, 1500, 2000);
+  if (off.toBlob && navigator.clipboard && window.ClipboardItem) {
+    off.toBlob(b => { if (b) navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]).catch(() => {}); }, 'image/png');
+  }
+  renderBatchParchiQueue();
+  renderDemandAndQueues();
+  render7DayCourtPreview();
+  showToast(`✔ ${c.name} की WhatsApp चैट खुली — 3D पर्ची कॉपी है, सीधे Paste करें!`);
+}
+
+// ==================== 26D. PROFESSIONAL DIGITAL FEE RECEIPT VOUCHER (100% OPT-IN, NEVER AUTO-SHARES!) ====================
+let _activeFeeReceiptObj = null;
+
+function openFeeReceiptFromLedger(feeId) {
+  const f = feeLedger.find(x => Number(x.id) === Number(feeId));
+  if (!f) { showToast('फीस प्रविष्टि नहीं मिली।'); return; }
+  const lastPay = (Array.isArray(f.payments) && f.payments.length) ? f.payments[f.payments.length - 1] : null;
+  const recNow = lastPay ? Number(lastPay.amt || 0) : Number(f.receivedFee || 0);
+  const tot = Number(f.totalFee || 0), recTotal = Number(f.receivedFee || 0);
+  openFeeReceiptModal({
+    receiptNo: 'RCP-' + String(f.id).slice(-6),
+    client: f.miscDetail || f.client || 'Client',
+    phone: f.phone || '',
+    receivedNow: recNow,
+    totalPaidSoFar: recTotal,
+    totalAgreed: tot,
+    balanceDue: Math.max(0, tot - recTotal),
+    label: f.note || 'Professional Legal Fee',
+    date: (lastPay && lastPay.date) ? lastPay.date : (f.date || todayStr(0)),
+    mode: (lastPay && lastPay.mode) ? lastPay.mode : (f.mode || 'Cash / UPI')
+  });
+}
+
+function openFeeReceiptModal(payload) {
+  if (!payload) return;
+  hapticTap(10);
+  _activeFeeReceiptObj = payload;
+  const waBtn = document.getElementById('feeReceiptWaBtn');
+  if (waBtn) {
+    const ph = cleanPhone(payload.phone);
+    waBtn.href = ph ? `https://wa.me/${ph}` : 'https://wa.me/';
+  }
+  renderFeeReceiptCanvas(payload);
+  openModal('feeReceiptModal');
+}
+
+function renderFeeReceiptCanvas(p) {
+  const cv = document.getElementById('feeReceiptCanvas');
+  if (!cv || !p) return;
+  const W = 1200, H = 1500;
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#F6F4EE'; ctx.fillRect(0, 0, W, H);
+
+  // Outer sculpted formal border
+  ctx.fillStyle = '#FFFFFF';
+  canvasRoundRect(ctx, 36, 36, W - 72, H - 72, 24); ctx.fill();
+  ctx.strokeStyle = '#1E3A6D'; ctx.lineWidth = 4; ctx.stroke();
+  canvasRoundRect(ctx, 50, 50, W - 100, H - 100, 18);
+  ctx.strokeStyle = '#C9A85C'; ctx.lineWidth = 1.8; ctx.stroke();
+
+  // Top Navy Letterhead Banner
+  const hg = ctx.createLinearGradient(68, 68, W - 68, 250);
+  hg.addColorStop(0, '#102447'); hg.addColorStop(1, '#1E3A6D');
+  canvasRoundRect(ctx, 68, 68, W - 136, 178, 18); ctx.fillStyle = hg; ctx.fill();
+  ctx.strokeStyle = '#C9A85C'; ctx.lineWidth = 2.5; ctx.stroke();
+
+  ctx.fillStyle = '#FFFFFF'; ctx.font = "800 40px 'Noto Serif Devanagari', Georgia, serif"; ctx.textAlign = 'center';
+  ctx.fillText(getActiveFirmEn().toUpperCase(), W / 2, 134);
+  ctx.fillStyle = '#E2C98A'; ctx.font = "700 20px 'Noto Sans Devanagari', sans-serif";
+  ctx.fillText(getActiveChamberAddrHi().slice(0, 72), W / 2, 174);
+  ctx.fillStyle = '#FFFFFF'; ctx.font = "800 24px 'Noto Sans Devanagari', sans-serif";
+  ctx.fillText('अधिकृत फीस प्राप्ति रसीद  •  OFFICIAL FEE RECEIPT', W / 2, 220);
+
+  // Receipt Meta Strip
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#F1F5F9'; canvasRoundRect(ctx, 72, 270, W - 144, 68, 12); ctx.fill();
+  ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.fillStyle = '#0F172A'; ctx.font = "800 22px 'Plus Jakarta Sans', sans-serif";
+  ctx.fillText(`रसीद संख्या (Receipt No.): ${p.receiptNo || 'RCP-001'}`, 96, 312);
+  ctx.textAlign = 'right';
+  ctx.fillText(`दिनांक: ${niceDate(p.date || todayStr(0))}`, W - 96, 312);
+  ctx.textAlign = 'left';
+
+  // Received Amount Hero Box
+  ctx.fillStyle = '#ECFDF5'; canvasRoundRect(ctx, 72, 362, W - 144, 150, 16); ctx.fill();
+  ctx.strokeStyle = '#16A34A'; ctx.lineWidth = 2.5; ctx.stroke();
+  ctx.fillStyle = '#166534'; ctx.font = "800 22px 'Noto Sans Devanagari', sans-serif"; ctx.textAlign = 'center';
+  ctx.fillText('प्राप्त राशि (AMOUNT RECEIVED)', W / 2, 406);
+  ctx.fillStyle = '#14532D'; ctx.font = "900 62px 'Plus Jakarta Sans', sans-serif";
+  ctx.fillText(`₹ ${Number(p.receivedNow || 0).toLocaleString('en-IN')}/-`, W / 2, 476);
+
+  // Detail Ledger Rows
+  const rows = [
+    ['मुवक्किल / पक्षकार (Received From)', p.client || '-'],
+    ['विवरण / मद (Particulars)', p.label || 'Professional Legal Fee'],
+    ['भुगतान माध्यम (Payment Mode)', p.mode || 'Cash / UPI'],
+    ['कुल तय शुल्क (Total Agreed Fee)', `₹ ${Number(p.totalAgreed || 0).toLocaleString('en-IN')}`],
+    ['अब तक कुल जमा (Total Paid Till Date)', `₹ ${Number(p.totalPaidSoFar ?? p.receivedNow ?? 0).toLocaleString('en-IN')}`],
+    ['शेष बकाया शुल्क (Balance Due)', `₹ ${Number(p.balanceDue || 0).toLocaleString('en-IN')}`]
+  ];
+  let ry = 544;
+  ctx.textAlign = 'left';
+  rows.forEach(([k, v], idx) => {
+    ctx.fillStyle = idx % 2 === 0 ? '#FFFFFF' : '#F8FAFC';
+    canvasRoundRect(ctx, 72, ry, W - 144, 82, 10); ctx.fill();
+    ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 1.4; ctx.stroke();
+    ctx.fillStyle = '#475569'; ctx.font = "700 21px 'Noto Sans Devanagari', sans-serif";
+    ctx.fillText(k, 98, ry + 48);
+    ctx.fillStyle = (idx === 5 && Number(p.balanceDue) > 0) ? '#B91C1C' : '#0F172A';
+    ctx.font = "800 24px 'Noto Sans Devanagari', sans-serif"; ctx.textAlign = 'right';
+    ctx.fillText(String(v).slice(0, 44), W - 98, ry + 48);
+    ctx.textAlign = 'left';
+    ry += 92;
+  });
+
+  // Footer Signature & Stamp
+  const fy = 1130;
+  ctx.fillStyle = '#F8FAFC'; canvasRoundRect(ctx, 72, fy, W - 144, 270, 16); ctx.fill();
+  ctx.strokeStyle = '#C9A85C'; ctx.lineWidth = 1.8; ctx.stroke();
+
+  ctx.fillStyle = '#1E3A6D'; ctx.font = "800 26px 'Noto Serif Devanagari', Georgia, serif";
+  ctx.fillText(`Digitally Signed by ${getActiveAdvName()}`, 104, fy + 66);
+  ctx.fillStyle = '#475569'; ctx.font = "700 20px 'Noto Sans Devanagari', sans-serif";
+  ctx.fillText(settings.vcRole || 'Advocate • Criminal, Civil & Revenue Law', 104, fy + 106);
+  ctx.fillText(`चैंबर: ${getActiveChamberAddrHi().slice(0, 62)}`, 104, fy + 146);
+  if (settings.vcPhone) ctx.fillText(`संपर्क: ${settings.vcPhone}`, 104, fy + 186);
+  ctx.fillStyle = '#64748B'; ctx.font = "600 17px sans-serif";
+  ctx.fillText('यह कंप्यूटर जनित अधिकृत डिजिटल फीस रसीद है। बिना हस्ताक्षर के भी मान्य।', 104, fy + 236);
+
+  // Subtle Verified Seal on Right
+  ctx.save();
+  ctx.translate(W - 210, fy + 128);
+  ctx.rotate(-0.14);
+  ctx.strokeStyle = '#15803D'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.arc(0, 0, 74, 0, Math.PI * 2); ctx.stroke();
+  ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(0, 0, 62, 0, Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = '#15803D'; ctx.textAlign = 'center'; ctx.font = "900 20px sans-serif";
+  ctx.fillText('RECEIVED', 0, -8);
+  ctx.font = "800 15px sans-serif";
+  ctx.fillText(niceDate(p.date || todayStr(0)), 0, 18);
+  ctx.restore();
+}
+
+function onFeeReceiptWaClick() {
+  const cv = document.getElementById('feeReceiptCanvas');
+  if (cv && cv.toBlob && navigator.clipboard && window.ClipboardItem) {
+    cv.toBlob(b => { if (b) navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]).catch(() => {}); }, 'image/png');
+  }
+  showToast('✔ WhatsApp चैट खुल रही है — फीस रसीद कॉपी हो गई है, सीधे Paste करें!');
+}
+
+function copyFeeReceiptToClipboard() {
+  const cv = document.getElementById('feeReceiptCanvas');
+  if (!cv) return;
+  cv.toBlob(async (blob) => {
+    if (!blob) return;
+    try {
+      if (navigator.clipboard && window.ClipboardItem) {
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        showToast('✔ डिजिटल फीस रसीद कॉपी हो गई — WhatsApp में Paste करें!');
+        return;
+      }
+    } catch (e) {}
+    downloadFeeReceiptPNG();
+  }, 'image/png');
+}
+
+function downloadFeeReceiptPNG() {
+  const cv = document.getElementById('feeReceiptCanvas');
+  if (!cv || !_activeFeeReceiptObj) return;
+  const a = document.createElement('a');
+  a.href = cv.toDataURL('image/png');
+  a.download = `Fee_Receipt_${_activeFeeReceiptObj.receiptNo || 'RCP'}.png`;
+  a.click();
+  showToast('📥 डिजिटल फीस रसीद PNG सेव हो गई!');
+}
+
+function printFeeReceipt() {
+  document.body.classList.add('printing-fee-receipt');
+  setTimeout(() => { window.print(); setTimeout(() => document.body.classList.remove('printing-fee-receipt'), 900); }, 80);
+}
+
+// ==================== 26E. 5-TAB LEGAL CALCULATORS HUB (138 NI • UP LAND/STAMP • MACT • 144 BNSS) ====================
+const _v54CalcSummaries = { ni138: '', upland: '', upstamp: '', mact: '', maint144: '' };
+
+function openLegalCalcHub(tabKey = 'ni138') {
+  openTab('accounts', document.querySelectorAll('nav button')[2]);
+  switchLegalCalcTab(tabKey);
+  setTimeout(() => document.getElementById('legalCalcHubCard')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+}
+
+function switchLegalCalcTab(key) {
+  hapticTap(7);
+  ['ni138', 'upland', 'mact', 'maint144', 'general'].forEach(k => {
+    document.getElementById('calc-pane-' + k)?.classList.toggle('active', k === key);
+  });
+  document.querySelectorAll('#legalCalcHubTabs .calc-hub-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-calc') === key));
+}
+
+function copyLegalCalcSummary(key) {
+  const txt = _v54CalcSummaries[key] || '';
+  if (!txt) { showToast('पहले ऊपर मान भरकर गणना करें।'); return; }
+  navigator.clipboard?.writeText(txt).then(() => showToast('✔ कानूनी गणना रिपोर्ट कॉपी हो गई!'));
+}
+
+function shareLegalCalcWA(key) {
+  const txt = _v54CalcSummaries[key] || '';
+  if (!txt) { showToast('पहले ऊपर मान भरकर गणना करें।'); return; }
+  window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
+}
+
+function addDaysIso(iso, days) {
+  const d = parseLocalDate(iso);
+  d.setDate(d.getDate() + Number(days || 0));
+  return formatDateObj(d);
+}
+
+function addMonthsExactIso(iso, months) {
+  const d = parseLocalDate(iso);
+  const origDay = d.getDate();
+  d.setMonth(d.getMonth() + Number(months || 0));
+  if (d.getDate() < origDay) d.setDate(0);
+  return formatDateObj(d);
+}
+
+function adjustHolidayForward(iso) {
+  const h = getHolidayInfo(iso);
+  if (!h || !h.isHoliday) return { effIso: iso, note: '' };
+  let cur = parseLocalDate(iso), guard = 0;
+  while (!isCourtWorkingDay(cur) && guard < 25) { cur.setDate(cur.getDate() + 1); guard++; }
+  const effIso = formatDateObj(cur);
+  return { effIso, note: `(${niceDate(iso)} को अवकाश: ${h.reason} → अगला कार्यदिवस: ${niceDate(effIso)})` };
+}
+
+// --- 1. SECTION 138 NI ACT CHEQUE BOUNCE TIMELINE CALCULATOR ---
+function runNi138Calc() {
+  const out = document.getElementById('ni138Out'); if (!out) return;
+  const chqDt = document.getElementById('niChequeDate')?.value || '';
+  const memoDt = document.getElementById('niMemoDate')?.value || '';
+  const sentDt = document.getElementById('niNoticeSentDate')?.value || '';
+  const recvDt = document.getElementById('niNoticeRecvDate')?.value || '';
+  const today = todayStr(0);
+
+  if (!memoDt && !chqDt) {
+    out.innerHTML = `<div class="calc-info-box">चेक तिथि और बैंक रिटर्न मेमो तिथि भरें — धारा 138(a), 138(b), 138(c) व 142(1)(b) की संपूर्ण विधिक समय-सीमा तुरंत तैयार होगी।</div>`;
+    _v54CalcSummaries.ni138 = '';
+    return;
+  }
+
+  const warns = [];
+  const rows = [];
+  const plain = ['*⚖️ धारा 138 NI Act (चेक बाउंस) विधिक समय-सीमा रिपोर्ट*'];
+
+  if (chqDt) {
+    const chqValidTill = addMonthsExactIso(chqDt, 3);
+    rows.push(`• <b>चेक वैधता (3 माह — धारा 138(a) / RBI):</b> ${niceDate(chqDt)} से <b>${niceDate(chqValidTill)}</b> तक वैध।`);
+    plain.push(`• चेक वैधता (3 माह): ${niceDate(chqValidTill)} तक`);
+    if (memoDt && memoDt < chqDt) {
+      warns.push('अवैध तिथि: बैंक रिटर्न मेमो तिथि, चेक की तिथि से पहले नहीं हो सकती!');
+    } else if (memoDt && memoDt > chqValidTill) {
+      warns.push(`चेतावनी (Stale Cheque): रिटर्न मेमो तिथि (${niceDate(memoDt)}), चेक की 3-माह वैधता (${niceDate(chqValidTill)}) के बाद की है — कृपया बैंक प्रस्तुति (Presentation) तिथि सत्यापित करें!`);
+    }
+  }
+
+  if (memoDt) {
+    // Sec. 138(b): 30 days excluding date of receipt of memo (Sec. 9 General Clauses Act)
+    const noticeLastRaw = addDaysIso(memoDt, 30);
+    const leftNotice = daysBetween(today, noticeLastRaw);
+    rows.push(`• <b>कानूनी नोटिस की अंतिम तिथि (30 दिन — धारा 138(b)):</b> <b style="color:var(--primary);">${niceDate(noticeLastRaw)}</b> (${leftNotice >= 0 ? `${leftNotice} दिन शेष` : `${Math.abs(leftNotice)} दिन बीत चुके`})`);
+    plain.push(`• नोटिस की अंतिम तिथि (30 दिन): ${niceDate(noticeLastRaw)}`);
+
+    if (sentDt) {
+      if (sentDt < memoDt) warns.push('अवैध तिथि: नोटिस भेजने की तिथि, बैंक रिटर्न मेमो से पहले नहीं हो सकती!');
+      else if (sentDt > noticeLastRaw) warns.push(`⚠ नोटिस समय-बाधित (Time-Barred u/s 138(b)): नोटिस ${niceDate(sentDt)} को भेजा गया, जबकि 30 दिन की सीमा ${niceDate(noticeLastRaw)} को समाप्त हो चुकी थी! धारा 138 में नोटिस की देरी माफ (Condone) नहीं होती।`);
+      else rows.push(`• <b>नोटिस प्रेषण स्थिति:</b> <b style="color:var(--ok);">✔ वैध समय-सीमा के भीतर (${niceDate(sentDt)}) भेजा गया।</b>`);
+    }
+  }
+
+  if (recvDt) {
+    if (sentDt && recvDt < sentDt) warns.push('अवैध तिथि: नोटिस प्राप्ति तिथि, नोटिस भेजने की तिथि से पहले नहीं हो सकती!');
+    if (memoDt && recvDt < memoDt) warns.push('अवैध तिथि: नोटिस प्राप्ति तिथि, रिटर्न मेमो से पहले नहीं हो सकती!');
+    // Sec. 138(c): 15 clear days excluding date of receipt (Econ Antri Ltd. v. Rom Industries, SC 2013)
+    const grace15End = addDaysIso(recvDt, 15);
+    const coaDate = addDaysIso(recvDt, 16); // Cause of Action accrues on 16th day
+    // Sec. 142(1)(b): 1 month from date on which cause of action arises
+    const fileLastRaw = addMonthsExactIso(coaDate, 1);
+    const adj = adjustHolidayForward(fileLastRaw);
+    const daysToFile = daysBetween(today, adj.effIso);
+
+    rows.push(`• <b>15-दिवसीय भुगतान अवधि (धारा 138(c) — Econ Antri SC):</b> ${niceDate(addDaysIso(recvDt, 1))} से <b>${niceDate(grace15End)}</b> तक।`);
+    rows.push(`• <b>वाद-हेतुक (Cause of Action — 16वाँ दिन):</b> <b style="color:var(--primary);">${niceDate(coaDate)}</b> (इससे पहले परिवाद दाखिल करना समय-पूर्व/अवैध होगा — Yogendra Pratap Singh, SC 2014)।`);
+    rows.push(`• <b>परिवाद दाखिल करने की अंतिम तिथि (धारा 142(1)(b) — 1 माह):</b> <b style="color:${daysToFile < 0 ? 'var(--danger)' : 'var(--ok)'};">${niceDate(adj.effIso)}</b> ${adj.note} (${daysToFile >= 0 ? `<b>${daysToFile} दिन शेष</b>` : `<b>${Math.abs(daysToFile)} दिन व्यतीत — धारा 142(1)(b) परंतुक के अधीन देरी क्षमा आवेदन आवश्यक</b>`})`);
+
+    plain.push(`• 15 दिन भुगतान अवधि समाप्त: ${niceDate(grace15End)}`);
+    plain.push(`• Cause of Action (16वाँ दिन): ${niceDate(coaDate)}`);
+    plain.push(`• परिवाद दाखिल करने की अंतिम तिथि: ${niceDate(adj.effIso)}`);
+  } else if (memoDt) {
+    rows.push(`<small style="color:var(--muted);">नोटिस तामीला (Service) तिथि भरते ही 15-दिन भुगतान अवधि, Cause of Action व परिवाद दाखिला की अंतिम तारीख ऑटो निकल जाएगी।</small>`);
+  }
+
+  let html = '';
+  if (warns.length) html += `<div class="calc-warn-box"><b>⚠ विधिक चेतावनी / अमान्य तिथि:</b><br>${warns.map(w => '• ' + escapeHtml(w)).join('<br>')}</div>`;
+  html += `<div class="calc-ok-box">${rows.join('<br>')}</div>`;
+  out.innerHTML = html;
+  _v54CalcSummaries.ni138 = plain.join('\n') + `\n— _${getActiveFirmEn()}_`;
+}
+
+// --- 2. 100% CUSTOMIZABLE UP REVENUE LAND + STAMP & COURT FEE CALCULATOR ---
+function getUpLandCfg() {
+  const def = { district: 'मुज़फ्फरनगर / जानसठ', kacchaSqm: 843.09, kacchaInputVal: 1008.33, kacchaInputUnit: 'sqyd', puccaRatio: 3, biswaPerBigha: 20, biswansiPerBiswa: 20, gathaInches: 99 };
+  const c = { ...def, ...(settings.landConfig || {}) };
+  if (!Number.isFinite(Number(c.kacchaSqm)) || Number(c.kacchaSqm) <= 0) c.kacchaSqm = 843.09;
+  return c;
+}
+
+function hydrateUpLandScaleUi() {
+  const c = getUpLandCfg();
+  const b = document.getElementById('upLandActiveScaleBanner');
+  if (b) {
+    const kSqyd = (Number(c.kacchaSqm) / 0.83612736).toFixed(2);
+    b.textContent = `✔ सक्रिय जिला पैमाना (${c.district}): 1 कच्चा बीघा = ${Number(c.kacchaSqm).toFixed(2)} m² (${kSqyd} वर्ग गज) • 1 पक्का बीघा = ${c.puccaRatio} कच्चा • ${c.biswaPerBigha} बिस्वा/बीघा`;
+  }
+  setValSafe('lcDistrictName', c.district);
+  setValSafe('lcKacchaVal', c.kacchaInputVal || Number(c.kacchaSqm).toFixed(2));
+  setValSafe('lcKacchaUnit', c.kacchaInputUnit || 'sqm');
+  setValSafe('lcPuccaRatio', c.puccaRatio || 3);
+  setValSafe('lcBiswaPerBigha', c.biswaPerBigha || 20);
+  setValSafe('lcBiswansiPerBiswa', c.biswansiPerBiswa || 20);
+  setValSafe('lcGathaInches', c.gathaInches || 99);
+}
+
+function toggleUpLandConfigBox(force = null) {
+  const p = document.getElementById('upLandConfigPanel'); if (!p) return;
+  const open = (typeof force === 'boolean') ? force : (p.style.display === 'none');
+  p.style.display = open ? 'block' : 'none';
+  if (open) hydrateUpLandScaleUi();
+}
+
+function applyUpLandPreset(dist, val, unit, ratio, biswa, biswansi, gatha) {
+  setValSafe('lcDistrictName', dist);
+  setValSafe('lcKacchaVal', val);
+  setValSafe('lcKacchaUnit', unit);
+  setValSafe('lcPuccaRatio', ratio);
+  setValSafe('lcBiswaPerBigha', biswa);
+  setValSafe('lcBiswansiPerBiswa', biswansi);
+  setValSafe('lcGathaInches', gatha);
+  saveUpLandConfig();
+}
+
+function saveUpLandConfig() {
+  const dist = (document.getElementById('lcDistrictName')?.value || '').trim() || 'कस्टम जिला पैमाना';
+  const val = Number(document.getElementById('lcKacchaVal')?.value || 0);
+  const unit = document.getElementById('lcKacchaUnit')?.value || 'sqyd';
+  const ratio = Number(document.getElementById('lcPuccaRatio')?.value || 3);
+  const biswa = Math.max(1, Number(document.getElementById('lcBiswaPerBigha')?.value || 20));
+  const biswansi = Math.max(1, Number(document.getElementById('lcBiswansiPerBiswa')?.value || 20));
+  const gatha = Number(document.getElementById('lcGathaInches')?.value || 99);
+  if (val <= 0) { showToast('1 कच्चा बीघा का सही मान भरें।'); return; }
+
+  let kacchaSqm = val;
+  if (unit === 'sqyd') kacchaSqm = val * 0.83612736;
+  else if (unit === 'sqft') kacchaSqm = val * 0.09290304;
+  else if (unit === 'dismil') kacchaSqm = val * 40.468564224;
+
+  settings.landConfig = { district: dist, kacchaSqm, kacchaInputVal: val, kacchaInputUnit: unit, puccaRatio: ratio > 0 ? ratio : 3, biswaPerBigha: biswa, biswansiPerBiswa: biswansi, gathaInches: gatha };
+  storeSet('sarthi_v3_settings', settings);
+  hydrateUpLandScaleUi();
+  toggleUpLandConfigBox(false);
+  runUpLandCalc();
+  showToast(`✔ "${dist}" का कस्टम भूमि पैमाना स्थायी सेव हो गया!`);
+}
+
+function switchUpLandSub(mode) {
+  hapticTap(7);
+  const isArea = mode !== 'stamp';
+  document.getElementById('upLandSubAreaBtn')?.classList.toggle('active', isArea);
+  document.getElementById('upLandSubStampBtn')?.classList.toggle('active', !isArea);
+  const aEl = document.getElementById('upLandAreaPane'), sEl = document.getElementById('upLandStampPane');
+  if (aEl) aEl.style.display = isArea ? 'block' : 'none';
+  if (sEl) sEl.style.display = isArea ? 'none' : 'block';
+}
+
+function formatBighaDetail(totalBigha, biswaPer, biswansiPer) {
+  const b = Math.floor(totalBigha + 1e-9);
+  const remB = (totalBigha - b) * biswaPer;
+  const bi = Math.floor(remB + 1e-9);
+  const bsi = ((remB - bi) * biswansiPer).toFixed(1);
+  return `${b} बीघा • ${bi} बिस्वा • ${bsi} बिस्वांसी`;
+}
+
+function runUpLandCalc() {
+  const out = document.getElementById('upLandOut'); if (!out) return;
+  const val = Number(document.getElementById('upLandValInput')?.value || 0);
+  const unit = document.getElementById('upLandUnitSelect')?.value || 'hectare';
+  if (val <= 0) {
+    out.innerHTML = `<div class="calc-info-box">खतौनी का हेक्टेयर या कोई भी संख्या डालते ही आपके सेव किए गए जिले के पैमाने अनुसार सभी इकाइयाँ तुरंत निकल आएँगी।</div>`;
+    _v54CalcSummaries.upland = '';
+    return;
+  }
+  const c = getUpLandCfg();
+  const kSqm = Number(c.kacchaSqm);
+  const pSqm = kSqm * Number(c.puccaRatio || 3);
+  const biswaK = kSqm / Number(c.biswaPerBigha || 20);
+  const biswaP = pSqm / Number(c.biswaPerBigha || 20);
+
+  let sqm = val * 10000;
+  if (unit === 'kaccha_bigha') sqm = val * kSqm;
+  else if (unit === 'pucca_bigha') sqm = val * pSqm;
+  else if (unit === 'biswa_k') sqm = val * biswaK;
+  else if (unit === 'biswa_p') sqm = val * biswaP;
+  else if (unit === 'acre') sqm = val * 4046.8564224;
+  else if (unit === 'sqm') sqm = val;
+  else if (unit === 'sqyd') sqm = val * 0.83612736;
+  else if (unit === 'sqft') sqm = val * 0.09290304;
+  else if (unit === 'dismil') sqm = val * 40.468564224;
+  else if (unit === 'are') sqm = val * 100;
+
+  const hec = sqm / 10000, acre = sqm / 4046.8564224, kB = sqm / kSqm, pB = sqm / pSqm;
+  const sqyd = sqm / 0.83612736, sqft = sqm / 0.09290304, dismil = sqm / 40.468564224, are = sqm / 100;
+  const kBreak = formatBighaDetail(kB, c.biswaPerBigha, c.biswansiPerBiswa);
+  const pBreak = formatBighaDetail(pB, c.biswaPerBigha, c.biswansiPerBiswa);
+
+  out.innerHTML = `<div class="calc-result-grid">
+    <div class="calc-res-tile"><span>हेक्टेयर (Hectare)</span><b>${hec.toFixed(4)} हे.</b></div>
+    <div class="calc-res-tile"><span>कच्चा बीघा (${escapeHtml(c.district)})</span><b>${kB.toFixed(3)}</b><small style="color:var(--primary); font-weight:700;">${kBreak}</small></div>
+    <div class="calc-res-tile"><span>पक्का बीघा</span><b>${pB.toFixed(3)}</b><small style="color:var(--primary); font-weight:700;">${pBreak}</small></div>
+    <div class="calc-res-tile"><span>एकड़ (Acre)</span><b>${acre.toFixed(4)} एकड़</b></div>
+    <div class="calc-res-tile"><span>वर्ग गज (Sq. Yards)</span><b>${sqyd.toFixed(2)} गज²</b></div>
+    <div class="calc-res-tile"><span>वर्ग मीटर (Sq. Meters)</span><b>${sqm.toFixed(2)} m²</b></div>
+    <div class="calc-res-tile"><span>वर्ग फुट (Sq. Feet)</span><b>${sqft.toFixed(1)} ft²</b></div>
+    <div class="calc-res-tile"><span>डिसमिल (Decimal)</span><b>${dismil.toFixed(2)}</b></div>
+    <div class="calc-res-tile"><span>एयर (Are)</span><b>${are.toFixed(3)}</b></div>
+  </div>`;
+
+  _v54CalcSummaries.upland = `*🌾 यूपी राजस्व भूमि गणना (${c.district})*\n• हेक्टेयर: ${hec.toFixed(4)} हे.\n• कच्चा बीघा: ${kB.toFixed(3)} (${kBreak})\n• पक्का बीघा: ${pB.toFixed(3)} (${pBreak})\n• एकड़: ${acre.toFixed(4)} | वर्ग गज: ${sqyd.toFixed(2)} | वर्ग मीटर: ${sqm.toFixed(2)} | वर्ग फुट: ${sqft.toFixed(1)}\n— _${getActiveFirmEn()}_`;
+}
+
+function runUpStampAndCourtFeeCalc() {
+  const out = document.getElementById('upStampOut'); if (!out) return;
+  const val = Number(document.getElementById('upStampValInput')?.value || 0);
+  if (val <= 0) {
+    out.innerHTML = `<div class="calc-info-box">संपत्ति मूल्यांकन या वाद मूल्य (₹) भरें — यूपी बैनामा स्टाम्प ड्यूटी, 1% रजिस्ट्रेशन शुल्क व अनुमानित यूपी सिविल कोर्ट फीस तुरंत दिखेगी।</div>`;
+    _v54CalcSummaries.upstamp = '';
+    return;
+  }
+  const bType = document.getElementById('upStampBuyerType')?.value || 'male_urban';
+  const customPct = Number(document.getElementById('upStampCustomPct')?.value || 0);
+  const regPct = Number(document.getElementById('upStampRegPct')?.value ?? 1);
+
+  let stampAmt = 0, rebateNote = '';
+  if (customPct > 0) {
+    stampAmt = val * (customPct / 100);
+    rebateNote = `कस्टम स्टाम्प दर ${customPct}% लागू`;
+  } else {
+    const baseRate = bType.includes('rural') ? 0.05 : 0.07;
+    stampAmt = val * baseRate;
+    if (bType.startsWith('female')) {
+      // UP Govt Female Stamp Rebate: 1% rebate strictly capped at ₹10,000 (on first ₹10 Lakh)
+      const rebate = Math.min(val, 1000000) * 0.01;
+      stampAmt -= rebate;
+      rebateNote = `महिला क्रेता छूट: ₹${Math.round(rebate).toLocaleString('en-IN')} (₹10 लाख तक 1% छूट, अधिकतम ₹10,000 — उ.प्र. शासनादेश)`;
+    } else if (bType.startsWith('joint')) {
+      const rebate = Math.min(val, 1000000) * 0.005;
+      stampAmt -= rebate;
+      rebateNote = `संयुक्त क्रेता (महिला हिस्से पर छूट): ₹${Math.round(rebate).toLocaleString('en-IN')}`;
+    } else {
+      rebateNote = `मानक उ.प्र. दर ${(baseRate * 100).toFixed(0)}% लागू`;
+    }
+  }
+  const regFee = val * (regPct / 100);
+  const totalDeedCost = Math.round(stampAmt + regFee);
+
+  // UP Court Fees Act (Ad-Valorem approximate slab ~7.5% up to ₹5L and graduated above — clearly labeled indicative)
+  let upCourtFee = 0;
+  if (val <= 1000) upCourtFee = val * 0.075;
+  else if (val <= 50000) upCourtFee = val * 0.075 + 200;
+  else upCourtFee = 3950 + (val - 50000) * 0.075;
+  upCourtFee = Math.round(upCourtFee);
+
+  out.innerHTML = `<div class="calc-ok-box">
+    <b>🏛 उ.प्र. बैनामा स्टाम्प व पंजीकरण गणना (मूल्यांकन ₹${val.toLocaleString('en-IN')}):</b><br>
+    • <b>अनुमानित स्टाम्प शुल्क:</b> <b>₹${Math.round(stampAmt).toLocaleString('en-IN')}</b> (${rebateNote})<br>
+    • <b>रजिस्ट्रेशन शुल्क (${regPct}%):</b> <b>₹${Math.round(regFee).toLocaleString('en-IN')}</b><br>
+    • <b>कुल सरकारी शुल्क (स्टाम्प + रजिस्ट्री):</b> <b style="color:var(--primary); font-size:0.98rem;">₹${totalDeedCost.toLocaleString('en-IN')}</b><br>
+    <hr style="border:none; border-top:1px dashed #86EFAC; margin:7px 0;">
+    • <b>अनुमानित उ.प्र. सिविल एड-वैलोरम कोर्ट फीस (मूल्य ₹${val.toLocaleString('en-IN')} पर):</b> <b>~₹${upCourtFee.toLocaleString('en-IN')}</b><br>
+    <small style="color:#475569;">(नोट: सिविल वाद की सटीक कोर्ट फीस हेतु दाखिला के समय मुंसरिम रिपोर्ट व U.P. Court Fees Act अनुसूची-1 से अंतिम मिलान अवश्य करें।)</small>
+  </div>`;
+  _v54CalcSummaries.upstamp = `*🏛 उ.प्र. स्टाम्प व कोर्ट फीस गणना*\n• मूल्यांकन: ₹${val.toLocaleString('en-IN')}\n• स्टाम्प शुल्क: ₹${Math.round(stampAmt).toLocaleString('en-IN')}\n• रजिस्ट्रेशन (${regPct}%): ₹${Math.round(regFee).toLocaleString('en-IN')}\n• कुल बैनामा सरकारी खर्च: ₹${totalDeedCost.toLocaleString('en-IN')}\n• अनुमानित उ.प्र. कोर्ट फीस: ~₹${upCourtFee.toLocaleString('en-IN')}\n— _${getActiveFirmEn()}_`;
+}
+
+// --- 3. COMPLETE SUPREME COURT MACT COMPENSATION CALCULATOR ---
+function onMactTypeChange() {
+  const tp = document.getElementById('mactType')?.value || 'fatal';
+  const f166 = document.getElementById('mactSec166Fields'), f164 = document.getElementById('mactSec164Fields');
+  const fRow = document.getElementById('mactFatalOnlyRow'), dRow = document.getElementById('mactDisabOnlyRow');
+  if (f166) f166.style.display = tp === 'sec164' ? 'none' : 'block';
+  if (f164) f164.style.display = tp === 'sec164' ? 'block' : 'none';
+  if (fRow) fRow.style.display = tp === 'fatal' ? 'flex' : 'none';
+  if (dRow) dRow.style.display = tp === 'disability' ? 'flex' : 'none';
+  runMactCalc();
+}
+
+function getSarlaVermaMultiplier(age) {
+  if (age <= 25) return 18;
+  if (age <= 30) return 17;
+  if (age <= 35) return 16;
+  if (age <= 40) return 15;
+  if (age <= 45) return 14;
+  if (age <= 50) return 13;
+  if (age <= 55) return 11;
+  if (age <= 60) return 9;
+  if (age <= 65) return 7;
+  return 5;
+}
+
+function getPranaySethiFuturePct(age, jobType) {
+  if (age >= 60) return 0;
+  if (jobType === 'govt') {
+    if (age < 40) return 50;
+    if (age <= 50) return 30;
+    return 15;
+  }
+  if (age < 40) return 40;
+  if (age <= 50) return 25;
+  return 10;
+}
+
+function runMactCalc() {
+  const out = document.getElementById('mactOut'); if (!out) return;
+  const tp = document.getElementById('mactType')?.value || 'fatal';
+
+  if (tp === 'sec164') {
+    const k164 = document.getElementById('mact164Kind')?.value || 'death';
+    const fixedAmt = k164 === 'death' ? 500000 : 250000;
+    out.innerHTML = `<div class="calc-ok-box">
+      <b>⚖️ धारा 164 मोटर यान अधिनियम (2019 संशोधन — No-Fault Fixed Liability):</b><br>
+      • श्रेणी: <b>${k164 === 'death' ? 'मृत्यु (Fatal Accident)' : 'गंभीर चोट (Grievous Hurt)'}</b><br>
+      • निश्चित वैधानिक मुआवज़ा: <b style="color:var(--primary); font-size:1.05rem;">₹${fixedAmt.toLocaleString('en-IN')}</b><br>
+      <small>इसमें दावेदार को वाहन चालक की उपेक्षा (Negligence) या दोष सिद्ध करने की आवश्यकता नहीं होती।</small>
+    </div>`;
+    _v54CalcSummaries.mact = `*🚗 MACT धारा 164 (No-Fault) गणना*\n• श्रेणी: ${k164 === 'death' ? 'मृत्यु' : 'गंभीर चोट'}\n• वैधानिक निश्चित मुआवज़ा: ₹${fixedAmt.toLocaleString('en-IN')}\n— _${getActiveFirmEn()}_`;
+    return;
+  }
+
+  const age = Number(document.getElementById('mactAge')?.value || 0);
+  const mInc = Number(document.getElementById('mactMonthlyInc')?.value || 0);
+  if (age <= 0 || mInc <= 0) {
+    out.innerHTML = `<div class="calc-info-box">मृतक/घायल की आयु और मासिक शुद्ध आय (₹) भरें — Sarla Verma, Pranay Sethi, Magma General, Satinder Kaur व Raj Kumar सूत्रों के अनुसार संपूर्ण हेड-वाइज़ मुआवज़ा तुरंत दिखेगा।</div>`;
+    _v54CalcSummaries.mact = '';
+    return;
+  }
+
+  const jobType = document.getElementById('mactJobType')?.value || 'self';
+  const marital = document.getElementById('mactMarital')?.value || 'married';
+  const deps = Math.max(1, Number(document.getElementById('mactDependents')?.value || 1));
+  const disabPct = Math.min(100, Math.max(1, Number(document.getElementById('mactDisabPct')?.value || 40)));
+  const lossTreat = Math.max(0, Number(document.getElementById('mactLossDuringTreat')?.value || 0));
+  const consCnt = Math.max(0, Number(document.getElementById('mactConsortiumCnt')?.value || 0));
+  const escMode = document.getElementById('mactEscalation')?.value || '2026';
+  const medBills = Math.max(0, Number(document.getElementById('mactMedical')?.value || 0));
+  const attDiet = Math.max(0, Number(document.getElementById('mactAttendantDiet')?.value || 0));
+  const painFut = Math.max(0, Number(document.getElementById('mactPainFuture')?.value || 0));
+  const contribPct = Math.min(90, Math.max(0, Number(document.getElementById('mactContribPct')?.value || 0)));
+  const intRate = Math.max(0, Number(document.getElementById('mactIntRate')?.value || 7.5));
+  const intMonths = Math.max(0, Number(document.getElementById('mactIntMonths')?.value || 0));
+
+  const annualInc = mInc * 12;
+  const mult = getSarlaVermaMultiplier(age);
+  const fpPct = getPranaySethiFuturePct(age, jobType);
+  const incWithFp = annualInc * (1 + fpPct / 100);
+
+  const escFactor = escMode === '2026' ? 1.331 : (escMode === '2023' ? 1.21 : 1.0);
+  const unitConsortium = Math.round(40000 * escFactor);
+  const lossEstate = Math.round(15000 * escFactor);
+  const funeralExp = Math.round(15000 * escFactor);
+
+  const heads = [];
+  let subtotal = 0;
+
+  if (tp === 'fatal') {
+    let dedFrac = 0.5, dedLbl = '1/2 (50% — अविवाहित)';
+    if (marital === 'married') {
+      if (deps <= 1) { dedFrac = 0.5; dedLbl = '1/2 (1 आश्रित)'; }
+      else if (deps <= 3) { dedFrac = 1 / 3; dedLbl = '1/3 (2–3 आश्रित)'; }
+      else if (deps <= 6) { dedFrac = 0.25; dedLbl = '1/4 (4–6 आश्रित)'; }
+      else { dedFrac = 0.20; dedLbl = '1/5 (6+ आश्रित)'; }
+    }
+    const annualDep = incWithFp * (1 - dedFrac);
+    const lossOfDep = Math.round(annualDep * mult);
+    const totalCons = unitConsortium * consCnt;
+
+    heads.push(['1. आश्रितता की हानि (Loss of Dependency — Sarla Verma × ' + mult + ')', lossOfDep]);
+    heads.push([`2. कंसोर्टियम (Magma / Satinder Kaur: ${consCnt} × ₹${unitConsortium.toLocaleString('en-IN')})`, totalCons]);
+    heads.push([`3. संपदा की हानि (Loss of Estate — Pranay Sethi)`, lossEstate]);
+    heads.push([`4. अंत्येष्टि व्यय (Funeral Expenses — Pranay Sethi)`, funeralExp]);
+    if (medBills > 0) heads.push(['5. मृत्यु-पूर्व अस्पताल / चिकित्सा बिल (Medical Bills)', medBills]);
+    if (attDiet > 0) heads.push(['6. परिचारक व यातायात व्यय (Attendant & Conveyance)', attDiet]);
+    if (painFut > 0) heads.push(['7. अन्य विशेष हानि / क्षति (Special Damages)', painFut]);
+    subtotal = heads.reduce((s, x) => s + x[1], 0);
+
+    const contribDed = Math.round(subtotal * (contribPct / 100));
+    const netAward = subtotal - contribDed;
+    const estInt = Math.round((netAward * intRate * (intMonths / 12)) / 100);
+    const grandTotal = netAward + estInt;
+
+    out.innerHTML = `<div class="calc-ok-box">
+      <div style="font-size:0.78rem; color:#1E3A8A; font-weight:800; margin-bottom:6px;">
+        वार्षिक आय: ₹${annualInc.toLocaleString('en-IN')} • Future Prospects: +${fpPct}% • निजी व्यय कटौती: ${dedLbl} • गुणक (Multiplier): ${mult}
+      </div>
+      ${heads.map(([l, v]) => `<div class="mact-head-row"><span>${escapeHtml(l)}</span><b>₹${v.toLocaleString('en-IN')}</b></div>`).join('')}
+      ${contribPct > 0 ? `<div class="mact-head-row" style="color:#B91C1C;"><span>(-) सह-अंशदायी लापरवाही कटौती (${contribPct}%)</span><b>−₹${contribDed.toLocaleString('en-IN')}</b></div>` : ''}
+      <div class="mact-head-row" style="font-size:0.95rem; color:#0F172A; border-top:1.5px solid #16A34A; margin-top:4px; padding-top:8px;">
+        <b>कुल शुद्ध अवार्ड राशि (Principal Award)</b><b style="color:#15803D;">₹${netAward.toLocaleString('en-IN')}</b>
+      </div>
+      ${intMonths > 0 ? `<div class="mact-head-row"><span>(+) अनुमानित ब्याज (${intRate}% × ${intMonths} माह — Sec. 171)</span><b>₹${estInt.toLocaleString('en-IN')}</b></div>
+      <div class="mact-head-row" style="font-size:1rem; color:#1E3A8A;"><b>अनुमानित कुल देय राशि (ब्याज सहित)</b><b>₹${grandTotal.toLocaleString('en-IN')}</b></div>` : ''}
+    </div>`;
+
+    _v54CalcSummaries.mact = `*🚗 MACT मृत्यु दावा गणना (धारा 166)*\nआयु: ${age} वर्ष | मासिक आय: ₹${mInc.toLocaleString('en-IN')} | Future Prospects: +${fpPct}% | कटौती: ${dedLbl} | गुणक: ${mult}\n`
+      + heads.map(([l, v]) => `• ${l}: ₹${v.toLocaleString('en-IN')}`).join('\n')
+      + (contribPct > 0 ? `\n• (-) लापरवाही कटौती (${contribPct}%): -₹${contribDed.toLocaleString('en-IN')}` : '')
+      + `\n*शुद्ध मुआवज़ा अवार्ड: ₹${netAward.toLocaleString('en-IN')}*`
+      + (intMonths > 0 ? `\n• ब्याज (${intRate}%, ${intMonths} माह): ₹${estInt.toLocaleString('en-IN')}\n*कुल ब्याज सहित: ₹${grandTotal.toLocaleString('en-IN')}*` : '')
+      + `\n— _${getActiveFirmEn()}_`;
+  } else {
+    // Permanent Functional Disability (Raj Kumar v. Ajay Kumar, SC 2011)
+    const futureLoss = Math.round(incWithFp * (disabPct / 100) * mult);
+    heads.push([`1. भविष्य की आय क्षमता हानि (Raj Kumar: ${disabPct}% × गुणक ${mult})`, futureLoss]);
+    if (lossTreat > 0) heads.push(['2. उपचार अवधि में वास्तविक आय हानि (Loss During Treatment)', lossTreat]);
+    if (medBills > 0) heads.push(['3. चिकित्सा एवं अस्पताल व्यय (Medical Expenses)', medBills]);
+    if (attDiet > 0) heads.push(['4. परिचारक + विशेष आहार व यातायात (Attendant/Diet/Conveyance)', attDiet]);
+    if (painFut > 0) heads.push(['5. पीड़ा-कष्ट + जीवन सुख हानि व भविष्य उपचार (Pain & Amenities)', painFut]);
+    subtotal = heads.reduce((s, x) => s + x[1], 0);
+
+    const contribDed = Math.round(subtotal * (contribPct / 100));
+    const netAward = subtotal - contribDed;
+    const estInt = Math.round((netAward * intRate * (intMonths / 12)) / 100);
+    const grandTotal = netAward + estInt;
+
+    out.innerHTML = `<div class="calc-ok-box">
+      <div style="font-size:0.78rem; color:#1E3A8A; font-weight:800; margin-bottom:6px;">
+        वार्षिक आय: ₹${annualInc.toLocaleString('en-IN')} • Future Prospects: +${fpPct}% • कार्यात्मक विकलांगता: ${disabPct}% • गुणक: ${mult}
+      </div>
+      ${heads.map(([l, v]) => `<div class="mact-head-row"><span>${escapeHtml(l)}</span><b>₹${v.toLocaleString('en-IN')}</b></div>`).join('')}
+      ${contribPct > 0 ? `<div class="mact-head-row" style="color:#B91C1C;"><span>(-) सह-अंशदायी लापरवाही कटौती (${contribPct}%)</span><b>−₹${contribDed.toLocaleString('en-IN')}</b></div>` : ''}
+      <div class="mact-head-row" style="font-size:0.95rem; border-top:1.5px solid #16A34A; margin-top:4px; padding-top:8px;">
+        <b>कुल शुद्ध अवार्ड राशि (Principal Award)</b><b style="color:#15803D;">₹${netAward.toLocaleString('en-IN')}</b>
+      </div>
+      ${intMonths > 0 ? `<div class="mact-head-row"><span>(+) अनुमानित ब्याज (${intRate}% × ${intMonths} माह — Sec. 171)</span><b>₹${estInt.toLocaleString('en-IN')}</b></div>
+      <div class="mact-head-row" style="font-size:1rem; color:#1E3A8A;"><b>अनुमानित कुल देय राशि (ब्याज सहित)</b><b>₹${grandTotal.toLocaleString('en-IN')}</b></div>` : ''}
+    </div>`;
+
+    _v54CalcSummaries.mact = `*🚗 MACT स्थायी विकलांगता गणना (Raj Kumar SC)*\nआयु: ${age} वर्ष | आय: ₹${mInc.toLocaleString('en-IN')}/माह | विकलांगता: ${disabPct}% | गुणक: ${mult}\n`
+      + heads.map(([l, v]) => `• ${l}: ₹${v.toLocaleString('en-IN')}`).join('\n')
+      + `\n*शुद्ध मुआवज़ा अवार्ड: ₹${netAward.toLocaleString('en-IN')}*`
+      + (intMonths > 0 ? `\n*कुल ब्याज सहित: ₹${grandTotal.toLocaleString('en-IN')}*` : '')
+      + `\n— _${getActiveFirmEn()}_`;
+  }
+}
+
+// --- 4. STRICT LEGAL SECTION 144 BNSS / 125 CrPC MAINTENANCE ARREARS & RECOVERY CALCULATOR ---
+function runMaint144Calc() {
+  const out = document.getElementById('m144Out'); if (!out) return;
+  const fromDt = document.getElementById('m144FromDate')?.value || '';
+  const toDt = document.getElementById('m144ToDate')?.value || '';
+  const dueDayMode = document.getElementById('m144DueDay')?.value || '10';
+  const wifeAmt = Math.max(0, Number(document.getElementById('m144WifeAmt')?.value || 0));
+  const childAmt = Math.max(0, Number(document.getElementById('m144ChildAmt')?.value || 0));
+  const paidAmt = Math.max(0, Number(document.getElementById('m144PaidAmt')?.value || 0));
+  const hasMinor = (document.getElementById('m144HasMinor')?.value || 'no') === 'yes';
+  const basis = document.getElementById('m144Basis')?.value || 'application';
+  const monthlyTotal = wifeAmt + childAmt;
+  const today = todayStr(0);
+
+  if (!fromDt || !toDt || monthlyTotal <= 0) {
+    out.innerHTML = `<div class="calc-info-box">प्रारंभ तिथि (आवेदन/आदेश तिथि), रिकवरी दावा तिथि और तय मासिक राशि (₹) भरें। यह कैलकुलेटर केवल विधि-सम्मत पूर्ण देय माहों की ही गणना करेगा।</div>`;
+    _v54CalcSummaries.maint144 = '';
+    return;
+  }
+
+  // STRICT LEGAL VALIDATION GUARD #1: Future Date Check (Illegal to claim future unaccrued maintenance!)
+  if (toDt > today) {
+    out.innerHTML = `<div class="calc-warn-box"><b>⛔ अवैध इनपुट रोका गया (भविष्य की तिथि):</b><br>दावा / वर्तमान तिथि (${niceDate(toDt)}) आज (${niceDate(today)}) से आगे नहीं हो सकती। धारा 144(3) BNSS (125(3) CrPC) में केवल वही बकाया माँगा जा सकता है जो आवेदन के दिन तक विधिक रूप से देय (Accrued) हो चुका हो — अग्रिम/भविष्य का भरण-पोषण रिकवरी वारंट में नहीं माँगा जा सकता। कृपया आज या पिछली तिथि चुनें।</div>`;
+    _v54CalcSummaries.maint144 = '';
+    return;
+  }
+
+  // STRICT LEGAL VALIDATION GUARD #2: Chronological Order Check
+  if (toDt < fromDt) {
+    out.innerHTML = `<div class="calc-warn-box"><b>⛔ अवैध इनपुट रोका गया:</b><br>रिकवरी दावा तिथि (${niceDate(toDt)}), प्रारंभ तिथि (${niceDate(fromDt)}) से पहले नहीं हो सकती। कृपया सही तिथियाँ भरें।</div>`;
+    _v54CalcSummaries.maint144 = '';
+    return;
+  }
+
+  // Generate EXACT legally accrued monthly installments based on Court-Fixed Due Day
+  const startObj = parseLocalDate(fromDt);
+  const endObj = parseLocalDate(toDt);
+  const accruedDates = [];
+  let nextUpcomingDueIso = '';
+
+  if (dueDayMode === 'same_day') {
+    // Complete monthly cycles from start date (e.g., 15 Jan -> 15 Feb = 1st complete month, 15 Mar = 2nd...)
+    let mIdx = 1;
+    while (mIdx <= 600) {
+      const dueIso = addMonthsExactIso(fromDt, mIdx);
+      if (dueIso <= toDt) { accruedDates.push(dueIso); mIdx++; }
+      else { nextUpcomingDueIso = dueIso; break; }
+    }
+  } else {
+    // Fixed calendar day of month (e.g., 1st, 5th, 7th, 10th, 15th)
+    const fixedDay = Number(dueDayMode);
+    let y = startObj.getFullYear(), m = startObj.getMonth();
+    // First due date must be on or after fromDt, representing completed/payable monthly installment
+    let guard = 0;
+    while (guard < 600) {
+      guard++;
+      const lastDayOfM = new Date(y, m + 1, 0).getDate();
+      const useDay = Math.min(fixedDay, lastDayOfM);
+      const candIso = formatDateObj(new Date(y, m, useDay));
+      if (candIso >= fromDt) {
+        if (candIso <= toDt) accruedDates.push(candIso);
+        else { nextUpcomingDueIso = candIso; break; }
+      }
+      m++; if (m > 11) { m = 0; y++; }
+    }
+  }
+
+  // STRICT LEGAL VALIDATION GUARD #3: Mid-month / Premature Claim before even 1 installment accrues!
+  if (accruedDates.length === 0) {
+    out.innerHTML = `<div class="calc-warn-box"><b>⛔ अपूर्ण माह / समय-पूर्व दावा (Premature Claim):</b><br>चयनित अवधि (${niceDate(fromDt)} से ${niceDate(toDt)}) में अभी <b>एक भी पूर्ण मासिक किश्त देय (Accrued) नहीं हुई है</b>।<br>• अगली वैध देय तिथि: <b>${niceDate(nextUpcomingDueIso)}</b>।<br>महीने के बीच में किसी चालू माह की आंशिक या समय-पूर्व वसूली धारा 144(3) BNSS में विधि-सम्मत नहीं है।</div>`;
+    _v54CalcSummaries.maint144 = '';
+    return;
+  }
+
+  const totalMonths = accruedDates.length;
+  const grossDue = totalMonths * monthlyTotal;
+  const netArrears = Math.max(0, grossDue - paidAmt);
+  const excessPaid = Math.max(0, paidAmt - grossDue);
+
+  // FIRST PROVISO TO SECTION 144(3) BNSS / 125(3) CrPC: 1-Year (12-Month) Direct Warrant Limitation!
+  const oneYearCutIso = addMonthsExactIso(toDt, -12);
+  const within12MonthsList = accruedDates.filter(d => d > oneYearCutIso);
+  const beyond12MonthsList = accruedDates.filter(d => d <= oneYearCutIso);
+  const within12Amt = within12MonthsList.length * monthlyTotal;
+  const beyond12Amt = beyond12MonthsList.length * monthlyTotal;
+  // Standard appropriation: payments received adjust oldest arrears first unless specified
+  const unpaidOlderThan1Yr = Math.max(0, beyond12Amt - paidAmt);
+  const remainingPaidForRecent = Math.max(0, paidAmt - beyond12Amt);
+  const warrantEligible1Yr = Math.max(0, within12Amt - remainingPaidForRecent);
+  const unpaidMonthsApprox = Math.ceil(warrantEligible1Yr / monthlyTotal);
+
+  let warnHtml = '';
+  if (beyond12MonthsList.length > 0 && unpaidOlderThan1Yr > 0) {
+    warnHtml += `<div class="calc-warn-box"><b>⚠ धारा 144(3) BNSS (125(3) CrPC) प्रथम परंतुक — 1 वर्ष परिसीमा चेतावनी:</b><br>
+      • कुल <b>${totalMonths} माह</b> का बकाया बन रहा है, जिनमें से <b>${beyond12MonthsList.length} माह</b> (₹${unpaidOlderThan1Yr.toLocaleString('en-IN')}) रिकवरी तिथि (${niceDate(toDt)}) से <b>1 वर्ष (${niceDate(oneYearCutIso)}) से अधिक पुराने</b> हैं।<br>
+      • <b>सीधा रिकवरी वारंट (12 माह सीमा):</b> केवल अंतिम 1 वर्ष की <b>₹${warrantEligible1Yr.toLocaleString('en-IN')}</b> (${within12MonthsList.length} देय माह) पर सीधा वारंट जारी होता है।<br>
+      ${hasMinor ? '• <b style="color:#166534;">अवयस्क संतान संरक्षण (Poongodi v. Thangavel, SC 2013):</b> चूँकि आवेदक में अवयस्क संतान शामिल है, अतः धारा 125(3) परंतुक की 1-वर्ष सीमा बच्चे के अधिकार को समाप्त नहीं करती — आप न्यायालय से संपूर्ण बकाया वसूली की प्रार्थना कर सकते हैं।' : '• 1 वर्ष से पुराने बकाया (₹' + unpaidOlderThan1Yr.toLocaleString('en-IN') + ') के लिए पूर्ववर्ती लंबित इज़रा, स्थगन या सिविल वसूली/धारा 144(3) न्यायिक नज़ीर का स्पष्ट उल्लेख अर्जी में करना अनिवार्य है।'}
+    </div>`;
+  }
+  if (excessPaid > 0) {
+    warnHtml += `<div class="calc-info-box">ℹ दर्ज भुगतान (₹${paidAmt.toLocaleString('en-IN')}) देय बकाया से ₹${excessPaid.toLocaleString('en-IN')} अधिक है (अग्रिम भुगतान समायोज्य)।</div>`;
+  }
+
+  out.innerHTML = `${warnHtml}<div class="calc-ok-box">
+    <b>👨‍👩‍👧 विधि-सम्मत भरण-पोषण बकाया गणना (${basis === 'application' ? 'आवेदन तिथि से — Rajnesh v. Neha' : 'आदेश तिथि से'}):</b><br>
+    • <b>अवधि:</b> ${niceDate(fromDt)} से ${niceDate(toDt)} तक (मासिक देय तिथि: ${dueDayMode === 'same_day' ? 'प्रारंभ तिथि की मासिक तारीख' : 'प्रत्येक माह की ' + dueDayMode + ' तारीख'})<br>
+    • <b>कुल पूर्ण देय माह (Accrued Months):</b> <b>${totalMonths} माह</b> (अंतिम देय किश्त: ${niceDate(accruedDates[accruedDates.length - 1])} • अगली किश्त देय होगी: ${niceDate(nextUpcomingDueIso)})<br>
+    • <b>मासिक दर:</b> ₹${monthlyTotal.toLocaleString('en-IN')}/माह (पत्नी ₹${wifeAmt.toLocaleString('en-IN')}${childAmt > 0 ? ` + संतान ₹${childAmt.toLocaleString('en-IN')}` : ''})<br>
+    • <b>कुल देय राशि (${totalMonths} × ₹${monthlyTotal.toLocaleString('en-IN')}):</b> ₹${grossDue.toLocaleString('en-IN')}<br>
+    • <b>घटाया गया प्राप्त भुगतान:</b> −₹${paidAmt.toLocaleString('en-IN')}<br>
+    • <b>कुल शुद्ध बकाया (Total Net Arrears):</b> <b style="color:var(--primary); font-size:1.02rem;">₹${netArrears.toLocaleString('en-IN')}</b><br>
+    • <b>अंतिम 1 वर्ष में सीधी रिकवरी वारंट योग्य राशि (Sec. 144(3) BNSS):</b> <b style="color:#15803D;">₹${warrantEligible1Yr.toLocaleString('en-IN')}</b><br>
+    • <b>धारा 144(3) अधिकतम संभावित सिविल कारावास सीमा (डिफ़ॉल्ट पर):</b> अधिकतम <b>${unpaidMonthsApprox} माह</b> तक (प्रत्येक बकाया माह हेतु अधिकतम 1 माह — Shahada Khatoon नियम)।
+  </div>`;
+
+  _v54CalcSummaries.maint144 = `*👨‍👩‍👧 धारा 144 BNSS (125 CrPC) भरण-पोषण बकाया रिपोर्ट*\n• अवधि: ${niceDate(fromDt)} से ${niceDate(toDt)}\n• कुल पूर्ण देय माह: ${totalMonths} माह × ₹${monthlyTotal.toLocaleString('en-IN')}\n• कुल देय: ₹${grossDue.toLocaleString('en-IN')} | प्राप्त: ₹${paidAmt.toLocaleString('en-IN')}\n*कुल शुद्ध बकाया: ₹${netArrears.toLocaleString('en-IN')}*\n• अंतिम 1 वर्ष की सीधी वारंट योग्य राशि: ₹${warrantEligible1Yr.toLocaleString('en-IN')}\n— _${getActiveFirmEn()}_`;
+}
+
+function initV54LegalHubAndInstallUi() {
+  hydrateUpLandScaleUi();
+  const t0 = todayStr(0);
+  const mTo = document.getElementById('m144ToDate'); if (mTo && !mTo.value) mTo.value = t0;
+  const stDt = document.getElementById('stampDateInput'); if (stDt && !stDt.value) stDt.value = t0;
+  runNi138Calc();
+  runUpLandCalc();
+  runMactCalc();
+  runMaint144Calc();
+  updateAssocInstallUi();
+}
+
+
+// ==================== 26F. 130+ COURTROOM URDU-PERSIAN LEGAL GLOSSARY ====================
+const LEGAL_URDU_GLOSSARY = [["तहरीर (Tahrir)", "criminal", "थाने में अपराध की सूचना हेतु दी गई लिखित प्रार्थना/शिकायत, जिसके आधार पर FIR दर्ज होती है।", "Written Complaint / Information"], ["चिक / नकल चिक (Chik FIR)", "criminal", "प्रथम सूचना रिपोर्ट (FIR) की आधिकारिक प्रतिलिपि जो निर्धारित प्रारूप पर दर्ज की जाती है।", "Official FIR Copy"], ["रोजनामचा आम / जीडी (GD / General Diary)", "criminal", "थाने का दैनिक रजिस्टर जिसमें हर आगमन, रवानगी, गिरफ्तारी व एफआईआर का समय-वार विवरण दर्ज होता है।", "Police General Diary (GD)"], ["तफ़्तीश (Taftish)", "criminal", "पुलिस द्वारा अपराध के तथ्यों व साक्ष्यों की विधिक जाँच / विवेचना।", "Police Investigation"], ["तफ़्तीशी / विवेचक (Taftishi / IO)", "criminal", "मुकदमे की विवेचना करने वाला पुलिस अधिकारी।", "Investigating Officer (IO)"], ["ज़िम्नी (Zimni / Case Diary)", "criminal", "विवेचक द्वारा प्रतिदिन की गई जाँच का केस डायरी में लिखा जाने वाला दैनिक विवरण (पर्चा)।", "Case Diary Entry / Police Diary Sheet"], ["पर्चा (Parcha CD)", "criminal", "केस डायरी (CD) का क्रमवार पृष्ठ संख्यांकित भाग।", "Numbered Sheet of Case Diary"], ["फर्द / फर्द बरामदगी (Fard Baramadgi)", "criminal", "पुलिस द्वारा घटनास्थल या अभियुक्त से जब्त हथियार, माल या वस्तु की लिखित सूची (मेमो)।", "Recovery / Seizure Memo"], ["नक्शा नज़री (Naksha Nazri)", "criminal", "विवेचक द्वारा घटनास्थल का हाथ से बनाया गया मानचित्र (दिशा, दूरी व स्थान सहित)।", "Site Plan of Occurrence"], ["मज़रूब / मजरूह (Mazroob)", "criminal", "अपराध या मारपीट में घायल / चोटिल व्यक्ति।", "Injured Person / Victim"], ["चिट्ठी मज़रूबी (Chitthi Mazroobi)", "criminal", "घायल व्यक्ति के चिकित्सीय परीक्षण (MLC) हेतु पुलिस द्वारा अस्पताल को भेजा गया पत्र।", "Police Letter for Medical Examination"], ["मुआयना-ए-लाश / पंचायतनामा (Panchayatnama)", "criminal", "मृतक के शव का पंचों की उपस्थिति में पुलिस द्वारा किया गया निरीक्षण व रिपोर्ट (धारा 194 BNSS / 174 CrPC)।", "Inquest Report"], ["मुल्ज़िम / अभियुक्त (Mulzim)", "criminal", "वह व्यक्ति जिस पर अपराध करने का आरोप लगाया गया है।", "Accused Person"], ["मुस्तगीस / परिवादी (Mustagis)", "criminal", "न्यायालय में परिवाद (शिकायत) दाखिल करने वाला व्यक्ति।", "Complainant"], ["इस्तगासा (Istgasa)", "criminal", "पुलिस रिपोर्ट के बिना सीधे मजिस्ट्रेट के समक्ष दायर किया गया आपराधिक परिवाद।", "Private Criminal Complaint"], ["चश्मदीद गवाह (Chashmdeed Gawah)", "criminal", "अपनी आँखों से घटना देखने वाला प्रत्यक्षदर्शी साक्षी।", "Eyewitness"], ["मफरूर (Mafroor)", "criminal", "पुलिस या न्यायालय की पकड़ से भागा हुआ / फरार अभियुक्त।", "Absconder / Proclaimed Offender"], ["मुसन्ना (Musanna)", "criminal", "किसी मूल आदेश, वारंट या दस्तावेज़ की द्वितीय प्रति / डुप्लिकेट कॉपी।", "Duplicate Copy / Counterpart"], ["मालखाना (Malkhana)", "criminal", "थाने या न्यायालय का कक्ष जहाँ मुकदमे से संबंधित जब्त वस्तुएँ व साक्ष्य सुरक्षित रखे जाते हैं।", "Police / Court Property Store Room"], ["माल मुक़दमा (Maal Muqadma)", "criminal", "मुकदमे से संबंधित जब्त या बरामद की गई संपत्ति / केस प्रॉपर्टी।", "Case Property"], ["सुपुर्दगी (Supurdagi)", "criminal", "न्यायालय के आदेश से जब्त वाहन या संपत्ति को अंतरिम अभिरक्षा में स्वामी को सौंपना (497 BNSS / 451 CrPC)।", "Interim Custody / Release of Seized Property"], ["चालान / आरोप-पत्र (Challan / Chargesheet)", "criminal", "विवेचना पूर्ण होने पर पुलिस द्वारा न्यायालय में प्रस्तुत अंतिम आरोप रिपोर्ट (193 BNSS / 173 CrPC)।", "Police Report / Chargesheet"], ["अंतिम आख्या / एफआर (Final Report)", "criminal", "साक्ष्य न मिलने या घटना असत्य पाए जाने पर पुलिस द्वारा लगाई जाने वाली समाप्ति रिपोर्ट।", "Closure / Final Report"], ["ज़मानतनामा (Zamanatnama)", "criminal", "ज़मानती (Surety) द्वारा अभियुक्त की उपस्थिति सुनिश्चित करने हेतु न्यायालय में दिया गया बंधपत्र।", "Bail Bond / Surety Bond"], ["मुचलका (Muchalka)", "criminal", "अभियुक्त या पक्षकार द्वारा स्वयं न्यायालय में उपस्थित होने या शांति बनाए रखने हेतु दिया गया निजी बंधपत्र।", "Personal Bond / Recognizance"], ["ज़ामिन / ज़मानती (Zamin / Surety)", "criminal", "वह व्यक्ति जो अभियुक्त के कोर्ट में हाज़िर होने की वित्तीय गारंटी लेता है।", "Surety / Guarantor"], ["कुर्की (Kurki)", "criminal", "न्यायालय के आदेश से फरार अभियुक्त या ऋणी की चल-अचल संपत्ति की विधिक जब्ती (85 BNSS / 83 CrPC)।", "Attachment of Property"], ["इश्तिहार (Ishtihar)", "criminal", "फरार अभियुक्त के विरुद्ध जारी सार्वजनिक उद्घोषणा नोटिस (84 BNSS / 82 CrPC)।", "Proclamation Notice"], ["इत्तिला (Ittila)", "criminal", "थाने या न्यायालय को दी गई औपचारिक सूचना।", "Information / Notice"], ["हवालात (Hawalat)", "criminal", "थाने या कोर्ट परिसर का बंदीगृह जहाँ गिरफ्तार व्यक्ति को पेशी से पूर्व रखा जाता है।", "Lock-up"], ["हिरासत / अभिरक्षा (Hirasat)", "criminal", "पुलिस या न्यायिक अभिरक्षा में निरोध।", "Custody (Police / Judicial)"], ["मसरूका माल (Masrooka Maal)", "criminal", "चोरी या लूट में गया हुआ माल/संपत्ति।", "Stolen Property"], ["शिनाख्त / शिनाख्त परेड (Shinakht)", "criminal", "गवाह द्वारा अभियुक्त या बरामद वस्तु की विधिवत पहचान (TIP)।", "Identification / Test Identification Parade"], ["गिरफ्तारी मेमो (Giraftari Memo)", "criminal", "गिरफ्तारी के समय, स्थान, कारण व गवाह के हस्ताक्षर सहित तैयार विधिक पत्र।", "Arrest Memo"], ["दस्तयाब (Dastyab)", "criminal", "खोया हुआ व्यक्ति या वस्तु का पुलिस द्वारा बरामद / प्राप्त होना।", "Recovered / Found"], ["नक़बज़नी (Naqabzani)", "criminal", "सेंधमारी — दीवार या ताला तोड़कर रात में घर में चोरी।", "House-breaking / Burglary"], ["कत्ल / कत्ल-ए-आम (Qatl)", "criminal", "हत्या / मानव वध।", "Murder / Homicide"], ["आला-ए-कत्ल (Aala-e-Qatl)", "criminal", "हत्या या हमले में प्रयुक्त हथियार।", "Weapon of Offence"], ["मकतूल (Maqtool)", "criminal", "वह व्यक्ति जिसकी हत्या की गई हो (मृतक)।", "Deceased / Murdered Person"], ["दफ़ा (Dafa)", "criminal", "अधिनियम या संहिता की धारा।", "Section of Law"], ["तफ़्तीश मुल्तवी (Taftish Multavi)", "criminal", "विवेचना स्थगित या लंबित रखना।", "Investigation Kept Pending"], ["बयान हस्ब दफ़ा 161/180 (Bayan)", "criminal", "विवेचक के समक्ष गवाह द्वारा दिया गया बयान।", "Witness Statement to Police"], ["मुखबिर खास (Mukhbir Khas)", "criminal", "पुलिस को गोपनीय सूचना देने वाला गुप्त सूचनादाता।", "Secret Police Informer"], ["बदमाश / हिस्ट्रीशीटर (Badmash)", "criminal", "आदतन अपराधी जिसका थाने में आपराधिक इतिहास दर्ज हो।", "Habitual Offender"], ["पाबंदी / शांति भंग (Pabandi 107/116 - 126/135)", "criminal", "शांति भंग की आशंका में एसडीएम कोर्ट द्वारा मुचलका लेकर पाबंद करना।", "Preventive Security Bond for Peace"], ["खतौनी (Khatauni)", "revenue", "गाँव के भूमिधरों के नाम, खाता संख्या, खसरा नंबर व हिस्से का सबसे महत्वपूर्ण वार्षिक/छमाही अधिकार अभिलेख।", "Record of Rights (RoR)"], ["खसरा (Khasra)", "revenue", "खेत का नंबर, रकबा, फसल, सिंचाई व कब्ज़े का वार्षिक कृषि रजिस्टर।", "Field Book / Plot Register"], ["गाटा संख्या (Gata Sankhya)", "revenue", "चकबंदी या बंदोबस्त में खेत/भूखंड को आवंटित विशिष्ट भूखंड संख्या।", "Plot / Khasra Number"], ["खाता संख्या (Khata Sankhya)", "revenue", "खतौनी में एक खातेदार या सह-खातेदारों के समूह को दिया गया खाता क्रमांक।", "Account / Khata Number"], ["रकबा (Raqba)", "revenue", "भूमि का कुल क्षेत्रफल (हेक्टेयर, बीघा या वर्ग मीटर में)।", "Area of Land"], ["दाखिल-खारिज / नामांतरण (Dakhil-Kharij)", "revenue", "बैनामा, वरासत या दान के बाद पुराने स्वामी का नाम काटकर नए स्वामी का नाम खतौनी में दर्ज कराना (धारा 34 UPRC)।", "Mutation of Land Record"], ["वरासत (Varasat)", "revenue", "खातेदार की मृत्यु के बाद विधिक उत्तराधिकारियों के नाम भूमि का हस्तांतरण (धारा 33 UPRC)।", "Succession / Inheritance Mutation"], ["कुर्रा / कुर्रा फाट (Kurra / Kurra Phat)", "revenue", "बँटवारे के मुकदमे (धारा 116 UPRC) में लेखपाल द्वारा सह-खातेदारों के अलग-अलग हिस्से व नक्शा तय करने की रिपोर्ट।", "Partition Lot / Share Division Report"], ["मेड़बंदी / हदबरारी (Medbandi / Hadbarari)", "revenue", "धारा 24 UPRC के अधीन खेत की सीमा का स्थायी बिंदु से पैमाइश कर पत्थर गड़वाना।", "Demarcation of Boundary"], ["पैमाइश (Paimaish)", "revenue", "लेखपाल/राजस्व निरीक्षक द्वारा जरीब या मशीन से भूमि की आधिकारिक नापजोख।", "Land Measurement / Survey"], ["सजरा / शजरा (Sajra / Shajra)", "revenue", "गाँव का संपूर्ण भूमि मानचित्र (सजरा नक्शा) या परिवार की वंशावली (सजरा खानदान)।", "Village Revenue Map / Family Pedigree Tree"], ["चौहद्दी (Chauhaddi)", "revenue", "किसी भूखंड या मकान की चारों दिशाओं (पूर्व, पश्चिम, उत्तर, दक्षिण) की सीमा का विवरण।", "Four-Side Boundaries of Property"], ["चकबंदी (Chakbandi)", "revenue", "बिखरे हुए छोटे खेतों को एकत्र कर एक बड़ा चक बनाने की सरकारी प्रक्रिया।", "Consolidation of Holdings"], ["सीएच-41 व सीएच-45 (CH-41 / CH-45)", "revenue", "चकबंदी के पुराने व नए खसरा नंबरों का मिलान पत्र (CH-41) व अंतिम खतौनी (CH-45)।", "Consolidation Mapping & Final RoR"], ["भूमिधर (संक्रमणीय / असंक्रमणीय)", "revenue", "संक्रमणीय (Bhumidhar with Transferable Rights) भूमि बेच सकता है; असंक्रमणीय बिना अनुमति नहीं बेच सकता।", "Tenure Holder (Transferable / Non-Transferable)"], ["आसामी (Asami)", "revenue", "ग्राम सभा या भूमिधर की भूमि पर सीमित व अस्थायी कृषि अधिकार रखने वाला काश्तकार।", "Limited / Non-heritable Tenant"], ["बंजर / नवीन परती / चरागाह", "revenue", "ग्राम सभा में निहित सार्वजनिक उपयोग या बिना जोत की सरकारी भूमि।", "Gram Sabha / Barren / Pasture Land"], ["अमलदरामद (Amaldaramad)", "revenue", "न्यायालय के आदेश का राजस्व अभिलेख (खतौनी) में वास्तविक अंकन / प्रविष्टि।", "Implementation / Entry of Order in Khatauni"], ["इंद्राज (Indraj)", "revenue", "खतौनी या सरकारी रजिस्टर में की गई लिखित प्रविष्टि।", "Official Record Entry"], ["दुरुस्ती कागज़ात (Durusti Kagzat)", "revenue", "खतौनी या नक्शे की लिपिकीय त्रुटि सुधारने का मुकदमा (धारा 38 UPRC)।", "Correction of Revenue Records"], ["बेदखली (Bedakhli)", "revenue", "अवैध कब्ज़ाधारी को भूमि से विधिक रूप से हटाना (धारा 67 / 134 UPRC)।", "Eviction / Ejectment"], ["कब्ज़ा दखल (Qabza Dakhal)", "revenue", "भूमि पर वास्तविक व भौतिक अधिकार / आधिपत्य प्राप्त करना।", "Actual Physical Possession"], ["ख़ासरा / आबादी भूमि (Abadi)", "revenue", "गाँव का आवासीय क्षेत्र (धारा 80 में कृषि से अकृषि घोषणा)।", "Village Habitation / Residential Land"], ["परगना व तहसील (Pargana)", "revenue", "राजस्व प्रशासन की पारंपरिक भौगोलिक इकाई।", "Revenue Subdivision / Pargana"], ["मौज़ा (Mauza)", "revenue", "राजस्व अभिलेख में दर्ज एक विशिष्ट राजस्व ग्राम।", "Revenue Village"], ["लगान / मालगुज़ारी (Lagaan / Malguzari)", "revenue", "कृषि भूमि पर राज्य को देय भू-राजस्व।", "Land Revenue"], ["गिरदावरी (Girdawari)", "revenue", "रबी व खरीफ फसल के समय लेखपाल द्वारा खेत का स्थलीय निरीक्षण।", "Crop Inspection Survey"], ["गट्ठा व जरीब (Gatha / Jarib)", "revenue", "भूमि नापने की पारंपरिक इकाई (1 गट्ठा = 99 इंच; 10 गट्ठा = 1 जरीब)।", "Traditional Measuring Rod & Chain"], ["कच्चा व पक्का बीघा (Bigha)", "revenue", "स्थानीय भूमि माप इकाई (पश्चिमी उ.प्र. में सामान्यतः 1 पक्का बीघा = 3 कच्चे बीघे)।", "Local Land Area Unit"], ["बिस्वा व बिस्वांसी (Biswa / Biswansi)", "revenue", "बीघे का 1/20वाँ भाग बिस्वा तथा बिस्वे का 1/20वाँ भाग बिस्वांसी होता है।", "Sub-units of Bigha"], ["मिनजुमला (Minjumla)", "revenue", "संयुक्त गाटा संख्या जिसका भौतिक विभाजन नक्शे पर अभी अलग न हुआ हो।", "Undivided Part-Number Plot"], ["अंश निर्धारण (Ansh Nirdharan)", "revenue", "सह-खातेदारों के मध्य प्रत्येक व्यक्ति का विधिक हिस्सा तय करना।", "Determination of Share"], ["सरकारी पट्टा (Patta)", "revenue", "भूमि प्रबंधन समिति/प्रशासन द्वारा भूमिहीन को आवंटित भूमि का पट्टा।", "Government Land Lease / Allotment"], ["इस्तमरारी / माफी / सीर", "revenue", "जमींदारी उन्मूलन से पूर्व के पुराने भूमि अधिकारों की श्रेणियाँ।", "Pre-ZALR Historic Land Tenures"], ["बैनामा (Bainama)", "civil", "अचल संपत्ति की बिक्री का पंजीकृत विक्रय-पत्र।", "Registered Sale Deed"], ["इकरारनामा / मुआयदा बय (Ikrarnama)", "civil", "संपत्ति बेचने या किसी शर्त के पालन का लिखित अनुबंध।", "Agreement to Sell / Contract"], ["बयाना (Bayana)", "civil", "संपत्ति सौदे में क्रेता द्वारा अग्रिम रूप से दी गई साई / अग्रिम धनराशि।", "Earnest Money / Advance"], ["हिबानामा (Hibanama)", "civil", "बिना किसी धन के स्वेच्छा से संपत्ति दान करने का विलेख।", "Gift Deed"], ["वसीयतनामा (Vasiyatnama)", "civil", "मृत्यु के पश्चात् संपत्ति के हस्तांतरण हेतु लिखा गया इच्छा-पत्र।", "Will / Testament"], ["मुख्तारनामा आम / खास (Mukhtarnama)", "civil", "किसी अन्य व्यक्ति को अपनी ओर से कार्य या पैरवी करने का विधिक अधिकार-पत्र।", "General / Special Power of Attorney (GPA/SPA)"], ["रहनामा / गिरवीनामा (Rehannama)", "civil", "ऋण के बदले संपत्ति को बंधक रखने का विलेख।", "Mortgage Deed"], ["पट्टानामे / किरायानामा (Kirayanama)", "civil", "मकान या दुकान किराए पर देने का लिखित समझौता।", "Rent / Lease Agreement"], ["अर्ज़ीदावा / वाद-पत्र (Arzidawa)", "civil", "वादी द्वारा सिविल न्यायालय में दाखिल मुख्य दावा / मुकदमे की अर्ज़ी।", "Plaint (Civil Suit)"], ["जवाबदावा (Jawabdawa)", "civil", "प्रतिवादी द्वारा वादी के दावे के उत्तर में दाखिल लिखित कथन (Order 8 CPC)।", "Written Statement (WS)"], ["प्रतिवाद / रिप्लिकेशन (Replication)", "civil", "प्रतिवादी के जवाबदावे के नए तथ्यों पर वादी का प्रतिउत्तर।", "Rejoinder / Replication"], ["तनकीह / वाद-बिंदु (Tankeeh)", "civil", "पक्षकारों के विवाद पर न्यायालय द्वारा तय किए जाने वाले मुख्य प्रश्न (Order 14 CPC)।", "Framing of Issues"], ["इज़रा / निष्पादन (Izra / Execution)", "civil", "सिविल या फैमिली कोर्ट की डिक्री/आदेश को लागू कराने की कार्यवाही (Order 21 CPC)।", "Execution Proceeding"], ["डिक्री (Decree)", "civil", "वाद में पक्षकारों के अधिकारों का न्यायालय द्वारा अंतिम औपचारिक विनिश्चय।", "Formal Judicial Decree"], ["स्थायी / अस्थायी निषेधाज्ञा (Injunction)", "civil", "किसी कार्य या निर्माण/बिक्री को रोकने का न्यायालयी निषेध आदेश (Order 39 CPC)।", "Temporary / Permanent Injunction"], ["अमीन कमीशन (Ameen Commission)", "civil", "विवादित स्थल की वास्तविक स्थिति व नक्शा देखने हेतु न्यायालय द्वारा भेजा गया अधिकारी।", "Court Commissioner Inspection"], ["वादी व प्रतिवादी (Muddai / Mudda-Alaih)", "civil", "मुकदमा दायर करने वाला (वादी / मुद्दई) और जिसके विरुद्ध दायर हो (प्रतिवादी / मुद्दालैह)।", "Plaintiff & Defendant"], ["सायल व विपक्षी (Sayal / Vipakshi)", "civil", "प्रार्थना पत्र देने वाला आवेदक (सायल) और दूसरा पक्ष।", "Applicant & Opposite Party"], ["मकफूल / दखलंदाज़ी (Dakhalandazi)", "civil", "किसी की शांतिपूर्ण संपत्ति में अवैध हस्तक्षेप या कब्ज़ा प्रयास।", "Unlawful Interference / Trespass"], ["हक शुफा (Haq Shufa)", "civil", "संपत्ति बिकने पर सह-स्वामी या पड़ोसी का पहले खरीदने का परंपरागत अधिकार।", "Right of Pre-emption"], ["बेनामी (Benami)", "civil", "ऐसी संपत्ति जो किसी अन्य के नाम खरीदी गई हो जबकि पैसा दूसरे ने दिया हो।", "Benami Transaction"], ["तर्क-ए-दावा (Tark-e-Dawa)", "civil", "वादी द्वारा अपना दावा छोड़ना या वापस लेना।", "Abandonment / Withdrawal of Suit"], ["राज़ीनामा / सुलहनामा (Razinama)", "civil", "दोनों पक्षों के बीच आपसी सहमति से लिखा गया समझौता-पत्र।", "Compromise Deed"], ["विधिक उत्तराधिकारी / कायममुकाम (Qayam-Muqam)", "civil", "मृतक पक्षकार के स्थान पर मुकदमे में प्रतिस्थापित किए गए वारिस (Order 22 CPC)।", "Legal Representative / Substitution"], ["पेशी (Peshi)", "court", "न्यायालय में मुकदमे की सुनवाई हेतु नियत तिथि।", "Court Hearing Date"], ["पेशकार / रीडर (Peshkar)", "court", "पीठासीन अधिकारी के समक्ष फाइलें प्रस्तुत करने और तारीखें नोट करने वाला मुख्य कर्मचारी।", "Court Reader"], ["अहलमद (Ahlmad)", "court", "न्यायालय की समस्त लंबित पत्रावलियों का संरक्षक व लिपिक।", "Court Record Clerk"], ["मुंसरिम (Munsarim)", "court", "नए वाद-पत्र की कोर्ट फीस, क्षेत्राधिकार व मियाद की जाँच करने वाला वरिष्ठ कोर्ट अधिकारी।", "Chief Ministerial Officer of Civil Court"], ["नाज़िर (Nazir)", "court", "न्यायालय के समन, वारंट, कुर्की व नकद जमा व्यवस्था का प्रभारी अधिकारी।", "Court Sheriff / Nazir"], ["तलबाना (Talbana)", "court", "विपक्षी या गवाह को समन/नोटिस भेजने हेतु कोर्ट में जमा किया जाने वाला प्रक्रिया शुल्क।", "Process Fee"], ["तामीला (Tamila)", "court", "विपक्षी या गवाह को समन/नोटिस विधिवत प्राप्त हो जाना (तामीला पर्याप्त / अपर्याप्त)।", "Service of Summons / Notice"], ["मुआयना (Muayna)", "court", "अधिवक्ता द्वारा न्यायालय की पत्रावली का विधिवत अवलोकन / निरीक्षण।", "Inspection of Court File"], ["नकल सवाल / फोलियो (Nakal Sawal)", "court", "आदेश, बयान या दस्तावेज़ की प्रमाणित प्रतिलिपि (Certified Copy) पाने का आवेदन।", "Certified Copy Application"], ["हाज़िरी माफी (Haziri Mafi)", "court", "किसी तिथि पर अभियुक्त की व्यक्तिगत उपस्थिति से छूट का प्रार्थना पत्र (355 BNSS / 317 CrPC)।", "Exemption from Personal Appearance"], ["स्थगन / मुलतवी (Multavi / Adjournment)", "court", "आज की सुनवाई टालकर अग्रिम तिथि नियत करने की प्रार्थना।", "Adjournment"], ["जिरह (Jirah)", "court", "विपक्षी अधिवक्ता द्वारा गवाह की सत्यता परखने हेतु पूछे जाने वाले प्रश्न (143 BSA / 138 IEA)।", "Cross-Examination"], ["मुख्य परीक्षा (Examination-in-Chief)", "court", "गवाह को बुलाने वाले पक्ष द्वारा पहले कराया गया बयान (142 BSA / 137 IEA)।", "Examination-in-Chief"], ["पुनः परीक्षा (Re-Examination)", "court", "जिरह के बाद स्पष्टीकरण हेतु बुलाने वाले पक्ष द्वारा पुनः प्रश्न।", "Re-Examination"], ["हलफ़नामा / शपथ-पत्र (Halafnama)", "court", "शपथ पूर्वक लिखित सत्य कथन जिसे ओथ कमिश्नर/नोटरी द्वारा सत्यापित किया जाता है।", "Sworn Affidavit"], ["वकालतनामा (Wakalatnama)", "court", "मुवक्किल द्वारा अधिवक्ता को पैरवी हेतु अधिकृत करने का हस्ताक्षरित अधिकार-पत्र।", "Advocate Authority / Power of Representation"], ["तजवीज़ सानी (Tajveez Sani)", "court", "एकपक्षीय (Ex-Parte) आदेश या खारिज मुकदमे को पुनः सुनने/बहाल करने का आवेदन (Order 9 Rule 13 CPC)।", "Restoration / Setting Aside Ex-Parte Order"], ["बहाल / पुनर्जीवित (Bahal)", "court", "अदम पैरवी में खारिज मुकदमे को पुनः मूल नंबर पर जीवित करना।", "Restoration of Suit"], ["अदम पैरवी (Adam Pairvi)", "court", "वादी या अधिवक्ता के अनुपस्थित रहने के कारण मुकदमा खारिज होना।", "Dismissed in Default / Non-Prosecution"], ["एकतरफा / एकपक्षीय (Ek-Tarfa)", "court", "प्रतिवादी के उपस्थित न होने पर केवल वादी को सुनकर कार्यवाही चलाना।", "Ex-Parte Proceeding"], ["निगरानी (Nigrani)", "court", "अधीनस्थ न्यायालय के आदेश की वैधता जाँचने हेतु उच्चतर न्यायालय में पुनरीक्षण।", "Revision Petition"], ["मियाद (Miyad)", "court", "दावा, अपील या निगरानी दाखिल करने की विधिक समय-सीमा।", "Limitation Period"], ["दफ़ा 5 मियाद माफ़ी (Delay Condonation)", "court", "पर्याप्त कारण दिखाकर समय-सीमा के बाद दाखिल अपील/आवेदन की देरी माफ कराना।", "Condonation of Delay (Sec. 5 Limitation Act)"], ["खारिज (Kharij)", "court", "दावा या प्रार्थना पत्र न्यायालय द्वारा अस्वीकृत / निरस्त किया जाना।", "Dismissed / Rejected"], ["मंज़ूर / डिग्री (Manzoor)", "court", "प्रार्थना पत्र या दावा न्यायालय द्वारा स्वीकृत किया जाना।", "Allowed / Granted"], ["समन व वारंट (जमानती / गैर-जमानती)", "court", "उपस्थिति का साधारण बुलावा (समन) तथा गिरफ्तारी आदेश (BW / NBW)।", "Summons, Bailable & Non-Bailable Warrant"], ["हुक्मनामा / परवाना (Parwana)", "court", "न्यायालय द्वारा जेल या थाने को भेजा गया रिहाई (रिहाई परवाना) या अनुपालन आदेश।", "Release Order / Judicial Precept"], ["पत्रावली दाखिल दफ़्तर (Dakhil Daftar)", "court", "मुकदमा समाप्त होने पर फाइल को अभिलेखागार (Record Room) में जमा करना।", "Consigned to Record Room"], ["गौशवारा / फहरिस्त (Fehrist)", "court", "पत्रावली के साथ संलग्न कागज़ात की क्रमवार सूची।", "List of Documents / Index"], ["तसदीक (Tasdeeq)", "court", "दस्तावेज़, हस्ताक्षर या ज़मानती की प्रामाणिकता का आधिकारिक सत्यापन।", "Verification / Attestation"], ["मिसल / पत्रावली (Misl)", "court", "मुकदमे की संपूर्ण न्यायालयी फाइल।", "Judicial Case File"], ["गवाह पक्षद्रोही (Hostile Witness)", "court", "अपने पूर्व बयान से मुकरकर विरोधी पक्ष का समर्थन करने वाला गवाह (157 BSA / 154 IEA)।", "Hostile Witness"], ["बहस / अंतिम बहस (Bahas)", "court", "साक्ष्य पूर्ण होने के बाद अधिवक्ताओं द्वारा विधि व तथ्यों पर प्रस्तुत तर्क।", "Arguments / Final Arguments"], ["फ़ैसला / निर्णय (Faisla)", "court", "मुकदमे पर न्यायाधीश द्वारा सुनाया गया अंतिम निर्णय।", "Judgment"], ["दोषमुक्त / बरी (Bari)", "court", "अपराध सिद्ध न होने पर अभियुक्त को आरोपों से मुक्त करना।", "Acquittal"], ["दोषसिद्ध / सज़ा (Doshsiddh)", "court", "अपराध सिद्ध होने पर अभियुक्त को दोषी ठहराकर दंडित करना।", "Conviction"], ["आदेश पत्रक (Order Sheet)", "court", "हर पेशी पर न्यायालय द्वारा लिखी गई कार्यवाही का क्रमिक अभिलेख।", "Daily Court Order Sheet"], ["बयानात / साक्ष्य (Bayanat)", "court", "न्यायालय में शपथ पर दर्ज गवाहों के बयान।", "Depositions / Evidence"], ["मियादी नोटिस / रजिस्टर्ड नोटिस", "court", "निर्धारित अवधि (जैसे 15/30/60 दिन) के भीतर उत्तर या भुगतान हेतु भेजा कानूनी नोटिस।", "Statutory Legal Notice"], ["स्थानांतरण / तबादला (Transfer)", "court", "एक न्यायालय से दूसरे न्यायालय में पत्रावली का अंतरण।", "Transfer of Case"], ["लिंक कोर्ट (Link Court)", "court", "पीठासीन अधिकारी के अवकाश पर होने पर आवश्यक कार्य देखने वाला संबद्ध न्यायालय।", "Link / In-Charge Court"], ["संज्ञान (Cognizance)", "court", "मजिस्ट्रेट द्वारा अपराध पर विधिक कार्यवाही प्रारंभ करने हेतु न्यायिक ध्यान देना (210 BNSS / 190 CrPC)।", "Judicial Cognizance"], ["उन्मोचन (Discharge)", "court", "आरोप तय करने का पर्याप्त आधार न मिलने पर ट्रायल से पूर्व ही अभियुक्त को मुक्त करना (250/262 BNSS)।", "Discharge of Accused"]];
+let _glossaryCatFilter = 'all';
+
+function setGlossaryCat(cat, btn) {
+  hapticTap(7);
+  _glossaryCatFilter = cat || 'all';
+  document.querySelectorAll('#glossaryCatChips .chip').forEach(c => c.classList.remove('active-filter'));
+  if (btn) btn.classList.add('active-filter');
+  renderLegalGlossary();
+}
+
+function clearGlossarySearch() {
+  const inp = document.getElementById('glossarySearchInput');
+  if (inp) { inp.value = ''; inp.focus(); }
+  renderLegalGlossary();
+}
+
+function copyGlossaryWord(idx) {
+  const row = LEGAL_URDU_GLOSSARY[idx];
+  if (!row) return;
+  const txt = `${row[0]} — ${row[2]} (${row[3]})`;
+  navigator.clipboard?.writeText(txt).then(() => showToast('✔ शब्द व अर्थ कॉपी हो गया!'));
+}
+
+function renderLegalGlossary() {
+  const box = document.getElementById('legalGlossaryList');
+  if (!box) return;
+  const rawQ = (document.getElementById('glossarySearchInput')?.value || '').trim();
+  const qClean = cleanSearchTokenStr(rawQ);
+  const qToks = qClean ? qClean.split(' ').filter(Boolean) : [];
+  const catLblMap = { criminal: 'फौजदारी / पुलिस', revenue: 'राजस्व / भूमि', civil: 'दीवानी / डीड', court: 'न्यायालय प्रक्रिया' };
+
+  const matched = [];
+  LEGAL_URDU_GLOSSARY.forEach((row, idx) => {
+    if (_glossaryCatFilter !== 'all' && row[1] !== _glossaryCatFilter) return;
+    if (!qToks.length) { matched.push({ row, idx, sc: 10 }); return; }
+    const hay = cleanSearchTokenStr(`${row[0]} ${row[2]} ${row[3]}`);
+    const phonH = getPhoneticWords(hay);
+    if (!qToks.every(tk => textMatchesQueryToken(hay, phonH, tk))) return;
+    let sc = 20;
+    const wClean = cleanSearchTokenStr(row[0]);
+    if (wClean.startsWith(qClean)) sc += 120;
+    else if (wClean.includes(qClean)) sc += 70;
+    matched.push({ row, idx, sc });
+  });
+
+  matched.sort((a, b) => b.sc - a.sc);
+  const cntEl = document.getElementById('glossaryCountLbl');
+  if (cntEl) cntEl.textContent = `कुल शब्द: ${matched.length} / ${LEGAL_URDU_GLOSSARY.length}`;
+
+  if (!matched.length) {
+    box.innerHTML = `<div class="item-card" style="text-align:center; padding:16px;"><b>"${escapeHtml(rawQ)}" से संबंधित शब्द नहीं मिला।</b></div>`;
+    return;
+  }
+
+  box.innerHTML = matched.map(({ row, idx }) => `<div class="glossary-card">
+    <div class="glossary-head">
+      <span class="glossary-word">${highlightMatchHtml(row[0], rawQ)}</span>
+      <div style="display:flex; align-items:center; gap:5px;">
+        <span class="glossary-cat-pill">${catLblMap[row[1]] || row[1]}</span>
+        <button type="button" class="btn btn-soft btn-sm" style="min-height:24px; padding:1px 7px; font-size:0.70rem;" onclick="copyGlossaryWord(${idx})">📋</button>
+      </div>
+    </div>
+    <div class="glossary-meaning">${highlightMatchHtml(row[2], rawQ)}</div>
+    <div style="font-size:0.75rem; color:var(--muted); font-weight:700; margin-top:3px;">English: ${highlightMatchHtml(row[3], rawQ)}</div>
+  </div>`).join('');
+}
+
 function bootAsrSmartJunior() {
   // 0. Zero-Leak Associate/Principal Mode Detection (sync wipe runs before any render!)
   safeBootStep('bootstrapAssociateOrPrincipalMode', () => { bootstrapAssociateOrPrincipalMode(); });
@@ -15378,6 +16690,7 @@ function bootAsrSmartJunior() {
     setValSafe('groqKeyInput', settings.groqKey || '');
     setValSafe('orKeyInput', settings.orKey || '');
     setValSafe('customModelInput', settings.customModel || '');
+    setValSafe('pendingAlertTime', settings.pendingAlertTime || '14:00');
     setValSafe('courtBriefTime', settings.courtBriefTime || '17:00');
     setValSafe('vcAdvName', settings.vcAdvName || 'Adv. Ankur S. Rajvardhan');
     setValSafe('vcRole', settings.vcRole || 'Advocate • Criminal, Civil & Revenue Law');
@@ -15420,6 +16733,7 @@ function bootAsrSmartJunior() {
   safeBootStep('renderSectionTable', renderSectionTable);
   safeBootStep('render2027Calendar', render2027Calendar);
   safeBootStep('runLimCalc', runLimCalc);
+  safeBootStep('initV54LegalHubAndInstallUi', initV54LegalHubAndInstallUi);
   safeBootStep('checkIncomingShare', checkIncomingShare);
   safeBootStep('syncRemindersToSW', syncRemindersToSW);
   safeBootStep('updateAdvNotifBar', updateAdvNotifBar);
