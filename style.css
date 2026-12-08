@@ -4446,3 +4446,120 @@ header {
   line-height: 1.5;
   color: #78350F;
 }
+
+
+/* ==================== v53 INLINE CASE+DATE LAYOUT, DEMAND HISTORY & WAKE LOCK ==================== */
+.case-compact-table col.col-sno  { width: 26px !important; }
+.case-compact-table col.col-main { width: auto !important; }
+.case-compact-table col.col-act  { width: 38px !important; }
+
+.tbl-title-date-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 7px;
+  flex-wrap: nowrap;
+}
+.tbl-title-name {
+  font-weight: 800;
+  font-size: 0.87rem;
+  color: var(--text-strong);
+  line-height: 1.28;
+  flex: 1 1 auto;
+  min-width: 0;
+  word-break: break-word;
+  white-space: normal;
+}
+.case-date-inline-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 8px;
+  font-size: 0.71rem;
+  font-weight: 800;
+  line-height: 1.25;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--primary);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+.case-date-inline-badge.is-today {
+  background: #EFF6FF;
+  color: #1D4ED8;
+  border-color: #93C5FD;
+}
+.case-date-inline-badge.is-tmrw {
+  background: #ECFDF5;
+  color: #047857;
+  border-color: #6EE7B7;
+}
+.case-date-inline-badge.is-overdue {
+  background: #FEF2F2;
+  color: #B91C1C;
+  border-color: #FCA5A5;
+}
+.case-date-inline-badge.is-disposed {
+  background: #F5F3FF;
+  color: #6D28D9;
+  border-color: #C4B5FD;
+}
+
+/* Demand Box Case No. & Inline Previous History */
+.demand-item-block {
+  padding: 9px 0;
+  border-top: 1px dashed var(--err-border);
+}
+.demand-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.demand-caseno-pill {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 7px;
+  background: rgba(185, 28, 28, 0.12);
+  border: 1px solid rgba(185, 28, 28, 0.34);
+  color: #991B1B;
+  font-size: 0.73rem;
+  font-weight: 800;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+.demand-hist-panel {
+  display: none;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--err-border);
+  font-size: 0.78rem;
+  color: var(--text-strong);
+  line-height: 1.5;
+}
+.demand-hist-panel.open {
+  display: block;
+}
+.next-date-picker-row {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.next-date-picker-row input[type="date"] {
+  flex: 1;
+  margin: 0 !important;
+  font-weight: 800;
+  font-size: 0.96rem;
+  cursor: pointer;
+}
+.tel-chip.awake {
+  background: rgba(16, 185, 129, 0.14);
+  color: #047857;
+  border-color: rgba(16, 185, 129, 0.38);
+}

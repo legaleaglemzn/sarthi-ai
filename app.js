@@ -1616,7 +1616,7 @@ function stayInApp() { document.getElementById('exitConfirmModal')?.classList.re
 function confirmExitApp() { allowRealExit = true; document.getElementById('exitConfirmModal')?.classList.remove('open'); try { history.go(-2); } catch (e) {} setTimeout(() => window.close(), 150); }
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 52;
+const RUNNING_APP_VERSION = 53;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -2784,7 +2784,7 @@ async function rebuildClientShareLink() {
     const selIds = getSelectedPortfolioCaseIds(t);
     if (isCloudConfigured() && pf && pf.gistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=52&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      url = `${base}client.html?v=53&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portal (${selIds.length} मुकदमे एक जगह):</b> क्लाइंट को एक ही लिंक में अपने सभी <b>${selIds.length} चुने हुए मुकदमे</b> (तारीख, धारा, थाना, अपराध सं. व फीस सहित) लाइव दिखेंगे।</div>`;
     } else {
       const items = [];
@@ -2801,7 +2801,7 @@ async function rebuildClientShareLink() {
     const pCnt = getCasePartiesList(t).length;
     if (isCloudConfigured() && t.clientGistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=52&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      url = `${base}client.html?v=53&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>`;
     } else {
       const payload = await buildClientCaseItem(t);
@@ -2945,7 +2945,7 @@ function renderPortfolioManagerList() {
     const validCases = pf.caseIds.map(id => tasks.find(x => x.id === Number(id))).filter(Boolean);
     if (!validCases.length) return '';
     const firstId = validCases[0].id;
-    const liveUrl = pf.gistId ? `${base}client.html?v=52&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
+    const liveUrl = pf.gistId ? `${base}client.html?v=53&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
     return `<div class="item-card today" style="padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
         <b>${escapeHtml(pf.label || validCases[0].person || validCases[0].title)}</b>
@@ -4573,7 +4573,7 @@ async function forceRefreshAppCache() {
       await Promise.all(regs.map(r => r.unregister()));
     }
   } catch (e) {}
-  setTimeout(() => { location.replace(location.pathname + '?v=52&r=' + Date.now()); }, 250);
+  setTimeout(() => { location.replace(location.pathname + '?v=53&r=' + Date.now()); }, 250);
 }
 
 // SELF-HEALING CHAT SHEET UPGRADER (v51 — ZERO DOUBLE-FIRE, 100% VISIBLE USER QUESTIONS + DIRECT MIC!)
@@ -4585,7 +4585,7 @@ function ensureV35ChatSheetDOM() {
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.05rem;">ASR Smart Junior AI <span class="v35-ver-pill">v52</span></div>
+        <div style="font-weight:800; font-size:1.05rem;">ASR Smart Junior AI <span class="v35-ver-pill">v53</span></div>
         <div style="font-size:0.73rem; color:var(--primary); font-weight:700;">Chamber Intelligence • Gemini • Groq • OpenRouter</div>
       </div>
       <div style="display:flex; gap:5px; align-items:center;">
@@ -4647,7 +4647,7 @@ function ensureV35ChatSheetDOM() {
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="किसी क्लाइंट के केस, तारीखें, पैसा या कानूनी सवाल बोलें या लिखें..."></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v52 AI तैयार है — चैंबर डेटाबेस (हिंदी/English) + डायरेक्ट माइक + क्लाउड AI सक्रिय।</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v53 AI तैयार है — चैंबर डेटाबेस (हिंदी/English) + डायरेक्ट माइक + क्लाउड AI सक्रिय।</div>
     </div>
   </div>`;
 
@@ -4844,7 +4844,7 @@ async function runAiQuickSelfTest() {
 
   chatHistory.push({ role: 'user', html: '🧪 Test AI System', plain: 'Test AI System' });
   const report = [
-    `<b>🧪 ASR Smart Junior v52 लाइव जाँच रिपोर्ट:</b>`,
+    `<b>🧪 ASR Smart Junior v53 लाइव जाँच रिपोर्ट:</b>`,
     `• Local Chamber Engine: <b style="color:var(--ok);">✔ सक्रिय (${tasks.length} केस, ${feeLedger.length} फीस खाते, ${expenseLedger.length} एक्सपेंस, ${cashbook.length} कैशबुक)</b>`,
     `• BNS→IPC & BNSS→CrPC One-Way Engine: <b style="color:var(--ok);">✔ सक्रिय (${SECTION_CONVERTER.length} धाराएँ)</b>`,
     `• Google Gemini Key: ${hasG ? `<b style="color:var(--ok);">✔ सेव है (${escapeHtml(getActiveGoogleModel())})</b>` : `<b style="color:var(--danger);">✖ खाली (Settings → AI Key में डालें)</b>`}`,
@@ -4863,7 +4863,7 @@ async function runAiQuickSelfTest() {
   chatHistory.push({ role: 'bot', html: report.join('<br>'), plain: 'AI Self-Test Report' });
   storeSet('sarthi_v3_chat', chatHistory);
   renderChatHistory();
-  if (st) st.textContent = 'जाँच पूर्ण (v52).';
+  if (st) st.textContent = 'जाँच पूर्ण (v53).';
 }
 
 // ==================== 11B. ULTRA-SMOOTH INSTANT JUMP-TO-TOP SEARCH ENGINE (ZERO BUTTON NEEDED!) ====================
@@ -5073,17 +5073,19 @@ function runPureGlobalSearch() {
   } else {
     if (mTasks.length) {
       html += `<div class="intl-case-list" style="margin-bottom:6px;">` + mTasks.slice(0, 10).map(t => {
-        const dObj = parseLocalDate(t.date || todayStr(0));
+        const dateBadge = buildInlineCaseDateBadgeHtml(t, todayStr(0));
         return `<div class="intl-row-wrap ${isDateUpdatePending(t) ? 'demand-red' : 'today'}" onclick="focusSingleCaseInDiary(${t.id})" style="cursor:pointer;">
           <div class="intl-row-head" style="padding:9px 11px;">
-            <div class="intl-date-pill" style="min-width:44px; height:42px;"><span class="dp-day" style="font-size:0.96rem;">${dObj.getDate()}</span><span class="dp-mon">${EN_MONTHS[dObj.getMonth()]}</span></div>
             <div class="intl-row-main">
-              <div class="intl-row-meta-top">
-                ${t.caseNo ? `<span class="intl-caseno-tag">${highlightMatchHtml(t.caseNo, raw)}</span>` : ''}
+              <div class="tbl-title-date-row" style="margin-bottom:3px;">
+                <div class="intl-title-line" style="flex:1 1 auto; min-width:0; white-space:normal;">${highlightMatchHtml(t.title, raw)}</div>
+                ${dateBadge}
+              </div>
+              <div class="intl-row-meta-top" style="margin-bottom:0;">
+                ${t.caseNo ? `<span class="intl-caseno-tag">वाद सं. ${highlightMatchHtml(t.caseNo, raw)}</span>` : ''}
                 ${t.section ? `<span class="intl-sec-tag">u/s ${highlightMatchHtml(t.section, raw)}</span>` : ''}
                 ${t.court ? `<span style="font-size:0.72rem; color:var(--muted); font-weight:700;">${highlightMatchHtml(t.court, raw)}</span>` : ''}
               </div>
-              <div class="intl-title-line">${highlightMatchHtml(t.title, raw)}</div>
             </div>
             <div class="intl-row-right">
               ${(t.type === 'court' && hasPerm('act_share_portal')) ? `<button type="button" class="intl-quick-slip-btn" title="पेशी पर्ची भेजें" onclick="event.stopPropagation(); clearGlobalSearch(); openPeshiParchiModal(${t.id})">🎫</button>` : ''}
@@ -5339,7 +5341,37 @@ function getCaseParchiDispatchStats(t) {
 function renderDemandAndQueues() {
   const demandBox = document.getElementById('pendingDemandBox'), queueBox = document.getElementById('twoDayQueueBox'), today = todayStr(0), in2 = todayStr(2);
   const demandCases = tasks.filter(isDateUpdatePending).sort((a, b) => a.date.localeCompare(b.date));
-  demandBox.innerHTML = demandCases.length ? `<div class="alert-box alert-red"><div style="font-weight:800; margin-bottom:8px;">Pending Date Demand — ${demandCases.length} फाइलों की अगली तारीख भरना बाकी है</div>${demandCases.map(t => `<div style="padding:9px 0; border-top:1px dashed var(--err-border); display:flex; justify-content:space-between; align-items:center; gap:8px;"><div><b>${escapeHtml(t.title)}</b><br><small>${niceDate(t.date)}${t.date === today ? ' (2:00 PM+ आज की तारीख)' : ' (पुरानी छूटी तारीख)'}</small></div>${hasPerm('act_update_date') ? `<button class="btn btn-danger btn-sm" onclick="openNextDateModal(${t.id})">${SVG.cal} तारीख भरें</button>` : ''}</div>`).join('')}</div>` : '';
+  demandBox.innerHTML = demandCases.length ? `<div class="alert-box alert-red"><div style="font-weight:800; margin-bottom:8px;">Pending Date Demand — ${demandCases.length} फाइलों की अगली तारीख भरना बाकी है</div>${demandCases.map(t => {
+    const caseNoBadge = t.caseNo
+      ? `<span class="demand-caseno-pill">वाद सं.: ${escapeHtml(t.caseNo)}</span>`
+      : (t.crimeNo ? `<span class="demand-caseno-pill">अपराध सं.: ${escapeHtml(t.crimeNo)}</span>` : `<span class="demand-caseno-pill" style="opacity:0.75;">वाद सं.: दर्ज नहीं</span>`);
+    const metaSub = [t.court ? '🏛 ' + t.court : '', t.section ? 'u/s ' + t.section : '', t.stage ? t.stage : ''].filter(Boolean).map(escapeHtml).join(' • ');
+    const histArr = Array.isArray(t.history) ? [...t.history].reverse() : [];
+    const histCount = histArr.length;
+    const histRowsHtml = histCount
+      ? histArr.slice(0, 12).map(h => `• <b>${niceHindiFullDate(h.date)} (${niceDate(h.date)})</b>: ${escapeHtml(h.todayWork || h.orderSummary || h.stage || 'पेशी')}${h.nextDate ? ` → अगली तिथि: <b>${niceDate(h.nextDate)}</b>` : ''}`).join('<br>')
+      : `<span style="color:var(--muted);">इस मुकदमे की कोई पिछली तारीख हिस्ट्री अभी दर्ज नहीं है।</span>`;
+    return `<div class="demand-item-block">
+      <div class="demand-item-top">
+        <div style="min-width:0; flex:1 1 180px;">
+          <div><b>${escapeHtml(t.title)}</b> ${caseNoBadge}</div>
+          <small style="display:block; margin-top:2px; font-weight:700;">📅 ${niceHindiFullDate(t.date)} (${niceDate(t.date)})${t.date === today ? ' • 2:00 PM+ आज की तारीख' : ' • पुरानी छूटी तारीख'}</small>
+          ${metaSub ? `<small style="display:block; color:var(--muted); margin-top:1px;">${metaSub}</small>` : ''}
+        </div>
+        <div style="display:flex; gap:5px; flex-wrap:wrap; flex-shrink:0; align-items:center;">
+          <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; padding:4px 9px; font-size:0.75rem;" onclick="toggleDemandCaseHistory(${t.id})">📜 हिस्ट्री (${histCount})</button>
+          ${hasPerm('act_update_date') ? `<button type="button" class="btn btn-danger btn-sm" style="min-height:32px; padding:4px 10px; font-size:0.76rem;" onclick="openNextDateModal(${t.id}, true)">${SVG.cal} तारीख भरें</button>` : ''}
+        </div>
+      </div>
+      <div class="demand-hist-panel" id="demandHist_${t.id}">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:5px; flex-wrap:wrap;">
+          <b style="color:var(--primary);">📜 पिछली तारीखों की हिस्ट्री (${escapeHtml(t.caseNo || t.title)})</b>
+          <button type="button" class="btn btn-outline btn-sm" style="min-height:24px; padding:2px 8px; font-size:0.71rem;" onclick="openCaseProceedingModal(${t.id})">✏️ पूरा इतिहास / एडिट</button>
+        </div>
+        <div>${histRowsHtml}</div>
+      </div>
+    </div>`;
+  }).join('')}</div>` : '';
 
   const tmrw = todayStr(1);
   const dueTmrw = tasks.filter(t => t.status === 'pending' && t.repeat === 'once' && t.type === 'court' && t.date === tmrw);
@@ -5377,6 +5409,11 @@ function renderDemandAndQueues() {
     }).join('')}</div>`;
   }
   queueBox.innerHTML = qHtml;
+}
+function toggleDemandCaseHistory(caseId) {
+  hapticTap(7);
+  const el = document.getElementById('demandHist_' + caseId);
+  if (el) el.classList.toggle('open');
 }
 function markWaSent(sentKey) { if (!sentKey) return; waSentMap[sentKey] = true; storeSet('asr_v8_wa_sent', waSentMap); setTimeout(renderDemandAndQueues, 500); }
 
@@ -5428,7 +5465,26 @@ function toggleTableCaseExpand(caseId) {
   if (activeTab === 'cases') renderDiary();
 }
 
-// ULTRA-COMPACT ZERO-OVERFLOW DATE-COLORED GLASS TABLE (ASCENDING DATE ORDER: 5, 6, 7... • SAME DATE = SAME COLOR • ZERO RIGHT SPILL!)
+// ULTRA-COMPACT ZERO-CONFUSION CASE TABLE (DAY + DATE ALWAYS INLINE WITH CASE NAME — NO MIDDLE DIVIDERS!)
+function buildInlineCaseDateBadgeHtml(t, today) {
+  if (!t || !t.date) return `<span class="case-date-inline-badge">📅 तिथि अज्ञात</span>`;
+  const dObj = parseLocalDate(t.date);
+  const isDisp = (t.status === 'disposed' || t.disposed);
+  const pendingRed = isDateUpdatePending(t);
+  const dl = (!isDisp && t.status === 'pending') ? daysBetween(today, t.date) : null;
+  const hiDay = HI_DAYS_APP[dObj.getDay()] || '';
+  const dd = String(dObj.getDate()).padStart(2, '0');
+  const mon = EN_MONTHS[dObj.getMonth()] || '';
+  const yr = dObj.getFullYear();
+  let cls = '';
+  let prefix = '';
+  if (isDisp) { cls = 'is-disposed'; prefix = '⚖️ '; }
+  else if (pendingRed) { cls = 'is-overdue'; prefix = '⚠ '; }
+  else if (dl === 0) { cls = 'is-today'; prefix = 'आज • '; }
+  else if (dl === 1) { cls = 'is-tmrw'; prefix = 'कल • '; }
+  return `<span class="case-date-inline-badge ${cls}">${prefix}${escapeHtml(hiDay)}, ${dd} ${mon} ${yr}</span>`;
+}
+
 function buildCompactCaseTableHtml(items, opts = {}) {
   const today = todayStr(0), q = opts.highlightQuery || '', idPrefix = opts.idPrefix || 'tb';
   const keepOrder = Boolean(opts.preserveOrder);
@@ -5436,46 +5492,30 @@ function buildCompactCaseTableHtml(items, opts = {}) {
     ? [...items]
     : [...items].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || (a.date || '9999-99-99').localeCompare(b.date || '9999-99-99') || (a.time || '').localeCompare(b.time || '') || (a.title || '').localeCompare(b.title || ''));
 
-  // Count how many cases fall on each date + assign each unique date a distinct pastel color index (0..7)
-  const dateCounts = {};
   const dateColorIdx = {};
   let palSeq = 0;
   for (const t of ordered) {
     const dk = t.date || 'NO_DATE';
-    dateCounts[dk] = (dateCounts[dk] || 0) + 1;
     if (!(dk in dateColorIdx)) {
       dateColorIdx[dk] = palSeq % 8;
       palSeq++;
     }
   }
 
-  let lastDateKey = null;
   const rowsHtml = ordered.map((t, idx) => {
     const dk = t.date || 'NO_DATE';
     const pal = dateColorIdx[dk] || 0;
     const isOpen = expandedCaseIds.has(Number(t.id)) || Boolean(opts.forceOpenSingle && ordered.length === 1);
     const pendingRed = isDateUpdatePending(t);
     const isDisp = (t.status === 'disposed' || t.disposed);
-    const dObj = parseLocalDate(t.date || today);
-    const shortDt = t.date ? `${dObj.getDate()} ${EN_MONTHS[dObj.getMonth()]}` : '-';
-    const hiDayShort = t.date ? HI_DAYS_APP[dObj.getDay()].slice(0, 3) : '';
-    const dl = (!isDisp && t.status === 'pending' && t.date) ? daysBetween(today, t.date) : null;
-    const dlTag = dl === 0 ? 'आज' : (dl === 1 ? 'कल' : hiDayShort);
-
-    let groupHdrRow = '';
-    if (!keepOrder && dk !== lastDateKey) {
-      lastDateKey = dk;
-      const grpTitle = t.date ? niceHindiFullDate(t.date) : 'तिथि अज्ञात';
-      const cnt = dateCounts[dk] || 1;
-      groupHdrRow = `<tr class="case-date-group-row"><td colspan="4" class="dt-hdr-${pal}">📅 ${escapeHtml(grpTitle)} <span style="opacity:0.85; font-weight:700;">• ${cnt} मुकदमे</span></td></tr>`;
-    }
+    const dateBadge = buildInlineCaseDateBadgeHtml(t, today);
 
     const conv = t.section ? convertLegalSectionsSerial(t.section, false) : null;
     const secInline = t.section
       ? `<span class="tbl-inline-sec">u/s ${highlightMatchHtml(t.section, q)}</span>${conv ? ` <span class="tbl-inline-conv">⇄ ${escapeHtml(conv.compactBadge)}</span>` : ''}`
       : '';
     const metaParts = [
-      t.caseNo ? `<span>${highlightMatchHtml(t.caseNo, q)}</span>` : '',
+      t.caseNo ? `<span style="color:var(--primary); font-weight:800;">वाद सं. ${highlightMatchHtml(t.caseNo, q)}</span>` : '',
       secInline,
       t.court ? `<span>🏛 ${highlightMatchHtml(t.court, q)}</span>` : '',
       t.stage ? `<span>${highlightMatchHtml(t.stage, q)}</span>` : ''
@@ -5484,23 +5524,22 @@ function buildCompactCaseTableHtml(items, opts = {}) {
     const rowCls = `dt-pal-${pal} ${pendingRed ? 'demand-red' : ''} ${isDisp ? 'disposed-case' : ''} ${isOpen ? 'is-open' : ''}`;
     const mainRow = `<tr class="case-tbl-row ${rowCls}" onclick="toggleTableCaseExpand(${t.id})">
       <td class="tbl-sno">${idx + 1}</td>
-      <td class="tbl-date-cell">
-        <span class="tbl-dt-num">${shortDt}</span>
-        <span class="tbl-dt-day" style="${dl===0?'color:var(--danger);':(dl===1?'color:var(--primary);':'')}">${escapeHtml(dlTag)}</span>
-      </td>
       <td class="tbl-main-cell">
-        <span class="tbl-title-main">${t.pinned ? "📌 " : ""}${highlightMatchHtml(t.title, q)} ${getCustodyBailBadgeHtml(t)}${getClientArrivedBadgeHtml(t)}</span>
+        <div class="tbl-title-date-row">
+          <span class="tbl-title-name">${t.pinned ? "📌 " : ""}${highlightMatchHtml(t.title, q)} ${getCustodyBailBadgeHtml(t)}${getClientArrivedBadgeHtml(t)}</span>
+          ${dateBadge}
+        </div>
         <div class="tbl-meta-inline">${metaParts || escapeHtml(t.person || '-')}</div>
       </td>
       <td class="tbl-act-cell">${(t.type === 'court' && hasPerm('act_share_portal')) ? `<button type="button" class="intl-quick-slip-btn" style="width:30px;height:30px;font-size:0.82rem;" title="पेशी पर्ची" onclick="event.stopPropagation(); openPeshiParchiModal(${t.id})">🎫</button>` : (isOpen ? '▴' : '▾')}</td>
     </tr>`;
-    const detailRow = isOpen ? `<tr class="case-tbl-detail-row"><td colspan="4">${buildCaseCompleteDrawerHtml(t, idPrefix)}</td></tr>` : '';
-    return groupHdrRow + mainRow + detailRow;
+    const detailRow = isOpen ? `<tr class="case-tbl-detail-row"><td colspan="3">${buildCaseCompleteDrawerHtml(t, idPrefix)}</td></tr>` : '';
+    return mainRow + detailRow;
   }).join('');
 
   return `<div class="case-tbl-wrap"><table class="case-compact-table">
-    <colgroup><col class="col-sno"><col class="col-dt"><col class="col-main"><col class="col-act"></colgroup>
-    <thead><tr><th class="tbl-sno">#</th><th style="text-align:center;">तिथि/दिन</th><th>मुकदमा • धारा (BNS→IPC) • कोर्ट</th><th></th></tr></thead>
+    <colgroup><col class="col-sno"><col class="col-main"><col class="col-act"></colgroup>
+    <thead><tr><th class="tbl-sno">#</th><th>मुकदमा नाम व नियत दिन/तारीख • वाद सं. • धारा</th><th></th></tr></thead>
     <tbody>${rowsHtml}</tbody>
   </table></div>`;
 }
@@ -5608,13 +5647,12 @@ function buildCaseCompleteDrawerHtml(t, idPrefix = 'd') {
   </div>`;
 }
 
-// INTERNATIONAL COMPACT LIST ROW (Shows Case No. + Case Title + Section; Tap to Open Full Details!)
+// INTERNATIONAL COMPACT CARD ROW (Case Name + Day & Date ALWAYS together on Top Line!)
 function buildInternationalCaseRowHtml(t, opts = {}) {
   const today = todayStr(0), isArc = t.status === 'done', doneToday = (!isArc && t.repeat !== 'once' && t.lastCompletedDate === today), pendingRed = isDateUpdatePending(t);
   const forceOpen = Boolean(opts.forceOpen || expandedCaseIds.has(Number(t.id)));
   const q = opts.highlightQuery || '';
   const idPrefix = opts.idPrefix || 'h';
-  const dObj = parseLocalDate(t.date || today);
 
   let cls = '';
   if (t.status === 'disposed' || t.disposed) cls = 'disposed-case';
@@ -5622,29 +5660,28 @@ function buildInternationalCaseRowHtml(t, opts = {}) {
   else if (pendingRed) cls = 'demand-red';
   else if (t.date === today) cls = 'today';
 
-  const caseNoDisplay = t.caseNo ? highlightMatchHtml(t.caseNo, q) : (t.crimeNo ? 'Cr. ' + highlightMatchHtml(t.crimeNo, q) : `#${String(t.id).slice(-4)}`);
+  const caseNoDisplay = t.caseNo ? `वाद सं. ${highlightMatchHtml(t.caseNo, q)}` : (t.crimeNo ? 'Cr. ' + highlightMatchHtml(t.crimeNo, q) : `#${String(t.id).slice(-4)}`);
   const _secConvRow = t.section ? convertLegalSectionsSerial(t.section) : null;
   const secDisplay = t.section
     ? `<span class="intl-sec-tag">u/s ${highlightMatchHtml(t.section, q)}</span>${_secConvRow ? `<span class="intl-sec-conv-tag" title="${escapeHtml(_secConvRow.pairedText)}">⇄ ${escapeHtml(_secConvRow.compactBadge)}</span>` : ''}`
     : '';
   const dispTag = (t.status === 'disposed' || t.disposed) ? `<span class="disposal-pill">⚖️ ${escapeHtml((t.disposalType || 'Disposed').split('(')[0].trim())}</span>` : '';
   const unreadDot = (Number(t.unreadClientMsgs || 0) > 0 && hasPerm('view_messages')) ? `<span class="unread-dot-badge" style="margin-left:2px;">${t.unreadClientMsgs}</span>` : '';
+  const dateBadge = buildInlineCaseDateBadgeHtml(t, today);
 
   return `<div class="intl-row-wrap ${cls} ${forceOpen ? 'is-expanded' : ''}" data-cid="${t.id}">
     <div class="intl-row-head" onclick="toggleCaseRowExpand(${t.id})">
-      <div class="intl-date-pill">
-        <span class="dp-day">${dObj.getDate()}</span>
-        <span class="dp-mon">${EN_MONTHS[dObj.getMonth()]}</span>
-      </div>
       <div class="intl-row-main">
-        <div class="intl-row-meta-top">
+        <div class="tbl-title-date-row" style="margin-bottom:4px;">
+          <div class="intl-title-line" style="flex:1 1 auto; min-width:0; white-space:normal;">${t.pinned ? '📌 ' : ''}${highlightMatchHtml(t.title, q)}${unreadDot}</div>
+          ${dateBadge}
+        </div>
+        <div class="intl-row-meta-top" style="margin-bottom:0;">
           <span class="intl-caseno-tag">${caseNoDisplay}</span>
           ${secDisplay}
+          ${t.court ? `<span style="font-size:0.72rem; color:var(--muted); font-weight:700;">🏛 ${highlightMatchHtml(t.court, q)}</span>` : ''}
           ${dispTag}
-          ${(!isArc && t.status !== 'disposed' && t.type === 'court') ? (() => { const dl = daysBetween(today, t.date); return dl === 0 ? '<span class="days-left-badge urgent">आज</span>' : (dl === 1 ? '<span class="days-left-badge soon">कल</span>' : (dl > 1 && dl <= 7 ? `<span class="days-left-badge calm">${dl} दिन</span>` : '')); })() : ''}
-          ${unreadDot}
         </div>
-        <div class="intl-title-line">${highlightMatchHtml(t.title, q)}</div>
       </div>
       <div class="intl-row-right">
         ${(t.type === 'court' && hasPerm('act_share_portal')) ? `<button type="button" class="intl-quick-slip-btn" title="1-Click पेशी पर्ची भेजें" onclick="event.stopPropagation(); openPeshiParchiModal(${t.id})">🎫</button>` : ''}
@@ -5948,23 +5985,50 @@ function saveEditTask() {
   else { recordPrincipalAudit('case', `केस एडिट किया: ${t.title} (${niceDate(t.date)})`, t.id, t.title); autoSyncToCloud(t.id, null, pushEvt); }
   showToast('केस विवरण व धारा अपडेट + लाइव सिंक!');
 }
-function openNextDateModal(id) {
+function openDateInputPicker(el) {
+  if (!el) return;
+  try {
+    void el.offsetHeight;
+    el.focus({ preventScroll: true });
+    if (typeof el.showPicker === 'function') {
+      el.showPicker();
+      return;
+    }
+  } catch (e) {}
+  try { el.focus(); el.click(); } catch (e2) {}
+}
+
+function openNextDateModal(id, autoOpenCalendar = true) {
   if (!requirePerm('act_update_date')) return;
   const t = tasks.find(x => x.id === id); if (!t) return; modalTaskId = id;
-  document.getElementById('modalCaseTitle').textContent = `${t.title}${t.court ? ' (' + t.court + ')' : ''}`;
+  const caseNoTxt = t.caseNo ? ` • वाद सं.: ${t.caseNo}` : (t.crimeNo ? ` • अपराध सं.: ${t.crimeNo}` : '');
+  document.getElementById('modalCaseTitle').textContent = `${t.title}${caseNoTxt}${t.court ? ' (' + t.court + ')' : ''}`;
   const prevBox = document.getElementById('modalPrevStatusBox');
   if (prevBox) {
-    prevBox.innerHTML = `<b>पहले की स्थिति:</b> नियत तिथि: <b>${niceDate(t.date)}</b> • वर्तमान स्टेज: <b style="color:var(--primary);">${escapeHtml(t.stage || 'दर्ज नहीं')}</b>`
-      + (t.lastOrderSummary ? `<br><b>पिछली कार्यवाही:</b> ${escapeHtml(t.lastOrderSummary)}` : '');
+    const histArr = Array.isArray(t.history) ? [...t.history].reverse() : [];
+    const recentHist = histArr.slice(0, 4).map(h => `• ${niceDate(h.date)}: ${escapeHtml(h.todayWork || h.orderSummary || h.stage || 'पेशी')}`).join('<br>');
+    prevBox.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px; flex-wrap:wrap;">
+        <div><b>पहले की स्थिति:</b> नियत तिथि: <b>${niceHindiFullDate(t.date)}</b> • स्टेज: <b style="color:var(--primary);">${escapeHtml(t.stage || 'दर्ज नहीं')}</b></div>
+        <button type="button" class="btn btn-soft btn-sm" style="min-height:24px; padding:2px 8px; font-size:0.71rem;" onclick="openCaseProceedingModal(${t.id})">📜 पूरी हिस्ट्री (${histArr.length})</button>
+      </div>`
+      + (t.lastOrderSummary ? `<div style="margin-top:3px;"><b>पिछली कार्यवाही:</b> ${escapeHtml(t.lastOrderSummary)}</div>` : '')
+      + (recentHist ? `<div style="margin-top:4px; padding-top:4px; border-top:1px dashed var(--border-strong); font-size:0.75rem; line-height:1.45;"><b>पिछली तारीखें:</b><br>${recentHist}</div>` : '');
   }
   document.getElementById('modalStage').value = suggestNextLegalStage(t.stage || '');
   const osEl = document.getElementById('modalOrderSummary'); if (osEl) osEl.value = '';
   document.getElementById('modalSection').value = t.section || '';
   document.getElementById('modalPoliceStation').value = t.policeStation || '';
   document.getElementById('modalCrimeNo').value = t.crimeNo || '';
-  document.getElementById('modalCustomDate').value = getNext7WorkingDays(todayStr(0), false)[0].iso;
+  const dtEl = document.getElementById('modalCustomDate');
+  if (dtEl) dtEl.value = getNext7WorkingDays(todayStr(0), false)[0].iso;
   document.getElementById('modalHolidayWarn').innerHTML = '';
-  render7WorkingDayChips('modal7Workdays', 'modalCustomDate', 'modalHolidayWarn'); updateLiveSectionConvPreview('modalSection', 'modalSectionConvPreview'); openModal('nextDateModal');
+  render7WorkingDayChips('modal7Workdays', 'modalCustomDate', 'modalHolidayWarn');
+  updateLiveSectionConvPreview('modalSection', 'modalSectionConvPreview');
+  openModal('nextDateModal');
+  // Synchronously invoke native calendar picker inside the exact user click gesture!
+  if (autoOpenCalendar && dtEl) {
+    openDateInputPicker(dtEl);
+  }
 }
 function confirmNextDate() {
   if (!requirePerm('act_update_date')) return;
@@ -8390,7 +8454,7 @@ function renderChatHistory() {
   if (!box) return;
   if (!Array.isArray(chatHistory)) chatHistory = [];
   if (!chatHistory.length) {
-    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior AI v52</b> तैयार है।<br><br>आप किसी भी क्लाइंट, केस या कानून के बारे में सीधे बोलकर (🎙 माइक दबाएँ) या लिखकर पूछें:<br>• <i>"अनुज के कितने मुकदमे हैं, कौन-कौन सी तारीख लगी है और कितना पैसा आया?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
+    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior AI v53</b> तैयार है।<br><br>आप किसी भी क्लाइंट, केस या कानून के बारे में सीधे बोलकर (🎙 माइक दबाएँ) या लिखकर पूछें:<br>• <i>"अनुज के कितने मुकदमे हैं, कौन-कौन सी तारीख लगी है और कितना पैसा आया?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
     box.scrollTop = 0;
     return;
   }
@@ -8568,7 +8632,7 @@ async function sendChat(audioPart = null, displayLabel = null) {
     const _notFoundNote = (!_smartOffline && _entLeft.length && /(मुकदमे|मुकदमा|केस|डेट|तारीख|पैसा|पैसे|फीस|हिसाब|case|date|money|fee)/i.test(userText))
       ? `<b>🔍 डायरी में "${escapeHtml(_entLeft.join(' '))}" नाम से कोई मुकदमा या खाता प्रविष्टि दर्ज नहीं मिली।</b><br><small style="color:var(--muted);">कृपया नाम की स्पेलिंग जाँचें या पहले डायरी में मुकदमा दर्ज करें। क्लाउड AI के लिए ऊपर 🔑 API Keys जोड़ें।</small>`
       : '';
-    const helpHtml = _smartOffline || _notFoundNote || `<b>✦ ASR Smart Junior v52 (ऑफलाइन चैंबर इंजन):</b><br>आप सीधे ये कुछ भी पूछ या करवा सकते हैं:<br>• <b>डायरी/तारीख:</b> "अधूरी फाइलें दिखाओ", "नए परामर्श लीड", "जीते/डिस्पोज़ केस", "पिछले 7 दिन के केस"<br>• <b>कानूनी रणनीति:</b> "जिरह रणनीति", "जमानत आधार 480/482/483 BNSS", "173(4) BNSS ड्राफ्ट", "138 चेक बाउंस", "डिफ़ॉल्ट बेल 187 BNSS", "63(4) BSA इलेक्ट्रॉनिक साक्ष्य", "UP राजस्व धारा 24/34/116"<br>• <b>तुरंत कार्य:</b> "रामलाल में अगली तारीख 18 कर दो", "रामलाल की हाजिरी माफी लिखो", "5 कच्चा बीघा में कितने हेक्टेयर"<br><br><small style="color:var(--muted);">असीमित Cloud सुपर-AI हेतु Settings → Admin Vault में Google/Groq/OpenRouter Key जोड़ें।</small>`;
+    const helpHtml = _smartOffline || _notFoundNote || `<b>✦ ASR Smart Junior v53 (ऑफलाइन चैंबर इंजन):</b><br>आप सीधे ये कुछ भी पूछ या करवा सकते हैं:<br>• <b>डायरी/तारीख:</b> "अधूरी फाइलें दिखाओ", "नए परामर्श लीड", "जीते/डिस्पोज़ केस", "पिछले 7 दिन के केस"<br>• <b>कानूनी रणनीति:</b> "जिरह रणनीति", "जमानत आधार 480/482/483 BNSS", "173(4) BNSS ड्राफ्ट", "138 चेक बाउंस", "डिफ़ॉल्ट बेल 187 BNSS", "63(4) BSA इलेक्ट्रॉनिक साक्ष्य", "UP राजस्व धारा 24/34/116"<br>• <b>तुरंत कार्य:</b> "रामलाल में अगली तारीख 18 कर दो", "रामलाल की हाजिरी माफी लिखो", "5 कच्चा बीघा में कितने हेक्टेयर"<br><br><small style="color:var(--muted);">असीमित Cloud सुपर-AI हेतु Settings → Admin Vault में Google/Groq/OpenRouter Key जोड़ें।</small>`;
     chatHistory.push({ role: 'bot', html: helpHtml, plain: 'Local Chamber AI Help' });
     storeSet('sarthi_v3_chat', chatHistory);
     renderChatHistory();
@@ -9728,7 +9792,7 @@ async function buildAssociateInviteUrlAsync(assoc) {
   if (isCloudConfigured() && assoc.gistId) {
     const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
     return {
-      url: `${base}index.html?v=52&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`,
+      url: `${base}index.html?v=53&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`,
       kind: 'cloud'
     };
   }
@@ -9742,7 +9806,7 @@ async function buildAssociateInviteUrlAsync(assoc) {
   const cipherStr = await e2eEncryptObj(licObj, assoc.encKey);
   const licB64 = encodeBase64Utf8(cipherStr);
   return {
-    url: `${base}index.html?v=52&indep=1&c=${encodeURIComponent(assoc.channelId)}#lic=${encodeURIComponent(licB64)}&ak=${encodeURIComponent(assoc.encKey)}`,
+    url: `${base}index.html?v=53&indep=1&c=${encodeURIComponent(assoc.channelId)}#lic=${encodeURIComponent(licB64)}&ak=${encodeURIComponent(assoc.encKey)}`,
     kind: 'instant'
   };
 }
@@ -9909,11 +9973,11 @@ function buildAssociateFilteredPayload(assoc) {
       if (!p.view_files_notes) { delete clone.witnesses; clone.voiceNoteCount = 0; }
       if (p.act_share_portal && t.type === 'court') {
         if (t.clientGistId && t.channelId && t.encKey) {
-          clone.clientShareUrl = `${base}client.html?v=52&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+          clone.clientShareUrl = `${base}client.html?v=53&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
         }
         if (p.act_manage_portfolio && t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
           const pf = clientPortfolios[t.portfolioKey];
-          clone.portfolioShareUrl = `${base}client.html?v=52&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+          clone.portfolioShareUrl = `${base}client.html?v=53&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
         }
       }
       if (!p.view_messages && !p.act_send_notice && !p.act_share_portal) {
@@ -11938,10 +12002,10 @@ function getLivePortalLinkForCase(t, autoOpenParchi = false) {
   const pFlag = autoOpenParchi ? '&parchi=1' : '';
   if (t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
     const pf = clientPortfolios[t.portfolioKey];
-    return `${base}client.html?v=52&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
+    return `${base}client.html?v=53&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
   }
   if (t.clientGistId && t.channelId && t.encKey) {
-    return `${base}client.html?v=52&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
+    return `${base}client.html?v=53&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
   }
   if (t.clientShareUrl) return t.clientShareUrl;
   return '';
@@ -15218,6 +15282,73 @@ function setValSafe(id, val) {
   if (el) el.value = val;
 }
 
+
+// ==================== v53 SCREEN WAKE LOCK ENGINE (PREVENT MOBILE SCREEN DIMMING WHILE APP IS OPEN) ====================
+let _asrWakeLock = null;
+let _asrWakeLockBound = false;
+
+function updateWakeLockBadge(isActive) {
+  const el = document.getElementById('telWakeState');
+  if (!el) return;
+  if (isActive) {
+    el.textContent = '☀ Screen On';
+    el.className = 'tel-chip awake';
+    el.title = 'स्क्रीन वेक-लॉक सक्रिय — ऐप खुला रहने तक मोबाइल डिम नहीं होगा';
+  } else {
+    el.textContent = '☀ Auto';
+    el.className = 'tel-chip';
+  }
+}
+
+async function requestAsrScreenWakeLock() {
+  if (document.hidden || document.visibilityState !== 'visible') return false;
+  if (!('wakeLock' in navigator) || !navigator.wakeLock || typeof navigator.wakeLock.request !== 'function') {
+    updateWakeLockBadge(false);
+    return false;
+  }
+  if (_asrWakeLock && !_asrWakeLock.released) {
+    updateWakeLockBadge(true);
+    return true;
+  }
+  try {
+    const sentinel = await navigator.wakeLock.request('screen');
+    _asrWakeLock = sentinel;
+    updateWakeLockBadge(true);
+    sentinel.addEventListener('release', () => {
+      if (_asrWakeLock === sentinel) _asrWakeLock = null;
+      if (document.hidden) updateWakeLockBadge(false);
+    });
+    return true;
+  } catch (e) {
+    updateWakeLockBadge(false);
+    return false;
+  }
+}
+
+function initKeepScreenAwakeEngine() {
+  requestAsrScreenWakeLock();
+  if (_asrWakeLockBound) return;
+  _asrWakeLockBound = true;
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      requestAsrScreenWakeLock();
+    }
+  });
+  window.addEventListener('focus', () => {
+    if (!document.hidden) requestAsrScreenWakeLock();
+  });
+  // Re-acquire on user interaction in case browser requires transient user activation or OS dropped it
+  const onUserTouch = () => {
+    if (!document.hidden && (!_asrWakeLock || _asrWakeLock.released)) {
+      requestAsrScreenWakeLock();
+    }
+  };
+  document.addEventListener('pointerdown', onUserTouch, { passive: true });
+  document.addEventListener('touchstart', onUserTouch, { passive: true });
+  document.addEventListener('click', onUserTouch, { passive: true });
+}
+
 function bootAsrSmartJunior() {
   // 0. Zero-Leak Associate/Principal Mode Detection (sync wipe runs before any render!)
   safeBootStep('bootstrapAssociateOrPrincipalMode', () => { bootstrapAssociateOrPrincipalMode(); });
@@ -15259,6 +15390,7 @@ function bootAsrSmartJunior() {
   });
 
   // 3. Smart Typing, Chat Sheet, Lock & Header
+  safeBootStep('initKeepScreenAwakeEngine', initKeepScreenAwakeEngine);
   safeBootStep('initSmartTypingEngine', initSmartTypingEngine);
   safeBootStep('ensureV35ChatSheetDOM', ensureV35ChatSheetDOM);
   safeBootStep('syncSmartTypingBadges', syncSmartTypingBadges);
