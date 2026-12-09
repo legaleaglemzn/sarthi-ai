@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Gotu&family=Hind:wght@500;600;700&family=Khand:wght@600;700&family=Laila:wght@500;600;700&family=Lora:wght@500;600;700&family=Mukta:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&family=Rozha+One&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=55" />
+<link rel="stylesheet" href="style.css?v=56" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -294,8 +294,12 @@
         <button class="btn btn-primary btn-sm" onclick="openStampStudioModal()">🔖 TRUE COPY / OFFICE स्टाम्प</button>
       </div>
       <div class="row" style="margin-bottom:9px;">
-        <button class="btn btn-outline btn-sm" onclick="openLegalCalcHub('ni138')">🧮 कानूनी कैलकुलेटर हब (138•MACT•144•रकबा)</button>
-        <button class="btn btn-accent btn-sm principal-only" id="homeSalesDemoBtn" onclick="toggleSalesDemoMode()">🎭 सेल्स डेमो मोड</button>
+        <button class="btn btn-outline btn-sm" onclick="openLegalCalcHub('upland')">🌾 रकबा•प्लॉट शेप•स्टाम्प•MACT•138</button>
+        <button class="btn btn-primary btn-sm" onclick="openPracticeSuiteModal('criminal')">⚖️ 11-क्षेत्र प्रैक्टिस सूट (POCSO•NDPS•CPA•लेबर)</button>
+      </div>
+      <div class="row" style="margin-bottom:9px;">
+        <button class="btn btn-accent btn-sm principal-only" id="homeSalesDemoBtn" onclick="toggleSalesDemoMode()">🎭 1-क्लिक सेल्स डेमो मोड</button>
+        <button class="btn btn-soft btn-sm" onclick="openLegalCalcHub('mact')">🚗 MACT क्लेम व वाद-पत्र</button>
       </div>
       <div class="row">
         <button class="btn btn-soft btn-sm" data-perm="act_use_ai" onclick="openFileScanModal()">Scan Doc / PDF</button>
@@ -585,9 +589,10 @@
             <button type="button" class="help-tip-btn" onclick="showFeatureHelp('revenue_calc')" title="रकबा व यूपी स्टाम्प नियम पढ़ें">!</button>
           </div>
 
-          <div class="seg-bar" style="margin-bottom:10px;">
-            <button type="button" class="seg-btn active" id="upLandSubAreaBtn" onclick="switchUpLandSub('area')">📏 कस्टम रकबा कन्वर्टर</button>
-            <button type="button" class="seg-btn" id="upLandSubStampBtn" onclick="switchUpLandSub('stamp')">🏛 उ.प्र. ₹5000+1% / बैनामा व खर्चे</button>
+          <div class="seg-bar" style="grid-template-columns:repeat(3,1fr); margin-bottom:10px;">
+            <button type="button" class="seg-btn active" style="font-size:0.74rem; padding:8px 3px;" id="upLandSubAreaBtn" onclick="switchUpLandSub('area')">📏 कस्टम रकबा (89")</button>
+            <button type="button" class="seg-btn" style="font-size:0.74rem; padding:8px 3px;" id="upLandSubPlotBtn" onclick="switchUpLandSub('plot')">📐 बैनामा प्लॉट शेप</button>
+            <button type="button" class="seg-btn" style="font-size:0.74rem; padding:8px 3px;" id="upLandSubStampBtn" onclick="switchUpLandSub('stamp')">🏛 ₹5000+1% स्टाम्प</button>
           </div>
 
           <!-- SUB-PANE 2A: 100% VISIBLE CUSTOMIZABLE UP LAND CONVERTER -->
@@ -644,7 +649,7 @@
               <!-- Mode 3: Gatha / Jarib Formula -->
               <div id="lmPaneGatha" style="display:none;">
                 <div class="row">
-                  <div><label>1 गट्ठा की लंबाई (इंच में — मानक 99 इंच)</label><input type="number" step="any" id="lcGathaInches" value="99" oninput="previewLandFormulaMath()" /></div>
+                  <div><label>1 गट्ठा की लंबाई (इंच — मुज़फ्फरनगर 89 / 89.1, शाहजहानी 99)</label><input type="number" step="any" id="lcGathaInches" value="89" oninput="previewLandFormulaMath()" /></div>
                   <div><label>1 पक्का बीघा = कितने वर्ग गट्ठा (मानक 400)</label><input type="number" step="any" id="lcSqGathaPucca" value="400" oninput="previewLandFormulaMath()" /></div>
                 </div>
               </div>
@@ -681,6 +686,10 @@
                     <option value="sqft">वर्ग फुट (Sq. Feet)</option>
                     <option value="dismil">डिसमिल (Decimal)</option>
                     <option value="are">एयर (Are)</option>
+                    <option value="sqgatha">वर्ग गट्ठा (133.33 = 1 कच्चा बीघा)</option>
+                    <option value="guntha">गुंठा (Guntha = 1089 ft²)</option>
+                    <option value="kanal">कनाल (Kanal = 5445 ft²)</option>
+                    <option value="marla">मरला (Marla = 272.25 ft²)</option>
                   </select>
                 </div>
               </div>
@@ -689,6 +698,53 @@
             <div class="row" style="margin-top:8px; gap:7px;">
               <button type="button" class="btn btn-soft btn-sm" onclick="copyLegalCalcSummary('upland')">📋 रकबा रिपोर्ट कॉपी</button>
               <button type="button" class="btn btn-wa btn-sm" onclick="shareLegalCalcWA('upland')">📲 WhatsApp शेयर</button>
+            </div>
+          </div>
+
+
+          <!-- SUB-PANE 2-PLOT: LEGENDARY BAINAMA IRREGULAR & MULTI-SHAPE PLOT AREA CALCULATOR -->
+          <div id="upLandPlotPane" style="display:none;">
+            <div class="law-cite-rail">
+              <button type="button" class="law-cite-pill" onclick="showFeatureHelp('plot_shape_guide')"><span class="ex-dot">!</span> बैनामा प्लॉट नापने का सही नियम (हीरोन बनाम औसत)</button>
+              <button type="button" class="law-cite-pill" onclick="showFeatureHelp('gatha_89_99_rule')"><span class="ex-dot">!</span> 89" बनाम 89.1" बनाम 99" गट्ठा व एकड़ सत्य</button>
+            </div>
+
+            <div class="calc-step-box is-valid" style="margin-bottom:8px;">
+              <div class="calc-step-hdr"><span class="calc-step-num">चरण 1: नाप की इकाई (Unit) और भूखंड का आकार (Shape) चुनें</span></div>
+              <div class="row" style="margin-bottom:7px;">
+                <div>
+                  <label>भुजाओं की लंबाई किस इकाई में नापी गई है?</label>
+                  <select id="plotLenUnit" onchange="runPlotShapeCalc()">
+                    <option value="ft">फुट (Feet — जैसे 30.5 फुट)</option>
+                    <option value="ft_in">फुट + इंच (जैसे 30 फुट 6 इंच — सबसे आसान!)</option>
+                    <option value="yd">गज (Yards — 1 गज = 3 फुट)</option>
+                    <option value="m">मीटर (Meters — 1 मीटर = 3.2808 फुट)</option>
+                    <option value="gatha">गट्ठा (आपका सेव गट्ठा — डिफ़ॉल्ट 89 इंच)</option>
+                    <option value="kadi">कड़ी / लिंक (1 कड़ी = 7.92 इंच)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="plot-shape-rail" id="plotShapeRail">
+                <button type="button" class="plot-shape-btn active" data-ps="rect" onclick="setPlotShape('rect')">⬜ चौकोर / आयत<br><small>Rectangle</small></button>
+                <button type="button" class="plot-shape-btn" data-ps="quad" onclick="setPlotShape('quad')">🔷 टेढ़ा 4-भुजा<br><small>विकर्ण (100% शुद्ध)</small></button>
+                <button type="button" class="plot-shape-btn" data-ps="trap" onclick="setPlotShape('trap')">📐 समलंब प्लॉट<br><small>Trapezium</small></button>
+                <button type="button" class="plot-shape-btn" data-ps="tri" onclick="setPlotShape('tri')">🔺 तिकोना प्लॉट<br><small>Triangle (3 भुजा)</small></button>
+                <button type="button" class="plot-shape-btn" data-ps="lshape" onclick="setPlotShape('lshape')">🔲 L-आकार / कट<br><small>जोड़ या घटाव</small></button>
+                <button type="button" class="plot-shape-btn" data-ps="poly" onclick="setPlotShape('poly')">⬡ 5-6+ भुजा / अजीब<br><small>त्रिभुज विधि (कोई भी)</small></button>
+                <button type="button" class="plot-shape-btn" data-ps="hex" onclick="setPlotShape('hex')">⬢ सम-षट्भुज<br><small>Regular Hexagon</small></button>
+                <button type="button" class="plot-shape-btn" data-ps="circle" onclick="setPlotShape('circle')">⭕ गोल / अर्ध-गोल<br><small>Circle / Semi</small></button>
+              </div>
+              <div id="plotUnitTip" style="font-size:0.72rem; color:var(--primary); font-weight:700;"></div>
+            </div>
+
+            <div class="calc-step-box" id="plotInputsBox"></div>
+
+            <div id="plotShapeOut"></div>
+            <div class="row" style="margin-top:8px; gap:6px;">
+              <button type="button" class="btn btn-soft btn-sm" onclick="copyLegalCalcSummary('plot')">📋 बैनामा रकबा कॉपी</button>
+              <button type="button" class="btn btn-wa btn-sm" onclick="shareLegalCalcWA('plot')">📲 WhatsApp शेयर</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="sendPlotAreaToLandConverter()">🌾 रकबा टैब में भेजें</button>
             </div>
           </div>
 
@@ -772,6 +828,10 @@
           <div class="calc-section-hdr">
             <b style="color:var(--primary); font-size:0.93rem;">🚗 MACT मुआवज़ा कैलकुलेटर — सुप्रीम कोर्ट के संपूर्ण नियम</b>
             <button type="button" class="help-tip-btn" onclick="showFeatureHelp('calc_mact')" title="MACT के सभी नियम पढ़ें">!</button>
+          </div>
+          <div class="seg-bar" style="margin-bottom:9px;">
+            <button type="button" class="seg-btn active" id="mactModeCalcBtn" onclick="switchMactSubMode('calc')">🧮 MACT मुआवज़ा गणना</button>
+            <button type="button" class="seg-btn" id="mactModeDraftBtn" onclick="switchMactSubMode('draft')">📜 MACT वाद-पत्र (Claim Petition) बनाएँ</button>
           </div>
           <div class="law-cite-rail">
             <button type="button" class="law-cite-pill" onclick="showFeatureHelp('mact_pranay_sethi')"><span class="ex-dot">!</span> Pranay Sethi (2017)</button>
@@ -900,6 +960,43 @@
               <option value="death">मृत्यु (Death) — निश्चित ₹5,00,000</option>
               <option value="grievous">गंभीर चोट (Grievous Hurt) — निश्चित ₹2,50,000</option>
             </select>
+          </div>
+
+
+          <!-- MACT CLAIM PETITION COMPLETE FORM (AUTO-PULLS CALCULATED SUPREME COURT SCHEDULE!) -->
+          <div id="mactPetitionBuilderBox" style="display:none;">
+            <div class="calc-step-box is-valid">
+              <div class="calc-step-hdr"><span class="calc-step-num">📜 MACT क्लेम याचिका (वाद-पत्र) फॉर्म — धारा 166 / 164 MV Act</span></div>
+              <div class="row">
+                <div><label>अधिकरण / न्यायालय (Tribunal Name)</label><input type="text" id="mpTribunal" value="Motor Accident Claims Tribunal (MACT), Muzaffarnagar (U.P.)" oninput="buildMactPetitionText()" /></div>
+                <div><label>याचिका भाषा (Petition Language)</label><select id="mpLang" onchange="buildMactPetitionText()"><option value="hi">हिंदी (उ.प्र. ट्रिब्यूनल मानक)</option><option value="en">English (Formal Tribunal Format)</option></select></div>
+              </div>
+              <div class="row">
+                <div><label>याची / दावेदार (Claimant Name &amp; Relation) *</label><input type="text" id="mpClaimant" placeholder="जैसे: श्रीमती सुनीता देवी पत्नी स्व. रामकुमार व 2 नाबालिग बच्चे" oninput="buildMactPetitionText()" /></div>
+                <div><label>याची का पता (Address)</label><input type="text" id="mpClaimantAddr" placeholder="ग्राम/मोहल्ला, तहसील जानसठ, जिला मुज़फ्फरनगर (उ.प्र.)" oninput="buildMactPetitionText()" /></div>
+              </div>
+              <div class="row">
+                <div><label>मृतक / घायल का नाम व व्यवसाय</label><input type="text" id="mpVictim" placeholder="जैसे: स्व. रामकुमार पुत्र श्री सोहनलाल (आयु 32 वर्ष, कृषि/व्यापार)" oninput="buildMactPetitionText()" /></div>
+                <div><label>दुर्घटना दिनांक, समय व स्थान</label><input type="text" id="mpAccidentMeta" placeholder="दिनांक 12.10.2026, रात्रि 8:30 बजे, जानसठ-मुज़फ्फरनगर मार्ग" oninput="buildMactPetitionText()" /></div>
+              </div>
+              <div class="row">
+                <div><label>FIR संख्या, थाना व धाराएँ</label><input type="text" id="mpFirMeta" placeholder="अपराध सं. 245/2026, थाना जानसठ, धारा 281, 106(1) BNS" oninput="buildMactPetitionText()" /></div>
+                <div><label>दोषी वाहन संख्या व प्रकार (Offending Vehicle)</label><input type="text" id="mpVehicle" placeholder="ट्रक/कार संख्या UP-12-XX-0000" oninput="buildMactPetitionText()" /></div>
+              </div>
+              <div class="row">
+                <div><label>विपक्षी 1 (वाहन स्वामी — Owner)</label><input type="text" id="mpOwner" placeholder="वाहन स्वामी का नाम व पता" oninput="buildMactPetitionText()" /></div>
+                <div><label>विपक्षी 2 (वाहन चालक — Driver)</label><input type="text" id="mpDriver" placeholder="चालक का नाम व पता" oninput="buildMactPetitionText()" /></div>
+              </div>
+              <div class="row">
+                <div><label>विपक्षी 3 (बीमा कंपनी — Insurance Co. &amp; Policy No.)</label><input type="text" id="mpInsurer" placeholder="The New India Assurance Co. Ltd., पॉलिसी सं. ... (वैधता ...)" oninput="buildMactPetitionText()" /></div>
+              </div>
+              <div id="mpPetitionPaper" class="petition-paper-box"></div>
+              <div class="row" style="margin-top:8px; gap:6px;">
+                <button type="button" class="btn btn-primary btn-sm" onclick="copyText('mpPetitionPaper')">📋 पूरा वाद-पत्र कॉपी</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="printMactPetition()">🖨 प्रिंट / PDF</button>
+                <button type="button" class="btn btn-wa btn-sm" onclick="shareTextToWhatsApp('mpPetitionPaper')">📲 WhatsApp</button>
+              </div>
+            </div>
           </div>
 
           <div id="mactOut"></div>
@@ -1160,7 +1257,7 @@
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v55.0 Legal Chambers Pro</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v56.0 Legal Chambers Pro</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -1600,7 +1697,7 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v55</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v56</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -1609,7 +1706,7 @@
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Local + Cloud AI Engine v55: Active</span>
+      <span id="aiBrainBadge">⚡ Local + Cloud AI Engine v56: Active</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -1629,7 +1726,7 @@
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendFromSheet();}"></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn" onclick="sendFromSheet()">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v55 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v56 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
     </div>
   </div>
 </div>
@@ -3008,6 +3105,223 @@
   </div>
 </div>
 
-<script src="app.js?v=55"></script>
+
+<!-- ==================== v56 LIVING-LEGEND 11-PRACTICE ADVOCATE PRO TOOLKIT MODAL ==================== -->
+<div class="modal-bg no-print" id="practiceSuiteModal">
+  <div class="modal-box" style="max-width:680px; max-height:94vh;">
+    <div class="card-head" style="margin-bottom:6px;">
+      <div>
+        <h2 style="margin-bottom:2px;">⚖️ सर्व-विधि प्रैक्टिस सूट (वेरीफाइड टूल्स)</h2>
+        <div style="font-size:0.75rem; color:var(--muted); font-weight:700;">हर वकालत क्षेत्र के लिए सटीक, तिहरा-सत्यापित टूल, (!) सुप्रीम कोर्ट हवाला व आधिकारिक लिंक</div>
+      </div>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('practiceSuiteModal')">✕ बंद करें</button>
+    </div>
+
+    <div class="practice-suite-tabs" id="practiceSuiteTabs">
+      <button type="button" class="ps-tab-btn active" data-ps="criminal" onclick="switchPracticeSuiteTab('criminal')">⚔️ क्रिमिनल<br><small>बेल • NDPS</small></button>
+      <button type="button" class="ps-tab-btn" data-ps="civil" onclick="switchPracticeSuiteTab('civil')">🏛 सिविल<br><small>CPC मियाद</small></button>
+      <button type="button" class="ps-tab-btn" data-ps="revenue" onclick="switchPracticeSuiteTab('revenue')">🌾 राजस्व UP<br><small>अंश • UPRC</small></button>
+      <button type="button" class="ps-tab-btn" data-ps="pocso" onclick="switchPracticeSuiteTab('pocso')">🛡 POCSO<br><small>आयु • JJ Act</small></button>
+      <button type="button" class="ps-tab-btn" data-ps="consumer" onclick="switchPracticeSuiteTab('consumer')">🛒 उपभोक्ता<br><small>CPA 2019</small></button>
+      <button type="button" class="ps-tab-btn" data-ps="labour" onclick="switchPracticeSuiteTab('labour')">👷 लेबर लॉ<br><small>ग्रेच्युटी • EC</small></button>
+      <button type="button" class="ps-tab-btn" data-ps="family_dv" onclick="switchPracticeSuiteTab('family_dv')">🏠 फैमिली/DV<br><small>HMA • PWDVA</small></button>
+      <button type="button" class="ps-tab-btn" data-ps="quick_hub" onclick="switchPracticeSuiteTab('quick_hub')">🧮 138•MACT<br><small>रकबा•प्लॉट</small></button>
+    </div>
+
+    <!-- 1. CRIMINAL: DEFAULT BAIL (187 BNSS / 167(2) CrPC / 36A NDPS) + NDPS QUANTITY CHECKER -->
+    <div class="ps-pane active" id="ps-pane-criminal">
+      <div class="law-cite-rail">
+        <button type="button" class="law-cite-pill" onclick="showFeatureHelp('ps_default_bail')"><span class="ex-dot">!</span> डिफ़ॉल्ट बेल (187(3) BNSS • Kapil Wadhawan SC)</button>
+        <button type="button" class="law-cite-pill" onclick="showFeatureHelp('ps_ndps_rule')"><span class="ex-dot">!</span> NDPS धारा 37 व मात्रा नियम</button>
+        <button type="button" class="law-cite-pill" onclick="showFeatureHelp('ps_arnesh_antil')"><span class="ex-dot">!</span> Arnesh Kumar &amp; Satender Antil</button>
+      </div>
+      <div class="calc-step-box is-valid">
+        <div class="calc-step-hdr"><span class="calc-step-num">1. डिफ़ॉल्ट बेल (Sec. 187(3) BNSS / 167(2) CrPC / 36A NDPS) व पुलिस रिमांड कैलकुलेटर</span></div>
+        <div class="row">
+          <div><label>प्रथम न्यायिक रिमांड तिथि (First Remand Date) *</label><input type="date" id="crRemandDate" oninput="runCriminalBailCalc()" /></div>
+          <div>
+            <label>अपराध व चार्जशीट अवधि</label>
+            <select id="crBailLimit" onchange="runCriminalBailCalc()">
+              <option value="60">60 दिन — 10 वर्ष से कम सज़ा वाले अपराध (BNSS 187(3)(ii))</option>
+              <option value="90">90 दिन — मृत्युदंड / आजीवन / 10+ वर्ष सज़ा (BNSS 187(3)(i))</option>
+              <option value="180">180 दिन — NDPS Commercial Quantity (Sec. 36A(4) NDPS)</option>
+            </select>
+          </div>
+        </div>
+        <div id="crBailOut"></div>
+      </div>
+
+      <div class="calc-step-box">
+        <div class="calc-step-hdr"><span class="calc-step-num">2. NDPS Act मात्रा वर्गीकरण (Small / Intermediate / Commercial — केंद्र सरकार तालिका)</span></div>
+        <div class="row">
+          <div>
+            <label>मादक पदार्थ चुनें (Substance)</label>
+            <select id="ndpsSub" onchange="runNdpsCalc()">
+              <option value="charas">चरस / हशीश (Charas / Hashish — 100g / 1 kg)</option>
+              <option value="ganja">गांजा (Ganja — 1 kg / 20 kg)</option>
+              <option value="heroin">हेरोइन / स्मैक / ब्राउन शुगर (Heroin / Smack — 5g / 250g)</option>
+              <option value="opium">अफीम (Opium — 25g / 2.5 kg)</option>
+              <option value="poppy">डोडा-पोस्त (Poppy Straw — 1 kg / 50 kg)</option>
+              <option value="cocaine">कोकीन (Cocaine — 2g / 100g)</option>
+              <option value="tramadol">ट्रामाडोल (Tramadol — 5g / 250g)</option>
+              <option value="alprazolam">अल्प्राजोलम (Alprazolam — 5g / 100g)</option>
+              <option value="codeine">कोडीन / कफ सिरप (Codeine — 10g / 1 kg)</option>
+            </select>
+          </div>
+          <div><label>बरामद कुल मात्रा (ग्राम में — Grams) *</label><input type="number" step="any" id="ndpsGrams" placeholder="जैसे: 150 या 1200" oninput="runNdpsCalc()" /></div>
+        </div>
+        <div id="ndpsOut"></div>
+      </div>
+    </div>
+
+    <!-- 2. CIVIL: CPC MANDATORY DEADLINES & UP PECUNIARY JURISDICTION -->
+    <div class="ps-pane" id="ps-pane-civil">
+      <div class="law-cite-rail">
+        <button type="button" class="law-cite-pill" onclick="showFeatureHelp('ps_cpc_ws')"><span class="ex-dot">!</span> Order 8 Rule 1 (30/90/120 दिन — SCG Contracts)</button>
+        <button type="button" class="law-cite-pill" onclick="showFeatureHelp('ps_cpc_lim')"><span class="ex-dot">!</span> प्रमुख सिविल मियाद व उ.प्र. क्षेत्राधिकार</button>
+      </div>
+      <div class="calc-step-box is-valid">
+        <div class="calc-step-hdr"><span class="calc-step-num">CPC अनिवार्य समय-सीमा व अपील/इज़रा कैलकुलेटर</span></div>
+        <div class="row">
+          <div>
+            <label>सिविल कार्यवाही प्रकार चुनें</label>
+            <select id="cpcKind" onchange="runCpcDeadlineCalc()">
+              <option value="ws_ord">जवाबदावा (WS) — सामान्य दीवानी वाद (Order 8 Rule 1: 30 / 90 दिन)</option>
+              <option value="ws_comm">जवाबदावा (WS) — कमर्शियल कोर्ट (120 दिन कठोर सीमा — SCG Contracts)</option>
+              <option value="inj_39">अंतरिम निषेधाज्ञा निस्तारण (Order 39 Rule 3A — 30 दिन)</option>
+              <option value="exparte">एकपक्षीय डिक्री निरस्तीकरण (Order 9 Rule 13 — 30 दिन Art. 123)</option>
+              <option value="lr_sub">मृतक वारिस प्रतिस्थापन (Order 22 — 90 दिन Art. 120 + 60 दिन)</option>
+              <option value="appeal_dj">प्रथम अपील — जिला जज (30 दिन — Art. 116(b))</option>
+              <option value="appeal_hc">प्रथम अपील / रिविज़न — हाईकोर्ट (90 दिन — Art. 116(a) / 131)</option>
+              <option value="exec">डिक्री निष्पादन / इज़रा (12 वर्ष — Art. 136 Limitation Act)</option>
+            </select>
+          </div>
+          <div><label>समन तामीला / आदेश / मृत्यु तिथि *</label><input type="date" id="cpcBaseDate" oninput="runCpcDeadlineCalc()" /></div>
+        </div>
+        <div id="cpcOut"></div>
+      </div>
+    </div>
+
+    <!-- 3. UP REVENUE CODE 2006: KHATAUNI SHARE SPLITTER + SECTION/FORUM MATRIX -->
+    <div class="ps-pane" id="ps-pane-revenue">
+      <div class="law-cite-rail">
+        <button type="button" class="law-cite-pill" onclick="showFeatureHelp('ps_uprc_guide')"><span class="ex-dot">!</span> उ.प्र. राजस्व संहिता 2006 (धारा 24, 34, 38, 67, 80, 116)</button>
+      </div>
+      <div class="calc-step-box is-valid">
+        <div class="calc-step-hdr"><span class="calc-step-num">1. खतौनी अंश / हिस्सा विभाजन कैलकुलेटर (89" कस्टम बीघा सहित)</span></div>
+        <div class="row">
+          <div><label>खतौनी का कुल रकबा (हेक्टेयर में) *</label><input type="number" step="any" id="revTotalHec" placeholder="जैसे: 1.2560" oninput="runRevShareCalc()" /></div>
+          <div><label>सह-खातेदार का अंश (जैसे 1/3 या 1/4 या 2/5) *</label><input type="text" id="revShareFrac" value="1/3" placeholder="1/3 या 0.25" oninput="runRevShareCalc()" /></div>
+        </div>
+        <div id="revShareOut"></div>
+      </div>
+      <div class="calc-step-box">
+        <div class="calc-step-hdr"><span class="calc-step-num">2. उ.प्र. राजस्व संहिता 2006 — धारा, न्यायालय, लक्ष्य अवधि व अपील</span></div>
+        <div id="revMatrixBox" style="font-size:0.79rem; line-height:1.55;"></div>
+      </div>
+    </div>
+
+    <!-- 4. POCSO ACT 2012 & JJ ACT 2015 -->
+    <div class="ps-pane" id="ps-pane-pocso">
+      <div class="law-cite-rail">
+        <button type="button" class="law-cite-pill" onclick="showFeatureHelp('ps_pocso_jj')"><span class="ex-dot">!</span> Sec. 94 JJ Act आयु प्रमाण व Jarnail Singh (SC 2013)</button>
+      </div>
+      <div class="calc-step-box is-valid">
+        <div class="calc-step-hdr"><span class="calc-step-num">POCSO / JJ Act घटना तिथि पर सटीक आयु व धारा वर्गीकरण</span></div>
+        <div class="row">
+          <div><label>जन्म तिथि (Date of Birth) *</label><input type="date" id="pocsoDob" oninput="runPocsoCalc()" /></div>
+          <div><label>घटना की तिथि (Date of Incident) *</label><input type="date" id="pocsoIncDate" oninput="runPocsoCalc()" /></div>
+        </div>
+        <div id="pocsoOut"></div>
+      </div>
+    </div>
+
+    <!-- 5. CONSUMER PROTECTION ACT 2019 (CPA 2019) -->
+    <div class="ps-pane" id="ps-pane-consumer">
+      <div class="law-cite-rail">
+        <button type="button" class="law-cite-pill" onclick="showFeatureHelp('ps_cpa_2019')"><span class="ex-dot">!</span> CPA 2019 क्षेत्राधिकार (2021 नियम) व Hilli Cold Storage (5-Judge SC)</button>
+      </div>
+      <div class="calc-step-box is-valid">
+        <div class="calc-step-hdr"><span class="calc-step-num">उपभोक्ता आयोग क्षेत्राधिकार, 2-वर्ष मियाद व 50% अपील जमा कैलकुलेटर</span></div>
+        <div class="row">
+          <div><label>वास्तविक भुगतान की गई राशि (Paid Consideration ₹) *</label><input type="number" id="cpaPaidAmt" placeholder="जैसे: 850000" oninput="runCpaCalc()" /></div>
+          <div><label>वाद-हेतुक / आदेश तिथि (Cause of Action / Order Date)</label><input type="date" id="cpaDate" oninput="runCpaCalc()" /></div>
+        </div>
+        <div class="row">
+          <div><label>अपील हेतु अवार्ड राशि (₹ — 50% अनिवार्य जमा हेतु, वैकल्पिक)</label><input type="number" id="cpaAwardAmt" value="0" oninput="runCpaCalc()" /></div>
+        </div>
+        <div id="cpaOut"></div>
+      </div>
+    </div>
+
+    <!-- 6. LABOUR LAWS: GRATUITY + RETRENCHMENT (25F / 6N UP) + EC ACT 1923 -->
+    <div class="ps-pane" id="ps-pane-labour">
+      <div class="law-cite-rail">
+        <button type="button" class="law-cite-pill" onclick="showFeatureHelp('ps_labour_laws')"><span class="ex-dot">!</span> ग्रेच्युटी 1972 • छँटनी (6N UP / 25F) • EC Act 1923 (Schedule IV)</button>
+      </div>
+      <div class="calc-step-box is-valid">
+        <div class="calc-step-hdr"><span class="calc-step-num">1. ग्रेच्युटी (Sec. 4) व छँटनी मुआवज़ा (Sec. 25F ID Act / Sec. 6N UP)</span></div>
+        <div class="row">
+          <div><label>अंतिम मासिक वेतन (Basic + DA ₹) *</label><input type="number" id="labSalary" placeholder="जैसे: 18000" oninput="runLabourCalc()" /></div>
+          <div><label>कुल सेवा वर्ष (Years)</label><input type="number" id="labYears" value="8" min="0" max="50" oninput="runLabourCalc()" /></div>
+          <div><label>अतिरिक्त माह (Months)</label><input type="number" id="labMonths" value="7" min="0" max="11" oninput="runLabourCalc()" /></div>
+        </div>
+        <div id="labOut"></div>
+      </div>
+      <div class="calc-step-box">
+        <div class="calc-step-hdr"><span class="calc-step-num">2. कर्मचारी क्षतिपूर्ति (Employees' Compensation Act, 1923 — Sec. 4 &amp; Schedule IV)</span></div>
+        <div class="row">
+          <div><label>कर्मचारी की आयु (16–65 वर्ष) *</label><input type="number" id="ecAge" value="35" min="16" max="65" oninput="runEcActCalc()" /></div>
+          <div><label>मासिक वेतन (₹ — वैधानिक सीमा ₹15,000)</label><input type="number" id="ecWage" value="15000" oninput="runEcActCalc()" /></div>
+          <div><label>प्रकार</label><select id="ecKind" onchange="runEcActCalc()"><option value="death">मृत्यु (50% × Factor)</option><option value="ptd">स्थायी पूर्ण विकलांगता (60% × Factor)</option></select></div>
+        </div>
+        <div id="ecOut"></div>
+      </div>
+    </div>
+
+    <!-- 7. FAMILY COURT (HMA 1955) & DOMESTIC VIOLENCE (PWDVA 2005) -->
+    <div class="ps-pane" id="ps-pane-family_dv">
+      <div class="law-cite-rail">
+        <button type="button" class="law-cite-pill" onclick="showFeatureHelp('ps_hma_dv')"><span class="ex-dot">!</span> HMA 13B (Amardeep Singh SC) व DV Act (Satish Chander Ahuja SC)</button>
+      </div>
+      <div class="calc-step-box is-valid">
+        <div class="calc-step-hdr"><span class="calc-step-num">1. हिंदू विवाह अधिनियम (HMA 1955) — Sec. 13B, 14 व अपील टाइमलाइन</span></div>
+        <div class="row">
+          <div><label>विवाह तिथि (Marriage Date)</label><input type="date" id="hmaMarDate" oninput="runFamilyHmaCalc()" /></div>
+          <div><label>अलग रहने की तिथि (Separation Date)</label><input type="date" id="hmaSepDate" oninput="runFamilyHmaCalc()" /></div>
+        </div>
+        <div class="row">
+          <div><label>13B प्रथम प्रस्ताव तिथि (First Motion Date)</label><input type="date" id="hmaFirstMotion" oninput="runFamilyHmaCalc()" /></div>
+          <div><label>आदेश / डिक्री तिथि (अपील मियाद हेतु)</label><input type="date" id="hmaOrderDate" oninput="runFamilyHmaCalc()" /></div>
+        </div>
+        <div id="hmaOut"></div>
+      </div>
+      <div class="calc-step-box">
+        <div class="calc-step-hdr"><span class="calc-step-num">2. घरेलू हिंसा अधिनियम (PWDVA 2005) — 1-टैप अनुतोष (Reliefs) चेकलिस्ट</span></div>
+        <div id="dvReliefBox" style="font-size:0.80rem; line-height:1.55;"></div>
+      </div>
+    </div>
+
+    <!-- 8. QUICK JUMP TO MAIN 4 HUB CALCULATORS -->
+    <div class="ps-pane" id="ps-pane-quick_hub">
+      <div class="calc-step-box is-valid">
+        <div class="calc-step-hdr"><span class="calc-step-num">अन्य 4 महा-इंजन सीधे खोलें</span></div>
+        <div class="row" style="margin-bottom:7px;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="closeModal('practiceSuiteModal'); openLegalCalcHub('ni138')">⚖️ 138 NI Act चेक बाउंस</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="closeModal('practiceSuiteModal'); openLegalCalcHub('mact')">🚗 MACT क्लेम व वाद-पत्र</button>
+        </div>
+        <div class="row" style="margin-bottom:7px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('practiceSuiteModal'); openLegalCalcHub('upland'); switchUpLandSub('plot')">📐 बैनामा प्लॉट शेप (सभी आकार)</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('practiceSuiteModal'); openLegalCalcHub('upland'); switchUpLandSub('stamp')">🏛 उ.प्र. ₹5000+1% दान-पत्र</button>
+        </div>
+        <div class="row">
+          <button type="button" class="btn btn-wa btn-sm" onclick="closeModal('practiceSuiteModal'); openLegalCalcHub('maint144')">👨‍👩‍👧 144 BNSS भरण-पोषण बकाया</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js?v=56"></script>
 </body>
 </html>

@@ -208,7 +208,7 @@ if (!settings.parchiQuality || !['hd','4k','8k'].includes(settings.parchiQuality
 if (typeof settings.smartTyping !== 'boolean') settings.smartTyping = true;
 if (typeof settings.waWebhookUrl !== 'string') settings.waWebhookUrl = '';
 if (!settings.aiDepth || !['fast','pro'].includes(settings.aiDepth)) settings.aiDepth = 'pro';
-if (!settings.landConfig || typeof settings.landConfig !== 'object') settings.landConfig = { district: 'मुज़फ्फरनगर / जानसठ', kacchaSqm: 843.09, kacchaInputVal: 1008.33, kacchaInputUnit: 'sqyd', puccaRatio: 3, biswaPerBigha: 20, biswansiPerBiswa: 20, gathaInches: 99 };
+if (!settings.landConfig || typeof settings.landConfig !== 'object') settings.landConfig = { district: 'मुज़फ्फरनगर / जानसठ (89" गट्ठा)', mode: 'gatha', kacchaSqm: 681.3749, kacchaInputVal: 814.92, kacchaInputUnit: 'sqyd', puccaRatio: 3, biswaPerBigha: 20, biswansiPerBiswa: 20, gathaInches: 89, sqGathaPucca: 400 };
 if (!settings.landConfig.district) settings.landConfig.district = 'मुज़फ्फरनगर / जानसठ';
 if (!settings.pendingAlertTime) settings.pendingAlertTime = '14:00';
 if (!settings.landConfig.biswansiPerBiswa) settings.landConfig.biswansiPerBiswa = 20;
@@ -1554,6 +1554,7 @@ function getTopmostOpenModal() {
     'caseLedgerModal',
     'courtSheetModal',
     'bareActPdfModal',
+    'practiceSuiteModal',
     'feeReceiptModal',
     'stampStudioModal',
     'batchParchiQueueModal',
@@ -1631,7 +1632,7 @@ function stayInApp() { document.getElementById('exitConfirmModal')?.classList.re
 function confirmExitApp() { allowRealExit = true; document.getElementById('exitConfirmModal')?.classList.remove('open'); try { history.go(-2); } catch (e) {} setTimeout(() => window.close(), 150); }
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 55;
+const RUNNING_APP_VERSION = 56;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -2810,7 +2811,7 @@ async function rebuildClientShareLink() {
     const selIds = getSelectedPortfolioCaseIds(t);
     if (isCloudConfigured() && pf && pf.gistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=55&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      url = `${base}client.html?v=56&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portal (${selIds.length} मुकदमे एक जगह):</b> क्लाइंट को एक ही लिंक में अपने सभी <b>${selIds.length} चुने हुए मुकदमे</b> (तारीख, धारा, थाना, अपराध सं. व फीस सहित) लाइव दिखेंगे।</div>`;
     } else {
       const items = [];
@@ -2827,7 +2828,7 @@ async function rebuildClientShareLink() {
     const pCnt = getCasePartiesList(t).length;
     if (isCloudConfigured() && t.clientGistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=55&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      url = `${base}client.html?v=56&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>`;
     } else {
       const payload = await buildClientCaseItem(t);
@@ -2971,7 +2972,7 @@ function renderPortfolioManagerList() {
     const validCases = pf.caseIds.map(id => tasks.find(x => x.id === Number(id))).filter(Boolean);
     if (!validCases.length) return '';
     const firstId = validCases[0].id;
-    const liveUrl = pf.gistId ? `${base}client.html?v=55&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
+    const liveUrl = pf.gistId ? `${base}client.html?v=56&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
     return `<div class="item-card today" style="padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
         <b>${escapeHtml(pf.label || validCases[0].person || validCases[0].title)}</b>
@@ -4599,7 +4600,7 @@ async function forceRefreshAppCache() {
       await Promise.all(regs.map(r => r.unregister()));
     }
   } catch (e) {}
-  setTimeout(() => { location.replace(location.pathname + '?v=55&r=' + Date.now()); }, 250);
+  setTimeout(() => { location.replace(location.pathname + '?v=56&r=' + Date.now()); }, 250);
 }
 
 // SELF-HEALING CHAT SHEET UPGRADER (v51 — ZERO DOUBLE-FIRE, 100% VISIBLE USER QUESTIONS + DIRECT MIC!)
@@ -4611,7 +4612,7 @@ function ensureV35ChatSheetDOM() {
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.05rem;">ASR Smart Junior AI <span class="v35-ver-pill">v55</span></div>
+        <div style="font-weight:800; font-size:1.05rem;">ASR Smart Junior AI <span class="v35-ver-pill">v56</span></div>
         <div style="font-size:0.73rem; color:var(--primary); font-weight:700;">Chamber Intelligence • Gemini • Groq • OpenRouter</div>
       </div>
       <div style="display:flex; gap:5px; align-items:center;">
@@ -4673,7 +4674,7 @@ function ensureV35ChatSheetDOM() {
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="किसी क्लाइंट के केस, तारीखें, पैसा या कानूनी सवाल बोलें या लिखें..."></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v55 AI तैयार है — चैंबर डेटाबेस (हिंदी/English) + डायरेक्ट माइक + क्लाउड AI सक्रिय।</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v56 AI तैयार है — चैंबर डेटाबेस (हिंदी/English) + डायरेक्ट माइक + क्लाउड AI सक्रिय।</div>
     </div>
   </div>`;
 
@@ -4870,7 +4871,7 @@ async function runAiQuickSelfTest() {
 
   chatHistory.push({ role: 'user', html: '🧪 Test AI System', plain: 'Test AI System' });
   const report = [
-    `<b>🧪 ASR Smart Junior v55 लाइव जाँच रिपोर्ट:</b>`,
+    `<b>🧪 ASR Smart Junior v56 लाइव जाँच रिपोर्ट:</b>`,
     `• Local Chamber Engine: <b style="color:var(--ok);">✔ सक्रिय (${tasks.length} केस, ${feeLedger.length} फीस खाते, ${expenseLedger.length} एक्सपेंस, ${cashbook.length} कैशबुक)</b>`,
     `• BNS→IPC & BNSS→CrPC One-Way Engine: <b style="color:var(--ok);">✔ सक्रिय (${SECTION_CONVERTER.length} धाराएँ)</b>`,
     `• Google Gemini Key: ${hasG ? `<b style="color:var(--ok);">✔ सेव है (${escapeHtml(getActiveGoogleModel())})</b>` : `<b style="color:var(--danger);">✖ खाली (Settings → AI Key में डालें)</b>`}`,
@@ -4889,7 +4890,7 @@ async function runAiQuickSelfTest() {
   chatHistory.push({ role: 'bot', html: report.join('<br>'), plain: 'AI Self-Test Report' });
   storeSet('sarthi_v3_chat', chatHistory);
   renderChatHistory();
-  if (st) st.textContent = 'जाँच पूर्ण (v55).';
+  if (st) st.textContent = 'जाँच पूर्ण (v56).';
 }
 
 // ==================== 11B. ULTRA-SMOOTH INSTANT JUMP-TO-TOP SEARCH ENGINE (ZERO BUTTON NEEDED!) ====================
@@ -8489,7 +8490,7 @@ function renderChatHistory() {
   if (!box) return;
   if (!Array.isArray(chatHistory)) chatHistory = [];
   if (!chatHistory.length) {
-    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior AI v55</b> तैयार है।<br><br>आप किसी भी क्लाइंट, केस या कानून के बारे में सीधे बोलकर (🎙 माइक दबाएँ) या लिखकर पूछें:<br>• <i>"अनुज के कितने मुकदमे हैं, कौन-कौन सी तारीख लगी है और कितना पैसा आया?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
+    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior AI v56</b> तैयार है।<br><br>आप किसी भी क्लाइंट, केस या कानून के बारे में सीधे बोलकर (🎙 माइक दबाएँ) या लिखकर पूछें:<br>• <i>"अनुज के कितने मुकदमे हैं, कौन-कौन सी तारीख लगी है और कितना पैसा आया?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
     box.scrollTop = 0;
     return;
   }
@@ -8667,7 +8668,7 @@ async function sendChat(audioPart = null, displayLabel = null) {
     const _notFoundNote = (!_smartOffline && _entLeft.length && /(मुकदमे|मुकदमा|केस|डेट|तारीख|पैसा|पैसे|फीस|हिसाब|case|date|money|fee)/i.test(userText))
       ? `<b>🔍 डायरी में "${escapeHtml(_entLeft.join(' '))}" नाम से कोई मुकदमा या खाता प्रविष्टि दर्ज नहीं मिली।</b><br><small style="color:var(--muted);">कृपया नाम की स्पेलिंग जाँचें या पहले डायरी में मुकदमा दर्ज करें। क्लाउड AI के लिए ऊपर 🔑 API Keys जोड़ें।</small>`
       : '';
-    const helpHtml = _smartOffline || _notFoundNote || `<b>✦ ASR Smart Junior v55 (ऑफलाइन चैंबर इंजन):</b><br>आप सीधे ये कुछ भी पूछ या करवा सकते हैं:<br>• <b>डायरी/तारीख:</b> "अधूरी फाइलें दिखाओ", "नए परामर्श लीड", "जीते/डिस्पोज़ केस", "पिछले 7 दिन के केस"<br>• <b>कानूनी रणनीति:</b> "जिरह रणनीति", "जमानत आधार 480/482/483 BNSS", "173(4) BNSS ड्राफ्ट", "138 चेक बाउंस", "डिफ़ॉल्ट बेल 187 BNSS", "63(4) BSA इलेक्ट्रॉनिक साक्ष्य", "UP राजस्व धारा 24/34/116"<br>• <b>तुरंत कार्य:</b> "रामलाल में अगली तारीख 18 कर दो", "रामलाल की हाजिरी माफी लिखो", "5 कच्चा बीघा में कितने हेक्टेयर"<br><br><small style="color:var(--muted);">असीमित Cloud सुपर-AI हेतु Settings → Admin Vault में Google/Groq/OpenRouter Key जोड़ें।</small>`;
+    const helpHtml = _smartOffline || _notFoundNote || `<b>✦ ASR Smart Junior v56 (ऑफलाइन चैंबर इंजन):</b><br>आप सीधे ये कुछ भी पूछ या करवा सकते हैं:<br>• <b>डायरी/तारीख:</b> "अधूरी फाइलें दिखाओ", "नए परामर्श लीड", "जीते/डिस्पोज़ केस", "पिछले 7 दिन के केस"<br>• <b>कानूनी रणनीति:</b> "जिरह रणनीति", "जमानत आधार 480/482/483 BNSS", "173(4) BNSS ड्राफ्ट", "138 चेक बाउंस", "डिफ़ॉल्ट बेल 187 BNSS", "63(4) BSA इलेक्ट्रॉनिक साक्ष्य", "UP राजस्व धारा 24/34/116"<br>• <b>तुरंत कार्य:</b> "रामलाल में अगली तारीख 18 कर दो", "रामलाल की हाजिरी माफी लिखो", "5 कच्चा बीघा में कितने हेक्टेयर"<br><br><small style="color:var(--muted);">असीमित Cloud सुपर-AI हेतु Settings → Admin Vault में Google/Groq/OpenRouter Key जोड़ें।</small>`;
     chatHistory.push({ role: 'bot', html: helpHtml, plain: 'Local Chamber AI Help' });
     storeSet('sarthi_v3_chat', chatHistory);
     renderChatHistory();
@@ -9840,7 +9841,7 @@ async function buildAssociateInviteUrlAsync(assoc) {
   if (isCloudConfigured() && assoc.gistId) {
     const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
     return {
-      url: `${base}index.html?v=55&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`,
+      url: `${base}index.html?v=56&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`,
       kind: 'cloud'
     };
   }
@@ -9854,7 +9855,7 @@ async function buildAssociateInviteUrlAsync(assoc) {
   const cipherStr = await e2eEncryptObj(licObj, assoc.encKey);
   const licB64 = encodeBase64Utf8(cipherStr);
   return {
-    url: `${base}index.html?v=55&indep=1&c=${encodeURIComponent(assoc.channelId)}#lic=${encodeURIComponent(licB64)}&ak=${encodeURIComponent(assoc.encKey)}`,
+    url: `${base}index.html?v=56&indep=1&c=${encodeURIComponent(assoc.channelId)}#lic=${encodeURIComponent(licB64)}&ak=${encodeURIComponent(assoc.encKey)}`,
     kind: 'instant'
   };
 }
@@ -10021,11 +10022,11 @@ function buildAssociateFilteredPayload(assoc) {
       if (!p.view_files_notes) { delete clone.witnesses; clone.voiceNoteCount = 0; }
       if (p.act_share_portal && t.type === 'court') {
         if (t.clientGistId && t.channelId && t.encKey) {
-          clone.clientShareUrl = `${base}client.html?v=55&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+          clone.clientShareUrl = `${base}client.html?v=56&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
         }
         if (p.act_manage_portfolio && t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
           const pf = clientPortfolios[t.portfolioKey];
-          clone.portfolioShareUrl = `${base}client.html?v=55&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+          clone.portfolioShareUrl = `${base}client.html?v=56&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
         }
       }
       if (!p.view_messages && !p.act_send_notice && !p.act_share_portal) {
@@ -12050,10 +12051,10 @@ function getLivePortalLinkForCase(t, autoOpenParchi = false) {
   const pFlag = autoOpenParchi ? '&parchi=1' : '';
   if (t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
     const pf = clientPortfolios[t.portfolioKey];
-    return `${base}client.html?v=55&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
+    return `${base}client.html?v=56&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
   }
   if (t.clientGistId && t.channelId && t.encKey) {
-    return `${base}client.html?v=55&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
+    return `${base}client.html?v=56&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
   }
   if (t.clientShareUrl) return t.clientShareUrl;
   return '';
@@ -12540,10 +12541,13 @@ function showFeatureHelp(key) {
   const tEl = document.getElementById('fhTitle');
   const bEl = document.getElementById('fhBody');
   if (tEl) tEl.textContent = info.title;
+  const linksHtml = (Array.isArray(info.links) && info.links.length)
+    ? `<div class="help-verify-links"><div style="width:100%; font-size:0.74rem; font-weight:800; color:var(--primary);">🔗 आधिकारिक सत्यापन लिंक (Bare Act / Supreme Court):</div>${info.links.map(([lbl, url]) => `<a class="btn btn-outline btn-sm" style="font-size:0.73rem; min-height:30px; padding:3px 9px;" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(lbl)} ↗</a>`).join('')}</div>`
+    : '';
   if (bEl) {
-    bEl.innerHTML = `<div style="margin-bottom:10px;"><b style="color:var(--primary);">इस फ़ंक्शन से क्या होगा?</b><br>${escapeHtml(info.what)}</div>
-      <div style="font-weight:800; color:var(--text-strong); margin-bottom:5px;">इस्तेमाल की आसान प्रक्रिया:</div>
-      ${(info.steps || []).map((s, i) => `<div class="help-step-li"><span class="help-step-num">${i + 1}</span><div>${escapeHtml(s)}</div></div>`).join('')}`;
+    bEl.innerHTML = `<div style="font-size:0.86rem; line-height:1.58; color:var(--text-strong); margin-bottom:10px;">${escapeHtml(info.what)}</div>`
+      + (Array.isArray(info.steps) && info.steps.length ? `<div style="display:flex; flex-direction:column; gap:7px;">${info.steps.map(s => `<div style="padding:8px 10px; border-radius:10px; background:var(--surface-soft); border-left:3.5px solid var(--primary); font-size:0.82rem; line-height:1.52;">${escapeHtml(s)}</div>`).join('')}</div>` : '')
+      + linksHtml;
   }
   openModal('featureHelpModal');
 }
@@ -16397,15 +16401,15 @@ function runNi138Calc() {
 // ==================== 2. 100% VISIBLE CUSTOMIZABLE UP LAND + MULTIPLE DISTRICT PROFILES + YOGI GOVT ₹5000+1% STAMP ====================
 function getDefaultDistrictProfiles() {
   return [
-    { district: 'मुज़फ्फरनगर / जानसठ', mode: 'unit', kacchaSqm: 843.09, kacchaInputVal: 1008.33, kacchaInputUnit: 'sqyd', puccaRatio: 3, biswaPerBigha: 20, biswansiPerBiswa: 20, gathaInches: 99, sqGathaPucca: 400 },
-    { district: 'सहारनपुर / मेरठ (843 m²)', mode: 'unit', kacchaSqm: 843.09, kacchaInputVal: 843.09, kacchaInputUnit: 'sqm', puccaRatio: 3, biswaPerBigha: 20, biswansiPerBiswa: 20, gathaInches: 99, sqGathaPucca: 400 },
-    { district: 'बिजनौर / 1 हे. = 15.625 कच्चा', mode: 'per_hec', kacchaSqm: 640.0, kacchaInputVal: 765.43, kacchaInputUnit: 'sqyd', bighaPerHec: 15.625, puccaRatio: 3, biswaPerBigha: 20, biswansiPerBiswa: 20, gathaInches: 99, sqGathaPucca: 400 },
-    { district: 'पूर्वी उ.प्र. (पक्का 3025 गज)', mode: 'unit', kacchaSqm: 2529.29, kacchaInputVal: 3025, kacchaInputUnit: 'sqyd', puccaRatio: 1, biswaPerBigha: 20, biswansiPerBiswa: 20, gathaInches: 99, sqGathaPucca: 400 }
+    { district: 'मुज़फ्फरनगर / जानसठ (89" गट्ठा)', mode: 'gatha', kacchaSqm: 681.3749, kacchaInputVal: 814.92, kacchaInputUnit: 'sqyd', bighaPerHec: 14.6762, puccaRatio: 3, biswaPerBigha: 20, biswansiPerBiswa: 20, gathaInches: 89, sqGathaPucca: 400 },
+    { district: 'मुज़फ्फरनगर बंदोबस्त (89.1" / 49.5 गज)', mode: 'gatha', kacchaSqm: 682.9070, kacchaInputVal: 816.75, kacchaInputUnit: 'sqyd', bighaPerHec: 14.6433, puccaRatio: 3, biswaPerBigha: 20, biswansiPerBiswa: 20, gathaInches: 89.1, sqGathaPucca: 400 },
+    { district: 'मानक शाहजहानी (99" / 55 गज जरीब)', mode: 'gatha', kacchaSqm: 843.0951, kacchaInputVal: 1008.33, kacchaInputUnit: 'sqyd', bighaPerHec: 11.8611, puccaRatio: 3, biswaPerBigha: 20, biswansiPerBiswa: 20, gathaInches: 99, sqGathaPucca: 400 },
+    { district: 'पूर्वी उ.प्र. (पक्का 3025 गज)', mode: 'unit', kacchaSqm: 2529.2853, kacchaInputVal: 3025, kacchaInputUnit: 'sqyd', bighaPerHec: 3.9537, puccaRatio: 1, biswaPerBigha: 20, biswansiPerBiswa: 20, gathaInches: 99, sqGathaPucca: 400 }
   ];
 }
 
 function getSavedLandProfiles() {
-  const list = storeGet('asr_v55_land_profiles', null);
+  const list = storeGet('asr_v56_land_profiles', null);
   return (Array.isArray(list) && list.length) ? list : getDefaultDistrictProfiles();
 }
 
@@ -16558,7 +16562,7 @@ function saveUpLandConfig() {
   const exIdx = profiles.findIndex(x => x.district.toLowerCase() === dist.toLowerCase());
   if (exIdx >= 0) profiles[exIdx] = newCfg;
   else profiles.unshift(newCfg);
-  storeSet('asr_v55_land_profiles', profiles.slice(0, 12));
+  storeSet('asr_v56_land_profiles', profiles.slice(0, 12));
 
   hydrateUpLandScaleUi();
   toggleUpLandConfigBox(false);
@@ -16568,13 +16572,18 @@ function saveUpLandConfig() {
 
 function switchUpLandSub(mode) {
   hapticTap(7);
-  const isArea = mode !== 'stamp';
-  document.getElementById('upLandSubAreaBtn')?.classList.toggle('active', isArea);
-  document.getElementById('upLandSubStampBtn')?.classList.toggle('active', !isArea);
-  const aEl = document.getElementById('upLandAreaPane'), sEl = document.getElementById('upLandStampPane');
-  if (aEl) aEl.style.display = isArea ? 'block' : 'none';
-  if (sEl) sEl.style.display = isArea ? 'none' : 'block';
-  if (!isArea) onUpDeedTypeChange();
+  const m = ['area', 'plot', 'stamp'].includes(mode) ? mode : 'area';
+  document.getElementById('upLandSubAreaBtn')?.classList.toggle('active', m === 'area');
+  document.getElementById('upLandSubPlotBtn')?.classList.toggle('active', m === 'plot');
+  document.getElementById('upLandSubStampBtn')?.classList.toggle('active', m === 'stamp');
+  const aEl = document.getElementById('upLandAreaPane');
+  const pEl = document.getElementById('upLandPlotPane');
+  const sEl = document.getElementById('upLandStampPane');
+  if (aEl) aEl.style.display = m === 'area' ? 'block' : 'none';
+  if (pEl) pEl.style.display = m === 'plot' ? 'block' : 'none';
+  if (sEl) sEl.style.display = m === 'stamp' ? 'block' : 'none';
+  if (m === 'plot') renderPlotShapeInputs();
+  if (m === 'stamp') onUpDeedTypeChange();
 }
 
 function formatBighaDetail(totalBigha, biswaPer, biswansiPer) {
@@ -16613,6 +16622,10 @@ function runUpLandCalc() {
   else if (unit === 'sqft') sqm = val * 0.09290304;
   else if (unit === 'dismil') sqm = val * 40.468564224;
   else if (unit === 'are') sqm = val * 100;
+  else if (unit === 'sqgatha') sqm = val * sqGathaArea;
+  else if (unit === 'guntha') sqm = val * (1089 * 0.09290304);
+  else if (unit === 'kanal') sqm = val * (5445 * 0.09290304);
+  else if (unit === 'marla') sqm = val * (272.25 * 0.09290304);
 
   const hec = sqm / 10000, acre = sqm / 4046.8564224, kB = sqm / kSqm, pB = sqm / pSqm;
   const sqyd = sqm / 0.83612736, sqft = sqm / 0.09290304, dismil = sqm / 40.468564224, are = sqm / 100;
@@ -16627,9 +16640,10 @@ function runUpLandCalc() {
     <div class="calc-res-tile"><span>एकड़ (Acre)</span><b>${acre.toFixed(4)} एकड़</b></div>
     <div class="calc-res-tile"><span>वर्ग गज (Sq. Yards)</span><b>${sqyd.toFixed(2)} गज²</b></div>
     <div class="calc-res-tile"><span>वर्ग मीटर (Sq. Meters)</span><b>${sqm.toFixed(2)} m²</b></div>
-    <div class="calc-res-tile"><span>वर्ग फुट (Sq. Feet)</span><b>${sqft.toFixed(1)} ft²</b></div>
-    <div class="calc-res-tile"><span>डिसमिल (Decimal)</span><b>${dismil.toFixed(2)}</b></div>
-    <div class="calc-res-tile"><span>वर्ग गट्ठा (${c.gathaInches}" गट्ठा) / एयर</span><b>${sqGatha.toFixed(2)} गट्ठा²</b><small style="color:var(--muted);">${are.toFixed(2)} एयर</small></div>
+    <div class="calc-res-tile" style="border-color:#0F766E; background:#F0FDFA;"><span>वर्ग फुट (Sq. Feet)</span><b style="color:#0F766E;">${sqft.toFixed(2)} ft²</b><small style="color:#115E59;">${(sqft * 144).toFixed(0)} वर्ग इंच</small></div>
+    <div class="calc-res-tile"><span>वर्ग गट्ठा (${c.gathaInches}" गट्ठा)</span><b>${sqGatha.toFixed(2)} गट्ठा²</b><small style="color:var(--muted);">133.33 = 1 कच्चा बीघा</small></div>
+    <div class="calc-res-tile"><span>डिसमिल / एयर / गुंठा</span><b>${dismil.toFixed(2)} डिसमिल</b><small style="color:var(--muted);">${are.toFixed(2)} एयर • ${(sqft/1089).toFixed(2)} गुंठा</small></div>
+    <div class="calc-res-tile"><span>कनाल / मरला (उत्तरी भारत)</span><b>${(sqft/5445).toFixed(3)} कनाल</b><small style="color:var(--muted);">${(sqft/272.25).toFixed(2)} मरला</small></div>
   </div>
   <div class="calc-formula-strip">
     <b>📐 प्रयुक्त सटीक सूत्र (सत्यापन हेतु):</b><br>
@@ -17145,7 +17159,7 @@ function initV54LegalHubAndInstallUi() {
   const mTo = document.getElementById('m144ToDate'); if (mTo && !mTo.value) mTo.value = t0;
   const stDt = document.getElementById('stampDateInput'); if (stDt && !stDt.value) stDt.value = t0;
   // Keep UP Land Customizer open on first visit so user immediately sees full customization!
-  const hasSavedCustom = Boolean(storeGet('asr_v55_land_profiles', null));
+  const hasSavedCustom = Boolean(storeGet('asr_v56_land_profiles', null));
   const cfgP = document.getElementById('upLandConfigPanel');
   if (cfgP) cfgP.style.display = hasSavedCustom ? 'none' : 'block';
   runNi138Calc();
@@ -17223,6 +17237,875 @@ function renderLegalGlossary() {
     <div class="glossary-meaning">${highlightMatchHtml(row[2], rawQ)}</div>
     <div style="font-size:0.75rem; color:var(--muted); font-weight:700; margin-top:3px;">English: ${highlightMatchHtml(row[3], rawQ)}</div>
   </div>`).join('');
+}
+
+
+// ============================================================================
+// 27. v56 LEGENDARY BAINAMA PLOT SHAPE ENGINE + MACT PETITION + 11-PRACTICE PRO SUITE + VERIFIED LINKS
+// ============================================================================
+
+// Verified Official IndianKanoon / IndiaCode Links for EVERY (!) Citation Popup!
+Object.assign(FEATURE_HELP_HINDI, {
+  gatha_89_99_rule: {
+    title: '📏 89" बनाम 89.1" (मुज़फ्फरनगर) बनाम 99" (शाहजहानी) गट्ठा व एकड़ सत्य',
+    what: 'गट्ठा लंबाई क्षेत्र के बंदोबस्त (Settlement Chain) के अनुसार बदलती है, जबकि हेक्टेयर और एकड़ पूरी दुनिया में निश्चित होते हैं।',
+    steps: [
+      '1. मुज़फ्फरनगर / जानसठ लोकल 89 इंच गट्ठा (1 गट्ठा = 7.4167 फुट = 2.4722 गज): 133.33 वर्ग गट्ठा = 1 कच्चा बीघा = 814.92 वर्ग गज = 7,334.26 वर्ग फुट = 681.375 वर्ग मीटर (1 हेक्टेयर = 14.676 कच्चे बीघे)।',
+      '2. मुज़फ्फरनगर 49.5 गज बंदोबस्त जरीब (89.1 इंच गट्ठा): 133.33 वर्ग गट्ठा = 1 कच्चा बीघा = 816.75 वर्ग गज (~817 गज) = 7,350.75 वर्ग फुट = 682.91 वर्ग मीटर (1 हेक्टेयर = 14.643 कच्चे बीघे)।',
+      '3. मानक 55 गज शाहजहानी जरीब (99 इंच गट्ठा = 8.25 फुट = 2.75 गज): 133.33 वर्ग गट्ठा = 1 कच्चा बीघा = 1,008.33 वर्ग गज = 9,075 वर्ग फुट = 843.10 वर्ग मीटर (1 हेक्टेयर = 11.861 कच्चे बीघे)।',
+      '4. मानक एकड़ (100% अटल): 1 एकड़ = 4,840 वर्ग गज = 43,560 वर्ग फुट = 4,046.8564 वर्ग मीटर = 0.404686 हेक्टेयर = 100 डिसमिल।'
+    ],
+    links: [
+      ['UP Revenue Code 2006 (IndiaCode)', 'https://www.indiacode.nic.in/handle/123456789/19244'],
+      ['UP Revenue Code (IndianKanoon)', 'https://indiankanoon.org/search/?formInput=Uttar+Pradesh+Revenue+Code+2006']
+    ]
+  },
+  plot_shape_guide: {
+    title: '📐 बैनामा प्लॉट नापने का सबसे शुद्ध नियम (हीरोन बनाम औसत)',
+    what: 'टेढ़े-मेढ़े या 4-5-6 भुजा वाले भूखंड का क्षेत्रफल केवल आमने-सामने की भुजाओं का औसत निकालकर गुणा करने से गलत (अधिक) आता है — जिससे बैनामे में स्टाम्प अधिक लग सकता है और बाद में विवाद होता है।',
+    steps: [
+      '1. चार असमान भुजाएँ (टेढ़ा प्लॉट): चारों भुजाओं के साथ एक विकर्ण (Diagonal — एक कोने से सामने के कोने तक की तिरछी नाप) अवश्य नापें। हीरोन सूत्र (Heron Formula) से 100% इंजीनियरिंग-ग्रेड शुद्ध क्षेत्रफल निकलता है।',
+      '2. पंचभुज, षट्भुज या कोई भी 5–10 भुजा वाला अजीब प्लॉट: उसे किसी एक कोने से त्रिभुजों (Triangles) में बाँट लें (5 भुजा = 3 त्रिभुज, 6 भुजा = 4 त्रिभुज) और हर त्रिभुज की 3 भुजाएँ डाल दें — दुनिया के किसी भी आकार का प्लॉट 100% सटीक निकल जाएगा!',
+      '3. फुट + इंच सुविधा: फीते (Tape) से नापे गए `30 फुट 6 इंच` को दशमलव में बदलने की झंझट नहीं — सीधे फुट व इंच अलग-अलग भरें!'
+    ],
+    links: [
+      ['Registration Act 1908 (IndiaCode)', 'https://www.indiacode.nic.in/handle/123456789/15937'],
+      ['Transfer of Property Act (IndiaCode)', 'https://www.indiacode.nic.in/handle/123456789/2338']
+    ]
+  },
+  ps_default_bail: {
+    title: '⚔️ डिफ़ॉल्ट बेल — धारा 187(3) BNSS (पूर्व 167(2) CrPC) व 36A(4) NDPS',
+    what: 'यदि निर्धारित अवधि में चार्जशीट न्यायालय में दाखिल नहीं होती, तो अभियुक्त को जमानत का अपरिहार्य वैधानिक अधिकार (Indefeasible Right) प्राप्त हो जाता है।',
+    steps: [
+      '1. अवधि: 10 वर्ष से कम सज़ा = 60 दिन | मृत्युदंड / आजीवन / 10+ वर्ष = 90 दिन | NDPS Commercial Quantity = 180 दिन (विशेष लोक अभियोजक की रिपोर्ट पर विस्तार संभव)।',
+      '2. दिन-1 गणना (ED v. Kapil Wadhawan, 3-Judge SC 2023): प्रथम न्यायिक रिमांड (First Remand) के दिन को शामिल करते हुए 60वाँ / 90वाँ दिन गिना जाता है; उसके अगले दिन (61वें / 91वें दिन) डिफ़ॉल्ट बेल अधिकार उत्पन्न होता है।',
+      '3. BNSS पुलिस रिमांड नियम (Sec. 187(2)): कुल 15 दिन की पुलिस कस्टडी अब शुरुआती 40 दिनों (60-दिन केस में) या 60 दिनों (90-दिन केस में) के भीतर टुकड़ों में ली जा सकती है।'
+    ],
+    links: [
+      ['BNSS 2023 (IndiaCode)', 'https://www.indiacode.nic.in/handle/123456789/20099'],
+      ['ED v. Kapil Wadhawan (IndianKanoon)', 'https://indiankanoon.org/search/?formInput=Kapil+Wadhawan+167(2)+default+bail+remand+day'],
+      ['Rakesh Kumar Paul v. State of Assam (IK)', 'https://indiankanoon.org/search/?formInput=Rakesh+Kumar+Paul+State+of+Assam+167(2)']
+    ]
+  },
+  ps_ndps_rule: {
+    title: '⚔️ NDPS Act, 1985 — मात्रा वर्गीकरण व धारा 37 कठोर जमानत नियम',
+    what: 'NDPS मामलों में सजा, चार्जशीट अवधि और जमानत के नियम पूरी तरह बरामद मात्रा (Small / Intermediate / Commercial) पर निर्भर करते हैं।',
+    steps: [
+      '1. Small Quantity (अल्प मात्रा): अधिकतम 1 वर्ष कारावास या ₹10,000 जुर्माना (Sec. 37 की कठोर शर्त लागू नहीं)।',
+      '2. Intermediate Quantity (मध्यम मात्रा): 10 वर्ष तक कारावास व ₹1 लाख जुर्माना (Sec. 37 की दोहरी शर्त लागू नहीं होती — सामान्य जमानत सिद्धांत)।',
+      '3. Commercial Quantity (वाणिज्यिक मात्रा): न्यूनतम 10 से 20 वर्ष कारावास, धारा 37 की दोहरी कठोर जमानत शर्त व 180 दिन चार्जशीट अवधि (Sec. 36A(4))।',
+      '4. Hira Singh v. Union of India (SC 2020): मिश्रित पदार्थ में पूरे मिश्रण का कुल भार (Neutral substance सहित) गिना जाता है। धारा 50 व्यक्तिगत तलाशी व धारा 52A सैंपलिंग (मजिस्ट्रेट प्रमाणन) बचाव के प्रमुख आधार हैं।'
+    ],
+    links: [
+      ['NDPS Act 1985 (IndiaCode)', 'https://www.indiacode.nic.in/handle/123456789/1791'],
+      ['Hira Singh v. UOI (IndianKanoon)', 'https://indiankanoon.org/search/?formInput=Hira+Singh+Union+of+India+NDPS+2020'],
+      ['Section 37 NDPS (IndianKanoon)', 'https://indiankanoon.org/search/?formInput=Section+37+NDPS+Act+commercial+quantity']
+    ]
+  },
+  ps_arnesh_antil: {
+    title: '⚔️ Arnesh Kumar (2014) व Satender Kumar Antil (2022) — गिरफ्तारी व जमानत गाइडलाइन',
+    what: '7 वर्ष तक दंडनीय अपराधों में अनावश्यक गिरफ्तारी रोकने व जमानत हेतु सुप्रीम कोर्ट के बाध्यकारी दिशा-निर्देश।',
+    steps: [
+      '1. Arnesh Kumar v. State of Bihar (2014) 8 SCC 273: 7 वर्ष या कम सज़ा वाले अपराधों में पुलिस सीधे गिरफ्तार नहीं करेगी — पहले धारा 35(3) BNSS (पूर्व 41A CrPC) नोटिस देना अनिवार्य है।',
+      '2. Satender Kumar Antil v. CBI (2022) 10 SCC 51: यदि विवेचना के दौरान गिरफ्तारी नहीं हुई और अभियुक्त ने सहयोग किया, तो चार्जशीट के बाद समन पर उपस्थित होने पर जमानत अर्जी पर सामान्यतः बिना जेल भेजे जमानत मिलनी चाहिए।'
+    ],
+    links: [
+      ['Arnesh Kumar v. State of Bihar (IK)', 'https://indiankanoon.org/search/?formInput=Arnesh+Kumar+State+of+Bihar+2014'],
+      ['Satender Kumar Antil v. CBI (IK)', 'https://indiankanoon.org/search/?formInput=Satender+Kumar+Antil+CBI+2022']
+    ]
+  },
+  ps_cpc_ws: {
+    title: '🏛 CPC Order 8 Rule 1 — जवाबदावा (WS) समय-सीमा (30 / 90 / 120 दिन)',
+    what: 'समन तामील होने के बाद प्रतिवादी द्वारा लिखित कथन (Written Statement) दाखिल करने के दो भिन्न नियम हैं।',
+    steps: [
+      '1. सामान्य दीवानी वाद (Kailash v. Nanhku SC 2005 & Salem Advocate Bar SC): 30 दिन सामान्य, 90 दिन तक कारण लिखकर विस्तार; असाधारण परिस्थितियों में कोर्ट निर्देशात्मक (Directory) मानकर हर्जाने पर स्वीकार कर सकती है।',
+      '2. कमर्शियल कोर्ट वाद (SCG Contracts India Pvt. Ltd. v. K.S. Chamankar, SC 2019): 120 दिन की सीमा पूर्णतः अनिवार्य (Mandatory) है — 120वें दिन के बाद लिखित कथन दाखिल करने का अधिकार स्वतः समाप्त (Forfeit) हो जाता है।'
+    ],
+    links: [
+      ['CPC 1908 (IndiaCode)', 'https://www.indiacode.nic.in/handle/123456789/2191'],
+      ['SCG Contracts v. K.S. Chamankar (IK)', 'https://indiankanoon.org/search/?formInput=SCG+Contracts+Chamankar+120+days+written+statement']
+    ]
+  },
+  ps_cpc_lim: {
+    title: '🏛 प्रमुख सिविल मियाद (Limitation Act 1963) व उ.प्र. सिविल क्षेत्राधिकार',
+    what: 'प्रमुख दीवानी वादों की परिसीमा अवधि (अनुसूची — Limitation Act 1963):',
+    steps: [
+      'धन वसूली / संविदा / विनिर्दिष्ट अनुपालन (Specific Performance): 3 वर्ष | अचल संपत्ति कब्ज़ा (Title Based — Art. 65): 12 वर्ष | डिक्री निष्पादन / इज़रा (Art. 136): 12 वर्ष।',
+      'प्रथम अपील जिला जज (Art. 116(b)): 30 दिन | हाईकोर्ट अपील (Art. 116(a)): 90 दिन | रिविज़न Sec. 115 (Art. 131): 90 दिन | एकपक्षीय डिक्री निरस्तीकरण (Art. 123): 30 दिन।',
+      'उ.प्र. सिविल कोर्ट आर्थिक क्षेत्राधिकार (UP Civil Laws Amendment Act 2015): Civil Judge (JD) ₹1 लाख से ₹5 लाख तक (जिले की अधिसूचना अनुसार), उससे अधिक Civil Judge (SD); जिला जज अपील सीमा ₹25 लाख तक (उससे ऊपर इलाहाबाद हाईकोर्ट)।'
+    ],
+    links: [
+      ['Limitation Act 1963 (IndiaCode)', 'https://www.indiacode.nic.in/handle/123456789/1565'],
+      ['Specific Relief Act (IndiaCode)', 'https://www.indiacode.nic.in/handle/123456789/1583']
+    ]
+  },
+  ps_uprc_guide: {
+    title: '🌾 उत्तर प्रदेश राजस्व संहिता, 2006 (UPRC 2006) — प्रमुख धाराएँ व फोरम',
+    what: 'उ.प्र. की तहसील (तहसीलदार / SDM / कलेक्टर / आयुक्त) व राजस्व परिषद में रोज़ाना चलने वाले मुख्य राजस्व वाद:',
+    steps: [
+      'धारा 24 (मेड़बंदी/सीमांकन): SDM कोर्ट, 3 माह लक्ष्य, अपील आयुक्त 30 दिन।',
+      'धारा 33–35 (वरासत व दाखिल-खारिज): तहसीलदार कोर्ट, 45/90 दिन लक्ष्य, अपील SDM 30 दिन।',
+      'धारा 38 (खतौनी/नक्शा दुरुस्ती): SDM / कलेक्टर, अपील आयुक्त 30 दिन।',
+      'धारा 67 (ग्राम सभा भूमि बेदखली): तहसीलदार, अपील कलेक्टर 30 दिन (Rishipal Singh v. State of UP — बिना सटीक पैमाइश व सुनवाई बेदखली अवैध)।',
+      'धारा 80 (कृषि से अकृषि घोषणा): SDM, 45 कार्यदिवस लक्ष्य। धारा 116 (बँटवारा): SDM, कुर्रा फाट नियम 109 UP Revenue Code Rules 2016।'
+    ],
+    links: [
+      ['UP Revenue Code 2006 (IndiaCode)', 'https://www.indiacode.nic.in/handle/123456789/19244'],
+      ['Rishipal Singh Sec. 67 UPRC (IK)', 'https://indiankanoon.org/search/?formInput=Rishipal+Singh+Section+67+UP+Revenue+Code+Allahabad']
+    ]
+  },
+  ps_pocso_jj: {
+    title: '🛡 POCSO Act, 2012 व Juvenile Justice Act, 2015 (आयु निर्धारण)',
+    what: 'POCSO मामलों में पीड़िता या अभियुक्त की घटना के दिन सटीक आयु (18 वर्ष से कम) ही पूरे क्षेत्राधिकार व दंड का आधार है।',
+    steps: [
+      'Sec. 94(2) JJ Act & Jarnail Singh v. State of Haryana (2013) 7 SCC 263: आयु प्रमाण की कठोर वरीयता — (1) स्कूल से जन्मतिथि / मैट्रिक प्रमाण-पत्र, (2) इसके अभाव में नगर निगम/पंचायत जन्म प्रमाण-पत्र, (3) दोनों न होने पर ही मेडिकल अस्थि परीक्षण (Ossification Test)।',
+      'आधार कार्ड आयु का निर्णायक प्रमाण नहीं (Saroj v. IFFCO-Tokio SC 2024 / Allahabad HC)।',
+      'Sec. 35(1) POCSO: संज्ञान से 30 दिन में पीड़िता का बयान; Sec. 35(2): 1 वर्ष में ट्रायल पूर्ण करने का लक्ष्य; Sec. 29-30: अभियुक्त के विरुद्ध वैधानिक उपधारणा।'
+    ],
+    links: [
+      ['POCSO Act 2012 (IndiaCode)', 'https://www.indiacode.nic.in/simple-search?query=Protection+of+Children+from+Sexual+Offences'],
+      ['Jarnail Singh v. State of Haryana (IK)', 'https://indiankanoon.org/search/?formInput=Jarnail+Singh+State+of+Haryana+2013+age+determination']
+    ]
+  },
+  ps_cpa_2019: {
+    title: '🛒 उपभोक्ता संरक्षण अधिनियम, 2019 (CPA 2019 — 2021 संशोधित क्षेत्राधिकार)',
+    what: 'CPA 2019 में क्षेत्राधिकार कुल क्लेम राशि से नहीं, बल्कि "वास्तव में भुगतान की गई राशि (Paid Consideration)" से तय होता है।',
+    steps: [
+      'G.S.R. 912(E) दिनांक 30.12.2021 (संशोधित सीमा): ₹50 लाख तक = जिला आयोग (DCDRC) | ₹50 लाख से ₹2 करोड़ = राज्य आयोग (SCDRC) | ₹2 करोड़ से अधिक = राष्ट्रीय आयोग (NCDRC)।',
+      'लिखित कथन (Written Version — New India Assurance v. Hilli Multipurpose Cold Storage, 5-Judge SC 2020): नोटिस प्राप्ति से 30 दिन + अधिकतम 15 दिन = कुल 45 दिन की कठोर अनिवार्य सीमा (45 दिन बाद देरी माफ नहीं हो सकती!)।',
+      'अपील: जिला से राज्य 45 दिन (Sec. 41) + 50% राशि अनिवार्य जमा; राज्य से राष्ट्रीय 30 दिन (Sec. 51) + 50% जमा; परिवाद मियाद 2 वर्ष (Sec. 69)।'
+    ],
+    links: [
+      ['Consumer Protection Act 2019 (IndiaCode)', 'https://www.indiacode.nic.in/simple-search?query=Consumer+Protection+Act+2019'],
+      ['Hilli Multipurpose Cold Storage (IK)', 'https://indiankanoon.org/search/?formInput=Hilli+Multipurpose+Cold+Storage+45+days+2020']
+    ]
+  },
+  ps_labour_laws: {
+    title: '👷 लेबर लॉज़ — ग्रेच्युटी 1972, छँटनी (25F / 6N UP) व EC Act 1923',
+    what: 'श्रमिक व कर्मचारी वादों में तीन प्रमुख वैधानिक गणनाएँ रोज़ाना उपयोग होती हैं:',
+    steps: [
+      '1. Payment of Gratuity Act, 1972 (Sec. 4): सूत्र = (15 × अंतिम Basic+DA × पूर्ण सेवा वर्ष) ÷ 26। यदि अतिरिक्त माह 6 माह से अधिक हों, तो उसे 1 पूरा वर्ष गिना जाता है। न्यूनतम 5 वर्ष सेवा (मृत्यु/विकलांगता में 5 वर्ष छूट)।',
+      '2. छँटनी मुआवज़ा (Sec. 25F ID Act / Sec. 6N UP Industrial Disputes Act 1947): 1 माह नोटिस वेतन + प्रत्येक पूर्ण सेवा वर्ष (या 6 माह से अधिक भाग) के लिए 15 दिन का औसत वेतन।',
+      '3. Employees Compensation Act, 1923 (Sec. 4 & Schedule IV): मृत्यु = 50% × वेतन × Age Factor (न्यूनतम ₹1,20,000); स्थायी पूर्ण विकलांगता = 60% × वेतन × Age Factor (न्यूनतम ₹1,40,000) + ₹5,000 अंत्येष्टि + 12% ब्याज व 50% तक पेनल्टी (Sec. 4A)।'
+    ],
+    links: [
+      ['Payment of Gratuity Act 1972 (IndiaCode)', 'https://www.indiacode.nic.in/simple-search?query=Payment+of+Gratuity+Act+1972'],
+      ['Employees Compensation Act 1923 (IK)', 'https://indiankanoon.org/search/?formInput=Employees+Compensation+Act+1923+Section+4+Schedule+IV']
+    ]
+  },
+  ps_hma_dv: {
+    title: '🏠 फैमिली कोर्ट (HMA 1955) व घरेलू हिंसा (PWDVA 2005)',
+    what: 'परिवार न्यायालय व मजिस्ट्रेट कोर्ट में सबसे अधिक प्रयुक्त विधिक नियम:',
+    steps: [
+      '1. HMA Sec. 13B(2) Cooling-Off Waiver — Amardeep Singh v. Harveen Kaur (2017) 8 SCC 746 (SC): 6 माह की प्रतीक्षा अवधि निर्देशात्मक है; यदि दंपत्ति 18 माह (1 वर्ष + 6 माह) से अलग हैं व सुलह की कोई संभावना नहीं, तो फैमिली कोर्ट 6 माह की अवधि माफ कर सकती है।',
+      '2. अपील मियाद सावधानी: HMA Sec. 28 में 90 दिन है, किंतु फैमिली कोर्ट के आदेश के विरुद्ध Family Courts Act Sec. 19(3) में 30 दिन लिखा है — सुरक्षित अभ्यास हेतु 30 दिन के भीतर अपील दाखिल करना सर्वश्रेष्ठ है!',
+      '3. DV Act Shared Household — Satish Chander Ahuja v. Sneha Ahuja (2021) 1 SCC 414 (3-Judge SC): सास-ससुर के स्वामित्व वाला घर भी जहाँ पत्नी विवाह के बाद रही हो, धारा 2(s) के अधीन "Shared Household" हो सकता है।'
+    ],
+    links: [
+      ['Hindu Marriage Act 1955 (IndiaCode)', 'https://www.indiacode.nic.in/handle/123456789/1560'],
+      ['Domestic Violence Act 2005 (IndiaCode)', 'https://www.indiacode.nic.in/handle/123456789/2021'],
+      ['Amardeep Singh v. Harveen Kaur (IK)', 'https://indiankanoon.org/search/?formInput=Amardeep+Singh+Harveen+Kaur+13B+2017'],
+      ['Satish Chander Ahuja v. Sneha Ahuja (IK)', 'https://indiankanoon.org/search/?formInput=Satish+Chander+Ahuja+Sneha+Ahuja+shared+household']
+    ]
+  }
+});
+
+// Add official verification links to existing MACT, NI138, UP Stamp & Maint144 help entries too!
+if (FEATURE_HELP_HINDI.calc_ni138) FEATURE_HELP_HINDI.calc_ni138.links = [['NI Act 1881 (IndiaCode)', 'https://www.indiacode.nic.in/handle/123456789/2189'], ['MSR Leathers v. Palaniappan (IK)', 'https://indiankanoon.org/search/?formInput=MSR+Leathers+Palaniappan+2013'], ['Econ Antri v. Rom Industries (IK)', 'https://indiankanoon.org/search/?formInput=Econ+Antri+Rom+Industries+138']];
+if (FEATURE_HELP_HINDI.ni_rule_represent) FEATURE_HELP_HINDI.ni_rule_represent.links = [['MSR Leathers (SC 2013 — IK)', 'https://indiankanoon.org/search/?formInput=MSR+Leathers+S+Palaniappan+2013+1+SCC+177']];
+if (FEATURE_HELP_HINDI.ni_rule_complaint) FEATURE_HELP_HINDI.ni_rule_complaint.links = [['Yogendra Pratap Singh (SC 2014 — IK)', 'https://indiankanoon.org/search/?formInput=Yogendra+Pratap+Singh+Savitri+Pandey+2014'], ['Econ Antri (SC 2013 — IK)', 'https://indiankanoon.org/search/?formInput=Econ+Antri+Rom+Industries']];
+if (FEATURE_HELP_HINDI.mact_pranay_sethi) FEATURE_HELP_HINDI.mact_pranay_sethi.links = [['Pranay Sethi (SC 2017 — IK)', 'https://indiankanoon.org/search/?formInput=National+Insurance+Pranay+Sethi+2017+16+SCC+680'], ['Motor Vehicles Act 1988 (IndiaCode)', 'https://www.indiacode.nic.in/handle/123456789/1798']];
+if (FEATURE_HELP_HINDI.mact_sarla_verma) FEATURE_HELP_HINDI.mact_sarla_verma.links = [['Sarla Verma v. DTC (SC 2009 — IK)', 'https://indiankanoon.org/search/?formInput=Sarla+Verma+Delhi+Transport+Corporation+2009']];
+if (FEATURE_HELP_HINDI.mact_magma_consortium) FEATURE_HELP_HINDI.mact_magma_consortium.links = [['Magma General Insurance (IK)', 'https://indiankanoon.org/search/?formInput=Magma+General+Insurance+Nanu+Ram+2018'], ['Satinder Kaur (SC 2020 — IK)', 'https://indiankanoon.org/search/?formInput=United+India+Satinder+Kaur+2020+consortium']];
+if (FEATURE_HELP_HINDI.mact_raj_kumar) FEATURE_HELP_HINDI.mact_raj_kumar.links = [['Raj Kumar v. Ajay Kumar (IK)', 'https://indiankanoon.org/search/?formInput=Raj+Kumar+Ajay+Kumar+2011+functional+disability'], ['Pappu Deo Yadav (SC 2020 — IK)', 'https://indiankanoon.org/search/?formInput=Pappu+Deo+Yadav+Naresh+Kumar+2020']];
+if (FEATURE_HELP_HINDI.mact_child_homemaker) FEATURE_HELP_HINDI.mact_child_homemaker.links = [['Meena Devi v. Nunu Chand Mahto (IK)', 'https://indiankanoon.org/search/?formInput=Meena+Devi+Nunu+Chand+Mahto+2022'], ['Kirti v. Oriental Insurance (IK)', 'https://indiankanoon.org/search/?formInput=Kirti+Oriental+Insurance+2021+homemaker']];
+if (FEATURE_HELP_HINDI.mact_tax_vimal) FEATURE_HELP_HINDI.mact_tax_vimal.links = [['Vimal Kanwar v. Kishore Dan (IK)', 'https://indiankanoon.org/search/?formInput=Vimal+Kanwar+Kishore+Dan+2013+income+tax']];
+if (FEATURE_HELP_HINDI.calc_maint144) FEATURE_HELP_HINDI.calc_maint144.links = [['Rajnesh v. Neha (SC 2020 — IK)', 'https://indiankanoon.org/search/?formInput=Rajnesh+v+Neha+2020+maintenance'], ['BNSS 2023 (IndiaCode)', 'https://www.indiacode.nic.in/handle/123456789/20099']];
+if (FEATURE_HELP_HINDI.maint_1yr_rule) FEATURE_HELP_HINDI.maint_1yr_rule.links = [['Poongodi v. Thangavel (SC 2013 — IK)', 'https://indiankanoon.org/search/?formInput=Poongodi+Thangavel+2013+125(3)'], ['Shahada Khatoon (SC 1999 — IK)', 'https://indiankanoon.org/search/?formInput=Shahada+Khatoon+Amjad+Ali+1999']];
+
+// ==================== 27A. LEGENDARY BAINAMA PLOT SHAPE AREA CALCULATOR ====================
+let _activePlotShape = 'rect';
+let _polyTriCount = 3;
+let _lastPlotAreaSqm = 0;
+
+function setPlotShape(shape) {
+  hapticTap(7);
+  _activePlotShape = shape || 'rect';
+  document.querySelectorAll('#plotShapeRail .plot-shape-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-ps') === _activePlotShape));
+  renderPlotShapeInputs();
+}
+
+function getPlotLenToMeterFactor() {
+  const u = document.getElementById('plotLenUnit')?.value || 'ft';
+  const c = getUpLandCfg();
+  if (u === 'ft' || u === 'ft_in') return 0.3048;
+  if (u === 'yd') return 0.9144;
+  if (u === 'm') return 1.0;
+  if (u === 'gatha') return Number(c.gathaInches || 89) * 0.0254;
+  if (u === 'kadi') return 7.92 * 0.0254; // 1 Gunter's link = 7.92 inches = 0.201168m
+  return 0.3048;
+}
+
+function buildLenInputHtml(id, label, placeholder = '') {
+  const u = document.getElementById('plotLenUnit')?.value || 'ft';
+  if (u === 'ft_in') {
+    return `<div><label>${label}</label><div style="display:flex; gap:4px;"><input type="number" step="any" id="${id}_ft" placeholder="फुट" style="flex:1; margin:0;" oninput="runPlotShapeCalc()" /><input type="number" step="any" id="${id}_in" placeholder="इंच" style="flex:0.8; margin:0;" oninput="runPlotShapeCalc()" /></div></div>`;
+  }
+  return `<div><label>${label}</label><input type="number" step="any" id="${id}" placeholder="${placeholder || 'नाप भरें'}" oninput="runPlotShapeCalc()" /></div>`;
+}
+
+function readLenVal(id) {
+  const u = document.getElementById('plotLenUnit')?.value || 'ft';
+  if (u === 'ft_in') {
+    const ft = Math.max(0, Number(document.getElementById(id + '_ft')?.value || 0));
+    const inc = Math.max(0, Number(document.getElementById(id + '_in')?.value || 0));
+    return ft + (inc / 12.0);
+  }
+  return Math.max(0, Number(document.getElementById(id)?.value || 0));
+}
+
+function heronArea(a, b, c) {
+  if (a <= 0 || b <= 0 || c <= 0) return { ok: false, err: 'तीनों भुजाएँ 0 से बड़ी होनी चाहिए।' };
+  if (a + b <= c || a + c <= b || b + c <= a) {
+    return { ok: false, err: `असंभव त्रिभुज (${a.toFixed(2)}, ${b.toFixed(2)}, ${c.toFixed(2)}): किसी भी दो भुजाओं का जोड़ तीसरी भुजा से बड़ा होना अनिवार्य है! कृपया फीते की नाप दुबारा जाँचें।` };
+  }
+  const s = (a + b + c) / 2;
+  return { ok: true, area: Math.sqrt(Math.max(0, s * (s - a) * (s - b) * (s - c))) };
+}
+
+function addPolyTriRow() {
+  if (_polyTriCount >= 10) { showToast('अधिकतम 10 त्रिभुज (12 भुजा बहुभुज) समर्थित हैं।'); return; }
+  _polyTriCount++;
+  renderPlotShapeInputs();
+}
+function removePolyTriRow() {
+  if (_polyTriCount <= 2) return;
+  _polyTriCount--;
+  renderPlotShapeInputs();
+}
+
+function renderPlotShapeInputs() {
+  const box = document.getElementById('plotInputsBox'); if (!box) return;
+  const u = document.getElementById('plotLenUnit')?.value || 'ft';
+  const c = getUpLandCfg();
+  const uLbl = { ft: 'फुट (Feet)', ft_in: 'फुट + इंच', yd: 'गज (Yards)', m: 'मीटर (Meters)', gatha: `गट्ठा (${c.gathaInches}" लोकल)`, kadi: 'कड़ी (Links)' }[u] || 'फुट';
+  const tip = document.getElementById('plotUnitTip');
+  if (tip) tip.textContent = `सक्रिय नाप इकाई: ${uLbl} • सक्रिय कच्चा बीघा पैमाना: ${c.district} (${(Number(c.kacchaSqm)/0.83612736).toFixed(2)} गज)`;
+
+  let h = '';
+  if (_activePlotShape === 'rect') {
+    h = `<div class="calc-step-hdr"><span class="calc-step-num">⬜ चौकोर / आयताकार भूखंड (Rectangle / Square)</span></div>
+      <div class="row">${buildLenInputHtml('psRectL', 'लंबाई (Length)', 'जैसे: 60')}${buildLenInputHtml('psRectW', 'चौड़ाई (Width)', 'जैसे: 30')}</div>`;
+  } else if (_activePlotShape === 'quad') {
+    h = `<div class="calc-step-hdr"><span class="calc-step-num">🔷 टेढ़ा 4-भुजा प्लॉट (Irregular Quadrilateral — सबसे आम बैनामा प्लॉट)</span></div>
+      <div class="row">${buildLenInputHtml('psQA', 'भुजा A (उत्तर / सामने)', 'जैसे: 40')}${buildLenInputHtml('psQB', 'भुजा B (पूर्व / दायाँ)', 'जैसे: 55')}</div>
+      <div class="row">${buildLenInputHtml('psQC', 'भुजा C (दक्षिण / पीछे)', 'जैसे: 36')}${buildLenInputHtml('psQD', 'भुजा D (पश्चिम / बायाँ)', 'जैसे: 52')}</div>
+      <div class="row">${buildLenInputHtml('psQDiag', 'तिरछा विकर्ण E (कोना A-B से कोना C-D तक — 100% शुद्ध क्षेत्रफल हेतु)', 'जैसे: 65')}</div>
+      <div style="font-size:0.72rem; color:var(--muted);">नोट: विकर्ण (Diagonal) भरने पर हीरोन सूत्र से 100% शुद्ध क्षेत्रफल निकलेगा। खाली छोड़ने पर औसत विधि चेतावनी सहित दिखेगी।</div>`;
+  } else if (_activePlotShape === 'trap') {
+    h = `<div class="calc-step-hdr"><span class="calc-step-num">📐 समलंब चतुर्भुज (Trapezium — सामने की 2 भुजाएँ समानांतर)</span></div>
+      <div class="row">${buildLenInputHtml('psTA', 'समानांतर भुजा 1 (सामने / सड़क तरफ)', 'जैसे: 30')}${buildLenInputHtml('psTB', 'समानांतर भुजा 2 (पीछे की तरफ)', 'जैसे: 42')}</div>
+      <div class="row">${buildLenInputHtml('psTH', 'दोनों के बीच सीधी लंबवत दूरी / गहराई (Height)', 'जैसे: 50')}</div>`;
+  } else if (_activePlotShape === 'tri') {
+    h = `<div class="calc-step-hdr"><span class="calc-step-num">🔺 तिकोना प्लॉट (Triangle — 3 भुजाएँ • Heron Formula)</span></div>
+      <div class="row">${buildLenInputHtml('psTrA', 'भुजा 1 (A)', 'जैसे: 40')}${buildLenInputHtml('psTrB', 'भुजा 2 (B)', 'जैसे: 50')}${buildLenInputHtml('psTrC', 'भुजा 3 (C)', 'जैसे: 60')}</div>`;
+  } else if (_activePlotShape === 'lshape') {
+    h = `<div class="calc-step-hdr"><span class="calc-step-num">🔲 L-आकार या रास्ते/कट वाला प्लॉट (2 आयत जोड़ें या घटाएँ)</span></div>
+      <div style="margin-bottom:6px;"><label>क्या करना है?</label><select id="psLOp" onchange="runPlotShapeCalc()"><option value="add">जोड़ें (भाग-1 + भाग-2 — जैसे L-शेप / T-शेप प्लॉट)</option><option value="sub">घटाएँ (बड़ा प्लॉट − कटा कोना / रास्ता)</option></select></div>
+      <div class="row">${buildLenInputHtml('psL1', 'भाग-1 लंबाई', 'जैसे: 60')}${buildLenInputHtml('psW1', 'भाग-1 चौड़ाई', 'जैसे: 40')}</div>
+      <div class="row">${buildLenInputHtml('psL2', 'भाग-2 लंबाई', 'जैसे: 20')}${buildLenInputHtml('psW2', 'भाग-2 चौड़ाई', 'जैसे: 15')}</div>`;
+  } else if (_activePlotShape === 'poly') {
+    let triRows = '';
+    for (let i = 1; i <= _polyTriCount; i++) {
+      triRows += `<div class="tri-item-row"><div style="font-size:0.74rem; font-weight:800; color:var(--primary); margin-bottom:4px;">त्रिभुज #${i} (तीनों भुजाएँ भरें)</div><div class="row">${buildLenInputHtml(`psP${i}A`, 'भुजा A', '')}${buildLenInputHtml(`psP${i}B`, 'भुजा B', '')}${buildLenInputHtml(`psP${i}C`, 'भुजा C', '')}</div></div>`;
+    }
+    h = `<div class="calc-step-hdr"><span class="calc-step-num">⬡ पंचभुज (5) / षट्भुज (6) / कोई भी अजीब आकार (${_polyTriCount} त्रिभुज = ${_polyTriCount + 2} भुजा)</span>
+      <div style="display:flex; gap:5px;"><button type="button" class="btn btn-primary btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="addPolyTriRow()">+ त्रिभुज</button>${_polyTriCount > 2 ? `<button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="removePolyTriRow()">− घटाएँ</button>` : ''}</div></div>
+      <div style="font-size:0.73rem; color:var(--muted); margin-bottom:7px;">अजीब आकार के प्लॉट को किसी 1 कोने से तिरछी लाइन (विकर्ण) खींचकर त्रिभुजों में बाँटें — हर त्रिभुज की 3 भुजाएँ डालते ही 100% सटीक कुल रकबा निकल आएगा।</div>
+      ${triRows}`;
+  } else if (_activePlotShape === 'hex') {
+    h = `<div class="calc-step-hdr"><span class="calc-step-num">⬢ सम-षट्भुज (Regular Hexagon — सभी 6 भुजाएँ समान)</span></div>
+      <div class="row">${buildLenInputHtml('psHexSide', 'एक भुजा की लंबाई (Side Length)', 'जैसे: 30')}</div>`;
+  } else if (_activePlotShape === 'circle') {
+    h = `<div class="calc-step-hdr"><span class="calc-step-num">⭕ वृत्ताकार / अर्ध-वृत्ताकार भूखंड (Circle / Semicircle)</span></div>
+      <div class="row">
+        <div><label>आकार चुनें</label><select id="psCircMode" onchange="runPlotShapeCalc()"><option value="full">पूरा गोल (Full Circle)</option><option value="semi">अर्ध-गोल / D-शेप (Semicircle)</option></select></div>
+        ${buildLenInputHtml('psCircR', 'त्रिज्या (Radius — केंद्र से किनारे तक)', 'जैसे: 25')}
+      </div>`;
+  }
+  box.innerHTML = h;
+  runPlotShapeCalc();
+}
+
+function runPlotShapeCalc() {
+  const out = document.getElementById('plotShapeOut'); if (!out) return;
+  const fM = getPlotLenToMeterFactor();
+  let areaSqUnit = 0, perimUnit = 0, shapeLabel = '', extraWarn = '', formulaTxt = '';
+
+  if (_activePlotShape === 'rect') {
+    const l = readLenVal('psRectL'), w = readLenVal('psRectW');
+    if (l <= 0 || w <= 0) { out.innerHTML = '<div class="calc-info-box">लंबाई व चौड़ाई भरते ही वर्ग फुट, वर्ग गज, वर्ग मीटर, कच्चा/पक्का बीघा व बैनामा पंक्ति तुरंत तैयार हो जाएगी।</div>'; _v54CalcSummaries.plot = ''; return; }
+    areaSqUnit = l * w; perimUnit = 2 * (l + w);
+    shapeLabel = 'चौकोर / आयताकार भूखंड';
+    formulaTxt = `${l.toFixed(2)} × ${w.toFixed(2)} = ${areaSqUnit.toFixed(2)} वर्ग इकाई`;
+  } else if (_activePlotShape === 'quad') {
+    const a = readLenVal('psQA'), b = readLenVal('psQB'), c = readLenVal('psQC'), d = readLenVal('psQD'), diag = readLenVal('psQDiag');
+    if (a <= 0 || b <= 0 || c <= 0 || d <= 0) { out.innerHTML = '<div class="calc-info-box">चारों भुजाएँ (A, B, C, D) और शुद्ध गणना के लिए एक तिरछा विकर्ण (E) भरें।</div>'; _v54CalcSummaries.plot = ''; return; }
+    perimUnit = a + b + c + d;
+    const avgArea = ((a + c) / 2) * ((b + d) / 2);
+    if (diag > 0) {
+      const t1 = heronArea(a, b, diag), t2 = heronArea(c, d, diag);
+      if (!t1.ok || !t2.ok) {
+        out.innerHTML = `<div class="calc-warn-box"><b>⛔ अमान्य विकर्ण (Diagonal Error):</b><br>${escapeHtml(!t1.ok ? t1.err : t2.err)}</div>`;
+        _v54CalcSummaries.plot = ''; return;
+      }
+      areaSqUnit = t1.area + t2.area;
+      shapeLabel = 'असमान 4-भुजा भूखंड (100% शुद्ध हीरोन विकर्ण विधि)';
+      const diffPct = avgArea > 0 ? (((avgArea - areaSqUnit) / areaSqUnit) * 100).toFixed(2) : '0';
+      formulaTxt = `त्रिभुज-1 (${t1.area.toFixed(2)}) + त्रिभुज-2 (${t2.area.toFixed(2)}) = <b>${areaSqUnit.toFixed(2)} वर्ग इकाई</b> (पटवारी औसत विधि से ${avgArea.toFixed(2)} आता, जो वास्तविक से ${diffPct}% भिन्न है)।`;
+    } else {
+      areaSqUnit = avgArea;
+      shapeLabel = '4-भुजा भूखंड (अनुमानित औसत विधि)';
+      extraWarn = `<div class="calc-warn-box"><b>⚠ सावधानी (औसत विधि का अंतर):</b> आपने अभी विकर्ण (Diagonal E) नहीं भरा है। औसत विधि ((A+C)/2 × (B+D)/2) टेढ़े प्लॉट में वास्तविक से अधिक क्षेत्रफल दिखा सकती है — 100% सटीक बैनामा नाप के लिए ऊपर तिरछा विकर्ण (E) अवश्य भरें।</div>`;
+      formulaTxt = `((${a.toFixed(2)} + ${c.toFixed(2)}) ÷ 2) × ((${b.toFixed(2)} + ${d.toFixed(2)}) ÷ 2) = ${areaSqUnit.toFixed(2)}`;
+    }
+  } else if (_activePlotShape === 'trap') {
+    const a = readLenVal('psTA'), b = readLenVal('psTB'), h = readLenVal('psTH');
+    if (a <= 0 || b <= 0 || h <= 0) { out.innerHTML = '<div class="calc-info-box">दोनों समानांतर भुजाएँ व सीधी गहराई भरें।</div>'; _v54CalcSummaries.plot = ''; return; }
+    areaSqUnit = ((a + b) / 2) * h;
+    shapeLabel = 'समलंब भूखंड (Trapezium)';
+    formulaTxt = `((${a.toFixed(2)} + ${b.toFixed(2)}) ÷ 2) × ${h.toFixed(2)} = ${areaSqUnit.toFixed(2)}`;
+  } else if (_activePlotShape === 'tri') {
+    const a = readLenVal('psTrA'), b = readLenVal('psTrB'), c = readLenVal('psTrC');
+    if (a <= 0 || b <= 0 || c <= 0) { out.innerHTML = '<div class="calc-info-box">त्रिभुज की तीनों भुजाएँ भरें — हीरोन सूत्र से सटीक रकबा निकलेगा।</div>'; _v54CalcSummaries.plot = ''; return; }
+    const res = heronArea(a, b, c);
+    if (!res.ok) { out.innerHTML = `<div class="calc-warn-box"><b>⛔ अमान्य त्रिभुज नाप:</b> ${escapeHtml(res.err)}</div>`; _v54CalcSummaries.plot = ''; return; }
+    areaSqUnit = res.area; perimUnit = a + b + c;
+    shapeLabel = 'तिकोना भूखंड (Triangle — Heron Formula)';
+    formulaTxt = `हीरोन सूत्र: √(s(s-a)(s-b)(s-c)) = ${areaSqUnit.toFixed(2)} वर्ग इकाई`;
+  } else if (_activePlotShape === 'lshape') {
+    const op = document.getElementById('psLOp')?.value || 'add';
+    const l1 = readLenVal('psL1'), w1 = readLenVal('psW1'), l2 = readLenVal('psL2'), w2 = readLenVal('psW2');
+    if (l1 <= 0 || w1 <= 0 || l2 <= 0 || w2 <= 0) { out.innerHTML = '<div class="calc-info-box">दोनों भागों की लंबाई व चौड़ाई भरें।</div>'; _v54CalcSummaries.plot = ''; return; }
+    const a1 = l1 * w1, a2 = l2 * w2;
+    if (op === 'sub' && a2 >= a1) { out.innerHTML = '<div class="calc-warn-box"><b>⛔ त्रुटि:</b> घटाया जाने वाला भाग-2, मूल भूखंड भाग-1 से बड़ा या बराबर नहीं हो सकता।</div>'; _v54CalcSummaries.plot = ''; return; }
+    areaSqUnit = op === 'sub' ? (a1 - a2) : (a1 + a2);
+    shapeLabel = op === 'sub' ? 'कट/रास्ता घटाकर शुद्ध भूखंड' : 'L-आकार संयुक्त भूखंड';
+    formulaTxt = `${a1.toFixed(2)} ${op === 'sub' ? '−' : '+'} ${a2.toFixed(2)} = ${areaSqUnit.toFixed(2)}`;
+  } else if (_activePlotShape === 'poly') {
+    let sum = 0, filled = 0, parts = [];
+    for (let i = 1; i <= _polyTriCount; i++) {
+      const a = readLenVal(`psP${i}A`), b = readLenVal(`psP${i}B`), c = readLenVal(`psP${i}C`);
+      if (a === 0 && b === 0 && c === 0) continue;
+      const r = heronArea(a, b, c);
+      if (!r.ok) { out.innerHTML = `<div class="calc-warn-box"><b>⛔ त्रिभुज #${i} अमान्य:</b> ${escapeHtml(r.err)}</div>`; _v54CalcSummaries.plot = ''; return; }
+      sum += r.area; filled++; parts.push(`T${i}(${r.area.toFixed(1)})`);
+    }
+    if (!filled) { out.innerHTML = '<div class="calc-info-box">पंचभुज/षट्भुज या किसी भी बहुभुज के त्रिभुजों की भुजाएँ भरें — सभी का कुल शुद्ध क्षेत्रफल यहाँ जुड़ता चला जाएगा।</div>'; _v54CalcSummaries.plot = ''; return; }
+    areaSqUnit = sum;
+    shapeLabel = `बहुभुज भूखंड (${filled} त्रिभुज योग — 100% शुद्ध)`;
+    formulaTxt = parts.join(' + ') + ` = ${sum.toFixed(2)} वर्ग इकाई`;
+  } else if (_activePlotShape === 'hex') {
+    const s = readLenVal('psHexSide');
+    if (s <= 0) { out.innerHTML = '<div class="calc-info-box">सम-षट्भुज की 1 भुजा की लंबाई भरें।</div>'; _v54CalcSummaries.plot = ''; return; }
+    areaSqUnit = (3 * Math.sqrt(3) / 2) * s * s; perimUnit = 6 * s;
+    shapeLabel = 'सम-षट्भुज (Regular Hexagon)';
+    formulaTxt = `(3√3 ÷ 2) × ${s.toFixed(2)}² = ${areaSqUnit.toFixed(2)}`;
+  } else if (_activePlotShape === 'circle') {
+    const r = readLenVal('psCircR'), m = document.getElementById('psCircMode')?.value || 'full';
+    if (r <= 0) { out.innerHTML = '<div class="calc-info-box">त्रिज्या (Radius) भरें।</div>'; _v54CalcSummaries.plot = ''; return; }
+    areaSqUnit = m === 'semi' ? (0.5 * Math.PI * r * r) : (Math.PI * r * r);
+    perimUnit = m === 'semi' ? (Math.PI * r + 2 * r) : (2 * Math.PI * r);
+    shapeLabel = m === 'semi' ? 'अर्ध-वृत्ताकार भूखंड (Semicircle)' : 'वृत्ताकार भूखंड (Circle)';
+    formulaTxt = `${m === 'semi' ? '½ × ' : ''}π × ${r.toFixed(2)}² = ${areaSqUnit.toFixed(2)}`;
+  }
+
+  const sqm = areaSqUnit * fM * fM;
+  _lastPlotAreaSqm = sqm;
+  const c = getUpLandCfg();
+  const kSqm = Number(c.kacchaSqm), pSqm = kSqm * Number(c.puccaRatio || 3);
+  const gMeter = Number(c.gathaInches || 89) * 0.0254;
+  const sqft = sqm / 0.09290304, sqyd = sqm / 0.83612736, hec = sqm / 10000, acre = sqm / 4046.8564224;
+  const kB = sqm / kSqm, pB = sqm / pSqm, dismil = sqm / 40.468564224, sqGatha = sqm / (gMeter * gMeter);
+  const kBreak = formatBighaDetail(kB, c.biswaPerBigha, c.biswansiPerBiswa);
+  const perimFt = perimUnit > 0 ? (perimUnit * fM / 0.3048).toFixed(2) : '';
+
+  const bainamaLine = `कुल क्षेत्रफल ${sqm.toFixed(2)} वर्ग मीटर (अर्थात् ${sqyd.toFixed(2)} वर्ग गज / ${sqft.toFixed(2)} वर्ग फुट / ${hec.toFixed(4)} हेक्टेयर / ${kB.toFixed(3)} कच्चा बीघा — ${kBreak})`;
+
+  out.innerHTML = `${extraWarn}<div class="calc-ok-box">
+    <b style="color:var(--primary);">📐 ${escapeHtml(shapeLabel)} — संपूर्ण बैनामा क्षेत्रफल:</b>
+    <div class="calc-result-grid">
+      <div class="calc-res-tile" style="border-color:#1D4ED8; background:#EFF6FF;"><span>वर्ग मीटर (बैनामा मानक)</span><b style="color:#1D4ED8;">${sqm.toFixed(2)} m²</b></div>
+      <div class="calc-res-tile" style="border-color:#0F766E; background:#F0FDFA;"><span>वर्ग गज (Sq. Yards)</span><b style="color:#0F766E;">${sqyd.toFixed(2)} गज²</b></div>
+      <div class="calc-res-tile" style="border-color:#7C3AED; background:#F5F3FF;"><span>वर्ग फुट (Sq. Feet)</span><b style="color:#6D28D9;">${sqft.toFixed(2)} ft²</b></div>
+      <div class="calc-res-tile"><span>हेक्टेयर (खतौनी)</span><b>${hec.toFixed(4)} हे.</b></div>
+      <div class="calc-res-tile"><span>कच्चा बीघा (${escapeHtml(c.district)})</span><b>${kB.toFixed(3)}</b><small style="color:var(--primary); font-weight:700;">${kBreak}</small></div>
+      <div class="calc-res-tile"><span>पक्का बीघा / एकड़</span><b>${pB.toFixed(3)} पक्का</b><small style="color:var(--muted);">${acre.toFixed(4)} एकड़ • ${dismil.toFixed(2)} डिसमिल</small></div>
+      <div class="calc-res-tile"><span>वर्ग गट्ठा (${c.gathaInches}")</span><b>${sqGatha.toFixed(2)} गट्ठा²</b></div>
+      ${perimFt ? `<div class="calc-res-tile"><span>कुल परिमाप / चारदीवारी</span><b>${perimFt} फुट</b><small style="color:var(--muted);">${(Number(perimFt)*0.3048).toFixed(2)} मीटर</small></div>` : ''}
+    </div>
+    <div class="calc-formula-strip"><b>📝 बैनामा ड्राफ्टिंग पंक्ति (सीधे बैनामे में लिखें):</b><br>${escapeHtml(bainamaLine)}<br><small>सूत्र: ${formulaTxt}</small></div>
+  </div>`;
+
+  _v54CalcSummaries.plot = `*📐 बैनामा भूखंड क्षेत्रफल रिपोर्ट (${shapeLabel})*\n${bainamaLine}\n• पक्का बीघा: ${pB.toFixed(3)} | एकड़: ${acre.toFixed(4)} | डिसमिल: ${dismil.toFixed(2)} | वर्ग गट्ठा (${c.gathaInches}"): ${sqGatha.toFixed(2)}${perimFt ? `\n• चारदीवारी परिमाप: ${perimFt} फुट` : ''}\n— _${getActiveFirmEn()}_`;
+}
+
+function sendPlotAreaToLandConverter() {
+  if (!_lastPlotAreaSqm || _lastPlotAreaSqm <= 0) { showToast('पहले ऊपर किसी प्लॉट का क्षेत्रफल निकालें।'); return; }
+  switchUpLandSub('area');
+  setValSafe('upLandUnitSelect', 'sqm');
+  setValSafe('upLandValInput', _lastPlotAreaSqm.toFixed(2));
+  runUpLandCalc();
+  showToast('✔ प्लॉट का क्षेत्रफल रकबा कन्वर्टर में भेज दिया गया!');
+}
+
+// ==================== 27B. MACT COMPLETE CLAIM PETITION (वाद-पत्र) AUTO-GENERATOR ====================
+function switchMactSubMode(mode) {
+  hapticTap(7);
+  const isDraft = mode === 'draft';
+  document.getElementById('mactModeCalcBtn')?.classList.toggle('active', !isDraft);
+  document.getElementById('mactModeDraftBtn')?.classList.toggle('active', isDraft);
+  const box = document.getElementById('mactPetitionBuilderBox');
+  if (box) box.style.display = isDraft ? 'block' : 'none';
+  if (isDraft) {
+    runMactCalc();
+    buildMactPetitionText();
+  }
+}
+
+function buildMactPetitionText() {
+  const out = document.getElementById('mpPetitionPaper'); if (!out) return;
+  const trib = (document.getElementById('mpTribunal')?.value || 'Motor Accident Claims Tribunal, Muzaffarnagar (U.P.)').trim();
+  const lang = document.getElementById('mpLang')?.value || 'hi';
+  const claimant = (document.getElementById('mpClaimant')?.value || '[याची / दावेदार का नाम व संबंध]').trim();
+  const addr = (document.getElementById('mpClaimantAddr')?.value || '[याची का पूर्ण पता]').trim();
+  const victim = (document.getElementById('mpVictim')?.value || '[मृतक / घायल का नाम, आयु व व्यवसाय]').trim();
+  const accMeta = (document.getElementById('mpAccidentMeta')?.value || '[दुर्घटना दिनांक, समय व स्थान]').trim();
+  const firMeta = (document.getElementById('mpFirMeta')?.value || '[FIR संख्या, थाना व धाराएँ]').trim();
+  const vehicle = (document.getElementById('mpVehicle')?.value || '[दोषी वाहन संख्या व प्रकार]').trim();
+  const owner = (document.getElementById('mpOwner')?.value || '[वाहन स्वामी का नाम व पता]').trim();
+  const driver = (document.getElementById('mpDriver')?.value || '[वाहन चालक का नाम व पता]').trim();
+  const insurer = (document.getElementById('mpInsurer')?.value || '[बीमा कंपनी का नाम, शाखा व पॉलिसी विवरण]').trim();
+  const tp = document.getElementById('mactType')?.value || 'fatal';
+  const secNum = tp === 'sec164' ? '164' : '166';
+  const schedTxt = (_v54CalcSummaries.mact || 'कृपया ऊपर "MACT मुआवज़ा गणना" में आयु व मासिक आय भरें — सुप्रीम कोर्ट मानक के अनुसार संपूर्ण क्लेम राशि यहाँ स्वतः जुड़ जाएगी।').replace(/\*/g, '');
+  const todayHi = niceHindiFullDate(todayStr(0));
+  const adv = getActiveAdvName();
+
+  if (lang === 'en') {
+    out.textContent = `IN THE COURT OF LEARNED PRESIDING OFFICER
+${trib.toUpperCase()}
+
+M.A.C.P. No. _________ / 2026
+(Under Section ${secNum} read with Section 171 of the Motor Vehicles Act, 1988)
+
+IN THE MATTER OF:
+${claimant}
+R/o ${addr}
+                                                     ... CLAIMANT(S)
+VERSUS
+1. ${owner} (Registered Owner of ${vehicle})
+2. ${driver} (Driver of ${vehicle})
+3. ${insurer} (Insurer)
+                                                     ... OPPOSITE PARTIES
+
+CLAIM PETITION FOR COMPENSATION UNDER SECTION ${secNum} OF MOTOR VEHICLES ACT, 1988
+
+MOST RESPECTFULLY SHOWETH:
+1. That the Claimant(s) are the lawful legal representatives / injured victim competent to maintain the present Claim Petition under Section 166(1) & 166(2) of the Motor Vehicles Act, 1988, within the territorial jurisdiction of this Hon'ble Tribunal.
+2. Details of Accident & Negligence: That on ${accMeta}, the offending vehicle (${vehicle}) being driven rashly, negligently, and at excessive speed by Opposite Party No. 2 struck ${victim}, causing ${tp === 'disability' ? 'grievous permanent functional disability' : 'fatal injuries resulting in untimely death'}. Regarding the said incident, ${firMeta} was duly registered.
+3. Liability of Opposite Parties: That Opposite Party No. 2 is the tortfeasor driver, Opposite Party No. 1 is vicariously liable as owner, and Opposite Party No. 3 (Insurer) is statutorily liable to indemnify the insured and pay compensation jointly and severally.
+4. COMPUTATION OF JUST COMPENSATION (Strictly in terms of Hon'ble Supreme Court Judgments — Sarla Verma (2009), Pranay Sethi (2017 Constitution Bench), Magma General (2018), Satinder Kaur (2020), Raj Kumar (2011) & Vimal Kanwar (2013)):
+------------------------------------------------------------
+${schedTxt}
+------------------------------------------------------------
+5. Limitation & Jurisdiction: That the present petition is filed within limitation under Section 166(3) of the Motor Vehicles Act, 1988 (as amended), and this Hon'ble Tribunal has full jurisdiction under Section 166(2) as the Claimant(s) reside / accident occurred within its territorial limits.
+
+PRAYER:
+It is therefore most respectfully prayed that this Hon'ble Tribunal may graciously be pleased to pass an Award of just and fair compensation as per the above Supreme Court Schedule along with interest @ 7.5% to 9% p.a. under Section 171 MV Act from the date of filing till realization, jointly and severally against the Opposite Parties, with costs.
+
+Place: Muzaffarnagar | Date: ${niceDate(todayStr(0))}
+                                                     CLAIMANT(S)
+Through Counsel:
+${adv} (${getActiveFirmEn()})
+
+VERIFICATION:
+Verified at Muzaffarnagar on ${niceDate(todayStr(0))} that the contents of paras 1 to 5 are true and correct to the best of my knowledge and legal advice received.
+                                                     CLAIMANT`;
+  } else {
+    out.textContent = `न्यायालय श्रीमान पीठासीन अधिकारी
+${trib}
+
+मोटर दुर्घटना प्रतिकर याचिका संख्या _________ / 2026
+(अंतर्गत धारा ${secNum} सपठित धारा 171 मोटर यान अधिनियम, 1988)
+
+${claimant}
+निवासी: ${addr}
+                                                     ...... याचीगण / दावेदार
+बनाम
+1. ${owner} (वाहन स्वामी — ${vehicle})
+2. ${driver} (वाहन चालक — ${vehicle})
+3. ${insurer} (बीमा कंपनी)
+                                                     ...... विपक्षीगण
+
+प्रतिकर याचिका अंतर्गत धारा ${secNum} मोटर यान अधिनियम, 1988
+
+महोदय,
+याचीगण सविनय निम्नलिखित निवेदन करते हैं:
+
+1. यह कि याचीगण ${tp === 'disability' ? 'स्वयं घायल पीड़ित' : 'मृतक के विधिक उत्तराधिकारी एवं आश्रित'} हैं तथा इस माननीय अधिकरण के क्षेत्राधिकार (धारा 166(2) मोटर यान अधिनियम) में निवास करने के कारण प्रस्तुत प्रतिकर याचिका दाखिल करने के पूर्णतः अधिकारी हैं।
+2. दुर्घटना व लापरवाही का विवरण: यह कि ${accMeta} को दोषी वाहन (${vehicle}) के चालक (विपक्षी सं. 2) ने वाहन को अत्यंत तेज गति व घोर लापरवाही (Rash & Negligent Driving) से चलाकर ${victim} को भीषण टक्कर मार दी, जिसके परिणामस्वरूप ${tp === 'disability' ? 'याची को गंभीर स्थायी विकलांगता कारित हुई' : 'पीड़ित की असामयिक मृत्यु हो गई'}। उक्त घटना के संबंध में ${firMeta} दर्ज है।
+3. विपक्षीगण का संयुक्त व पृथक दायित्व: यह कि विपक्षी सं. 2 वाहन चालक, विपक्षी सं. 1 पंजीकृत वाहन स्वामी एवं विपक्षी सं. 3 बीमा कंपनी दुर्घटना के समय वैध बीमा पॉलिसी के अधीन संपूर्ण प्रतिकर अदा करने हेतु संयुक्त व पृथक रूप से उत्तरदायी हैं।
+4. प्रतिकर धनराशि की विधि-सम्मत गणना (माननीय सर्वोच्च न्यायालय की संविधान पीठ — Pranay Sethi 2017, Sarla Verma 2009, Magma General 2018, Satinder Kaur 2020, Raj Kumar 2011 एवं Vimal Kanwar 2013 के बाध्यकारी सूत्रों के अनुसार):
+------------------------------------------------------------
+${schedTxt}
+------------------------------------------------------------
+5. परिसीमा व क्षेत्राधिकार: यह कि प्रस्तुत याचिका धारा 166(3) मोटर यान अधिनियम (यथासंशोधित) की विधिक अवधि के भीतर है तथा याचीगण के निवास / दुर्घटना स्थल के आधार पर इस माननीय अधिकरण को सुनवाई का पूर्ण क्षेत्राधिकार प्राप्त है।
+
+प्रार्थना:
+अतः माननीय अधिकरण से विनम्र प्रार्थना है कि याचीगण के पक्ष में विपक्षीगण के विरुद्ध संयुक्त एवं पृथक रूप से उपरोक्त सुप्रीम कोर्ट मानक तालिका के अनुसार न्यायसंगत प्रतिकर राशि मय धारा 171 के अंतर्गत दावा दाखिला तिथि से वास्तविक भुगतान तक 7.5% से 9% वार्षिक ब्याज व वाद व्यय सहित अवार्ड पारित करने की कृपा करें।
+
+दिनांक: ${todayHi}
+                                                     याचीगण / दावेदार
+द्वारा अधिवक्ता:
+${adv} (${getActiveFirmHi()})
+
+सत्यापन (VERIFICATION):
+मैं याची सत्यापित करता/करती हूँ कि उपरोक्त याचिका की धारा 1 से 5 के तथ्य मेरे निजी ज्ञान व प्राप्त विधिक परामर्श के आधार पर सत्य व सही हैं। आज दिनांक ${todayHi} को सत्यापित किया।
+                                                     याची`;
+  }
+}
+
+function printMactPetition() {
+  const txt = document.getElementById('mpPetitionPaper')?.textContent || '';
+  if (!txt) return;
+  const w = window.open('', '_blank');
+  if (!w) { window.print(); return; }
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>MACT Claim Petition</title><style>body{font-family:'Noto Serif Devanagari',Georgia,serif;padding:28px;line-height:1.7;white-space:pre-wrap;font-size:14px;color:#000;}</style></head><body>${escapeHtml(txt)}</body></html>`);
+  w.document.close();
+  setTimeout(() => w.print(), 250);
+}
+
+// ==================== 27C. 11-PRACTICE ADVOCATE PRO SUITE ENGINES (ALL TRIPLE-VERIFIED!) ====================
+function openPracticeSuiteModal(tabKey = 'criminal') {
+  hapticTap(10);
+  switchPracticeSuiteTab(tabKey);
+  openModal('practiceSuiteModal');
+}
+
+function switchPracticeSuiteTab(key) {
+  hapticTap(7);
+  ['criminal', 'civil', 'revenue', 'pocso', 'consumer', 'labour', 'family_dv', 'quick_hub'].forEach(k => {
+    document.getElementById('ps-pane-' + k)?.classList.toggle('active', k === key);
+  });
+  document.querySelectorAll('#practiceSuiteTabs .ps-tab-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-ps') === key));
+  if (key === 'revenue') renderRevMatrix();
+  if (key === 'family_dv') renderDvReliefs();
+  if (key === 'labour') { runLabourCalc(); runEcActCalc(); }
+}
+
+// 1. CRIMINAL: DEFAULT BAIL (BNSS 187(3) / CrPC 167(2) / NDPS 36A(4)) + NDPS QUANTITY TABLE
+function runCriminalBailCalc() {
+  const out = document.getElementById('crBailOut'); if (!out) return;
+  const remDt = document.getElementById('crRemandDate')?.value || '';
+  const lim = Number(document.getElementById('crBailLimit')?.value || 60);
+  if (!remDt) { out.innerHTML = '<div class="calc-info-box">प्रथम न्यायिक रिमांड तिथि भरें — ED v. Kapil Wadhawan (3-Judge SC 2023) के अनुसार सटीक 60/90/180वाँ दिन और डिफ़ॉल्ट बेल अधिकार तिथि तुरंत निकलेगी।</div>'; return; }
+  const today = todayStr(0);
+  // Kapil Wadhawan (SC 2023): First remand date = Day 1, so Nth day is addDays(remDt, lim - 1), and indefeasible right accrues on Day N+1 = addDays(remDt, lim)!
+  const lastCsDate = addDaysIso(remDt, lim - 1);
+  const bailRightDate = addDaysIso(remDt, lim);
+  const pcWindowEnd = lim === 60 ? addDaysIso(remDt, 39) : (lim === 90 ? addDaysIso(remDt, 59) : addDaysIso(remDt, 59));
+  const daysSpent = daysBetween(remDt, today) + 1;
+  const daysLeft = daysBetween(today, lastCsDate);
+
+  out.innerHTML = `<div class="${daysLeft < 0 ? 'calc-solution-box' : 'calc-ok-box'}">
+    • <b>अभिरक्षा में बीता समय (रिमांड दिवस शामिल कर):</b> <b>${Math.max(0, daysSpent)} दिन</b><br>
+    • <b>चार्जशीट दाखिल करने का अंतिम दिन (${lim}वाँ दिन — Kapil Wadhawan SC):</b> <b>${niceDate(lastCsDate)}</b><br>
+    • <b>डिफ़ॉल्ट बेल का अपरिहार्य अधिकार (${lim + 1}वाँ दिन):</b> <b style="color:${daysLeft < 0 ? '#15803D' : 'var(--primary)'}; font-size:0.96rem;">${niceDate(bailRightDate)}</b> ${daysLeft < 0 ? '<b>(✅ अधिकार उत्पन्न हो चुका — चार्जशीट न होने पर तुरंत अर्जी दाखिल करें!)</b>' : `(${daysLeft + 1} दिन शेष)`}<br>
+    • <b>BNSS धारा 187(2) पुलिस कस्टडी (कुल 15 दिन टुकड़ों में) अनुमत विंडो:</b> ${niceDate(remDt)} से <b>${niceDate(pcWindowEnd)}</b> तक (${lim === 60 ? 'प्रथम 40 दिन' : 'प्रथम 60 दिन'})।
+  </div>`;
+}
+
+const NDPS_TABLE = {
+  charas:     { name: 'चरस / हशीश', small: 100, comm: 1000 },
+  ganja:      { name: 'गांजा', small: 1000, comm: 20000 },
+  heroin:     { name: 'हेरोइन / स्मैक', small: 5, comm: 250 },
+  opium:      { name: 'अफीम', small: 25, comm: 2500 },
+  poppy:      { name: 'डोडा-पोस्त (Poppy Straw)', small: 1000, comm: 50000 },
+  cocaine:    { name: 'कोकीन', small: 2, comm: 100 },
+  tramadol:   { name: 'ट्रामाडोल', small: 5, comm: 250 },
+  alprazolam: { name: 'अल्प्राजोलम', small: 5, comm: 100 },
+  codeine:    { name: 'कोडीन / कफ सिरप', small: 10, comm: 1000 }
+};
+
+function runNdpsCalc() {
+  const out = document.getElementById('ndpsOut'); if (!out) return;
+  const sub = NDPS_TABLE[document.getElementById('ndpsSub')?.value || 'charas'];
+  const g = Number(document.getElementById('ndpsGrams')?.value || 0);
+  if (g <= 0) { out.innerHTML = `<div class="calc-info-box">${sub.name}: Small ≤ ${sub.small}g | Commercial ≥ ${sub.comm}g — बरामद भार (ग्राम में) भरें।</div>`; return; }
+
+  let cat = '', cls = 'calc-ok-box', bailRule = '', csDays = '60 दिन', punish = '';
+  if (g <= sub.small) {
+    cat = 'अल्प मात्रा (SMALL QUANTITY)';
+    punish = 'अधिकतम 1 वर्ष कठोर कारावास या ₹10,000 जुर्माना या दोनों';
+    bailRule = 'धारा 37 की कठोर शर्त लागू नहीं — सामान्य जमानत योग्य (गैर-कमर्शियल)';
+    csDays = '60 दिन (BNSS 187(3))';
+  } else if (g < sub.comm) {
+    cat = 'मध्यम मात्रा (INTERMEDIATE / NON-COMMERCIAL QUANTITY)';
+    punish = 'अधिकतम 10 वर्ष कठोर कारावास व ₹1 लाख तक जुर्माना';
+    bailRule = '✅ धारा 37 की दोहरी कठोर जमानत बाधा लागू नहीं होती! (ज़मानत बहस का सबसे बड़ा आधार)';
+    csDays = '60 दिन (यदि अधिकतम 10 वर्ष — Rakesh Kumar Paul SC अनुसार जाँचें)';
+  } else {
+    cat = 'वाणिज्यिक मात्रा (COMMERCIAL QUANTITY — गंभीर श्रेणी)';
+    cls = 'calc-warn-box';
+    punish = 'न्यूनतम 10 वर्ष से 20 वर्ष कठोर कारावास व ₹1–2 लाख जुर्माना';
+    bailRule = '⚠ धारा 37 की दोहरी कठोर शर्त लागू! बचाव आधार: धारा 50 व्यक्तिगत तलाशी उल्लंघन, धारा 52A मजिस्ट्रेट सैंपलिंग त्रुटि (Simarnjit Singh / Yusuf SC 2023), स्वतंत्र गवाह अभाव व धारा 42/43 उल्लंघन।';
+    csDays = '180 दिन (धारा 36A(4) NDPS)';
+  }
+  out.innerHTML = `<div class="${cls}">
+    <b>${sub.name} (${g} ग्राम) → ${cat}</b><br>
+    • <b>अधिसूचित सीमा:</b> Small ≤ ${sub.small}g | Intermediate: ${sub.small}g से अधिक व ${sub.comm}g से कम | Commercial ≥ ${sub.comm}g<br>
+    • <b>दंड सीमा:</b> ${punish}<br>
+    • <b>चार्जशीट सीमा:</b> ${csDays}<br>
+    • <b>जमानत स्थिति:</b> ${bailRule}
+  </div>`;
+}
+
+// 2. CIVIL: CPC DEADLINES
+function runCpcDeadlineCalc() {
+  const out = document.getElementById('cpcOut'); if (!out) return;
+  const kind = document.getElementById('cpcKind')?.value || 'ws_ord';
+  const base = document.getElementById('cpcBaseDate')?.value || '';
+  if (!base) { out.innerHTML = '<div class="calc-info-box">समन तामीला / आदेश / मृत्यु तिथि भरें — CPC व Limitation Act की सटीक समय-सीमा (अवकाश समायोजन सहित) तुरंत दिखेगी।</div>'; return; }
+  const today = todayStr(0);
+
+  if (kind === 'ws_ord') {
+    const d30 = adjustHolidayForward(addDaysIso(base, 30));
+    const d90 = adjustHolidayForward(addDaysIso(base, 90));
+    out.innerHTML = `<div class="calc-ok-box"><b>Order 8 Rule 1 CPC (सामान्य दीवानी वाद):</b><br>• <b>30 दिन मानक सीमा:</b> ${niceDate(d30.effIso)} ${d30.note}<br>• <b>90 दिन विस्तारित सीमा:</b> <b>${niceDate(d90.effIso)}</b> ${d90.note}<br>• <small>Kailash v. Nanhku (SC 2005): असाधारण कारणों पर हर्जाने सहित 90 दिन बाद भी स्वीकार किया जा सकता है।</small></div>`;
+  } else if (kind === 'ws_comm') {
+    const d30 = adjustHolidayForward(addDaysIso(base, 30));
+    const d120 = adjustHolidayForward(addDaysIso(base, 120));
+    const left = daysBetween(today, d120.effIso);
+    out.innerHTML = `<div class="${left < 0 ? 'calc-warn-box' : 'calc-ok-box'}"><b>Commercial Courts Act — Order 8 Rule 1 (कठोर अनिवार्य सीमा):</b><br>• <b>30 दिन मानक:</b> ${niceDate(d30.effIso)}<br>• <b>120 दिन अंतिम कठोर सीमा (SCG Contracts SC 2019):</b> <b>${niceDate(d120.effIso)}</b> (${left >= 0 ? `${left} दिन शेष` : `⛔ ${Math.abs(left)} दिन बीत चुके — अधिकार समाप्त!`})</div>`;
+  } else if (kind === 'lr_sub') {
+    const d90 = adjustHolidayForward(addDaysIso(base, 90));
+    const d150 = adjustHolidayForward(addDaysIso(base, 150));
+    out.innerHTML = `<div class="calc-ok-box"><b>Order 22 Rule 3/4 CPC (मृतक पक्षकार के वारिसों का प्रतिस्थापन):</b><br>• <b>प्रतिस्थापन आवेदन (90 दिन — Art. 120):</b> <b>${niceDate(d90.effIso)}</b> ${d90.note}<br>• <b>उपशमन निरस्तीकरण / Setting Aside Abatement (+60 दिन — Art. 121):</b> <b>${niceDate(d150.effIso)}</b> (उसके बाद Sec. 5 Limitation Act आवश्यक)।</div>`;
+  } else if (kind === 'exec') {
+    const y12 = adjustHolidayForward(addMonthsExactIso(base, 144));
+    out.innerHTML = `<div class="calc-ok-box"><b>डिक्री निष्पादन / इज़रा (Art. 136 Limitation Act — 12 वर्ष):</b><br>• अंतिम वैध तिथि: <b>${niceDate(y12.effIso)}</b> ${y12.note} (स्थायी निषेधाज्ञा डिक्री पर कोई परिसीमा लागू नहीं होती)।</div>`;
+  } else {
+    const daysMap = { inj_39: [30, 'Order 39 Rule 3A (अंतरिम स्टे निस्तारण)'], exparte: [30, 'Order 9 Rule 13 (Art. 123)'], appeal_dj: [30, 'प्रथम अपील — जिला जज (Art. 116(b))'], appeal_hc: [90, 'प्रथम अपील / रिविज़न — हाईकोर्ट (Art. 116(a)/131)'] };
+    const [dCnt, lbl] = daysMap[kind] || [30, 'CPC सीमा'];
+    const end = adjustHolidayForward(addDaysIso(base, dCnt));
+    const left = daysBetween(today, end.effIso);
+    out.innerHTML = `<div class="${left < 0 ? 'calc-warn-box' : 'calc-ok-box'}"><b>${lbl} (${dCnt} दिन):</b><br>• अंतिम वैध तिथि: <b>${niceDate(end.effIso)}</b> ${end.note} (${left >= 0 ? `${left} दिन शेष` : `${Math.abs(left)} दिन व्यतीत — Sec. 5 देरी क्षमा व Sec. 12 नकल समय छूट जाँचें`})।</div>`;
+  }
+}
+
+// 3. UP REVENUE CODE: KHATAUNI SHARE SPLITTER + MATRIX
+function runRevShareCalc() {
+  const out = document.getElementById('revShareOut'); if (!out) return;
+  const totHec = Number(document.getElementById('revTotalHec')?.value || 0);
+  const rawFrac = (document.getElementById('revShareFrac')?.value || '').trim();
+  if (totHec <= 0 || !rawFrac) { out.innerHTML = '<div class="calc-info-box">खतौनी का कुल रकबा (हेक्टेयर) व अंश (जैसे 1/3, 1/6, 2/5 या 0.25) भरें।</div>'; return; }
+  let frac = 0;
+  if (rawFrac.includes('/')) {
+    const [n, d] = rawFrac.split('/').map(Number);
+    if (n > 0 && d > 0) frac = n / d;
+  } else {
+    frac = Number(rawFrac);
+  }
+  if (!Number.isFinite(frac) || frac <= 0 || frac > 1) {
+    out.innerHTML = '<div class="calc-warn-box"><b>⛔ अमान्य अंश:</b> अंश 0 से बड़ा और 1 के बराबर या कम होना चाहिए (जैसे 1/2, 1/3, 2/5, 0.25)।</div>';
+    return;
+  }
+  const shareHec = totHec * frac;
+  const shareSqm = shareHec * 10000;
+  const c = getUpLandCfg();
+  const kB = shareSqm / Number(c.kacchaSqm);
+  const sqyd = shareSqm / 0.83612736, sqft = shareSqm / 0.09290304;
+  out.innerHTML = `<div class="calc-ok-box">
+    <b>अंश (${escapeHtml(rawFrac)} = ${(frac * 100).toFixed(2)}%) का सटीक रकबा (${escapeHtml(c.district)}):</b><br>
+    • <b>हेक्टेयर:</b> <b>${shareHec.toFixed(4)} हे.</b> (शेष रकबा: ${(totHec - shareHec).toFixed(4)} हे.)<br>
+    • <b>कच्चा बीघा:</b> <b>${kB.toFixed(3)}</b> (${formatBighaDetail(kB, c.biswaPerBigha, c.biswansiPerBiswa)})<br>
+    • <b>वर्ग गज:</b> ${sqyd.toFixed(2)} गज² | <b>वर्ग फुट:</b> ${sqft.toFixed(2)} ft² | <b>वर्ग मीटर:</b> ${shareSqm.toFixed(2)} m²
+  </div>`;
+}
+
+function renderRevMatrix() {
+  const box = document.getElementById('revMatrixBox'); if (!box) return;
+  const rows = [
+    ['धारा 24', 'मेड़बंदी / सीमांकन', 'SDM', '3 माह', 'आयुक्त (30 दिन)'],
+    ['धारा 33/34/35', 'वरासत व दाखिल-खारिज', 'तहसीलदार', '45 / 90 दिन', 'SDM (30 दिन)'],
+    ['धारा 38', 'खतौनी / नक्शा दुरुस्ती', 'SDM / कलेक्टर', '45 दिन', 'आयुक्त (30 दिन)'],
+    ['धारा 67', 'ग्राम सभा भूमि बेदखली', 'तहसीलदार', '90 दिन', 'कलेक्टर (30 दिन)'],
+    ['धारा 80', 'कृषि से अकृषि घोषणा', 'SDM', '45 कार्यदिवस', 'कलेक्टर / आयुक्त'],
+    ['धारा 116', 'सह-खातेदार बँटवारा (कुर्रा)', 'SDM', '6 माह', 'आयुक्त (30 दिन)'],
+    ['धारा 144', 'भूमिधरी घोषणात्मक वाद', 'SDM', '—', 'आयुक्त (30 दिन)'],
+    ['धारा 208 / 210', 'द्वितीय अपील / निगरानी', 'राजस्व परिषद / आयुक्त', '—', '90 दिन / 60 दिन']
+  ];
+  box.innerHTML = rows.map(r => `<div style="padding:5px 0; border-bottom:1px dashed var(--border);"><b>${r[0]} (${r[1]}):</b> न्यायालय: <b>${r[2]}</b> • लक्ष्य: ${r[3]} • अपील: <b>${r[4]}</b></div>`).join('');
+}
+
+// 4. POCSO ACT 2012 & JJ ACT 2015 AGE CALCULATOR
+function runPocsoCalc() {
+  const out = document.getElementById('pocsoOut'); if (!out) return;
+  const dob = document.getElementById('pocsoDob')?.value || '';
+  const inc = document.getElementById('pocsoIncDate')?.value || '';
+  if (!dob || !inc) { out.innerHTML = '<div class="calc-info-box">जन्मतिथि (Sec. 94 JJ Act प्रमाणित) व घटना की तिथि भरें — सटीक आयु व POCSO/JJ Act श्रेणी तुरंत दिखेगी।</div>'; return; }
+  if (inc < dob) { out.innerHTML = '<div class="calc-warn-box"><b>⛔ अमान्य तिथि:</b> घटना की तिथि जन्मतिथि से पहले नहीं हो सकती।</div>'; return; }
+
+  const d1 = parseLocalDate(dob), d2 = parseLocalDate(inc);
+  let y = d2.getFullYear() - d1.getFullYear(), m = d2.getMonth() - d1.getMonth(), d = d2.getDate() - d1.getDate();
+  if (d < 0) { m--; d += new Date(d2.getFullYear(), d2.getMonth(), 0).getDate(); }
+  if (m < 0) { y--; m += 12; }
+
+  let verdict = '', cls = 'calc-ok-box';
+  if (y < 12) {
+    cls = 'calc-warn-box';
+    verdict = '<b>श्रेणी: 12 वर्ष से कम आयु (Aggravated Offence — Sec. 5(m)/6 व Sec. 9(m)/10 POCSO):</b> अत्यंत गंभीर श्रेणी — Sec. 6 में न्यूनतम 20 वर्ष से शेष जीवन कारावास या मृत्युदंड।';
+  } else if (y < 16) {
+    verdict = '<b>श्रेणी: 12 से 16 वर्ष (Child under POCSO + Sec. 4(2) कठोर दंड):</b> Sec. 4(2) में 16 वर्ष से कम होने पर न्यूनतम 20 वर्ष से आजीवन कारावास। यदि अभियुक्त की आयु <16 है तो केस Juvenile Justice Board में ही चलेगा।';
+  } else if (y < 18) {
+    verdict = '<b>श्रेणी: 16 से 18 वर्ष (Child under POCSO Act):</b> पीड़िता पर POCSO लागू। यदि अभियुक्त 16–18 वर्ष का है और अपराध जघन्य (7+ वर्ष) है, तो JJB धारा 15 JJ Act में Preliminary Assessment कर चिल्ड्रन कोर्ट भेज सकता है।';
+  } else {
+    cls = 'calc-solution-box';
+    verdict = '<b>✅ 18 वर्ष या अधिक आयु (वयस्क — Adult):</b> घटना के दिन व्यक्ति 18 वर्ष से अधिक था — <b>POCSO Act, 2012 लागू नहीं होता!</b> (यदि अभियुक्त है तो सामान्य सत्र/मजिस्ट्रेट कोर्ट; यदि पीड़िता है तो केवल BNS प्रावधान लागू)।';
+  }
+  out.innerHTML = `<div class="${cls}"><b>घटना तिथि (${niceDate(inc)}) पर सटीक आयु: ${y} वर्ष, ${m} माह, ${d} दिन</b><br>${verdict}<br><small>समय-सीमा: Sec. 35(1) बयान 30 दिन में • Sec. 35(2) ट्रायल 1 वर्ष में • Sec. 94 JJ Act दस्तावेज़ प्राथमिकता अनिवार्य।</small></div>`;
+}
+
+// 5. CONSUMER PROTECTION ACT 2019 (2021 REVISED PECUNIARY RULES)
+function runCpaCalc() {
+  const out = document.getElementById('cpaOut'); if (!out) return;
+  const paid = Number(document.getElementById('cpaPaidAmt')?.value || 0);
+  const dt = document.getElementById('cpaDate')?.value || '';
+  const aw = Math.max(0, Number(document.getElementById('cpaAwardAmt')?.value || 0));
+  if (paid <= 0 && !dt) { out.innerHTML = '<div class="calc-info-box">वास्तव में भुगतान की गई राशि (Paid Consideration ₹) भरें — 30.12.2021 के संशोधित नियम अनुसार सटीक आयोग (DCDRC/SCDRC/NCDRC) दिखेगा।</div>'; return; }
+
+  let forum = '', appealTo = '', appealDays = 45;
+  if (paid <= 5000000) { forum = 'जिला उपभोक्ता आयोग (District Commission — DCDRC Muzaffarnagar) [₹50 लाख तक]'; appealTo = 'राज्य आयोग (UPSCDRC लखनऊ)'; appealDays = 45; }
+  else if (paid <= 20000000) { forum = 'राज्य उपभोक्ता आयोग (State Commission — UPSCDRC लखनऊ) [₹50 लाख से ₹2 करोड़]'; appealTo = 'राष्ट्रीय आयोग (NCDRC नई दिल्ली)'; appealDays = 30; }
+  else { forum = 'राष्ट्रीय उपभोक्ता आयोग (National Commission — NCDRC नई दिल्ली) [₹2 करोड़ से अधिक]'; appealTo = 'माननीय सर्वोच्च न्यायालय (Supreme Court)'; appealDays = 30; }
+
+  let dtHtml = '';
+  if (dt) {
+    const lim2Yr = adjustHolidayForward(addMonthsExactIso(dt, 24));
+    const appEnd = adjustHolidayForward(addDaysIso(dt, appealDays));
+    const ws45 = adjustHolidayForward(addDaysIso(dt, 45));
+    dtHtml = `<br>• <b>परिवाद दाखिल करने की अंतिम तिथि (2 वर्ष — Sec. 69 CPA):</b> <b>${niceDate(lim2Yr.effIso)}</b> ${lim2Yr.note}<br>• <b>अपील की अंतिम तिथि (${appealDays} दिन → ${appealTo}):</b> <b>${niceDate(appEnd.effIso)}</b> ${appEnd.note}<br>• <b>विपक्षी लिखित कथन (WS) कठोर 45-दिन सीमा (Hilli Cold Storage 5-Judge SC):</b> <b>${niceDate(ws45.effIso)}</b> (इसके बाद देरी माफ नहीं!)`;
+  }
+  const dep50 = aw > 0 ? `<br>• <b>अपील हेतु 50% अनिवार्य पूर्व-जमा (Statutory Pre-Deposit):</b> <b style="color:var(--danger);">₹${Math.round(aw * 0.5).toLocaleString('en-IN')}</b>` : '';
+
+  out.innerHTML = `<div class="calc-ok-box">
+    <b>सक्षम उपभोक्ता फोरम (Paid Consideration ₹${paid.toLocaleString('en-IN')} पर):</b><br>
+    <b style="color:var(--primary);">${forum}</b>${dtHtml}${dep50}
+  </div>`;
+}
+
+// 6. LABOUR LAWS: GRATUITY (1972) + RETRENCHMENT (25F / 6N UP) + EC ACT 1923 (EXACT SCHEDULE IV TABLE)
+function runLabourCalc() {
+  const out = document.getElementById('labOut'); if (!out) return;
+  const sal = Number(document.getElementById('labSalary')?.value || 0);
+  const yrs = Math.max(0, Number(document.getElementById('labYears')?.value || 0));
+  const mos = Math.min(11, Math.max(0, Number(document.getElementById('labMonths')?.value || 0)));
+  if (sal <= 0) { out.innerHTML = '<div class="calc-info-box">अंतिम मासिक वेतन (Basic + DA) व सेवा अवधि भरें।</div>'; return; }
+
+  const effYrs = mos > 6 ? (yrs + 1) : yrs;
+  const eligible = (yrs >= 5) || (yrs === 4 && mos >= 7); // 4 yrs 240 days rule note
+  const rawGrat = Math.round((15 * sal * effYrs) / 26);
+  const cappedGrat = Math.min(2000000, rawGrat);
+  const retrenchComp = Math.round((sal / 2) * effYrs); // 15 days avg pay per completed year (or >6m)
+  const noticePay = Math.round(sal);
+
+  out.innerHTML = `<div class="calc-ok-box">
+    <b>गणना योग्य सेवा वर्ष: ${effYrs} वर्ष</b> (${yrs} वर्ष ${mos} माह — 6 माह से अधिक होने पर अगला पूर्ण वर्ष)<br>
+    • <b>ग्रेच्युटी (Payment of Gratuity Act Sec. 4 — 15×वेतन×वर्ष÷26):</b> <b style="color:#15803D;">₹${cappedGrat.toLocaleString('en-IN')}</b> ${rawGrat > 2000000 ? `(वैधानिक ₹20 लाख सीमा लागू; वास्तविक सूत्र से ₹${rawGrat.toLocaleString('en-IN')})` : ''} ${!eligible ? '<br><span style="color:#B91C1C; font-weight:800;">⚠ नोट: सामान्य ग्रेच्युटी हेतु 5 वर्ष सेवा आवश्यक है (मृत्यु या विकलांगता में 5 वर्ष की शर्त लागू नहीं होती)।</span>' : ''}<br>
+    • <b>छँटनी मुआवज़ा (Sec. 25F ID Act / Sec. 6N UP):</b> <b>₹${retrenchComp.toLocaleString('en-IN')}</b> + 1 माह नोटिस वेतन <b>₹${noticePay.toLocaleString('en-IN')}</b> = <b>₹${(retrenchComp + noticePay).toLocaleString('en-IN')}</b>
+  </div>`;
+}
+
+// Exact Statutory Schedule IV Age Factors (Employees' Compensation Act, 1923 — Ages 16 to 65+)
+const EC_SCHEDULE_IV = {
+  16:228.54,17:227.49,18:226.38,19:225.22,20:224.00,21:222.71,22:221.37,23:219.95,24:218.47,25:216.91,
+  26:215.28,27:213.57,28:211.79,29:209.92,30:207.98,31:205.95,32:203.85,33:201.66,34:199.40,35:197.06,
+  36:194.64,37:192.14,38:189.56,39:186.90,40:184.17,41:181.37,42:178.49,43:175.54,44:172.52,45:169.44,
+  46:166.29,47:163.07,48:159.80,49:156.47,50:153.09,51:149.67,52:146.20,53:142.68,54:139.13,55:135.56,
+  56:131.95,57:128.33,58:124.70,59:121.05,60:117.41,61:113.77,62:110.14,63:106.52,64:102.93,65:99.37
+};
+
+function runEcActCalc() {
+  const out = document.getElementById('ecOut'); if (!out) return;
+  const age = Math.min(65, Math.max(16, Math.round(Number(document.getElementById('ecAge')?.value || 35))));
+  const wageRaw = Number(document.getElementById('ecWage')?.value || 15000);
+  const kind = document.getElementById('ecKind')?.value || 'death';
+  if (wageRaw <= 0) { out.innerHTML = ''; return; }
+  const factor = EC_SCHEDULE_IV[age] || 197.06;
+  const pct = kind === 'death' ? 0.50 : 0.60;
+  const minFloor = kind === 'death' ? 120000 : 140000;
+  const effWage = Math.min(15000, wageRaw); // Central Govt Notification S.O. 71(E) dt. 03.01.2020 ceiling ₹15,000
+  const compCapped = Math.max(minFloor, Math.round(effWage * pct * factor));
+  const compActual = Math.max(minFloor, Math.round(wageRaw * pct * factor));
+  const funeral = kind === 'death' ? 5000 : 0;
+
+  out.innerHTML = `<div class="calc-ok-box">
+    <b>Schedule IV Age Factor (आयु ${age} वर्ष): ${factor}</b> | दर: ${kind === 'death' ? '50% (मृत्यु)' : '60% (स्थायी पूर्ण विकलांगता)'}<br>
+    • <b>वैधानिक वेतन सीमा (₹15,000 अधिसूचना 2020) पर मुआवज़ा:</b> <b style="color:#15803D;">₹${compCapped.toLocaleString('en-IN')}</b>${funeral ? ' + ₹5,000 अंत्येष्टि = <b>₹' + (compCapped + funeral).toLocaleString('en-IN') + '</b>' : ''}<br>
+    ${wageRaw > 15000 ? `• <small>वास्तविक वेतन ₹${wageRaw.toLocaleString('en-IN')} पर (यदि सीमा लागू न हो): ₹${compActual.toLocaleString('en-IN')}</small><br>` : ''}
+    • <small>धारा 4A: 1 माह में भुगतान न करने पर <b>12% वार्षिक ब्याज</b> व <b>50% तक अतिरिक्त पेनल्टी</b> का अधिकार।</small>
+  </div>`;
+}
+
+// 7. FAMILY COURT (HMA 1955) & DOMESTIC VIOLENCE (PWDVA 2005)
+function runFamilyHmaCalc() {
+  const out = document.getElementById('hmaOut'); if (!out) return;
+  const mar = document.getElementById('hmaMarDate')?.value || '';
+  const sep = document.getElementById('hmaSepDate')?.value || '';
+  const fm = document.getElementById('hmaFirstMotion')?.value || '';
+  const ord = document.getElementById('hmaOrderDate')?.value || '';
+  const today = todayStr(0);
+  const lines = [];
+
+  if (mar) {
+    const yr1 = addMonthsExactIso(mar, 12);
+    lines.push(`• <b>धारा 14 HMA (विवाह के 1 वर्ष बाद सामान्य तलाक पात्रता):</b> <b>${niceDate(yr1)}</b> ${today < yr1 ? '(अभी 1 वर्ष पूर्ण नहीं — असाधारण कष्ट/दुराचार पर धारा 14 परंतुक अनुमति आवश्यक)' : '(✔ 1 वर्ष पूर्ण)'}`);
+  }
+  if (sep) {
+    const sep1Yr = addMonthsExactIso(sep, 12);
+    const sep18M = addMonthsExactIso(sep, 18);
+    lines.push(`• <b>धारा 13B(1) आपसी सहमति तलाक (1 वर्ष पृथक निवास पूर्ण):</b> <b>${niceDate(sep1Yr)}</b> ${today < sep1Yr ? '(अभी 1 वर्ष अलग रहना पूरा नहीं हुआ)' : '(✔ 13B दाखिल करने योग्य)'}`);
+    lines.push(`• <b>Amardeep Singh (SC 2017) 6-माह Cooling-Off माफ़ी पात्रता (18 माह पृथक):</b> <b>${niceDate(sep18M)}</b> ${today >= sep18M ? '(✔ 6 माह प्रतीक्षा माफी अर्जी हेतु मजबूत आधार!)' : ''}`);
+  }
+  if (fm) {
+    const m6 = addMonthsExactIso(fm, 6);
+    const m18 = addMonthsExactIso(fm, 18);
+    lines.push(`• <b>धारा 13B(2) द्वितीय प्रस्ताव विंडो (First Motion से 6 से 18 माह):</b> <b>${niceDate(m6)}</b> से <b>${niceDate(m18)}</b> तक।`);
+  }
+  if (ord) {
+    const app30 = adjustHolidayForward(addDaysIso(ord, 30));
+    const app90 = adjustHolidayForward(addDaysIso(ord, 90));
+    lines.push(`• <b>अपील मियाद (Family Courts Act Sec. 19(3) — सुरक्षित 30 दिन):</b> <b style="color:var(--danger);">${niceDate(app30.effIso)}</b> | HMA Sec. 28 (90 दिन): ${niceDate(app90.effIso)}`);
+  }
+  out.innerHTML = lines.length
+    ? `<div class="calc-ok-box">${lines.join('<br>')}</div>`
+    : '<div class="calc-info-box">विवाह तिथि, अलग रहने की तिथि, 13B प्रथम प्रस्ताव या आदेश तिथि भरें — सभी HMA व Family Court समय-सीमाएँ स्वतः निकलेंगी।</div>';
+}
+
+function renderDvReliefs() {
+  const box = document.getElementById('dvReliefBox'); if (!box) return;
+  const items = [
+    ['धारा 12 PWDVA', 'मजिस्ट्रेट के समक्ष मुख्य घरेलू हिंसा परिवाद (DIR — Domestic Incident Report पर विचार)'],
+    ['धारा 18 (Protection Order)', 'हिंसा, उत्पीड़न, कार्यस्थल पर बाधा व संपत्ति/स्त्रीधन व्ययन पर तत्काल रोक'],
+    ['धारा 19 (Residence Order)', 'साझा गृहस्थी (Shared Household — Satish Chander Ahuja SC 2020) में निवास अधिकार या किराया'],
+    ['धारा 20 (Monetary Relief)', 'भरण-पोषण, चिकित्सा व्यय व आय हानि हेतु मासिक/एकमुश्त आर्थिक सहायता'],
+    ['धारा 21 (Custody Order)', 'संतान की अस्थायी अभिरक्षा व भेंट अधिकार (Visitation Rights)'],
+    ['धारा 22 (Compensation)', 'मानसिक व भावनात्मक आघात हेतु अतिरिक्त प्रतिकर / क्षतिपूर्ति'],
+    ['धारा 23 (Interim Ex-Parte)', 'शपथ-पत्र के आधार पर प्रथम तिथि पर ही अंतरिम / एकपक्षीय सुरक्षा व भरण-पोषण आदेश'],
+    ['धारा 29 व 31', 'सत्र न्यायालय में अपील <b>30 दिन</b> (Sec. 29) | संरक्षण आदेश के उल्लंघन पर <b>1 वर्ष कारावास या ₹20,000 जुर्माना</b> (संज्ञेय व अजमानती अपराध — Sec. 31–32)']
+  ];
+  box.innerHTML = items.map(([k, v]) => `<div style="padding:5px 0; border-bottom:1px dashed var(--border);"><b>${k}:</b> ${v}</div>`).join('');
 }
 
 function bootAsrSmartJunior() {
