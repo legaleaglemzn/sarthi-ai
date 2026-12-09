@@ -4634,3 +4634,183 @@ header, nav {
   body.printing-fee-receipt #feeReceiptModal { position: static !important; background: #FFFFFF !important; display: block !important; }
   body.printing-fee-receipt .receipt-no-print { display: none !important; }
 }
+
+
+/* ==================== v55 SUPREME LEGAL DECISION & SOLUTION ENGINE STYLES ==================== */
+.calc-step-box {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 13px;
+  padding: 10px 11px;
+  margin-bottom: 9px;
+  transition: opacity 0.18s ease, border-color 0.18s ease;
+}
+.calc-step-box.is-valid {
+  border-color: #22C55E;
+  border-left: 4px solid #16A34A;
+}
+.calc-step-box.is-error {
+  border-color: #EF4444;
+  border-left: 4px solid #DC2626;
+  background: #FFF7F7;
+}
+.calc-step-box.is-paused {
+  opacity: 0.58;
+  border: 1.5px dashed #DC2626;
+  background: #F8FAFC;
+  position: relative;
+}
+.calc-step-box.is-paused input,
+.calc-step-box.is-paused select {
+  background: #E2E8F0 !important;
+  color: #64748B !important;
+  cursor: not-allowed !important;
+}
+.calc-step-hdr {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+.calc-step-num {
+  font-size: 0.80rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+.calc-pause-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: #FEE2E2;
+  color: #991B1B;
+  border: 1px solid #FCA5A5;
+  font-size: 0.69rem;
+  font-weight: 800;
+}
+.calc-field-disabled {
+  opacity: 0.50;
+  pointer-events: none;
+}
+.calc-field-disabled input,
+.calc-field-disabled select {
+  background: #E2E8F0 !important;
+  color: #64748B !important;
+}
+.calc-lock-note {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #9A3412;
+  background: #FFEDD5;
+  border: 1px solid #FDBA74;
+  border-radius: 8px;
+  padding: 4px 8px;
+  margin-bottom: 7px;
+}
+.calc-solution-box {
+  background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+  border: 1.8px solid #D97706;
+  border-left: 5px solid #B45309;
+  border-radius: 13px;
+  padding: 11px 12px;
+  margin-top: 9px;
+  color: #78350F;
+  font-size: 0.82rem;
+  line-height: 1.56;
+}
+.law-cite-rail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 9px;
+}
+.law-cite-pill {
+  border: 1.3px solid var(--primary);
+  background: #EFF6FF;
+  color: #1E3A8A;
+  border-radius: 99px;
+  padding: 3px 9px;
+  font-size: 0.70rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.law-cite-pill:active { transform: scale(0.95); }
+.law-cite-pill .ex-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #FFFFFF;
+  font-size: 0.66rem;
+  font-weight: 900;
+}
+.calc-formula-strip {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #F8FAFC;
+  border: 1px dashed var(--border-strong);
+  font-size: 0.76rem;
+  color: #334155;
+  line-height: 1.5;
+}
+.calc-section-card .btn-sm {
+  white-space: normal !important;
+  line-height: 1.25 !important;
+  min-height: 36px !important;
+  padding: 6px 10px !important;
+}
+.land-mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin-bottom: 8px;
+}
+.land-mode-btn {
+  border: 1.4px solid var(--border-strong);
+  background: #F8FAFC;
+  color: var(--text-strong);
+  border-radius: 10px;
+  padding: 6px 4px;
+  font-size: 0.71rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: center;
+  line-height: 1.22;
+}
+.land-mode-btn.active {
+  background: var(--primary);
+  color: #FFFFFF;
+  border-color: var(--primary);
+}
+.saved-dist-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+.saved-dist-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1.3px solid var(--border-strong);
+  background: #FFFFFF;
+  color: var(--text-strong);
+  border-radius: 99px;
+  padding: 3px 9px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.saved-dist-chip.active {
+  background: var(--primary);
+  color: #FFFFFF;
+  border-color: var(--primary);
+}

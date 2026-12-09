@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Gotu&family=Hind:wght@500;600;700&family=Khand:wght@600;700&family=Laila:wght@500;600;700&family=Lora:wght@500;600;700&family=Mukta:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&family=Rozha+One&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=54" />
+<link rel="stylesheet" href="style.css?v=55" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -506,217 +506,396 @@
     <div class="card" id="legalCalcHubCard" style="margin-top:0;">
       <div class="card-head" style="margin-bottom:8px;">
         <div>
-          <h2 style="margin-bottom:2px;">🧮 विशेष कानूनी कैलकुलेटर हब (100% विधि-सम्मत व ऑफलाइन)</h2>
-          <div style="font-size:0.77rem; color:var(--muted); font-weight:700;">हर कैलकुलेटर अपने अलग टैब में — शून्य उलझन, सटीक कानूनी गाइडलाइन सहित</div>
+          <h2 style="margin-bottom:2px;">⚖️ सुप्रीम विधिक गणना व समाधान इंजन (Supreme Court Grade)</h2>
+          <div style="font-size:0.77rem; color:var(--muted); font-weight:700;">केवल कैलकुलेटर नहीं — हर चरण पर विधिक जाँच, ऑटो-पॉज़, कानून का (!) हवाला और व्यावहारिक कानूनी समाधान</div>
         </div>
       </div>
 
       <div class="calc-hub-tabs" id="legalCalcHubTabs">
         <button type="button" class="calc-hub-btn active" data-calc="ni138" onclick="switchLegalCalcTab('ni138')">⚖️ 138 NI Act<br><small>चेक बाउंस</small></button>
-        <button type="button" class="calc-hub-btn" data-calc="upland" onclick="switchLegalCalcTab('upland')">🌾 यूपी रकबा<br><small>व स्टाम्प</small></button>
-        <button type="button" class="calc-hub-btn" data-calc="mact" onclick="switchLegalCalcTab('mact')">🚗 MACT क्लेम<br><small>मुआवज़ा</small></button>
+        <button type="button" class="calc-hub-btn" data-calc="upland" onclick="switchLegalCalcTab('upland')">🌾 यूपी रकबा<br><small>व ₹5000 स्टाम्प</small></button>
+        <button type="button" class="calc-hub-btn" data-calc="mact" onclick="switchLegalCalcTab('mact')">🚗 MACT क्लेम<br><small>SC मुआवज़ा</small></button>
         <button type="button" class="calc-hub-btn" data-calc="maint144" onclick="switchLegalCalcTab('maint144')">👨‍👩‍👧 144 / 125<br><small>भरण-पोषण</small></button>
         <button type="button" class="calc-hub-btn" data-calc="general" onclick="switchLegalCalcTab('general')">📅 परिसीमा<br><small>आयु / ब्याज</small></button>
       </div>
 
+      <!-- ==================== PANE 1: SECTION 138 NI ACT STAGE-GATED LEGAL DECISION & SOLUTION ENGINE ==================== -->
       <div class="calc-sub-pane active" id="calc-pane-ni138">
         <div class="calc-section-card">
           <div class="calc-section-hdr">
-            <b style="color:var(--primary); font-size:0.92rem;">⚖️ धारा 138 NI Act (चेक बाउंस) ऑटो टाइमलाइन</b>
-            <button type="button" class="help-tip-btn" onclick="showFeatureHelp('calc_ni138')" title="कानूनी नियम पढ़ें">!</button>
+            <b style="color:var(--primary); font-size:0.93rem;">⚖️ धारा 138 NI Act — चरणबद्ध विधिक जाँच व समाधान</b>
+            <button type="button" class="help-tip-btn" onclick="showFeatureHelp('calc_ni138')" title="पूरा कानून पढ़ें">!</button>
           </div>
-          <div class="row">
-            <div><label>1. चेक की तिथि (Cheque Date)</label><input type="date" id="niChequeDate" oninput="runNi138Calc()" /></div>
-            <div><label>2. बैंक रिटर्न मेमो प्राप्ति तिथि (Memo Date) *</label><input type="date" id="niMemoDate" oninput="runNi138Calc()" /></div>
+          <div class="law-cite-rail">
+            <button type="button" class="law-cite-pill" onclick="showFeatureHelp('ni_rule_validity')"><span class="ex-dot">!</span> 3 माह वैधता (SC)</button>
+            <button type="button" class="law-cite-pill" onclick="showFeatureHelp('ni_rule_notice')"><span class="ex-dot">!</span> 30 दिन नोटिस + छुट्टी नियम</button>
+            <button type="button" class="law-cite-pill" onclick="showFeatureHelp('ni_rule_represent')"><span class="ex-dot">!</span> नोटिस चूक का समाधान (MSR Leathers)</button>
+            <button type="button" class="law-cite-pill" onclick="showFeatureHelp('ni_rule_complaint')"><span class="ex-dot">!</span> 15 दिन + 1 माह परिवाद (Econ Antri)</button>
           </div>
-          <div class="row">
-            <div><label>3. कानूनी नोटिस भेजने की तिथि (Dispatch)</label><input type="date" id="niNoticeSentDate" oninput="runNi138Calc()" /></div>
-            <div><label>4. अभियुक्त को नोटिस तामीला/प्राप्ति तिथि (Service)</label><input type="date" id="niNoticeRecvDate" oninput="runNi138Calc()" /></div>
+
+          <div class="calc-step-box" id="niStep1Box">
+            <div class="calc-step-hdr">
+              <span class="calc-step-num">चरण 1: चेक की तारीख (Cheque Date)</span>
+              <span id="niStep1Status" style="font-size:0.72rem; font-weight:800;"></span>
+            </div>
+            <input type="date" id="niChequeDate" oninput="runNi138Calc()" style="margin-bottom:2px;" />
+            <div style="font-size:0.72rem; color:var(--muted);">चेक पर लिखी तारीख भरें — इसी से 3 माह की बैंक वैधता तय होती है।</div>
           </div>
+
+          <div class="calc-step-box" id="niStep2Box">
+            <div class="calc-step-hdr">
+              <span class="calc-step-num">चरण 2: बैंक रिटर्न मेमो मिलने की तारीख (Return Memo Receipt) *</span>
+              <span id="niStep2Status" style="font-size:0.72rem; font-weight:800;"></span>
+            </div>
+            <input type="date" id="niMemoDate" oninput="runNi138Calc()" style="margin-bottom:2px;" />
+            <div style="font-size:0.72rem; color:var(--muted);">जिस दिन बैंक से चेक बाउंस की पर्ची (Memo) हाथ में मिली, वह तारीख भरें।</div>
+          </div>
+
+          <div class="calc-step-box" id="niStep3Box">
+            <div class="calc-step-hdr">
+              <span class="calc-step-num">चरण 3: कानूनी नोटिस भेजने की तारीख (Notice Dispatch Date)</span>
+              <span id="niStep3Status" style="font-size:0.72rem; font-weight:800;"></span>
+            </div>
+            <input type="date" id="niNoticeSentDate" oninput="runNi138Calc()" style="margin-bottom:2px;" />
+            <div id="niStep3Hint" style="font-size:0.72rem; color:var(--muted);">रिटर्न मेमो से 30 दिन के भीतर रजिस्टर्ड डाक से नोटिस भेजना अनिवार्य है (देरी माफ नहीं होती)।</div>
+          </div>
+
+          <div class="calc-step-box" id="niStep4Box">
+            <div class="calc-step-hdr">
+              <span class="calc-step-num">चरण 4: विपक्षी को नोटिस मिलने / अस्वीकार होने की तारीख (Service Date)</span>
+              <span id="niStep4Status" style="font-size:0.72rem; font-weight:800;"></span>
+            </div>
+            <input type="date" id="niNoticeRecvDate" oninput="runNi138Calc()" style="margin-bottom:2px;" />
+            <div id="niStep4Hint" style="font-size:0.72rem; color:var(--muted);">डाक ट्रैकिंग से नोटिस तामील / Refused / Unclaimed (C.C. Alavi Haji SC) होने की तारीख भरें।</div>
+          </div>
+
           <div id="ni138Out"></div>
-          <div class="row" style="margin-top:8px; gap:6px;">
-            <button type="button" class="btn btn-soft btn-sm" onclick="copyLegalCalcSummary('ni138')">📋 टाइमलाइन कॉपी</button>
+          <div class="row" style="margin-top:9px; gap:7px;">
+            <button type="button" class="btn btn-soft btn-sm" onclick="copyLegalCalcSummary('ni138')">📋 संपूर्ण रिपोर्ट कॉपी</button>
             <button type="button" class="btn btn-wa btn-sm" onclick="shareLegalCalcWA('ni138')">📲 WhatsApp शेयर</button>
           </div>
         </div>
       </div>
 
+      <!-- ==================== PANE 2: 100% VISIBLE CUSTOMIZABLE UP REVENUE LAND + UP ₹5000+1% FAMILY GIFT / STAMP ==================== -->
       <div class="calc-sub-pane" id="calc-pane-upland">
         <div class="calc-section-card">
           <div class="calc-section-hdr">
-            <b style="color:var(--primary); font-size:0.92rem;">🌾 यूपी राजस्व भूमि (रकबा) व स्टाम्प-कोर्ट फीस कैलकुलेटर</b>
-            <div style="display:flex; gap:5px; align-items:center;">
-              <button type="button" class="btn btn-outline btn-sm" style="min-height:28px; padding:3px 9px; font-size:0.73rem;" onclick="toggleUpLandConfigBox()">⚙ जिला पैमाना सेट/बदलें</button>
-              <button type="button" class="help-tip-btn" onclick="showFeatureHelp('revenue_calc')" title="कैसे काम करता है?">!</button>
-            </div>
-          </div>
-          <div id="upLandActiveScaleBanner" style="font-size:0.76rem; font-weight:800; color:var(--ok-text); background:var(--ok-bg); padding:6px 10px; border-radius:9px; margin-bottom:9px;"></div>
-
-          <div id="upLandConfigPanel" style="display:none; background:#FFFFFF; border:1.5px solid var(--primary); border-radius:12px; padding:10px 11px; margin-bottom:10px;">
-            <b style="font-size:0.84rem; color:var(--primary); display:block; margin-bottom:6px;">⚙ अपने जिले का लोकल पैमाना एक बार फीड व सेव करें (100% कस्टम)</b>
-            <div class="chips" style="margin-top:0; margin-bottom:8px;">
-              <button type="button" class="chip" onclick="applyUpLandPreset('मुज़फ्फरनगर / जानसठ (पश्चिमी उ.प्र.)', 1008.33, 'sqyd', 3, 20, 20, 99)">मुज़फ्फरनगर (1008.33 गज)</button>
-              <button type="button" class="chip" onclick="applyUpLandPreset('मेरठ / सहारनपुर / शामली (मानक)', 843.09, 'sqm', 3, 20, 20, 99)">843.09 m² (मानक कच्चा)</button>
-              <button type="button" class="chip" onclick="applyUpLandPreset('पूर्वी उ.प्र. (मानक पक्का बीघा)', 3025, 'sqyd', 1, 20, 20, 99)">पूर्वी उ.प्र. (3025 गज)</button>
-            </div>
-            <div class="row">
-              <div><label>जिले / तहसील का नाम</label><input type="text" id="lcDistrictName" placeholder="जैसे: मुज़फ्फरनगर / जानसठ" /></div>
-              <div><label>1 कच्चा बीघा = (मान भरें)</label><input type="number" step="any" id="lcKacchaVal" placeholder="1008.33 या 843.09" /></div>
-            </div>
-            <div class="row">
-              <div>
-                <label>इकाई (Unit चुनें)</label>
-                <select id="lcKacchaUnit">
-                  <option value="sqyd">वर्ग गज (Sq. Yards)</option>
-                  <option value="sqm">वर्ग मीटर (Sq. Meters)</option>
-                  <option value="sqft">वर्ग फुट (Sq. Feet)</option>
-                  <option value="dismil">डिसमिल (Decimal)</option>
-                </select>
-              </div>
-              <div><label>1 पक्का बीघा = कितने कच्चे बीघे</label><input type="number" step="any" id="lcPuccaRatio" value="3" /></div>
-            </div>
-            <div class="row">
-              <div><label>1 बीघा = कितने बिस्वा</label><input type="number" id="lcBiswaPerBigha" value="20" /></div>
-              <div><label>1 बिस्वा = कितनी बिस्वांसी</label><input type="number" id="lcBiswansiPerBiswa" value="20" /></div>
-              <div><label>1 गट्ठा (इंच)</label><input type="number" step="any" id="lcGathaInches" value="99" /></div>
-            </div>
-            <div class="row" style="gap:6px;">
-              <button type="button" class="btn btn-primary btn-sm" onclick="saveUpLandConfig()">💾 पैमाना स्थायी सेव करें</button>
-              <button type="button" class="btn btn-soft btn-sm" onclick="toggleUpLandConfigBox(false)">बंद करें</button>
-            </div>
+            <b style="color:var(--primary); font-size:0.93rem;">🌾 यूपी रकबा (100% कस्टम) व उ.प्र. ₹5000+1% फैमिली सेटलमेंट / स्टाम्प</b>
+            <button type="button" class="help-tip-btn" onclick="showFeatureHelp('revenue_calc')" title="रकबा व यूपी स्टाम्प नियम पढ़ें">!</button>
           </div>
 
-          <div class="seg-bar" style="margin-bottom:9px;">
-            <button type="button" class="seg-btn active" id="upLandSubAreaBtn" onclick="switchUpLandSub('area')">📏 रकबा कन्वर्टर</button>
-            <button type="button" class="seg-btn" id="upLandSubStampBtn" onclick="switchUpLandSub('stamp')">🏛 कोर्ट फीस व बैनामा स्टाम्प</button>
+          <div class="seg-bar" style="margin-bottom:10px;">
+            <button type="button" class="seg-btn active" id="upLandSubAreaBtn" onclick="switchUpLandSub('area')">📏 कस्टम रकबा कन्वर्टर</button>
+            <button type="button" class="seg-btn" id="upLandSubStampBtn" onclick="switchUpLandSub('stamp')">🏛 उ.प्र. ₹5000+1% / बैनामा व खर्चे</button>
           </div>
 
+          <!-- SUB-PANE 2A: 100% VISIBLE CUSTOMIZABLE UP LAND CONVERTER -->
           <div id="upLandAreaPane">
-            <div class="row">
-              <div><label>रकबा / संख्या डालें</label><input type="number" step="any" id="upLandValInput" placeholder="जैसे: 0.45 या 5" oninput="runUpLandCalc()" /></div>
-              <div>
-                <label>इनपुट इकाई चुनें</label>
-                <select id="upLandUnitSelect" onchange="runUpLandCalc()">
-                  <option value="hectare">हेक्टेयर (खतौनी मानक)</option>
-                  <option value="kaccha_bigha">कच्चा बीघा</option>
-                  <option value="pucca_bigha">पक्का बीघा</option>
-                  <option value="biswa_k">बिस्वा (कच्चा)</option>
-                  <option value="biswa_p">बिस्वा (पक्का)</option>
-                  <option value="acre">एकड़ (Acre)</option>
-                  <option value="sqm">वर्ग मीटर (Sq. m)</option>
-                  <option value="sqyd">वर्ग गज (Sq. yd)</option>
-                  <option value="sqft">वर्ग फुट (Sq. ft)</option>
-                  <option value="dismil">डिसमिल (Decimal)</option>
-                  <option value="are">एयर (Are)</option>
-                </select>
+            <div id="upLandActiveScaleBanner" style="font-size:0.77rem; font-weight:800; color:#14532D; background:#DCFCE7; border:1.2px solid #86EFAC; padding:8px 10px; border-radius:10px; margin-bottom:8px; line-height:1.45;"></div>
+
+            <!-- SAVED DISTRICT PROFILES 1-TAP BAR -->
+            <div style="font-size:0.73rem; font-weight:800; color:var(--muted); margin-bottom:4px;">सेव किए गए जिले/तहसील पैमाने (1-टैप चुनें या नया बनाएँ):</div>
+            <div class="saved-dist-chips" id="savedDistrictChips"></div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
+              <button type="button" class="btn btn-primary btn-sm" style="flex:1;" id="toggleLandCfgBtn" onclick="toggleUpLandConfigBox()">⚙ अपना कच्चा बीघा / हेक्टेयर फॉर्मूला फीड या एडिट करें</button>
+            </div>
+
+            <!-- 100% TRANSPARENT MULTI-FORMULA CUSTOM SETUP PANEL (VISIBLE BY DEFAULT UNTIL SAVED!) -->
+            <div id="upLandConfigPanel" style="background:#FFFFFF; border:2px solid var(--primary); border-radius:13px; padding:11px 12px; margin-bottom:11px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:7px;">
+                <b style="font-size:0.84rem; color:var(--primary);">⚙ अपना लोकल पैमाना 1 बार फीड कर सेव करें (3 आसान तरीके)</b>
+                <button type="button" class="help-tip-btn" onclick="showFeatureHelp('land_formula_help')" title="पैमाना कैसे भरें?">!</button>
+              </div>
+              <div class="land-mode-tabs">
+                <button type="button" class="land-mode-btn active" id="lmBtnUnit" onclick="setLandFormulaMode('unit')">तरीका 1<br>कच्चा बीघा (गज/m²)</button>
+                <button type="button" class="land-mode-btn" id="lmBtnHec" onclick="setLandFormulaMode('per_hec')">तरीका 2<br>1 हेक्टेयर में बीघे</button>
+                <button type="button" class="land-mode-btn" id="lmBtnGatha" onclick="setLandFormulaMode('gatha')">तरीका 3<br>गट्ठा / जरीब से</button>
+              </div>
+
+              <div class="row">
+                <div><label>जिले / तहसील / गाँव का नाम</label><input type="text" id="lcDistrictName" placeholder="जैसे: जानसठ / मुज़फ्फरनगर" /></div>
+              </div>
+
+              <!-- Mode 1: Direct Area of 1 Kaccha Bigha -->
+              <div id="lmPaneUnit">
+                <div class="row">
+                  <div><label>1 कच्चा बीघा बराबर कितना? (संख्या भरें)</label><input type="number" step="any" id="lcKacchaVal" placeholder="जैसे: 1008.33 या 843.09" oninput="previewLandFormulaMath()" /></div>
+                  <div>
+                    <label>इकाई चुनें</label>
+                    <select id="lcKacchaUnit" onchange="previewLandFormulaMath()">
+                      <option value="sqyd">वर्ग गज (Sq. Yards)</option>
+                      <option value="sqm">वर्ग मीटर (Sq. Meters)</option>
+                      <option value="sqft">वर्ग फुट (Sq. Feet)</option>
+                      <option value="dismil">डिसमिल (Decimal)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mode 2: Direct Lekhpal Formula (How many Kaccha Bigha in 1 Hectare) -->
+              <div id="lmPaneHec" style="display:none;">
+                <div class="row">
+                  <div><label>1 हेक्टेयर = कितने कच्चे बीघे? (सीधा लेखपाल फॉर्मूला)</label><input type="number" step="any" id="lcBighaPerHec" placeholder="जैसे: 11.86 या 12 या 15.625" oninput="previewLandFormulaMath()" /></div>
+                </div>
+              </div>
+
+              <!-- Mode 3: Gatha / Jarib Formula -->
+              <div id="lmPaneGatha" style="display:none;">
+                <div class="row">
+                  <div><label>1 गट्ठा की लंबाई (इंच में — मानक 99 इंच)</label><input type="number" step="any" id="lcGathaInches" value="99" oninput="previewLandFormulaMath()" /></div>
+                  <div><label>1 पक्का बीघा = कितने वर्ग गट्ठा (मानक 400)</label><input type="number" step="any" id="lcSqGathaPucca" value="400" oninput="previewLandFormulaMath()" /></div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div><label>1 पक्का बीघा = कितने कच्चे बीघे</label><input type="number" step="any" id="lcPuccaRatio" value="3" oninput="previewLandFormulaMath()" /></div>
+                <div><label>1 बीघा = कितने बिस्वा</label><input type="number" id="lcBiswaPerBigha" value="20" oninput="previewLandFormulaMath()" /></div>
+                <div><label>1 बिस्वा = कितनी बिस्वांसी</label><input type="number" id="lcBiswansiPerBiswa" value="20" oninput="previewLandFormulaMath()" /></div>
+              </div>
+
+              <div id="lmLivePreview" class="calc-formula-strip" style="margin-top:2px; margin-bottom:8px;"></div>
+              <div class="row" style="gap:6px;">
+                <button type="button" class="btn btn-primary btn-sm" onclick="saveUpLandConfig()">💾 यह पैमाना स्थायी सेव करें</button>
+                <button type="button" class="btn btn-soft btn-sm" onclick="toggleUpLandConfigBox(false)">छिपाएँ</button>
+              </div>
+            </div>
+
+            <!-- INSTANT CONVERSION INPUT -->
+            <div class="calc-step-box is-valid" style="margin-bottom:8px;">
+              <div class="calc-step-hdr"><span class="calc-step-num">तुरंत रकबा बदलें (बस संख्या डालें — सब अपने आप निकलेगा)</span></div>
+              <div class="row">
+                <div><label>खतौनी / रकबा संख्या भरें</label><input type="number" step="any" id="upLandValInput" placeholder="जैसे: 0.45 या 5" oninput="runUpLandCalc()" /></div>
+                <div>
+                  <label>आपने किस इकाई में संख्या भरी है?</label>
+                  <select id="upLandUnitSelect" onchange="runUpLandCalc()">
+                    <option value="hectare">हेक्टेयर (खतौनी मानक)</option>
+                    <option value="kaccha_bigha">कच्चा बीघा</option>
+                    <option value="pucca_bigha">पक्का बीघा</option>
+                    <option value="biswa_k">बिस्वा (कच्चा)</option>
+                    <option value="biswa_p">बिस्वा (पक्का)</option>
+                    <option value="acre">एकड़ (Acre)</option>
+                    <option value="sqyd">वर्ग गज (Sq. Yards)</option>
+                    <option value="sqm">वर्ग मीटर (Sq. Meters)</option>
+                    <option value="sqft">वर्ग फुट (Sq. Feet)</option>
+                    <option value="dismil">डिसमिल (Decimal)</option>
+                    <option value="are">एयर (Are)</option>
+                  </select>
+                </div>
               </div>
             </div>
             <div id="upLandOut"></div>
-            <div class="row" style="margin-top:8px; gap:6px;">
+            <div class="row" style="margin-top:8px; gap:7px;">
               <button type="button" class="btn btn-soft btn-sm" onclick="copyLegalCalcSummary('upland')">📋 रकबा रिपोर्ट कॉपी</button>
               <button type="button" class="btn btn-wa btn-sm" onclick="shareLegalCalcWA('upland')">📲 WhatsApp शेयर</button>
             </div>
           </div>
 
+          <!-- SUB-PANE 2B: UP FAMILY SETTLEMENT / GIFT DEED (₹5000 + 1%) • SALE DEED • ALL LEGAL EXPENSES -->
           <div id="upLandStampPane" style="display:none;">
-            <div class="row">
-              <div><label>संपत्ति मूल्यांकन / वाद मूल्य (₹)</label><input type="number" id="upStampValInput" placeholder="जैसे: 1500000" oninput="runUpStampAndCourtFeeCalc()" /></div>
-              <div>
-                <label>क्षेत्र व क्रेता श्रेणी (UP बैनामा)</label>
-                <select id="upStampBuyerType" onchange="runUpStampAndCourtFeeCalc()">
-                  <option value="male_urban">पुरुष — नगरीय क्षेत्र (7%)</option>
-                  <option value="female_urban">महिला — नगरीय क्षेत्र (₹10L तक 6%, ऊपर 7%)</option>
-                  <option value="joint_urban">संयुक्त (महिला+पुरुष) — नगरीय (₹10L तक 6.5%)</option>
-                  <option value="male_rural">पुरुष — ग्रामीण क्षेत्र (5%)</option>
-                  <option value="female_rural">महिला — ग्रामीण क्षेत्र (₹10L तक 4%, ऊपर 5%)</option>
-                </select>
+            <div class="law-cite-rail">
+              <button type="button" class="law-cite-pill" onclick="showFeatureHelp('up_family_gift_rule')"><span class="ex-dot">!</span> उ.प्र. ₹5000 पारिवारिक दान-पत्र नियम (पात्र रिश्ते)</button>
+              <button type="button" class="law-cite-pill" onclick="showFeatureHelp('up_sale_stamp_rule')"><span class="ex-dot">!</span> उ.प्र. बैनामा व महिला छूट नियम</button>
+              <button type="button" class="law-cite-pill" onclick="showFeatureHelp('up_partition_rule')"><span class="ex-dot">!</span> बंटवारा विलेख व कोर्ट फीस</button>
+            </div>
+
+            <div class="calc-step-box is-valid">
+              <div class="calc-step-hdr"><span class="calc-step-num">चरण 1: दस्तावेज़ (Deed) प्रकार व सर्किल रेट मूल्य भरें</span></div>
+              <div class="row">
+                <div>
+                  <label>विलेख / डीड का प्रकार चुनें *</label>
+                  <select id="upDeedType" onchange="onUpDeedTypeChange()">
+                    <option value="family_gift">🏛 उ.प्र. पारिवारिक दान-पत्र / फैमिली सेटलमेंट (₹5,000 स्टाम्प + 1% निबंधन)</option>
+                    <option value="sale_male_urban">📜 सामान्य बैनामा — पुरुष (नगरीय 7% + 1%)</option>
+                    <option value="sale_female_urban">📜 सामान्य बैनामा — महिला (नगरीय ₹10L तक 6%, ऊपर 7% + 1%)</option>
+                    <option value="sale_joint_urban">📜 सामान्य बैनामा — संयुक्त महिला+पुरुष (नगरीय)</option>
+                    <option value="sale_male_rural">📜 सामान्य बैनामा — पुरुष (ग्रामीण 5% + 1%)</option>
+                    <option value="sale_female_rural">📜 सामान्य बैनामा — महिला (ग्रामीण ₹10L तक 4%, ऊपर 5% + 1%)</option>
+                    <option value="partition_deed">⚖️ पारिवारिक बंटवारा विलेख (Partition Deed — Art. 45)</option>
+                    <option value="civil_court_fee">🏛 सिविल वाद कोर्ट फीस (UP Court Fees Act)</option>
+                  </select>
+                </div>
+                <div><label>सर्किल रेट मूल्यांकन / कुल संपत्ति मूल्य (₹) *</label><input type="number" id="upStampValInput" placeholder="जैसे: 2500000" oninput="runUpStampAndCourtFeeCalc()" /></div>
+              </div>
+
+              <div id="upFamilyGiftRelationRow" class="row" style="margin-top:4px;">
+                <div>
+                  <label>क्या दान/सेटलमेंट उ.प्र. शासनादेश के पात्र पारिवारिक रिश्ते में है?</label>
+                  <select id="upFamilyRelValid" onchange="runUpStampAndCourtFeeCalc()">
+                    <option value="yes">✔ हाँ — पात्र रक्त/परिवार संबंध (माता-पिता, पति-पत्नी, संतान, बहू, दामाद, भाई-बहन, पोता/नाती)</option>
+                    <option value="no">✖ नहीं — बाहरी व्यक्ति / अपात्र रिश्ता (₹5,000 छूट लागू नहीं होगी)</option>
+                  </select>
+                </div>
+                <div>
+                  <label>निबंधन (Registration) शुल्क नियम</label>
+                  <select id="upFamilyRegMode" onchange="runUpStampAndCourtFeeCalc()">
+                    <option value="pct1">सीधा 1% सर्किल रेट का (मानक)</option>
+                    <option value="pct1_cap10k">1% (अधिकतम ₹10,000 सीमा यदि लागू हो)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="upPartitionExtraRow" class="row" style="display:none; margin-top:4px;">
+                <div><label>सबसे बड़े हिस्से का मूल्य (₹ — जिसे छोड़कर स्टाम्प लगता है)</label><input type="number" id="upPartLargestShare" placeholder="जैसे: 1000000" oninput="runUpStampAndCourtFeeCalc()" /></div>
+                <div><label>बंटवारा स्टाम्प दर % (उ.प्र. Art. 45 मानक 4%)</label><input type="number" step="0.5" id="upPartRatePct" value="4" oninput="runUpStampAndCourtFeeCalc()" /></div>
               </div>
             </div>
-            <div class="row">
-              <div><label>कस्टम स्टाम्प % (वैकल्पिक)</label><input type="number" step="0.1" id="upStampCustomPct" placeholder="ऑटो (UP दर)" oninput="runUpStampAndCourtFeeCalc()" /></div>
-              <div><label>रजिस्ट्रेशन शुल्क % (UP मानक 1%)</label><input type="number" step="0.1" id="upStampRegPct" value="1" oninput="runUpStampAndCourtFeeCalc()" /></div>
+
+            <div class="calc-step-box" id="upLegalExpensesBox">
+              <div class="calc-step-hdr">
+                <span class="calc-step-num">चरण 2: अन्य सभी विधिक व रजिस्ट्री खर्चे (अपनी सुविधानुसार जोड़ें)</span>
+                <span style="font-size:0.71rem; color:var(--muted); font-weight:700;">1 क्लिक में ग्रैंड टोटल</span>
+              </div>
+              <div class="row">
+                <div><label>अधिवक्ता / डीड ड्राफ्टिंग शुल्क (₹)</label><input type="number" id="upExpDrafting" value="3500" oninput="runUpStampAndCourtFeeCalc()" /></div>
+                <div><label>ई-स्टाम्प / पोर्टल / स्कैनिंग व टाइपिंग (₹)</label><input type="number" id="upExpPortal" value="1000" oninput="runUpStampAndCourtFeeCalc()" /></div>
+              </div>
+              <div class="row">
+                <div><label>दाखिल-खारिज (धारा 34) व नकल-खतौनी (₹)</label><input type="number" id="upExpMutation" value="1500" oninput="runUpStampAndCourtFeeCalc()" /></div>
+                <div><label>अन्य विविध / शपथ-पत्र व टिकट व्यय (₹)</label><input type="number" id="upExpMisc" value="500" oninput="runUpStampAndCourtFeeCalc()" /></div>
+              </div>
             </div>
+
             <div id="upStampOut"></div>
-            <div class="row" style="margin-top:8px; gap:6px;">
-              <button type="button" class="btn btn-soft btn-sm" onclick="copyLegalCalcSummary('upstamp')">📋 गणना कॉपी</button>
-              <button type="button" class="btn btn-wa btn-sm" onclick="shareLegalCalcWA('upstamp')">📲 WhatsApp शेयर</button>
+            <div class="row" style="margin-top:8px; gap:7px;">
+              <button type="button" class="btn btn-soft btn-sm" onclick="copyLegalCalcSummary('upstamp')">📋 पूरा कोटेशन कॉपी</button>
+              <button type="button" class="btn btn-wa btn-sm" onclick="shareLegalCalcWA('upstamp')">📲 क्लाइंट को WhatsApp भेजें</button>
             </div>
           </div>
         </div>
       </div>
 
+      <!-- ==================== PANE 3: SUPREME COURT MACT COMPENSATION ENGINE (SMART CONDITIONAL AUTO-LOCK + (!) CITATIONS) ==================== -->
       <div class="calc-sub-pane" id="calc-pane-mact">
         <div class="calc-section-card">
           <div class="calc-section-hdr">
-            <b style="color:var(--primary); font-size:0.92rem;">🚗 MACT मोटर दुर्घटना मुआवज़ा कैलकुलेटर (SC मानक)</b>
-            <button type="button" class="help-tip-btn" onclick="showFeatureHelp('calc_mact')" title="सुप्रीम कोर्ट के सभी सूत्र व जजमेंट पढ़ें">!</button>
+            <b style="color:var(--primary); font-size:0.93rem;">🚗 MACT मुआवज़ा कैलकुलेटर — सुप्रीम कोर्ट के संपूर्ण नियम</b>
+            <button type="button" class="help-tip-btn" onclick="showFeatureHelp('calc_mact')" title="MACT के सभी नियम पढ़ें">!</button>
           </div>
-          <div class="row">
-            <div>
-              <label>दावा प्रकार (Claim Type)</label>
-              <select id="mactType" onchange="onMactTypeChange()">
-                <option value="fatal">धारा 166 — मृत्यु दावा (Fatal Accident)</option>
-                <option value="disability">धारा 166 — स्थायी विकलांगता / चोट (Raj Kumar)</option>
-                <option value="sec164">धारा 164 (2019 संशोधन) — नो-फॉल्ट निश्चित मुआवज़ा</option>
-              </select>
+          <div class="law-cite-rail">
+            <button type="button" class="law-cite-pill" onclick="showFeatureHelp('mact_pranay_sethi')"><span class="ex-dot">!</span> Pranay Sethi (2017)</button>
+            <button type="button" class="law-cite-pill" onclick="showFeatureHelp('mact_sarla_verma')"><span class="ex-dot">!</span> Sarla Verma (2009)</button>
+            <button type="button" class="law-cite-pill" onclick="showFeatureHelp('mact_magma_consortium')"><span class="ex-dot">!</span> Magma &amp; Satinder Kaur</button>
+            <button type="button" class="law-cite-pill" onclick="showFeatureHelp('mact_raj_kumar')"><span class="ex-dot">!</span> विकलांगता (Raj Kumar)</button>
+            <button type="button" class="law-cite-pill" onclick="showFeatureHelp('mact_child_homemaker')"><span class="ex-dot">!</span> बालक / गृहिणी नियम</button>
+            <button type="button" class="law-cite-pill" onclick="showFeatureHelp('mact_tax_vimal')"><span class="ex-dot">!</span> टैक्स व ब्याज नियम</button>
+          </div>
+
+          <div class="calc-step-box is-valid">
+            <div class="calc-step-hdr"><span class="calc-step-num">चरण 1: दावे का प्रकार व आयु चुनें</span></div>
+            <div class="row">
+              <div>
+                <label>दावा प्रकार (Claim Type) *</label>
+                <select id="mactType" onchange="onMactTypeChange()">
+                  <option value="fatal">धारा 166 — मृत्यु दावा (Fatal Accident)</option>
+                  <option value="disability">धारा 166 — स्थायी विकलांगता / गंभीर चोट (Raj Kumar)</option>
+                  <option value="sec164">धारा 164 (2019 संशोधन) — नो-फॉल्ट निश्चित मुआवज़ा</option>
+                </select>
+              </div>
+              <div><label>मृतक / घायल की आयु (वर्ष में) *</label><input type="number" id="mactAge" placeholder="जैसे: 32" min="1" max="100" oninput="runMactCalc()" /></div>
             </div>
-            <div><label>मृतक / घायल की आयु (वर्ष) *</label><input type="number" id="mactAge" placeholder="जैसे: 32" min="1" max="100" oninput="runMactCalc()" /></div>
+            <div id="mactAgeRuleBanner"></div>
           </div>
 
           <div id="mactSec166Fields">
-            <div class="row">
-              <div><label>मासिक शुद्ध आय (₹ / माह) *</label><input type="number" id="mactMonthlyInc" placeholder="जैसे: 25000" oninput="runMactCalc()" /></div>
-              <div>
-                <label>रोज़गार श्रेणी (Pranay Sethi Future Prospects)</label>
-                <select id="mactJobType" onchange="runMactCalc()">
-                  <option value="self">स्व-नियोजित / निजी / निश्चित वेतन (40%/25%/10%)</option>
-                  <option value="govt">स्थायी सरकारी / स्थायी नौकरी (50%/30%/15%)</option>
-                </select>
+            <div class="calc-step-box" id="mactIncomeStepBox">
+              <div class="calc-step-hdr"><span class="calc-step-num">चरण 2: आय व रोज़गार (Pranay Sethi Future Prospects)</span><button type="button" class="help-tip-btn" onclick="showFeatureHelp('mact_pranay_sethi')">!</button></div>
+              <div class="row">
+                <div><label>मासिक कुल आय (₹ / माह) *</label><input type="number" id="mactMonthlyInc" placeholder="जैसे: 25000" oninput="runMactCalc()" /></div>
+                <div id="mactJobWrap">
+                  <label>रोज़गार श्रेणी</label>
+                  <select id="mactJobType" onchange="runMactCalc()">
+                    <option value="self">स्व-नियोजित / निजी / निश्चित वेतन (40%/25%/10%)</option>
+                    <option value="govt">स्थायी सरकारी / स्थायी नौकरी (50%/30%/15%)</option>
+                    <option value="homemaker">गृहिणी / घरेलू कार्य (Kirti v. Oriental SC 2021)</option>
+                  </select>
+                </div>
               </div>
-            </div>
-            <div class="row" id="mactFatalOnlyRow">
-              <div>
-                <label>वैवाहिक स्थिति (Sarla Verma कटौती)</label>
-                <select id="mactMarital" onchange="runMactCalc()">
-                  <option value="married">विवाहित (Married)</option>
-                  <option value="bachelor">अविवाहित (Bachelor — 50% कटौती)</option>
-                </select>
+              <div class="row">
+                <div><label>वार्षिक आयकर कटौती (₹/वर्ष — केवल Income Tax, PF/LIC नहीं)</label><input type="number" id="mactAnnualTax" value="0" min="0" oninput="runMactCalc()" /></div>
+                <div>
+                  <label>Pranay Sethi 10% (3-वर्षीय) वृद्धि चक्र</label>
+                  <select id="mactEscalation" onchange="runMactCalc()">
+                    <option value="2026">2026 (+33.1% — 3 चक्र: 2020, 2023, 2026)</option>
+                    <option value="2023">2023 (+21% — 2 चक्र)</option>
+                    <option value="2017">बेस 2017 (₹40K / ₹15K / ₹15K)</option>
+                  </select>
+                </div>
               </div>
-              <div><label>कुल आश्रितों की संख्या (Dependents)</label><input type="number" id="mactDependents" value="4" min="1" max="15" oninput="runMactCalc()" /></div>
-            </div>
-            <div class="row" id="mactDisabOnlyRow" style="display:none;">
-              <div><label>कार्यात्मक विकलांगता % (Functional Disability)</label><input type="number" id="mactDisabPct" value="40" min="1" max="100" oninput="runMactCalc()" /></div>
-              <div><label>उपचार के दौरान वास्तविक आय हानि (₹)</label><input type="number" id="mactLossDuringTreat" value="0" oninput="runMactCalc()" /></div>
             </div>
 
-            <div style="font-size:0.78rem; font-weight:800; color:var(--primary); margin:6px 0 4px;">सुप्रीम कोर्ट पारंपरिक व विशेष मदें (Magma General + Satinder Kaur + Pranay Sethi):</div>
-            <div class="row">
-              <div><label>कंसोर्टियम पात्र संख्या (पत्नी + बच्चे + माता-पिता)</label><input type="number" id="mactConsortiumCnt" value="3" min="0" max="12" oninput="runMactCalc()" /></div>
-              <div>
-                <label>Pranay Sethi 10% (3-वर्षीय) वृद्धि</label>
-                <select id="mactEscalation" onchange="runMactCalc()">
-                  <option value="2026">हाँ — 2026 (+33.1% / 3 चक्र: 2020, 2023, 2026)</option>
-                  <option value="2023">2023 (+21% / 2 चक्र)</option>
-                  <option value="2017">बेस 2017 (₹40K / ₹15K / ₹15K)</option>
-                </select>
+            <!-- FATAL ONLY: MARITAL STATUS & SMART CONDITIONAL AUTO-LOCKED DEPENDENTS/CONSORTIUM -->
+            <div class="calc-step-box" id="mactFatalFamilyBox">
+              <div class="calc-step-hdr"><span class="calc-step-num">चरण 3: वैवाहिक स्थिति व आश्रित परिवार (Sarla Verma + Magma)</span><button type="button" class="help-tip-btn" onclick="showFeatureHelp('mact_sarla_verma')">!</button></div>
+              <div class="row">
+                <div>
+                  <label>क्या मृतक विवाहित थे? (Marital Status) *</label>
+                  <select id="mactMarital" onchange="runMactCalc()">
+                    <option value="married">विवाहित (Married)</option>
+                    <option value="bachelor">अविवाहित (Unmarried / Bachelor — 50% कटौती)</option>
+                  </select>
+                </div>
+                <div id="mactSpouseWrap">
+                  <label>जीवनसाथी (पति/पत्नी) जीवित हैं? (Spousal Consortium)</label>
+                  <select id="mactSpouseAlive" onchange="runMactCalc()">
+                    <option value="1">हाँ (1 जीवनसाथी)</option>
+                    <option value="0">नहीं (0)</option>
+                  </select>
+                </div>
+              </div>
+              <div id="mactMaritalLockNote" class="calc-lock-note" style="display:none;"></div>
+              <div class="row">
+                <div id="mactChildrenWrap">
+                  <label>संतानों की संख्या (Parental Consortium — प्रत्येक को अलग)</label>
+                  <input type="number" id="mactChildrenCnt" value="2" min="0" max="12" oninput="runMactCalc()" />
+                </div>
+                <div id="mactParentsWrap">
+                  <label>जीवित माता-पिता की संख्या (Filial Consortium — 0, 1 या 2)</label>
+                  <input type="number" id="mactParentsCnt" value="1" min="0" max="2" oninput="runMactCalc()" />
+                </div>
+              </div>
+              <div id="mactBachelorExceptionWrap" style="display:none; margin-top:4px;">
+                <label class="privacy-toggle-row" style="margin:0; padding:7px 9px; font-size:0.76rem; background:#FFFBEB; border-color:#F59E0B;">
+                  <input type="checkbox" id="mactBachelorLargeDep" onchange="runMactCalc()" />
+                  <span><b>अपवाद (Sarla Verma पैरा 32):</b> मृतक अविवाहित होते हुए भी विधवा माता व अनेक छोटे भाई-बहनों का एकमात्र कमाऊ सदस्य था (कटौती 50% के बजाय 1/3 होगी)</span>
+                </label>
               </div>
             </div>
-            <div class="row">
-              <div><label>चिकित्सा / अस्पताल बिल (₹)</label><input type="number" id="mactMedical" value="0" oninput="runMactCalc()" /></div>
-              <div><label>परिचारक (Attendant) + विशेष आहार व यातायात (₹)</label><input type="number" id="mactAttendantDiet" value="0" oninput="runMactCalc()" /></div>
+
+            <!-- DISABILITY ONLY BOX (AUTO-HIDDEN IN FATAL MODE!) -->
+            <div class="calc-step-box" id="mactDisabStepBox" style="display:none;">
+              <div class="calc-step-hdr"><span class="calc-step-num">चरण 3: स्थायी विकलांगता व उपचार विवरण (Raj Kumar v. Ajay Kumar)</span><button type="button" class="help-tip-btn" onclick="showFeatureHelp('mact_raj_kumar')">!</button></div>
+              <div class="row">
+                <div><label>कार्यात्मक विकलांगता % (Functional Disability %)</label><input type="number" id="mactDisabPct" value="40" min="1" max="100" oninput="runMactCalc()" /></div>
+                <div><label>उपचार के दौरान वास्तविक आय हानि (₹)</label><input type="number" id="mactLossDuringTreat" value="0" min="0" oninput="runMactCalc()" /></div>
+              </div>
+              <div class="row">
+                <div><label>भविष्य उपचार / कृत्रिम अंग (Future Medical / Prosthetics ₹)</label><input type="number" id="mactFutureMed" value="0" min="0" oninput="runMactCalc()" /></div>
+                <div><label>विवाह संभावना / जीवन सुख हानि (Amenities &amp; Marriage ₹)</label><input type="number" id="mactAmenities" value="0" min="0" oninput="runMactCalc()" /></div>
+              </div>
             </div>
-            <div class="row">
-              <div><label>पीड़ा/कष्ट + जीवन सुख हानि / भविष्य उपचार (₹)</label><input type="number" id="mactPainFuture" value="0" oninput="runMactCalc()" /></div>
-              <div><label>सह-अंशदायी लापरवाही कटौती (Contributory %)</label><input type="number" id="mactContribPct" value="0" min="0" max="90" oninput="runMactCalc()" /></div>
-            </div>
-            <div class="row">
-              <div><label>ब्याज दर % वार्षिक (Sec. 171 MV Act)</label><input type="number" step="0.5" id="mactIntRate" value="7.5" oninput="runMactCalc()" /></div>
-              <div><label>क्लेम दाखिला अवधि (माह — ब्याज हेतु)</label><input type="number" id="mactIntMonths" value="24" min="0" max="240" oninput="runMactCalc()" /></div>
+
+            <div class="calc-step-box">
+              <div class="calc-step-hdr"><span class="calc-step-num">चरण 4: चिकित्सा बिल, परिचारक, लापरवाही कटौती व धारा 171 ब्याज</span></div>
+              <div class="row">
+                <div><label>अस्पताल / चिकित्सा बिल (₹)</label><input type="number" id="mactMedical" value="0" min="0" oninput="runMactCalc()" /></div>
+                <div><label>परिचारक (Attendant) + विशेष आहार व यातायात (₹)</label><input type="number" id="mactAttendantDiet" value="0" min="0" oninput="runMactCalc()" /></div>
+              </div>
+              <div class="row">
+                <div><label>पीड़ा-कष्ट / अन्य विशेष क्षति (₹)</label><input type="number" id="mactPainFuture" value="0" min="0" oninput="runMactCalc()" /></div>
+                <div><label>सह-अंशदायी लापरवाही कटौती (Contributory Negligence %)</label><input type="number" id="mactContribPct" value="0" min="0" max="90" oninput="runMactCalc()" /></div>
+              </div>
+              <div class="row">
+                <div><label>ब्याज दर % वार्षिक (Sec. 171 MV Act)</label><input type="number" step="0.5" id="mactIntRate" value="7.5" oninput="runMactCalc()" /></div>
+                <div><label>क्लेम दाखिला से अवधि (माह — ब्याज हेतु)</label><input type="number" id="mactIntMonths" value="24" min="0" max="240" oninput="runMactCalc()" /></div>
+              </div>
             </div>
           </div>
 
-          <div id="mactSec164Fields" style="display:none;">
-            <label>धारा 164 श्रेणी चुनें:</label>
+          <div id="mactSec164Fields" class="calc-step-box is-valid" style="display:none;">
+            <div class="calc-step-hdr"><span class="calc-step-num">धारा 164 (MV Act 2019 संशोधन) — निश्चित नो-फॉल्ट मुआवज़ा</span></div>
+            <label>दुर्घटना का परिणाम चुनें:</label>
             <select id="mact164Kind" onchange="runMactCalc()">
               <option value="death">मृत्यु (Death) — निश्चित ₹5,00,000</option>
               <option value="grievous">गंभीर चोट (Grievous Hurt) — निश्चित ₹2,50,000</option>
@@ -724,68 +903,84 @@
           </div>
 
           <div id="mactOut"></div>
-          <div class="row" style="margin-top:8px; gap:6px;">
-            <button type="button" class="btn btn-soft btn-sm" onclick="copyLegalCalcSummary('mact')">📋 MACT गणना कॉपी</button>
+          <div class="row" style="margin-top:9px; gap:7px;">
+            <button type="button" class="btn btn-soft btn-sm" onclick="copyLegalCalcSummary('mact')">📋 MACT शेड्यूल कॉपी</button>
             <button type="button" class="btn btn-wa btn-sm" onclick="shareLegalCalcWA('mact')">📲 WhatsApp शेयर</button>
           </div>
         </div>
       </div>
 
+      <!-- ==================== PANE 4: SECTION 144 BNSS / 125 CrPC MAINTENANCE ARREARS & RECOVERY SOLUTION ENGINE ==================== -->
       <div class="calc-sub-pane" id="calc-pane-maint144">
         <div class="calc-section-card">
           <div class="calc-section-hdr">
-            <b style="color:var(--primary); font-size:0.92rem;">👨‍👩‍👧 धारा 144 BNSS (125 CrPC) भरण-पोषण बकाया व रिकवरी</b>
-            <button type="button" class="help-tip-btn" onclick="showFeatureHelp('calc_maint144')" title="संपूर्ण विधिक गाइडलाइन पढ़ें">!</button>
+            <b style="color:var(--primary); font-size:0.93rem;">👨‍👩‍👧 धारा 144 BNSS (125 CrPC) भरण-पोषण बकाया व रिकवरी समाधान</b>
+            <button type="button" class="help-tip-btn" onclick="showFeatureHelp('calc_maint144')" title="पूरा कानून व गाइडलाइन पढ़ें">!</button>
           </div>
-          <div class="calc-info-box" style="margin-top:0; margin-bottom:9px; font-size:0.77rem;">
-            <b>⚖️ संक्षिप्त विधिक नियम:</b> <b>Rajnesh v. Neha (SC 2020)</b> के अनुसार भरण-पोषण सामान्यतः <b>आवेदन तिथि</b> से देय होता है। धारा 144(3) BNSS (125(3) CrPC) में केवल <b>पूर्ण देय माह</b> ही माँगे जा सकते हैं (भविष्य की तारीख अवैध है) तथा रिकवरी वारंट आवेदन तिथि से ठीक पिछले <b>1 वर्ष (12 माह)</b> के बकाया पर सीधे जारी होता है। पूरा कानून पढ़ने हेतु ऊपर <b>(!)</b> दबाएँ।
+          <div class="law-cite-rail">
+            <button type="button" class="law-cite-pill" onclick="showFeatureHelp('calc_maint144')"><span class="ex-dot">!</span> Rajnesh v. Neha (SC 2020)</button>
+            <button type="button" class="law-cite-pill" onclick="showFeatureHelp('maint_1yr_rule')"><span class="ex-dot">!</span> 1 वर्ष परिसीमा + Poongodi अपवाद</button>
+            <button type="button" class="law-cite-pill" onclick="showFeatureHelp('maint_midmonth_rule')"><span class="ex-dot">!</span> "अब तक" व माह के बीच का नियम</button>
           </div>
-          <div class="row">
-            <div>
-              <label>देयता का आधार (Order Basis)</label>
-              <select id="m144Basis" onchange="runMaint144Calc()">
-                <option value="application">आवेदन तिथि से (Rajnesh v. Neha मानक)</option>
-                <option value="order">आदेश तिथि से (यदि कोर्ट ने विशेष आदेश दिया हो)</option>
-              </select>
+
+          <div class="calc-step-box is-valid">
+            <div class="calc-step-hdr"><span class="calc-step-num">चरण 1: आदेश का आधार व तिथियाँ</span></div>
+            <div class="row">
+              <div>
+                <label>देयता का आधार (Order Basis)</label>
+                <select id="m144Basis" onchange="runMaint144Calc()">
+                  <option value="application">आवेदन तिथि से (Rajnesh v. Neha मानक)</option>
+                  <option value="order">आदेश तिथि से (यदि कोर्ट ने विशेष आदेश दिया हो)</option>
+                </select>
+              </div>
+              <div><label>प्रारंभ तिथि (आवेदन / आदेश तिथि) *</label><input type="date" id="m144FromDate" oninput="runMaint144Calc()" /></div>
             </div>
-            <div><label>प्रारंभ तिथि (आवेदन / आदेश तिथि) *</label><input type="date" id="m144FromDate" oninput="runMaint144Calc()" /></div>
-          </div>
-          <div class="row">
-            <div><label>रिकवरी दावा / वर्तमान तिथि ("कब तक") *</label><input type="date" id="m144ToDate" oninput="runMaint144Calc()" /></div>
-            <div>
-              <label>मासिक भुगतान देय तिथि (Court-Fixed Due Day)</label>
-              <select id="m144DueDay" onchange="runMaint144Calc()">
-                <option value="same_day">प्रारंभ तिथि की ही मासिक तारीख (Anniversary Day)</option>
-                <option value="1">प्रत्येक माह की 1 तारीख को</option>
-                <option value="5">प्रत्येक माह की 5 तारीख को</option>
-                <option value="7">प्रत्येक माह की 7 तारीख को</option>
-                <option value="10" selected>प्रत्येक माह की 10 तारीख को (यूपी मानक)</option>
-                <option value="15">प्रत्येक माह की 15 तारीख को</option>
-              </select>
-            </div>
-          </div>
-          <div class="row">
-            <div><label>पत्नी हेतु मासिक राशि (₹) *</label><input type="number" id="m144WifeAmt" placeholder="जैसे: 5000" oninput="runMaint144Calc()" /></div>
-            <div><label>बच्चों हेतु कुल मासिक राशि (₹)</label><input type="number" id="m144ChildAmt" value="0" placeholder="जैसे: 3000" oninput="runMaint144Calc()" /></div>
-          </div>
-          <div class="row">
-            <div><label>अब तक कुल प्राप्त / समायोजित भुगतान (₹)</label><input type="number" id="m144PaidAmt" value="0" placeholder="जो राशि पहले मिल चुकी हो" oninput="runMaint144Calc()" /></div>
-            <div>
-              <label>क्या आवेदक में अवयस्क संतान है?</label>
-              <select id="m144HasMinor" onchange="runMaint144Calc()">
-                <option value="no">नहीं (केवल वयस्क पक्षकार)</option>
-                <option value="yes">हाँ (अवयस्क संतान शामिल — Poongodi नज़ीर)</option>
-              </select>
+            <div class="row">
+              <div><label>रिकवरी दावा / वर्तमान तिथि ("कब तक") *</label><input type="date" id="m144ToDate" oninput="runMaint144Calc()" /></div>
+              <div>
+                <label>कोर्ट द्वारा तय मासिक भुगतान तारीख (Due Day)</label>
+                <select id="m144DueDay" onchange="runMaint144Calc()">
+                  <option value="same_day">प्रारंभ तिथि की ही मासिक तारीख (Anniversary Day)</option>
+                  <option value="1">प्रत्येक माह की 1 तारीख को</option>
+                  <option value="5">प्रत्येक माह की 5 तारीख को</option>
+                  <option value="7">प्रत्येक माह की 7 तारीख को</option>
+                  <option value="10" selected>प्रत्येक माह की 10 तारीख को (यूपी मानक)</option>
+                  <option value="15">प्रत्येक माह की 15 तारीख को</option>
+                </select>
+              </div>
             </div>
           </div>
+
+          <div class="calc-step-box" id="m144AmountStepBox">
+            <div class="calc-step-hdr">
+              <span class="calc-step-num">चरण 2: तय मासिक राशि व प्राप्त भुगतान</span>
+              <span id="m144Step2Status" style="font-size:0.72rem; font-weight:800;"></span>
+            </div>
+            <div class="row">
+              <div><label>पत्नी हेतु मासिक राशि (₹) *</label><input type="number" id="m144WifeAmt" placeholder="जैसे: 5000" oninput="runMaint144Calc()" /></div>
+              <div><label>बच्चों हेतु कुल मासिक राशि (₹)</label><input type="number" id="m144ChildAmt" value="0" placeholder="जैसे: 3000" oninput="runMaint144Calc()" /></div>
+            </div>
+            <div class="row">
+              <div><label>अब तक कुल प्राप्त / समायोजित भुगतान (₹)</label><input type="number" id="m144PaidAmt" value="0" placeholder="जो राशि पहले मिल चुकी हो" oninput="runMaint144Calc()" /></div>
+              <div>
+                <label>क्या आवेदक में अवयस्क संतान है?</label>
+                <select id="m144HasMinor" onchange="runMaint144Calc()">
+                  <option value="no">नहीं (केवल वयस्क पक्षकार)</option>
+                  <option value="yes">हाँ (अवयस्क संतान शामिल — Poongodi नज़ीर)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
           <div id="m144Out"></div>
-          <div class="row" style="margin-top:8px; gap:6px;">
+          <div class="row" style="margin-top:9px; gap:7px;">
             <button type="button" class="btn btn-soft btn-sm" onclick="copyLegalCalcSummary('maint144')">📋 बकाया चार्ट कॉपी</button>
             <button type="button" class="btn btn-wa btn-sm" onclick="shareLegalCalcWA('maint144')">📲 WhatsApp शेयर</button>
           </div>
         </div>
       </div>
 
+      <!-- ==================== PANE 5: LIMITATION (SEC. 4) + AGE (POCSO/JUVENILE) + INTEREST ==================== -->
       <div class="calc-sub-pane" id="calc-pane-general">
         <div class="calc-section-card">
           <div class="row">
@@ -965,7 +1160,7 @@
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v54.0 Legal Chambers Pro</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v55.0 Legal Chambers Pro</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -1405,7 +1600,7 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v54</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v55</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -1414,7 +1609,7 @@
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Local + Cloud AI Engine v54: Active</span>
+      <span id="aiBrainBadge">⚡ Local + Cloud AI Engine v55: Active</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -1434,7 +1629,7 @@
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendFromSheet();}"></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn" onclick="sendFromSheet()">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v54 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v55 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
     </div>
   </div>
 </div>
@@ -2813,6 +3008,6 @@
   </div>
 </div>
 
-<script src="app.js?v=54"></script>
+<script src="app.js?v=55"></script>
 </body>
 </html>
