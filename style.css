@@ -4902,3 +4902,22 @@ header, nav {
   padding-top: 9px;
   border-top: 1px dashed var(--border-strong);
 }
+
+
+/* ==================== v57 INDEPENDENT CHAMBER JUNIOR MANAGER, PRIVATE STATS & HECTARE SCALE ==================== */
+body.indep-chamber .stats-4col-tabs {
+  grid-template-columns: repeat(3, 1fr) !important;
+}
+body.indep-chamber #stColBtnIndependent,
+body.indep-chamber .stats-col-card[data-col="independent"] {
+  display: none !important;
+}
+.land-mode-tabs-4 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px;
+  margin-bottom: 8px;
+}
+@media (min-width: 520px) {
+  .land-mode-tabs-4 { grid-template-columns: repeat(4, 1fr); }
+}

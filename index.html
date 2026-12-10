@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Gotu&family=Hind:wght@500;600;700&family=Khand:wght@600;700&family=Laila:wght@500;600;700&family=Lora:wght@500;600;700&family=Mukta:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&family=Rozha+One&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=56" />
+<link rel="stylesheet" href="style.css?v=57" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -273,8 +273,8 @@
 
     <div class="card no-print" id="chamberToolsCard">
       <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5l8 3.5v6c0 5.2-3.4 9.2-8 10.5-4.6-1.3-8-5.3-8-10.5V6l8-3.5z"/></svg> Chamber Tools <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('chamber_tools')" title="यह क्या है?">!</button></h2></div>
-      <div class="master-owner-only" style="margin-bottom:9px;">
-        <button class="btn btn-primary btn-full btn-sm" onclick="openAssociateManagerModal()">👥 सहयोगी व स्वतंत्र चैंबर प्रबंधन (50+ Advocates) <span id="assocCountBadge"></span></button>
+      <div class="principal-only" style="margin-bottom:9px;">
+        <button class="btn btn-primary btn-full btn-sm" id="homeAssocMgrBtn" onclick="openAssociateManagerModal()">👥 सहयोगी व स्वतंत्र चैंबर प्रबंधन (50+ Advocates) <span id="assocCountBadge"></span></button>
       </div>
       <div class="row" style="margin-bottom:9px;">
         <button class="btn btn-accent btn-sm" data-perm="act_manage_portfolio" onclick="openPortfolioManagerModal()">Multi-Case (3–7+)</button>
@@ -319,7 +319,7 @@
         <div class="card-head">
           <div>
             <h2 style="margin-bottom:2px;"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg> Statistics <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('stats_4sec')" title="यह क्या है?">!</button></h2>
-            <div style="font-size:0.81rem; color:var(--muted); font-weight:600;">प्रमुख अधिवक्ता, सहयोगी (चैंबर), स्वतंत्र अधिवक्ता और क्लाइंट्स — केस नाम, क्या जोड़ा/हटाया/एडिट किया, तारीख व सटीक समय सहित</div>
+            <div id="homeStatsSubDesc" style="font-size:0.81rem; color:var(--muted); font-weight:600;">प्रमुख अधिवक्ता, सहयोगी (चैंबर), स्वतंत्र अधिवक्ता और क्लाइंट्स — केस नाम, क्या जोड़ा/हटाया/एडिट किया, तारीख व सटीक समय सहित</div>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <button type="button" class="btn btn-primary btn-sm" onclick="refreshClientStatsNow()">↻ Sync</button>
@@ -342,7 +342,7 @@
         <div class="stats-4col-tabs no-print">
           <button type="button" class="stats-4col-tab-btn active" id="stColBtnPrincipal" onclick="setMobileStatsCol('principal')">👨‍⚖️ प्रमुख अधिवक्ता<br><small id="stColCntPrincipal">(0)</small></button>
           <button type="button" class="stats-4col-tab-btn" id="stColBtnAssociate" onclick="setMobileStatsCol('associate')">🤝 सहयोगी (चैंबर)<br><small id="stColCntAssociate">(0)</small></button>
-          <button type="button" class="stats-4col-tab-btn" id="stColBtnIndependent" onclick="setMobileStatsCol('independent')">🏛️ स्वतंत्र अधिवक्ता<br><small id="stColCntIndependent">(0)</small></button>
+          <button type="button" class="stats-4col-tab-btn master-owner-only" id="stColBtnIndependent" onclick="setMobileStatsCol('independent')">🏛️ स्वतंत्र अधिवक्ता<br><small id="stColCntIndependent">(0)</small></button>
           <button type="button" class="stats-4col-tab-btn" id="stColBtnClient" onclick="setMobileStatsCol('client')">📱 सभी क्लाइंट्स<br><small id="stColCntClient">(0)</small></button>
         </div>
 
@@ -370,7 +370,7 @@
           </div>
 
           <!-- SECTION 3: INDEPENDENT CHAMBER ADVOCATES (DEDICATED SEPARATE SECTION + DROPDOWN) -->
-          <div class="stats-col-card" data-col="independent">
+          <div class="stats-col-card master-owner-only" data-col="independent">
             <div class="stats-col-head">
               <span>🏛️ स्वतंत्र अधिवक्ता</span>
               <span class="pill-tag saved" id="stHeadIndependent">0</span>
@@ -590,7 +590,7 @@
           </div>
 
           <div class="seg-bar" style="grid-template-columns:repeat(3,1fr); margin-bottom:10px;">
-            <button type="button" class="seg-btn active" style="font-size:0.74rem; padding:8px 3px;" id="upLandSubAreaBtn" onclick="switchUpLandSub('area')">📏 कस्टम रकबा (89")</button>
+            <button type="button" class="seg-btn active" style="font-size:0.74rem; padding:8px 3px;" id="upLandSubAreaBtn" onclick="switchUpLandSub('area')">📏 कस्टम रकबा (0.2050 हे.)</button>
             <button type="button" class="seg-btn" style="font-size:0.74rem; padding:8px 3px;" id="upLandSubPlotBtn" onclick="switchUpLandSub('plot')">📐 बैनामा प्लॉट शेप</button>
             <button type="button" class="seg-btn" style="font-size:0.74rem; padding:8px 3px;" id="upLandSubStampBtn" onclick="switchUpLandSub('stamp')">🏛 ₹5000+1% स्टाम्प</button>
           </div>
@@ -610,21 +610,30 @@
             <!-- 100% TRANSPARENT MULTI-FORMULA CUSTOM SETUP PANEL (VISIBLE BY DEFAULT UNTIL SAVED!) -->
             <div id="upLandConfigPanel" style="background:#FFFFFF; border:2px solid var(--primary); border-radius:13px; padding:11px 12px; margin-bottom:11px;">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:7px;">
-                <b style="font-size:0.84rem; color:var(--primary);">⚙ अपना लोकल पैमाना 1 बार फीड कर सेव करें (3 आसान तरीके)</b>
+                <b style="font-size:0.84rem; color:var(--primary);">⚙ अपना लोकल पैमाना 1 बार फीड कर सेव करें (उ.प्र. हेक्टेयर सूची मानक)</b>
                 <button type="button" class="help-tip-btn" onclick="showFeatureHelp('land_formula_help')" title="पैमाना कैसे भरें?">!</button>
               </div>
-              <div class="land-mode-tabs">
-                <button type="button" class="land-mode-btn active" id="lmBtnUnit" onclick="setLandFormulaMode('unit')">तरीका 1<br>कच्चा बीघा (गज/m²)</button>
-                <button type="button" class="land-mode-btn" id="lmBtnHec" onclick="setLandFormulaMode('per_hec')">तरीका 2<br>1 हेक्टेयर में बीघे</button>
-                <button type="button" class="land-mode-btn" id="lmBtnGatha" onclick="setLandFormulaMode('gatha')">तरीका 3<br>गट्ठा / जरीब से</button>
+              <div class="land-mode-tabs-4">
+                <button type="button" class="land-mode-btn active" id="lmBtnHecList" onclick="setLandFormulaMode('hec_list')">उ.प्र. सूची (डिफ़ॉल्ट)<br>3 बीघा = 0.2050 हे.</button>
+                <button type="button" class="land-mode-btn" id="lmBtnUnit" onclick="setLandFormulaMode('unit')">तरीका 2<br>कच्चा बीघा (गज/m²)</button>
+                <button type="button" class="land-mode-btn" id="lmBtnHec" onclick="setLandFormulaMode('per_hec')">तरीका 3<br>1 हेक्टेयर में बीघे</button>
+                <button type="button" class="land-mode-btn" id="lmBtnGatha" onclick="setLandFormulaMode('gatha')">तरीका 4<br>गट्ठा / जरीब से</button>
               </div>
 
               <div class="row">
                 <div><label>जिले / तहसील / गाँव का नाम</label><input type="text" id="lcDistrictName" placeholder="जैसे: जानसठ / मुज़फ्फरनगर" /></div>
               </div>
 
+              <!-- Mode 0 (DEFAULT): UP Govt Hectare Conversion List (3 Kaccha Bigha = 0.2050 Hectare) -->
+              <div id="lmPaneHecList">
+                <div class="row">
+                  <div><label>कितने कच्चे बीघे? (उ.प्र. सूची मानक = 3)</label><input type="number" step="any" id="lcListBighaCnt" value="3" oninput="previewLandFormulaMath()" /></div>
+                  <div><label>बराबर कितने हेक्टेयर? (उ.प्र. सूची = 0.2050)</label><input type="number" step="any" id="lcListHecVal" value="0.2050" oninput="previewLandFormulaMath()" /></div>
+                </div>
+              </div>
+
               <!-- Mode 1: Direct Area of 1 Kaccha Bigha -->
-              <div id="lmPaneUnit">
+              <div id="lmPaneUnit" style="display:none;">
                 <div class="row">
                   <div><label>1 कच्चा बीघा बराबर कितना? (संख्या भरें)</label><input type="number" step="any" id="lcKacchaVal" placeholder="जैसे: 1008.33 या 843.09" oninput="previewLandFormulaMath()" /></div>
                   <div>
@@ -1257,7 +1266,7 @@
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v56.0 Legal Chambers Pro</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v57.0 Legal Chambers Pro</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -1277,7 +1286,7 @@
     </div>
 
     <!-- PRINCIPAL ASSOCIATE ADVOCATE MANAGER CARD (PRINCIPAL ONLY) -->
-    <div class="card master-owner-only" id="principalAssocCard">
+    <div class="card principal-only" id="principalAssocCard">
       <div class="card-head">
         <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> सहयोगी व स्वतंत्र चैंबर प्रबंधन (50+ Advocates) <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('assoc_mgr')" title="यह क्या है?">!</button></h2>
         <span class="pill-tag saved" id="settingsAssocCntPill">0 Active</span>
@@ -1697,7 +1706,7 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v56</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v57</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -1706,7 +1715,7 @@
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Local + Cloud AI Engine v56: Active</span>
+      <span id="aiBrainBadge">⚡ Local + Cloud AI Engine v57: Active</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -1726,7 +1735,7 @@
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendFromSheet();}"></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn" onclick="sendFromSheet()">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v56 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v57 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
     </div>
   </div>
 </div>
@@ -2208,16 +2217,18 @@
       <div><label>सुरक्षा PIN (वैकल्पिक — 4 अंक)</label><input type="text" id="aePin" maxlength="6" placeholder="e.g., 4321" /></div>
     </div>
 
-    <label>अधिवक्ता का प्रकार चुनें (Chamber Ownership Mode):</label>
-    <div class="indep-mode-bar">
-      <button type="button" class="indep-mode-card active" id="aeModeIndepBtn" onclick="setAssocEditorMode('independent')">
-        <div style="font-weight:800; font-size:0.86rem;">🏛️ स्वतंत्र चैंबर (Full Power)</div>
-        <div style="font-size:0.73rem; color:var(--muted); margin-top:2px;">उनका अपना 100% गुप्त चैंबर • आपका रिमोट Kill-Switch</div>
-      </button>
-      <button type="button" class="indep-mode-card" id="aeModeSharedBtn" onclick="setAssocEditorMode('shared')">
-        <div style="font-weight:800; font-size:0.86rem;">🤝 मेरे चैंबर का सहयोगी</div>
-        <div style="font-size:0.73rem; color:var(--muted); margin-top:2px;">मेरे केस डायरी में 26 अधिकार टिक/अनटिक करें</div>
-      </button>
+    <div id="aeModeSelectorWrap">
+      <label>अधिवक्ता का प्रकार चुनें (Chamber Ownership Mode):</label>
+      <div class="indep-mode-bar">
+        <button type="button" class="indep-mode-card active" id="aeModeIndepBtn" onclick="setAssocEditorMode('independent')">
+          <div style="font-weight:800; font-size:0.86rem;">🏛️ स्वतंत्र चैंबर (Full Power)</div>
+          <div style="font-size:0.73rem; color:var(--muted); margin-top:2px;">उनका अपना 100% गुप्त चैंबर • आपका रिमोट Kill-Switch</div>
+        </button>
+        <button type="button" class="indep-mode-card" id="aeModeSharedBtn" onclick="setAssocEditorMode('shared')">
+          <div style="font-weight:800; font-size:0.86rem;">🤝 मेरे चैंबर का सहयोगी / जूनियर</div>
+          <div style="font-size:0.73rem; color:var(--muted); margin-top:2px;">मेरे केस डायरी में 26 अधिकार टिक/अनटिक करें</div>
+        </button>
+      </div>
     </div>
 
     <div id="aeIndependentInfoBox" class="alert-box alert-green" style="font-size:0.84rem; padding:12px 13px; margin-bottom:12px;">
@@ -3322,6 +3333,6 @@
   </div>
 </div>
 
-<script src="app.js?v=56"></script>
+<script src="app.js?v=57"></script>
 </body>
 </html>

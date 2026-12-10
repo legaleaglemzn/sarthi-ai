@@ -208,7 +208,12 @@ if (!settings.parchiQuality || !['hd','4k','8k'].includes(settings.parchiQuality
 if (typeof settings.smartTyping !== 'boolean') settings.smartTyping = true;
 if (typeof settings.waWebhookUrl !== 'string') settings.waWebhookUrl = '';
 if (!settings.aiDepth || !['fast','pro'].includes(settings.aiDepth)) settings.aiDepth = 'pro';
-if (!settings.landConfig || typeof settings.landConfig !== 'object') settings.landConfig = { district: 'मुज़फ्फरनगर / जानसठ (89" गट्ठा)', mode: 'gatha', kacchaSqm: 681.3749, kacchaInputVal: 814.92, kacchaInputUnit: 'sqyd', puccaRatio: 3, biswaPerBigha: 20, biswansiPerBiswa: 20, gathaInches: 89, sqGathaPucca: 400 };
+const UP_GOVT_KACCHA_SQM = (0.2050 * 10000) / 3; // 683.3333333333334 m² (3 कच्चा बीघा = 0.2050 हेक्टेयर — उ.प्र. सरकारी सूची मानक)
+if (!settings.landConfig || typeof settings.landConfig !== 'object') {
+  settings.landConfig = { district: 'उ.प्र. सरकारी सूची (3 बीघा = 0.2050 हे.)', mode: 'hec_list', listBighaCnt: 3, listHecVal: 0.2050, kacchaSqm: UP_GOVT_KACCHA_SQM, kacchaInputVal: 817.26, kacchaInputUnit: 'sqyd', bighaPerHec: 14.6341, puccaRatio: 3, biswaPerBigha: 20, biswansiPerBiswa: 20, gathaInches: 89.13, sqGathaPucca: 400, v57UpGovt: true };
+} else if (!settings.landConfig.v57UpGovt && (Math.abs(Number(settings.landConfig.kacchaSqm) - 843.09) < 0.5 || Math.abs(Number(settings.landConfig.kacchaSqm) - 681.3749) < 0.5)) {
+  settings.landConfig = { ...settings.landConfig, district: 'उ.प्र. सरकारी सूची (3 बीघा = 0.2050 हे.)', mode: 'hec_list', listBighaCnt: 3, listHecVal: 0.2050, kacchaSqm: UP_GOVT_KACCHA_SQM, kacchaInputVal: 817.26, kacchaInputUnit: 'sqyd', bighaPerHec: 14.6341, puccaRatio: 3, biswaPerBigha: 20, biswansiPerBiswa: 20, gathaInches: 89.13, sqGathaPucca: 400, v57UpGovt: true };
+}
 if (!settings.landConfig.district) settings.landConfig.district = 'मुज़फ्फरनगर / जानसठ';
 if (!settings.pendingAlertTime) settings.pendingAlertTime = '14:00';
 if (!settings.landConfig.biswansiPerBiswa) settings.landConfig.biswansiPerBiswa = 20;
@@ -1632,7 +1637,7 @@ function stayInApp() { document.getElementById('exitConfirmModal')?.classList.re
 function confirmExitApp() { allowRealExit = true; document.getElementById('exitConfirmModal')?.classList.remove('open'); try { history.go(-2); } catch (e) {} setTimeout(() => window.close(), 150); }
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 56;
+const RUNNING_APP_VERSION = 57;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -1655,7 +1660,11 @@ async function checkForSilentAdvAppUpdate(isResume = false) {
           const reg = await navigator.serviceWorker.getRegistration();
           if (reg) await reg.update().catch(() => {});
         }
-        location.reload();
+        try {
+          const u = new URL(location.href);
+          u.searchParams.set('v', String(serverVer));
+          location.replace(u.toString());
+        } catch (e) { location.reload(); }
         return;
       }
     }
@@ -1686,7 +1695,13 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   navigator.serviceWorker.addEventListener('message', (ev) => {
     const data = ev.data || {};
     if (data.type === 'NEW_VERSION_ACTIVATED' && Number(data.version || 0) > RUNNING_APP_VERSION && !_swRefreshing) {
-      _swRefreshing = true; location.reload(); return;
+      const lastRel = Number(sessionStorage.getItem('asr_main_sw_rel_ts') || 0);
+      if (Date.now() - lastRel < 25000) return;
+      sessionStorage.setItem('asr_main_sw_rel_ts', String(Date.now()));
+      _swRefreshing = true;
+      try { const u = new URL(location.href); u.searchParams.set('v', String(data.version)); location.replace(u.toString()); }
+      catch (e) { location.reload(); }
+      return;
     }
     if (data.type === 'REMINDER_FIRED') {
       playReminderSound();
@@ -1927,7 +1942,8 @@ function checkDueRemindersNow() {
   try { if ('serviceWorker' in navigator && navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage({ type: 'HEARTBEAT_CHECK' }); } catch (e) {}
 }
 setInterval(checkDueRemindersNow, 15000);
-setTimeout(() => checkForSilentAdvAppUpdate(false), 2000);
+setTimeout(() => checkForSilentAdvAppUpdate(false), 1800);
+setInterval(() => { if (!document.hidden && navigator.onLine) checkForSilentAdvAppUpdate(true); }, 15 * 60 * 1000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { checkForSilentAdvAppUpdate(true); renderDashboard(); renderDemandAndQueues(); checkDueRemindersNow(); pollAllClientInboxes(); if (homeSubView === 'stats') renderHomeStatsTab(); } });
 
 // ==================== 8. CHAMBER CLOUD SYNC, E2E ENCRYPTION, MULTI-CASE PORTFOLIO & TWO-WAY OFFICIAL MESSAGING ====================
@@ -2811,7 +2827,7 @@ async function rebuildClientShareLink() {
     const selIds = getSelectedPortfolioCaseIds(t);
     if (isCloudConfigured() && pf && pf.gistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=56&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      url = `${base}client.html?v=57&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portal (${selIds.length} मुकदमे एक जगह):</b> क्लाइंट को एक ही लिंक में अपने सभी <b>${selIds.length} चुने हुए मुकदमे</b> (तारीख, धारा, थाना, अपराध सं. व फीस सहित) लाइव दिखेंगे।</div>`;
     } else {
       const items = [];
@@ -2828,7 +2844,7 @@ async function rebuildClientShareLink() {
     const pCnt = getCasePartiesList(t).length;
     if (isCloudConfigured() && t.clientGistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=56&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      url = `${base}client.html?v=57&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>`;
     } else {
       const payload = await buildClientCaseItem(t);
@@ -2972,7 +2988,7 @@ function renderPortfolioManagerList() {
     const validCases = pf.caseIds.map(id => tasks.find(x => x.id === Number(id))).filter(Boolean);
     if (!validCases.length) return '';
     const firstId = validCases[0].id;
-    const liveUrl = pf.gistId ? `${base}client.html?v=56&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
+    const liveUrl = pf.gistId ? `${base}client.html?v=57&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
     return `<div class="item-card today" style="padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
         <b>${escapeHtml(pf.label || validCases[0].person || validCases[0].title)}</b>
@@ -4311,10 +4327,13 @@ function populateStatsDropdown(selectId, allLabel, assocList, eventsList, curren
 
 function renderHomeStatsTab() {
   const matched = getFilteredPermanentStatsEvents();
+  const isIndepView = isIndependentChamber();
   const principalList = matched.filter(e => e.actorRole === 'principal');
   const allSharedList = matched.filter(e => e.actorRole === 'associate');
-  const allIndepList = matched.filter(e => e.actorRole === 'independent');
+  // STRICT PRIVACY: Independent Chambers NEVER see other independent chambers' statistics!
+  const allIndepList = isIndepView ? [] : matched.filter(e => e.actorRole === 'independent');
   const clientList = matched.filter(e => e.actorRole === 'client');
+  if (isIndepView && mobileStatsCol === 'independent') mobileStatsCol = 'principal';
 
   const sharedAssocs = (associates || []).filter(a => a && a.mode !== 'independent');
   const indepAssocs = (associates || []).filter(a => a && a.mode === 'independent');
@@ -4600,7 +4619,7 @@ async function forceRefreshAppCache() {
       await Promise.all(regs.map(r => r.unregister()));
     }
   } catch (e) {}
-  setTimeout(() => { location.replace(location.pathname + '?v=56&r=' + Date.now()); }, 250);
+  setTimeout(() => { location.replace(location.pathname + '?v=57&r=' + Date.now()); }, 250);
 }
 
 // SELF-HEALING CHAT SHEET UPGRADER (v51 — ZERO DOUBLE-FIRE, 100% VISIBLE USER QUESTIONS + DIRECT MIC!)
@@ -4612,7 +4631,7 @@ function ensureV35ChatSheetDOM() {
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.05rem;">ASR Smart Junior AI <span class="v35-ver-pill">v56</span></div>
+        <div style="font-weight:800; font-size:1.05rem;">ASR Smart Junior AI <span class="v35-ver-pill">v57</span></div>
         <div style="font-size:0.73rem; color:var(--primary); font-weight:700;">Chamber Intelligence • Gemini • Groq • OpenRouter</div>
       </div>
       <div style="display:flex; gap:5px; align-items:center;">
@@ -4674,7 +4693,7 @@ function ensureV35ChatSheetDOM() {
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="किसी क्लाइंट के केस, तारीखें, पैसा या कानूनी सवाल बोलें या लिखें..."></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v56 AI तैयार है — चैंबर डेटाबेस (हिंदी/English) + डायरेक्ट माइक + क्लाउड AI सक्रिय।</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v57 AI तैयार है — चैंबर डेटाबेस (हिंदी/English) + डायरेक्ट माइक + क्लाउड AI सक्रिय।</div>
     </div>
   </div>`;
 
@@ -4760,6 +4779,7 @@ async function saveAndConnectInlineAiKeys() {
     if (st) { st.style.color = 'var(--ok)'; st.textContent = '✔ 100% लाइव कनेक्टेड! ' + reply.slice(0, 80); }
     updateAiBrainBadge();
     showToast('✔ रियल AI इंजन 100% लाइव कनेक्ट हो गया!');
+    if (!isSharedAssociateMode() && associates.length) { pushAiKeysToAllChambersSilently(); }
     setTimeout(() => toggleInlineAiKeyDrawer(false), 1200);
   } catch (e) {
     if (st) { st.style.color = 'var(--danger)'; st.textContent = '✖ त्रुटि: ' + e.message; }
@@ -4775,9 +4795,9 @@ function updateAiBrainBadge() {
   document.getElementById('aiDepthProBtn')?.classList.toggle('active', isPro);
   if (!el) return;
   const engines = [];
-  if (cleanKey(settings.apiKey)) engines.push(isPro ? 'Gemini 2.5 Pro' : 'Gemini 2.5 Flash');
-  if (cleanKey(settings.groqKey)) engines.push('Groq 70B');
-  if (cleanKey(settings.orKey)) engines.push('DeepSeek');
+  if (getEffectiveAiKey('apiKey')) engines.push(isPro ? 'Gemini 2.5 Pro' : 'Gemini 2.5 Flash');
+  if (getEffectiveAiKey('groqKey')) engines.push('Groq 70B');
+  if (getEffectiveAiKey('orKey')) engines.push('OpenRouter');
   el.textContent = engines.length
     ? `🧠 LIVE: ${engines.join(' + ')}`
     : `⚠ Offline Mode — 🔑 API Keys जोड़ें`;
@@ -4863,15 +4883,15 @@ function sendFromSheet() {
 async function runAiQuickSelfTest() {
   ensureV35ChatSheetDOM();
   if (!Array.isArray(chatHistory)) chatHistory = [];
-  const hasG = Boolean(cleanKey(settings.apiKey));
-  const hasQ = Boolean(cleanKey(settings.groqKey));
-  const hasO = Boolean(cleanKey(settings.orKey));
+  const hasG = Boolean(getEffectiveAiKey('apiKey'));
+  const hasQ = Boolean(getEffectiveAiKey('groqKey'));
+  const hasO = Boolean(getEffectiveAiKey('orKey'));
   const st = document.getElementById('chatStatus');
   if (st) st.textContent = '🧪 AI सिस्टम की लाइव जाँच हो रही है...';
 
   chatHistory.push({ role: 'user', html: '🧪 Test AI System', plain: 'Test AI System' });
   const report = [
-    `<b>🧪 ASR Smart Junior v56 लाइव जाँच रिपोर्ट:</b>`,
+    `<b>🧪 ASR Smart Junior v57 लाइव जाँच रिपोर्ट:</b>`,
     `• Local Chamber Engine: <b style="color:var(--ok);">✔ सक्रिय (${tasks.length} केस, ${feeLedger.length} फीस खाते, ${expenseLedger.length} एक्सपेंस, ${cashbook.length} कैशबुक)</b>`,
     `• BNS→IPC & BNSS→CrPC One-Way Engine: <b style="color:var(--ok);">✔ सक्रिय (${SECTION_CONVERTER.length} धाराएँ)</b>`,
     `• Google Gemini Key: ${hasG ? `<b style="color:var(--ok);">✔ सेव है (${escapeHtml(getActiveGoogleModel())})</b>` : `<b style="color:var(--danger);">✖ खाली (Settings → AI Key में डालें)</b>`}`,
@@ -4890,7 +4910,7 @@ async function runAiQuickSelfTest() {
   chatHistory.push({ role: 'bot', html: report.join('<br>'), plain: 'AI Self-Test Report' });
   storeSet('sarthi_v3_chat', chatHistory);
   renderChatHistory();
-  if (st) st.textContent = 'जाँच पूर्ण (v56).';
+  if (st) st.textContent = 'जाँच पूर्ण (v57).';
 }
 
 // ==================== 11B. ULTRA-SMOOTH INSTANT JUMP-TO-TOP SEARCH ENGINE (ZERO BUTTON NEEDED!) ====================
@@ -7494,6 +7514,56 @@ function runIntCalc() { const p = Number(document.getElementById('intAmt').value
 function getActiveGoogleModel() { return settings.model === 'custom' ? (settings.customModel || 'gemini-flash-latest') : (settings.model || 'gemini-flash-latest'); }
 function cleanKey(k) { return String(k || '').replace(/\s+/g, '').trim(); }
 
+// ==================== v57 EFFECTIVE AI KEY RESOLVER (INHERITS PRINCIPAL'S FREE KEYS INTO ALL INDEPENDENT CHAMBERS & JUNIORS!) ====================
+function getSponsorAiGrantObj() {
+  if (assocSession && assocSession.sponsorAiGrant) return assocSession.sponsorAiGrant;
+  const saved = storeGet('asr_v57_sponsor_ai', null);
+  return (saved && typeof saved === 'object') ? saved : null;
+}
+
+function saveSponsorAiGrantObj(grantObj) {
+  if (!grantObj || typeof grantObj !== 'object') return;
+  const clean = {
+    provider: grantObj.provider || 'auto',
+    apiKey: cleanKey(grantObj.apiKey || ''),
+    groqKey: cleanKey(grantObj.groqKey || ''),
+    orKey: cleanKey(grantObj.orKey || ''),
+    model: grantObj.model || 'gemini-2.5-flash',
+    groqModel: grantObj.groqModel || 'auto',
+    aiDepth: grantObj.aiDepth || 'pro'
+  };
+  if (clean.apiKey || clean.groqKey || clean.orKey) {
+    if (assocSession) assocSession.sponsorAiGrant = clean;
+    storeSet('asr_v57_sponsor_ai', clean);
+  }
+}
+
+function getEffectiveAiKey(which) {
+  const own = cleanKey(settings && settings[which]);
+  if (own) return own;
+  const sp = getSponsorAiGrantObj();
+  return sp ? cleanKey(sp[which] || '') : '';
+}
+
+function hasAnyEffectiveAiKey() {
+  return Boolean(getEffectiveAiKey('apiKey') || getEffectiveAiKey('groqKey') || getEffectiveAiKey('orKey'));
+}
+
+function buildEffectiveAiGrantForDownstream() {
+  const gK = getEffectiveAiKey('apiKey'), qK = getEffectiveAiKey('groqKey'), oK = getEffectiveAiKey('orKey');
+  if (!gK && !qK && !oK) return null;
+  return {
+    provider: settings.provider || 'auto',
+    apiKey: gK,
+    groqKey: qK,
+    orKey: oK,
+    model: settings.model || 'gemini-2.5-flash',
+    groqModel: settings.groqModel || 'auto',
+    aiDepth: settings.aiDepth || 'pro'
+  };
+}
+
+
 async function fetchWithTimeout(url, options = {}, timeoutMs = 14000) {
   const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try { const res = await fetch(url, { ...options, signal: ctrl.signal }); clearTimeout(timer); return res; }
@@ -7511,7 +7581,7 @@ function buildGeminiContentsPayload(userPrompt, extraParts, turnsHistory = []) {
 }
 
 async function callGoogleNonStream(modelId, systemText, userPrompt, extraParts, turnsHistory = []) {
-  const key = cleanKey(settings.apiKey);
+  const key = getEffectiveAiKey('apiKey');
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(key)}`;
   const bodyObj = {
     systemInstruction: { parts: [{ text: systemText }] },
@@ -7531,7 +7601,7 @@ async function callGoogleNonStream(modelId, systemText, userPrompt, extraParts, 
 }
 
 async function streamGoogleModel(modelId, systemText, userPrompt, extraParts, onChunk, turnsHistory = []) {
-  const key = cleanKey(settings.apiKey);
+  const key = getEffectiveAiKey('apiKey');
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(key)}`;
   const bodyObj = {
     systemInstruction: { parts: [{ text: systemText }] },
@@ -7574,7 +7644,7 @@ async function discoverLiveGroqModels(gKey) {
 }
 
 async function streamGroqCloud(systemText, userPrompt, onChunk, turnsHistory = []) {
-  const gKey = cleanKey(settings.groqKey); if (!gKey) return { ok: false, status: 0, errMsg: 'No Groq key.' };
+  const gKey = getEffectiveAiKey('groqKey'); if (!gKey) return { ok: false, status: 0, errMsg: 'No Groq key.' };
   let modelId = settings.groqModel;
   if (!modelId || modelId === 'auto') {
     const live = (settings.groqDiscovered && settings.groqDiscovered.length) ? settings.groqDiscovered : await discoverLiveGroqModels(gKey);
@@ -7612,7 +7682,7 @@ async function callCloudFast(systemText, userPrompt, extraParts = [], onChunk = 
     if (gr.ok) return gr.text;
     throw new Error(`Groq Error (${gr.status}): ${gr.errMsg}`);
   }
-  if (cleanKey(settings.apiKey) && mode !== 'groq') {
+  if (getEffectiveAiKey('apiKey') && mode !== 'groq') {
     const activeG = getActiveGoogleModel();
     const discovered = (settings.discoveredModels || []);
     const primaryChain = isProDepth
@@ -7632,10 +7702,10 @@ async function callCloudFast(systemText, userPrompt, extraParts = [], onChunk = 
       } catch (e) { errs.push(`${mId} (${e.message})`); }
     }
   }
-  if (cleanKey(settings.groqKey) && !hasMedia) {
+  if (getEffectiveAiKey('groqKey') && !hasMedia) {
     try { const gr = await streamGroqCloud(systemText, userPrompt, onChunk, turnsHistory); if (gr.ok) return gr.text; errs.push(`Groq (${gr.status}${gr.errMsg ? ': ' + gr.errMsg.slice(0, 60) : ''})`); } catch (e) { errs.push(`Groq (${e.message})`); }
   }
-  if (cleanKey(settings.orKey) && !hasMedia) {
+  if (getEffectiveAiKey('orKey') && !hasMedia) {
     const orMsgs = [{ role: 'system', content: systemText.slice(0, 15000) }];
     for (const h of (turnsHistory || []).slice(-8)) {
       if (h && h.text) orMsgs.push({ role: h.role === 'model' ? 'assistant' : 'user', content: String(h.text).slice(0, 1400) });
@@ -7646,7 +7716,7 @@ async function callCloudFast(systemText, userPrompt, extraParts = [], onChunk = 
       try {
         const orRes = await fetchWithTimeout('https://openrouter.ai/api/v1/chat/completions', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${cleanKey(settings.orKey)}`, 'HTTP-Referer': location.origin, 'X-Title': 'ASR Smart Junior' },
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${getEffectiveAiKey('orKey')}`, 'HTTP-Referer': location.origin, 'X-Title': 'ASR Smart Junior' },
           body: JSON.stringify({ model: orModel, temperature: 0.28, max_tokens: 3072, messages: orMsgs })
         }, 35000);
         if (orRes.ok) {
@@ -8470,7 +8540,7 @@ async function tryLocalCommand(text) {
       .replace(/\s+/g, ' ').trim();
     if (cleanQ.length >= 2) {
       const matched = tasks.map(t => ({ t, s: scoreTaskSearch(t, cleanQ) })).filter(x => x.s >= 25).sort((a, b) => b.s - a.s);
-      if (matched.length > 0 && ((!cleanKey(settings.apiKey) && !cleanKey(settings.groqKey) && !cleanKey(settings.orKey)) || /(स्टेटस|विवरण|तारीख|कब|दिखाओ|बताओ|status|detail|date|court|find|show)/i.test(raw))) {
+      if (matched.length > 0 && (!hasAnyEffectiveAiKey() || /(स्टेटस|विवरण|तारीख|कब|दिखाओ|बताओ|status|detail|date|court|find|show)/i.test(raw))) {
         const top = matched.slice(0, 8);
         const hdr = `<b>⚡ "${escapeHtml(cleanQ)}" से जुड़े ${matched.length} मुकदमे मिले:</b>`;
         return {
@@ -8490,7 +8560,7 @@ function renderChatHistory() {
   if (!box) return;
   if (!Array.isArray(chatHistory)) chatHistory = [];
   if (!chatHistory.length) {
-    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior AI v56</b> तैयार है।<br><br>आप किसी भी क्लाइंट, केस या कानून के बारे में सीधे बोलकर (🎙 माइक दबाएँ) या लिखकर पूछें:<br>• <i>"अनुज के कितने मुकदमे हैं, कौन-कौन सी तारीख लगी है और कितना पैसा आया?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
+    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior AI v57</b> तैयार है।<br><br>आप किसी भी क्लाइंट, केस या कानून के बारे में सीधे बोलकर (🎙 माइक दबाएँ) या लिखकर पूछें:<br>• <i>"अनुज के कितने मुकदमे हैं, कौन-कौन सी तारीख लगी है और कितना पैसा आया?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
     box.scrollTop = 0;
     return;
   }
@@ -8638,7 +8708,7 @@ async function sendChat(audioPart = null, displayLabel = null) {
   if (st) st.textContent = 'प्रोसेस हो रहा है...';
 
   // STEP 2: RUN ULTRA-FAST 100% FREE LOCAL INTELLIGENCE ENGINE INSIDE SAFE TRY/CATCH!
-  const hasCloudAi = Boolean(cleanKey(settings.apiKey) || cleanKey(settings.groqKey) || cleanKey(settings.orKey));
+  const hasCloudAi = hasAnyEffectiveAiKey();
   const isDeepLegalAsk = /(जिरह|cross[\s\-]?exam|सवाल बना|बहस|argument|रणनीति|strategy|सुप्रीम कोर्ट|हाईकोर्ट|citation|नज़ीर|judgment|जजमेंट|बचाव|defence|defense|क्यों|कैसे करें|विस्तार|explain|draft an application|प्रार्थना पत्र तैयार|bail ground|जमानत आधार|quash|482|528|173\(4\)|156\(3\)|313|351|227|250)/i.test(userText);
   try {
     if (!audioPart && !(hasCloudAi && isDeepLegalAsk)) {
@@ -8662,13 +8732,13 @@ async function sendChat(audioPart = null, displayLabel = null) {
   }
 
   // STEP 3: IF NO CLOUD KEY IS SAVED, GIVE HELPFUL FREE CHAMBER RESPONSE INSTEAD OF DEAD SILENCE!
-  if (!cleanKey(settings.apiKey) && !cleanKey(settings.groqKey) && !cleanKey(settings.orKey)) {
+  if (!hasAnyEffectiveAiKey()) {
     const _smartOffline = buildSuperIntelligentOfflineLegalReply(userText);
     const _entLeft = extractEntityNameTokens(userText);
     const _notFoundNote = (!_smartOffline && _entLeft.length && /(मुकदमे|मुकदमा|केस|डेट|तारीख|पैसा|पैसे|फीस|हिसाब|case|date|money|fee)/i.test(userText))
       ? `<b>🔍 डायरी में "${escapeHtml(_entLeft.join(' '))}" नाम से कोई मुकदमा या खाता प्रविष्टि दर्ज नहीं मिली।</b><br><small style="color:var(--muted);">कृपया नाम की स्पेलिंग जाँचें या पहले डायरी में मुकदमा दर्ज करें। क्लाउड AI के लिए ऊपर 🔑 API Keys जोड़ें।</small>`
       : '';
-    const helpHtml = _smartOffline || _notFoundNote || `<b>✦ ASR Smart Junior v56 (ऑफलाइन चैंबर इंजन):</b><br>आप सीधे ये कुछ भी पूछ या करवा सकते हैं:<br>• <b>डायरी/तारीख:</b> "अधूरी फाइलें दिखाओ", "नए परामर्श लीड", "जीते/डिस्पोज़ केस", "पिछले 7 दिन के केस"<br>• <b>कानूनी रणनीति:</b> "जिरह रणनीति", "जमानत आधार 480/482/483 BNSS", "173(4) BNSS ड्राफ्ट", "138 चेक बाउंस", "डिफ़ॉल्ट बेल 187 BNSS", "63(4) BSA इलेक्ट्रॉनिक साक्ष्य", "UP राजस्व धारा 24/34/116"<br>• <b>तुरंत कार्य:</b> "रामलाल में अगली तारीख 18 कर दो", "रामलाल की हाजिरी माफी लिखो", "5 कच्चा बीघा में कितने हेक्टेयर"<br><br><small style="color:var(--muted);">असीमित Cloud सुपर-AI हेतु Settings → Admin Vault में Google/Groq/OpenRouter Key जोड़ें।</small>`;
+    const helpHtml = _smartOffline || _notFoundNote || `<b>✦ ASR Smart Junior v57 (ऑफलाइन चैंबर इंजन):</b><br>आप सीधे ये कुछ भी पूछ या करवा सकते हैं:<br>• <b>डायरी/तारीख:</b> "अधूरी फाइलें दिखाओ", "नए परामर्श लीड", "जीते/डिस्पोज़ केस", "पिछले 7 दिन के केस"<br>• <b>कानूनी रणनीति:</b> "जिरह रणनीति", "जमानत आधार 480/482/483 BNSS", "173(4) BNSS ड्राफ्ट", "138 चेक बाउंस", "डिफ़ॉल्ट बेल 187 BNSS", "63(4) BSA इलेक्ट्रॉनिक साक्ष्य", "UP राजस्व धारा 24/34/116"<br>• <b>तुरंत कार्य:</b> "रामलाल में अगली तारीख 18 कर दो", "रामलाल की हाजिरी माफी लिखो", "5 कच्चा बीघा में कितने हेक्टेयर"<br><br><small style="color:var(--muted);">असीमित Cloud सुपर-AI हेतु Settings → Admin Vault में Google/Groq/OpenRouter Key जोड़ें।</small>`;
     chatHistory.push({ role: 'bot', html: helpHtml, plain: 'Local Chamber AI Help' });
     storeSet('sarthi_v3_chat', chatHistory);
     renderChatHistory();
@@ -8716,7 +8786,7 @@ async function sendChat(audioPart = null, displayLabel = null) {
     return `[${iso}] TotalIn:₹${mb.totalIn} Out:₹${mb.cbOutSum} | ${dItems}`;
   }).join('\n') || 'None';
 
-  const sysText = `You are "ASR Smart Junior PRO" — a SUPER-INTELLIGENT Senior Supreme Court, Allahabad High Court & UP District Trial Court Legal Strategist + Chamber Command AI exclusively serving ${getActiveAdvName()} (${getActiveFirmEn()}, ${getActiveChamberAddrEn()}).
+  const sysText = `You are "ASR Smart Junior PRO v57" — an ELITE, ULTRA-SHARP Senior Supreme Court, Allahabad High Court & Uttar Pradesh Trial Court Legal Strategist + Chamber Command AI exclusively serving ${getActiveAdvName()} (${getActiveFirmEn()}, ${getActiveChamberAddrEn()}). You deliver razor-sharp, courtroom-ready, zero-fluff answers with exact BNS/BNSS/BSA + IPC/CrPC/IEA sections, exact UP Revenue Code 2006 / MACT / 138 NI Act / 144 BNSS calculations, and 100% accurate case/date/fee figures from the chamber ledger below.
 SUPER-INTELLIGENCE STANDARDS:
 • Think like a top 0.1% veteran trial & appellate Senior Advocate — NEVER give vague, generic, textbook or weak answers!
 • For cross-examination queries: provide razor-sharp leading questions exposing FIR delay, Sec. 180 BNSS / 161 CrPC contradictions u/s 148 BSA, medical-ocular mismatch, site plan defects, independent witness absence & Sec. 63(4) BSA electronic defects.
@@ -9167,7 +9237,7 @@ function saveSettings() {
   settings.model = document.getElementById('modelSelect').value;
   settings.customModel = document.getElementById('customModelInput').value.trim();
   settings.groqModel = document.getElementById('groqModelSelect').value || 'auto';
-  storeSet('sarthi_v3_settings', settings); updateHeader(); showToast('Settings saved!');
+  storeSet('sarthi_v3_settings', settings); updateHeader(); showToast('Settings saved!'); if (!isSharedAssociateMode() && associates.length) { pushAiKeysToAllChambersSilently(); }
 }
 
 async function syncAllPortalsAfterProfileUpdate() {
@@ -9408,11 +9478,30 @@ function requirePrincipalOnly(silent = false) {
   return false;
 }
 
-// STRICTLY Master Managing Partner ONLY (Controls 50+ Advocate Licenses & Remote Kill-Switch!)
+// STRICTLY Master Managing Partner ONLY (Master Resale Licenses)
 function requireMasterOwnerOnly(silent = false) {
   if (!isAssociateMode()) return true;
-  if (!silent) showToast('लाइसेंस व सहयोगी नियंत्रण केवल प्रमुख संस्थापक अधिवक्ता (Rajvardhan & Associates) के लिए सुरक्षित है।');
+  if (!silent) showToast('यह नियंत्रण केवल प्रमुख संस्थापक अधिवक्ता (Rajvardhan & Associates) के लिए सुरक्षित है।');
   return false;
+}
+
+// Allowed for BOTH Master Principal AND Independent Chamber Owners (to manage their OWN Juniors / Munshis!)
+function canManageChamberAssociates(silent = false) {
+  if (!isAssociateMode()) return true;
+  if (isIndependentChamber() && !assocSession.revoked) return true;
+  if (!silent) showToast('जूनियर / सहयोगी नियंत्रण केवल चैंबर मालिक अधिवक्ता के लिए उपलब्ध है।');
+  return false;
+}
+
+async function pushAiKeysToAllChambersSilently() {
+  if (isSharedAssociateMode() || !Array.isArray(associates) || !associates.length) return;
+  for (const a of associates) {
+    if (!a || a.active === false) continue;
+    try {
+      if (isCloudConfigured() && a.gistId) await publishAssociateToCloud(a, false);
+      else await pushAssociateLicenseSignal(a);
+    } catch (e) {}
+  }
 }
 
 function updateAssocCountBadge() {
@@ -9471,7 +9560,7 @@ function setAeSaveStatus(msg, isError = false) {
 }
 
 function openAssociateManagerModal() {
-  if (!requireMasterOwnerOnly()) return;
+  if (!canManageChamberAssociates()) return;
   hapticTap(10);
   const sInp = document.getElementById('assocMgrSearchInput');
   if (sInp) sInp.value = '';
@@ -9490,7 +9579,7 @@ function renderAssociateManagerList() {
   const activeCnt = associates.filter(a => a && a.active !== false).length;
   const indepCnt = associates.filter(a => a && a.mode === 'independent').length;
   const slotPill = document.getElementById('assocMgrSlotPill');
-  if (slotPill) slotPill.textContent = `${associates.length} / ${MAX_ASSOCIATES} अधिवक्ता (${activeCnt} Active • ${indepCnt} स्वतंत्र चैंबर)`;
+  if (slotPill) slotPill.textContent = isIndependentChamber() ? `${associates.length} जूनियर / मुंशी (${activeCnt} Active)` : `${associates.length} / ${MAX_ASSOCIATES} अधिवक्ता (${activeCnt} Active • ${indepCnt} स्वतंत्र चैंबर)`;
 
   const box = document.getElementById('associateListBox');
   if (!box) return;
@@ -9563,7 +9652,7 @@ function setAssocEditorMode(mode) {
 }
 
 function openAssociateEditorModal(assocId) {
-  if (!requireMasterOwnerOnly()) return;
+  if (!canManageChamberAssociates()) return;
   if (!assocId && associates.length >= MAX_ASSOCIATES) {
     showToast(`अधिकतम ${MAX_ASSOCIATES} अधिवक्ता जोड़े जा सकते हैं।`);
     return;
@@ -9580,8 +9669,13 @@ function openAssociateEditorModal(assocId) {
   const btn = document.getElementById('aeSaveBtn');
   if (btn) { btn.disabled = false; btn.textContent = '✔ सेव करें व तुरंत इंस्टॉल लिंक बनाएँ'; }
 
-  const curMode = existing ? (existing.mode || 'shared') : 'independent';
+  const modeWrap = document.getElementById('aeModeSelectorWrap');
+  if (modeWrap) modeWrap.style.display = isIndependentChamber() ? 'none' : 'block';
+  const curMode = isIndependentChamber() ? 'shared' : (existing ? (existing.mode || 'shared') : 'independent');
   setAssocEditorMode(curMode);
+  if (isIndependentChamber()) {
+    document.getElementById('assocEditorHeading').textContent = existing ? `जूनियर / मुंशी संपादित करें — ${existing.name}` : `नया जूनियर / मुंशी जोड़ें (#${associates.length + 1})`;
+  }
 
   const curLic = existing ? (existing.licenseType || (existing.expiresAt ? 'trial30' : 'unlimited')) : 'trial30';
   setAssocLicenseType(curLic);
@@ -9648,10 +9742,10 @@ function readPermsFromEditor() {
 }
 
 async function saveAssociateFromEditor() {
-  if (!requireMasterOwnerOnly()) return;
+  if (!canManageChamberAssociates()) return;
   const name = document.getElementById('aeName').value.trim();
   if (!name) { showToast('अधिवक्ता का नाम लिखें।'); return; }
-  const mode = editingAssocMode === 'shared' ? 'shared' : 'independent';
+  const mode = isIndependentChamber() ? 'shared' : (editingAssocMode === 'shared' ? 'shared' : 'independent');
   const licenseType = editingAssocLicenseType === 'unlimited' ? 'unlimited' : 'trial30';
   const designation = document.getElementById('aeRole').value.trim() || (mode === 'independent' ? 'Independent Advocate' : 'Associate Advocate');
   const phone = document.getElementById('aePhone').value.trim();
@@ -9742,7 +9836,7 @@ async function saveAssociateFromEditor() {
 }
 
 async function quickExtendAssociateTrial(assocId, addDays = 30) {
-  if (!requireMasterOwnerOnly()) return;
+  if (!canManageChamberAssociates()) return;
   const a = associates.find(x => x.id === assocId); if (!a) return;
   hapticTap(12);
   const baseMs = (a.expiresAt && new Date(a.expiresAt).getTime() > Date.now()) ? new Date(a.expiresAt).getTime() : Date.now();
@@ -9763,7 +9857,7 @@ async function quickExtendAssociateTrial(assocId, addDays = 30) {
 }
 
 async function quickToggleAssociateUnlimited(assocId) {
-  if (!requireMasterOwnerOnly()) return;
+  if (!canManageChamberAssociates()) return;
   const a = associates.find(x => x.id === assocId); if (!a) return;
   hapticTap(12);
   const currentlyUnlim = (a.licenseType === 'unlimited' || !a.expiresAt);
@@ -9791,7 +9885,7 @@ async function quickToggleAssociateUnlimited(assocId) {
 }
 
 async function toggleAssociateStatus(assocId) {
-  if (!requireMasterOwnerOnly()) return;
+  if (!canManageChamberAssociates()) return;
   const a = associates.find(x => x.id === assocId); if (!a) return;
   a.active = (a.active === false) ? true : false;
   a.updatedAt = new Date().toISOString();
@@ -9815,7 +9909,7 @@ async function toggleAssociateStatus(assocId) {
 }
 
 async function deleteAssociate(assocId) {
-  if (!requireMasterOwnerOnly()) return;
+  if (!canManageChamberAssociates()) return;
   const a = associates.find(x => x.id === assocId); if (!a) return;
   if (!confirm(`${a.name} को स्थायी रूप से हटाकर उनका ऐप एक्सेस समाप्त कर दें?`)) return;
   a.active = false;
@@ -9841,7 +9935,7 @@ async function buildAssociateInviteUrlAsync(assoc) {
   if (isCloudConfigured() && assoc.gistId) {
     const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
     return {
-      url: `${base}index.html?v=56&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`,
+      url: `${base}index.html?v=57&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`,
       kind: 'cloud'
     };
   }
@@ -9855,13 +9949,13 @@ async function buildAssociateInviteUrlAsync(assoc) {
   const cipherStr = await e2eEncryptObj(licObj, assoc.encKey);
   const licB64 = encodeBase64Utf8(cipherStr);
   return {
-    url: `${base}index.html?v=56&indep=1&c=${encodeURIComponent(assoc.channelId)}#lic=${encodeURIComponent(licB64)}&ak=${encodeURIComponent(assoc.encKey)}`,
+    url: `${base}index.html?v=57&indep=1&c=${encodeURIComponent(assoc.channelId)}#lic=${encodeURIComponent(licB64)}&ak=${encodeURIComponent(assoc.encKey)}`,
     kind: 'instant'
   };
 }
 
 async function openAssocShareModal(assocId, skipRePublish = false) {
-  if (!requireMasterOwnerOnly()) return;
+  if (!canManageChamberAssociates()) return;
   const a = associates.find(x => x.id === assocId); if (!a) return;
   sharingAssocId = assocId;
   const isIndep = (a.mode === 'independent');
@@ -9924,7 +10018,7 @@ function sendAssocInviteWA() {
   const isIndep = (a.mode === 'independent');
   const msg = isIndep
     ? `*🏛️ स्वतंत्र डिजिटल चैंबर एप्लीकेशन — ASR Smart Junior*\nअधिवक्ता: *${a.name}*\n_(प्रदत्त एवं अधिकृत: राजवर्धन एंड एसोसिएट्स)_${trialLine}\n\nआपको अपने स्वतंत्र वकालत चैंबर को मैनेज करने हेतु पूर्ण-अधिकारयुक्त (100% निजी व गुप्त) एप्लीकेशन लाइसेंस प्रदान किया गया है। इसमें आपके मुकदमे, फीस, क्लाइंट पोर्टल व पेशी पर्ची पूर्णतः केवल आपके पास गुप्त रहेंगे।\n\nनीचे दिया गया लिंक Chrome में खोलकर ऊपर *📲 इंस्टॉल* बटन से अपने फोन में इंस्टॉल कर लें:\n\n${link}${pinLine}\n\n— *${settings.vcAdvName || 'Adv. Ankur S. Rajvardhan'}*\n_Managing Partner, Rajvardhan & Associates_`
-    : `*अधिकृत सहयोगी अधिवक्ता डेस्क — राजवर्धन एंड एसोसिएट्स*\nसहयोगी अधिवक्ता: *${a.name}*${trialLine}\n\nनीचे दिया गया आपका व्यक्तिगत चैंबर ऐप लिंक Chrome में खोलकर ऊपर *📲 इंस्टॉल* बटन से फोन में इंस्टॉल कर लें:\n\n${link}${pinLine}\n\n— *${settings.vcAdvName || 'Adv. Ankur S. Rajvardhan'}*`;
+    : `*अधिकृत जूनियर / सहयोगी डेस्क — ${getActiveFirmHi()}*\nसहयोगी / जूनियर: *${a.name}*${trialLine}\n\nनीचे दिया गया आपका व्यक्तिगत चैंबर ऐप लिंक Chrome में खोलकर ऊपर *📲 इंस्टॉल* बटन से फोन में इंस्टॉल कर लें:\n\n${link}${pinLine}\n\n— *${getActiveAdvName()}*`;
   const ph = cleanPhone(a.phone);
   window.open(ph ? `https://wa.me/${ph}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
 }
@@ -9940,7 +10034,7 @@ function previewAssocDesk() {
 }
 
 function openAssocAuditModal(assocId) {
-  if (!requireMasterOwnerOnly()) return;
+  if (!canManageChamberAssociates()) return;
   const a = associates.find(x => x.id === assocId); if (!a) return;
   const isIndep = (a.mode === 'independent');
   document.getElementById('aaTitle').textContent = `${isIndep ? '🏛️ स्वतंत्र अधिवक्ता स्टैटिस्टिक्स' : '🤝 सहयोगी कार्य इतिहास'} — ${a.name}`;
@@ -9984,6 +10078,7 @@ function buildAssociateFilteredPayload(assoc) {
       pin: assoc ? (assoc.pin || '') : '',
       sponsorName: settings.vcAdvName || 'Adv. Ankur S. Rajvardhan',
       sponsorFirm: 'Rajvardhan & Associates',
+      aiGrant: buildEffectiveAiGrantForDownstream(),
       perms: makeBlankPerms(!assoc ? false : assoc.active !== false),
       updatedAt: new Date().toISOString()
     };
@@ -10022,11 +10117,11 @@ function buildAssociateFilteredPayload(assoc) {
       if (!p.view_files_notes) { delete clone.witnesses; clone.voiceNoteCount = 0; }
       if (p.act_share_portal && t.type === 'court') {
         if (t.clientGistId && t.channelId && t.encKey) {
-          clone.clientShareUrl = `${base}client.html?v=56&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+          clone.clientShareUrl = `${base}client.html?v=57&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
         }
         if (p.act_manage_portfolio && t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
           const pf = clientPortfolios[t.portfolioKey];
-          clone.portfolioShareUrl = `${base}client.html?v=56&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+          clone.portfolioShareUrl = `${base}client.html?v=57&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
         }
       }
       if (!p.view_messages && !p.act_send_notice && !p.act_share_portal) {
@@ -10072,13 +10167,7 @@ function buildAssociateFilteredPayload(assoc) {
     customActs: p.view_library ? customActs : [],
     localHolidays,
     trashBin: filteredTrash,
-    aiGrant: p.act_use_ai ? {
-      provider: settings.provider || 'auto',
-      apiKey: settings.apiKey || '',
-      groqKey: settings.groqKey || '',
-      model: settings.model || 'gemini-flash-latest',
-      groqModel: settings.groqModel || 'auto'
-    } : null,
+    aiGrant: p.act_use_ai ? buildEffectiveAiGrantForDownstream() : null,
     updatedAt: new Date().toISOString()
   };
 }
@@ -10098,6 +10187,7 @@ async function pushAssociateLicenseSignal(assoc) {
       name: assoc.name,
       designation: assoc.designation,
       pin: assoc.pin || '',
+      aiGrant: payload.aiGrant || null,
       updatedAt: payload.updatedAt
     };
     const sigCipher = await e2eEncryptObj(signalObj, assoc.encKey);
@@ -10142,14 +10232,14 @@ async function publishAssociateToCloud(assoc, createIfMissing = false) {
 }
 
 function scheduleSyncAllAssociates() {
-  if (isAssociateMode() || !isCloudConfigured() || !associates.length) return;
+  if (isSharedAssociateMode() || !isCloudConfigured() || !associates.length) return;
   if (!associates.some(a => a && a.gistId && a.mode !== 'independent')) return;
   clearTimeout(_assocSyncTimer);
   _assocSyncTimer = setTimeout(() => { syncAllAssociatesNow(true); }, 1800);
 }
 
 async function syncAllAssociatesNow(silent = false) {
-  if (isAssociateMode() || !isCloudConfigured()) return;
+  if (isSharedAssociateMode() || !isCloudConfigured()) return;
   const targets = silent
     ? associates.filter(a => a && a.gistId && a.mode !== 'independent')
     : associates.filter(a => a && a.gistId);
@@ -10387,7 +10477,7 @@ async function handleIncomingAssociateAction(assoc, packet) {
 }
 
 function connectPrincipalAssociateStream() {
-  if (isAssociateMode()) return;
+  if (isSharedAssociateMode()) return;
   try {
     principalAssocSseList.forEach(es => { try { es.close(); } catch (e) {} });
     principalAssocSseList = [];
@@ -10412,7 +10502,7 @@ function connectPrincipalAssociateStream() {
 }
 
 async function pollAllAssociateActions() {
-  if (isAssociateMode()) return;
+  if (isSharedAssociateMode()) return;
   for (const a of (associates || [])) {
     if (!a || !a.channelId || !a.encKey) continue;
     const since = assocActionLastTsMap[a.id] ? String(assocActionLastTsMap[a.id]) : 'all';
@@ -10744,7 +10834,7 @@ function hydrateIndependentChamberLocalState(payload) {
   clientPortfolios = storeGet('asr_v18_portfolios', {});
   trashBin = storeGet('asr_v25_trash', []);
   permanentAuditLog = storeGet('asr_v28_perm_audit', []);
-  associates = []; // Never access Principal's associates!
+  associates = storeGet('asr_v27_associates', []); // Scoped strictly to this Independent Chamber's own Juniors/Munshis!
 
   applyTheme();
   applyAppFont();
@@ -10762,6 +10852,9 @@ function hydrateIndependentChamberLocalState(payload) {
   setVal('apiKeyInput', settings.apiKey);
   setVal('groqKeyInput', settings.groqKey);
   setVal('orKeyInput', settings.orKey);
+  if (payload && payload.aiGrant) saveSponsorAiGrantObj(payload.aiGrant);
+  updateAiBrainBadge();
+  updateAssocCountBadge();
   updateCloudBadge();
   renderLockState();
   autoRecoverFromSafeVaultIfNeeded();
@@ -10835,6 +10928,14 @@ function applyAssociateRBAC() {
         else ch.style.display = '';
       });
     }
+    const hMgrBtn = document.getElementById('homeAssocMgrBtn');
+    if (hMgrBtn) hMgrBtn.innerHTML = `👥 अपने जूनियर / मुंशी प्रबंधन (26 अधिकार) <span id="assocCountBadge"></span>`;
+    const sCardH2 = document.querySelector('#principalAssocCard h2');
+    if (sCardH2) sCardH2.textContent = '👥 अपने जूनियर / मुंशी प्रबंधन (26 अधिकार)';
+    const stDesc = document.getElementById('homeStatsSubDesc');
+    if (stDesc) stDesc.textContent = 'केवल आपका चैंबर, आपके जूनियर/मुंशी और आपके क्लाइंट्स — केस नाम, कार्य, तारीख व समय सहित';
+    updateAssocCountBadge();
+    updateAiBrainBadge();
     renderAssociateSelfCard();
     updateAssocInstallUi();
     return;
@@ -10937,8 +11038,13 @@ async function applyAssociatePayload(payload, showUpdatedToast = false) {
   }
 
   if (mode === 'independent') {
+    if (payload.aiGrant) saveSponsorAiGrantObj(payload.aiGrant);
     hydrateIndependentChamberLocalState(payload);
     connectAdvocateLiveInboxStream();
+    connectPrincipalAssociateStream();
+    pollAllAssociateActions();
+    updateAssocCountBadge();
+    updateAiBrainBadge();
   } else {
     tasks = Array.isArray(payload.tasks) ? payload.tasks : [];
     feeLedger = Array.isArray(payload.feeLedger) ? payload.feeLedger : [];
@@ -10959,14 +11065,18 @@ async function applyAssociatePayload(payload, showUpdatedToast = false) {
       settings.courtBriefTime = payload.firm.courtBriefTime || '17:00';
     }
     if (payload.aiGrant && hasPerm('act_use_ai')) {
+      saveSponsorAiGrantObj(payload.aiGrant);
       settings.provider = payload.aiGrant.provider || 'auto';
       settings.apiKey = payload.aiGrant.apiKey || '';
       settings.groqKey = payload.aiGrant.groqKey || '';
-      settings.model = payload.aiGrant.model || 'gemini-flash-latest';
+      settings.orKey = payload.aiGrant.orKey || '';
+      settings.model = payload.aiGrant.model || 'gemini-2.5-flash';
       settings.groqModel = payload.aiGrant.groqModel || 'auto';
+      settings.aiDepth = payload.aiGrant.aiDepth || 'pro';
     } else {
       settings.apiKey = '';
       settings.groqKey = '';
+      settings.orKey = '';
     }
   }
 
@@ -11012,6 +11122,7 @@ async function applyIncomingLicenseSignal(sig, silent = false) {
     if (sig.pin !== undefined) assocSession.pin = sig.pin;
     if (sig.licenseType) assocSession.licenseType = sig.licenseType;
     if (sig.expiresAt !== undefined) assocSession.expiresAt = sig.expiresAt;
+    if (sig.aiGrant) { saveSponsorAiGrantObj(sig.aiGrant); updateAiBrainBadge(); }
     assocSession.revoked = false;
     await persistAssocSessionVault(assocCloudParams, {
       assocId: assocSession.assocId, name: assocSession.name, mode: assocSession.mode,
@@ -11150,7 +11261,7 @@ async function bootstrapAssociateOrPrincipalMode() {
         await pollAssociateLicenseSignals(true);
         connectAssociateLiveStream();
         sendAssociateActionToPrincipal('', 'assoc_heartbeat', {}, 'Online'); flushPendingIndependentAudits();
-        setInterval(() => { if (!document.hidden) { pollAssociateLicenseSignals(true); applyAssociateRBAC(); flushPendingIndependentAudits(); } }, 35000);
+        setInterval(() => { if (!document.hidden) { pollAssociateLicenseSignals(true); applyAssociateRBAC(); flushPendingIndependentAudits(); if (isIndependentChamber()) pollAllAssociateActions(); } }, 35000);
         document.addEventListener('visibilitychange', () => { if (!document.hidden) { pollAssociateLicenseSignals(true); applyAssociateRBAC(); flushPendingIndependentAudits(); } });
         return;
       }
@@ -12051,10 +12162,10 @@ function getLivePortalLinkForCase(t, autoOpenParchi = false) {
   const pFlag = autoOpenParchi ? '&parchi=1' : '';
   if (t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
     const pf = clientPortfolios[t.portfolioKey];
-    return `${base}client.html?v=56&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
+    return `${base}client.html?v=57&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
   }
   if (t.clientGistId && t.channelId && t.encKey) {
-    return `${base}client.html?v=56&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
+    return `${base}client.html?v=57&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
   }
   if (t.clientShareUrl) return t.clientShareUrl;
   return '';
@@ -12689,7 +12800,7 @@ function buildFullDriveBackupPayloadStr() {
     exportedAt: new Date().toISOString(),
     tasks, feeLedger, expenseLedger, cashbook, customActs, localHolidays,
     chamberDirectory, clientPortfolios, trashBin, visitorLeads, feePromises,
-    associates: isIndependentChamber() ? [] : associates,
+    associates,
     permanentAuditLog,
     landConfig: settings.landConfig,
     visibleModules: settings.visibleModules,
@@ -12823,7 +12934,7 @@ async function restoreFromGoogleDriveNow() {
     if (Array.isArray(obj.feePromises)) { feePromises = obj.feePromises; storeSet('asr_v43_promises', feePromises); }
     if (Array.isArray(obj.deletedStatsIds)) { obj.deletedStatsIds.forEach(x => deletedStatsIds.add(x)); storeSet('asr_v50_deleted_stats', [...deletedStatsIds]); }
     if (Array.isArray(obj.permanentAuditLog)) { mergePermanentAuditLogs(obj.permanentAuditLog); }
-    if (!isIndependentChamber() && Array.isArray(obj.associates)) { associates = obj.associates; storeSet('asr_v27_associates', associates); }
+    if (Array.isArray(obj.associates)) { associates = obj.associates; storeSet('asr_v27_associates', associates); }
     if (obj.landConfig) settings.landConfig = { ...settings.landConfig, ...obj.landConfig };
     if (obj.visibleModules) settings.visibleModules = { ...settings.visibleModules, ...obj.visibleModules };
     if (obj.settingsMeta) {
@@ -15186,8 +15297,8 @@ async function tryV41SuperLocalCommand(text) {
   if (landM && /(कितन|बदल|convert|रकबा|हेक्टेयर|बीघा|बिस्वा|गज|फुट|मीटर|एकड़)/i.test(raw)) {
     const num = Number(landM[1]);
     const uRaw = landM[2].toLowerCase();
-    const cfg = settings.landConfig || { kacchaSqm: 843.09, puccaRatio: 3, biswaPerBigha: 20 };
-    const kSqm = Number(cfg.kacchaSqm || 843.09), pSqm = kSqm * Number(cfg.puccaRatio || 3);
+    const cfg = settings.landConfig || { kacchaSqm: UP_GOVT_KACCHA_SQM, puccaRatio: 3, biswaPerBigha: 20 };
+    const kSqm = Number(cfg.kacchaSqm || UP_GOVT_KACCHA_SQM), pSqm = kSqm * Number(cfg.puccaRatio || 3);
     let sqm = num * 10000;
     if (/कच्च|kaccha/.test(uRaw)) sqm = num * kSqm;
     else if (/पक्क|pucca/.test(uRaw)) sqm = num * pSqm;
@@ -16124,7 +16235,7 @@ function printFeeReceipt() {
 
 // ==================== 26E. v55 SUPREME LEGAL DECISION & SOLUTION ENGINES ====================
 const _v54CalcSummaries = { ni138: '', upland: '', upstamp: '', mact: '', maint144: '' };
-let _activeLandFormulaMode = 'unit';
+let _activeLandFormulaMode = 'hec_list';
 
 function openLegalCalcHub(tabKey = 'ni138') {
   openTab('accounts', document.querySelectorAll('nav button')[2]);
@@ -16401,15 +16512,15 @@ function runNi138Calc() {
 // ==================== 2. 100% VISIBLE CUSTOMIZABLE UP LAND + MULTIPLE DISTRICT PROFILES + YOGI GOVT ₹5000+1% STAMP ====================
 function getDefaultDistrictProfiles() {
   return [
-    { district: 'मुज़फ्फरनगर / जानसठ (89" गट्ठा)', mode: 'gatha', kacchaSqm: 681.3749, kacchaInputVal: 814.92, kacchaInputUnit: 'sqyd', bighaPerHec: 14.6762, puccaRatio: 3, biswaPerBigha: 20, biswansiPerBiswa: 20, gathaInches: 89, sqGathaPucca: 400 },
-    { district: 'मुज़फ्फरनगर बंदोबस्त (89.1" / 49.5 गज)', mode: 'gatha', kacchaSqm: 682.9070, kacchaInputVal: 816.75, kacchaInputUnit: 'sqyd', bighaPerHec: 14.6433, puccaRatio: 3, biswaPerBigha: 20, biswansiPerBiswa: 20, gathaInches: 89.1, sqGathaPucca: 400 },
-    { district: 'मानक शाहजहानी (99" / 55 गज जरीब)', mode: 'gatha', kacchaSqm: 843.0951, kacchaInputVal: 1008.33, kacchaInputUnit: 'sqyd', bighaPerHec: 11.8611, puccaRatio: 3, biswaPerBigha: 20, biswansiPerBiswa: 20, gathaInches: 99, sqGathaPucca: 400 },
-    { district: 'पूर्वी उ.प्र. (पक्का 3025 गज)', mode: 'unit', kacchaSqm: 2529.2853, kacchaInputVal: 3025, kacchaInputUnit: 'sqyd', bighaPerHec: 3.9537, puccaRatio: 1, biswaPerBigha: 20, biswansiPerBiswa: 20, gathaInches: 99, sqGathaPucca: 400 }
+    { district: 'उ.प्र. सरकारी सूची (3 बीघा = 0.2050 हे.)', mode: 'hec_list', listBighaCnt: 3, listHecVal: 0.2050, kacchaSqm: UP_GOVT_KACCHA_SQM, kacchaInputVal: 817.26, kacchaInputUnit: 'sqyd', bighaPerHec: 14.6341, puccaRatio: 3, biswaPerBigha: 20, biswansiPerBiswa: 20, gathaInches: 89.13, sqGathaPucca: 400, v57UpGovt: true },
+    { district: 'मुज़फ्फरनगर लोकल (89" गट्ठा)', mode: 'gatha', listBighaCnt: 3, listHecVal: 0.2044, kacchaSqm: 681.3749, kacchaInputVal: 814.92, kacchaInputUnit: 'sqyd', bighaPerHec: 14.6762, puccaRatio: 3, biswaPerBigha: 20, biswansiPerBiswa: 20, gathaInches: 89, sqGathaPucca: 400, v57UpGovt: true },
+    { district: 'मानक शाहजहानी (99" / 55 गज)', mode: 'gatha', listBighaCnt: 3, listHecVal: 0.2529, kacchaSqm: 843.0951, kacchaInputVal: 1008.33, kacchaInputUnit: 'sqyd', bighaPerHec: 11.8611, puccaRatio: 3, biswaPerBigha: 20, biswansiPerBiswa: 20, gathaInches: 99, sqGathaPucca: 400, v57UpGovt: true },
+    { district: 'पूर्वी उ.प्र. (पक्का 3025 गज)', mode: 'unit', listBighaCnt: 1, listHecVal: 0.2529, kacchaSqm: 2529.2853, kacchaInputVal: 3025, kacchaInputUnit: 'sqyd', bighaPerHec: 3.9537, puccaRatio: 1, biswaPerBigha: 20, biswansiPerBiswa: 20, gathaInches: 99, sqGathaPucca: 400, v57UpGovt: true }
   ];
 }
 
 function getSavedLandProfiles() {
-  const list = storeGet('asr_v56_land_profiles', null);
+  const list = storeGet('asr_v57_land_profiles', null);
   return (Array.isArray(list) && list.length) ? list : getDefaultDistrictProfiles();
 }
 
@@ -16422,11 +16533,13 @@ function getUpLandCfg() {
 
 function setLandFormulaMode(mode) {
   hapticTap(7);
-  _activeLandFormulaMode = ['unit', 'per_hec', 'gatha'].includes(mode) ? mode : 'unit';
+  _activeLandFormulaMode = ['hec_list', 'unit', 'per_hec', 'gatha'].includes(mode) ? mode : 'hec_list';
+  document.getElementById('lmBtnHecList')?.classList.toggle('active', _activeLandFormulaMode === 'hec_list');
   document.getElementById('lmBtnUnit')?.classList.toggle('active', _activeLandFormulaMode === 'unit');
   document.getElementById('lmBtnHec')?.classList.toggle('active', _activeLandFormulaMode === 'per_hec');
   document.getElementById('lmBtnGatha')?.classList.toggle('active', _activeLandFormulaMode === 'gatha');
-  const p1 = document.getElementById('lmPaneUnit'), p2 = document.getElementById('lmPaneHec'), p3 = document.getElementById('lmPaneGatha');
+  const p0 = document.getElementById('lmPaneHecList'), p1 = document.getElementById('lmPaneUnit'), p2 = document.getElementById('lmPaneHec'), p3 = document.getElementById('lmPaneGatha');
+  if (p0) p0.style.display = _activeLandFormulaMode === 'hec_list' ? 'block' : 'none';
   if (p1) p1.style.display = _activeLandFormulaMode === 'unit' ? 'block' : 'none';
   if (p2) p2.style.display = _activeLandFormulaMode === 'per_hec' ? 'block' : 'none';
   if (p3) p3.style.display = _activeLandFormulaMode === 'gatha' ? 'block' : 'none';
@@ -16435,13 +16548,19 @@ function setLandFormulaMode(mode) {
 
 function computeKacchaSqmFromForm() {
   const ratio = Math.max(0.1, Number(document.getElementById('lcPuccaRatio')?.value || 3));
+  if (_activeLandFormulaMode === 'hec_list') {
+    const bCnt = Number(document.getElementById('lcListBighaCnt')?.value || 0);
+    const hVal = Number(document.getElementById('lcListHecVal')?.value || 0);
+    if (bCnt <= 0 || hVal <= 0) return 0;
+    return (hVal * 10000) / bCnt;
+  }
   if (_activeLandFormulaMode === 'per_hec') {
     const bph = Number(document.getElementById('lcBighaPerHec')?.value || 0);
     if (bph <= 0) return 0;
     return 10000 / bph;
   }
   if (_activeLandFormulaMode === 'gatha') {
-    const gIn = Number(document.getElementById('lcGathaInches')?.value || 99);
+    const gIn = Number(document.getElementById('lcGathaInches')?.value || 89.13);
     const sqGP = Number(document.getElementById('lcSqGathaPucca')?.value || 400);
     if (gIn <= 0 || sqGP <= 0) return 0;
     const gMeter = gIn * 0.0254;
@@ -16502,9 +16621,14 @@ function hydrateUpLandScaleUi() {
   const bph = (10000 / kSqm).toFixed(3);
   const b = document.getElementById('upLandActiveScaleBanner');
   if (b) {
-    b.innerHTML = `✔ <b>सक्रिय जिला पैमाना (${escapeHtml(c.district)}):</b><br>1 कच्चा बीघा = <b>${kSqyd} वर्ग गज</b> (${kSqm.toFixed(2)} m²) • <b>1 हेक्टेयर = ${bph} कच्चे बीघे</b> • 1 पक्का = ${c.puccaRatio} कच्चा • ${c.biswaPerBigha} बिस्वा/बीघा`;
+    const kHec = (kSqm / 10000).toFixed(6);
+    const pHec = ((kSqm * Number(c.puccaRatio || 3)) / 10000).toFixed(4);
+    const kSqft = (kSqm / 0.09290304).toFixed(2);
+    b.innerHTML = `✔ <b>सक्रिय पैमाना (${escapeHtml(c.district)}):</b><br><b>${c.puccaRatio} कच्चा बीघा (1 पक्का) = ${pHec} हेक्टेयर</b> • 1 कच्चा बीघा = <b>${kHec} हे.</b> = <b>${kSqm.toFixed(2)} m²</b> = <b>${kSqyd} वर्ग गज</b> = <b>${kSqft} वर्ग फुट</b> • 1 हेक्टेयर = <b>${bph} कच्चे बीघे</b>`;
   }
   setValSafe('lcDistrictName', c.district);
+  setValSafe('lcListBighaCnt', c.listBighaCnt || c.puccaRatio || 3);
+  setValSafe('lcListHecVal', c.listHecVal || ((kSqm * Number(c.puccaRatio || 3)) / 10000).toFixed(4));
   setValSafe('lcKacchaVal', c.kacchaInputVal || kSqyd);
   setValSafe('lcKacchaUnit', c.kacchaInputUnit || 'sqyd');
   setValSafe('lcBighaPerHec', (10000 / kSqm).toFixed(3));
@@ -16548,11 +16672,16 @@ function saveUpLandConfig() {
   const unit = document.getElementById('lcKacchaUnit')?.value || 'sqyd';
   const inVal = _activeLandFormulaMode === 'unit' ? Number(document.getElementById('lcKacchaVal')?.value || 0) : Number((kSqm / 0.83612736).toFixed(2));
 
+  const derivedGathaIn = _activeLandFormulaMode === 'gatha'
+    ? gatha
+    : Number((Math.sqrt((kSqm * ratio) / (sqGP || 400)) / 0.0254).toFixed(2));
   const newCfg = {
     district: dist, mode: _activeLandFormulaMode, kacchaSqm: kSqm,
+    listBighaCnt: Number(document.getElementById('lcListBighaCnt')?.value || ratio),
+    listHecVal: Number(((kSqm * Number(document.getElementById('lcListBighaCnt')?.value || ratio)) / 10000).toFixed(4)),
     kacchaInputVal: inVal, kacchaInputUnit: _activeLandFormulaMode === 'unit' ? unit : 'sqyd',
     bighaPerHec: Number((10000 / kSqm).toFixed(4)),
-    puccaRatio: ratio, biswaPerBigha: biswa, biswansiPerBiswa: biswansi, gathaInches: gatha, sqGathaPucca: sqGP
+    puccaRatio: ratio, biswaPerBigha: biswa, biswansiPerBiswa: biswansi, gathaInches: derivedGathaIn, sqGathaPucca: sqGP, v57UpGovt: true
   };
   settings.landConfig = newCfg;
   storeSet('sarthi_v3_settings', settings);
@@ -16562,7 +16691,7 @@ function saveUpLandConfig() {
   const exIdx = profiles.findIndex(x => x.district.toLowerCase() === dist.toLowerCase());
   if (exIdx >= 0) profiles[exIdx] = newCfg;
   else profiles.unshift(newCfg);
-  storeSet('asr_v56_land_profiles', profiles.slice(0, 12));
+  storeSet('asr_v57_land_profiles', profiles.slice(0, 12));
 
   hydrateUpLandScaleUi();
   toggleUpLandConfigBox(false);
@@ -17159,7 +17288,7 @@ function initV54LegalHubAndInstallUi() {
   const mTo = document.getElementById('m144ToDate'); if (mTo && !mTo.value) mTo.value = t0;
   const stDt = document.getElementById('stampDateInput'); if (stDt && !stDt.value) stDt.value = t0;
   // Keep UP Land Customizer open on first visit so user immediately sees full customization!
-  const hasSavedCustom = Boolean(storeGet('asr_v56_land_profiles', null));
+  const hasSavedCustom = Boolean(storeGet('asr_v57_land_profiles', null));
   const cfgP = document.getElementById('upLandConfigPanel');
   if (cfgP) cfgP.style.display = hasSavedCustom ? 'none' : 'block';
   runNi138Calc();
@@ -17250,7 +17379,8 @@ Object.assign(FEATURE_HELP_HINDI, {
     title: '📏 89" बनाम 89.1" (मुज़फ्फरनगर) बनाम 99" (शाहजहानी) गट्ठा व एकड़ सत्य',
     what: 'गट्ठा लंबाई क्षेत्र के बंदोबस्त (Settlement Chain) के अनुसार बदलती है, जबकि हेक्टेयर और एकड़ पूरी दुनिया में निश्चित होते हैं।',
     steps: [
-      '1. मुज़फ्फरनगर / जानसठ लोकल 89 इंच गट्ठा (1 गट्ठा = 7.4167 फुट = 2.4722 गज): 133.33 वर्ग गट्ठा = 1 कच्चा बीघा = 814.92 वर्ग गज = 7,334.26 वर्ग फुट = 681.375 वर्ग मीटर (1 हेक्टेयर = 14.676 कच्चे बीघे)।',
+      '1. उ.प्र. सरकारी सूची मानक (डिफ़ॉल्ट — 3 कच्चा बीघा = 0.2050 हेक्टेयर = 1 पक्का बीघा): 1 कच्चा बीघा = 0.068333 हेक्टेयर = 683.33 वर्ग मीटर = 817.26 वर्ग गज = 7,355.34 वर्ग फुट (1 हेक्टेयर = 14.634 कच्चे बीघे | 1 एकड़ = 5.922 कच्चे बीघे | 1 गट्ठा = 89.13 इंच)।',
+      '1B. मुज़फ्फरनगर लोकल 89 इंच गट्ठा: 133.33 वर्ग गट्ठा = 1 कच्चा बीघा = 814.92 वर्ग गज = 7,334.26 वर्ग फुट = 681.375 वर्ग मीटर (1 हेक्टेयर = 14.676 कच्चे बीघे)।',
       '2. मुज़फ्फरनगर 49.5 गज बंदोबस्त जरीब (89.1 इंच गट्ठा): 133.33 वर्ग गट्ठा = 1 कच्चा बीघा = 816.75 वर्ग गज (~817 गज) = 7,350.75 वर्ग फुट = 682.91 वर्ग मीटर (1 हेक्टेयर = 14.643 कच्चे बीघे)।',
       '3. मानक 55 गज शाहजहानी जरीब (99 इंच गट्ठा = 8.25 फुट = 2.75 गज): 133.33 वर्ग गट्ठा = 1 कच्चा बीघा = 1,008.33 वर्ग गज = 9,075 वर्ग फुट = 843.10 वर्ग मीटर (1 हेक्टेयर = 11.861 कच्चे बीघे)।',
       '4. मानक एकड़ (100% अटल): 1 एकड़ = 4,840 वर्ग गज = 43,560 वर्ग फुट = 4,046.8564 वर्ग मीटर = 0.404686 हेक्टेयर = 100 डिसमिल।'

@@ -1646,7 +1646,7 @@ function isStandaloneMode() {
   return Boolean(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true);
 }
 
-const RUNNING_PORTAL_VERSION = 56;
+const RUNNING_PORTAL_VERSION = 57;
 let _cSwReloaded = false;
 async function checkForSilentAppUpdate(isResume = false) {
   if (_cSwReloaded || !navigator.onLine) return;
@@ -1669,7 +1669,11 @@ async function checkForSilentAppUpdate(isResume = false) {
           const reg = await navigator.serviceWorker.getRegistration();
           if (reg) await reg.update().catch(() => {});
         }
-        location.reload();
+        try {
+          const u = new URL(location.href);
+          u.searchParams.set('v', String(serverVer));
+          location.replace(u.toString());
+        } catch (e) { location.reload(); }
         return;
       }
     }

@@ -1,10 +1,10 @@
-const APP_VERSION = 56;
-const CACHE_NAME = 'asr-smart-junior-v56';
+const APP_VERSION = 57;
+const CACHE_NAME = 'asr-smart-junior-v57';
 const ASSETS = [
   './',
   './index.html',
-  './style.css?v=56',
-  './app.js?v=56',
+  './style.css?v=57',
+  './app.js?v=57',
   './manifest.json',
   './client.html',
   './client-manifest.json',
@@ -265,9 +265,9 @@ self.addEventListener('fetch', (e) => {
     return;
   }
   if (e.request.method !== 'GET' || url.origin !== self.location.origin) return;
-  const isDocNav = e.request.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/');
+  const isCoreAsset = e.request.mode === 'navigate' || /\.(html|js|css|json)$/i.test(url.pathname) || url.pathname.endsWith('/');
   e.respondWith(
-    fetch(e.request, { cache: isDocNav ? 'reload' : 'no-store' }).then((res) => {
+    fetch(e.request, { cache: isCoreAsset ? 'no-store' : 'default' }).then((res) => {
       if (res && res.status === 200) {
         const copy = res.clone();
         caches.open(CACHE_NAME).then((cache) => cache.put(e.request, copy));
