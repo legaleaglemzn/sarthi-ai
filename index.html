@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Gotu&family=Hind:wght@500;600;700&family=Khand:wght@600;700&family=Laila:wght@500;600;700&family=Lora:wght@500;600;700&family=Mukta:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&family=Rozha+One&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=59" />
+<link rel="stylesheet" href="style.css?v=60" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -347,8 +347,8 @@
         <button class="btn btn-primary btn-sm" onclick="openPracticeSuiteModal('criminal')">⚖️ 11-क्षेत्र प्रैक्टिस सूट (POCSO•NDPS•CPA•लेबर)</button>
       </div>
       <div class="row" style="margin-bottom:9px;">
-        <button class="btn btn-primary btn-sm" onclick="openCivilSuitStudioModal()">🏛 दीवानी वाद-पत्र (13 प्रकार • CPC)</button>
-        <button class="btn btn-primary btn-sm" onclick="openRevenueSuitStudioModal()">🌾 राजस्व वाद-पत्र (10 प्रकार • UPRC)</button>
+        <button class="btn btn-primary btn-sm" onclick="openCivilSuitStudioModal()">🏛 दीवानी वाद / WS (20 प्रकार • CPC)</button>
+        <button class="btn btn-primary btn-sm" onclick="openRevenueSuitStudioModal()">🌾 राजस्व वाद / WS (18 प्रकार • UPRC)</button>
       </div>
       <div class="row" style="margin-bottom:9px;">
         <button class="btn btn-outline btn-sm" onclick="openInheritanceCalcModal('uprc')">👨‍👩‍👧‍👦 पैतृक हिस्सा (UPRC + HSA)</button>
@@ -360,7 +360,7 @@
       </div>
       <div class="row" style="margin-bottom:9px;">
         <button class="btn btn-soft btn-sm" onclick="openDataSafetyGuideModal()">☁ 1-क्लिक क्लाउड बैकअप व रिकवरी</button>
-        <button class="btn btn-soft btn-sm" onclick="openLegalCalcHub('mact')">🚗 MACT क्लेम व वाद-पत्र</button>
+        <button class="btn btn-primary btn-sm" onclick="openAppealLimitationModal()">⏳ अपील / रिविज़न मियाद व धारा 5</button>
       </div>
       <div class="row" style="margin-bottom:9px;">
         <button class="btn btn-accent btn-sm principal-only" id="homeSalesDemoBtn" onclick="toggleSalesDemoMode()">🎭 1-क्लिक सेल्स डेमो मोड</button>
@@ -968,6 +968,7 @@
             <button type="button" class="law-cite-pill" onclick="showFeatureHelp('mact_tax_vimal')"><span class="ex-dot">!</span> टैक्स व ब्याज नियम</button>
             <button type="button" class="law-cite-pill" onclick="showFeatureHelp('mact_split_lim')"><span class="ex-dot">!</span> Split Multiplier निषिद्ध (R. Valli) व 166(3)</button>
             <button type="button" class="law-cite-pill" onclick="showFeatureHelp('mact_notional_student')"><span class="ex-dot">!</span> छात्र / न्यूनतम वेतन नियम</button>
+            <button type="button" class="law-cite-pill" style="background:#FEF3C7; border-color:#D97706; color:#92400E;" onclick="showFeatureHelp('mact_all_judgments_edu')"><span class="ex-dot" style="background:#B45309;">!</span> 📚 सभी 15 MACT जजमेंट (सरल व्याख्या)</button>
           </div>
 
           <div class="calc-step-box is-valid">
@@ -1223,6 +1224,7 @@
             </div>
           </div>
           <div id="limOut" class="alert-box alert-blue">Select date for exact limitation deadline (auto-adjusts for court holidays under Sec. 4 Limitation Act).</div>
+          <button type="button" class="btn btn-primary btn-full btn-sm" style="margin-top:6px; margin-bottom:8px;" onclick="openAppealLimitationModal()">⏳ विस्तृत सिविल व क्रिमिनल अपील/रिविज़न मियाद + धारा 5 देरी माफी अर्जी खोलें</button>
 
           <label style="margin-top:8px;">Exact Age / Date-to-Date Duration (Juvenile / POCSO / Service)</label>
           <div class="row">
@@ -1394,7 +1396,7 @@
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v59.0 Legal Chambers Pro</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v60.0 Legal Chambers Pro</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -1836,7 +1838,7 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v59</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v60</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -1845,7 +1847,7 @@
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Local + Cloud AI Engine v59: Active</span>
+      <span id="aiBrainBadge">⚡ Local + Cloud AI Engine v60: Active</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -1865,7 +1867,7 @@
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendFromSheet();}"></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn" onclick="sendFromSheet()">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v59 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v60 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
     </div>
   </div>
 </div>
@@ -3475,6 +3477,10 @@
       <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('civilSuitStudioModal')">✕ बंद करें</button>
     </div>
 
+    <div class="seg-bar" style="margin-bottom:9px;">
+      <button type="button" class="seg-btn active" id="csModePlaintBtn" onclick="switchCivilStudioMode('plaint')">📜 नया दीवानी वाद-पत्र (20 प्रकार • वादी)</button>
+      <button type="button" class="seg-btn" id="csModeWsBtn" onclick="switchCivilStudioMode('ws')">🛡️ जवाबदावा (WS) / आपत्ति / स्कैन उत्तर (प्रतिवादी)</button>
+    </div>
     <div class="law-cite-rail">
       <button type="button" class="law-cite-pill" onclick="showFeatureHelp('cs_cpc_essentials')"><span class="ex-dot">!</span> Order 6 &amp; Order 7 CPC अनिवार्य शर्तें</button>
       <button type="button" class="law-cite-pill" onclick="showFeatureHelp('cs_injunction_6c')"><span class="ex-dot">!</span> Order 39 Rule 1-2 (6C स्टे 3 सूत्र)</button>
@@ -3482,6 +3488,7 @@
       <button type="button" class="law-cite-pill" onclick="showFeatureHelp('cs_valuation_cf')"><span class="ex-dot">!</span> मूल्यांकन, कोर्ट फीस व Sec. 80 CPC</button>
     </div>
 
+    <div id="csPlaintModePane">
     <div class="calc-step-box is-valid">
       <div class="calc-step-hdr"><span class="calc-step-num">चरण 1: न्यायालय, वाद प्रकार व वाद संख्या (सटीक शीर्षक प्रारूप)</span></div>
       <div class="row">
@@ -3501,6 +3508,13 @@
             <option value="easement">11. सुखाधिकार / रास्ता-पानी-रोशनी वाद (Indian Easements Act, 1882)</option>
             <option value="damages_tort">12. क्षतिपूर्ति एवं मानहानि दावा (Civil Suit for Damages / Defamation — Tort)</option>
             <option value="succession_372">13. उत्तराधिकार प्रमाण-पत्र आवेदन (Succession Certificate — Sec. 372 ISA, 1925)</option>
+            <option value="mandatory_inj">14. आज्ञापक निषेधाज्ञा व अवैध निर्माण ध्वस्तीकरण वाद (Mandatory Injunction — Sec. 39 SRA)</option>
+            <option value="partnership_acc">15. साझेदारी विघटन एवं लेखा-जोखा वाद (Partnership Dissolution &amp; Rendition of Accounts)</option>
+            <option value="adverse_poss">16. प्रतिकूल कब्ज़ा आधार पर स्वत्व घोषणा वाद (Adverse Possession — Ravinder Kaur Grewal SC 2019)</option>
+            <option value="probate_loa">17. प्रोबेट / प्रशासन-पत्र याचिका (Probate / Letters of Administration — Sec. 276/278 ISA)</option>
+            <option value="guardian_custody">18. अवयस्क संरक्षकता एवं अभिरक्षा याचिका (Guardians &amp; Wards Act, 1890 — Sec. 7 &amp; 25)</option>
+            <option value="interpleader_88">19. अंतराभिवाची वाद (Interpleader Suit — Sec. 88 &amp; Order 35 CPC)</option>
+            <option value="hma_divorce_rcr">20. वैवाहिक वाद — दांपत्य पुनर्स्थापन / विवाह-विच्छेद (HMA 1955 — Sec. 9 / Sec. 13)</option>
           </select>
         </div>
         <div><label>वाद संख्या व सन् (Suit No. &amp; Year)</label><input type="text" id="csSuitNo" value="मूल वाद संख्या _________ सन् 2026" oninput="buildCivilSuitPlaintText()" /></div>
@@ -3555,8 +3569,95 @@
     <div class="row" style="margin-top:9px; gap:6px;">
       <button type="button" class="btn btn-primary btn-sm" onclick="copyText('csPlaintPaper')">📋 पूरा वाद-पत्र कॉपी</button>
       <button type="button" class="btn btn-outline btn-sm" onclick="printPaperById('csPlaintPaper', 'दीवानी वाद-पत्र — CPC')">🖨 प्रिंट / PDF</button>
-      <button type="button" class="btn btn-wa btn-sm" onclick="shareTextToWhatsApp('csPlaintPaper')">📲 WhatsApp (टाइपिस्ट)</button>
+      <button type="button" class="btn btn-wa btn-sm" onclick="shareTextToWhatsApp('csPlaintPaper')">📲 WhatsApp</button>
     </div>
+    <div class="add-to-case-prompt">
+      <div style="font-weight:800; font-size:0.83rem; color:var(--text-strong); margin-bottom:6px;">📁 क्या यह नया दीवानी मुकदमा सीधे चैंबर की मुख्य केस लिस्ट में जोड़ दूँ?</div>
+      <div class="row" style="gap:6px; margin-bottom:6px;">
+        <div><label>नियत / दाखिला तिथि</label><input type="date" id="csSaveDate" style="margin:0;" /></div>
+        <div><label>मुवक्किल (वादी) मोबाइल</label><input type="tel" id="csSavePhone" placeholder="98XXXXXXXX" style="margin:0;" /></div>
+      </div>
+      <button type="button" class="btn btn-primary btn-full btn-sm" onclick="saveDraftedCivilSuitToChamberList('plaint')">➕ हाँ — इस दीवानी वाद को चैंबर केस लिस्ट में जोड़ें</button>
+    </div>
+    </div><!-- END #csPlaintModePane -->
+
+    <!-- TAB 2: CIVIL WRITTEN STATEMENT (WS) / OBJECTION / REPLY / SCAN OPPOSITE PLAINT -->
+    <div id="csWsModePane" style="display:none;">
+      <div class="law-cite-rail">
+        <button type="button" class="law-cite-pill" onclick="showFeatureHelp('ws_order8_strategy')"><span class="ex-dot">!</span> Order VIII CPC जवाबदावा व अचूक प्रारंभिक आपत्तियाँ</button>
+        <button type="button" class="law-cite-pill" onclick="showFeatureHelp('ws_o7r11_guide')"><span class="ex-dot">!</span> Order 7 Rule 11 वाद खारिज कराने के 6 अस्त्र</button>
+      </div>
+      <div class="calc-step-box is-valid">
+        <div class="calc-step-hdr"><span class="calc-step-num">चरण 1: विपक्षी के वाद-पत्र / अर्जी को स्कैन करें या पेस्ट करें (वैकल्पिक — स्मार्ट AI + ऑफलाइन)</span></div>
+        <div class="row" style="margin-bottom:6px;">
+          <div>
+            <label>विपक्षी का वाद-पत्र / नोटिस फोटो या PDF चुनें (ऑटो-रीड)</label>
+            <input type="file" id="csOppScanFile" accept="image/*,application/pdf,.pdf" onchange="scanOppositePleadingIntoStudio(event, 'civil')" style="margin:0;" />
+          </div>
+          <div style="display:flex; align-items:flex-end;">
+            <button type="button" class="btn btn-primary btn-full btn-sm" id="csAiSmartWsBtn" onclick="generateSeniorAdvocateAiReply('civil')">✦ सीनियर एडवोकेट AI स्मार्ट ड्राफ्ट</button>
+          </div>
+        </div>
+        <div id="csOppScanStatus" style="font-size:0.74rem; color:var(--primary); font-weight:700; margin-bottom:5px;">विपक्षी के वाद-पत्र की फोटो/PDF चुनें या नीचे संक्षिप्त तथ्य लिखें — ऑर्डर 8 सी.पी.सी. की सभी प्रारंभिक व पैरा-वार आपत्तियाँ स्वतः तैयार होंगी।</div>
+        <textarea id="csOppText" rows="3" placeholder="विपक्षी के वाद-पत्र / 6C अर्जी के मुख्य आरोप यहाँ पेस्ट करें (या ऊपर फोटो स्कैन करें)..." oninput="buildCivilWsOrReplyText()"></textarea>
+      </div>
+
+      <div class="calc-step-box">
+        <div class="calc-step-hdr"><span class="calc-step-num">चरण 2: उत्तर / आपत्ति का प्रकार व केस विवरण</span></div>
+        <div class="row">
+          <div>
+            <label>क्या तैयार करना है? (Response / Application Type) *</label>
+            <select id="csWsType" onchange="buildCivilWsOrReplyText()">
+              <option value="ws_full">1. संपूर्ण जवाबदावा / लिखित कथन (Written Statement — Order VIII Rule 1–5 CPC)</option>
+              <option value="ws_counterclaim">2. जवाबदावा मय प्रति-दावा (WS + Counter-Claim — Order VIII Rule 6A CPC)</option>
+              <option value="obj_6c">3. अस्थायी निषेधाज्ञा (6C) के विरुद्ध आपत्ति / स्टे निरस्तीकरण (Order 39 Rule 4 CPC)</option>
+              <option value="app_o7r11">4. वाद-पत्र अस्वीकृति प्रार्थना पत्र (Rejection of Plaint — Order VII Rule 11 CPC)</option>
+              <option value="reply_o6r17">5. संशोधन प्रार्थना पत्र / उत्तर (Order VI Rule 17 CPC Amendment &amp; Objection)</option>
+              <option value="app_o9r13">6. एकपक्षीय डिक्री / आदेश निरस्तीकरण (Order IX Rule 13 / Rule 7 CPC)</option>
+              <option value="app_o1r10">7. आवश्यक पक्षकार संयोजन / नाम काटने की अर्जी (Order I Rule 10 CPC)</option>
+              <option value="rejoinder">8. प्रतिवाद / रिप्लिकेशन (Replication / Rejoinder — Order VIII Rule 9 CPC)</option>
+              <option value="app_151">9. विविध विधिक प्रार्थना पत्र / उत्तर (Section 151 CPC Inherent Powers)</option>
+            </select>
+          </div>
+          <div><label>माननीय न्यायालय</label><input type="text" id="csWsCourt" value="सिविल जज (जूनियर डिवीजन) महोदय, जानसठ, जिला मुज़फ्फरनगर (उ.प्र.)" oninput="buildCivilWsOrReplyText()" /></div>
+        </div>
+        <div class="row">
+          <div><label>वाद संख्या व सन् *</label><input type="text" id="csWsCaseNo" placeholder="जैसे: मूल वाद सं. 312/2026" oninput="buildCivilWsOrReplyText()" /></div>
+          <div><label>वादी बनाम प्रतिवादी (शीर्षक) *</label><input type="text" id="csWsTitle" placeholder="जैसे: रमेश कुमार बनाम सुरेश कुमार" oninput="buildCivilWsOrReplyText()" /></div>
+        </div>
+        <div class="row">
+          <div><label>हमारे मुवक्किल (प्रतिवादी) का मुख्य बचाव / वास्तविक तथ्य</label><textarea id="csWsDefense" rows="2" placeholder="जैसे: संपत्ति पर प्रतिवादी का 30 वर्ष से शांत कब्ज़ा है, वादी का दावा मियाद बाहर है, वास्तविक मूल्य ₹10 लाख है..." oninput="buildCivilWsOrReplyText()"></textarea></div>
+        </div>
+        <div style="font-size:0.75rem; font-weight:800; color:var(--primary); margin:4px 0;">कानूनी प्रारंभिक आपत्तियाँ चुनें (1-टैप शामिल होंगी):</div>
+        <div class="chips" id="csWsLegalPleasChips" style="margin-top:0; margin-bottom:4px;">
+          <label class="chip" style="cursor:pointer;"><input type="checkbox" class="cs-plea-chk" value="o7r11" checked onchange="buildCivilWsOrReplyText()" /> O.7 R.11 (वाद-हेतुक अभाव)</label>
+          <label class="chip" style="cursor:pointer;"><input type="checkbox" class="cs-plea-chk" value="limitation" checked onchange="buildCivilWsOrReplyText()" /> मियाद बाहर (Limitation)</label>
+          <label class="chip" style="cursor:pointer;"><input type="checkbox" class="cs-plea-chk" value="valuation" checked onchange="buildCivilWsOrReplyText()" /> कम मूल्यांकन व कोर्ट फीस</label>
+          <label class="chip" style="cursor:pointer;"><input type="checkbox" class="cs-plea-chk" value="sra34" onchange="buildCivilWsOrReplyText()" /> धारा 34/41 SRA वर्जन</label>
+          <label class="chip" style="cursor:pointer;"><input type="checkbox" class="cs-plea-chk" value="nonjoinder" onchange="buildCivilWsOrReplyText()" /> आवश्यक पक्षकार अभाव</label>
+          <label class="chip" style="cursor:pointer;"><input type="checkbox" class="cs-plea-chk" value="resjudicata" onchange="buildCivilWsOrReplyText()" /> Sec. 11 / O.2 R.2 CPC</label>
+          <label class="chip" style="cursor:pointer;"><input type="checkbox" class="cs-plea-chk" value="uprc206" onchange="buildCivilWsOrReplyText()" /> Sec. 206 UPRC (कृषि भूमि वर्जन)</label>
+        </div>
+      </div>
+
+      <div id="csWsPaper" class="petition-paper-box"></div>
+      <div class="row" style="margin-top:9px; gap:6px;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="copyText('csWsPaper')">📋 जवाबदावा / आपत्ति कॉपी</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="printPaperById('csWsPaper', 'दीवानी जवाबदावा / आपत्ति')">🖨 प्रिंट / PDF</button>
+        <button type="button" class="btn btn-wa btn-sm" onclick="shareTextToWhatsApp('csWsPaper')">📲 WhatsApp</button>
+      </div>
+
+      <!-- SMART PROMPT: ADD DEFENDED CASE DIRECTLY TO CHAMBER CASE LIST! -->
+      <div class="add-to-case-prompt">
+        <div style="font-weight:800; font-size:0.84rem; color:var(--text-strong); margin-bottom:6px;">📁 प्रतिवादी का नया केस तैयार है — क्या इसे चैंबर की मुख्य केस लिस्ट में जोड़ दूँ?</div>
+        <div class="row" style="gap:6px; margin-bottom:6px;">
+          <div><label>अगली नियत तिथि (Next Date) *</label><input type="date" id="csWsNextDate" style="margin:0;" /></div>
+          <div><label>हमारे मुवक्किल का नाम व WhatsApp</label><input type="text" id="csWsClientPhone" placeholder="नाम या 98XXXXXXXX" style="margin:0;" /></div>
+          <div><label>वर्तमान स्टेज (Stage)</label><input type="text" id="csWsStage" value="जवाबदावा / आपत्ति (WS/6C)" style="margin:0;" /></div>
+        </div>
+        <button type="button" class="btn btn-primary btn-full btn-sm" onclick="saveDraftedCivilSuitToChamberList('ws')">➕ हाँ — अगली तारीख सहित चैंबर केस लिस्ट में जोड़ें</button>
+      </div>
+    </div><!-- END #csWsModePane -->
   </div>
 </div>
 
@@ -3746,6 +3847,10 @@
       <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('revenueSuitStudioModal')">✕ बंद करें</button>
     </div>
 
+    <div class="seg-bar" style="margin-bottom:9px;">
+      <button type="button" class="seg-btn active" id="rsModePlaintBtn" onclick="switchRevenueStudioMode('plaint')">🌾 नया राजस्व वाद (18 प्रकार • वादी)</button>
+      <button type="button" class="seg-btn" id="rsModeWsBtn" onclick="switchRevenueStudioMode('ws')">🛡️ राजस्व जवाबदावा / कुर्रा आपत्ति / स्कैन उत्तर</button>
+    </div>
     <div class="law-cite-rail">
       <button type="button" class="law-cite-pill" onclick="showFeatureHelp('rs_mandatory_parties')"><span class="ex-dot">!</span> उ.प्र. शासन + ग्राम सभा व धारा 80/106 नोटिस</button>
       <button type="button" class="law-cite-pill" onclick="showFeatureHelp('rs_116_kurra')"><span class="ex-dot">!</span> धारा 116 खाता तकसीम व नियम 109 कुर्रा फाट</button>
@@ -3753,6 +3858,7 @@
       <button type="button" class="law-cite-pill" onclick="showFeatureHelp('rs_67_rishipal')"><span class="ex-dot">!</span> धारा 67 बेदखली आपत्ति (Rishipal Singh HC)</button>
     </div>
 
+    <div id="rsPlaintModePane">
     <div class="calc-step-box is-valid">
       <div class="calc-step-hdr"><span class="calc-step-num">चरण 1: राजस्व वाद / प्रार्थना पत्र का प्रकार व न्यायालय चुनें</span></div>
       <div class="row">
@@ -3768,7 +3874,15 @@
             <option value="sec80">7. धारा 80 UPRC — कृषि भूमि को अकृषि (आबादी/व्यावसायिक) घोषित कराने का आवेदन</option>
             <option value="sec67_obj">8. धारा 67 UPRC — ग्राम सभा बेदखली नोटिस (RC-20) के विरुद्ध विधिक आपत्ति / जवाबदावा</option>
             <option value="sec134">9. धारा 134 UPRC — अवैध कब्ज़ाधारी से भूमिधर द्वारा बेदखली व क्षतिपूर्ति वाद</option>
-            <option value="sec207_210">10. धारा 207 / 210 UPRC — राजस्व अपील (आयुक्त/SDM) या निगरानी (Revision)</option>
+            <option value="sec207_210">10. धारा 207 / 210 UPRC — प्रथम राजस्व अपील (आयुक्त/SDM) या निगरानी (Revision)</option>
+            <option value="sec25">11. धारा 25 UPRC — चकरोड / रास्ता एवं सिंचाई नाली (Right of Way &amp; Watercourse)</option>
+            <option value="sec26">12. धारा 26 UPRC — सार्वजनिक सड़क / चकरोड से अवैध अवरोध हटवाने का वाद</option>
+            <option value="sec67a">13. धारा 67A UPRC — पुराने आबादी मकान/भूमि का विनियमितीकरण (29.11.2012 पूर्व कब्ज़ा)</option>
+            <option value="sec128">14. धारा 128 UPRC — अवैध पट्टा / भूमि आवंटन निरस्तीकरण वाद (कलेक्टर कोर्ट)</option>
+            <option value="sec146">15. धारा 146 UPRC — राजस्व वाद के दौरान अंतरिम निषेधाज्ञा (स्टे) प्रार्थना पत्र</option>
+            <option value="sec209">16. धारा 209(h) UPRC — एकपक्षीय आदेश / अदम पैरवी खारिज वाद बहाली (Restoration / Recall)</option>
+            <option value="sec208">17. धारा 208 UPRC — द्वितीय अपील (राजस्व परिषद, प्रयागराज / लखनऊ)</option>
+            <option value="sec212">18. धारा 212 UPRC — राजस्व पत्रावली स्थानांतरण प्रार्थना पत्र (Transfer Application)</option>
           </select>
         </div>
         <div><label>न्यायालय का नाम (ऑटो सेट — बदल सकते हैं)</label><input type="text" id="rsCourtName" value="न्यायालय श्रीमान उपजिलाधिकारी (SDM) महोदय, तहसील जानसठ, जिला मुज़फ्फरनगर (उ.प्र.)" oninput="buildRevenueSuitText()" /></div>
@@ -3805,6 +3919,75 @@
       <button type="button" class="btn btn-outline btn-sm" onclick="printPaperById('rsPlaintPaper', 'उ.प्र. राजस्व वाद-पत्र')">🖨 प्रिंट / PDF</button>
       <button type="button" class="btn btn-wa btn-sm" onclick="shareTextToWhatsApp('rsPlaintPaper')">📲 WhatsApp</button>
     </div>
+    <div class="add-to-case-prompt">
+      <div style="font-weight:800; font-size:0.83rem; color:var(--text-strong); margin-bottom:6px;">📁 क्या यह राजस्व मुकदमा सीधे चैंबर की मुख्य केस लिस्ट में जोड़ दूँ?</div>
+      <div class="row" style="gap:6px; margin-bottom:6px;">
+        <div><label>नियत / दाखिला तिथि</label><input type="date" id="rsSaveDate" style="margin:0;" /></div>
+        <div><label>मुवक्किल मोबाइल</label><input type="tel" id="rsSavePhone" placeholder="98XXXXXXXX" style="margin:0;" /></div>
+      </div>
+      <button type="button" class="btn btn-primary btn-full btn-sm" onclick="saveDraftedRevenueSuitToChamberList('plaint')">➕ हाँ — इस राजस्व वाद को चैंबर केस लिस्ट में जोड़ें</button>
+    </div>
+    </div><!-- END #rsPlaintModePane -->
+
+    <!-- TAB 2: REVENUE WRITTEN STATEMENT / KURRA OBJECTION / MUTATION OBJECTION / SCAN REPLY -->
+    <div id="rsWsModePane" style="display:none;">
+      <div class="calc-step-box is-valid">
+        <div class="calc-step-hdr"><span class="calc-step-num">चरण 1: विपक्षी के राजस्व वाद / कुर्रा रिपोर्ट / नोटिस को स्कैन या पेस्ट करें</span></div>
+        <div class="row" style="margin-bottom:6px;">
+          <div>
+            <label>फोटो / PDF स्कैन करें</label>
+            <input type="file" id="rsOppScanFile" accept="image/*,application/pdf,.pdf" onchange="scanOppositePleadingIntoStudio(event, 'revenue')" style="margin:0;" />
+          </div>
+          <div style="display:flex; align-items:flex-end;">
+            <button type="button" class="btn btn-primary btn-full btn-sm" id="rsAiSmartWsBtn" onclick="generateSeniorAdvocateAiReply('revenue')">✦ सीनियर राजस्व एडवोकेट AI उत्तर</button>
+          </div>
+        </div>
+        <div id="rsOppScanStatus" style="font-size:0.74rem; color:var(--primary); font-weight:700; margin-bottom:5px;">विपक्षी की अर्जी, लेखपाल कुर्रा रिपोर्ट या दाखिल-खारिज नोटिस स्कैन करें या तथ्य लिखें।</div>
+        <textarea id="rsOppText" rows="3" placeholder="विपक्षी के वाद / कुर्रा रिपोर्ट के मुख्य बिंदु यहाँ लिखें..." oninput="buildRevenueWsOrObjText()"></textarea>
+      </div>
+
+      <div class="calc-step-box">
+        <div class="calc-step-hdr"><span class="calc-step-num">चरण 2: राजस्व उत्तर / आपत्ति का प्रकार व विवरण</span></div>
+        <div class="row">
+          <div>
+            <label>आपत्ति / जवाबदावा प्रकार *</label>
+            <select id="rsWsType" onchange="buildRevenueWsOrObjText()">
+              <option value="ws_144_116">1. धारा 144 / 116 UPRC — विस्तृत जवाबदावा (Written Statement + धारा 80/106 आपत्ति)</option>
+              <option value="obj_kurra">2. नियम 109 कुर्रा फाट पर आपत्ति (चकमार्ग, सिंचाई, कब्ज़ा व मालियत उल्लंघन)</option>
+              <option value="obj_mutation">3. धारा 34/35 दाखिल-खारिज पर आपत्ति (फर्जी बैनामा / वसीयत / बिना कब्ज़ा)</option>
+              <option value="obj_medbandi">4. धारा 24 मेड़बंदी पैमाइश आख्या पर आपत्ति (बिना स्थायी बिंदु / बिना सूचना पैमाइश)</option>
+              <option value="obj_67_rc20">5. धारा 67 RC-20 बेदखली नोटिस पर विस्तृत आपत्ति (Rishipal Singh HC)</option>
+              <option value="rest_209">6. एकपक्षीय राजस्व आदेश निरस्तीकरण / तजवीज़ सानी (धारा 209(h) UPRC)</option>
+            </select>
+          </div>
+          <div><label>राजस्व न्यायालय</label><input type="text" id="rsWsCourt" value="न्यायालय श्रीमान उपजिलाधिकारी (SDM) महोदय, जानसठ, मुज़फ्फरनगर" oninput="buildRevenueWsOrObjText()" /></div>
+        </div>
+        <div class="row">
+          <div><label>वाद संख्या व ग्राम *</label><input type="text" id="rsWsCaseNo" placeholder="जैसे: T2026095502... • ग्राम जानसठ" oninput="buildRevenueWsOrObjText()" /></div>
+          <div><label>वादी बनाम प्रतिवादी *</label><input type="text" id="rsWsTitle" placeholder="जैसे: रामलाल बनाम श्यामलाल आदि" oninput="buildRevenueWsOrObjText()" /></div>
+        </div>
+        <div class="row">
+          <div><label>हमारा मुख्य बचाव / आपत्ति बिंदु</label><textarea id="rsWsDefense" rows="2" placeholder="जैसे: लेखपाल ने मौके पर बिना सूचना व बिना स्थायी बिंदु से कुर्रा बनाया, सड़क व नाली वादी को दे दी..." oninput="buildRevenueWsOrObjText()"></textarea></div>
+        </div>
+      </div>
+
+      <div id="rsWsPaper" class="petition-paper-box"></div>
+      <div class="row" style="margin-top:9px; gap:6px;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="copyText('rsWsPaper')">📋 राजस्व उत्तर कॉपी</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="printPaperById('rsWsPaper', 'राजस्व जवाबदावा / आपत्ति')">🖨 प्रिंट / PDF</button>
+        <button type="button" class="btn btn-wa btn-sm" onclick="shareTextToWhatsApp('rsWsPaper')">📲 WhatsApp</button>
+      </div>
+
+      <div class="add-to-case-prompt">
+        <div style="font-weight:800; font-size:0.84rem; color:var(--text-strong); margin-bottom:6px;">📁 प्रतिवादी का यह राजस्व मुकदमा चैंबर की मुख्य केस लिस्ट में जोड़ दूँ?</div>
+        <div class="row" style="gap:6px; margin-bottom:6px;">
+          <div><label>अगली नियत तिथि (Next Date) *</label><input type="date" id="rsWsNextDate" style="margin:0;" /></div>
+          <div><label>मुवक्किल नाम / WhatsApp</label><input type="text" id="rsWsClientPhone" placeholder="नाम या 98XXXXXXXX" style="margin:0;" /></div>
+          <div><label>वर्तमान स्टेज</label><input type="text" id="rsWsStage" value="आपत्ति / जवाबदावा" style="margin:0;" /></div>
+        </div>
+        <button type="button" class="btn btn-primary btn-full btn-sm" onclick="saveDraftedRevenueSuitToChamberList('ws')">➕ हाँ — अगली तारीख सहित चैंबर केस लिस्ट में जोड़ें</button>
+      </div>
+    </div><!-- END #rsWsModePane -->
   </div>
 </div>
 
@@ -3986,7 +4169,7 @@
     <div id="luh-pane-updates" style="display:none;">
       <div class="calc-step-box is-valid">
         <div class="calc-step-hdr">
-          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v59.0 Legal Chambers Pro</b></span>
+          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v60.0 Legal Chambers Pro</b></span>
           <span class="pill-tag saved" id="luhSyncBadge">सिंक तैयार</span>
         </div>
         <div style="font-size:0.80rem; color:var(--muted); margin-bottom:9px; line-height:1.5;">
@@ -4004,6 +4187,246 @@
   </div>
 </div>
 
-<script src="app.js?v=59"></script>
+
+<!-- ==================== v60 MODAL 1: EXACT CRIMINAL-ONLY HAZIRI MAAFI PDF STUDIO (MATCHES HAJRI MAAFI.DOC) ==================== -->
+<div class="modal-bg no-print" id="criminalHaziriMaafiModal">
+  <div class="modal-box" style="max-width:680px; max-height:95vh;">
+    <div class="card-head" style="margin-bottom:6px;">
+      <div>
+        <h2 style="margin-bottom:2px;">📝 फ़ौजदारी हाजिरी माफी (धारा 317 CrPC / 355 BNSS) — PDF स्टूडियो</h2>
+        <div style="font-size:0.75rem; color:var(--muted); font-weight:700;">केवल फ़ौजदारी मुकदमों हेतु • जिस मुलजिम पर क्लिक करेंगे उसका नाम सीधे तैयार फ़ॉर्मेट में भरकर PDF बनेगी</div>
+      </div>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('criminalHaziriMaafiModal')">✕ बंद करें</button>
+    </div>
+
+    <div class="law-cite-rail">
+      <button type="button" class="law-cite-pill" onclick="showFeatureHelp('hm_317_355_law')"><span class="ex-dot">!</span> धारा 317 CrPC / 355 BNSS हाजिरी माफी नियम</button>
+    </div>
+
+    <div class="calc-step-box is-valid">
+      <div class="calc-step-hdr">
+        <span class="calc-step-num">1. किस मुलजिम (अभियुक्त) की हाजिरी माफी बनानी है? (क्लिक करें)</span>
+        <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.72rem;" onclick="toggleAllHmMulzims()">सब चुनें</button>
+      </div>
+      <div class="mulzim-pills-rail" id="hmMulzimPillsBox"></div>
+      <div style="display:flex; gap:6px; align-items:center; margin-bottom:8px;">
+        <input type="text" id="hmAddMulzimInput" placeholder="अन्य मुलजिम का नाम जोड़ें (जैसे: राहुल, सोनू)" style="margin:0; flex:1; padding:7px 10px; font-size:0.82rem;" onkeydown="if(event.key==='Enter') addExtraHmMulzim()" />
+        <button type="button" class="btn btn-outline btn-sm" style="min-height:34px; padding:0 10px; flex-shrink:0;" onclick="addExtraHmMulzim()">+ जोड़ें</button>
+      </div>
+
+      <div class="row" style="margin-bottom:6px;">
+        <div>
+          <label>मुकदमा किस स्तर पर नियत है? (वास्ते ... नियत है) *</label>
+          <input type="text" id="hmStageInput" value="साक्ष्य" placeholder="जैसे: साक्ष्य / जिरह / आरोप / बहस" oninput="renderCriminalHaziriMaafiPreview()" style="margin:0;" />
+          <div class="chips" style="margin:5px 0 0;">
+            <button type="button" class="chip" onclick="setHmField('hmStageInput','साक्ष्य')">साक्ष्य</button>
+            <button type="button" class="chip" onclick="setHmField('hmStageInput','जिरह')">जिरह</button>
+            <button type="button" class="chip" onclick="setHmField('hmStageInput','आरोप')">आरोप</button>
+            <button type="button" class="chip" onclick="setHmField('hmStageInput','बयान 313/351')">बयान 313/351</button>
+            <button type="button" class="chip" onclick="setHmField('hmStageInput','बहस')">बहस</button>
+            <button type="button" class="chip" onclick="setHmField('hmStageInput','पेशी')">पेशी</button>
+          </div>
+        </div>
+        <div>
+          <label>अनुपस्थिति का कारण (अंडरलाइन होगा) *</label>
+          <input type="text" id="hmReasonInput" value="शहर से बाहर" placeholder="जैसे: शहर से बाहर / अस्वस्थ" oninput="renderCriminalHaziriMaafiPreview()" style="margin:0;" />
+          <div class="chips" style="margin:5px 0 0;">
+            <button type="button" class="chip" onclick="setHmField('hmReasonInput','शहर से बाहर')">शहर से बाहर</button>
+            <button type="button" class="chip" onclick="setHmField('hmReasonInput','अस्वस्थ')">अस्वस्थ</button>
+            <button type="button" class="chip" onclick="setHmField('hmReasonInput','अति आवश्यक पारिवारिक कार्यवश')">आवश्यक कार्य</button>
+            <button type="button" class="chip" onclick="setHmField('hmReasonInput','यातायात बाधा में फँसे')">यातायात बाधा</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:6px;">
+        <div><label>न्यायालय का नाम (हेडिंग)</label><input type="text" id="hmCourtInput" oninput="renderCriminalHaziriMaafiPreview()" style="margin:0;" /></div>
+        <div><label>वाद संख्या व सन् (जैसे: 1987 / 2024)</label><div style="display:flex; gap:5px;"><input type="text" id="hmCaseNumInput" placeholder="वाद सं." oninput="renderCriminalHaziriMaafiPreview()" style="margin:0; flex:1;" /><input type="text" id="hmCaseYearInput" placeholder="सन्" oninput="renderCriminalHaziriMaafiPreview()" style="margin:0; width:82px;" /></div></div>
+      </div>
+      <div class="row" style="margin-top:6px;">
+        <div><label>वादी / सरकार (बाएँ)</label><input type="text" id="hmComplainantInput" value="सरकार" oninput="renderCriminalHaziriMaafiPreview()" style="margin:0;" /></div>
+        <div><label>अंतर्गत धारा</label><input type="text" id="hmSectionInput" oninput="renderCriminalHaziriMaafiPreview()" style="margin:0;" /></div>
+        <div><label>थाना</label><input type="text" id="hmPsInput" oninput="renderCriminalHaziriMaafiPreview()" style="margin:0;" /></div>
+      </div>
+      <div class="row" style="margin-top:6px; align-items:center;">
+        <div><label>दिनांक</label><input type="date" id="hmDateInput" oninput="renderCriminalHaziriMaafiPreview()" style="margin:0;" /></div>
+        <div style="flex:1.5; padding-top:14px;">
+          <label class="privacy-toggle-row" style="margin:0; padding:6px 9px; font-size:0.75rem;">
+            <input type="checkbox" id="hmShowTicketBox" checked onchange="renderCriminalHaziriMaafiPreview()" />
+            <span>ऊपर "Sir, Tickets are not available, kindly consider." बॉक्स दिखाएँ</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXACT LIVE PREVIEW MATCHING ATTACHED HAJRI MAAFI.DOC -->
+    <div class="hm-preview-stage" id="hmLivePreviewStage"></div>
+
+    <div class="row" style="margin-top:10px; gap:6px;">
+      <button type="button" class="btn btn-primary btn-sm" onclick="printExactHaziriMaafiPDF()">🖨 सटीक PDF डाउनलोड / प्रिंट करें</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="copyHaziriMaafiText()">📋 टेक्स्ट कॉपी</button>
+      <button type="button" class="btn btn-wa btn-sm" onclick="shareHaziriMaafiWA()">📲 WhatsApp (टाइपिस्ट)</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== v60 MODAL 2: PER-CASE MAINTENANCE (144 BNSS/125 CrPC) & MACT ARREAR TRACKER ==================== -->
+<div class="modal-bg no-print" id="caseArrearTrackerModal">
+  <div class="modal-box" style="max-width:680px; max-height:95vh;">
+    <div class="card-head" style="margin-bottom:6px;">
+      <div>
+        <h2 style="margin-bottom:2px;">💰 केस बकाया ट्रैकर (Maintenance 144/125 &amp; MACT Arrear)</h2>
+        <div id="catCaseSubTitle" style="font-size:0.77rem; color:var(--primary); font-weight:800;"></div>
+      </div>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('caseArrearTrackerModal')">✕ बंद करें</button>
+    </div>
+
+    <div class="law-cite-rail">
+      <button type="button" class="law-cite-pill" onclick="showFeatureHelp('calc_maint144')"><span class="ex-dot">!</span> Rajnesh v. Neha (SC 2020) नियम</button>
+      <button type="button" class="law-cite-pill" onclick="showFeatureHelp('maint_1yr_rule')"><span class="ex-dot">!</span> धारा 144(3) 1-वर्ष वारंट नियम</button>
+      <button type="button" class="law-cite-pill" onclick="showFeatureHelp('mact_arrear_gurpreet')"><span class="ex-dot">!</span> MACT ब्याज समायोजन (Gurpreet Singh SC)</button>
+    </div>
+
+    <div class="seg-bar" style="margin-bottom:9px;">
+      <button type="button" class="seg-btn active" id="catModeMaintBtn" onclick="setCaseArrearMode('maint')">👨‍👩‍👧 भरण-पोषण (144 BNSS / 125 CrPC)</button>
+      <button type="button" class="seg-btn" id="catModeMactBtn" onclick="setCaseArrearMode('mact')">🚗 MACT अवार्ड व ब्याज बकाया</button>
+    </div>
+
+    <!-- MAINTENANCE SETTINGS -->
+    <div id="catMaintConfigBox" class="calc-step-box is-valid">
+      <div class="calc-step-hdr"><span class="calc-step-num">1. मासिक भरण-पोषण विवरण (सेव रहते ही आज तक का बकाया ऑटो जुड़ेगा)</span></div>
+      <div class="row">
+        <div><label>तय मासिक राशि — पत्नी (₹/माह)</label><input type="number" id="catWifeAmt" placeholder="5000" oninput="saveAndRenderCaseArrearTracker()" /></div>
+        <div><label>तय मासिक राशि — संतान (₹/माह)</label><input type="number" id="catChildAmt" value="0" placeholder="3000" oninput="saveAndRenderCaseArrearTracker()" /></div>
+      </div>
+      <div class="row">
+        <div><label>प्रारंभ तिथि (आवेदन / आदेश तिथि) *</label><input type="date" id="catStartDate" oninput="saveAndRenderCaseArrearTracker()" /></div>
+        <div>
+          <label>मासिक देय तारीख (Due Day)</label>
+          <select id="catDueDay" onchange="saveAndRenderCaseArrearTracker()">
+            <option value="same_day">प्रारंभ तिथि की ही मासिक तारीख</option>
+            <option value="1">प्रत्येक माह की 1 तारीख</option>
+            <option value="5">प्रत्येक माह की 5 तारीख</option>
+            <option value="7">प्रत्येक माह की 7 तारीख</option>
+            <option value="10" selected>प्रत्येक माह की 10 तारीख (उ.प्र. मानक)</option>
+            <option value="15">प्रत्येक माह की 15 तारीख</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- MACT AWARD ARREAR SETTINGS -->
+    <div id="catMactConfigBox" class="calc-step-box is-valid" style="display:none;">
+      <div class="calc-step-hdr"><span class="calc-step-num">1. MACT अवार्ड मूलधन व धारा 171 ब्याज विवरण</span></div>
+      <div class="row">
+        <div><label>कुल स्वीकृत अवार्ड मूलधन (Award Principal ₹) *</label><input type="number" id="catMactPrincipal" placeholder="1850000" oninput="saveAndRenderCaseArrearTracker()" /></div>
+        <div><label>वार्षिक ब्याज दर % (Sec. 171 MV Act)</label><input type="number" step="0.5" id="catMactRate" value="7.5" oninput="saveAndRenderCaseArrearTracker()" /></div>
+      </div>
+      <div class="row">
+        <div><label>ब्याज प्रारंभ तिथि (क्लेम दाखिला तिथि) *</label><input type="date" id="catMactIntStart" oninput="saveAndRenderCaseArrearTracker()" /></div>
+      </div>
+    </div>
+
+    <!-- LIVE AUTO-CALCULATED SUMMARY KPIs -->
+    <div id="catLiveSummaryOut"></div>
+
+    <!-- PAYMENT RECEIVED ENTRY BOX -->
+    <div class="calc-step-box" style="margin-top:8px;">
+      <div class="calc-step-hdr"><span class="calc-step-num">2. प्राप्त भुगतान दर्ज करें (Payment Received — कुल बकाया से तुरंत घटेगा)</span></div>
+      <div class="row">
+        <div><label>भुगतान तिथि</label><input type="date" id="catPayDate" style="margin:0;" /></div>
+        <div><label>प्राप्त राशि (₹) *</label><input type="number" id="catPayAmt" placeholder="जैसे: 10000" style="margin:0;" /></div>
+        <div><label>माध्यम</label><select id="catPayMode" style="margin:0;"><option value="Court Deposit / Nazir">कोर्ट जमा / नाज़िर</option><option value="Bank / UPI">बैंक / UPI</option><option value="Cash in Court">नकद (कोर्ट में)</option><option value="DD / Cheque">DD / चेक</option></select></div>
+      </div>
+      <div class="row" style="margin-top:6px;">
+        <div style="flex:1.6;"><input type="text" id="catPayNote" placeholder="विवरण / रसीद संख्या (वैकल्पिक)" style="margin:0;" /></div>
+        <div><button type="button" class="btn btn-primary btn-full btn-sm" onclick="addCaseArrearPayment()">+ भुगतान जोड़ें व घटाएँ</button></div>
+      </div>
+      <div id="catPaymentsListBox" style="margin-top:9px;"></div>
+    </div>
+
+    <div class="row" style="margin-top:9px; gap:6px;">
+      <button type="button" class="btn btn-primary btn-sm" onclick="printCaseArrearStatementPDF()">🖨 कोर्ट स्टेटमेंट PDF डाउनलोड / प्रिंट</button>
+      <button type="button" class="btn btn-wa btn-sm" onclick="shareCaseArrearStatementWA()">📲 WhatsApp बकाया रिपोर्ट</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== v60 MODAL 3: CIVIL & CRIMINAL APPEAL / REVISION LIMITATION + WESTERN UP SEC. 5 DELAY CONDONATION ==================== -->
+<div class="modal-bg no-print" id="appealLimitationModal">
+  <div class="modal-box" style="max-width:720px; max-height:95vh;">
+    <div class="card-head" style="margin-bottom:6px;">
+      <div>
+        <h2 style="margin-bottom:2px;">⏳ अपील / रिविज़न मियाद कैलकुलेटर व धारा 5 देरी माफी (प. उ.प्र. फ़ॉर्मेट)</h2>
+        <div style="font-size:0.75rem; color:var(--muted); font-weight:700;">सिविल व क्रिमिनल सभी अपील/रिविज़न • Sec. 12(2) नकल अवधि छूट • मुज़फ्फरनगर अवकाश समायोजन • ऑटो धारा 5 अर्जी + शपथ-पत्र</div>
+      </div>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('appealLimitationModal')">✕ बंद करें</button>
+    </div>
+
+    <div class="law-cite-rail">
+      <button type="button" class="law-cite-pill" onclick="showFeatureHelp('app_lim_sec12')"><span class="ex-dot">!</span> धारा 12(2) प्रमाणित नकल छूट नियम</button>
+      <button type="button" class="law-cite-pill" onclick="showFeatureHelp('app_lim_sec5_katiji')"><span class="ex-dot">!</span> धारा 5 देरी माफी (Katiji &amp; Balakrishnan SC)</button>
+      <button type="button" class="law-cite-pill" onclick="showFeatureHelp('app_lim_bars')"><span class="ex-dot">!</span> किन मामलों में धारा 5 लागू नहीं होती?</button>
+    </div>
+
+    <div class="seg-bar" style="margin-bottom:9px;">
+      <button type="button" class="seg-btn active" id="aplBranchCivBtn" onclick="setAppealBranch('civil')">🏛 दीवानी व राजस्व अपील / रिविज़न</button>
+      <button type="button" class="seg-btn" id="aplBranchCrimBtn" onclick="setAppealBranch('criminal')">⚔️ फ़ौजदारी अपील / रिविज़न (BNSS/CrPC)</button>
+    </div>
+
+    <div class="calc-step-box is-valid">
+      <div class="calc-step-hdr"><span class="calc-step-num">चरण 1: अपील / रिविज़न का प्रकार, आदेश तिथि व नकल (Sec. 12(2)) विवरण भरें</span></div>
+      <div class="row">
+        <div>
+          <label>अपील / रिविज़न / रिव्यू का प्रकार चुनें *</label>
+          <select id="aplTypeSelect" onchange="runAppealLimitationCalc()"></select>
+        </div>
+        <div><label>आक्षेपित आदेश / निर्णय की तिथि (Order Date) *</label><input type="date" id="aplOrderDate" oninput="runAppealLimitationCalc()" /></div>
+      </div>
+      <div class="row">
+        <div><label>प्रमाणित नकल आवेदन तिथि (Sec. 12(2) — वैकल्पिक)</label><input type="date" id="aplCopyAppDate" oninput="runAppealLimitationCalc()" /></div>
+        <div><label>नकल तैयार / प्राप्ति तिथि (Copy Ready Date)</label><input type="date" id="aplCopyReadyDate" oninput="runAppealLimitationCalc()" /></div>
+        <div><label>दाखिला प्रस्तावित तिथि (Filing Date)</label><input type="date" id="aplFilingDate" oninput="runAppealLimitationCalc()" /></div>
+      </div>
+    </div>
+
+    <div id="aplResultOut"></div>
+
+    <!-- AUTOMATIC WESTERN UP SECTION 5 CONDONATION OF DELAY APPLICATION BUILDER -->
+    <div id="aplSec5BuilderBox" class="calc-step-box" style="display:none; margin-top:9px; border-color:var(--accent);">
+      <div class="calc-step-hdr">
+        <span class="calc-step-num" style="color:var(--accent);">📜 धारा 5 मियाद अधिनियम देरी क्षमा प्रार्थना पत्र + शपथ-पत्र (पश्चिम उ.प्र. फ़ॉर्मेट)</span>
+      </div>
+      <div class="row">
+        <div><label>अपीलीय / निगरानी न्यायालय का नाम *</label><input type="text" id="aplCourtName" value="न्यायालय श्रीमान जिला एवं सत्र न्यायाधीश महोदय, मुज़फ्फरनगर (उ.प्र.)" oninput="buildSec5CondonationText()" /></div>
+        <div><label>अपीलार्थी / निगरानीकर्ता बनाम विपक्षी *</label><input type="text" id="aplParties" placeholder="जैसे: श्री रमेश कुमार बनाम श्री सुरेश कुमार (या सरकार)" oninput="buildSec5CondonationText()" /></div>
+      </div>
+      <div class="row">
+        <div><label>अधीनस्थ न्यायालय व मूल वाद संख्या</label><input type="text" id="aplLowerCourt" placeholder="जैसे: सिविल जज (जू.डि.) जानसठ, मूल वाद सं. 142/2024" oninput="buildSec5CondonationText()" /></div>
+        <div>
+          <label>देरी का पर्याप्त विधिक कारण (Sufficient Cause) चुनें *</label>
+          <select id="aplDelayReasonPreset" onchange="buildSec5CondonationText()">
+            <option value="illness">अपीलार्थी की गंभीर अस्वस्थता एवं चिकित्सकीय उपचार</option>
+            <option value="knowledge">आदेश की समय पर जानकारी न होना (एकपक्षीय / विधिक अज्ञानता)</option>
+            <option value="copy_poverty">प्रमाणित नकल प्राप्ति व आर्थिक/दस्तावेज़ जुटाने में विलंब</option>
+            <option value="counsel">पूर्व अधिवक्ता द्वारा समय पर सूचना न दे पाना (Rafiq v. Munshilal SC)</option>
+            <option value="custom">अन्य विशेष कारण (नीचे लिखें)</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div><label>देरी का अतिरिक्त सटीक विवरण (अपनी भाषा में)</label><input type="text" id="aplDelayCustomNote" placeholder="जैसे: प्रार्थी दिनांक ... से ... तक टाइफाइड/पीलिया से ग्रसित रहा (मेडिकल संलग्न)" oninput="buildSec5CondonationText()" /></div>
+      </div>
+      <div id="aplSec5Paper" class="petition-paper-box"></div>
+      <div class="row" style="margin-top:8px; gap:6px;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="copyText('aplSec5Paper')">📋 धारा 5 अर्जी + शपथ-पत्र कॉपी</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="printPaperById('aplSec5Paper', 'धारा 5 देरी क्षमा प्रार्थना पत्र')">🖨 प्रिंट / PDF</button>
+        <button type="button" class="btn btn-wa btn-sm" onclick="shareTextToWhatsApp('aplSec5Paper')">📲 WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js?v=60"></script>
 </body>
 </html>
