@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Gotu&family=Hind:wght@500;600;700&family=Khand:wght@600;700&family=Laila:wght@500;600;700&family=Lora:wght@500;600;700&family=Mukta:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&family=Rozha+One&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=61" />
+<link rel="stylesheet" href="style.css?v=62" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -118,7 +118,7 @@
         <span class="tel-chip awake" id="telWakeState" title="ऐप खुला रहने पर स्क्रीन बंद/डिम नहीं होगी">☀ Screen On</span>
         <span class="tel-chip" id="telPortalsCount">Portals: 0</span>
         <span class="tel-chip" id="telSyncState">Local</span>
-        <button type="button" class="btn btn-primary btn-sm" style="min-height:28px; padding:3px 9px; font-size:0.71rem;" onclick="openLegalUpdatesHubModal('updates')" title="1-क्लिक लाइव अपडेट, ओवररूल व सर्कुलर">🔄 अपडेट व सर्कुलर</button>
+        <button type="button" class="btn btn-primary btn-sm master-owner-only" style="min-height:28px; padding:3px 9px; font-size:0.71rem;" onclick="openLegalUpdatesHubModal('updates')" title="केवल मुख्य मालिक: लाइव अपडेट लॉग व सर्कुलर">🔄 अपडेट लॉग</button>
         <button type="button" class="btn btn-soft btn-sm principal-only" style="min-height:28px; padding:3px 9px; font-size:0.71rem;" onclick="forceSyncAllPortalsNow()">Sync All</button>
       </div>
     </div>
@@ -343,8 +343,8 @@
         <button class="btn btn-primary btn-sm" data-perm="mod_stamp_studio" onclick="openStampStudioModal()">🔖 TRUE COPY / OFFICE स्टाम्प</button>
       </div>
       <div class="row" style="margin-bottom:9px;">
-        <button class="btn btn-outline btn-sm" onclick="openLegalCalcHub('upland')">🌾 रकबा•प्लॉट शेप•स्टाम्प•MACT•138</button>
-        <button class="btn btn-primary btn-sm" data-perm="mod_practice_suite" onclick="openPracticeSuiteModal('criminal')">⚖️ 11-क्षेत्र प्रैक्टिस सूट (POCSO•NDPS•CPA•लेबर)</button>
+        <button class="btn btn-outline btn-sm" onclick="openLegalCalcHub('upland')">🌾 रकबा • प्लॉट • स्टाम्प • 138</button>
+        <button class="btn btn-primary btn-sm" data-perm="mod_practice_suite" onclick="openPracticeSuiteModal('criminal')">⚖️ 11-क्षेत्र सूट (POCSO • NDPS • लेबर)</button>
       </div>
       <div class="row" style="margin-bottom:9px;">
         <button class="btn btn-primary btn-sm" data-perm="mod_civil_studio" onclick="openCivilSuitStudioModal()">🏛 दीवानी वाद / WS (25 प्रकार • CPC)</button>
@@ -645,7 +645,7 @@
         <div class="calc-section-card">
           <div class="calc-section-hdr">
             <b style="color:var(--primary); font-size:0.93rem;">⚖️ धारा 138 NI Act — चरणबद्ध विधिक जाँच व समाधान</b>
-            <button type="button" class="help-tip-btn" onclick="showFeatureHelp('calc_ni138')" title="पूरा कानून पढ़ें">!</button>
+            <div style="display:flex; gap:5px; align-items:center;"><button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="fillLegalCalcExample('ni138')">⚡ उदाहरण भरें</button><button type="button" class="help-tip-btn" onclick="showFeatureHelp('calc_ni138')" title="पूरा कानून पढ़ें">!</button></div>
           </div>
           <div class="law-cite-rail">
             <button type="button" class="law-cite-pill" onclick="showFeatureHelp('ni_rule_validity')"><span class="ex-dot">!</span> 3 माह वैधता (SC)</button>
@@ -953,7 +953,7 @@
         <div class="calc-section-card">
           <div class="calc-section-hdr">
             <b style="color:var(--primary); font-size:0.93rem;">🚗 MACT मुआवज़ा कैलकुलेटर — सुप्रीम कोर्ट के संपूर्ण नियम</b>
-            <button type="button" class="help-tip-btn" onclick="showFeatureHelp('calc_mact')" title="MACT के सभी नियम पढ़ें">!</button>
+            <div style="display:flex; gap:5px; align-items:center;"><button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="fillLegalCalcExample('mact')">⚡ उदाहरण भरें</button><button type="button" class="help-tip-btn" onclick="showFeatureHelp('calc_mact')" title="MACT के सभी नियम पढ़ें">!</button></div>
           </div>
           <div class="seg-bar" style="margin-bottom:9px;">
             <button type="button" class="seg-btn active" id="mactModeCalcBtn" onclick="switchMactSubMode('calc')">🧮 MACT मुआवज़ा गणना</button>
@@ -1141,7 +1141,7 @@
         <div class="calc-section-card">
           <div class="calc-section-hdr">
             <b style="color:var(--primary); font-size:0.93rem;">👨‍👩‍👧 धारा 144 BNSS (125 CrPC) भरण-पोषण बकाया व रिकवरी समाधान</b>
-            <button type="button" class="help-tip-btn" onclick="showFeatureHelp('calc_maint144')" title="पूरा कानून व गाइडलाइन पढ़ें">!</button>
+            <div style="display:flex; gap:5px; align-items:center;"><button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="fillLegalCalcExample('maint144')">⚡ उदाहरण भरें</button><button type="button" class="help-tip-btn" onclick="showFeatureHelp('calc_maint144')" title="पूरा कानून व गाइडलाइन पढ़ें">!</button></div>
           </div>
           <div class="law-cite-rail">
             <button type="button" class="law-cite-pill" onclick="showFeatureHelp('calc_maint144')"><span class="ex-dot">!</span> Rajnesh v. Neha (SC 2020)</button>
@@ -1376,10 +1376,24 @@
         <button type="button" class="theme-swatch" data-theme="champagne" onclick="setTheme('champagne')"><span class="swatch-dot" style="background:linear-gradient(135deg,#D9F7ED,#FDF2D8,#10B981);"></span>Sage Parchment</button>
         <button type="button" class="theme-swatch" data-theme="midnight" onclick="setTheme('midnight')"><span class="swatch-dot" style="background:linear-gradient(135deg,#D9EEFF,#DEE5FF,#38BDF8);"></span>Courtroom Blue</button>
         <button type="button" class="theme-swatch" data-theme="nebula" onclick="setTheme('nebula')"><span class="swatch-dot" style="background:linear-gradient(135deg,#FDE8D7,#FCE3EE,#F97316);"></span>Warm Sandstone</button>
-        <button type="button" class="theme-swatch" data-theme="obsidian_dark" onclick="setTheme('obsidian_dark')"><span class="swatch-dot" style="background:linear-gradient(135deg,#0D1117,#1E293B,#60A5FA);"></span>🌙 Midnight Obsidian</button>
-        <button type="button" class="theme-swatch" data-theme="chambers_slate" onclick="setTheme('chambers_slate')"><span class="swatch-dot" style="background:linear-gradient(135deg,#121417,#232A33,#E0B84C);"></span>🌙 Chambers Slate</button>
-        <button type="button" class="theme-swatch" data-theme="royal_velvet_dark" onclick="setTheme('royal_velvet_dark')"><span class="swatch-dot" style="background:linear-gradient(135deg,#0C0E1A,#1D2440,#F0B87D);"></span>🌙 Royal Velvet Night</button>
-        <button type="button" class="theme-swatch" data-theme="emerald_noir_dark" onclick="setTheme('emerald_noir_dark')"><span class="swatch-dot" style="background:linear-gradient(135deg,#081211,#182F2C,#34D399);"></span>🌙 Emerald Noir</button>
+        <button type="button" class="theme-swatch" data-theme="obsidian_dark" onclick="setTheme('obsidian_dark')"><span class="swatch-dot" style="background:linear-gradient(135deg,#0D1117,#1E293B,#60A5FA);"></span>🌙 Midnight Sapphire</button>
+        <button type="button" class="theme-swatch" data-theme="chambers_slate" onclick="setTheme('chambers_slate')"><span class="swatch-dot" style="background:linear-gradient(135deg,#121417,#232A33,#E0B84C);"></span>🌙 Executive Carbon Gold</button>
+        <button type="button" class="theme-swatch" data-theme="royal_velvet_dark" onclick="setTheme('royal_velvet_dark')"><span class="swatch-dot" style="background:linear-gradient(135deg,#0C0E1A,#1D2440,#F0B87D);"></span>🌙 Royal Amethyst Night</button>
+        <button type="button" class="theme-swatch" data-theme="emerald_noir_dark" onclick="setTheme('emerald_noir_dark')"><span class="swatch-dot" style="background:linear-gradient(135deg,#081211,#182F2C,#34D399);"></span>🌙 Graphite Teal Titanium</button>
+      </div>
+      <div style="margin-top:10px; padding-top:9px; border-top:1px dashed var(--border);">
+        <label style="margin-bottom:4px;">🧩 लेआउट अरेंजमेंट चुनें (अपनी पसंद अनुसार स्क्रीन सजाएँ):</label>
+        <div class="layout-picker-grid">
+          <button type="button" class="layout-pick-btn active" data-layout="bento" onclick="setAppUiLayout('bento')">✨ Executive Bento<br><small>आधुनिक ग्रिड</small></button>
+          <button type="button" class="layout-pick-btn" data-layout="classic" onclick="setAppUiLayout('classic')">📖 Classic Open<br><small>खुला-खुला स्पष्ट</small></button>
+          <button type="button" class="layout-pick-btn" data-layout="cockpit" onclick="setAppUiLayout('cockpit')">⚡ Command Desk<br><small>तेज़ कॉम्पैक्ट</small></button>
+        </div>
+        <label style="margin-bottom:4px;">📏 कार्ड स्पेसिंग (Density):</label>
+        <div class="layout-picker-grid" style="margin-bottom:4px;">
+          <button type="button" class="layout-pick-btn" data-density="airy" onclick="setAppUiDensity('airy')">खुला-खुला (Airy)</button>
+          <button type="button" class="layout-pick-btn active" data-density="balanced" onclick="setAppUiDensity('balanced')">संतुलित</button>
+          <button type="button" class="layout-pick-btn" data-density="compact" onclick="setAppUiDensity('compact')">कॉम्पैक्ट</button>
+        </div>
       </div>
       <label style="margin-top:12px;">10 प्रोफ़ेशनल फॉंट चुनें (ऐप, पेशी पर्ची व क्लाइंट पोर्टल हेतु):</label>
       <div class="font-picker-grid" id="settingsFontGrid">
@@ -1399,7 +1413,7 @@
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v61.0 Legal Chambers Pro</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v62.0 Legal Chambers Pro</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -1464,7 +1478,8 @@
 
         <hr style="border:none; border-top:1px solid var(--border); margin:18px 0;" />
 
-        <!-- PART 2: ASSISTANT ENGINE KEYS (PROTECTED UNDER SAME ADMIN PIN) -->
+        <!-- PART 2: ASSISTANT ENGINE KEYS (STRICTLY MASTER OWNER ONLY!) -->
+        <div class="master-owner-only" id="settingsAiEngineVaultWrap">
         <label>App Display Title</label>
         <input type="text" id="brandInput" placeholder="ASR Smart Junior" />
 
@@ -1513,6 +1528,7 @@
         <input type="password" id="orKeyInput" placeholder="Optional: sk-or-v1-... (openrouter.ai)" />
 
         <div id="diagBox" class="diag-box"></div>
+        </div><!-- END #settingsAiEngineVaultWrap -->
 
         <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
         <label>Lock Cloud Sync &amp; All Keys with Admin PIN</label>
@@ -1646,11 +1662,25 @@
       <button type="button" class="theme-swatch" data-theme="champagne" onclick="setTheme('champagne');"><span class="swatch-dot" style="background:linear-gradient(135deg,#D9F7ED,#FDF2D8,#10B981);"></span>Sage Parchment</button>
       <button type="button" class="theme-swatch" data-theme="midnight" onclick="setTheme('midnight');"><span class="swatch-dot" style="background:linear-gradient(135deg,#D9EEFF,#DEE5FF,#38BDF8);"></span>Courtroom Blue</button>
       <button type="button" class="theme-swatch" data-theme="nebula" onclick="setTheme('nebula');"><span class="swatch-dot" style="background:linear-gradient(135deg,#FDE8D7,#FCE3EE,#F97316);"></span>Warm Sandstone</button>
-      <button type="button" class="theme-swatch" data-theme="obsidian_dark" onclick="setTheme('obsidian_dark');"><span class="swatch-dot" style="background:linear-gradient(135deg,#0D1117,#1E293B,#60A5FA);"></span>🌙 Midnight Obsidian</button>
-      <button type="button" class="theme-swatch" data-theme="chambers_slate" onclick="setTheme('chambers_slate');"><span class="swatch-dot" style="background:linear-gradient(135deg,#121417,#232A33,#E0B84C);"></span>🌙 Chambers Slate</button>
-      <button type="button" class="theme-swatch" data-theme="royal_velvet_dark" onclick="setTheme('royal_velvet_dark');"><span class="swatch-dot" style="background:linear-gradient(135deg,#0C0E1A,#1D2440,#F0B87D);"></span>🌙 Royal Velvet Night</button>
-      <button type="button" class="theme-swatch" data-theme="emerald_noir_dark" onclick="setTheme('emerald_noir_dark');"><span class="swatch-dot" style="background:linear-gradient(135deg,#081211,#182F2C,#34D399);"></span>🌙 Emerald Noir</button>
+      <button type="button" class="theme-swatch" data-theme="obsidian_dark" onclick="setTheme('obsidian_dark');"><span class="swatch-dot" style="background:linear-gradient(135deg,#0D1117,#1E293B,#60A5FA);"></span>🌙 Midnight Sapphire</button>
+      <button type="button" class="theme-swatch" data-theme="chambers_slate" onclick="setTheme('chambers_slate');"><span class="swatch-dot" style="background:linear-gradient(135deg,#121417,#232A33,#E0B84C);"></span>🌙 Executive Carbon Gold</button>
+      <button type="button" class="theme-swatch" data-theme="royal_velvet_dark" onclick="setTheme('royal_velvet_dark');"><span class="swatch-dot" style="background:linear-gradient(135deg,#0C0E1A,#1D2440,#F0B87D);"></span>🌙 Royal Amethyst Night</button>
+      <button type="button" class="theme-swatch" data-theme="emerald_noir_dark" onclick="setTheme('emerald_noir_dark');"><span class="swatch-dot" style="background:linear-gradient(135deg,#081211,#182F2C,#34D399);"></span>🌙 Graphite Teal Titanium</button>
     </div>
+      <div style="margin-top:10px; padding-top:9px; border-top:1px dashed var(--border);">
+        <label style="margin-bottom:4px;">🧩 लेआउट अरेंजमेंट चुनें (अपनी पसंद अनुसार स्क्रीन सजाएँ):</label>
+        <div class="layout-picker-grid">
+          <button type="button" class="layout-pick-btn active" data-layout="bento" onclick="setAppUiLayout('bento')">✨ Executive Bento<br><small>आधुनिक ग्रिड</small></button>
+          <button type="button" class="layout-pick-btn" data-layout="classic" onclick="setAppUiLayout('classic')">📖 Classic Open<br><small>खुला-खुला स्पष्ट</small></button>
+          <button type="button" class="layout-pick-btn" data-layout="cockpit" onclick="setAppUiLayout('cockpit')">⚡ Command Desk<br><small>तेज़ कॉम्पैक्ट</small></button>
+        </div>
+        <label style="margin-bottom:4px;">📏 कार्ड स्पेसिंग (Density):</label>
+        <div class="layout-picker-grid" style="margin-bottom:4px;">
+          <button type="button" class="layout-pick-btn" data-density="airy" onclick="setAppUiDensity('airy')">खुला-खुला (Airy)</button>
+          <button type="button" class="layout-pick-btn active" data-density="balanced" onclick="setAppUiDensity('balanced')">संतुलित</button>
+          <button type="button" class="layout-pick-btn" data-density="compact" onclick="setAppUiDensity('compact')">कॉम्पैक्ट</button>
+        </div>
+      </div>
     <label style="margin-top:8px;">10 प्रोफ़ेशनल फॉंट (ऐप, पेशी पर्ची व क्लाइंट पोर्टल हेतु):</label>
     <div class="font-picker-grid" id="modalFontGrid">
         <button type="button" class="font-opt-btn" data-font="royal_serif" onclick="setAppFont('royal_serif')" style="font-family:'Noto Serif Devanagari','Cinzel',serif !important;"><span class="font-opt-name">1. Judicial Serif</span><span class="font-opt-sample">न्यायालय मानक सेरिफ़</span></button>
@@ -1843,7 +1873,7 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v61</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v62</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -1852,10 +1882,10 @@
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Local + Cloud AI Engine v61: Active</span>
+      <span id="aiBrainBadge">⚡ Sovereign Legal AI v62: Active</span>
       <div style="display:flex; gap:5px;">
-        <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
-        <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
+        <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
+        <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
       </div>
     </div>
     <div class="chat-messages" id="chatBox"></div>
@@ -1872,7 +1902,7 @@
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendFromSheet();}"></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn" onclick="sendFromSheet()">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v61 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v62 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
     </div>
   </div>
 </div>
@@ -3518,7 +3548,7 @@
 
     <div id="csPlaintModePane">
     <div class="calc-step-box is-valid">
-      <div class="calc-step-hdr"><span class="calc-step-num">चरण 1: न्यायालय, वाद प्रकार व वाद संख्या (सटीक शीर्षक प्रारूप)</span></div>
+      <div class="calc-step-hdr"><span class="calc-step-num">चरण 1: न्यायालय, वाद प्रकार व वाद संख्या</span><button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="fillLegalCalcExample('civil_plaint')">⚡ सैंपल केस भरें (सीखें)</button></div>
       <div class="row">
         <div>
           <label>वाद का प्रकार चुनें (Civil Suit Category) *</label>
@@ -3893,7 +3923,7 @@
 
     <div id="rsPlaintModePane">
     <div class="calc-step-box is-valid">
-      <div class="calc-step-hdr"><span class="calc-step-num">चरण 1: राजस्व वाद / प्रार्थना पत्र का प्रकार व न्यायालय चुनें</span></div>
+      <div class="calc-step-hdr"><span class="calc-step-num">चरण 1: राजस्व वाद प्रकार व न्यायालय</span><button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="fillLegalCalcExample('rev_plaint')">⚡ सैंपल केस भरें (सीखें)</button></div>
       <div class="row">
         <div>
           <label>उ.प्र. राजस्व संहिता, 2006 वाद प्रकार चुनें *</label>
@@ -4223,7 +4253,7 @@
     <div class="seg-bar" style="grid-template-columns:repeat(3,1fr); margin-bottom:10px;">
       <button type="button" class="seg-btn active" style="font-size:0.75rem; padding:8px 3px;" id="luhTabOverruleBtn" onclick="switchLegalUpdatesTab('overrule')">⚖️ ओवररूल चेकर</button>
       <button type="button" class="seg-btn" style="font-size:0.75rem; padding:8px 3px;" id="luhTabCircularsBtn" onclick="switchLegalUpdatesTab('circulars')">📜 कोर्ट/DGP सर्कुलर</button>
-      <button type="button" class="seg-btn" style="font-size:0.75rem; padding:8px 3px;" id="luhTabUpdatesBtn" onclick="switchLegalUpdatesTab('updates')">🔄 लाइव अपडेट व लॉग</button>
+      <button type="button" class="seg-btn master-owner-only" style="font-size:0.75rem; padding:8px 3px;" id="luhTabUpdatesBtn" onclick="switchLegalUpdatesTab('updates')">🔄 लाइव अपडेट लॉग</button>
     </div>
 
     <div id="luh-pane-overrule">
@@ -4256,10 +4286,10 @@
       <div id="circularsListBox"></div>
     </div>
 
-    <div id="luh-pane-updates" style="display:none;">
+    <div id="luh-pane-updates" class="master-owner-only" style="display:none;">
       <div class="calc-step-box is-valid">
         <div class="calc-step-hdr">
-          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v61.0 Legal Chambers Pro</b></span>
+          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v62.0 Legal Chambers Pro</b></span>
           <span class="pill-tag saved" id="luhSyncBadge">सिंक तैयार</span>
         </div>
         <div style="font-size:0.80rem; color:var(--muted); margin-bottom:9px; line-height:1.5;">
@@ -4535,6 +4565,6 @@
   </div>
 </div>
 
-<script src="app.js?v=61"></script>
+<script src="app.js?v=62"></script>
 </body>
 </html>

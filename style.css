@@ -5879,12 +5879,27 @@ body.is-dark-theme .alert-box.alert-violet {
   max-width: 100% !important;
 }
 .modal-box select,
-.modal-box input,
+.modal-box input:not([type="checkbox"]):not([type="radio"]),
 .modal-box textarea {
   width: 100% !important;
   max-width: 100% !important;
   min-width: 0 !important;
   text-overflow: ellipsis;
+}
+input[type="checkbox"],
+input[type="radio"],
+.modal-box input[type="checkbox"],
+.modal-box input[type="radio"],
+.assoc-perm-chk {
+  width: 19px !important;
+  height: 19px !important;
+  min-width: 19px !important;
+  max-width: 19px !important;
+  flex: 0 0 19px !important;
+  margin: 2px 0 0 0 !important;
+  padding: 0 !important;
+  accent-color: var(--primary);
+  cursor: pointer;
 }
 #practiceSuiteModal .practice-suite-tabs {
   display: grid !important;
@@ -5994,4 +6009,347 @@ body.is-dark-theme .alert-box.alert-violet {
   display: flex; justify-content: space-between; align-items: center; gap: 10px;
   padding: 9px 12px; border-radius: 13px; background: var(--surface-soft);
   border: 1.5px solid var(--border-strong); margin-bottom: 10px; flex-wrap: wrap;
+}
+
+
+/* ==========================================================================
+   v62 MASTER DESIGN OVERHAUL:
+   1. FIX SCREENSHOT 1 (AI CHAT FLEX OVERLAP)
+   2. FIX SCREENSHOT 2 (BUTTON OVERFLOW / WRAPPING)
+   3. FIX SCREENSHOT 3 (CHECKBOX ITEM ALIGNMENT)
+   4. MUSEUM-GRADE REDESIGN OF ALL 4 DARK THEMES
+   5. 3 USER-CUSTOMIZABLE WORKSPACE LAYOUTS + DENSITY MODES
+   ========================================================================== */
+
+/* ---- FIX SCREENSHOT 3: CRISP PERMISSION CHECKLIST ROWS ---- */
+.assoc-perm-item {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  gap: 11px !important;
+  padding: 10px 12px !important;
+  border-radius: 12px !important;
+  background: var(--surface-soft) !important;
+  border: 1.2px solid var(--border) !important;
+  margin-bottom: 7px !important;
+  width: 100% !important;
+}
+.assoc-perm-lbl {
+  font-weight: 800 !important;
+  font-size: 0.85rem !important;
+  color: var(--text-strong) !important;
+  line-height: 1.35 !important;
+  word-break: break-word !important;
+}
+.assoc-perm-desc {
+  font-size: 0.74rem !important;
+  color: var(--muted) !important;
+  line-height: 1.42 !important;
+  margin-top: 2px !important;
+  word-break: break-word !important;
+}
+
+/* ---- FIX SCREENSHOT 2: ZERO TEXT OVERFLOW ON ANY BUTTON ---- */
+.btn,
+#chamberToolsCard .row > button {
+  overflow: hidden !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+  white-space: normal !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+#chamberToolsCard .row > button {
+  padding: 9px 8px !important;
+  font-size: 0.79rem !important;
+  line-height: 1.28 !important;
+  min-height: 44px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+
+/* ---- FIX SCREENSHOT 1: BULLETPROOF AI CHAT SHEET FLEX STACK (ZERO OVERLAP EVER!) ---- */
+.chat-sheet {
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  position: relative !important;
+}
+.chat-sheet-head,
+.ai-brain-strip,
+.ai-key-drawer,
+.chat-footer {
+  flex-shrink: 0 !important;
+  position: relative !important;
+  z-index: 4 !important;
+}
+.ai-key-drawer {
+  display: none !important;
+  max-height: 44vh !important;
+  overflow-y: auto !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25) !important;
+}
+.ai-key-drawer.open {
+  display: block !important;
+}
+.chat-messages {
+  flex: 1 1 0% !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  position: relative !important;
+  z-index: 1 !important;
+  padding: 14px 13px 16px !important;
+  background: var(--bg) !important;
+}
+.chat-footer {
+  padding: 8px 12px max(12px, env(safe-area-inset-bottom)) !important;
+  overflow: hidden !important;
+}
+.chat-footer .chips {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  gap: 6px !important;
+  padding-bottom: 4px !important;
+  scrollbar-width: none;
+}
+.chat-footer .chips::-webkit-scrollbar { display: none; }
+.chat-footer .chips .chip {
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+  padding: 5px 10px !important;
+  font-size: 0.74rem !important;
+}
+.chat-footer .status-line {
+  font-size: 0.72rem !important;
+  margin-top: 5px !important;
+  line-height: 1.3 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* ---- MUSEUM-GRADE REDESIGN OF ALL 4 LUXURY DARK THEMES (HARMONIOUS • EYE-COMFORT • ZERO CLASH) ---- */
+
+/* DARK 1: MIDNIGHT SAPPHIRE (Linear / Apple Night inspired — Deep Navy-Black + Luminous Sky + Silver) */
+body.theme-obsidian_dark {
+  --bg: #080C14;
+  --bg-grad:
+    radial-gradient(ellipse at 10% 5%, rgba(56, 189, 248, 0.14) 0%, transparent 45%),
+    radial-gradient(ellipse at 90% 15%, rgba(99, 102, 241, 0.16) 0%, transparent 48%),
+    linear-gradient(165deg, #070A12 0%, #0E1525 55%, #090E1A 100%);
+  --surface: #11192B;
+  --surface-solid: #11192B;
+  --surface-elevated: #17223B;
+  --surface-soft: #0C1220;
+  --glass-bg: rgba(8, 12, 20, 0.94);
+  --text: #E2E8F0;
+  --text-strong: #F8FAFC;
+  --muted: #94A3B8;
+  --border: rgba(148, 163, 184, 0.18);
+  --border-strong: rgba(56, 189, 248, 0.42);
+  --primary: #38BDF8;
+  --primary-2: #818CF8;
+  --primary-grad: linear-gradient(135deg, #0284C7 0%, #4F46E5 100%);
+  --primary-soft: rgba(56, 189, 248, 0.14);
+  --accent: #F59E0B;
+  --ok: #34D399;
+  --danger: #FB7185;
+}
+
+/* DARK 2: EXECUTIVE CARBON GOLD (Luxury Swiss Watch — Deep Matte Carbon + Champagne Gold + Ivory) */
+body.theme-chambers_slate {
+  --bg: #0D0E11;
+  --bg-grad:
+    radial-gradient(ellipse at 15% 6%, rgba(229, 185, 92, 0.14) 0%, transparent 46%),
+    radial-gradient(ellipse at 85% 20%, rgba(180, 130, 45, 0.10) 0%, transparent 50%),
+    linear-gradient(160deg, #0B0C0F 0%, #15171C 55%, #0E1014 100%);
+  --surface: #171920;
+  --surface-solid: #171920;
+  --surface-elevated: #20232D;
+  --surface-soft: #111318;
+  --glass-bg: rgba(13, 14, 17, 0.95);
+  --text: #ECE9E2;
+  --text-strong: #FFFDF8;
+  --muted: #A1A1AA;
+  --border: rgba(229, 185, 92, 0.18);
+  --border-strong: rgba(229, 185, 92, 0.44);
+  --primary: #E5B95C;
+  --primary-2: #D99B38;
+  --primary-grad: linear-gradient(135deg, #B88628 0%, #D4A13E 100%);
+  --primary-soft: rgba(229, 185, 92, 0.14);
+  --accent: #38BDF8;
+  --ok: #4ADE80;
+  --danger: #F87171;
+}
+
+/* DARK 3: ROYAL AMETHYST NIGHT (Deep Velvet Indigo + Luminous Lavender & Soft Rose-Gold) */
+body.theme-royal_velvet_dark {
+  --bg: #0B0914;
+  --bg-grad:
+    radial-gradient(ellipse at 14% 8%, rgba(192, 132, 252, 0.17) 0%, transparent 46%),
+    radial-gradient(ellipse at 88% 16%, rgba(244, 114, 182, 0.14) 0%, transparent 48%),
+    linear-gradient(160deg, #090712 0%, #141026 55%, #110C20 100%);
+  --surface: #17132B;
+  --surface-solid: #17132B;
+  --surface-elevated: #201A3B;
+  --surface-soft: #100D1F;
+  --glass-bg: rgba(11, 9, 20, 0.95);
+  --text: #EDE9FE;
+  --text-strong: #FFFFFF;
+  --muted: #B4A8D6;
+  --border: rgba(192, 132, 252, 0.22);
+  --border-strong: rgba(192, 132, 252, 0.48);
+  --primary: #C084FC;
+  --primary-2: #F472B6;
+  --primary-grad: linear-gradient(135deg, #7C3AED 0%, #C026D3 100%);
+  --primary-soft: rgba(192, 132, 252, 0.16);
+  --accent: #F4A261;
+  --ok: #34D399;
+  --danger: #FB7185;
+}
+
+/* DARK 4: GRAPHITE TEAL TITANIUM (Clean Apple-Dark Graphite + Crisp Aqua-Emerald + Platinum — NO muddy green!) */
+body.theme-emerald_noir_dark {
+  --bg: #0A0F12;
+  --bg-grad:
+    radial-gradient(ellipse at 12% 8%, rgba(45, 212, 191, 0.14) 0%, transparent 46%),
+    radial-gradient(ellipse at 88% 18%, rgba(14, 165, 233, 0.12) 0%, transparent 50%),
+    linear-gradient(160deg, #080D10 0%, #111A1F 55%, #0B1317 100%);
+  --surface: #131E24;
+  --surface-solid: #131E24;
+  --surface-elevated: #1A2830;
+  --surface-soft: #0E161B;
+  --glass-bg: rgba(10, 15, 18, 0.95);
+  --text: #E2F1F0;
+  --text-strong: #F8FFFE;
+  --muted: #94B0B2;
+  --border: rgba(45, 212, 191, 0.20);
+  --border-strong: rgba(45, 212, 191, 0.46);
+  --primary: #2DD4BF;
+  --primary-2: #38BDF8;
+  --primary-grad: linear-gradient(135deg, #0D9488 0%, #0284C7 100%);
+  --primary-soft: rgba(45, 212, 191, 0.14);
+  --accent: #FBBF24;
+  --ok: #34D399;
+  --danger: #FB7185;
+}
+body.theme-emerald_noir_dark .card {
+  border-left: 3.5px solid #2DD4BF !important;
+}
+
+/* Uniform crisp dark mode surfaces across all 4 dark themes */
+body.is-dark-theme .btn-primary {
+  background: var(--primary-grad) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+}
+body.is-dark-theme .btn-soft {
+  background: var(--surface-elevated) !important;
+  color: var(--text-strong) !important;
+  border: 1px solid var(--border) !important;
+}
+body.is-dark-theme .btn-outline {
+  background: var(--primary-soft) !important;
+  color: var(--primary) !important;
+  border: 1.4px solid var(--border-strong) !important;
+}
+body.is-dark-theme .btn-wa {
+  background: linear-gradient(135deg, #15803D 0%, #16A34A 100%) !important;
+  color: #FFFFFF !important;
+}
+
+/* ---- 3 USER-CUSTOMIZABLE WORKSPACE LAYOUT ARRANGEMENTS ---- */
+/* Layout 1: Executive Bento (Modern sculpted rounded grid) */
+body.layout-bento .card {
+  border-radius: 22px !important;
+  box-shadow: var(--shadow-md) !important;
+}
+body.layout-bento .quick-grid {
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 10px !important;
+}
+@media (min-width: 720px) {
+  body.layout-bento .quick-grid { grid-template-columns: repeat(4, 1fr) !important; }
+}
+body.layout-bento .q-tile {
+  border-radius: 18px !important;
+  padding: 13px 10px !important;
+}
+
+/* Layout 2: Classic Open (Ultra-spacious, beginner-friendly clear cards) */
+body.layout-classic .card {
+  border-radius: 14px !important;
+  padding: 18px 16px !important;
+  margin-bottom: 18px !important;
+}
+body.layout-classic .btn-sm {
+  min-height: 40px !important;
+  font-size: 0.82rem !important;
+}
+
+/* Layout 3: Command Cockpit (High-density fast courtroom desk) */
+body.layout-cockpit .card {
+  border-radius: 12px !important;
+  padding: 11px 12px !important;
+  margin-bottom: 10px !important;
+}
+body.layout-cockpit .kpi-box {
+  padding: 10px 12px !important;
+}
+body.layout-cockpit .kpi-val {
+  font-size: 1.45rem !important;
+}
+body.layout-cockpit .btn-sm {
+  min-height: 34px !important;
+  padding: 5px 8px !important;
+  font-size: 0.76rem !important;
+}
+
+/* Density overrides */
+body.density-airy .card { padding: 19px 17px !important; margin-bottom: 18px !important; }
+body.density-compact .card { padding: 11px 12px !important; margin-bottom: 10px !important; }
+
+/* Plain-Hindi Beginner Verdict Banner inside Calculators */
+.plain-verdict-banner {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(16, 185, 129, 0.12));
+  border: 1.6px solid var(--primary);
+  border-left: 5px solid var(--primary);
+  border-radius: 12px;
+  padding: 9px 11px;
+  margin-bottom: 8px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--text-strong);
+  line-height: 1.45;
+}
+body.is-dark-theme .plain-verdict-banner {
+  background: rgba(56, 189, 248, 0.14);
+  color: #F8FAFC;
+}
+.layout-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 7px 0 10px;
+}
+.layout-pick-btn {
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface-soft);
+  color: var(--text-strong);
+  border-radius: 12px;
+  padding: 8px 5px;
+  font-size: 0.73rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: center;
+  line-height: 1.25;
+}
+.layout-pick-btn.active {
+  background: var(--primary-grad);
+  color: #FFFFFF !important;
+  border-color: transparent;
 }
