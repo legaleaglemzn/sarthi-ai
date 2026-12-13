@@ -188,7 +188,7 @@ if (['gemini-3.8-flash', 'gemini-4-hydrogen'].includes(settings.model)) settings
 if (!settings.brandName || settings.brandName.includes('E-Junior') || settings.brandName.includes('सारथी')) settings.brandName = 'ASR Smart Junior';
 const _oldThemeMap = { ivory: 'arctic', jade: 'champagne', obsidian: 'quantum', carbon: 'quantum', emerald: 'midnight', velvet: 'nebula', dark: 'midnight', light: 'arctic' };
 if (_oldThemeMap[settings.theme]) settings.theme = _oldThemeMap[settings.theme];
-if (!['arctic', 'champagne', 'midnight', 'quantum', 'nebula'].includes(settings.theme)) settings.theme = 'quantum';
+if (!['arctic', 'champagne', 'midnight', 'quantum', 'nebula', 'obsidian_dark', 'chambers_slate'].includes(settings.theme)) settings.theme = 'quantum';
 const _v50FontMig = { yatra: 'royal_serif', eczar: 'tiro_court', modak: 'mukta_executive', amita: 'tiro_court', kalam: 'laila_regal', rajdhani: 'rajdhani_pro', rozha: 'rozha_imperial', gotu: 'gotu_palace', laila: 'laila_regal', khand: 'khand_swiss', poppins: 'noto_crystal' };
 if (_v50FontMig[settings.fontFamily]) settings.fontFamily = _v50FontMig[settings.fontFamily];
 if (!settings.fontFamily || !['royal_serif','tiro_court','rozha_imperial','mukta_executive','hind_chambers','rajdhani_pro','gotu_palace','laila_regal','khand_swiss','noto_crystal'].includes(settings.fontFamily)) settings.fontFamily = 'royal_serif';
@@ -622,8 +622,38 @@ async function dbGet(s, k) { const db = await openVaultDB(); if (!db) return nul
 async function dbGetAll(s) { const db = await openVaultDB(); if (!db) return []; return new Promise(r => { const req = db.transaction(s, 'readonly').objectStore(s).getAll(); req.onsuccess = () => r(req.result || []); req.onerror = () => r([]); }); }
 async function dbDelete(s, k) { const db = await openVaultDB(); if (!db) return false; return new Promise(r => { const tx = db.transaction(s, 'readwrite'); tx.objectStore(s).delete(k); tx.oncomplete = () => r(true); tx.onerror = () => r(false); }); }
 
-// ==================== 4. 2027 HC CALENDAR & SEC. 4 WORKING-DAY LOGIC ====================
-const HC_2027_HOLIDAYS = {
+// ==================== 4. DISTRICT & SESSIONS COURT, MUZAFFARNAGAR CALENDAR (2026 & 2027) & SEC. 4 WORKING-DAY LOGIC ====================
+const MZN_DISTRICT_HOLIDAYS = {
+  // ---- YEAR 2026 (UP Subordinate Courts / District & Sessions Court, Muzaffarnagar) ----
+  '2026-01-14': 'Makar Sankranti (मकर संक्रांति)',
+  '2026-01-23': 'Basant Panchami (बसंत पंचमी)',
+  '2026-01-26': 'Republic Day (गणतंत्र दिवस)',
+  '2026-02-15': 'Maha Shivaratri (महाशिवरात्रि)',
+  '2026-03-03': 'Holika Dahan (होलिका दहन)',
+  '2026-03-04': 'Holi / Dhulendi (होली अवकाश)',
+  '2026-03-21': 'Eid-ul-Fitr* (ईद-उल-फ़ित्र)',
+  '2026-03-26': 'Ram Navami (राम नवमी)',
+  '2026-03-31': 'Mahavir Jayanti (महावीर जयंती)',
+  '2026-04-03': 'Good Friday (गुड फ्राइडे)',
+  '2026-04-14': 'Dr. B.R. Ambedkar Jayanti (अंबेडकर जयंती)',
+  '2026-05-01': 'Buddha Purnima (बुद्ध पूर्णिमा)',
+  '2026-05-27': 'Eid-ul-Zuha / Bakrid* (ईद-उल-अज़हा)',
+  '2026-06-26': 'Muharram* (मोहर्रम)',
+  '2026-08-15': 'Independence Day (स्वतंत्रता दिवस)',
+  '2026-08-26': 'Eid-e-Milad / Barawafat* (ईद-ए-मिलाद)',
+  '2026-08-28': 'Raksha Bandhan (रक्षाबंधन)',
+  '2026-09-04': 'Shri Krishna Janmashtami (जन्माष्टमी)',
+  '2026-10-02': 'Mahatma Gandhi Jayanti (गांधी जयंती)',
+  '2026-10-19': 'Mahanavami (महानवमी)',
+  '2026-10-20': 'Vijayadashami / Dussehra (विजयादशमी)',
+  '2026-11-07': 'Narak Chaturdashi (छोटी दीपावली)',
+  '2026-11-08': 'Deepawali (दीपावली)',
+  '2026-11-09': 'Govardhan Puja (गोवर्धन पूजा)',
+  '2026-11-11': 'Bhai Dooj (भाई दूज)',
+  '2026-11-24': 'Guru Nanak Jayanti (गुरु नानक जयंती)',
+  '2026-12-25': 'Christmas Day (क्रिसमस)',
+
+  // ---- YEAR 2027 (UP Subordinate Courts / District & Sessions Court, Muzaffarnagar) ----
   '2027-01-14': 'Makar Sankranti (मकर संक्रांति)',
   '2027-01-26': 'Republic Day (गणतंत्र दिवस)',
   '2027-02-11': 'Basant Panchami* (बसंत पंचमी)',
@@ -651,16 +681,19 @@ const HC_2027_HOLIDAYS = {
   '2027-11-14': 'Guru Nanak Jayanti* (गुरु नानक जयंती)',
   '2027-12-25': 'Christmas Day (क्रिसमस)'
 };
+const HC_2027_HOLIDAYS = MZN_DISTRICT_HOLIDAYS;
 
 function getHolidayInfo(isoDate) {
   if (!isoDate) return null;
   const d = parseLocalDate(isoDate), reasons = [];
-  if (localHolidays[isoDate]) reasons.push(`Local Holiday: ${localHolidays[isoDate]}`);
-  if (HC_2027_HOLIDAYS[isoDate]) reasons.push(HC_2027_HOLIDAYS[isoDate]);
+  if (localHolidays[isoDate]) reasons.push(`DJ Muzaffarnagar Local Holiday: ${localHolidays[isoDate]}`);
+  if (MZN_DISTRICT_HOLIDAYS[isoDate]) reasons.push(MZN_DISTRICT_HOLIDAYS[isoDate]);
   if (d.getDay() === 0) reasons.push('Sunday (रविवार)');
   if (d.getDay() === 6 && d.getDate() >= 8 && d.getDate() <= 14) reasons.push('Second Saturday (द्वितीय शनिवार)');
   if (reasons.length) return { isHoliday: true, reason: reasons.join(' • ') };
-  if (d.getFullYear() === 2027 && d.getMonth() === 5) return { isHoliday: false, summerCivilNote: 'June Civil Court Summer Vacation (Criminal Courts Open)' };
+  if ((d.getFullYear() === 2026 || d.getFullYear() === 2027) && d.getMonth() === 5) {
+    return { isHoliday: false, summerCivilNote: 'जून ग्रीष्मावकाश (मुज़फ्फरनगर दीवानी न्यायालय बंद; फौजदारी न्यायालय खुले)' };
+  }
   return null;
 }
 function isCourtWorkingDay(d) { const info = getHolidayInfo(formatDateObj(d)); return !(info && info.isHoliday); }
@@ -669,7 +702,7 @@ function checkDateHolidayBanner(inputId, warnBoxId) {
   if (!box) return;
   const info = getHolidayInfo(iso);
   if (info && info.isHoliday) {
-    box.innerHTML = `<div class="alert-box alert-red" style="padding:10px 13px; font-size:0.86rem;"><b>Court Holiday (${niceDate(iso)}):</b> ${escapeHtml(info.reason)}<br><small>अस्वीकरण: अंतिम समय में माननीय उच्च न्यायालय द्वारा परिवर्तन संभव है—ताज़ा पुष्टि न्यायालय से करें।</small></div>`;
+    box.innerHTML = `<div class="alert-box alert-red" style="padding:10px 13px; font-size:0.86rem;"><b>मुज़फ्फरनगर न्यायालय अवकाश (${niceDate(iso)}):</b> ${escapeHtml(info.reason)}<br><small>कृपया अंतिम पुष्टि जनपद न्यायालय मुज़फ्फरनगर के नोटिस बोर्ड से करें।</small></div>`;
   } else if (info && info.summerCivilNote) {
     box.innerHTML = `<div class="alert-box alert-violet" style="padding:9px 13px; font-size:0.86rem;">${escapeHtml(info.summerCivilNote)}</div>`;
   } else { box.innerHTML = ''; }
@@ -1260,11 +1293,13 @@ function updateLiveSectionConvPreview(inputId, previewId) {
 
 // ==================== 6. 3D TILT + THEMES + FONT + EXIT GUARD ====================
 const THEME_META = {
-  quantum:   { label: 'Classic Ivory — Chambers Standard', bar: '#E5E0FA' },
-  arctic:    { label: 'Burgundy Tint — Senior Counsel', bar: '#FCE0EC' },
-  champagne: { label: 'Sage Parchment — Judicial Ledger', bar: '#D5F5EA' },
-  midnight:  { label: 'Courtroom Blue — High Court Edition', bar: '#D5E8FF' },
-  nebula:    { label: 'Warm Sandstone — Legal Archive', bar: '#FDE5D4' }
+  quantum:        { label: 'Classic Ivory — Chambers Standard', bar: '#E5E0FA', isDark: false },
+  arctic:         { label: 'Burgundy Tint — Senior Counsel', bar: '#FCE0EC', isDark: false },
+  champagne:      { label: 'Sage Parchment — Judicial Ledger', bar: '#D5F5EA', isDark: false },
+  midnight:       { label: 'Courtroom Blue — High Court Edition', bar: '#D5E8FF', isDark: false },
+  nebula:         { label: 'Warm Sandstone — Legal Archive', bar: '#FDE5D4', isDark: false },
+  obsidian_dark:  { label: 'Midnight Obsidian — Modern Night Dark', bar: '#0D1117', isDark: true },
+  chambers_slate: { label: 'Chambers Slate — Executive Gold Dark', bar: '#121417', isDark: true }
 };
 
 const FONT_META = {
@@ -1363,11 +1398,15 @@ function showToast(msg) {
 
 function applyTheme() {
   const t = THEME_META[settings.theme] ? settings.theme : 'quantum';
-  document.body.classList.remove('theme-arctic', 'theme-champagne', 'theme-midnight', 'theme-quantum', 'theme-carbon', 'theme-nebula', 'theme-jade', 'theme-obsidian', 'theme-emerald', 'theme-velvet');
+  document.body.classList.remove('theme-arctic', 'theme-champagne', 'theme-midnight', 'theme-quantum', 'theme-carbon', 'theme-nebula', 'theme-jade', 'theme-obsidian', 'theme-emerald', 'theme-velvet', 'theme-obsidian_dark', 'theme-chambers_slate', 'is-dark-theme');
   if (t !== 'quantum') document.body.classList.add('theme-' + t);
+  if (THEME_META[t] && THEME_META[t].isDark) document.body.classList.add('is-dark-theme');
   const metaEl = document.querySelector('meta[name="theme-color"]');
   if (metaEl && THEME_META[t]) metaEl.setAttribute('content', THEME_META[t].bar);
   document.querySelectorAll('.theme-swatch').forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-theme') === t));
+  if (typeof renderChamberFinancialGraphs === 'function') {
+    try { renderChamberFinancialGraphs(); } catch (e) {}
+  }
 }
 function setTheme(themeKey) {
   if (!THEME_META[themeKey]) return;
@@ -1559,6 +1598,9 @@ function getTopmostOpenModal() {
     'caseLedgerModal',
     'courtSheetModal',
     'bareActPdfModal',
+    'civilSuitStudioModal',
+    'elecEvidenceModal',
+    'birthCertStudioModal',
     'practiceSuiteModal',
     'feeReceiptModal',
     'stampStudioModal',
@@ -1637,7 +1679,7 @@ function stayInApp() { document.getElementById('exitConfirmModal')?.classList.re
 function confirmExitApp() { allowRealExit = true; document.getElementById('exitConfirmModal')?.classList.remove('open'); try { history.go(-2); } catch (e) {} setTimeout(() => window.close(), 150); }
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 57;
+const RUNNING_APP_VERSION = 58;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -1865,6 +1907,18 @@ async function syncRemindersToSW() {
       if (target) target.postMessage({ type: 'SYNC_REMINDERS', tasks, settings: _swCfg });
     }
   } catch (e) {}
+  // v58 Exact Reminder Firing (One-time & Recurring Reminders!)
+  const nowObjR = new Date();
+  for (const rt of (tasks || [])) {
+    if (!rt || rt.status !== 'pending' || rt.type === 'court') continue;
+    if (rt.repeat !== 'once' && rt.lastCompletedDate === today) continue;
+    if (!isTaskDueOnDate(rt, nowObjR)) continue;
+    const rtTime = rt.time || '10:00';
+    const rKey = `rem_${rt.id}_${today}_${rtTime}`;
+    if (hhmm === rtTime && !notifiedHistory[rKey]) {
+      fireSystemNotification(`⏰ रिमाइंडर: ${rt.title}`, `${formatTime12(rtTime)} • ${rt.repeat === 'once' ? niceDate(rt.date) : 'दोहराव रिमाइंडर'}`, rt.id, rKey);
+    }
+  }
   scheduleExactPageTimers();
 }
 
@@ -2827,7 +2881,7 @@ async function rebuildClientShareLink() {
     const selIds = getSelectedPortfolioCaseIds(t);
     if (isCloudConfigured() && pf && pf.gistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=57&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      url = `${base}client.html?v=58&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portal (${selIds.length} मुकदमे एक जगह):</b> क्लाइंट को एक ही लिंक में अपने सभी <b>${selIds.length} चुने हुए मुकदमे</b> (तारीख, धारा, थाना, अपराध सं. व फीस सहित) लाइव दिखेंगे।</div>`;
     } else {
       const items = [];
@@ -2844,7 +2898,7 @@ async function rebuildClientShareLink() {
     const pCnt = getCasePartiesList(t).length;
     if (isCloudConfigured() && t.clientGistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=57&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      url = `${base}client.html?v=58&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>`;
     } else {
       const payload = await buildClientCaseItem(t);
@@ -2988,7 +3042,7 @@ function renderPortfolioManagerList() {
     const validCases = pf.caseIds.map(id => tasks.find(x => x.id === Number(id))).filter(Boolean);
     if (!validCases.length) return '';
     const firstId = validCases[0].id;
-    const liveUrl = pf.gistId ? `${base}client.html?v=57&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
+    const liveUrl = pf.gistId ? `${base}client.html?v=58&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
     return `<div class="item-card today" style="padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
         <b>${escapeHtml(pf.label || validCases[0].person || validCases[0].title)}</b>
@@ -4619,7 +4673,7 @@ async function forceRefreshAppCache() {
       await Promise.all(regs.map(r => r.unregister()));
     }
   } catch (e) {}
-  setTimeout(() => { location.replace(location.pathname + '?v=57&r=' + Date.now()); }, 250);
+  setTimeout(() => { location.replace(location.pathname + '?v=58&r=' + Date.now()); }, 250);
 }
 
 // SELF-HEALING CHAT SHEET UPGRADER (v51 — ZERO DOUBLE-FIRE, 100% VISIBLE USER QUESTIONS + DIRECT MIC!)
@@ -4631,7 +4685,7 @@ function ensureV35ChatSheetDOM() {
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.05rem;">ASR Smart Junior AI <span class="v35-ver-pill">v57</span></div>
+        <div style="font-weight:800; font-size:1.05rem;">ASR Smart Junior AI <span class="v35-ver-pill">v58</span></div>
         <div style="font-size:0.73rem; color:var(--primary); font-weight:700;">Chamber Intelligence • Gemini • Groq • OpenRouter</div>
       </div>
       <div style="display:flex; gap:5px; align-items:center;">
@@ -4693,7 +4747,7 @@ function ensureV35ChatSheetDOM() {
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="किसी क्लाइंट के केस, तारीखें, पैसा या कानूनी सवाल बोलें या लिखें..."></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v57 AI तैयार है — चैंबर डेटाबेस (हिंदी/English) + डायरेक्ट माइक + क्लाउड AI सक्रिय।</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v58 AI तैयार है — चैंबर डेटाबेस (हिंदी/English) + डायरेक्ट माइक + क्लाउड AI सक्रिय।</div>
     </div>
   </div>`;
 
@@ -4891,7 +4945,7 @@ async function runAiQuickSelfTest() {
 
   chatHistory.push({ role: 'user', html: '🧪 Test AI System', plain: 'Test AI System' });
   const report = [
-    `<b>🧪 ASR Smart Junior v57 लाइव जाँच रिपोर्ट:</b>`,
+    `<b>🧪 ASR Smart Junior v58 लाइव जाँच रिपोर्ट:</b>`,
     `• Local Chamber Engine: <b style="color:var(--ok);">✔ सक्रिय (${tasks.length} केस, ${feeLedger.length} फीस खाते, ${expenseLedger.length} एक्सपेंस, ${cashbook.length} कैशबुक)</b>`,
     `• BNS→IPC & BNSS→CrPC One-Way Engine: <b style="color:var(--ok);">✔ सक्रिय (${SECTION_CONVERTER.length} धाराएँ)</b>`,
     `• Google Gemini Key: ${hasG ? `<b style="color:var(--ok);">✔ सेव है (${escapeHtml(getActiveGoogleModel())})</b>` : `<b style="color:var(--danger);">✖ खाली (Settings → AI Key में डालें)</b>`}`,
@@ -4910,7 +4964,7 @@ async function runAiQuickSelfTest() {
   chatHistory.push({ role: 'bot', html: report.join('<br>'), plain: 'AI Self-Test Report' });
   storeSet('sarthi_v3_chat', chatHistory);
   renderChatHistory();
-  if (st) st.textContent = 'जाँच पूर्ण (v57).';
+  if (st) st.textContent = 'जाँच पूर्ण (v58).';
 }
 
 // ==================== 11B. ULTRA-SMOOTH INSTANT JUMP-TO-TOP SEARCH ENGINE (ZERO BUTTON NEEDED!) ====================
@@ -5472,6 +5526,7 @@ function setTodaySortMode(mode) {
   hapticTap(8);
   todaySortMode = mode === 'court' ? 'court' : 'time';
   storeSet('asr_v25_today_sort', todaySortMode);
+  if (typeof renderTopRemindersDesk === 'function') renderTopRemindersDesk();
   renderTodayCauseList();
 }
 
@@ -5696,6 +5751,7 @@ function buildCaseCompleteDrawerHtml(t, idPrefix = 'd') {
 
 // INTERNATIONAL COMPACT CARD ROW (Case Name + Day & Date ALWAYS together on Top Line!)
 function buildInternationalCaseRowHtml(t, opts = {}) {
+  const _palIdx = (typeof opts.datePal === 'number') ? (opts.datePal % 8) : (Math.abs((t.date || '').split('-').reduce((a, b) => a * 31 + Number(b || 0), 7)) % 8);
   const today = todayStr(0), isArc = t.status === 'done', doneToday = (!isArc && t.repeat !== 'once' && t.lastCompletedDate === today), pendingRed = isDateUpdatePending(t);
   const forceOpen = Boolean(opts.forceOpen || expandedCaseIds.has(Number(t.id)));
   const q = opts.highlightQuery || '';
@@ -5716,7 +5772,7 @@ function buildInternationalCaseRowHtml(t, opts = {}) {
   const unreadDot = (Number(t.unreadClientMsgs || 0) > 0 && hasPerm('view_messages')) ? `<span class="unread-dot-badge" style="margin-left:2px;">${t.unreadClientMsgs}</span>` : '';
   const dateBadge = buildInlineCaseDateBadgeHtml(t, today);
 
-  return `<div class="intl-row-wrap ${cls} ${forceOpen ? 'is-expanded' : ''}" data-cid="${t.id}">
+  return `<div class="intl-row-wrap dt-pal-${_palIdx} ${cls} ${forceOpen ? 'is-expanded' : ''}" data-cid="${t.id}">
     <div class="intl-row-head" onclick="toggleCaseRowExpand(${t.id})">
       <div class="intl-row-main">
         <div class="tbl-title-date-row" style="margin-bottom:4px;">
@@ -6351,7 +6407,9 @@ function renderDiary() {
   if (!items.length) { list.innerHTML = '<p class="sub-note">इस खोज / फ़िल्टर में कोई मुकदमा नहीं मिला।</p>'; return; }
 
   if (diaryViewMode === 'cards') {
-    list.innerHTML = `<div class="intl-case-list">${items.map(t => buildInternationalCaseRowHtml(t, { forceOpen: Boolean(focusedCaseId), highlightQuery: diarySearchQuery, idPrefix: 'dy' })).join('')}</div>`;
+    const _dPalMap = {}; let _pSeq = 0;
+    for (const _it of items) { const _dk = _it.date || 'NO_DATE'; if (!(_dk in _dPalMap)) { _dPalMap[_dk] = _pSeq % 8; _pSeq++; } }
+    list.innerHTML = `<div class="intl-case-list">${items.map(t => buildInternationalCaseRowHtml(t, { forceOpen: Boolean(focusedCaseId), highlightQuery: diarySearchQuery, idPrefix: 'dy', datePal: _dPalMap[t.date || 'NO_DATE'] })).join('')}</div>`;
   } else {
     list.innerHTML = buildCompactCaseTableHtml(items, { forceOpenSingle: Boolean(focusedCaseId), highlightQuery: diarySearchQuery, preserveOrder: Boolean(diarySearchQuery), idPrefix: 'dy' });
   }
@@ -6638,6 +6696,7 @@ function attachNumberInputSafetyGuards() {
 }
 
 function renderAccountsAll() {
+  setTimeout(() => { if (typeof renderChamberFinancialGraphs === 'function') renderChamberFinancialGraphs(); if (typeof runCustomPeriodReport === 'function') runCustomPeriodReport(); }, 30);
   reconcileLedgerIntegrity(false);
   renderCaAccountsDashboard();
   renderFeeList();
@@ -7451,38 +7510,68 @@ function renderSectionTable() {
   }).join('');
 }
 
-function initCalMonthSelect() { const sel = document.getElementById('calMonthSelect'); sel.innerHTML = FULL_MONTHS.map((m, i) => `<option value="${i}">${m} 2027</option>`).join(''); sel.value = calMonth; }
-function changeCalMonth(delta) { calMonth = Math.max(0, Math.min(11, calMonth + delta)); document.getElementById('calMonthSelect').value = calMonth; render2027Calendar(); }
+let calYear = new Date().getFullYear() === 2027 ? 2027 : 2026;
+function setDistrictCalYear(yr) {
+  hapticTap(7);
+  calYear = (Number(yr) === 2027) ? 2027 : 2026;
+  document.getElementById('calYear2026Btn')?.classList.toggle('active', calYear === 2026);
+  document.getElementById('calYear2027Btn')?.classList.toggle('active', calYear === 2027);
+  initCalMonthSelect();
+  render2027Calendar();
+}
+function initCalMonthSelect() {
+  const sel = document.getElementById('calMonthSelect');
+  if (!sel) return;
+  if (typeof calMonth !== 'number' || calMonth < 0 || calMonth > 11) calMonth = new Date().getMonth();
+  sel.innerHTML = FULL_MONTHS.map((m, i) => `<option value="${i}">${m} ${calYear}</option>`).join('');
+  sel.value = calMonth;
+  document.getElementById('calYear2026Btn')?.classList.toggle('active', calYear === 2026);
+  document.getElementById('calYear2027Btn')?.classList.toggle('active', calYear === 2027);
+}
+function changeCalMonth(delta) {
+  let m = Number(calMonth || 0) + delta;
+  if (m < 0) { if (calYear === 2027) { calYear = 2026; m = 11; } else m = 0; }
+  else if (m > 11) { if (calYear === 2026) { calYear = 2027; m = 0; } else m = 11; }
+  calMonth = m;
+  initCalMonthSelect();
+  render2027Calendar();
+}
 function render2027Calendar() {
-  calMonth = Number(document.getElementById('calMonthSelect').value || 0);
-  const grid = document.getElementById('cal2027Grid'), firstDow = new Date(2027, calMonth, 1).getDay(), daysInMonth = new Date(2027, calMonth + 1, 0).getDate();
+  const sel = document.getElementById('calMonthSelect');
+  if (sel && sel.value !== '') calMonth = Number(sel.value || 0);
+  const grid = document.getElementById('cal2027Grid');
+  if (!grid) return;
+  const firstDow = new Date(calYear, calMonth, 1).getDay(), daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
   const caseDatesSet = new Set(tasks.filter(t => t.status === 'pending' && t.type === 'court').map(t => t.date)), today = todayStr(0);
   let html = EN_DAYS.map(d => `<div class="cal-dow">${d}</div>`).join('');
   for (let i = 0; i < firstDow; i++) html += `<div class="cal-cell empty"></div>`;
   const monthHolidays = [];
   for (let day = 1; day <= daysInMonth; day++) {
-    const iso = `2027-${String(calMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`, dObj = new Date(2027, calMonth, day), dow = dObj.getDay();
-    const isSat2 = (dow === 6 && day >= 8 && day <= 14), hasGaz = Boolean(HC_2027_HOLIDAYS[iso] || localHolidays[iso]);
+    const iso = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`, dObj = new Date(calYear, calMonth, day), dow = dObj.getDay();
+    const isSat2 = (dow === 6 && day >= 8 && day <= 14), hasGaz = Boolean(MZN_DISTRICT_HOLIDAYS[iso] || localHolidays[iso]);
     let cls = hasGaz ? 'holiday' : (dow === 0 ? 'sunday' : (isSat2 ? 'sat2' : ''));
     if (iso === today) cls += ' today-cell'; if (iso === selectedCalIso) cls += ' selected-cell';
-    if (hasGaz || isSat2) monthHolidays.push({ iso, label: localHolidays[iso] ? `Local: ${localHolidays[iso]}` : (HC_2027_HOLIDAYS[iso] || 'Second Saturday (द्वितीय शनिवार)') });
+    if (hasGaz || isSat2) monthHolidays.push({ iso, label: localHolidays[iso] ? `स्थानीय अवकाश (DJ मुज़फ्फरनगर): ${localHolidays[iso]}` : (MZN_DISTRICT_HOLIDAYS[iso] || 'द्वितीय शनिवार (Second Saturday)') });
     html += `<div class="cal-cell ${cls}" onclick="selectCalDay('${iso}')">${day}${caseDatesSet.has(iso) ? '<span class="cal-dot"></span>' : ''}</div>`;
   }
   grid.innerHTML = html;
-  selectCalDay(selectedCalIso.startsWith(`2027-${String(calMonth + 1).padStart(2, '0')}`) ? selectedCalIso : `2027-${String(calMonth + 1).padStart(2, '0')}-01`, false);
-  let mHtml = calMonth === 5 ? `<div class="alert-box alert-violet"><b>June Summer Vacation:</b> Civil Courts closed; Criminal Courts remain open.</div>` : '';
-  mHtml += monthHolidays.length ? monthHolidays.map(h => `<div style="padding:8px 0; border-bottom:1px dashed var(--border); font-size:0.9rem;"><b>${niceDate(h.iso)}</b> — ${escapeHtml(h.label)}</div>`).join('') : '<p class="sub-note">Only Sundays are holidays this month.</p>';
+  const prefix = `${calYear}-${String(calMonth + 1).padStart(2, '0')}`;
+  selectCalDay(selectedCalIso.startsWith(prefix) ? selectedCalIso : `${prefix}-01`, false);
+  const hdrEl = document.getElementById('calMonthHolHeading');
+  if (hdrEl) hdrEl.textContent = `${FULL_MONTHS[calMonth]} ${calYear} — मुज़फ्फरनगर सत्र न्यायालय अवकाश`;
+  let mHtml = calMonth === 5 ? `<div class="alert-box alert-violet"><b>जून ग्रीष्मावकाश (${calYear}):</b> दीवानी न्यायालय बंद; फौजदारी / सत्र न्यायालय सामान्य रूप से खुले रहेंगे।</div>` : '';
+  mHtml += monthHolidays.length ? monthHolidays.map(h => `<div style="padding:8px 0; border-bottom:1px dashed var(--border); font-size:0.89rem;"><b>${niceDate(h.iso)}</b> — ${escapeHtml(h.label)}</div>`).join('') : '<p class="sub-note">इस माह केवल रविवार अवकाश हैं।</p>';
   document.getElementById('calMonthHolidayList').innerHTML = mHtml;
 }
 function selectCalDay(iso, rerender = true) {
   selectedCalIso = iso; if (rerender) render2027Calendar();
   const info = getHolidayInfo(iso), dayCases = tasks.filter(t => t.status === 'pending' && t.type === 'court' && t.date === iso);
   document.getElementById('calSelectedDayInfo').innerHTML = (info && info.isHoliday)
-    ? `<div class="alert-box alert-red" style="margin-bottom:0;"><b>Court Holiday — ${niceDate(iso)}</b><br>${escapeHtml(info.reason)}</div>`
-    : `<div class="alert-box alert-green" style="margin-bottom:0;"><b>Court Working Day — ${niceDate(iso)}</b>${info && info.summerCivilNote ? '<br>' + escapeHtml(info.summerCivilNote) : ''}${dayCases.length ? '<br>Cases: ' + dayCases.map(c => escapeHtml(c.title)).join(', ') : '<br>No cases listed on this date.'}</div>`;
+    ? `<div class="alert-box alert-red" style="margin-bottom:0;"><b>सत्र न्यायालय मुज़फ्फरनगर अवकाश — ${niceDate(iso)}</b><br>${escapeHtml(info.reason)}</div>`
+    : `<div class="alert-box alert-green" style="margin-bottom:0;"><b>न्यायालय कार्यदिवस — ${niceDate(iso)}</b>${info && info.summerCivilNote ? '<br>' + escapeHtml(info.summerCivilNote) : ''}${dayCases.length ? '<br>मुकदमे: ' + dayCases.map(c => escapeHtml(c.title)).join(', ') : '<br>इस तिथि पर कोई पेशी दर्ज नहीं।'}</div>`;
 }
-function openLocalHolidayModal() { document.getElementById('locHolDate').value = selectedCalIso || '2027-01-15'; document.getElementById('locHolName').value = ''; openModal('localHolidayModal'); }
-function saveLocalHoliday() { const dt = document.getElementById('locHolDate').value, nm = document.getElementById('locHolName').value.trim(); if (!dt || !nm) { showToast('Enter date and name.'); return; } localHolidays[dt] = nm; storeSet('asr_v5_local_holidays', localHolidays); closeModal('localHolidayModal'); render2027Calendar(); renderDashboard(); autoSyncToCloud(); showToast('Local Holiday added!'); }
+function openLocalHolidayModal() { document.getElementById('locHolDate').value = selectedCalIso || todayStr(0); document.getElementById('locHolName').value = ''; openModal('localHolidayModal'); }
+function saveLocalHoliday() { const dt = document.getElementById('locHolDate').value, nm = document.getElementById('locHolName').value.trim(); if (!dt || !nm) { showToast('तिथि व अवकाश का नाम भरें।'); return; } localHolidays[dt] = nm; storeSet('asr_v5_local_holidays', localHolidays); closeModal('localHolidayModal'); render2027Calendar(); renderDashboard(); autoSyncToCloud(); showToast('✔ स्थानीय अवकाश मुज़फ्फरनगर कैलेंडर में जुड़ गया!'); }
 
 // SMART SECTION 4 LIMITATION ACT CALCULATOR
 function runLimCalc() {
@@ -8560,7 +8649,7 @@ function renderChatHistory() {
   if (!box) return;
   if (!Array.isArray(chatHistory)) chatHistory = [];
   if (!chatHistory.length) {
-    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior AI v57</b> तैयार है।<br><br>आप किसी भी क्लाइंट, केस या कानून के बारे में सीधे बोलकर (🎙 माइक दबाएँ) या लिखकर पूछें:<br>• <i>"अनुज के कितने मुकदमे हैं, कौन-कौन सी तारीख लगी है और कितना पैसा आया?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
+    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior AI v58</b> तैयार है।<br><br>आप किसी भी क्लाइंट, केस या कानून के बारे में सीधे बोलकर (🎙 माइक दबाएँ) या लिखकर पूछें:<br>• <i>"अनुज के कितने मुकदमे हैं, कौन-कौन सी तारीख लगी है और कितना पैसा आया?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
     box.scrollTop = 0;
     return;
   }
@@ -8738,7 +8827,7 @@ async function sendChat(audioPart = null, displayLabel = null) {
     const _notFoundNote = (!_smartOffline && _entLeft.length && /(मुकदमे|मुकदमा|केस|डेट|तारीख|पैसा|पैसे|फीस|हिसाब|case|date|money|fee)/i.test(userText))
       ? `<b>🔍 डायरी में "${escapeHtml(_entLeft.join(' '))}" नाम से कोई मुकदमा या खाता प्रविष्टि दर्ज नहीं मिली।</b><br><small style="color:var(--muted);">कृपया नाम की स्पेलिंग जाँचें या पहले डायरी में मुकदमा दर्ज करें। क्लाउड AI के लिए ऊपर 🔑 API Keys जोड़ें।</small>`
       : '';
-    const helpHtml = _smartOffline || _notFoundNote || `<b>✦ ASR Smart Junior v57 (ऑफलाइन चैंबर इंजन):</b><br>आप सीधे ये कुछ भी पूछ या करवा सकते हैं:<br>• <b>डायरी/तारीख:</b> "अधूरी फाइलें दिखाओ", "नए परामर्श लीड", "जीते/डिस्पोज़ केस", "पिछले 7 दिन के केस"<br>• <b>कानूनी रणनीति:</b> "जिरह रणनीति", "जमानत आधार 480/482/483 BNSS", "173(4) BNSS ड्राफ्ट", "138 चेक बाउंस", "डिफ़ॉल्ट बेल 187 BNSS", "63(4) BSA इलेक्ट्रॉनिक साक्ष्य", "UP राजस्व धारा 24/34/116"<br>• <b>तुरंत कार्य:</b> "रामलाल में अगली तारीख 18 कर दो", "रामलाल की हाजिरी माफी लिखो", "5 कच्चा बीघा में कितने हेक्टेयर"<br><br><small style="color:var(--muted);">असीमित Cloud सुपर-AI हेतु Settings → Admin Vault में Google/Groq/OpenRouter Key जोड़ें।</small>`;
+    const helpHtml = _smartOffline || _notFoundNote || `<b>✦ ASR Smart Junior v58 (ऑफलाइन चैंबर इंजन):</b><br>आप सीधे ये कुछ भी पूछ या करवा सकते हैं:<br>• <b>डायरी/तारीख:</b> "अधूरी फाइलें दिखाओ", "नए परामर्श लीड", "जीते/डिस्पोज़ केस", "पिछले 7 दिन के केस"<br>• <b>कानूनी रणनीति:</b> "जिरह रणनीति", "जमानत आधार 480/482/483 BNSS", "173(4) BNSS ड्राफ्ट", "138 चेक बाउंस", "डिफ़ॉल्ट बेल 187 BNSS", "63(4) BSA इलेक्ट्रॉनिक साक्ष्य", "UP राजस्व धारा 24/34/116"<br>• <b>तुरंत कार्य:</b> "रामलाल में अगली तारीख 18 कर दो", "रामलाल की हाजिरी माफी लिखो", "5 कच्चा बीघा में कितने हेक्टेयर"<br><br><small style="color:var(--muted);">असीमित Cloud सुपर-AI हेतु Settings → Admin Vault में Google/Groq/OpenRouter Key जोड़ें।</small>`;
     chatHistory.push({ role: 'bot', html: helpHtml, plain: 'Local Chamber AI Help' });
     storeSet('sarthi_v3_chat', chatHistory);
     renderChatHistory();
@@ -8786,7 +8875,7 @@ async function sendChat(audioPart = null, displayLabel = null) {
     return `[${iso}] TotalIn:₹${mb.totalIn} Out:₹${mb.cbOutSum} | ${dItems}`;
   }).join('\n') || 'None';
 
-  const sysText = `You are "ASR Smart Junior PRO v57" — an ELITE, ULTRA-SHARP Senior Supreme Court, Allahabad High Court & Uttar Pradesh Trial Court Legal Strategist + Chamber Command AI exclusively serving ${getActiveAdvName()} (${getActiveFirmEn()}, ${getActiveChamberAddrEn()}). You deliver razor-sharp, courtroom-ready, zero-fluff answers with exact BNS/BNSS/BSA + IPC/CrPC/IEA sections, exact UP Revenue Code 2006 / MACT / 138 NI Act / 144 BNSS calculations, and 100% accurate case/date/fee figures from the chamber ledger below.
+  const sysText = `You are "ASR Smart Junior PRO v58" — an ELITE, ULTRA-SHARP Senior Supreme Court, Allahabad High Court & Uttar Pradesh Trial Court Legal Strategist + Chamber Command AI exclusively serving ${getActiveAdvName()} (${getActiveFirmEn()}, ${getActiveChamberAddrEn()}). You deliver razor-sharp, courtroom-ready, zero-fluff answers with exact BNS/BNSS/BSA + IPC/CrPC/IEA sections, exact UP Revenue Code 2006 / MACT / 138 NI Act / 144 BNSS calculations, and 100% accurate case/date/fee figures from the chamber ledger below.
 SUPER-INTELLIGENCE STANDARDS:
 • Think like a top 0.1% veteran trial & appellate Senior Advocate — NEVER give vague, generic, textbook or weak answers!
 • For cross-examination queries: provide razor-sharp leading questions exposing FIR delay, Sec. 180 BNSS / 161 CrPC contradictions u/s 148 BSA, medical-ocular mismatch, site plan defects, independent witness absence & Sec. 63(4) BSA electronic defects.
@@ -9300,7 +9389,17 @@ function renderBackupStatus() {
   const warnLine = (!cloudOk || daysSinceBk >= 7)
     ? `<div style="margin-top:6px; color:var(--danger); font-weight:800;">⚠ सुरक्षा सलाह: ${!cloudOk ? 'क्लाउड सिंक बंद है — ' : ''}हर रविवार 1 बार "JSON Backup डाउनलोड" दबाकर अपनी फाइल Google Drive या अपने खुद के WhatsApp पर सेव करें।</div>`
     : `<div style="margin-top:6px; color:var(--ok); font-weight:800;">🛡 आपका डेटा 3 स्तरों पर सुरक्षित है (Phone Vault + IndexedDB Mirror + Cloud/JSON)।</div>`;
-  box.innerHTML = `<b>🛡 3-लेयर डेटा सुरक्षा स्थिति (${tasks.length} केस • ${feeLedger.length} फीस खाते):</b><br>• लेयर 1 (फोन + IndexedDB सेफ़्टी वॉल्ट): ${persistTxt}<br>• लेयर 2 (Private Cloud Sync): <b style="color:${cloudOk ? 'var(--ok)' : 'var(--danger)'};">${cloudOk ? '✔ सक्रिय (Auto-Sync + History)' : '✖ बंद (Admin Vault में चालू करें)'}</b><br>• लेयर 3 (अंतिम ऑफलाइन JSON बैकअप): <b>${escapeHtml(lastBk)}</b>${warnLine}`;
+  const courtCnt = tasks.filter(t => t.type === 'court').length;
+  const remCnt = tasks.filter(t => t.type !== 'court').length;
+  const checkGrid = `<div class="backup-check-grid">
+    <div class="backup-chk-pill">⚖️ मुकदमे: ${courtCnt}</div>
+    <div class="backup-chk-pill">⏰ रिमाइंडर: ${remCnt}</div>
+    <div class="backup-chk-pill">💵 फीस खाते: ${feeLedger.length}</div>
+    <div class="backup-chk-pill">🧾 खर्चा प्राप्ति: ${expenseLedger.length}</div>
+    <div class="backup-chk-pill">📒 कैशबुक/व्यय: ${cashbook.length}</div>
+    <div class="backup-chk-pill">🤝 आश्वासन/लीड: ${feePromises.length + visitorLeads.length}</div>
+  </div>`;
+  box.innerHTML = `<b>🛡 100% संपूर्ण 3-लेयर डेटा बैकअप स्थिति (हर हिसाब-किताब शामिल):</b><br>• लेयर 1 (फोन + IndexedDB सेफ़्टी वॉल्ट): ${persistTxt}<br>• लेयर 2 (Private Cloud Sync): <b style="color:${cloudOk ? 'var(--ok)' : 'var(--danger)'};">${cloudOk ? '✔ सक्रिय (Auto-Sync + History)' : '✖ बंद (Admin Vault में चालू करें)'}</b><br>• लेयर 3 (अंतिम ऑफलाइन JSON बैकअप): <b>${escapeHtml(lastBk)}</b>${checkGrid}${warnLine}`;
 }
 
 function shareQuickTextBackupWA() {
@@ -9318,44 +9417,95 @@ function shareQuickTextBackupWA() {
   if (activeCourt.length > 60) lines.push(`... +${activeCourt.length - 60} अन्य केस (पूरे बैकअप हेतु JSON Backup डाउनलोड करें)`);
   window.open(`https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`, '_blank');
 }
+function buildMasterCompleteBackupObject() {
+  const nowIso = new Date().toISOString();
+  const safeSettings = { ...settings };
+  return {
+    version: 58,
+    appVersion: 58,
+    chamber: getActiveFirmEn(),
+    advocate: getActiveAdvName(),
+    exportedAt: nowIso,
+    tasks,
+    feeLedger,
+    expenseLedger,
+    cashbook,
+    feePromises,
+    visitorLeads,
+    chamberDirectory,
+    customActs,
+    localHolidays,
+    clientPortfolios,
+    trashBin,
+    associates,
+    permanentAuditLog,
+    deletedStatsIds: [...deletedStatsIds],
+    waSentMap,
+    parchiSentMap,
+    chatHistory: (chatHistory || []).slice(-120),
+    landConfig: settings.landConfig,
+    landProfiles: storeGet('asr_v57_land_profiles', null),
+    reconciledDates: settings.reconciledDates || {},
+    visibleModules: settings.visibleModules || {},
+    settingsMeta: safeSettings
+  };
+}
+
+function applyMasterCompleteBackupObject(obj) {
+  if (!obj || typeof obj !== 'object') return;
+  if (Array.isArray(obj.tasks)) { tasks = obj.tasks; storeSet('sarthi_v3_tasks', tasks); }
+  if (Array.isArray(obj.feeLedger)) { feeLedger = obj.feeLedger; storeSet('asr_v5_fees', feeLedger); }
+  if (Array.isArray(obj.expenseLedger)) { expenseLedger = obj.expenseLedger; storeSet('asr_v5_expenses', expenseLedger); }
+  if (Array.isArray(obj.cashbook)) { cashbook = obj.cashbook; storeSet('asr_v8_cashbook', cashbook); }
+  if (Array.isArray(obj.feePromises)) { feePromises = obj.feePromises; storeSet('asr_v43_promises', feePromises); }
+  if (Array.isArray(obj.visitorLeads)) { visitorLeads = obj.visitorLeads; storeSet('asr_v41_leads', visitorLeads); }
+  if (Array.isArray(obj.customActs)) { customActs = obj.customActs; storeSet('asr_v5_custom_acts', customActs); }
+  if (Array.isArray(obj.chamberDirectory)) { chamberDirectory = obj.chamberDirectory; storeSet('asr_v7_directory', chamberDirectory); }
+  if (obj.localHolidays && typeof obj.localHolidays === 'object') { localHolidays = obj.localHolidays; storeSet('asr_v5_local_holidays', localHolidays); }
+  if (obj.clientPortfolios && typeof obj.clientPortfolios === 'object') { clientPortfolios = obj.clientPortfolios; storeSet('asr_v18_portfolios', clientPortfolios); }
+  if (Array.isArray(obj.trashBin)) { trashBin = obj.trashBin; storeSet('asr_v25_trash', trashBin); }
+  if (Array.isArray(obj.associates)) { associates = obj.associates; storeSet('asr_v27_associates', associates); }
+  if (Array.isArray(obj.deletedStatsIds)) { obj.deletedStatsIds.forEach(x => deletedStatsIds.add(x)); storeSet('asr_v50_deleted_stats', [...deletedStatsIds]); }
+  if (Array.isArray(obj.permanentAuditLog)) { mergePermanentAuditLogs(obj.permanentAuditLog); }
+  if (obj.waSentMap && typeof obj.waSentMap === 'object') { waSentMap = obj.waSentMap; storeSet('asr_v8_wa_sent', waSentMap); }
+  if (obj.parchiSentMap && typeof obj.parchiSentMap === 'object') { parchiSentMap = obj.parchiSentMap; storeSet('asr_v29_parchi_sent', parchiSentMap); }
+  if (Array.isArray(obj.chatHistory)) { chatHistory = obj.chatHistory; storeSet('sarthi_v3_chat', chatHistory); }
+  if (Array.isArray(obj.landProfiles)) { storeSet('asr_v57_land_profiles', obj.landProfiles); }
+  if (obj.settingsMeta && typeof obj.settingsMeta === 'object') {
+    const keepGdUrl = settings.gdScriptUrl, keepGhTok = settings.ghToken;
+    settings = { ...settings, ...obj.settingsMeta };
+    if (keepGdUrl && !settings.gdScriptUrl) settings.gdScriptUrl = keepGdUrl;
+    if (keepGhTok && !settings.ghToken) settings.ghToken = keepGhTok;
+  }
+  if (obj.landConfig && typeof obj.landConfig === 'object') settings.landConfig = obj.landConfig;
+  if (obj.reconciledDates && typeof obj.reconciledDates === 'object') settings.reconciledDates = obj.reconciledDates;
+  if (obj.visibleModules && typeof obj.visibleModules === 'object') settings.visibleModules = obj.visibleModules;
+  storeSet('sarthi_v3_settings', settings);
+}
+
 function exportBackup() {
   if (!requirePrincipalOnly()) return;
-  const nowIso = new Date().toISOString();
-  const payload = { version: 45, exportedAt: nowIso, tasks, feeLedger, expenseLedger, cashbook, customActs, localHolidays, chamberDirectory, clientPortfolios, trashBin, associates, permanentAuditLog, deletedStatsIds: [...deletedStatsIds], visitorLeads, feePromises, landConfig: settings.landConfig };
+  const payload = buildMasterCompleteBackupObject();
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${getActiveFirmEn().replace(/[^a-zA-Z0-9]+/g,'_')}_Backup_${todayStr(0)}.json`; a.click();
-  settings.lastBackupAt = nowIso;
-  settings.lastJsonBackupAt = nowIso;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${getActiveFirmEn().replace(/[^a-zA-Z0-9]+/g,'_')}_Complete_Backup_${todayStr(0)}.json`; a.click();
+  settings.lastBackupAt = payload.exportedAt;
+  settings.lastJsonBackupAt = payload.exportedAt;
   storeSet('sarthi_v3_settings', settings);
   renderBackupStatus();
   renderDataSafetyHeartbeat();
-  recordPrincipalAudit('admin', 'JSON बैकअप डाउनलोड किया', null, '');
-  showToast('✔ पूरा सुरक्षित JSON Backup डाउनलोड हो गया व सुरक्षा हार्टबीट अपडेट हुआ!');
+  recordPrincipalAudit('admin', 'संपूर्ण 100% JSON बैकअप डाउनलोड किया (केस+फीस+खर्चा+कैशबुक+आश्वासन+लीड्स+रिमाइंडर)', null, '');
+  showToast('✔ संपूर्ण 100% JSON Backup (हर केस, फीस, आय-व्यय, रिमाइंडर व सेटिंग सहित) डाउनलोड हो गया!');
 }
 function importBackup(ev) {
   if (!requirePrincipalOnly()) return;
   const f = ev.target.files[0]; if (!f) return;
   f.text().then(txt => {
     const obj = JSON.parse(txt);
-    if (Array.isArray(obj.tasks)) { tasks = obj.tasks; storeSet('sarthi_v3_tasks', tasks); }
-    if (Array.isArray(obj.feeLedger)) { feeLedger = obj.feeLedger; storeSet('asr_v5_fees', feeLedger); }
-    if (Array.isArray(obj.expenseLedger)) { expenseLedger = obj.expenseLedger; storeSet('asr_v5_expenses', expenseLedger); }
-    if (Array.isArray(obj.cashbook)) { cashbook = obj.cashbook; storeSet('asr_v8_cashbook', cashbook); }
-    if (Array.isArray(obj.customActs)) { customActs = obj.customActs; storeSet('asr_v5_custom_acts', customActs); }
-    if (Array.isArray(obj.chamberDirectory)) { chamberDirectory = obj.chamberDirectory; storeSet('asr_v7_directory', chamberDirectory); }
-    if (obj.localHolidays) { localHolidays = obj.localHolidays; storeSet('asr_v5_local_holidays', localHolidays); }
-    if (obj.clientPortfolios) { clientPortfolios = obj.clientPortfolios; storeSet('asr_v18_portfolios', clientPortfolios); }
-    if (Array.isArray(obj.trashBin)) { trashBin = obj.trashBin; storeSet('asr_v25_trash', trashBin); }
-    if (Array.isArray(obj.associates)) { associates = obj.associates; storeSet('asr_v27_associates', associates); }
-    if (Array.isArray(obj.deletedStatsIds)) { obj.deletedStatsIds.forEach(x => deletedStatsIds.add(x)); storeSet('asr_v50_deleted_stats', [...deletedStatsIds]); }
-    if (Array.isArray(obj.permanentAuditLog)) { mergePermanentAuditLogs(obj.permanentAuditLog); }
-      if (Array.isArray(obj.visitorLeads)) { visitorLeads = obj.visitorLeads; storeSet('asr_v41_leads', visitorLeads); }
-    if (Array.isArray(obj.feePromises)) { feePromises = obj.feePromises; storeSet('asr_v43_promises', feePromises); }
-      if (obj.landConfig && typeof obj.landConfig === 'object') { settings.landConfig = obj.landConfig; storeSet('sarthi_v3_settings', settings); }
-    purgeExpiredTrash(); connectAdvocateLiveInboxStream(); connectPrincipalAssociateStream(); updateAssocCountBadge();
+    applyMasterCompleteBackupObject(obj);
+    purgeExpiredTrash(); applyTheme(); applyAppFont(); connectAdvocateLiveInboxStream(); connectPrincipalAssociateStream(); updateAssocCountBadge();
     updateHeader(); refreshClientDropdowns(); renderDashboard(); renderDemandAndQueues(); render7DayCourtPreview(); renderDiary(); renderAccountsAll(); renderBareActs(); render2027Calendar();
-    syncRemindersToSW(); autoSyncToCloud(); showToast('Backup restored!');
-  }).catch(() => showToast('Invalid backup file.'));
+    syncRemindersToSW(); autoSyncToCloud(); showToast('✔ संपूर्ण 100% बैकअप (केस, फीस, आय-व्यय, रिमाइंडर व सेटिंग) सफलतापूर्वक रिस्टोर हो गया!');
+  }).catch(() => showToast('अमान्य बैकअप फ़ाइल।'));
 }
 
 // ==================== 20. INITIALIZATION (MOVED TO ZERO-CRASH BOTTOM bootAsrSmartJunior v42) ====================
@@ -9935,7 +10085,7 @@ async function buildAssociateInviteUrlAsync(assoc) {
   if (isCloudConfigured() && assoc.gistId) {
     const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
     return {
-      url: `${base}index.html?v=57&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`,
+      url: `${base}index.html?v=58&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`,
       kind: 'cloud'
     };
   }
@@ -9949,7 +10099,7 @@ async function buildAssociateInviteUrlAsync(assoc) {
   const cipherStr = await e2eEncryptObj(licObj, assoc.encKey);
   const licB64 = encodeBase64Utf8(cipherStr);
   return {
-    url: `${base}index.html?v=57&indep=1&c=${encodeURIComponent(assoc.channelId)}#lic=${encodeURIComponent(licB64)}&ak=${encodeURIComponent(assoc.encKey)}`,
+    url: `${base}index.html?v=58&indep=1&c=${encodeURIComponent(assoc.channelId)}#lic=${encodeURIComponent(licB64)}&ak=${encodeURIComponent(assoc.encKey)}`,
     kind: 'instant'
   };
 }
@@ -10117,11 +10267,11 @@ function buildAssociateFilteredPayload(assoc) {
       if (!p.view_files_notes) { delete clone.witnesses; clone.voiceNoteCount = 0; }
       if (p.act_share_portal && t.type === 'court') {
         if (t.clientGistId && t.channelId && t.encKey) {
-          clone.clientShareUrl = `${base}client.html?v=57&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+          clone.clientShareUrl = `${base}client.html?v=58&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
         }
         if (p.act_manage_portfolio && t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
           const pf = clientPortfolios[t.portfolioKey];
-          clone.portfolioShareUrl = `${base}client.html?v=57&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+          clone.portfolioShareUrl = `${base}client.html?v=58&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
         }
       }
       if (!p.view_messages && !p.act_send_notice && !p.act_share_portal) {
@@ -12162,10 +12312,10 @@ function getLivePortalLinkForCase(t, autoOpenParchi = false) {
   const pFlag = autoOpenParchi ? '&parchi=1' : '';
   if (t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
     const pf = clientPortfolios[t.portfolioKey];
-    return `${base}client.html?v=57&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
+    return `${base}client.html?v=58&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
   }
   if (t.clientGistId && t.channelId && t.encKey) {
-    return `${base}client.html?v=57&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
+    return `${base}client.html?v=58&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
   }
   if (t.clientShareUrl) return t.clientShareUrl;
   return '';
@@ -12793,23 +12943,7 @@ async function testGoogleDriveConnectionNow(silent = false) {
 }
 
 function buildFullDriveBackupPayloadStr() {
-  return JSON.stringify({
-    appVersion: 45,
-    chamber: getActiveFirmEn(),
-    advocate: getActiveAdvName(),
-    exportedAt: new Date().toISOString(),
-    tasks, feeLedger, expenseLedger, cashbook, customActs, localHolidays,
-    chamberDirectory, clientPortfolios, trashBin, visitorLeads, feePromises,
-    associates,
-    permanentAuditLog,
-    landConfig: settings.landConfig,
-    visibleModules: settings.visibleModules,
-    settingsMeta: {
-      vcAdvName: settings.vcAdvName, vcRole: settings.vcRole, vcPhone: settings.vcPhone,
-      vcUpi: settings.vcUpi, vcAddr: settings.vcAddr, brandName: settings.brandName,
-      fontFamily: settings.fontFamily, theme: settings.theme
-    }
-  });
+  return JSON.stringify(buildMasterCompleteBackupObject());
 }
 
 async function triggerGoogleDriveBackupNow(silent = false, isClosing = false) {
@@ -12921,19 +13055,7 @@ async function restoreFromGoogleDriveNow() {
     if (!obj || obj.ok === false || (!Array.isArray(obj.tasks) && !Array.isArray(obj.feeLedger))) {
       throw new Error(obj && obj.error ? obj.error : 'Google Drive पर वैध बैकअप फाइल नहीं मिली।');
     }
-    if (Array.isArray(obj.tasks)) { tasks = obj.tasks; storeSet('sarthi_v3_tasks', tasks); }
-    if (Array.isArray(obj.feeLedger)) { feeLedger = obj.feeLedger; storeSet('asr_v5_fees', feeLedger); }
-    if (Array.isArray(obj.expenseLedger)) { expenseLedger = obj.expenseLedger; storeSet('asr_v5_expenses', expenseLedger); }
-    if (Array.isArray(obj.cashbook)) { cashbook = obj.cashbook; storeSet('asr_v8_cashbook', cashbook); }
-    if (Array.isArray(obj.customActs)) { customActs = obj.customActs; storeSet('asr_v5_custom_acts', customActs); }
-    if (Array.isArray(obj.chamberDirectory)) { chamberDirectory = obj.chamberDirectory; storeSet('asr_v7_directory', chamberDirectory); }
-    if (obj.localHolidays) { localHolidays = obj.localHolidays; storeSet('asr_v5_local_holidays', localHolidays); }
-    if (obj.clientPortfolios) { clientPortfolios = obj.clientPortfolios; storeSet('asr_v18_portfolios', clientPortfolios); }
-    if (Array.isArray(obj.trashBin)) { trashBin = obj.trashBin; storeSet('asr_v25_trash', trashBin); }
-    if (Array.isArray(obj.visitorLeads)) { visitorLeads = obj.visitorLeads; storeSet('asr_v41_leads', visitorLeads); }
-    if (Array.isArray(obj.feePromises)) { feePromises = obj.feePromises; storeSet('asr_v43_promises', feePromises); }
-    if (Array.isArray(obj.deletedStatsIds)) { obj.deletedStatsIds.forEach(x => deletedStatsIds.add(x)); storeSet('asr_v50_deleted_stats', [...deletedStatsIds]); }
-    if (Array.isArray(obj.permanentAuditLog)) { mergePermanentAuditLogs(obj.permanentAuditLog); }
+    applyMasterCompleteBackupObject(obj);
     if (Array.isArray(obj.associates)) { associates = obj.associates; storeSet('asr_v27_associates', associates); }
     if (obj.landConfig) settings.landConfig = { ...settings.landConfig, ...obj.landConfig };
     if (obj.visibleModules) settings.visibleModules = { ...settings.visibleModules, ...obj.visibleModules };
@@ -18237,6 +18359,1034 @@ function renderDvReliefs() {
   ];
   box.innerHTML = items.map(([k, v]) => `<div style="padding:5px 0; border-bottom:1px dashed var(--border);"><b>${k}:</b> ${v}</div>`).join('');
 }
+
+
+// ============================================================================
+// 28. v58 NEW MODULES: TOP REMINDERS • GRAPHICAL ANALYTICS • CPC CIVIL SUIT • 65B/63(4) SHA-256 • W-UP BIRTH CERT
+// ============================================================================
+
+// Complete Verified (!) Legal Compliance Guides & Official Links for All New v58 Studios & MACT Additions
+Object.assign(FEATURE_HELP_HINDI, {
+  mact_split_lim: {
+    title: '🏛 Split Multiplier निषिद्ध (R. Valli SC 2022) व धारा 166(3) 6-माह मियाद',
+    what: 'सुप्रीम कोर्ट के नवीनतम बाध्यकारी सिद्धांत जो ट्रायल कोर्ट में बीमा कंपनियों की गलत कटौतियों को खारिज करते हैं:',
+    steps: [
+      '1. R. Valli v. Tamil Nadu State Transport Corp. (2022) 5 SCC 107 (SC): यदि मृतक सेवानिवृत्ति (Retirement) के करीब (जैसे 54–58 वर्ष) था, तब भी "Split Multiplier" (आधी नौकरी + आधी पेंशन) नहीं लगाया जा सकता! संपूर्ण गुणक मृतक की मृत्यु के समय की आयु से एकल रूप में लगेगा।',
+      '2. Sebastiani Lakra v. National Insurance Co. (2019) 17 SCC 465 (3-Judge SC): मृतक के परिवार को मिलने वाली पेंशन, LIC, PF, ग्रेच्युटी या अनुकंपा नौकरी से मुआवज़े में कोई कटौती नहीं की जाएगी।',
+      '3. धारा 166(3) MV Act (संशोधन प्रभावी 01.04.2022): दुर्घटना से 6 माह के भीतर क्लेम याचिका दाखिल करने की नई शर्त जोड़ी गई है (नोट: 6 माह की अवधि की संवैधानिकता व देरी क्षमा का विषय Bhagirathi Dash आदि याचिकाओं में माननीय सर्वोच्च न्यायालय के समक्ष विचाराधीन है — सुरक्षित अभ्यास हेतु 6 माह के भीतर ही दाखिल करें!)।'
+    ],
+    links: [
+      ['R. Valli v. TNSTC (SC 2022 — IK)', 'https://indiankanoon.org/search/?formInput=R.+Valli+Tamil+Nadu+State+Transport+split+multiplier+2022'],
+      ['Sebastiani Lakra (SC 2018 — IK)', 'https://indiankanoon.org/search/?formInput=Sebastiani+Lakra+National+Insurance+2018']
+    ]
+  },
+  mact_notional_student: {
+    title: '🏛 छात्र (Students) व उ.प्र. न्यूनतम वेतन (Minimum Wages) आय नियम',
+    what: 'यदि मृतक/घायल की वेतन पर्ची या ITR उपलब्ध न हो, तो सुप्रीम कोर्ट के अनुसार आय कैसे तय होगी:',
+    steps: [
+      '1. कुशल / अकुशल श्रमिक (Chandra v. Mukesh Kumar Yadav SC 2021): बिना वेतन पर्ची के भी राज्य सरकार द्वारा अधिसूचित नवीनतम न्यूनतम मजदूरी (UP Minimum Wages: अकुशल ~₹10,701–₹11,500/माह, अर्ध-कुशल ~₹11,772+, कुशल ~₹13,186+/माह) से कम आय नहीं मानी जा सकती।',
+      '2. कॉलेज / प्रोफेशनल छात्र (Meena Pawaia v. Ashraf Ali SC 2021 & Kandasami SC): इंजीनियरिंग/मेडिकल/स्नातक छात्र की कल्पित आय (Notional Income) न्यूनतम मजदूरी से कहीं अधिक (₹10,000 से ₹25,000+/माह + 40% Future Prospects) आंकी जाती है।',
+      '3. भविष्य चिकित्सा व परिचारक गुणक (Kajal v. Jagdish Chand SC 2020): 100% बिस्तरग्रस्त घायल को पूरे जीवन के लिए परिचारक (Attendant) व्यय पर भी गुणक (Multiplier) लागू होता है।'
+    ],
+    links: [
+      ['Meena Pawaia v. Ashraf Ali (IK)', 'https://indiankanoon.org/search/?formInput=Meena+Pawaia+Ashraf+Ali+2021+student+notional'],
+      ['Kajal v. Jagdish Chand (SC 2020 — IK)', 'https://indiankanoon.org/search/?formInput=Kajal+Jagdish+Chand+2020+attendant']
+    ]
+  },
+  cs_cpc_essentials: {
+    title: '🏛 दीवानी वाद-पत्र (Plaint) — Order VI & Order VII CPC अनिवार्य विधिक शर्तें',
+    what: 'सिविल प्रक्रिया संहिता, 1908 के आदेश 6 व आदेश 7 की एक भी अनिवार्य शर्त छूटने पर वाद-पत्र Order VII Rule 11 में खारिज (Reject) या वापस (Return) हो सकता है:',
+    steps: [
+      '1. Order VII Rule 1(a)-(i): न्यायालय का नाम, वादी व प्रतिवादी का पूर्ण नाम-पता, वाद-हेतुक (Cause of Action) उत्पन्न होने की स्पष्ट तिथि, आर्थिक व क्षेत्रीय क्षेत्राधिकार, मूल्यांकन व न्यायशुल्क और स्पष्ट अनुतोष (Prayer) अनिवार्य हैं।',
+      '2. Order VII Rule 3 (अचल संपत्ति विवरण): संपत्ति की स्पष्ट पहचान — खाता/खसरा/मकान नंबर, क्षेत्रफल एवं चारों दिशाओं की सटीक चौहद्दी (पूर्व, पश्चिम, उत्तर, दक्षिण) व नक्शा नज़री अनिवार्य है।',
+      '3. Order VI Rule 15(1)-(4) (सत्यापन व अनिवार्य शपथ-पत्र): वाद-पत्र के अंत में वादी द्वारा प्रत्येक पैरा का सत्यापन (कौन-से पैरा निजी ज्ञान से और कौन-से विधिक सलाह से सत्य हैं) तथा उसके समर्थन में अलग शपथ-पत्र (Affidavit — Rule 15(4)) अनिवार्य है।',
+      '4. Order VII Rule 14: वे सभी मूल दस्तावेज़ जिन पर वादी का दावा आधारित है, वाद-पत्र के साथ सूचीबद्ध कर दाखिल करने अनिवार्य हैं।'
+    ],
+    links: [
+      ['CPC 1908 (IndiaCode)', 'https://www.indiacode.nic.in/handle/123456789/2191'],
+      ['Order 7 Rule 1 & 11 CPC (IK)', 'https://indiankanoon.org/search/?formInput=Order+7+Rule+1+Rule+11+CPC']
+    ]
+  },
+  cs_injunction_6c: {
+    title: '📌 अस्थायी निषेधाज्ञा (6C प्रार्थना पत्र — Order 39 Rule 1 & 2 CPC)',
+    what: 'मुकदमे के दौरान विपक्षी को अवैध निर्माण, कब्ज़ा या संपत्ति बेचने से तुरंत रोकने के लिए 6C प्रार्थना पत्र + शपथ-पत्र दाखिल किया जाता है।',
+    steps: [
+      'अंतरिम स्टे (Interim Injunction) पाने हेतु तीनों सूत्र सिद्ध करना अनिवार्य है: (1) प्रथम दृष्टया वाद (Prima Facie Case), (2) सुविधा का संतुलन (Balance of Convenience), और (3) अपूरणीय क्षति (Irreparable Loss जिसकी भरपाई धन से न हो सके)।',
+      'Order 39 Rule 3: एकपक्षीय (Ex-Parte) स्टे मिलने पर उसी दिन या अगले दिन प्रतिवादी को रजिस्टर्ड डाक से वाद-पत्र, 6C व दस्तावेज़ की प्रति भेजकर अनुपालन शपथ-पत्र दाखिल करना अनिवार्य है!'
+    ],
+    links: [
+      ['Order 39 Rule 1 & 2 CPC (IK)', 'https://indiankanoon.org/search/?formInput=Order+39+Rule+1+and+2+CPC+prima+facie']
+    ]
+  },
+  cs_sra_rules: {
+    title: '📌 विनिर्दिष्ट अनुतोष अधिनियम, 1963 (Specific Relief Act — प्रमुख धाराएँ)',
+    what: 'विभिन्न दीवानी वादों में SRA 1963 के अनिवार्य प्रावधान जिनका पालन न करने पर वाद खारिज हो जाता है:',
+    steps: [
+      '1. धारा 34 (घोषणात्मक वाद) परंतुक: यदि वादी कब्ज़े में नहीं है, तो केवल घोषणा (Declaration) का वाद पोषणीय नहीं होगा — साथ में कब्ज़ा या निषेधाज्ञा का पारिणामिक अनुतोष (Consequential Relief) माँगना अनिवार्य है!',
+      '2. धारा 16(c) (विनिर्दिष्ट अनुपालन — Specific Performance): वादी को वाद-पत्र में स्पष्ट लिखना व साबित करना अनिवार्य है कि वह सदैव अनुबंध के अपने भाग का पालन करने को "तत्पर और इच्छुक (Ready and Willing)" रहा है।',
+      '3. धारा 31 (विलेख निरस्तीकरण): शून्यकरणीय (Voidable) बैनामे/वसीयत को निरस्त कराने हेतु वाद (Limitation Art. 59 — ज्ञान से 3 वर्ष)।',
+      '4. धारा 38 व 41(h): जब कोई समान रूप से प्रभावी अन्य विधिक उपचार उपलब्ध न हो, तभी स्थायी निषेधाज्ञा मिलती है।'
+    ],
+    links: [
+      ['Specific Relief Act 1963 (IndiaCode)', 'https://www.indiacode.nic.in/handle/123456789/1583']
+    ]
+  },
+  cs_valuation_cf: {
+    title: '📌 मूल्यांकन, उ.प्र. कोर्ट फीस व सरकार के विरुद्ध धारा 80 CPC नोटिस',
+    what: 'सिविल वाद दाखिल करते समय क्षेत्राधिकार व पूर्व-नोटिस की अनिवार्य जाँच:',
+    steps: [
+      'धारा 80 CPC: यदि राज्य सरकार (उ.प्र. शासन / जिलाधिकारी / ग्राम सभा) को प्रतिवादी बनाया गया है, तो 2 माह पूर्व लिखित नोटिस देना अनिवार्य है; अत्यंत तात्कालिक स्टे की दशा में धारा 80(2) CPC के अधीन नोटिस से छूट का अलग प्रार्थना पत्र लगाना होता है।',
+      'क्षेत्राधिकार (Sec. 15–20 CPC): अचल संपत्ति के वाद उसी सिविल कोर्ट में दायर होंगे जिसके स्थानीय क्षेत्र में संपत्ति स्थित है (Sec. 16 CPC)।'
+    ],
+    links: [
+      ['Section 80 CPC (IndianKanoon)', 'https://indiankanoon.org/search/?formInput=Section+80+CPC+notice+urgency']
+    ]
+  },
+  ee_arjun_khotkar: {
+    title: '🔐 Arjun Panditrao Khotkar v. Kailash Kushanrao Gorantyal (2020) 7 SCC 1 (3-Judge SC)',
+    what: 'इलेक्ट्रॉनिक साक्ष्य की ग्राह्यता पर भारत का सर्वोच्च बाध्यकारी निर्णय (Anvar P.V. v. P.K. Basheer 2014 की पुष्टि):',
+    steps: [
+      '1. प्राथमिक साक्ष्य (Primary Evidence): यदि मूल डिवाइस (जैसे मूल मोबाइल फोन या मूल CCTV DVR) स्वयं न्यायालय में पेश किया जाए, तो अलग से 65B(4) / 63(4) प्रमाण-पत्र आवश्यक नहीं है।',
+      '2. द्वितीयक इलेक्ट्रॉनिक साक्ष्य (Secondary Evidence — Pen Drive, CD, WhatsApp प्रिंटआउट, कॉल रिकॉर्डिंग कॉपी, CDR): वैध प्रमाण-पत्र के बिना न्यायालय में पूर्णतः अग्राह्य (Inadmissible) है!',
+      '3. कौन देगा प्रमाण-पत्र: वह व्यक्ति जो उस कंप्यूटर/मोबाइल/DVR के संचालन या प्रबंधन के वैध नियंत्रण (Lawful Control) में है — और वह उसकी सर्वोत्तम जानकारी व विश्वास के अनुसार सत्यता प्रमाणित करेगा।',
+      '4. यदि डिवाइस किसी तीसरे पक्ष (जैसे टेलीकॉम कंपनी/बैंक) के पास है और वे सर्टिफिकेट नहीं दे रहे, तो पक्षकार न्यायालय से धारा 94 BNSS (91 CrPC) / Order 16 CPC के तहत उन्हें तलब कर प्रमाण-पत्र मँगवा सकता है।'
+    ],
+    links: [
+      ['Arjun Panditrao Khotkar (SC 2020 — IK)', 'https://indiankanoon.org/search/?formInput=Arjun+Panditrao+Khotkar+Kailash+Kushanrao+2020+65B'],
+      ['Anvar P.V. v. P.K. Basheer (SC 2014 — IK)', 'https://indiankanoon.org/search/?formInput=Anvar+PV+PK+Basheer+2014+65B']
+    ]
+  },
+  ee_65b_vs_63: {
+    title: '🔐 धारा 65B IEA (1872) कब लगाएँ और धारा 63(4) BSA (2023) कब?',
+    what: 'गलत अधिनियम का प्रमाण-पत्र लगाने से विरोधी पक्ष तकनीकी आपत्ति उठा सकता है — सही चयन नियम:',
+    steps: [
+      '1. धारा 65B(2) व 65B(4) Indian Evidence Act, 1872: यदि आपराधिक केस की FIR / परिवाद **1 जुलाई 2024 से पहले** दर्ज हुआ है या पुराना दीवानी/आपराधिक ट्रायल 1 जुलाई 2024 से पहले प्रारंभ हुआ है।',
+      '2. धारा 63(2) व 63(4)(c) Bharatiya Sakshya Adhiniyam (BSA), 2023: यदि केस **1 जुलाई 2024 या उसके बाद** प्रारंभ हुआ है।',
+      '3. BSA 2023 में बड़ा नया बदलाव: अब प्रमाण-पत्र अधिनियम की **आधिकारिक अनुसूची (Schedule)** के प्रारूप में होना अनिवार्य है, जिसमें दो भाग होते हैं — **भाग A (Part A)** डिवाइस स्वामी/नियंत्रक द्वारा, और **भाग B (Part B)** विशेषज्ञ (Expert) द्वारा **SHA-256 Hash Value** सहित हस्ताक्षरित!'
+    ],
+    links: [
+      ['BSA 2023 (IndiaCode)', 'https://www.indiacode.nic.in/handle/123456789/20063'],
+      ['IEA 1872 Sec. 65B (IndiaCode)', 'https://www.indiacode.nic.in/handle/123456789/2188']
+    ]
+  },
+  ee_hash_process: {
+    title: '🔐 SHA-256 Hash Value क्या है, कैसे निकालें और क्यों अनिवार्य है?',
+    what: 'Hash Value किसी भी डिजिटल फ़ाइल (वीडियो, ऑडियो, फोटो, WhatsApp PDF) का एक अनूठा 64-अक्षर वाला "डिजिटल फिंगरप्रिंट" होता है। यदि फ़ाइल में 1 भी पिक्सेल या 1 भी सेकंड की छेड़छाड़ की जाए, तो पूरी Hash Value बदल जाती है — यही अदालत में साबित करती है कि साक्ष्य से कोई छेड़छाड़ (Tampering) नहीं हुई!',
+    steps: [
+      '1. सबसे आसान तरीका (इसी ऐप में 1-क्लिक): ऊपर "⚡ असली साक्ष्य फ़ाइल चुनें" बॉक्स में अपनी फ़ाइल चुनें — यह ऐप ब्राउज़र के आधिकारिक WebCrypto इंजन से तुरंत 64-अक्षर की 100% शुद्ध SHA-256 Hash Value निकालकर प्रमाण-पत्र में स्वतः भर देता है (फ़ाइल कहीं अपलोड नहीं होती)।',
+      '2. Windows लैपटॉप पर सत्यापन (Command Prompt): कमांड लिखें — certutil -hashfile "फ़ाइल_का_पथ" SHA256 — ठीक वही 64 अक्षर निकलेंगे, जिससे आप कोर्ट में भी लाइव सत्यापित करा सकते हैं।',
+      '3. BSA 2023 Schedule Part B में हैश वैल्यू और एल्गोरिद्म (SHA-256) स्पष्ट लिखना वैधानिक रूप से अनिवार्य है; 65B IEA में भी हैश वैल्यू लिख देने से जिरह में छेड़छाड़ का हर आरोप ध्वस्त हो जाता है!'
+    ],
+    links: [
+      ['BSA 2023 Schedule Sec. 63(4) (IK)', 'https://indiankanoon.org/search/?formInput=Section+63+Bharatiya+Sakshya+Adhiniyam+hash+value+schedule']
+    ]
+  },
+  ee_cross_shield: {
+    title: '⚔️ जिरह (Cross-Examination) में 65B / 63(4) प्रमाण-पत्र न टूटने के 7 अचूक नियम',
+    what: 'विपक्षी अधिवक्ता अक्सर 65B/63(4) प्रमाण-पत्र को इन 7 बिंदुओं पर तोड़ने की कोशिश करते हैं — हमारा जनरेटर इन सातों को पहले से कवर करता है:',
+    steps: [
+      '1. चारों शर्तें (65B(2)(a)–(d) / 63(2)(a)–(d)) शब्दशः शामिल हों: नियमित उपयोग, नियमित सूचना भरण, संपूर्ण अवधि में उपकरण का ठीक कार्य करना (No Malfunction), और मूल से हूबहू पुनरुत्पादन।',
+      '2. डिवाइस की सटीक पहचान: केवल "मेरा मोबाइल" लिखने से जिरह में टूट जाता है — मेक, मॉडल, OS, IMEI/Serial No. व मोबाइल नंबर स्पष्ट लिखें।',
+      '3. Chain of Custody (हस्तांतरण शृंखला): मूल मोबाइल/DVR से पेनड्राइव या प्रिंटआउट तक फ़ाइल किस तारीख-समय पर, किस विधि से कॉपी की गई और कॉपी के बाद पेनड्राइव को सुरक्षित रखा गया — स्पष्ट लिखें।',
+      '4. SHA-256 Hash Value का मिलान: पेनड्राइव की फ़ाइल व प्रमाण-पत्र में लिखी 64-अक्षर की हैश वैल्यू 100% समान होनी चाहिए।',
+      '5. BSA 2023 में Part A + Part B दोनों पूर्ण हों तथा तारीख व स्थान सहित हस्ताक्षर हों।',
+      '6. मूल डिवाइस (मोबाइल/DVR) को जिरह के समय सुरक्षित रखें ताकि अदालत चाहे तो निरीक्षण करा सके।',
+      '7. सर्टिफ़िकेट देने वाले व्यक्ति को स्वयं गवाह के रूप में पेश कर सर्टिफ़िकेट पर प्रदर्श (Exhibit) मार्क कराएँ।'
+    ]
+  },
+  bc_wup_guideline: {
+    title: '👶 पश्चिम उत्तर प्रदेश / उ.प्र. विलंबित जन्म प्रमाण-पत्र — लेटेस्ट गाइडलाइन (2023 संशोधन)',
+    what: 'जन्म और मृत्यु रजिस्ट्रीकरण अधिनियम, 1969 की धारा 13(3) में **1 अक्टूबर 2023** से लागू हुए केंद्रीय संशोधन (RBD Amendment Act, 2023) व उत्तर प्रदेश सरकार / CRS पोर्टल के निर्देशों के अनुसार:',
+    steps: [
+      '1. 1 वर्ष से अधिक विलंब पर सक्षम अधिकारी (Sec. 13(3) Amended 2023): पहले यह अधिकार प्रथम श्रेणी मजिस्ट्रेट (JMFC) के पास था, किंतु 1 अक्टूबर 2023 के संशोधन के बाद अब यह शक्ति **जिला मजिस्ट्रेट (DM), उपजिलाधिकारी (SDM) या DM द्वारा अधिकृत कार्यपालक मजिस्ट्रेट** में निहित है। पश्चिम उ.प्र. (मुज़फ्फरनगर, जानसठ, सहारनपुर, शामली, मेरठ) में अर्जी **SDM कोर्ट** में दाखिल होती है।',
+      '2. केवल नया पंजीकरण: यदि पहले कभी जन्म प्रमाण-पत्र नहीं बना है तभी धारा 13(3) लागू होगी। यदि पहले से बने प्रमाण-पत्र में जन्मतिथि सुधारना हो तो धारा 15 RBD Act लागू होती है।',
+      '3. ऑनलाइन CRS पोर्टल अनिवार्य: SDM के लिखित आदेश के बाद ही ग्राम पंचायत सचिव (ग्रामीण) या नगर पालिका/पंचायत EO (नगरीय) द्वारा केवल आधिकारिक भारत सरकार के CRS पोर्टल (dc.crsorgi.gov.in) पर QR-युक्त डिजिटल जन्म प्रमाण-पत्र जारी किया जाता है।'
+    ],
+    links: [
+      ['RBD Act 1969 / 2023 (IndiaCode)', 'https://www.indiacode.nic.in/simple-search?query=Registration+of+Births+and+Deaths'],
+      ['CRS Official Birth Portal (Govt of India)', 'https://dc.crsorgi.gov.in/']
+    ]
+  },
+  bc_docs_checklist: {
+    title: '📋 पश्चिम उ.प्र. विलंबित जन्म प्रमाण-पत्र — अनिवार्य दस्तावेज़ सूची',
+    what: 'SDM कोर्ट (मुज़फ्फरनगर/जानसठ) में अर्जी दाखिल करने से पहले यह 7 कागज़ फाइल में अनिवार्य रूप से लगाएँ:',
+    steps: [
+      '1. अप्राप्यता प्रमाण-पत्र (NAC — Non-Availability Certificate u/s 17 RBD Act): संबंधित ग्राम पंचायत सचिव / BDO (ग्रामीण) या नगर पालिका/पंचायत (नगरीय) से कि उक्त जन्म पहले दर्ज नहीं है।',
+      '2. ₹10 के गैर-न्यायिक स्टाम्प पेपर पर नोटरी/ओथ कमिश्नर द्वारा प्रमाणित शपथ-पत्र (Affidavit) — देरी का कारण स्पष्ट लिखते हुए।',
+      '3. जन्म तिथि के कम से कम 2 सहायक प्रमाण: अस्पताल डिस्चार्ज पर्ची / टीकाकरण कार्ड / आंगनवाड़ी-आशा रिकॉर्ड / स्कूल TC या मार्कशीट / परिवार रजिस्टर की प्रमाणित नकल।',
+      '4. माता व पिता दोनों के पहचान-पत्र (आधार / वोटर ID / राशन कार्ड) तथा आवेदक का पहचान-पत्र।',
+      '5. दो स्थानीय गवाहों (ग्राम प्रधान / सभासद / पड़ोसी) के हस्ताक्षरित बयान व पहचान-पत्र।',
+      '6. निर्धारित विलंब शुल्क (Late Fee — ₹10 से ₹100 / शासनादेश अनुसार ट्रेज़री चालान या रसीद)।'
+    ]
+  },
+  bc_verification_flow: {
+    title: '🔄 पश्चिम उ.प्र. (मुज़फ्फरनगर) में SDM कोर्ट से प्रमाण-पत्र बनने की पूरी प्रक्रिया',
+    what: 'आवेदन दाखिल करने से लेकर डिजिटल QR प्रमाण-पत्र हाथ में मिलने तक के 4 चरण:',
+    steps: [
+      'चरण 1: अपने क्षेत्र के रजिस्ट्रार (पंचायत सचिव / नगर पंचायत) से अप्राप्यता प्रमाण-पत्र (NAC) प्राप्त करें।',
+      'चरण 2: इस ऐप से तैयार अर्जी (धारा 13(3) RBD Act), ₹10 स्टाम्प शपथ-पत्र, 2 गवाह बयान व सभी दस्तावेज़ संलग्न कर संबंधित SDM कार्यालय/कोर्ट में दाखिल करें।',
+      'चरण 3 (पश्चिम उ.प्र. विशेष स्थलीय जाँच): SDM महोदय तहसीलदार/लेखपाल, BDO/EO एवं कई मामलों में संबंधित थाने से स्थलीय सत्यापन आख्या (Verification Report) मँगवाते हैं।',
+      'चरण 4: आख्या संतोषजनक आने पर SDM पंजीकरण का आदेश पारित करते हैं, जिसे रजिस्ट्रार को देने पर CRS पोर्टल से QR-कोड युक्त मूल जन्म प्रमाण-पत्र निर्गत हो जाता है।'
+    ]
+  }
+});
+
+// ==================== 28A. DEDICATED TOP REMINDERS & ALARMS DESK ENGINE ====================
+let _topRemFilter = 'due';
+
+function toggleTopRemAddForm(force = null) {
+  hapticTap(7);
+  const box = document.getElementById('topRemAddBox'); if (!box) return;
+  const open = (typeof force === 'boolean') ? force : (box.style.display === 'none');
+  box.style.display = open ? 'block' : 'none';
+  if (open) {
+    const dt = document.getElementById('trDate'); if (dt && !dt.value) dt.value = todayStr(0);
+    document.getElementById('trTitle')?.focus();
+  }
+}
+
+function setTopRemFilter(f) {
+  hapticTap(7);
+  _topRemFilter = ['due', 'all', 'done'].includes(f) ? f : 'due';
+  document.getElementById('trTabDueBtn')?.classList.toggle('active', _topRemFilter === 'due');
+  document.getElementById('trTabAllBtn')?.classList.toggle('active', _topRemFilter === 'all');
+  document.getElementById('trTabDoneBtn')?.classList.toggle('active', _topRemFilter === 'done');
+  renderTopRemindersDesk();
+}
+
+async function quickAddTopReminder() {
+  const title = (document.getElementById('trTitle')?.value || '').trim();
+  const type = document.getElementById('trType')?.value || 'life';
+  const date = document.getElementById('trDate')?.value || todayStr(0);
+  const time = document.getElementById('trTime')?.value || '10:00';
+  const repeat = document.getElementById('trRepeat')?.value || 'once';
+  if (!title) { showToast('रिमाइंडर का विवरण लिखें।'); return; }
+  hapticTap(12);
+  await ensureNotificationPermission(true);
+  const newObj = {
+    id: Date.now(),
+    type, repeat, title,
+    court: '', caseNo: '', section: '', stage: '',
+    date, time, person: '', phone: '',
+    status: 'pending', lastCompletedDate: null,
+    history: [{ date, stage: 'Reminder Created' }]
+  };
+  tasks.unshift(newObj);
+  storeSet('sarthi_v3_tasks', tasks);
+  document.getElementById('trTitle').value = '';
+  toggleTopRemAddForm(false);
+  renderTopRemindersDesk();
+  renderDashboard();
+  syncRemindersToSW();
+  autoSyncToCloud();
+  showToast(`⏰ रिमाइंडर सेट हो गया (${niceDate(date)} • ${formatTime12(time)})!`);
+}
+
+function toggleTopReminderDone(id) {
+  hapticTap(10);
+  const t = tasks.find(x => x.id === Number(id)); if (!t) return;
+  const today = todayStr(0);
+  if (t.repeat !== 'once') {
+    t.lastCompletedDate = (t.lastCompletedDate === today) ? null : today;
+  } else {
+    t.status = (t.status === 'done') ? 'pending' : 'done';
+  }
+  storeSet('sarthi_v3_tasks', tasks);
+  renderTopRemindersDesk();
+  renderDashboard();
+  syncRemindersToSW();
+  autoSyncToCloud();
+}
+
+function snoozeTopReminder(id, mins = 15) {
+  hapticTap(9);
+  const t = tasks.find(x => x.id === Number(id)); if (!t) return;
+  const dt = new Date(Date.now() + mins * 60000);
+  t.date = formatDateObj(dt);
+  t.time = `${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
+  t.status = 'pending';
+  t.lastCompletedDate = null;
+  storeSet('sarthi_v3_tasks', tasks);
+  renderTopRemindersDesk();
+  syncRemindersToSW();
+  showToast(`⏳ "${t.title}" को ${mins} मिनट आगे (${formatTime12(t.time)}) बढ़ा दिया गया!`);
+}
+
+function deleteTopReminder(id) {
+  if (!confirm('इस रिमाइंडर को हटाएँ?')) return;
+  tasks = tasks.filter(x => x.id !== Number(id));
+  storeSet('sarthi_v3_tasks', tasks);
+  renderTopRemindersDesk();
+  renderDashboard();
+  syncRemindersToSW();
+  autoSyncToCloud();
+  showToast('🗑 रिमाइंडर हटा दिया गया।');
+}
+
+function renderTopRemindersDesk() {
+  const box = document.getElementById('topRemindersListBox');
+  const pill = document.getElementById('topRemCountPill');
+  if (!box) return;
+  const today = todayStr(0), now = new Date();
+  const nowHm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+  const allRems = (tasks || []).filter(t => t && t.type !== 'court');
+  const activeRems = allRems.filter(t => t.status === 'pending' && !(t.repeat !== 'once' && t.lastCompletedDate === today));
+  const dueRems = activeRems.filter(t => (t.repeat !== 'once' && isTaskDueOnDate(t, now)) || (t.repeat === 'once' && t.date <= today));
+  const doneRems = allRems.filter(t => t.status === 'done' || (t.repeat !== 'once' && t.lastCompletedDate === today));
+
+  if (pill) pill.textContent = `${activeRems.length} सक्रिय${dueRems.length ? ` • ${dueRems.length} आज` : ''}`;
+
+  let list = _topRemFilter === 'done' ? doneRems : (_topRemFilter === 'all' ? activeRems : dueRems);
+  list = [...list].sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.time || '').localeCompare(b.time || ''));
+
+  if (!list.length) {
+    box.innerHTML = `<div style="text-align:center; padding:11px; font-size:0.82rem; color:var(--muted); font-weight:700;">${_topRemFilter === 'done' ? 'अभी कोई पूर्ण रिमाइंडर नहीं है।' : 'अभी कोई लंबित रिमाइंडर नहीं है — ऊपर "+ नया रिमाइंडर" दबाकर अलार्म जोड़ें।'}</div>`;
+    return;
+  }
+
+  const icoMap = { medicine: '💊', expiry: '⏳', life: '📌' };
+  const repMap = { once: 'एक बार', daily: 'रोज़ाना', workdays: 'कार्यदिवस', weekly: 'साप्ताहिक', monthly: 'मासिक' };
+
+  box.innerHTML = list.slice(0, 12).map(t => {
+    const isDone = t.status === 'done' || (t.repeat !== 'once' && t.lastCompletedDate === today);
+    const isOver = !isDone && ((t.repeat === 'once' && t.date < today) || (t.date === today && (t.time || '10:00') < nowHm));
+    return `<div class="rem-item-row ${isDone ? 'done' : (isOver ? 'overdue' : '')}">
+      <div style="min-width:0; flex:1 1 170px;">
+        <div style="font-weight:800; font-size:0.88rem; color:var(--text-strong);">${icoMap[t.type] || '⏰'} ${escapeHtml(t.title)}</div>
+        <div style="font-size:0.74rem; color:var(--muted); font-weight:700; margin-top:2px;">
+          📅 ${niceDate(t.date)} • 🕒 ${formatTime12(t.time || '10:00')} • ${repMap[t.repeat] || t.repeat}${isOver ? ' • <b style="color:var(--danger);">समय बीत गया</b>' : ''}
+        </div>
+      </div>
+      <div style="display:flex; gap:5px; flex-wrap:wrap; flex-shrink:0;">
+        <button type="button" class="btn ${isDone ? 'btn-soft' : 'btn-primary'} btn-sm" style="min-height:28px; padding:2px 9px; font-size:0.73rem;" onclick="toggleTopReminderDone(${t.id})">${isDone ? '↩ पुनः चालू' : '✔ पूर्ण'}</button>
+        ${!isDone ? `<button type="button" class="btn btn-soft btn-sm" style="min-height:28px; padding:2px 8px; font-size:0.72rem;" onclick="snoozeTopReminder(${t.id}, 30)">⏳ +30m</button>` : ''}
+        <button type="button" class="btn btn-outline btn-sm" style="min-height:28px; padding:2px 8px; font-size:0.72rem;" onclick="addTaskToGoogleCal(${t.id})" title="Google Calendar Alarm">🔔</button>
+        <button type="button" class="btn btn-soft btn-sm" style="min-height:28px; padding:2px 7px; font-size:0.72rem;" onclick="deleteTopReminder(${t.id})">🗑</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ==================== 28B. GRAPHICAL ACCOUNTS & NEW-CASES COMPARATIVE REPORTS ENGINE ====================
+let _lastCustomReportObj = null;
+
+function getLastNMonthsList(n = 6) {
+  const arr = [], now = new Date();
+  for (let i = n - 1; i >= 0; i--) {
+    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    const ym = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    arr.push({ ym, label: `${EN_MONTHS[d.getMonth()]} ${String(d.getFullYear()).slice(-2)}` });
+  }
+  return arr;
+}
+
+function getMonthRangeMetrics(startIso, endIso) {
+  let feeIn = 0, kharchaIn = 0, cbIn = 0, cbOut = 0;
+  for (const f of (feeLedger || [])) {
+    if (Array.isArray(f.payments) && f.payments.length) {
+      for (const p of f.payments) {
+        if (p && p.date >= startIso && p.date <= endIso) feeIn += parseMoneyAmount(p.amt);
+      }
+    } else if (f && f.date >= startIso && f.date <= endIso && parseMoneyAmount(f.receivedFee) > 0) {
+      feeIn += parseMoneyAmount(f.receivedFee);
+    }
+  }
+  for (const e of (expenseLedger || [])) {
+    if (e && e.status === 'paid' && e.date >= startIso && e.date <= endIso) kharchaIn += parseMoneyAmount(e.amount);
+  }
+  for (const c of (cashbook || [])) {
+    if (!c || c.date < startIso || c.date > endIso) continue;
+    if (c.type === 'in') cbIn += parseMoneyAmount(c.amount);
+    else if (c.type === 'out') cbOut += parseMoneyAmount(c.amount);
+  }
+  let newCasesCnt = 0;
+  for (const t of (tasks || [])) {
+    if (!t || t.type !== 'court') continue;
+    let createdIso = '';
+    if (t.createdAt && /^\d{4}-\d{2}-\d{2}/.test(t.createdAt)) createdIso = t.createdAt.slice(0, 10);
+    else if (Number(t.id) > 1500000000000) {
+      try { createdIso = formatDateObj(new Date(Number(t.id))); } catch (e) {}
+    } else if (Array.isArray(t.history) && t.history.length && t.history[0].date) {
+      createdIso = t.history[0].date;
+    } else {
+      createdIso = t.date || '';
+    }
+    if (createdIso >= startIso && createdIso <= endIso) newCasesCnt++;
+  }
+  const totalIn = Math.round((feeIn + kharchaIn + cbIn) * 100) / 100;
+  const totalOut = Math.round(cbOut * 100) / 100;
+  const net = Math.round((totalIn - totalOut) * 100) / 100;
+  return { feeIn, kharchaIn, cbIn, totalIn, totalOut, net, newCasesCnt };
+}
+
+function drawBarChartOnCanvas(canvasId, labels, seriesList, unitPrefix = '₹') {
+  const cv = document.getElementById(canvasId); if (!cv) return;
+  const ctx = cv.getContext('2d'); if (!ctx) return;
+  const W = cv.width, H = cv.height;
+  const isDark = document.body.classList.contains('is-dark-theme');
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = isDark ? '#111827' : '#FFFFFF';
+  ctx.fillRect(0, 0, W, H);
+
+  const padL = 62, padR = 18, padT = 24, padB = 34;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+
+  let maxVal = 1;
+  for (const s of seriesList) for (const v of s.values) if (Math.abs(v) > maxVal) maxVal = Math.abs(v);
+  maxVal = maxVal * 1.18;
+
+  // Gridlines & Y labels
+  ctx.strokeStyle = isDark ? 'rgba(148,163,184,0.16)' : 'rgba(15,23,42,0.09)';
+  ctx.lineWidth = 1;
+  ctx.font = '700 12px sans-serif';
+  ctx.fillStyle = isDark ? '#94A3B8' : '#475569';
+  ctx.textAlign = 'right';
+  for (let g = 0; g <= 4; g++) {
+    const y = padT + plotH - (plotH * g / 4);
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+    const gv = Math.round((maxVal * g) / 4);
+    const lbl = unitPrefix === '₹' ? (gv >= 1000 ? `₹${(gv / 1000).toFixed(gv >= 10000 ? 0 : 1)}k` : `₹${gv}`) : String(gv);
+    ctx.fillText(lbl, padL - 7, y + 4);
+  }
+
+  const grpW = plotW / Math.max(1, labels.length);
+  const sCnt = seriesList.length;
+  const barW = Math.max(10, Math.min(34, (grpW * 0.72) / sCnt));
+
+  labels.forEach((lbl, i) => {
+    const gx = padL + i * grpW + (grpW - barW * sCnt - (sCnt - 1) * 4) / 2;
+    seriesList.forEach((s, si) => {
+      const val = Math.max(0, Number(s.values[i] || 0));
+      const bh = (val / maxVal) * plotH;
+      const bx = gx + si * (barW + 4);
+      const by = padT + plotH - bh;
+      ctx.fillStyle = s.color;
+      canvasRoundRect(ctx, bx, by, barW, Math.max(2, bh), 5);
+      ctx.fill();
+      if (val > 0) {
+        ctx.fillStyle = isDark ? '#E2E8F0' : '#0F172A';
+        ctx.font = '800 11px sans-serif';
+        ctx.textAlign = 'center';
+        const vTxt = unitPrefix === '₹' ? (val >= 1000 ? `${(val / 1000).toFixed(1)}k` : String(Math.round(val))) : String(val);
+        ctx.fillText(vTxt, bx + barW / 2, Math.max(padT + 10, by - 5));
+      }
+    });
+    ctx.fillStyle = isDark ? '#CBD5E1' : '#334155';
+    ctx.font = '800 12px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(lbl, padL + i * grpW + grpW / 2, H - 10);
+  });
+}
+
+function renderChamberFinancialGraphs() {
+  const months = getLastNMonthsList(6);
+  const stats = months.map(m => {
+    const [y, mo] = m.ym.split('-').map(Number);
+    const lastDay = new Date(y, mo, 0).getDate();
+    return { ...m, ...getMonthRangeMetrics(`${m.ym}-01`, `${m.ym}-${String(lastDay).padStart(2, '0')}`) };
+  });
+
+  drawBarChartOnCanvas('caIncomeChartCanvas', stats.map(s => s.label), [
+    { name: 'आय', color: '#16A34A', values: stats.map(s => s.totalIn) },
+    { name: 'व्यय', color: '#EF4444', values: stats.map(s => s.totalOut) },
+    { name: 'बचत', color: '#2563EB', values: stats.map(s => Math.max(0, s.net)) }
+  ], '₹');
+
+  drawBarChartOnCanvas('caNewCasesChartCanvas', stats.map(s => s.label), [
+    { name: 'नए केस', color: '#7C3AED', values: stats.map(s => s.newCasesCnt) }
+  ], '');
+
+  const cur = stats[stats.length - 1], prev = stats[stats.length - 2];
+  const makeDelta = (cVal, pVal, isMoney = true) => {
+    const diff = cVal - pVal;
+    const pct = pVal > 0 ? Math.round((diff / pVal) * 100) : (cVal > 0 ? 100 : 0);
+    const up = diff >= 0;
+    const dTxt = isMoney ? `₹${Math.abs(Math.round(diff)).toLocaleString('en-IN')}` : `${Math.abs(diff)} केस`;
+    return `<span class="${up ? 'growth-pill-up' : 'growth-pill-down'}">${up ? '▲' : '▼'} ${dTxt} (${up ? '+' : ''}${pct}% पिछले माह से)</span>`;
+  };
+
+  const iBadge = document.getElementById('caIncGrowthBadge');
+  if (iBadge) iBadge.innerHTML = makeDelta(cur.totalIn, prev.totalIn, true);
+  const cBadge = document.getElementById('caCaseGrowthBadge');
+  if (cBadge) cBadge.innerHTML = makeDelta(cur.newCasesCnt, prev.newCasesCnt, false);
+
+  const sumBox = document.getElementById('caCompareSummaryBadges');
+  if (sumBox) {
+    sumBox.innerHTML = `
+      <div class="calc-res-tile"><span>इस माह कुल आय (${cur.label})</span><b style="color:var(--ok);">₹${cur.totalIn.toLocaleString('en-IN')}</b><small style="color:var(--muted);">पिछला माह: ₹${prev.totalIn.toLocaleString('en-IN')}</small></div>
+      <div class="calc-res-tile"><span>इस माह शुद्ध बचत</span><b style="color:var(--primary);">₹${cur.net.toLocaleString('en-IN')}</b><small style="color:var(--muted);">पिछला माह: ₹${prev.net.toLocaleString('en-IN')}</small></div>
+      <div class="calc-res-tile"><span>इस माह नए मुकदमे</span><b style="color:#7C3AED;">${cur.newCasesCnt} नए केस</b><small style="color:var(--muted);">पिछला माह: ${prev.newCasesCnt} केस</small></div>`;
+  }
+}
+
+function setCustomReportPreset(preset) {
+  hapticTap(7);
+  const now = new Date();
+  let f = todayStr(0), t = todayStr(0);
+  if (preset === 'this_month') {
+    f = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-01`;
+  } else if (preset === 'last_month') {
+    const pm = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+    const ld = new Date(pm.getFullYear(), pm.getMonth() + 1, 0).getDate();
+    f = `${pm.getFullYear()}-${String(pm.getMonth() + 1).padStart(2, '0')}-01`;
+    t = `${pm.getFullYear()}-${String(pm.getMonth() + 1).padStart(2, '0')}-${String(ld).padStart(2, '0')}`;
+  } else if (preset === 'quarter') {
+    const qd = new Date(now.getFullYear(), now.getMonth() - 2, 1);
+    f = formatDateObj(qd);
+  } else if (preset === 'fy') {
+    const fyStartYr = now.getMonth() >= 3 ? now.getFullYear() : now.getFullYear() - 1;
+    f = `${fyStartYr}-04-01`;
+    t = `${fyStartYr + 1}-03-31`;
+  }
+  setValSafe('crpFromDate', f);
+  setValSafe('crpToDate', t);
+  runCustomPeriodReport();
+}
+
+function runCustomPeriodReport() {
+  const out = document.getElementById('customPeriodReportOut'); if (!out) return;
+  const f = document.getElementById('crpFromDate')?.value || '';
+  const t = document.getElementById('crpToDate')?.value || '';
+  if (!f || !t || t < f) {
+    out.innerHTML = '<div class="calc-info-box">ऊपर से कोई बटन चुनें या "कब से — कब तक" तारीख भरें — तुरंत रिपोर्ट तैयार होगी।</div>';
+    _lastCustomReportObj = null;
+    return;
+  }
+  const m = getMonthRangeMetrics(f, t);
+  _lastCustomReportObj = { f, t, ...m };
+  out.innerHTML = `<div class="calc-ok-box">
+    <b>📊 चैंबर वित्तीय व केस रिपोर्ट (${niceDate(f)} से ${niceDate(t)}):</b><br>
+    • <b>फीस प्राप्त:</b> ₹${m.feeIn.toLocaleString('en-IN')} • <b>खर्चा प्राप्ति:</b> ₹${m.kharchaIn.toLocaleString('en-IN')} • <b>अन्य आमदनी:</b> ₹${m.cbIn.toLocaleString('en-IN')}<br>
+    • <b>कुल चैंबर आय:</b> <b style="color:#15803D;">₹${m.totalIn.toLocaleString('en-IN')}</b> • <b>कुल दफ़्तर व्यय:</b> <b style="color:#B91C1C;">₹${m.totalOut.toLocaleString('en-IN')}</b><br>
+    • <b>शुद्ध बचत (Net Cash):</b> <b style="color:var(--primary); font-size:0.98rem;">₹${m.net.toLocaleString('en-IN')}</b> • <b>इस अवधि में नए मुकदमे:</b> <b>${m.newCasesCnt}</b>
+  </div>`;
+}
+
+function printCustomPeriodReport() {
+  if (!_lastCustomReportObj) { showToast('पहले ऊपर रिपोर्ट की अवधि चुनें।'); return; }
+  const r = _lastCustomReportObj;
+  const html = `<h2>${escapeHtml(getActiveFirmEn())} — चैंबर आय-व्यय व केस रिपोर्ट</h2>
+    <p><b>अवधि:</b> ${niceDate(r.f)} से ${niceDate(r.t)} | <b>अधिवक्ता:</b> ${escapeHtml(getActiveAdvName())}</p>
+    <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse; width:100%; font-size:14px;">
+      <tr><td>फीस प्राप्त (Professional Fees)</td><td><b>₹${r.feeIn.toLocaleString('en-IN')}</b></td></tr>
+      <tr><td>खर्चा प्राप्ति (Expense Received)</td><td><b>₹${r.kharchaIn.toLocaleString('en-IN')}</b></td></tr>
+      <tr><td>अन्य कैशबुक आय (Other Income)</td><td><b>₹${r.cbIn.toLocaleString('en-IN')}</b></td></tr>
+      <tr style="background:#ECFDF5;"><td><b>कुल चैंबर आय (Gross Income)</b></td><td><b>₹${r.totalIn.toLocaleString('en-IN')}</b></td></tr>
+      <tr style="background:#FEF2F2;"><td><b>कुल दफ़्तर व्यय (Total Expense)</b></td><td><b>₹${r.totalOut.toLocaleString('en-IN')}</b></td></tr>
+      <tr style="background:#EFF6FF;"><td><b>शुद्ध बचत (Net Profit / Cash)</b></td><td><b>₹${r.net.toLocaleString('en-IN')}</b></td></tr>
+      <tr><td>इस अवधि में दर्ज नए मुकदमे</td><td><b>${r.newCasesCnt}</b></td></tr>
+    </table>`;
+  const w = window.open('', '_blank');
+  if (!w) { window.print(); return; }
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Chamber Report</title><style>body{font-family:sans-serif;padding:26px;}</style></head><body>${html}</body></html>`);
+  w.document.close();
+  setTimeout(() => w.print(), 250);
+}
+
+function exportCustomPeriodReportCSV() {
+  if (!_lastCustomReportObj) { showToast('पहले ऊपर रिपोर्ट की अवधि चुनें।'); return; }
+  const r = _lastCustomReportObj;
+  const csv = `Period From,Period To,Fees Received,Kharcha Received,Other Income,Total Income,Office Expense,Net Cash,New Cases\n"${r.f}","${r.t}",${r.feeIn},${r.kharchaIn},${r.cbIn},${r.totalIn},${r.totalOut},${r.net},${r.newCasesCnt}\n`;
+  const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Chamber_Report_${r.f}_to_${r.t}.csv`; a.click();
+  showToast('⬇ Excel/CSV रिपोर्ट डाउनलोड हो गई!');
+}
+
+function shareCustomPeriodReportWA() {
+  if (!_lastCustomReportObj) { showToast('पहले ऊपर रिपोर्ट की अवधि चुनें।'); return; }
+  const r = _lastCustomReportObj;
+  const txt = `*📊 चैंबर वित्तीय व केस रिपोर्ट — ${getActiveFirmHi()}*\nअवधि: ${niceDate(r.f)} से ${niceDate(r.t)}\n• फीस प्राप्त: ₹${r.feeIn.toLocaleString('en-IN')}\n• खर्चा प्राप्ति: ₹${r.kharchaIn.toLocaleString('en-IN')}\n• अन्य आय: ₹${r.cbIn.toLocaleString('en-IN')}\n• *कुल आय:* ₹${r.totalIn.toLocaleString('en-IN')}\n• *दफ़्तर व्यय:* ₹${r.totalOut.toLocaleString('en-IN')}\n• *शुद्ध बचत:* ₹${r.net.toLocaleString('en-IN')}\n• *नए मुकदमे:* ${r.newCasesCnt}`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
+}
+
+// SHARED PRINT HELPER FOR ALL v58 DRAFTING STUDIOS
+function printPaperById(elId, docTitle = 'Legal Document') {
+  const txt = document.getElementById(elId)?.textContent || '';
+  if (!txt) return;
+  const w = window.open('', '_blank');
+  if (!w) { window.print(); return; }
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${escapeHtml(docTitle)}</title><style>body{font-family:'Noto Serif Devanagari',Georgia,serif;padding:30px;line-height:1.72;white-space:pre-wrap;font-size:14px;color:#000;}</style></head><body>${escapeHtml(txt)}</body></html>`);
+  w.document.close();
+  setTimeout(() => w.print(), 250);
+}
+
+// ==================== 28C. STUDIO 1: COMPLETE CPC-COMPLIANT CIVIL SUIT BUILDER ====================
+function openCivilSuitStudioModal() {
+  hapticTap(10);
+  const coa = document.getElementById('csCoaDate'); if (coa && !coa.value) coa.value = todayStr(0);
+  onCivilSuitTypeChange();
+  openModal('civilSuitStudioModal');
+}
+
+function onCivilSuitTypeChange() {
+  const st = document.getElementById('csSuitType')?.value || 'injunction';
+  const cw = document.getElementById('csChauhaddiWrap');
+  if (cw) cw.style.display = (st === 'money_recovery') ? 'none' : 'block';
+  const c6 = document.getElementById('csInc6C');
+  if (c6) c6.checked = ['injunction', 'declaration', 'specific_perf', 'cancellation', 'partition'].includes(st);
+  buildCivilSuitPlaintText();
+}
+
+function buildCivilSuitPlaintText() {
+  const out = document.getElementById('csPlaintPaper'); if (!out) return;
+  const sType = document.getElementById('csSuitType')?.value || 'injunction';
+  const court = (document.getElementById('csCourtName')?.value || 'सिविल जज (जूनियर डिवीजन) महोदय, जानसठ, जिला मुज़फ्फरनगर (उ.प्र.)').trim();
+  const suitNo = (document.getElementById('csSuitNo')?.value || 'मूल वाद संख्या _________ सन् 2026').trim();
+  const pl = (document.getElementById('csPlaintiff')?.value || '[वादी का नाम, पिता का नाम, आयु व पूर्ण पता]').trim();
+  const df = (document.getElementById('csDefendant')?.value || '[प्रतिवादी का नाम, पिता का नाम, आयु व पूर्ण पता]').trim();
+  const prop = (document.getElementById('csPropertyDesc')?.value || '[विवादित संपत्ति / सौदे का पूर्ण विवरण]').trim();
+  const coaDt = document.getElementById('csCoaDate')?.value || todayStr(0);
+  const east = (document.getElementById('csEast')?.value || '___________').trim();
+  const west = (document.getElementById('csWest')?.value || '___________').trim();
+  const north = (document.getElementById('csNorth')?.value || '___________').trim();
+  const south = (document.getElementById('csSouth')?.value || '___________').trim();
+  const customFacts = (document.getElementById('csCustomFacts')?.value || '').trim();
+  const valAmt = Math.max(0, Number(document.getElementById('csValuation')?.value || 200000));
+  const estCf = Math.round(valAmt <= 50000 ? valAmt * 0.075 + 200 : 3950 + (valAmt - 50000) * 0.075);
+  const cfTxt = (document.getElementById('csCourtFee')?.value || '').trim() || `₹${estCf.toLocaleString('en-IN')} (उ.प्र. कोर्ट फीस अधिनियम अनुसार)`;
+  const inc6C = Boolean(document.getElementById('csInc6C')?.checked);
+  const incAff = Boolean(document.getElementById('csIncAffidavit')?.checked);
+  const todayHi = niceHindiFullDate(todayStr(0));
+  const adv = getActiveAdvName();
+
+  const suitCfg = {
+    injunction: {
+      subject: 'वाद वास्ते स्थायी निषेधाज्ञा (अंतर्गत धारा 38 विनिर्दिष्ट अनुतोष अधिनियम, 1963)',
+      corePara: `1. यह कि वादी वाद-पत्र के अंत में अनुसूची 'अ' में वर्णित संपत्ति (${prop}) का विधिक स्वामी एवं शांतिपूर्ण वास्तविक कब्ज़ाधारी है।\n2. यह कि प्रतिवादी का विवादित संपत्ति से कोई विधिक वास्ता, स्वत्व अथवा अधिकार नहीं है, फिर भी प्रतिवादी दिनांक ${niceHindiFullDate(coaDt)} से वादी के शांतिपूर्ण कब्ज़े में अवैध हस्तक्षेप व निर्माण/बेदखली करने पर आमादा है।${customFacts ? '\n3. विशेष तथ्य: ' + customFacts : ''}`,
+      prayer: `(अ) यह कि स्थायी निषेधाज्ञा की डिक्री वादी के पक्ष में तथा प्रतिवादी के विरुद्ध इस आशय की पारित की जावे कि प्रतिवादी स्वयं, अपने नौकरों, एजेंटों या प्रतिनिधियों के माध्यम से अनुसूची 'अ' में वर्णित संपत्ति में वादी के शांतिपूर्ण कब्ज़े व उपयोग में कोई अवैध हस्तक्षेप, निर्माण या बेदखली न करे।\n(ब) यह कि वाद का संपूर्ण व्यय प्रतिवादी से वादी को दिलाया जावे।\n(स) अन्य कोई अनुतोष जो माननीय न्यायालय न्यायहित में उचित समझे, वादी को प्रदान किया जावे।`
+    },
+    declaration: {
+      subject: 'वाद वास्ते घोषणा स्वत्व एवं पारिणामिक अनुतोष स्थायी निषेधाज्ञा (अंतर्गत धारा 34 व 38 विनिर्दिष्ट अनुतोष अधिनियम, 1963)',
+      corePara: `1. यह कि वादी अनुसूची 'अ' में वर्णित संपत्ति (${prop}) का एकमात्र वैध स्वामी व कब्ज़ाधारी है।\n2. यह कि प्रतिवादी ने दिनांक ${niceHindiFullDate(coaDt)} को वादी के स्वत्व (Title) से असत्य रूप से इंकार करते हुए उस पर अपना अनुचित दावा प्रकट किया है, जिससे वादी के विधिक अधिकारों पर गंभीर बादल छा गए हैं। धारा 34 SRA के परंतुक के अनुपालन में वादी घोषणा के साथ स्थायी निषेधाज्ञा का पारिणामिक अनुतोष भी माँग रहा है।${customFacts ? '\n3. विशेष तथ्य: ' + customFacts : ''}`,
+      prayer: `(अ) यह कि घोषणात्मक डिक्री वादी के पक्ष में पारित कर घोषित किया जावे कि वादी अनुसूची 'अ' की संपत्ति का वैध स्वामी एवं कब्ज़ाधारी है।\n(ब) पारिणामिक अनुतोष के रूप में प्रतिवादी को स्थायी निषेधाज्ञा द्वारा वादी के कब्ज़े व स्वत्व में हस्तक्षेप करने से सदैव के लिए निषिद्ध किया जावे।\n(स) वाद का संपूर्ण व्यय प्रतिवादी से वादी को दिलाया जावे।`
+    },
+    specific_perf: {
+      subject: 'वाद वास्ते संविदा का विनिर्दिष्ट अनुपालन एवं स्थायी निषेधाज्ञा (अंतर्गत धारा 10, 16(c) व 38 विनिर्दिष्ट अनुतोष अधिनियम, 1963)',
+      corePara: `1. यह कि प्रतिवादी ने अनुसूची 'अ' में वर्णित संपत्ति (${prop}) को बेचने हेतु वादी के पक्ष में पंजीकृत विक्रय अनुबंध (इकरारनामा) निष्पादित कर अग्रिम बयाना राशि प्राप्त की थी।\n2. यह कि (धारा 16(c) SRA का अनिवार्य अभिकथन) वादी संविदा की तिथि से आज तक अनुबंध के अपने भाग का पालन करने तथा शेष प्रतिफल राशि अदा कर बैनामा कराने हेतु सदैव पूर्णतः तत्पर एवं इच्छुक (Always Ready and Willing) रहा है और आज भी है।\n3. यह कि वादी द्वारा वैध नोटिस देने के बावजूद प्रतिवादी ने दिनांक ${niceHindiFullDate(coaDt)} को बैनामा निष्पादित करने से इंकार कर दिया।${customFacts ? '\n4. विशेष तथ्य: ' + customFacts : ''}`,
+      prayer: `(अ) यह कि संविदा के विनिर्दिष्ट अनुपालन की डिक्री पारित कर प्रतिवादी को निर्देशित किया जावे कि वह शेष प्रतिफल राशि प्राप्त कर वादी के पक्ष में अनुसूची 'अ' की संपत्ति का विक्रय-पत्र निष्पादित व पंजीकृत कराए; असफल होने पर न्यायालय के अधिकारी द्वारा बैनामा निष्पादित कराया जावे।\n(ब) स्थायी निषेधाज्ञा द्वारा प्रतिवादी को विवादित संपत्ति किसी तीसरे पक्ष को अंतरित करने से रोका जावे।\n(स) वैकल्पिक अनुतोष (धारा 22 SRA) के रूप में बयाना राशि मय ब्याज व वाद व्यय दिलाया जावे।`
+    },
+    cancellation: {
+      subject: 'वाद वास्ते विलेख निरस्तीकरण एवं स्थायी निषेधाज्ञा (अंतर्गत धारा 31 व 38 विनिर्दिष्ट अनुतोष अधिनियम, 1963)',
+      corePara: `1. यह कि वादी अनुसूची 'अ' की संपत्ति (${prop}) का वास्तविक स्वामी व कब्ज़ाधारी है।\n2. यह कि प्रतिवादी ने कपट, मिथ्या-व्यपदेशन, बिना प्रतिफल एवं असम्यक् असर द्वारा प्रश्नगत विलेख (बैनामा/वसीयत/दानपत्र) तैयार करा लिया है, जिसकी जानकारी वादी को प्रथम बार दिनांक ${niceHindiFullDate(coaDt)} को हुई।\n3. यह कि यदि उक्त अवैध विलेख को खुला छोड़ा गया तो वादी को गंभीर क्षति होगी, अतः धारा 31 SRA के अधीन उसका निरस्त होना आवश्यक है।${customFacts ? '\n4. विशेष तथ्य: ' + customFacts : ''}`,
+      prayer: `(अ) यह कि प्रश्नगत अवैध विलेख को शून्य एवं निष्प्रभावी घोषित कर निरस्त (Cancel) किया जावे तथा धारा 31(2) SRA के अंतर्गत निरस्तीकरण की प्रति संबंधित उप-निबंधक (Sub-Registrar) कार्यालय को अभिलेख में अंकन हेतु प्रेषित की जावे।\n(ब) प्रतिवादी को विवादित संपत्ति में हस्तक्षेप करने से स्थायी निषेधाज्ञा द्वारा रोका जावे तथा वाद व्यय दिलाया जावे।`
+    },
+    money_recovery: {
+      subject: `वाद वास्ते धन वसूली मुबलिग ₹${valAmt.toLocaleString('en-IN')}/- मय ब्याज (अंतर्गत आदेश 7 / आदेश 37 सी.पी.सी. व धारा 34 सी.पी.सी.)`,
+      corePara: `1. यह कि प्रतिवादी ने वादी से ${prop} के अंतर्गत ₹${valAmt.toLocaleString('en-IN')}/- की धनराशि ली थी व निर्धारित अवधि में लौटाने का विधिक वचन दिया था।\n2. यह कि वादी द्वारा अनेक बार तकादा एवं विधिक मांग नोटिस देने के उपरांत भी प्रतिवादी ने दिनांक ${niceHindiFullDate(coaDt)} को भुगतान करने से स्पष्ट इंकार कर दिया।${customFacts ? '\n3. विशेष तथ्य: ' + customFacts : ''}`,
+      prayer: `(अ) यह कि वादी के पक्ष में प्रतिवादी के विरुद्ध मूलधन ₹${valAmt.toLocaleString('en-IN')}/- की वसूली की डिक्री पारित की जावे।\n(ब) धारा 34 सी.पी.सी. के अंतर्गत वाद दाखिला तिथि से वास्तविक वसूली तक 12% वार्षिक ब्याज व वाद का संपूर्ण व्यय प्रतिवादी से दिलाया जावे।`
+    },
+    partition: {
+      subject: 'वाद वास्ते दीवानी विभाजन (बँटवारा) एवं पृथक कब्ज़ा (संपत्ति आबादी / मकान)',
+      corePara: `1. यह कि वादी व प्रतिवादीगण अनुसूची 'अ' में वर्णित संयुक्त पैतृक/आबादी संपत्ति (${prop}) के सह-स्वामी हैं।\n2. यह कि आपसी विवाद के कारण संयुक्त उपभोग असंभव हो गया है तथा वादी द्वारा दिनांक ${niceHindiFullDate(coaDt)} को अपना विधिक हिस्सा अलग करने की माँग करने पर प्रतिवादीगण ने इंकार कर दिया।${customFacts ? '\n3. विशेष तथ्य: ' + customFacts : ''}`,
+      prayer: `(अ) यह कि वादी का विधिक अंश घोषित करते हुए प्रारंभिक डिक्री (Preliminary Decree) पारित की जावे तथा अमीन कमीशन द्वारा कुर्रा/हिस्सा अलग कर अंतिम डिक्री (Final Decree) द्वारा वादी को पृथक कब्ज़ा दिलाया जावे।\n(ब) वाद का व्यय दिलाया जावे।`
+    },
+    eviction: {
+      subject: 'वाद वास्ते बेदखली, बकाया किराया एवं अंतःकालीन लाभ (अंतर्गत धारा 106 संपत्ति अंतरण अधिनियम)',
+      corePara: `1. यह कि वादी अनुसूची 'अ' में वर्णित मकान/दुकान (${prop}) का स्वामी व भूस्वामी है तथा प्रतिवादी उसमें किरायेदार है।\n2. यह कि प्रतिवादी ने किराया अदा करने में त्रुटि की है तथा वादी द्वारा धारा 106 TPA का विधिक नोटिस देकर किरायेदारी समाप्त करने के बाद भी दिनांक ${niceHindiFullDate(coaDt)} को कब्ज़ा खाली नहीं किया।${customFacts ? '\n3. विशेष तथ्य: ' + customFacts : ''}`,
+      prayer: `(अ) यह कि प्रतिवादी को अनुसूची 'अ' की संपत्ति से बेदखल कर रिक्त एवं शांतिपूर्ण कब्ज़ा वादी को दिलाया जावे।\n(ब) बकाया किराया एवं वाद अवधि का अंतःकालीन लाभ (Mesne Profits) मय वाद व्यय प्रतिवादी से दिलाया जावे।`
+    },
+    possession: {
+      subject: 'वाद वास्ते अचल संपत्ति कब्ज़ा पुनर्प्राप्ति एवं क्षतिपूर्ति (अंतर्गत धारा 5 / 6 विनिर्दिष्ट अनुतोष अधिनियम, 1963)',
+      corePara: `1. यह कि वादी अनुसूची 'अ' में वर्णित संपत्ति (${prop}) का वैध स्वामी एवं पूर्व कब्ज़ाधारी था।\n2. यह कि प्रतिवादी ने बिना किसी विधिक प्रक्रिया के दिनांक ${niceHindiFullDate(coaDt)} को बलपूर्वक अवैध कब्ज़ा कर वादी को बेदखल कर दिया।${customFacts ? '\n3. विशेष तथ्य: ' + customFacts : ''}`,
+      prayer: `(अ) यह कि प्रतिवादी को विवादित संपत्ति से बेदखल कर उसका वास्तविक व भौतिक कब्ज़ा वादी को पुनर्प्राप्त कराया जावे।\n(ब) अवैध कब्ज़ा अवधि का हर्जाना (Mesne Profits) व वाद व्यय प्रतिवादी से दिलाया जावे।`
+    }
+  };
+
+  const sc = suitCfg[sType] || suitCfg.injunction;
+  const chauhaddiBlock = (sType === 'money_recovery') ? '' : `
+------------------------------------------------------------------------
+अनुसूची 'अ' — विवादित संपत्ति का विवरण व चौहद्दी (Order VII Rule 3 CPC)
+संपत्ति विवरण: ${prop}
+• पूर्व (East)  : ${east}
+• पश्चिम (West) : ${west}
+• उत्तर (North) : ${north}
+• दक्षिण (South): ${south}
+------------------------------------------------------------------------`;
+
+  const affidavitBlock = incAff ? `
+
+========================================================================
+शपथ-पत्र (अंतर्गत आदेश 6 नियम 15(4) सी.पी.सी. — वाद-पत्र के समर्थन में अनिवार्य)
+========================================================================
+न्यायालय श्रीमान ${court}
+${suitNo}
+${pl.split(',')[0]}  बनाम  ${df.split(',')[0]}
+
+मैं शपथकर्ता (${pl}) सत्यनिष्ठा से शपथपूर्वक बयान करता/करती हूँ कि:
+1. यह कि मैं उपरोक्त वाद में स्वयं वादी हूँ तथा वाद के समस्त तथ्यों से भलीभाँति परिचित हूँ।
+2. यह कि प्रस्तुत वाद-पत्र की धारा 1 से अंतिम धारा तक के समस्त तथ्य मेरे निजी ज्ञान, दस्तावेज़ों एवं विधिक परामर्श के आधार पर पूर्णतः सत्य व सही हैं तथा इसमें कोई तथ्य छिपाया नहीं गया है।
+
+दिनांक: ${todayHi}                                   हस्ताक्षर शपथकर्ता` : '';
+
+  const stay6CBlock = inc6C ? `
+
+========================================================================
+प्रार्थना पत्र (6-C) वास्ते अस्थायी निषेधाज्ञा (अंतर्गत आदेश 39 नियम 1 व 2 सपठित धारा 151 सी.पी.सी.)
+========================================================================
+न्यायालय श्रीमान ${court}
+${suitNo}
+${pl.split(',')[0]}  बनाम  ${df.split(',')[0]}
+
+विषय: प्रार्थना पत्र वास्ते अंतरिम / अस्थायी निषेधाज्ञा (6-C)
+
+महोदय,
+1. यह कि वादी ने आज उपरोक्त मूल वाद दाखिल किया है जिसके समस्त तथ्य इस प्रार्थना पत्र का अभिन्न अंग पढ़े जाएँ।
+2. यह कि वादी के पक्ष में मजबूत प्रथम दृष्टया वाद (Prima Facie Case) है, सुविधा का संतुलन (Balance of Convenience) पूर्णतः वादी के पक्ष में है तथा यदि प्रतिवादी को तत्काल न रोका गया तो वादी को अपूरणीय क्षति (Irreparable Loss) होगी जिसकी भरपाई धन से संभव नहीं है।
+3. प्रार्थना: अतः न्यायहित में वाद के निस्तारण तक (एवं आज ही एकपक्षीय अंतरिम आदेश द्वारा) प्रतिवादी को विवादित संपत्ति में यथास्थिति (Status Quo) बनाए रखने व किसी अवैध हस्तक्षेप/निर्माण/अंतरण से रोकने का आदेश पारित करने की कृपा करें।
+(संलग्न: समर्थित शपथ-पत्र)
+
+दिनांक: ${todayHi}             प्रार्थी / वादी द्वारा अधिवक्ता: ${adv}` : '';
+
+  out.textContent = `न्यायालय श्रीमान ${court}
+
+${suitNo}
+
+${pl}
+                                                     ...... वादी (Plaintiff)
+बनाम
+${df}
+                                                     ...... प्रतिवादी (Defendant)
+
+विषय: ${sc.subject}
+
+महोदय,
+वादी सविनय निम्नलिखित निवेदन करता है:
+
+${sc.corePara}
+
+4. वाद-हेतुक (Cause of Action — Order VII Rule 1(e) CPC): यह कि प्रस्तुत वाद का वाद-हेतुक प्रथम बार दिनांक ${niceHindiFullDate(coaDt)} को उत्पन्न हुआ तथा प्रतिवादी की धमकी/अवैध कृत्य के कारण आज भी निरंतर जारी है।
+5. क्षेत्राधिकार (Jurisdiction — Sec. 15–20 CPC): यह कि विवादित संपत्ति / पक्षकार / वाद-हेतुक इस माननीय न्यायालय के स्थानीय एवं आर्थिक क्षेत्राधिकार के अंतर्गत स्थित है, अतः माननीय न्यायालय को वाद की सुनवाई व निस्तारण का पूर्ण क्षेत्राधिकार प्राप्त है।
+6. परिसीमा (Limitation): यह कि प्रस्तुत वाद परिसीमा अधिनियम, 1963 के अंतर्गत पूर्णतः समय-सीमा के भीतर है।
+7. मूल्यांकन व न्यायशुल्क (Valuation & Court Fee): यह कि क्षेत्राधिकार एवं न्यायशुल्क के प्रयोजनार्थ वाद का मूल्यांकन ₹${valAmt.toLocaleString('en-IN')}/- किया जाता है, जिस पर नियमानुसार न्यायशुल्क ${cfTxt} अदा किया जा रहा है।
+
+प्रार्थना (PRAYER — Order VII Rule 7 CPC):
+अतः माननीय न्यायालय से विनम्र प्रार्थना है कि:
+${sc.prayer}
+${chauhaddiBlock}
+
+दस्तावेज़ सूची (Order VII Rule 14 CPC):
+1. स्वत्व/कब्ज़ा/संविदा संबंधी मूल प्रमाण-पत्र / छायाप्रति (प्रदर्श अनुसार)
+2. नक्शा नज़री (Site Plan) एवं पहचान-पत्र
+3. विधिक नोटिस प्रति व डाक रसीद (यदि लागू हो)
+
+दिनांक: ${todayHi}
+                                                     हस्ताक्षर वादी
+द्वारा अधिवक्ता:
+${adv} (${getActiveFirmHi()})
+
+सत्यापन (VERIFICATION — Order VI Rule 15(1)–(3) CPC):
+मैं वादी सत्यापित करता/करती हूँ कि उपरोक्त वाद-पत्र के पैरा 1 से 3 के तथ्य मेरे निजी ज्ञान से सत्य हैं तथा पैरा 4 से 7 के तथ्य प्राप्त विधिक परामर्श के आधार पर सत्य व सही विश्वास किए जाते हैं। इसमें कुछ भी छिपाया नहीं गया है।
+स्थान: जानसठ / मुज़फ्फरनगर | दिनांक: ${todayHi}
+                                                     हस्ताक्षर वादी${affidavitBlock}${stay6CBlock}`;
+}
+
+// ==================== 28D. STUDIO 2: 65B IEA & 63(4) BSA CERTIFICATE + REAL WEBCRYPTO SHA-256 GENERATOR ====================
+function openElecEvidenceModal() {
+  hapticTap(10);
+  onElecEvidenceModeChange();
+  openModal('elecEvidenceModal');
+}
+
+function onElecEvidenceModeChange() {
+  const mode = document.getElementById('eeActMode')?.value || 'bsa63';
+  const pb = document.getElementById('eePartBExpertWrap');
+  if (pb) pb.style.display = mode === 'bsa63' ? 'block' : 'none';
+  buildElecEvidenceText();
+}
+
+async function computeLiveSha256ForEvidence(ev) {
+  const file = ev && ev.target && ev.target.files ? ev.target.files[0] : null;
+  if (!file) return;
+  const st = document.getElementById('eeLiveHashStatus');
+  const box = document.getElementById('eeHashPreviewBox');
+  if (st) st.textContent = `⏳ "${file.name}" (${(file.size / 1024).toFixed(1)} KB) की क्रिप्टोग्राफ़िक SHA-256 Hash वैल्यू निकाली जा रही है...`;
+  try {
+    const buf = await file.arrayBuffer();
+    if (!window.crypto || !window.crypto.subtle) throw new Error('HTTPS आवश्यक (WebCrypto API)');
+    const hashBuf = await window.crypto.subtle.digest('SHA-256', buf);
+    const hex = Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+    const metaStr = `फ़ाइल: ${file.name} | साइज: ${file.size.toLocaleString('en-IN')} Bytes (${(file.size / 1024).toFixed(2)} KB) | प्रकार: ${file.type || 'Binary'} | अंतिम संशोधन: ${new Date(file.lastModified).toLocaleString('en-IN')}`;
+    setValSafe('eeFileMeta', metaStr);
+    setValSafe('eeHashManual', hex);
+    if (st) st.innerHTML = `<b style="color:var(--ok);">✔ 100% सटीक SHA-256 Hash वैल्यू निकलकर प्रमाण-पत्र में जुड़ गई!</b>`;
+    if (box) { box.style.display = 'block'; box.textContent = `SHA-256: ${hex}\n${metaStr}`; }
+    buildElecEvidenceText();
+    showToast('✔ SHA-256 Hash Value तैयार व सर्टिफ़िकेट में जुड़ गई!');
+  } catch (e) {
+    if (st) st.innerHTML = `<b style="color:var(--danger);">⚠ त्रुटि:</b> ${escapeHtml(e.message)} (Windows पर certutil -hashfile "file" SHA256 से निकालकर नीचे पेस्ट करें)`;
+  }
+}
+
+function buildElecEvidenceText() {
+  const out = document.getElementById('eeCertPaper'); if (!out) return;
+  const mode = document.getElementById('eeActMode')?.value || 'bsa63';
+  const lang = document.getElementById('eeLang')?.value || 'hi';
+  const courtCase = (document.getElementById('eeCourtCase')?.value || '[माननीय न्यायालय का नाम व वाद संख्या]').trim();
+  const dep = (document.getElementById('eeDeponent')?.value || '[प्रमाण-पत्रकर्ता का पूर्ण नाम, पिता का नाम, आयु व पता]').trim();
+  const media = (document.getElementById('eeMediaType')?.value || 'इलेक्ट्रॉनिक अभिलेख').trim();
+  const medium = (document.getElementById('eeOutputMedium')?.value || '[Pen Drive / CD / Printout प्रदर्श विवरण]').trim();
+  const model = (document.getElementById('eeDeviceModel')?.value || '[डिवाइस मेक, मॉडल व ऑपरेटिंग सिस्टम]').trim();
+  const serial = (document.getElementById('eeDeviceSerial')?.value || '[IMEI / Serial No. / मोबाइल नंबर]').trim();
+  const fMeta = (document.getElementById('eeFileMeta')?.value || '[फ़ाइल का नाम, साइज (Bytes) व तिथि-समय]').trim();
+  const hashVal = (document.getElementById('eeHashManual')?.value || '[64-अक्षर SHA-256 Hash वैल्यू — ऊपर फ़ाइल चुनकर निकालें]').trim();
+  const expert = (document.getElementById('eeExpertName')?.value || '[विशेषज्ञ / तकनीकी सहायक का नाम, योग्यता व पद]').trim();
+  const algo = (document.getElementById('eeHashAlgo')?.value || 'SHA-256').trim();
+  const todayHi = niceHindiFullDate(todayStr(0)), todayEn = niceDate(todayStr(0));
+
+  if (mode === 'bsa63') {
+    if (lang === 'en') {
+      out.textContent = `BEFORE THE HON'BLE COURT: ${courtCase}
+
+CERTIFICATE UNDER SECTION 63(4)(c) OF THE BHARATIYA SAKSHYA ADHINIYAM, 2023
+(STRICTLY IN THE STATUTORY FORMAT OF THE SCHEDULE — PART A & PART B)
+[In full compliance with Sec. 63(2)(a)–(d), 63(4)(a)–(c) BSA 2023 & Arjun Panditrao Khotkar v. Kailash Kushanrao Gorantyal (2020) 7 SCC 1]
+
+========================================================================
+THE SCHEDULE — PART A (TO BE FILLED BY THE PARTY / PERSON IN LAWFUL CONTROL)
+========================================================================
+I, ${dep}, do hereby solemnly affirm and sincerely state and submit as follows:
+
+1. I have produced electronic record/output of the digital record (${media}) contained in: ${medium}.
+2. The digital record/output was produced from the following computer/communication device under my lawful control:
+   • Make & Model / OS        : ${model}
+   • Serial No. / IMEI / ID   : ${serial}
+   • File Metadata & Size     : ${fMeta}
+3. Statutory Compliance under Section 63(2)(a) to (d) of BSA, 2023:
+   (a) The said computer/device was regularly used to create, store, or process information for the purposes of activities regularly carried on over that period by me having lawful control over its use.
+   (b) During the said period, information of the kind contained in the electronic record was regularly fed into the said computer/device in the ordinary course of the said activities.
+   (c) Throughout the material part of the said period, the said computer/device was operating properly and there was no malfunction affecting the electronic record or the accuracy of its contents.
+   (d) The information contained in the electronic record reproduces or is derived from such information fed into the computer/device in the ordinary course of the said activities.
+4. Chain of Custody & Non-Tampering: The electronic output was directly extracted/copied from the original source device without any alteration, editing, deletion, or tampering, and the original source device remains preserved for inspection if directed by the Hon'ble Court.
+5. Hash Value Verification: The hash value (${algo}) of the produced electronic record is:
+   ${hashVal}
+
+I hereby state that the contents of this Certificate are true to the best of my knowledge and belief.
+
+Date: ${todayEn} | Place: Muzaffarnagar (U.P.)
+                                              Signature of Person in Lawful Control (Part A)
+                                              Name: ${dep.split(',')[0]}
+
+========================================================================
+THE SCHEDULE — PART B (TO BE FILLED BY THE EXPERT — SECTION 63(4)(c) BSA, 2023)
+========================================================================
+I, ${expert}, do hereby solemnly affirm and sincerely state and submit as follows:
+
+1. The produced electronic record/output (${medium}) containing ${media} was examined and its cryptographic hash value was generated/verified using the standard ${algo} algorithm.
+2. Verified Device / Source Particulars : ${model} (${serial})
+3. Verified File Particulars            : ${fMeta}
+4. Verified Hash Value (${algo})        :
+   ${hashVal}
+5. The hash value of the source file and the produced output match identically, confirming integrity and absence of any post-extraction tampering.
+
+Date: ${todayEn} | Place: Muzaffarnagar (U.P.)
+                                              Signature & Seal of Expert (Part B)
+                                              Name & Qualification: ${expert}`;
+    } else {
+      out.textContent = `न्यायालय: ${courtCase}
+
+प्रमाण-पत्र अंतर्गत धारा 63(4)(c) भारतीय साक्ष्य अधिनियम, 2023 (BSA, 2023)
+(अधिनियम की आधिकारिक अनुसूची — भाग 'क' एवं भाग 'ख' के पूर्ण विधिक प्रारूप में)
+[धारा 63(2)(a)-(d), 63(4)(a)-(c) BSA 2023 एवं माननीय सर्वोच्च न्यायालय — अर्जुन पंडितराव खोतकर (2020) 7 SCC 1 के पूर्ण अनुपालन में]
+
+========================================================================
+अनुसूची — भाग 'क' (PART A — वैध नियंत्रण रखने वाले पक्षकार द्वारा)
+========================================================================
+मैं, ${dep}, सत्यनिष्ठा से अभिपुष्टि एवं प्रमाणित करता/करती हूँ कि:
+
+1. मेरे द्वारा न्यायालय में इलेक्ट्रॉनिक अभिलेख (${media}) का आउटपुट माध्यम: ${medium} के रूप में प्रस्तुत किया गया है।
+2. उक्त इलेक्ट्रॉनिक अभिलेख निम्नलिखित कंप्यूटर / संचार उपकरण से निर्मित व प्राप्त किया गया है जो पूर्णतः मेरे वैध नियंत्रण (Lawful Control) में रहा है:
+   • उपकरण मेक, मॉडल व सिस्टम : ${model}
+   • सीरियल नं. / IMEI / मोबाइल : ${serial}
+   • फ़ाइल विवरण व साइज        : ${fMeta}
+3. धारा 63(2)(a) से (d) भारतीय साक्ष्य अधिनियम, 2023 की चारों अनिवार्य शर्तों का अनुपालन:
+   (क) संबंधित अवधि के दौरान उक्त उपकरण का उपयोग मेरे द्वारा नियमित रूप से किए जाने वाले क्रियाकलापों के प्रयोजन हेतु सूचना के सृजन, संग्रहण या प्रसंस्करण के लिए नियमित रूप से किया जाता था।
+   (ख) उक्त अवधि के दौरान इलेक्ट्रॉनिक अभिलेख में अंतर्विष्ट प्रकार की सूचना उक्त क्रियाकलापों के सामान्य अनुक्रम में नियमित रूप से उपकरण में भरी/प्राप्त की जाती थी।
+   (ग) उक्त संपूर्ण अवधि के दौरान उपकरण भलीभाँति कार्य कर रहा था (Properly Operating) तथा इसमें कोई तकनीकी खराबी या त्रुटि नहीं थी जिससे अभिलेख की शुद्धता प्रभावित हुई हो।
+   (घ) प्रस्तुत आउटपुट में अंतर्विष्ट सूचना मूल उपकरण में सामान्य अनुक्रम में संग्रहीत सूचना का हूबहू पुनरुत्पादन (Exact Reproduction) है।
+4. अभिरक्षा शृंखला व अक्षुण्णता (Chain of Custody): उक्त फ़ाइल को मूल उपकरण से बिना किसी काँट-छाँट, संपादन या छेड़छाड़ के सीधे आउटपुट माध्यम में लिया गया है तथा मूल उपकरण सुरक्षित रखा गया है।
+5. क्रिप्टोग्राफ़िक हैश वैल्यू (${algo}):
+   ${hashVal}
+
+मैं प्रमाणित करता/करती हूँ कि उपरोक्त समस्त विवरण मेरी सर्वोत्तम जानकारी एवं विश्वास के अनुसार पूर्णतः सत्य व सही हैं।
+
+दिनांक: ${todayHi} | स्थान: मुज़फ्फरनगर (उ.प्र.)
+                                              हस्ताक्षर प्रमाण-पत्रकर्ता (भाग 'क')
+
+========================================================================
+अनुसूची — भाग 'ख' (PART B — विशेषज्ञ / EXPERT द्वारा — धारा 63(4)(c) BSA, 2023)
+========================================================================
+मैं, ${expert}, सत्यनिष्ठा से प्रमाणित करता/करती हूँ कि:
+
+1. प्रस्तुत इलेक्ट्रॉनिक अभिलेख (${media} — ${medium}) का तकनीकी परीक्षण कर मानक ${algo} एल्गोरिद्म से उसकी क्रिप्टोग्राफ़िक हैश वैल्यू निकाली व सत्यापित की गई है।
+2. उपकरण विवरण   : ${model} (${serial})
+3. फ़ाइल विवरण   : ${fMeta}
+4. सत्यापित हैश वैल्यू (${algo}):
+   ${hashVal}
+5. स्रोत फ़ाइल एवं प्रस्तुत प्रतिलिपि की हैश वैल्यू 100% समान है, जो सिद्ध करती है कि साक्ष्य में कोई छेड़छाड़ नहीं हुई है।
+
+दिनांक: ${todayHi} | स्थान: मुज़फ्फरनगर (उ.प्र.)
+                                              हस्ताक्षर व मुहर विशेषज्ञ (भाग 'ख')
+                                              नाम व योग्यता: ${expert}`;
+    }
+  } else {
+    // INDIAN EVIDENCE ACT, 1872 — SECTION 65B(2) & 65B(4) (Arjun Panditrao Khotkar Compliant)
+    if (lang === 'en') {
+      out.textContent = `BEFORE THE HON'BLE COURT: ${courtCase}
+
+CERTIFICATE UNDER SECTION 65B(4) READ WITH SECTION 65B(2) OF THE INDIAN EVIDENCE ACT, 1872
+[Strictly in compliance with Arjun Panditrao Khotkar v. Kailash Kushanrao Gorantyal (2020) 7 SCC 1 & Anvar P.V. v. P.K. Basheer (2014) 10 SCC 473]
+
+I, ${dep}, do hereby solemnly affirm and certify as under:
+
+1. Identification of Electronic Record [Sec. 65B(4)(a)]: That I am producing the electronic record (${media}) contained in ${medium}. File particulars: ${fMeta}.
+2. Manner of Production & Device Particulars [Sec. 65B(4)(a) & (b)]: That the said electronic record was produced directly from the following device in my lawful control:
+   • Device Make, Model & OS : ${model}
+   • IMEI / Serial / Mobile  : ${serial}
+3. Compliance with Mandatory Conditions of Section 65B(2)(a) to (d) [Sec. 65B(4)(c)]:
+   (a) The computer output containing the information was produced by the said device during the period over which it was used regularly to store or process information for activities regularly carried on over that period by me having lawful control over its use;
+   (b) During the said period, information of the kind contained in the electronic record was regularly fed into the device in the ordinary course of the said activities;
+   (c) Throughout the material part of the said period, the device was operating properly, and there was no malfunction affecting the accuracy of the electronic record;
+   (d) The information contained in the electronic record reproduces or is derived from such information fed into the device in the ordinary course of the said activities.
+4. Cryptographic Integrity & Non-Tampering (SHA-256 Hash): To conclusively rule out any tampering or alteration, the cryptographic ${algo} Hash Value of the produced electronic file is:
+   ${hashVal}
+5. That I am a person occupying a responsible official position / lawful control in relation to the operation of the relevant device and management of relevant activities, and the statements herein are true to the best of my knowledge and belief.
+
+Date: ${todayEn} | Place: Muzaffarnagar (U.P.)
+                                              Signature of Certifying Person
+                                              Name: ${dep.split(',')[0]}`;
+    } else {
+      out.textContent = `न्यायालय: ${courtCase}
+
+प्रमाण-पत्र अंतर्गत धारा 65B(4) सपठित धारा 65B(2) भारतीय साक्ष्य अधिनियम, 1872 (IEA)
+[माननीय सर्वोच्च न्यायालय — अर्जुन पंडितराव खोतकर (2020) 7 SCC 1 एवं अनवर पी.वी. बनाम पी.के. बशीर (2014) 10 SCC 473 के पूर्ण अनुपालन में]
+
+मैं, ${dep}, सत्यनिष्ठा से अभिपुष्टि एवं प्रमाणित करता/करती हूँ कि:
+
+1. इलेक्ट्रॉनिक अभिलेख की पहचान [धारा 65B(4)(a)]: यह कि मेरे द्वारा माननीय न्यायालय में इलेक्ट्रॉनिक साक्ष्य (${media}) आउटपुट माध्यम ${medium} में प्रस्तुत किया जा रहा है। फ़ाइल विवरण: ${fMeta}।
+2. उत्पादन की रीति एवं उपकरण विवरण [धारा 65B(4)(a) व (b)]: यह कि उक्त इलेक्ट्रॉनिक अभिलेख निम्नलिखित उपकरण से निर्मित/कॉपी किया गया है जो पूर्णतः मेरे वैध नियंत्रण (Lawful Control) में है:
+   • उपकरण मेक, मॉडल व सिस्टम : ${model}
+   • सीरियल नं. / IMEI / मोबाइल : ${serial}
+3. धारा 65B(2)(a) से (d) की चारों अनिवार्य शर्तों का पूर्ण अनुपालन [धारा 65B(4)(c)]:
+   (क) सूचना अंतर्विष्ट करने वाला कंप्यूटर आउटपुट उस अवधि के दौरान उक्त उपकरण द्वारा उत्पादित किया गया था जिसमें मेरे द्वारा नियमित रूप से किए जाने वाले क्रियाकलापों के प्रयोजन हेतु सूचना संग्रहीत या प्रसंस्कृत करने के लिए उसका नियमित उपयोग किया जाता था;
+   (ख) उक्त अवधि के दौरान इलेक्ट्रॉनिक अभिलेख में अंतर्विष्ट प्रकार की सूचना उक्त क्रियाकलापों के सामान्य अनुक्रम में उपकरण में नियमित रूप से भरी/प्राप्त की जाती थी;
+   (ग) उक्त संपूर्ण अवधि के दौरान उपकरण भलीभाँति कार्य कर रहा था तथा किसी तकनीकी खराबी से अभिलेख की शुद्धता प्रभावित नहीं हुई;
+   (घ) इलेक्ट्रॉनिक अभिलेख में अंतर्विष्ट सूचना सामान्य अनुक्रम में उपकरण में भरी गई सूचना का हूबहू पुनरुत्पादन (Exact Reproduction) है।
+4. अक्षुण्णता व क्रिप्टोग्राफ़िक हैश वैल्यू (${algo}): फ़ाइल में किसी भी प्रकार की छेड़छाड़ की संभावना समाप्त करने हेतु प्रस्तुत फ़ाइल की सटीक ${algo} हैश वैल्यू निम्न है:
+   ${hashVal}
+5. यह कि मैं संबंधित उपकरण के संचालन व प्रबंधन के संबंध में उत्तरदायी एवं वैध नियंत्रण रखने वाला व्यक्ति हूँ तथा इस प्रमाण-पत्र के समस्त तथ्य मेरी सर्वोत्तम जानकारी एवं विश्वास के अनुसार पूर्णतः सत्य व सही हैं।
+
+दिनांक: ${todayHi} | स्थान: मुज़फ्फरनगर (उ.प्र.)
+                                              हस्ताक्षर प्रमाण-पत्रकर्ता
+                                              नाम: ${dep.split(',')[0]}`;
+    }
+  }
+}
+
+// ==================== 28E. STUDIO 3: WESTERN UP DELAYED BIRTH CERTIFICATE STUDIO (Sec. 13(3) RBD Act 1969/2023) ====================
+function openBirthCertStudioModal() {
+  hapticTap(10);
+  buildBirthCertPacketText();
+  openModal('birthCertStudioModal');
+}
+
+function buildBirthCertPacketText() {
+  const out = document.getElementById('bcPacketPaper'); if (!out) return;
+  const auth = (document.getElementById('bcAuthority')?.value || 'न्यायालय श्रीमान उपजिलाधिकारी (SDM) महोदय, तहसील जानसठ, जिला मुज़फ्फरनगर (उ.प्र.)').trim();
+  const areaType = document.getElementById('bcAreaType')?.value || 'rural';
+  const applicant = (document.getElementById('bcApplicant')?.value || '[आवेदक का नाम, पिता का नाम व संबंध]').trim();
+  const addr = (document.getElementById('bcAddress')?.value || '[पूर्ण स्थायी पता — ग्राम/मोहल्ला, थाना, तहसील, जिला मुज़फ्फरनगर]').trim();
+  const child = (document.getElementById('bcChildName')?.value || '[व्यक्ति / बालक का नाम]').trim();
+  const gender = document.getElementById('bcGender')?.value || 'पुत्र (पुरुष)';
+  const dob = document.getElementById('bcDob')?.value || '';
+  const father = (document.getElementById('bcFather')?.value || '[पिता का नाम]').trim();
+  const mother = (document.getElementById('bcMother')?.value || '[माता का नाम]').trim();
+  const place = (document.getElementById('bcBirthPlace')?.value || '[जन्म स्थान — घर/अस्पताल का नाम व पता]').trim();
+  const nac = (document.getElementById('bcNacNo')?.value || '[NAC संख्या व दिनांक — संलग्न]').trim();
+  const reason = (document.getElementById('bcDelayReason')?.value || 'विधिक जानकारी के अभाव में समय पर पंजीकरण न हो सका').trim();
+  const proofs = (document.getElementById('bcProofDocs')?.value || 'परिवार रजिस्टर नकल, स्कूल प्रमाण-पत्र, माता-पिता आधार व NAC').trim();
+  const wit1 = (document.getElementById('bcWit1')?.value || '[गवाह-1: नाम, पिता का नाम, पता व मोबाइल]').trim();
+  const wit2 = (document.getElementById('bcWit2')?.value || '[गवाह-2: नाम, पिता का नाम, पता व मोबाइल]').trim();
+  const registrar = areaType === 'urban' ? 'अधिशासी अधिकारी / रजिस्ट्रार (जन्म-मृत्यु), नगर पालिका / नगर पंचायत' : 'ग्राम पंचायत अधिकारी / सचिव (रजिस्ट्रार जन्म-मृत्यु), संबंधित विकास खंड';
+  const todayHi = niceHindiFullDate(todayStr(0));
+  const adv = getActiveAdvName();
+
+  // Check if delay is actually > 1 year (Sec. 13(3)) vs <= 1 year (Sec. 13(1)/(2))
+  const ban = document.getElementById('bcAgeValidityBanner');
+  if (ban) {
+    if (dob) {
+      const daysOld = daysBetween(dob, todayStr(0));
+      if (daysOld < 0) {
+        ban.innerHTML = `<div class="calc-warn-box"><b>⛔ अमान्य जन्म तिथि:</b> जन्म तिथि आज से आगे की नहीं हो सकती।</div>`;
+      } else if (daysOld <= 365) {
+        ban.innerHTML = `<div class="calc-info-box"><b>ℹ 1 वर्ष से कम देरी (${daysOld} दिन):</b> 21 दिन तक निःशुल्क (Sec. 13(1)), 21–30 दिन रजिस्ट्रार द्वारा, तथा 30 दिन से 1 वर्ष तक BDO/CMO/संबंधित अधिकारी की अनुमति (Sec. 13(2)) से सीधे पंजीकरण होता है — 1 वर्ष से अधिक होने पर ही धारा 13(3) SDM आदेश अनिवार्य है।</div>`;
+      } else {
+        ban.innerHTML = `<div class="calc-ok-box"><b>✔ धारा 13(3) RBD Act (2023 संशोधन) पूर्णतः लागू:</b> जन्म को <b>${(daysOld / 365.25).toFixed(1)} वर्ष</b> हो चुके हैं (> 1 वर्ष) — SDM कोर्ट के लिखित आदेश से ही CRS पोर्टल पर जन्म प्रमाण-पत्र बनेगा।</div>`;
+      }
+    } else { ban.innerHTML = ''; }
+  }
+
+  const dobStr = dob ? `${niceHindiFullDate(dob)} (${niceDate(dob)})` : '[जन्म तिथि भरें]';
+
+  out.textContent = `${auth}
+
+प्रकीर्ण वाद संख्या _________ सन् 2026
+अंतर्गत धारा 13(3) जन्म एवं मृत्यु रजिस्ट्रीकरण अधिनियम, 1969 (यथासंशोधित अधिनियम, 2023)
+
+प्रार्थी: ${applicant}
+निवासी: ${addr}
+                                                     ...... प्रार्थी / आवेदक
+बनाम
+रजिस्ट्रार (जन्म एवं मृत्यु) / ${registrar}
+                                                     ...... विपक्षी
+
+विषय: प्रार्थना पत्र वास्ते विलंबित जन्म पंजीकरण एवं जन्म प्रमाण-पत्र निर्गत किए जाने का आदेश अंतर्गत धारा 13(3) जन्म एवं मृत्यु रजिस्ट्रीकरण अधिनियम, 1969 (यथासंशोधित 2023)
+
+महोदय,
+प्रार्थी सविनय निम्नलिखित निवेदन करता है:
+
+1. यह कि प्रार्थी ${addr} का स्थायी निवासी एवं भारत का नागरिक है।
+2. यह कि ${child} (${gender}), पिता: ${father}, माता: ${mother}, का वास्तविक जन्म दिनांक ${dobStr} को स्थान: ${place} में हुआ था।
+3. यह कि ${reason}, जिस कारण जन्म के एक वर्ष के भीतर संबंधित रजिस्ट्रार कार्यालय में पंजीकरण नहीं कराया जा सका।
+4. यह कि उक्त जन्म का पंजीकरण आज तक किसी भी ग्रामीण अथवा नगरीय रजिस्ट्रार कार्यालय में दर्ज नहीं हुआ है, जिसके प्रमाण में संबंधित रजिस्ट्रार द्वारा निर्गत अप्राप्यता प्रमाण-पत्र (Non-Availability Certificate — धारा 17 RBD Act: ${nac}) संलग्न है।
+5. यह कि जन्म की सत्यता के समर्थन में ${proofs} तथा ₹10 के स्टाम्प पेपर पर सत्यापित शपथ-पत्र एवं दो स्थानीय गवाहों के बयान संलग्न हैं।
+6. यह कि प्रार्थी निर्धारित विलंब शुल्क (Late Fee) जमा करने को तैयार है तथा माननीय न्यायालय को स्थलीय जाँच (लेखपाल / पुलिस / BDO / EO आख्या) कराकर आदेश पारित करने का पूर्ण क्षेत्राधिकार प्राप्त है।
+
+प्रार्थना:
+अतः माननीय महोदय से विनम्र प्रार्थना है कि संबंधित रजिस्ट्रार (${registrar}) को ${child} (पिता: ${father}, माता: ${mother}, जन्म तिथि: ${dobStr}, जन्म स्थान: ${place}) का जन्म भारत सरकार के आधिकारिक CRS पोर्टल पर पंजीकृत कर जन्म प्रमाण-पत्र निर्गत करने का आदेश पारित करने की कृपा करें।
+
+दिनांक: ${todayHi}
+                                                     प्रार्थी: ${applicant}
+द्वारा अधिवक्ता: ${adv} (${getActiveFirmHi()})
+
+========================================================================
+संलग्न शपथ-पत्र (₹10 के गैर-न्यायिक स्टाम्प पेपर पर नोटरी/ओथ कमिश्नर प्रमाणित)
+========================================================================
+मैं, ${applicant}, निवासी ${addr}, सत्यनिष्ठा से शपथपूर्वक बयान करता/करती हूँ कि:
+1. यह कि ${child} (${gender}), पिता ${father}, माता ${mother} का जन्म वास्तविक रूप से दिनांक ${dobStr} को स्थान ${place} में हुआ था।
+2. यह कि उक्त जन्म का पंजीकरण पूर्व में कहीं भी नहीं कराया गया है (NAC: ${nac} संलग्न)।
+3. यह कि देरी का कारण (${reason}) पूर्णतः सद्भावपूर्ण है तथा प्रार्थना पत्र के समस्त तथ्य सत्य हैं। यदि कोई तथ्य असत्य पाया जाए तो मैं विधिक दंड का उत्तरदायी हूँगा/हूँगी।
+
+दिनांक: ${todayHi}                                   हस्ताक्षर शपथकर्ता
+
+========================================================================
+स्थानीय गवाहों का सत्यापन बयान (पश्चिम उ.प्र. स्थलीय जाँच हेतु)
+========================================================================
+हम अधोहस्ताक्षरी गवाहान प्रमाणित करते हैं कि हम ${father} एवं ${mother}, निवासी ${addr} को व्यक्तिगत रूप से भलीभाँति जानते हैं। हमारी जानकारी के अनुसार उनके ${gender} ${child} का जन्म दिनांक ${dobStr} को स्थान ${place} में हुआ था।
+
+• गवाह 1: ${wit1}   | हस्ताक्षर: ____________ (संलग्न: आधार प्रति)
+• गवाह 2: ${wit2}   | हस्ताक्षर: ____________ (संलग्न: आधार प्रति)`;
+}
+
+// Hook v58 initializers cleanly into initV54LegalHubAndInstallUi!
+const _origInitV54 = initV54LegalHubAndInstallUi;
+initV54LegalHubAndInstallUi = function() {
+  _origInitV54();
+  setCustomReportPreset('this_month');
+  renderChamberFinancialGraphs();
+  renderTopRemindersDesk();
+};
 
 function bootAsrSmartJunior() {
   // 0. Zero-Leak Associate/Principal Mode Detection (sync wipe runs before any render!)
