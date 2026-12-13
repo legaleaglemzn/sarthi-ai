@@ -1598,6 +1598,9 @@ function getTopmostOpenModal() {
     'caseLedgerModal',
     'courtSheetModal',
     'bareActPdfModal',
+    'legalUpdatesHubModal',
+    'inheritanceCalcModal',
+    'revenueSuitStudioModal',
     'civilSuitStudioModal',
     'elecEvidenceModal',
     'birthCertStudioModal',
@@ -1679,7 +1682,7 @@ function stayInApp() { document.getElementById('exitConfirmModal')?.classList.re
 function confirmExitApp() { allowRealExit = true; document.getElementById('exitConfirmModal')?.classList.remove('open'); try { history.go(-2); } catch (e) {} setTimeout(() => window.close(), 150); }
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 58;
+const RUNNING_APP_VERSION = 59;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -2881,7 +2884,7 @@ async function rebuildClientShareLink() {
     const selIds = getSelectedPortfolioCaseIds(t);
     if (isCloudConfigured() && pf && pf.gistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=58&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      url = `${base}client.html?v=59&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portal (${selIds.length} मुकदमे एक जगह):</b> क्लाइंट को एक ही लिंक में अपने सभी <b>${selIds.length} चुने हुए मुकदमे</b> (तारीख, धारा, थाना, अपराध सं. व फीस सहित) लाइव दिखेंगे।</div>`;
     } else {
       const items = [];
@@ -2898,7 +2901,7 @@ async function rebuildClientShareLink() {
     const pCnt = getCasePartiesList(t).length;
     if (isCloudConfigured() && t.clientGistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=58&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      url = `${base}client.html?v=59&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>`;
     } else {
       const payload = await buildClientCaseItem(t);
@@ -3042,7 +3045,7 @@ function renderPortfolioManagerList() {
     const validCases = pf.caseIds.map(id => tasks.find(x => x.id === Number(id))).filter(Boolean);
     if (!validCases.length) return '';
     const firstId = validCases[0].id;
-    const liveUrl = pf.gistId ? `${base}client.html?v=58&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
+    const liveUrl = pf.gistId ? `${base}client.html?v=59&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
     return `<div class="item-card today" style="padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
         <b>${escapeHtml(pf.label || validCases[0].person || validCases[0].title)}</b>
@@ -4673,7 +4676,7 @@ async function forceRefreshAppCache() {
       await Promise.all(regs.map(r => r.unregister()));
     }
   } catch (e) {}
-  setTimeout(() => { location.replace(location.pathname + '?v=58&r=' + Date.now()); }, 250);
+  setTimeout(() => { location.replace(location.pathname + '?v=59&r=' + Date.now()); }, 250);
 }
 
 // SELF-HEALING CHAT SHEET UPGRADER (v51 — ZERO DOUBLE-FIRE, 100% VISIBLE USER QUESTIONS + DIRECT MIC!)
@@ -4685,7 +4688,7 @@ function ensureV35ChatSheetDOM() {
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.05rem;">ASR Smart Junior AI <span class="v35-ver-pill">v58</span></div>
+        <div style="font-weight:800; font-size:1.05rem;">ASR Smart Junior AI <span class="v35-ver-pill">v59</span></div>
         <div style="font-size:0.73rem; color:var(--primary); font-weight:700;">Chamber Intelligence • Gemini • Groq • OpenRouter</div>
       </div>
       <div style="display:flex; gap:5px; align-items:center;">
@@ -4747,7 +4750,7 @@ function ensureV35ChatSheetDOM() {
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="किसी क्लाइंट के केस, तारीखें, पैसा या कानूनी सवाल बोलें या लिखें..."></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v58 AI तैयार है — चैंबर डेटाबेस (हिंदी/English) + डायरेक्ट माइक + क्लाउड AI सक्रिय।</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v59 AI तैयार है — चैंबर डेटाबेस (हिंदी/English) + डायरेक्ट माइक + क्लाउड AI सक्रिय।</div>
     </div>
   </div>`;
 
@@ -4945,7 +4948,7 @@ async function runAiQuickSelfTest() {
 
   chatHistory.push({ role: 'user', html: '🧪 Test AI System', plain: 'Test AI System' });
   const report = [
-    `<b>🧪 ASR Smart Junior v58 लाइव जाँच रिपोर्ट:</b>`,
+    `<b>🧪 ASR Smart Junior v59 लाइव जाँच रिपोर्ट:</b>`,
     `• Local Chamber Engine: <b style="color:var(--ok);">✔ सक्रिय (${tasks.length} केस, ${feeLedger.length} फीस खाते, ${expenseLedger.length} एक्सपेंस, ${cashbook.length} कैशबुक)</b>`,
     `• BNS→IPC & BNSS→CrPC One-Way Engine: <b style="color:var(--ok);">✔ सक्रिय (${SECTION_CONVERTER.length} धाराएँ)</b>`,
     `• Google Gemini Key: ${hasG ? `<b style="color:var(--ok);">✔ सेव है (${escapeHtml(getActiveGoogleModel())})</b>` : `<b style="color:var(--danger);">✖ खाली (Settings → AI Key में डालें)</b>`}`,
@@ -4964,7 +4967,7 @@ async function runAiQuickSelfTest() {
   chatHistory.push({ role: 'bot', html: report.join('<br>'), plain: 'AI Self-Test Report' });
   storeSet('sarthi_v3_chat', chatHistory);
   renderChatHistory();
-  if (st) st.textContent = 'जाँच पूर्ण (v58).';
+  if (st) st.textContent = 'जाँच पूर्ण (v59).';
 }
 
 // ==================== 11B. ULTRA-SMOOTH INSTANT JUMP-TO-TOP SEARCH ENGINE (ZERO BUTTON NEEDED!) ====================
@@ -8649,7 +8652,7 @@ function renderChatHistory() {
   if (!box) return;
   if (!Array.isArray(chatHistory)) chatHistory = [];
   if (!chatHistory.length) {
-    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior AI v58</b> तैयार है।<br><br>आप किसी भी क्लाइंट, केस या कानून के बारे में सीधे बोलकर (🎙 माइक दबाएँ) या लिखकर पूछें:<br>• <i>"अनुज के कितने मुकदमे हैं, कौन-कौन सी तारीख लगी है और कितना पैसा आया?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
+    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior AI v59</b> तैयार है।<br><br>आप किसी भी क्लाइंट, केस या कानून के बारे में सीधे बोलकर (🎙 माइक दबाएँ) या लिखकर पूछें:<br>• <i>"अनुज के कितने मुकदमे हैं, कौन-कौन सी तारीख लगी है और कितना पैसा आया?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
     box.scrollTop = 0;
     return;
   }
@@ -8827,7 +8830,7 @@ async function sendChat(audioPart = null, displayLabel = null) {
     const _notFoundNote = (!_smartOffline && _entLeft.length && /(मुकदमे|मुकदमा|केस|डेट|तारीख|पैसा|पैसे|फीस|हिसाब|case|date|money|fee)/i.test(userText))
       ? `<b>🔍 डायरी में "${escapeHtml(_entLeft.join(' '))}" नाम से कोई मुकदमा या खाता प्रविष्टि दर्ज नहीं मिली।</b><br><small style="color:var(--muted);">कृपया नाम की स्पेलिंग जाँचें या पहले डायरी में मुकदमा दर्ज करें। क्लाउड AI के लिए ऊपर 🔑 API Keys जोड़ें।</small>`
       : '';
-    const helpHtml = _smartOffline || _notFoundNote || `<b>✦ ASR Smart Junior v58 (ऑफलाइन चैंबर इंजन):</b><br>आप सीधे ये कुछ भी पूछ या करवा सकते हैं:<br>• <b>डायरी/तारीख:</b> "अधूरी फाइलें दिखाओ", "नए परामर्श लीड", "जीते/डिस्पोज़ केस", "पिछले 7 दिन के केस"<br>• <b>कानूनी रणनीति:</b> "जिरह रणनीति", "जमानत आधार 480/482/483 BNSS", "173(4) BNSS ड्राफ्ट", "138 चेक बाउंस", "डिफ़ॉल्ट बेल 187 BNSS", "63(4) BSA इलेक्ट्रॉनिक साक्ष्य", "UP राजस्व धारा 24/34/116"<br>• <b>तुरंत कार्य:</b> "रामलाल में अगली तारीख 18 कर दो", "रामलाल की हाजिरी माफी लिखो", "5 कच्चा बीघा में कितने हेक्टेयर"<br><br><small style="color:var(--muted);">असीमित Cloud सुपर-AI हेतु Settings → Admin Vault में Google/Groq/OpenRouter Key जोड़ें।</small>`;
+    const helpHtml = _smartOffline || _notFoundNote || `<b>✦ ASR Smart Junior v59 (ऑफलाइन चैंबर इंजन):</b><br>आप सीधे ये कुछ भी पूछ या करवा सकते हैं:<br>• <b>डायरी/तारीख:</b> "अधूरी फाइलें दिखाओ", "नए परामर्श लीड", "जीते/डिस्पोज़ केस", "पिछले 7 दिन के केस"<br>• <b>कानूनी रणनीति:</b> "जिरह रणनीति", "जमानत आधार 480/482/483 BNSS", "173(4) BNSS ड्राफ्ट", "138 चेक बाउंस", "डिफ़ॉल्ट बेल 187 BNSS", "63(4) BSA इलेक्ट्रॉनिक साक्ष्य", "UP राजस्व धारा 24/34/116"<br>• <b>तुरंत कार्य:</b> "रामलाल में अगली तारीख 18 कर दो", "रामलाल की हाजिरी माफी लिखो", "5 कच्चा बीघा में कितने हेक्टेयर"<br><br><small style="color:var(--muted);">असीमित Cloud सुपर-AI हेतु Settings → Admin Vault में Google/Groq/OpenRouter Key जोड़ें।</small>`;
     chatHistory.push({ role: 'bot', html: helpHtml, plain: 'Local Chamber AI Help' });
     storeSet('sarthi_v3_chat', chatHistory);
     renderChatHistory();
@@ -8875,7 +8878,7 @@ async function sendChat(audioPart = null, displayLabel = null) {
     return `[${iso}] TotalIn:₹${mb.totalIn} Out:₹${mb.cbOutSum} | ${dItems}`;
   }).join('\n') || 'None';
 
-  const sysText = `You are "ASR Smart Junior PRO v58" — an ELITE, ULTRA-SHARP Senior Supreme Court, Allahabad High Court & Uttar Pradesh Trial Court Legal Strategist + Chamber Command AI exclusively serving ${getActiveAdvName()} (${getActiveFirmEn()}, ${getActiveChamberAddrEn()}). You deliver razor-sharp, courtroom-ready, zero-fluff answers with exact BNS/BNSS/BSA + IPC/CrPC/IEA sections, exact UP Revenue Code 2006 / MACT / 138 NI Act / 144 BNSS calculations, and 100% accurate case/date/fee figures from the chamber ledger below.
+  const sysText = `You are "ASR Smart Junior PRO v59" — an ELITE, ULTRA-SHARP Senior Supreme Court, Allahabad High Court & Uttar Pradesh Trial Court Legal Strategist + Chamber Command AI exclusively serving ${getActiveAdvName()} (${getActiveFirmEn()}, ${getActiveChamberAddrEn()}). You deliver razor-sharp, courtroom-ready, zero-fluff answers with exact BNS/BNSS/BSA + IPC/CrPC/IEA sections, exact UP Revenue Code 2006 / MACT / 138 NI Act / 144 BNSS calculations, and 100% accurate case/date/fee figures from the chamber ledger below.
 SUPER-INTELLIGENCE STANDARDS:
 • Think like a top 0.1% veteran trial & appellate Senior Advocate — NEVER give vague, generic, textbook or weak answers!
 • For cross-examination queries: provide razor-sharp leading questions exposing FIR delay, Sec. 180 BNSS / 161 CrPC contradictions u/s 148 BSA, medical-ocular mismatch, site plan defects, independent witness absence & Sec. 63(4) BSA electronic defects.
@@ -10085,7 +10088,7 @@ async function buildAssociateInviteUrlAsync(assoc) {
   if (isCloudConfigured() && assoc.gistId) {
     const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
     return {
-      url: `${base}index.html?v=58&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`,
+      url: `${base}index.html?v=59&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`,
       kind: 'cloud'
     };
   }
@@ -10099,7 +10102,7 @@ async function buildAssociateInviteUrlAsync(assoc) {
   const cipherStr = await e2eEncryptObj(licObj, assoc.encKey);
   const licB64 = encodeBase64Utf8(cipherStr);
   return {
-    url: `${base}index.html?v=58&indep=1&c=${encodeURIComponent(assoc.channelId)}#lic=${encodeURIComponent(licB64)}&ak=${encodeURIComponent(assoc.encKey)}`,
+    url: `${base}index.html?v=59&indep=1&c=${encodeURIComponent(assoc.channelId)}#lic=${encodeURIComponent(licB64)}&ak=${encodeURIComponent(assoc.encKey)}`,
     kind: 'instant'
   };
 }
@@ -10267,11 +10270,11 @@ function buildAssociateFilteredPayload(assoc) {
       if (!p.view_files_notes) { delete clone.witnesses; clone.voiceNoteCount = 0; }
       if (p.act_share_portal && t.type === 'court') {
         if (t.clientGistId && t.channelId && t.encKey) {
-          clone.clientShareUrl = `${base}client.html?v=58&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+          clone.clientShareUrl = `${base}client.html?v=59&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
         }
         if (p.act_manage_portfolio && t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
           const pf = clientPortfolios[t.portfolioKey];
-          clone.portfolioShareUrl = `${base}client.html?v=58&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+          clone.portfolioShareUrl = `${base}client.html?v=59&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
         }
       }
       if (!p.view_messages && !p.act_send_notice && !p.act_share_portal) {
@@ -12312,10 +12315,10 @@ function getLivePortalLinkForCase(t, autoOpenParchi = false) {
   const pFlag = autoOpenParchi ? '&parchi=1' : '';
   if (t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
     const pf = clientPortfolios[t.portfolioKey];
-    return `${base}client.html?v=58&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
+    return `${base}client.html?v=59&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
   }
   if (t.clientGistId && t.channelId && t.encKey) {
-    return `${base}client.html?v=58&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
+    return `${base}client.html?v=59&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
   }
   if (t.clientShareUrl) return t.clientShareUrl;
   return '';
@@ -18498,7 +18501,7 @@ Object.assign(FEATURE_HELP_HINDI, {
     title: '👶 पश्चिम उत्तर प्रदेश / उ.प्र. विलंबित जन्म प्रमाण-पत्र — लेटेस्ट गाइडलाइन (2023 संशोधन)',
     what: 'जन्म और मृत्यु रजिस्ट्रीकरण अधिनियम, 1969 की धारा 13(3) में **1 अक्टूबर 2023** से लागू हुए केंद्रीय संशोधन (RBD Amendment Act, 2023) व उत्तर प्रदेश सरकार / CRS पोर्टल के निर्देशों के अनुसार:',
     steps: [
-      '1. 1 वर्ष से अधिक विलंब पर सक्षम अधिकारी (Sec. 13(3) Amended 2023): पहले यह अधिकार प्रथम श्रेणी मजिस्ट्रेट (JMFC) के पास था, किंतु 1 अक्टूबर 2023 के संशोधन के बाद अब यह शक्ति **जिला मजिस्ट्रेट (DM), उपजिलाधिकारी (SDM) या DM द्वारा अधिकृत कार्यपालक मजिस्ट्रेट** में निहित है। पश्चिम उ.प्र. (मुज़फ्फरनगर, जानसठ, सहारनपुर, शामली, मेरठ) में अर्जी **SDM कोर्ट** में दाखिल होती है।',
+      '1. सक्षम न्यायालय (JMFC व SDM दोनों का अनुपालन): मूल RBD Act 1969 की धारा 13(3) के अनुसार 1 वर्ष से अधिक विलंब पर **न्यायिक मजिस्ट्रेट प्रथम श्रेणी (JMFC)** को आदेश की शक्ति थी, जबकि RBD संशोधन अधिनियम 2023 (प्रभावी 01.10.2023) के बाद **DM / SDM / अधिकृत कार्यपालक मजिस्ट्रेट** को शक्ति दी गई। चूँकि कुछ जनपदों/लंबित न्यायिक निर्देशों में JMFC व कुछ में SDM स्तर पर कार्यवाही चलती है, अतः इस स्टूडियो में **JMFC (जानसठ/मुज़फ्फरनगर) व SDM दोनों का 100% विधिक प्रारूप** (सत्यापन, NAC धारा 17, ₹10 स्टाम्प शपथ-पत्र, 2 गवाह शपथ-पत्र व CRS पोर्टल अनुपालन) दिया गया है!',
       '2. केवल नया पंजीकरण: यदि पहले कभी जन्म प्रमाण-पत्र नहीं बना है तभी धारा 13(3) लागू होगी। यदि पहले से बने प्रमाण-पत्र में जन्मतिथि सुधारना हो तो धारा 15 RBD Act लागू होती है।',
       '3. ऑनलाइन CRS पोर्टल अनिवार्य: SDM के लिखित आदेश के बाद ही ग्राम पंचायत सचिव (ग्रामीण) या नगर पालिका/पंचायत EO (नगरीय) द्वारा केवल आधिकारिक भारत सरकार के CRS पोर्टल (dc.crsorgi.gov.in) पर QR-युक्त डिजिटल जन्म प्रमाण-पत्र जारी किया जाता है।'
     ],
@@ -18948,6 +18951,7 @@ function buildCivilSuitPlaintText() {
   const cfTxt = (document.getElementById('csCourtFee')?.value || '').trim() || `₹${estCf.toLocaleString('en-IN')} (उ.प्र. कोर्ट फीस अधिनियम अनुसार)`;
   const inc6C = Boolean(document.getElementById('csInc6C')?.checked);
   const incAff = Boolean(document.getElementById('csIncAffidavit')?.checked);
+  const incSec80 = Boolean(document.getElementById('csIncSec80')?.checked);
   const todayHi = niceHindiFullDate(todayStr(0));
   const adv = getActiveAdvName();
 
@@ -18991,6 +18995,31 @@ function buildCivilSuitPlaintText() {
       subject: 'वाद वास्ते अचल संपत्ति कब्ज़ा पुनर्प्राप्ति एवं क्षतिपूर्ति (अंतर्गत धारा 5 / 6 विनिर्दिष्ट अनुतोष अधिनियम, 1963)',
       corePara: `1. यह कि वादी अनुसूची 'अ' में वर्णित संपत्ति (${prop}) का वैध स्वामी एवं पूर्व कब्ज़ाधारी था।\n2. यह कि प्रतिवादी ने बिना किसी विधिक प्रक्रिया के दिनांक ${niceHindiFullDate(coaDt)} को बलपूर्वक अवैध कब्ज़ा कर वादी को बेदखल कर दिया।${customFacts ? '\n3. विशेष तथ्य: ' + customFacts : ''}`,
       prayer: `(अ) यह कि प्रतिवादी को विवादित संपत्ति से बेदखल कर उसका वास्तविक व भौतिक कब्ज़ा वादी को पुनर्प्राप्त कराया जावे।\n(ब) अवैध कब्ज़ा अवधि का हर्जाना (Mesne Profits) व वाद व्यय प्रतिवादी से दिलाया जावे।`
+    },
+    summary_37: {
+      subject: `त्वरित धन वसूली वाद (SUMMARY SUIT अंतर्गत आदेश 37 सी.पी.सी.) मुबलिग ₹${valAmt.toLocaleString('en-IN')}/-`,
+      corePara: `1. यह कि प्रस्तुत वाद पूर्णतः आदेश 37 नियम 1(2) सी.पी.सी. की परिधि में आता है क्योंकि यह लिखित संविदा / बाउंस चेक / हुंडी (${prop}) पर आधारित निश्चित धनराशि ₹${valAmt.toLocaleString('en-IN')}/- की वसूली का वाद है।\n2. यह कि (आदेश 37 नियम 2(1)(b) का अनिवार्य अभिकथन) प्रस्तुत वाद में कोई ऐसा अनुतोष नहीं माँगा गया है जो आदेश 37 सी.पी.सी. के दायरे से बाहर हो।\n3. यह कि प्रतिवादी द्वारा वैध तकादा के उपरांत भी दिनांक ${niceHindiFullDate(coaDt)} को भुगतान नहीं किया गया।${customFacts ? '\n4. विशेष तथ्य: ' + customFacts : ''}`,
+      prayer: `(अ) यह कि आदेश 37 सी.पी.सी. के अंतर्गत वादी के पक्ष में मूलधन ₹${valAmt.toLocaleString('en-IN')}/- की त्वरित डिक्री पारित की जावे।\n(ब) धारा 34 सी.पी.सी. / धारा 80 NI Act के अधीन ब्याज व वाद व्यय प्रतिवादी से दिलाया जावे।`
+    },
+    mortgage_34: {
+      subject: 'वाद वास्ते बंधक मोचन / पुरोबंध एवं विक्रय (अंतर्गत आदेश 34 सी.पी.सी. व धारा 58–67 संपत्ति अंतरण अधिनियम)',
+      corePara: `1. यह कि अनुसूची 'अ' में वर्णित अचल संपत्ति (${prop}) का पंजीकृत बंधक विलेख (Mortgage Deed) पक्षकारों के मध्य निष्पादित हुआ था।\n2. यह कि निर्धारित अवधि पूर्ण होने व दिनांक ${niceHindiFullDate(coaDt)} को अंतिम नोटिस के उपरांत भी बंधक राशि/मोचन का निस्तारण नहीं हुआ।${customFacts ? '\n3. विशेष तथ्य: ' + customFacts : ''}`,
+      prayer: `(अ) यह कि आदेश 34 सी.पी.सी. के अंतर्गत प्रारंभिक डिक्री पारित कर लेखा-जोखा निर्धारित किया जावे तथा अनुपालन न होने पर अंतिम डिक्री द्वारा मोचन / विक्रय आदेशित किया जावे।\n(ब) वाद व्यय व ब्याज दिलाया जावे।`
+    },
+    easement: {
+      subject: 'वाद वास्ते सुखाधिकार (रास्ता / प्रकाश / वायु / जल निकासी) की घोषणा एवं स्थायी निषेधाज्ञा (भारतीय सुखाधिकार अधिनियम, 1882)',
+      corePara: `1. यह कि वादी पिछले 20 वर्षों से अधिक अवधि से शांतिपूर्ण, निरंतर एवं अधिकारपूर्वक अनुसूची 'अ' की संपत्ति (${prop}) से जुड़े मार्ग/प्रकाश/जल निकासी के सुखाधिकार (Easement of Prescription / Necessity — धारा 13 व 15) का उपयोग कर रहा है।\n2. यह कि प्रतिवादी ने दिनांक ${niceHindiFullDate(coaDt)} को उक्त रास्ता/नाली अवरुद्ध करने का अवैध प्रयास किया है।${customFacts ? '\n3. विशेष तथ्य: ' + customFacts : ''}`,
+      prayer: `(अ) यह कि वादी के सुखाधिकार की घोषणा करते हुए प्रतिवादी को स्थायी व आज्ञापक निषेधाज्ञा (Mandatory & Permanent Injunction) द्वारा अवरोध हटाने व भविष्य में बाधा न डालने हेतु निर्देशित किया जावे।\n(ब) वाद व्यय दिलाया जावे।`
+    },
+    damages_tort: {
+      subject: `वाद वास्ते क्षतिपूर्ति / मानहानि हर्जाना मुबलिग ₹${valAmt.toLocaleString('en-IN')}/- (Law of Torts)`,
+      corePara: `1. यह कि वादी समाज में एक प्रतिष्ठित, शांतिप्रिय एवं कानून का पालन करने वाला नागरिक है।\n2. यह कि प्रतिवादी ने दिनांक ${niceHindiFullDate(coaDt)} को दुर्भावनापूर्वक असत्य कथन/अवैध कृत्य (${prop}) कर वादी की प्रतिष्ठा एवं आर्थिक हितों को गंभीर क्षति पहुँचाई।${customFacts ? '\n3. विशेष तथ्य: ' + customFacts : ''}`,
+      prayer: `(अ) यह कि वादी को हुई मानहानि व आर्थिक क्षति के एवज में ₹${valAmt.toLocaleString('en-IN')}/- की क्षतिपूर्ति डिक्री प्रतिवादी के विरुद्ध पारित की जावे।\n(ब) वाद व्यय व ब्याज दिलाया जावे।`
+    },
+    succession_372: {
+      subject: 'प्रार्थना पत्र वास्ते उत्तराधिकार प्रमाण-पत्र (Succession Certificate — अंतर्गत धारा 372 भारतीय उत्तराधिकार अधिनियम, 1925)',
+      corePara: `1. यह कि मृतक इस माननीय न्यायालय के स्थानीय क्षेत्राधिकार में स्थायी रूप से निवास करते थे तथा बिना किसी वसीयत (Intestate) के उनका स्वर्गवास दिनांक ${niceHindiFullDate(coaDt)} को हो गया।\n2. यह कि वादी/प्रार्थी मृतक का विधिक प्रथम श्रेणी उत्तराधिकारी है तथा अनुसूची में वर्णित चल संपत्ति / बैंक जमा / प्रतिभूति (${prop}, कुल मूल्य ₹${valAmt.toLocaleString('en-IN')}/-) प्राप्त करने का पूर्ण अधिकारी है।\n3. यह कि धारा 372(1) के समस्त विवरण — मृत्यु का समय व स्थान, निकटतम नातेदारों की सूची एवं कोई विधिक बाधा न होने की पुष्टि — इस याचिका में वर्णित हैं।${customFacts ? '\n4. विशेष तथ्य: ' + customFacts : ''}`,
+      prayer: `(अ) यह कि आम सूचना (Publication) के उपरांत प्रार्थी के पक्ष में अनुसूची में वर्णित ऋणों व प्रतिभूतियों (₹${valAmt.toLocaleString('en-IN')}/-) की वसूली हेतु धारा 372 भारतीय उत्तराधिकार अधिनियम के अधीन उत्तराधिकार प्रमाण-पत्र (Succession Certificate) निर्गत करने की कृपा करें।`
     }
   };
 
@@ -19079,7 +19108,18 @@ ${adv} (${getActiveFirmHi()})
 सत्यापन (VERIFICATION — Order VI Rule 15(1)–(3) CPC):
 मैं वादी सत्यापित करता/करती हूँ कि उपरोक्त वाद-पत्र के पैरा 1 से 3 के तथ्य मेरे निजी ज्ञान से सत्य हैं तथा पैरा 4 से 7 के तथ्य प्राप्त विधिक परामर्श के आधार पर सत्य व सही विश्वास किए जाते हैं। इसमें कुछ भी छिपाया नहीं गया है।
 स्थान: जानसठ / मुज़फ्फरनगर | दिनांक: ${todayHi}
-                                                     हस्ताक्षर वादी${affidavitBlock}${stay6CBlock}`;
+                                                     हस्ताक्षर वादी${affidavitBlock}${stay6CBlock}${incSec80 ? `
+
+========================================================================
+प्रार्थना पत्र अंतर्गत धारा 80(2) सी.पी.सी. (2 माह पूर्व नोटिस से तात्कालिक छूट)
+========================================================================
+न्यायालय श्रीमान ${court}
+${suitNo}
+विषय: धारा 80(2) सी.पी.सी. के अधीन 2 माह के पूर्व नोटिस से छूट प्रदान करने की प्रार्थना।
+महोदय,
+1. यह कि विवादित संपत्ति पर तत्काल अपूरणीय क्षति की आशंका के कारण तात्कालिक अंतरिम अनुतोष (Urgent & Immediate Relief) आवश्यक है तथा 2 माह की प्रतीक्षा करने पर प्रस्तुत वाद निष्फल (Infructuous) हो जाएगा।
+2. प्रार्थना: अतः धारा 80(2) सी.पी.सी. के अंतर्गत 2 माह के नोटिस से छूट देकर वाद संस्थित करने की अनुमति प्रदान की जावे।
+दिनांक: ${todayHi}             प्रार्थी / वादी द्वारा अधिवक्ता: ${adv}` : ''}`;
 }
 
 // ==================== 28D. STUDIO 2: 65B IEA & 63(4) BSA CERTIFICATE + REAL WEBCRYPTO SHA-256 GENERATOR ====================
@@ -19329,10 +19369,18 @@ function buildBirthCertPacketText() {
 
   const dobStr = dob ? `${niceHindiFullDate(dob)} (${niceDate(dob)})` : '[जन्म तिथि भरें]';
 
+  const isJmfc = /न्यायिक मजिस्ट्रेट|JMFC|मुख्य न्यायिक/i.test(auth);
+  const forumRuleNote = isJmfc
+    ? 'अंतर्गत धारा 13(3) जन्म एवं मृत्यु रजिस्ट्रीकरण अधिनियम, 1969 सपठित उ.प्र. जन्म-मृत्यु रजिस्ट्रीकरण नियमावली (न्यायिक मजिस्ट्रेट प्रथम श्रेणी — विलंबित जन्म पंजीकरण आदेश हेतु)'
+    : 'अंतर्गत धारा 13(3) जन्म एवं मृत्यु रजिस्ट्रीकरण अधिनियम, 1969 (यथासंशोधित अधिनियम, 2023 — SDM / कार्यपालक मजिस्ट्रेट आदेश हेतु)';
+  const inquiryLine = isJmfc
+    ? '6. यह कि माननीय न्यायालय को धारा 13(3) के अधीन जन्म की सत्यता का सत्यापन (Verification of correctness of birth) कर संबंधित रजिस्ट्रार व थाने/स्थानीय प्राधिकारी से आख्या मँगवाकर पंजीकरण आदेश पारित करने का पूर्ण विधिक क्षेत्राधिकार प्राप्त है। प्रार्थी निर्धारित न्यायशुल्क एवं विलंब शुल्क जमा करने को तत्पर है।'
+    : '${inquiryLine}';
+
   out.textContent = `${auth}
 
 प्रकीर्ण वाद संख्या _________ सन् 2026
-अंतर्गत धारा 13(3) जन्म एवं मृत्यु रजिस्ट्रीकरण अधिनियम, 1969 (यथासंशोधित अधिनियम, 2023)
+${forumRuleNote}
 
 प्रार्थी: ${applicant}
 निवासी: ${addr}
@@ -19387,6 +19435,738 @@ initV54LegalHubAndInstallUi = function() {
   renderChamberFinancialGraphs();
   renderTopRemindersDesk();
 };
+
+
+// ============================================================================
+// 29. v59 MASTER ENGINES: REVENUE SUIT STUDIO • UPRC & HSA INHERITANCE • OVERRULE CHECKER • CIRCULARS & LIVE SYNC
+// ============================================================================
+const VERIFIED_JUDGMENTS_DB = [["Asian Resurfacing of Road Agency Pvt. Ltd. v. CBI", "(2018) 16 SCC 299", "6 माह में स्टे (Stay) स्वतः समाप्त होना", "overruled", "2018 के फैसले में कहा गया था कि ट्रायल पर लगा अंतरिम स्टे 6 माह बाद अपने आप खत्म हो जाएगा।", "⛔ OVERRULED BY: High Court Bar Association, Allahabad v. State of U.P. (2024) 6 SCC 267 (5-Judge Constitution Bench SC) — अब कोई भी अंतरिम स्टे 6 माह बाद स्वतः समाप्त नहीं होता!", "High Court Bar Association Allahabad State of UP 2024 Asian Resurfacing overruled"], ["Shafhi Mohammad v. State of Himachal Pradesh", "(2018) 2 SCC 801", "65B इलेक्ट्रॉनिक साक्ष्य प्रमाण-पत्र छूट", "overruled", "2018 में 2-जज बेंच ने कहा था कि डिवाइस हाथ में न होने पर 65B(4) प्रमाण-पत्र से छूट मिल सकती है।", "⛔ OVERRULED BY: Arjun Panditrao Khotkar v. Kailash Kushanrao Gorantyal (2020) 7 SCC 1 (3-Judge SC) — द्वितीयक इलेक्ट्रॉनिक साक्ष्य के लिए 65B(4) / 63(4) BSA प्रमाण-पत्र पूर्णतः अनिवार्य है!", "Arjun Panditrao Khotkar Shafhi Mohammad overruled 65B"], ["Prakash v. Phulavati", "(2016) 2 SCC 36", "हिंदू उत्तराधिकार (पुत्री का पैतृक हिस्सा — पिता का 2005 में जीवित होना)", "overruled", "2016 में कहा गया था कि पुत्री को पैतृक संपत्ति में हिस्सा तभी मिलेगा जब पिता 09.09.2005 को जीवित हों।", "⛔ OVERRULED BY: Vineeta Sharma v. Rakesh Sharma (2020) 9 SCC 1 (3-Judge SC) — पुत्री को जन्म से ही कॉपार्सनरी अधिकार है, चाहे पिता 2005 से पहले ही स्वर्गवासी हो गए हों!", "Vineeta Sharma Rakesh Sharma 2020 Prakash Phulavati overruled"], ["S.R. Batra v. Taruna Batra", "(2007) 3 SCC 169", "घरेलू हिंसा (DV Act) — साझा गृहस्थी (Shared Household)", "overruled", "2007 में कहा गया था कि सास-ससुर के नाम वाले मकान को पत्नी \"Shared Household\" नहीं मान सकती।", "⛔ OVERRULED BY: Satish Chander Ahuja v. Sneha Ahuja (2021) 1 SCC 414 (3-Judge SC) — सास-ससुर का मकान जहाँ पत्नी विवाह के बाद रही हो, धारा 2(s) के तहत Shared Household हो सकता है!", "Satish Chander Ahuja Sneha Ahuja 2020 SR Batra overruled"], ["Sadanandan Bhadran v. Madhavan Sunil Kumar", "(1998) 6 SCC 514", "धारा 138 NI Act — चेक की पुनः प्रस्तुति (Re-presentation)", "overruled", "1998 में कहा गया था कि एक बार बाउंस पर नोटिस देने के बाद चेक दुबारा बैंक में लगाकर नया Cause of Action नहीं बन सकता।", "⛔ OVERRULED BY: MSR Leathers v. S. Palaniappan (2013) 1 SCC 177 (3-Judge SC) — चेक की 3 माह वैधता के भीतर जितनी बार चाहें बैंक में लगाकर नया 138 चक्र शुरू किया जा सकता है!", "MSR Leathers Palaniappan 2013 Sadanandan Bhadran overruled"], ["Dashrath Rupsingh Rathod v. State of Maharashtra", "(2014) 9 SCC 129", "धारा 138 NI Act — चेक बाउंस केस का क्षेत्रीय क्षेत्राधिकार", "overruled", "2014 में कहा गया था कि केस वहीं चलेगा जहाँ अभियुक्त (Drawer) का बैंक खाता है।", "⛔ SUPERSEDED BY STATUTE: NI (Amendment) Act, 2015 (Sec. 142(2)) — अब परिवाद वहीं चलेगा जहाँ परिवादी (Payee/Holder) का बैंक खाता स्थित है (Bridgestone India v. Inderpal Singh SC 2016)!", "Bridgestone India Inderpal Singh 142(2) Dashrath Rupsingh Rathod"], ["Mohan Lal v. State of Punjab", "(2018) 17 SCC 627", "NDPS Act — क्या सूचनादाता (Informant) स्वयं विवेचक (IO) हो सकता है?", "overruled", "2018 में कहा गया था कि यदि Informant स्वयं IO हो तो पूरा NDPS ट्रायल स्वतः दूषित होकर अभियुक्त बरी होगा।", "⛔ OVERRULED BY: Mukesh Singh v. State (Narcotic Branch of Delhi) (2020) 10 SCC 120 (5-Judge Constitution Bench SC) — केवल Informant के IO होने मात्र से ट्रायल स्वतः अमान्य नहीं होता; पक्षपात (Bias) साबित करना होगा!", "Mukesh Singh State 2020 Mohan Lal overruled NDPS"], ["E. Micheal Raj v. Intelligence Officer, NCB", "(2008) 5 SCC 161", "NDPS Act — केवल शुद्ध ड्रग मात्रा बनाम पूरा मिश्रण भार", "overruled", "2008 में कहा गया था कि NDPS में केवल शुद्ध मादक अंश (Pure Drug Content) का भार गिना जाएगा, मिलावट नहीं।", "⛔ OVERRULED BY: Hira Singh v. Union of India (2020) 20 SCC 272 (3-Judge SC) — अब पूरे मिश्रण (Neutral Substance सहित) का कुल भार Small/Commercial तय करने में गिना जाएगा!", "Hira Singh Union of India 2020 Micheal Raj overruled NDPS"], ["Kanhaiyalal v. Union of India / Raj Kumar Karwal", "(2008) 4 SCC 668", "NDPS धारा 67 के समक्ष संस्वीकृति (Confession to NCB Officer)", "overruled", "पूर्व में NCB अधिकारियों को पुलिस अधिकारी न मानकर धारा 67 के बयान को संस्वीकृति के रूप में ग्राह्य माना जाता था।", "⛔ OVERRULED BY: Tofan Singh v. State of Tamil Nadu (2021) 4 SCC 1 (3-Judge SC) — NDPS धारा 53 अधिकारी पुलिस अधिकारी हैं; धारा 67 में दिया गया संस्वीकृति बयान साक्ष्य में पूर्णतः अग्राह्य है!", "Tofan Singh State of Tamil Nadu 2020 Kanhaiyalal overruled"], ["Rajesh v. Rajbir Singh", "(2013) 9 SCC 54", "MACT — कंसोर्टियम ₹1 लाख व अंत्येष्टि ₹25,000", "overruled", "2013 में कंसोर्टियम ₹1,00,000 व अंत्येष्टि ₹25,000 तय किया गया था।", "⛔ OVERRULED BY: National Insurance Co. v. Pranay Sethi (2017) 16 SCC 680 (5-Judge Constitution Bench SC) — 2017 आधार ₹40,000 / ₹15,000 / ₹15,000 + हर 3 वर्ष में +10% वृद्धि लागू!", "National Insurance Pranay Sethi 2017 Rajesh Rajbir overruled"], ["Salauddin Abdulsamad Shaikh v. State of Maharashtra", "(1996) 1 SCC 667", "अग्रिम जमानत (438 CrPC / 482 BNSS) की सीमित अवधि", "overruled", "1996 में कहा गया था कि अग्रिम जमानत केवल सीमित अवधि तक रहनी चाहिए।", "⛔ OVERRULED BY: Sushila Aggarwal v. State (NCT of Delhi) (2020) 5 SCC 1 (5-Judge Constitution Bench SC) — अग्रिम जमानत सामान्यतः ट्रायल समाप्त होने तक जारी रह सकती है, स्वतः समयावधि सीमित नहीं!", "Sushila Aggarwal State NCT Delhi 2020 Salauddin overruled"], ["State (NCT of Delhi) v. Navjot Sandhu (Afsan Guru)", "(2005) 11 SCC 600", "इलेक्ट्रॉनिक साक्ष्य बिना 65B के धारा 63/65 में ग्राह्य", "overruled", "2005 में कहा गया था कि 65B के बिना भी इलेक्ट्रॉनिक साक्ष्य द्वितीयक साक्ष्य के रूप में पेश हो सकता है।", "⛔ OVERRULED BY: Anvar P.V. v. P.K. Basheer (2014) 10 SCC 473 एवं Arjun Panditrao Khotkar (2020) 7 SCC 1 — 65B एक पूर्ण संहिता (Complete Code) है!", "Anvar PV PK Basheer 2014 Navjot Sandhu overruled 65B"], ["Sowmithri Vishnu v. Union of India / Yusuf Abdul Aziz", "(1985) Supp SCC 137", "धारा 497 IPC — जारकर्म (Adultery) की संवैधानिकता", "overruled", "पूर्व निर्णयों में धारा 497 IPC (जारकर्म अपराध) को संवैधानिक ठहराया गया था।", "⛔ OVERRULED BY: Joseph Shine v. Union of India (2019) 3 SCC 39 (5-Judge Constitution Bench SC) — धारा 497 असंवैधानिक घोषित और BNS 2023 से पूर्णतः समाप्त!", "Joseph Shine Union of India 2018 497 IPC overruled"], ["Suresh Kumar Koushal v. Naz Foundation", "(2014) 1 SCC 1", "धारा 377 IPC — वयस्कों के सहमति से संबंध", "overruled", "2013 में धारा 377 IPC की संवैधानिकता बरकरार रखी गई थी।", "⛔ OVERRULED BY: Navtej Singh Johar v. Union of India (2018) 10 SCC 1 (5-Judge SC) — वयस्कों के निजी सहमति संबंध अपराध नहीं; BNS 2023 में 377 पूर्णतः निरस्त।", "Navtej Singh Johar Union of India 2018 377 overruled"], ["M.P. Sharma (1954) & Kharak Singh (1963)", "AIR 1954 SC 300", "निजता का मौलिक अधिकार (Right to Privacy)", "overruled", "पूर्व में निजता को अनुच्छेद 21 के तहत मौलिक अधिकार नहीं माना गया था।", "⛔ OVERRULED BY: Justice K.S. Puttaswamy v. Union of India (2017) 10 SCC 1 (9-Judge Constitution Bench SC) — निजता अनुच्छेद 21 का मूल मौलिक अधिकार है।", "KS Puttaswamy Union of India 2017 privacy 9 judge"], ["A.R. Antulay / P. Ramachandra Rao (Trial Delay)", "(2002) 4 SCC 578", "आपराधिक ट्रायल स्वतः बंद होने की समय-सीमा (Common Cause)", "good", "Common Cause (1996) व Raj Deo Sharma (1998) में ट्रायल स्वतः बंद करने के निर्देश को 7-जज पीठ ने निरस्त किया।", "✅ GOOD LAW (7-Judge Constitution Bench): P. Ramachandra Rao v. State of Karnataka (2002) आज भी मान्य है — न्यायालय स्वतः समय-सीमा तय कर ट्रायल बंद नहीं कर सकती।", "P Ramachandra Rao State of Karnataka 2002 7 judge"], ["Lalita Kumari v. Govt. of U.P.", "(2014) 2 SCC 1", "संज्ञेय अपराध में अनिवार्य FIR पंजीकरण (154 CrPC / 173 BNSS)", "modified", "5-जज संविधान पीठ ने संज्ञेय अपराध की सूचना पर अनिवार्य FIR का नियम दिया व सीमित श्रेणियों में 7-15 दिन प्रारंभिक जाँच की अनुमति दी।", "⚠ GOOD LAW — NOW READ WITH Sec. 173(3) BNSS 2023: 1 जुलाई 2024 से 3–7 वर्ष सज़ा वाले अपराधों में DSP अनुमति से 14 दिन की वैधानिक प्रारंभिक जाँच (Preliminary Enquiry) संहिताबद्ध है।", "Lalita Kumari Government of UP 2014 mandatory FIR"], ["Arnesh Kumar v. State of Bihar", "(2014) 8 SCC 273", "7 वर्ष तक सज़ा में बिना 41A / 35(3) BNSS नोटिस गिरफ्तारी वर्जित", "good", "498A सहित 7 वर्ष तक सज़ा वाले हर अपराध में गिरफ्तारी से पहले 41A CrPC / 35(3) BNSS नोटिस व चेकलिस्ट अनिवार्य।", "✅ GOOD LAW (पुनः पुष्ट): Satender Kumar Antil (2022) व Md. Asfak Alam (2023) में सुप्रीम कोर्ट ने Arnesh Kumar का कठोर अनुपालन अनिवार्य दोहराया है।", "Arnesh Kumar State of Bihar 2014 41A arrest"], ["Satender Kumar Antil v. CBI", "(2022) 10 SCC 51", "चार्जशीट के बाद समन पर जमानत व अनावश्यक गिरफ्तारी पर रोक", "good", "विवेचना में सहयोग करने वाले बिना-गिरफ्तार अभियुक्त को चार्जशीट के बाद जेल भेजने से रोकने के व्यापक दिशा-निर्देश।", "✅ GOOD LAW: वर्तमान में ट्रायल कोर्ट व हाईकोर्ट में जमानत का सबसे शक्तिशाली व सक्रिय बाध्यकारी निर्णय।", "Satender Kumar Antil CBI 2022 bail guidelines"], ["Arjun Panditrao Khotkar v. Kailash Kushanrao Gorantyal", "(2020) 7 SCC 1", "धारा 65B(4) IEA / 63(4) BSA इलेक्ट्रॉनिक साक्ष्य प्रमाण-पत्र", "good", "3-जज पीठ ने द्वितीयक इलेक्ट्रॉनिक साक्ष्य के लिए प्रमाण-पत्र को अनिवार्य ठहराया व मूल डिवाइस पेश होने पर छूट स्पष्ट की।", "✅ GOOD LAW: आज भी पूर्णतः मान्य और BSA 2023 की धारा 63(4) व अनुसूची में संहिताबद्ध।", "Arjun Panditrao Khotkar 2020 7 SCC 1"], ["National Insurance Co. v. Pranay Sethi", "(2017) 16 SCC 680", "MACT — Future Prospects व 3-वर्षीय 10% पारंपरिक मद वृद्धि", "good", "5-जज संविधान पीठ द्वारा MACT मुआवज़े के सर्वमान्य मानक तय किए गए।", "✅ GOOD LAW (5-Judge Binding Precedent): पूरे भारत में प्रत्येक MACT ट्रिब्यूनल पर बाध्यकारी।", "National Insurance Co Pranay Sethi 2017 16 SCC 680"], ["Sarla Verma v. Delhi Transport Corporation", "(2009) 6 SCC 121", "MACT — आयु गुणक (Multiplier) व निजी व्यय कटौती तालिका", "good", "आयु के अनुसार गुणक (18 से 5) व आश्रितों के अनुसार 1/2, 1/3, 1/4, 1/5 कटौती का मूल सिद्धांत।", "✅ GOOD LAW: Pranay Sethi (2017) संविधान पीठ द्वारा अनुमोदित एवं पूर्णतः मान्य।", "Sarla Verma Delhi Transport Corporation 2009"], ["Magma General Insurance v. Nanu Ram & Satinder Kaur", "(2018) 18 SCC 130 / (2021) 11 SCC 780", "MACT — Spousal, Parental व Filial कंसोर्टियम", "good", "प्रत्येक आश्रित (पत्नी, संतान, माता-पिता) को अलग-अलग कंसोर्टियम; अलग से Love & Affection नहीं।", "✅ GOOD LAW: आज भी प्रत्येक MACT अवार्ड में बाध्यकारी रूप से लागू।", "United India Insurance Satinder Kaur 2020 Magma General"], ["R. Valli v. Tamil Nadu State Transport Corp.", "(2022) 5 SCC 107", "MACT — Split Multiplier निषिद्ध", "good", "सेवानिवृत्ति के करीब होने पर भी Split Multiplier नहीं लगाया जा सकता — केवल मृत्यु के समय की आयु से पूर्ण गुणक लगेगा।", "✅ GOOD LAW: बीमा कंपनियों के Split Multiplier तर्क को खारिज करने वाला नवीनतम मान्य निर्णय।", "R Valli Tamil Nadu State Transport 2022 split multiplier"], ["Rajnesh v. Neha", "(2021) 2 SCC 324", "भरण-पोषण (125 CrPC / 144 BNSS) — आवेदन तिथि व आय शपथ-पत्र", "good", "सभी भरण-पोषण मामलों में आवेदन तिथि से देयता, दोनों पक्षों का Affidavit of Assets & Liabilities और ओवरलैपिंग आदेशों का समायोजन।", "✅ GOOD LAW: देश के हर फैमिली कोर्ट व मजिस्ट्रेट पर बाध्यकारी मुख्य निर्णय।", "Rajnesh v Neha 2020 maintenance guidelines Supreme Court"], ["Vineeta Sharma v. Rakesh Sharma", "(2020) 9 SCC 1", "हिंदू उत्तराधिकार (संशोधन 2005) — पुत्री को जन्मसिद्ध समान कॉपार्सनरी अधिकार", "good", "3-जज पीठ ने तय किया कि पुत्री को जन्म से ही पुत्र के बराबर पैतृक अधिकार है, भले ही पिता 2005 से पहले स्वर्गवासी हो गए हों।", "✅ GOOD LAW (3-Judge SC): सिविल/आबादी/गैर-कृषि पैतृक संपत्ति में पूर्णतः मान्य (नोट: उ.प्र. कृषि भूमि पर UPRC 2006 के विशेष प्रावधान लागू होते हैं)।", "Vineeta Sharma Rakesh Sharma 2020 9 SCC 1"], ["Priyanka Srivastava v. State of U.P.", "(2015) 6 SCC 287", "156(3) CrPC / 175(3) BNSS — पूर्व 154(1)/(3) आवेदन व शपथ-पत्र अनिवार्य", "good", "मजिस्ट्रेट से FIR आदेश माँगने से पहले थाने व SP को सूचना तथा समर्थित शपथ-पत्र दाखिल करना अनिवार्य।", "✅ GOOD LAW: अब BNSS 2023 की धारा 175(3) में सीधे कानून के रूप में शामिल कर लिया गया है।", "Priyanka Srivastava State of UP 2015 156(3) affidavit"], ["State of Haryana v. Bhajan Lal", "1992 Supp (1) SCC 335", "482 CrPC / 528 BNSS — FIR व चार्जशीट क्वैशिंग के 7 आधार", "good", "हाईकोर्ट द्वारा FIR या आपराधिक कार्यवाही निरस्त (Quash) करने के 7 प्रसिद्ध मानक आधार।", "✅ GOOD LAW: इलाहाबाद हाईकोर्ट व सुप्रीम कोर्ट में आज भी क्वैशिंग का आधार स्तंभ।", "State of Haryana Bhajan Lal 1992 482 quashing"], ["Hardeep Singh v. State of Punjab", "(2014) 3 SCC 92", "धारा 319 CrPC / 358 BNSS — अतिरिक्त अभियुक्त तलब करने का स्तर", "good", "5-जज संविधान पीठ: 319 में समन के लिए \"प्रथम दृष्टया से अधिक मजबूत साक्ष्य\" आवश्यक है; केवल मुख्य परीक्षा के आधार पर भी तलब संभव।", "✅ GOOD LAW (5-Judge Constitution Bench): आज भी 358 BNSS के लिए पूर्णतः मान्य।", "Hardeep Singh State of Punjab 2014 319 CrPC"], ["Gian Singh (2012) & State of M.P. v. Laxmi Narayan (2019)", "(2012) 10 SCC 303 / (2019) 5 SCC 688", "गैर-शमनीय अपराधों में समझौते पर 482/528 क्वैशिंग", "good", "पारिवारिक/दीवानी/व्यावसायिक विवादों में समझौते पर क्वैशिंग संभव; हत्या, बलात्कार, POCSO जैसे जघन्य अपराधों में नहीं।", "✅ GOOD LAW: हाईकोर्ट में समझौते के आधार पर मुकदमा खत्म कराने के मुख्य बाध्यकारी निर्णय।", "State of MP Laxmi Narayan 2019 Gian Singh quashing compromise"], ["ED v. Kapil Wadhawan", "(2023) SCC OnLine SC 972", "डिफ़ॉल्ट बेल (167(2) CrPC / 187(3) BNSS) — रिमांड दिन की गणना", "good", "3-जज पीठ ने तय किया कि 60/90 दिन की गणना में प्रथम न्यायिक रिमांड का दिन (Day of Remand) शामिल किया जाएगा।", "✅ GOOD LAW (3-Judge SC): Chaganti Satyanarayana विवाद समाप्त कर स्पष्ट नियम स्थापित।", "Enforcement Directorate Kapil Wadhawan 2023 default bail remand day"], ["Rakesh Kumar Paul v. State of Assam", "(2017) 15 SCC 67", "डिफ़ॉल्ट बेल — 10 वर्ष तक सज़ा (जैसे \"up to 10 years\") में 60 दिन", "good", "3-जज पीठ: जहाँ न्यूनतम 10 वर्ष न होकर \"10 वर्ष तक\" सज़ा हो, वहाँ डिफ़ॉल्ट बेल की अवधि 60 दिन है (90 दिन नहीं)।", "✅ GOOD LAW: क्रिमिनल ट्रायल में डिफ़ॉल्ट बेल का अत्यंत प्रभावी हथियार।", "Rakesh Kumar Paul State of Assam 2017 60 days default bail"], ["MSR Leathers v. S. Palaniappan", "(2013) 1 SCC 177", "138 NI Act — चेक की वैधता के भीतर पुनः प्रस्तुति वैध", "good", "3-जज पीठ: चेक की 3-माह वैधता में दुबारा बैंक में लगाकर नया मेमो व नया 30-दिन नोटिस चक्र पूरी तरह वैध।", "✅ GOOD LAW: Sadanandan Bhadran (1998) को ओवररूल कर स्थापित मान्य सिद्धांत।", "MSR Leathers S Palaniappan 2013 1 SCC 177"], ["Econ Antri Ltd. v. Rom Industries & Yogendra Pratap Singh", "(2014) 11 SCC 769 / (2014) 10 SCC 713", "138 NI Act — 15 दिन गणना व समय-पूर्व परिवाद अवैध", "good", "15 दिन पूरे होने से पहले (16वें दिन से पूर्व) दाखिल परिवाद अमान्य (Premature); 1 माह गणना में 16वाँ दिन छोड़ा जाएगा।", "✅ GOOD LAW (3-Judge SC): 138 NI Act की समय-सीमा पर सर्वोच्च मान्य कानून।", "Yogendra Pratap Singh Savitri Pandey 2014 premature complaint 138"], ["SCG Contracts India Pvt. Ltd. v. K.S. Chamankar", "(2019) 12 SCC 210", "कमर्शियल वाद में जवाबदावा (WS) हेतु 120 दिन कठोर सीमा", "good", "Commercial Courts Act में 120 दिन के बाद लिखित कथन दाखिल करने का अधिकार समाप्त — कोई देरी क्षमा नहीं।", "✅ GOOD LAW: कमर्शियल कोर्ट में आज भी कठोरता से लागू।", "SCG Contracts Chamankar 2019 120 days mandatory"], ["New India Assurance v. Hilli Multipurpose Cold Storage", "(2020) 5 SCC 757", "उपभोक्ता आयोग में लिखित कथन हेतु 45 दिन कठोर सीमा", "good", "5-जज संविधान पीठ: उपभोक्ता मामले में नोटिस से 30+15 = 45 दिन के बाद लिखित कथन स्वीकार नहीं हो सकता।", "✅ GOOD LAW (5-Judge Constitution Bench): CPA 2019 में पूर्णतः बाध्यकारी।", "Hilli Multipurpose Cold Storage 2020 5 judge 45 days"], ["Amardeep Singh v. Harveen Kaur", "(2017) 8 SCC 746", "HMA धारा 13B(2) — 6 माह प्रतीक्षा अवधि (Cooling-off) की माफी", "good", "13B(2) की 6 माह की अवधि निर्देशात्मक है; 18 माह से अलग रह रहे व समझौता कर चुके दंपत्ति में फैमिली कोर्ट इसे माफ कर सकती है।", "✅ GOOD LAW: Shilpa Sailesh (2023) संविधान पीठ द्वारा भी अनुमोदित।", "Amardeep Singh Harveen Kaur 2017 13B waiver"], ["Jarnail Singh v. State of Haryana", "(2013) 7 SCC 263", "POCSO / JJ Act — आयु निर्धारण की वरीयता (स्कूल → जन्म प्रमाण-पत्र → मेडिकल)", "good", "पीड़िता की आयु भी JJ Act के समान नियम (Sec. 94) से ही तय होगी — मैट्रिक/स्कूल प्रमाण-पत्र को सर्वोच्च प्राथमिकता।", "✅ GOOD LAW: POCSO ट्रायल में आयु विवाद पर प्रमुख मान्य निर्णय।", "Jarnail Singh State of Haryana 2013 age determination POCSO"], ["Yusuf @ Asif v. State (2023) & Simarnjit Singh v. State of Punjab (2023)", "2023 SCC OnLine SC 1328", "NDPS धारा 52A — मजिस्ट्रेट के समक्ष अनिवार्य सैंपलिंग", "good", "मौके पर ही बिना मजिस्ट्रेट की उपस्थिति के लिया गया NDPS सैंपल व इन्वेंटरी धारा 52A का उल्लंघन है, जिससे प्राथमिक साक्ष्य दूषित होता है।", "✅ GOOD LAW: NDPS जमानत व दोषमुक्ति के लिए अत्यंत प्रभावी नवीनतम निर्णय।", "Yusuf Asif State 2023 Section 52A NDPS sampling"], ["Rishipal Singh v. State of U.P. (Allahabad High Court)", "2022 SCC OnLine All 829", "उ.प्र. राजस्व संहिता धारा 67 — ग्राम सभा बेदखली प्रक्रिया व पैमाइश", "good", "इलाहाबाद उच्च न्यायालय ने धारा 67 UPRC में बिना समुचित पैमाइश, लेखपाल बयान, जिरह अवसर व कारणयुक्त आदेश के बेदखली व हर्जाना आदेश अवैध ठहराया।", "✅ GOOD LAW (Allahabad HC): उ.प्र. की हर तहसील कोर्ट में धारा 67 आपत्ति व अपील का मुख्य आधार।", "Rishipal Singh State of UP Section 67 UP Revenue Code Allahabad"], ["Gulabchand Upadhyay v. State of U.P. (Allahabad High Court)", "2002 (44) ACC 670", "धारा 156(3) CrPC / 175(3) BNSS — कब FIR आदेश व कब परिवाद", "good", "जब अभियुक्त अज्ञात हो, बरामदगी आवश्यक हो या पुलिस विवेचना के बिना साक्ष्य न मिल सके, तब FIR का आदेश अनिवार्य है।", "✅ GOOD LAW (Allahabad HC): उ.प्र. मजिस्ट्रेट व सेशन कोर्ट में 173(4)/175(3) BNSS बहस का प्रमुख आधार।", "Gulabchand Upadhyay State of UP 156(3) Allahabad"], ["D.K. Basu v. State of West Bengal", "(1997) 1 SCC 416", "गिरफ्तारी मेमो, परिजन को सूचना व चिकित्सीय जाँच अधिकार", "good", "गिरफ्तारी के समय मेमो, स्वतंत्र गवाह हस्ताक्षर, 48 घंटे मेडिकल व परिजन को सूचना के संवैधानिक नियम।", "✅ GOOD LAW: अब BNSS 2023 की धारा 36–48 व 53 में पूर्णतः संहिताबद्ध।", "DK Basu State of West Bengal 1997 arrest guidelines"], ["K.S. Puttaswamy (2017) & Selvi v. State of Karnataka (2010)", "(2010) 7 SCC 263", "बिना सहमति नार्को / पॉलीग्राफ / ब्रेन मैपिंग असंवैधानिक", "good", "अभियुक्त की स्वैच्छिक सहमति के बिना नार्को या पॉलीग्राफ टेस्ट अनुच्छेद 20(3) व 21 का उल्लंघन है।", "✅ GOOD LAW: आज भी पूर्णतः बाध्यकारी।", "Selvi State of Karnataka 2010 narco test"], ["Arunachala Gounder v. Ponnusamy", "(2022) 11 SCC 520", "हिंदू महिला की स्व-अर्जित संपत्ति व Sec. 15(2) पिता के वारिसों को प्रत्यावर्तन", "good", "यदि हिंदू महिला बिना संतान स्वर्गवासी हो तो पिता से प्राप्त संपत्ति पुनः पिता के वारिसों को लौटती है (Sec. 15(2)(a))।", "✅ GOOD LAW: सिविल उत्तराधिकार वादों में नवीनतम सुप्रीम कोर्ट मानक।", "Arunachala Gounder Ponnusamy 2022 Hindu Succession"]];
+const VERIFIED_CIRCULARS_HUB = [["ahc", "इलाहाबाद उच्च न्यायालय — आधिकारिक सर्कुलर लेटर्स (Circular Letters Portal)", "सिविल जज (JD/SD), CJM, ACJM, JMFC एवं जिला एवं सत्र न्यायाधीशों के लिए इलाहाबाद हाईकोर्ट द्वारा जारी सभी नवीनतम प्रशासनिक व न्यायिक सर्कुलर लेटर्स सीधे डाउनलोड करें।", "https://www.allahabadhighcourt.in/circulars/circulars.html", "आधिकारिक सर्कुलर पोर्टल खोलें"], ["ahc", "General Rules (Civil) — इलाहाबाद उच्च न्यायालय (आधिकारिक PDF)", "उ.प्र. के सभी सिविल न्यायालयों (सिविल जज JD/SD व जिला जज) के लिए वाद दाखिला, मूल्यांकन, नकल, कमीशन व अभिलेख नियम।", "https://www.allahabadhighcourt.in/rules/GeneralRulesCivil.pdf", "सीधा PDF खोलें / डाउनलोड"], ["ahc", "General Rules (Criminal) — इलाहाबाद उच्च न्यायालय (आधिकारिक PDF)", "उ.प्र. के सभी न्यायिक मजिस्ट्रेट (JMFC/CJM) एवं सत्र न्यायालयों के लिए जमानत, रिमांड, मालखाना, गवाह परीक्षण व रिकॉर्ड नियम।", "https://www.allahabadhighcourt.in/rules/GeneralRulesCriminal.pdf", "सीधा PDF खोलें / डाउनलोड"], ["ahc", "इलाहाबाद उच्च न्यायालय — सभी नियमावली व प्रैक्टिस डायरेक्शंस (Rules Hub)", "Allahabad High Court Rules 1952, e-Filing Rules, Video Conferencing Rules एवं नवीनतम संशोधन अधिसूचनाएँ।", "https://www.allahabadhighcourt.in/rules/rules.html", "Rules पोर्टल खोलें"], ["sc", "सुप्रीम कोर्ट ऑफ इंडिया — DigiSCR (निःशुल्क आधिकारिक जजमेंट व ओवररूल खोज)", "माननीय सर्वोच्च न्यायालय का आधिकारिक डिजिटल रिपोर्ट्स पोर्टल — किसी भी सुप्रीम कोर्ट निर्णय का पूर्ण पाठ व नवीनतम स्थिति सत्यापित करें।", "https://digiscr.sci.gov.in/", "DigiSCR खोलें"], ["sc", "सुप्रीम कोर्ट ऑफ इंडिया — आधिकारिक सर्कुलर्स व प्रैक्टिस डायरेक्शंस", "माननीय सर्वोच्च न्यायालय की रजिस्ट्री द्वारा जारी सभी आधिकारिक प्रैक्टिस डायरेक्शंस, फाइलिंग नियम व परिपत्र।", "https://www.sci.gov.in/notices-circulars/", "SC सर्कुलर्स खोलें"], ["revenue", "उत्तर प्रदेश राजस्व परिषद (Board of Revenue, UP) — शासनादेश व सर्कुलर", "तहसीलदार, SDM, अपर आयुक्त व राजस्व परिषद के लिए जारी समस्त नवीनतम शासनादेश, खतौनी/वरासत/मेड़बंदी व कुर्रा फाट परिपत्र।", "https://bor.up.nic.in/", "BOR UP पोर्टल खोलें"], ["revenue", "UP Revenue Code Rules, 2016 (उ.प्र. राजस्व संहिता नियमावली — आधिकारिक PDF)", "नियम 22 (मेड़बंदी), नियम 34 (दाखिल-खारिज), नियम 67 (बेदखली) व नियम 107–109 (कुर्रा फाट / खाता तकसीम) की संपूर्ण नियमावली।", "https://bor.up.nic.in/pdfs/UP_Revenue_Code_Rules_2016.pdf", "सीधा PDF खोलें / डाउनलोड"], ["revenue", "उ.प्र. राजस्व न्यायालय कम्प्यूटरीकृत प्रबंधन प्रणाली (VAAD UP Portal)", "मुज़फ्फरनगर / जानसठ सहित पूरे उ.प्र. के तहसीलदार, SDM व कमिश्नर कोर्ट के वाद स्टेटस, आदेश व कॉज़-लिस्ट।", "https://vaad.up.nic.in/", "VAAD UP खोलें"], ["revenue", "उ.प्र. भूलेख (UP Bhulekh) — ऑनलाइन खतौनी सत्यापन", "गाटा संख्या, खाता संख्या व नाम से उ.प्र. की ताज़ा खतौनी (Record of Rights) तुरंत जाँचें।", "https://upbhulekh.gov.in/", "UP Bhulekh खोलें"], ["police", "उत्तर प्रदेश पुलिस (DGP UP) — आधिकारिक सर्कुलर्स व आदेश पोर्टल", "डीजीपी उत्तर प्रदेश द्वारा विवेचना, BNSS ई-समन, फॉरेंसिक वीडियोग्राफी (105/176 BNSS) व थाना कार्यवाही हेतु जारी आधिकारिक परिपत्र।", "https://uppolice.gov.in/", "UP Police पोर्टल खोलें"], ["police", "जिला एवं सत्र न्यायालय, मुज़फ्फरनगर (Official eCourts District Portal)", "जनपद न्यायालय मुज़फ्फरनगर व बाह्य न्यायालय जानसठ की आधिकारिक सूचनाएँ, स्थानीय अवकाश व न्यायालय रोस्टर।", "https://muzaffarnagar.dcourts.gov.in/", "मुज़फ्फरनगर कोर्ट पोर्टल खोलें"], ["police", "भारत सरकार CRS पोर्टल (विलंबित जन्म-मृत्यु प्रमाण-पत्र पंजीकरण)", "JMFC / SDM के धारा 13(3) आदेश के उपरांत ऑनलाइन जन्म प्रमाण-पत्र पंजीकरण व QR सत्यापन हेतु आधिकारिक भारत सरकार पोर्टल।", "https://dc.crsorgi.gov.in/", "CRS पोर्टल खोलें"]];
+const V59_CHANGELOG = [["v59.0 (वर्तमान)", "मुकदमों के पूरे नाम (0% कटौती) + 13-प्रकार CPC दीवानी वाद स्टूडियो + 10-प्रकार UPRC राजस्व वाद स्टूडियो + JMFC/SDM विलंबित जन्म प्रमाण-पत्र + UPRC 2006 व HSA 1956 उत्तराधिकार हिस्सा कैलकुलेटर + 45+ वेरीफाइड जजमेंट ओवररूल चेकर + आधिकारिक कोर्ट/राजस्व/DGP सर्कुलर हब + 1-क्लिक लाइव अपडेट सिंक।"], ["v58.0", "2 आधुनिक आई-कम्फ़र्ट डार्क थीम (Midnight Obsidian व Chambers Slate), डेट-वाइज़ केस कलर फिक्स, ऊपर रिमाइंडर्स डेस्क, स्पष्ट बॉर्डर टैब बॉक्स, 6-माह ग्राफ़िकल आय-व्यय व नए केस तुलनात्मक रिपोर्ट, मुज़फ्फरनगर सत्र न्यायालय 2026–2027 कैलेंडर, 100% संपूर्ण बैकअप/रिस्टोर, 65B/63(4) BSA + लाइव SHA-256 Hash जनरेटर।"], ["v57.0", "स्वतंत्र चैंबरों को अपने जूनियर/मुंशी (26 अधिकार) बनाने की शक्ति, प्रमुख अधिवक्ता की API Keys का स्वतः कार्य करना, स्वतंत्र चैंबर की स्टैट्स गोपनीयता, उ.प्र. मानक 3 कच्चा बीघा = 0.2050 हेक्टेयर, GitHub ऑटो-अपडेट।"], ["v56.0", "8-आकार बैनामा प्लॉट शेप (हीरोन विधि + फुट-इंच), MACT संपूर्ण क्लेम वाद-पत्र जनरेटर, 11-क्षेत्र प्रैक्टिस सूट (डिफ़ॉल्ट बेल, NDPS, CPC, POCSO, CPA 2019, ग्रेच्युटी, EC Act, HMA, DV Act) व 60+ वेरीफाइड (!) लिंक।"]];
+
+Object.assign(FEATURE_HELP_HINDI, {
+  rs_mandatory_parties: {
+    title: '🌾 उ.प्र. राजस्व वाद — अनिवार्य पक्षकार (उ.प्र. शासन व ग्राम सभा) एवं धारा 80 / 106 नोटिस',
+    what: 'उ.प्र. राजस्व संहिता, 2006 के घोषणात्मक (धारा 144) व बँटवारे (धारा 116) वादों में राज्य सरकार व ग्राम सभा को पक्षकार न बनाने पर वाद दोषपूर्ण (Bad for Non-Joinder) होकर खारिज हो सकता है।',
+    steps: [
+      '1. धारा 144 व 116 UPRC में अनिवार्य पक्षकार: (क) उत्तर प्रदेश शासन द्वारा जिलाधिकारी (कलेक्टर), तथा (ख) ग्राम सभा / भूमि प्रबंधन समिति द्वारा ग्राम प्रधान।',
+      '2. पूर्व नोटिस नियम: धारा 144 UPRC (घोषणात्मक वाद) दायर करने से पहले धारा 80 सी.पी.सी. (जिलाधिकारी को) एवं धारा 106 उ.प्र. पंचायत राज अधिनियम (ग्राम सभा को) का 2 माह पूर्व लिखित नोटिस देना अनिवार्य है (अत्यंत तात्कालिकता में छूट प्रार्थना पत्र)।',
+      '3. धारा 214 UPRC: जहाँ संहिता में विशेष नियम न हों, वहाँ सी.पी.सी. व परिसीमा अधिनियम के सिद्धांत लागू होते हैं।'
+    ],
+    links: [
+      ['UP Revenue Code 2006 (IndiaCode)', 'https://www.indiacode.nic.in/handle/123456789/19244'],
+      ['UP Revenue Code Rules 2016 (PDF)', 'https://bor.up.nic.in/pdfs/UP_Revenue_Code_Rules_2016.pdf']
+    ]
+  },
+  rs_116_kurra: {
+    title: '🌾 धारा 116 UPRC — खाता तकसीम (बँटवारा) व नियम 107–109 कुर्रा फाट मानक',
+    what: 'संयुक्त खाते के सह-खातेदारों के मध्य भूमि के भौतिक विभाजन की संपूर्ण विधिक प्रक्रिया:',
+    steps: [
+      '1. प्रारंभिक डिक्री (Preliminary Decree — नियम 107): पहले न्यायालय सभी सह-खातेदारों का विधिक अंश (जैसे 1/2, 1/3) घोषित करता है।',
+      '2. कुर्रा फाट (Kurra — नियम 109 UPRC Rules 2016): लेखपाल को कुर्रा बनाते समय यह अनिवार्य ध्यान रखना होता है — (क) हर खातेदार को उसके वर्तमान कब्ज़े के अनुसार भूमि मिले, (ख) सड़क/चक मार्ग व सिंचाई (ट्यूबवेल/नाली) का लाभ सबको समान अनुपात में मिले, (ग) अच्छी व खराब भूमि का संतुलन रहे, और (घ) पेड़/मकान/बोरिंग की स्थिति का ध्यान रहे।',
+      '3. अंतिम डिक्री (Final Decree): कुर्रा पर आपत्ति सुनने के बाद पुष्टि व निर्धारित स्टाम्प पर अंतिम डिक्री और खतौनी में अमलदरामद।'
+    ],
+    links: [['UP Revenue Code Rules 2016 (BOR UP)', 'https://bor.up.nic.in/pdfs/UP_Revenue_Code_Rules_2016.pdf']]
+  },
+  rs_24_medbandi: {
+    title: '🌾 धारा 24 UPRC — मेड़बंदी / डोलबंदी (नियम 22 UPRC Rules 2016)',
+    what: 'खेत की सीमा का स्थायी पत्थर (Fixed Point / सिहद्दा) से पैमाइश कर मेड़ कायम कराना:',
+    steps: [
+      '1. शुल्क (नियम 22): प्रति गाटा ₹1,000 का राजकीय ट्रेज़री चालान (यदि एक से अधिक संलग्न गाटे हों तो प्रति अतिरिक्त गाटा ₹1,000)।',
+      '2. अनिवार्य संलग्नक: अद्यतन प्रमाणित खतौनी, प्रमाणित सजरा नक्शा (भू-चित्र), खसरा व पड़ोसी काश्तकारों (जिनकी मेड़ें मिलती हैं) के नाम-पते।',
+      '3. समय-सीमा: धारा 24(3) के अनुसार 3 माह के भीतर निस्तारण अपेक्षित; आदेश से व्यथित पक्ष 30 दिन में आयुक्त (Commissioner) के यहाँ अपील कर सकता है।'
+    ],
+    links: [['UP Revenue Code 2006 (IndiaCode)', 'https://www.indiacode.nic.in/handle/123456789/19244']]
+  },
+  rs_67_rishipal: {
+    title: '🌾 धारा 67 UPRC — ग्राम सभा बेदखली आपत्ति (Rishipal Singh v. State of U.P., Allahabad HC)',
+    what: 'तहसीलदार द्वारा RC प्रपत्र-20 नोटिस मिलने पर बचाव के सबसे मजबूत न्यायिक आधार:',
+    steps: [
+      '1. Rishipal Singh (Allahabad HC 2022): बिना स्थायी बिंदु से विधिवत पैमाइश किए, बिना लेखपाल की गवाही व जिरह का अवसर दिए और बिना स्पष्ट कारण लिखे बेदखली व हर्जाना आदेश पूर्णतः अवैध है!',
+      '2. नियम 67(4) UPRC Rules 2016: हर्जाना (Damages) की गणना सर्किल रेट के 5% प्रति वर्ष से अधिक या मनमाने ढंग से नहीं की जा सकती।',
+      '3. आबादी / पुराना कब्ज़ा बचाव: यदि निर्माण 29 नवंबर 2012 से पूर्व का है तो धारा 67A UPRC के अंतर्गत विनियमितीकरण (Settlement) का लाभ भी माँगा जा सकता है।'
+    ],
+    links: [['Rishipal Singh Sec. 67 Allahabad HC (IK)', 'https://indiankanoon.org/search/?formInput=Rishipal+Singh+State+of+UP+Section+67+UP+Revenue+Code']]
+  },
+  inh_uprc_108: {
+    title: '🌾 उ.प्र. राजस्व संहिता, 2006 — धारा 108 (पुरुष भूमिधर का उत्तराधिकार क्रम)',
+    what: 'कृषि भूमि पर हिंदू उत्तराधिकार अधिनियम नहीं, बल्कि उ.प्र. राजस्व संहिता 2006 की धारा 108–110 (विशेष विधि) लागू होती है! धारा 108(2) का सटीक क्रम:',
+    steps: [
+      'खंड (a) [प्रथम श्रेणी — एक साथ बराबर हिस्सा, शाखावार/Per Stirpes]: विधवा (पुनर्विवाह न की हो), अविवाहित पुत्री एवं पुं-परंपरा में पुत्र (तथा पूर्व-मृत पुत्र की विधवा, पुत्र व अविवाहित पुत्री — अपने पूर्व-मृत पिता का हिस्सा आपस में बराबर बाँटेंगे)।',
+      'खंड (b): माता एवं पिता।  |  खंड (c): विवाहित पुत्री।',
+      'खंड (d): सगा भाई एवं अविवाहित बहन (मृत भाई का पुत्र यदि जीवित हो)।  |  खंड (e): पुत्र की पुत्री।  |  खंड (f): पिता की माता व पिता के पिता।',
+      'खंड (g): पुत्री का पुत्र।  |  खंड (h): विवाहित बहन।  |  खंड (i)–(o): सौतेली बहन, बहन का पुत्र व अन्य दूरस्थ वारिस। (उ.प्र. अधिनियम सं. 28/2020 द्वारा तृतीय लिंग/Transgender को भी उत्तराधिकार में मान्यता दी गई है।)'
+    ],
+    links: [['UP Revenue Code Sec. 108 (IK)', 'https://indiankanoon.org/search/?formInput=Section+108+Uttar+Pradesh+Revenue+Code+2006']]
+  },
+  inh_uprc_109_110: {
+    title: '🌾 धारा 109 व धारा 110 UPRC — महिला भूमिधर का उत्तराधिकार',
+    what: 'महिला खातेदार के स्वर्गवास पर भूमि किसे मिलेगी — यह इस बात पर निर्भर करता है कि भूमि उसे कैसे मिली थी:',
+    steps: [
+      '1. धारा 109 (विरासत में मिली भूमि): यदि महिला को भूमि अपने पति, पिता या किसी पुरुष खातेदार से उत्तराधिकार में मिली थी, तो उसकी मृत्यु पर भूमि पुनः अंतिम पुरुष भूमिधर के जीवित वारिसों (धारा 108 के क्रम में) को वापस चली जाएगी!',
+      '2. धारा 110 (स्व-अर्जित / बैनामा / दान / पट्टा द्वारा पूर्ण स्वामित्व): क्रम — (a) पुत्र, अविवाहित पुत्री, पुत्र का पुत्र, पूर्व-मृत पुत्र की विधवा; (b) पति; (c) विवाहित पुत्री; (d) पुत्री का पुत्र; (e) पिता; (f) विधवा माता; (g) भाई; (h) अविवाहित बहन; (i) विवाहित बहन; (j) बहन का पुत्र।'
+    ],
+    links: [['UP Revenue Code Sec. 109-110 (IK)', 'https://indiankanoon.org/search/?formInput=Section+109+110+Uttar+Pradesh+Revenue+Code']]
+  },
+  inh_uprc_vs_hsa: {
+    title: '⚖️ अत्यंत महत्वपूर्ण अंतर: कृषि भूमि (UPRC 2006) बनाम आबादी/मकान (HSA 1956)',
+    what: 'बहुत से लोग कृषि भूमि व सिविल संपत्ति का उत्तराधिकार मिला देते हैं — कानून में दोनों बिल्कुल अलग हैं:',
+    steps: [
+      '1. उ.प्र. कृषि भूमि (खतौनी): यहाँ धारा 108 UPRC लागू होती है — जिसमें विधवा, पुत्र व अविवाहित पुत्री खंड (a) में हैं, जबकि **विवाहित पुत्री खंड (c)** में आती है (अर्थात् पुत्र/विधवा/माता-पिता के रहते विवाहित पुत्री को कृषि भूमि में स्वतः वरासत नहीं मिलती)।',
+      '2. सिविल / आबादी मकान / प्लॉट / बैंक / व्यवसाय (Hindu Succession Act 1956 — Vineeta Sharma SC 2020): यहाँ **विवाहित व अविवाहित दोनों पुत्रियाँ Class I में पुत्र के बिल्कुल बराबर हिस्सेदार** हैं!'
+    ],
+    links: [['Vineeta Sharma v. Rakesh Sharma (IK)', 'https://indiankanoon.org/search/?formInput=Vineeta+Sharma+Rakesh+Sharma+2020+9+SCC+1']]
+  },
+  inh_hsa_vineeta: {
+    title: '🏛 हिंदू उत्तराधिकार अधिनियम 1956 (संशोधित 2005) — Vineeta Sharma v. Rakesh Sharma (SC 2020)',
+    what: '3-जज सुप्रीम कोर्ट पीठ ने (2020) 9 SCC 1 में पैतृक मिताक्षरा संपत्ति (मकान, दुकान, प्लॉट, व्यवसाय) में पुत्री के अधिकार पर सभी विवाद समाप्त कर दिए:',
+    steps: [
+      '1. पुत्री जन्म से ही पुत्र के समान सहदायिकी (Coparcener) है — चाहे उसका विवाह हो चुका हो या नहीं, और चाहे पिता की मृत्यु 09.09.2005 से पहले हुई हो या बाद में।',
+      '2. नोटेशनल पार्टिशन (Notional Partition — Sec. 6(3)): पहले संयुक्त संपत्ति में पिता + सभी पुत्र + सभी पुत्रियों के बराबर हिस्से होते हैं, फिर मृत पिता के हिस्से का दोबारा सभी Class I वारिसों (विधवा + माता + पुत्र + पुत्रियाँ) में बराबर बँटवारा होता है!'
+    ],
+    links: [['Vineeta Sharma v. Rakesh Sharma (IK)', 'https://indiankanoon.org/search/?formInput=Vineeta+Sharma+Rakesh+Sharma+2020']]
+  },
+  inh_hsa_class12: {
+    title: '🏛 HSA 1956 — Class I बनाम Class II तथा महिला की धारा 15 नियम',
+    what: 'बिना वसीयत (Intestate) मृत्यु पर सिविल संपत्ति के बँटवारे के सटीक नियम:',
+    steps: [
+      '1. पुरुष हिंदू (Sec. 8–10): पहले Class I (माता, विधवा, पुत्र, सभी पुत्रियाँ, पूर्व-मृत संतान की शाखाएँ) को बराबर हिस्सा। Class I में कोई न हो तो Class II Entry I (पिता) को 100%, पिता भी न हों तो Entry II (भाई व बहनें बराबर)।',
+      '2. महिला हिंदू (Sec. 15–16): सामान्य संपत्ति पर पुत्र, पुत्रियाँ व पति बराबर हिस्सेदार (15(1)(a))। यदि संतान नहीं है और संपत्ति मायके/पिता से मिली थी तो पुनः पिता के वारिसों को (Sec. 15(2)(a) — Arunachala Gounder SC 2022), और पति/ससुर से मिली थी तो पति के वारिसों को (Sec. 15(2)(b))!'
+    ],
+    links: [['Hindu Succession Act 1956 (IndiaCode)', 'https://www.indiacode.nic.in/simple-search?query=Hindu+Succession+Act+1956']]
+  }
+});
+
+// ==================== 29A. UP REVENUE CODE, 2006 SUIT BUILDER ENGINE ====================
+function openRevenueSuitStudioModal() {
+  hapticTap(10);
+  onRevenueSuitTypeChange();
+  openModal('revenueSuitStudioModal');
+}
+
+function onRevenueSuitTypeChange() {
+  const tp = document.getElementById('rsSuitType')?.value || 'sec144';
+  const courtMap = {
+    sec144: 'न्यायालय श्रीमान उपजिलाधिकारी (SDM) महोदय, तहसील जानसठ, जिला मुज़फ्फरनगर (उ.प्र.)',
+    sec116: 'न्यायालय श्रीमान उपजिलाधिकारी (SDM) महोदय, तहसील जानसठ, जिला मुज़फ्फरनगर (उ.प्र.)',
+    sec24: 'न्यायालय श्रीमान उपजिलाधिकारी (SDM) महोदय, तहसील जानसठ, जिला मुज़फ्फरनगर (उ.प्र.)',
+    sec34: 'न्यायालय श्रीमान तहसीलदार महोदय, तहसील जानसठ, जिला मुज़फ्फरनगर (उ.प्र.)',
+    sec33: 'न्यायालय श्रीमान तहसीलदार / राजस्व निरीक्षक महोदय, तहसील जानसठ, जिला मुज़फ्फरनगर (उ.प्र.)',
+    sec38: 'न्यायालय श्रीमान उपजिलाधिकारी (SDM) / कलेक्टर महोदय, जिला मुज़फ्फरनगर (उ.प्र.)',
+    sec80: 'न्यायालय श्रीमान उपजिलाधिकारी (SDM) महोदय, तहसील जानसठ, जिला मुज़फ्फरनगर (उ.प्र.)',
+    sec67_obj: 'न्यायालय श्रीमान तहसीलदार (न्यायिक) महोदय, तहसील जानसठ, जिला मुज़फ्फरनगर (उ.प्र.)',
+    sec134: 'न्यायालय श्रीमान उपजिलाधिकारी (SDM) महोदय, तहसील जानसठ, जिला मुज़फ्फरनगर (उ.प्र.)',
+    sec207_210: 'न्यायालय श्रीमान आयुक्त (Commissioner), सहारनपुर मंडल, सहारनपुर (उ.प्र.)'
+  };
+  setValSafe('rsCourtName', courtMap[tp] || courtMap.sec144);
+  const sgChk = document.getElementById('rsAddStateGram');
+  if (sgChk) sgChk.checked = ['sec144', 'sec116', 'sec134', 'sec38'].includes(tp);
+  buildRevenueSuitText();
+}
+
+function buildRevenueSuitText() {
+  const out = document.getElementById('rsPlaintPaper'); if (!out) return;
+  const tp = document.getElementById('rsSuitType')?.value || 'sec144';
+  const court = (document.getElementById('rsCourtName')?.value || 'न्यायालय श्रीमान उपजिलाधिकारी (SDM) महोदय, जानसठ, मुज़फ्फरनगर').trim();
+  const sNo = (document.getElementById('rsSuitNo')?.value || 'वाद संख्या _________ सन् 2026').trim();
+  const vill = (document.getElementById('rsVillageMeta')?.value || '[ग्राम, परगना, तहसील जानसठ, जिला मुज़फ्फरनगर]').trim();
+  const pl = (document.getElementById('rsPlaintiff')?.value || '[वादी / प्रार्थी का नाम, पिता का नाम, आयु व पता]').trim();
+  const dfRaw = (document.getElementById('rsDefendant')?.value || '').trim();
+  const khata = (document.getElementById('rsKhataNo')?.value || '______').trim();
+  const gata = (document.getElementById('rsGataNo')?.value || '______').trim();
+  const hec = Number(document.getElementById('rsAreaHec')?.value || 0);
+  const facts = (document.getElementById('rsFacts')?.value || '').trim();
+  const addSG = Boolean(document.getElementById('rsAddStateGram')?.checked);
+  const addAff = Boolean(document.getElementById('rsAddAffidavit')?.checked);
+  const todayHi = niceHindiFullDate(todayStr(0)), adv = getActiveAdvName();
+
+  // Exact UP Govt Standard (3 Kaccha Bigha = 0.2050 Hectare) conversion right inside the Revenue Plaint!
+  const c = getUpLandCfg();
+  const kB = hec > 0 ? ((hec * 10000) / Number(c.kacchaSqm)) : 0;
+  const areaText = hec > 0 ? `${hec.toFixed(4)} हेक्टेयर (लगभग ${kB.toFixed(3)} कच्चा बीघा — ${formatBighaDetail(kB, c.biswaPerBigha, c.biswansiPerBiswa)})` : '[रकबा हेक्टेयर में]';
+
+  let defBlock = dfRaw ? dfRaw + '\n' : '';
+  if (addSG) {
+    defBlock += `• उत्तर प्रदेश शासन द्वारा श्रीमान जिलाधिकारी (कलेक्टर) महोदय, मुज़फ्फरनगर (अनिवार्य पक्षकार)\n• ग्राम सभा / भूमि प्रबंधन समिति (${vill.split(',')[0]}) द्वारा ग्राम प्रधान (अनिवार्य पक्षकार)`;
+  } else if (!defBlock) {
+    defBlock = 'संबंधित विपक्षी / ग्राम सभा / उ.प्र. शासन';
+  }
+
+  const cfgMap = {
+    sec144: {
+      subj: 'वाद-पत्र अंतर्गत धारा 144 उत्तर प्रदेश राजस्व संहिता, 2006 (भूमिधरी अधिकार की घोषणा)',
+      body: `1. यह कि वादी ग्राम ${vill} स्थित खाता संख्या ${khata}, गाटा संख्या ${gata}, कुल रकबा ${areaText} का वास्तविक एवं वैध संक्रमणीय भूमिधर व काबिज़ काश्तकार है।\n2. यह कि खतौनी में त्रुटिवश/अवैध इंद्राज के कारण वादी के विधिक अधिकार प्रभावित हो रहे हैं, अतः धारा 144 उ.प्र. राजस्व संहिता के अंतर्गत घोषणात्मक डिक्री आवश्यक है।\n3. यह कि अनिवार्य विधिक अनुपालन में वादी द्वारा धारा 80 सी.पी.सी. (कलेक्टर को) व धारा 106 उ.प्र. पंचायत राज अधिनियम (ग्राम सभा को) का वैध नोटिस प्रेषित किया जा चुका है (अथवा तात्कालिकता हेतु छूट अर्जी संलग्न है)।${facts ? '\n4. विशेष तथ्य: ' + facts : ''}`,
+      prayer: `(अ) वादी को ग्राम ${vill} के खाता संख्या ${khata}, गाटा संख्या ${gata}, रकबा ${areaText} का वैध संक्रमणीय भूमिधर घोषित (Declare) किया जावे तथा खतौनी में अमलदरामद का आदेश पारित किया जावे।\n(ब) वाद का व्यय दिलाया जावे।`
+    },
+    sec116: {
+      subj: 'वाद-पत्र अंतर्गत धारा 116 उत्तर प्रदेश राजस्व संहिता, 2006 (खाता तकसीम / सह-खातेदार बँटवारा व कुर्रा फाट)',
+      body: `1. यह कि वादी व निजी प्रतिवादीगण ग्राम ${vill} स्थित खाता संख्या ${khata}, गाटा संख्या ${gata}, कुल रकबा ${areaText} के संयुक्त संक्रमणीय भूमिधर व सह-खातेदार हैं।\n2. यह कि संयुक्त रूप से कृषि व सिंचाई करने में आए दिन विवाद की स्थिति उत्पन्न हो रही है, जिससे खाते का विधिक विभाजन (तकसीम) अत्यंत आवश्यक है।\n3. यह कि उ.प्र. राजस्व संहिता नियमावली, 2016 के नियम 107 से 109 के अनुपालन में प्रारंभिक डिक्री द्वारा अंश निर्धारण तथा तत्पश्चात् लेखपाल से कुर्रा फाट (कब्ज़ा, चकमार्ग व सिंचाई सुविधा सहित) मँगवाकर अंतिम डिक्री पारित किया जाना न्यायसंगत है।${facts ? '\n4. अंश व विशेष विवरण: ' + facts : ''}`,
+      prayer: `(अ) प्रारंभिक डिक्री (Preliminary Decree) पारित कर वादी व प्रतिवादीगण का विधिक अंश घोषित किया जावे।\n(ब) नियम 109 नियमावली 2016 के अनुसार क्षेत्रीय लेखपाल से नक्शा व कुर्रा फाट मँगवाकर अंतिम डिक्री पारित की जावे तथा वादी का पृथक खाता कायम कर कब्ज़ा दखल दिलाया जावे।`
+    },
+    sec24: {
+      subj: 'प्रार्थना पत्र अंतर्गत धारा 24 उत्तर प्रदेश राजस्व संहिता, 2006 सपठित नियम 22 नियमावली 2016 (मेड़बंदी / डोलबंदी / सीमांकन)',
+      body: `1. यह कि प्रार्थी ग्राम ${vill} स्थित खाता संख्या ${khata}, गाटा संख्या ${gata}, रकबा ${areaText} का दर्ज संक्रमणीय भूमिधर है।\n2. यह कि पड़ोसी काश्तकारों द्वारा खेत की मेड़ें काट/तोड़ दी गई हैं, जिससे भूमि की सीमा विवादित हो गई है।\n3. यह कि नियम 22 उ.प्र. राजस्व संहिता नियमावली, 2016 के अनुपालन में निर्धारित सीमांकन शुल्क (₹1,000 प्रति गाटा ट्रेज़री चालान), प्रमाणित खतौनी व प्रमाणित सजरा नक्शा (भू-चित्र) संलग्न है।${facts ? '\n4. विशेष विवरण: ' + facts : ''}`,
+      prayer: `(अ) राजस्व निरीक्षक / लेखपाल को निर्देशित किया जावे कि वह स्थायी बिंदु (Fixed Point / सिहद्दा) से गाटा संख्या ${gata} (रकबा ${areaText}) की विधिवत पैमाइश कर मेड़बंदी/पत्थर नसब कराएँ तथा 3 माह की विधिक अवधि में आख्या प्रस्तुत करें।`
+    },
+    sec34: {
+      subj: 'नामांतरण / दाखिल-खारिज प्रार्थना पत्र अंतर्गत धारा 34 व 35 उत्तर प्रदेश राजस्व संहिता, 2006',
+      body: `1. यह कि प्रार्थी ने ग्राम ${vill} स्थित खाता संख्या ${khata}, गाटा संख्या ${gata}, रकबा ${areaText} को पंजीकृत विक्रय-पत्र / दान-पत्र / वसीयत द्वारा विधिवत प्राप्त कर वास्तविक कब्ज़ा दखल हासिल कर लिया है।\n2. यह कि अंतरण उ.प्र. राजस्व संहिता की धारा 89/98 के किसी प्रतिबंध का उल्लंघन नहीं करता है तथा प्रार्थी के पास निर्धारित सीमा से अधिक भूमि नहीं है।${facts ? '\n3. विलेख विवरण: ' + facts : ''}`,
+      prayer: `(अ) विक्रेता/अंतरक का नाम खतौनी से निरस्त कर प्रार्थी का नाम ग्राम ${vill} के खाता संख्या ${khata}, गाटा संख्या ${gata} (रकबा ${areaText}) पर बतौर संक्रमणीय भूमिधर दाखिल-खारिज (नामांतरण) करने का आदेश पारित किया जावे।`
+    },
+    sec33: {
+      subj: 'वरासत / उत्तराधिकार नामांतरण प्रार्थना पत्र अंतर्गत धारा 33 व धारा 108–110 उत्तर प्रदेश राजस्व संहिता, 2006',
+      body: `1. यह कि ग्राम ${vill} स्थित खाता संख्या ${khata}, गाटा संख्या ${gata}, रकबा ${areaText} के मूल खातेदार का स्वर्गवास हो चुका है (मृत्यु प्रमाण-पत्र संलग्न)।\n2. यह कि प्रार्थी(गण) धारा 108/110 उ.प्र. राजस्व संहिता के अंतर्गत मृतक के एकमात्र विधिक प्रथम श्रेणी उत्तराधिकारी हैं (परिवार रजिस्टर व शजरा खानदान संलग्न)।${facts ? '\n3. वारिसान विवरण: ' + facts : ''}`,
+      prayer: `(अ) मृतक खातेदार का नाम खारिज कर धारा 33 UPRC के अंतर्गत प्रार्थी(गण) का नाम बतौर विधिक उत्तराधिकारी खतौनी में दर्ज करने का आदेश पारित किया जावे।`
+    },
+    sec38: {
+      subj: 'प्रार्थना पत्र अंतर्गत धारा 38 उत्तर प्रदेश राजस्व संहिता, 2006 (खतौनी / भू-चित्र / नक्शा दुरुस्ती)',
+      body: `1. यह कि ग्राम ${vill} के खाता संख्या ${khata}, गाटा संख्या ${gata}, रकबा ${areaText} के खतौनी/नक्शे में लिपिकीय व अभिलेखीय त्रुटि (Clerical / Map Error) अंकित हो गई है जो मूल बंदोबस्त / CH-41 / CH-45 अभिलेख के विपरीत है।${facts ? '\n2. त्रुटि का सटीक विवरण: ' + facts : ''}`,
+      prayer: `(अ) तहसीलदार / राजस्व निरीक्षक से अभिलेखीय जाँच आख्या मँगवाकर धारा 38 UPRC के अधीन खतौनी / भू-चित्र की त्रुटि दुरुस्त करने का आदेश पारित किया जावे।`
+    },
+    sec80: {
+      subj: 'प्रार्थना पत्र अंतर्गत धारा 80 उत्तर प्रदेश राजस्व संहिता, 2006 (कृषि भूमि की अकृषि / आबादी घोषणा)',
+      body: `1. यह कि प्रार्थी ग्राम ${vill} के खाता संख्या ${khata}, गाटा संख्या ${gata}, रकबा ${areaText} का संक्रमणीय भूमिधर है।\n2. यह कि उक्त भूमि पर वर्तमान में कृषि कार्य नहीं हो रहा है बल्कि आवासीय/व्यावसायिक उपयोग किया जा रहा है। निर्धारित न्यायशुल्क व सर्किल रेट आधारित घोषणा शुल्क जमा करने को प्रार्थी तत्पर है।${facts ? '\n3. उपयोग विवरण: ' + facts : ''}`,
+      prayer: `(अ) धारा 80 UPRC के अंतर्गत 45 कार्यदिवसों के भीतर स्थलीय आख्या मँगवाकर प्रश्नगत भूमि को अकृषि घोषित करने का आदेश पारित किया जावे।`
+    },
+    sec67_obj: {
+      subj: 'विधिक आपत्ति / जवाबदावा विरुद्ध नोटिस आर.सी. प्रपत्र-20 (अंतर्गत धारा 67 उत्तर प्रदेश राजस्व संहिता, 2006)',
+      body: `1. यह कि आपत्तिकर्ता को ग्राम ${vill}, गाटा संख्या ${gata} (रकबा ${areaText}) के संबंध में दिया गया RC प्रपत्र-20 नोटिस पूर्णतः असत्य, निराधार व एकपक्षीय लेखपाल आख्या पर आधारित है।\n2. यह कि माननीय इलाहाबाद उच्च न्यायालय के बाध्यकारी निर्णय Rishipal Singh v. State of U.P. (2022) के अनुसार बिना स्थायी बिंदु से विधिवत पैमाइश किए, बिना नक्शा नज़री व बिना लेखपाल से जिरह का अवसर दिए बेदखली या हर्जाना आदेश पूर्णतः अवैध है।\n3. यह कि आपत्तिकर्ता का कोई अवैध कब्ज़ा ग्राम सभा भूमि पर नहीं है (तथा यदि पुराना आबादी निर्माण है तो धारा 67A UPRC के अधीन संरक्षण प्राप्त है)।${facts ? '\n4. विशेष आपत्ति बिंदु: ' + facts : ''}`,
+      prayer: `(अ) RC प्रपत्र-20 नोटिस को निरस्त (Withdraw) किया जावे तथा बिना विधिवत पैमाइश व साक्ष्य अवसर के कोई बेदखली या क्षतिपूर्ति आदेश पारित न किया जावे।`
+    },
+    sec134: {
+      subj: 'वाद-पत्र अंतर्गत धारा 134 उत्तर प्रदेश राजस्व संहिता, 2006 (अवैध कब्ज़ाधारी की बेदखली एवं क्षतिपूर्ति)',
+      body: `1. यह कि वादी ग्राम ${vill} स्थित खाता संख्या ${khata}, गाटा संख्या ${gata}, रकबा ${areaText} का दर्ज संक्रमणीय भूमिधर है।\n2. यह कि प्रतिवादी ने बिना किसी स्वत्व, सहमति या विधिक अधिकार के उक्त कृषि भूमि पर बलपूर्वक अवैध कब्ज़ा कर रखा है।${facts ? '\n3. विशेष विवरण: ' + facts : ''}`,
+      prayer: `(अ) प्रतिवादी को प्रश्नगत भूमि से बेदखल कर वास्तविक कब्ज़ा दखल वादी को दिलाया जावे तथा अवैध कब्ज़ा अवधि की क्षतिपूर्ति (Damages) व वाद व्यय दिलाया जावे।`
+    },
+    sec207_210: {
+      subj: 'अपील / निगरानी मेमो अंतर्गत धारा 207 / 210 उत्तर प्रदेश राजस्व संहिता, 2006',
+      body: `1. यह कि अधीनस्थ राजस्व न्यायालय द्वारा ग्राम ${vill}, खाता संख्या ${khata}, गाटा संख्या ${gata} (रकबा ${areaText}) के संबंध में पारित आक्षेपित आदेश तथ्य, साक्ष्य एवं नैसर्गिक न्याय के सिद्धांतों के पूर्णतः विपरीत है।\n2. यह कि अधीनस्थ न्यायालय ने पत्रावली पर उपलब्ध खतौनी, पैमाइश व साक्ष्य की अनदेखी कर गंभीर विधिक भूल की है।${facts ? '\n3. प्रमुख आधार (Grounds): ' + facts : ''}`,
+      prayer: `(अ) अपील/निगरानी स्वीकार कर अधीनस्थ न्यायालय का आक्षेपित आदेश निरस्त किया जावे तथा निस्तारण तक विवादित भूमि पर यथास्थिति (Status Quo) का अंतरिम आदेश पारित किया जावे।`
+    }
+  };
+
+  const cfg = cfgMap[tp] || cfgMap.sec144;
+  const affBlock = addAff ? `
+
+========================================================================
+शपथ-पत्र (राजस्व वाद-पत्र के समर्थन में)
+========================================================================
+${court} | ${sNo}
+मैं शपथकर्ता (${pl}) शपथपूर्वक बयान करता/करती हूँ कि प्रस्तुत राजस्व वाद-पत्र / प्रार्थना पत्र की समस्त धाराएँ मेरे निजी ज्ञान, खतौनी अभिलेख व विधिक परामर्श से पूर्णतः सत्य व सही हैं।
+दिनांक: ${todayHi}                                   हस्ताक्षर शपथकर्ता` : '';
+
+  out.textContent = `${court}
+
+${sNo}
+
+${pl}
+                                                     ...... वादी / प्रार्थी
+बनाम
+${defBlock}
+                                                     ...... प्रतिवादीगण
+
+विषय: ${cfg.subj}
+
+महोदय,
+वादी / प्रार्थी सविनय निम्नलिखित निवेदन करता है:
+
+${cfg.body}
+
+अनुसूची — विवादित कृषि भूमि का विवरण:
+• ग्राम / परगना / तहसील : ${vill}
+• खाता संख्या           : ${khata}
+• खसरा / गाटा संख्या    : ${gata}
+• कुल रकबा              : ${areaText}
+
+प्रार्थना:
+अतः माननीय न्यायालय से विनम्र प्रार्थना है कि:
+${cfg.prayer}
+
+संलग्नक (अनिवार्य दस्तावेज़):
+1. अद्यतन प्रमाणित खतौनी (1430–1435 फसली)
+2. प्रमाणित सजरा नक्शा (भू-चित्र) / खसरा
+3. पहचान-पत्र, नोटिस प्रति / ट्रेज़री चालान (यथा लागू) व समर्थित शपथ-पत्र
+
+दिनांक: ${todayHi}
+                                                     हस्ताक्षर वादी / प्रार्थी
+द्वारा अधिवक्ता:
+${adv} (${getActiveFirmHi()})
+
+सत्यापन:
+मैं वादी/प्रार्थी सत्यापित करता/करती हूँ कि उपरोक्त वाद-पत्र के समस्त तथ्य मेरे निजी ज्ञान व राजस्व अभिलेख के आधार पर सत्य हैं।
+दिनांक: ${todayHi}                                   हस्ताक्षर वादी / प्रार्थी${affBlock}`;
+}
+
+// ==================== 29B. INHERITANCE & SHARE CALCULATOR (UPRC 2006 + HSA 1956) ====================
+function openInheritanceCalcModal(tab = 'uprc') {
+  hapticTap(10);
+  switchInheritanceTab(tab);
+  openModal('inheritanceCalcModal');
+}
+
+function switchInheritanceTab(tab) {
+  hapticTap(7);
+  const isUprc = tab !== 'hsa';
+  document.getElementById('inhTabUprcBtn')?.classList.toggle('active', isUprc);
+  document.getElementById('inhTabHsaBtn')?.classList.toggle('active', !isUprc);
+  const p1 = document.getElementById('inh-pane-uprc'), p2 = document.getElementById('inh-pane-hsa');
+  if (p1) p1.style.display = isUprc ? 'block' : 'none';
+  if (p2) p2.style.display = isUprc ? 'none' : 'block';
+  if (isUprc) onInhUprcTypeChange();
+  else onInhHsaModeChange();
+}
+
+function gcdInt(a, b) { a = Math.abs(Math.round(a)); b = Math.abs(Math.round(b)); while (b) { const t = b; b = a % b; a = t; } return a || 1; }
+function fmtFrac(num, den) { const g = gcdInt(num, den); return `${Math.round(num / g)}/${Math.round(den / g)}`; }
+
+function onInhUprcTypeChange() {
+  const dt = document.getElementById('iuDeceasedType')?.value || 'male_108';
+  const widW = document.getElementById('iuWidowWrap'), husW = document.getElementById('iuHusbandWrap');
+  if (widW) widW.style.display = (dt === 'female_110') ? 'none' : 'block';
+  if (husW) husW.style.display = (dt === 'female_110') ? 'block' : 'none';
+  runUprcInheritanceCalc();
+}
+
+function runUprcInheritanceCalc() {
+  const out = document.getElementById('iuResultOut'); if (!out) return;
+  const dt = document.getElementById('iuDeceasedType')?.value || 'male_108';
+  const totHec = Math.max(0, Number(document.getElementById('iuTotalHec')?.value || 0));
+  const widow = dt === 'female_110' ? 0 : Number(document.getElementById('iuWidow')?.value || 0);
+  const husband = dt === 'female_110' ? Number(document.getElementById('iuHusband')?.value || 0) : 0;
+  const sons = Math.max(0, Number(document.getElementById('iuSons')?.value || 0));
+  const unmarD = Math.max(0, Number(document.getElementById('iuUnmarDaughters')?.value || 0));
+  const preSonB = Math.max(0, Number(document.getElementById('iuPreSonBranches')?.value || 0));
+  const preSonEach = Math.max(1, Number(document.getElementById('iuPreSonHeirsEach')?.value || 1));
+  const mother = Number(document.getElementById('iuMother')?.value || 0);
+  const father = Number(document.getElementById('iuFather')?.value || 0);
+  const marD = Math.max(0, Number(document.getElementById('iuMarDaughters')?.value || 0));
+  const bros = Math.max(0, Number(document.getElementById('iuBrothers')?.value || 0));
+  const unmarSis = Math.max(0, Number(document.getElementById('iuUnmarSisters')?.value || 0));
+  const marSis = Math.max(0, Number(document.getElementById('iuMarSisters')?.value || 0));
+
+  const c = getUpLandCfg();
+  const kSqm = Number(c.kacchaSqm);
+  const shares = [];
+  let appliedClause = '', noteExtra = '';
+
+  if (dt === 'female_109') {
+    noteExtra = '<div class="calc-info-box" style="margin-top:0; margin-bottom:7px; font-size:0.77rem;"><b>⚖️ धारा 109 UPRC विशेष नियम:</b> चूँकि महिला को यह भूमि पुरुष खातेदार से विरासत में मिली थी, अतः महिला की मृत्यु पर यह भूमि पुनः <b>अंतिम पुरुष भूमिधर के जीवित वारिसों</b> में धारा 108(2) के क्रम अनुसार बँटेगी।</div>';
+  }
+
+  const clauseACnt = widow + sons + unmarD + preSonB;
+  if (clauseACnt > 0) {
+    appliedClause = dt === 'female_110' ? 'धारा 110(a) UPRC — प्रथम प्राथमिकता (पुत्र, अविवाहित पुत्री व पूर्व-मृत पुत्र की शाखा)' : 'धारा 108(2)(a) UPRC — प्रथम श्रेणी (विधवा, पुत्र, अविवाहित पुत्री व पूर्व-मृत पुत्र शाखा)';
+    if (widow) shares.push({ name: 'विधवा (Widow)', num: 1, den: clauseACnt });
+    for (let i = 1; i <= sons; i++) shares.push({ name: `पुत्र #${i} (Son)`, num: 1, den: clauseACnt });
+    for (let i = 1; i <= unmarD; i++) shares.push({ name: `अविवाहित पुत्री #${i} (Unmarried Daughter)`, num: 1, den: clauseACnt });
+    for (let b = 1; b <= preSonB; b++) {
+      shares.push({ name: `पूर्व-मृत पुत्र शाखा #${b} (कुल ${preSonEach} वारिस — प्रत्येक को ${fmtFrac(1, clauseACnt * preSonEach)})`, num: 1, den: clauseACnt });
+    }
+    if (marD > 0) noteExtra += `<div class="calc-warn-box" style="margin-bottom:7px; margin-top:0; font-size:0.77rem;"><b>⚠ विधिक स्पष्टीकरण (विवाहित पुत्री):</b> उ.प्र. राजस्व संहिता की धारा 108(2) में विवाहित पुत्री <b>खंड (c)</b> में आती है। खंड (a) के वारिस जीवित होने के कारण कृषि भूमि में विवाहित पुत्री को हिस्सा नहीं मिलेगा (जबकि सिविल मकान/प्लॉट में HSA के तहत बराबर मिलेगा)।</div>`;
+  } else if (dt === 'female_110' && husband > 0) {
+    appliedClause = 'धारा 110(b) UPRC — पति (Husband)';
+    shares.push({ name: 'पति (Husband)', num: 1, den: 1 });
+  } else if (dt !== 'female_110' && (mother + father) > 0) {
+    appliedClause = 'धारा 108(2)(b) UPRC — माता एवं पिता';
+    const cnt = mother + father;
+    if (mother) shares.push({ name: 'माता (Mother)', num: 1, den: cnt });
+    if (father) shares.push({ name: 'पिता (Father)', num: 1, den: cnt });
+  } else if (marD > 0) {
+    appliedClause = dt === 'female_110' ? 'धारा 110(c) UPRC — विवाहित पुत्रियाँ' : 'धारा 108(2)(c) UPRC — विवाहित पुत्रियाँ (Married Daughters)';
+    for (let i = 1; i <= marD; i++) shares.push({ name: `विवाहित पुत्री #${i}`, num: 1, den: marD });
+  } else if (dt === 'female_110' && father > 0) {
+    appliedClause = 'धारा 110(e) UPRC — पिता (Father)';
+    shares.push({ name: 'पिता (Father)', num: 1, den: 1 });
+  } else if (dt === 'female_110' && mother > 0) {
+    appliedClause = 'धारा 110(f) UPRC — विधवा माता (Widowed Mother)';
+    shares.push({ name: 'विधवा माता (Widowed Mother)', num: 1, den: 1 });
+  } else if ((bros + unmarSis) > 0) {
+    appliedClause = dt === 'female_110' ? (bros > 0 ? 'धारा 110(g) UPRC — भाई' : 'धारा 110(h) UPRC — अविवाहित बहन') : 'धारा 108(2)(d) UPRC — सगे भाई एवं अविवाहित बहनें';
+    if (dt === 'female_110' && bros > 0) {
+      for (let i = 1; i <= bros; i++) shares.push({ name: `सगा भाई #${i}`, num: 1, den: bros });
+    } else if (dt === 'female_110') {
+      for (let i = 1; i <= unmarSis; i++) shares.push({ name: `अविवाहित बहन #${i}`, num: 1, den: unmarSis });
+    } else {
+      const cnt = bros + unmarSis;
+      for (let i = 1; i <= bros; i++) shares.push({ name: `सगा भाई #${i}`, num: 1, den: cnt });
+      for (let i = 1; i <= unmarSis; i++) shares.push({ name: `अविवाहित बहन #${i}`, num: 1, den: cnt });
+    }
+  } else if (marSis > 0) {
+    appliedClause = dt === 'female_110' ? 'धारा 110(i) UPRC — विवाहित बहनें' : 'धारा 108(2)(h) UPRC — विवाहित बहनें';
+    for (let i = 1; i <= marSis; i++) shares.push({ name: `विवाहित बहन #${i}`, num: 1, den: marSis });
+  }
+
+  if (!shares.length) {
+    out.innerHTML = `<div class="calc-warn-box">ऊपर कम से कम एक जीवित वारिस चुनें — यदि कोई भी विधिक वारिस जीवित नहीं है, तो धारा 115 UPRC के अंतर्गत भूमि <b>ग्राम सभा / राज्य सरकार (Escheat)</b> में निहित हो जाती है।</div>`;
+    _v54CalcSummaries.inh_uprc = '';
+    return;
+  }
+
+  const plain = [`*🌾 उ.प्र. राजस्व संहिता 2006 — पैतृक कृषि भूमि हिस्सा (${appliedClause})*`, `कुल रकबा: ${totHec.toFixed(4)} हेक्टेयर (${c.district})`];
+  const rowsHtml = shares.map(s => {
+    const ratio = s.num / s.den;
+    const hPart = totHec * ratio;
+    const sqmPart = hPart * 10000;
+    const kbPart = sqmPart / kSqm;
+    const fracStr = fmtFrac(s.num, s.den);
+    const pctStr = (ratio * 100).toFixed(2) + '%';
+    plain.push(`• ${s.name}: अंश ${fracStr} (${pctStr}) = ${hPart.toFixed(4)} हे. (${kbPart.toFixed(3)} कच्चा बीघा)`);
+    return `<div class="inh-share-row">
+      <div style="flex:1; min-width:150px;">
+        <b style="font-size:0.86rem;">${escapeHtml(s.name)}</b>
+        <div style="font-size:0.75rem; color:var(--muted); margin-top:2px;"><b>${hPart.toFixed(4)} हे.</b> • <b>${kbPart.toFixed(3)} कच्चा बीघा</b> (${formatBighaDetail(kbPart, c.biswaPerBigha, c.biswansiPerBiswa)}) • ${(sqmPart/0.83612736).toFixed(1)} गज²</div>
+      </div>
+      <span class="inh-share-frac">${fracStr} (${pctStr})</span>
+    </div>`;
+  }).join('');
+
+  out.innerHTML = `${noteExtra}<div class="calc-ok-box">
+    <div style="font-weight:800; color:var(--primary); margin-bottom:7px;">⚖️ लागू श्रेणी: ${escapeHtml(appliedClause)}</div>
+    ${rowsHtml}
+  </div>`;
+  _v54CalcSummaries.inh_uprc = plain.join('\n') + `\n— _${getActiveFirmEn()}_`;
+}
+
+function onInhHsaModeChange() {
+  const m = document.getElementById('ihMode')?.value || 'male_self';
+  const spLbl = document.getElementById('ihSpouseLbl');
+  const moWrap = document.getElementById('ihMotherWrap');
+  const c2Wrap = document.getElementById('ihClass2Wrap');
+  if (spLbl) spLbl.textContent = m.startsWith('female') ? 'पति (Husband — Sec. 15(1)(a))' : 'विधवा (Widow — Class I)';
+  if (moWrap) moWrap.style.display = m.startsWith('female') ? 'none' : 'block';
+  if (c2Wrap) c2Wrap.style.display = m.startsWith('female') ? 'none' : 'block';
+  runHsaInheritanceCalc();
+}
+
+function runHsaInheritanceCalc() {
+  const out = document.getElementById('ihResultOut'); if (!out) return;
+  const m = document.getElementById('ihMode')?.value || 'male_self';
+  const totVal = Math.max(0, Number(document.getElementById('ihTotalVal')?.value || 0));
+  const mother = m.startsWith('female') ? 0 : Number(document.getElementById('ihMother')?.value || 0);
+  const spouse = Number(document.getElementById('ihSpouse')?.value || 0);
+  const sons = Math.max(0, Number(document.getElementById('ihSons')?.value || 0));
+  const dts = Math.max(0, Number(document.getElementById('ihDaughters')?.value || 0));
+  const preB = Math.max(0, Number(document.getElementById('ihPreChildBranches')?.value || 0));
+  const preEach = Math.max(1, Number(document.getElementById('ihPreChildHeirsEach')?.value || 1));
+  const father = Number(document.getElementById('ihFather')?.value || 0);
+  const bros = Math.max(0, Number(document.getElementById('ihBrothers')?.value || 0));
+  const siss = Math.max(0, Number(document.getElementById('ihSisters')?.value || 0));
+
+  if (m === 'female_parental') {
+    out.innerHTML = `<div class="calc-ok-box"><b>⚖️ धारा 15(2)(a) HSA (Arunachala Gounder v. Ponnusamy, SC 2022):</b><br>यदि हिंदू महिला को संपत्ति पिता या माता (मायके) से मिली थी और उसकी कोई संतान (या पूर्व-मृत संतान के बच्चे) जीवित नहीं हैं, तो पति को नहीं बल्कि संपूर्ण संपत्ति (<b>100% = ₹${totVal.toLocaleString('en-IN')}</b>) पुनः <b>पिता के विधिक वारिसों</b> को प्रत्यावर्तित (Revert) हो जाएगी।</div>`;
+    _v54CalcSummaries.inh_hsa = `*🏛 HSA Sec. 15(2)(a):* संतान न होने पर मायके से मिली संपत्ति 100% पिता के वारिसों को जाएगी।`;
+    return;
+  }
+  if (m === 'female_inlaws') {
+    out.innerHTML = `<div class="calc-ok-box"><b>⚖️ धारा 15(2)(b) HSA:</b><br>यदि हिंदू महिला को संपत्ति पति या ससुर से मिली थी और उसकी कोई संतान जीवित नहीं है, तो संपूर्ण संपत्ति (<b>100% = ₹${totVal.toLocaleString('en-IN')}</b>) पुनः <b>पति के विधिक वारिसों</b> को प्राप्त होगी।</div>`;
+    _v54CalcSummaries.inh_hsa = `*🏛 HSA Sec. 15(2)(b):* संतान न होने पर ससुराल से मिली संपत्ति 100% पति के वारिसों को जाएगी।`;
+    return;
+  }
+
+  const shares = [];
+  let appliedRule = '', noteHtml = '';
+
+  if (m === 'male_coparcenary') {
+    // Mitakshara Coparcenary Notional Partition (Sec. 6 HSA 2005 + Vineeta Sharma v. Rakesh Sharma, SC 2020)
+    // Coparceners: Father (1) + Sons + Daughters + Predeceased Child Branches
+    const coparceners = 1 + sons + dts + preB;
+    const class1OnFatherShare = mother + spouse + sons + dts + preB;
+    appliedRule = `धारा 6 HSA (संशोधित 2005 — Vineeta Sharma SC 2020): पहले ${coparceners} कॉपार्सनर में नोटेशनल बँटवारा, फिर पिता के 1/${coparceners} भाग का Class I में विभाजन`;
+    if (class1OnFatherShare === 0) {
+      out.innerHTML = `<div class="calc-warn-box">कम से कम एक वारिस चुनें।</div>`; return;
+    }
+    const denCommon = coparceners * class1OnFatherShare;
+    if (mother) shares.push({ name: 'माता (Mother — पिता के भाग से)', num: 1, den: denCommon });
+    if (spouse) shares.push({ name: 'विधवा (Widow — पिता के भाग से)', num: 1, den: denCommon });
+    for (let i = 1; i <= sons; i++) shares.push({ name: `पुत्र #${i} (जन्मसिद्ध कॉपार्सनरी 1/${coparceners} + पिता के भाग से)`, num: class1OnFatherShare + 1, den: denCommon });
+    for (let i = 1; i <= dts; i++) shares.push({ name: `पुत्री #${i} (Vineeta Sharma SC: पुत्र के बिल्कुल बराबर!)`, num: class1OnFatherShare + 1, den: denCommon });
+    for (let b = 1; b <= preB; b++) shares.push({ name: `पूर्व-मृत संतान शाखा #${b} (${preEach} वारिस आपस में बराबर)`, num: class1OnFatherShare + 1, den: denCommon });
+  } else if (m === 'female_self') {
+    const cnt = spouse + sons + dts + preB;
+    if (cnt > 0) {
+      appliedRule = 'धारा 15(1)(a) HSA — पुत्र, पुत्रियाँ (विवाहित/अविवाहित) एवं पति बराबर हिस्सेदार';
+      if (spouse) shares.push({ name: 'पति (Husband)', num: 1, den: cnt });
+      for (let i = 1; i <= sons; i++) shares.push({ name: `पुत्र #${i}`, num: 1, den: cnt });
+      for (let i = 1; i <= dts; i++) shares.push({ name: `पुत्री #${i} (विवाहित/अविवाहित)`, num: 1, den: cnt });
+      for (let b = 1; b <= preB; b++) shares.push({ name: `पूर्व-मृत संतान शाखा #${b} (${preEach} वारिस — प्रत्येक ${fmtFrac(1, cnt * preEach)})`, num: 1, den: cnt });
+    }
+  } else {
+    // Male Self-Acquired / Separate Property (Sec. 8–10 HSA)
+    const c1 = mother + spouse + sons + dts + preB;
+    if (c1 > 0) {
+      appliedRule = 'धारा 8(a) व धारा 10 HSA — प्रथम श्रेणी (Class I Heirs • पुत्र व विवाहित/अविवाहित पुत्री बराबर)';
+      if (mother) shares.push({ name: 'माता (Mother)', num: 1, den: c1 });
+      if (spouse) shares.push({ name: 'विधवा (Widow)', num: 1, den: c1 });
+      for (let i = 1; i <= sons; i++) shares.push({ name: `पुत्र #${i}`, num: 1, den: c1 });
+      for (let i = 1; i <= dts; i++) shares.push({ name: `पुत्री #${i} (विवाहित/अविवाहित)`, num: 1, den: c1 });
+      for (let b = 1; b <= preB; b++) shares.push({ name: `पूर्व-मृत संतान शाखा #${b} (${preEach} वारिस — प्रत्येक ${fmtFrac(1, c1 * preEach)})`, num: 1, den: c1 });
+    } else if (father > 0) {
+      appliedRule = 'धारा 8(b) HSA — द्वितीय श्रेणी प्रविष्टि-I (केवल पिता को 100%)';
+      shares.push({ name: 'पिता (Father — Class II Entry I)', num: 1, den: 1 });
+    } else if ((bros + siss) > 0) {
+      appliedRule = 'धारा 8(b) HSA — द्वितीय श्रेणी प्रविष्टि-II (भाई व बहनें बराबर)';
+      const cnt = bros + siss;
+      for (let i = 1; i <= bros; i++) shares.push({ name: `भाई #${i}`, num: 1, den: cnt });
+      for (let i = 1; i <= siss; i++) shares.push({ name: `बहन #${i}`, num: 1, den: cnt });
+    }
+  }
+
+  if (!shares.length) {
+    out.innerHTML = '<div class="calc-warn-box">ऊपर कम से कम एक जीवित वारिस चुनें (यदि कोई वारिस नहीं है तो धारा 29 HSA में संपत्ति सरकार में निहित होती है)।</div>';
+    _v54CalcSummaries.inh_hsa = '';
+    return;
+  }
+
+  const plain = [`*🏛 हिंदू उत्तराधिकार अधिनियम 1956 — हिस्सा तालिका*`, `नियम: ${appliedRule}`, `कुल मूल्य/मात्रा: ${totVal.toLocaleString('en-IN')}`];
+  const rowsHtml = shares.map(s => {
+    const ratio = s.num / s.den;
+    const valPart = Math.round(totVal * ratio);
+    const fracStr = fmtFrac(s.num, s.den);
+    const pctStr = (ratio * 100).toFixed(2) + '%';
+    plain.push(`• ${s.name}: अंश ${fracStr} (${pctStr}) = ₹${valPart.toLocaleString('en-IN')}`);
+    return `<div class="inh-share-row">
+      <div style="flex:1; min-width:150px;"><b style="font-size:0.86rem;">${escapeHtml(s.name)}</b><div style="font-size:0.77rem; color:var(--ok); font-weight:800; margin-top:2px;">हिस्सा मान: ₹${valPart.toLocaleString('en-IN')}</div></div>
+      <span class="inh-share-frac">${fracStr} (${pctStr})</span>
+    </div>`;
+  }).join('');
+
+  out.innerHTML = `${noteHtml}<div class="calc-ok-box">
+    <div style="font-weight:800; color:var(--primary); margin-bottom:7px;">⚖️ ${escapeHtml(appliedRule)}</div>
+    ${rowsHtml}
+  </div>`;
+  _v54CalcSummaries.inh_hsa = plain.join('\n') + `\n— _${getActiveFirmEn()}_`;
+}
+
+// ==================== 29C. JUDGMENT OVERRULE CHECKER + CIRCULARS HUB + 1-CLICK LIVE UPDATE SYNC ====================
+let _overruleFilter = 'all';
+let _circCatFilter = 'all';
+let _remoteLegalUpdates = storeGet('asr_v59_remote_legal_updates', null);
+
+function openLegalUpdatesHubModal(tab = 'overrule') {
+  hapticTap(10);
+  switchLegalUpdatesTab(tab);
+  openModal('legalUpdatesHubModal');
+}
+
+function switchLegalUpdatesTab(tab) {
+  hapticTap(7);
+  const t = ['overrule', 'circulars', 'updates'].includes(tab) ? tab : 'overrule';
+  document.getElementById('luhTabOverruleBtn')?.classList.toggle('active', t === 'overrule');
+  document.getElementById('luhTabCircularsBtn')?.classList.toggle('active', t === 'circulars');
+  document.getElementById('luhTabUpdatesBtn')?.classList.toggle('active', t === 'updates');
+  ['overrule', 'circulars', 'updates'].forEach(k => {
+    const el = document.getElementById('luh-pane-' + k);
+    if (el) el.style.display = k === t ? 'block' : 'none';
+  });
+  if (t === 'overrule') renderJudgmentOverruleList();
+  if (t === 'circulars') renderCircularsHubList();
+  if (t === 'updates') renderV59Changelog();
+}
+
+function setOverruleFilter(st, btn) {
+  hapticTap(7);
+  _overruleFilter = st || 'all';
+  document.querySelectorAll('#overruleStatusChips .chip').forEach(c => c.classList.remove('active-filter'));
+  if (btn) btn.classList.add('active-filter');
+  renderJudgmentOverruleList();
+}
+
+function getMergedJudgmentsList() {
+  const extra = (_remoteLegalUpdates && Array.isArray(_remoteLegalUpdates.judgments)) ? _remoteLegalUpdates.judgments : [];
+  return [...extra, ...VERIFIED_JUDGMENTS_DB];
+}
+
+function renderJudgmentOverruleList() {
+  const box = document.getElementById('overruleListBox');
+  const liveBar = document.getElementById('overruleLiveVerifyBar');
+  if (!box) return;
+  const rawQ = (document.getElementById('overruleSearchInput')?.value || '').trim();
+  const qClean = cleanSearchTokenStr(rawQ);
+  const qToks = qClean ? qClean.split(' ').filter(Boolean) : [];
+  const all = getMergedJudgmentsList();
+
+  if (liveBar) {
+    if (rawQ.length >= 2) {
+      const ikOverUrl = `https://indiankanoon.org/search/?formInput=${encodeURIComponent(rawQ + ' overruled')}`;
+      const ikExactUrl = `https://indiankanoon.org/search/?formInput=${encodeURIComponent(rawQ)}`;
+      liveBar.innerHTML = `<div class="calc-info-box" style="margin-top:0; padding:8px 10px;">
+        <div style="font-size:0.78rem; font-weight:800; margin-bottom:6px;">🔍 "${escapeHtml(rawQ)}" की लाइव सत्यापन जाँच (आज की ताज़ा स्थिति):</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="runLiveAiOverruleCheck()">✦ AI लाइव ओवररूल जाँच</button>
+          <a class="btn btn-outline btn-sm" href="${ikOverUrl}" target="_blank" rel="noopener noreferrer">📖 IndianKanoon Overruled ↗</a>
+          <a class="btn btn-soft btn-sm" href="${ikExactUrl}" target="_blank" rel="noopener noreferrer">📖 पूर्ण जजमेंट ↗</a>
+          <a class="btn btn-soft btn-sm" href="https://digiscr.sci.gov.in/" target="_blank" rel="noopener noreferrer">⚖️ SC DigiSCR ↗</a>
+        </div>
+        <div id="aiOverruleLiveOut" style="margin-top:7px;"></div>
+      </div>`;
+    } else {
+      liveBar.innerHTML = '';
+    }
+  }
+
+  const matched = all.filter(j => {
+    if (_overruleFilter !== 'all' && j[3] !== _overruleFilter) return false;
+    if (!qToks.length) return true;
+    const hay = cleanSearchTokenStr(`${j[0]} ${j[1]} ${j[2]} ${j[4]} ${j[5]}`);
+    const ph = getPhoneticWords(hay);
+    return qToks.every(tk => textMatchesQueryToken(hay, ph, tk));
+  });
+
+  if (!matched.length) {
+    box.innerHTML = `<div class="item-card" style="text-align:center; padding:16px;"><b>ऑफ़लाइन 45+ नज़ीर सूची में "${escapeHtml(rawQ)}" नहीं मिला।</b><br><small style="color:var(--muted);">ऊपर <b>"✦ AI लाइव ओवररूल जाँच"</b> या <b>"📖 IndianKanoon Overruled"</b> दबाकर इस फैसले की तुरंत ताज़ा स्थिति सत्यापित करें।</small></div>`;
+    return;
+  }
+
+  const bMap = {
+    overruled: ['⛔ OVERRULED / निरस्त', 'jg-badge-overruled', 'st-overruled'],
+    good: ['✅ GOOD LAW / मान्य', 'jg-badge-good', 'st-good'],
+    modified: ['⚠ MODIFIED / संशोधित', 'jg-badge-modified', 'st-modified']
+  };
+
+  box.innerHTML = matched.map(j => {
+    const [bLbl, bCls, cCls] = bMap[j[3]] || bMap.good;
+    const ikUrl = `https://indiankanoon.org/search/?formInput=${encodeURIComponent(j[6] || j[0])}`;
+    return `<div class="jg-card ${cCls}">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+        <div style="flex:1; min-width:160px;">
+          <b style="font-size:0.91rem; color:var(--text-strong);">${highlightMatchHtml(j[0], rawQ)}</b>
+          <div style="font-size:0.74rem; color:var(--primary); font-weight:800;">${escapeHtml(j[1])} • ${escapeHtml(j[2])}</div>
+        </div>
+        <span class="jg-status-badge ${bCls}">${bLbl}</span>
+      </div>
+      <div style="font-size:0.80rem; color:var(--muted); line-height:1.45; margin-bottom:5px;">${highlightMatchHtml(j[4], rawQ)}</div>
+      <div style="font-size:0.81rem; font-weight:700; color:var(--text-strong); line-height:1.48; padding:6px 8px; border-radius:9px; background:var(--surface-soft);">${highlightMatchHtml(j[5], rawQ)}</div>
+      <div style="display:flex; gap:6px; margin-top:7px; flex-wrap:wrap;">
+        <a class="btn btn-outline btn-sm" style="min-height:28px; padding:2px 9px; font-size:0.73rem;" href="${ikUrl}" target="_blank" rel="noopener noreferrer">📖 IndianKanoon सत्यापन ↗</a>
+        <a class="btn btn-soft btn-sm" style="min-height:28px; padding:2px 9px; font-size:0.73rem;" href="https://digiscr.sci.gov.in/" target="_blank" rel="noopener noreferrer">⚖️ SC DigiSCR ↗</a>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+async function runLiveAiOverruleCheck() {
+  const q = (document.getElementById('overruleSearchInput')?.value || '').trim();
+  const out = document.getElementById('aiOverruleLiveOut');
+  if (!q || !out) return;
+  if (!hasAnyEffectiveAiKey()) {
+    out.innerHTML = `<div class="calc-warn-box" style="margin-top:4px;">लाइव AI जाँच के लिए AI Key आवश्यक है — आप सीधे ऊपर <b>IndianKanoon Overruled</b> व <b>SC DigiSCR</b> बटन से 100% निःशुल्क सत्यापन कर सकते हैं।</div>`;
+    return;
+  }
+  out.innerHTML = `<div style="font-size:0.80rem; font-weight:800; color:var(--primary);">⏳ लाइव AI द्वारा "${escapeHtml(q)}" की ओवररूल स्थिति जाँची जा रही है...</div>`;
+  try {
+    const sys = 'You are a strict Indian Supreme Court & Allahabad High Court legal verifier. Reply in crisp Hindi. State clearly whether the queried judgment is GOOD LAW, OVERRULED, PARTLY OVERRULED, or SUPERSEDED BY STATUTE (like BNS/BNSS/BSA 2023). Name the exact overruling judgment and bench size ONLY if 100% certain. NEVER fabricate citations. Always advise final verification on DigiSCR/IndianKanoon.';
+    const res = await callCloudFast(sys, `इस जजमेंट / साइटेशन की वर्तमान वैधानिक स्थिति (Overruled या Good Law) बताएँ: ${q}`, [], null, []);
+    out.innerHTML = `<div class="calc-ok-box" style="margin-top:4px; font-size:0.81rem;">${formatAiRichHtml(res)}<br><small style="color:var(--muted);">⚠ कोर्ट में प्रस्तुत करने से पूर्व DigiSCR / IndianKanoon से अंतिम सत्यापन अवश्य करें।</small></div>`;
+  } catch (e) {
+    out.innerHTML = `<div class="calc-warn-box" style="margin-top:4px;">AI त्रुटि: ${escapeHtml(e.message)} — ऊपर IndianKanoon बटन से सीधे सत्यापित करें।</div>`;
+  }
+}
+
+function setCircularCatFilter(cat, btn) {
+  hapticTap(7);
+  _circCatFilter = cat || 'all';
+  document.querySelectorAll('#circCatChips .chip').forEach(c => c.classList.remove('active-filter'));
+  if (btn) btn.classList.add('active-filter');
+  renderCircularsHubList();
+}
+
+function renderCircularsHubList() {
+  const box = document.getElementById('circularsListBox'); if (!box) return;
+  const extraCirc = (_remoteLegalUpdates && Array.isArray(_remoteLegalUpdates.circulars)) ? _remoteLegalUpdates.circulars : [];
+  const list = [...extraCirc, ...VERIFIED_CIRCULARS_HUB].filter(c => _circCatFilter === 'all' || c[0] === _circCatFilter);
+  const catName = { ahc: 'इलाहाबाद हाईकोर्ट', sc: 'सुप्रीम कोर्ट', revenue: 'उ.प्र. राजस्व परिषद', police: 'UP पुलिस / जिला कोर्ट' };
+  box.innerHTML = list.map(c => `<div class="jg-card st-good">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+      <b style="font-size:0.90rem; color:var(--text-strong); flex:1;">${escapeHtml(c[1])}</b>
+      <span class="pill-tag saved">${catName[c[0]] || c[0]}</span>
+    </div>
+    <div style="font-size:0.80rem; color:var(--muted); line-height:1.48; margin-bottom:8px;">${escapeHtml(c[2])}</div>
+    <a class="btn btn-primary btn-sm" href="${escapeHtml(c[3])}" target="_blank" rel="noopener noreferrer">📥 ${escapeHtml(c[4] || 'आधिकारिक लिंक खोलें')} ↗</a>
+  </div>`).join('');
+}
+
+function renderV59Changelog() {
+  const box = document.getElementById('luhChangelogBox'); if (!box) return;
+  const extraLog = (_remoteLegalUpdates && _remoteLegalUpdates.changelogNote)
+    ? `<div class="changelog-row" style="border-left-color:#16A34A;"><b>⚡ लाइव क्लाउड लीगल अपडेट (${escapeHtml(_remoteLegalUpdates.updatedAt || 'ताज़ा')}):</b><br>${escapeHtml(_remoteLegalUpdates.changelogNote)}</div>`
+    : '';
+  box.innerHTML = extraLog + V59_CHANGELOG.map(([ver, desc]) => `<div class="changelog-row"><b>${escapeHtml(ver)}:</b> ${escapeHtml(desc)}</div>`).join('');
+}
+
+async function runOneClickLegalAndAppSync() {
+  const btn = document.getElementById('luhLiveSyncBtn');
+  const out = document.getElementById('luhSyncStatusOut');
+  const badge = document.getElementById('luhSyncBadge');
+  if (!navigator.onLine) {
+    if (out) out.innerHTML = '<div class="calc-warn-box">इंटरनेट कनेक्शन बंद है — कृपया ऑनलाइन होकर सिंक दबाएँ।</div>';
+    return;
+  }
+  hapticTap(12);
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ लाइव वर्ज़न, जजमेंट व सर्कुलर जाँचे जा रहे हैं...'; }
+  if (out) out.innerHTML = '<div class="calc-info-box">⏳ GitHub सर्वर से नवीनतम वर्ज़न व लीगल अपडेट जाँचा जा रहा है...</div>';
+
+  const notes = [];
+  let newAppVerFound = 0;
+
+  try {
+    // 1. Check sw.js for newer App Version
+    const swRes = await fetchWithTimeout('./sw.js?cb=' + Date.now(), { cache: 'no-store' }, 8000);
+    if (swRes && swRes.ok) {
+      const txt = await swRes.text();
+      const m = txt.match(/const\s+APP_VERSION\s*=\s*(\d+)/);
+      const srvVer = m ? Number(m[1]) : RUNNING_APP_VERSION;
+      if (srvVer > RUNNING_APP_VERSION) {
+        newAppVerFound = srvVer;
+        notes.push(`🚀 नया ऐप वर्ज़न <b>v${srvVer}</b> उपलब्ध है — तुरंत अपडेट लोड किया जा रहा है!`);
+      } else {
+        notes.push(`✔ आपका ऐप नवीनतम वर्ज़न <b>v${RUNNING_APP_VERSION}</b> पर 100% अप-टू-डेट है।`);
+      }
+    }
+
+    // 2. Check optional remote legal-updates.json (for instant daily overruled judgments & circulars!)
+    try {
+      const luRes = await fetchWithTimeout('./legal-updates.json?cb=' + Date.now(), { cache: 'no-store' }, 6000);
+      if (luRes && luRes.ok) {
+        const luJson = await luRes.json();
+        if (luJson && typeof luJson === 'object') {
+          _remoteLegalUpdates = luJson;
+          storeSet('asr_v59_remote_legal_updates', luJson);
+          const jCnt = Array.isArray(luJson.judgments) ? luJson.judgments.length : 0;
+          const cCnt = Array.isArray(luJson.circulars) ? luJson.circulars.length : 0;
+          notes.push(`✔ लाइव लीगल फ़ीड सिंक हुई: ${jCnt} अतिरिक्त नज़ीर + ${cCnt} अतिरिक्त सर्कुलर अपडेट!`);
+        }
+      }
+    } catch (e2) {}
+
+    notes.push(`✔ वेरीफाइड ऑफ़लाइन डेटाबेस: <b>${getMergedJudgmentsList().length} सुप्रीम कोर्ट/हाईकोर्ट नज़ीर</b> + <b>${VERIFIED_CIRCULARS_HUB.length} आधिकारिक सर्कुलर पोर्टल</b> सक्रिय।`);
+    notes.push(`🕒 अंतिम जाँच: ${fmtStatsDateTime(new Date().toISOString())}`);
+
+    if (out) out.innerHTML = `<div class="calc-ok-box">${notes.join('<br>')}</div>`;
+    if (badge) badge.textContent = newAppVerFound ? `v${newAppVerFound} उपलब्ध!` : `v${RUNNING_APP_VERSION} ✔`;
+    renderV59Changelog();
+
+    if (newAppVerFound > RUNNING_APP_VERSION) {
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.filter(k => k !== 'asr-client-session-v1' && k !== 'asr-assoc-session-v1' && k !== 'asr-share-temp').map(k => caches.delete(k)));
+      }
+      if ('serviceWorker' in navigator) {
+        const reg = await navigator.serviceWorker.getRegistration();
+        if (reg) await reg.update().catch(() => {});
+      }
+      setTimeout(() => {
+        try { const u = new URL(location.href); u.searchParams.set('v', String(newAppVerFound)); location.replace(u.toString()); }
+        catch (e) { location.reload(); }
+      }, 900);
+    } else {
+      showToast('✔ ऐप व लीगल डेटाबेस 100% अप-टू-डेट है!');
+    }
+  } catch (e) {
+    if (out) out.innerHTML = `<div class="calc-warn-box">सिंक त्रुटि: ${escapeHtml(e.message)}</div>`;
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '🔄 1-क्लिक लाइव अपडेट, जजमेंट व सर्कुलर सिंक करें'; }
+  }
+}
 
 function bootAsrSmartJunior() {
   // 0. Zero-Leak Associate/Principal Mode Detection (sync wipe runs before any render!)

@@ -5370,3 +5370,103 @@ body.is-dark-theme .land-mode-btn {
   border: 1px solid var(--border);
   color: var(--text-strong);
 }
+
+
+/* ==========================================================================
+   v59 FULL UNTRUNCATED CASE NAMES + REVENUE/INHERITANCE/OVERRULE/CIRCULAR UI
+   ========================================================================== */
+
+/* FIX #1: NEVER CUT OFF CASE NAMES IN TABLE VIEW, CARD VIEW OR SEARCH! */
+.tbl-title-date-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 4px 8px !important;
+}
+.tbl-title-name,
+.tbl-title-main,
+.intl-title-line,
+.case-title {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: unset !important;
+  word-break: break-word !important;
+  overflow-wrap: anywhere !important;
+  max-width: 100% !important;
+  line-height: 1.32 !important;
+}
+.tbl-title-name {
+  flex: 1 1 175px !important;
+  font-size: 0.89rem !important;
+}
+.intl-title-line {
+  flex: 1 1 175px !important;
+}
+.tbl-title-cell {
+  max-width: none !important;
+}
+
+/* OVERRULE CHECKER & CIRCULARS HUB CARDS */
+.jg-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 11px 12px;
+  margin-bottom: 9px;
+  box-shadow: var(--shadow-xs);
+}
+.jg-card.st-overruled { border-left: 5px solid #DC2626; }
+.jg-card.st-good      { border-left: 5px solid #16A34A; }
+.jg-card.st-modified  { border-left: 5px solid #D97706; }
+
+.jg-status-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 99px;
+  font-size: 0.70rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.jg-badge-overruled { background: #FEE2E2; color: #991B1B; border: 1px solid #F87171; }
+.jg-badge-good      { background: #DCFCE7; color: #166534; border: 1px solid #4ADE80; }
+.jg-badge-modified  { background: #FEF3C7; color: #92400E; border: 1px solid #F59E0B; }
+
+body.is-dark-theme .jg-card {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+}
+body.is-dark-theme .jg-badge-overruled { background: rgba(220,38,38,0.24); color: #FCA5A5; }
+body.is-dark-theme .jg-badge-good      { background: rgba(22,163,74,0.24); color: #86EFAC; }
+body.is-dark-theme .jg-badge-modified  { background: rgba(217,119,6,0.26); color: #FDE68A; }
+
+.inh-share-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+.inh-share-frac {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 0.78rem;
+}
+.changelog-row {
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: var(--surface-soft);
+  border-left: 3.5px solid var(--primary);
+  margin-bottom: 7px;
+  font-size: 0.81rem;
+  line-height: 1.48;
+}

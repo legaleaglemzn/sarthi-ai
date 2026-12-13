@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Gotu&family=Hind:wght@500;600;700&family=Khand:wght@600;700&family=Laila:wght@500;600;700&family=Lora:wght@500;600;700&family=Mukta:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&family=Rozha+One&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=58" />
+<link rel="stylesheet" href="style.css?v=59" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -118,6 +118,7 @@
         <span class="tel-chip awake" id="telWakeState" title="ऐप खुला रहने पर स्क्रीन बंद/डिम नहीं होगी">☀ Screen On</span>
         <span class="tel-chip" id="telPortalsCount">Portals: 0</span>
         <span class="tel-chip" id="telSyncState">Local</span>
+        <button type="button" class="btn btn-primary btn-sm" style="min-height:28px; padding:3px 9px; font-size:0.71rem;" onclick="openLegalUpdatesHubModal('updates')" title="1-क्लिक लाइव अपडेट, ओवररूल व सर्कुलर">🔄 अपडेट व सर्कुलर</button>
         <button type="button" class="btn btn-soft btn-sm principal-only" style="min-height:28px; padding:3px 9px; font-size:0.71rem;" onclick="forceSyncAllPortalsNow()">Sync All</button>
       </div>
     </div>
@@ -346,11 +347,19 @@
         <button class="btn btn-primary btn-sm" onclick="openPracticeSuiteModal('criminal')">⚖️ 11-क्षेत्र प्रैक्टिस सूट (POCSO•NDPS•CPA•लेबर)</button>
       </div>
       <div class="row" style="margin-bottom:9px;">
-        <button class="btn btn-primary btn-sm" onclick="openCivilSuitStudioModal()">🏛 दीवानी वाद-पत्र स्टूडियो (CPC)</button>
-        <button class="btn btn-outline btn-sm" onclick="openElecEvidenceModal()">🔐 65B / 63(4) BSA + SHA-256</button>
+        <button class="btn btn-primary btn-sm" onclick="openCivilSuitStudioModal()">🏛 दीवानी वाद-पत्र (13 प्रकार • CPC)</button>
+        <button class="btn btn-primary btn-sm" onclick="openRevenueSuitStudioModal()">🌾 राजस्व वाद-पत्र (10 प्रकार • UPRC)</button>
       </div>
       <div class="row" style="margin-bottom:9px;">
-        <button class="btn btn-outline btn-sm" onclick="openBirthCertStudioModal()">👶 विलंबित जन्म प्रमाण-पत्र (प. उ.प्र.)</button>
+        <button class="btn btn-outline btn-sm" onclick="openInheritanceCalcModal('uprc')">👨‍👩‍👧‍👦 पैतृक हिस्सा (UPRC + HSA)</button>
+        <button class="btn btn-outline btn-sm" onclick="openLegalUpdatesHubModal('overrule')">⚖️ ओवररूल चेकर व सर्कुलर हब</button>
+      </div>
+      <div class="row" style="margin-bottom:9px;">
+        <button class="btn btn-outline btn-sm" onclick="openElecEvidenceModal()">🔐 65B / 63(4) BSA + SHA-256</button>
+        <button class="btn btn-outline btn-sm" onclick="openBirthCertStudioModal()">👶 जन्म प्रमाण-पत्र (JMFC / SDM)</button>
+      </div>
+      <div class="row" style="margin-bottom:9px;">
+        <button class="btn btn-soft btn-sm" onclick="openDataSafetyGuideModal()">☁ 1-क्लिक क्लाउड बैकअप व रिकवरी</button>
         <button class="btn btn-soft btn-sm" onclick="openLegalCalcHub('mact')">🚗 MACT क्लेम व वाद-पत्र</button>
       </div>
       <div class="row" style="margin-bottom:9px;">
@@ -1385,7 +1394,7 @@
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v58.0 Legal Chambers Pro</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v59.0 Legal Chambers Pro</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -1827,7 +1836,7 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v58</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v59</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -1836,7 +1845,7 @@
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Local + Cloud AI Engine v58: Active</span>
+      <span id="aiBrainBadge">⚡ Local + Cloud AI Engine v59: Active</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -1856,7 +1865,7 @@
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendFromSheet();}"></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn" onclick="sendFromSheet()">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v58 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v59 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
     </div>
   </div>
 </div>
@@ -3487,6 +3496,11 @@
             <option value="partition">6. दीवानी बँटवारा एवं पृथक कब्ज़ा वाद (Civil Partition — आबादी/मकान)</option>
             <option value="eviction">7. बेदखली एवं बकाया किराया / अंतःकालीन लाभ वाद (Sec. 106 TPA)</option>
             <option value="possession">8. अचल संपत्ति कब्ज़ा पुनर्प्राप्ति वाद (Recovery of Possession — Sec. 5 / 6 SRA)</option>
+            <option value="summary_37">9. त्वरित धन वसूली वाद (Order 37 CPC Summary Suit — चेक / हुंडी / लिखित संविदा)</option>
+            <option value="mortgage_34">10. बंधक मोचन / पुरोबंध वाद (Order 34 CPC — Mortgage Redemption / Foreclosure)</option>
+            <option value="easement">11. सुखाधिकार / रास्ता-पानी-रोशनी वाद (Indian Easements Act, 1882)</option>
+            <option value="damages_tort">12. क्षतिपूर्ति एवं मानहानि दावा (Civil Suit for Damages / Defamation — Tort)</option>
+            <option value="succession_372">13. उत्तराधिकार प्रमाण-पत्र आवेदन (Succession Certificate — Sec. 372 ISA, 1925)</option>
           </select>
         </div>
         <div><label>वाद संख्या व सन् (Suit No. &amp; Year)</label><input type="text" id="csSuitNo" value="मूल वाद संख्या _________ सन् 2026" oninput="buildCivilSuitPlaintText()" /></div>
@@ -3531,6 +3545,9 @@
       <div class="row" style="gap:8px; margin-top:4px;">
         <label class="privacy-toggle-row" style="margin:0; flex:1; padding:6px 9px; font-size:0.76rem;"><input type="checkbox" id="csInc6C" checked onchange="buildCivilSuitPlaintText()" /><span>6C अस्थायी निषेधाज्ञा (O.39 R.1-2) जोड़ें</span></label>
         <label class="privacy-toggle-row" style="margin:0; flex:1; padding:6px 9px; font-size:0.76rem;"><input type="checkbox" id="csIncAffidavit" checked onchange="buildCivilSuitPlaintText()" /><span>अनिवार्य शपथ-पत्र (O.6 R.15(4)) जोड़ें</span></label>
+      </div>
+      <div class="row" style="gap:8px; margin-top:5px;">
+        <label class="privacy-toggle-row" style="margin:0; flex:1; padding:6px 9px; font-size:0.76rem;"><input type="checkbox" id="csIncSec80" onchange="buildCivilSuitPlaintText()" /><span>सरकार / अधिकारी प्रतिवादी है — धारा 80(2) CPC तत्काल छूट अर्जी जोड़ें</span></label>
       </div>
     </div>
 
@@ -3643,8 +3660,8 @@
   <div class="modal-box" style="max-width:720px; max-height:95vh;">
     <div class="card-head" style="margin-bottom:6px;">
       <div>
-        <h2 style="margin-bottom:2px;">👶 विलंबित जन्म प्रमाण-पत्र स्टूडियो (प. उ.प्र. / धारा 13(3) RBD Act)</h2>
-        <div style="font-size:0.75rem; color:var(--muted); font-weight:700;">1 वर्ष से अधिक देरी पर SDM / कार्यपालक मजिस्ट्रेट आदेश हेतु प्रार्थना पत्र + ₹10 स्टाम्प शपथ-पत्र + 2 गवाह बयान + दस्तावेज़ चेकलिस्ट</div>
+        <h2 style="margin-bottom:2px;">👶 विलंबित जन्म प्रमाण-पत्र स्टूडियो (JMFC / SDM — धारा 13(3) RBD Act)</h2>
+        <div style="font-size:0.75rem; color:var(--muted); font-weight:700;">न्यायिक मजिस्ट्रेट प्रथम श्रेणी (JMFC) व SDM दोनों हेतु पूर्ण अनुपालन: अर्जी + ₹10 स्टाम्प शपथ-पत्र + 2 गवाह शपथ-पत्र + दस्तावेज़ सूची</div>
       </div>
       <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('birthCertStudioModal')">✕ बंद करें</button>
     </div>
@@ -3659,12 +3676,13 @@
       <div class="calc-step-hdr"><span class="calc-step-num">चरण 1: न्यायालय / मजिस्ट्रेट व आवेदक विवरण</span></div>
       <div class="row">
         <div>
-          <label>सक्षम प्राधिकारी / न्यायालय (Sec. 13(3) RBD Amendment 2023)</label>
+          <label>सक्षम न्यायालय चुनें (JMFC / SDM — धारा 13(3) RBD Act)</label>
           <select id="bcAuthority" onchange="buildBirthCertPacketText()">
-            <option value="न्यायालय श्रीमान उपजिलाधिकारी (SDM) महोदय, तहसील जानसठ, जिला मुज़फ्फरनगर (उ.प्र.)">SDM कोर्ट, तहसील जानसठ, मुज़फ्फरनगर (प. उ.प्र. मानक)</option>
-            <option value="न्यायालय श्रीमान उपजिलाधिकारी (SDM) महोदय, तहसील सदर, जिला मुज़फ्फरनगर (उ.प्र.)">SDM कोर्ट, तहसील सदर, मुज़फ्फरनगर</option>
-            <option value="न्यायालय श्रीमान उपजिलाधिकारी (SDM) महोदय, तहसील खतौली / बुढ़ाना, जिला मुज़फ्फरनगर (उ.प्र.)">SDM कोर्ट, खतौली / बुढ़ाना, मुज़फ्फरनगर</option>
-            <option value="न्यायालय श्रीमान जिला मजिस्ट्रेट / अतिरिक्त जिला मजिस्ट्रेट महोदय, मुज़फ्फरनगर (उ.प्र.)">DM / ADM न्यायालय, मुज़फ्फरनगर</option>
+            <option value="न्यायालय श्रीमान न्यायिक मजिस्ट्रेट प्रथम श्रेणी (JMFC) महोदय, जानसठ, जिला मुज़फ्फरनगर (उ.प्र.)">⚖️ न्यायिक मजिस्ट्रेट प्रथम श्रेणी (JMFC), जानसठ, मुज़फ्फरनगर</option>
+            <option value="न्यायालय श्रीमान मुख्य न्यायिक मजिस्ट्रेट / न्यायिक मजिस्ट्रेट प्रथम श्रेणी महोदय, मुज़फ्फरनगर (उ.प्र.)">⚖️ CJM / न्यायिक मजिस्ट्रेट प्रथम श्रेणी (JMFC), मुज़फ्फरनगर</option>
+            <option value="न्यायालय श्रीमान उपजिलाधिकारी (SDM) महोदय, तहसील जानसठ, जिला मुज़फ्फरनगर (उ.प्र.)">🏛 उपजिलाधिकारी (SDM) कोर्ट, तहसील जानसठ, मुज़फ्फरनगर</option>
+            <option value="न्यायालय श्रीमान उपजिलाधिकारी (SDM) महोदय, तहसील सदर, जिला मुज़फ्फरनगर (उ.प्र.)">🏛 उपजिलाधिकारी (SDM) कोर्ट, तहसील सदर, मुज़फ्फरनगर</option>
+            <option value="न्यायालय श्रीमान जिला मजिस्ट्रेट / अतिरिक्त जिला मजिस्ट्रेट महोदय, मुज़फ्फरनगर (उ.प्र.)">🏛 DM / ADM न्यायालय, मुज़फ्फरनगर</option>
           </select>
         </div>
         <div>
@@ -3716,6 +3734,276 @@
   </div>
 </div>
 
-<script src="app.js?v=58"></script>
+
+<!-- ==================== v59 STUDIO 4: COMPLETE UP REVENUE CODE, 2006 SUIT BUILDER ==================== -->
+<div class="modal-bg no-print" id="revenueSuitStudioModal">
+  <div class="modal-box" style="max-width:720px; max-height:95vh;">
+    <div class="card-head" style="margin-bottom:6px;">
+      <div>
+        <h2 style="margin-bottom:2px;">🌾 उ.प्र. राजस्व वाद-पत्र स्टूडियो (UP Revenue Code 2006 &amp; Rules 2016)</h2>
+        <div style="font-size:0.75rem; color:var(--muted); font-weight:700;">10 प्रमुख राजस्व वाद — केवल विवरण भरें: अनिवार्य उ.प्र. शासन व ग्राम सभा पक्षकार, धारा 80/106 नोटिस, अनुसूची, सत्यापन व शपथ-पत्र स्वतः तैयार!</div>
+      </div>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('revenueSuitStudioModal')">✕ बंद करें</button>
+    </div>
+
+    <div class="law-cite-rail">
+      <button type="button" class="law-cite-pill" onclick="showFeatureHelp('rs_mandatory_parties')"><span class="ex-dot">!</span> उ.प्र. शासन + ग्राम सभा व धारा 80/106 नोटिस</button>
+      <button type="button" class="law-cite-pill" onclick="showFeatureHelp('rs_116_kurra')"><span class="ex-dot">!</span> धारा 116 खाता तकसीम व नियम 109 कुर्रा फाट</button>
+      <button type="button" class="law-cite-pill" onclick="showFeatureHelp('rs_24_medbandi')"><span class="ex-dot">!</span> धारा 24 मेड़बंदी व नियम 22 शुल्क/पैमाइश</button>
+      <button type="button" class="law-cite-pill" onclick="showFeatureHelp('rs_67_rishipal')"><span class="ex-dot">!</span> धारा 67 बेदखली आपत्ति (Rishipal Singh HC)</button>
+    </div>
+
+    <div class="calc-step-box is-valid">
+      <div class="calc-step-hdr"><span class="calc-step-num">चरण 1: राजस्व वाद / प्रार्थना पत्र का प्रकार व न्यायालय चुनें</span></div>
+      <div class="row">
+        <div>
+          <label>उ.प्र. राजस्व संहिता, 2006 वाद प्रकार चुनें *</label>
+          <select id="rsSuitType" onchange="onRevenueSuitTypeChange()">
+            <option value="sec144">1. धारा 144 UPRC — भूमिधरी अधिकार घोषणात्मक वाद (Declaratory Suit)</option>
+            <option value="sec116">2. धारा 116 UPRC — खाता तकसीम / सह-खातेदार बँटवारा वाद (Partition + कुर्रा फाट)</option>
+            <option value="sec24">3. धारा 24 UPRC — मेड़बंदी / डोलबंदी / सीमांकन वाद (Demarcation — नियम 22)</option>
+            <option value="sec34">4. धारा 34 / 35 UPRC — दाखिल-खारिज / नामांतरण प्रार्थना पत्र (बैनामा/दान/वसीयत)</option>
+            <option value="sec33">5. धारा 33 UPRC — वरासत / उत्तराधिकार नामांतरण प्रार्थना पत्र</option>
+            <option value="sec38">6. धारा 38 UPRC — खतौनी / नक्शा दुरुस्ती (Correction of Records/Map)</option>
+            <option value="sec80">7. धारा 80 UPRC — कृषि भूमि को अकृषि (आबादी/व्यावसायिक) घोषित कराने का आवेदन</option>
+            <option value="sec67_obj">8. धारा 67 UPRC — ग्राम सभा बेदखली नोटिस (RC-20) के विरुद्ध विधिक आपत्ति / जवाबदावा</option>
+            <option value="sec134">9. धारा 134 UPRC — अवैध कब्ज़ाधारी से भूमिधर द्वारा बेदखली व क्षतिपूर्ति वाद</option>
+            <option value="sec207_210">10. धारा 207 / 210 UPRC — राजस्व अपील (आयुक्त/SDM) या निगरानी (Revision)</option>
+          </select>
+        </div>
+        <div><label>न्यायालय का नाम (ऑटो सेट — बदल सकते हैं)</label><input type="text" id="rsCourtName" value="न्यायालय श्रीमान उपजिलाधिकारी (SDM) महोदय, तहसील जानसठ, जिला मुज़फ्फरनगर (उ.प्र.)" oninput="buildRevenueSuitText()" /></div>
+      </div>
+      <div class="row">
+        <div><label>वाद संख्या व सन्</label><input type="text" id="rsSuitNo" value="वाद संख्या _________ सन् 2026" oninput="buildRevenueSuitText()" /></div>
+        <div><label>ग्राम, परगना व तहसील *</label><input type="text" id="rsVillageMeta" placeholder="ग्राम ..., परगना जानसठ, तहसील जानसठ, जिला मुज़फ्फरनगर" oninput="buildRevenueSuitText()" /></div>
+      </div>
+    </div>
+
+    <div class="calc-step-box">
+      <div class="calc-step-hdr"><span class="calc-step-num">चरण 2: वादी, प्रतिवादी व खतौनी भूमि विवरण (0.2050 हे. मानक से ऑटो बीघा)</span></div>
+      <div class="row">
+        <div><label>वादी / प्रार्थी (नाम, पिता, आयु व पता) *</label><textarea id="rsPlaintiff" rows="2" placeholder="जैसे: श्री हरिश्चंद्र (उम्र 52 वर्ष) पुत्र श्री रामलाल, निवासी ग्राम ..., तहसील जानसठ, जिला मुज़फ्फरनगर" oninput="buildRevenueSuitText()"></textarea></div>
+        <div><label>निजी प्रतिवादी(गण) (सह-खातेदार / विपक्षी)</label><textarea id="rsDefendant" rows="2" placeholder="जैसे: 1. श्री महेश पुत्र श्री रामलाल, निवासी ग्राम ... (उ.प्र. शासन व ग्राम सभा स्वतः जुड़ेंगे)" oninput="buildRevenueSuitText()"></textarea></div>
+      </div>
+      <div class="row">
+        <div><label>खाता संख्या (Khata No.) *</label><input type="text" id="rsKhataNo" placeholder="जैसे: 00142" oninput="buildRevenueSuitText()" /></div>
+        <div><label>खसरा / गाटा संख्या (Gata No.) *</label><input type="text" id="rsGataNo" placeholder="जैसे: 214, 215/2" oninput="buildRevenueSuitText()" /></div>
+        <div><label>कुल रकबा (हेक्टेयर में) *</label><input type="number" step="any" id="rsAreaHec" placeholder="जैसे: 0.6150" oninput="buildRevenueSuitText()" /></div>
+      </div>
+      <div class="row">
+        <div><label>वादी का अंश / विशेष तथ्य (जैसे 1/3 हिस्सा, बैनामा दि., मेड़ तोड़ने की तिथि)</label><textarea id="rsFacts" rows="2" placeholder="जैसे: वादी का उक्त संयुक्त खाते में 1/3 विधिक अंश है / विपक्षी ने दिनांक ... को मेड़ तोड़ दी..." oninput="buildRevenueSuitText()"></textarea></div>
+      </div>
+      <div class="row" style="gap:8px; margin-top:4px;">
+        <label class="privacy-toggle-row" style="margin:0; flex:1; padding:6px 9px; font-size:0.76rem;"><input type="checkbox" id="rsAddStateGram" checked onchange="buildRevenueSuitText()" /><span>अनिवार्य पक्षकार जोड़ें: उ.प्र. शासन (द्वारा कलेक्टर) व ग्राम सभा (द्वारा प्रधान)</span></label>
+        <label class="privacy-toggle-row" style="margin:0; flex:1; padding:6px 9px; font-size:0.76rem;"><input type="checkbox" id="rsAddAffidavit" checked onchange="buildRevenueSuitText()" /><span>सत्यापन + समर्थित शपथ-पत्र जोड़ें</span></label>
+      </div>
+    </div>
+
+    <div id="rsPlaintPaper" class="petition-paper-box"></div>
+    <div class="row" style="margin-top:9px; gap:6px;">
+      <button type="button" class="btn btn-primary btn-sm" onclick="copyText('rsPlaintPaper')">📋 राजस्व वाद-पत्र कॉपी</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="printPaperById('rsPlaintPaper', 'उ.प्र. राजस्व वाद-पत्र')">🖨 प्रिंट / PDF</button>
+      <button type="button" class="btn btn-wa btn-sm" onclick="shareTextToWhatsApp('rsPlaintPaper')">📲 WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== v59 STUDIO 5: INHERITANCE & SHARE CALCULATOR (UPRC 2006 + HSA 1956) ==================== -->
+<div class="modal-bg no-print" id="inheritanceCalcModal">
+  <div class="modal-box" style="max-width:700px; max-height:95vh;">
+    <div class="card-head" style="margin-bottom:6px;">
+      <div>
+        <h2 style="margin-bottom:2px;">👨‍👩‍👧‍👦 पैतृक संपत्ति उत्तराधिकार व हिस्सा कैलकुलेटर</h2>
+        <div style="font-size:0.75rem; color:var(--muted); font-weight:700;">उ.प्र. राजस्व संहिता 2006 (कृषि भूमि: धारा 108–110) एवं हिंदू उत्तराधिकार अधिनियम 1956 (सिविल/आबादी: संशोधित 2005 • Vineeta Sharma SC)</div>
+      </div>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('inheritanceCalcModal')">✕ बंद करें</button>
+    </div>
+
+    <div class="seg-bar" style="margin-bottom:10px;">
+      <button type="button" class="seg-btn active" id="inhTabUprcBtn" onclick="switchInheritanceTab('uprc')">🌾 उ.प्र. कृषि भूमि (UPRC Sec. 108–110)</button>
+      <button type="button" class="seg-btn" id="inhTabHsaBtn" onclick="switchInheritanceTab('hsa')">🏛 सिविल / आबादी संपत्ति (HSA 1956 / 2005)</button>
+    </div>
+
+    <div id="inh-pane-uprc">
+      <div class="law-cite-rail">
+        <button type="button" class="law-cite-pill" onclick="showFeatureHelp('inh_uprc_108')"><span class="ex-dot">!</span> धारा 108 पुरुष भूमिधर (क्रम (a) से (o))</button>
+        <button type="button" class="law-cite-pill" onclick="showFeatureHelp('inh_uprc_109_110')"><span class="ex-dot">!</span> धारा 109–110 महिला भूमिधर नियम</button>
+        <button type="button" class="law-cite-pill" onclick="showFeatureHelp('inh_uprc_vs_hsa')"><span class="ex-dot">!</span> कृषि भूमि पर UPRC बनाम HSA (विवाहित पुत्री अंतर!)</button>
+      </div>
+
+      <div class="calc-step-box is-valid">
+        <div class="calc-step-hdr"><span class="calc-step-num">चरण 1: मृतक खातेदार की श्रेणी व कुल कृषि रकबा भरें</span></div>
+        <div class="row">
+          <div>
+            <label>मृतक खातेदार कौन थे? *</label>
+            <select id="iuDeceasedType" onchange="onInhUprcTypeChange()">
+              <option value="male_108">पुरुष भूमिधर / आसामी (धारा 108 UPRC)</option>
+              <option value="female_110">महिला भूमिधर — स्व-अर्जित / बैनामा / पूर्ण स्वामित्व (धारा 110 UPRC)</option>
+              <option value="female_109">महिला भूमिधर — जिसे विरासत में पुरुष से भूमि मिली थी (धारा 109 UPRC — पुनः मूल पुरुष के वारिसों को)</option>
+            </select>
+          </div>
+          <div><label>कुल कृषि रकबा (हेक्टेयर में — 3 बीघा = 0.2050 हे.) *</label><input type="number" step="any" id="iuTotalHec" value="0.6150" oninput="runUprcInheritanceCalc()" /></div>
+        </div>
+      </div>
+
+      <div class="calc-step-box" id="iuHeirsInputBox">
+        <div class="calc-step-hdr"><span class="calc-step-num">चरण 2: जीवित वारिसों की संख्या भरें (0 = जीवित नहीं)</span></div>
+        <div id="iuClauseABox">
+          <div style="font-size:0.75rem; font-weight:800; color:var(--primary); margin-bottom:4px;">प्रथम प्राथमिकता — खंड (a) (एक साथ बराबर हिस्सा — शाखावार / Per Stirpes):</div>
+          <div class="row">
+            <div id="iuWidowWrap"><label>जीवित विधवा (Widow)</label><select id="iuWidow" onchange="runUprcInheritanceCalc()"><option value="1">1 (जीवित)</option><option value="0">0 (नहीं)</option></select></div>
+            <div><label>जीवित पुत्र (Sons)</label><input type="number" id="iuSons" value="2" min="0" max="15" oninput="runUprcInheritanceCalc()" /></div>
+            <div><label>जीवित अविवाहित पुत्रियाँ (Unmarried Daughters)</label><input type="number" id="iuUnmarDaughters" value="1" min="0" max="15" oninput="runUprcInheritanceCalc()" /></div>
+          </div>
+          <div class="row">
+            <div><label>पूर्व-मृत पुत्र की शाखाएँ (Predeceased Son Branches)</label><input type="number" id="iuPreSonBranches" value="0" min="0" max="10" oninput="runUprcInheritanceCalc()" /></div>
+            <div><label>प्रत्येक पूर्व-मृत पुत्र के वारिस (विधवा+पुत्र+अवि.पुत्री)</label><input type="number" id="iuPreSonHeirsEach" value="2" min="1" max="10" oninput="runUprcInheritanceCalc()" /></div>
+          </div>
+        </div>
+        <div style="font-size:0.75rem; font-weight:800; color:var(--muted); margin:6px 0 4px;">यदि ऊपर खंड (a) में कोई भी वारिस जीवित नहीं है, तो अगली श्रेणियाँ स्वतः लागू होंगी:</div>
+        <div class="row">
+          <div id="iuHusbandWrap" style="display:none;"><label>पति (Husband — Sec. 110(b))</label><select id="iuHusband" onchange="runUprcInheritanceCalc()"><option value="0">0 (नहीं)</option><option value="1">1 (जीवित)</option></select></div>
+          <div><label>माता (Mother — Sec. 108(b))</label><select id="iuMother" onchange="runUprcInheritanceCalc()"><option value="0">0 (नहीं)</option><option value="1">1 (जीवित)</option></select></div>
+          <div><label>पिता (Father — Sec. 108(b))</label><select id="iuFather" onchange="runUprcInheritanceCalc()"><option value="0">0 (नहीं)</option><option value="1">1 (जीवित)</option></select></div>
+          <div><label>विवाहित पुत्रियाँ (Married Daughters — (c))</label><input type="number" id="iuMarDaughters" value="0" min="0" max="15" oninput="runUprcInheritanceCalc()" /></div>
+        </div>
+        <div class="row">
+          <div><label>सगे भाई (Brothers — (d))</label><input type="number" id="iuBrothers" value="0" min="0" max="15" oninput="runUprcInheritanceCalc()" /></div>
+          <div><label>अविवाहित बहनें (Unmarried Sisters — (d))</label><input type="number" id="iuUnmarSisters" value="0" min="0" max="15" oninput="runUprcInheritanceCalc()" /></div>
+          <div><label>विवाहित बहनें (Married Sisters — (h))</label><input type="number" id="iuMarSisters" value="0" min="0" max="15" oninput="runUprcInheritanceCalc()" /></div>
+        </div>
+      </div>
+
+      <div id="iuResultOut"></div>
+      <div class="row" style="margin-top:8px; gap:6px;">
+        <button type="button" class="btn btn-soft btn-sm" onclick="copyLegalCalcSummary('inh_uprc')">📋 UPRC अंश तालिका कॉपी</button>
+        <button type="button" class="btn btn-wa btn-sm" onclick="shareLegalCalcWA('inh_uprc')">📲 WhatsApp शेयर</button>
+      </div>
+    </div>
+
+    <div id="inh-pane-hsa" style="display:none;">
+      <div class="law-cite-rail">
+        <button type="button" class="law-cite-pill" onclick="showFeatureHelp('inh_hsa_vineeta')"><span class="ex-dot">!</span> Vineeta Sharma (SC 2020 — पुत्री समान अधिकार)</button>
+        <button type="button" class="law-cite-pill" onclick="showFeatureHelp('inh_hsa_class12')"><span class="ex-dot">!</span> HSA Class I बनाम Class II व Sec. 15 महिला नियम</button>
+      </div>
+
+      <div class="calc-step-box is-valid">
+        <div class="calc-step-hdr"><span class="calc-step-num">चरण 1: मृतक, संपत्ति का प्रकार व कुल मूल्य (₹ या क्षेत्रफल) भरें</span></div>
+        <div class="row">
+          <div>
+            <label>संपत्ति व मृतक श्रेणी चुनें *</label>
+            <select id="ihMode" onchange="onInhHsaModeChange()">
+              <option value="male_self">पुरुष हिंदू (स्व-अर्जित / पृथक संपत्ति — Sec. 8–10 HSA)</option>
+              <option value="male_coparcenary">पुरुष हिंदू (पैतृक संयुक्त मिताक्षरा संपत्ति — Sec. 6 • Vineeta Sharma SC 2020)</option>
+              <option value="female_self">महिला हिंदू (स्व-अर्जित / सामान्य संपत्ति — Sec. 15(1) HSA)</option>
+              <option value="female_parental">महिला हिंदू (मायके/पिता से मिली संपत्ति व कोई संतान नहीं — Sec. 15(2)(a))</option>
+              <option value="female_inlaws">महिला हिंदू (पति/ससुर से मिली संपत्ति व कोई संतान नहीं — Sec. 15(2)(b))</option>
+            </select>
+          </div>
+          <div><label>कुल संपत्ति मूल्य (₹) या कुल वर्ग फुट</label><input type="number" id="ihTotalVal" value="1200000" oninput="runHsaInheritanceCalc()" /></div>
+        </div>
+      </div>
+
+      <div class="calc-step-box">
+        <div class="calc-step-hdr"><span class="calc-step-num">चरण 2: जीवित वारिसों की संख्या भरें</span></div>
+        <div style="font-size:0.75rem; font-weight:800; color:var(--primary); margin-bottom:4px;">प्रथम श्रेणी वारिस (Class I Heirs — विवाहित व अविवाहित दोनों पुत्रियों को पुत्र के बराबर हिस्सा!):</div>
+        <div class="row">
+          <div id="ihMotherWrap"><label>माता (Mother — Class I)</label><select id="ihMother" onchange="runHsaInheritanceCalc()"><option value="1">1 (जीवित)</option><option value="0">0 (नहीं)</option></select></div>
+          <div id="ihSpouseWrap"><label id="ihSpouseLbl">विधवा (Widow — Class I)</label><select id="ihSpouse" onchange="runHsaInheritanceCalc()"><option value="1">1 (जीवित)</option><option value="0">0 (नहीं)</option></select></div>
+          <div><label>जीवित पुत्र (Sons)</label><input type="number" id="ihSons" value="2" min="0" max="15" oninput="runHsaInheritanceCalc()" /></div>
+          <div><label>सभी जीवित पुत्रियाँ (विवाहित + अविवाहित)</label><input type="number" id="ihDaughters" value="1" min="0" max="15" oninput="runHsaInheritanceCalc()" /></div>
+        </div>
+        <div class="row">
+          <div><label>पूर्व-मृत पुत्र/पुत्री की शाखाएँ (Predeceased Child Branches)</label><input type="number" id="ihPreChildBranches" value="0" min="0" max="10" oninput="runHsaInheritanceCalc()" /></div>
+          <div><label>प्रत्येक पूर्व-मृत शाखा के जीवित वारिस</label><input type="number" id="ihPreChildHeirsEach" value="2" min="1" max="10" oninput="runHsaInheritanceCalc()" /></div>
+        </div>
+        <div id="ihClass2Wrap" style="margin-top:6px; padding-top:6px; border-top:1px dashed var(--border);">
+          <div style="font-size:0.74rem; font-weight:800; color:var(--muted); margin-bottom:4px;">द्वितीय श्रेणी (Class II — केवल जब ऊपर Class I में एक भी वारिस न हो):</div>
+          <div class="row">
+            <div><label>पिता (Father — Entry I)</label><select id="ihFather" onchange="runHsaInheritanceCalc()"><option value="0">0 (नहीं)</option><option value="1">1 (जीवित)</option></select></div>
+            <div><label>भाई (Brothers — Entry II)</label><input type="number" id="ihBrothers" value="0" min="0" max="15" oninput="runHsaInheritanceCalc()" /></div>
+            <div><label>बहनें (Sisters — Entry II)</label><input type="number" id="ihSisters" value="0" min="0" max="15" oninput="runHsaInheritanceCalc()" /></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ihResultOut"></div>
+      <div class="row" style="margin-top:8px; gap:6px;">
+        <button type="button" class="btn btn-soft btn-sm" onclick="copyLegalCalcSummary('inh_hsa')">📋 HSA हिस्सा तालिका कॉपी</button>
+        <button type="button" class="btn btn-wa btn-sm" onclick="shareLegalCalcWA('inh_hsa')">📲 WhatsApp शेयर</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== v59 STUDIO 6: JUDGMENT OVERRULE CHECKER + VERIFIED CIRCULARS HUB + 1-CLICK LIVE UPDATE ==================== -->
+<div class="modal-bg no-print" id="legalUpdatesHubModal">
+  <div class="modal-box" style="max-width:720px; max-height:95vh;">
+    <div class="card-head" style="margin-bottom:6px;">
+      <div>
+        <h2 style="margin-bottom:2px;">⚖️ जजमेंट ओवररूल चेकर, सर्कुलर हब व 1-क्लिक लाइव अपडेट</h2>
+        <div style="font-size:0.75rem; color:var(--muted); font-weight:700;">100% सत्यापित सुप्रीम कोर्ट व इलाहाबाद हाईकोर्ट नज़ीर स्थिति • आधिकारिक सर्कुलर पोर्टल • लाइव अपडेट सिंक</div>
+      </div>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('legalUpdatesHubModal')">✕ बंद करें</button>
+    </div>
+
+    <div class="seg-bar" style="grid-template-columns:repeat(3,1fr); margin-bottom:10px;">
+      <button type="button" class="seg-btn active" style="font-size:0.75rem; padding:8px 3px;" id="luhTabOverruleBtn" onclick="switchLegalUpdatesTab('overrule')">⚖️ ओवररूल चेकर</button>
+      <button type="button" class="seg-btn" style="font-size:0.75rem; padding:8px 3px;" id="luhTabCircularsBtn" onclick="switchLegalUpdatesTab('circulars')">📜 कोर्ट/DGP सर्कुलर</button>
+      <button type="button" class="seg-btn" style="font-size:0.75rem; padding:8px 3px;" id="luhTabUpdatesBtn" onclick="switchLegalUpdatesTab('updates')">🔄 लाइव अपडेट व लॉग</button>
+    </div>
+
+    <div id="luh-pane-overrule">
+      <div class="mc-search-wrap">
+        <svg class="ico-svg sm" style="color:var(--primary);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="M20 20l-3.8-3.8"/></svg>
+        <input type="search" id="overruleSearchInput" autocomplete="off" placeholder="जजमेंट का नाम, विषय या धारा लिखें (जैसे: Asian Resurfacing, Shafhi Mohammad, Prakash Phulavati, Mohan Lal, S.R. Batra, 65B, NDPS, 138)..." oninput="renderJudgmentOverruleList()" />
+        <button type="button" class="btn btn-soft btn-sm" style="min-height:28px; padding:2px 8px; font-size:0.74rem;" onclick="document.getElementById('overruleSearchInput').value=''; renderJudgmentOverruleList();">✕</button>
+      </div>
+      <div class="chips" id="overruleStatusChips" style="margin-top:0; margin-bottom:8px;">
+        <button type="button" class="chip active-filter" onclick="setOverruleFilter('all', this)">सभी (45+)</button>
+        <button type="button" class="chip" onclick="setOverruleFilter('overruled', this)">⛔ Overruled (निरस्त)</button>
+        <button type="button" class="chip" onclick="setOverruleFilter('good', this)">✅ Good Law (मान्य)</button>
+        <button type="button" class="chip" onclick="setOverruleFilter('modified', this)">⚠ Modified / संशोधित</button>
+      </div>
+      <div id="overruleLiveVerifyBar" style="margin-bottom:9px;"></div>
+      <div id="overruleListBox"></div>
+    </div>
+
+    <div id="luh-pane-circulars" style="display:none;">
+      <div class="calc-info-box" style="margin-top:0; margin-bottom:9px; font-size:0.78rem;">
+        <b>🛡 शून्य हेलुसिनेशन गारंटी:</b> नीचे केवल माननीय इलाहाबाद उच्च न्यायालय, सर्वोच्च न्यायालय, उ.प्र. राजस्व परिषद व यूपी पुलिस के <b>100% सत्यापित आधिकारिक सर्कुलर पोर्टल, नियमावली व सीधे PDF डाउनलोड लिंक</b> दिए गए हैं — कोई भी मनगढ़ंत सर्कुलर नंबर नहीं।
+      </div>
+      <div class="chips" id="circCatChips" style="margin-top:0; margin-bottom:9px;">
+        <button type="button" class="chip active-filter" onclick="setCircularCatFilter('all', this)">सभी विभाग</button>
+        <button type="button" class="chip" onclick="setCircularCatFilter('ahc', this)">इलाहाबाद हाईकोर्ट (Civil/JM)</button>
+        <button type="button" class="chip" onclick="setCircularCatFilter('sc', this)">सुप्रीम कोर्ट</button>
+        <button type="button" class="chip" onclick="setCircularCatFilter('revenue', this)">उ.प्र. राजस्व परिषद</button>
+        <button type="button" class="chip" onclick="setCircularCatFilter('police', this)">DGP यूपी पुलिस / मुज़फ्फरनगर</button>
+      </div>
+      <div id="circularsListBox"></div>
+    </div>
+
+    <div id="luh-pane-updates" style="display:none;">
+      <div class="calc-step-box is-valid">
+        <div class="calc-step-hdr">
+          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v59.0 Legal Chambers Pro</b></span>
+          <span class="pill-tag saved" id="luhSyncBadge">सिंक तैयार</span>
+        </div>
+        <div style="font-size:0.80rem; color:var(--muted); margin-bottom:9px; line-height:1.5;">
+          नीचे दिए 1-क्लिक बटन से तुरंत जाँचें कि आपके GitHub पर कोई नया ऐप वर्ज़न, नया ओवररूल जजमेंट डेटा (<code>legal-updates.json</code>) या नया सर्कुलर उपलब्ध है या नहीं — बिना कोई डेटा खोए तुरंत लाइव सिंक होगा।
+        </div>
+        <button type="button" class="btn btn-primary btn-full" id="luhLiveSyncBtn" onclick="runOneClickLegalAndAppSync()">🔄 1-क्लिक लाइव अपडेट, जजमेंट व सर्कुलर सिंक करें</button>
+        <div id="luhSyncStatusOut" style="margin-top:8px;"></div>
+      </div>
+
+      <div class="calc-step-box">
+        <div class="calc-step-hdr"><span class="calc-step-num">🆕 वर्ज़न v59.0 में क्या-क्या नया जोड़ा व सुधारा गया (Complete Changelog)</span></div>
+        <div id="luhChangelogBox"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js?v=59"></script>
 </body>
 </html>
