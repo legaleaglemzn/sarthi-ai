@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Gotu&family=Hind:wght@500;600;700&family=Khand:wght@600;700&family=Laila:wght@500;600;700&family=Lora:wght@500;600;700&family=Mukta:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&family=Rozha+One&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=60" />
+<link rel="stylesheet" href="style.css?v=61" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -340,27 +340,27 @@
       </div>
       <div class="row" style="margin-bottom:9px;">
         <button class="btn btn-wa btn-sm" data-perm="act_share_portal" onclick="openBatchParchiQueueModal()">🎫 कल की पेशी बैच पर्ची क्यू</button>
-        <button class="btn btn-primary btn-sm" onclick="openStampStudioModal()">🔖 TRUE COPY / OFFICE स्टाम्प</button>
+        <button class="btn btn-primary btn-sm" data-perm="mod_stamp_studio" onclick="openStampStudioModal()">🔖 TRUE COPY / OFFICE स्टाम्प</button>
       </div>
       <div class="row" style="margin-bottom:9px;">
         <button class="btn btn-outline btn-sm" onclick="openLegalCalcHub('upland')">🌾 रकबा•प्लॉट शेप•स्टाम्प•MACT•138</button>
-        <button class="btn btn-primary btn-sm" onclick="openPracticeSuiteModal('criminal')">⚖️ 11-क्षेत्र प्रैक्टिस सूट (POCSO•NDPS•CPA•लेबर)</button>
+        <button class="btn btn-primary btn-sm" data-perm="mod_practice_suite" onclick="openPracticeSuiteModal('criminal')">⚖️ 11-क्षेत्र प्रैक्टिस सूट (POCSO•NDPS•CPA•लेबर)</button>
       </div>
       <div class="row" style="margin-bottom:9px;">
-        <button class="btn btn-primary btn-sm" onclick="openCivilSuitStudioModal()">🏛 दीवानी वाद / WS (20 प्रकार • CPC)</button>
-        <button class="btn btn-primary btn-sm" onclick="openRevenueSuitStudioModal()">🌾 राजस्व वाद / WS (18 प्रकार • UPRC)</button>
+        <button class="btn btn-primary btn-sm" data-perm="mod_civil_studio" onclick="openCivilSuitStudioModal()">🏛 दीवानी वाद / WS (25 प्रकार • CPC)</button>
+        <button class="btn btn-primary btn-sm" data-perm="mod_revenue_studio" onclick="openRevenueSuitStudioModal()">🌾 राजस्व वाद / WS (22 प्रकार • UPRC)</button>
       </div>
       <div class="row" style="margin-bottom:9px;">
-        <button class="btn btn-outline btn-sm" onclick="openInheritanceCalcModal('uprc')">👨‍👩‍👧‍👦 पैतृक हिस्सा (UPRC + HSA)</button>
-        <button class="btn btn-outline btn-sm" onclick="openLegalUpdatesHubModal('overrule')">⚖️ ओवररूल चेकर व सर्कुलर हब</button>
+        <button class="btn btn-outline btn-sm" data-perm="mod_inheritance" onclick="openInheritanceCalcModal('uprc')">👨‍👩‍👧‍👦 पैतृक हिस्सा (UPRC•हिंदू•मुस्लिम)</button>
+        <button class="btn btn-outline btn-sm" data-perm="mod_overrule_hub" onclick="openLegalUpdatesHubModal('overrule')">⚖️ ओवररूल चेकर व सर्कुलर हब</button>
       </div>
       <div class="row" style="margin-bottom:9px;">
-        <button class="btn btn-outline btn-sm" onclick="openElecEvidenceModal()">🔐 65B / 63(4) BSA + SHA-256</button>
-        <button class="btn btn-outline btn-sm" onclick="openBirthCertStudioModal()">👶 जन्म प्रमाण-पत्र (JMFC / SDM)</button>
+        <button class="btn btn-outline btn-sm" data-perm="mod_65b_63" onclick="openElecEvidenceModal()">🔐 65B / 63(4) BSA + SHA-256</button>
+        <button class="btn btn-outline btn-sm" data-perm="mod_birth_cert" onclick="openBirthCertStudioModal()">👶 जन्म प्रमाण-पत्र (JMFC / SDM)</button>
       </div>
       <div class="row" style="margin-bottom:9px;">
         <button class="btn btn-soft btn-sm" onclick="openDataSafetyGuideModal()">☁ 1-क्लिक क्लाउड बैकअप व रिकवरी</button>
-        <button class="btn btn-primary btn-sm" onclick="openAppealLimitationModal()">⏳ अपील / रिविज़न मियाद व धारा 5</button>
+        <button class="btn btn-primary btn-sm" data-perm="mod_appeal_lim" onclick="openAppealLimitationModal()">⏳ अपील / रिविज़न मियाद व धारा 5</button>
       </div>
       <div class="row" style="margin-bottom:9px;">
         <button class="btn btn-accent btn-sm principal-only" id="homeSalesDemoBtn" onclick="toggleSalesDemoMode()">🎭 1-क्लिक सेल्स डेमो मोड</button>
@@ -633,10 +633,10 @@
       </div>
 
       <div class="calc-hub-tabs" id="legalCalcHubTabs">
-        <button type="button" class="calc-hub-btn active" data-calc="ni138" onclick="switchLegalCalcTab('ni138')">⚖️ 138 NI Act<br><small>चेक बाउंस</small></button>
-        <button type="button" class="calc-hub-btn" data-calc="upland" onclick="switchLegalCalcTab('upland')">🌾 यूपी रकबा<br><small>व ₹5000 स्टाम्प</small></button>
-        <button type="button" class="calc-hub-btn" data-calc="mact" onclick="switchLegalCalcTab('mact')">🚗 MACT क्लेम<br><small>SC मुआवज़ा</small></button>
-        <button type="button" class="calc-hub-btn" data-calc="maint144" onclick="switchLegalCalcTab('maint144')">👨‍👩‍👧 144 / 125<br><small>भरण-पोषण</small></button>
+        <button type="button" class="calc-hub-btn active" data-calc="ni138" data-perm="mod_calc_ni138" onclick="switchLegalCalcTab('ni138')">⚖️ 138 NI Act<br><small>चेक बाउंस</small></button>
+        <button type="button" class="calc-hub-btn" data-calc="upland" data-perm="mod_calc_upland" onclick="switchLegalCalcTab('upland')">🌾 यूपी रकबा<br><small>व ₹5000 स्टाम्प</small></button>
+        <button type="button" class="calc-hub-btn" data-calc="mact" data-perm="mod_calc_mact" onclick="switchLegalCalcTab('mact')">🚗 MACT क्लेम<br><small>SC मुआवज़ा</small></button>
+        <button type="button" class="calc-hub-btn" data-calc="maint144" data-perm="mod_calc_maint144" onclick="switchLegalCalcTab('maint144')">👨‍👩‍👧 144 / 125<br><small>भरण-पोषण</small></button>
         <button type="button" class="calc-hub-btn" data-calc="general" onclick="switchLegalCalcTab('general')">📅 परिसीमा<br><small>आयु / ब्याज</small></button>
       </div>
 
@@ -1341,9 +1341,10 @@
           </div>
           <button class="btn btn-primary btn-sm" onclick="openLocalHolidayModal()">+ स्थानीय अवकाश (DJ)</button>
         </div>
-        <div class="seg-bar" style="margin-bottom:9px;">
-          <button type="button" class="seg-btn active" id="calYear2026Btn" onclick="setDistrictCalYear(2026)">📅 वर्ष 2026 (चालू)</button>
-          <button type="button" class="seg-btn" id="calYear2027Btn" onclick="setDistrictCalYear(2027)">📅 वर्ष 2027</button>
+        <div class="seg-bar" id="calYearSegBar" style="margin-bottom:9px;">
+          <button type="button" class="seg-btn active" id="calYear2026Btn" onclick="setDistrictCalYear(2026)">📅 2026 (दिस. सहित)</button>
+          <button type="button" class="seg-btn" id="calYear2027Btn" onclick="setDistrictCalYear(2027)">📅 2027</button>
+          <button type="button" class="seg-btn" id="calYear2028Btn" onclick="setDistrictCalYear(2028)">📅 2028 (ऑटो)</button>
         </div>
         <div class="alert-box alert-blue" style="font-size:0.79rem; padding:9px 11px;">
           <b>नोट (मुज़फ्फरनगर सत्र न्यायालय):</b> सभी रविवार, द्वितीय शनिवार (2nd Saturday), उ.प्र. अधीनस्थ न्यायालय राजपत्रित अवकाश एवं जून माह का दीवानी ग्रीष्मावकाश (फौजदारी न्यायालय खुले) शामिल हैं। जनपद न्यायाधीश, मुज़फ्फरनगर द्वारा घोषित 5 स्थानीय अवकाश (जैसे काँवड़ शिवरात्रि / मेला / विशेष पर्व) ऊपर <b>"+ स्थानीय अवकाश"</b> से जोड़ें व अंतिम पुष्टि जिला न्यायालय के नोटिस बोर्ड से अवश्य करें।
@@ -1368,7 +1369,7 @@
 
     <!-- 5 Curated Themes Picker -->
     <div class="card">
-      <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0 0 19 2 2 0 0 0 2-2 1.8 1.8 0 0 0-.45-1.2 1.8 1.8 0 0 1 1.35-3h2.1A4.5 4.5 0 0 0 21.5 11C21.5 6.2 17.2 2.5 12 2.5z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="11.5" cy="7.5" r="1"/><circle cx="16" cy="9.5" r="1"/></svg> Appearance, 7 Themes (5 Light + 2 Dark) &amp; 10 Fonts <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('themes_fonts')" title="यह क्या है?">!</button></h2></div>
+      <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0 0 19 2 2 0 0 0 2-2 1.8 1.8 0 0 0-.45-1.2 1.8 1.8 0 0 1 1.35-3h2.1A4.5 4.5 0 0 0 21.5 11C21.5 6.2 17.2 2.5 12 2.5z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="11.5" cy="7.5" r="1"/><circle cx="16" cy="9.5" r="1"/></svg> Appearance, 9 Themes (5 Light + 4 Luxury Dark) &amp; 10 Fonts <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('themes_fonts')" title="यह क्या है?">!</button></h2></div>
       <div class="theme-grid" id="settingsThemeGrid">
         <button type="button" class="theme-swatch" data-theme="quantum" onclick="setTheme('quantum')"><span class="swatch-dot" style="background:linear-gradient(135deg,#FBD9C0,#D8D1FB,#6366F1);"></span>Classic Ivory</button>
         <button type="button" class="theme-swatch" data-theme="arctic" onclick="setTheme('arctic')"><span class="swatch-dot" style="background:linear-gradient(135deg,#FDE2EE,#E7DDFC,#EC4899);"></span>Burgundy Tint</button>
@@ -1377,6 +1378,8 @@
         <button type="button" class="theme-swatch" data-theme="nebula" onclick="setTheme('nebula')"><span class="swatch-dot" style="background:linear-gradient(135deg,#FDE8D7,#FCE3EE,#F97316);"></span>Warm Sandstone</button>
         <button type="button" class="theme-swatch" data-theme="obsidian_dark" onclick="setTheme('obsidian_dark')"><span class="swatch-dot" style="background:linear-gradient(135deg,#0D1117,#1E293B,#60A5FA);"></span>🌙 Midnight Obsidian</button>
         <button type="button" class="theme-swatch" data-theme="chambers_slate" onclick="setTheme('chambers_slate')"><span class="swatch-dot" style="background:linear-gradient(135deg,#121417,#232A33,#E0B84C);"></span>🌙 Chambers Slate</button>
+        <button type="button" class="theme-swatch" data-theme="royal_velvet_dark" onclick="setTheme('royal_velvet_dark')"><span class="swatch-dot" style="background:linear-gradient(135deg,#0C0E1A,#1D2440,#F0B87D);"></span>🌙 Royal Velvet Night</button>
+        <button type="button" class="theme-swatch" data-theme="emerald_noir_dark" onclick="setTheme('emerald_noir_dark')"><span class="swatch-dot" style="background:linear-gradient(135deg,#081211,#182F2C,#34D399);"></span>🌙 Emerald Noir</button>
       </div>
       <label style="margin-top:12px;">10 प्रोफ़ेशनल फॉंट चुनें (ऐप, पेशी पर्ची व क्लाइंट पोर्टल हेतु):</label>
       <div class="font-picker-grid" id="settingsFontGrid">
@@ -1396,7 +1399,7 @@
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v60.0 Legal Chambers Pro</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v61.0 Legal Chambers Pro</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -1636,7 +1639,7 @@
       <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0 0 19 2 2 0 0 0 2-2 1.8 1.8 0 0 0-.45-1.2 1.8 1.8 0 0 1 1.35-3h2.1A4.5 4.5 0 0 0 21.5 11C21.5 6.2 17.2 2.5 12 2.5z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="11.5" cy="7.5" r="1"/><circle cx="16" cy="9.5" r="1"/></svg> Choose App Theme</h2>
       <button class="btn btn-soft btn-sm" onclick="closeModal('themeModal')"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg></button>
     </div>
-    <p class="sub-note">7 प्रोफ़ेशनल थीम्स (5 स्पष्ट लाइट + 2 आधुनिक आई-कम्फ़र्ट डार्क थीम):</p>
+    <p class="sub-note">9 प्रोफ़ेशनल थीम्स (5 स्पष्ट लाइट + 4 आधुनिक आई-कम्फ़र्ट डार्क थीम):</p>
     <div class="theme-grid" id="modalThemeGrid">
       <button type="button" class="theme-swatch" data-theme="quantum" onclick="setTheme('quantum');"><span class="swatch-dot" style="background:linear-gradient(135deg,#FBD9C0,#D8D1FB,#6366F1);"></span>Classic Ivory</button>
       <button type="button" class="theme-swatch" data-theme="arctic" onclick="setTheme('arctic');"><span class="swatch-dot" style="background:linear-gradient(135deg,#FDE2EE,#E7DDFC,#EC4899);"></span>Burgundy Tint</button>
@@ -1645,6 +1648,8 @@
       <button type="button" class="theme-swatch" data-theme="nebula" onclick="setTheme('nebula');"><span class="swatch-dot" style="background:linear-gradient(135deg,#FDE8D7,#FCE3EE,#F97316);"></span>Warm Sandstone</button>
       <button type="button" class="theme-swatch" data-theme="obsidian_dark" onclick="setTheme('obsidian_dark');"><span class="swatch-dot" style="background:linear-gradient(135deg,#0D1117,#1E293B,#60A5FA);"></span>🌙 Midnight Obsidian</button>
       <button type="button" class="theme-swatch" data-theme="chambers_slate" onclick="setTheme('chambers_slate');"><span class="swatch-dot" style="background:linear-gradient(135deg,#121417,#232A33,#E0B84C);"></span>🌙 Chambers Slate</button>
+      <button type="button" class="theme-swatch" data-theme="royal_velvet_dark" onclick="setTheme('royal_velvet_dark');"><span class="swatch-dot" style="background:linear-gradient(135deg,#0C0E1A,#1D2440,#F0B87D);"></span>🌙 Royal Velvet Night</button>
+      <button type="button" class="theme-swatch" data-theme="emerald_noir_dark" onclick="setTheme('emerald_noir_dark');"><span class="swatch-dot" style="background:linear-gradient(135deg,#081211,#182F2C,#34D399);"></span>🌙 Emerald Noir</button>
     </div>
     <label style="margin-top:8px;">10 प्रोफ़ेशनल फॉंट (ऐप, पेशी पर्ची व क्लाइंट पोर्टल हेतु):</label>
     <div class="font-picker-grid" id="modalFontGrid">
@@ -1838,7 +1843,7 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v60</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v61</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -1847,7 +1852,7 @@
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Local + Cloud AI Engine v60: Active</span>
+      <span id="aiBrainBadge">⚡ Local + Cloud AI Engine v61: Active</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -1867,7 +1872,7 @@
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendFromSheet();}"></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn" onclick="sendFromSheet()">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v60 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v61 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
     </div>
   </div>
 </div>
@@ -1969,6 +1974,13 @@
         <div><label>Stage (स्तर)</label><input type="text" id="tStage" class="smart-type" list="dlStages" placeholder="e.g., Cross / Evidence / Arguments" /></div>
       </div>
       <div id="tSectionConvPreview" class="sec-conv-box"></div>
+      <div style="margin-bottom:8px;">
+        <label>हम किस पक्ष से हैं? (Our Representation Side — फ़ौजदारी में हाजिरी माफी बनाम स्थगन हेतु)</label>
+        <select id="tPartySide" style="margin:0;">
+          <option value="defence">🛡️ अभियुक्त / प्रतिवादी पक्ष (Accused / Defendant — हाजिरी माफी व स्थगन दोनों)</option>
+          <option value="prosecution">⚔️ अभियोजन / परिवादी / वादी पक्ष (Prosecution / Complainant — केवल स्थगन, हाजिरी माफी नहीं)</option>
+        </select>
+      </div>
       <div class="quick-fill-strip">
         <button type="button" class="qf-chip" onclick="setFieldVal('tStage','Evidence')">Evidence</button>
         <button type="button" class="qf-chip" onclick="setFieldVal('tStage','Cross Examination')">Cross</button>
@@ -2105,6 +2117,13 @@
       <div><label>Stage</label><input type="text" id="edStage" class="smart-type" list="dlStages" /></div>
     </div>
     <div id="edSectionConvPreview" class="sec-conv-box"></div>
+    <div style="margin-bottom:8px;">
+      <label>हम किस पक्ष से हैं? (Our Side)</label>
+      <select id="edPartySide" style="margin:0;">
+        <option value="defence">🛡️ अभियुक्त / प्रतिवादी पक्ष (Accused / Defendant)</option>
+        <option value="prosecution">⚔️ अभियोजन / परिवादी / वादी पक्ष (Prosecution / Complainant)</option>
+      </select>
+    </div>
     <div class="row">
       <div><label>Police Station / थाना</label><input type="text" id="edPoliceStation" class="smart-type" list="dlPoliceStations" placeholder="e.g., PS Jansath / Civil Lines" /></div>
       <div><label>Crime No. / अपराध संख्या</label><input type="text" id="edCrimeNo" class="smart-type" placeholder="e.g., 142/2025" /></div>
@@ -2323,6 +2342,15 @@
       </div>
     </div>
     <div id="assocMgrCloudWarn"></div>
+    <div id="assocDemoExpiryDashboard" class="lic-summary-grid"></div>
+    <div class="chips" id="assocMgrFilterChips" style="margin-top:0; margin-bottom:8px;">
+      <button type="button" class="chip active-filter" onclick="setAssocMgrFilter('all', this)">सभी लाइसेंस</button>
+      <button type="button" class="chip" onclick="setAssocMgrFilter('expired', this)">⛔ डेमो समाप्त</button>
+      <button type="button" class="chip" onclick="setAssocMgrFilter('expiring7', this)">⏳ 7 दिन में समाप्त</button>
+      <button type="button" class="chip" onclick="setAssocMgrFilter('active', this)">✔ सक्रिय</button>
+      <button type="button" class="chip" onclick="setAssocMgrFilter('independent', this)">🏛️ स्वतंत्र चैंबर</button>
+      <button type="button" class="chip" onclick="setAssocMgrFilter('shared', this)">🤝 सहयोगी</button>
+    </div>
     <p class="sub-note" style="margin-bottom:10px;"><b>50+ अधिवक्ता स्लॉट:</b> किसी भी अधिवक्ता को <b>🏛️ स्वतंत्र चैंबर (100% गुप्त डेटा, फुल पावर, केवल आपका Kill-Switch)</b> दें या अपने चैंबर का सहयोगी बनाएँ।</p>
     <input type="search" id="assocMgrSearchInput" placeholder="अधिवक्ता का नाम या मोबाइल खोजें (50+ सूची में से)..." oninput="renderAssociateManagerList()" style="margin-bottom:9px; padding:9px 12px; font-size:0.88rem;" />
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; flex-wrap:wrap;">
@@ -3515,12 +3543,17 @@
             <option value="guardian_custody">18. अवयस्क संरक्षकता एवं अभिरक्षा याचिका (Guardians &amp; Wards Act, 1890 — Sec. 7 &amp; 25)</option>
             <option value="interpleader_88">19. अंतराभिवाची वाद (Interpleader Suit — Sec. 88 &amp; Order 35 CPC)</option>
             <option value="hma_divorce_rcr">20. वैवाहिक वाद — दांपत्य पुनर्स्थापन / विवाह-विच्छेद (HMA 1955 — Sec. 9 / Sec. 13)</option>
+            <option value="trust_92">21. सार्वजनिक धार्मिक / धर्मार्थ ट्रस्ट वाद (Section 92 CPC — Public Trust)</option>
+            <option value="preemption">22. हक-शुफा / पूर्व-क्रयाधिकार वाद (Suit for Pre-emption)</option>
+            <option value="rectification_26">23. विलेख सुधार / बैनामा त्रुटि संशोधन वाद (Rectification of Instrument — Sec. 26 SRA)</option>
+            <option value="malicious_pros">24. दुर्भावनापूर्ण अभियोजन क्षतिपूर्ति वाद (Malicious Prosecution Damages Suit)</option>
+            <option value="mesne_profits">25. अंतःकालीन लाभ एवं अवैध उपभोग हर्जाना वाद (Order 20 Rule 12 CPC Mesne Profits)</option>
           </select>
         </div>
         <div><label>वाद संख्या व सन् (Suit No. &amp; Year)</label><input type="text" id="csSuitNo" value="मूल वाद संख्या _________ सन् 2026" oninput="buildCivilSuitPlaintText()" /></div>
       </div>
       <div class="row">
-        <div><label>माननीय न्यायालय का पूर्ण नाम *</label><input type="text" id="csCourtName" value="सिविल जज (जूनियर डिवीजन) महोदय, जानसठ, जिला मुज़फ्फरनगर (उ.प्र.)" oninput="buildCivilSuitPlaintText()" /></div>
+        <div><label>माननीय न्यायालय का पूर्ण नाम *</label><input type="text" id="csCourtName" value="सिविल जज (जूनियर डिवीजन) महोदय, जानसठ।" oninput="buildCivilSuitPlaintText()" /></div>
       </div>
     </div>
 
@@ -3619,7 +3652,7 @@
               <option value="app_151">9. विविध विधिक प्रार्थना पत्र / उत्तर (Section 151 CPC Inherent Powers)</option>
             </select>
           </div>
-          <div><label>माननीय न्यायालय</label><input type="text" id="csWsCourt" value="सिविल जज (जूनियर डिवीजन) महोदय, जानसठ, जिला मुज़फ्फरनगर (उ.प्र.)" oninput="buildCivilWsOrReplyText()" /></div>
+          <div><label>माननीय न्यायालय</label><input type="text" id="csWsCourt" value="सिविल जज (जूनियर डिवीजन) महोदय, जानसठ।" oninput="buildCivilWsOrReplyText()" /></div>
         </div>
         <div class="row">
           <div><label>वाद संख्या व सन् *</label><input type="text" id="csWsCaseNo" placeholder="जैसे: मूल वाद सं. 312/2026" oninput="buildCivilWsOrReplyText()" /></div>
@@ -3779,9 +3812,9 @@
         <div>
           <label>सक्षम न्यायालय चुनें (JMFC / SDM — धारा 13(3) RBD Act)</label>
           <select id="bcAuthority" onchange="buildBirthCertPacketText()">
-            <option value="न्यायालय श्रीमान न्यायिक मजिस्ट्रेट प्रथम श्रेणी (JMFC) महोदय, जानसठ, जिला मुज़फ्फरनगर (उ.प्र.)">⚖️ न्यायिक मजिस्ट्रेट प्रथम श्रेणी (JMFC), जानसठ, मुज़फ्फरनगर</option>
+            <option value="न्यायालय श्रीमान न्यायिक मजिस्ट्रेट प्रथम श्रेणी (JMFC) महोदय, जानसठ।">⚖️ न्यायिक मजिस्ट्रेट प्रथम श्रेणी (JMFC), जानसठ, मुज़फ्फरनगर</option>
             <option value="न्यायालय श्रीमान मुख्य न्यायिक मजिस्ट्रेट / न्यायिक मजिस्ट्रेट प्रथम श्रेणी महोदय, मुज़फ्फरनगर (उ.प्र.)">⚖️ CJM / न्यायिक मजिस्ट्रेट प्रथम श्रेणी (JMFC), मुज़फ्फरनगर</option>
-            <option value="न्यायालय श्रीमान उपजिलाधिकारी (SDM) महोदय, तहसील जानसठ, जिला मुज़फ्फरनगर (उ.प्र.)">🏛 उपजिलाधिकारी (SDM) कोर्ट, तहसील जानसठ, मुज़फ्फरनगर</option>
+            <option value="न्यायालय श्रीमान उपजिलाधिकारी (SDM) महोदय, जानसठ।">🏛 उपजिलाधिकारी (SDM) कोर्ट, तहसील जानसठ, मुज़फ्फरनगर</option>
             <option value="न्यायालय श्रीमान उपजिलाधिकारी (SDM) महोदय, तहसील सदर, जिला मुज़फ्फरनगर (उ.प्र.)">🏛 उपजिलाधिकारी (SDM) कोर्ट, तहसील सदर, मुज़फ्फरनगर</option>
             <option value="न्यायालय श्रीमान जिला मजिस्ट्रेट / अतिरिक्त जिला मजिस्ट्रेट महोदय, मुज़फ्फरनगर (उ.प्र.)">🏛 DM / ADM न्यायालय, मुज़फ्फरनगर</option>
           </select>
@@ -3883,9 +3916,13 @@
             <option value="sec209">16. धारा 209(h) UPRC — एकपक्षीय आदेश / अदम पैरवी खारिज वाद बहाली (Restoration / Recall)</option>
             <option value="sec208">17. धारा 208 UPRC — द्वितीय अपील (राजस्व परिषद, प्रयागराज / लखनऊ)</option>
             <option value="sec212">18. धारा 212 UPRC — राजस्व पत्रावली स्थानांतरण प्रार्थना पत्र (Transfer Application)</option>
+            <option value="sec30">19. धारा 30 UPRC — ग्राम मानचित्र / भू-चित्र संशोधन (Map Correction — कलेक्टर कोर्ट)</option>
+            <option value="sec98">20. धारा 98 UPRC — अनुसूचित जाति भूमिधर विक्रय अनुमति आवेदन (Collector Permission)</option>
+            <option value="sec101">21. धारा 101 UPRC — भूमि विनिमय / अदला-बदली प्रार्थना पत्र (Exchange of Land — SDM)</option>
+            <option value="sec145">22. धारा 145 UPRC — ग्राम सभा द्वारा भूमिधरी घोषणा / स्वत्व वाद</option>
           </select>
         </div>
-        <div><label>न्यायालय का नाम (ऑटो सेट — बदल सकते हैं)</label><input type="text" id="rsCourtName" value="न्यायालय श्रीमान उपजिलाधिकारी (SDM) महोदय, तहसील जानसठ, जिला मुज़फ्फरनगर (उ.प्र.)" oninput="buildRevenueSuitText()" /></div>
+        <div><label>न्यायालय का नाम (ऑटो सेट — बदल सकते हैं)</label><input type="text" id="rsCourtName" value="न्यायालय श्रीमान उपजिलाधिकारी (SDM) महोदय, जानसठ।" oninput="buildRevenueSuitText()" /></div>
       </div>
       <div class="row">
         <div><label>वाद संख्या व सन्</label><input type="text" id="rsSuitNo" value="वाद संख्या _________ सन् 2026" oninput="buildRevenueSuitText()" /></div>
@@ -3960,7 +3997,7 @@
               <option value="rest_209">6. एकपक्षीय राजस्व आदेश निरस्तीकरण / तजवीज़ सानी (धारा 209(h) UPRC)</option>
             </select>
           </div>
-          <div><label>राजस्व न्यायालय</label><input type="text" id="rsWsCourt" value="न्यायालय श्रीमान उपजिलाधिकारी (SDM) महोदय, जानसठ, मुज़फ्फरनगर" oninput="buildRevenueWsOrObjText()" /></div>
+          <div><label>राजस्व न्यायालय</label><input type="text" id="rsWsCourt" value="न्यायालय श्रीमान उपजिलाधिकारी (SDM) महोदय, जानसठ।" oninput="buildRevenueWsOrObjText()" /></div>
         </div>
         <div class="row">
           <div><label>वाद संख्या व ग्राम *</label><input type="text" id="rsWsCaseNo" placeholder="जैसे: T2026095502... • ग्राम जानसठ" oninput="buildRevenueWsOrObjText()" /></div>
@@ -4002,9 +4039,10 @@
       <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('inheritanceCalcModal')">✕ बंद करें</button>
     </div>
 
-    <div class="seg-bar" style="margin-bottom:10px;">
-      <button type="button" class="seg-btn active" id="inhTabUprcBtn" onclick="switchInheritanceTab('uprc')">🌾 उ.प्र. कृषि भूमि (UPRC Sec. 108–110)</button>
-      <button type="button" class="seg-btn" id="inhTabHsaBtn" onclick="switchInheritanceTab('hsa')">🏛 सिविल / आबादी संपत्ति (HSA 1956 / 2005)</button>
+    <div class="seg-bar" style="grid-template-columns:repeat(3,1fr); margin-bottom:10px;">
+      <button type="button" class="seg-btn active" style="font-size:0.74rem; padding:8px 3px;" id="inhTabUprcBtn" onclick="switchInheritanceTab('uprc')">🌾 कृषि (UPRC)</button>
+      <button type="button" class="seg-btn" style="font-size:0.74rem; padding:8px 3px;" id="inhTabHsaBtn" onclick="switchInheritanceTab('hsa')">🏛 हिंदू (HSA 1956)</button>
+      <button type="button" class="seg-btn" style="font-size:0.74rem; padding:8px 3px;" id="inhTabMusBtn" onclick="switchInheritanceTab('muslim')">☪️ मुस्लिम (फराइज़)</button>
     </div>
 
     <div id="inh-pane-uprc">
@@ -4116,6 +4154,58 @@
         <button type="button" class="btn btn-wa btn-sm" onclick="shareLegalCalcWA('inh_hsa')">📲 WhatsApp शेयर</button>
       </div>
     </div>
+    <div id="inh-pane-muslim" style="display:none;">
+      <div class="law-cite-rail">
+        <button type="button" class="law-cite-pill" onclick="showFeatureHelp('inh_muslim_3lines')"><span class="ex-dot">!</span> मुस्लिम विधि 3 श्रेणियाँ (असहाब-उल-फ़राइज़ • असबा • ज़विल-अरहाम)</button>
+        <button type="button" class="law-cite-pill" onclick="showFeatureHelp('inh_muslim_aul_radd')"><span class="ex-dot">!</span> औल (Aul), रद्द (Radd), हिज्ब (Exclusion) व वसीयत 1/3 नियम</button>
+        <button type="button" class="law-cite-pill" onclick="showFeatureHelp('inh_muslim_shia_uprc')"><span class="ex-dot">!</span> शिया (इस्ना अशरी) अंतर व कृषि भूमि पर UPRC नियम</button>
+      </div>
+      <div class="calc-step-box is-valid">
+        <div class="calc-step-hdr"><span class="calc-step-num">चरण 1: मुस्लिम विधि (सुन्नी हनफ़ी — उत्तर प्रदेश मानक) व शुद्ध संपदा</span></div>
+        <div class="row">
+          <div>
+            <label>मृतक (Deceased) *</label>
+            <select id="imDeceased" onchange="onInhMuslimDeceasedChange()">
+              <option value="male">पुरुष (मृतक की पत्नी/विधवा जीवित हो सकती है)</option>
+              <option value="female">महिला (मृतका के पति जीवित हो सकते हैं)</option>
+            </select>
+          </div>
+          <div><label>शुद्ध विरासत मूल्य (कफ़न-दफ़न, कर्ज़ व 1/3 वसीयत घटाकर ₹)</label><input type="number" id="imTotalVal" value="2400000" oninput="runMuslimInheritanceCalc()" /></div>
+        </div>
+      </div>
+      <div class="calc-step-box">
+        <div class="calc-step-hdr"><span class="calc-step-num">चरण 2: जीवित वारिसों की संख्या भरें (पहली, दूसरी व तीसरी लाइन स्वतः लागू!)</span></div>
+        <div style="font-size:0.74rem; font-weight:800; color:var(--primary); margin-bottom:4px;">प्रथम श्रेणी (असहाब-उल-फ़राइज़ / Quranic Sharers) एवं मुख्य असबा (Residuaries):</div>
+        <div class="row">
+          <div id="imWifeWrap"><label>पत्नियाँ (Wives: 0–4 — 1/4 या 1/8)</label><input type="number" id="imWives" value="1" min="0" max="4" oninput="runMuslimInheritanceCalc()" /></div>
+          <div id="imHusbandWrap" style="display:none;"><label>पति (Husband — 1/2 या 1/4)</label><select id="imHusband" onchange="runMuslimInheritanceCalc()"><option value="1">1 (जीवित)</option><option value="0">0 (नहीं)</option></select></div>
+          <div><label>पिता (Father — 1/6 या असबा)</label><select id="imFather" onchange="runMuslimInheritanceCalc()"><option value="1">1 (जीवित)</option><option value="0">0 (नहीं)</option></select></div>
+          <div><label>माता (Mother — 1/6 या 1/3)</label><select id="imMother" onchange="runMuslimInheritanceCalc()"><option value="1">1 (जीवित)</option><option value="0">0 (नहीं)</option></select></div>
+        </div>
+        <div class="row">
+          <div><label>पुत्र (Sons — असबा 2:1)</label><input type="number" id="imSons" value="2" min="0" max="15" oninput="runMuslimInheritanceCalc()" /></div>
+          <div><label>पुत्रियाँ (Daughters — 1/2, 2/3 या 2:1)</label><input type="number" id="imDaughters" value="1" min="0" max="15" oninput="runMuslimInheritanceCalc()" /></div>
+          <div><label>पोते (Son's Sons — पुत्र न होने पर)</label><input type="number" id="imSonSons" value="0" min="0" max="10" oninput="runMuslimInheritanceCalc()" /></div>
+          <div><label>पोतियाँ (Son's Daughters)</label><input type="number" id="imSonDaughters" value="0" min="0" max="10" oninput="runMuslimInheritanceCalc()" /></div>
+        </div>
+        <div style="font-size:0.73rem; font-weight:800; color:var(--muted); margin:5px 0 4px;">अन्य वारिस (दादा, दादी/नानी, सगे व अख़याफ़ी भाई-बहन — हिज्ब/Exclusion नियम स्वतः लागू):</div>
+        <div class="row">
+          <div><label>दादा (True Grandfather)</label><select id="imGrandfather" onchange="runMuslimInheritanceCalc()"><option value="0">0</option><option value="1">1</option></select></div>
+          <div><label>दादी/नानी (True Grandmother)</label><select id="imGrandmother" onchange="runMuslimInheritanceCalc()"><option value="0">0</option><option value="1">1</option></select></div>
+          <div><label>सगे भाई (Full Brothers)</label><input type="number" id="imFullBros" value="0" min="0" max="12" oninput="runMuslimInheritanceCalc()" /></div>
+          <div><label>सगी बहनें (Full Sisters)</label><input type="number" id="imFullSis" value="0" min="0" max="12" oninput="runMuslimInheritanceCalc()" /></div>
+        </div>
+        <div class="row">
+          <div><label>माँ-शरीक (अख़याफ़ी) भाई-बहन (Uterine Siblings)</label><input type="number" id="imUterineSibs" value="0" min="0" max="12" oninput="runMuslimInheritanceCalc()" /></div>
+          <div><label>तीसरी लाइन (ज़विल-अरहाम — नाती/भांजा/मामा संख्या)</label><input type="number" id="imDistantKindred" value="0" min="0" max="12" oninput="runMuslimInheritanceCalc()" /></div>
+        </div>
+      </div>
+      <div id="imResultOut"></div>
+      <div class="row" style="margin-top:8px; gap:6px;">
+        <button type="button" class="btn btn-soft btn-sm" onclick="copyLegalCalcSummary('inh_muslim')">📋 मुस्लिम हिस्सा तालिका कॉपी</button>
+        <button type="button" class="btn btn-wa btn-sm" onclick="shareLegalCalcWA('inh_muslim')">📲 WhatsApp शेयर</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -4143,7 +4233,7 @@
         <button type="button" class="btn btn-soft btn-sm" style="min-height:28px; padding:2px 8px; font-size:0.74rem;" onclick="document.getElementById('overruleSearchInput').value=''; renderJudgmentOverruleList();">✕</button>
       </div>
       <div class="chips" id="overruleStatusChips" style="margin-top:0; margin-bottom:8px;">
-        <button type="button" class="chip active-filter" onclick="setOverruleFilter('all', this)">सभी (45+)</button>
+        <button type="button" class="chip active-filter" onclick="setOverruleFilter('all', this)">सभी (65+)</button>
         <button type="button" class="chip" onclick="setOverruleFilter('overruled', this)">⛔ Overruled (निरस्त)</button>
         <button type="button" class="chip" onclick="setOverruleFilter('good', this)">✅ Good Law (मान्य)</button>
         <button type="button" class="chip" onclick="setOverruleFilter('modified', this)">⚠ Modified / संशोधित</button>
@@ -4169,11 +4259,21 @@
     <div id="luh-pane-updates" style="display:none;">
       <div class="calc-step-box is-valid">
         <div class="calc-step-hdr">
-          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v60.0 Legal Chambers Pro</b></span>
+          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v61.0 Legal Chambers Pro</b></span>
           <span class="pill-tag saved" id="luhSyncBadge">सिंक तैयार</span>
         </div>
         <div style="font-size:0.80rem; color:var(--muted); margin-bottom:9px; line-height:1.5;">
           नीचे दिए 1-क्लिक बटन से तुरंत जाँचें कि आपके GitHub पर कोई नया ऐप वर्ज़न, नया ओवररूल जजमेंट डेटा (<code>legal-updates.json</code>) या नया सर्कुलर उपलब्ध है या नहीं — बिना कोई डेटा खोए तुरंत लाइव सिंक होगा।
+        </div>
+        <div class="auto-sync-switch-bar">
+          <div>
+            <b style="font-size:0.82rem; color:var(--text-strong);">🌐 इंटरनेट लाइव ऑटो-अपडेट स्विच</b>
+            <div style="font-size:0.72rem; color:var(--muted);">चालू रखने पर ऐप खुलते ही GitHub से नए वर्ज़न, ओवररूल जजमेंट व सर्कुलर अपने आप सिंक करेगा</div>
+          </div>
+          <label style="display:flex; align-items:center; gap:6px; margin:0; cursor:pointer; font-weight:800; color:var(--primary);">
+            <input type="checkbox" id="autoLegalSyncSwitch" checked onchange="toggleAutoLegalSyncSwitch(this.checked)" style="width:20px !important; height:20px; margin:0;" />
+            <span id="autoLegalSyncLbl">ON</span>
+          </label>
         </div>
         <button type="button" class="btn btn-primary btn-full" id="luhLiveSyncBtn" onclick="runOneClickLegalAndAppSync()">🔄 1-क्लिक लाइव अपडेट, जजमेंट व सर्कुलर सिंक करें</button>
         <div id="luhSyncStatusOut" style="margin-top:8px;"></div>
@@ -4199,19 +4299,25 @@
       <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('criminalHaziriMaafiModal')">✕ बंद करें</button>
     </div>
 
+    <div class="seg-bar" style="margin-bottom:9px;">
+      <button type="button" class="seg-btn active" id="hmTabExempBtn" onclick="setCriminalAppMode('haziri')">📝 हाजिरी माफी (317 CrPC / 355 BNSS)</button>
+      <button type="button" class="seg-btn" id="hmTabAdjBtn" onclick="setCriminalAppMode('sthagan')">⏸ स्थगन प्रार्थना पत्र (Adjournment — दोनों पक्ष)</button>
+    </div>
     <div class="law-cite-rail">
-      <button type="button" class="law-cite-pill" onclick="showFeatureHelp('hm_317_355_law')"><span class="ex-dot">!</span> धारा 317 CrPC / 355 BNSS हाजिरी माफी नियम</button>
+      <button type="button" class="law-cite-pill" onclick="showFeatureHelp('hm_317_355_law')"><span class="ex-dot">!</span> धारा 317 CrPC / 355 BNSS व स्थगन (309/346) नियम</button>
     </div>
 
     <div class="calc-step-box is-valid">
+      <div id="hmMulzimSelectWrap">
       <div class="calc-step-hdr">
-        <span class="calc-step-num">1. किस मुलजिम (अभियुक्त) की हाजिरी माफी बनानी है? (क्लिक करें)</span>
+        <span class="calc-step-num" id="hmPartySelectLbl">1. किस मुलजिम (अभियुक्त) की हाजिरी माफी बनानी है? (क्लिक करें)</span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.72rem;" onclick="toggleAllHmMulzims()">सब चुनें</button>
       </div>
       <div class="mulzim-pills-rail" id="hmMulzimPillsBox"></div>
       <div style="display:flex; gap:6px; align-items:center; margin-bottom:8px;">
         <input type="text" id="hmAddMulzimInput" placeholder="अन्य मुलजिम का नाम जोड़ें (जैसे: राहुल, सोनू)" style="margin:0; flex:1; padding:7px 10px; font-size:0.82rem;" onkeydown="if(event.key==='Enter') addExtraHmMulzim()" />
         <button type="button" class="btn btn-outline btn-sm" style="min-height:34px; padding:0 10px; flex-shrink:0;" onclick="addExtraHmMulzim()">+ जोड़ें</button>
+      </div>
       </div>
 
       <div class="row" style="margin-bottom:6px;">
@@ -4230,11 +4336,13 @@
         <div>
           <label>अनुपस्थिति का कारण (अंडरलाइन होगा) *</label>
           <input type="text" id="hmReasonInput" value="शहर से बाहर" placeholder="जैसे: शहर से बाहर / अस्वस्थ" oninput="renderCriminalHaziriMaafiPreview()" style="margin:0;" />
-          <div class="chips" style="margin:5px 0 0;">
+          <div class="chips" id="hmReasonChipsBox" style="margin:5px 0 0;">
             <button type="button" class="chip" onclick="setHmField('hmReasonInput','शहर से बाहर')">शहर से बाहर</button>
             <button type="button" class="chip" onclick="setHmField('hmReasonInput','अस्वस्थ')">अस्वस्थ</button>
             <button type="button" class="chip" onclick="setHmField('hmReasonInput','अति आवश्यक पारिवारिक कार्यवश')">आवश्यक कार्य</button>
-            <button type="button" class="chip" onclick="setHmField('hmReasonInput','यातायात बाधा में फँसे')">यातायात बाधा</button>
+            <button type="button" class="chip" onclick="setHmField('hmReasonInput','अधिवक्ता अन्य न्यायालय में व्यस्त')">अधिवक्ता व्यस्त</button>
+            <button type="button" class="chip" onclick="setHmField('hmReasonInput','गवाह अचानक अस्वस्थ व शहर से बाहर')">गवाह अनुपस्थित</button>
+            <button type="button" class="chip" onclick="setHmField('hmReasonInput','अभिलेख / दस्तावेज़ तैयारी हेतु समय आवश्यक')">तैयारी हेतु समय</button>
           </div>
         </div>
       </div>
@@ -4427,6 +4535,6 @@
   </div>
 </div>
 
-<script src="app.js?v=60"></script>
+<script src="app.js?v=61"></script>
 </body>
 </html>
