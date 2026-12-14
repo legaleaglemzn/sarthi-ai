@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Gotu&family=Hind:wght@500;600;700&family=Khand:wght@600;700&family=Laila:wght@500;600;700&family=Lora:wght@500;600;700&family=Mukta:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&family=Rozha+One&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=65" />
+<link rel="stylesheet" href="style.css?v=66" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -1432,7 +1432,7 @@
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v65.0 Legal Chambers Pro</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v66.0 Legal Chambers Pro</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -1892,7 +1892,7 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v65</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v66</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -1901,7 +1901,7 @@
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Sovereign Legal AI v65: Active</span>
+      <span id="aiBrainBadge">⚡ Sovereign Legal AI v66: Active</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -1921,7 +1921,7 @@
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendFromSheet();}"></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn" onclick="sendFromSheet()">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v65 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v66 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
     </div>
   </div>
 </div>
@@ -2251,8 +2251,14 @@
   <div class="modal-box">
     <div class="card-head"><h2><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> Edit Fee &amp; Live Sync Client</h2><button class="btn btn-soft btn-sm" onclick="closeModal('editFeeModal')"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg></button></div>
     <p id="edFeeTitle" style="font-weight:800; margin:0 0 8px 0;"></p>
-    <label>Link to Exact Court Case (ताकि क्लाइंट पोर्टल पर तुरंत अपडेट हो)</label>
-    <select id="edFeeCaseSelect"></select>
+    <div class="acc-search-filter" style="margin-bottom:6px;">
+      <svg class="ico-svg sm" style="color:var(--primary);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="M20 20l-3.8-3.8"/></svg>
+      <input type="search" id="edFeeCaseSearch" autocomplete="off" placeholder="🔍 मुकदमा खोजें (सक्रिय व 🏆 Disposed दोनों)..." oninput="populateEditFeeCaseDropdown()" />
+    </div>
+    <label>मुकदमा बदलें / लिंक करें (सक्रिय व निस्तारित दोनों शामिल):</label>
+    <select id="edFeeCaseSelect" onchange="onEdFeeCaseSelectChange()"></select>
+    <label>मुकदमा / क्लाइंट का नाम (एडिटेबल):</label>
+    <input type="text" id="edFeeClientName" class="smart-type" placeholder="मुकदमा या पक्षकार का नाम" />
     <div class="row">
       <div><label>Agreed Total Fee (तय कुल फीस ₹)</label><input type="number" id="edFeeTotal" /></div>
       <div><label>Total Received Fee (कुल प्राप्त फीस ₹)</label><input type="number" id="edFeeRec" /></div>
@@ -2977,12 +2983,39 @@
 
 <!-- ==================== UNIVERSAL FINANCIAL ENTRY EDIT MODAL (FLOATS OVER ALL MODALS!) ==================== -->
 <div class="modal-bg center no-print" id="quickMoneyEditModal">
-  <div class="modal-box" style="max-width:450px;">
-    <div class="card-head" style="margin-bottom:10px;">
+  <div class="modal-box" style="max-width:520px; max-height:92vh;">
+    <div class="card-head" style="margin-bottom:8px;">
       <h2 id="qmeHeading" style="font-size:1.02rem;">✏️ प्रविष्टि एडिट करें (Edit Entry)</h2>
       <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('quickMoneyEditModal')">✕</button>
     </div>
-    <div id="qmeSubLabel" style="font-size:0.80rem; font-weight:700; color:var(--primary); margin-bottom:9px;"></div>
+    <div id="qmeSubLabel" style="font-size:0.79rem; font-weight:700; color:var(--primary); margin-bottom:8px;"></div>
+
+    <!-- EDITABLE ENTRY TYPE (SWITCH KHARCHA PRAPTI <-> FEE <-> OTHER INCOME!) -->
+    <div id="qmeKindSwitchWrap" style="margin-bottom:8px;">
+      <label>प्रविष्टि श्रेणी (Entry Category — चाहें तो बदलें):</label>
+      <select id="qmeKindSelect" onchange="onQmeKindSelectChange()" style="margin:0;">
+        <option value="fee">💵 मुकदमा फीस (Professional Fee)</option>
+        <option value="expense_rec">🧾 खर्चा प्राप्ति (दैनिक आय)</option>
+        <option value="cb_in">💰 अन्य विविध चैंबर आय</option>
+        <option value="cb_out">💸 आज / दफ़्तर व्यय (Outflow)</option>
+      </select>
+    </div>
+
+    <!-- EDITABLE CASE / CLIENT SELECTOR (INCLUDES ACTIVE + DISPOSED + COMPLETED + MANUAL NAME!) -->
+    <div id="qmeCaseAssignWrap" style="background:var(--surface-soft); border:1.3px solid var(--border-strong); border-radius:12px; padding:9px 10px; margin-bottom:9px;">
+      <label style="color:var(--primary); font-weight:800; margin-bottom:4px;">⚖️ मुकदमा बदलें / चुनें (सक्रिय एवं 🏆 डिस्पोज़्ड दोनों शामिल):</label>
+      <div class="acc-search-filter" style="margin-bottom:6px;">
+        <svg class="ico-svg sm" style="color:var(--primary);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="M20 20l-3.8-3.8"/></svg>
+        <input type="search" id="qmeCaseSearch" autocomplete="off" placeholder="🔍 मुकदमा खोजें (जैसे अनुज / Anuj — सक्रिय या Disposed)..." oninput="renderQmeCasePicker()" />
+      </div>
+      <div class="live-case-hits-box" id="qmeCaseHits"></div>
+      <select id="qmeCaseSelect" onchange="onQmeCaseSelectChange()" style="margin-bottom:6px;"></select>
+      <div id="qmeClientWrap">
+        <label style="margin-bottom:3px;">मुकदमा / पक्षकार का नाम (सीधे टाइप कर भी सुधार सकते हैं):</label>
+        <input type="text" id="qmeClientInput" class="smart-type" placeholder="मुकदमे या पक्षकार का नाम" style="margin:0;" />
+      </div>
+    </div>
+
     <div class="row">
       <div><label>राशि (₹) *</label><input type="number" inputmode="numeric" id="qmeAmtInput" style="margin-bottom:8px; font-weight:800;" /></div>
       <div><label id="qmeDateLabel">तिथि (Date)</label><input type="date" id="qmeDateInput" style="margin-bottom:8px;" /></div>
@@ -2995,10 +3028,6 @@
         <option value="Bank Transfer">Bank Transfer</option>
         <option value="Cheque">Cheque</option>
       </select>
-    </div>
-    <div id="qmeClientWrap" style="display:none;">
-      <label>पक्षकार / मुवक्किल नाम</label>
-      <input type="text" id="qmeClientInput" class="smart-type" style="margin-bottom:8px;" />
     </div>
     <label id="qmeDescLabel">विवरण / टिप्पणी</label>
     <input type="text" id="qmeDescInput" style="margin-bottom:12px;" />
@@ -3149,7 +3178,7 @@
     </div>
     <div class="row" style="margin-bottom:9px;">
       <div style="flex:1.4;"><input type="search" id="ccdSearchInput" placeholder="🔍 केस, क्लाइंट, माध्यम, तारीख या दिन खोजें..." oninput="renderChamberCashDetailBody()" style="margin:0; padding:8px 11px; font-size:0.86rem;" /></div>
-      <div style="flex:0.85;"><input type="date" id="ccdDateFilter" onchange="renderChamberCashDetailBody()" style="margin:0; padding:8px 9px; font-size:0.83rem;" title="किसी 1 तारीख का हिसाब" /></div>
+      <div style="flex:0.95;"><input type="date" id="ccdDateFilter" onchange="renderChamberCashDetailBody()" style="margin:0; padding:8px 9px; font-size:0.83rem;" aria-label="तिथि फ़िल्टर" title="किसी 1 तारीख का हिसाब" /></div>
     </div>
     <div id="ccdEntriesList" style="max-height:54vh; overflow-y:auto;"></div>
     <div class="row" style="margin-top:11px;">
@@ -4349,7 +4378,7 @@
     <div id="luh-pane-updates" class="master-owner-only" style="display:none;">
       <div class="calc-step-box is-valid">
         <div class="calc-step-hdr">
-          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v65.0 Legal Chambers Pro</b></span>
+          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v66.0 Legal Chambers Pro</b></span>
           <span class="pill-tag saved" id="luhSyncBadge">सिंक तैयार</span>
         </div>
         <div style="font-size:0.80rem; color:var(--muted); margin-bottom:9px; line-height:1.5;">
@@ -4683,6 +4712,6 @@
   </div>
 </div>
 
-<script src="app.js?v=65"></script>
+<script src="app.js?v=66"></script>
 </body>
 </html>
