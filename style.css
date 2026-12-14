@@ -6820,3 +6820,412 @@ header { background: var(--glass-bg) !important; border-bottom: 1px solid var(--
   flex: 1 1 135px; margin: 0 !important; padding: 6px 9px !important;
   font-size: 0.82rem !important; font-weight: 800 !important; min-height: 34px;
 }
+
+
+/* ==========================================================================
+   v65 FLAGSHIP VISUAL CRAFT — 9 EYE-CATCHING MODERN THEMES + MULTI-CASE KHARCHA UI
+   (Luminous Depth • Vibrant Jewel Accents • Pure High-Contrast Surfaces)
+   ========================================================================== */
+
+/* ---- 5 EYE-CATCHING LUMINOUS MODERN LIGHT THEMES ---- */
+
+/* LIGHT 1 (DEFAULT): PEARL SAPPHIRE */
+:root {
+  --bg: #EEF4FF;
+  --bg-grad:
+    radial-gradient(ellipse at 10% 0%, rgba(59, 130, 246, 0.20) 0%, transparent 48%),
+    radial-gradient(ellipse at 92% 4%, rgba(99, 102, 241, 0.18) 0%, transparent 45%),
+    linear-gradient(180deg, #F3F7FF 0%, #E7EFFD 100%);
+  --surface: #FFFFFF;
+  --surface-solid: #FFFFFF;
+  --surface-elevated: #F8FAFF;
+  --surface-soft: #EEF3FC;
+  --glass-bg: rgba(255, 255, 255, 0.94);
+  --glass-edge: rgba(59, 130, 246, 0.20);
+  --text: #1E293B;
+  --text-strong: #0B132B;
+  --muted: #475569;
+  --border: #D9E4F7;
+  --border-strong: #93B4F5;
+  --primary: #2563EB;
+  --primary-2: #4F46E5;
+  --primary-grad: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%);
+  --primary-soft: #EAF1FF;
+  --primary-ink: #FFFFFF;
+  --accent: #D97706;
+  --accent-soft: #FEF3C7;
+  --wa: #16A34A;
+  --ok: #059669;
+  --ok-bg: #ECFDF5;
+  --ok-text: #065F46;
+  --danger: #DC2626;
+  --err-bg: #FEF2F2;
+  --err-border: #FCA5A5;
+  --err-text: #991B1B;
+  --warn-bg: #FFFBEB;
+  --warn-border: #FCD34D;
+  --cal-badge-bg: #EAF1FF;
+  --cal-badge-border: #93C5FD;
+  --user-bubble: #DBEAFE;
+  --shadow-xs: 0 2px 6px rgba(37, 99, 235, 0.08);
+  --shadow-sm: 0 6px 18px rgba(30, 58, 138, 0.09);
+  --shadow-md: 0 12px 28px rgba(30, 58, 138, 0.13);
+  --shadow-lg: 0 20px 44px rgba(15, 23, 42, 0.18);
+}
+
+/* LIGHT 2: ROYAL IVORY & GOLD */
+body.theme-champagne {
+  --bg: #FAF5EB;
+  --bg-grad:
+    radial-gradient(ellipse at 12% 0%, rgba(217, 119, 6, 0.16) 0%, transparent 48%),
+    radial-gradient(ellipse at 90% 6%, rgba(30, 58, 138, 0.14) 0%, transparent 46%),
+    linear-gradient(180deg, #FDF9F1 0%, #F4ECDC 100%);
+  --surface: #FFFFFF;
+  --surface-solid: #FFFFFF;
+  --surface-elevated: #FFFDF8;
+  --surface-soft: #F7F0E2;
+  --glass-bg: rgba(255, 253, 248, 0.95);
+  --text: #1F2430;
+  --text-strong: #0F172A;
+  --muted: #5C5549;
+  --border: #E8DCC4;
+  --border-strong: #C9A66B;
+  --primary: #142F63;
+  --primary-2: #B47B1B;
+  --primary-grad: linear-gradient(135deg, #142F63 0%, #1E448A 62%, #B47B1B 100%);
+  --primary-soft: #FBF3E2;
+  --accent: #B45309;
+  --accent-soft: #FEF3C7;
+}
+
+/* LIGHT 3: EMERALD MINT FRESH */
+body.theme-nebula {
+  --bg: #EAFBF5;
+  --bg-grad:
+    radial-gradient(ellipse at 12% 0%, rgba(16, 185, 129, 0.20) 0%, transparent 48%),
+    radial-gradient(ellipse at 88% 4%, rgba(6, 182, 212, 0.16) 0%, transparent 45%),
+    linear-gradient(180deg, #F0FDF8 0%, #E0F7EE 100%);
+  --surface: #FFFFFF;
+  --surface-solid: #FFFFFF;
+  --surface-elevated: #F5FEFA;
+  --surface-soft: #E6F8F1;
+  --glass-bg: rgba(255, 255, 255, 0.94);
+  --text: #122923;
+  --text-strong: #071A15;
+  --muted: #3F635A;
+  --border: #C4EDE0;
+  --border-strong: #5EEAD4;
+  --primary: #059669;
+  --primary-2: #0D9488;
+  --primary-grad: linear-gradient(135deg, #059669 0%, #0D9488 100%);
+  --primary-soft: #DCFCE7;
+  --accent: #0284C7;
+  --accent-soft: #E0F2FE;
+}
+
+/* LIGHT 4: ROSE VELVET PEARL */
+body.theme-arctic {
+  --bg: #FDF2F6;
+  --bg-grad:
+    radial-gradient(ellipse at 12% 0%, rgba(225, 29, 72, 0.15) 0%, transparent 48%),
+    radial-gradient(ellipse at 90% 6%, rgba(147, 51, 234, 0.13) 0%, transparent 46%),
+    linear-gradient(180deg, #FFF5F8 0%, #F9E6EE 100%);
+  --surface: #FFFFFF;
+  --surface-solid: #FFFFFF;
+  --surface-elevated: #FFF9FB;
+  --surface-soft: #FCECF2;
+  --glass-bg: rgba(255, 255, 255, 0.95);
+  --text: #2B1722;
+  --text-strong: #1A0B13;
+  --muted: #6B4759;
+  --border: #F3D1DF;
+  --border-strong: #E48BB0;
+  --primary: #BE185D;
+  --primary-2: #9333EA;
+  --primary-grad: linear-gradient(135deg, #BE185D 0%, #9F1239 100%);
+  --primary-soft: #FCE7F3;
+  --accent: #7C3AED;
+  --accent-soft: #F3E8FF;
+}
+
+/* LIGHT 5: AZURE CRYSTAL */
+body.theme-midnight {
+  --bg: #EDF7FF;
+  --bg-grad:
+    radial-gradient(ellipse at 14% 0%, rgba(14, 165, 233, 0.22) 0%, transparent 48%),
+    radial-gradient(ellipse at 88% 6%, rgba(37, 99, 235, 0.16) 0%, transparent 46%),
+    linear-gradient(180deg, #F2F9FF 0%, #E2F1FE 100%);
+  --surface: #FFFFFF;
+  --surface-solid: #FFFFFF;
+  --surface-elevated: #F7FBFF;
+  --surface-soft: #E8F4FE;
+  --glass-bg: rgba(255, 255, 255, 0.95);
+  --text: #102438;
+  --text-strong: #081524;
+  --muted: #42617E;
+  --border: #C8E2FA;
+  --border-strong: #60A5FA;
+  --primary: #0284C7;
+  --primary-2: #2563EB;
+  --primary-grad: linear-gradient(135deg, #0284C7 0%, #2563EB 100%);
+  --primary-soft: #E0F2FE;
+  --accent: #EA580C;
+  --accent-soft: #FFEDD5;
+}
+
+/* ---- 4 BREATHTAKING EYE-CATCHING RICH OLED DARK THEMES ---- */
+
+/* DARK 1: SAPPHIRE MIDNIGHT */
+body.theme-obsidian_dark {
+  --bg: #060B18;
+  --bg-grad:
+    radial-gradient(ellipse at 12% 0%, rgba(56, 189, 248, 0.22) 0%, transparent 46%),
+    radial-gradient(ellipse at 90% 8%, rgba(99, 102, 241, 0.24) 0%, transparent 48%),
+    linear-gradient(180deg, #070D1F 0%, #050914 100%);
+  --surface: #0F1A33;
+  --surface-solid: #0F1A33;
+  --surface-elevated: #162547;
+  --surface-soft: #0A1226;
+  --glass-bg: rgba(7, 13, 31, 0.94);
+  --glass-edge: rgba(96, 165, 250, 0.30);
+  --text: #E2ECFF;
+  --text-strong: #FFFFFF;
+  --muted: #93A8CE;
+  --border: rgba(96, 165, 250, 0.24);
+  --border-strong: rgba(56, 189, 248, 0.56);
+  --primary: #38BDF8;
+  --primary-2: #818CF8;
+  --primary-grad: linear-gradient(135deg, #0284C7 0%, #4F46E5 100%);
+  --primary-soft: rgba(56, 189, 248, 0.16);
+  --primary-ink: #FFFFFF;
+  --accent: #FBBF24;
+  --accent-soft: rgba(251, 191, 36, 0.18);
+  --wa: #16A34A;
+  --ok: #34D399;
+  --ok-bg: rgba(16, 185, 129, 0.18);
+  --ok-text: #A7F3D0;
+  --danger: #FB7185;
+  --err-bg: rgba(244, 63, 94, 0.18);
+  --err-border: rgba(251, 113, 133, 0.48);
+  --err-text: #FFE4E6;
+  --warn-bg: rgba(245, 158, 11, 0.18);
+  --warn-border: rgba(251, 191, 36, 0.44);
+  --cal-badge-bg: #162547;
+  --cal-badge-border: rgba(56, 189, 248, 0.48);
+  --user-bubble: #1D3B6C;
+  --shadow-xs: 0 2px 8px rgba(0, 0, 0, 0.42);
+  --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.50);
+  --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.58);
+  --shadow-lg: 0 20px 46px rgba(0, 0, 0, 0.70);
+}
+
+/* DARK 2: IMPERIAL BLACK & GOLD */
+body.theme-chambers_slate {
+  --bg: #08080C;
+  --bg-grad:
+    radial-gradient(ellipse at 14% 0%, rgba(245, 196, 81, 0.20) 0%, transparent 46%),
+    radial-gradient(ellipse at 88% 10%, rgba(217, 119, 6, 0.15) 0%, transparent 48%),
+    linear-gradient(180deg, #0B0B11 0%, #07070A 100%);
+  --surface: #14151F;
+  --surface-solid: #14151F;
+  --surface-elevated: #1E202E;
+  --surface-soft: #0E0F17;
+  --glass-bg: rgba(9, 9, 13, 0.95);
+  --glass-edge: rgba(245, 196, 81, 0.30);
+  --text: #F2EDE2;
+  --text-strong: #FFFDF8;
+  --muted: #AEA698;
+  --border: rgba(245, 196, 81, 0.22);
+  --border-strong: rgba(245, 196, 81, 0.54);
+  --primary: #F5C451;
+  --primary-2: #D97706;
+  --primary-grad: linear-gradient(135deg, #D99B26 0%, #B45309 100%);
+  --primary-soft: rgba(245, 196, 81, 0.16);
+  --primary-ink: #FFFFFF;
+  --accent: #38BDF8;
+  --accent-soft: rgba(56, 189, 248, 0.16);
+  --wa: #16A34A;
+  --ok: #4ADE80;
+  --ok-bg: rgba(34, 197, 94, 0.18);
+  --ok-text: #BBF7D0;
+  --danger: #FB7185;
+  --err-bg: rgba(244, 63, 94, 0.18);
+  --err-border: rgba(251, 113, 133, 0.46);
+  --err-text: #FFE4E6;
+  --cal-badge-bg: #1E202E;
+  --cal-badge-border: rgba(245, 196, 81, 0.48);
+  --user-bubble: #2F2513;
+}
+
+/* DARK 3: EMERALD CYBER NOIR */
+body.theme-emerald_noir_dark {
+  --bg: #051210;
+  --bg-grad:
+    radial-gradient(ellipse at 12% 0%, rgba(16, 185, 129, 0.22) 0%, transparent 46%),
+    radial-gradient(ellipse at 90% 8%, rgba(6, 182, 212, 0.18) 0%, transparent 48%),
+    linear-gradient(180deg, #061614 0%, #040E0D 100%);
+  --surface: #0D231F;
+  --surface-solid: #0D231F;
+  --surface-elevated: #14332E;
+  --surface-soft: #091A17;
+  --glass-bg: rgba(5, 18, 16, 0.95);
+  --glass-edge: rgba(52, 211, 153, 0.30);
+  --text: #E2F7F3;
+  --text-strong: #F7FFFD;
+  --muted: #8EB8B0;
+  --border: rgba(52, 211, 153, 0.24);
+  --border-strong: rgba(16, 185, 129, 0.56);
+  --primary: #34D399;
+  --primary-2: #06B6D4;
+  --primary-grad: linear-gradient(135deg, #059669 0%, #0891B2 100%);
+  --primary-soft: rgba(52, 211, 153, 0.16);
+  --primary-ink: #FFFFFF;
+  --accent: #FBBF24;
+  --accent-soft: rgba(251, 191, 36, 0.18);
+  --wa: #16A34A;
+  --ok: #34D399;
+  --ok-bg: rgba(16, 185, 129, 0.20);
+  --ok-text: #A7F3D0;
+  --danger: #FB7185;
+  --err-bg: rgba(244, 63, 94, 0.18);
+  --err-border: rgba(251, 113, 133, 0.46);
+  --err-text: #FFE4E6;
+  --cal-badge-bg: #14332E;
+  --cal-badge-border: rgba(52, 211, 153, 0.48);
+  --user-bubble: #113C35;
+}
+
+/* DARK 4: ROYAL AMETHYST VELVET */
+body.theme-royal_velvet_dark {
+  --bg: #0D0716;
+  --bg-grad:
+    radial-gradient(ellipse at 14% 0%, rgba(168, 85, 247, 0.24) 0%, transparent 48%),
+    radial-gradient(ellipse at 88% 8%, rgba(236, 72, 153, 0.20) 0%, transparent 48%),
+    linear-gradient(180deg, #11091D 0%, #090510 100%);
+  --surface: #1A102B;
+  --surface-solid: #1A102B;
+  --surface-elevated: #25173D;
+  --surface-soft: #120B1F;
+  --glass-bg: rgba(13, 7, 22, 0.95);
+  --glass-edge: rgba(192, 132, 252, 0.30);
+  --text: #F0E7FF;
+  --text-strong: #FFFFFF;
+  --muted: #B69FD8;
+  --border: rgba(192, 132, 252, 0.25);
+  --border-strong: rgba(192, 132, 252, 0.56);
+  --primary: #C084FC;
+  --primary-2: #EC4899;
+  --primary-grad: linear-gradient(135deg, #7C3AED 0%, #DB2777 100%);
+  --primary-soft: rgba(192, 132, 252, 0.18);
+  --primary-ink: #FFFFFF;
+  --accent: #FBBF24;
+  --accent-soft: rgba(251, 191, 36, 0.18);
+  --wa: #16A34A;
+  --ok: #34D399;
+  --ok-bg: rgba(16, 185, 129, 0.18);
+  --ok-text: #A7F3D0;
+  --danger: #FB7185;
+  --err-bg: rgba(244, 63, 94, 0.18);
+  --err-border: rgba(251, 113, 133, 0.46);
+  --err-text: #FFE4E6;
+  --cal-badge-bg: #25173D;
+  --cal-badge-border: rgba(192, 132, 252, 0.50);
+  --user-bubble: #311B52;
+}
+
+/* Flagship Card, Button & Nav Polish */
+.card {
+  border-radius: 18px !important;
+  border: 1.4px solid var(--border) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+.btn-primary {
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.24) !important;
+}
+nav button.active {
+  color: var(--primary) !important;
+  font-weight: 800 !important;
+}
+nav button.active::after {
+  content: '';
+  display: block;
+  width: 22px;
+  height: 3px;
+  border-radius: 99px;
+  background: var(--primary-grad);
+  margin: 3px auto 0;
+}
+
+/* ==================== MULTI-CASE KHARCHA QUICK RAIL & PER-CASE KHARCHA PILL ==================== */
+.eih-today-cases-rail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 9px;
+  padding: 8px 9px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  border: 1.3px solid var(--border-strong);
+}
+.eih-case-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 99px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+  border: 1.3px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-strong);
+  transition: transform 0.12s ease, background 0.14s ease;
+}
+.eih-case-chip:active { transform: scale(0.96); }
+.eih-case-chip.selected {
+  background: var(--primary-grad) !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.28);
+}
+.eih-case-chip.has-entry {
+  border-color: var(--ok) !important;
+  background: var(--ok-bg) !important;
+  color: var(--ok-text) !important;
+}
+.eih-case-chip.has-entry.selected {
+  background: var(--primary-grad) !important;
+  color: #FFFFFF !important;
+}
+.eih-case-chip.add-other {
+  border-style: dashed;
+  color: var(--primary);
+}
+
+.kharcha-case-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  margin: 4px 4px 4px 0;
+  cursor: pointer;
+  background: var(--ok-bg);
+  color: var(--ok-text);
+  border: 1.3px solid var(--ok);
+}
+.kharcha-case-pill.empty {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: var(--border-strong);
+}
+
+.nd-quick-kharcha-box {
+  background: var(--surface-soft);
+  border: 1.4px dashed var(--ok);
+  border-radius: 13px;
+  padding: 9px 11px;
+  margin: 8px 0 10px;
+}
