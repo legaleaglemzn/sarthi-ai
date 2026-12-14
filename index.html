@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Gotu&family=Hind:wght@500;600;700&family=Khand:wght@600;700&family=Laila:wght@500;600;700&family=Lora:wght@500;600;700&family=Mukta:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&family=Rozha+One&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=63" />
+<link rel="stylesheet" href="style.css?v=64" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -658,11 +658,14 @@
 
           <div class="calc-step-box" id="niStep1Box">
             <div class="calc-step-hdr">
-              <span class="calc-step-num">चरण 1: चेक की तारीख (Cheque Date)</span>
+              <span class="calc-step-num">चरण 1: चेक की तारीख व चेक की राशि (₹)</span>
               <span id="niStep1Status" style="font-size:0.72rem; font-weight:800;"></span>
             </div>
-            <input type="date" id="niChequeDate" oninput="runNi138Calc()" style="margin-bottom:2px;" />
-            <div style="font-size:0.72rem; color:var(--muted);">चेक पर लिखी तारीख भरें — इसी से 3 माह की बैंक वैधता तय होती है।</div>
+            <div class="row" style="margin-bottom:2px;">
+              <div><label>चेक की तारीख (Cheque Date) *</label><input type="date" id="niChequeDate" oninput="runNi138Calc()" style="margin:0;" /></div>
+              <div><label>चेक की राशि (₹ — Sec. 143A / 148 / जुर्माना हेतु)</label><input type="number" id="niChequeAmt" placeholder="जैसे: 500000" oninput="runNi138Calc()" style="margin:0;" /></div>
+            </div>
+            <div style="font-size:0.72rem; color:var(--muted); margin-top:4px;">चेक राशि भरने पर धारा 143A अंतरिम प्रतिकर (20%), धारा 148 अपील जमा (20%), अधिकतम जुर्माना (2×) व Damodar Prabhu समझौता शुल्क स्वतः निकलेगा।</div>
           </div>
 
           <div class="calc-step-box" id="niStep2Box">
@@ -727,7 +730,7 @@
             </div>
 
             <!-- 100% TRANSPARENT MULTI-FORMULA CUSTOM SETUP PANEL (VISIBLE BY DEFAULT UNTIL SAVED!) -->
-            <div id="upLandConfigPanel" style="background:#FFFFFF; border:2px solid var(--primary); border-radius:13px; padding:11px 12px; margin-bottom:11px;">
+            <div id="upLandConfigPanel" style="background:var(--surface-elevated); border:2px solid var(--primary); border-radius:13px; padding:11px 12px; margin-bottom:11px;">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:7px;">
                 <b style="font-size:0.84rem; color:var(--primary);">⚙ अपना लोकल पैमाना 1 बार फीड कर सेव करें (उ.प्र. हेक्टेयर सूची मानक)</b>
                 <button type="button" class="help-tip-btn" onclick="showFeatureHelp('land_formula_help')" title="पैमाना कैसे भरें?">!</button>
@@ -897,6 +900,9 @@
                     <option value="sale_male_rural">📜 सामान्य बैनामा — पुरुष (ग्रामीण 5% + 1%)</option>
                     <option value="sale_female_rural">📜 सामान्य बैनामा — महिला (ग्रामीण ₹10L तक 4%, ऊपर 5% + 1%)</option>
                     <option value="partition_deed">⚖️ पारिवारिक बंटवारा विलेख (Partition Deed — Art. 45)</option>
+                    <option value="agreement_no_poss">📝 इकरारनामा — बिना कब्ज़ा (Agreement to Sell — 2% स्टाम्प + 1%)</option>
+                    <option value="agreement_poss">📝 इकरारनामा — कब्ज़ा सहित (Agreement with Possession — बैनामा दर)</option>
+                    <option value="will_deed">📜 पंजीकृत वसीयतनामा (Registered Will — उ.प्र. मानक शुल्क)</option>
                     <option value="civil_court_fee">🏛 सिविल वाद कोर्ट फीस (UP Court Fees Act)</option>
                   </select>
                 </div>
@@ -993,7 +999,16 @@
             <div class="calc-step-box" id="mactIncomeStepBox">
               <div class="calc-step-hdr"><span class="calc-step-num">चरण 2: आय व रोज़गार (Pranay Sethi Future Prospects)</span><button type="button" class="help-tip-btn" onclick="showFeatureHelp('mact_pranay_sethi')">!</button></div>
               <div class="row">
-                <div><label>मासिक कुल आय (₹ / माह) *</label><input type="number" id="mactMonthlyInc" placeholder="जैसे: 25000" oninput="runMactCalc()" /></div>
+                <div>
+                  <label>मासिक कुल आय (₹ / माह) *</label>
+                  <input type="number" id="mactMonthlyInc" placeholder="जैसे: 25000" oninput="runMactCalc()" style="margin-bottom:5px;" />
+                  <div class="chips" style="margin:0 0 4px;">
+                    <button type="button" class="chip" onclick="setValSafe('mactMonthlyInc',11000); runMactCalc()">UP अकुशल ₹11,000</button>
+                    <button type="button" class="chip" onclick="setValSafe('mactMonthlyInc',12100); runMactCalc()">अर्ध-कुशल ₹12,100</button>
+                    <button type="button" class="chip" onclick="setValSafe('mactMonthlyInc',13600); runMactCalc()">कुशल ₹13,600</button>
+                    <button type="button" class="chip" onclick="setValSafe('mactMonthlyInc',18000); runMactCalc()">छात्र/स्नातक ₹18,000</button>
+                  </div>
+                </div>
                 <div id="mactJobWrap">
                   <label>रोज़गार श्रेणी</label>
                   <select id="mactJobType" onchange="runMactCalc()">
@@ -1373,15 +1388,15 @@
     <div class="card">
       <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0 0 19 2 2 0 0 0 2-2 1.8 1.8 0 0 0-.45-1.2 1.8 1.8 0 0 1 1.35-3h2.1A4.5 4.5 0 0 0 21.5 11C21.5 6.2 17.2 2.5 12 2.5z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="11.5" cy="7.5" r="1"/><circle cx="16" cy="9.5" r="1"/></svg> Appearance, 9 Themes (5 Light + 4 Luxury Dark) &amp; 10 Fonts <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('themes_fonts')" title="यह क्या है?">!</button></h2></div>
       <div class="theme-grid" id="settingsThemeGrid">
-        <button type="button" class="theme-swatch" data-theme="quantum" onclick="setTheme('quantum')"><span class="swatch-dot" style="background:linear-gradient(135deg,#FBD9C0,#D8D1FB,#6366F1);"></span>Classic Ivory</button>
-        <button type="button" class="theme-swatch" data-theme="arctic" onclick="setTheme('arctic')"><span class="swatch-dot" style="background:linear-gradient(135deg,#FDE2EE,#E7DDFC,#EC4899);"></span>Burgundy Tint</button>
-        <button type="button" class="theme-swatch" data-theme="champagne" onclick="setTheme('champagne')"><span class="swatch-dot" style="background:linear-gradient(135deg,#D9F7ED,#FDF2D8,#10B981);"></span>Sage Parchment</button>
-        <button type="button" class="theme-swatch" data-theme="midnight" onclick="setTheme('midnight')"><span class="swatch-dot" style="background:linear-gradient(135deg,#D9EEFF,#DEE5FF,#38BDF8);"></span>Courtroom Blue</button>
-        <button type="button" class="theme-swatch" data-theme="nebula" onclick="setTheme('nebula')"><span class="swatch-dot" style="background:linear-gradient(135deg,#FDE8D7,#FCE3EE,#F97316);"></span>Warm Sandstone</button>
-        <button type="button" class="theme-swatch" data-theme="obsidian_dark" onclick="setTheme('obsidian_dark')"><span class="swatch-dot" style="background:linear-gradient(135deg,#0D1117,#1E293B,#60A5FA);"></span>🌙 Midnight Sapphire</button>
-        <button type="button" class="theme-swatch" data-theme="chambers_slate" onclick="setTheme('chambers_slate')"><span class="swatch-dot" style="background:linear-gradient(135deg,#121417,#232A33,#E0B84C);"></span>🌙 Executive Carbon Gold</button>
-        <button type="button" class="theme-swatch" data-theme="royal_velvet_dark" onclick="setTheme('royal_velvet_dark')"><span class="swatch-dot" style="background:linear-gradient(135deg,#0C0E1A,#1D2440,#F0B87D);"></span>🌙 Royal Amethyst Night</button>
-        <button type="button" class="theme-swatch" data-theme="emerald_noir_dark" onclick="setTheme('emerald_noir_dark')"><span class="swatch-dot" style="background:linear-gradient(135deg,#081211,#182F2C,#34D399);"></span>🌙 Graphite Teal Titanium</button>
+        <button type="button" class="theme-swatch" data-theme="quantum" onclick="setTheme('quantum')"><span class="swatch-dot" style="background:linear-gradient(135deg,#F6F5F0,#1B365D);"></span>Alabaster Chambers</button>
+        <button type="button" class="theme-swatch" data-theme="arctic" onclick="setTheme('arctic')"><span class="swatch-dot" style="background:linear-gradient(135deg,#F7F3F1,#7F1D1D);"></span>Bar Claret</button>
+        <button type="button" class="theme-swatch" data-theme="champagne" onclick="setTheme('champagne')"><span class="swatch-dot" style="background:linear-gradient(135deg,#F3F5F1,#14532D);"></span>Heritage Sage</button>
+        <button type="button" class="theme-swatch" data-theme="midnight" onclick="setTheme('midnight')"><span class="swatch-dot" style="background:linear-gradient(135deg,#F3F5F8,#1D4ED8);"></span>Swiss Paper</button>
+        <button type="button" class="theme-swatch" data-theme="nebula" onclick="setTheme('nebula')"><span class="swatch-dot" style="background:linear-gradient(135deg,#F1F5F6,#0F4C5C);"></span>Nordic Slate</button>
+        <button type="button" class="theme-swatch" data-theme="obsidian_dark" onclick="setTheme('obsidian_dark')"><span class="swatch-dot" style="background:linear-gradient(135deg,#111215,#5B9BFF);"></span>🌙 Graphite Pro</button>
+        <button type="button" class="theme-swatch" data-theme="chambers_slate" onclick="setTheme('chambers_slate')"><span class="swatch-dot" style="background:linear-gradient(135deg,#131210,#D8AD56);"></span>🌙 Obsidian Brass</button>
+        <button type="button" class="theme-swatch" data-theme="royal_velvet_dark" onclick="setTheme('royal_velvet_dark')"><span class="swatch-dot" style="background:linear-gradient(135deg,#0E1525,#60A5FA);"></span>🌙 Maritime Slate</button>
+        <button type="button" class="theme-swatch" data-theme="emerald_noir_dark" onclick="setTheme('emerald_noir_dark')"><span class="swatch-dot" style="background:linear-gradient(135deg,#121414,#34B399);"></span>🌙 Smoked Charcoal</button>
       </div>
       <div style="margin-top:10px; padding-top:9px; border-top:1px dashed var(--border);">
         <label style="margin-bottom:4px;">🧩 लेआउट अरेंजमेंट चुनें (अपनी पसंद अनुसार स्क्रीन सजाएँ):</label>
@@ -1415,7 +1430,7 @@
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v63.0 Legal Chambers Pro</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v64.0 Legal Chambers Pro</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -1659,15 +1674,15 @@
     </div>
     <p class="sub-note">9 प्रोफ़ेशनल थीम्स (5 स्पष्ट लाइट + 4 आधुनिक आई-कम्फ़र्ट डार्क थीम):</p>
     <div class="theme-grid" id="modalThemeGrid">
-      <button type="button" class="theme-swatch" data-theme="quantum" onclick="setTheme('quantum');"><span class="swatch-dot" style="background:linear-gradient(135deg,#FBD9C0,#D8D1FB,#6366F1);"></span>Classic Ivory</button>
-      <button type="button" class="theme-swatch" data-theme="arctic" onclick="setTheme('arctic');"><span class="swatch-dot" style="background:linear-gradient(135deg,#FDE2EE,#E7DDFC,#EC4899);"></span>Burgundy Tint</button>
-      <button type="button" class="theme-swatch" data-theme="champagne" onclick="setTheme('champagne');"><span class="swatch-dot" style="background:linear-gradient(135deg,#D9F7ED,#FDF2D8,#10B981);"></span>Sage Parchment</button>
-      <button type="button" class="theme-swatch" data-theme="midnight" onclick="setTheme('midnight');"><span class="swatch-dot" style="background:linear-gradient(135deg,#D9EEFF,#DEE5FF,#38BDF8);"></span>Courtroom Blue</button>
-      <button type="button" class="theme-swatch" data-theme="nebula" onclick="setTheme('nebula');"><span class="swatch-dot" style="background:linear-gradient(135deg,#FDE8D7,#FCE3EE,#F97316);"></span>Warm Sandstone</button>
-      <button type="button" class="theme-swatch" data-theme="obsidian_dark" onclick="setTheme('obsidian_dark');"><span class="swatch-dot" style="background:linear-gradient(135deg,#0D1117,#1E293B,#60A5FA);"></span>🌙 Midnight Sapphire</button>
-      <button type="button" class="theme-swatch" data-theme="chambers_slate" onclick="setTheme('chambers_slate');"><span class="swatch-dot" style="background:linear-gradient(135deg,#121417,#232A33,#E0B84C);"></span>🌙 Executive Carbon Gold</button>
-      <button type="button" class="theme-swatch" data-theme="royal_velvet_dark" onclick="setTheme('royal_velvet_dark');"><span class="swatch-dot" style="background:linear-gradient(135deg,#0C0E1A,#1D2440,#F0B87D);"></span>🌙 Royal Amethyst Night</button>
-      <button type="button" class="theme-swatch" data-theme="emerald_noir_dark" onclick="setTheme('emerald_noir_dark');"><span class="swatch-dot" style="background:linear-gradient(135deg,#081211,#182F2C,#34D399);"></span>🌙 Graphite Teal Titanium</button>
+      <button type="button" class="theme-swatch" data-theme="quantum" onclick="setTheme('quantum');"><span class="swatch-dot" style="background:linear-gradient(135deg,#F6F5F0,#1B365D);"></span>Alabaster Chambers</button>
+      <button type="button" class="theme-swatch" data-theme="arctic" onclick="setTheme('arctic');"><span class="swatch-dot" style="background:linear-gradient(135deg,#F7F3F1,#7F1D1D);"></span>Bar Claret</button>
+      <button type="button" class="theme-swatch" data-theme="champagne" onclick="setTheme('champagne');"><span class="swatch-dot" style="background:linear-gradient(135deg,#F3F5F1,#14532D);"></span>Heritage Sage</button>
+      <button type="button" class="theme-swatch" data-theme="midnight" onclick="setTheme('midnight');"><span class="swatch-dot" style="background:linear-gradient(135deg,#F3F5F8,#1D4ED8);"></span>Swiss Paper</button>
+      <button type="button" class="theme-swatch" data-theme="nebula" onclick="setTheme('nebula');"><span class="swatch-dot" style="background:linear-gradient(135deg,#F1F5F6,#0F4C5C);"></span>Nordic Slate</button>
+      <button type="button" class="theme-swatch" data-theme="obsidian_dark" onclick="setTheme('obsidian_dark');"><span class="swatch-dot" style="background:linear-gradient(135deg,#111215,#5B9BFF);"></span>🌙 Graphite Pro</button>
+      <button type="button" class="theme-swatch" data-theme="chambers_slate" onclick="setTheme('chambers_slate');"><span class="swatch-dot" style="background:linear-gradient(135deg,#131210,#D8AD56);"></span>🌙 Obsidian Brass</button>
+      <button type="button" class="theme-swatch" data-theme="royal_velvet_dark" onclick="setTheme('royal_velvet_dark');"><span class="swatch-dot" style="background:linear-gradient(135deg,#0E1525,#60A5FA);"></span>🌙 Maritime Slate</button>
+      <button type="button" class="theme-swatch" data-theme="emerald_noir_dark" onclick="setTheme('emerald_noir_dark');"><span class="swatch-dot" style="background:linear-gradient(135deg,#121414,#34B399);"></span>🌙 Smoked Charcoal</button>
     </div>
       <div style="margin-top:10px; padding-top:9px; border-top:1px dashed var(--border);">
         <label style="margin-bottom:4px;">🧩 लेआउट अरेंजमेंट चुनें (अपनी पसंद अनुसार स्क्रीन सजाएँ):</label>
@@ -1875,7 +1890,7 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v63</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v64</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -1884,7 +1899,7 @@
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Sovereign Legal AI v63: Active</span>
+      <span id="aiBrainBadge">⚡ Sovereign Legal AI v64: Active</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -1904,7 +1919,7 @@
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendFromSheet();}"></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn" onclick="sendFromSheet()">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v63 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v64 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
     </div>
   </div>
 </div>
@@ -2657,20 +2672,20 @@
       </div>
     </div>
 
-    <!-- Pending Previous-Day Notice / Date Switcher (Shown when yesterday is pending!) -->
+    <!-- Pending Previous-Day Notice + ALWAYS-AVAILABLE ANY-DATE PICKER -->
     <div id="eihPendingDayAlert"></div>
-    <div id="eihDateSwitcherBar" class="seg-bar" style="display:none; margin-bottom:10px;">
-      <button type="button" class="seg-btn active" id="eihSwPrevBtn" onclick="switchEihTargetDate('yesterday')">⚠ कल (लंबित)</button>
-      <button type="button" class="seg-btn" id="eihSwTodayBtn" onclick="switchEihTargetDate('today')">📅 आज (Today)</button>
+    <div id="eihDateSwitcherBar" class="eih-date-strip">
+      <button type="button" class="btn btn-soft btn-sm" id="eihSwPrevBtn" style="min-height:34px; padding:4px 10px; font-size:0.75rem;" onclick="switchEihTargetDate('yesterday')">कल</button>
+      <button type="button" class="btn btn-primary btn-sm" id="eihSwTodayBtn" style="min-height:34px; padding:4px 10px; font-size:0.75rem;" onclick="switchEihTargetDate('today')">आज</button>
+      <input type="date" id="eihCustomDateInput" onchange="switchEihTargetDate(this.value)" title="किसी भी पिछली तारीख का हिसाब खोलें" />
+      <button type="button" class="btn btn-outline btn-sm" style="min-height:34px; padding:4px 9px; font-size:0.72rem;" onclick="toggleEihTallyBox()">🎯 लक्ष्य</button>
     </div>
 
-    <!-- Live Day Snapshot + Existing Day Confirmation Strip -->
     <div id="eihTodaySummaryBox" class="alert-box alert-blue" style="padding:10px 12px; font-size:0.83rem; margin-bottom:10px;"></div>
 
-    <!-- TARGET TOTAL TALLY BOX (सबसे पहले कुल प्राप्त राशि → 5000 से 0 तक सटीक मिलान!) -->
-    <div class="v43-tally-box" id="eihTallyCard">
+    <div class="v43-tally-box" id="eihTallyCard" style="display:none;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
-        <label style="margin:0; font-size:0.82rem; font-weight:800; color:var(--text-strong);">🎯 आज प्राप्त कुल आय का मिलान लक्ष्य (वैकल्पिक — जैसे ₹5,000):</label>
+        <label style="margin:0; font-size:0.82rem; font-weight:800; color:var(--text-strong);">🎯 कुल प्राप्त आय का मिलान लक्ष्य (वैकल्पिक — जैसे ₹5,000):</label>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:24px; padding:2px 8px; font-size:0.70rem;" onclick="clearEihTargetTotal()">लक्ष्य हटाएँ</button>
       </div>
       <div style="display:flex; gap:7px; align-items:center;">
@@ -2704,8 +2719,9 @@
       </div>
       <div class="acc-search-filter" style="margin-bottom:7px;">
         <svg class="ico-svg sm" style="color:var(--primary);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="M20 20l-3.8-3.8"/></svg>
-        <input type="search" id="eihKhCaseSearch" autocomplete="off" placeholder="🔍 मुकदमा, केस नं. या पक्षकार खोजें (आज के केस सबसे ऊपर)..." oninput="populateEihCaseDropdown('kharcha_in')" />
+        <input type="search" id="eihKhCaseSearch" autocomplete="off" placeholder="🔍 कोई भी मुकदमा खोजें (सोनू / Sonu / केस नं. / पुरानी या आने वाली तारीख)..." oninput="populateEihCaseDropdown('kharcha_in')" />
       </div>
+      <div class="live-case-hits-box" id="eihKhHits"></div>
       <label>मुकदमा / पक्षकार चुनें (आज की पेशी वाले सबसे ऊपर):</label>
       <select id="eihKhCaseSelect" onchange="onEihKhCaseChange()" style="margin-bottom:8px;"></select>
 
@@ -2742,8 +2758,9 @@
     <div id="eihPaneIncome" class="v43-pane" style="display:none;">
       <div class="acc-search-filter" style="margin-bottom:7px;">
         <svg class="ico-svg sm" style="color:var(--primary);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="M20 20l-3.8-3.8"/></svg>
-        <input type="search" id="eihIncCaseSearch" autocomplete="off" placeholder="🔍 मुकदमा, केस नं., पक्षकार या धारा खोजें (आज के केस सबसे ऊपर)..." oninput="populateEihCaseDropdown('income')" />
+        <input type="search" id="eihIncCaseSearch" autocomplete="off" placeholder="🔍 कोई भी मुकदमा खोजें (सोनू / Sonu / केस नं. / पुरानी या आने वाली तारीख)..." oninput="populateEihCaseDropdown('income')" />
       </div>
+      <div class="live-case-hits-box" id="eihIncHits"></div>
       <label>मुकदमा / स्रोत चुनें (आज की पेशी के केस सबसे ऊपर):</label>
       <select id="eihIncCaseSelect" onchange="onEihIncCaseChange()" style="margin-bottom:8px;"></select>
 
@@ -2783,8 +2800,9 @@
       </div>
       <div class="acc-search-filter" style="margin-bottom:7px;">
         <svg class="ico-svg sm" style="color:var(--primary);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="M20 20l-3.8-3.8"/></svg>
-        <input type="search" id="eihExpCaseSearch" autocomplete="off" placeholder="🔍 मुकदमा खोजें या कार्यालय व्यय चुनें..." oninput="populateEihCaseDropdown('expense')" />
+        <input type="search" id="eihExpCaseSearch" autocomplete="off" placeholder="🔍 कोई भी मुकदमा खोजें (हिंदी या English) या दफ़्तर व्यय चुनें..." oninput="populateEihCaseDropdown('expense')" />
       </div>
+      <div class="live-case-hits-box" id="eihExpHits"></div>
       <label>व्यय का स्रोत चुनें (कार्यालय या किसी केस पर किया गया व्यय):</label>
       <select id="eihExpCaseSelect" onchange="onEihExpCaseChange()" style="margin-bottom:8px;"></select>
 
@@ -2813,8 +2831,9 @@
       <div style="font-size:0.80rem; color:var(--muted); font-weight:600; margin-bottom:8px;">यदि किसी मुवक्किल पर आज कोई राशि बकाया रह गई है या भविष्य में भुगतान का आश्वासन मिला है, तो यहाँ दर्ज करें — ऐप निर्धारित तिथि पर आपको स्वयं स्मरण कराएगा।</div>
       <div class="acc-search-filter" style="margin-bottom:7px;">
         <svg class="ico-svg sm" style="color:var(--primary);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="M20 20l-3.8-3.8"/></svg>
-        <input type="search" id="eihPromCaseSearch" autocomplete="off" placeholder="🔍 मुकदमा या मुवक्किल खोजें..." oninput="populateEihCaseDropdown('promise')" />
+        <input type="search" id="eihPromCaseSearch" autocomplete="off" placeholder="🔍 कोई भी मुकदमा या मुवक्किल खोजें (हिंदी या English)..." oninput="populateEihCaseDropdown('promise')" />
       </div>
+      <div class="live-case-hits-box" id="eihPromHits"></div>
       <label>संबंधित मुकदमा / अन्य पक्षकार चुनें:</label>
       <select id="eihPromCaseSelect" onchange="onEihPromCaseChange()" style="margin-bottom:8px;"></select>
 
@@ -2842,8 +2861,9 @@
       <div id="eihProcDayChecklist" style="margin-bottom:8px;"></div>
       <div class="acc-search-filter" style="margin-bottom:7px;">
         <svg class="ico-svg sm" style="color:var(--primary);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="M20 20l-3.8-3.8"/></svg>
-        <input type="search" id="eihProcCaseSearch" autocomplete="off" placeholder="🔍 मुकदमा, केस नं. या पक्षकार खोजें..." oninput="populateEihCaseDropdown('proceeding')" />
+        <input type="search" id="eihProcCaseSearch" autocomplete="off" placeholder="🔍 कोई भी मुकदमा खोजें (सोनू / Sonu / पिछली या आज की तारीख)..." oninput="populateEihCaseDropdown('proceeding')" />
       </div>
+      <div class="live-case-hits-box" id="eihProcHits"></div>
       <label>मुकदमा चुनें (आज की पेशी वाले सबसे ऊपर):</label>
       <select id="eihProcCaseSelect" onchange="onEihProcCaseChange()" style="margin-bottom:8px;"></select>
 
@@ -2889,7 +2909,7 @@
 
     <!-- FINAL CONFIRMATION & CLEAN CLOSING BAR -->
     <div class="v43-closing-footer">
-      <label class="privacy-toggle-row" style="background:rgba(255,255,255,0.82); border-color:var(--border-strong); color:var(--text-strong); margin-bottom:9px; padding:9px 11px;">
+      <label class="privacy-toggle-row" style="background:var(--surface-elevated); border-color:var(--border-strong); color:var(--text-strong); margin-bottom:9px; padding:10px 12px;">
         <input type="checkbox" id="eihFinalConfirmChk" />
         <span id="eihFinalConfirmLabel" style="font-size:0.82rem; line-height:1.42;"><b>मैं पुष्टि करता हूँ कि इस तिथि का संपूर्ण आय-व्यय विवरण दर्ज हो चुका है।</b></span>
       </label>
@@ -4291,7 +4311,7 @@
     <div id="luh-pane-updates" class="master-owner-only" style="display:none;">
       <div class="calc-step-box is-valid">
         <div class="calc-step-hdr">
-          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v63.0 Legal Chambers Pro</b></span>
+          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v64.0 Legal Chambers Pro</b></span>
           <span class="pill-tag saved" id="luhSyncBadge">सिंक तैयार</span>
         </div>
         <div style="font-size:0.80rem; color:var(--muted); margin-bottom:9px; line-height:1.5;">
@@ -4567,6 +4587,6 @@
   </div>
 </div>
 
-<script src="app.js?v=63"></script>
+<script src="app.js?v=64"></script>
 </body>
 </html>
