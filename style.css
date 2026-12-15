@@ -306,7 +306,7 @@ h1, h2, h3, .brand-title, .kpi-val, .case-title, .day-num {
 
 header {
   background: var(--glass-bg);
-  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
   border-bottom: 1px solid var(--border);
   padding: 14px 18px 14px;
   position: sticky; top: 0; z-index: 40;
@@ -365,7 +365,7 @@ header {
 
 .card {
   background: var(--surface);
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
   border-radius: 24px; padding: 22px 20px; margin-bottom: 18px;
   border: 1px solid var(--border); box-shadow: var(--shadow-sm);
 }
@@ -376,7 +376,7 @@ header {
 /* 3D Interactive Tilt KPI Cards with Dynamic Light Sheen */
 .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 18px; perspective: 900px; }
 .kpi-box {
-  background: var(--surface); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--border); border-radius: 22px;
+  background: var(--surface); backdrop-filter: none !important; -webkit-backdrop-filter: none !important; border: 1px solid var(--border); border-radius: 22px;
   padding: 18px; box-shadow: var(--shadow-sm); cursor: pointer;
   position: relative; overflow: hidden;
   transform-style: preserve-3d;
@@ -736,7 +736,7 @@ label { display: block; font-size: 0.89rem; font-weight: 700; color: var(--muted
 
 nav {
   position: fixed; bottom: 0; left: 0; right: 0;
-  background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  background: var(--glass-bg); backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
   border-top: 1px solid var(--border); display: flex; z-index: 45; padding: 6px 8px 10px; gap: 4px;
   box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.06);
 }
@@ -935,8 +935,8 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
   margin-bottom: 16px;
   border-radius: 18px;
   background: var(--surface);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   border: 1px solid var(--border);
   box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.35);
   font-size: 0.87rem;
@@ -991,8 +991,8 @@ nav button.active { color: var(--primary); background: var(--primary-soft); }
   box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 .q-tile {
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   box-shadow: var(--shadow-xs), inset 0 1px 0 rgba(255, 255, 255, 0.38);
 }
 
@@ -2177,8 +2177,8 @@ body {
   background-attachment: fixed;
 }
 .card, .kpi-box, .intl-row-wrap, .modal-box, .cmd-telemetry-bar, .home-mode-bar, .day-group-block {
-  backdrop-filter: blur(26px) saturate(185%) !important;
-  -webkit-backdrop-filter: blur(26px) saturate(185%) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 .card {
   border: 1.5px solid var(--glass-edge, var(--border)) !important;
@@ -2193,8 +2193,8 @@ body {
   opacity: 0.94;
 }
 header, nav {
-  backdrop-filter: blur(28px) saturate(190%) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
 /* Clean 3-Column Statistics Layout (Principal | Associates | All Clients) */
@@ -2369,8 +2369,8 @@ body.theme-nebula .disposal-pill {
 .chat-sheet-bg {
   z-index: 95 !important;
   background: rgba(10, 18, 36, 0.52) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 .chat-sheet {
   height: 94dvh;
@@ -2599,8 +2599,8 @@ body::after {
   opacity: 0.72;
 }
 .card, .kpi-box, .cmd-telemetry-bar, .home-mode-bar, .day-group-block {
-  backdrop-filter: blur(20px) saturate(210%) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(210%) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   position: relative;
 }
 /* Subtle diagonal mirror-glass specular highlight across every card */
@@ -3290,8 +3290,8 @@ h1, h2, h3, .brand-title, .kpi-val, .day-num {
   justify-content: center;
   padding: 16px;
   background: rgba(240, 245, 255, 0.72);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   overflow-y: auto;
 }
 .income-hold-overlay.open { display: flex; }
@@ -3783,8 +3783,8 @@ body.indep-chamber #tab-settings .footer-brand {
 }
 /* Crisp, lightweight 10px optical blur on top surfaces only; remove redundant blur on every list row! */
 .card, .kpi-box, .cmd-telemetry-bar, .home-mode-bar, header, nav {
-  backdrop-filter: blur(10px) saturate(165%) !important;
-  -webkit-backdrop-filter: blur(10px) saturate(165%) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 .intl-row-wrap, .day-group-block, .modal-box {
   backdrop-filter: none !important;
@@ -7232,14 +7232,13 @@ nav button.active::after {
 
 
 /* ==========================================================================
-   v67 LIQUID CRYSTAL GLASSMORPHISM — TRUE TRANSPARENT GLASS IN ALL 9 THEMES
-   (5 Luminous Crystal Light Themes + 4 Smoked Obsidian Crystal Dark Themes)
+   v69 ZERO-LAG CRYSTAL GLASS ENGINE — TRUE TRANSPARENT GLASS IN ALL 9 THEMES
+   (60fps Mobile-Safe Translucent Glass • Zero GPU Blur Freeze • Crisp Contrast)
    ========================================================================== */
 
-/* Luminous Fixed Ambient Glass-Refraction Backdrop Layer behind every page! */
 body {
   position: relative;
-  background-attachment: fixed !important;
+  background-attachment: scroll !important;
 }
 body::before {
   content: '' !important;
@@ -7248,6 +7247,7 @@ body::before {
   z-index: 0 !important;
   pointer-events: none !important;
   background: var(--glass-canvas, var(--bg-grad)) !important;
+  will-change: auto;
 }
 header, .container, nav, .assoc-session-bar {
   position: relative;
@@ -7256,136 +7256,145 @@ header, .container, nav, .assoc-session-bar {
 header { position: sticky !important; z-index: 50 !important; }
 nav { position: fixed !important; z-index: 60 !important; }
 
-/* ---- PER-THEME AMBIENT CRYSTAL REFRACTION BACKDROPS + GLASS TINTS ---- */
+/* IRONCLAD CLICK-THROUGH SAFETY: Closed overlays can NEVER intercept touches! */
+.modal-bg:not(.open),
+.income-hold-overlay:not(.open),
+.chat-sheet-bg:not(.open),
+.assoc-gate-overlay:not(.open) {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+/* ---- PER-THEME LUMINOUS CRYSTAL BACKDROPS + TRANSLUCENT GLASS SHEENS ---- */
 
 /* LIGHT 1: PEARL SAPPHIRE GLASS */
 :root {
   --glass-canvas:
-    radial-gradient(circle at 12% 10%, rgba(59, 130, 246, 0.34) 0%, transparent 44%),
-    radial-gradient(circle at 88% 18%, rgba(99, 102, 241, 0.30) 0%, transparent 46%),
-    radial-gradient(circle at 50% 82%, rgba(14, 165, 233, 0.24) 0%, transparent 50%),
+    radial-gradient(circle at 12% 10%, rgba(59, 130, 246, 0.30) 0%, transparent 45%),
+    radial-gradient(circle at 88% 18%, rgba(99, 102, 241, 0.26) 0%, transparent 46%),
+    radial-gradient(circle at 50% 82%, rgba(14, 165, 233, 0.20) 0%, transparent 50%),
     linear-gradient(155deg, #E8F0FE 0%, #DCE8FD 52%, #E5EEFF 100%);
-  --glass-card-bg: rgba(255, 255, 255, 0.54);
-  --glass-modal-bg: rgba(255, 255, 255, 0.78);
-  --glass-bar-bg: rgba(255, 255, 255, 0.64);
-  --glass-input-bg: rgba(255, 255, 255, 0.68);
-  --glass-rim: rgba(255, 255, 255, 0.86);
-  --glass-inner: rgba(255, 255, 255, 0.94);
+  --glass-card-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.80) 0%, rgba(248, 251, 255, 0.68) 100%);
+  --glass-modal-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.94) 0%, rgba(246, 250, 255, 0.90) 100%);
+  --glass-bar-bg: rgba(255, 255, 255, 0.84);
+  --glass-input-bg: rgba(255, 255, 255, 0.84);
+  --glass-rim: rgba(255, 255, 255, 0.92);
+  --glass-inner: rgba(255, 255, 255, 0.98);
 }
 
 /* LIGHT 2: ROYAL IVORY & GOLD GLASS */
 body.theme-champagne {
   --glass-canvas:
-    radial-gradient(circle at 14% 10%, rgba(217, 119, 6, 0.28) 0%, transparent 46%),
-    radial-gradient(circle at 86% 20%, rgba(30, 58, 138, 0.24) 0%, transparent 48%),
-    radial-gradient(circle at 52% 84%, rgba(245, 158, 11, 0.22) 0%, transparent 50%),
+    radial-gradient(circle at 14% 10%, rgba(217, 119, 6, 0.25) 0%, transparent 46%),
+    radial-gradient(circle at 86% 20%, rgba(30, 58, 138, 0.20) 0%, transparent 48%),
+    radial-gradient(circle at 52% 84%, rgba(245, 158, 11, 0.20) 0%, transparent 50%),
     linear-gradient(155deg, #FAF1E1 0%, #F3E5CA 52%, #F8EEDD 100%);
-  --glass-card-bg: rgba(255, 253, 247, 0.56);
-  --glass-modal-bg: rgba(255, 253, 247, 0.80);
-  --glass-bar-bg: rgba(255, 252, 245, 0.68);
-  --glass-input-bg: rgba(255, 254, 250, 0.72);
+  --glass-card-bg: linear-gradient(160deg, rgba(255, 253, 248, 0.82) 0%, rgba(252, 247, 236, 0.70) 100%);
+  --glass-modal-bg: linear-gradient(160deg, rgba(255, 253, 248, 0.95) 0%, rgba(252, 247, 237, 0.91) 100%);
+  --glass-bar-bg: rgba(255, 252, 246, 0.86);
+  --glass-input-bg: rgba(255, 254, 250, 0.86);
 }
 
 /* LIGHT 3: EMERALD MINT FRESH GLASS */
 body.theme-nebula {
   --glass-canvas:
-    radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.32) 0%, transparent 46%),
-    radial-gradient(circle at 88% 18%, rgba(6, 182, 212, 0.28) 0%, transparent 46%),
-    radial-gradient(circle at 48% 84%, rgba(52, 211, 153, 0.24) 0%, transparent 50%),
+    radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.28) 0%, transparent 46%),
+    radial-gradient(circle at 88% 18%, rgba(6, 182, 212, 0.24) 0%, transparent 46%),
+    radial-gradient(circle at 48% 84%, rgba(52, 211, 153, 0.20) 0%, transparent 50%),
     linear-gradient(155deg, #E2FAF1 0%, #D2F4EA 52%, #E1F8F3 100%);
-  --glass-card-bg: rgba(255, 255, 255, 0.54);
-  --glass-modal-bg: rgba(255, 255, 255, 0.78);
-  --glass-bar-bg: rgba(255, 255, 255, 0.66);
-  --glass-input-bg: rgba(255, 255, 255, 0.70);
+  --glass-card-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.80) 0%, rgba(242, 253, 249, 0.68) 100%);
+  --glass-modal-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.95) 0%, rgba(242, 253, 249, 0.91) 100%);
+  --glass-bar-bg: rgba(255, 255, 255, 0.85);
+  --glass-input-bg: rgba(255, 255, 255, 0.85);
 }
 
 /* LIGHT 4: ROSE VELVET PEARL GLASS */
 body.theme-arctic {
   --glass-canvas:
-    radial-gradient(circle at 12% 10%, rgba(225, 29, 72, 0.26) 0%, transparent 46%),
-    radial-gradient(circle at 88% 18%, rgba(168, 85, 247, 0.24) 0%, transparent 48%),
-    radial-gradient(circle at 50% 84%, rgba(244, 114, 182, 0.24) 0%, transparent 50%),
+    radial-gradient(circle at 12% 10%, rgba(225, 29, 72, 0.22) 0%, transparent 46%),
+    radial-gradient(circle at 88% 18%, rgba(168, 85, 247, 0.20) 0%, transparent 48%),
+    radial-gradient(circle at 50% 84%, rgba(244, 114, 182, 0.20) 0%, transparent 50%),
     linear-gradient(155deg, #FCEBF2 0%, #F7DCE8 52%, #F9E6F0 100%);
-  --glass-card-bg: rgba(255, 255, 255, 0.56);
-  --glass-modal-bg: rgba(255, 255, 255, 0.80);
-  --glass-bar-bg: rgba(255, 255, 255, 0.66);
-  --glass-input-bg: rgba(255, 255, 255, 0.72);
+  --glass-card-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.82) 0%, rgba(254, 245, 249, 0.70) 100%);
+  --glass-modal-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.95) 0%, rgba(254, 245, 249, 0.91) 100%);
+  --glass-bar-bg: rgba(255, 255, 255, 0.86);
+  --glass-input-bg: rgba(255, 255, 255, 0.86);
 }
 
 /* LIGHT 5: AZURE CRYSTAL GLASS */
 body.theme-midnight {
   --glass-canvas:
-    radial-gradient(circle at 14% 10%, rgba(14, 165, 233, 0.34) 0%, transparent 46%),
-    radial-gradient(circle at 88% 18%, rgba(37, 99, 235, 0.28) 0%, transparent 46%),
-    radial-gradient(circle at 50% 82%, rgba(56, 189, 248, 0.24) 0%, transparent 50%),
+    radial-gradient(circle at 14% 10%, rgba(14, 165, 233, 0.30) 0%, transparent 46%),
+    radial-gradient(circle at 88% 18%, rgba(37, 99, 235, 0.24) 0%, transparent 46%),
+    radial-gradient(circle at 50% 82%, rgba(56, 189, 248, 0.20) 0%, transparent 50%),
     linear-gradient(155deg, #E3F3FF 0%, #D3EBFE 52%, #E1F2FF 100%);
-  --glass-card-bg: rgba(255, 255, 255, 0.54);
-  --glass-modal-bg: rgba(255, 255, 255, 0.78);
-  --glass-bar-bg: rgba(255, 255, 255, 0.64);
-  --glass-input-bg: rgba(255, 255, 255, 0.70);
+  --glass-card-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.80) 0%, rgba(243, 250, 255, 0.68) 100%);
+  --glass-modal-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.95) 0%, rgba(243, 250, 255, 0.91) 100%);
+  --glass-bar-bg: rgba(255, 255, 255, 0.85);
+  --glass-input-bg: rgba(255, 255, 255, 0.85);
 }
 
 /* DARK 1: SAPPHIRE MIDNIGHT CRYSTAL GLASS */
 body.theme-obsidian_dark {
   --glass-canvas:
-    radial-gradient(circle at 14% 10%, rgba(56, 189, 248, 0.32) 0%, transparent 45%),
-    radial-gradient(circle at 88% 20%, rgba(99, 102, 241, 0.34) 0%, transparent 48%),
-    radial-gradient(circle at 46% 86%, rgba(14, 165, 233, 0.22) 0%, transparent 50%),
+    radial-gradient(circle at 14% 10%, rgba(56, 189, 248, 0.28) 0%, transparent 45%),
+    radial-gradient(circle at 88% 20%, rgba(99, 102, 241, 0.30) 0%, transparent 48%),
+    radial-gradient(circle at 46% 86%, rgba(14, 165, 233, 0.20) 0%, transparent 50%),
     linear-gradient(160deg, #050B18 0%, #0A1530 52%, #060C1C 100%);
-  --glass-card-bg: rgba(15, 26, 52, 0.50);
-  --glass-modal-bg: rgba(12, 21, 44, 0.76);
-  --glass-bar-bg: rgba(10, 18, 38, 0.64);
-  --glass-input-bg: rgba(255, 255, 255, 0.08);
-  --glass-rim: rgba(147, 197, 253, 0.26);
-  --glass-inner: rgba(255, 255, 255, 0.20);
+  --glass-card-bg: linear-gradient(160deg, rgba(20, 34, 66, 0.78) 0%, rgba(12, 22, 46, 0.70) 100%);
+  --glass-modal-bg: linear-gradient(160deg, rgba(16, 28, 56, 0.94) 0%, rgba(10, 18, 38, 0.92) 100%);
+  --glass-bar-bg: rgba(10, 18, 38, 0.88);
+  --glass-input-bg: rgba(255, 255, 255, 0.09);
+  --glass-rim: rgba(147, 197, 253, 0.30);
+  --glass-inner: rgba(255, 255, 255, 0.22);
 }
 
 /* DARK 2: IMPERIAL BLACK & GOLD CRYSTAL GLASS */
 body.theme-chambers_slate {
   --glass-canvas:
-    radial-gradient(circle at 14% 10%, rgba(245, 196, 81, 0.28) 0%, transparent 46%),
-    radial-gradient(circle at 86% 22%, rgba(217, 119, 6, 0.24) 0%, transparent 48%),
-    radial-gradient(circle at 50% 85%, rgba(180, 130, 40, 0.18) 0%, transparent 50%),
+    radial-gradient(circle at 14% 10%, rgba(245, 196, 81, 0.24) 0%, transparent 46%),
+    radial-gradient(circle at 86% 22%, rgba(217, 119, 6, 0.20) 0%, transparent 48%),
+    radial-gradient(circle at 50% 85%, rgba(180, 130, 40, 0.16) 0%, transparent 50%),
     linear-gradient(160deg, #09090D 0%, #15141B 52%, #0A0A0E 100%);
-  --glass-card-bg: rgba(22, 22, 32, 0.52);
-  --glass-modal-bg: rgba(18, 19, 28, 0.78);
-  --glass-bar-bg: rgba(14, 14, 21, 0.66);
-  --glass-input-bg: rgba(255, 255, 255, 0.08);
-  --glass-rim: rgba(245, 196, 81, 0.28);
-  --glass-inner: rgba(255, 245, 215, 0.18);
+  --glass-card-bg: linear-gradient(160deg, rgba(28, 28, 40, 0.80) 0%, rgba(18, 18, 27, 0.72) 100%);
+  --glass-modal-bg: linear-gradient(160deg, rgba(22, 23, 34, 0.95) 0%, rgba(14, 15, 22, 0.92) 100%);
+  --glass-bar-bg: rgba(14, 14, 21, 0.88);
+  --glass-input-bg: rgba(255, 255, 255, 0.09);
+  --glass-rim: rgba(245, 196, 81, 0.30);
+  --glass-inner: rgba(255, 245, 215, 0.20);
 }
 
 /* DARK 3: EMERALD CYBER NOIR CRYSTAL GLASS */
 body.theme-emerald_noir_dark {
   --glass-canvas:
-    radial-gradient(circle at 14% 10%, rgba(16, 185, 129, 0.30) 0%, transparent 46%),
-    radial-gradient(circle at 88% 20%, rgba(6, 182, 212, 0.28) 0%, transparent 48%),
-    radial-gradient(circle at 50% 84%, rgba(52, 211, 153, 0.20) 0%, transparent 50%),
+    radial-gradient(circle at 14% 10%, rgba(16, 185, 129, 0.26) 0%, transparent 46%),
+    radial-gradient(circle at 88% 20%, rgba(6, 182, 212, 0.24) 0%, transparent 48%),
+    radial-gradient(circle at 50% 84%, rgba(52, 211, 153, 0.18) 0%, transparent 50%),
     linear-gradient(160deg, #04100E 0%, #0A201C 52%, #051311 100%);
-  --glass-card-bg: rgba(13, 35, 31, 0.50);
-  --glass-modal-bg: rgba(10, 29, 26, 0.78);
-  --glass-bar-bg: rgba(8, 23, 20, 0.66);
-  --glass-input-bg: rgba(255, 255, 255, 0.08);
-  --glass-rim: rgba(110, 231, 183, 0.26);
-  --glass-inner: rgba(255, 255, 255, 0.20);
+  --glass-card-bg: linear-gradient(160deg, rgba(16, 44, 39, 0.78) 0%, rgba(10, 28, 25, 0.70) 100%);
+  --glass-modal-bg: linear-gradient(160deg, rgba(12, 36, 32, 0.95) 0%, rgba(8, 23, 20, 0.92) 100%);
+  --glass-bar-bg: rgba(8, 23, 20, 0.88);
+  --glass-input-bg: rgba(255, 255, 255, 0.09);
+  --glass-rim: rgba(110, 231, 183, 0.30);
+  --glass-inner: rgba(255, 255, 255, 0.22);
 }
 
 /* DARK 4: ROYAL AMETHYST VELVET CRYSTAL GLASS */
 body.theme-royal_velvet_dark {
   --glass-canvas:
-    radial-gradient(circle at 14% 10%, rgba(168, 85, 247, 0.34) 0%, transparent 46%),
-    radial-gradient(circle at 88% 20%, rgba(236, 72, 153, 0.28) 0%, transparent 48%),
-    radial-gradient(circle at 50% 84%, rgba(139, 92, 246, 0.24) 0%, transparent 50%),
+    radial-gradient(circle at 14% 10%, rgba(168, 85, 247, 0.30) 0%, transparent 46%),
+    radial-gradient(circle at 88% 20%, rgba(236, 72, 153, 0.24) 0%, transparent 48%),
+    radial-gradient(circle at 50% 84%, rgba(139, 92, 246, 0.20) 0%, transparent 50%),
     linear-gradient(160deg, #0C0615 0%, #190D2B 52%, #0E0718 100%);
-  --glass-card-bg: rgba(26, 16, 44, 0.52);
-  --glass-modal-bg: rgba(21, 13, 36, 0.78);
-  --glass-bar-bg: rgba(16, 9, 28, 0.66);
-  --glass-input-bg: rgba(255, 255, 255, 0.09);
-  --glass-rim: rgba(216, 180, 254, 0.28);
-  --glass-inner: rgba(255, 255, 255, 0.20);
+  --glass-card-bg: linear-gradient(160deg, rgba(34, 21, 56, 0.80) 0%, rgba(22, 13, 38, 0.72) 100%);
+  --glass-modal-bg: linear-gradient(160deg, rgba(28, 17, 48, 0.95) 0%, rgba(18, 11, 32, 0.92) 100%);
+  --glass-bar-bg: rgba(16, 9, 28, 0.88);
+  --glass-input-bg: rgba(255, 255, 255, 0.10);
+  --glass-rim: rgba(216, 180, 254, 0.30);
+  --glass-inner: rgba(255, 255, 255, 0.22);
 }
 
-/* ---- UNIVERSAL CRYSTAL GLASS SURFACE SYSTEM (LIGHT + DARK) ---- */
+/* ---- 60FPS CRYSTAL GLASS SURFACES (ZERO GPU-JAMMING BLUR ON SCROLLABLES!) ---- */
 .card,
 .kpi-box,
 .q-tile,
@@ -7404,10 +7413,10 @@ body.theme-royal_velvet_dark {
 .pp-active-client-panel,
 .pp-studio-box {
   background: var(--glass-card-bg) !important;
-  backdrop-filter: blur(22px) saturate(185%) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(185%) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   border: 1.25px solid var(--glass-rim) !important;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.09), inset 0 1.5px 0 var(--glass-inner) !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08), inset 0 1.5px 0 var(--glass-inner) !important;
 }
 
 body.is-dark-theme .card,
@@ -7427,44 +7436,44 @@ body.is-dark-theme .eih-col-box,
 body.is-dark-theme .calc-step-box,
 body.is-dark-theme .pp-active-client-panel,
 body.is-dark-theme .pp-studio-box {
-  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.44), inset 0 1px 0 var(--glass-inner) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42), inset 0 1px 0 var(--glass-inner) !important;
 }
 
-/* Translucent Crystal Header & Floating Bottom Nav */
+/* Feather-Light Translucent Header & Bottom Nav (Only 2 lightweight layers!) */
 header,
 nav {
   background: var(--glass-bar-bg) !important;
-  backdrop-filter: blur(26px) saturate(200%) !important;
-  -webkit-backdrop-filter: blur(26px) saturate(200%) !important;
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
   border-color: var(--glass-rim) !important;
-  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.12), inset 0 1px 0 var(--glass-inner) !important;
+  box-shadow: 0 6px 22px rgba(15, 23, 42, 0.11), inset 0 1px 0 var(--glass-inner) !important;
 }
 
-/* Translucent Frosted Crystal Modals & Chat Sheet */
+/* Fast, Clean Crystal Modals & Chat Sheet (No heavy nested blur freeze!) */
 .modal-bg,
 .income-hold-overlay,
 .chat-sheet-bg {
-  background: rgba(8, 13, 28, 0.42) !important;
-  backdrop-filter: blur(10px) saturate(150%) !important;
-  -webkit-backdrop-filter: blur(10px) saturate(150%) !important;
+  background: rgba(8, 13, 28, 0.56) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 .modal-box,
 .income-hold-card,
 .chat-sheet {
   background: var(--glass-modal-bg) !important;
-  backdrop-filter: blur(28px) saturate(195%) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(195%) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   border: 1.4px solid var(--glass-rim) !important;
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.28), inset 0 1.5px 0 var(--glass-inner) !important;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.30), inset 0 1.5px 0 var(--glass-inner) !important;
 }
 
-/* Crisp Frosted Glass Inputs, Selects & Chips */
+/* Crisp Translucent Glass Inputs, Selects & Chips (Zero blur lag!) */
 input:not([type="checkbox"]):not([type="radio"]),
 select,
 textarea {
   background: var(--glass-input-bg) !important;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   border: 1.25px solid var(--border-strong) !important;
 }
 body.is-dark-theme select option,
@@ -7475,40 +7484,39 @@ body.is-dark-theme select optgroup {
 body:not(.is-dark-theme) .btn-soft,
 body:not(.is-dark-theme) .chip,
 body:not(.is-dark-theme) .seg-bar {
-  background: rgba(255, 255, 255, 0.62) !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1.2px solid rgba(255, 255, 255, 0.85) !important;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.74) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1.2px solid rgba(255, 255, 255, 0.92) !important;
+  box-shadow: 0 2px 7px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.96);
 }
 body.is-dark-theme .btn-soft,
 body.is-dark-theme .chip,
 body.is-dark-theme .seg-bar {
-  background: rgba(255, 255, 255, 0.09) !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1.2px solid rgba(255, 255, 255, 0.16) !important;
+  background: rgba(255, 255, 255, 0.11) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1.2px solid rgba(255, 255, 255, 0.18) !important;
 }
 
-/* UNMISSABLE CRYSTAL TOAST NOTIFICATION (ALWAYS ABOVE EVERY MODAL — NEVER HIDDEN!) */
+/* UNMISSABLE CRYSTAL TOAST NOTIFICATION */
 #toastBox,
 .toast {
   z-index: 99999 !important;
-  background: rgba(15, 23, 42, 0.92) !important;
+  background: rgba(15, 23, 42, 0.94) !important;
   color: #FFFFFF !important;
-  backdrop-filter: blur(18px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
-  border: 1.5px solid rgba(52, 211, 153, 0.65) !important;
-  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.36) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1.5px solid rgba(52, 211, 153, 0.70) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36) !important;
   font-weight: 800 !important;
   letter-spacing: 0.01em;
 }
 #toastBox.toast-saved {
-  background: linear-gradient(135deg, rgba(5, 150, 105, 0.95), rgba(4, 120, 87, 0.95)) !important;
-  border-color: rgba(167, 243, 208, 0.9) !important;
+  background: linear-gradient(135deg, rgba(5, 150, 105, 0.96), rgba(4, 120, 87, 0.96)) !important;
+  border-color: rgba(167, 243, 208, 0.92) !important;
 }
 
-/* Clean Peshi Parchi Collapsible Studio Toggle */
 .pp-collapse-bar {
   display: flex;
   justify-content: space-between;
@@ -7517,7 +7525,6 @@ body.is-dark-theme .seg-bar {
   margin-bottom: 8px;
   flex-wrap: wrap;
 }
-
 
 /* ==========================================================================
    v68 DATE-WISE PAST CAUSE LIST LOOKUP & INSTANT PREVIOUS-DATE HISTORY CARD
