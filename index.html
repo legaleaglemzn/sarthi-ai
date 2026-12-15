@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Gotu&family=Hind:wght@500;600;700&family=Khand:wght@600;700&family=Laila:wght@500;600;700&family=Lora:wght@500;600;700&family=Mukta:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&family=Rozha+One&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=66" />
+<link rel="stylesheet" href="style.css?v=67" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -1432,7 +1432,7 @@
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v66.0 Legal Chambers Pro</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v67.0 Legal Chambers Pro</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -1892,7 +1892,7 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v66</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v67</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -1901,7 +1901,7 @@
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Sovereign Legal AI v66: Active</span>
+      <span id="aiBrainBadge">⚡ Sovereign Legal AI v67: Active</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -1921,7 +1921,7 @@
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendFromSheet();}"></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn" onclick="sendFromSheet()">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v66 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v67 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
     </div>
   </div>
 </div>
@@ -2614,78 +2614,68 @@
 <!-- ==================== v51 3D EMBOSSED HIGH-CLARITY PROFESSIONAL PESHI PARCHI STUDIO ==================== -->
 <div class="modal-bg no-print" id="peshiParchiModal">
   <div class="modal-box" style="max-height:95vh;">
-    <div class="card-head">
-      <h2>⚖️ 3D एम्बॉस्ड आधिकारिक पेशी पर्ची <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('peshi_parchi')" title="यह क्या है?">!</button></h2>
-      <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('peshiParchiModal')">✕ बंद करें</button>
+    <div class="card-head" style="margin-bottom:6px;">
+      <h2>⚖️ आधिकारिक पेशी पर्ची</h2>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; padding:4px 9px; font-size:0.75rem;" onclick="togglePeshiStyleDrawer()">🎨 डिज़ाइन</button>
+        <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('peshiParchiModal')">✕</button>
+      </div>
     </div>
-    <p id="ppCaseTitle" style="font-weight:800; margin:0 0 8px 0; color:var(--text-strong);"></p>
+    <p id="ppCaseTitle" style="font-weight:800; margin:0 0 8px 0; color:var(--primary); font-size:0.90rem;"></p>
 
-    <div class="pp-studio-box">
+    <!-- COLLAPSIBLE DESIGN / FONT / QUALITY DRAWER (Clean by default — zero clutter!) -->
+    <div class="pp-studio-box" id="ppStyleDrawerBox" style="display:none;">
       <div class="pp-studio-lbl">
-        <span>5 आधिकारिक 3D उभरे हुए (Embossed) प्रोफ़ेशनल डिज़ाइन</span>
+        <span>3D डिज़ाइन चुनें</span>
         <span id="ppActiveThemeName" style="color:var(--ok);">सुप्रीम कोर्ट एम्बॉस</span>
       </div>
       <div class="pp-theme-rail" id="ppThemeRail">
-        <button type="button" class="pp-theme-pill active" data-pt="supreme_emboss" onclick="setParchiTheme('supreme_emboss')">
-          <span class="pp-theme-orb" style="background:linear-gradient(135deg,#FCFBF7,#D9C59A,#1B365D);"></span>सुप्रीम<br>एम्बॉस
-        </button>
-        <button type="button" class="pp-theme-pill" data-pt="executive_charcoal" onclick="setParchiTheme('executive_charcoal')">
-          <span class="pp-theme-orb" style="background:linear-gradient(135deg,#F1F5F9,#94A3B8,#1E293B);"></span>प्लैटिनम<br>स्लेट 3D
-        </button>
-        <button type="button" class="pp-theme-pill" data-pt="heritage_gold" onclick="setParchiTheme('heritage_gold')">
-          <span class="pp-theme-orb" style="background:linear-gradient(135deg,#FDF8EE,#DFC07A,#7C4D12);"></span>हाईकोर्ट<br>गज़ट 3D
-        </button>
-        <button type="button" class="pp-theme-pill" data-pt="chambers_emerald" onclick="setParchiTheme('chambers_emerald')">
-          <span class="pp-theme-orb" style="background:linear-gradient(135deg,#F4FBF8,#6EE7B7,#064E3B);"></span>चैंबर<br>एमरल्ड 3D
-        </button>
-        <button type="button" class="pp-theme-pill" data-pt="minimal_swiss" onclick="setParchiTheme('minimal_swiss')">
-          <span class="pp-theme-orb" style="background:linear-gradient(135deg,#FFFFFF,#BFDBFE,#1D4ED8);"></span>मिनिमल<br>कोबाल्ट 3D
-        </button>
+        <button type="button" class="pp-theme-pill active" data-pt="supreme_emboss" onclick="setParchiTheme('supreme_emboss')"><span class="pp-theme-orb" style="background:linear-gradient(135deg,#FCFBF7,#D9C59A,#1B365D);"></span>सुप्रीम</button>
+        <button type="button" class="pp-theme-pill" data-pt="executive_charcoal" onclick="setParchiTheme('executive_charcoal')"><span class="pp-theme-orb" style="background:linear-gradient(135deg,#F1F5F9,#94A3B8,#1E293B);"></span>प्लैटिनम</button>
+        <button type="button" class="pp-theme-pill" data-pt="heritage_gold" onclick="setParchiTheme('heritage_gold')"><span class="pp-theme-orb" style="background:linear-gradient(135deg,#FDF8EE,#DFC07A,#7C4D12);"></span>हाईकोर्ट</button>
+        <button type="button" class="pp-theme-pill" data-pt="chambers_emerald" onclick="setParchiTheme('chambers_emerald')"><span class="pp-theme-orb" style="background:linear-gradient(135deg,#F4FBF8,#6EE7B7,#064E3B);"></span>एमरल्ड</button>
+        <button type="button" class="pp-theme-pill" data-pt="minimal_swiss" onclick="setParchiTheme('minimal_swiss')"><span class="pp-theme-orb" style="background:linear-gradient(135deg,#FFFFFF,#BFDBFE,#1D4ED8);"></span>कोबाल्ट</button>
       </div>
-
-      <div class="pp-studio-lbl" style="margin-top:2px;">
-        <span>5 आधिकारिक कानूनी फॉंट्स (उच्च पठनीयता)</span>
-      </div>
+      <div class="pp-studio-lbl" style="margin-top:4px;"><span>कानूनी फॉंट</span></div>
       <div class="pp-font-rail" id="ppFontRail">
         <button type="button" class="pp-font-pill active" data-pf="judicial_serif" onclick="setParchiFont('judicial_serif')" style="font-family:'Noto Serif Devanagari','Cinzel',serif !important;">न्यायिक सेरिफ़</button>
-        <button type="button" class="pp-font-pill" data-pf="gazette_classic" onclick="setParchiFont('gazette_classic')" style="font-family:'Tiro Devanagari Hindi','Playfair Display',serif !important;">गज़ट क्लासिक</button>
-        <button type="button" class="pp-font-pill" data-pf="formal_devanagari" onclick="setParchiFont('formal_devanagari')" style="font-family:'Noto Sans Devanagari','Lora',serif !important;">औपचारिक मानक</button>
-        <button type="button" class="pp-font-pill" data-pf="executive_sans" onclick="setParchiFont('executive_sans')" style="font-family:'Mukta','Plus Jakarta Sans',sans-serif !important;">एग्ज़ेक्यूटिव मॉडर्न</button>
-        <button type="button" class="pp-font-pill" data-pf="precision_pro" onclick="setParchiFont('precision_pro')" style="font-family:'Hind','Sora',sans-serif !important;">प्रिसिजन प्रो</button>
+        <button type="button" class="pp-font-pill" data-pf="gazette_classic" onclick="setParchiFont('gazette_classic')" style="font-family:'Tiro Devanagari Hindi','Playfair Display',serif !important;">गज़ट</button>
+        <button type="button" class="pp-font-pill" data-pf="formal_devanagari" onclick="setParchiFont('formal_devanagari')" style="font-family:'Noto Sans Devanagari','Lora',serif !important;">मानक</button>
+        <button type="button" class="pp-font-pill" data-pf="executive_sans" onclick="setParchiFont('executive_sans')" style="font-family:'Mukta','Plus Jakarta Sans',sans-serif !important;">मॉडर्न</button>
+        <button type="button" class="pp-font-pill" data-pf="precision_pro" onclick="setParchiFont('precision_pro')" style="font-family:'Hind','Sora',sans-serif !important;">प्रिसिजन</button>
       </div>
-
       <div class="pp-res-bar">
-        <button type="button" class="pp-res-btn active" id="ppResHdBtn" onclick="setParchiQuality('hd')">⚡ Instant HD</button>
-        <button type="button" class="pp-res-btn" id="ppRes4kBtn" onclick="setParchiQuality('4k')">📄 Print 4K</button>
-        <button type="button" class="pp-res-btn" id="ppRes8kBtn" onclick="setParchiQuality('8k')">🏆 Ultra 8K</button>
+        <button type="button" class="pp-res-btn active" id="ppResHdBtn" onclick="setParchiQuality('hd')">⚡ HD</button>
+        <button type="button" class="pp-res-btn" id="ppRes4kBtn" onclick="setParchiQuality('4k')">📄 4K</button>
+        <button type="button" class="pp-res-btn" id="ppRes8kBtn" onclick="setParchiQuality('8k')">🏆 8K</button>
       </div>
     </div>
 
-    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px; flex-wrap:wrap;">
-      <span style="font-size:0.80rem; font-weight:800; color:var(--muted);">किस क्लाइंट को भेजनी है? अलग-अलग टैब चुनें (<span id="ppProgressBadge">0/0</span>):</span>
+    <!-- CLEAN CLIENT SELECTOR + DIRECT SEND -->
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:5px; flex-wrap:wrap;">
+      <span style="font-size:0.79rem; font-weight:800; color:var(--muted);">पक्षकार चुनें (<span id="ppProgressBadge">0/0</span>):</span>
       <div style="display:flex; gap:5px;">
-        <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.72rem;" onclick="resetPeshiParchiSentForCase()">↻ रीसेट</button>
-        <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.72rem;" onclick="openEditFromPeshiParchi()">संपादित करें</button>
+        <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.72rem;" onclick="togglePeshiQuickAddBar()">+ क्लाइंट</button>
+        <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.72rem;" onclick="openEditFromPeshiParchi()">✏️ एडिट</button>
       </div>
     </div>
     <div class="pp-client-tabs-rail" id="ppClientTabsRail"></div>
     <div class="pp-active-client-panel" id="ppActiveClientPanel"></div>
 
-    <div class="pp-live-stage">
-      <canvas id="ppLiveCanvas" width="900" height="1200"></canvas>
-      <span class="pp-render-chip" id="ppRenderChip">⚡ Instant 3D</span>
-    </div>
-    <div id="ppQualityBadgeLine" style="text-align:center; font-size:0.73rem; font-weight:800; color:var(--primary); margin:-4px 0 9px;">⚡ Instant HD (1500×2000 PNG) — हर फोन पर तुरंत खुलती है व WhatsApp पर स्पष्ट दिखती है</div>
-
-    <div class="row" style="margin-bottom:10px;">
-      <button type="button" class="btn btn-soft btn-sm" onclick="copyPeshiParchiImageToClipboard()">📋 पर्ची कॉपी करें</button>
-      <button type="button" class="btn btn-outline btn-sm" onclick="pushDigitalPeshiParchiToPortals()">🔔 क्लाइंट पोर्टल पुश</button>
-    </div>
-
-    <div class="pp-quick-add-bar">
+    <!-- COLLAPSIBLE ADD-CLIENT ROW (Only shown when '+ क्लाइंट' is tapped!) -->
+    <div class="pp-quick-add-bar" id="ppQuickAddWrap" style="display:none; margin-bottom:9px;">
       <input type="text" id="ppQuickName" class="smart-type" placeholder="नया क्लाइंट (जैसे: नकुल)" style="flex:1.1;" />
       <input type="tel" id="ppQuickPhone" placeholder="WhatsApp 98XXXXXXXX" style="flex:1;" onkeydown="if(event.key==='Enter') quickAddClientInParchiModal()" />
       <button type="button" class="btn btn-primary btn-sm" style="min-height:36px; padding:0 11px; flex-shrink:0;" onclick="quickAddClientInParchiModal()">+ जोड़ें</button>
+    </div>
+
+    <div class="pp-live-stage" style="margin-bottom:9px;">
+      <canvas id="ppLiveCanvas" width="900" height="1200"></canvas>
+    </div>
+
+    <div class="row" style="gap:6px;">
+      <button type="button" class="btn btn-outline btn-sm" style="flex:1.2;" onclick="pushDigitalPeshiParchiToPortals()">🔔 क्लाइंट पोर्टल पुश</button>
+      <button type="button" class="btn btn-soft btn-sm" style="flex:0.6;" onclick="resetPeshiParchiSentForCase()">↻ रीसेट</button>
     </div>
   </div>
 </div>
@@ -4378,7 +4368,7 @@
     <div id="luh-pane-updates" class="master-owner-only" style="display:none;">
       <div class="calc-step-box is-valid">
         <div class="calc-step-hdr">
-          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v66.0 Legal Chambers Pro</b></span>
+          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v67.0 Legal Chambers Pro</b></span>
           <span class="pill-tag saved" id="luhSyncBadge">सिंक तैयार</span>
         </div>
         <div style="font-size:0.80rem; color:var(--muted); margin-bottom:9px; line-height:1.5;">
@@ -4678,11 +4668,11 @@
       </div>
     </div>
 
-    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
-      <label style="margin:0;">किस मद में खर्चा प्राप्त हुआ? (1-टैप चुनें):</label>
-      <button type="button" class="btn btn-soft btn-sm" id="qckSwitchCaseBtn" style="display:none; min-height:26px; padding:2px 8px; font-size:0.72rem;" onclick="toggleQckCasePicker(true)">↻ अन्य केस चुनें</button>
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+      <label style="margin:0; font-weight:800;">मद चुनें (1-टैप):</label>
+      <button type="button" class="btn btn-soft btn-sm" id="qckSwitchCaseBtn" style="display:none; min-height:28px; padding:3px 10px; font-size:0.74rem; white-space:nowrap;" onclick="toggleQckCasePicker(true)">↻ केस बदलें</button>
     </div>
-    <div class="chips" style="margin:0 0 7px;">
+    <div class="chips" style="margin:0 0 8px;">
       <button type="button" class="chip" onclick="setFieldVal('qckHeadInput','हाजिरी माफी')">हाजिरी माफी</button>
       <button type="button" class="chip" onclick="setFieldVal('qckHeadInput','वारंट रिकॉल (NBW)')">वारंट रिकॉल</button>
       <button type="button" class="chip" onclick="setFieldVal('qckHeadInput','जमानत / बेल अर्जी')">जमानत / बेल</button>
@@ -4697,21 +4687,18 @@
     <input type="text" id="qckHeadInput" value="पेशी खर्चा प्राप्ति" placeholder="मद लिखें (जैसे: वारंट रिकॉल / हाजिरी माफी)" style="margin-bottom:8px;" />
 
     <div class="row">
-      <div><label>प्राप्त राशि (₹) *</label><input type="number" inputmode="numeric" id="qckAmtInput" placeholder="जैसे: 1000" style="font-weight:800; font-size:0.96rem;" onkeydown="if(event.key==='Enter') saveQuickCaseKharcha(true)" /></div>
+      <div><label>प्राप्त राशि (₹) *</label><input type="number" inputmode="numeric" id="qckAmtInput" placeholder="जैसे: 1000" style="font-weight:800; font-size:0.96rem;" onkeydown="if(event.key==='Enter') saveQuickCaseKharcha()" /></div>
       <div><label>तिथि (Date)</label><input type="date" id="qckDateInput" /></div>
       <div><label>माध्यम</label><select id="qckModeSelect"><option value="Cash">Cash (नकद)</option><option value="UPI">UPI</option><option value="Bank Transfer">Bank</option></select></div>
     </div>
 
-    <div class="row" style="gap:6px; margin-bottom:9px;">
-      <button type="button" class="btn btn-primary btn-sm" style="flex:1.35;" onclick="saveQuickCaseKharcha(true)">✔ सेव करें + और जोड़ें</button>
-      <button type="button" class="btn btn-outline btn-sm" style="flex:0.85;" onclick="saveQuickCaseKharcha(false)">✔ सेव व बंद</button>
-    </div>
+    <button type="button" class="btn btn-primary btn-full" style="margin-bottom:10px; font-size:0.94rem; min-height:46px;" onclick="saveQuickCaseKharcha()">✔ सेव एंड क्लोज (Save &amp; Close)</button>
 
     <div id="qckSessionFeedback" style="display:none; margin-bottom:8px;" class="alert-box alert-green"></div>
     <div id="qckRecentEntriesBox"></div>
   </div>
 </div>
 
-<script src="app.js?v=66"></script>
+<script src="app.js?v=67"></script>
 </body>
 </html>
