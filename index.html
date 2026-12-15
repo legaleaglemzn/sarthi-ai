@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Gotu&family=Hind:wght@500;600;700&family=Khand:wght@600;700&family=Laila:wght@500;600;700&family=Lora:wght@500;600;700&family=Mukta:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&family=Rozha+One&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=67" />
+<link rel="stylesheet" href="style.css?v=68" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -234,8 +234,21 @@
       </div>
       <div class="home-list-switcher no-print">
         <button type="button" class="home-list-sw-btn active" id="homeScopeTodayBtn" onclick="setHomeCaseScope('today')">आज की पेशी (<span id="homeScopeTodayCnt">0</span>)</button>
-        <button type="button" class="home-list-sw-btn" id="homeScopeAllBtn" onclick="setHomeCaseScope('all')">सभी सक्रिय केस (<span id="homeScopeAllCnt">0</span>)</button>
+        <button type="button" class="home-list-sw-btn" id="homeScopeByDateBtn" onclick="setHomeCaseScope('bydate')">📅 तिथि-वार / पिछली</button>
+        <button type="button" class="home-list-sw-btn" id="homeScopeAllBtn" onclick="setHomeCaseScope('all')">सभी सक्रिय (<span id="homeScopeAllCnt">0</span>)</button>
         <button type="button" class="home-list-sw-btn" id="homeScopePendingBtn" onclick="setHomeCaseScope('pending')">तारीख बाकी (<span id="homeScopePendCnt">0</span>)</button>
+      </div>
+      <!-- v68 ANY-DATE / PAST-DATE CAUSE LIST LOOKUP BAR -->
+      <div class="date-lookup-bar no-print" id="homeDateLookupBar">
+        <div class="date-lookup-row">
+          <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; padding:3px 9px; font-size:0.74rem;" onclick="setHomeLookupDate(todayStr(0))">आज</button>
+          <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; padding:3px 9px; font-size:0.74rem;" onclick="setHomeLookupDate(todayStr(-1))">कल</button>
+          <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; padding:3px 9px; font-size:0.74rem;" onclick="setHomeLookupDate(todayStr(-2))">परसों</button>
+          <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; padding:3px 9px; font-size:0.74rem;" onclick="shiftHomeLookupDate(-1)" title="पिछला दिन">◀</button>
+          <input type="date" id="homeDateLookupInput" onchange="setHomeLookupDate(this.value)" title="कोई भी पिछली या आने वाली तारीख़ चुनें" />
+          <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; padding:3px 9px; font-size:0.74rem;" onclick="shiftHomeLookupDate(1)" title="अगला दिन">▶</button>
+        </div>
+        <div class="date-lookup-summary" id="homeDateLookupSummary"></div>
       </div>
       <div style="font-size:0.76rem; color:var(--muted); margin:-4px 0 9px; font-weight:600;">किसी भी टेबल लाइन पर टैप करें → केवल उसी मुकदमे का पूरा विवरण, फीस व बटन खुलेंगे।</div>
       <div id="todayCauseListBody"></div>
@@ -492,11 +505,23 @@
 
       <div class="chips" id="diaryFilterChips">
         <button class="chip active-filter" onclick="filterDiary('all', this)">All Active</button>
+        <button class="chip" id="diaryByDateChip" onclick="filterDiary('bydate', this)">📅 तिथि-वार / पिछली तारीख़</button>
         <button class="chip" onclick="filterDiary('demand', this)">Date Pending</button>
         <button class="chip" onclick="filterDiary('court', this)">Court Cases</button>
         <button class="chip" onclick="filterDiary('disposed', this)">⚖️ Disposed</button>
         <button class="chip" onclick="filterDiary('recurring', this)">Daily / Routine</button>
         <button class="chip" onclick="filterDiary('done', this)">Completed</button>
+      </div>
+      <div class="date-lookup-bar no-print" id="diaryDateLookupBar">
+        <div class="date-lookup-row">
+          <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; padding:3px 9px; font-size:0.74rem;" onclick="setDiaryLookupDate(todayStr(0))">आज</button>
+          <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; padding:3px 9px; font-size:0.74rem;" onclick="setDiaryLookupDate(todayStr(-1))">कल</button>
+          <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; padding:3px 9px; font-size:0.74rem;" onclick="setDiaryLookupDate(todayStr(-2))">परसों</button>
+          <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; padding:3px 9px; font-size:0.74rem;" onclick="shiftDiaryLookupDate(-1)">◀</button>
+          <input type="date" id="diaryDateLookupInput" onchange="setDiaryLookupDate(this.value)" title="कोई भी पिछली या आने वाली तारीख़ चुनें" />
+          <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; padding:3px 9px; font-size:0.74rem;" onclick="shiftDiaryLookupDate(1)">▶</button>
+        </div>
+        <div class="date-lookup-summary" id="diaryDateLookupSummary"></div>
       </div>
       <div id="diaryList"></div>
     </div>
@@ -1432,7 +1457,7 @@
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v67.0 Legal Chambers Pro</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v68.0 Legal Chambers Pro</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -1892,7 +1917,7 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v67</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v68</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -1901,7 +1926,7 @@
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Sovereign Legal AI v67: Active</span>
+      <span id="aiBrainBadge">⚡ Sovereign Legal AI v68: Active</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -1921,7 +1946,7 @@
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendFromSheet();}"></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn" onclick="sendFromSheet()">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v67 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v68 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
     </div>
   </div>
 </div>
@@ -4368,7 +4393,7 @@
     <div id="luh-pane-updates" class="master-owner-only" style="display:none;">
       <div class="calc-step-box is-valid">
         <div class="calc-step-hdr">
-          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v67.0 Legal Chambers Pro</b></span>
+          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v68.0 Legal Chambers Pro</b></span>
           <span class="pill-tag saved" id="luhSyncBadge">सिंक तैयार</span>
         </div>
         <div style="font-size:0.80rem; color:var(--muted); margin-bottom:9px; line-height:1.5;">
@@ -4699,6 +4724,6 @@
   </div>
 </div>
 
-<script src="app.js?v=67"></script>
+<script src="app.js?v=68"></script>
 </body>
 </html>
