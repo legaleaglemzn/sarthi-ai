@@ -1520,7 +1520,7 @@ function applyNavSnapshot(snap) {
   if (!snap || !snap.tab) return;
   _restoringNav = true;
   try {
-    const idxMap = { home: 0, cases: 1, accounts: 2, library: 3, settings: 4 };
+    const idxMap = { home: 0, cases: 1, family: 2, accounts: 3, library: 4, settings: 5 };
     const navBtns = document.querySelectorAll('nav button');
     const targetTab = (snap.tab in idxMap) ? snap.tab : 'home';
     if (snap.homeScope) homeCaseScope = snap.homeScope;
@@ -1681,7 +1681,7 @@ function stayInApp() { document.getElementById('exitConfirmModal')?.classList.re
 function confirmExitApp() { allowRealExit = true; document.getElementById('exitConfirmModal')?.classList.remove('open'); try { history.go(-2); } catch (e) {} setTimeout(() => window.close(), 150); }
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 73;
+const RUNNING_APP_VERSION = 74;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -2889,7 +2889,7 @@ async function rebuildClientShareLink() {
     const selIds = getSelectedPortfolioCaseIds(t);
     if (isCloudConfigured() && pf && pf.gistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=73&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      url = `${base}client.html?v=74&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portal (${selIds.length} मुकदमे एक जगह):</b> क्लाइंट को एक ही लिंक में अपने सभी <b>${selIds.length} चुने हुए मुकदमे</b> (तारीख, धारा, थाना, अपराध सं. व फीस सहित) लाइव दिखेंगे।</div>`;
     } else {
       const items = [];
@@ -2906,7 +2906,7 @@ async function rebuildClientShareLink() {
     const pCnt = getCasePartiesList(t).length;
     if (isCloudConfigured() && t.clientGistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=73&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      url = `${base}client.html?v=74&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>`;
     } else {
       const payload = await buildClientCaseItem(t);
@@ -3050,7 +3050,7 @@ function renderPortfolioManagerList() {
     const validCases = pf.caseIds.map(id => tasks.find(x => x.id === Number(id))).filter(Boolean);
     if (!validCases.length) return '';
     const firstId = validCases[0].id;
-    const liveUrl = pf.gistId ? `${base}client.html?v=73&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
+    const liveUrl = pf.gistId ? `${base}client.html?v=74&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
     return `<div class="item-card today" style="padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
         <b>${escapeHtml(pf.label || validCases[0].person || validCases[0].title)}</b>
@@ -4667,8 +4667,10 @@ function openTab(name, btn, fromBack = false) {
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
   const targetPanel = document.getElementById('tab-' + name);
   if (targetPanel) targetPanel.classList.add('active');
-  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
+  document.querySelectorAll('nav button').forEach(b => {
+    const dt = b.getAttribute('data-tab');
+    b.classList.toggle('active', dt ? (dt === name) : (b === btn));
+  });
   const gsr = document.getElementById('globalSearchResults');
   if (gsr) gsr.style.display = 'none';
 
@@ -4678,6 +4680,7 @@ function openTab(name, btn, fromBack = false) {
     safeRun(renderDemandAndQueues); safeRun(render7DayCourtPreview); safeRun(pollAllClientInboxes);
   }
   if (name === 'cases') safeRun(renderDiary);
+  if (name === 'family') { safeRun(renderFamilyCourtDraft); safeRun(renderStandaloneRajneshAffidavit); }
   if (name === 'accounts') { safeRun(refreshClientDropdowns); safeRun(renderAccountsAll); }
   if (name === 'library') { safeRun(renderBareActs); safeRun(renderSectionTable); safeRun(render2027Calendar); }
   if (name === 'settings') {
@@ -4713,7 +4716,7 @@ async function forceRefreshAppCache() {
       await Promise.all(regs.map(r => r.unregister()));
     }
   } catch (e) {}
-  setTimeout(() => { location.replace(location.pathname + '?v=73&r=' + Date.now()); }, 250);
+  setTimeout(() => { location.replace(location.pathname + '?v=74&r=' + Date.now()); }, 250);
 }
 
 // SELF-HEALING CHAT SHEET UPGRADER (v51 — ZERO DOUBLE-FIRE, 100% VISIBLE USER QUESTIONS + DIRECT MIC!)
@@ -4725,7 +4728,7 @@ function ensureV35ChatSheetDOM() {
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.04rem;">ASR Sovereign Legal AI <span class="v35-ver-pill">v73</span></div>
+        <div style="font-weight:800; font-size:1.04rem;">ASR Sovereign Legal AI <span class="v35-ver-pill">v74</span></div>
         <div id="aiChatSubtitleLine" style="font-size:0.73rem; color:var(--primary); font-weight:700;">Sovereign Legal Neural Engine • राजवर्धन एंड एसोसिएट्स</div>
       </div>
       <div style="display:flex; gap:5px; align-items:center;">
@@ -4789,7 +4792,7 @@ function ensureV35ChatSheetDOM() {
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="किसी क्लाइंट के केस, तारीखें, पैसा या कानूनी सवाल बोलें या लिखें..."></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v73 AI तैयार है — चैंबर डेटाबेस (हिंदी/English) + डायरेक्ट माइक + क्लाउड AI सक्रिय।</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v74 AI तैयार है — चैंबर डेटाबेस (हिंदी/English) + डायरेक्ट माइक + क्लाउड AI सक्रिय।</div>
     </div>
   </div>`;
 
@@ -4997,7 +5000,7 @@ async function runAiQuickSelfTest() {
 
   chatHistory.push({ role: 'user', html: '🧪 Test AI System', plain: 'Test AI System' });
   const report = [
-    `<b>🧪 ASR Smart Junior v73 लाइव जाँच रिपोर्ट:</b>`,
+    `<b>🧪 ASR Smart Junior v74 लाइव जाँच रिपोर्ट:</b>`,
     `• Local Chamber Engine: <b style="color:var(--ok);">✔ सक्रिय (${tasks.length} केस, ${feeLedger.length} फीस खाते, ${expenseLedger.length} एक्सपेंस, ${cashbook.length} कैशबुक)</b>`,
     `• BNS→IPC & BNSS→CrPC One-Way Engine: <b style="color:var(--ok);">✔ सक्रिय (${SECTION_CONVERTER.length} धाराएँ)</b>`,
     `• Google Gemini Key: ${hasG ? `<b style="color:var(--ok);">✔ सेव है (${escapeHtml(getActiveGoogleModel())})</b>` : `<b style="color:var(--danger);">✖ खाली (Settings → AI Key में डालें)</b>`}`,
@@ -5016,7 +5019,7 @@ async function runAiQuickSelfTest() {
   chatHistory.push({ role: 'bot', html: report.join('<br>'), plain: 'AI Self-Test Report' });
   storeSet('sarthi_v3_chat', chatHistory);
   renderChatHistory();
-  if (st) st.textContent = 'जाँच पूर्ण (v73).';
+  if (st) st.textContent = 'जाँच पूर्ण (v74).';
 }
 
 // ==================== 11B. ULTRA-SMOOTH INSTANT JUMP-TO-TOP SEARCH ENGINE (ZERO BUTTON NEEDED!) ====================
@@ -8891,7 +8894,7 @@ function renderChatHistory() {
   if (!box) return;
   if (!Array.isArray(chatHistory)) chatHistory = [];
   if (!chatHistory.length) {
-    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior AI v73</b> तैयार है।<br><br>आप किसी भी क्लाइंट, केस या कानून के बारे में सीधे बोलकर (🎙 माइक दबाएँ) या लिखकर पूछें:<br>• <i>"अनुज के कितने मुकदमे हैं, कौन-कौन सी तारीख लगी है और कितना पैसा आया?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
+    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior AI v74</b> तैयार है।<br><br>आप किसी भी क्लाइंट, केस या कानून के बारे में सीधे बोलकर (🎙 माइक दबाएँ) या लिखकर पूछें:<br>• <i>"अनुज के कितने मुकदमे हैं, कौन-कौन सी तारीख लगी है और कितना पैसा आया?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
     box.scrollTop = 0;
     return;
   }
@@ -9069,7 +9072,7 @@ async function sendChat(audioPart = null, displayLabel = null) {
     const _notFoundNote = (!_smartOffline && _entLeft.length && /(मुकदमे|मुकदमा|केस|डेट|तारीख|पैसा|पैसे|फीस|हिसाब|case|date|money|fee)/i.test(userText))
       ? `<b>🔍 डायरी में "${escapeHtml(_entLeft.join(' '))}" नाम से कोई मुकदमा या खाता प्रविष्टि दर्ज नहीं मिली।</b><br><small style="color:var(--muted);">कृपया नाम की स्पेलिंग जाँचें या पहले डायरी में मुकदमा दर्ज करें। क्लाउड AI के लिए ऊपर 🔑 API Keys जोड़ें।</small>`
       : '';
-    const helpHtml = _smartOffline || _notFoundNote || `<b>✦ ASR Smart Junior v73 (ऑफलाइन चैंबर इंजन):</b><br>आप सीधे ये कुछ भी पूछ या करवा सकते हैं:<br>• <b>डायरी/तारीख:</b> "अधूरी फाइलें दिखाओ", "नए परामर्श लीड", "जीते/डिस्पोज़ केस", "पिछले 7 दिन के केस"<br>• <b>कानूनी रणनीति:</b> "जिरह रणनीति", "जमानत आधार 480/482/483 BNSS", "173(4) BNSS ड्राफ्ट", "138 चेक बाउंस", "डिफ़ॉल्ट बेल 187 BNSS", "63(4) BSA इलेक्ट्रॉनिक साक्ष्य", "UP राजस्व धारा 24/34/116"<br>• <b>तुरंत कार्य:</b> "रामलाल में अगली तारीख 18 कर दो", "रामलाल की हाजिरी माफी लिखो", "5 कच्चा बीघा में कितने हेक्टेयर"<br><br><small style="color:var(--muted);">असीमित Cloud सुपर-AI हेतु Settings → Admin Vault में Google/Groq/OpenRouter Key जोड़ें।</small>`;
+    const helpHtml = _smartOffline || _notFoundNote || `<b>✦ ASR Smart Junior v74 (ऑफलाइन चैंबर इंजन):</b><br>आप सीधे ये कुछ भी पूछ या करवा सकते हैं:<br>• <b>डायरी/तारीख:</b> "अधूरी फाइलें दिखाओ", "नए परामर्श लीड", "जीते/डिस्पोज़ केस", "पिछले 7 दिन के केस"<br>• <b>कानूनी रणनीति:</b> "जिरह रणनीति", "जमानत आधार 480/482/483 BNSS", "173(4) BNSS ड्राफ्ट", "138 चेक बाउंस", "डिफ़ॉल्ट बेल 187 BNSS", "63(4) BSA इलेक्ट्रॉनिक साक्ष्य", "UP राजस्व धारा 24/34/116"<br>• <b>तुरंत कार्य:</b> "रामलाल में अगली तारीख 18 कर दो", "रामलाल की हाजिरी माफी लिखो", "5 कच्चा बीघा में कितने हेक्टेयर"<br><br><small style="color:var(--muted);">असीमित Cloud सुपर-AI हेतु Settings → Admin Vault में Google/Groq/OpenRouter Key जोड़ें।</small>`;
     chatHistory.push({ role: 'bot', html: helpHtml, plain: 'Local Chamber AI Help' });
     storeSet('sarthi_v3_chat', chatHistory);
     renderChatHistory();
@@ -9117,7 +9120,7 @@ async function sendChat(audioPart = null, displayLabel = null) {
     return `[${iso}] TotalIn:₹${mb.totalIn} Out:₹${mb.cbOutSum} | ${dItems}`;
   }).join('\n') || 'None';
 
-  const sysText = `You are "ASR Smart Junior PRO v73" — an ELITE, ULTRA-SHARP Senior Supreme Court, Allahabad High Court & Uttar Pradesh Trial Court Legal Strategist + Chamber Command AI exclusively serving ${getActiveAdvName()} (${getActiveFirmEn()}, ${getActiveChamberAddrEn()}). You deliver razor-sharp, courtroom-ready, zero-fluff answers with exact BNS/BNSS/BSA + IPC/CrPC/IEA sections, exact UP Revenue Code 2006 / MACT / 138 NI Act / 144 BNSS calculations, and 100% accurate case/date/fee figures from the chamber ledger below.
+  const sysText = `You are "ASR Smart Junior PRO v74" — an ELITE, ULTRA-SHARP Senior Supreme Court, Allahabad High Court & Uttar Pradesh Trial Court Legal Strategist + Chamber Command AI exclusively serving ${getActiveAdvName()} (${getActiveFirmEn()}, ${getActiveChamberAddrEn()}). You deliver razor-sharp, courtroom-ready, zero-fluff answers with exact BNS/BNSS/BSA + IPC/CrPC/IEA sections, exact UP Revenue Code 2006 / MACT / 138 NI Act / 144 BNSS calculations, and 100% accurate case/date/fee figures from the chamber ledger below.
 SUPER-INTELLIGENCE STANDARDS:
 • Think like a top 0.1% veteran trial & appellate Senior Advocate — NEVER give vague, generic, textbook or weak answers!
 • For cross-examination queries: provide razor-sharp leading questions exposing FIR delay, Sec. 180 BNSS / 161 CrPC contradictions u/s 148 BSA, medical-ocular mismatch, site plan defects, independent witness absence & Sec. 63(4) BSA electronic defects.
@@ -9700,8 +9703,8 @@ function buildMasterCompleteBackupObject() {
   const nowIso = new Date().toISOString();
   const safeSettings = { ...settings };
   return {
-    version: 73,
-    appVersion: 73,
+    version: 74,
+    appVersion: 74,
     chamber: getActiveFirmEn(),
     advocate: getActiveAdvName(),
     exportedAt: nowIso,
@@ -10405,7 +10408,7 @@ async function buildAssociateInviteUrlAsync(assoc) {
   if (isCloudConfigured() && assoc.gistId) {
     const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
     return {
-      url: `${base}index.html?v=73&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`,
+      url: `${base}index.html?v=74&assoc=${encodeURIComponent(assoc.gistId)}${uParam}&c=${encodeURIComponent(assoc.channelId)}#ak=${encodeURIComponent(assoc.encKey)}`,
       kind: 'cloud'
     };
   }
@@ -10419,7 +10422,7 @@ async function buildAssociateInviteUrlAsync(assoc) {
   const cipherStr = await e2eEncryptObj(licObj, assoc.encKey);
   const licB64 = encodeBase64Utf8(cipherStr);
   return {
-    url: `${base}index.html?v=73&indep=1&c=${encodeURIComponent(assoc.channelId)}#lic=${encodeURIComponent(licB64)}&ak=${encodeURIComponent(assoc.encKey)}`,
+    url: `${base}index.html?v=74&indep=1&c=${encodeURIComponent(assoc.channelId)}#lic=${encodeURIComponent(licB64)}&ak=${encodeURIComponent(assoc.encKey)}`,
     kind: 'instant'
   };
 }
@@ -10587,11 +10590,11 @@ function buildAssociateFilteredPayload(assoc) {
       if (!p.view_files_notes) { delete clone.witnesses; clone.voiceNoteCount = 0; }
       if (p.act_share_portal && t.type === 'court') {
         if (t.clientGistId && t.channelId && t.encKey) {
-          clone.clientShareUrl = `${base}client.html?v=73&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+          clone.clientShareUrl = `${base}client.html?v=74&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
         }
         if (p.act_manage_portfolio && t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
           const pf = clientPortfolios[t.portfolioKey];
-          clone.portfolioShareUrl = `${base}client.html?v=73&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+          clone.portfolioShareUrl = `${base}client.html?v=74&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
         }
       }
       if (!p.view_messages && !p.act_send_notice && !p.act_share_portal) {
@@ -12687,10 +12690,10 @@ function getLivePortalLinkForCase(t, autoOpenParchi = false) {
   const pFlag = autoOpenParchi ? '&parchi=1' : '';
   if (t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
     const pf = clientPortfolios[t.portfolioKey];
-    return `${base}client.html?v=73&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
+    return `${base}client.html?v=74&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
   }
   if (t.clientGistId && t.channelId && t.encKey) {
-    return `${base}client.html?v=73&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
+    return `${base}client.html?v=74&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
   }
   if (t.clientShareUrl) return t.clientShareUrl;
   return '';
@@ -20846,7 +20849,7 @@ initV54LegalHubAndInstallUi = function() {
 // ============================================================================
 const VERIFIED_JUDGMENTS_DB = [["Asian Resurfacing of Road Agency Pvt. Ltd. v. CBI", "(2018) 16 SCC 299", "6 माह में स्टे (Stay) स्वतः समाप्त होना", "overruled", "2018 के फैसले में कहा गया था कि ट्रायल पर लगा अंतरिम स्टे 6 माह बाद अपने आप खत्म हो जाएगा।", "⛔ OVERRULED BY: High Court Bar Association, Allahabad v. State of U.P. (2024) 6 SCC 267 (5-Judge Constitution Bench SC) — अब कोई भी अंतरिम स्टे 6 माह बाद स्वतः समाप्त नहीं होता!", "High Court Bar Association Allahabad State of UP 2024 Asian Resurfacing overruled"], ["Shafhi Mohammad v. State of Himachal Pradesh", "(2018) 2 SCC 801", "65B इलेक्ट्रॉनिक साक्ष्य प्रमाण-पत्र छूट", "overruled", "2018 में 2-जज बेंच ने कहा था कि डिवाइस हाथ में न होने पर 65B(4) प्रमाण-पत्र से छूट मिल सकती है।", "⛔ OVERRULED BY: Arjun Panditrao Khotkar v. Kailash Kushanrao Gorantyal (2020) 7 SCC 1 (3-Judge SC) — द्वितीयक इलेक्ट्रॉनिक साक्ष्य के लिए 65B(4) / 63(4) BSA प्रमाण-पत्र पूर्णतः अनिवार्य है!", "Arjun Panditrao Khotkar Shafhi Mohammad overruled 65B"], ["Prakash v. Phulavati", "(2016) 2 SCC 36", "हिंदू उत्तराधिकार (पुत्री का पैतृक हिस्सा — पिता का 2005 में जीवित होना)", "overruled", "2016 में कहा गया था कि पुत्री को पैतृक संपत्ति में हिस्सा तभी मिलेगा जब पिता 09.09.2005 को जीवित हों।", "⛔ OVERRULED BY: Vineeta Sharma v. Rakesh Sharma (2020) 9 SCC 1 (3-Judge SC) — पुत्री को जन्म से ही कॉपार्सनरी अधिकार है, चाहे पिता 2005 से पहले ही स्वर्गवासी हो गए हों!", "Vineeta Sharma Rakesh Sharma 2020 Prakash Phulavati overruled"], ["S.R. Batra v. Taruna Batra", "(2007) 3 SCC 169", "घरेलू हिंसा (DV Act) — साझा गृहस्थी (Shared Household)", "overruled", "2007 में कहा गया था कि सास-ससुर के नाम वाले मकान को पत्नी \"Shared Household\" नहीं मान सकती।", "⛔ OVERRULED BY: Satish Chander Ahuja v. Sneha Ahuja (2021) 1 SCC 414 (3-Judge SC) — सास-ससुर का मकान जहाँ पत्नी विवाह के बाद रही हो, धारा 2(s) के तहत Shared Household हो सकता है!", "Satish Chander Ahuja Sneha Ahuja 2020 SR Batra overruled"], ["Sadanandan Bhadran v. Madhavan Sunil Kumar", "(1998) 6 SCC 514", "धारा 138 NI Act — चेक की पुनः प्रस्तुति (Re-presentation)", "overruled", "1998 में कहा गया था कि एक बार बाउंस पर नोटिस देने के बाद चेक दुबारा बैंक में लगाकर नया Cause of Action नहीं बन सकता।", "⛔ OVERRULED BY: MSR Leathers v. S. Palaniappan (2013) 1 SCC 177 (3-Judge SC) — चेक की 3 माह वैधता के भीतर जितनी बार चाहें बैंक में लगाकर नया 138 चक्र शुरू किया जा सकता है!", "MSR Leathers Palaniappan 2013 Sadanandan Bhadran overruled"], ["Dashrath Rupsingh Rathod v. State of Maharashtra", "(2014) 9 SCC 129", "धारा 138 NI Act — चेक बाउंस केस का क्षेत्रीय क्षेत्राधिकार", "overruled", "2014 में कहा गया था कि केस वहीं चलेगा जहाँ अभियुक्त (Drawer) का बैंक खाता है।", "⛔ SUPERSEDED BY STATUTE: NI (Amendment) Act, 2015 (Sec. 142(2)) — अब परिवाद वहीं चलेगा जहाँ परिवादी (Payee/Holder) का बैंक खाता स्थित है (Bridgestone India v. Inderpal Singh SC 2016)!", "Bridgestone India Inderpal Singh 142(2) Dashrath Rupsingh Rathod"], ["Mohan Lal v. State of Punjab", "(2018) 17 SCC 627", "NDPS Act — क्या सूचनादाता (Informant) स्वयं विवेचक (IO) हो सकता है?", "overruled", "2018 में कहा गया था कि यदि Informant स्वयं IO हो तो पूरा NDPS ट्रायल स्वतः दूषित होकर अभियुक्त बरी होगा।", "⛔ OVERRULED BY: Mukesh Singh v. State (Narcotic Branch of Delhi) (2020) 10 SCC 120 (5-Judge Constitution Bench SC) — केवल Informant के IO होने मात्र से ट्रायल स्वतः अमान्य नहीं होता; पक्षपात (Bias) साबित करना होगा!", "Mukesh Singh State 2020 Mohan Lal overruled NDPS"], ["E. Micheal Raj v. Intelligence Officer, NCB", "(2008) 5 SCC 161", "NDPS Act — केवल शुद्ध ड्रग मात्रा बनाम पूरा मिश्रण भार", "overruled", "2008 में कहा गया था कि NDPS में केवल शुद्ध मादक अंश (Pure Drug Content) का भार गिना जाएगा, मिलावट नहीं।", "⛔ OVERRULED BY: Hira Singh v. Union of India (2020) 20 SCC 272 (3-Judge SC) — अब पूरे मिश्रण (Neutral Substance सहित) का कुल भार Small/Commercial तय करने में गिना जाएगा!", "Hira Singh Union of India 2020 Micheal Raj overruled NDPS"], ["Kanhaiyalal v. Union of India / Raj Kumar Karwal", "(2008) 4 SCC 668", "NDPS धारा 67 के समक्ष संस्वीकृति (Confession to NCB Officer)", "overruled", "पूर्व में NCB अधिकारियों को पुलिस अधिकारी न मानकर धारा 67 के बयान को संस्वीकृति के रूप में ग्राह्य माना जाता था।", "⛔ OVERRULED BY: Tofan Singh v. State of Tamil Nadu (2021) 4 SCC 1 (3-Judge SC) — NDPS धारा 53 अधिकारी पुलिस अधिकारी हैं; धारा 67 में दिया गया संस्वीकृति बयान साक्ष्य में पूर्णतः अग्राह्य है!", "Tofan Singh State of Tamil Nadu 2020 Kanhaiyalal overruled"], ["Rajesh v. Rajbir Singh", "(2013) 9 SCC 54", "MACT — कंसोर्टियम ₹1 लाख व अंत्येष्टि ₹25,000", "overruled", "2013 में कंसोर्टियम ₹1,00,000 व अंत्येष्टि ₹25,000 तय किया गया था।", "⛔ OVERRULED BY: National Insurance Co. v. Pranay Sethi (2017) 16 SCC 680 (5-Judge Constitution Bench SC) — 2017 आधार ₹40,000 / ₹15,000 / ₹15,000 + हर 3 वर्ष में +10% वृद्धि लागू!", "National Insurance Pranay Sethi 2017 Rajesh Rajbir overruled"], ["Salauddin Abdulsamad Shaikh v. State of Maharashtra", "(1996) 1 SCC 667", "अग्रिम जमानत (438 CrPC / 482 BNSS) की सीमित अवधि", "overruled", "1996 में कहा गया था कि अग्रिम जमानत केवल सीमित अवधि तक रहनी चाहिए।", "⛔ OVERRULED BY: Sushila Aggarwal v. State (NCT of Delhi) (2020) 5 SCC 1 (5-Judge Constitution Bench SC) — अग्रिम जमानत सामान्यतः ट्रायल समाप्त होने तक जारी रह सकती है, स्वतः समयावधि सीमित नहीं!", "Sushila Aggarwal State NCT Delhi 2020 Salauddin overruled"], ["State (NCT of Delhi) v. Navjot Sandhu (Afsan Guru)", "(2005) 11 SCC 600", "इलेक्ट्रॉनिक साक्ष्य बिना 65B के धारा 63/65 में ग्राह्य", "overruled", "2005 में कहा गया था कि 65B के बिना भी इलेक्ट्रॉनिक साक्ष्य द्वितीयक साक्ष्य के रूप में पेश हो सकता है।", "⛔ OVERRULED BY: Anvar P.V. v. P.K. Basheer (2014) 10 SCC 473 एवं Arjun Panditrao Khotkar (2020) 7 SCC 1 — 65B एक पूर्ण संहिता (Complete Code) है!", "Anvar PV PK Basheer 2014 Navjot Sandhu overruled 65B"], ["Sowmithri Vishnu v. Union of India / Yusuf Abdul Aziz", "(1985) Supp SCC 137", "धारा 497 IPC — जारकर्म (Adultery) की संवैधानिकता", "overruled", "पूर्व निर्णयों में धारा 497 IPC (जारकर्म अपराध) को संवैधानिक ठहराया गया था।", "⛔ OVERRULED BY: Joseph Shine v. Union of India (2019) 3 SCC 39 (5-Judge Constitution Bench SC) — धारा 497 असंवैधानिक घोषित और BNS 2023 से पूर्णतः समाप्त!", "Joseph Shine Union of India 2018 497 IPC overruled"], ["Suresh Kumar Koushal v. Naz Foundation", "(2014) 1 SCC 1", "धारा 377 IPC — वयस्कों के सहमति से संबंध", "overruled", "2013 में धारा 377 IPC की संवैधानिकता बरकरार रखी गई थी।", "⛔ OVERRULED BY: Navtej Singh Johar v. Union of India (2018) 10 SCC 1 (5-Judge SC) — वयस्कों के निजी सहमति संबंध अपराध नहीं; BNS 2023 में 377 पूर्णतः निरस्त।", "Navtej Singh Johar Union of India 2018 377 overruled"], ["M.P. Sharma (1954) & Kharak Singh (1963)", "AIR 1954 SC 300", "निजता का मौलिक अधिकार (Right to Privacy)", "overruled", "पूर्व में निजता को अनुच्छेद 21 के तहत मौलिक अधिकार नहीं माना गया था।", "⛔ OVERRULED BY: Justice K.S. Puttaswamy v. Union of India (2017) 10 SCC 1 (9-Judge Constitution Bench SC) — निजता अनुच्छेद 21 का मूल मौलिक अधिकार है।", "KS Puttaswamy Union of India 2017 privacy 9 judge"], ["A.R. Antulay / P. Ramachandra Rao (Trial Delay)", "(2002) 4 SCC 578", "आपराधिक ट्रायल स्वतः बंद होने की समय-सीमा (Common Cause)", "good", "Common Cause (1996) व Raj Deo Sharma (1998) में ट्रायल स्वतः बंद करने के निर्देश को 7-जज पीठ ने निरस्त किया।", "✅ GOOD LAW (7-Judge Constitution Bench): P. Ramachandra Rao v. State of Karnataka (2002) आज भी मान्य है — न्यायालय स्वतः समय-सीमा तय कर ट्रायल बंद नहीं कर सकती।", "P Ramachandra Rao State of Karnataka 2002 7 judge"], ["Lalita Kumari v. Govt. of U.P.", "(2014) 2 SCC 1", "संज्ञेय अपराध में अनिवार्य FIR पंजीकरण (154 CrPC / 173 BNSS)", "modified", "5-जज संविधान पीठ ने संज्ञेय अपराध की सूचना पर अनिवार्य FIR का नियम दिया व सीमित श्रेणियों में 7-15 दिन प्रारंभिक जाँच की अनुमति दी।", "⚠ GOOD LAW — NOW READ WITH Sec. 173(3) BNSS 2023: 1 जुलाई 2024 से 3–7 वर्ष सज़ा वाले अपराधों में DSP अनुमति से 14 दिन की वैधानिक प्रारंभिक जाँच (Preliminary Enquiry) संहिताबद्ध है।", "Lalita Kumari Government of UP 2014 mandatory FIR"], ["Arnesh Kumar v. State of Bihar", "(2014) 8 SCC 273", "7 वर्ष तक सज़ा में बिना 41A / 35(3) BNSS नोटिस गिरफ्तारी वर्जित", "good", "498A सहित 7 वर्ष तक सज़ा वाले हर अपराध में गिरफ्तारी से पहले 41A CrPC / 35(3) BNSS नोटिस व चेकलिस्ट अनिवार्य।", "✅ GOOD LAW (पुनः पुष्ट): Satender Kumar Antil (2022) व Md. Asfak Alam (2023) में सुप्रीम कोर्ट ने Arnesh Kumar का कठोर अनुपालन अनिवार्य दोहराया है।", "Arnesh Kumar State of Bihar 2014 41A arrest"], ["Satender Kumar Antil v. CBI", "(2022) 10 SCC 51", "चार्जशीट के बाद समन पर जमानत व अनावश्यक गिरफ्तारी पर रोक", "good", "विवेचना में सहयोग करने वाले बिना-गिरफ्तार अभियुक्त को चार्जशीट के बाद जेल भेजने से रोकने के व्यापक दिशा-निर्देश।", "✅ GOOD LAW: वर्तमान में ट्रायल कोर्ट व हाईकोर्ट में जमानत का सबसे शक्तिशाली व सक्रिय बाध्यकारी निर्णय।", "Satender Kumar Antil CBI 2022 bail guidelines"], ["Arjun Panditrao Khotkar v. Kailash Kushanrao Gorantyal", "(2020) 7 SCC 1", "धारा 65B(4) IEA / 63(4) BSA इलेक्ट्रॉनिक साक्ष्य प्रमाण-पत्र", "good", "3-जज पीठ ने द्वितीयक इलेक्ट्रॉनिक साक्ष्य के लिए प्रमाण-पत्र को अनिवार्य ठहराया व मूल डिवाइस पेश होने पर छूट स्पष्ट की।", "✅ GOOD LAW: आज भी पूर्णतः मान्य और BSA 2023 की धारा 63(4) व अनुसूची में संहिताबद्ध।", "Arjun Panditrao Khotkar 2020 7 SCC 1"], ["National Insurance Co. v. Pranay Sethi", "(2017) 16 SCC 680", "MACT — Future Prospects व 3-वर्षीय 10% पारंपरिक मद वृद्धि", "good", "5-जज संविधान पीठ द्वारा MACT मुआवज़े के सर्वमान्य मानक तय किए गए।", "✅ GOOD LAW (5-Judge Binding Precedent): पूरे भारत में प्रत्येक MACT ट्रिब्यूनल पर बाध्यकारी।", "National Insurance Co Pranay Sethi 2017 16 SCC 680"], ["Sarla Verma v. Delhi Transport Corporation", "(2009) 6 SCC 121", "MACT — आयु गुणक (Multiplier) व निजी व्यय कटौती तालिका", "good", "आयु के अनुसार गुणक (18 से 5) व आश्रितों के अनुसार 1/2, 1/3, 1/4, 1/5 कटौती का मूल सिद्धांत।", "✅ GOOD LAW: Pranay Sethi (2017) संविधान पीठ द्वारा अनुमोदित एवं पूर्णतः मान्य।", "Sarla Verma Delhi Transport Corporation 2009"], ["Magma General Insurance v. Nanu Ram & Satinder Kaur", "(2018) 18 SCC 130 / (2021) 11 SCC 780", "MACT — Spousal, Parental व Filial कंसोर्टियम", "good", "प्रत्येक आश्रित (पत्नी, संतान, माता-पिता) को अलग-अलग कंसोर्टियम; अलग से Love & Affection नहीं।", "✅ GOOD LAW: आज भी प्रत्येक MACT अवार्ड में बाध्यकारी रूप से लागू।", "United India Insurance Satinder Kaur 2020 Magma General"], ["R. Valli v. Tamil Nadu State Transport Corp.", "(2022) 5 SCC 107", "MACT — Split Multiplier निषिद्ध", "good", "सेवानिवृत्ति के करीब होने पर भी Split Multiplier नहीं लगाया जा सकता — केवल मृत्यु के समय की आयु से पूर्ण गुणक लगेगा।", "✅ GOOD LAW: बीमा कंपनियों के Split Multiplier तर्क को खारिज करने वाला नवीनतम मान्य निर्णय।", "R Valli Tamil Nadu State Transport 2022 split multiplier"], ["Rajnesh v. Neha", "(2021) 2 SCC 324", "भरण-पोषण (125 CrPC / 144 BNSS) — आवेदन तिथि व आय शपथ-पत्र", "good", "सभी भरण-पोषण मामलों में आवेदन तिथि से देयता, दोनों पक्षों का Affidavit of Assets & Liabilities और ओवरलैपिंग आदेशों का समायोजन।", "✅ GOOD LAW: देश के हर फैमिली कोर्ट व मजिस्ट्रेट पर बाध्यकारी मुख्य निर्णय।", "Rajnesh v Neha 2020 maintenance guidelines Supreme Court"], ["Vineeta Sharma v. Rakesh Sharma", "(2020) 9 SCC 1", "हिंदू उत्तराधिकार (संशोधन 2005) — पुत्री को जन्मसिद्ध समान कॉपार्सनरी अधिकार", "good", "3-जज पीठ ने तय किया कि पुत्री को जन्म से ही पुत्र के बराबर पैतृक अधिकार है, भले ही पिता 2005 से पहले स्वर्गवासी हो गए हों।", "✅ GOOD LAW (3-Judge SC): सिविल/आबादी/गैर-कृषि पैतृक संपत्ति में पूर्णतः मान्य (नोट: उ.प्र. कृषि भूमि पर UPRC 2006 के विशेष प्रावधान लागू होते हैं)।", "Vineeta Sharma Rakesh Sharma 2020 9 SCC 1"], ["Priyanka Srivastava v. State of U.P.", "(2015) 6 SCC 287", "156(3) CrPC / 175(3) BNSS — पूर्व 154(1)/(3) आवेदन व शपथ-पत्र अनिवार्य", "good", "मजिस्ट्रेट से FIR आदेश माँगने से पहले थाने व SP को सूचना तथा समर्थित शपथ-पत्र दाखिल करना अनिवार्य।", "✅ GOOD LAW: अब BNSS 2023 की धारा 175(3) में सीधे कानून के रूप में शामिल कर लिया गया है।", "Priyanka Srivastava State of UP 2015 156(3) affidavit"], ["State of Haryana v. Bhajan Lal", "1992 Supp (1) SCC 335", "482 CrPC / 528 BNSS — FIR व चार्जशीट क्वैशिंग के 7 आधार", "good", "हाईकोर्ट द्वारा FIR या आपराधिक कार्यवाही निरस्त (Quash) करने के 7 प्रसिद्ध मानक आधार।", "✅ GOOD LAW: इलाहाबाद हाईकोर्ट व सुप्रीम कोर्ट में आज भी क्वैशिंग का आधार स्तंभ।", "State of Haryana Bhajan Lal 1992 482 quashing"], ["Hardeep Singh v. State of Punjab", "(2014) 3 SCC 92", "धारा 319 CrPC / 358 BNSS — अतिरिक्त अभियुक्त तलब करने का स्तर", "good", "5-जज संविधान पीठ: 319 में समन के लिए \"प्रथम दृष्टया से अधिक मजबूत साक्ष्य\" आवश्यक है; केवल मुख्य परीक्षा के आधार पर भी तलब संभव।", "✅ GOOD LAW (5-Judge Constitution Bench): आज भी 358 BNSS के लिए पूर्णतः मान्य।", "Hardeep Singh State of Punjab 2014 319 CrPC"], ["Gian Singh (2012) & State of M.P. v. Laxmi Narayan (2019)", "(2012) 10 SCC 303 / (2019) 5 SCC 688", "गैर-शमनीय अपराधों में समझौते पर 482/528 क्वैशिंग", "good", "पारिवारिक/दीवानी/व्यावसायिक विवादों में समझौते पर क्वैशिंग संभव; हत्या, बलात्कार, POCSO जैसे जघन्य अपराधों में नहीं।", "✅ GOOD LAW: हाईकोर्ट में समझौते के आधार पर मुकदमा खत्म कराने के मुख्य बाध्यकारी निर्णय।", "State of MP Laxmi Narayan 2019 Gian Singh quashing compromise"], ["ED v. Kapil Wadhawan", "(2023) SCC OnLine SC 972", "डिफ़ॉल्ट बेल (167(2) CrPC / 187(3) BNSS) — रिमांड दिन की गणना", "good", "3-जज पीठ ने तय किया कि 60/90 दिन की गणना में प्रथम न्यायिक रिमांड का दिन (Day of Remand) शामिल किया जाएगा।", "✅ GOOD LAW (3-Judge SC): Chaganti Satyanarayana विवाद समाप्त कर स्पष्ट नियम स्थापित।", "Enforcement Directorate Kapil Wadhawan 2023 default bail remand day"], ["Rakesh Kumar Paul v. State of Assam", "(2017) 15 SCC 67", "डिफ़ॉल्ट बेल — 10 वर्ष तक सज़ा (जैसे \"up to 10 years\") में 60 दिन", "good", "3-जज पीठ: जहाँ न्यूनतम 10 वर्ष न होकर \"10 वर्ष तक\" सज़ा हो, वहाँ डिफ़ॉल्ट बेल की अवधि 60 दिन है (90 दिन नहीं)।", "✅ GOOD LAW: क्रिमिनल ट्रायल में डिफ़ॉल्ट बेल का अत्यंत प्रभावी हथियार।", "Rakesh Kumar Paul State of Assam 2017 60 days default bail"], ["MSR Leathers v. S. Palaniappan", "(2013) 1 SCC 177", "138 NI Act — चेक की वैधता के भीतर पुनः प्रस्तुति वैध", "good", "3-जज पीठ: चेक की 3-माह वैधता में दुबारा बैंक में लगाकर नया मेमो व नया 30-दिन नोटिस चक्र पूरी तरह वैध।", "✅ GOOD LAW: Sadanandan Bhadran (1998) को ओवररूल कर स्थापित मान्य सिद्धांत।", "MSR Leathers S Palaniappan 2013 1 SCC 177"], ["Econ Antri Ltd. v. Rom Industries & Yogendra Pratap Singh", "(2014) 11 SCC 769 / (2014) 10 SCC 713", "138 NI Act — 15 दिन गणना व समय-पूर्व परिवाद अवैध", "good", "15 दिन पूरे होने से पहले (16वें दिन से पूर्व) दाखिल परिवाद अमान्य (Premature); 1 माह गणना में 16वाँ दिन छोड़ा जाएगा।", "✅ GOOD LAW (3-Judge SC): 138 NI Act की समय-सीमा पर सर्वोच्च मान्य कानून।", "Yogendra Pratap Singh Savitri Pandey 2014 premature complaint 138"], ["SCG Contracts India Pvt. Ltd. v. K.S. Chamankar", "(2019) 12 SCC 210", "कमर्शियल वाद में जवाबदावा (WS) हेतु 120 दिन कठोर सीमा", "good", "Commercial Courts Act में 120 दिन के बाद लिखित कथन दाखिल करने का अधिकार समाप्त — कोई देरी क्षमा नहीं।", "✅ GOOD LAW: कमर्शियल कोर्ट में आज भी कठोरता से लागू।", "SCG Contracts Chamankar 2019 120 days mandatory"], ["New India Assurance v. Hilli Multipurpose Cold Storage", "(2020) 5 SCC 757", "उपभोक्ता आयोग में लिखित कथन हेतु 45 दिन कठोर सीमा", "good", "5-जज संविधान पीठ: उपभोक्ता मामले में नोटिस से 30+15 = 45 दिन के बाद लिखित कथन स्वीकार नहीं हो सकता।", "✅ GOOD LAW (5-Judge Constitution Bench): CPA 2019 में पूर्णतः बाध्यकारी।", "Hilli Multipurpose Cold Storage 2020 5 judge 45 days"], ["Amardeep Singh v. Harveen Kaur", "(2017) 8 SCC 746", "HMA धारा 13B(2) — 6 माह प्रतीक्षा अवधि (Cooling-off) की माफी", "good", "13B(2) की 6 माह की अवधि निर्देशात्मक है; 18 माह से अलग रह रहे व समझौता कर चुके दंपत्ति में फैमिली कोर्ट इसे माफ कर सकती है।", "✅ GOOD LAW: Shilpa Sailesh (2023) संविधान पीठ द्वारा भी अनुमोदित।", "Amardeep Singh Harveen Kaur 2017 13B waiver"], ["Jarnail Singh v. State of Haryana", "(2013) 7 SCC 263", "POCSO / JJ Act — आयु निर्धारण की वरीयता (स्कूल → जन्म प्रमाण-पत्र → मेडिकल)", "good", "पीड़िता की आयु भी JJ Act के समान नियम (Sec. 94) से ही तय होगी — मैट्रिक/स्कूल प्रमाण-पत्र को सर्वोच्च प्राथमिकता।", "✅ GOOD LAW: POCSO ट्रायल में आयु विवाद पर प्रमुख मान्य निर्णय।", "Jarnail Singh State of Haryana 2013 age determination POCSO"], ["Yusuf @ Asif v. State (2023) & Simarnjit Singh v. State of Punjab (2023)", "2023 SCC OnLine SC 1328", "NDPS धारा 52A — मजिस्ट्रेट के समक्ष अनिवार्य सैंपलिंग", "good", "मौके पर ही बिना मजिस्ट्रेट की उपस्थिति के लिया गया NDPS सैंपल व इन्वेंटरी धारा 52A का उल्लंघन है, जिससे प्राथमिक साक्ष्य दूषित होता है।", "✅ GOOD LAW: NDPS जमानत व दोषमुक्ति के लिए अत्यंत प्रभावी नवीनतम निर्णय।", "Yusuf Asif State 2023 Section 52A NDPS sampling"], ["Rishipal Singh v. State of U.P. (Allahabad High Court)", "2022 SCC OnLine All 829", "उ.प्र. राजस्व संहिता धारा 67 — ग्राम सभा बेदखली प्रक्रिया व पैमाइश", "good", "इलाहाबाद उच्च न्यायालय ने धारा 67 UPRC में बिना समुचित पैमाइश, लेखपाल बयान, जिरह अवसर व कारणयुक्त आदेश के बेदखली व हर्जाना आदेश अवैध ठहराया।", "✅ GOOD LAW (Allahabad HC): उ.प्र. की हर तहसील कोर्ट में धारा 67 आपत्ति व अपील का मुख्य आधार।", "Rishipal Singh State of UP Section 67 UP Revenue Code Allahabad"], ["Gulabchand Upadhyay v. State of U.P. (Allahabad High Court)", "2002 (44) ACC 670", "धारा 156(3) CrPC / 175(3) BNSS — कब FIR आदेश व कब परिवाद", "good", "जब अभियुक्त अज्ञात हो, बरामदगी आवश्यक हो या पुलिस विवेचना के बिना साक्ष्य न मिल सके, तब FIR का आदेश अनिवार्य है।", "✅ GOOD LAW (Allahabad HC): उ.प्र. मजिस्ट्रेट व सेशन कोर्ट में 173(4)/175(3) BNSS बहस का प्रमुख आधार।", "Gulabchand Upadhyay State of UP 156(3) Allahabad"], ["D.K. Basu v. State of West Bengal", "(1997) 1 SCC 416", "गिरफ्तारी मेमो, परिजन को सूचना व चिकित्सीय जाँच अधिकार", "good", "गिरफ्तारी के समय मेमो, स्वतंत्र गवाह हस्ताक्षर, 48 घंटे मेडिकल व परिजन को सूचना के संवैधानिक नियम।", "✅ GOOD LAW: अब BNSS 2023 की धारा 36–48 व 53 में पूर्णतः संहिताबद्ध।", "DK Basu State of West Bengal 1997 arrest guidelines"], ["K.S. Puttaswamy (2017) & Selvi v. State of Karnataka (2010)", "(2010) 7 SCC 263", "बिना सहमति नार्को / पॉलीग्राफ / ब्रेन मैपिंग असंवैधानिक", "good", "अभियुक्त की स्वैच्छिक सहमति के बिना नार्को या पॉलीग्राफ टेस्ट अनुच्छेद 20(3) व 21 का उल्लंघन है।", "✅ GOOD LAW: आज भी पूर्णतः बाध्यकारी।", "Selvi State of Karnataka 2010 narco test"], ["Arunachala Gounder v. Ponnusamy", "(2022) 11 SCC 520", "हिंदू महिला की स्व-अर्जित संपत्ति व Sec. 15(2) पिता के वारिसों को प्रत्यावर्तन", "good", "यदि हिंदू महिला बिना संतान स्वर्गवासी हो तो पिता से प्राप्त संपत्ति पुनः पिता के वारिसों को लौटती है (Sec. 15(2)(a))।", "✅ GOOD LAW: सिविल उत्तराधिकार वादों में नवीनतम सुप्रीम कोर्ट मानक।", "Arunachala Gounder Ponnusamy 2022 Hindu Succession"], ["ADM Jabalpur v. Shivkant Shukla", "(1976) 2 SCC 521", "आपातकाल में बंदी प्रत्यक्षीकरण का निलंबन", "overruled", "1976 में कहा गया था कि आपातकाल में अनुच्छेद 21 निलंबित हो सकता है।", "⛔ OVERRULED BY: Justice K.S. Puttaswamy v. Union of India (2017) 10 SCC 1 (9-Judge SC) — अनुच्छेद 21 कभी निलंबित नहीं हो सकता!", "KS Puttaswamy ADM Jabalpur overruled 2017"], ["Smt. Gian Kaur v. State of Punjab (Passive Euthanasia)", "(1996) 2 SCC 648", "सम्मानपूर्वक मृत्यु / Living Will", "modified", "1996 में इच्छा-मृत्यु की संकीर्ण व्याख्या हुई थी।", "⚠ CLARIFIED BY: Common Cause v. Union of India (2018) 5 SCC 1 (5-Judge SC) — सम्मानपूर्वक मृत्यु व Living Will अनुच्छेद 21 का अंग है।", "Common Cause Union of India 2018 passive euthanasia"], ["Vijaysinh Chandubha Jadeja v. State of Gujarat", "(2011) 1 SCC 609", "NDPS धारा 50 — मजिस्ट्रेट के समक्ष तलाशी का कठोर अनुपालन", "good", "5-जज संविधान पीठ ने धारा 50 के कठोर अनुपालन (Strict Compliance) को अनिवार्य ठहराया।", "✅ GOOD LAW (5-Judge SC): व्यक्तिगत तलाशी में धारा 50 उल्लंघन दोषमुक्ति का ठोस आधार है।", "Vijaysinh Chandubha Jadeja 2011 Section 50 NDPS"], ["M/s. Meters and Instruments Pvt. Ltd. v. Kanchan Mehta", "(2018) 1 SCC 560", "धारा 138 NI Act — बिना परिवादी सहमति केस बंद करना", "overruled", "2018 में कहा गया था कि चेक राशि जमा पर बिना सहमति केस बंद हो सकता है।", "⛔ OVERRULED BY: In Re: Expeditious Trial u/s 138 NI Act (2021) 16 SCC 116 (5-Judge SC) — धारा 258 CrPC 138 परिवाद में लागू नहीं होती!", "In Re Expeditious Trial 138 NI Act 2021 Meters Instruments"], ["Subhash Kashinath Mahajan v. State of Maharashtra", "(2018) 6 SCC 454", "SC/ST Act — अग्रिम जमानत व प्रारंभिक जाँच", "overruled", "2018 में गिरफ्तारी पूर्व अनुमति व अग्रिम जमानत की छूट दी गई थी।", "⛔ RECALLED BY: UOI v. State of Maharashtra (2020) 4 SCC 761 व Prathvi Raj Chauhan (2020) 4 SCC 727 — धारा 18A वैध; केवल प्रथम दृष्टया अपराध न बनने पर अग्रिम जमानत!", "Prathvi Raj Chauhan 2020 SC ST Act anticipatory bail"], ["N.N. Global Mercantile v. Indo Unique Flame (5-Judge 2023)", "(2023) 7 SCC 1", "अपर्याप्त स्टाम्प वाले अनुबंध में आर्बिट्रेशन क्लॉज़", "overruled", "अप्रैल 2023 में बिना स्टाम्प आर्बिट्रेशन अनुबंध शून्य माना गया था।", "⛔ OVERRULED BY: In Re: Interplay Between Arbitration & Stamp Act (2024) 6 SCC 1 (7-Judge SC) — अपर्याप्त स्टाम्प सुधार योग्य त्रुटि है, आर्बिट्रेशन क्लॉज़ शून्य नहीं!", "In Re Interplay Arbitration Stamp Act 2023 7 judge"], ["P.V. Narasimha Rao v. State (CBI/SPE)", "(1998) 4 SCC 626", "सांसद/विधायक रिश्वतखोरी पर उन्मुक्ति", "overruled", "1998 में वोट हेतु रिश्वत पर अनुच्छेद 105(2)/194(2) उन्मुक्ति दी गई थी।", "⛔ OVERRULED BY: Sita Soren v. Union of India (2024) 5 SCC 629 (7-Judge SC) — रिश्वतखोरी पर कोई संवैधानिक उन्मुक्ति नहीं!", "Sita Soren Union of India 2024 7 judge"], ["Rajesh Sharma v. State of U.P.", "(2018) 10 SCC 472", "धारा 498A IPC — Family Welfare Committee", "modified", "2017 में 498A शिकायत को FWC भेजने का निर्देश दिया गया था।", "⚠ MODIFIED BY: Social Action Forum for Manav Adhikar v. UOI (2018) 10 SCC 443 (3-Judge SC) — FWC निर्देश समाप्त; Arnesh Kumar (41A) नियम लागू!", "Social Action Forum Manav Adhikar 2018 498A"], ["Pankaj Bansal (2023) & Prabir Purkayastha (2024)", "(2024) 7 SCC 576 / (2024) 8 SCC 254", "गिरफ्तारी के लिखित आधार (Grounds of Arrest in Writing)", "good", "अनुच्छेद 22(1) के अंतर्गत गिरफ्तार व्यक्ति को लिखित आधार देना अनिवार्य है।", "✅ GOOD LAW (पुनः पुष्ट — Vihaan Kumar v. State of Haryana 2025): लिखित आधार न देने पर गिरफ्तारी व रिमांड अवैध!", "Prabir Purkayastha Pankaj Bansal grounds of arrest"], ["Sushila Aggarwal v. State (NCT of Delhi)", "(2020) 5 SCC 1", "अग्रिम जमानत (438 CrPC / 482 BNSS) — अवधि", "good", "5-जज संविधान पीठ: अग्रिम जमानत ट्रायल समाप्त होने तक जारी रह सकती है।", "✅ GOOD LAW (5-Judge SC): पूरे भारत में बाध्यकारी नियम।", "Sushila Aggarwal State NCT Delhi 2020"], ["Ravinder Kaur Grewal v. Manjit Kaur", "(2019) 8 SCC 729", "प्रतिकूल कब्ज़ा (Adverse Possession) — वादी द्वारा दावा", "good", "3-जज पीठ ने 12 वर्ष के प्रतिकूल कब्ज़े पर वादी को भी स्वत्व घोषणा वाद का अधिकार दिया।", "✅ GOOD LAW (3-Judge SC): Gurdwara Sahib (2014) ओवररूल!", "Ravinder Kaur Grewal Manjit Kaur 2019"], ["Gurdwara Sahib v. Gram Panchayat Village Sirthala", "(2014) 1 SCC 669", "प्रतिकूल कब्ज़ा केवल बचाव है, दावा नहीं", "overruled", "2014 में प्रतिकूल कब्ज़ाधारी को स्वयं मुकदमा दायर करने से रोका गया था।", "⛔ OVERRULED BY: Ravinder Kaur Grewal v. Manjit Kaur (2019) 8 SCC 729 (3-Judge SC) — अब प्रतिकूल कब्ज़ा ढाल व तलवार दोनों है!", "Ravinder Kaur Grewal Gurdwara Sahib overruled"], ["Suraj Lamp & Industries Pvt. Ltd. v. State of Haryana", "(2012) 1 SCC 656", "GPA / Agreement to Sell से मालिकाना हक नहीं मिलता", "good", "3-जज पीठ: केवल पंजीकृत बैनामे (Sec. 54 TPA) से ही अचल संपत्ति का स्वत्व अंतरित होता है।", "✅ GOOD LAW (पुनः पुष्ट — Shakeel Ahmed 2023): दीवानी संपत्ति विवादों का प्रमुख कानून।", "Suraj Lamp Industries State of Haryana 2012"], ["Anathula Sudhakar v. P. Buchi Reddy", "(2008) 4 SCC 594", "केवल निषेधाज्ञा बनाम घोषणा + कब्ज़ा वाद के 4 नियम", "good", "यदि स्वत्व विवादित है या वादी कब्ज़े में नहीं है, तो केवल निषेधाज्ञा वाद पोषणीय नहीं है।", "✅ GOOD LAW: हर दीवानी निषेधाज्ञा वाद का आधार स्तंभ।", "Anathula Sudhakar Buchi Reddy 2008 injunction"], ["Dahiben v. Arvindbhai Kalyanji Bhanusali", "(2020) 7 SCC 366", "Order 7 Rule 11 CPC — चतुर ड्राफ्टिंग व मियाद बाहर वाद", "good", "वाद-पत्र पढ़ने से ही मियाद बाहर या वाद-हेतुक अभाव होने पर Order 7 Rule 11 में तत्काल खारिज।", "✅ GOOD LAW: प्रतिवादी के लिए सर्वोच्च हथियार।", "Dahiben Arvindbhai 2020 Order 7 Rule 11"], ["Katta Sujatha Reddy v. Siddamsetty Infra Projects", "(2023) 1 SCC 355", "Specific Relief (Amendment) Act, 2018 — भविष्यलक्षी प्रभाव", "good", "SRA 2018 संशोधन भविष्यलक्षी है तथा धारा 16(c) तत्परता अनिवार्य है।", "✅ GOOD LAW: विनिर्दिष्ट अनुपालन वादों का नवीनतम नियम।", "Katta Sujatha Reddy Specific Relief 2018"], ["State of Rajasthan v. Balchand / Jalaluddin Khan (2024)", "(1977) 4 SCC 308 / 2024 SC", "जमानत नियम है, जेल अपवाद (Bail is the Rule)", "good", "बिना ठोस कारण विचाराधीन व्यक्ति को जेल में न रखा जाए; लंबे ट्रायल पर अनुच्छेद 21 से जमानत।", "✅ GOOD LAW (Manish Sisodia 2024 व Jalaluddin Khan 2024 द्वारा पुष्ट)।", "Jalaluddin Khan Manish Sisodia 2024 bail"], ["Bachan Singh v. State of Punjab", "(1980) 2 SCC 684", "मृत्युदंड — विरलतम से विरल (Rarest of Rare)", "good", "5-जज संविधान पीठ ने Rarest of Rare मानक तय किया।", "✅ GOOD LAW (Manoj v. State of M.P. 2022 मनोवैज्ञानिक रिपोर्ट सहित)।", "Bachan Singh State of Punjab 1980 rarest of rare"], ["Sharad Birdhichand Sarda v. State of Maharashtra", "(1984) 4 SCC 116", "परिस्थितिजन्य साक्ष्य के 5 स्वर्णिम सिद्धांत (Panchsheel)", "good", "बिना प्रत्यक्षदर्शी वाले केसों में दोषसिद्धि हेतु कड़ियों की पूर्ण शृंखला के 5 सिद्धांत।", "✅ GOOD LAW: सत्र ट्रायल बचाव पक्ष का प्रमुख निर्णय।", "Sharad Birdhichand Sarda 1984 five golden principles"], ["T.T. Antony v. State of Kerala", "(2001) 6 SCC 181", "एक ही घटना पर दूसरी FIR अवैध", "good", "एक ही संव्यवहार पर दूसरी FIR अवैध है (क्रॉस-केस अपवाद — Babubhai 2010)।", "✅ GOOD LAW: दूसरी FIR क्वैशिंग का मुख्य आधार।", "TT Antony State of Kerala 2001 second FIR"], ["Sakiri Vasu v. State of U.P.", "(2008) 2 SCC 409", "156(3) CrPC / 175(3) BNSS — मजिस्ट्रेट द्वारा विवेचना निगरानी", "good", "निष्पक्ष विवेचना हेतु मजिस्ट्रेट की व्यापक निगरानी शक्ति।", "✅ GOOD LAW: उ.प्र. मजिस्ट्रेट कोर्ट में विवेचना निगरानी का आधार स्तंभ।", "Sakiri Vasu State of UP 2008 156(3)"]];
 const VERIFIED_CIRCULARS_HUB = [["ahc", "इलाहाबाद हाईकोर्ट — District Court Rules (General Rules Civil 1957 Vol I & II)", "सिविल जज (JD/SD) व जिला न्यायालयों हेतु General Rules (Civil) 1957 के Volume I व II का सीधा आधिकारिक पेज।", "https://www.allahabadhighcourt.in/rules/dc_rules.html", "आधिकारिक पेज खोलें"], ["ahc", "इलाहाबाद हाईकोर्ट — High Court Rules (संशोधित 2023 आधिकारिक PDF)", "इलाहाबाद उच्च न्यायालय नियमावली (Chapter I to VIII — 2023 संशोधित) का सीधा कार्यशील सरकारी PDF।", "https://www.allahabadhighcourt.in/rules/hcrulespartIchItoVIII_27-03-2023.pdf", "सीधा PDF खोलें"], ["ahc", "इलाहाबाद हाईकोर्ट — Circular Letters Compendium (अधीनस्थ न्यायालय परिपत्र PDF)", "जिला न्यायालयों, मुंसरिम, नाज़िर, कोर्ट फीस वापसी व जमानत सत्यापन संबंधी इलाहाबाद हाईकोर्ट के सर्कुलर लेटर्स संकलन।", "https://www.allahabadhighcourt.in/rules/cl_31-03-2011_volII_letters.pdf", "सर्कुलर PDF खोलें"], ["ahc", "इलाहाबाद उच्च न्यायालय — आधिकारिक मुख्य पोर्टल (नवीनतम सूचनाएँ व ऑर्डर)", "माननीय इलाहाबाद उच्च न्यायालय का मुख्य पोर्टल — ताज़ा नोटिस, रोस्टर व अधिसूचनाएँ।", "https://www.allahabadhighcourt.in/", "हाईकोर्ट पोर्टल खोलें"], ["sc", "सुप्रीम कोर्ट ऑफ इंडिया — Notices & Circulars (लाइव 2026 पोर्टल)", "माननीय सर्वोच्च न्यायालय की रजिस्ट्री द्वारा जारी सभी नवीनतम 2026 नोटिस, सर्कुलर व प्रैक्टिस डायरेक्शंस सीधे डाउनलोड करें।", "https://www.sci.gov.in/notices-and-circulars/", "SC सर्कुलर पोर्टल खोलें"], ["sc", "सुप्रीम कोर्ट — Compendium of Circulars, Guidelines & Practice Directions", "सुप्रीम कोर्ट के समस्त परिपत्रों व प्रैक्टिस डायरेक्शंस का आधिकारिक संकलन पोर्टल।", "https://www.sci.gov.in/important-links/compendium-of-circulars/", "संकलन पोर्टल खोलें"], ["sc", "सुप्रीम कोर्ट DigiSCR (100% निःशुल्क आधिकारिक जजमेंट खोज व सत्यापन)", "माननीय सर्वोच्च न्यायालय के सभी निर्णयों का आधिकारिक डिजिटल रिपोर्ट्स पोर्टल।", "https://digiscr.sci.gov.in/", "DigiSCR खोलें"], ["police", "DGP उत्तर प्रदेश पुलिस — आधिकारिक परिपत्र (2026 लाइव: BNSS 173(4) SOP, समन/वारंट, अशफाक आलम)", "डीजीपी उ.प्र. द्वारा जारी सभी ताज़ा 2026 परिपत्र सीधे डाउनलोड करें।", "https://uppolice.gov.in/pages/en/topmenu/police-units/dg-police-hqrs/en-dgp-up-circulars", "DGP सर्कुलर खोलें"], ["police", "उत्तर प्रदेश पुलिस — विभागीय परिपत्र व हिंदी आर्काइव", "डीजीपी मुख्यालय के विषय-वार सभी पुराने व नए परिपत्र एवं पुलिस हैंडबुक।", "https://uppolice.gov.in/article/en/department-circulars", "विभागीय परिपत्र खोलें"], ["police", "जिला एवं सत्र न्यायालय, मुज़फ्फरनगर — आधिकारिक पोर्टल व स्थानीय सर्कुलर", "जनपद न्यायालय मुज़फ्फरनगर व बाह्य न्यायालय जानसठ के ताज़ा सर्कुलर नोटिस, स्थानीय अवकाश व कॉज़-लिस्ट।", "https://muzaffarnagar.dcourts.gov.in/", "मुज़फ्फरनगर कोर्ट खोलें"], ["police", "मुज़फ्फरनगर कोर्ट — वाद संख्या से लाइव केस स्टेटस जाँचें", "मुज़फ्फरनगर व जानसठ न्यायालय के किसी भी मुकदमे का तुरंत लाइव स्टेटस।", "https://muzaffarnagar.dcourts.gov.in/case-status-search-by-case-number/", "केस स्टेटस खोलें"], ["revenue", "उत्तर प्रदेश राजस्व परिषद (Board of Revenue, UP) — आधिकारिक पोर्टल", "राजस्व न्यायालयों (तहसीलदार/SDM/कलेक्टर/आयुक्त) के शासनादेश व राजस्व संहिता सूचनाएँ।", "https://bor.up.nic.in/", "BOR UP पोर्टल खोलें"], ["revenue", "उ.प्र. राजस्व न्यायालय कम्प्यूटरीकृत प्रबंधन प्रणाली (VAAD UP)", "जानसठ व मुज़फ्फरनगर सहित पूरे उ.प्र. के राजस्व वादों की तारीख, आदेश व कॉज़-लिस्ट।", "https://vaad.up.nic.in/", "VAAD UP खोलें"], ["revenue", "उ.प्र. भूलेख (UP Bhulekh — ऑनलाइन खतौनी नकल)", "गाटा संख्या, खाता संख्या व नाम से उ.प्र. की रियल-टाइम खतौनी तुरंत देखें।", "https://upbhulekh.gov.in/", "UP Bhulekh खोलें"], ["revenue", "उ.प्र. भू-नक्शा (UP Bhu-Naksha — ग्राम सजरा मानचित्र)", "गाटा संख्या डालकर खेत का आधिकारिक नक्शा व पड़ोसी गाटे ऑनलाइन सत्यापित करें।", "https://upbhunaksha.gov.in/", "UP Bhu-Naksha खोलें"], ["police", "भारत सरकार CRS पोर्टल (विलंबित जन्म-मृत्यु प्रमाण-पत्र पंजीकरण)", "JMFC / SDM के धारा 13(3) आदेश के बाद डिजिटल QR जन्म प्रमाण-पत्र पंजीकरण हेतु आधिकारिक पोर्टल।", "https://dc.crsorgi.gov.in/", "CRS पोर्टल खोलें"], ["sc", "भारत सरकार IndiaCode — सभी केंद्रीय व राज्य Bare Acts पोर्टल", "भारत सरकार के विधि मंत्रालय का आधिकारिक डिजिटल अधिनियम (Bare Acts) भंडार।", "https://www.indiacode.nic.in/", "IndiaCode खोलें"]];
-const V59_CHANGELOG = [["v73.0 (वर्तमान)", "जीरो-कन्फ्यूजन 6-बटन रंग-कोडित बैकअप केंद्र सीधे Settings → बैकअप टैब में (WhatsApp संपूर्ण बैकअप • 1-टैप Drive/WA JSON फ़ाइल शेयर • 1-फ़ाइल ऑटो-ओवरराइट बैकअप • JSON डाउनलोड/रिस्टोर • बैकअप कोड कॉपी/रिस्टोर • v73 सिंगल-फ़ाइल Google Drive स्क्रिप्ट जो पुराने बैकअप हटाकर Drive कभी नहीं भरती) + 8K वेक्टर-शार्प 3D एम्बॉस्ड इंटरफ़ेस + बैटरी-सेविंग माइक्रो-एनिमेशन + रंग-कोडित Home हीरो टाइल्स व बॉटम नेव + सभी 9 थीम में परफेक्ट डार्क/लाइट कॉन्ट्रास्ट + सभी 6 कैलकुलेटरों में नवीनतम सुप्रीम कोर्ट 2024–2025 गाइडलाइंस (Kirti, Sidram, Rakesh Ranjan Shrivastava, Jamboo Bhandari, Gimpex, Mohd. Abdul Samad, Revansiddappa, Pathapati Subba Reddy, Vihaan Kumar)।"],["v72.0", "संपूर्ण वैज्ञानिक व कलात्मक UI रीडिज़ाइन: 4-टैब स्वच्छ Settings (प्रोफ़ाइल • बैकअप • थीम • टीम) व 3-टैब Chamber Tools + हल्का इटैलिक प्लेसहोल्डर बनाम गहरा बोल्ड भरा हुआ टेक्स्ट + 14 आधुनिक 2x-रेटिना कार्यकारी ग्राफ़िकल BI रिपोर्ट्स (PNG डाउनलोड सहित) + संपूर्ण WhatsApp बैकअप (अगली तिथि, पिछली अधिकतम 2 तिथियाँ, सभी क्लाइंट, फोन नंबर व कुल क्लाइंट संख्या) + 100% समान 1-क्लिक Google Drive रिस्टोर + भविष्य की गलत तारीख़ (13 जन→9 जन) फिक्स + Cases से रिमाइंडर अलग + हर केस के फ्रंट पर क्लाइंट नाम, पिछली 1–2 तारीख़ें व 1-टैप Next Date/Edit/पर्ची/खर्चा + Cash & Fees में शुद्ध आय सबसे ऊपर + दैनिक मिलान में हल्का चरण-1 बनाम मुख्य अंतिम बटन + सुंदर विज़ुअल मुज़फ्फरनगर कोर्ट कैलेंडर।"],["v70.0", "अचानक हैंग / क्लिक व टैब अटकने के सभी 7 छिपे मूल कारण जड़ से समाप्त: (1) case_docs व bare_acts पर dbGetAllKeys ज़ीरो-RAM स्कैन (PDF/फोटो ब्लॉब RAM क्रैश समाप्त), (2) syncRemindersToSW में today/hhmm ReferenceError फिक्स, (3) 60Hz deviceorientation व 3D कैनवास लूप समाप्त, (4) ntfy.sh 6-कनेक्शन ब्लॉक व 25s पोलिंग स्टॉर्म ठीक, (5) storeGet null-पॉइज़निंग सुरक्षा व IndexedDB 3s एंटी-डेडलॉक टाइमआउट, (6) शाम 6 बजे Evening Hold लेज़ी-पॉपुलेट व हमेशा-सक्रिय ✕/बैक निकास + चिप योग फिक्स, (7) ग्लोबल एंटी-फ्रीज़ एरर वॉचडॉग।"],["v69.0", "मोबाइल GPU फ्रीज़ व टैब अटकने की समस्या जड़ से समाप्त — 60fps ज़ीरो-लैग क्रिस्टल ग्लास इंजन (सभी 9 लाइट व डार्क थीम में कांच जैसा पारदर्शी चमकदार इंटरफ़ेस, बिना किसी लैग/अटकाव के) + क्रैश-प्रूफ़ 5-टैब स्विचर + सुरक्षित तिथि-वार पिछली पेशी सूची व 1-क्लिक पिछली तारीख़/संपूर्ण इतिहास।"],["v68.0", "तिथि-वार / पिछली तारीख़ पेशी सूची सेक्शन (Home, Cases व Calendar तीनों में — कोई भी पिछली तारीख़ डालते ही उस दिन के सारे मुकदमे सामने आएँगे, भले ही उनकी अगली तारीख़ अपडेट होकर आगे बढ़ चुकी हो) + आज की पेशी में ही '✔ आज अपडेट हो चुके मुकदमे' सेक्शन + किसी भी मुकदमे पर 1 क्लिक करते ही उसकी पिछली तारीख़ और पूरा तिथिवार इतिहास सीधे ऊपर दिखेगा (+ पुरानी तारीख़ें जोड़ने/एडिट करने की पूर्ण सुविधा व हर बैकअप में 100% सुरक्षित)।"],["v67.0", "खर्चा प्राप्त मोडल में एक ही स्पष्ट '✔ सेव एंड क्लोज (Save & Close)' बटन + सेव होते ही तुरंत बंद होकर हरे रंग में '✔ सेव हो गया (Saved)!' पुष्टि (refreshAllAfterMoneyMutation का छिपा null क्रैश जड़ से समाप्त) + पेशी पर्ची पेज से सभी अनावश्यक/डुप्लिकेट टैब हटाकर स्वच्छ 1-टैप इंटरफ़ेस (डिज़ाइन/फॉंट 1-टैप ड्रॉअर में सुरक्षित) + सभी 9 लाइट व डार्क थीम में क्रिस्टल लिक्विड ग्लास (कांच जैसा पारदर्शी) इंटरफ़ेस।"],["v66.0", "हर वित्तीय प्रविष्टि (फीस / खर्चा प्राप्ति / कैशबुक / आश्वासन) एडिट करते समय मुकदमे का नाम पूरी तरह एडिटेबल — सक्रिय व 🏆 डिस्पोज़्ड (Disposed) दोनों मुकदमों में लाइव द्विभाषी सर्च से तुरंत ट्रांसफर + 1 क्लिक में खर्चा प्राप्ति को मुकदमा फीस (या उल्टा) में बदलने की सुविधा + संपूर्ण खाता सर्च द्विभाषी।"],["v65.0", "हर केस के अंदर व Cases/Home हेडर पर 1-टैप '🧾 खर्चा प्राप्त' बटन + मल्टी-एंट्री मोडल (वारंट रिकॉल, हाजिरी माफी, जमानत, स्थगन आदि — एक ही दिन में अनेक केसों व अनेक मदों में तुरंत एंट्री) + शाम के दैनिक मिलान में आज के सभी मुकदमों की 1-टैप चिप रेल व '+ अन्य केस' फ्लो + अगली तारीख़ भरते समय ही वैकल्पिक खर्चा प्राप्त सेव + सभी 9 आधुनिक, अत्यंत आकर्षक व आई-कैचिंग थीम (5 ल्यूमिनस लाइट + 4 रिच OLED डार्क)।"],["v64.0", "सभी 9 थीम (5 एडिटोरियल लाइट + 4 ट्रू-मैट डार्क) का मानव-डिज़ाइन स्तर पर नया कलर रीडिज़ाइन (शून्य AI नियॉन/ऑरोरा) + डार्क मोड में दैनिक आय-व्यय मिलान सहित सभी 40+ बॉक्स का वाइट-ऑन-वाइट बग समाप्त + दैनिक आय-व्यय मिलान व अकाउंट्स में द्विभाषी (हिंदी↔English) ऑल-डेट्स लाइव क्लिकेबल केस सर्च (सोनू/Sonu — पिछली, आज की या 20 दिन बाद की हर तारीख़ का केस तुरंत मिलेगा) + किसी भी पिछली तारीख़ का डायरेक्ट डेट पिकर + 138 NI Act (143A/148/2x/Damodar Prabhu), MACT 1-टैप UP न्यूनतम वेतन व UP इकरारनामा/वसीयत स्टाम्प।"],["v63.0", "प्रतिबंधित अधिकारों की सूची सहयोगी/स्वतंत्र चैंबर से 100% समाप्त + पुराने अधिवक्ता के अधिकार अपडेट करने पर दोबारा लिंक नहीं बनेगा (5–15 सेकंड में लाइव ऑटो-अपडेट) + लैपटॉप/इंस्टॉल्ड PWA क्रैश/लॉक फिक्स + हेडर व सेशन बार में 1-टैप '↻ सिंक' बटन + बंद किए गए फीचर/टैब/कैलकुलेटर पूरी तरह अदृश्य + Bare Acts में सीधा English Bare Act (IndianKanoon) व हिंदी Bare Act (टूटे PDF व अनावश्यक नियमावली हटाए) + डार्क मोड Disposal & Results व Daily Reminders क्लिपिंग फिक्स।"],["v62.0", "3 स्क्रीनशॉट के सभी UI बग 100% समाप्त (परमिशन चेकबॉक्स साइज़ फिक्स • बटन टेक्स्ट ओवरफ़्लो फिक्स • AI चैट ओवरलैप फिक्स) + लाइव अपडेट लॉग व AI इंजन नाम (Gemini/Groq/OpenRouter) केवल मुख्य मालिक तक गोपनीय + चारों डार्क थीम का संग्रहालय-स्तरीय कलर रीडिज़ाइन + 3 कस्टम वर्कस्पेस लेआउट (Executive Bento / Classic Open / Command Desk) व Density कस्टमाइज़र + हर कैलकुलेटर व वाद-पत्र स्टूडियो में 1-क्लिक '⚡ उदाहरण भरें' व सरल हिंदी निष्कर्ष + चक्रव्यूह सीनियर एडवोकेट AI।"],["v61.0", "बैक बटन स्क्रॉल लॉक फिक्स (ठीक वहीं लौटेगा, ऊपर नहीं भागेगा) + 41-अधिकार मास्टर फीचर चेकलिस्ट (स्वतंत्र चैंबर व सहयोगी दोनों पर 100% नियंत्रण + डेमो एक्सपायरी डैशबोर्ड) + 2 नई लक्ज़री डार्क थीम (Royal Velvet Night व Emerald Noir) + लैपटॉप/डेस्कटॉप ऑप्टिमाइज़ेशन + 11-क्षेत्र प्रैक्टिस सूट अलाइनमेंट फिक्स + प्रॉसीक्यूशन बनाम अभियुक्त स्थगन व हाजिरी माफी (जानसठ। नियम सहित) + मुस्लिम विधि (फराइज़: औल/रद्द/3 लाइनें) उत्तराधिकार कैलकुलेटर + 65 ओवररूल जजमेंट चेकर व इंटरनेट ऑटो-अपडेट स्विच + 100% कार्यशील वेरीफाइड Bare Act व सर्कुलर लिंक + 2026 (दिस.)/2027/2028+ ऑटो कैलेंडर + 25 दीवानी व 22 राजस्व वाद।"],["v60.0", "20-प्रकार दीवानी वाद + 18-प्रकार राजस्व वाद + पूरा लाइफसाइकिल (WS/आपत्ति/स्कैन उत्तर + ऑटो केस लिस्ट में जोड़ें) + केवल फ़ौजदारी केसों में सटीक HAJRI MAAFI (317 CrPC/355 BNSS) 1-टैप मुलजिम क्लिक PDF स्टूडियो + सिविल/क्रिमिनल अपील-रिविज़न मियाद व पश्चिम उ.प्र. धारा 5 देरी माफी अर्जी + हर केस के भीतर Maintenance (144/125) व MACT Arrear Tracker + PDF स्टेटमेंट + सभी 15 MACT सुप्रीम कोर्ट जजमेंट्स की विस्तृत (!) व्याख्या।"],["v59.0 (वर्तमान)", "मुकदमों के पूरे नाम (0% कटौती) + 13-प्रकार CPC दीवानी वाद स्टूडियो + 10-प्रकार UPRC राजस्व वाद स्टूडियो + JMFC/SDM विलंबित जन्म प्रमाण-पत्र + UPRC 2006 व HSA 1956 उत्तराधिकार हिस्सा कैलकुलेटर + 45+ वेरीफाइड जजमेंट ओवररूल चेकर + आधिकारिक कोर्ट/राजस्व/DGP सर्कुलर हब + 1-क्लिक लाइव अपडेट सिंक।"], ["v58.0", "2 आधुनिक आई-कम्फ़र्ट डार्क थीम (Midnight Obsidian व Chambers Slate), डेट-वाइज़ केस कलर फिक्स, ऊपर रिमाइंडर्स डेस्क, स्पष्ट बॉर्डर टैब बॉक्स, 6-माह ग्राफ़िकल आय-व्यय व नए केस तुलनात्मक रिपोर्ट, मुज़फ्फरनगर सत्र न्यायालय 2026–2027 कैलेंडर, 100% संपूर्ण बैकअप/रिस्टोर, 65B/63(4) BSA + लाइव SHA-256 Hash जनरेटर।"], ["v57.0", "स्वतंत्र चैंबरों को अपने जूनियर/मुंशी (26 अधिकार) बनाने की शक्ति, प्रमुख अधिवक्ता की API Keys का स्वतः कार्य करना, स्वतंत्र चैंबर की स्टैट्स गोपनीयता, उ.प्र. मानक 3 कच्चा बीघा = 0.2050 हेक्टेयर, GitHub ऑटो-अपडेट।"], ["v56.0", "8-आकार बैनामा प्लॉट शेप (हीरोन विधि + फुट-इंच), MACT संपूर्ण क्लेम वाद-पत्र जनरेटर, 11-क्षेत्र प्रैक्टिस सूट (डिफ़ॉल्ट बेल, NDPS, CPC, POCSO, CPA 2019, ग्रेच्युटी, EC Act, HMA, DV Act) व 60+ वेरीफाइड (!) लिंक।"]];
+const V59_CHANGELOG = [["v74.0 (वर्तमान)", "अल्ट्रा-लाइट 8K जीवंत बैकग्राउंड एनिमेशन (ल्यूमिनस ऑर्ब्स + क्रिस्टल सिल्क बीम्स + 8K माइक्रो-ग्रिड — बिना किसी GPU ब्लर के हल्के से हल्के फोन पर 60fps व कम बैटरी में) + बिल्कुल नया वैज्ञानिक होम कमांड कॉकपिट व 4-टैब होम वर्कस्पेस (शून्य लंबी स्क्रॉलिंग) + समर्पित 6वाँ बॉटम टैब 👨‍👩‍👧 परिवार न्यायालय (जानसठ / उ.प्र. हेतु 16 संपूर्ण फैमिली कोर्ट वाद व जवाबदावा, स्वतः धारा 13 FCA अधिवक्ता अनुमति अर्जी, Rajnesh v. Neha Enclosure I व II शपथ-पत्र, धारा 14 HMA 1-वर्ष गार्ड, स्पष्ट .......... [यहाँ तथ्य लिखें] मार्गदर्शन, शून्य-से-शिखर प्रैक्टिस गाइड व 12-बिंदु दाखिला चेकलिस्ट)।"],["v73.0", "जीरो-कन्फ्यूजन 6-बटन रंग-कोडित बैकअप केंद्र सीधे Settings → बैकअप टैब में (WhatsApp संपूर्ण बैकअप • 1-टैप Drive/WA JSON फ़ाइल शेयर • 1-फ़ाइल ऑटो-ओवरराइट बैकअप • JSON डाउनलोड/रिस्टोर • बैकअप कोड कॉपी/रिस्टोर • v73 सिंगल-फ़ाइल Google Drive स्क्रिप्ट जो पुराने बैकअप हटाकर Drive कभी नहीं भरती) + 8K वेक्टर-शार्प 3D एम्बॉस्ड इंटरफ़ेस + बैटरी-सेविंग माइक्रो-एनिमेशन + रंग-कोडित Home हीरो टाइल्स व बॉटम नेव + सभी 9 थीम में परफेक्ट डार्क/लाइट कॉन्ट्रास्ट + सभी 6 कैलकुलेटरों में नवीनतम सुप्रीम कोर्ट 2024–2025 गाइडलाइंस (Kirti, Sidram, Rakesh Ranjan Shrivastava, Jamboo Bhandari, Gimpex, Mohd. Abdul Samad, Revansiddappa, Pathapati Subba Reddy, Vihaan Kumar)।"],["v72.0", "संपूर्ण वैज्ञानिक व कलात्मक UI रीडिज़ाइन: 4-टैब स्वच्छ Settings (प्रोफ़ाइल • बैकअप • थीम • टीम) व 3-टैब Chamber Tools + हल्का इटैलिक प्लेसहोल्डर बनाम गहरा बोल्ड भरा हुआ टेक्स्ट + 14 आधुनिक 2x-रेटिना कार्यकारी ग्राफ़िकल BI रिपोर्ट्स (PNG डाउनलोड सहित) + संपूर्ण WhatsApp बैकअप (अगली तिथि, पिछली अधिकतम 2 तिथियाँ, सभी क्लाइंट, फोन नंबर व कुल क्लाइंट संख्या) + 100% समान 1-क्लिक Google Drive रिस्टोर + भविष्य की गलत तारीख़ (13 जन→9 जन) फिक्स + Cases से रिमाइंडर अलग + हर केस के फ्रंट पर क्लाइंट नाम, पिछली 1–2 तारीख़ें व 1-टैप Next Date/Edit/पर्ची/खर्चा + Cash & Fees में शुद्ध आय सबसे ऊपर + दैनिक मिलान में हल्का चरण-1 बनाम मुख्य अंतिम बटन + सुंदर विज़ुअल मुज़फ्फरनगर कोर्ट कैलेंडर।"],["v70.0", "अचानक हैंग / क्लिक व टैब अटकने के सभी 7 छिपे मूल कारण जड़ से समाप्त: (1) case_docs व bare_acts पर dbGetAllKeys ज़ीरो-RAM स्कैन (PDF/फोटो ब्लॉब RAM क्रैश समाप्त), (2) syncRemindersToSW में today/hhmm ReferenceError फिक्स, (3) 60Hz deviceorientation व 3D कैनवास लूप समाप्त, (4) ntfy.sh 6-कनेक्शन ब्लॉक व 25s पोलिंग स्टॉर्म ठीक, (5) storeGet null-पॉइज़निंग सुरक्षा व IndexedDB 3s एंटी-डेडलॉक टाइमआउट, (6) शाम 6 बजे Evening Hold लेज़ी-पॉपुलेट व हमेशा-सक्रिय ✕/बैक निकास + चिप योग फिक्स, (7) ग्लोबल एंटी-फ्रीज़ एरर वॉचडॉग।"],["v69.0", "मोबाइल GPU फ्रीज़ व टैब अटकने की समस्या जड़ से समाप्त — 60fps ज़ीरो-लैग क्रिस्टल ग्लास इंजन (सभी 9 लाइट व डार्क थीम में कांच जैसा पारदर्शी चमकदार इंटरफ़ेस, बिना किसी लैग/अटकाव के) + क्रैश-प्रूफ़ 5-टैब स्विचर + सुरक्षित तिथि-वार पिछली पेशी सूची व 1-क्लिक पिछली तारीख़/संपूर्ण इतिहास।"],["v68.0", "तिथि-वार / पिछली तारीख़ पेशी सूची सेक्शन (Home, Cases व Calendar तीनों में — कोई भी पिछली तारीख़ डालते ही उस दिन के सारे मुकदमे सामने आएँगे, भले ही उनकी अगली तारीख़ अपडेट होकर आगे बढ़ चुकी हो) + आज की पेशी में ही '✔ आज अपडेट हो चुके मुकदमे' सेक्शन + किसी भी मुकदमे पर 1 क्लिक करते ही उसकी पिछली तारीख़ और पूरा तिथिवार इतिहास सीधे ऊपर दिखेगा (+ पुरानी तारीख़ें जोड़ने/एडिट करने की पूर्ण सुविधा व हर बैकअप में 100% सुरक्षित)।"],["v67.0", "खर्चा प्राप्त मोडल में एक ही स्पष्ट '✔ सेव एंड क्लोज (Save & Close)' बटन + सेव होते ही तुरंत बंद होकर हरे रंग में '✔ सेव हो गया (Saved)!' पुष्टि (refreshAllAfterMoneyMutation का छिपा null क्रैश जड़ से समाप्त) + पेशी पर्ची पेज से सभी अनावश्यक/डुप्लिकेट टैब हटाकर स्वच्छ 1-टैप इंटरफ़ेस (डिज़ाइन/फॉंट 1-टैप ड्रॉअर में सुरक्षित) + सभी 9 लाइट व डार्क थीम में क्रिस्टल लिक्विड ग्लास (कांच जैसा पारदर्शी) इंटरफ़ेस।"],["v66.0", "हर वित्तीय प्रविष्टि (फीस / खर्चा प्राप्ति / कैशबुक / आश्वासन) एडिट करते समय मुकदमे का नाम पूरी तरह एडिटेबल — सक्रिय व 🏆 डिस्पोज़्ड (Disposed) दोनों मुकदमों में लाइव द्विभाषी सर्च से तुरंत ट्रांसफर + 1 क्लिक में खर्चा प्राप्ति को मुकदमा फीस (या उल्टा) में बदलने की सुविधा + संपूर्ण खाता सर्च द्विभाषी।"],["v65.0", "हर केस के अंदर व Cases/Home हेडर पर 1-टैप '🧾 खर्चा प्राप्त' बटन + मल्टी-एंट्री मोडल (वारंट रिकॉल, हाजिरी माफी, जमानत, स्थगन आदि — एक ही दिन में अनेक केसों व अनेक मदों में तुरंत एंट्री) + शाम के दैनिक मिलान में आज के सभी मुकदमों की 1-टैप चिप रेल व '+ अन्य केस' फ्लो + अगली तारीख़ भरते समय ही वैकल्पिक खर्चा प्राप्त सेव + सभी 9 आधुनिक, अत्यंत आकर्षक व आई-कैचिंग थीम (5 ल्यूमिनस लाइट + 4 रिच OLED डार्क)।"],["v64.0", "सभी 9 थीम (5 एडिटोरियल लाइट + 4 ट्रू-मैट डार्क) का मानव-डिज़ाइन स्तर पर नया कलर रीडिज़ाइन (शून्य AI नियॉन/ऑरोरा) + डार्क मोड में दैनिक आय-व्यय मिलान सहित सभी 40+ बॉक्स का वाइट-ऑन-वाइट बग समाप्त + दैनिक आय-व्यय मिलान व अकाउंट्स में द्विभाषी (हिंदी↔English) ऑल-डेट्स लाइव क्लिकेबल केस सर्च (सोनू/Sonu — पिछली, आज की या 20 दिन बाद की हर तारीख़ का केस तुरंत मिलेगा) + किसी भी पिछली तारीख़ का डायरेक्ट डेट पिकर + 138 NI Act (143A/148/2x/Damodar Prabhu), MACT 1-टैप UP न्यूनतम वेतन व UP इकरारनामा/वसीयत स्टाम्प।"],["v63.0", "प्रतिबंधित अधिकारों की सूची सहयोगी/स्वतंत्र चैंबर से 100% समाप्त + पुराने अधिवक्ता के अधिकार अपडेट करने पर दोबारा लिंक नहीं बनेगा (5–15 सेकंड में लाइव ऑटो-अपडेट) + लैपटॉप/इंस्टॉल्ड PWA क्रैश/लॉक फिक्स + हेडर व सेशन बार में 1-टैप '↻ सिंक' बटन + बंद किए गए फीचर/टैब/कैलकुलेटर पूरी तरह अदृश्य + Bare Acts में सीधा English Bare Act (IndianKanoon) व हिंदी Bare Act (टूटे PDF व अनावश्यक नियमावली हटाए) + डार्क मोड Disposal & Results व Daily Reminders क्लिपिंग फिक्स।"],["v62.0", "3 स्क्रीनशॉट के सभी UI बग 100% समाप्त (परमिशन चेकबॉक्स साइज़ फिक्स • बटन टेक्स्ट ओवरफ़्लो फिक्स • AI चैट ओवरलैप फिक्स) + लाइव अपडेट लॉग व AI इंजन नाम (Gemini/Groq/OpenRouter) केवल मुख्य मालिक तक गोपनीय + चारों डार्क थीम का संग्रहालय-स्तरीय कलर रीडिज़ाइन + 3 कस्टम वर्कस्पेस लेआउट (Executive Bento / Classic Open / Command Desk) व Density कस्टमाइज़र + हर कैलकुलेटर व वाद-पत्र स्टूडियो में 1-क्लिक '⚡ उदाहरण भरें' व सरल हिंदी निष्कर्ष + चक्रव्यूह सीनियर एडवोकेट AI।"],["v61.0", "बैक बटन स्क्रॉल लॉक फिक्स (ठीक वहीं लौटेगा, ऊपर नहीं भागेगा) + 41-अधिकार मास्टर फीचर चेकलिस्ट (स्वतंत्र चैंबर व सहयोगी दोनों पर 100% नियंत्रण + डेमो एक्सपायरी डैशबोर्ड) + 2 नई लक्ज़री डार्क थीम (Royal Velvet Night व Emerald Noir) + लैपटॉप/डेस्कटॉप ऑप्टिमाइज़ेशन + 11-क्षेत्र प्रैक्टिस सूट अलाइनमेंट फिक्स + प्रॉसीक्यूशन बनाम अभियुक्त स्थगन व हाजिरी माफी (जानसठ। नियम सहित) + मुस्लिम विधि (फराइज़: औल/रद्द/3 लाइनें) उत्तराधिकार कैलकुलेटर + 65 ओवररूल जजमेंट चेकर व इंटरनेट ऑटो-अपडेट स्विच + 100% कार्यशील वेरीफाइड Bare Act व सर्कुलर लिंक + 2026 (दिस.)/2027/2028+ ऑटो कैलेंडर + 25 दीवानी व 22 राजस्व वाद।"],["v60.0", "20-प्रकार दीवानी वाद + 18-प्रकार राजस्व वाद + पूरा लाइफसाइकिल (WS/आपत्ति/स्कैन उत्तर + ऑटो केस लिस्ट में जोड़ें) + केवल फ़ौजदारी केसों में सटीक HAJRI MAAFI (317 CrPC/355 BNSS) 1-टैप मुलजिम क्लिक PDF स्टूडियो + सिविल/क्रिमिनल अपील-रिविज़न मियाद व पश्चिम उ.प्र. धारा 5 देरी माफी अर्जी + हर केस के भीतर Maintenance (144/125) व MACT Arrear Tracker + PDF स्टेटमेंट + सभी 15 MACT सुप्रीम कोर्ट जजमेंट्स की विस्तृत (!) व्याख्या।"],["v59.0 (वर्तमान)", "मुकदमों के पूरे नाम (0% कटौती) + 13-प्रकार CPC दीवानी वाद स्टूडियो + 10-प्रकार UPRC राजस्व वाद स्टूडियो + JMFC/SDM विलंबित जन्म प्रमाण-पत्र + UPRC 2006 व HSA 1956 उत्तराधिकार हिस्सा कैलकुलेटर + 45+ वेरीफाइड जजमेंट ओवररूल चेकर + आधिकारिक कोर्ट/राजस्व/DGP सर्कुलर हब + 1-क्लिक लाइव अपडेट सिंक।"], ["v58.0", "2 आधुनिक आई-कम्फ़र्ट डार्क थीम (Midnight Obsidian व Chambers Slate), डेट-वाइज़ केस कलर फिक्स, ऊपर रिमाइंडर्स डेस्क, स्पष्ट बॉर्डर टैब बॉक्स, 6-माह ग्राफ़िकल आय-व्यय व नए केस तुलनात्मक रिपोर्ट, मुज़फ्फरनगर सत्र न्यायालय 2026–2027 कैलेंडर, 100% संपूर्ण बैकअप/रिस्टोर, 65B/63(4) BSA + लाइव SHA-256 Hash जनरेटर।"], ["v57.0", "स्वतंत्र चैंबरों को अपने जूनियर/मुंशी (26 अधिकार) बनाने की शक्ति, प्रमुख अधिवक्ता की API Keys का स्वतः कार्य करना, स्वतंत्र चैंबर की स्टैट्स गोपनीयता, उ.प्र. मानक 3 कच्चा बीघा = 0.2050 हेक्टेयर, GitHub ऑटो-अपडेट।"], ["v56.0", "8-आकार बैनामा प्लॉट शेप (हीरोन विधि + फुट-इंच), MACT संपूर्ण क्लेम वाद-पत्र जनरेटर, 11-क्षेत्र प्रैक्टिस सूट (डिफ़ॉल्ट बेल, NDPS, CPC, POCSO, CPA 2019, ग्रेच्युटी, EC Act, HMA, DV Act) व 60+ वेरीफाइड (!) लिंक।"]];
 
 Object.assign(FEATURE_HELP_HINDI, {
   rs_mandatory_parties: {
@@ -24315,6 +24318,485 @@ function restoreFromBackupCode() {
   }
 }
 
+
+// ============================================================================
+// 39. v74 SCIENTIFIC 4-TAB HOME WORKSPACE & COMPLETE FAMILY COURT (परिवार न्यायालय) STUDIO
+// ============================================================================
+
+function switchHomeWorkspaceTab(pane) {
+  hapticTap(7);
+  const p = ['cases', 'reminders', 'tools', 'health'].includes(pane) ? pane : 'cases';
+  const map = { cases: 'hwsTabCasesBtn', reminders: 'hwsTabRemBtn', tools: 'hwsTabToolsBtn', health: 'hwsTabHealthBtn' };
+  Object.entries(map).forEach(([k, bId]) => {
+    document.getElementById(bId)?.classList.toggle('active', k === p);
+    document.getElementById('homeWsPane-' + k)?.classList.toggle('active', k === p);
+  });
+  if (p === 'reminders' && typeof renderTopRemindersDesk === 'function') renderTopRemindersDesk();
+}
+
+let _fcActiveOutTab = 'main';
+
+function switchFamilyCourtSubTab(sub) {
+  hapticTap(7);
+  const s = ['draft', 'affidavit', 'guide', 'checklist'].includes(sub) ? sub : 'draft';
+  const btnMap = { draft: 'fcSubDraftBtn', affidavit: 'fcSubAffBtn', guide: 'fcSubGuideBtn', checklist: 'fcSubCheckBtn' };
+  Object.entries(btnMap).forEach(([k, bId]) => {
+    document.getElementById(bId)?.classList.toggle('active', k === s);
+    document.getElementById('fcPane-' + k)?.classList.toggle('active', k === s);
+  });
+  if (s === 'draft') renderFamilyCourtDraft();
+  if (s === 'affidavit') renderStandaloneRajneshAffidavit();
+}
+
+function switchFamilyOutTab(tab) {
+  hapticTap(7);
+  _fcActiveOutTab = ['main', 'sec13', 'rajnesh', 'all'].includes(tab) ? tab : 'main';
+  const bMap = { main: 'fcOutBtnMain', sec13: 'fcOutBtnSec13', rajnesh: 'fcOutBtnRaj', all: 'fcOutBtnAll' };
+  Object.entries(bMap).forEach(([k, bId]) => document.getElementById(bId)?.classList.toggle('active', k === _fcActiveOutTab));
+  renderFamilyCourtDraft();
+}
+
+function onFamilySuitTypeChange() {
+  renderFamilyCourtDraft();
+}
+
+function updateFcChecklistProgress() {
+  const all = document.querySelectorAll('.fc-pre-chk');
+  const done = Array.from(all).filter(c => c.checked).length;
+  const pill = document.getElementById('fcChkProgressPill');
+  if (pill) {
+    pill.textContent = `${done} / ${all.length} पूर्ण`;
+    pill.className = 'pill-tag ' + (done === all.length ? 'saved' : '');
+  }
+}
+
+function fillFamilyCourtSample() {
+  hapticTap(10);
+  setValSafe('fcCourtName', 'न्यायालय श्रीमान प्रधान न्यायाधीश, परिवार न्यायालय, जानसठ, जनपद मुज़फ्फरनगर (उ.प्र.)।');
+  setValSafe('fcPetName', 'श्रीमती पूजा देवी (उम्र 28 वर्ष) पत्नी श्री रोहित कुमार पुत्री श्री रामपाल सिंह');
+  setValSafe('fcPetAddr', 'मोहल्ला कानूनगोयान, कस्बा व थाना जानसठ, जनपद मुज़फ्फरनगर (उ.प्र.)');
+  setValSafe('fcRespName', 'श्री रोहित कुमार (उम्र 31 वर्ष) पुत्र श्री सुरेश कुमार');
+  setValSafe('fcRespAddr', 'मोहल्ला नई मंडी, थाना नई मंडी, जनपद मुज़फ्फरनगर (उ.प्र.)');
+  setValSafe('fcMarDate', '2022-02-14');
+  setValSafe('fcMarPlace', 'कस्बा जानसठ, जनपद मुज़फ्फरनगर (हिंदू वैदिक रीति से)');
+  setValSafe('fcSepDate', '2024-06-10');
+  setValSafe('fcChildren', '1 अवयस्क पुत्र आरव (उम्र 3 वर्ष, वर्तमान में माता याची की अभिरक्षा में)');
+  setValSafe('fcClaimAmt', '15000');
+  setValSafe('fcRespIncome', 'निजी कंपनी प्रबंधक एवं 12 बीघा कृषि भूमि — अनुमानित मासिक आय ₹65,000/-');
+  setValSafe('fcCustomFacts', '');
+  renderFamilyCourtDraft();
+  showToast('✔ जानसठ परिवार न्यायालय सैंपल विवरण भर गया — नीचे संपूर्ण अनुपालन पैकेट देखें!', true);
+}
+
+function _buildFcSec13AndFahristText(f) {
+  const adv = getActiveAdvName(), firm = getActiveFirmHi(), addr = getActiveChamberAddrHi(), dt = niceDate(todayStr(0));
+  return `====================================================================
+भाग-B (अनिवार्य): धारा 13 परिवार न्यायालय अधिनियम, 1984 (UP Family Courts Rules, 2006)
+             अधिवक्ता द्वारा पैरवी की अनुमति हेतु प्रार्थना-पत्र
+====================================================================
+${f.court}
+
+वाद संख्या: _________ / ${new Date().getFullYear()}
+${f.petName}   ...... याची / प्रार्थी
+                    बनाम
+${f.respName}  ...... विपक्षी / प्रतिवादी
+
+विषय: धारा 13 परिवार न्यायालय अधिनियम, 1984 एवं उत्तर प्रदेश परिवार न्यायालय नियमावली, 2006 के अंतर्गत अधिवक्ता (Legal Practitioner) नियुक्त कर पैरवी करने की अनुमति हेतु प्रार्थना-पत्र।
+
+महोदय,
+याची / प्रार्थी सादर निवेदन करता है / करती है:-
+1. यह कि याची ने उपरोक्त पारिवारिक वाद माननीय न्यायालय के समक्ष प्रस्तुत किया है जिसमें हिंदू विवाह अधिनियम / दंड प्रक्रिया / भरण-पोषण / संरक्षकता से संबंधित जटिल विधिक एवं तथ्यात्मक प्रश्न अंतर्ग्रस्त हैं।
+2. यह कि याची को विधि एवं न्यायालयी प्रक्रिया का व्यावहारिक ज्ञान नहीं है तथा वह स्वयं अपना पक्ष प्रभावी ढंग से रखने, साक्ष्य प्रस्तुत करने एवं जिरह करने में असमर्थ है।
+3. यह कि न्याय के व्यापक हित में याची को अपने पक्ष की पैरवी हेतु ${adv} (${firm}) को अधिवक्ता के रूप में नियुक्त करने की अनुमति प्रदान किया जाना अत्यंत आवश्यक है।
+
+प्रार्थना: अतः माननीय न्यायालय से विनम्र प्रार्थना है कि धारा 13 परिवार न्यायालय अधिनियम, 1984 के अंतर्गत याची को ${adv}, अधिवक्ता के माध्यम से पैरवी करने की अनुमति प्रदान करने की कृपा करें।
+
+दिनांक: ${dt}
+प्रार्थी / याची: _________________________ (${f.petName})
+
+--------------------------------------------------------------------
+                 वकालतनामा (VAKALATNAMA — परिवार न्यायालय)
+        [उ.प्र. अधिवक्ता कल्याण निधि टिकट ₹______ संलग्न करें]
+--------------------------------------------------------------------
+मैं अधोहस्ताक्षरी ${f.petName} माननीय न्यायालय की धारा 13 FCA अनुमति के अधीन ${adv} (${firm}, ${addr}) को उपरोक्त वाद में अपनी ओर से पैरवी करने हेतु अधिवक्ता नियुक्त करता हूँ / करती हूँ।
+हस्ताक्षर याची: ___________________   स्वीकार किया: ${adv}, अधिवक्ता
+
+--------------------------------------------------------------------
+   फहरिस्त कागजात (LIST OF DOCUMENTS — Order 7 Rule 14 CPC व UP FC Rules)
+--------------------------------------------------------------------
+1. विवाह निमंत्रण पत्र (Wedding Card) एवं विवाह फोटोग्राफ प्रति .......... [यहाँ संलग्न कर टिक करें]
+2. याची का आधार कार्ड / निवास प्रमाण-पत्र (अधिकारिता पुष्टि हेतु) .......... [यहाँ प्रति लगाएँ]
+3. संतान का जन्म प्रमाण-पत्र / स्कूल फीस रसीद (यदि लागू हो) .......... [यहाँ प्रति लगाएँ]
+4. विपक्षी की आय / वेतन / खतौनी / बैंक विवरण प्रति (यदि उपलब्ध हो) .......... [यहाँ प्रति लगाएँ]
+5. पूर्व पुलिस शिकायत / महिला थाना / मध्यस्थता रिपोर्ट (यदि कोई हो) .......... [यहाँ दिनांक व विवरण लिखें]
+6. Rajnesh v. Neha (2021) 2 SCC 324 अनिवार्य आय-संपत्ति शपथ-पत्र (Enclosure I/II) .......... [संलग्न]
+7. तलबाना (Process Fee) व प्रतिवादी हेतु याचिका की प्रमाणित अतिरिक्त प्रतिलिपि .......... [संलग्न]`;
+}
+
+function _buildFcRajneshText(encType, side, name, edu, incExp, assets, fCourt, fTitle) {
+  const isRural = (encType === 'enc2');
+  const dt = niceDate(todayStr(0));
+  const titleLine = isRural
+    ? 'ENCLOSURE II — ग्रामीण / कृषक पक्षकार हेतु संपत्ति एवं देयता शपथ-पत्र'
+    : 'ENCLOSURE I — संपत्ति एवं देयता प्रकटीकरण शपथ-पत्र (Affidavit of Assets & Liabilities)';
+  return `====================================================================
+ माननीय सर्वोच्च न्यायालय द्वारा अनिवार्य शपथ-पत्र — Rajnesh v. Neha (2021) 2 SCC 324
+ (${titleLine})
+====================================================================
+${fCourt}
+वाद संख्या: _________ / ${new Date().getFullYear()}   |   शीर्षक: ${fTitle}
+
+मैं ${name} (${side === 'husband' ? 'पति / विपक्षी' : 'पत्नी / याची'}) सशपथ बयान करता हूँ / करती हूँ:-
+
+[क] व्यक्तिगत विवरण (Personal Information):
+1. नाम, आयु एवं वर्तमान निवास पता: ${name} — .......... [यहाँ पूरा वर्तमान पता व पिनकोड लिखें]
+2. विवाह तिथि एवं अलग रहने की तिथि: .......... [यहाँ सटीक विवाह तिथि व अलग होने की तिथि लिखें]
+3. शैक्षिक व व्यावसायिक योग्यता: ${edu}
+4. वर्तमान रोजगार / व्यवसाय / पदनाम: .......... [यहाँ कंपनी/विभाग का नाम, या "बेरोज़गार / गृहिणी" लिखें]
+
+[ख] आश्रितों एवं संतान का विवरण (Details of Dependents & Children):
+5. बच्चों के नाम, आयु, स्कूल व मासिक शिक्षा व्यय: .......... [यहाँ प्रत्येक बच्चे का नाम, कक्षा व स्कूल फीस ₹ लिखें]
+6. अन्य आश्रित (वृद्ध माता-पिता आदि): .......... [यहाँ आश्रित माता-पिता की आयु व स्वास्थ्य स्थिति लिखें]
+
+[ग] आय एवं आवश्यक मासिक व्यय (Income & Monthly Expenditure):
+7. कुल मासिक आय व मासिक व्यय सार: ${incExp}
+8. पिछले 3 वर्षों का आयकर रिटर्न (ITR) / फॉर्म-16 / वेतन पर्ची: .......... [यहाँ पिछले 3 वर्ष की ITR आय लिखें या "आयकर सीमा से नीचे / लागू नहीं" लिखें]
+9. विस्तृत मासिक घरेलू व्यय (किराया, राशन, बिजली, दवाई, यातायात): .......... [यहाँ मद-वार मासिक खर्च ₹ में लिखें]
+
+[घ] चल एवं अचल संपत्ति तथा बैंक खाते (Assets, Bank Accounts & Liabilities):
+10. सभी बैंक खाते (पिछले 3 वर्षों का स्टेटमेंट संलग्न): ${assets}
+11. अचल संपत्ति (मकान / प्लॉट / दुकान / पैतृक हिस्सा): .......... [यहाँ संपत्ति का स्थान व अनुमानित मूल्य लिखें या "कोई नहीं" लिखें]
+${isRural ? '11A. कृषि भूमि (खतौनी विवरण — ग्राम, खाता सं., गाटा सं., रकबा हेक्टेयर/कच्चा बीघा एवं वार्षिक फसल आय): .......... [यहाँ खतौनी से गाटा सं., रकबा व पशुधन/ट्रैक्टर विवरण लिखें]\n' : ''}12. वाहन, बीमा पॉलिसी (LIC), FD, शेयर व आभूषण / स्त्रीधन: .......... [यहाँ वाहन नं., निवेश या स्त्रीधन का विवरण लिखें]
+13. वर्तमान ऋण / EMI / देयताएँ (Loans & Liabilities): .......... [यहाँ बैंक ऋण व मासिक किश्त ₹ लिखें या "कोई नहीं" लिखें]
+
+[ङ] अन्य लंबित पारिवारिक / भरण-पोषण मुकदमे (Overlapping Proceedings — Rajnesh v. Neha पैरा 61):
+14. क्या किसी अन्य न्यायालय में HMA 24, DV Act या 144 BNSS / 125 CrPC का आदेश या वाद लंबित है?: .......... [यहाँ केस सं., कोर्ट व मिलने वाली राशि लिखें या "कोई अन्य भरण-पोषण आदेश पारित नहीं है" लिखें]
+
+सत्यापन (Verification):
+मैं शपथकर्ता सत्यापित करता हूँ / करती हूँ कि उपरोक्त पैरा 1 से 14 तक के समस्त तथ्य मेरे निजी ज्ञान से सत्य हैं; कोई तथ्य छिपाया नहीं गया है। असत्य कथन पाए जाने पर धारा 229/236 BNS (193/199 IPC) एवं धारा 379 BNSS (340 CrPC) के अधीन विधिक कार्यवाही का उत्तरदायी रहूँगा / रहूँगी।
+
+दिनांक: ${dt}
+शपथकर्ता हस्ताक्षर: _________________________ (${name})
+[नोटरी / ओथ कमिश्नर द्वारा प्रमाणित कराएँ]`;
+}
+
+function renderFamilyCourtDraft() {
+  const box = document.getElementById('fcDraftPaperBox'); if (!box) return;
+  const stype = document.getElementById('fcSuitType')?.value || 'hma_9';
+  const court = (document.getElementById('fcCourtName')?.value || '').trim() || 'न्यायालय श्रीमान प्रधान न्यायाधीश, परिवार न्यायालय, जानसठ, जनपद मुज़फ्फरनगर (उ.प्र.)।';
+  const petName = (document.getElementById('fcPetName')?.value || '').trim() || '.......... [यहाँ याची/वादी का पूरा नाम, उम्र व पिता का नाम लिखें]';
+  const petAddr = (document.getElementById('fcPetAddr')?.value || '').trim() || '.......... [यहाँ याची का पूरा वर्तमान पता, थाना व मोबाइल नंबर लिखें]';
+  const respName = (document.getElementById('fcRespName')?.value || '').trim() || '.......... [यहाँ विपक्षी/प्रतिवादी का पूरा नाम, उम्र व पिता का नाम लिखें]';
+  const respAddr = (document.getElementById('fcRespAddr')?.value || '').trim() || '.......... [यहाँ विपक्षी का पूरा पता व थाना लिखें]';
+  const marIso = document.getElementById('fcMarDate')?.value || '';
+  const marDate = marIso ? niceDate(marIso) : '.......... [यहाँ सटीक विवाह तिथि लिखें]';
+  const marPlace = (document.getElementById('fcMarPlace')?.value || '').trim() || '.......... [यहाँ विवाह स्थान व रीति-रिवाज लिखें]';
+  const sepIso = document.getElementById('fcSepDate')?.value || '';
+  const sepDate = sepIso ? niceDate(sepIso) : '.......... [यहाँ अलग रहने की सटीक तिथि लिखें]';
+  const children = (document.getElementById('fcChildren')?.value || '').trim() || '.......... [यहाँ संतान का नाम, जन्मतिथि व किसकी अभिरक्षा में हैं — या "कोई संतान नहीं" लिखें]';
+  const claimAmt = Number(document.getElementById('fcClaimAmt')?.value || 0);
+  const amtTxt = claimAmt > 0 ? `₹${claimAmt.toLocaleString('en-IN')}/-` : '₹.......... [यहाँ वांछित राशि लिखें]/-';
+  const respInc = (document.getElementById('fcRespIncome')?.value || '').trim() || '.......... [यहाँ विपक्षी का पद/व्यवसाय, मासिक आय ₹, कृषि भूमि व मकान विवरण लिखें]';
+  const customFacts = (document.getElementById('fcCustomFacts')?.value || '').trim();
+  const adv = getActiveAdvName(), dt = niceDate(todayStr(0)), yr = new Date().getFullYear();
+
+  // ---- LIVE STATUTORY GATEKEEPER CHECKS ----
+  const todayIso = todayStr(0);
+  const marDays = marIso ? daysBetween(marIso, todayIso) : 400;
+  const sepDays = sepIso ? daysBetween(sepIso, todayIso) : 400;
+  const needsSec14Warn = (stype === 'hma_13_cruelty' || stype === 'hma_13b_mutual') && marIso && marDays < 365;
+  const needsDesertWarn = (stype === 'hma_13_cruelty' && sepIso && sepDays < 730);
+  const needsMutualSepWarn = (stype === 'hma_13b_mutual' && sepIso && sepDays < 365);
+  const needsRajnesh = ['hma_24','hma_25','bnss_144_maint','bnss_146_alter','hama_18_20','hma_13_cruelty','fc_ws_counter'].includes(stype);
+
+  const compBox = document.getElementById('fcComplianceGateBox');
+  if (compBox) {
+    compBox.innerHTML = [
+      `<span class="fc-comp-pill">✔ धारा 13 FCA अनुमति अर्जी संलग्न</span>`,
+      `<span class="fc-comp-pill">✔ धारा 19 HMA / 145 BNSS अधिकारिता</span>`,
+      `<span class="fc-comp-pill">✔ धारा 9 FCA मध्यस्थता अनुपालन</span>`,
+      `<span class="fc-comp-pill">✔ O.6 R.15(4) + Sec. 20(2) शपथ-पत्र</span>`,
+      needsRajnesh ? `<span class="fc-comp-pill">✔ Rajnesh v. Neha (SC) शपथ-पत्र शामिल</span>` : '',
+      needsSec14Warn ? `<span class="fc-comp-pill warn">⚠ धारा 14 HMA: विवाह < 1 वर्ष (छूट अर्जी जुड़ी!)</span>` : `<span class="fc-comp-pill">✔ धारा 14 HMA अवधि सुरक्षित</span>`
+    ].filter(Boolean).join('');
+  }
+
+  const warnBox = document.getElementById('fcStatutoryWarnBox');
+  if (warnBox) {
+    const warns = [];
+    if (needsSec14Warn) warns.push(`<b>⚠ धारा 14 HMA 1-वर्षीय वैधानिक बाधा (विवाह को केवल ${marDays} दिन हुए हैं):</b> बिना 1 वर्ष पूर्ण हुए सामान्य तलाक पोषणीय नहीं है — इसलिए ड्राफ्ट के नीचे <b>धारा 14 परंतुक (Exceptional Hardship / Depravity) अनुमति प्रार्थना-पत्र</b> अपने आप जोड़ दिया गया है।`);
+    if (needsMutualSepWarn) warns.push(`<b>⚠ धारा 13B(1) HMA चेतावनी:</b> आपसी सहमति से तलाक के लिए कम से कम <b>1 वर्ष (365 दिन) से अलग रहना</b> अनिवार्य है (अभी ${sepDays} दिन हुए हैं)।`);
+    if (needsDesertWarn) warns.push(`<b>💡 अभित्यजन (Sec. 13(1)(ib)) नोट:</b> अभित्यजन आधार हेतु लगातार <b>2 वर्ष</b> अलग रहना आवश्यक है (अभी ${sepDays} दिन हुए हैं — अतः वर्तमान में मुख्य आधार <b>क्रूरता — Sec. 13(1)(ia)</b> पर बल दें)।`);
+    warnBox.innerHTML = warns.length ? `<div class="alert-box alert-red" style="font-size:0.79rem; margin-bottom:9px;">${warns.join('<br>')}</div>` : '';
+  }
+
+  // ---- BUILD MAIN PETITION FOR EACH OF THE 16 FAMILY COURT SUIT TYPES ----
+  const f = { court, petName, petAddr, respName, respAddr, marDate, marPlace, sepDate, children, amtTxt, respInc };
+  let heading = '', mainBody = '', prayer = '', citations = '';
+
+  if (stype === 'hma_9') {
+    heading = `याचिका अंतर्गत धारा 9 हिंदू विवाह अधिनियम, 1955\n(दांपत्य अधिकारों की पुनर्स्थापना — Restitution of Conjugal Rights)`;
+    mainBody = `1. यह कि याची एवं विपक्षी का वैध हिंदू विवाह दिनांक ${marDate} को स्थान ${marPlace} में हिंदू वैदिक रीति-रिवाजों (सप्तपदी सहित) से संपन्न हुआ था। विवाह के समय दोनों पक्ष पूर्णतः स्वस्थचित्त, वयस्क एवं हिंदू धर्मावलंबी थे।
+2. यह कि विवाह के उपरांत दोनों पक्ष पति-पत्नी के रूप में .......... [यहाँ अंतिम सहवास का पूरा पता लिखें] में साथ रहे तथा इस विवाह से संतान विवरण: ${children}।
+3. यह कि दिनांक ${sepDate} को विपक्षी ने बिना किसी युक्तियुक्त कारण (Without Reasonable Excuse) के याची के सहवास से स्वयं को अलग कर लिया। ${customFacts || '.......... [यहाँ सटीक तथ्य लिखें: विपक्षी किस कारण व किसके बहकावे में मायके/अन्यत्र गए, किस-किस तारीख को याची ने बुलाने व पंचायत/सुलह का प्रयास किया]'}।
+4. यह कि याची आज भी विपक्षी को पूर्ण सम्मान व सुरक्षा के साथ अपने साथ रखने और दांपत्य कर्तव्यों का पालन करने हेतु पूर्णतः तत्पर एवं इच्छुक है।
+5. यह कि माननीय न्यायालय के अधिकारिता क्षेत्र (धारा 19 HMA) में विवाह संपन्न हुआ / पक्षकार अंतिम बार साथ रहे / विपक्षी अथवा याची निवास करते हैं, अतः माननीय न्यायालय को वाद सुनने की पूर्ण अधिकारिता प्राप्त है।
+6. यह कि धारा 23(1)(c) HMA के अनुपालन में यह याचिका किसी दुरभिसंधि (Collusion) या अनुचित विलंब से प्रस्तुत नहीं की गई है तथा इससे पूर्व दोनों पक्षों के मध्य कोई अन्य वैवाहिक वाद निर्णीत नहीं हुआ है।
+7. यह कि धारा 9 परिवार न्यायालय अधिनियम, 1984 के अंतर्गत याची माननीय न्यायालय के मध्यस्थता केंद्र में सुलह-वार्ता हेतु पूर्णतः सहमत है।`;
+    prayer = `अतः माननीय न्यायालय से विनम्र प्रार्थना है कि विपक्षी के विरुद्ध धारा 9 हिंदू विवाह अधिनियम, 1955 के अंतर्गत दांपत्य अधिकारों की पुनर्स्थापना (Restitution of Conjugal Rights) की डिक्री पारित करने की कृपा करें।`;
+    citations = `प्रमुख नज़ीरें: Saroj Rani v. Sudarshan Kumar Chadha (AIR 1984 SC 1562) | Sec. 9 & 19 HMA | Sec. 9 & 13 Family Courts Act, 1984`;
+  } else if (stype === 'hma_13_cruelty') {
+    heading = `याचिका अंतर्गत धारा 13(1)(ia) एवं 13(1)(ib) हिंदू विवाह अधिनियम, 1955\n(विवाह-विच्छेद / Divorce — क्रूरता एवं अभित्यजन आधार पर)`;
+    mainBody = `1. यह कि याची एवं विपक्षी का विवाह दिनांक ${marDate} को ${marPlace} में हिंदू वैदिक रीति से संपन्न हुआ। संतान विवरण: ${children}।
+2. यह कि विवाह के कुछ समय पश्चात ही विपक्षी का व्यवहार याची के प्रति अत्यंत क्रूर, अपमानजनक एवं अमानवीय हो गया। माननीय सर्वोच्च न्यायालय द्वारा Samar Ghosh v. Jaya Ghosh (2007) 4 SCC 511 में प्रतिपादित मानसिक व शारीरिक क्रूरता के समस्त तत्व विपक्षी के कृत्यों से पूर्णतः प्रमाणित होते हैं।
+3. क्रूरता की विशिष्ट घटनाएँ (Specific Instances of Cruelty — Order 6 Rule 4 CPC अनिवार्य):
+   (क) .......... [यहाँ पहली प्रमुख घटना की सटीक तारीख, स्थान व क्रूर व्यवहार/मारपीट/गाली-गलौज/दहेज प्रताड़ना का विवरण लिखें]
+   (ख) .......... [यहाँ दूसरी प्रमुख घटना की तारीख, मानसिक उत्पीड़न, झूठे आरोप या घर से निकालने का तथ्य लिखें]
+   (ग) ${customFacts || '.......... [यहाँ पुलिस शिकायत/मेडिकल रिपोर्ट/गवाहों के नाम व पंचायत प्रयास का विवरण लिखें]'}
+4. अभित्यजन (Desertion — Sec. 13(1)(ib) — Bipin Chandra SC 1957): यह कि विपक्षी दिनांक ${sepDate} से बिना किसी उचित कारण के याची को स्थायी रूप से त्यागने की नीयत (Animus Deserendi) से अलग रह रहे हैं।
+5. यह कि याची ने विपक्षी की क्रूरता को कभी क्षमा (Condone — Sec. 23(1)(b)) नहीं किया है। अब दोनों का साथ रहना याची के जीवन, स्वास्थ्य एवं मानसिक शांति के लिए पूर्णतः असुरक्षित हो चुका है।
+6. यह कि धारा 23(1)(c) HMA अनुसार कोई दुरभिसंधि (Collusion) नहीं है तथा धारा 19 HMA अनुसार माननीय न्यायालय को पूर्ण क्षेत्रीय अधिकारिता प्राप्त है।`;
+    prayer = `अतः प्रार्थना है कि याची एवं विपक्षी के मध्य दिनांक ${marDate} को संपन्न विवाह को धारा 13(1)(ia)/(ib) हिंदू विवाह अधिनियम के अंतर्गत विघटित (Dissolve by Decree of Divorce) करने की कृपा करें।`;
+    citations = `प्रमुख नज़ीरें: Samar Ghosh v. Jaya Ghosh (2007) 4 SCC 511 | Naveen Kohli v. Neelu Kohli (2006) 4 SCC 558 | Bipin Chandra (AIR 1957 SC 176)`;
+    if (needsSec14Warn) {
+      prayer += `\n\n--------------------------------------------------------------------\nसंलग्न अनिवार्य अर्जी: धारा 14 परंतुक (Proviso) HMA 1955 — 1 वर्ष से पूर्व तलाक दाखिल करने की विशेष अनुमति प्रार्थना-पत्र\n--------------------------------------------------------------------\nमहोदय, यद्यपि विवाह दिनांक ${marDate} को 1 वर्ष पूर्ण नहीं हुआ है, किंतु विपक्षी द्वारा कारित असाधारण कठिनाई (Exceptional Hardship) एवं घोर दुराचार (Exceptional Depravity) — .......... [यहाँ असाधारण क्रूरता/खतरे के विशिष्ट तथ्य लिखें] — के कारण 1 वर्ष प्रतीक्षा करना याची के जीवन हेतु घातक है। अतः धारा 14 परंतुक के तहत याचिका प्रस्तुत करने की अनुमति दी जाए।`;
+    }
+  } else if (stype === 'hma_13b_mutual') {
+    heading = `संयुक्त याचिका अंतर्गत धारा 13B(1) एवं 13B(2) हिंदू विवाह अधिनियम, 1955\n(आपसी सहमति से विवाह-विच्छेद — 1st Motion + Amardeep Singh 6-माह माफी अर्जी + समझौता विलेख)`;
+    mainBody = `प्रथम याची (पति/पत्नी): ${petName}, पता: ${petAddr}
+द्वितीय याची (पत्नी/पति): ${respName}, पता: ${respAddr}
+
+1. यह कि दोनों याचियों का वैध हिंदू विवाह दिनांक ${marDate} को ${marPlace} में संपन्न हुआ था। संतान विवरण: ${children}।
+2. यह कि वैचारिक एवं स्वभावगत गंभीर मतभेदों के कारण दोनों याची दिनांक ${sepDate} से (1 वर्ष से अधिक अवधि से) पूर्णतः अलग-अलग निवास कर रहे हैं तथा इस अवधि में उनके मध्य कोई दांपत्य सहवास नहीं हुआ है।
+3. यह कि परिवारजनों एवं संभ्रांत व्यक्तियों के समस्त सुलह प्रयास पूर्णतः विफल हो चुके हैं और दोनों याचियों ने पूर्ण स्वतंत्र इच्छा से बिना किसी दबाव, छल या बल के (धारा 23(1)(bb) HMA) आपसी सहमति से विवाह विघटित करने का निर्णय लिया है।
+4. संपूर्ण समझौता शर्तें (Full & Final Settlement Terms):
+   (क) स्थायी निर्वाह-व्यय (Permanent Alimony): कुल एकमुश्त राशि ${amtTxt} तय हुई है, जिसका भुगतान .......... [यहाँ किश्तों/डीडी/बैंक चेक संख्या व 1st Motion तथा 2nd Motion पर देय राशि का विवरण लिखें] के अनुसार किया जाएगा।
+   (ख) स्त्रीधन व सामान वापसी: समस्त स्त्रीधन, आभूषण व उपहार .......... [यहाँ वापसी की तिथि व प्राप्ति पुष्टि लिखें]।
+   (ग) संतान अभिरक्षा व मुलाकात: .......... [यहाँ संतान किसके पास रहेगी व मिलने के दिन/अधिकार लिखें या "कोई संतान नहीं"]।
+   (घ) अन्य लंबित मुकदमों की समाप्ति: .......... [यहाँ 498A/85 BNS, 144 BNSS, DV Act आदि के केस नं. व वापसी की शर्त लिखें या "कोई अन्य केस लंबित नहीं"]।
+5. यह कि धारा 19 HMA अनुसार माननीय न्यायालय को पूर्ण अधिकारिता है एवं कोई दुरभिसंधि (Sec. 23(1)(c)) नहीं है।`;
+    prayer = `अतः दोनों याची संयुक्त प्रार्थना करते हैं कि धारा 13B HMA के अंतर्गत दोनों का विवाह आपसी सहमति से विघटित (Decree of Divorce by Mutual Consent) करने की कृपा करें।
+
+====================================================================
+संलग्न अर्जी: धारा 13B(2) HMA की 6 माह प्रतीक्षा अवधि (Cooling-Off Period) माफी हेतु प्रार्थना-पत्र
+(माननीय सुप्रीम कोर्ट — Amardeep Singh v. Harveen Kaur, (2017) 8 SCC 746 एवं Shilpa Sailesh SC 2023)
+====================================================================
+महोदय,
+1. यह कि दोनों याची दिनांक ${sepDate} से (18 माह से अधिक अवधि से) अलग रह रहे हैं तथा मध्यस्थता व सुलह के समस्त प्रयास विफल हो चुके हैं।
+2. यह कि स्थायी भरण-पोषण (${amtTxt}), स्त्रीधन व अभिरक्षा संबंधी सभी विवाद पूर्णतः निस्तारित हो चुके हैं।
+3. यह कि Amardeep Singh v. Harveen Kaur (2017) 8 SCC 746 में माननीय सर्वोच्च न्यायालय ने 6 माह की अवधि को निर्देशात्मक (Directory) घोषित किया है तथा प्रतीक्षा अवधि बढ़ाने से दोनों याचियों की पीड़ा ही बढ़ेगी।
+प्रार्थना: धारा 13B(2) की 6 माह प्रतीक्षा अवधि माफ कर द्वितीय प्रस्ताव (Second Motion) शीघ्र दर्ज करने की कृपा करें।`;
+    citations = `प्रमुख नज़ीरें: Amardeep Singh v. Harveen Kaur (2017) 8 SCC 746 | Shilpa Sailesh (2023) 14 SCC 231`;
+  } else if (stype === 'hma_11_12') {
+    heading = `याचिका अंतर्गत धारा 11 एवं धारा 12 हिंदू विवाह अधिनियम, 1955\n(शून्य / शून्यकरणीय विवाह की घोषणा — Decree of Nullity / Annulment)`;
+    mainBody = `1. यह कि दिनांक ${marDate} को ${marPlace} में याची एवं विपक्षी का विवाह समारोह संपन्न हुआ।
+2. यह कि उक्त विवाह धारा 11 / 12 HMA के अंतर्गत प्रारंभ से ही शून्य (Void) अथवा शून्यकरणीय (Voidable) है क्योंकि: ${customFacts || '.......... [यहाँ सटीक वैधानिक आधार लिखें: (क) पूर्व जीवित पति/पत्नी — Sec. 5(i), या (ख) नपुंसकता/विवाह संपन्न न होना — Sec. 12(1)(a), या (ग) मानसिक अस्वस्थता — Sec. 12(1)(b), या (घ) तात्विक तथ्य छिपाकर छल/बल से सहमति — Sec. 12(1)(c), या (ङ) विवाह पूर्व अन्य व्यक्ति से गर्भधारण — Sec. 12(1)(d)]'}।
+3. परिसीमा अनुपालन (Sec. 12(2) HMA — अत्यंत अनिवार्य!): यह कि याची को उक्त छल / तथ्य की प्रथम जानकारी दिनांक .......... [यहाँ जानकारी मिलने की सटीक तिथि लिखें] को हुई है, उसके पश्चात याची विपक्षी के साथ स्वेच्छा से पति-पत्नी के रूप में नहीं रहा है तथा यह याचिका जानकारी के 1 वर्ष के भीतर प्रस्तुत की जा रही है।
+4. यह कि धारा 19 HMA अनुसार माननीय न्यायालय को अधिकारिता प्राप्त है एवं धारा 23(1)(c) अनुसार कोई दुरभिसंधि नहीं है।`;
+    prayer = `अतः प्रार्थना है कि दिनांक ${marDate} के विवाह को धारा 11 / 12 हिंदू विवाह अधिनियम के अंतर्गत शून्य (Null & Void / Annulled) घोषित करने की डिक्री पारित करें।`;
+    citations = `धारा 5, 11, 12(1) एवं कठोर 1-वर्षीय परिसीमा धारा 12(2) HMA 1955`;
+  } else if (stype === 'hma_10') {
+    heading = `याचिका अंतर्गत धारा 10 हिंदू विवाह अधिनियम, 1955\n(न्यायिक पृथक्करण — Judicial Separation)`;
+    mainBody = `1. यह कि याची एवं विपक्षी का विवाह दिनांक ${marDate} को ${marPlace} में संपन्न हुआ। संतान: ${children}।
+2. यह कि विपक्षी द्वारा याची के साथ की गई क्रूरता / परित्याग के कारण: ${customFacts || '.......... [यहाँ क्रूरता या अन्य धारा 13(1) के आधारों की तारीख व विवरण लिखें]'} याची के लिए विपक्षी के साथ सहवास करना असंभव हो गया है।
+3. यह कि धारा 10 HMA के अंतर्गत याची विवाह-बंधन समाप्त किए बिना न्यायिक पृथक्करण की डिक्री चाहता है ताकि पक्षकारों को आत्ममंथन का अवसर मिल सके।`;
+    prayer = `अतः धारा 10 HMA के अंतर्गत न्यायिक पृथक्करण की डिक्री पारित करने की कृपा करें।`;
+    citations = `धारा 10, 19, 23 HMA 1955 (नोट: धारा 10 डिक्री के 1 वर्ष बाद सहवास न होने पर धारा 13(1A)(i) में तलाक का अधिकार मिलता है।)`;
+  } else if (stype === 'hma_24') {
+    heading = `प्रार्थना-पत्र अंतर्गत धारा 24 हिंदू विवाह अधिनियम, 1955\n(वादकालीन भरण-पोषण एवं मुकदमा व्यय — Pendente Lite Maintenance & Litigation Expenses)`;
+    mainBody = `मूल वाद संख्या: _________ / ${yr}   (अंतर्गत धारा 9 / 13 HMA में संलग्न)
+1. यह कि उपरोक्त मूल पारिवारिक वाद माननीय न्यायालय में विचाराधीन है।
+2. यह कि प्रार्थी के पास अपने एवं संतान (${children}) के भरण-पोषण तथा मुकदमे की पैरवी हेतु कोई स्वतंत्र आय का स्रोत नहीं है। .......... [यहाँ प्रार्थी की वर्तमान आर्थिक स्थिति व आश्रितता लिखें]।
+3. यह कि विपक्षी की आय व संपत्ति स्थिति: ${respInc}। विपक्षी भरण-पोषण देने में पूर्णतः सक्षम हैं।
+4. यह कि माननीय सर्वोच्च न्यायालय के Rajnesh v. Neha (2021) 2 SCC 324 निर्णय के पूर्ण अनुपालन में प्रार्थी अपना संपत्ति एवं देयता शपथ-पत्र (Enclosure I/II) इसके साथ संलग्न कर रहा है / रही है।`;
+    prayer = `अतः धारा 24 HMA के अंतर्गत विपक्षी को आदेशित किया जाए कि वह वाद दाखिल करने की तिथि से ${amtTxt} प्रति माह वादकालीन भरण-पोषण तथा ₹25,000/- एकमुश्त मुकदमा व्यय प्रार्थी को अदा करे।`;
+    citations = `Rajnesh v. Neha (2021) 2 SCC 324 | Kalyan Dey Chowdhury (2017) 14 SCC 200 (25% आय मानक) | Sec. 24 HMA (60-दिन निस्तारण)`;
+  } else if (stype === 'hma_25') {
+    heading = `प्रार्थना-पत्र अंतर्गत धारा 25 हिंदू विवाह अधिनियम, 1955\n(स्थायी निर्वाह-व्यय एवं भरण-पोषण — Permanent Alimony & Maintenance)`;
+    mainBody = `1. यह कि याची एवं विपक्षी का विवाह दिनांक ${marDate} को संपन्न हुआ था। संतान विवरण: ${children}।
+2. यह कि याची के पास जीवन-यापन हेतु कोई पर्याप्त स्वतंत्र आय या संपत्ति नहीं है जबकि विपक्षी का जीवन-स्तर व आय: ${respInc}।
+3. यह कि ${customFacts || '.......... [यहाँ विपक्षी की अचल संपत्ति, व्यवसाय, जीवन-स्तर व याची के भविष्य की आवश्यकताओं का विवरण लिखें]'}।
+4. यह कि Rajnesh v. Neha (2021) 2 SCC 324 एवं Kalyan Dey Chowdhury (2017) 14 SCC 200 के अनुसार पत्नी व संतान को पति के समान जीवन-स्तर हेतु स्थायी निर्वाह-व्यय पाने का पूर्ण विधिक अधिकार है।`;
+    prayer = `अतः धारा 25 HMA के अंतर्गत विपक्षी को ${amtTxt} (एकमुश्त अथवा मासिक) स्थायी निर्वाह-व्यय अदा करने एवं आवश्यकतानुसार विपक्षी की अचल संपत्ति पर प्रभार (Charge) सृजित करने का आदेश पारित करें।`;
+    citations = `Rajnesh v. Neha (2021) 2 SCC 324 | Kalyan Dey Chowdhury (2017) 14 SCC 200 | Sec. 25 HMA`;
+  } else if (stype === 'custody_gwa') {
+    heading = `याचिका अंतर्गत धारा 7 एवं 25 संरक्षक एवं प्रतिपाल्य अधिनियम, 1890 सहपठित धारा 6 हिंदू अप्राप्तवयता और संरक्षकता अधिनियम, 1956 एवं धारा 26 HMA\n(अवयस्क संतान अभिरक्षा, संरक्षकता एवं मुलाकात अधिकार — Child Custody & Visitation)`;
+    mainBody = `1. यह कि याची एवं विपक्षी का विवाह दिनांक ${marDate} को संपन्न हुआ तथा इस विवाह से अवयस्क संतान: ${children}।
+2. यह कि वर्तमान में अवयस्क संतान का सामान्य निवास स्थान (Ordinary Residence — Sec. 9 GWA क्षेत्रीय अधिकारिता): .......... [यहाँ वह पता लिखें जहाँ अवयस्क बालक सामान्यतः निवास करता है] है, जो माननीय न्यायालय के अधिकारिता क्षेत्र में है।
+3. यह कि अवयस्क बालक के शारीरिक, मानसिक, शैक्षणिक एवं नैतिक सर्वोत्तम कल्याण (Paramount Welfare of the Child — Gaurav Nagpal v. Sumedha Nagpal (2009) 1 SCC 42) हेतु: ${customFacts || '.......... [यहाँ तथ्य लिखें: वर्तमान में बच्चा किसके पास है, कब व कैसे अलग किया गया, स्कूल/शिक्षा व देखभाल हेतु याची क्यों सर्वोत्तम है]'}।
+4. यह कि यदि बालक की आयु 5 वर्ष से कम है तो धारा 6(a) HMGA एवं Roxann Sharma v. Arun Sharma (2015) 8 SCC 318 के अनुसार उसकी अभिरक्षा सामान्यतः माता के पास रहनी चाहिए; तथा गैर-अभिरक्षा माता-पिता को नियमित साप्ताहिक मुलाकात एवं वीडियो कॉल (Visitation Rights — Yashita Sahu SC 2020) का अधिकार है।`;
+    prayer = `अतः प्रार्थना है कि अवयस्क संतान (${children}) की स्थायी एवं अंतरिम अभिरक्षा (अथवा प्रत्येक रविवार/अवकाश पर नियमित मुलाकात एवं वीडियो कॉल अधिकार) याची को प्रदान करने का आदेश पारित करें।`;
+    citations = `Gaurav Nagpal (2009) 1 SCC 42 | Roxann Sharma (2015) 8 SCC 318 | Yashita Sahu (2020) 3 SCC 67`;
+  } else if (stype === 'hma_27_stridhan') {
+    heading = `प्रार्थना-पत्र अंतर्गत धारा 27 हिंदू विवाह अधिनियम, 1955 एवं धारा 7(1)(c) परिवार न्यायालय अधिनियम\n(स्त्रीधन एवं विवाह में प्राप्त संयुक्त संपत्ति की वापसी हेतु)`;
+    mainBody = `1. यह कि याची एवं विपक्षी के विवाह दिनांक ${marDate} के अवसर पर याची के माता-पिता, रिश्तेदारों एवं ससुराल पक्ष द्वारा स्वर्ण-चांदी आभूषण, नकद, फर्नीचर, इलेक्ट्रॉनिक्स व वस्त्र (स्त्रीधन) उपहार में दिए गए थे।
+2. स्त्रीधन व संयुक्त संपत्ति की विस्तृत सूची (अनुसूची 'अ'):
+   (क) स्वर्ण आभूषण (वजन व विवरण): .......... [यहाँ मंगलसूत्र, हार, कंगन, अंगूठी आदि का ग्राम व अनुमानित मूल्य लिखें]
+   (ख) वाहन / घरेलू सामान / नकद: .......... [यहाँ प्रत्येक वस्तु, बिल/रसीद तिथि व कुल मूल्य ${amtTxt} लिखें]
+3. यह कि उक्त समस्त स्त्रीधन वर्तमान में विपक्षी के कब्ज़े व अभिरक्षा में है। माननीय सर्वोच्च न्यायालय के Rashmi Kumar v. Mahesh Kumar Bhada (1997) 2 SCC 397 एवं Pratibha Rani (1985) 2 SCC 370 के अनुसार स्त्रीधन पर पत्नी का पूर्ण व अनन्य स्वामित्व है तथा पति केवल न्यासी (Trustee) है।`;
+    prayer = `अतः विपक्षी को आदेशित किया जाए कि वह अनुसूची 'अ' का समस्त स्त्रीधन व संयुक्त संपत्ति (अथवा उसका वर्तमान बाजार मूल्य ${amtTxt}) याची को वापस सौंपे।`;
+    citations = `Rashmi Kumar (1997) 2 SCC 397 | Pratibha Rani (1985) 2 SCC 370 | Balkrishna Ramchandra Kadam (1997) 7 SCC 500`;
+  } else if (stype === 'bnss_144_maint') {
+    heading = `याचिका अंतर्गत धारा 144 भारतीय नागरिक सुरक्षा संहिता, 2023 (पूर्व धारा 125 CrPC)\nसहपठित धारा 144(2) BNSS (60-दिवसीय अंतरिम भरण-पोषण प्रार्थना सहित)`;
+    mainBody = `1. यह कि याची संख्या 1 विपक्षी की विधिक विवाहिता पत्नी है (विवाह दिनांक ${marDate}, स्थान ${marPlace}) तथा संतान विवरण: ${children}।
+2. यह कि विपक्षी द्वारा प्रताड़ित कर घर से निकाले जाने के कारण याची दिनांक ${sepDate} से अपने मायके/अन्यत्र निवास करने को विवश है। ${customFacts || '.......... [यहाँ विपक्षी द्वारा की गई उपेक्षा (Neglect), भरण-पोषण से इनकार (Refusal) तथा याची के अलग रहने के पर्याप्त कारणों का विवरण लिखें]'}।
+3. यह कि याची के पास अपना व अवयस्क संतान का भरण-पोषण करने का कोई साधन नहीं है (Unable to maintain herself), जबकि विपक्षी की आय व संसाधन: ${respInc} — विपक्षी पर्याप्त साधन-संपन्न होते हुए भी जानबूझकर भरण-पोषण की उपेक्षा कर रहे हैं।
+4. यह कि धारा 145 BNSS (पूर्व 126 CrPC) अनुसार याची वर्तमान में ${petAddr} (माननीय न्यायालय के क्षेत्राधिकार) में निवास कर रही है, अतः माननीय न्यायालय को पूर्ण अधिकारिता है।
+5. यह कि माननीय सुप्रीम कोर्ट के Rajnesh v. Neha (2021) 2 SCC 324 (तथा मुस्लिम तलाकशुदा महिला मामलों में Mohd. Abdul Samad v. State of Telangana 2024 SC) के पूर्ण अनुपालन में संपत्ति एवं देयता शपथ-पत्र (Enclosure I/II) संलग्न है।`;
+    prayer = `अतः प्रार्थना है कि:-
+(अ) धारा 144(1) BNSS के अंतर्गत विपक्षी को आदेशित किया जाए कि वह आवेदन दाखिल करने की तिथि (Rajnesh v. Neha SC) से ${amtTxt} प्रति माह भरण-पोषण याची एवं संतान को अदा करे।
+(ब) धारा 144(2) BNSS के अंतर्गत 60 दिवस के भीतर अंतरिम भरण-पोषण एवं वाद व्यय दिलाने का आदेश पारित करने की कृपा करें।`;
+    citations = `Rajnesh v. Neha (2021) 2 SCC 324 | Mohd. Abdul Samad (2024 SC) | Kalyan Dey Chowdhury (2017) 14 SCC 200`;
+  } else if (stype === 'bnss_144_3_exec') {
+    heading = `निष्पादन / वसूली प्रार्थना-पत्र अंतर्गत धारा 144(3) एवं धारा 147 BNSS (पूर्व धारा 125(3) व 128 CrPC)\n(भरण-पोषण बकाया वसूली एवं रिकवरी / गिरफ्तारी वारंट हेतु)`;
+    mainBody = `मूल वाद संख्या: _________ / ____   |   आदेश दिनांक: .......... [यहाँ भरण-पोषण आदेश की तिथि लिखें]
+1. यह कि माननीय न्यायालय ने आदेश दिनांक .......... [आदेश तिथि] द्वारा विपक्षी को प्रति माह भरण-पोषण अदा करने का आदेश दिया था।
+2. यह कि विपक्षी ने बिना किसी पर्याप्त कारण के उक्त आदेश का पालन नहीं किया है तथा दिनांक .......... [बकाया प्रारंभ तिथि] से दिनांक ${dt} तक कुल बकाया धनराशि ${amtTxt} (पूर्व भुगतान घटाकर — विस्तृत गणना तालिका संलग्न) विपक्षी पर देय है।
+3. परिसीमा अनुपालन (1-वर्षीय नियम व Poongodi SC 2013): यह कि अंतिम 12 माह का बकाया पूर्णतः धारा 144(3) की 1-वर्षीय परिसीमा के भीतर है (तथा अवयस्क संतान हेतु Poongodi v. Thangavel (2013) 10 SCC 618 के अनुसार संपूर्ण बकाया वसूली योग्य है)।`;
+    prayer = `अतः धारा 144(3) व 147 BNSS के अंतर्गत विपक्षी के विरुद्ध कुल बकाया ${amtTxt} की वसूली हेतु संपत्ति कुर्की वारंट (Recovery Warrant — Sec. 461 BNSS) तथा अदायगी न करने पर गिरफ्तारी वारंट व कारावास आदेश जारी करने की कृपा करें।`;
+    citations = `Poongodi v. Thangavel (2013) 10 SCC 618 | Shahada Khatoon (1999) 5 SCC 672 | Sec. 144(3) & 147 BNSS`;
+  } else if (stype === 'bnss_146_alter') {
+    heading = `प्रार्थना-पत्र अंतर्गत धारा 146 भारतीय नागरिक सुरक्षा संहिता, 2023 (पूर्व धारा 127 CrPC)\n(भरण-पोषण राशि में परिवर्तन / वृद्धि / निरस्तीकरण हेतु)`;
+    mainBody = `मूल वाद संख्या: _________ / ____   |   पूर्व भरण-पोषण आदेश दिनांक: .......... [तिथि व पूर्व तय मासिक राशि लिखें]
+1. यह कि पूर्व आदेश पारित होने के पश्चात परिस्थितियों में अत्यंत महत्वपूर्ण परिवर्तन (Change in Circumstances) हो गया है:-
+   (क) .......... [यहाँ बढ़ती महंगाई, बच्चों की उच्च कक्षा/स्कूल फीस, चिकित्सा व्यय या विपक्षी के वेतन वृद्धि/पदोन्नति (या निरस्तीकरण हेतु पत्नी के पुनर्विवाह/रोजगार) के विशिष्ट तथ्य लिखें]
+   (ख) विपक्षी की वर्तमान बढ़ी हुई आय: ${respInc}।`;
+    prayer = `अतः धारा 146 BNSS के अंतर्गत पूर्व भरण-पोषण राशि को संशोधित कर आवेदन तिथि से ${amtTxt} प्रति माह करने (अथवा नियमानुसार संशोधित/निरस्त करने) का आदेश पारित करें।`;
+    citations = `धारा 146 BNSS (127 CrPC) | Sau Suman Narayan Niphade (SC) | Rajnesh v. Neha (2021) 2 SCC 324`;
+  } else if (stype === 'hama_18_20') {
+    heading = `सिविल वाद अंतर्गत धारा 18 / 19 / 20 हिंदू दत्तक तथा भरण-पोषण अधिनियम, 1956 (HAMA)\nसहपठित धारा 7(1)(f) परिवार न्यायालय अधिनियम, 1984`;
+    mainBody = `1. यह कि वादी एवं प्रतिवादी हिंदू धर्मावलंबी हैं तथा वादी प्रतिवादी की .......... [यहाँ संबंध लिखें: विवाहिता पत्नी (Sec. 18) / विधवा पुत्रवधू जिसके पास सास-ससुर के पास पैतृक संपत्ति है (Sec. 19) / वृद्ध माता-पिता या अविवाहित पुत्री (Sec. 20)] है।
+2. यह कि वादी के अलग रहने व भरण-पोषण मांगने का वैधानिक आधार: ${customFacts || '.......... [यहाँ धारा 18(2) के आधार — अभित्यजन, क्रूरता, दूसरी पत्नी/रखैल या विधवा पुत्रवधू/वृद्ध माता-पिता के भरण-पोषण का सटीक तथ्य लिखें]'}।
+3. यह कि प्रतिवादी की आय व पैतृक संपत्ति: ${respInc}। धारा 23 HAMA के अंतर्गत जीवन-स्तर व आवश्यकताओं के अनुरूप ${amtTxt} प्रति माह न्यायसंगत है।
+4. यह कि Rajnesh v. Neha (SC 2021) के अनुपालन में आय-संपत्ति शपथ-पत्र संलग्न है।`;
+    prayer = `अतः धारा 18/19/20 HAMA के अंतर्गत वादी के पक्ष में ${amtTxt} प्रति माह भरण-पोषण की डिक्री पारित करें तथा धारा 27 HAMA अनुसार प्रतिवादी की अचल संपत्ति पर प्रभार (Charge) सृजित करें।`;
+    citations = `Sec. 18, 19, 20, 23, 27 HAMA 1956 | Rajnesh v. Neha (2021) 2 SCC 324`;
+  } else if (stype === 'sma_divorce') {
+    heading = `याचिका अंतर्गत धारा 22 / 27 / 28 विशेष विवाह अधिनियम, 1954 (Special Marriage Act)\n(कोर्ट मैरिज — दांपत्य पुनर्स्थापना / तलाक / आपसी सहमति तलाक)`;
+    mainBody = `1. यह कि याची एवं विपक्षी का विवाह विशेष विवाह अधिनियम, 1954 के अंतर्गत दिनांक ${marDate} को विवाह अधिकारी ${marPlace} के समक्ष पंजीकृत हुआ (पंजीकरण प्रमाण-पत्र संलग्न)।
+2. यह कि संतान विवरण: ${children} तथा दोनों पक्ष दिनांक ${sepDate} से अलग रह रहे हैं।
+3. मुख्य तथ्य व आधार: ${customFacts || '.......... [यहाँ धारा 22 RCR या धारा 27 क्रूरता/अभित्यजन या धारा 28 आपसी सहमति के विशिष्ट तथ्य व दिनांक लिखें]'}।
+4. यह कि धारा 29 SMA (1-वर्ष अवधि) एवं धारा 31 SMA (क्षेत्रीय अधिकारिता) की समस्त शर्तें पूर्ण हैं तथा कोई दुरभिसंधि (Sec. 34 SMA) नहीं है।`;
+    prayer = `अतः विशेष विवाह अधिनियम, 1954 की धारा 22 / 27 / 28 के अंतर्गत वांछित डिक्री पारित करने की कृपा करें।`;
+    citations = `Sec. 22, 27, 28, 29, 31, 34 Special Marriage Act, 1954 | Sec. 7 & 13 FCA`;
+  } else if (stype === 'muslim_dmma') {
+    heading = `वाद-पत्र अंतर्गत धारा 2 मुस्लिम विवाह विघटन अधिनियम, 1939 (DMMA) एवं धारा 7(1)(b)–(d) परिवार न्यायालय अधिनियम, 1984\n(मुस्लिम विवाह विघटन / खुला / महर व इद्दत अधिकार)`;
+    mainBody = `1. यह कि वादिनी एवं प्रतिवादी मुस्लिम धर्मावलंबी हैं जिनका वैध निकाह दिनांक ${marDate} को स्थान ${marPlace} में महर राशि ${amtTxt} (मुअज्जल / गैर-मुअज्जल) पर संपन्न हुआ (निकाहनामा संलग्न)।
+2. यह कि संतान विवरण: ${children} तथा पक्षकार दिनांक ${sepDate} से अलग रह रहे हैं।
+3. धारा 2 DMMA, 1939 के वैधानिक आधार: ${customFacts || '.......... [यहाँ लागू आधार लिखें: (i) पति 4 वर्ष से लापता, (ii) 2 वर्ष से भरण-पोषण न देना — Sec. 2(ii), (iii) 7+ वर्ष कारावास, (iv) 3 वर्ष से दांपत्य दायित्व विफल, (v) नपुंसकता, (vi) क्रूरता / मारपीट / संपत्ति हड़पना — Sec. 2(viii), अथवा खुला/महर भुगतान का विवरण]'}।
+4. यह कि माननीय सर्वोच्च न्यायालय के Mohd. Abdul Samad (2024 SC) व Danial Latifi (2001) 7 SCC 740 अनुसार मुस्लिम महिला को महर, इद्दत व धारा 144 BNSS भरण-पोषण के पूर्ण विधिक अधिकार प्राप्त हैं।`;
+    prayer = `अतः धारा 2 मुस्लिम विवाह विघटन अधिनियम, 1939 के अंतर्गत निकाह विघटन (एवं बकाया महर ${amtTxt} व संतान भरण-पोषण) की डिक्री पारित करने की कृपा करें।`;
+    citations = `Dissolution of Muslim Marriages Act, 1939 | Mohd. Abdul Samad (2024 SC) | Danial Latifi (2001) 7 SCC 740`;
+  } else {
+    heading = `जवाबदावा (WRITTEN STATEMENT — Order 8 CPC) एवं प्रतिदावा (COUNTER-CLAIM — धारा 23A HMA)\n(प्रतिवादी पक्ष हेतु पूर्ण वैधानिक बचाव)`;
+    mainBody = `वाद संख्या: _________ / ${yr}   |   ${petName} बनाम ${respName}
+
+[भाग-1: पैरा-वार विशिष्ट खंडन (Specific Denial — Order 8 Rule 3–5 CPC)]
+1. यह कि याचिका का पैरा 1 केवल विवाह दिनांक ${marDate} तक स्वीकार है; शेष असत्य व मनगढ़ंत कथन अस्वीकार हैं।
+2. यह कि याचिका के पैरा 2 से अंतिम पैरा तक लगाए गए दहेज, क्रूरता, उपेक्षा व आय के समस्त आरोप पूर्णतः असत्य, निराधार एवं दबाव बनाने हेतु गढ़े गए हैं।
+
+[भाग-2: अतिरिक्त कथन (Additional Pleas — वास्तविक तथ्य)]
+3. वास्तविक तथ्य: ${customFacts || '.......... [यहाँ प्रतिवादी का असली पक्ष लिखें: याची स्वयं बिना कारण कब व क्यों घर छोड़कर गए, प्रतिवादी ने कितनी बार बुलाने/सुलह का प्रयास किया, याची की स्वयं की शैक्षिक योग्यता व वास्तविक आय क्या है, तथा प्रतिवादी पर वृद्ध माता-पिता/ऋण की क्या जिम्मेदारियां हैं]'}।
+4. विधिक आपत्तियाँ:
+   (क) क्षेत्रीय अधिकारिता / धारा 14 HMA / धारा 23(1)(a) HMA (याची स्वयं अपने दोष का लाभ नहीं ले सकता — Taking Advantage of Own Wrong)।
+   (ख) भरण-पोषण बचाव: याची स्वयं शिक्षित व कमाने में सक्षम है (Mamta Jaiswal / Rajnesh v. Neha SC) तथा प्रतिवादी की वास्तविक आय अत्यंत सीमित है (प्रतिवादी का Rajnesh v. Neha शपथ-पत्र संलग्न है)।
+5. प्रतिदावा (Counter-Claim — Sec. 23A HMA — यदि लागू हो): .......... [यहाँ लिखें यदि प्रतिवादी स्वयं धारा 9 RCR या धारा 13 तलाक का प्रतिदावा मांग रहा है, अन्यथा यह पैरा हटा दें]।`;
+    prayer = `अतः याची की याचिका सव्यय खारिज की जाए तथा प्रतिवादी का बचाव / प्रतिदावा स्वीकार करने की कृपा करें।`;
+    citations = `Order 8 Rules 3–5 CPC | Sec. 23(1)(a) & 23A HMA | Rajnesh v. Neha (2021) 2 SCC 324`;
+  }
+
+  const mainFull = `${court}
+
+पारिवारिक वाद संख्या: _________ सन् ${yr}
+
+${petName}
+निवासी: ${petAddr}
+                                                                ...... याची / वादी
+                              बनाम
+${respName}
+निवासी: ${respAddr}
+                                                                ...... विपक्षी / प्रतिवादी
+
+====================================================================
+${heading}
+====================================================================
+
+महोदय,
+याची / वादी सादर निवेदन करता है / करती है:-
+
+${mainBody}
+
+प्रार्थना (Prayer):
+${prayer}
+
+[लागू विधि व प्रमुख सुप्रीम कोर्ट नज़ीरें: ${citations}]
+
+दिनांक: ${dt}
+                                                हस्ताक्षर याची: ___________________
+                                                (${petName})
+                                                द्वारा: ${adv}, अधिवक्ता
+
+--------------------------------------------------------------------
+   सत्यापन (VERIFICATION — धारा 20(2) HMA एवं Order 6 Rule 15 CPC)
+--------------------------------------------------------------------
+मैं ${petName} सत्यापित करता हूँ / करती हूँ कि उपरोक्त याचिका के तथ्यात्मक पैरा मेरे निजी ज्ञान से सत्य हैं तथा विधिक पैरा अधिवक्ता की विधिक सलाह पर सत्य एवं विश्वास योग्य हैं। कोई सारवान तथ्य छिपाया नहीं गया है।
+स्थान: जानसठ / मुज़फ्फरनगर   |   दिनांक: ${dt}
+                                                हस्ताक्षर याची: ___________________
+
+--------------------------------------------------------------------
+   अनिवार्य समर्थित शपथ-पत्र (SUPPORTING AFFIDAVIT — Order 6 Rule 15(4) CPC)
+--------------------------------------------------------------------
+${court}
+मैं ${petName}, निवासी ${petAddr} सशपथ बयान करता हूँ / करती हूँ कि मैं उपरोक्त वाद में याची हूँ और मामले के समस्त तथ्यों से पूर्णतः अवगत हूँ। संलग्न याचिका के समस्त पैरा मैंने पढ़ व समझ लिए हैं जो मेरे निजी ज्ञान से पूर्णतः सत्य हैं।
+दिनांक: ${dt}   |   शपथकर्ता: ___________________ [नोटरी / ओथ कमिश्नर प्रमाणित]`;
+
+  const sec13Text = _buildFcSec13AndFahristText(f);
+  const rajText = _buildFcRajneshText('enc1', 'wife', petName, '.......... [शैक्षिक योग्यता व पेशा लिखें]', `माँगी गई राशि ${amtTxt} • .......... [वास्तविक आय व मासिक व्यय लिखें]`, '.......... [बैंक खाता व संपत्ति लिखें]', court, `${petName} बनाम ${respName}`);
+
+  if (_fcActiveOutTab === 'main') box.textContent = mainFull;
+  else if (_fcActiveOutTab === 'sec13') box.textContent = sec13Text;
+  else if (_fcActiveOutTab === 'rajnesh') box.textContent = rajText;
+  else box.textContent = [mainFull, sec13Text, rajText].join('\n\n\n');
+}
+
+function renderStandaloneRajneshAffidavit() {
+  const box = document.getElementById('fcRajPaperBox'); if (!box) return;
+  const enc = document.getElementById('fcRajEncType')?.value || 'enc1';
+  const side = document.getElementById('fcRajSide')?.value || 'wife';
+  const nm = (document.getElementById('fcRajName')?.value || '').trim() || '.......... [यहाँ शपथकर्ता का नाम, उम्र व पिता का नाम लिखें]';
+  const edu = (document.getElementById('fcRajEdu')?.value || '').trim() || '.......... [यहाँ शिक्षा व व्यवसाय लिखें]';
+  const ie = (document.getElementById('fcRajIncExp')?.value || '').trim() || '.......... [यहाँ मासिक आय ₹ व मासिक व्यय ₹ लिखें]';
+  const as = (document.getElementById('fcRajAssets')?.value || '').trim() || '.......... [यहाँ बैंक खाते, FD, भूमि व संपत्ति लिखें]';
+  const court = (document.getElementById('fcCourtName')?.value || '').trim() || 'न्यायालय श्रीमान प्रधान न्यायाधीश, परिवार न्यायालय, जानसठ, जनपद मुज़फ्फरनगर (उ.प्र.)।';
+  box.textContent = _buildFcRajneshText(enc, side, nm, edu, ie, as, court, `${nm} संबंधी पारिवारिक वाद`);
+}
+
+function addFamilyCaseToDiary() {
+  if (!requirePerm('act_add_case')) return;
+  const stypeEl = document.getElementById('fcSuitType');
+  const suitLbl = stypeEl ? stypeEl.options[stypeEl.selectedIndex].text.split('—')[0].replace(/^\d+\.\s*/, '').trim() : 'Family Court';
+  const p = (document.getElementById('fcPetName')?.value || '').trim().split('(')[0].trim() || 'Petitioner';
+  const r = (document.getElementById('fcRespName')?.value || '').trim().split('(')[0].trim() || 'Respondent';
+  const court = (document.getElementById('fcCourtName')?.value || '').trim() || 'Family Court Jansath';
+  const title = `${p} vs ${r}`;
+  const newId = Date.now();
+  const nextDt = getNext7WorkingDays(todayStr(0), false)[0]?.iso || todayStr(1);
+  const newObj = {
+    id: newId, type: 'court', repeat: 'once', title, court,
+    caseNo: '', section: suitLbl, policeStation: '', crimeNo: '',
+    date: nextDt, time: '10:30', stage: 'दाखिला / धारा 13 अनुमति (Family Court)',
+    person: p, phone: '', coParties: '', coPartyContacts: [],
+    oppName: '', oppPhone: '', oppChamber: '',
+    lastOrderSummary: `परिवार न्यायालय (${suitLbl}) ड्राफ्ट तैयार किया गया`,
+    status: 'pending', history: [{ date: todayStr(0), stage: 'ड्राफ्ट तैयार', todayWork: `${suitLbl} याचिका व अनुपालन सेट तैयार`, nextDate: nextDt }]
+  };
+  ensureCaseSecurityKeys(newObj);
+  tasks.push(newObj);
+  storeSet('sarthi_v3_tasks', tasks);
+  renderDashboard(); renderDiary(); refreshClientDropdowns(); syncRemindersToSW(); autoSyncToCloud(newId);
+  showToast(`✔ "${title}" (${suitLbl}) आपकी केस डायरी में जुड़ गया!`, true);
+}
+
 function bootAsrSmartJunior() {
   safeBootStep('sanitizeAllRuntimeArraysOnBoot', sanitizeAllRuntimeArraysOnBoot);
   safeBootStep('sanitizePhantomFutureHistoryOnBoot', sanitizePhantomFutureHistoryOnBoot);
@@ -24388,6 +24870,8 @@ function bootAsrSmartJunior() {
   safeBootStep('renderBareActs', renderBareActs);
   safeBootStep('renderSectionTable', renderSectionTable);
   safeBootStep('render2027Calendar', render2027Calendar);
+  safeBootStep('renderFamilyCourtDraft', renderFamilyCourtDraft);
+  safeBootStep('renderStandaloneRajneshAffidavit', renderStandaloneRajneshAffidavit);
   safeBootStep('runLimCalc', runLimCalc);
   safeBootStep('initV54LegalHubAndInstallUi', initV54LegalHubAndInstallUi);
   safeBootStep('checkIncomingShare', checkIncomingShare);

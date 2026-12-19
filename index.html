@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Gotu&family=Hind:wght@500;600;700&family=Khand:wght@600;700&family=Laila:wght@500;600;700&family=Lora:wght@500;600;700&family=Mukta:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&family=Rozha+One&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=73" />
+<link rel="stylesheet" href="style.css?v=74" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -22,9 +22,12 @@
 <!-- 60fps 3D Floating Particles & Liquid Aurora Background -->
 <canvas id="advBg3dCanvas" class="no-print" aria-hidden="true"></canvas>
 <div class="aurora-bg no-print" aria-hidden="true">
+  <div class="v74-crystal-grid"></div>
   <div class="aurora-orb o1"></div>
   <div class="aurora-orb o2"></div>
   <div class="aurora-orb o3"></div>
+  <div class="v74-silk-beam b1"></div>
+  <div class="v74-silk-beam b2"></div>
 </div>
 
 <div class="toast no-print" id="toastBox"></div>
@@ -114,73 +117,156 @@
       <button type="button" class="btn btn-primary btn-sm" style="flex:0 0 auto;" onclick="enableAdvocateNotifications()">अलर्ट चालू करें</button>
     </div>
 
-    <div class="cmd-telemetry-bar no-print">
-      <div class="tel-clock"><span class="tel-pulse"></span><span id="liveChamberClock">--:--</span></div>
-      <div class="tel-pills">
-        <span class="tel-chip awake" id="telWakeState" title="ऐप खुला रहने पर स्क्रीन बंद/डिम नहीं होगी">☀ Screen On</span>
-        <span class="tel-chip" id="telPortalsCount">Portals: 0</span>
-        <span class="tel-chip" id="telSyncState">Local</span>
-        <button type="button" class="btn btn-primary btn-sm master-owner-only" style="min-height:28px; padding:3px 9px; font-size:0.71rem;" onclick="openLegalUpdatesHubModal('updates')" title="केवल मुख्य मालिक: लाइव अपडेट लॉग व सर्कुलर">🔄 अपडेट लॉग</button>
-        <button type="button" class="btn btn-soft btn-sm principal-only" style="min-height:28px; padding:3px 9px; font-size:0.71rem;" onclick="forceSyncAllPortalsNow()">Sync All</button>
+    <!-- v74 UNIFIED 3D EXECUTIVE COMMAND COCKPIT (LIVE CLOCK + KPI + MODE SWITCH) -->
+    <div class="v74-hero-cockpit no-print">
+      <div class="v74-cockpit-top">
+        <div class="tel-clock"><span class="tel-pulse"></span><span id="liveChamberClock">--:--</span></div>
+        <div class="tel-pills">
+          <span class="tel-chip awake" id="telWakeState" title="ऐप खुला रहने पर स्क्रीन बंद/डिम नहीं होगी">☀ Screen On</span>
+          <span class="tel-chip" id="telPortalsCount">Portals: 0</span>
+          <span class="tel-chip" id="telSyncState">Local</span>
+          <button type="button" class="btn btn-primary btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.70rem;" onclick="openLegalUpdatesHubModal('updates')">🔄 लॉग</button>
+          <button type="button" class="btn btn-soft btn-sm principal-only" style="min-height:26px; padding:2px 8px; font-size:0.70rem;" onclick="forceSyncAllPortalsNow()">Sync</button>
+        </div>
       </div>
-    </div>
 
-    <!-- HOME SCREEN TAB BAR: DASHBOARD | DEDICATED ALL-CLIENTS LIVE STATISTICS -->
-    <div class="home-mode-bar no-print">
-      <button type="button" class="home-mode-btn active" id="homeModeDashBtn" onclick="switchHomeSubView('dashboard')">🏠 आज का डैशबोर्ड</button>
-      <button type="button" class="home-mode-btn" id="homeModeStatsBtn" data-perm="view_stats" onclick="switchHomeSubView('stats')">📊 Statistics</button>
+      <div class="home-mode-bar" style="margin-bottom:9px; padding:3px;">
+        <button type="button" class="home-mode-btn active" id="homeModeDashBtn" onclick="switchHomeSubView('dashboard')">🏠 चैंबर कमांड डेस्क</button>
+        <button type="button" class="home-mode-btn" id="homeModeStatsBtn" data-perm="view_stats" onclick="switchHomeSubView('stats')">📊 स्टैटिस्टिक्स व लॉग</button>
+      </div>
+
+      <div class="v74-cockpit-kpis">
+        <div class="kpi-box tilt-3d" onclick="switchHomeWorkspaceTab('cases'); document.getElementById('todayCauseListCard')?.scrollIntoView({behavior:'smooth'})">
+          <span class="kpi-sheen"></span>
+          <div class="kpi-label"><span>⚖️ आज की पेशियाँ</span><svg class="ico-svg sm" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg></div>
+          <div class="kpi-val" id="kpiTodayCount">0</div>
+          <div class="kpi-sub" id="kpiOverdueSub">सभी तारीख़ें अपडेटेड</div>
+        </div>
+        <div class="kpi-box tilt-3d" data-perm="view_stats" onclick="switchHomeSubView('stats')">
+          <span class="kpi-sheen"></span>
+          <div class="kpi-label"><span>📊 चैंबर स्टैट्स</span><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+          <div class="kpi-val" id="kpiStatsInstalled">0</div>
+          <div class="kpi-sub" id="kpiStatsViewsSub">इंस्टॉल • पोर्टल विज़िट</div>
+        </div>
+      </div>
     </div>
 
     <div id="home-view-dashboard">
       <div id="assocDashRestrNote" class="assoc-restricted-box" style="display:none;">होम डैशबोर्ड देखने की अनुमति अभी बंद है। नीचे दिए गए अनुमत टैब का उपयोग करें।</div>
-    <!-- CLEAN 2-KPI ROW (NO TOTAL FEES CLUTTER ON HOME — FEES STAY IN EACH CLIENT'S OWN SECTION!) -->
-    <div class="kpi-grid no-print">
-      <div class="kpi-box tilt-3d" onclick="document.getElementById('todayCauseListCard')?.scrollIntoView({behavior:'smooth'})">
-        <span class="kpi-sheen"></span>
-        <div class="kpi-label"><span>आज की पेशियाँ (Today)</span><svg class="ico-svg sm" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg></div>
-        <div class="kpi-val" id="kpiTodayCount">0</div>
-        <div class="kpi-sub" id="kpiOverdueSub">All Dates Updated</div>
+
+      <!-- 4 COLOR-CODED 3D EMBOSSED PRIMARY ACTION TILES (INSTANT RECOGNITION!) -->
+      <div class="quick-grid no-print">
+        <button type="button" class="q-tile sem-blue" data-perm="act_add_case" onclick="openAddTaskModal('court')">
+          <span class="q-icon-badge">⚖️</span>
+          <span>नया मुकदमा</span>
+          <small>Add Court Case</small>
+        </button>
+        <button type="button" class="q-tile sem-green" data-perm="act_manage_expense" onclick="openQuickCaseKharchaModal(null)">
+          <span class="q-icon-badge">🧾</span>
+          <span>खर्चा प्राप्त</span>
+          <small>दैनिक आय • 1-टैप</small>
+        </button>
+        <button type="button" class="q-tile sem-rose" onclick="openTab('family', document.getElementById('navBtnFamily'))">
+          <span class="q-icon-badge">👨‍👩‍👧</span>
+          <span>परिवार न्यायालय</span>
+          <small>16 वाद • पूर्ण अनुपालन</small>
+        </button>
+        <button type="button" class="q-tile sem-violet" data-perm-any="view_fees,view_expenses,view_cashbook,view_analytics" onclick="openTab('accounts', document.getElementById('navBtnAccounts')); setTimeout(() => document.getElementById('caGraphicalReportsCard')?.scrollIntoView({behavior:'smooth'}), 120)">
+          <span class="q-icon-badge">📊</span>
+          <span>14 ग्राफ़ BI</span>
+          <small>आय • कोर्ट लोड</small>
+        </button>
       </div>
-      <div class="kpi-box tilt-3d" data-perm="view_stats" onclick="switchHomeSubView('stats')">
-        <span class="kpi-sheen"></span>
-        <div class="kpi-label"><span>Statistics</span><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
-        <div class="kpi-val" id="kpiStatsInstalled">0</div>
-        <div class="kpi-sub" id="kpiStatsViewsSub">ऐप इंस्टॉल • पोर्टल विज़िट देखें</div>
+
+      <div class="home-micro-strip no-print">
+        <button type="button" class="home-micro-btn" data-perm="act_share_portal" onclick="openBatchParchiQueueModal()">🎫 बैच पर्ची</button>
+        <button type="button" class="home-micro-btn" data-perm="view_cases" onclick="openTomorrowPrepModal()">🌙 कल तैयारी</button>
+        <button type="button" class="home-micro-btn" onclick="openVisualCourtDatePicker(null,'browse')">📅 कैलेंडर</button>
+        <button type="button" class="home-micro-btn" data-perm="act_add_case" onclick="openBulkModal()">📸 Bulk OCR</button>
+      </div>
+
+      <div id="todayCourtStatusBox"></div>
+
+      <!-- SCIENTIFIC 4-TAB HOME WORKSPACE (ZERO LONG SCROLLING — 1 CLEAN DESK AT A TIME!) -->
+      <div class="home-ws-bar no-print">
+        <button type="button" class="home-ws-btn active" id="hwsTabCasesBtn" onclick="switchHomeWorkspaceTab('cases')"><span>⚖️</span><span>पेशियाँ</span></button>
+        <button type="button" class="home-ws-btn" id="hwsTabRemBtn" onclick="switchHomeWorkspaceTab('reminders')"><span>⏰</span><span>रिमाइंडर</span></button>
+        <button type="button" class="home-ws-btn" id="hwsTabToolsBtn" onclick="switchHomeWorkspaceTab('tools')"><span>🧰</span><span>टूल्स</span></button>
+        <button type="button" class="home-ws-btn" id="hwsTabHealthBtn" onclick="switchHomeWorkspaceTab('health')"><span>📈</span><span>लीड्स/जीत</span></button>
+      </div>
+
+      <!-- HOME PANE 1: TODAY CAUSE LIST + ALERTS + SAFETY BAR -->
+      <div class="home-ws-pane active" id="homeWsPane-cases">
+        <!-- 1. INTERNATIONAL COMPACT CASE LIST — ZERO LONG SCROLLING ON HOME! -->
+    <div class="card today-hero-card" id="todayCauseListCard">
+      <div class="card-head">
+        <div>
+          <h2 style="margin-bottom:2px;"><svg class="ico-svg" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4"/><path d="M8 2.5v4"/><path d="M3 10h18"/></svg> <span id="homeCaseListHeading">आज की पेशियाँ (Compact Table)</span> <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('home_cases')" title="यह क्या है?">!</button></h2>
+          <div id="todayDateSubtitle" style="font-size:0.78rem; color:var(--primary); font-weight:700;"></div>
+        </div>
+        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          <div class="today-sort-toggle no-print">
+            <button type="button" class="today-sort-btn active" id="todaySortTimeBtn" onclick="setTodaySortMode('time')">समय</button>
+            <button type="button" class="today-sort-btn" id="todaySortCourtBtn" onclick="setTodaySortMode('court')">कोर्ट-वार</button>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="openPocketCourtSheetModal()">🖨 कोर्ट शीट</button>
+          <button class="btn btn-soft btn-sm" onclick="shareTodayListWhatsApp()">Share</button>
+          <button class="btn btn-wa btn-sm" data-perm="act_manage_expense" onclick="openQuickCaseKharchaModal(null)">🧾 खर्चा प्राप्त</button>
+          <button class="btn btn-primary btn-sm" data-perm="act_add_case" onclick="openAddTaskModal('court')">+ Add</button>
+        </div>
+      </div>
+      <div class="home-list-switcher no-print">
+        <button type="button" class="home-list-sw-btn active" id="homeScopeTodayBtn" onclick="setHomeCaseScope('today')">आज की पेशी (<span id="homeScopeTodayCnt">0</span>)</button>
+        <button type="button" class="home-list-sw-btn" id="homeScopeByDateBtn" onclick="setHomeCaseScope('bydate')">📅 तिथि-वार / पिछली</button>
+        <button type="button" class="home-list-sw-btn" id="homeScopeAllBtn" onclick="setHomeCaseScope('all')">सभी सक्रिय (<span id="homeScopeAllCnt">0</span>)</button>
+        <button type="button" class="home-list-sw-btn" id="homeScopePendingBtn" onclick="setHomeCaseScope('pending')">तारीख बाकी (<span id="homeScopePendCnt">0</span>)</button>
+      </div>
+      <!-- v68 ANY-DATE / PAST-DATE CAUSE LIST LOOKUP BAR -->
+      <div class="date-lookup-bar no-print" id="homeDateLookupBar">
+        <div class="date-lookup-row">
+          <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; padding:3px 9px; font-size:0.74rem;" onclick="setHomeLookupDate(todayStr(0))">आज</button>
+          <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; padding:3px 9px; font-size:0.74rem;" onclick="setHomeLookupDate(todayStr(-1))">कल</button>
+          <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; padding:3px 9px; font-size:0.74rem;" onclick="setHomeLookupDate(todayStr(-2))">परसों</button>
+          <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; padding:3px 9px; font-size:0.74rem;" onclick="shiftHomeLookupDate(-1)" title="पिछला दिन">◀</button>
+          <input type="date" id="homeDateLookupInput" onchange="setHomeLookupDate(this.value)" title="कोई भी पिछली या आने वाली तारीख़ चुनें" />
+          <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; padding:3px 9px; font-size:0.74rem;" onclick="shiftHomeLookupDate(1)" title="अगला दिन">▶</button>
+        </div>
+        <div class="date-lookup-summary" id="homeDateLookupSummary"></div>
+      </div>
+      <div style="font-size:0.76rem; color:var(--muted); margin:-4px 0 9px; font-weight:600;">किसी भी टेबल लाइन पर टैप करें → केवल उसी मुकदमे का पूरा विवरण, फीस व बटन खुलेंगे।</div>
+      <div id="todayCauseListBody"></div>
+    </div>
+
+    <!-- DYNAMIC ACTION ALERTS (ONLY RENDERED WHEN ACTUALLY PENDING — ZERO NOISE!) -->
+    <div id="clientActionBanner"></div>
+    <div id="clientInboxBanner"></div>
+    <div id="pendingDemandBox"></div>
+    <div id="feePromiseBanner"></div>
+    <div id="twoDayQueueBox"></div>
+        <!-- 2A. 3-LAYER DATA SAFETY HEARTBEAT STRIP -->
+    <div class="safety-heartbeat-bar no-print" id="dataSafetyHeartbeatBar">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <div style="display:flex; align-items:center; gap:6px; font-weight:800; font-size:0.86rem; color:var(--text-strong);">
+          <span class="tel-pulse"></span>
+          <span>🛡 Data Backup Status</span>
+          <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('safety_heartbeat')" title="यह क्या है?">!</button>
+        </div>
+        <div style="display:flex; gap:5px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" style="min-height:28px; padding:3px 9px; font-size:0.73rem;" onclick="triggerGoogleDriveBackupNow(false)">☁ Drive सेव</button>
+          <button type="button" class="btn btn-soft btn-sm" style="min-height:28px; padding:3px 9px; font-size:0.73rem;" onclick="openDataSafetyGuideModal()">📖 सुरक्षा व रिस्टोर गाइड</button>
+        </div>
+      </div>
+      <div class="hb-layers-row" id="hbLayersGrid">
+        <div class="hb-layer-pill" style="cursor:pointer;" onclick="triggerGoogleDriveBackupNow(false)" title="टैप करें — Google Drive बैकअप / सेटअप"><b>1. Google Drive / Cloud</b><span id="hbLayerCloud">जाँच रहा है...</span></div>
+        <div class="hb-layer-pill" style="cursor:pointer;" onclick="verifyAndSyncSafeVaultNow()" title="टैप करें — लोकल सेफ़्टी वॉल्ट लाइव जाँचें"><b>2. सेफ़्टी वॉल्ट (Local)</b><span id="hbLayerVault">जाँच रहा है...</span></div>
+        <div class="hb-layer-pill" style="cursor:pointer;" onclick="exportBackup()" title="टैप करें — ऑफ़लाइन JSON डाउनलोड करें"><b>3. ऑफलाइन बैकअप</b><span id="hbLayerJson">⬇ टैप कर सेव करें</span></div>
       </div>
     </div>
+      </div>
 
-    <div class="quick-grid no-print">
-      <button type="button" class="q-tile sem-blue" data-perm="act_add_case" onclick="openAddTaskModal('court')">
-        <span class="q-icon-badge">⚖️</span>
-        <span>नया मुकदमा जोड़ें</span>
-        <small>Add Court Case</small>
-      </button>
-      <button type="button" class="q-tile sem-green" data-perm="act_manage_expense" onclick="openQuickCaseKharchaModal(null)">
-        <span class="q-icon-badge">🧾</span>
-        <span>खर्चा प्राप्त दर्ज</span>
-        <small>दैनिक आय • 1-टैप</small>
-      </button>
-      <button type="button" class="q-tile sem-gold" data-perm="act_share_portal" onclick="openBatchParchiQueueModal()">
-        <span class="q-icon-badge">🎫</span>
-        <span>कल की बैच पर्ची</span>
-        <small>WhatsApp क्यू</small>
-      </button>
-      <button type="button" class="q-tile sem-violet" data-perm-any="view_fees,view_expenses,view_cashbook,view_analytics" onclick="openTab('accounts', document.querySelectorAll('nav button')[2]); setTimeout(() => document.getElementById('caGraphicalReportsCard')?.scrollIntoView({behavior:'smooth'}), 120)">
-        <span class="q-icon-badge">📊</span>
-        <span>14 ग्राफ़ BI रिपोर्ट</span>
-        <small>आय • कोर्ट लोड</small>
-      </button>
-    </div>
-    <div class="home-micro-strip no-print">
-      <button type="button" class="home-micro-btn" data-perm="act_add_case" onclick="openBulkModal()">📸 Bulk OCR</button>
-      <button type="button" class="home-micro-btn" data-perm="view_cases" onclick="openTomorrowPrepModal()">🌙 कल तैयारी</button>
-      <button type="button" class="home-micro-btn" onclick="openVisualCourtDatePicker(null,'browse')">📅 कोर्ट कैलेंडर</button>
-      <button type="button" class="home-micro-btn" data-perm="view_directory" onclick="openDirectoryModal()">📒 डायरेक्टरी</button>
-    </div>
-
-    <div id="todayCourtStatusBox"></div>
-
-    <!-- DEDICATED PROMINENT TOP REMINDERS & ALARMS DESK (v58) -->
+      <!-- HOME PANE 2: DEDICATED REMINDERS & ALARMS -->
+      <div class="home-ws-pane" id="homeWsPane-reminders">
+        <!-- DEDICATED PROMINENT TOP REMINDERS & ALARMS DESK (v58) -->
     <div class="card rem-desk-card no-print" id="topRemindersCard">
       <div class="card-head" style="margin-bottom:8px;">
         <div>
@@ -227,124 +313,11 @@
       </div>
       <div id="topRemindersListBox"></div>
     </div>
+      </div>
 
-    <!-- 1. INTERNATIONAL COMPACT CASE LIST — ZERO LONG SCROLLING ON HOME! -->
-    <div class="card today-hero-card" id="todayCauseListCard">
-      <div class="card-head">
-        <div>
-          <h2 style="margin-bottom:2px;"><svg class="ico-svg" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4"/><path d="M8 2.5v4"/><path d="M3 10h18"/></svg> <span id="homeCaseListHeading">आज की पेशियाँ (Compact Table)</span> <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('home_cases')" title="यह क्या है?">!</button></h2>
-          <div id="todayDateSubtitle" style="font-size:0.78rem; color:var(--primary); font-weight:700;"></div>
-        </div>
-        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-          <div class="today-sort-toggle no-print">
-            <button type="button" class="today-sort-btn active" id="todaySortTimeBtn" onclick="setTodaySortMode('time')">समय</button>
-            <button type="button" class="today-sort-btn" id="todaySortCourtBtn" onclick="setTodaySortMode('court')">कोर्ट-वार</button>
-          </div>
-          <button class="btn btn-outline btn-sm" onclick="openPocketCourtSheetModal()">🖨 कोर्ट शीट</button>
-          <button class="btn btn-soft btn-sm" onclick="shareTodayListWhatsApp()">Share</button>
-          <button class="btn btn-wa btn-sm" data-perm="act_manage_expense" onclick="openQuickCaseKharchaModal(null)">🧾 खर्चा प्राप्त</button>
-          <button class="btn btn-primary btn-sm" data-perm="act_add_case" onclick="openAddTaskModal('court')">+ Add</button>
-        </div>
-      </div>
-      <div class="home-list-switcher no-print">
-        <button type="button" class="home-list-sw-btn active" id="homeScopeTodayBtn" onclick="setHomeCaseScope('today')">आज की पेशी (<span id="homeScopeTodayCnt">0</span>)</button>
-        <button type="button" class="home-list-sw-btn" id="homeScopeByDateBtn" onclick="setHomeCaseScope('bydate')">📅 तिथि-वार / पिछली</button>
-        <button type="button" class="home-list-sw-btn" id="homeScopeAllBtn" onclick="setHomeCaseScope('all')">सभी सक्रिय (<span id="homeScopeAllCnt">0</span>)</button>
-        <button type="button" class="home-list-sw-btn" id="homeScopePendingBtn" onclick="setHomeCaseScope('pending')">तारीख बाकी (<span id="homeScopePendCnt">0</span>)</button>
-      </div>
-      <!-- v68 ANY-DATE / PAST-DATE CAUSE LIST LOOKUP BAR -->
-      <div class="date-lookup-bar no-print" id="homeDateLookupBar">
-        <div class="date-lookup-row">
-          <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; padding:3px 9px; font-size:0.74rem;" onclick="setHomeLookupDate(todayStr(0))">आज</button>
-          <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; padding:3px 9px; font-size:0.74rem;" onclick="setHomeLookupDate(todayStr(-1))">कल</button>
-          <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; padding:3px 9px; font-size:0.74rem;" onclick="setHomeLookupDate(todayStr(-2))">परसों</button>
-          <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; padding:3px 9px; font-size:0.74rem;" onclick="shiftHomeLookupDate(-1)" title="पिछला दिन">◀</button>
-          <input type="date" id="homeDateLookupInput" onchange="setHomeLookupDate(this.value)" title="कोई भी पिछली या आने वाली तारीख़ चुनें" />
-          <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; padding:3px 9px; font-size:0.74rem;" onclick="shiftHomeLookupDate(1)" title="अगला दिन">▶</button>
-        </div>
-        <div class="date-lookup-summary" id="homeDateLookupSummary"></div>
-      </div>
-      <div style="font-size:0.76rem; color:var(--muted); margin:-4px 0 9px; font-weight:600;">किसी भी टेबल लाइन पर टैप करें → केवल उसी मुकदमे का पूरा विवरण, फीस व बटन खुलेंगे।</div>
-      <div id="todayCauseListBody"></div>
-    </div>
-
-    <!-- DYNAMIC ACTION ALERTS (ONLY RENDERED WHEN ACTUALLY PENDING — ZERO NOISE!) -->
-    <div id="clientActionBanner"></div>
-    <div id="clientInboxBanner"></div>
-    <div id="pendingDemandBox"></div>
-    <div id="feePromiseBanner"></div>
-    <div id="twoDayQueueBox"></div>
-
-    <!-- 2. v41 SOVEREIGN ADVOCATE COMMAND DESK (REPLACES 7-DAY TRACKER WITH 7 POWER MODULES) -->
-
-    <!-- 2A. 3-LAYER DATA SAFETY HEARTBEAT STRIP -->
-    <div class="safety-heartbeat-bar no-print" id="dataSafetyHeartbeatBar">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-        <div style="display:flex; align-items:center; gap:6px; font-weight:800; font-size:0.86rem; color:var(--text-strong);">
-          <span class="tel-pulse"></span>
-          <span>🛡 Data Backup Status</span>
-          <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('safety_heartbeat')" title="यह क्या है?">!</button>
-        </div>
-        <div style="display:flex; gap:5px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary btn-sm" style="min-height:28px; padding:3px 9px; font-size:0.73rem;" onclick="triggerGoogleDriveBackupNow(false)">☁ Drive सेव</button>
-          <button type="button" class="btn btn-soft btn-sm" style="min-height:28px; padding:3px 9px; font-size:0.73rem;" onclick="openDataSafetyGuideModal()">📖 सुरक्षा व रिस्टोर गाइड</button>
-        </div>
-      </div>
-      <div class="hb-layers-row" id="hbLayersGrid">
-        <div class="hb-layer-pill" style="cursor:pointer;" onclick="triggerGoogleDriveBackupNow(false)" title="टैप करें — Google Drive बैकअप / सेटअप"><b>1. Google Drive / Cloud</b><span id="hbLayerCloud">जाँच रहा है...</span></div>
-        <div class="hb-layer-pill" style="cursor:pointer;" onclick="verifyAndSyncSafeVaultNow()" title="टैप करें — लोकल सेफ़्टी वॉल्ट लाइव जाँचें"><b>2. सेफ़्टी वॉल्ट (Local)</b><span id="hbLayerVault">जाँच रहा है...</span></div>
-        <div class="hb-layer-pill" style="cursor:pointer;" onclick="exportBackup()" title="टैप करें — ऑफ़लाइन JSON डाउनलोड करें"><b>3. ऑफलाइन बैकअप</b><span id="hbLayerJson">⬇ टैप कर सेव करें</span></div>
-      </div>
-    </div>
-
-    <!-- 2C. INCOMPLETE FILE & MISSING DETAILS SCANNER -->
-    <div class="card no-print" id="incompleteFileScannerCard" data-perm="view_cases">
-      <div class="card-head" style="margin-bottom:8px;">
-        <h2>🔍 Incomplete Files <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('incomplete_scanner')" title="यह क्या है?">!</button></h2>
-        <div style="display:flex; gap:6px; align-items:center;">
-          <span class="pill-tag red" id="incScanCountBadge">0 अधूरी</span>
-          <button type="button" class="btn btn-soft btn-sm" style="min-height:28px; padding:3px 9px; font-size:0.74rem;" onclick="renderIncompleteFileScanner(true)">↻ स्कैन</button>
-        </div>
-      </div>
-      <div style="font-size:0.78rem; color:var(--muted); margin-bottom:9px; font-weight:600;">सक्रिय मुकदमों में छूटा हुआ CNR/केस नं., FIR/अपराध सं., थाना, चार्जशीट/कागज़ प्रति व मुवक्किल का WhatsApp नंबर अपने आप पकड़ता है।</div>
-      <div id="incompleteFileScannerList"></div>
-    </div>
-
-    <!-- 2E. NEW CONSULTATION (VISITOR INTAKE) LEAD BOX -->
-    <div class="card no-print" id="visitorLeadCard">
-      <div class="card-head" style="margin-bottom:8px;">
-        <h2>🤝 Consultation Leads <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('visitor_leads')" title="यह क्या है?">!</button></h2>
-        <span class="pill-tag" id="visitorLeadCountPill">0 लीड</span>
-      </div>
-      <div class="row">
-        <div><input type="text" id="vlName" class="smart-type" placeholder="आगंतुक का नाम *" style="margin-bottom:8px; padding:9px 11px; font-size:0.86rem;" /></div>
-        <div><input type="tel" id="vlPhone" placeholder="मोबाइल / WhatsApp" style="margin-bottom:8px; padding:9px 11px; font-size:0.86rem;" /></div>
-      </div>
-      <input type="text" id="vlProblem" placeholder="कानूनी समस्या / विषय (जैसे: ज़मीन विवाद / 138 चेक / जमानत सलाह)" style="margin-bottom:8px; padding:9px 11px; font-size:0.86rem;" />
-      <div class="row">
-        <div><input type="number" id="vlFee" placeholder="परामर्श शुल्क ₹ (वैकल्पिक)" style="margin-bottom:8px; padding:9px 11px; font-size:0.86rem;" /></div>
-        <div><input type="date" id="vlFollowDate" style="margin-bottom:8px; padding:9px 11px; font-size:0.86rem;" /></div>
-      </div>
-      <div class="row" style="margin-bottom:10px;">
-        <button type="button" class="btn btn-primary btn-sm" onclick="addVisitorLead()">+ परामर्श लीड सेव करें</button>
-        <button type="button" class="btn btn-soft btn-sm" style="flex:0.65;" onclick="toggleVisitorLeadList()">सूची देखें</button>
-      </div>
-      <div id="visitorLeadsListBox"></div>
-    </div>
-
-    <!-- 2F. CASE DISPOSAL RECORD -->
-    <div class="card no-print" id="victoryCounterCard" data-perm="view_cases">
-      <div class="card-head" style="margin-bottom:10px;">
-        <h2>🏆 Disposal &amp; Results <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('victory_board')" title="यह क्या है?">!</button></h2>
-        <button type="button" class="btn btn-soft btn-sm" style="min-height:28px; padding:3px 9px; font-size:0.74rem;" onclick="openDisposedCasesList()">सभी देखें</button>
-      </div>
-      <div id="victoryBoardBody"></div>
-    </div>
-
-    <!-- 3. DAILY ROUTINE & CLEAN CHAMBER TOOLS -->
-    <!-- Dedicated Reminders & Routine live exclusively in #topRemindersCard at top of Home! -->
-
-    <div class="card no-print" id="chamberToolsCard">
+      <!-- HOME PANE 3: CLASSIC 3-TAB CHAMBER TOOLS -->
+      <div class="home-ws-pane" id="homeWsPane-tools">
+        <div class="card no-print" id="chamberToolsCard">
       <div class="card-head" style="margin-bottom:8px;">
         <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5l8 3.5v6c0 5.2-3.4 9.2-8 10.5-4.6-1.3-8-5.3-8-10.5V6l8-3.5z"/></svg> Chamber Tools &amp; Studio <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('chamber_tools')" title="यह क्या है?">!</button></h2>
       </div>
@@ -403,6 +376,54 @@
         <button class="omni-btn omni-mic" style="border:1px solid var(--border); background:var(--surface-soft); height:36px;" id="omniMicBtn" onclick="toggleVoiceRecorder('omni')" title="Voice Command"><svg class="ico-svg sm" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 10.5a7 7 0 0 0 14 0"/><path d="M12 17.5V21.5"/><path d="M8.5 21.5h7"/></svg> बोलें</button>
       </div>
     </div>
+      </div>
+
+      <!-- HOME PANE 4: INCOMPLETE SCANNER + CONSULTATION LEADS + VICTORY BOARD -->
+      <div class="home-ws-pane" id="homeWsPane-health">
+        <!-- 2C. INCOMPLETE FILE & MISSING DETAILS SCANNER -->
+    <div class="card no-print" id="incompleteFileScannerCard" data-perm="view_cases">
+      <div class="card-head" style="margin-bottom:8px;">
+        <h2>🔍 Incomplete Files <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('incomplete_scanner')" title="यह क्या है?">!</button></h2>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <span class="pill-tag red" id="incScanCountBadge">0 अधूरी</span>
+          <button type="button" class="btn btn-soft btn-sm" style="min-height:28px; padding:3px 9px; font-size:0.74rem;" onclick="renderIncompleteFileScanner(true)">↻ स्कैन</button>
+        </div>
+      </div>
+      <div style="font-size:0.78rem; color:var(--muted); margin-bottom:9px; font-weight:600;">सक्रिय मुकदमों में छूटा हुआ CNR/केस नं., FIR/अपराध सं., थाना, चार्जशीट/कागज़ प्रति व मुवक्किल का WhatsApp नंबर अपने आप पकड़ता है।</div>
+      <div id="incompleteFileScannerList"></div>
+    </div>
+
+    <!-- 2E. NEW CONSULTATION (VISITOR INTAKE) LEAD BOX -->
+    <div class="card no-print" id="visitorLeadCard">
+      <div class="card-head" style="margin-bottom:8px;">
+        <h2>🤝 Consultation Leads <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('visitor_leads')" title="यह क्या है?">!</button></h2>
+        <span class="pill-tag" id="visitorLeadCountPill">0 लीड</span>
+      </div>
+      <div class="row">
+        <div><input type="text" id="vlName" class="smart-type" placeholder="आगंतुक का नाम *" style="margin-bottom:8px; padding:9px 11px; font-size:0.86rem;" /></div>
+        <div><input type="tel" id="vlPhone" placeholder="मोबाइल / WhatsApp" style="margin-bottom:8px; padding:9px 11px; font-size:0.86rem;" /></div>
+      </div>
+      <input type="text" id="vlProblem" placeholder="कानूनी समस्या / विषय (जैसे: ज़मीन विवाद / 138 चेक / जमानत सलाह)" style="margin-bottom:8px; padding:9px 11px; font-size:0.86rem;" />
+      <div class="row">
+        <div><input type="number" id="vlFee" placeholder="परामर्श शुल्क ₹ (वैकल्पिक)" style="margin-bottom:8px; padding:9px 11px; font-size:0.86rem;" /></div>
+        <div><input type="date" id="vlFollowDate" style="margin-bottom:8px; padding:9px 11px; font-size:0.86rem;" /></div>
+      </div>
+      <div class="row" style="margin-bottom:10px;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="addVisitorLead()">+ परामर्श लीड सेव करें</button>
+        <button type="button" class="btn btn-soft btn-sm" style="flex:0.65;" onclick="toggleVisitorLeadList()">सूची देखें</button>
+      </div>
+      <div id="visitorLeadsListBox"></div>
+    </div>
+
+    <!-- 2F. CASE DISPOSAL RECORD -->
+    <div class="card no-print" id="victoryCounterCard" data-perm="view_cases">
+      <div class="card-head" style="margin-bottom:10px;">
+        <h2>🏆 Disposal &amp; Results <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('victory_board')" title="यह क्या है?">!</button></h2>
+        <button type="button" class="btn btn-soft btn-sm" style="min-height:28px; padding:3px 9px; font-size:0.74rem;" onclick="openDisposedCasesList()">सभी देखें</button>
+      </div>
+      <div id="victoryBoardBody"></div>
+    </div>
+      </div>
 
     </div><!-- END #home-view-dashboard -->
 
@@ -539,7 +560,213 @@
     <div class="footer-brand">Creation Of Rajvardhan And Associates</div>
   </section>
 
-  <!-- ==================== TAB 3: CA-GRADE CHAMBER ACCOUNTS, KHARCHA PRAPTI & FEES ==================== -->
+  
+  <!-- ==================== DEDICATED TAB: FAMILY COURT (परिवार न्यायालय • जानसठ / उ.प्र.) ==================== -->
+  <section id="tab-family" class="tab-panel">
+    <div class="fc-hero-banner no-print">
+      <h2>👨‍👩‍👧 परिवार न्यायालय संपूर्ण वकालत स्टूडियो (Family Court — UP)</h2>
+      <p>Family Courts Act, 1984 • UP Family Courts Rules, 2006 • HMA 1955 • BNSS 144/146 • HAMA 1956 • GWA 1890 • SMA 1954 • मुस्लिम विधि — माननीय सर्वोच्च न्यायालय व इलाहाबाद उच्च न्यायालय के 100% अनुपालन सहित</p>
+    </div>
+
+    <div class="fc-subnav-grid no-print">
+      <button type="button" class="fc-subnav-btn active" id="fcSubDraftBtn" onclick="switchFamilyCourtSubTab('draft')">📜 16 वाद व ड्राफ्ट<small>पूर्ण अनुपालन पैकेट</small></button>
+      <button type="button" class="fc-subnav-btn" id="fcSubAffBtn" onclick="switchFamilyCourtSubTab('affidavit')">📑 Rajnesh शपथ-पत्र<small>Enclosure I व II</small></button>
+      <button type="button" class="fc-subnav-btn" id="fcSubGuideBtn" onclick="switchFamilyCourtSubTab('guide')">🧭 प्रैक्टिस गाइड<small>शून्य से शिखर (जानसठ)</small></button>
+      <button type="button" class="fc-subnav-btn" id="fcSubCheckBtn" onclick="switchFamilyCourtSubTab('checklist')">✅ दाखिला चेकलिस्ट<small>12 अनिवार्य शर्तें</small></button>
+    </div>
+
+    <!-- PANE 1: COMPLETE 16-TYPE FAMILY COURT DRAFTING + AUTOMATIC COMPLIANCE SUITE -->
+    <div class="fc-pane active" id="fcPane-draft">
+      <div class="card">
+        <div class="card-head" style="margin-bottom:8px;">
+          <div>
+            <h2 style="margin-bottom:2px;">⚖️ परिवार न्यायालय वाद-पत्र, अर्जी व जवाबदावा निर्माता</h2>
+            <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">केवल आवश्यक खाने भरें — हर विशेष तथ्य हेतु <code>.......... [यहाँ तथ्य लिखें: ...]</code> व सभी अनिवार्य अर्जी/शपथ-पत्र स्वतः तैयार होंगे</div>
+          </div>
+          <button type="button" class="btn btn-soft btn-sm" onclick="fillFamilyCourtSample()">⚡ उदाहरण भरें</button>
+        </div>
+
+        <label style="color:var(--primary); font-weight:800;">1. परिवार न्यायालय मुकदमे / प्रार्थना-पत्र का प्रकार चुनें (कुल 16 प्रकार):</label>
+        <select id="fcSuitType" onchange="onFamilySuitTypeChange()" style="margin-bottom:9px;">
+          <option value="hma_9">1. धारा 9 HMA — दांपत्य अधिकारों की पुनर्स्थापना (Restitution of Conjugal Rights)</option>
+          <option value="hma_13_cruelty">2. धारा 13(1)(ia)/(ib) HMA — विवाह-विच्छेद (क्रूरता / 2-वर्ष अभित्यजन — Contested Divorce)</option>
+          <option value="hma_13b_mutual">3. धारा 13B HMA — आपसी सहमति से तलाक (1st + 2nd Motion + Amardeep Singh 6-माह माफी + समझौता)</option>
+          <option value="hma_11_12">4. धारा 11 व 12 HMA — शून्य / शून्यकरणीय विवाह घोषणा (Nullity / Annulment — धोखा/बल/असमर्थता)</option>
+          <option value="hma_10">5. धारा 10 HMA — न्यायिक पृथक्करण (Judicial Separation)</option>
+          <option value="hma_24">6. धारा 24 HMA — वादकालीन भरण-पोषण एवं मुकदमा व्यय (Interim Maintenance Pendente Lite)</option>
+          <option value="hma_25">7. धारा 25 HMA — स्थायी निर्वाह-व्यय एवं भरण-पोषण (Permanent Alimony &amp; Maintenance)</option>
+          <option value="custody_gwa">8. धारा 26 HMA + धारा 7/25 GWA + Sec. 6 HMGA — संतान अभिरक्षा, संरक्षकता व मुलाकात अधिकार</option>
+          <option value="hma_27_stridhan">9. धारा 27 HMA — स्त्रीधन एवं संयुक्त विवाह संपत्ति वापसी प्रार्थना-पत्र</option>
+          <option value="bnss_144_maint">10. धारा 144 BNSS (125 CrPC) — पत्नी, संतान व माता-पिता भरण-पोषण वाद (+ 144(2) 60-दिन अंतरिम)</option>
+          <option value="bnss_144_3_exec">11. धारा 144(3) BNSS (125(3) CrPC) — भरण-पोषण बकाया वसूली एवं रिकवरी वारंट अर्जी</option>
+          <option value="bnss_146_alter">12. धारा 146 BNSS (127 CrPC) — भरण-पोषण राशि वृद्धि / संशोधन / निरस्तीकरण अर्जी</option>
+          <option value="hama_18_20">13. धारा 18 / 19 / 20 HAMA, 1956 — हिंदू दत्तक एवं भरण-पोषण वाद (पत्नी / विधवा पुत्रवधू / माता-पिता)</option>
+          <option value="sma_divorce">14. धारा 22 / 27 / 28 Special Marriage Act, 1954 — विशेष विवाह (कोर्ट मैरिज) RCR / तलाक</option>
+          <option value="muslim_dmma">15. मुस्लिम विवाह विघटन अधिनियम 1939 (धारा 2 DMMA) / खुला / महर व इद्दत वाद (Sec. 7 FCA)</option>
+          <option value="fc_ws_counter">16. प्रतिवादी पक्ष हेतु पूर्ण जवाबदावा (Order 8 CPC WS) + प्रतिदावा (Counter-Claim Sec. 23A HMA)</option>
+        </select>
+
+        <!-- LIVE STATUTORY COMPLIANCE GATEKEEPER STRIP -->
+        <div id="fcComplianceGateBox" class="fc-compliance-strip"></div>
+        <div id="fcStatutoryWarnBox"></div>
+
+        <label>2. माननीय परिवार न्यायालय का नाम:</label>
+        <input type="text" id="fcCourtName" value="न्यायालय श्रीमान प्रधान न्यायाधीश, परिवार न्यायालय, जानसठ, जनपद मुज़फ्फरनगर (उ.प्र.)।" oninput="renderFamilyCourtDraft()" />
+
+        <div class="row">
+          <div><label>याची / वादी (Petitioner) नाम, उम्र व पिता का नाम *</label><input type="text" id="fcPetName" placeholder="उदाहरण: श्रीमती पूजा देवी (उम्र 28 वर्ष) पत्नी श्री रोहित कुमार पुत्री श्री रामपाल" oninput="renderFamilyCourtDraft()" /></div>
+          <div><label>याची का पूरा पता व मोबाइल *</label><input type="text" id="fcPetAddr" placeholder="उदाहरण: ग्राम जानसठ, थाना व तहसील जानसठ, जनपद मुज़फ्फरनगर (मो. 98XXXXXXXX)" oninput="renderFamilyCourtDraft()" /></div>
+        </div>
+        <div class="row">
+          <div><label>विपक्षी / प्रतिवादी (Respondent) नाम, उम्र व पिता का नाम *</label><input type="text" id="fcRespName" placeholder="उदाहरण: श्री रोहित कुमार (उम्र 31 वर्ष) पुत्र श्री सुरेश कुमार" oninput="renderFamilyCourtDraft()" /></div>
+          <div><label>विपक्षी का पूरा पता *</label><input type="text" id="fcRespAddr" placeholder="उदाहरण: मोहल्ला नई मंडी, जनपद मुज़फ्फरनगर (उ.प्र.)" oninput="renderFamilyCourtDraft()" /></div>
+        </div>
+        <div class="row">
+          <div><label>विवाह तिथि (Marriage Date — धारा 14 जाँच हेतु)</label><input type="date" id="fcMarDate" onchange="renderFamilyCourtDraft()" /></div>
+          <div><label>विवाह स्थान व रीति-रिवाज</label><input type="text" id="fcMarPlace" placeholder="उदाहरण: जानसठ, मुज़फ्फरनगर (हिंदू वैदिक रीति से)" oninput="renderFamilyCourtDraft()" /></div>
+        </div>
+        <div class="row">
+          <div><label>अलग रहने की तिथि (Separation Date)</label><input type="date" id="fcSepDate" onchange="renderFamilyCourtDraft()" /></div>
+          <div><label>संतान विवरण (यदि हों — नाम, उम्र व अभिरक्षा)</label><input type="text" id="fcChildren" placeholder="उदाहरण: 1 पुत्र आरव (उम्र 4 वर्ष, माता के पास) या कोई संतान नहीं" oninput="renderFamilyCourtDraft()" /></div>
+        </div>
+        <div class="row">
+          <div><label>माँगी जाने वाली मासिक / एकमुश्त राशि (₹)</label><input type="number" id="fcClaimAmt" placeholder="उदाहरण: 15000 (मासिक भरण-पोषण / एकमुश्त)" oninput="renderFamilyCourtDraft()" /></div>
+          <div><label>विपक्षी का व्यवसाय व अनुमानित मासिक आय (₹)</label><input type="text" id="fcRespIncome" placeholder="उदाहरण: सरकारी नौकरी / व्यापार — ₹60,000 प्रति माह व 15 बीघा कृषि भूमि" oninput="renderFamilyCourtDraft()" /></div>
+        </div>
+        <label>विशेष तथ्य (वैकल्पिक — खाली छोड़ें तो ड्राफ्ट में स्पष्ट <code>.......... [यहाँ तथ्य लिखें]</code> स्वतः आएगा):</label>
+        <textarea id="fcCustomFacts" rows="2" placeholder="उदाहरण: दहेज में 5 लाख व कार की मांग, दिनांक ... को मारपीट कर घर से निकाला, थाना जानसठ में शिकायत की..." oninput="renderFamilyCourtDraft()"></textarea>
+
+        <!-- 4 OUTPUT TABS: MAIN PETITION | SEC. 13 FCA + FAHRIST | RAJNESH AFFIDAVIT | COMPLETE ALL-IN-ONE PACKET -->
+        <div class="fc-out-tabs no-print">
+          <button type="button" class="fc-out-tab-btn active" id="fcOutBtnMain" onclick="switchFamilyOutTab('main')">1. मुख्य वाद-पत्र + शपथ</button>
+          <button type="button" class="fc-out-tab-btn" id="fcOutBtnSec13" onclick="switchFamilyOutTab('sec13')">2. धारा 13 अनुमति + फहरिस्त</button>
+          <button type="button" class="fc-out-tab-btn" id="fcOutBtnRaj" onclick="switchFamilyOutTab('rajnesh')">3. Rajnesh शपथ-पत्र</button>
+          <button type="button" class="fc-out-tab-btn" id="fcOutBtnAll" onclick="switchFamilyOutTab('all')">4. संपूर्ण पैकेट (1+2+3)</button>
+        </div>
+
+        <div id="fcDraftPaperBox" class="petition-paper-box"></div>
+
+        <div class="row no-print" style="margin-top:10px; gap:6px;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="printPaperById('fcDraftPaperBox','परिवार न्यायालय वाद-पत्र व अनुपालन पैकेट')">🖨 A4 प्रिंट / PDF</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="copyText('fcDraftPaperBox')">📋 कॉपी करें</button>
+          <button type="button" class="btn btn-wa btn-sm" onclick="shareTextToWhatsApp('fcDraftPaperBox')">📲 WhatsApp</button>
+          <button type="button" class="btn btn-soft btn-sm" onclick="addFamilyCaseToDiary()">➕ केस लिस्ट में जोड़ें</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANE 2: STANDALONE RAJNESH v. NEHA (SC 2021) ENCLOSURE I & II AFFIDAVIT BUILDER -->
+    <div class="fc-pane" id="fcPane-affidavit">
+      <div class="card">
+        <div class="card-head" style="margin-bottom:8px;">
+          <div>
+            <h2 style="margin-bottom:2px;">📑 Rajnesh v. Neha (2021) 2 SCC 324 — अनिवार्य आय व संपत्ति शपथ-पत्र</h2>
+            <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">सुप्रीम कोर्ट के बाध्यकारी आदेशानुसार प्रत्येक भरण-पोषण, 24/25 HMA, 144 BNSS व DV केस में दोनों पक्षों (पति व पत्नी) हेतु अनिवार्य</div>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>अनुसूची चुनें (Enclosure):</label>
+            <select id="fcRajEncType" onchange="renderStandaloneRajneshAffidavit()">
+              <option value="enc1">Enclosure I — सामान्य / शहरी / नौकरीपेशा / व्यापारी पक्षकार हेतु</option>
+              <option value="enc2">Enclosure II — ग्रामीण / कृषक पक्षकार हेतु (खतौनी, कृषि भूमि व पशुधन सहित)</option>
+            </select>
+          </div>
+          <div>
+            <label>शपथकर्ता की स्थिति (Deponent):</label>
+            <select id="fcRajSide" onchange="renderStandaloneRajneshAffidavit()">
+              <option value="wife">पत्नी / याची (Applicant / Wife)</option>
+              <option value="husband">पति / विपक्षी (Respondent / Husband)</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div><label>शपथकर्ता का नाम, उम्र व पिता का नाम</label><input type="text" id="fcRajName" placeholder="उदाहरण: श्रीमती पूजा देवी (28 वर्ष) पुत्री श्री रामपाल" oninput="renderStandaloneRajneshAffidavit()" /></div>
+          <div><label>शैक्षिक योग्यता व वर्तमान व्यवसाय</label><input type="text" id="fcRajEdu" placeholder="उदाहरण: B.A. • गृहिणी / कोई स्वतंत्र आय नहीं" oninput="renderStandaloneRajneshAffidavit()" /></div>
+        </div>
+        <div class="row">
+          <div><label>मासिक आय व मासिक आवश्यक व्यय (₹)</label><input type="text" id="fcRajIncExp" placeholder="उदाहरण: आय ₹0 • मासिक व्यय ₹15,000 (भोजन, किराया, दवाई, शिक्षा)" oninput="renderStandaloneRajneshAffidavit()" /></div>
+          <div><label>बैंक खाता / ITR / चल-अचल संपत्ति विवरण</label><input type="text" id="fcRajAssets" placeholder="उदाहरण: SBI बचत खाता (शेष ₹2,400) • कोई अचल संपत्ति नहीं" oninput="renderStandaloneRajneshAffidavit()" /></div>
+        </div>
+        <div id="fcRajPaperBox" class="petition-paper-box"></div>
+        <div class="row no-print" style="margin-top:9px; gap:6px;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="printPaperById('fcRajPaperBox','Rajnesh v Neha Affidavit of Assets and Liabilities')">🖨 प्रिंट / PDF</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="copyText('fcRajPaperBox')">📋 कॉपी</button>
+          <button type="button" class="btn btn-wa btn-sm" onclick="shareTextToWhatsApp('fcRajPaperBox')">📲 WhatsApp</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANE 3: COMPLETE BEGINNER-TO-EXPERT FAMILY COURT PRACTICE PLAYBOOK (JANSATH / UP) -->
+    <div class="fc-pane" id="fcPane-guide">
+      <div class="card">
+        <div class="card-head" style="margin-bottom:8px;">
+          <h2>🧭 परिवार न्यायालय वकालत संपूर्ण गाइड (जानसठ / उ.प्र. — शून्य से शिखर)</h2>
+        </div>
+        <div class="alert-box alert-violet" style="font-size:0.80rem; margin-bottom:10px;">
+          <b>🎯 नए अधिवक्ता के लिए सबसे ज़रूरी 3 नियम (जो सामान्य सिविल/क्रिमिनल कोर्ट से बिल्कुल अलग हैं):</b><br>
+          1. <b>धारा 13 Family Courts Act:</b> परिवार न्यायालय में आप सीधे वकालतनामा लगाकर पैरवी नहीं कर सकते — हर फाइल के साथ <b>अधिवक्ता नियुक्ति अनुमति प्रार्थना-पत्र (Application for Leave u/s 13 FCA)</b> देना अनिवार्य है।<br>
+          2. <b>धारा 9 Family Courts Act:</b> हर केस में समन के बाद जज साहब पहले फाइल को <b>अनिवार्य मध्यस्थता / सुलह केंद्र (Counsellor / Mediation)</b> में भेजेंगे — पक्षकार को सुलह के लिए पहले से तैयार रखें।<br>
+          3. <b>धारा 19 Family Courts Act (अपील मियाद केवल 30 दिन!):</b> परिवार न्यायालय के अंतिम आदेश/डिक्री के विरुद्ध <b>सीधे माननीय इलाहाबाद उच्च न्यायालय (Division Bench)</b> में अपील होती है (जिला जज के यहाँ नहीं!) और इसकी मियाद केवल <b>30 दिन</b> है (सामान्य 90 दिन नहीं — <i>Savita v. Vinod</i> / <i>UP Full Bench</i>)!
+        </div>
+
+        <div class="fc-guide-step"><b>चरण 1 — क्षेत्राधिकार जाँच (Sec. 7 FCA + Sec. 19 HMA + Sec. 145 BNSS):</b> विवाह स्थान, प्रतिवादी का निवास, अंतिम सहवास स्थान, या जहाँ पत्नी वर्तमान में रह रही है — इन चारों में से कोई भी स्थान जानसठ/मुज़फ्फरनगर में हो तो परिवार न्यायालय जानसठ को पूर्ण अधिकारिता होगी।</div>
+        <div class="fc-guide-step"><b>चरण 2 — धारा 14 HMA (1-वर्ष विवाह प्रतिबंध):</b> विवाह के 1 वर्ष के भीतर धारा 13 तलाक दाखिल नहीं हो सकता जब तक धारा 14 परंतुक के तहत "असाधारण कठिनाई (Exceptional Hardship)" या "घोर दुराचार (Exceptional Depravity)" की अलग अनुमति अर्जी न दी जाए। *(नोट: धारा 9 RCR, धारा 11/12 Nullity व धारा 144 BNSS पर 1-वर्ष प्रतिबंध लागू नहीं होता!)*</div>
+        <div class="fc-guide-step"><b>चरण 3 — अनिवार्य फाइलिंग सेट (मुंसरिम जाँच):</b> (1) मुख्य याचिका + धारा 20(2) सत्यापन + O.6 R.15(4) शपथ-पत्र, (2) धारा 13 FCA अधिवक्ता अनुमति अर्जी + वकालतनामा, (3) <b>Rajnesh v. Neha Enclosure I/II</b> आय-संपत्ति शपथ-पत्र (भरण-पोषण मामलों में), (4) फहरिस्त कागजात (विवाह कार्ड, विवाह फोटो, आधार, जन्म प्रमाण-पत्र), (5) तलबाना व प्रतिवादी प्रति।</div>
+        <div class="fc-guide-step"><b>चरण 4 — समन, मध्यस्थता (Sec. 9) व जवाबदावा:</b> प्रतिवादी आने पर धारा 9 सुलह वार्ता होगी। सुलह असफल होने पर प्रतिवादी Order 8 CPC जवाबदावा + अपना <b>Rajnesh v. Neha शपथ-पत्र</b> व चाहें तो धारा 23A HMA प्रतिदावा (Counter-Claim) दाखिल करेगा।</div>
+        <div class="fc-guide-step"><b>चरण 5 — अंतरिम भरण-पोषण (Sec. 24 HMA / Sec. 144(2) BNSS):</b> <i>Rajnesh v. Neha (SC 2021)</i> अनुसार भरण-पोषण <b>आवेदन दाखिल करने की तिथि (Date of Application)</b> से देय होता है। पति के शुद्ध वेतन का ~25% मानक बेंचमार्क है (<i>Kalyan Dey Chowdhury SC</i>)।</div>
+        <div class="fc-guide-step"><b>चरण 6 — साक्ष्य व जिरह (Sec. 14–16 FCA):</b> धारा 14 FCA में साक्ष्य अधिनियम के कठोर नियम ढीले हैं (व्हाट्सएप/फोटो/ऑडियो आसानी से सुने जाते हैं, फिर भी <b>63(4) BSA प्रमाण-पत्र</b> लगाना सर्वोत्तम है)। मुख्य परीक्षा शपथ-पत्र (Sec. 16 FCA / O.18 R.4) पर होती है, फिर जिरह।</div>
+        <div class="fc-guide-step"><b>चरण 7 — आपसी सहमति तलाक (Sec. 13B HMA):</b> कम से कम 1 वर्ष से अलग रहना आवश्यक। 1st Motion के बाद 6 माह की प्रतीक्षा अवधि (Cooling-Off) को <b>Amardeep Singh v. Harveen Kaur (2017) 8 SCC 746</b> के तहत 18 माह अलग रहने व सुलह असंभव होने पर माफ कराया जा सकता है।</div>
+        <div class="fc-guide-step"><b>चरण 8 — डिक्री, निष्पादन व पुनर्विवाह प्रतिबंध (Sec. 15 HMA &amp; Sec. 19 FCA):</b> तलाक डिक्री के बाद <b>अपील अवधि (30 दिन — Sec. 19 FCA; उच्च न्यायालय विवाद में सुरक्षित 90 दिन)</b> बीतने और कोई अपील लंबित न होने तक पुनर्विवाह न करें। बकाया भरण-पोषण वसूली हेतु 1 वर्ष के भीतर धारा 144(3) रिकवरी वारंट दाखिल करें।</div>
+
+        <h3 style="margin:12px 0 6px; font-size:0.92rem; color:var(--primary);">🏛 परिवार न्यायालय के 10 सर्वोच्च बाध्यकारी जजमेंट्स (हमेशा बहस में रखें)</h3>
+        <div class="sc-latest-guide-box" style="margin-top:0;">
+          1. <b>Rajnesh v. Neha (2021) 2 SCC 324:</b> आवेदन तिथि से भरण-पोषण + अनिवार्य Enclosure I/II आय-संपत्ति शपथ-पत्र + ओवरलैपिंग आदेश समायोजन।<br>
+          2. <b>Amardeep Singh v. Harveen Kaur (2017) 8 SCC 746:</b> धारा 13B(2) की 6-माह प्रतीक्षा अवधि निर्देशात्मक है, फैमिली कोर्ट इसे माफ कर सकती है।<br>
+          3. <b>Samar Ghosh v. Jaya Ghosh (2007) 4 SCC 511:</b> मानसिक क्रूरता (Mental Cruelty) के 14 प्रसिद्ध मानक सिद्धांत।<br>
+          4. <b>Mohd. Abdul Samad v. State of Telangana (2024) SCC OnLine SC 1686:</b> तलाकशुदा मुस्लिम महिला को भी धारा 125 CrPC / 144 BNSS भरण-पोषण का पूर्ण अधिकार।<br>
+          5. <b>Gaurav Nagpal v. Sumedha Nagpal (2009) 1 SCC 42 &amp; Roxann Sharma (2015):</b> संतान अभिरक्षा में "बालक का सर्वोत्तम कल्याण" (Paramount Welfare) सर्वोपरि; 5 वर्ष से कम बच्चे की कस्टडी सामान्यतः माता के पास (Sec. 6(a) HMGA)।<br>
+          6. <b>Kalyan Dey Chowdhury v. Rita Dey (2017) 14 SCC 200:</b> स्थायी/अंतरिम भरण-पोषण में पति की शुद्ध आय का लगभग 25% मानक।<br>
+          7. <b>Rashmi Kumar v. Mahesh Kumar Bhada (1997) 2 SCC 397:</b> स्त्रीधन पर पत्नी का पूर्ण स्वामित्व है; पति केवल ट्रस्टी है।<br>
+          8. <b>Poongodi v. Thangavel (2013) 10 SCC 618:</b> 125(3)/144(3) की 1-वर्षीय वारंट सीमा बकाया अधिकार समाप्त नहीं करती, विशेषकर अवयस्क संतान के लिए।<br>
+          9. <b>Bipin Chandra v. Prabhavati (AIR 1957 SC 176):</b> अभित्यजन (Desertion) हेतु तथ्य (Factum) व परित्याग की नीयत (Animus Deserendi) दोनों 2 वर्ष लगातार आवश्यक।<br>
+          10. <b>Shilpa Sailesh v. Varun Sreenivasan (2023) 14 SCC 231 (5-Judge SC):</b> विवाह का अपरिवर्तनीय भंग (Irretrievable Breakdown) केवल सुप्रीम कोर्ट (Art. 142) के पास है, फैमिली कोर्ट में वैधानिक आधार (क्रूरता/अभित्यजन/13B) ही प्लीड करें।
+        </div>
+      </div>
+    </div>
+
+    <!-- PANE 4: INTERACTIVE 12-POINT PRE-FILING STATUTORY COMPLIANCE CHECKLIST -->
+    <div class="fc-pane" id="fcPane-checklist">
+      <div class="card">
+        <div class="card-head" style="margin-bottom:8px;">
+          <div>
+            <h2 style="margin-bottom:2px;">✅ दाखिला-पूर्व 12-बिंदु अनिवार्य अनुपालन चेकलिस्ट</h2>
+            <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">फाइल मुंसरिम / प्रधान न्यायाधीश के समक्ष पेश करने से पहले ये 12 बिंदु टिक करें — 0% रिजेक्शन गारंटी</div>
+          </div>
+          <span class="pill-tag saved" id="fcChkProgressPill">0 / 12 पूर्ण</span>
+        </div>
+        <div id="fcChecklistItemsBox">
+          <label class="fc-chk-row"><input type="checkbox" class="fc-pre-chk" onchange="updateFcChecklistProgress()" /><span><b>1. धारा 13 Family Courts Act अधिवक्ता अनुमति अर्जी:</b> वकालतनामा के साथ न्यायालय से पैरवी की अनुमति अर्जी संलग्न है (अधिवक्ता कल्याण टिकट सहित)।</span></label>
+          <label class="fc-chk-row"><input type="checkbox" class="fc-pre-chk" onchange="updateFcChecklistProgress()" /><span><b>2. क्षेत्रीय अधिकारिता (Sec. 19 HMA / 145 BNSS):</b> विवाह स्थान, अंतिम सहवास या पत्नी/प्रतिवादी का निवास जानसठ/मुज़फ्फरनगर क्षेत्र में प्रमाणित है।</span></label>
+          <label class="fc-chk-row"><input type="checkbox" class="fc-pre-chk" onchange="updateFcChecklistProgress()" /><span><b>3. धारा 14 HMA 1-वर्ष जाँच (तलाक मामलों में):</b> विवाह को 1 वर्ष पूर्ण हो गया है, या धारा 14 परंतुक छूट अर्जी साथ लगाई गई है।</span></label>
+          <label class="fc-chk-row"><input type="checkbox" class="fc-pre-chk" onchange="updateFcChecklistProgress()" /><span><b>4. धारा 23(1)(c) HMA गैर-दुरभिसंधि (No Collusion) पैरा:</b> याचिका में स्पष्ट लिखा है कि यह वाद किसी दुरभिसंधि या अनावश्यक विलंब से दायर नहीं किया गया है।</span></label>
+          <label class="fc-chk-row"><input type="checkbox" class="fc-pre-chk" onchange="updateFcChecklistProgress()" /><span><b>5. धारा 20(2) HMA + O.6 R.15 सत्यापन व O.6 R.15(4) शपथ-पत्र:</b> याचिका के अंत में सत्यापन व अलग से नोटरी/ओथ कमिश्नर प्रमाणित शपथ-पत्र संलग्न है।</span></label>
+          <label class="fc-chk-row"><input type="checkbox" class="fc-pre-chk" onchange="updateFcChecklistProgress()" /><span><b>6. Rajnesh v. Neha (SC 2021) आय व संपत्ति शपथ-पत्र:</b> भरण-पोषण (144 BNSS / 24 / 25 HMA / HAMA) में Enclosure I या II संलग्न है।</span></label>
+          <label class="fc-chk-row"><input type="checkbox" class="fc-pre-chk" onchange="updateFcChecklistProgress()" /><span><b>7. विवाह प्रमाण (Proof of Marriage):</b> विवाह निमंत्रण पत्र (Wedding Card), विवाह फोटोग्राफ या विवाह पंजीकरण प्रमाण-पत्र संलग्न है।</span></label>
+          <label class="fc-chk-row"><input type="checkbox" class="fc-pre-chk" onchange="updateFcChecklistProgress()" /><span><b>8. पहचान व निवास प्रमाण:</b> याची का आधार/वोटर ID/निवास प्रमाण व पासपोर्ट साइज फोटो (13B में दोनों पक्षों के) संलग्न हैं।</span></label>
+          <label class="fc-chk-row"><input type="checkbox" class="fc-pre-chk" onchange="updateFcChecklistProgress()" /><span><b>9. संतान व आय/अभिलेख प्रमाण:</b> बच्चों का जन्म प्रमाण-पत्र/स्कूल फीस रसीद, वेतन पर्ची/खतौनी या पूर्व पुलिस शिकायत प्रति संलग्न है।</span></label>
+          <label class="fc-chk-row"><input type="checkbox" class="fc-pre-chk" onchange="updateFcChecklistProgress()" /><span><b>10. उ.प्र. कोर्ट फीस (Court Fee Stamp):</b> HMA याचिका पर निर्धारित न्यायशुल्क (उ.प्र. संशोधन अनुसार ₹37.50 / लागू दर) चस्पाँ है; धारा 144 BNSS पर कोई कोर्ट फीस नहीं।</span></label>
+          <label class="fc-chk-row"><input type="checkbox" class="fc-pre-chk" onchange="updateFcChecklistProgress()" /><span><b>11. फहरिस्त कागजात + तलबाना + प्रतिवादी की अतिरिक्त प्रतिलिपि:</b> समन भेजने हेतु प्रतिवादी को देने वाली पूरी सेट कॉपी व रजिस्टर्ड डाक लिफाफा तैयार है।</span></label>
+          <label class="fc-chk-row"><input type="checkbox" class="fc-pre-chk" onchange="updateFcChecklistProgress()" /><span><b>12. धारा 63(4) BSA इलेक्ट्रॉनिक साक्ष्य प्रमाण-पत्र:</b> यदि WhatsApp चैट, कॉल रिकॉर्डिंग या फोटो लगाए गए हैं, तो 63(4) BSA प्रमाण-पत्र संलग्न है।</span></label>
+        </div>
+        <button type="button" class="btn btn-soft btn-full btn-sm" onclick="document.querySelectorAll('.fc-pre-chk').forEach(c=>c.checked=false); updateFcChecklistProgress();">↻ चेकलिस्ट रीसेट करें</button>
+      </div>
+    </div>
+
+    <div class="footer-brand">Creation Of Rajvardhan And Associates</div>
+  </section>
+
+<!-- ==================== TAB 3: CA-GRADE CHAMBER ACCOUNTS, KHARCHA PRAPTI & FEES ==================== -->
   <section id="tab-accounts" class="tab-panel">
     <div id="lastReceiptBox"></div>
 
@@ -1661,7 +1888,7 @@
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v73.0 Legal Chambers Pro</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v74.0 Legal Chambers Pro</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -2005,7 +2232,7 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v73</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v74</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -2014,7 +2241,7 @@
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Sovereign Legal AI v73: Active</span>
+      <span id="aiBrainBadge">⚡ Sovereign Legal AI v74: Active</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -2034,7 +2261,7 @@
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendFromSheet();}"></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn" onclick="sendFromSheet()">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v73 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v74 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
     </div>
   </div>
 </div>
@@ -3402,11 +3629,12 @@
 
 <!-- ==================== SLEEK FLOATING GLASS NAVIGATION ==================== -->
 <nav class="no-print">
-  <button class="active" onclick="openTab('home', this)"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg><span>Home</span></button>
-  <button id="navBtnCases" data-perm="view_cases" onclick="openTab('cases', this)"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M8 21h8"/><path d="M5 7l-2.5 6a3 3 0 0 0 5 0L5 7z"/><path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7z"/></svg><span>Cases</span></button>
-  <button id="navBtnAccounts" data-perm-any="view_fees,view_expenses,view_cashbook,mod_calc_ni138,mod_calc_upland,mod_calc_mact,mod_calc_maint144" onclick="openTab('accounts', this)"><svg class="ico-svg" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M16 12h5.5"/><circle cx="16.5" cy="12" r="1"/></svg><span>Cash &amp; Fees</span></button>
-  <button id="navBtnLibrary" data-perm="view_library" onclick="openTab('library', this)"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg><span>Acts &amp; Cal</span></button>
-  <button onclick="openTab('settings', this)"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
+  <button id="navBtnHome" data-tab="home" class="active" onclick="openTab('home', this)"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg><span>Home</span></button>
+  <button id="navBtnCases" data-tab="cases" data-perm="view_cases" onclick="openTab('cases', this)"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M8 21h8"/><path d="M5 7l-2.5 6a3 3 0 0 0 5 0L5 7z"/><path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7z"/></svg><span>Cases</span></button>
+  <button id="navBtnFamily" data-tab="family" onclick="openTab('family', this)"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M22 21v-2a3.5 3.5 0 0 0-3-3.4"/><path d="M16.5 4.2a3.2 3.2 0 0 1 0 6.2"/></svg><span>परिवार</span></button>
+  <button id="navBtnAccounts" data-tab="accounts" data-perm-any="view_fees,view_expenses,view_cashbook,mod_calc_ni138,mod_calc_upland,mod_calc_mact,mod_calc_maint144" onclick="openTab('accounts', this)"><svg class="ico-svg" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M16 12h5.5"/><circle cx="16.5" cy="12" r="1"/></svg><span>Cash</span></button>
+  <button id="navBtnLibrary" data-tab="library" data-perm="view_library" onclick="openTab('library', this)"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg><span>Acts</span></button>
+  <button id="navBtnSettings" data-tab="settings" onclick="openTab('settings', this)"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
 </nav>
 
 
@@ -4482,7 +4710,7 @@
     <div id="luh-pane-updates" class="master-owner-only" style="display:none;">
       <div class="calc-step-box is-valid">
         <div class="calc-step-hdr">
-          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v73.0 Legal Chambers Pro</b></span>
+          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v74.0 Legal Chambers Pro</b></span>
           <span class="pill-tag saved" id="luhSyncBadge">सिंक तैयार</span>
         </div>
         <div style="font-size:0.80rem; color:var(--muted); margin-bottom:9px; line-height:1.5;">
@@ -4902,6 +5130,6 @@
   </div>
 </div>
 
-<script src="app.js?v=73"></script>
+<script src="app.js?v=74"></script>
 </body>
 </html>

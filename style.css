@@ -8379,3 +8379,397 @@ body.is-dark-theme .sc-latest-guide-box {
   color: #E2E8F0;
 }
 .sc-latest-guide-box b { color: var(--text-strong); }
+
+
+/* ==========================================================================
+   v74 ULTRA-LIGHT 8K LIVING BACKGROUND ANIMATIONS + SCIENTIFIC HOME COCKPIT
+   + DEDICATED FAMILY COURT (परिवार न्यायालय) STUDIO & 6-TAB BOTTOM NAV
+   (100% Pure GPU transform/opacity • 0px heavy blur • Runs 60fps on 2GB RAM!)
+   ========================================================================== */
+
+/* ---- 1. VISIBLE LIVING CRYSTAL BACKGROUND LAYER (ABOVE body::before, BELOW UI!) ---- */
+.aurora-bg {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+  display: block !important;
+}
+
+/* Soft Luminous Drifting Orbs — Pure Radial Gradient (ZERO filter:blur CPU cost!) */
+@keyframes v74OrbFloatA {
+  0%   { transform: translate3d(-8%, -6%, 0) scale(1); }
+  50%  { transform: translate3d(18%, 16%, 0) scale(1.16); }
+  100% { transform: translate3d(-8%, -6%, 0) scale(1); }
+}
+@keyframes v74OrbFloatB {
+  0%   { transform: translate3d(12%, 14%, 0) scale(1.06); }
+  50%  { transform: translate3d(-18%, -12%, 0) scale(0.92); }
+  100% { transform: translate3d(12%, 14%, 0) scale(1.06); }
+}
+@keyframes v74OrbFloatC {
+  0%   { transform: translate3d(-6%, 12%, 0) scale(0.96); }
+  50%  { transform: translate3d(14%, -16%, 0) scale(1.14); }
+  100% { transform: translate3d(-6%, 12%, 0) scale(0.96); }
+}
+@keyframes v74BeamGlide1 {
+  0%   { transform: translate3d(-45%, -10%, 0) rotate(-26deg); opacity: 0.25; }
+  50%  { transform: translate3d(42%, 14%, 0) rotate(-26deg); opacity: 0.58; }
+  100% { transform: translate3d(-45%, -10%, 0) rotate(-26deg); opacity: 0.25; }
+}
+@keyframes v74BeamGlide2 {
+  0%   { transform: translate3d(45%, 18%, 0) rotate(24deg); opacity: 0.22; }
+  50%  { transform: translate3d(-38%, -14%, 0) rotate(24deg); opacity: 0.52; }
+  100% { transform: translate3d(45%, 18%, 0) rotate(24deg); opacity: 0.22; }
+}
+@keyframes v74MeshBreathe {
+  0%, 100% { opacity: 0.26; transform: translate3d(0, 0, 0); }
+  50%      { opacity: 0.52; transform: translate3d(0, -10px, 0); }
+}
+
+.aurora-orb {
+  position: absolute !important;
+  border-radius: 50% !important;
+  filter: none !important;
+  pointer-events: none !important;
+  will-change: transform;
+}
+.aurora-orb.o1 {
+  width: 78vw; height: 78vw; max-width: 520px; max-height: 520px;
+  top: -12%; left: -16%;
+  opacity: 0.72 !important;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.34) 0%, rgba(99, 102, 241, 0.14) 48%, transparent 72%) !important;
+  animation: v74OrbFloatA 15s ease-in-out infinite !important;
+}
+.aurora-orb.o2 {
+  width: 74vw; height: 74vw; max-width: 500px; max-height: 500px;
+  top: 28%; right: -18%;
+  opacity: 0.68 !important;
+  background: radial-gradient(circle, rgba(217, 70, 239, 0.24) 0%, rgba(14, 165, 233, 0.16) 46%, transparent 72%) !important;
+  animation: v74OrbFloatB 18s ease-in-out infinite !important;
+}
+.aurora-orb.o3 {
+  width: 76vw; height: 76vw; max-width: 520px; max-height: 520px;
+  bottom: -14%; left: 12%;
+  opacity: 0.68 !important;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.28) 0%, rgba(245, 158, 11, 0.14) 48%, transparent 72%) !important;
+  animation: v74OrbFloatC 21s ease-in-out infinite !important;
+}
+
+/* Theme-specific Luminous Orb Palettes for ALL 9 Themes */
+body.theme-champagne .aurora-orb.o1 { background: radial-gradient(circle, rgba(217, 119, 6, 0.36) 0%, rgba(245, 158, 11, 0.14) 50%, transparent 72%) !important; }
+body.theme-champagne .aurora-orb.o2 { background: radial-gradient(circle, rgba(30, 58, 138, 0.26) 0%, rgba(217, 119, 6, 0.12) 50%, transparent 72%) !important; }
+body.theme-arctic .aurora-orb.o1    { background: radial-gradient(circle, rgba(225, 29, 72, 0.30) 0%, rgba(244, 114, 182, 0.14) 50%, transparent 72%) !important; }
+body.theme-arctic .aurora-orb.o2    { background: radial-gradient(circle, rgba(168, 85, 247, 0.28) 0%, rgba(236, 72, 153, 0.12) 50%, transparent 72%) !important; }
+body.theme-nebula .aurora-orb.o1    { background: radial-gradient(circle, rgba(16, 185, 129, 0.36) 0%, rgba(6, 182, 212, 0.14) 50%, transparent 72%) !important; }
+body.theme-obsidian_dark .aurora-orb.o1 { background: radial-gradient(circle, rgba(56, 189, 248, 0.40) 0%, rgba(99, 102, 241, 0.18) 50%, transparent 72%) !important; }
+body.theme-obsidian_dark .aurora-orb.o2 { background: radial-gradient(circle, rgba(139, 92, 246, 0.34) 0%, rgba(56, 189, 248, 0.14) 50%, transparent 72%) !important; }
+body.theme-chambers_slate .aurora-orb.o1 { background: radial-gradient(circle, rgba(245, 196, 81, 0.34) 0%, rgba(217, 119, 6, 0.14) 50%, transparent 72%) !important; }
+body.theme-chambers_slate .aurora-orb.o2 { background: radial-gradient(circle, rgba(251, 191, 36, 0.26) 0%, rgba(180, 83, 9, 0.12) 50%, transparent 72%) !important; }
+body.theme-emerald_noir_dark .aurora-orb.o1 { background: radial-gradient(circle, rgba(16, 185, 129, 0.38) 0%, rgba(6, 182, 212, 0.16) 50%, transparent 72%) !important; }
+body.theme-royal_velvet_dark .aurora-orb.o1 { background: radial-gradient(circle, rgba(192, 132, 252, 0.40) 0%, rgba(236, 72, 153, 0.18) 50%, transparent 72%) !important; }
+
+/* 8K Sweeping Crystal Silk Light Beams */
+.v74-silk-beam {
+  position: absolute;
+  left: -25%;
+  width: 150%;
+  height: 110px;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.v74-silk-beam.b1 {
+  top: 22%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.36) 50%, transparent 100%);
+  animation: v74BeamGlide1 13s ease-in-out infinite;
+}
+.v74-silk-beam.b2 {
+  bottom: 20%;
+  height: 85px;
+  background: linear-gradient(90deg, transparent 0%, rgba(99, 102, 241, 0.18) 50%, transparent 100%);
+  animation: v74BeamGlide2 17s ease-in-out infinite;
+}
+body.is-dark-theme .v74-silk-beam.b1 {
+  background: linear-gradient(90deg, transparent 0%, rgba(147, 197, 253, 0.16) 50%, transparent 100%);
+}
+body.theme-chambers_slate .v74-silk-beam.b1 {
+  background: linear-gradient(90deg, transparent 0%, rgba(245, 196, 81, 0.18) 50%, transparent 100%);
+}
+body.theme-royal_velvet_dark .v74-silk-beam.b1 {
+  background: linear-gradient(90deg, transparent 0%, rgba(216, 180, 254, 0.18) 50%, transparent 100%);
+}
+body.theme-emerald_noir_dark .v74-silk-beam.b1 {
+  background: linear-gradient(90deg, transparent 0%, rgba(110, 231, 183, 0.18) 50%, transparent 100%);
+}
+
+/* Ultra-Sharp 8K Geometric Micro-Dot Grid Breathing Gently */
+.v74-crystal-grid {
+  position: absolute;
+  inset: -12px;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(37, 99, 235, 0.16) 1px, transparent 1px);
+  background-size: 28px 28px;
+  animation: v74MeshBreathe 9s ease-in-out infinite;
+}
+body.is-dark-theme .v74-crystal-grid {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+}
+
+/* Pause background animations cleanly when reduced-motion is enabled */
+@media (prefers-reduced-motion: reduce) {
+  .aurora-orb, .v74-silk-beam, .v74-crystal-grid { animation: none !important; }
+}
+
+/* Let Translucent Crystal Cards Reveal Living Background Motion! */
+:root {
+  --glass-card-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.74) 0%, rgba(248, 251, 255, 0.62) 100%);
+}
+body.theme-champagne { --glass-card-bg: linear-gradient(155deg, rgba(255, 253, 248, 0.76) 0%, rgba(252, 247, 236, 0.64) 100%); }
+body.theme-nebula    { --glass-card-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.74) 0%, rgba(242, 253, 249, 0.62) 100%); }
+body.theme-arctic    { --glass-card-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.76) 0%, rgba(254, 245, 249, 0.64) 100%); }
+body.theme-midnight  { --glass-card-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.74) 0%, rgba(243, 250, 255, 0.62) 100%); }
+body.theme-obsidian_dark     { --glass-card-bg: linear-gradient(155deg, rgba(16, 29, 58, 0.72) 0%, rgba(10, 19, 42, 0.62) 100%); }
+body.theme-chambers_slate    { --glass-card-bg: linear-gradient(155deg, rgba(26, 26, 38, 0.74) 0%, rgba(16, 16, 25, 0.64) 100%); }
+body.theme-emerald_noir_dark { --glass-card-bg: linear-gradient(155deg, rgba(14, 38, 34, 0.72) 0%, rgba(8, 24, 21, 0.62) 100%); }
+body.theme-royal_velvet_dark { --glass-card-bg: linear-gradient(155deg, rgba(30, 18, 52, 0.74) 0%, rgba(19, 11, 35, 0.64) 100%); }
+
+/* ---- 2. SCIENTIFIC NEW HOME EXECUTIVE COMMAND COCKPIT ---- */
+.v74-hero-cockpit {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px !important;
+  padding: 13px 13px 12px !important;
+  margin-bottom: 11px !important;
+  background: var(--glass-card-bg) !important;
+  border: 1.5px solid var(--glass-rim) !important;
+  box-shadow:
+    0 14px 32px rgba(15, 23, 42, 0.11),
+    inset 0 2px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -2px 0 rgba(15, 23, 42, 0.06) !important;
+}
+body.is-dark-theme .v74-hero-cockpit {
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.50),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.45) !important;
+}
+.v74-cockpit-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding-bottom: 9px;
+  margin-bottom: 9px;
+  border-bottom: 1px dashed var(--border-strong);
+}
+.v74-cockpit-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+/* 4-Tab Scientific Home Workspace Bar (Eliminates Long Boring Vertical Scroll!) */
+.home-ws-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  padding: 5px;
+  border-radius: 16px;
+  margin-bottom: 11px;
+  background: var(--glass-card-bg);
+  border: 1.3px solid var(--glass-rim);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+body.is-dark-theme .home-ws-bar {
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.home-ws-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 800;
+  font-size: 0.72rem;
+  padding: 8px 3px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  line-height: 1.15;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+.home-ws-btn:active { transform: scale(0.95); }
+.home-ws-btn.active { color: #FFFFFF !important; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+#hwsTabCasesBtn.active  { background: linear-gradient(135deg, #2563EB, #1D4ED8); }
+#hwsTabRemBtn.active    { background: linear-gradient(135deg, #D97706, #B45309); }
+#hwsTabToolsBtn.active  { background: linear-gradient(135deg, #7C3AED, #5B21B6); }
+#hwsTabHealthBtn.active { background: linear-gradient(135deg, #059669, #047857); }
+.home-ws-pane { display: none; }
+.home-ws-pane.active { display: block; animation: v73PanelIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Rose Semantic Color for Family Court Quick Tile */
+.q-tile.sem-rose {
+  background: linear-gradient(145deg, #E11D48 0%, #BE123C 100%) !important;
+  color: #FFFFFF !important;
+}
+.q-tile.sem-rose .q-icon-badge {
+  background: rgba(255, 255, 255, 0.22) !important;
+  color: #FFFFFF !important;
+  width: 36px; height: 36px; border-radius: 12px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 1.15rem;
+}
+
+/* ---- 3. 6-TAB BOTTOM NAVIGATION (INCLUDES DEDICATED 👨‍👩‍👧 परिवार TAB!) ---- */
+nav {
+  padding: 4px 2px max(4px, env(safe-area-inset-bottom)) !important;
+}
+nav button {
+  padding: 6px 1px !important;
+  font-size: 0.69rem !important;
+  gap: 2px !important;
+  min-width: 0 !important;
+}
+nav button .ico-svg { width: 19px !important; height: 19px !important; }
+nav button[data-tab="home"].active     { color: #2563EB !important; background: rgba(37, 99, 235, 0.13) !important; }
+nav button[data-tab="cases"].active    { color: #7C3AED !important; background: rgba(124, 58, 237, 0.13) !important; }
+nav button[data-tab="family"].active   { color: #E11D48 !important; background: rgba(225, 29, 72, 0.14) !important; }
+nav button[data-tab="accounts"].active { color: #059669 !important; background: rgba(5, 150, 105, 0.14) !important; }
+nav button[data-tab="library"].active  { color: #D97706 !important; background: rgba(217, 119, 6, 0.14) !important; }
+nav button[data-tab="settings"].active { color: #0891B2 !important; background: rgba(8, 145, 178, 0.14) !important; }
+
+nav button[data-tab="home"].active::after     { background: linear-gradient(90deg, #2563EB, #38BDF8) !important; }
+nav button[data-tab="cases"].active::after    { background: linear-gradient(90deg, #7C3AED, #C084FC) !important; }
+nav button[data-tab="family"].active::after   { background: linear-gradient(90deg, #E11D48, #FB7185) !important; }
+nav button[data-tab="accounts"].active::after { background: linear-gradient(90deg, #059669, #34D399) !important; }
+nav button[data-tab="library"].active::after  { background: linear-gradient(90deg, #D97706, #FBBF24) !important; }
+nav button[data-tab="settings"].active::after { background: linear-gradient(90deg, #0891B2, #22D3EE) !important; }
+
+body.is-dark-theme nav button[data-tab="home"].active     { color: #60A5FA !important; background: rgba(59, 130, 246, 0.22) !important; }
+body.is-dark-theme nav button[data-tab="cases"].active    { color: #C084FC !important; background: rgba(168, 85, 247, 0.22) !important; }
+body.is-dark-theme nav button[data-tab="family"].active   { color: #FB7185 !important; background: rgba(244, 63, 94, 0.24) !important; }
+body.is-dark-theme nav button[data-tab="accounts"].active { color: #34D399 !important; background: rgba(16, 185, 129, 0.22) !important; }
+body.is-dark-theme nav button[data-tab="library"].active  { color: #FBBF24 !important; background: rgba(245, 158, 11, 0.22) !important; }
+body.is-dark-theme nav button[data-tab="settings"].active { color: #22D3EE !important; background: rgba(6, 182, 212, 0.22) !important; }
+
+/* ---- 4. DEDICATED FAMILY COURT (परिवार न्यायालय) STUDIO UI ---- */
+.fc-hero-banner {
+  border-radius: 20px;
+  padding: 14px 14px 12px;
+  margin-bottom: 11px;
+  background: linear-gradient(135deg, #9F1239 0%, #BE123C 52%, #7E22CE 100%);
+  color: #FFFFFF;
+  box-shadow: 0 12px 28px rgba(159, 18, 57, 0.30), inset 0 1.5px 0 rgba(255, 255, 255, 0.32);
+}
+.fc-hero-banner h2 { color: #FFFFFF !important; margin: 0 0 3px !important; font-size: 1.06rem; }
+.fc-hero-banner p  { margin: 0; font-size: 0.77rem; color: rgba(255, 255, 255, 0.90); line-height: 1.42; font-weight: 600; }
+
+.fc-subnav-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 11px;
+}
+@media (min-width: 560px) {
+  .fc-subnav-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.fc-subnav-btn {
+  border: 1.3px solid var(--border-strong);
+  background: var(--glass-card-bg);
+  color: var(--text-strong);
+  border-radius: 13px;
+  padding: 9px 6px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: center;
+  line-height: 1.25;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+.fc-subnav-btn small { display: block; font-size: 0.64rem; font-weight: 600; opacity: 0.80; margin-top: 2px; }
+.fc-subnav-btn.active {
+  background: linear-gradient(135deg, #E11D48, #BE123C) !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+  box-shadow: 0 6px 16px rgba(225, 29, 72, 0.32) !important;
+}
+.fc-pane { display: none; }
+.fc-pane.active { display: block; animation: v73PanelIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+.fc-compliance-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 8px 0 10px;
+}
+.fc-comp-pill {
+  font-size: 0.69rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 99px;
+  background: var(--ok-bg);
+  color: var(--ok-text);
+  border: 1px solid var(--ok);
+}
+.fc-comp-pill.warn {
+  background: var(--err-bg);
+  color: var(--danger);
+  border-color: var(--err-border);
+}
+.fc-out-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  margin: 9px 0 8px;
+}
+@media (min-width: 560px) {
+  .fc-out-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.fc-out-tab-btn {
+  border: 1.2px solid var(--border-strong);
+  background: var(--surface-soft);
+  color: var(--text-strong);
+  border-radius: 10px;
+  padding: 7px 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+}
+.fc-out-tab-btn.active {
+  background: var(--primary-grad);
+  color: #FFFFFF !important;
+  border-color: transparent;
+}
+.fc-guide-step {
+  padding: 10px 11px;
+  border-radius: 13px;
+  background: var(--surface-soft);
+  border: 1.2px solid var(--border-strong);
+  border-left: 4px solid #E11D48;
+  margin-bottom: 8px;
+  font-size: 0.80rem;
+  line-height: 1.5;
+}
+.fc-guide-step b { color: var(--text-strong); }
+.fc-chk-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  border: 1.2px solid var(--border);
+  margin-bottom: 7px;
+  font-size: 0.80rem;
+  line-height: 1.42;
+  cursor: pointer;
+}
+.fc-chk-row input[type="checkbox"] {
+  width: 19px; height: 19px; margin-top: 2px; flex-shrink: 0; accent-color: #E11D48;
+}
