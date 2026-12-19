@@ -8765,661 +8765,17 @@ body.is-dark-theme nav button[data-tab="settings"].active { color: #22D3EE !impo
 }
 
 
-/* ==========================================================================
-   v75 COMPLETE APPEARANCE REDESIGN — 8K ULTRA-CRISP 3D EMBOSSED LUXURY UI
-   - 9 BRAND-NEW MODERN LUXURY THEMES (5 Radiant Light + 4 Flagship OLED Dark)
-   - 100% VISIBLE 60FPS GPU LIVING BACKGROUND + FOREGROUND ANIMATIONS ON EVERY PHONE
-   - TRUE MULTI-LAYER 3D SCULPTED EMBOSS ELEVATION (CARDS, BUTTONS, TABS, CALENDAR)
-   - ZERO HEAVY GPU BLUR (0px backdrop-filter>=10px) • ULTRA-LOW BATTERY USAGE
-   ========================================================================== */
-
-/* ---- A. 9 BRAND-NEW MODERN LUXURY THEMES (HARMONIOUS, HIGH-CONTRAST, STUNNING!) ---- */
-
-/* LIGHT 1 (DEFAULT): 💎 SWISS SAPPHIRE 3D */
-:root {
-  --bg: #EEF4FF;
-  --bg-grad: linear-gradient(155deg, #F3F7FF 0%, #E3EDFF 50%, #EDF3FF 100%);
-  --glass-canvas:
-    radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.24) 0%, transparent 46%),
-    radial-gradient(circle at 88% 18%, rgba(99, 102, 241, 0.22) 0%, transparent 48%),
-    radial-gradient(circle at 50% 88%, rgba(6, 182, 212, 0.20) 0%, transparent 50%),
-    linear-gradient(155deg, #F4F8FF 0%, #E4EEFF 52%, #EEF4FF 100%);
-  --glass-card-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.78) 0%, rgba(244, 248, 255, 0.66) 100%);
-  --glass-modal-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(244, 248, 255, 0.92) 100%);
-  --glass-bar-bg: rgba(255, 255, 255, 0.86);
-  --glass-input-bg: rgba(255, 255, 255, 0.88);
-  --glass-rim: rgba(255, 255, 255, 0.95);
-  --glass-inner: rgba(255, 255, 255, 0.98);
-  --surface: #FFFFFF;
-  --surface-solid: #FFFFFF;
-  --surface-elevated: #F8FAFF;
-  --surface-soft: #EEF3FE;
-  --text: #1E293B;
-  --text-strong: #0A1328;
-  --muted: #52617A;
-  --border: rgba(37, 99, 235, 0.16);
-  --border-strong: rgba(37, 99, 235, 0.30);
-  --primary: #1D4ED8;
-  --primary-2: #4F46E5;
-  --primary-grad: linear-gradient(135deg, #2563EB 0%, #4338CA 100%);
-  --primary-soft: rgba(37, 99, 235, 0.12);
-  --accent: #D97706;
-  --ok: #059669;
-  --ok-bg: rgba(16, 185, 129, 0.14);
-  --ok-text: #047857;
-  --danger: #DC2626;
-  --err-bg: rgba(239, 68, 68, 0.12);
-  --err-border: rgba(220, 38, 38, 0.36);
-  --orb-1: radial-gradient(circle, rgba(37, 99, 235, 0.42) 0%, rgba(99, 102, 241, 0.18) 46%, transparent 72%);
-  --orb-2: radial-gradient(circle, rgba(14, 165, 233, 0.38) 0%, rgba(56, 189, 248, 0.16) 46%, transparent 72%);
-  --orb-3: radial-gradient(circle, rgba(124, 58, 237, 0.32) 0%, rgba(168, 85, 247, 0.12) 48%, transparent 72%);
-  --beam-col: rgba(37, 99, 235, 0.22);
-  --mote-col: #2563EB;
-}
-
-/* LIGHT 2: 👑 ROYAL SUPREME GOLD (MARBLE & 24K GOLD) */
-body.theme-champagne {
-  --bg: #FAF3E6;
-  --bg-grad: linear-gradient(155deg, #FDF8EE 0%, #F3E6CC 52%, #FAF1DF 100%);
-  --glass-canvas:
-    radial-gradient(circle at 12% 10%, rgba(180, 123, 21, 0.28) 0%, transparent 46%),
-    radial-gradient(circle at 88% 18%, rgba(15, 41, 82, 0.22) 0%, transparent 48%),
-    radial-gradient(circle at 50% 88%, rgba(217, 119, 6, 0.22) 0%, transparent 50%),
-    linear-gradient(155deg, #FDF8EF 0%, #F4E8D0 52%, #FAF2E2 100%);
-  --glass-card-bg: linear-gradient(155deg, rgba(255, 253, 247, 0.80) 0%, rgba(251, 245, 232, 0.68) 100%);
-  --glass-modal-bg: linear-gradient(155deg, rgba(255, 253, 248, 0.96) 0%, rgba(250, 244, 230, 0.93) 100%);
-  --glass-bar-bg: rgba(255, 252, 245, 0.88);
-  --glass-input-bg: rgba(255, 254, 250, 0.90);
-  --surface: #FFFDF8;
-  --surface-solid: #FFFDF8;
-  --surface-elevated: #FBF6EA;
-  --surface-soft: #F5ECDA;
-  --text: #271E12;
-  --text-strong: #140E06;
-  --muted: #6A573B;
-  --border: rgba(180, 123, 21, 0.22);
-  --border-strong: rgba(154, 102, 16, 0.38);
-  --primary: #0F2952;
-  --primary-2: #B47B15;
-  --primary-grad: linear-gradient(135deg, #123266 0%, #8C5E0C 100%);
-  --primary-soft: rgba(180, 123, 21, 0.14);
-  --accent: #B45309;
-  --orb-1: radial-gradient(circle, rgba(217, 119, 6, 0.40) 0%, rgba(245, 158, 11, 0.16) 46%, transparent 72%);
-  --orb-2: radial-gradient(circle, rgba(15, 41, 82, 0.30) 0%, rgba(30, 64, 175, 0.12) 48%, transparent 72%);
-  --orb-3: radial-gradient(circle, rgba(180, 123, 21, 0.34) 0%, rgba(251, 191, 36, 0.14) 48%, transparent 72%);
-  --beam-col: rgba(180, 123, 21, 0.24);
-  --mote-col: #B47B15;
-}
-
-/* LIGHT 3: 🌸 VELVET CRIMSON PEARL */
-body.theme-arctic {
-  --bg: #FDF1F6;
-  --bg-grad: linear-gradient(155deg, #FFF5F9 0%, #F9DFEB 52%, #FCEBF3 100%);
-  --glass-canvas:
-    radial-gradient(circle at 12% 10%, rgba(190, 18, 60, 0.24) 0%, transparent 46%),
-    radial-gradient(circle at 88% 18%, rgba(126, 34, 206, 0.22) 0%, transparent 48%),
-    radial-gradient(circle at 50% 88%, rgba(236, 72, 153, 0.22) 0%, transparent 50%),
-    linear-gradient(155deg, #FFF5F9 0%, #F8E0EC 52%, #FCEBF3 100%);
-  --glass-card-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.78) 0%, rgba(254, 243, 248, 0.66) 100%);
-  --glass-modal-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(254, 243, 248, 0.93) 100%);
-  --glass-bar-bg: rgba(255, 252, 254, 0.88);
-  --glass-input-bg: rgba(255, 255, 255, 0.90);
-  --surface: #FFFFFF;
-  --surface-solid: #FFFFFF;
-  --surface-elevated: #FFF6FA;
-  --surface-soft: #FCEAF2;
-  --text: #2C1523;
-  --text-strong: #170812;
-  --muted: #724B61;
-  --border: rgba(190, 18, 60, 0.18);
-  --border-strong: rgba(190, 18, 60, 0.34);
-  --primary: #BE123C;
-  --primary-2: #7E22CE;
-  --primary-grad: linear-gradient(135deg, #E11D48 0%, #7E22CE 100%);
-  --primary-soft: rgba(225, 29, 72, 0.12);
-  --orb-1: radial-gradient(circle, rgba(225, 29, 72, 0.38) 0%, rgba(244, 114, 182, 0.16) 46%, transparent 72%);
-  --orb-2: radial-gradient(circle, rgba(147, 51, 234, 0.34) 0%, rgba(192, 132, 252, 0.14) 48%, transparent 72%);
-  --orb-3: radial-gradient(circle, rgba(236, 72, 153, 0.32) 0%, rgba(251, 113, 133, 0.12) 48%, transparent 72%);
-  --beam-col: rgba(225, 29, 72, 0.20);
-  --mote-col: #BE123C;
-}
-
-/* LIGHT 4: 🌊 PACIFIC TEAL CRYSTAL */
-body.theme-midnight {
-  --bg: #EBF9FE;
-  --bg-grad: linear-gradient(155deg, #F2FCFF 0%, #D6F1FC 52%, #E8F8FE 100%);
-  --glass-canvas:
-    radial-gradient(circle at 12% 10%, rgba(3, 105, 161, 0.26) 0%, transparent 46%),
-    radial-gradient(circle at 88% 18%, rgba(13, 148, 136, 0.24) 0%, transparent 48%),
-    radial-gradient(circle at 50% 88%, rgba(14, 165, 233, 0.22) 0%, transparent 50%),
-    linear-gradient(155deg, #F2FCFF 0%, #D8F2FD 52%, #E9F9FF 100%);
-  --glass-card-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.78) 0%, rgba(240, 251, 255, 0.66) 100%);
-  --glass-modal-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 251, 255, 0.93) 100%);
-  --glass-bar-bg: rgba(250, 254, 255, 0.88);
-  --glass-input-bg: rgba(255, 255, 255, 0.90);
-  --surface: #FFFFFF;
-  --surface-solid: #FFFFFF;
-  --surface-elevated: #F2FBFF;
-  --surface-soft: #E3F6FD;
-  --text: #0F293A;
-  --text-strong: #061824;
-  --muted: #3D6278;
-  --border: rgba(3, 105, 161, 0.18);
-  --border-strong: rgba(3, 105, 161, 0.34);
-  --primary: #0369A1;
-  --primary-2: #0D9488;
-  --primary-grad: linear-gradient(135deg, #0284C7 0%, #0F766E 100%);
-  --primary-soft: rgba(2, 132, 199, 0.12);
-  --orb-1: radial-gradient(circle, rgba(2, 132, 199, 0.40) 0%, rgba(56, 189, 248, 0.16) 46%, transparent 72%);
-  --orb-2: radial-gradient(circle, rgba(13, 148, 136, 0.36) 0%, rgba(45, 212, 191, 0.16) 48%, transparent 72%);
-  --orb-3: radial-gradient(circle, rgba(37, 99, 235, 0.30) 0%, rgba(96, 165, 250, 0.12) 48%, transparent 72%);
-  --beam-col: rgba(2, 132, 199, 0.22);
-  --mote-col: #0369A1;
-}
-
-/* LIGHT 5: 🌿 IMPERIAL JADE SILK */
-body.theme-nebula {
-  --bg: #EBFAF3;
-  --bg-grad: linear-gradient(155deg, #F3FDF8 0%, #D5F5E7 52%, #E8FAF1 100%);
-  --glass-canvas:
-    radial-gradient(circle at 12% 10%, rgba(4, 120, 87, 0.26) 0%, transparent 46%),
-    radial-gradient(circle at 88% 18%, rgba(15, 118, 110, 0.24) 0%, transparent 48%),
-    radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.24) 0%, transparent 50%),
-    linear-gradient(155deg, #F3FDF8 0%, #D6F5E7 52%, #E8FAF1 100%);
-  --glass-card-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.78) 0%, rgba(240, 253, 247, 0.66) 100%);
-  --glass-modal-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 253, 247, 0.93) 100%);
-  --glass-bar-bg: rgba(250, 255, 252, 0.88);
-  --glass-input-bg: rgba(255, 255, 255, 0.90);
-  --surface: #FFFFFF;
-  --surface-solid: #FFFFFF;
-  --surface-elevated: #F2FCF7;
-  --surface-soft: #E1F8EE;
-  --text: #0C2B20;
-  --text-strong: #041912;
-  --muted: #3A6756;
-  --border: rgba(4, 120, 87, 0.18);
-  --border-strong: rgba(4, 120, 87, 0.34);
-  --primary: #047857;
-  --primary-2: #0F766E;
-  --primary-grad: linear-gradient(135deg, #059669 0%, #0F766E 100%);
-  --primary-soft: rgba(5, 150, 105, 0.13);
-  --orb-1: radial-gradient(circle, rgba(5, 150, 105, 0.40) 0%, rgba(52, 211, 153, 0.16) 46%, transparent 72%);
-  --orb-2: radial-gradient(circle, rgba(13, 148, 136, 0.36) 0%, rgba(20, 184, 166, 0.16) 48%, transparent 72%);
-  --orb-3: radial-gradient(circle, rgba(217, 119, 6, 0.24) 0%, rgba(251, 191, 36, 0.12) 48%, transparent 72%);
-  --beam-col: rgba(5, 150, 105, 0.22);
-  --mote-col: #047857;
-}
-
-/* DARK 1: 🌌 CYBER SAPPHIRE 8K (FLAGSHIP OLED) */
-body.theme-obsidian_dark {
-  --bg: #050A18;
-  --bg-grad: linear-gradient(160deg, #040814 0%, #0B1632 52%, #050B1C 100%);
-  --glass-canvas:
-    radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.26) 0%, transparent 46%),
-    radial-gradient(circle at 88% 18%, rgba(99, 102, 241, 0.28) 0%, transparent 48%),
-    radial-gradient(circle at 50% 88%, rgba(14, 165, 233, 0.20) 0%, transparent 50%),
-    linear-gradient(160deg, #040814 0%, #0A1530 52%, #050A18 100%);
-  --glass-card-bg: linear-gradient(155deg, rgba(16, 28, 58, 0.72) 0%, rgba(9, 17, 38, 0.62) 100%);
-  --glass-modal-bg: linear-gradient(155deg, rgba(14, 24, 52, 0.96) 0%, rgba(8, 15, 34, 0.94) 100%);
-  --glass-bar-bg: rgba(8, 15, 34, 0.88);
-  --glass-input-bg: rgba(255, 255, 255, 0.09);
-  --glass-rim: rgba(96, 165, 250, 0.34);
-  --glass-inner: rgba(186, 230, 253, 0.22);
-  --surface: #0D1833;
-  --surface-solid: #0D1833;
-  --surface-elevated: #122145;
-  --surface-soft: rgba(56, 189, 248, 0.09);
-  --text: #E2E8F0;
-  --text-strong: #F8FAFC;
-  --muted: #94A3B8;
-  --border: rgba(148, 163, 184, 0.20);
-  --border-strong: rgba(56, 189, 248, 0.36);
-  --primary: #38BDF8;
-  --primary-2: #818CF8;
-  --primary-grad: linear-gradient(135deg, #0284C7 0%, #4F46E5 100%);
-  --primary-soft: rgba(56, 189, 248, 0.16);
-  --ok: #34D399;
-  --ok-bg: rgba(16, 185, 129, 0.18);
-  --ok-text: #A7F3D0;
-  --danger: #FB7185;
-  --orb-1: radial-gradient(circle, rgba(56, 189, 248, 0.50) 0%, rgba(37, 99, 235, 0.22) 46%, transparent 72%);
-  --orb-2: radial-gradient(circle, rgba(129, 140, 248, 0.44) 0%, rgba(99, 102, 241, 0.18) 48%, transparent 72%);
-  --orb-3: radial-gradient(circle, rgba(6, 182, 212, 0.38) 0%, rgba(14, 165, 233, 0.14) 48%, transparent 72%);
-  --beam-col: rgba(56, 189, 248, 0.24);
-  --mote-col: #38BDF8;
-}
-
-/* DARK 2: 🏆 SOVEREIGN ONYX & 24K GOLD */
-body.theme-chambers_slate {
-  --bg: #08080C;
-  --bg-grad: linear-gradient(160deg, #07070B 0%, #15131A 52%, #09080E 100%);
-  --glass-canvas:
-    radial-gradient(circle at 12% 10%, rgba(245, 196, 81, 0.24) 0%, transparent 46%),
-    radial-gradient(circle at 88% 18%, rgba(217, 119, 6, 0.22) 0%, transparent 48%),
-    radial-gradient(circle at 50% 88%, rgba(245, 158, 11, 0.18) 0%, transparent 50%),
-    linear-gradient(160deg, #07070B 0%, #141219 52%, #08080D 100%);
-  --glass-card-bg: linear-gradient(155deg, rgba(26, 24, 34, 0.74) 0%, rgba(15, 14, 21, 0.64) 100%);
-  --glass-modal-bg: linear-gradient(155deg, rgba(22, 20, 30, 0.96) 0%, rgba(13, 12, 18, 0.94) 100%);
-  --glass-bar-bg: rgba(13, 12, 18, 0.88);
-  --glass-input-bg: rgba(255, 255, 255, 0.09);
-  --glass-rim: rgba(245, 196, 81, 0.36);
-  --glass-inner: rgba(254, 243, 199, 0.22);
-  --surface: #14131B;
-  --surface-solid: #14131B;
-  --surface-elevated: #1D1B26;
-  --surface-soft: rgba(245, 196, 81, 0.09);
-  --text: #EFECE6;
-  --text-strong: #FFFDF8;
-  --muted: #A9A295;
-  --border: rgba(245, 196, 81, 0.20);
-  --border-strong: rgba(245, 196, 81, 0.40);
-  --primary: #F5C451;
-  --primary-2: #D97706;
-  --primary-grad: linear-gradient(135deg, #D97706 0%, #92400E 100%);
-  --primary-soft: rgba(245, 196, 81, 0.16);
-  --ok: #34D399;
-  --ok-bg: rgba(16, 185, 129, 0.18);
-  --ok-text: #A7F3D0;
-  --danger: #FB7185;
-  --orb-1: radial-gradient(circle, rgba(245, 196, 81, 0.46) 0%, rgba(217, 119, 6, 0.20) 46%, transparent 72%);
-  --orb-2: radial-gradient(circle, rgba(245, 158, 11, 0.38) 0%, rgba(180, 83, 9, 0.16) 48%, transparent 72%);
-  --orb-3: radial-gradient(circle, rgba(251, 191, 36, 0.34) 0%, rgba(146, 64, 14, 0.14) 48%, transparent 72%);
-  --beam-col: rgba(245, 196, 81, 0.24);
-  --mote-col: #F5C451;
-}
-
-/* DARK 3: 🔮 IMPERIAL AMETHYST 8K */
-body.theme-royal_velvet_dark {
-  --bg: #0B0516;
-  --bg-grad: linear-gradient(160deg, #0A0414 0%, #1B0D31 52%, #0D061A 100%);
-  --glass-canvas:
-    radial-gradient(circle at 12% 10%, rgba(192, 132, 252, 0.28) 0%, transparent 46%),
-    radial-gradient(circle at 88% 18%, rgba(244, 114, 182, 0.24) 0%, transparent 48%),
-    radial-gradient(circle at 50% 88%, rgba(139, 92, 246, 0.22) 0%, transparent 50%),
-    linear-gradient(160deg, #0A0414 0%, #1A0C2E 52%, #0C0518 100%);
-  --glass-card-bg: linear-gradient(155deg, rgba(32, 18, 56, 0.74) 0%, rgba(19, 10, 35, 0.64) 100%);
-  --glass-modal-bg: linear-gradient(155deg, rgba(26, 14, 48, 0.96) 0%, rgba(16, 8, 30, 0.94) 100%);
-  --glass-bar-bg: rgba(16, 8, 30, 0.88);
-  --glass-input-bg: rgba(255, 255, 255, 0.10);
-  --glass-rim: rgba(216, 180, 254, 0.36);
-  --glass-inner: rgba(243, 232, 255, 0.22);
-  --surface: #1A0F2E;
-  --surface-solid: #1A0F2E;
-  --surface-elevated: #241540;
-  --surface-soft: rgba(192, 132, 252, 0.10);
-  --text: #EFE7FA;
-  --text-strong: #FAF5FF;
-  --muted: #B6A3CF;
-  --border: rgba(216, 180, 254, 0.22);
-  --border-strong: rgba(192, 132, 252, 0.42);
-  --primary: #C084FC;
-  --primary-2: #F472B6;
-  --primary-grad: linear-gradient(135deg, #9333EA 0%, #DB2777 100%);
-  --primary-soft: rgba(192, 132, 252, 0.18);
-  --ok: #34D399;
-  --ok-bg: rgba(16, 185, 129, 0.18);
-  --ok-text: #A7F3D0;
-  --danger: #FB7185;
-  --orb-1: radial-gradient(circle, rgba(192, 132, 252, 0.50) 0%, rgba(147, 51, 234, 0.22) 46%, transparent 72%);
-  --orb-2: radial-gradient(circle, rgba(244, 114, 182, 0.44) 0%, rgba(219, 39, 119, 0.18) 48%, transparent 72%);
-  --orb-3: radial-gradient(circle, rgba(139, 92, 246, 0.40) 0%, rgba(99, 102, 241, 0.16) 48%, transparent 72%);
-  --beam-col: rgba(192, 132, 252, 0.24);
-  --mote-col: #C084FC;
-}
-
-/* DARK 4: 🐉 OBSIDIAN EMERALD 8K */
-body.theme-emerald_noir_dark {
-  --bg: #03100D;
-  --bg-grad: linear-gradient(160deg, #030F0C 0%, #09241E 52%, #041310 100%);
-  --glass-canvas:
-    radial-gradient(circle at 12% 10%, rgba(52, 211, 153, 0.26) 0%, transparent 46%),
-    radial-gradient(circle at 88% 18%, rgba(34, 211, 238, 0.24) 0%, transparent 48%),
-    radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.20) 0%, transparent 50%),
-    linear-gradient(160deg, #030F0C 0%, #08221D 52%, #04120F 100%);
-  --glass-card-bg: linear-gradient(155deg, rgba(12, 38, 33, 0.74) 0%, rgba(7, 23, 20, 0.64) 100%);
-  --glass-modal-bg: linear-gradient(155deg, rgba(10, 32, 28, 0.96) 0%, rgba(6, 20, 17, 0.94) 100%);
-  --glass-bar-bg: rgba(6, 20, 17, 0.88);
-  --glass-input-bg: rgba(255, 255, 255, 0.09);
-  --glass-rim: rgba(110, 231, 183, 0.36);
-  --glass-inner: rgba(209, 250, 229, 0.22);
-  --surface: #09211C;
-  --surface-solid: #09211C;
-  --surface-elevated: #0F2E28;
-  --surface-soft: rgba(52, 211, 153, 0.10);
-  --text: #E2F7F0;
-  --text-strong: #F2FDF9;
-  --muted: #8AB5A8;
-  --border: rgba(110, 231, 183, 0.20);
-  --border-strong: rgba(52, 211, 153, 0.40);
-  --primary: #34D399;
-  --primary-2: #22D3EE;
-  --primary-grad: linear-gradient(135deg, #059669 0%, #0891B2 100%);
-  --primary-soft: rgba(52, 211, 153, 0.16);
-  --ok: #34D399;
-  --ok-bg: rgba(16, 185, 129, 0.20);
-  --ok-text: #A7F3D0;
-  --danger: #FB7185;
-  --orb-1: radial-gradient(circle, rgba(52, 211, 153, 0.48) 0%, rgba(16, 185, 129, 0.20) 46%, transparent 72%);
-  --orb-2: radial-gradient(circle, rgba(34, 211, 238, 0.42) 0%, rgba(6, 182, 212, 0.18) 48%, transparent 72%);
-  --orb-3: radial-gradient(circle, rgba(16, 185, 129, 0.36) 0%, rgba(20, 184, 166, 0.14) 48%, transparent 72%);
-  --beam-col: rgba(52, 211, 153, 0.24);
-  --mote-col: #34D399;
-}
-
-/* ---- B. UNMISTAKABLE 60FPS LIVING 8K BACKGROUND + FLOATING CRYSTAL MOTES ---- */
-.aurora-bg {
-  display: block !important;
-  opacity: 1 !important;
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 1 !important;
-  pointer-events: none !important;
-  overflow: hidden !important;
-}
-.aurora-orb {
-  display: block !important;
-  position: absolute !important;
-  border-radius: 50% !important;
-  filter: none !important;
-  pointer-events: none !important;
-  will-change: transform;
-}
-.aurora-orb.o1 {
-  width: 82vw !important; height: 82vw !important; max-width: 540px !important; max-height: 540px !important;
-  top: -12% !important; left: -16% !important;
-  opacity: 0.92 !important;
-  background: var(--orb-1) !important;
-  animation: v75DriftA 11s ease-in-out infinite !important;
-}
-.aurora-orb.o2 {
-  width: 78vw !important; height: 78vw !important; max-width: 520px !important; max-height: 520px !important;
-  top: 26% !important; right: -18% !important;
-  opacity: 0.88 !important;
-  background: var(--orb-2) !important;
-  animation: v75DriftB 13.5s ease-in-out infinite !important;
-}
-.aurora-orb.o3 {
-  width: 80vw !important; height: 80vw !important; max-width: 520px !important; max-height: 520px !important;
-  bottom: -14% !important; left: 10% !important;
-  opacity: 0.88 !important;
-  background: var(--orb-3) !important;
-  animation: v75DriftC 15s ease-in-out infinite !important;
-}
-
-@keyframes v75DriftA {
-  0%   { transform: translate3d(-10%, -8%, 0) scale(1); }
-  50%  { transform: translate3d(28%, 22%, 0) scale(1.18); }
-  100% { transform: translate3d(-10%, -8%, 0) scale(1); }
-}
-@keyframes v75DriftB {
-  0%   { transform: translate3d(14%, 14%, 0) scale(1.08); }
-  50%  { transform: translate3d(-26%, -18%, 0) scale(0.92); }
-  100% { transform: translate3d(14%, 14%, 0) scale(1.08); }
-}
-@keyframes v75DriftC {
-  0%   { transform: translate3d(-10%, 10%, 0) scale(0.96); }
-  50%  { transform: translate3d(24%, -22%, 0) scale(1.16); }
-  100% { transform: translate3d(-10%, 10%, 0) scale(0.96); }
-}
-
-/* Vivid Sweeping 8K Crystal Beams */
-.v74-silk-beam.b1 {
-  display: block !important;
-  top: 18% !important;
-  height: 120px !important;
-  background: linear-gradient(90deg, transparent 0%, var(--beam-col) 50%, transparent 100%) !important;
-  animation: v74BeamGlide1 9.5s ease-in-out infinite !important;
-}
-.v74-silk-beam.b2 {
-  display: block !important;
-  bottom: 18% !important;
-  height: 95px !important;
-  background: linear-gradient(90deg, transparent 0%, var(--beam-col) 50%, transparent 100%) !important;
-  animation: v74BeamGlide2 12s ease-in-out infinite !important;
-}
-
-/* 6 Pure-GPU Floating Luminous 8K Crystal Motes (Visible Everywhere, 0% CPU!) */
-@keyframes v75MoteRise {
-  0%   { transform: translate3d(0, 105vh, 0) scale(0.6); opacity: 0; }
-  15%  { opacity: 0.82; }
-  85%  { opacity: 0.72; }
-  100% { transform: translate3d(24px, -12vh, 0) scale(1.2); opacity: 0; }
-}
-.v75-mote {
-  position: absolute;
-  border-radius: 50%;
-  background: var(--mote-col);
-  box-shadow: 0 0 12px var(--mote-col);
-  pointer-events: none;
-  will-change: transform, opacity;
-  animation: v75MoteRise 10s linear infinite;
-}
-.v75-mote.m1 { left: 10%; width: 7px; height: 7px; animation-duration: 9s;  animation-delay: -1s; }
-.v75-mote.m2 { left: 26%; width: 5px; height: 5px; animation-duration: 12s; animation-delay: -4s; }
-.v75-mote.m3 { left: 46%; width: 8px; height: 8px; animation-duration: 10.5s; animation-delay: -7s; }
-.v75-mote.m4 { left: 64%; width: 6px; height: 6px; animation-duration: 13s; animation-delay: -2.5s; }
-.v75-mote.m5 { left: 80%; width: 7px; height: 7px; animation-duration: 9.8s; animation-delay: -5.5s; }
-.v75-mote.m6 { left: 92%; width: 5px; height: 5px; animation-duration: 11.5s; animation-delay: -8s; }
-
-/* ---- C. VISIBLE FOREGROUND 3D EMBOSSED ANIMATIONS ON EVERY PAGE & TAB ---- */
-@keyframes v75CardRise {
-  0%   { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.985); }
-  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-}
-@keyframes v75BadgeFloat {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50%      { transform: translate3d(0, -3.5px, 0); }
-}
-@keyframes v75BorderSheen {
-  0%   { transform: translate3d(-120%, 0, 0) skewX(-24deg); opacity: 0; }
-  30%  { opacity: 0.65; }
-  70%  { opacity: 0.65; }
-  100% { transform: translate3d(260%, 0, 0) skewX(-24deg); opacity: 0; }
-}
-@keyframes v75BrandHalo {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45), 0 4px 12px rgba(15, 23, 42, 0.18); }
-  50%      { box-shadow: 0 0 0 7px rgba(37, 99, 235, 0), 0 4px 14px rgba(15, 23, 42, 0.22); }
-}
-
-.brand img {
-  animation: v75BrandHalo 3.2s ease-in-out infinite;
-  border-radius: 14px !important;
-}
-
-/* Staggered Card Entrance on EVERY Tab Panel */
-.tab-panel.active .card,
-.tab-panel.active .v74-hero-cockpit {
-  animation: v75CardRise 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-.tab-panel.active .card:nth-of-type(2) { animation-delay: 0.05s; }
-.tab-panel.active .card:nth-of-type(3) { animation-delay: 0.10s; }
-.tab-panel.active .card:nth-of-type(4) { animation-delay: 0.15s; }
-
-/* Floating 3D Icon Badges on Hero Quick Tiles */
-.q-tile .q-icon-badge {
-  animation: v75BadgeFloat 3.4s ease-in-out infinite;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.48);
-}
-.q-tile:nth-child(2) .q-icon-badge { animation-delay: 0.6s; }
-.q-tile:nth-child(3) .q-icon-badge { animation-delay: 1.2s; }
-.q-tile:nth-child(4) .q-icon-badge { animation-delay: 1.8s; }
-
-/* UNBLOCKED Visible Shimmer Sheen on KPI Boxes & Hero Banners! */
-.kpi-box .kpi-sheen {
-  display: block !important;
-  position: absolute !important;
-  top: 0; bottom: 0; left: 0;
-  width: 45% !important;
-  opacity: 0.75 !important;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent) !important;
-  pointer-events: none !important;
-  animation: v75BorderSheen 4.6s ease-in-out infinite !important;
-}
-body.is-dark-theme .kpi-box .kpi-sheen {
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.20), transparent) !important;
-}
-
-/* Deep Tactile 3D Embossed Cards, Panels & Buttons */
-.card, .v74-hero-cockpit, .kpi-box, .ca-kpi-card {
-  border-top: 1.5px solid var(--glass-rim) !important;
-  border-left: 1.3px solid var(--glass-rim) !important;
-  border-right: 1.3px solid var(--border-strong) !important;
-  border-bottom: 2.2px solid var(--border-strong) !important;
-}
-.btn-primary, .btn-wa, .btn-accent {
-  position: relative;
-  overflow: hidden;
-  border-top: 1.2px solid rgba(255, 255, 255, 0.42) !important;
-  border-bottom: 2.5px solid rgba(0, 0, 0, 0.22) !important;
-}
-
-/* ---- D. 8K 3D EMBOSSED MODERN COURT CALENDAR (EVERYWHERE!) ---- */
-.vcal-wrap {
-  background: var(--glass-card-bg) !important;
-  border: 1.5px solid var(--glass-rim) !important;
-  border-bottom: 2.5px solid var(--border-strong) !important;
-  border-radius: 20px !important;
-  padding: 12px !important;
-  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12), inset 0 1.5px 0 var(--glass-inner) !important;
-}
-.vcal-hdr-pro {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  margin-bottom: 9px;
-  padding: 6px 8px;
-  border-radius: 13px;
-  background: var(--primary-grad);
-  color: #FFFFFF;
-  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-}
-.vcal-hdr-pro .vcal-title {
-  color: #FFFFFF !important;
-  font-size: 0.92rem;
-  font-weight: 900;
-  letter-spacing: 0.01em;
-}
-.vcal-hdr-pro .vcal-nav-btn {
-  background: rgba(255, 255, 255, 0.20) !important;
-  color: #FFFFFF !important;
-  border: 1px solid rgba(255, 255, 255, 0.36) !important;
-  width: 32px; height: 32px;
-}
-.vcal-quick-strip {
-  display: flex;
-  gap: 5px;
-  justify-content: center;
-  flex-wrap: wrap;
-  margin-bottom: 8px;
-}
-.vcal-yr-pill {
-  border: 1.2px solid var(--border-strong);
-  background: var(--surface);
-  color: var(--text-strong);
-  border-radius: 99px;
-  padding: 3px 10px;
-  font-size: 0.71rem;
-  font-weight: 800;
-  cursor: pointer;
-  font-family: inherit;
-}
-.vcal-yr-pill.active {
-  background: var(--primary-grad);
-  color: #FFFFFF !important;
-  border-color: transparent;
-}
-.vcal-cell {
-  min-height: 49px !important;
-  border-radius: 12px !important;
-  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.80) !important;
-  transition: transform 0.12s ease, box-shadow 0.14s ease !important;
-}
-body.is-dark-theme .vcal-cell {
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
-}
-.vcal-cell.is-selected {
-  transform: scale(1.05);
-  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.40), inset 0 1.5px 0 rgba(255, 255, 255, 0.45) !important;
-}
-
-/* Universal 8K Calendar Launch Wrapper for ALL Date Inputs App-Wide */
-.v75-date-wrap {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  width: 100%;
-}
-.v75-date-wrap > input[type="date"] {
-  flex: 1 1 auto !important;
-  min-width: 0 !important;
-  margin-bottom: 0 !important;
-}
-.v75-cal-trigger-btn {
-  flex-shrink: 0;
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  border: 1.3px solid var(--border-strong);
-  background: var(--primary-grad);
-  color: #FFFFFF;
-  font-size: 0.96rem;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.38);
-}
-.v75-cal-trigger-btn:active { transform: scale(0.93); }
-
-/* Clean 5-Tab Bottom Navigation Sizing */
-nav {
-  padding: 5px 4px max(5px, env(safe-area-inset-bottom)) !important;
-}
-nav button {
-  padding: 6px 2px !important;
-  font-size: 0.74rem !important;
-  gap: 3px !important;
-}
-nav button .ico-svg { width: 20px !important; height: 20px !important; }
-
-/* 6-Tab Legal Calc Hub Grid (Fits 138, UP Land, MACT, 144, Family Court, General cleanly in 2x3!) */
-.calc-hub-tabs {
-  display: grid !important;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  gap: 6px !important;
-}
-.calc-hub-btn {
-  padding: 8px 4px !important;
-  font-size: 0.74rem !important;
-  border-radius: 12px !important;
-  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.75);
-}
-.calc-hub-btn.active {
-  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
-}
-
-/* Redesigned 8K 3D Peshi Parchi Modal Style Strip */
-.pp-live-stage {
-  border-radius: 18px !important;
-  padding: 8px !important;
-  background: var(--surface-soft) !important;
-  border: 1.5px solid var(--glass-rim) !important;
-  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14), inset 0 1.5px 0 var(--glass-inner) !important;
-}
-#ppLiveCanvas {
-  border-radius: 12px !important;
-  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.22) !important;
-}
-
-
 
 /* ==========================================================================
-   v77 ZERO-FLASH BOOT CURTAIN + CRISP HEADER + 9 COMPLETELY UNIQUE THEME
-   ANIMATION WORLDS + PERIMETER RUNNING BORDER TRACES (60FPS ON 2GB RAM!)
+   v78 MASTERPIECE APPEARANCE ENGINE — 6 ULTRA-DELICATE CURATED THEMES (3 LIGHT + 3 DARK)
+   - ZERO JERKING / ZERO SIDEWAYS DRIFT / TABULAR-NUMS CLOCK LOCK
+   - FUTURISTIC SCI-FI HOLOGRAPHIC LAUNCH SPLASH (0ms INSTANT, 60FPS ON 2GB RAM)
+   - 6 COMPLETELY DIFFERENT VISUAL UNIVERSES (SWITCH THEME = ENTER NEW WORLD!)
+   - SELECTIVE ZERO-SHIFT LIVING GLOW-BREATHING + 4-EDGE PERIMETER LIGHT
+   - DELICATE SCROLLABLE 12-MONTH 8K COURT CALENDAR & MODERN FINTECH BI CHARTS
    ========================================================================== */
 
-/* ---- 1. ZERO-FLASH PRE-PAINT BOOT CURTAIN (ELIMINATES 1-2s WHITE/--:--/0 FLASH!) ---- */
+/* ---- 1. FUTURISTIC HOLOGRAPHIC APP LAUNCH SPLASH (ZERO WHITE FLASH, SINGLE SMOOTH INTRO!) ---- */
 #asrPreBootCurtain {
   position: fixed;
   inset: 0;
@@ -9428,346 +8784,723 @@ nav button .ico-svg { width: 20px !important; height: 20px !important; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  background: var(--bg-grad, #050A18);
-  color: var(--text-strong, #FFFFFF);
+  gap: 16px;
+  background: var(--splash-bg, radial-gradient(circle at 50% 42%, #0F1D3D 0%, #050A18 72%));
+  color: var(--splash-ink, #F8FAFC);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.24s ease, visibility 0.24s ease;
+  transform: scale(1.06);
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.42s ease;
+  overflow: hidden;
 }
 html.asr-booting #asrPreBootCurtain {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
+  transform: scale(1);
 }
 html.asr-booting header,
 html.asr-booting .container,
 html.asr-booting nav {
   opacity: 0;
 }
-.boot-seal-ring {
+.splash-core-wrap {
+  position: relative;
+  width: 148px;
+  height: 148px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.splash-svg-rings {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.splash-ring-outer { transform-origin: 74px 74px; animation: v78SpinCW 6s linear infinite; }
+.splash-ring-mid   { transform-origin: 74px 74px; animation: v78SpinCCW 4.2s linear infinite; }
+.splash-ring-inner { transform-origin: 74px 74px; animation: v78SpinCW 2.8s linear infinite; }
+.splash-emblem-core {
+  position: relative;
+  z-index: 2;
   width: 72px;
   height: 72px;
   border-radius: 22px;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: var(--primary-grad, linear-gradient(135deg, #2563EB, #4338CA));
+  background: var(--primary-grad, linear-gradient(135deg, #2563EB, #4F46E5));
   color: #FFFFFF;
   font-weight: 900;
-  font-size: 1.25rem;
-  letter-spacing: 0.04em;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28), inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
-  animation: v77BootPulse 1.1s ease-in-out infinite;
+  font-size: 1.24rem;
+  letter-spacing: 0.06em;
+  box-shadow: 0 0 32px var(--fx-glow, rgba(56, 189, 248, 0.55)), inset 0 1.5px 0 rgba(255, 255, 255, 0.55);
+  animation: v78CorePulse 1.4s ease-in-out infinite;
+  overflow: hidden;
 }
-@keyframes v77BootPulse {
-  0%, 100% { transform: scale(1); }
-  50%      { transform: scale(1.06); }
+.splash-emblem-core::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.55) 50%, transparent 80%);
+  transform: translate3d(-120%, 0, 0);
+  animation: v78SplashSweep 1.3s ease-in-out infinite;
+}
+.splash-brand-title {
+  font-size: 1.18rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+}
+.splash-brand-sub {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.76;
+  margin-top: -10px;
+}
+.splash-progress-track {
+  width: 196px;
+  height: 3.5px;
+  border-radius: 99px;
+  background: rgba(148, 163, 184, 0.24);
+  overflow: hidden;
+  position: relative;
+}
+.splash-progress-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--fx-c1, #38BDF8), var(--fx-c2, #818CF8), var(--fx-c1, #38BDF8));
+  transform-origin: left center;
+  animation: v78SplashBar 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes v78SpinCW      { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes v78SpinCCW     { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+@keyframes v78CorePulse   { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes v78SplashSweep { 0% { transform: translate3d(-130%, 0, 0); } 100% { transform: translate3d(130%, 0, 0); } }
+@keyframes v78SplashBar   { 0% { transform: scaleX(0.06); } 55% { transform: scaleX(0.72); } 100% { transform: scaleX(1); } }
+
+/* ---- 2. 6 ULTRA-DELICATE, HARMONIOUS MUSEUM-GRADE THEMES (3 LIGHT + 3 DARK) ---- */
+
+/* LIGHT 1 (DEFAULT): 💎 PORCELAIN PEARL & SAPPHIRE — Delicate Ivory Glass + Astral Orbit */
+:root {
+  --bg: #F2F6FC;
+  --bg-grad: linear-gradient(160deg, #F8FAFF 0%, #EAF0FA 55%, #F4F7FD 100%);
+  --splash-bg: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #E7EFFB 75%);
+  --splash-ink: #0F1D3A;
+  --glass-canvas:
+    radial-gradient(circle at 14% 12%, rgba(59, 130, 246, 0.16) 0%, transparent 48%),
+    radial-gradient(circle at 86% 20%, rgba(99, 102, 241, 0.14) 0%, transparent 50%),
+    radial-gradient(circle at 48% 88%, rgba(14, 165, 233, 0.12) 0%, transparent 52%),
+    linear-gradient(160deg, #F8FAFF 0%, #EBF1FB 52%, #F4F8FE 100%);
+  --glass-card-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.84) 0%, rgba(249, 251, 255, 0.72) 100%);
+  --glass-modal-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.97) 0%, rgba(248, 250, 255, 0.94) 100%);
+  --glass-bar-bg: rgba(255, 255, 255, 0.88);
+  --glass-input-bg: rgba(255, 255, 255, 0.92);
+  --glass-rim: rgba(255, 255, 255, 0.96);
+  --glass-inner: rgba(255, 255, 255, 0.98);
+  --surface: #FFFFFF;
+  --surface-solid: #FFFFFF;
+  --surface-elevated: #FAFBFD;
+  --surface-soft: #EFF4FC;
+  --text: #273549;
+  --text-strong: #0F1B33;
+  --muted: #607089;
+  --border: rgba(30, 64, 175, 0.11);
+  --border-strong: rgba(30, 64, 175, 0.22);
+  --primary: #1E40AF;
+  --primary-2: #4F46E5;
+  --primary-grad: linear-gradient(135deg, #2563EB 0%, #4338CA 100%);
+  --primary-soft: rgba(37, 99, 235, 0.09);
+  --accent: #B45309;
+  --ok: #059669;
+  --ok-bg: rgba(16, 185, 129, 0.11);
+  --ok-text: #047857;
+  --danger: #DC2626;
+  --err-bg: rgba(239, 68, 68, 0.10);
+  --err-border: rgba(220, 38, 38, 0.30);
+  --fx-c1: #2563EB;
+  --fx-c2: #6366F1;
+  --fx-glow: rgba(37, 99, 235, 0.22);
+  --fx-ring: rgba(37, 99, 235, 0.28);
+  --fx-ring-2: rgba(99, 102, 241, 0.22);
+  --orb-1: radial-gradient(circle, rgba(59, 130, 246, 0.28) 0%, rgba(99, 102, 241, 0.10) 48%, transparent 72%);
+  --orb-2: radial-gradient(circle, rgba(14, 165, 233, 0.24) 0%, rgba(56, 189, 248, 0.08) 48%, transparent 72%);
+  --orb-3: radial-gradient(circle, rgba(99, 102, 241, 0.22) 0%, rgba(168, 85, 247, 0.08) 48%, transparent 72%);
+  --beam-col: rgba(37, 99, 235, 0.16);
+  --mote-col: #3B82F6;
 }
 
-/* ---- 2. CRISP SYMMETRICAL HEADER & TELEMETRY (NO ORPHAN WRAPPED ICONS!) ---- */
-.head-top {
-  gap: 8px !important;
-  flex-wrap: wrap !important;
+/* LIGHT 2: 🥂 CHAMPAGNE SILK & ROSE GOLD — Delicate Alabaster + Liquid Silk Ribbons */
+body.theme-champagne {
+  --bg: #FAF5EE;
+  --bg-grad: linear-gradient(160deg, #FFFDF9 0%, #F4E9DA 55%, #FAF3E8 100%);
+  --splash-bg: radial-gradient(circle at 50% 42%, #FFFDF9 0%, #EFE2CE 75%);
+  --splash-ink: #2A1E14;
+  --glass-canvas:
+    radial-gradient(circle at 14% 12%, rgba(194, 132, 82, 0.20) 0%, transparent 48%),
+    radial-gradient(circle at 86% 20%, rgba(180, 83, 105, 0.14) 0%, transparent 50%),
+    radial-gradient(circle at 50% 88%, rgba(217, 159, 78, 0.16) 0%, transparent 52%),
+    linear-gradient(160deg, #FFFDF9 0%, #F5ECDE 52%, #FBF4E9 100%);
+  --glass-card-bg: linear-gradient(155deg, rgba(255, 253, 249, 0.84) 0%, rgba(252, 246, 236, 0.72) 100%);
+  --glass-modal-bg: linear-gradient(155deg, rgba(255, 253, 250, 0.97) 0%, rgba(252, 246, 237, 0.94) 100%);
+  --glass-bar-bg: rgba(255, 252, 247, 0.88);
+  --glass-input-bg: rgba(255, 254, 251, 0.92);
+  --surface: #FFFDF9;
+  --surface-solid: #FFFDF9;
+  --surface-elevated: #FCF7EE;
+  --surface-soft: #F6EDE0;
+  --text: #3A2C20;
+  --text-strong: #1D140C;
+  --muted: #7C6855;
+  --border: rgba(168, 118, 62, 0.15);
+  --border-strong: rgba(168, 118, 62, 0.30);
+  --primary: #9A5B25;
+  --primary-2: #B85D6E;
+  --primary-grad: linear-gradient(135deg, #B56E2E 0%, #8E443D 100%);
+  --primary-soft: rgba(181, 110, 46, 0.10);
+  --accent: #A16207;
+  --fx-c1: #C27B38;
+  --fx-c2: #C96F7E;
+  --fx-glow: rgba(194, 123, 56, 0.24);
+  --fx-ring: rgba(194, 123, 56, 0.32);
+  --fx-ring-2: rgba(201, 111, 126, 0.24);
+  --orb-1: radial-gradient(circle, rgba(217, 152, 74, 0.30) 0%, rgba(245, 196, 120, 0.10) 48%, transparent 72%);
+  --orb-2: radial-gradient(circle, rgba(201, 111, 126, 0.24) 0%, rgba(244, 160, 174, 0.08) 48%, transparent 72%);
+  --orb-3: radial-gradient(circle, rgba(181, 110, 46, 0.24) 0%, rgba(235, 190, 125, 0.08) 48%, transparent 72%);
+  --beam-col: rgba(194, 123, 56, 0.18);
+  --mote-col: #C27B38;
 }
-.head-right {
-  display: flex !important;
+
+/* LIGHT 3: 🌿 MIST CELADON & BOTANICAL SAGE — Serene Misty Jade + Zen Water Ripples */
+body.theme-nebula {
+  --bg: #EEF8F4;
+  --bg-grad: linear-gradient(160deg, #F6FCFA 0%, #E1F3EC 55%, #EEF8F4 100%);
+  --splash-bg: radial-gradient(circle at 50% 42%, #F8FDFB 0%, #D9EFE6 75%);
+  --splash-ink: #0C2921;
+  --glass-canvas:
+    radial-gradient(circle at 14% 12%, rgba(16, 155, 116, 0.18) 0%, transparent 48%),
+    radial-gradient(circle at 86% 20%, rgba(13, 148, 136, 0.16) 0%, transparent 50%),
+    radial-gradient(circle at 50% 88%, rgba(52, 211, 153, 0.14) 0%, transparent 52%),
+    linear-gradient(160deg, #F6FCFA 0%, #E2F3EC 52%, #EFF9F5 100%);
+  --glass-card-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.84) 0%, rgba(243, 252, 248, 0.72) 100%);
+  --glass-modal-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.97) 0%, rgba(243, 252, 248, 0.94) 100%);
+  --glass-bar-bg: rgba(251, 255, 253, 0.88);
+  --glass-input-bg: rgba(255, 255, 255, 0.92);
+  --surface: #FFFFFF;
+  --surface-solid: #FFFFFF;
+  --surface-elevated: #F4FBF8;
+  --surface-soft: #E6F5EF;
+  --text: #1B3B31;
+  --text-strong: #09221A;
+  --muted: #4C7064;
+  --border: rgba(15, 118, 110, 0.13);
+  --border-strong: rgba(15, 118, 110, 0.26);
+  --primary: #0F766E;
+  --primary-2: #059669;
+  --primary-grad: linear-gradient(135deg, #0D9488 0%, #047857 100%);
+  --primary-soft: rgba(13, 148, 136, 0.10);
+  --fx-c1: #0D9488;
+  --fx-c2: #10B981;
+  --fx-glow: rgba(13, 148, 136, 0.24);
+  --fx-ring: rgba(13, 148, 136, 0.34);
+  --fx-ring-2: rgba(16, 185, 129, 0.26);
+  --orb-1: radial-gradient(circle, rgba(16, 185, 129, 0.28) 0%, rgba(52, 211, 153, 0.08) 48%, transparent 72%);
+  --orb-2: radial-gradient(circle, rgba(13, 148, 136, 0.26) 0%, rgba(45, 212, 191, 0.08) 48%, transparent 72%);
+  --orb-3: radial-gradient(circle, rgba(20, 184, 166, 0.22) 0%, rgba(167, 243, 208, 0.10) 48%, transparent 72%);
+  --beam-col: rgba(13, 148, 136, 0.18);
+  --mote-col: #0D9488;
+}
+
+/* DARK 1: 🌌 MIDNIGHT TITANIUM & ICE — Velvety Deep Slate + Starfield & Ice Circuit */
+body.theme-obsidian_dark {
+  --bg: #080E1C;
+  --bg-grad: linear-gradient(160deg, #070C18 0%, #101B33 52%, #080F20 100%);
+  --splash-bg: radial-gradient(circle at 50% 42%, #132242 0%, #060B16 75%);
+  --splash-ink: #F1F5F9;
+  --glass-canvas:
+    radial-gradient(circle at 14% 12%, rgba(56, 189, 248, 0.18) 0%, transparent 48%),
+    radial-gradient(circle at 86% 20%, rgba(129, 140, 248, 0.18) 0%, transparent 50%),
+    radial-gradient(circle at 50% 88%, rgba(14, 165, 233, 0.14) 0%, transparent 52%),
+    linear-gradient(160deg, #070C18 0%, #0F1A30 52%, #080E1C 100%);
+  --glass-card-bg: linear-gradient(155deg, rgba(21, 33, 58, 0.78) 0%, rgba(13, 22, 42, 0.68) 100%);
+  --glass-modal-bg: linear-gradient(155deg, rgba(18, 29, 52, 0.97) 0%, rgba(11, 19, 36, 0.95) 100%);
+  --glass-bar-bg: rgba(11, 19, 36, 0.90);
+  --glass-input-bg: rgba(255, 255, 255, 0.08);
+  --glass-rim: rgba(148, 197, 255, 0.24);
+  --glass-inner: rgba(224, 242, 254, 0.14);
+  --surface: #111D36;
+  --surface-solid: #111D36;
+  --surface-elevated: #172747;
+  --surface-soft: rgba(56, 189, 248, 0.08);
+  --text: #DCE6F4;
+  --text-strong: #F8FAFC;
+  --muted: #8FA3BF;
+  --border: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(56, 189, 248, 0.30);
+  --primary: #38BDF8;
+  --primary-2: #818CF8;
+  --primary-grad: linear-gradient(135deg, #0284C7 0%, #4F46E5 100%);
+  --primary-soft: rgba(56, 189, 248, 0.14);
+  --ok: #34D399;
+  --ok-bg: rgba(16, 185, 129, 0.16);
+  --ok-text: #A7F3D0;
+  --danger: #FB7185;
+  --fx-c1: #38BDF8;
+  --fx-c2: #A5B4FC;
+  --fx-glow: rgba(56, 189, 248, 0.34);
+  --fx-ring: rgba(56, 189, 248, 0.42);
+  --fx-ring-2: rgba(165, 180, 252, 0.32);
+  --orb-1: radial-gradient(circle, rgba(56, 189, 248, 0.32) 0%, rgba(37, 99, 235, 0.12) 48%, transparent 72%);
+  --orb-2: radial-gradient(circle, rgba(129, 140, 248, 0.28) 0%, rgba(99, 102, 241, 0.10) 48%, transparent 72%);
+  --orb-3: radial-gradient(circle, rgba(14, 165, 233, 0.24) 0%, rgba(56, 189, 248, 0.08) 48%, transparent 72%);
+  --beam-col: rgba(56, 189, 248, 0.20);
+  --mote-col: #7DD3FC;
+}
+
+/* DARK 2: 🏆 OBSIDIAN VELVET & 24K GOLD — Matte Charcoal + Solar Eclipse & Gold Breath */
+body.theme-chambers_slate {
+  --bg: #0D0C10;
+  --bg-grad: linear-gradient(160deg, #0B0A0E 0%, #19161D 52%, #0E0C12 100%);
+  --splash-bg: radial-gradient(circle at 50% 42%, #231E18 0%, #0A090C 75%);
+  --splash-ink: #FDF8EE;
+  --glass-canvas:
+    radial-gradient(circle at 14% 12%, rgba(235, 188, 92, 0.18) 0%, transparent 48%),
+    radial-gradient(circle at 86% 20%, rgba(180, 120, 48, 0.14) 0%, transparent 50%),
+    radial-gradient(circle at 50% 88%, rgba(217, 162, 68, 0.14) 0%, transparent 52%),
+    linear-gradient(160deg, #0B0A0E 0%, #17151B 52%, #0D0C10 100%);
+  --glass-card-bg: linear-gradient(155deg, rgba(30, 27, 34, 0.80) 0%, rgba(19, 17, 23, 0.70) 100%);
+  --glass-modal-bg: linear-gradient(155deg, rgba(26, 23, 30, 0.97) 0%, rgba(16, 14, 20, 0.95) 100%);
+  --glass-bar-bg: rgba(16, 14, 20, 0.90);
+  --glass-input-bg: rgba(255, 255, 255, 0.08);
+  --glass-rim: rgba(238, 198, 114, 0.26);
+  --glass-inner: rgba(254, 243, 199, 0.14);
+  --surface: #17151C;
+  --surface-solid: #17151C;
+  --surface-elevated: #211E27;
+  --surface-soft: rgba(235, 188, 92, 0.08);
+  --text: #ECE6DC;
+  --text-strong: #FFFDF8;
+  --muted: #A69D8E;
+  --border: rgba(235, 188, 92, 0.16);
+  --border-strong: rgba(235, 188, 92, 0.34);
+  --primary: #EBC062;
+  --primary-2: #D49B38;
+  --primary-grad: linear-gradient(135deg, #C88E2B 0%, #966114 100%);
+  --primary-soft: rgba(235, 192, 98, 0.14);
+  --ok: #34D399;
+  --ok-bg: rgba(16, 185, 129, 0.16);
+  --ok-text: #A7F3D0;
+  --danger: #FB7185;
+  --fx-c1: #EBC062;
+  --fx-c2: #FDE68A;
+  --fx-glow: rgba(235, 192, 98, 0.34);
+  --fx-ring: rgba(235, 192, 98, 0.44);
+  --fx-ring-2: rgba(212, 155, 56, 0.32);
+  --orb-1: radial-gradient(circle, rgba(235, 192, 98, 0.30) 0%, rgba(200, 142, 43, 0.10) 48%, transparent 72%);
+  --orb-2: radial-gradient(circle, rgba(217, 159, 68, 0.24) 0%, rgba(161, 98, 7, 0.08) 48%, transparent 72%);
+  --orb-3: radial-gradient(circle, rgba(253, 230, 138, 0.20) 0%, rgba(180, 120, 48, 0.08) 48%, transparent 72%);
+  --beam-col: rgba(235, 192, 98, 0.20);
+  --mote-col: #F5CE74;
+}
+
+/* DARK 3: 🔮 TWILIGHT NEBULA & AMETHYST — Deep Indigo Velvet + Northern Lights Aurora */
+body.theme-royal_velvet_dark {
+  --bg: #0D0819;
+  --bg-grad: linear-gradient(160deg, #0B0615 0%, #1B1032 52%, #0F091E 100%);
+  --splash-bg: radial-gradient(circle at 50% 42%, #241442 0%, #0A0514 75%);
+  --splash-ink: #FAF5FF;
+  --glass-canvas:
+    radial-gradient(circle at 14% 12%, rgba(192, 132, 252, 0.20) 0%, transparent 48%),
+    radial-gradient(circle at 86% 20%, rgba(244, 114, 182, 0.16) 0%, transparent 50%),
+    radial-gradient(circle at 50% 88%, rgba(129, 140, 248, 0.16) 0%, transparent 52%),
+    linear-gradient(160deg, #0B0615 0%, #190F2E 52%, #0E081C 100%);
+  --glass-card-bg: linear-gradient(155deg, rgba(31, 20, 54, 0.80) 0%, rgba(20, 12, 36, 0.70) 100%);
+  --glass-modal-bg: linear-gradient(155deg, rgba(27, 16, 48, 0.97) 0%, rgba(17, 10, 32, 0.95) 100%);
+  --glass-bar-bg: rgba(17, 10, 32, 0.90);
+  --glass-input-bg: rgba(255, 255, 255, 0.08);
+  --glass-rim: rgba(216, 180, 254, 0.26);
+  --glass-inner: rgba(243, 232, 255, 0.14);
+  --surface: #1A1030;
+  --surface-solid: #1A1030;
+  --surface-elevated: #241640;
+  --surface-soft: rgba(192, 132, 252, 0.09);
+  --text: #ECE3FA;
+  --text-strong: #FAF5FF;
+  --muted: #B2A1CB;
+  --border: rgba(216, 180, 254, 0.18);
+  --border-strong: rgba(192, 132, 252, 0.36);
+  --primary: #C084FC;
+  --primary-2: #F472B6;
+  --primary-grad: linear-gradient(135deg, #9333EA 0%, #DB2777 100%);
+  --primary-soft: rgba(192, 132, 252, 0.15);
+  --ok: #34D399;
+  --ok-bg: rgba(16, 185, 129, 0.16);
+  --ok-text: #A7F3D0;
+  --danger: #FB7185;
+  --fx-c1: #C084FC;
+  --fx-c2: #F472B6;
+  --fx-glow: rgba(192, 132, 252, 0.36);
+  --fx-ring: rgba(192, 132, 252, 0.44);
+  --fx-ring-2: rgba(244, 114, 182, 0.36);
+  --orb-1: radial-gradient(circle, rgba(192, 132, 252, 0.34) 0%, rgba(147, 51, 234, 0.12) 48%, transparent 72%);
+  --orb-2: radial-gradient(circle, rgba(244, 114, 182, 0.28) 0%, rgba(219, 39, 119, 0.10) 48%, transparent 72%);
+  --orb-3: radial-gradient(circle, rgba(129, 140, 248, 0.26) 0%, rgba(99, 102, 241, 0.10) 48%, transparent 72%);
+  --beam-col: rgba(192, 132, 252, 0.22);
+  --mote-col: #D8B4FE;
+}
+
+/* ---- 3. ZERO-JERK CLOCK + CRISP SYMMETRICAL HEADER + DELICATE JEWEL QUICK TILES ---- */
+#liveChamberClock {
+  white-space: nowrap !important;
+  font-variant-numeric: tabular-nums !important;
+  font-size: 0.80rem !important;
+  letter-spacing: 0.01em;
+}
+.tel-clock {
+  display: inline-flex !important;
   align-items: center !important;
-  justify-content: space-between !important;
-  gap: 5px !important;
-  flex-wrap: nowrap !important;
-  width: 100% !important;
-  overflow-x: auto !important;
-  scrollbar-width: none !important;
-  padding: 2px 0 !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+  white-space: nowrap !important;
+  flex-shrink: 1 !important;
+  overflow: hidden !important;
+}
+.head-top { gap: 8px !important; flex-wrap: wrap !important; }
+.head-right {
+  display: flex !important; align-items: center !important; justify-content: space-between !important;
+  gap: 5px !important; flex-wrap: nowrap !important; width: 100% !important;
+  overflow-x: auto !important; scrollbar-width: none !important; padding: 2px 0 !important;
 }
 .head-right::-webkit-scrollbar { display: none; }
-@media (min-width: 720px) {
-  .head-right { width: auto !important; justify-content: flex-end !important; }
-}
-.head-right > button {
-  flex: 0 0 auto !important;
-  white-space: nowrap !important;
-  padding: 5px 8px !important;
-  font-size: 0.72rem !important;
-  min-height: 31px !important;
-}
+@media (min-width: 720px) { .head-right { width: auto !important; justify-content: flex-end !important; } }
+.head-right > button { flex: 0 0 auto !important; white-space: nowrap !important; padding: 5px 8px !important; font-size: 0.72rem !important; min-height: 31px !important; }
 .top-update-pill {
-  border: 1.3px solid var(--ok) !important;
+  border: 1.2px solid var(--ok) !important;
   background: linear-gradient(135deg, #059669, #0D9488) !important;
-  color: #FFFFFF !important;
-  font-weight: 800 !important;
-  border-radius: 99px !important;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  font-family: inherit;
-  box-shadow: 0 3px 10px rgba(5, 150, 105, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  color: #FFFFFF !important; font-weight: 800 !important; border-radius: 99px !important;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 3px; font-family: inherit;
+  box-shadow: 0 3px 10px rgba(5, 150, 105, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
-.top-update-pill:active { transform: scale(0.94); }
-
-.v74-cockpit-top {
-  flex-direction: column !important;
-  align-items: stretch !important;
-  gap: 7px !important;
-}
-.v74-cockpit-row1 {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 6px;
-}
-.tel-pills {
-  display: flex !important;
-  flex-wrap: nowrap !important;
-  overflow-x: auto !important;
-  gap: 5px !important;
-  scrollbar-width: none !important;
-  align-items: center !important;
-}
+.v74-cockpit-top { flex-direction: column !important; align-items: stretch !important; gap: 7px !important; }
+.v74-cockpit-row1 { display: flex; justify-content: space-between; align-items: center; gap: 6px; min-height: 28px; }
+.tel-pills { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; gap: 5px !important; scrollbar-width: none !important; align-items: center !important; }
 .tel-pills::-webkit-scrollbar { display: none; }
 .tel-pills > * { flex: 0 0 auto !important; white-space: nowrap !important; }
 
-/* ---- 3. PERIMETER RUNNING BORDER TRACE ENGINE (LIGHT LINE CHASING AROUND TABS & CARDS!) ---- */
-@keyframes v77EdgeTop    { 0% { transform: translate3d(-110%, 0, 0); opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translate3d(210%, 0, 0); opacity: 0; } }
-@keyframes v77EdgeBot    { 0% { transform: translate3d(210%, 0, 0); opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translate3d(-110%, 0, 0); opacity: 0; } }
-@keyframes v77EdgeRight  { 0% { transform: translate3d(0, -110%, 0); opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translate3d(0, 210%, 0); opacity: 0; } }
-@keyframes v77EdgeLeft   { 0% { transform: translate3d(0, 210%, 0); opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translate3d(0, -110%, 0); opacity: 0; } }
-@keyframes v77HoloSheen  { 0% { transform: translate3d(-140%, 0, 0) skewX(-24deg); opacity: 0; } 28% { opacity: 0.72; } 68% { opacity: 0.72; } 100% { transform: translate3d(280%, 0, 0) skewX(-24deg); opacity: 0; } }
-@keyframes v77HoloModal  { 0% { opacity: 0; transform: perspective(900px) translate3d(0, 22px, 0) rotateX(6deg) scale(0.95); } 100% { opacity: 1; transform: perspective(900px) translate3d(0, 0, 0) rotateX(0deg) scale(1); } }
-@keyframes v77NavPop     { 0% { transform: scale(1); } 45% { transform: translate3d(0, -4px, 0) scale(1.16); } 100% { transform: translate3d(0, -1px, 0) scale(1.04); } }
-
-/* Theme Aura Accent Tokens */
-:root { --fx-c1: #2563EB; --fx-c2: #6366F1; --fx-glow: rgba(37, 99, 235, 0.34); --fx-ring: rgba(37, 99, 235, 0.40); --fx-ring-2: rgba(99, 102, 241, 0.32); }
-body.theme-champagne         { --fx-c1: #D97706; --fx-c2: #0F2952; --fx-glow: rgba(217, 119, 6, 0.38);  --fx-ring: rgba(217, 119, 6, 0.46);  --fx-ring-2: rgba(15, 41, 82, 0.30); }
-body.theme-arctic            { --fx-c1: #E11D48; --fx-c2: #9333EA; --fx-glow: rgba(225, 29, 72, 0.36);  --fx-ring: rgba(225, 29, 72, 0.44);  --fx-ring-2: rgba(147, 51, 234, 0.36); }
-body.theme-midnight          { --fx-c1: #0284C7; --fx-c2: #0D9488; --fx-glow: rgba(2, 132, 199, 0.38);  --fx-ring: rgba(14, 165, 233, 0.46); --fx-ring-2: rgba(13, 148, 136, 0.38); }
-body.theme-nebula            { --fx-c1: #059669; --fx-c2: #0F766E; --fx-glow: rgba(5, 150, 105, 0.38);  --fx-ring: rgba(16, 185, 129, 0.46); --fx-ring-2: rgba(13, 148, 136, 0.36); }
-body.theme-obsidian_dark     { --fx-c1: #38BDF8; --fx-c2: #818CF8; --fx-glow: rgba(56, 189, 248, 0.46); --fx-ring: rgba(56, 189, 248, 0.56); --fx-ring-2: rgba(129, 140, 248, 0.46); }
-body.theme-chambers_slate    { --fx-c1: #F5C451; --fx-c2: #D97706; --fx-glow: rgba(245, 196, 81, 0.46); --fx-ring: rgba(245, 196, 81, 0.58); --fx-ring-2: rgba(217, 119, 6, 0.44); }
-body.theme-royal_velvet_dark { --fx-c1: #C084FC; --fx-c2: #F472B6; --fx-glow: rgba(192, 132, 252, 0.48);--fx-ring: rgba(192, 132, 252, 0.58);--fx-ring-2: rgba(244, 114, 182, 0.48); }
-body.theme-emerald_noir_dark { --fx-c1: #34D399; --fx-c2: #22D3EE; --fx-glow: rgba(52, 211, 153, 0.48); --fx-ring: rgba(52, 211, 153, 0.58); --fx-ring-2: rgba(34, 211, 238, 0.46); }
-
-/* 4-Edge Running Border Trace Elements on Hero Cockpit & Active Tab Bars! */
-.v77-edge {
-  position: absolute;
-  pointer-events: none;
-  z-index: 4;
-  will-change: transform, opacity;
+/* Delicate Jewel-Tinted Glass Quick Tiles (Fixes gray box override in dark mode!) */
+.quick-grid .q-tile.sem-blue {
+  background: linear-gradient(145deg, rgba(37, 99, 235, 0.16), rgba(59, 130, 246, 0.08)) !important;
+  border: 1.3px solid rgba(59, 130, 246, 0.42) !important;
+  color: var(--text-strong) !important;
 }
-.v77-edge.et { top: 0; left: 0; width: 48%; height: 2.5px; background: linear-gradient(90deg, transparent, var(--fx-c1), var(--fx-c2), transparent); animation: v77EdgeTop 3.2s linear infinite; }
-.v77-edge.er { top: 0; right: 0; width: 2.5px; height: 48%; background: linear-gradient(180deg, transparent, var(--fx-c2), var(--fx-c1), transparent); animation: v77EdgeRight 3.2s linear infinite; animation-delay: 0.8s; }
-.v77-edge.eb { bottom: 0; left: 0; width: 48%; height: 2.5px; background: linear-gradient(270deg, transparent, var(--fx-c1), var(--fx-c2), transparent); animation: v77EdgeBot 3.2s linear infinite; animation-delay: 1.6s; }
-.v77-edge.el { top: 0; left: 0; width: 2.5px; height: 48%; background: linear-gradient(0deg, transparent, var(--fx-c2), var(--fx-c1), transparent); animation: v77EdgeLeft 3.2s linear infinite; animation-delay: 2.4s; }
+.quick-grid .q-tile.sem-green {
+  background: linear-gradient(145deg, rgba(16, 185, 129, 0.16), rgba(5, 150, 105, 0.08)) !important;
+  border: 1.3px solid rgba(16, 185, 129, 0.42) !important;
+  color: var(--text-strong) !important;
+}
+.quick-grid .q-tile.sem-rose {
+  background: linear-gradient(145deg, rgba(225, 29, 72, 0.15), rgba(244, 63, 94, 0.08)) !important;
+  border: 1.3px solid rgba(244, 63, 94, 0.42) !important;
+  color: var(--text-strong) !important;
+}
+.quick-grid .q-tile.sem-violet {
+  background: linear-gradient(145deg, rgba(139, 92, 246, 0.16), rgba(168, 85, 247, 0.08)) !important;
+  border: 1.3px solid rgba(168, 85, 247, 0.42) !important;
+  color: var(--text-strong) !important;
+}
+.quick-grid .q-tile.sem-blue .q-icon-badge   { background: linear-gradient(135deg, #2563EB, #4F46E5) !important; color: #FFFFFF !important; }
+.quick-grid .q-tile.sem-green .q-icon-badge  { background: linear-gradient(135deg, #059669, #0D9488) !important; color: #FFFFFF !important; }
+.quick-grid .q-tile.sem-rose .q-icon-badge   { background: linear-gradient(135deg, #E11D48, #BE123C) !important; color: #FFFFFF !important; }
+.quick-grid .q-tile.sem-violet .q-icon-badge { background: linear-gradient(135deg, #7C3AED, #6D28D9) !important; color: #FFFFFF !important; }
 
-/* Dual Opposing Running Border Beams on EVERY Card & Active Tab Pill! */
+/* ---- 4. LIVING BACKGROUND ELEMENTS + PERIMETER RUNNING BORDERS (ZERO SIDEWAYS JERK!) ---- */
+.aurora-bg {
+  display: block !important; opacity: 1 !important;
+  position: fixed !important; inset: 0 !important; z-index: 1 !important;
+  pointer-events: none !important; overflow: hidden !important;
+}
+.aurora-orb {
+  display: block !important; position: absolute !important;
+  border-radius: 50% !important; filter: none !important;
+  pointer-events: none !important; will-change: transform;
+}
+.aurora-orb.o1 { width: 80vw !important; height: 80vw !important; max-width: 520px !important; max-height: 520px !important; top: -12% !important; left: -16% !important; opacity: 0.90 !important; background: var(--orb-1) !important; animation: v78OrbA 13s ease-in-out infinite !important; }
+.aurora-orb.o2 { width: 76vw !important; height: 76vw !important; max-width: 500px !important; max-height: 500px !important; top: 26% !important; right: -18% !important; opacity: 0.86 !important; background: var(--orb-2) !important; animation: v78OrbB 16s ease-in-out infinite !important; }
+.aurora-orb.o3 { width: 78vw !important; height: 78vw !important; max-width: 500px !important; max-height: 500px !important; bottom: -14% !important; left: 10% !important; opacity: 0.86 !important; background: var(--orb-3) !important; animation: v78OrbC 18s ease-in-out infinite !important; }
+
+@keyframes v78OrbA { 0%, 100% { transform: translate3d(-8%, -6%, 0) scale(1); } 50% { transform: translate3d(24%, 18%, 0) scale(1.14); } }
+@keyframes v78OrbB { 0%, 100% { transform: translate3d(12%, 12%, 0) scale(1.06); } 50% { transform: translate3d(-22%, -16%, 0) scale(0.92); } }
+@keyframes v78OrbC { 0%, 100% { transform: translate3d(-8%, 8%, 0) scale(0.96); } 50% { transform: translate3d(20%, -18%, 0) scale(1.12); } }
+
+.v76-ring, .v76-scanline, .v76-wave { position: absolute; pointer-events: none; will-change: transform, opacity; }
+.v76-ring { border-radius: 50%; left: 50%; top: 44%; }
+.v76-ring.r1 { width: 82vw; height: 82vw; max-width: 500px; max-height: 500px; margin-left: -41vw; margin-top: -41vw; border: 1.6px dashed var(--fx-ring); box-shadow: 0 0 28px var(--fx-glow); }
+.v76-ring.r2 { width: 56vw; height: 56vw; max-width: 340px; max-height: 340px; margin-left: -28vw; margin-top: -28vw; border: 1.4px solid var(--fx-ring-2); }
+@media (min-width: 620px) { .v76-ring.r1 { margin-left: -250px; margin-top: -250px; } .v76-ring.r2 { margin-left: -170px; margin-top: -170px; } }
+.v76-scanline { left: 0; right: 0; top: 0; height: 2.5px; background: linear-gradient(90deg, transparent 0%, var(--fx-c1) 35%, var(--fx-c2) 65%, transparent 100%); box-shadow: 0 0 18px var(--fx-glow); opacity: 0; }
+.v76-wave { left: -20%; right: -20%; bottom: -10%; height: 40vh; border-radius: 48% 52% 0 0 / 36% 36% 0 0; background: radial-gradient(ellipse at top, var(--fx-glow), transparent 72%); opacity: 0; }
+
+.v74-silk-beam.b1 { display: block !important; top: 18% !important; height: 110px !important; background: linear-gradient(90deg, transparent 0%, var(--beam-col) 50%, transparent 100%) !important; animation: v74BeamGlide1 11s ease-in-out infinite !important; }
+.v74-silk-beam.b2 { display: block !important; bottom: 18% !important; height: 90px !important; background: linear-gradient(90deg, transparent 0%, var(--beam-col) 50%, transparent 100%) !important; animation: v74BeamGlide2 14s ease-in-out infinite !important; }
+
+@keyframes v78MoteRise  { 0% { transform: translate3d(0, 105vh, 0) scale(0.6); opacity: 0; } 15% { opacity: 0.85; } 85% { opacity: 0.72; } 100% { transform: translate3d(20px, -12vh, 0) scale(1.15); opacity: 0; } }
+@keyframes v78MoteSwirl { 0% { transform: translate3d(-24px, 106vh, 0) scale(0.6); opacity: 0; } 20% { opacity: 0.88; } 50% { transform: translate3d(28px, 48vh, 0) scale(1.25); } 85% { opacity: 0.76; } 100% { transform: translate3d(-20px, -12vh, 0) scale(0.7); opacity: 0; } }
+@keyframes v78Twinkle   { 0%, 100% { opacity: 0.15; transform: scale(0.7); } 50% { opacity: 0.98; transform: scale(1.35); } }
+.v75-mote { position: absolute; border-radius: 50%; background: var(--mote-col); box-shadow: 0 0 10px var(--mote-col); pointer-events: none; will-change: transform, opacity; animation: v78MoteRise 10.5s linear infinite; }
+.v75-mote.m1  { left: 8%;  width: 6px; height: 6px; animation-duration: 9.5s;  animation-delay: -1s; }
+.v75-mote.m2  { left: 20%; width: 5px; height: 5px; animation-duration: 12s;   animation-delay: -4s; }
+.v75-mote.m3  { left: 34%; width: 7px; height: 7px; animation-duration: 10.5s; animation-delay: -7s; }
+.v75-mote.m4  { left: 48%; width: 5px; height: 5px; animation-duration: 13s;   animation-delay: -2.5s; }
+.v75-mote.m5  { left: 62%; width: 6px; height: 6px; animation-duration: 9.8s;  animation-delay: -5.5s; }
+.v75-mote.m6  { left: 76%; width: 5px; height: 5px; animation-duration: 11.5s; animation-delay: -8s; }
+.v75-mote.m7  { left: 88%; width: 6px; height: 6px; animation-duration: 8.8s;  animation-delay: -3.2s; }
+.v75-mote.m8  { left: 14%; width: 5px; height: 5px; animation-duration: 11.2s; animation-delay: -6.1s; }
+.v75-mote.m9  { left: 56%; width: 6px; height: 6px; animation-duration: 9.4s;  animation-delay: -1.8s; }
+.v75-mote.m10 { left: 82%; width: 5px; height: 5px; animation-duration: 10.6s; animation-delay: -7.5s; }
+
+/* 4-Edge Running Border Trace (Steady, Zero-Jerk High-Tech Glow Around Cockpit & Tabs!) */
+@keyframes v78EdgeTop   { 0% { transform: translate3d(-110%, 0, 0); opacity: 0; } 20% { opacity: 0.95; } 80% { opacity: 0.95; } 100% { transform: translate3d(210%, 0, 0); opacity: 0; } }
+@keyframes v78EdgeBot   { 0% { transform: translate3d(210%, 0, 0); opacity: 0; } 20% { opacity: 0.95; } 80% { opacity: 0.95; } 100% { transform: translate3d(-110%, 0, 0); opacity: 0; } }
+@keyframes v78EdgeRight { 0% { transform: translate3d(0, -110%, 0); opacity: 0; } 20% { opacity: 0.95; } 80% { opacity: 0.95; } 100% { transform: translate3d(0, 210%, 0); opacity: 0; } }
+@keyframes v78EdgeLeft  { 0% { transform: translate3d(0, 210%, 0); opacity: 0; } 20% { opacity: 0.95; } 80% { opacity: 0.95; } 100% { transform: translate3d(0, -110%, 0); opacity: 0; } }
+@keyframes v78Sheen     { 0% { transform: translate3d(-140%, 0, 0) skewX(-24deg); opacity: 0; } 30% { opacity: 0.58; } 70% { opacity: 0.58; } 100% { transform: translate3d(280%, 0, 0) skewX(-24deg); opacity: 0; } }
+@keyframes v78ZeroShiftBreath {
+  0%, 100% { box-shadow: 0 10px 26px rgba(15, 23, 42, 0.09), 0 0 0 1px var(--border-strong), inset 0 1.5px 0 var(--glass-inner); }
+  50%      { box-shadow: 0 14px 34px rgba(15, 23, 42, 0.13), 0 0 26px var(--fx-glow), 0 0 0 1.6px var(--fx-c1), inset 0 1.5px 0 var(--glass-inner); }
+}
+@keyframes v78ZeroShiftBreathDark {
+  0%, 100% { box-shadow: 0 12px 28px rgba(0, 0, 0, 0.46), 0 0 0 1px var(--border-strong), inset 0 1px 0 var(--glass-inner); }
+  50%      { box-shadow: 0 16px 38px rgba(0, 0, 0, 0.58), 0 0 28px var(--fx-glow), 0 0 0 1.6px var(--fx-c1), inset 0 1.5px 0 var(--glass-inner); }
+}
+@keyframes v78CaseEntrance {
+  0%   { opacity: 0; transform: translate3d(0, 10px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes v78HoloModal {
+  0%   { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.96); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes v78NavBounce {
+  0%   { transform: scale(1); }
+  45%  { transform: translate3d(0, -3.5px, 0) scale(1.14); }
+  100% { transform: translate3d(0, -1px, 0) scale(1.03); }
+}
+
+.v77-edge { position: absolute; pointer-events: none; z-index: 4; will-change: transform, opacity; }
+.v77-edge.et { top: 0; left: 0; width: 48%; height: 2px; background: linear-gradient(90deg, transparent, var(--fx-c1), var(--fx-c2), transparent); animation: v78EdgeTop 3.6s linear infinite; }
+.v77-edge.er { top: 0; right: 0; width: 2px; height: 48%; background: linear-gradient(180deg, transparent, var(--fx-c2), var(--fx-c1), transparent); animation: v78EdgeRight 3.6s linear infinite; animation-delay: 0.9s; }
+.v77-edge.eb { bottom: 0; left: 0; width: 48%; height: 2px; background: linear-gradient(270deg, transparent, var(--fx-c1), var(--fx-c2), transparent); animation: v78EdgeBot 3.6s linear infinite; animation-delay: 1.8s; }
+.v77-edge.el { top: 0; left: 0; width: 2px; height: 48%; background: linear-gradient(0deg, transparent, var(--fx-c2), var(--fx-c1), transparent); animation: v78EdgeLeft 3.6s linear infinite; animation-delay: 2.7s; }
+
+/* Crisp Top/Bottom Traveling Edge Trace on Main Cards & Tab Shells */
 .tab-panel.active .card,
 .tab-panel.active .v74-hero-cockpit,
 .tab-panel.active .home-ws-bar,
 .tab-panel.active .settings-nav-shell {
   position: relative;
   overflow: hidden;
+  transform: none !important; /* NEVER shifts sideways or wobbles! */
 }
 .tab-panel.active .card::before,
 .tab-panel.active .home-ws-bar::before,
 .tab-panel.active .settings-nav-shell::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0;
-  width: 56%; height: 2.4px;
+  content: ''; position: absolute; top: 0; left: 0; width: 52%; height: 2px;
   background: linear-gradient(90deg, transparent, var(--fx-c1), var(--fx-c2), transparent);
-  pointer-events: none;
-  z-index: 4;
-  animation: v77EdgeTop 3.8s linear infinite;
+  pointer-events: none; z-index: 4; animation: v78EdgeTop 4.4s linear infinite;
 }
 .tab-panel.active .card::after,
 .tab-panel.active .home-ws-bar::after,
 .tab-panel.active .settings-nav-shell::after {
-  content: '';
-  position: absolute;
-  bottom: 0; left: 0;
-  width: 56%; height: 2.4px;
+  content: ''; position: absolute; bottom: 0; left: 0; width: 52%; height: 2px;
   background: linear-gradient(270deg, transparent, var(--fx-c2), var(--fx-c1), transparent);
-  pointer-events: none;
-  z-index: 4;
-  animation: v77EdgeBot 3.8s linear infinite;
-  animation-delay: -1.9s;
+  pointer-events: none; z-index: 4; animation: v78EdgeBot 4.4s linear infinite; animation-delay: -2.2s;
 }
 
-/* Active Tab Buttons get glowing perimeter highlight + animated top tracer! */
-.home-ws-btn.active,
-.settings-nav-btn.active,
-.ct-tab-btn.active,
-.calc-hub-btn.active,
-.bi-rep-pill.active,
-.home-list-sw-btn.active {
-  position: relative;
-  overflow: hidden;
+/* Cases Page Smooth Staggered Row Entrance + Zero Sideways Drift! */
+#tab-cases.active .intl-row-wrap,
+#tab-cases.active .case-tbl-row {
+  animation: v78CaseEntrance 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-.home-ws-btn.active::before,
-.settings-nav-btn.active::before,
-.ct-tab-btn.active::before,
-.calc-hub-btn.active::before,
-.bi-rep-pill.active::before {
-  content: '';
-  position: absolute;
-  top: 0; bottom: 0; left: 0;
-  width: 45%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.36), transparent);
-  pointer-events: none;
-  animation: v77HoloSheen 3.2s ease-in-out infinite;
+#tab-cases.active .intl-row-wrap:nth-child(2), #tab-cases.active .case-tbl-row:nth-child(2) { animation-delay: 0.04s; }
+#tab-cases.active .intl-row-wrap:nth-child(3), #tab-cases.active .case-tbl-row:nth-child(3) { animation-delay: 0.08s; }
+#tab-cases.active .intl-row-wrap:nth-child(4), #tab-cases.active .case-tbl-row:nth-child(4) { animation-delay: 0.12s; }
+#tab-cases.active .intl-row-wrap:nth-child(5), #tab-cases.active .case-tbl-row:nth-child(5) { animation-delay: 0.16s; }
+
+/* Luminous Sheen on Active Tab Buttons & KPI Boxes */
+.kpi-box .kpi-sheen {
+  display: block !important; position: absolute !important; top: 0; bottom: 0; left: 0;
+  width: 44% !important; opacity: 0.65 !important;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.36), transparent) !important;
+  pointer-events: none !important; animation: v78Sheen 5.2s ease-in-out infinite !important;
 }
-
-.modal-bg.open .modal-box,
-.income-hold-overlay.open .income-hold-card {
-  animation: v77HoloModal 0.28s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+body.is-dark-theme .kpi-box .kpi-sheen {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent) !important;
 }
-nav button.active .ico-svg {
-  animation: v77NavPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+.home-ws-btn.active, .settings-nav-btn.active, .ct-tab-btn.active, .calc-hub-btn.active, .bi-rep-pill.active {
+  position: relative; overflow: hidden;
 }
-
-/* ---- 4. BACKGROUND GEOMETRY ELEMENTS (REFINED & RICH FOR ALL 9 WORLDS) ---- */
-.v76-ring, .v76-scanline, .v76-wave {
-  position: absolute;
-  pointer-events: none;
-  will-change: transform, opacity;
+.home-ws-btn.active::before, .settings-nav-btn.active::before, .ct-tab-btn.active::before, .calc-hub-btn.active::before, .bi-rep-pill.active::before {
+  content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 42%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  pointer-events: none; animation: v78Sheen 3.6s ease-in-out infinite;
 }
-.v76-ring { border-radius: 50%; left: 50%; top: 44%; }
-.v76-ring.r1 {
-  width: 82vw; height: 82vw; max-width: 500px; max-height: 500px;
-  margin-left: -41vw; margin-top: -41vw;
-  border: 2px dashed var(--fx-ring);
-  box-shadow: 0 0 32px var(--fx-glow), inset 0 0 26px var(--fx-glow);
+.modal-bg.open .modal-box, .income-hold-overlay.open .income-hold-card {
+  animation: v78HoloModal 0.24s cubic-bezier(0.22, 1, 0.36, 1) both !important;
 }
-.v76-ring.r2 {
-  width: 56vw; height: 56vw; max-width: 340px; max-height: 340px;
-  margin-left: -28vw; margin-top: -28vw;
-  border: 1.8px solid var(--fx-ring-2);
+nav button.active .ico-svg { animation: v78NavBounce 0.38s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* ---- 5. 6 COMPLETELY DIFFERENT THEME ANIMATION UNIVERSES (SWITCH THEME = NEW WORLD!) ---- */
+@keyframes v78WorldSonar    { 0% { transform: scale(0.26); opacity: 0.85; } 100% { transform: scale(1.85); opacity: 0; } }
+@keyframes v78WorldLaser    { 0% { transform: translate3d(0, -6vh, 0); opacity: 0; } 12% { opacity: 0.92; } 88% { opacity: 0.92; } 100% { transform: translate3d(0, 106vh, 0); opacity: 0; } }
+@keyframes v78WorldSilk     { 0%, 100% { transform: translate3d(-6%, 8%, 0) rotate(-2deg); opacity: 0.65; } 50% { transform: translate3d(6%, -6%, 0) rotate(2deg); opacity: 0.98; } }
+@keyframes v78WorldCorona   { 0%, 100% { transform: rotate(0deg) scale(0.92); opacity: 0.58; } 50% { transform: rotate(120deg) scale(1.16); opacity: 0.96; } }
+@keyframes v78WorldAurora   { 0% { transform: translate3d(-14%, -6%, 0) skewX(-18deg) scaleY(0.90); opacity: 0.48; } 50% { transform: translate3d(14%, 8%, 0) skewX(18deg) scaleY(1.22); opacity: 0.92; } 100% { transform: translate3d(-14%, -6%, 0) skewX(-18deg) scaleY(0.90); opacity: 0.48; } }
+
+/* UNIVERSE 1 (LIGHT): 💎 Porcelain Pearl & Sapphire — Astral Prism Orbit + Crisp Edge Trace */
+body:not([class*="theme-"]) .v76-ring.r1 { animation: v78SpinCW 20s linear infinite; }
+body:not([class*="theme-"]) .v76-ring.r2 { border-style: dotted; animation: v78SpinCCW 14s linear infinite; }
+body:not([class*="theme-"]) .v76-scanline { animation: v78WorldLaser 8s ease-in-out infinite; }
+body:not([class*="theme-"]) .kpi-box { animation: v78ZeroShiftBreath 4.8s ease-in-out infinite; }
+
+/* UNIVERSE 2 (LIGHT): 🥂 Champagne Silk & Rose Gold — Liquid Silk Wave + Living Golden Glow Breath */
+body.theme-champagne .v76-ring.r1 { border-style: double; border-width: 4px; animation: v78WorldCorona 14s ease-in-out infinite; }
+body.theme-champagne .v76-ring.r2 { display: none; }
+body.theme-champagne .v76-wave    { animation: v78WorldSilk 6.8s ease-in-out infinite; }
+body.theme-champagne .v75-mote    { animation-name: v78MoteSwirl !important; }
+body.theme-champagne .tab-panel.active .v74-hero-cockpit,
+body.theme-champagne .tab-panel.active .kpi-box,
+body.theme-champagne .tab-panel.active .ca-kpi-card { animation: v78ZeroShiftBreath 4.2s ease-in-out infinite; }
+
+/* UNIVERSE 3 (LIGHT): 🌿 Mist Celadon & Sage — Zen Concentric Water Ripples + Botanical Fireflies */
+body.theme-nebula .v76-ring.r1 { border-style: solid; border-width: 2.2px; animation: v78WorldSonar 5.0s ease-out infinite; }
+body.theme-nebula .v76-ring.r2 { border-style: solid; border-width: 1.8px; animation: v78WorldSonar 5.0s ease-out infinite; animation-delay: -2.5s; }
+body.theme-nebula .v76-wave    { animation: v78WorldSilk 8s ease-in-out infinite; }
+body.theme-nebula .v75-mote    { animation-name: v78MoteSwirl !important; }
+
+/* UNIVERSE 4 (DARK): 🌌 Midnight Titanium & Ice — Twinkling Starfield + Holographic Laser HUD + Fast Ice Circuit */
+body.theme-obsidian_dark .v76-ring.r1  { border-style: dashed; border-width: 2px; animation: v78SpinCW 13s linear infinite; }
+body.theme-obsidian_dark .v76-ring.r2  { border-style: solid; border-width: 1.5px; animation: v78WorldSonar 4.6s ease-out infinite; }
+body.theme-obsidian_dark .v76-scanline { animation: v78WorldLaser 4.4s linear infinite; }
+body.theme-obsidian_dark .v75-mote     { top: auto; animation: v78Twinkle 3.2s ease-in-out infinite !important; }
+body.theme-obsidian_dark .v75-mote.m1  { top: 14%; } body.theme-obsidian_dark .v75-mote.m2 { top: 28%; } body.theme-obsidian_dark .v75-mote.m3 { top: 44%; }
+body.theme-obsidian_dark .v75-mote.m4  { top: 62%; } body.theme-obsidian_dark .v75-mote.m5 { top: 78%; } body.theme-obsidian_dark .v75-mote.m6 { top: 22%; }
+body.theme-obsidian_dark .v75-mote.m7  { top: 52%; } body.theme-obsidian_dark .v75-mote.m8 { top: 86%; } body.theme-obsidian_dark .v75-mote.m9 { top: 36%; }
+body.theme-obsidian_dark .v75-mote.m10 { top: 70%; }
+body.theme-obsidian_dark .v77-edge     { animation-duration: 2.3s !important; }
+
+/* UNIVERSE 5 (DARK): 🏆 Obsidian Velvet & 24K Gold — Solar Eclipse Corona + Rising 24K Embers + Living Golden Breath */
+body.theme-chambers_slate .v76-ring.r1 { border-style: double; border-width: 4.5px; animation: v78WorldCorona 11s ease-in-out infinite; }
+body.theme-chambers_slate .v76-ring.r2 { border-style: dotted; border-width: 2px; animation: v78SpinCCW 16s linear infinite; }
+body.theme-chambers_slate .v76-wave    { animation: v78WorldSilk 8.5s ease-in-out infinite; }
+body.theme-chambers_slate .tab-panel.active .v74-hero-cockpit,
+body.theme-chambers_slate .tab-panel.active .kpi-box,
+body.theme-chambers_slate .tab-panel.active .ca-kpi-card { animation: v78ZeroShiftBreathDark 4.0s ease-in-out infinite; }
+
+/* UNIVERSE 6 (DARK): 🔮 Twilight Nebula & Amethyst — Northern Lights Aurora Borealis Curtains + Swirling Starlight */
+body.theme-royal_velvet_dark .v76-ring.r1 { border: none; width: 130vw; height: 42vh; max-width: none; max-height: none; left: -15%; top: 18%; margin: 0; border-radius: 50%; background: linear-gradient(90deg, rgba(168,85,247,0.0), rgba(192,132,252,0.34), rgba(244,114,182,0.30), rgba(56,189,248,0.22), rgba(168,85,247,0.0)); animation: v78WorldAurora 9s ease-in-out infinite; box-shadow: none; }
+body.theme-royal_velvet_dark .v76-ring.r2 { border: none; width: 120vw; height: 34vh; max-width: none; max-height: none; left: -10%; top: 52%; margin: 0; border-radius: 50%; background: linear-gradient(90deg, rgba(244,114,182,0.0), rgba(129,140,248,0.28), rgba(192,132,252,0.30), rgba(244,114,182,0.0)); animation: v78WorldAurora 12s ease-in-out infinite reverse; box-shadow: none; }
+body.theme-royal_velvet_dark .v75-mote    { animation-name: v78MoteSwirl !important; }
+body.theme-royal_velvet_dark .tab-panel.active .kpi-box { animation: v78ZeroShiftBreathDark 4.4s ease-in-out infinite; }
+
+/* ---- 6. SCROLLABLE 12-MONTH RIBBON FOR 8K VISUAL COURT CALENDAR ---- */
+.vcal-wrap {
+  background: var(--glass-card-bg) !important;
+  border: 1.4px solid var(--glass-rim) !important;
+  border-bottom: 2px solid var(--border-strong) !important;
+  border-radius: 20px !important;
+  padding: 12px !important;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12), inset 0 1.5px 0 var(--glass-inner) !important;
+  touch-action: pan-y;
 }
-@media (min-width: 620px) {
-  .v76-ring.r1 { margin-left: -250px; margin-top: -250px; }
-  .v76-ring.r2 { margin-left: -170px; margin-top: -170px; }
+.vcal-hdr-pro {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  margin-bottom: 8px; padding: 6px 8px; border-radius: 13px;
+  background: var(--primary-grad); color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
-.v76-scanline {
-  left: 0; right: 0; top: 0; height: 3.5px;
-  background: linear-gradient(90deg, transparent 0%, var(--fx-c1) 35%, var(--fx-c2) 65%, transparent 100%);
-  box-shadow: 0 0 20px var(--fx-glow);
-  opacity: 0;
+.vcal-hdr-pro .vcal-title { color: #FFFFFF !important; font-size: 0.90rem; font-weight: 900; }
+.vcal-hdr-pro .vcal-nav-btn { background: rgba(255,255,255,0.20) !important; color: #FFFFFF !important; border: 1px solid rgba(255,255,255,0.34) !important; width: 31px; height: 31px; }
+.vcal-quick-strip { display: flex; gap: 5px; justify-content: center; flex-wrap: wrap; margin-bottom: 7px; }
+.vcal-yr-pill { border: 1.2px solid var(--border-strong); background: var(--surface); color: var(--text-strong); border-radius: 99px; padding: 3px 10px; font-size: 0.71rem; font-weight: 800; cursor: pointer; font-family: inherit; }
+.vcal-yr-pill.active { background: var(--primary-grad); color: #FFFFFF !important; border-color: transparent; }
+
+/* Smooth Horizontal Scrollable 12-Month Ribbon! */
+.vcal-month-rail {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  padding: 2px 2px 7px;
+  margin-bottom: 6px;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
 }
-.v76-wave {
-  left: -20%; right: -20%; bottom: -10%; height: 40vh;
-  border-radius: 48% 52% 0 0 / 36% 36% 0 0;
-  background: radial-gradient(ellipse at top, var(--fx-glow), transparent 72%);
-  opacity: 0;
+.vcal-month-rail::-webkit-scrollbar { display: none; }
+.vcal-m-pill {
+  flex: 0 0 auto;
+  scroll-snap-align: center;
+  border: 1.2px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--muted);
+  border-radius: 10px;
+  padding: 5px 10px;
+  font-size: 0.73rem;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease, transform 0.12s ease;
 }
-.v75-mote.m7 { left: 18%; width: 6px; height: 6px; animation-duration: 8.5s; animation-delay: -3.2s; }
-.v75-mote.m8 { left: 54%; width: 7px; height: 7px; animation-duration: 11.2s; animation-delay: -6.1s; }
-.v75-mote.m9 { left: 74%; width: 5px; height: 5px; animation-duration: 9.4s; animation-delay: -1.8s; }
-.v75-mote.m10 { left: 36%; width: 6px; height: 6px; animation-duration: 10.6s; animation-delay: -7.5s; }
+.vcal-m-pill:active { transform: scale(0.95); }
+.vcal-m-pill.active {
+  background: var(--primary-grad);
+  color: #FFFFFF !important;
+  border-color: transparent;
+  box-shadow: 0 4px 12px var(--fx-glow);
+}
+.vcal-swipe-hint {
+  text-align: center;
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-top: 5px;
+  opacity: 0.82;
+}
+.vcal-cell { min-height: 48px !important; border-radius: 12px !important; box-shadow: 0 3px 7px rgba(15,23,42,0.06), inset 0 1px 0 rgba(255,255,255,0.75) !important; }
+body.is-dark-theme .vcal-cell { box-shadow: 0 3px 9px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.10) !important; }
+.vcal-cell.is-selected { transform: scale(1.04); box-shadow: 0 6px 16px var(--fx-glow), inset 0 1.5px 0 rgba(255,255,255,0.42) !important; }
 
-/* ---- 5. 9 COMPLETELY DISTINCT THEME ANIMATION SIGNATURES (CARD + BACKGROUND + MOTION!) ---- */
-@keyframes v77SpinCW      { 0% { transform: rotate(0deg) scale(0.95); } 50% { transform: rotate(180deg) scale(1.07); } 100% { transform: rotate(360deg) scale(0.95); } }
-@keyframes v77SpinCCW     { 0% { transform: rotate(360deg) scale(1.05); } 50% { transform: rotate(180deg) scale(0.92); } 100% { transform: rotate(0deg) scale(1.05); } }
-@keyframes v77Sonar       { 0% { transform: scale(0.28); opacity: 0.92; } 100% { transform: scale(1.85); opacity: 0; } }
-@keyframes v77Laser       { 0% { transform: translate3d(0, -5vh, 0); opacity: 0; } 12% { opacity: 0.96; } 88% { opacity: 0.96; } 100% { transform: translate3d(0, 105vh, 0); opacity: 0; } }
-@keyframes v77WaveSwell   { 0%, 100% { transform: translate3d(-5%, 7%, 0) rotate(-1.8deg); opacity: 0.78; } 50% { transform: translate3d(5%, -6%, 0) rotate(1.8deg); opacity: 1; } }
-@keyframes v77GoldCorona  { 0%, 100% { transform: rotate(0deg) scale(0.92); opacity: 0.62; } 50% { transform: rotate(120deg) scale(1.16); opacity: 0.98; } }
-@keyframes v77SilkVortex  { 0% { transform: rotate(0deg) translate3d(16px, -12px, 0) scale(0.92); opacity: 0.56; } 50% { transform: rotate(180deg) translate3d(-16px, 14px, 0) scale(1.16); opacity: 0.92; } 100% { transform: rotate(360deg) translate3d(16px, -12px, 0) scale(0.92); } }
-@keyframes v77Helix       { 0%, 100% { transform: scaleX(0.78) scaleY(1.16) rotate(0deg); opacity: 0.60; } 50% { transform: scaleX(1.18) scaleY(0.80) rotate(180deg); opacity: 0.96; } }
-@keyframes v77Wormhole    { 0% { transform: rotate(0deg) skew(10deg, -10deg) scale(0.88); opacity: 0.58; } 50% { transform: rotate(180deg) skew(-10deg, 10deg) scale(1.18); opacity: 0.98; } 100% { transform: rotate(360deg) skew(10deg, -10deg) scale(0.88); } }
-@keyframes v77MoteSwirl   { 0% { transform: translate3d(-28px, 106vh, 0) scale(0.6); opacity: 0; } 20% { opacity: 0.92; } 50% { transform: translate3d(32px, 48vh, 0) scale(1.3); } 85% { opacity: 0.80; } 100% { transform: translate3d(-22px, -12vh, 0) scale(0.7); opacity: 0; } }
-@keyframes v77MatrixRain  { 0% { transform: translate3d(0, -12vh, 0); opacity: 0; } 12% { opacity: 0.98; } 86% { opacity: 0.88; } 100% { transform: translate3d(0, 110vh, 0); opacity: 0; } }
+/* Universal 8K Calendar Trigger */
+.v75-date-wrap { display: flex; align-items: center; gap: 5px; width: 100%; }
+.v75-date-wrap > input[type="date"] { flex: 1 1 auto !important; min-width: 0 !important; margin-bottom: 0 !important; }
+.v75-cal-trigger-btn {
+  flex-shrink: 0; width: 38px; height: 38px; border-radius: 11px;
+  border: 1.2px solid var(--border-strong); background: var(--primary-grad);
+  color: #FFFFFF; font-size: 0.94rem; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 10px var(--fx-glow), inset 0 1px 0 rgba(255,255,255,0.36);
+}
+.v75-cal-trigger-btn:active { transform: scale(0.93); }
 
-/* Distinct Per-Theme Card Motion Keyframes! */
-@keyframes v77CardSilkLevitate { 0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); } 50% { transform: translate3d(0, -4.5px, 0) rotate(0.35deg); } }
-@keyframes v77CardTideFloat    { 0%, 100% { transform: translate3d(-1.5px, 0, 0); } 50% { transform: translate3d(1.5px, -3.5px, 0); } }
-@keyframes v77CardBioBreathe   { 0%, 100% { transform: scale(1); box-shadow: 0 10px 24px rgba(4, 120, 87, 0.10), inset 0 1.5px 0 #FFFFFF; } 50% { transform: scale(1.012); box-shadow: 0 16px 34px rgba(5, 150, 105, 0.24), 0 0 22px rgba(16, 185, 129, 0.26), inset 0 1.5px 0 #FFFFFF; } }
-@keyframes v77CardCyberPulse   { 0%, 100% { box-shadow: 0 12px 28px rgba(0,0,0,0.48), 0 0 0 1px rgba(56,189,248,0.28), inset 0 1px 0 rgba(186,230,253,0.22); } 50% { box-shadow: 0 14px 34px rgba(0,0,0,0.56), 0 0 24px rgba(56,189,248,0.42), 0 0 0 1.6px rgba(56,189,248,0.75), inset 0 1.5px 0 rgba(186,230,253,0.34); } }
-@keyframes v77CardGoldLuster   { 0%, 100% { box-shadow: 0 10px 26px rgba(15,23,42,0.10), 0 0 0 1.2px rgba(180,123,21,0.26), inset 0 1.5px 0 #FFFDF8; } 50% { box-shadow: 0 14px 32px rgba(180,123,21,0.22), 0 0 20px rgba(245,196,81,0.34), 0 0 0 1.8px rgba(217,119,6,0.62), inset 0 2px 0 #FFFDF8; } }
-@keyframes v77CardGoldEclipse  { 0%, 100% { box-shadow: 0 12px 30px rgba(0,0,0,0.52), 0 0 0 1px rgba(245,196,81,0.28); } 50% { box-shadow: 0 16px 38px rgba(0,0,0,0.62), 0 0 26px rgba(245,196,81,0.44), 0 0 0 1.8px rgba(245,196,81,0.78); } }
-@keyframes v77CardCosmicHover  { 0%, 100% { transform: translate3d(0, 0, 0); box-shadow: 0 12px 30px rgba(0,0,0,0.52), 0 0 12px rgba(192,132,252,0.22); } 50% { transform: translate3d(0, -3.5px, 0); box-shadow: 0 18px 38px rgba(0,0,0,0.62), 0 0 28px rgba(244,114,182,0.42); } }
-@keyframes v77CardMatrixGlow   { 0%, 100% { box-shadow: 0 12px 28px rgba(0,0,0,0.50), 0 0 0 1px rgba(52,211,153,0.26); } 50% { box-shadow: 0 14px 34px rgba(0,0,0,0.60), 0 0 24px rgba(52,211,153,0.46), 0 0 0 1.8px rgba(52,211,153,0.80); } }
+/* Clean 5-Tab Nav + 6-Tab Calc Hub + Peshi Parchi Stage */
+nav { padding: 5px 4px max(5px, env(safe-area-inset-bottom)) !important; }
+nav button { padding: 6px 2px !important; font-size: 0.74rem !important; gap: 3px !important; }
+nav button .ico-svg { width: 20px !important; height: 20px !important; }
+.calc-hub-tabs { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
+.calc-hub-btn { padding: 8px 4px !important; font-size: 0.74rem !important; border-radius: 12px !important; }
+.pp-live-stage { border-radius: 18px !important; padding: 8px !important; background: var(--surface-soft) !important; border: 1.4px solid var(--glass-rim) !important; }
+#ppLiveCanvas { border-radius: 12px !important; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.22) !important; }
 
-/* === WORLD 1: 💎 SWISS SAPPHIRE — Architectural Orbital Trace (Crisp, Zero Bounce!) === */
-body:not([class*="theme-"]) .v76-ring.r1 { animation: v77SpinCW 16s linear infinite; }
-body:not([class*="theme-"]) .v76-ring.r2 { border-style: dotted; animation: v77SpinCCW 11s linear infinite; }
-body:not([class*="theme-"]) .v76-scanline { animation: v77Laser 6.5s ease-in-out infinite; }
-body:not([class*="theme-"]) .tab-panel.active .card::before { animation-duration: 2.8s; height: 2.8px; }
-body:not([class*="theme-"]) .tab-panel.active .card::after  { animation-duration: 2.8s; height: 2.8px; }
-
-/* === WORLD 2: 👑 ROYAL SUPREME GOLD — 24K Metallic Luster & Liquid Gold Wave === */
-body.theme-champagne .v76-ring.r1 { border-style: double; border-width: 5px; animation: v77GoldCorona 12s ease-in-out infinite; }
-body.theme-champagne .v76-ring.r2 { border-style: dashed; animation: v77SpinCCW 18s linear infinite; }
-body.theme-champagne .v76-wave    { animation: v77WaveSwell 7s ease-in-out infinite; }
-body.theme-champagne .tab-panel.active .card,
-body.theme-champagne .tab-panel.active .v74-hero-cockpit { animation: v77CardGoldLuster 4.2s ease-in-out infinite; }
-body.theme-champagne .tab-panel.active .card:nth-of-type(2n) { animation-delay: -2.1s; }
-
-/* === WORLD 3: 🌸 VELVET CRIMSON PEARL — Silk Vortex & Staggered 3D Silk Levitation === */
-body.theme-arctic .v76-ring.r1 { border-style: solid; border-width: 2.4px; animation: v77SilkVortex 11s ease-in-out infinite; }
-body.theme-arctic .v76-ring.r2 { border-style: dashed; animation: v77SilkVortex 8.5s ease-in-out infinite reverse; }
-body.theme-arctic .v75-mote    { animation-name: v77MoteSwirl !important; }
-body.theme-arctic .tab-panel.active .card,
-body.theme-arctic .tab-panel.active .kpi-box { animation: v77CardSilkLevitate 4.4s ease-in-out infinite; }
-body.theme-arctic .tab-panel.active .card:nth-of-type(2n) { animation-delay: -1.5s; }
-body.theme-arctic .tab-panel.active .card:nth-of-type(3n) { animation-delay: -3.0s; }
-
-/* === WORLD 4: 🌊 PACIFIC TEAL CRYSTAL — Bioluminescent Sonar Ripples & Ocean Tide Float === */
-body.theme-midnight .v76-ring.r1 { border-style: solid; border-width: 3px; animation: v77Sonar 4.6s ease-out infinite; }
-body.theme-midnight .v76-ring.r2 { border-style: solid; border-width: 2.2px; animation: v77Sonar 4.6s ease-out infinite; animation-delay: -2.3s; }
-body.theme-midnight .v76-wave    { animation: v77WaveSwell 5.8s ease-in-out infinite; }
-body.theme-midnight .tab-panel.active .card,
-body.theme-midnight .tab-panel.active .kpi-box { animation: v77CardTideFloat 4.8s ease-in-out infinite; }
-body.theme-midnight .tab-panel.active .card:nth-of-type(2n) { animation-delay: -2.4s; }
-
-/* === WORLD 5: 🌿 IMPERIAL JADE SILK — Bio-Quantum Helix & Organic Living Respiration === */
-body.theme-nebula .v76-ring.r1 { border-style: dashed; border-width: 2.6px; animation: v77Helix 8.5s ease-in-out infinite; }
-body.theme-nebula .v76-ring.r2 { border-style: dotted; border-width: 2.6px; animation: v77Helix 8.5s ease-in-out infinite reverse; }
-body.theme-nebula .v75-mote    { animation-name: v77MoteSwirl !important; }
-body.theme-nebula .tab-panel.active .card,
-body.theme-nebula .tab-panel.active .v74-hero-cockpit,
-body.theme-nebula .tab-panel.active .kpi-box { animation: v77CardBioBreathe 4.2s ease-in-out infinite; }
-body.theme-nebula .tab-panel.active .card:nth-of-type(2n) { animation-delay: -1.4s; }
-body.theme-nebula .tab-panel.active .card:nth-of-type(3n) { animation-delay: -2.8s; }
-
-/* === WORLD 6: 🌌 CYBER SAPPHIRE 8K (OLED) — Hyperspace Tron HUD + Fast Neon Circuit Trace === */
-body.theme-obsidian_dark .v76-ring.r1   { border-style: dashed; border-width: 2.6px; animation: v77SpinCW 9s linear infinite; }
-body.theme-obsidian_dark .v76-ring.r2   { border-style: solid; border-width: 2px; animation: v77Sonar 4s ease-out infinite; }
-body.theme-obsidian_dark .v76-scanline  { animation: v77Laser 4.2s linear infinite; }
-body.theme-obsidian_dark .tab-panel.active .card,
-body.theme-obsidian_dark .tab-panel.active .v74-hero-cockpit { animation: v77CardCyberPulse 3.6s ease-in-out infinite; }
-body.theme-obsidian_dark .v77-edge      { animation-duration: 2.2s !important; }
-
-/* === WORLD 7: 🏆 SOVEREIGN ONYX & 24K GOLD (OLED) — Dark-Matter Eclipse & Bezel Gold Pulse === */
-body.theme-chambers_slate .v76-ring.r1  { border-style: double; border-width: 5px; animation: v77GoldCorona 10s ease-in-out infinite; }
-body.theme-chambers_slate .v76-ring.r2  { border-style: dotted; border-width: 2.6px; animation: v77SpinCCW 14s linear infinite; }
-body.theme-chambers_slate .v76-wave     { animation: v77WaveSwell 8s ease-in-out infinite; }
-body.theme-chambers_slate .tab-panel.active .card,
-body.theme-chambers_slate .tab-panel.active .v74-hero-cockpit { animation: v77CardGoldEclipse 4.0s ease-in-out infinite; }
-
-/* === WORLD 8: 🔮 IMPERIAL AMETHYST 8K (OLED) — Cosmic Wormhole Portal & Plasma Levitation === */
-body.theme-royal_velvet_dark .v76-ring.r1 { border-style: solid; border-width: 2.8px; animation: v77Wormhole 8s ease-in-out infinite; }
-body.theme-royal_velvet_dark .v76-ring.r2 { border-style: dashed; border-width: 2.4px; animation: v77Wormhole 6s ease-in-out infinite reverse; }
-body.theme-royal_velvet_dark .v75-mote    { animation-name: v77MoteSwirl !important; }
-body.theme-royal_velvet_dark .tab-panel.active .card,
-body.theme-royal_velvet_dark .tab-panel.active .v74-hero-cockpit { animation: v77CardCosmicHover 4.2s ease-in-out infinite; }
-body.theme-royal_velvet_dark .tab-panel.active .card:nth-of-type(2n) { animation-delay: -2.1s; }
-
-/* === WORLD 9: 🐉 OBSIDIAN EMERALD 8K (OLED) — Quantum Matrix Data Rain & Cyber Edge Scan === */
-body.theme-emerald_noir_dark .v76-ring.r1  { border-style: dotted; border-width: 2.6px; animation: v77SpinCW 12s linear infinite; }
-body.theme-emerald_noir_dark .v76-ring.r2  { border-style: solid; border-width: 2px; animation: v77Sonar 4.4s ease-out infinite; }
-body.theme-emerald_noir_dark .v76-scanline { animation: v77Laser 3.2s linear infinite; }
-body.theme-emerald_noir_dark .v75-mote     { border-radius: 3px; width: 3.5px !important; height: 18px !important; animation-name: v77MatrixRain !important; animation-duration: 4.8s !important; }
-body.theme-emerald_noir_dark .tab-panel.active .card,
-body.theme-emerald_noir_dark .tab-panel.active .v74-hero-cockpit { animation: v77CardMatrixGlow 3.4s ease-in-out infinite; }
-body.theme-emerald_noir_dark .v77-edge     { animation-duration: 2.0s !important; }
-
-/* Respect Reduced Motion */
+/* Reduced Motion Respect */
 @media (prefers-reduced-motion: reduce) {
-  .tab-panel.active .card, .tab-panel.active .v74-hero-cockpit, .tab-panel.active .kpi-box,
-  .v76-ring, .v76-scanline, .v76-wave, .v75-mote, .v77-edge, .card::before, .card::after {
+  .aurora-orb, .v76-ring, .v76-scanline, .v76-wave, .v75-mote, .v77-edge, .card::before, .card::after, .kpi-box, .v74-hero-cockpit {
     animation: none !important;
   }
 }

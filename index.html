@@ -17,11 +17,13 @@
 (function(){
   try {
     document.documentElement.classList.add('asr-booting');
+    window.__ASR_BOOT_START_MS = Date.now();
+    var mig = { arctic:'champagne', midnight:'quantum', emerald_noir_dark:'obsidian_dark' };
     var bgMap = {
-      quantum:'#EEF4FF', champagne:'#FAF3E6', arctic:'#FDF1F6', midnight:'#EBF9FE', nebula:'#EBFAF3',
-      obsidian_dark:'#050A18', chambers_slate:'#08080C', royal_velvet_dark:'#0B0516', emerald_noir_dark:'#03100D'
+      quantum:'#F2F6FC', champagne:'#FAF5EE', nebula:'#EEF8F4',
+      obsidian_dark:'#080E1C', chambers_slate:'#0D0C10', royal_velvet_dark:'#0D0819'
     };
-    var darkSet = { obsidian_dark:1, chambers_slate:1, royal_velvet_dark:1, emerald_noir_dark:1 };
+    var darkSet = { obsidian_dark:1, chambers_slate:1, royal_velvet_dark:1 };
     var raw = localStorage.getItem('sarthi_v3_settings');
     if (!raw) {
       var av = localStorage.getItem('asr_v27_assoc_session_vault');
@@ -33,19 +35,20 @@
       }
     }
     var st = raw ? JSON.parse(raw) : null;
-    var th = (st && st.theme && bgMap[st.theme]) ? st.theme : 'quantum';
+    var rawTh = (st && st.theme) ? (mig[st.theme] || st.theme) : 'quantum';
+    var th = bgMap[rawTh] ? rawTh : 'quantum';
     window.__ASR_PRE_THEME = th;
     window.__ASR_PRE_DARK = Boolean(darkSet[th]);
     document.documentElement.style.backgroundColor = bgMap[th];
     var mc = document.querySelector('meta[name="theme-color"]');
     if (mc) mc.setAttribute('content', bgMap[th]);
-    setTimeout(function(){ document.documentElement.classList.remove('asr-booting'); }, 1800);
+    setTimeout(function(){ document.documentElement.classList.remove('asr-booting'); }, 2200);
   } catch(e) {
     document.documentElement.classList.remove('asr-booting');
   }
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=77" />
+<link rel="stylesheet" href="style.css?v=78" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -60,8 +63,20 @@
 })();
 </script>
 <div id="asrPreBootCurtain" class="no-print" aria-hidden="true">
-  <div class="boot-seal-ring">ASR</div>
-  <div style="font-weight:900; font-size:0.96rem; letter-spacing:0.02em;">ASR Smart Junior</div>
+  <div class="splash-core-wrap">
+    <svg class="splash-svg-rings" viewBox="0 0 148 148" fill="none">
+      <circle class="splash-ring-outer" cx="74" cy="74" r="68" stroke="currentColor" stroke-opacity="0.26" stroke-width="1.4" stroke-dasharray="10 8" />
+      <circle class="splash-ring-mid" cx="74" cy="74" r="56" stroke="currentColor" stroke-opacity="0.48" stroke-width="1.6" stroke-dasharray="26 14 4 14" />
+      <circle class="splash-ring-inner" cx="74" cy="74" r="45" stroke="currentColor" stroke-opacity="0.34" stroke-width="1.2" stroke-dasharray="6 6" />
+    </svg>
+    <div class="splash-emblem-core">
+      <span style="font-size:1.22rem; line-height:1;">ASR</span>
+      <span style="font-size:0.52rem; letter-spacing:0.14em; opacity:0.86; margin-top:2px;">CHAMBERS</span>
+    </div>
+  </div>
+  <div class="splash-brand-title">ASR Smart Junior</div>
+  <div class="splash-brand-sub">Sovereign Legal Chamber Engine</div>
+  <div class="splash-progress-track"><div class="splash-progress-fill"></div></div>
 </div>
 
 <!-- 60fps 3D Floating Particles & Liquid Aurora Background -->
@@ -1927,17 +1942,14 @@
     <div class="settings-pane" id="setPane-theme">
       <!-- 5 Curated Themes Picker -->
     <div class="card">
-      <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0 0 19 2 2 0 0 0 2-2 1.8 1.8 0 0 0-.45-1.2 1.8 1.8 0 0 1 1.35-3h2.1A4.5 4.5 0 0 0 21.5 11C21.5 6.2 17.2 2.5 12 2.5z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="11.5" cy="7.5" r="1"/><circle cx="16" cy="9.5" r="1"/></svg> Appearance, 9 Themes (5 Light + 4 Luxury Dark) &amp; 10 Fonts <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('themes_fonts')" title="यह क्या है?">!</button></h2></div>
+      <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0 0 19 2 2 0 0 0 2-2 1.8 1.8 0 0 0-.45-1.2 1.8 1.8 0 0 1 1.35-3h2.1A4.5 4.5 0 0 0 21.5 11C21.5 6.2 17.2 2.5 12 2.5z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="11.5" cy="7.5" r="1"/><circle cx="16" cy="9.5" r="1"/></svg> Appearance — 6 Curated Luxury Themes (3 Light + 3 Dark) &amp; 10 Fonts <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('themes_fonts')" title="यह क्या है?">!</button></h2></div>
       <div class="theme-grid" id="settingsThemeGrid">
-        <button type="button" class="theme-swatch" data-theme="quantum" onclick="setTheme('quantum')"><span class="swatch-dot" style="background:linear-gradient(135deg,#F3F7FF,#2563EB,#4338CA);"></span>💎 Swiss Sapphire 3D</button>
-        <button type="button" class="theme-swatch" data-theme="champagne" onclick="setTheme('champagne')"><span class="swatch-dot" style="background:linear-gradient(135deg,#FDF8EE,#0F2952,#B47B15);"></span>👑 Royal Supreme Gold</button>
-        <button type="button" class="theme-swatch" data-theme="arctic" onclick="setTheme('arctic')"><span class="swatch-dot" style="background:linear-gradient(135deg,#FFF5F9,#BE123C,#7E22CE);"></span>🌸 Velvet Crimson Pearl</button>
-        <button type="button" class="theme-swatch" data-theme="midnight" onclick="setTheme('midnight')"><span class="swatch-dot" style="background:linear-gradient(135deg,#F2FCFF,#0369A1,#0D9488);"></span>🌊 Pacific Teal Crystal</button>
-        <button type="button" class="theme-swatch" data-theme="nebula" onclick="setTheme('nebula')"><span class="swatch-dot" style="background:linear-gradient(135deg,#F3FDF8,#047857,#0F766E);"></span>🌿 Imperial Jade Silk</button>
-        <button type="button" class="theme-swatch" data-theme="obsidian_dark" onclick="setTheme('obsidian_dark')"><span class="swatch-dot" style="background:linear-gradient(135deg,#050A18,#38BDF8,#818CF8);"></span>🌌 Cyber Sapphire 8K</button>
-        <button type="button" class="theme-swatch" data-theme="chambers_slate" onclick="setTheme('chambers_slate')"><span class="swatch-dot" style="background:linear-gradient(135deg,#08080C,#F5C451,#D97706);"></span>🏆 Sovereign Onyx Gold</button>
-        <button type="button" class="theme-swatch" data-theme="royal_velvet_dark" onclick="setTheme('royal_velvet_dark')"><span class="swatch-dot" style="background:linear-gradient(135deg,#0B0516,#C084FC,#F472B6);"></span>🔮 Imperial Amethyst 8K</button>
-        <button type="button" class="theme-swatch" data-theme="emerald_noir_dark" onclick="setTheme('emerald_noir_dark')"><span class="swatch-dot" style="background:linear-gradient(135deg,#03100D,#34D399,#22D3EE);"></span>🐉 Obsidian Emerald 8K</button>
+        <button type="button" class="theme-swatch" data-theme="quantum" onclick="setTheme('quantum')"><span class="swatch-dot" style="background:linear-gradient(135deg,#F8FAFF,#2563EB,#4F46E5);"></span>💎 Porcelain Sapphire<br><small style="opacity:0.72;font-size:0.65rem;">Astral Orbit • लाइट</small></button>
+        <button type="button" class="theme-swatch" data-theme="champagne" onclick="setTheme('champagne')"><span class="swatch-dot" style="background:linear-gradient(135deg,#FFFDF9,#C27B38,#C96F7E);"></span>🥂 Champagne Rose Gold<br><small style="opacity:0.72;font-size:0.65rem;">Silk Wave &amp; Breath • लाइट</small></button>
+        <button type="button" class="theme-swatch" data-theme="nebula" onclick="setTheme('nebula')"><span class="swatch-dot" style="background:linear-gradient(135deg,#F6FCFA,#0D9488,#10B981);"></span>🌿 Mist Celadon Sage<br><small style="opacity:0.72;font-size:0.65rem;">Zen Water Ripples • लाइट</small></button>
+        <button type="button" class="theme-swatch" data-theme="obsidian_dark" onclick="setTheme('obsidian_dark')"><span class="swatch-dot" style="background:linear-gradient(135deg,#080E1C,#38BDF8,#818CF8);"></span>🌌 Midnight Titanium Ice<br><small style="opacity:0.72;font-size:0.65rem;">Starfield &amp; Circuit • डार्क</small></button>
+        <button type="button" class="theme-swatch" data-theme="chambers_slate" onclick="setTheme('chambers_slate')"><span class="swatch-dot" style="background:linear-gradient(135deg,#0D0C10,#EBC062,#966114);"></span>🏆 Obsidian Velvet 24K<br><small style="opacity:0.72;font-size:0.65rem;">Solar Eclipse &amp; Breath • डार्क</small></button>
+        <button type="button" class="theme-swatch" data-theme="royal_velvet_dark" onclick="setTheme('royal_velvet_dark')"><span class="swatch-dot" style="background:linear-gradient(135deg,#0D0819,#C084FC,#F472B6);"></span>🔮 Twilight Nebula<br><small style="opacity:0.72;font-size:0.65rem;">Northern Aurora • डार्क</small></button>
       </div>
       <div style="margin-top:10px; padding-top:9px; border-top:1px dashed var(--border);">
         <label style="margin-bottom:4px;">🧩 लेआउट अरेंजमेंट चुनें (अपनी पसंद अनुसार स्क्रीन सजाएँ):</label>
@@ -1971,7 +1983,7 @@
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v77.0 Legal Chambers Pro</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v78.0 Legal Chambers Pro</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -2097,17 +2109,14 @@
       <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0 0 19 2 2 0 0 0 2-2 1.8 1.8 0 0 0-.45-1.2 1.8 1.8 0 0 1 1.35-3h2.1A4.5 4.5 0 0 0 21.5 11C21.5 6.2 17.2 2.5 12 2.5z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="11.5" cy="7.5" r="1"/><circle cx="16" cy="9.5" r="1"/></svg> Choose App Theme</h2>
       <button class="btn btn-soft btn-sm" onclick="closeModal('themeModal')"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg></button>
     </div>
-    <p class="sub-note">9 प्रोफ़ेशनल थीम्स (5 स्पष्ट लाइट + 4 आधुनिक आई-कम्फ़र्ट डार्क थीम):</p>
+    <p class="sub-note">6 विशिष्ट लक्ज़री थीम्स — हर थीम में अलग रंग-संयोजन व अलग आधुनिक एनिमेशन दुनिया (3 नाज़ुक लाइट + 3 वेलवेट डार्क):</p>
     <div class="theme-grid" id="modalThemeGrid">
-        <button type="button" class="theme-swatch" data-theme="quantum" onclick="setTheme('quantum')"><span class="swatch-dot" style="background:linear-gradient(135deg,#F3F7FF,#2563EB,#4338CA);"></span>💎 Swiss Sapphire 3D</button>
-        <button type="button" class="theme-swatch" data-theme="champagne" onclick="setTheme('champagne')"><span class="swatch-dot" style="background:linear-gradient(135deg,#FDF8EE,#0F2952,#B47B15);"></span>👑 Royal Supreme Gold</button>
-        <button type="button" class="theme-swatch" data-theme="arctic" onclick="setTheme('arctic')"><span class="swatch-dot" style="background:linear-gradient(135deg,#FFF5F9,#BE123C,#7E22CE);"></span>🌸 Velvet Crimson Pearl</button>
-        <button type="button" class="theme-swatch" data-theme="midnight" onclick="setTheme('midnight')"><span class="swatch-dot" style="background:linear-gradient(135deg,#F2FCFF,#0369A1,#0D9488);"></span>🌊 Pacific Teal Crystal</button>
-        <button type="button" class="theme-swatch" data-theme="nebula" onclick="setTheme('nebula')"><span class="swatch-dot" style="background:linear-gradient(135deg,#F3FDF8,#047857,#0F766E);"></span>🌿 Imperial Jade Silk</button>
-        <button type="button" class="theme-swatch" data-theme="obsidian_dark" onclick="setTheme('obsidian_dark')"><span class="swatch-dot" style="background:linear-gradient(135deg,#050A18,#38BDF8,#818CF8);"></span>🌌 Cyber Sapphire 8K</button>
-        <button type="button" class="theme-swatch" data-theme="chambers_slate" onclick="setTheme('chambers_slate')"><span class="swatch-dot" style="background:linear-gradient(135deg,#08080C,#F5C451,#D97706);"></span>🏆 Sovereign Onyx Gold</button>
-        <button type="button" class="theme-swatch" data-theme="royal_velvet_dark" onclick="setTheme('royal_velvet_dark')"><span class="swatch-dot" style="background:linear-gradient(135deg,#0B0516,#C084FC,#F472B6);"></span>🔮 Imperial Amethyst 8K</button>
-        <button type="button" class="theme-swatch" data-theme="emerald_noir_dark" onclick="setTheme('emerald_noir_dark')"><span class="swatch-dot" style="background:linear-gradient(135deg,#03100D,#34D399,#22D3EE);"></span>🐉 Obsidian Emerald 8K</button>
+        <button type="button" class="theme-swatch" data-theme="quantum" onclick="setTheme('quantum')"><span class="swatch-dot" style="background:linear-gradient(135deg,#F8FAFF,#2563EB,#4F46E5);"></span>💎 Porcelain Sapphire<br><small style="opacity:0.72;font-size:0.65rem;">Astral Orbit • लाइट</small></button>
+        <button type="button" class="theme-swatch" data-theme="champagne" onclick="setTheme('champagne')"><span class="swatch-dot" style="background:linear-gradient(135deg,#FFFDF9,#C27B38,#C96F7E);"></span>🥂 Champagne Rose Gold<br><small style="opacity:0.72;font-size:0.65rem;">Silk Wave &amp; Breath • लाइट</small></button>
+        <button type="button" class="theme-swatch" data-theme="nebula" onclick="setTheme('nebula')"><span class="swatch-dot" style="background:linear-gradient(135deg,#F6FCFA,#0D9488,#10B981);"></span>🌿 Mist Celadon Sage<br><small style="opacity:0.72;font-size:0.65rem;">Zen Water Ripples • लाइट</small></button>
+        <button type="button" class="theme-swatch" data-theme="obsidian_dark" onclick="setTheme('obsidian_dark')"><span class="swatch-dot" style="background:linear-gradient(135deg,#080E1C,#38BDF8,#818CF8);"></span>🌌 Midnight Titanium Ice<br><small style="opacity:0.72;font-size:0.65rem;">Starfield &amp; Circuit • डार्क</small></button>
+        <button type="button" class="theme-swatch" data-theme="chambers_slate" onclick="setTheme('chambers_slate')"><span class="swatch-dot" style="background:linear-gradient(135deg,#0D0C10,#EBC062,#966114);"></span>🏆 Obsidian Velvet 24K<br><small style="opacity:0.72;font-size:0.65rem;">Solar Eclipse &amp; Breath • डार्क</small></button>
+        <button type="button" class="theme-swatch" data-theme="royal_velvet_dark" onclick="setTheme('royal_velvet_dark')"><span class="swatch-dot" style="background:linear-gradient(135deg,#0D0819,#C084FC,#F472B6);"></span>🔮 Twilight Nebula<br><small style="opacity:0.72;font-size:0.65rem;">Northern Aurora • डार्क</small></button>
     </div>
       <div style="margin-top:10px; padding-top:9px; border-top:1px dashed var(--border);">
         <label style="margin-bottom:4px;">🧩 लेआउट अरेंजमेंट चुनें (अपनी पसंद अनुसार स्क्रीन सजाएँ):</label>
@@ -2315,7 +2324,7 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v77</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v78</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -2324,7 +2333,7 @@
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Sovereign Legal AI v77: Active</span>
+      <span id="aiBrainBadge">⚡ Sovereign Legal AI v78: Active</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -2344,7 +2353,7 @@
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendFromSheet();}"></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn" onclick="sendFromSheet()">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v77 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v78 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
     </div>
   </div>
 </div>
@@ -4807,7 +4816,7 @@
     <div id="luh-pane-updates" class="master-owner-only" style="display:none;">
       <div class="calc-step-box is-valid">
         <div class="calc-step-hdr">
-          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v77.0 Legal Chambers Pro</b></span>
+          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v78.0 Legal Chambers Pro</b></span>
           <span class="pill-tag saved" id="luhSyncBadge">सिंक तैयार</span>
         </div>
         <div style="font-size:0.80rem; color:var(--muted); margin-bottom:9px; line-height:1.5;">
@@ -5240,7 +5249,7 @@
     <div class="card-head" style="margin-bottom:8px;">
       <div>
         <h2 style="font-size:1.04rem; margin-bottom:2px;">⚡ ऑनलाइन लाइव अपडेट केंद्र (1-Click Sync)</h2>
-        <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">वर्तमान इंजन: <b style="color:var(--primary);">v77.0 Legal Chambers Pro</b> • 100% डेटा सुरक्षित</div>
+        <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">वर्तमान इंजन: <b style="color:var(--primary);">v78.0 Legal Chambers Pro</b> • 100% डेटा सुरक्षित</div>
       </div>
       <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('onlineMasterUpdateModal')">✕</button>
     </div>
@@ -5259,6 +5268,6 @@
   </div>
 </div>
 
-<script src="app.js?v=77"></script>
+<script src="app.js?v=78"></script>
 </body>
 </html>
