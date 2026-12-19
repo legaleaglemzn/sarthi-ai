@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Gotu&family=Hind:wght@500;600;700&family=Khand:wght@600;700&family=Laila:wght@500;600;700&family=Lora:wght@500;600;700&family=Mukta:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&family=Rozha+One&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=72" />
+<link rel="stylesheet" href="style.css?v=73" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -150,18 +150,32 @@
     </div>
 
     <div class="quick-grid no-print">
-      <button class="q-tile highlight" data-perm="act_add_case" onclick="openAddTaskModal('court')">
-        <span class="q-icon-badge"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M8 21h8"/><path d="M5 7l-2.5 6a3 3 0 0 0 5 0L5 7z"/><path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7z"/></svg></span>Add Case
+      <button type="button" class="q-tile sem-blue" data-perm="act_add_case" onclick="openAddTaskModal('court')">
+        <span class="q-icon-badge">⚖️</span>
+        <span>नया मुकदमा जोड़ें</span>
+        <small>Add Court Case</small>
       </button>
-      <button class="q-tile" data-perm="act_add_case" onclick="openBulkModal()">
-        <span class="q-icon-badge"><svg class="ico-svg" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg></span>Bulk OCR
+      <button type="button" class="q-tile sem-green" data-perm="act_manage_expense" onclick="openQuickCaseKharchaModal(null)">
+        <span class="q-icon-badge">🧾</span>
+        <span>खर्चा प्राप्त दर्ज</span>
+        <small>दैनिक आय • 1-टैप</small>
       </button>
-      <button class="q-tile" data-perm="view_stats" onclick="switchHomeSubView('stats')">
-        <span class="q-icon-badge"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>Client Stats
+      <button type="button" class="q-tile sem-gold" data-perm="act_share_portal" onclick="openBatchParchiQueueModal()">
+        <span class="q-icon-badge">🎫</span>
+        <span>कल की बैच पर्ची</span>
+        <small>WhatsApp क्यू</small>
       </button>
-      <button class="q-tile" data-perm="view_directory" onclick="openDirectoryModal()">
-        <span class="q-icon-badge"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>Directory
+      <button type="button" class="q-tile sem-violet" data-perm-any="view_fees,view_expenses,view_cashbook,view_analytics" onclick="openTab('accounts', document.querySelectorAll('nav button')[2]); setTimeout(() => document.getElementById('caGraphicalReportsCard')?.scrollIntoView({behavior:'smooth'}), 120)">
+        <span class="q-icon-badge">📊</span>
+        <span>14 ग्राफ़ BI रिपोर्ट</span>
+        <small>आय • कोर्ट लोड</small>
       </button>
+    </div>
+    <div class="home-micro-strip no-print">
+      <button type="button" class="home-micro-btn" data-perm="act_add_case" onclick="openBulkModal()">📸 Bulk OCR</button>
+      <button type="button" class="home-micro-btn" data-perm="view_cases" onclick="openTomorrowPrepModal()">🌙 कल तैयारी</button>
+      <button type="button" class="home-micro-btn" onclick="openVisualCourtDatePicker(null,'browse')">📅 कोर्ट कैलेंडर</button>
+      <button type="button" class="home-micro-btn" data-perm="view_directory" onclick="openDirectoryModal()">📒 डायरेक्टरी</button>
     </div>
 
     <div id="todayCourtStatusBox"></div>
@@ -1502,65 +1516,102 @@
         <button class="btn btn-outline btn-sm" id="btnPendCalAlarm" onclick="open2PMAlarmInGoogleCal()"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> कस्टम तारीख अलार्म (G-Cal)</button>
         <button class="btn btn-outline btn-sm" id="btnBriefCalAlarm" onclick="openDailyCourtInGoogleCal()"><svg class="ico-svg sm" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4"/><path d="M8 2.5v4"/><path d="M3 10h18"/></svg> कस्टम शाम पर्ची अलार्म (G-Cal)</button>
       </div>
-      <div id="backupStatusBox" class="alert-box alert-blue" style="padding:10px 13px; font-size:0.82rem; margin-bottom:10px;"></div>
-      <div class="row" style="margin-bottom:8px;">
-        <button class="btn btn-primary btn-sm" onclick="exportBackup()"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg> JSON Backup डाउनलोड</button>
-        <button class="btn btn-soft btn-sm" onclick="document.getElementById('importFile').click()"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 20h16"/></svg> Restore JSON</button>
-        <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importBackup(event)" />
-      </div>
-      <div class="row">
-        <button class="btn btn-wa btn-sm" onclick="shareQuickTextBackupWA()">📲 WhatsApp सेल्फ-बैकअप समरी</button>
-        <button class="btn btn-outline btn-sm" onclick="mirrorChamberToSafeVault(false)">🛡 सेफ़्टी वॉल्ट सिंक</button>
+      <div style="text-align:center;">
+        <button type="button" class="btn btn-wa btn-full btn-sm" onclick="switchSettingsSubTab('backup')">🛡 WhatsApp • JSON • Drive बैकअप केंद्र खोलें ➔</button>
       </div>
     </div>
     </div>
 
     <div class="settings-pane" id="setPane-backup">
-      <!-- ZERO-DATA-LOSS GOOGLE DRIVE AUTO-BACKUP + EVENING INCOME HOLD CONTROL (PRINCIPAL + INDEPENDENT CHAMBERS) -->
-    <div class="card principal-only" id="googleDriveSafetyCard">
-      <div class="card-head">
-        <h2>🛡 Google Drive ऑटो-बैकअप व डेटा सुरक्षा केंद्र <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('gdrive_backup')" title="यह क्या है?">!</button></h2>
-        <span class="pill-tag saved" id="gdStatusBadge">चेक हो रहा है</span>
-      </div>
-      <div class="alert-box alert-green" style="font-size:0.83rem; padding:11px 13px; margin-bottom:12px;">
-        <b>0% डेटा लॉस गारंटी (हर स्वतंत्र अधिवक्ता के लिए अनिवार्य सुरक्षा):</b><br>
-        • जैसे ही आप ऐप बंद या मिनिमाइज़ करेंगे, आपका पूरा चैंबर डेटा (केस, फीस, खर्चा, लीड्स, स्टैट्स) <b>अपने आप आपके Google Drive</b> में सेव हो जाएगा।<br>
-        • नया फोन लेने या डेटा मिटने पर <b>1 क्लिक में पूरा डेटा वापस (Restore)</b> आ जाएगा।
-      </div>
+      <div class="card principal-only" id="googleDriveSafetyCard">
+        <div class="card-head" style="margin-bottom:8px;">
+          <div>
+            <h2 style="margin-bottom:2px;">🛡 1-टैप चैंबर बैकअप व 100% रिस्टोर केंद्र <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('gdrive_backup')" title="यह क्या है?">!</button></h2>
+            <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">बिना किसी जटिल स्क्रिप्ट के — WhatsApp, Google Drive, JSON फ़ाइल व ऑटो-ओवरराइट बैकअप</div>
+          </div>
+          <span class="pill-tag saved" id="gdStatusBadge">चेक हो रहा है</span>
+        </div>
 
-      <label>1. Google Drive ऑटो-बैकअप Web App लिंक (ऐप बंद होते ही ऑटो-सेव हेतु):</label>
-      <input type="url" id="gdScriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+        <div id="backupStatusBox" class="alert-box alert-blue" style="padding:10px 12px; font-size:0.81rem; margin-bottom:10px;"></div>
 
-      <label>2. आपका Google Drive बैकअप फ़ोल्डर लिंक (वैकल्पिक — 1-टैप फ़ोल्डर खोलने हेतु):</label>
-      <input type="url" id="gdFolderUrlInput" placeholder="https://drive.google.com/drive/folders/..." />
+        <!-- COLOR-CODED 3D EMBOSSED 6-ACTION BACKUP HUB (ZERO CONFUSION!) -->
+        <div class="bk-hub-grid">
+          <button type="button" class="bk-hero-btn wa-card" onclick="shareQuickTextBackupWA()">
+            <b>📲 WhatsApp बैकअप</b>
+            <small>सभी केस, फोन, कुल क्लाइंट व पिछली 2 तारीख़ें</small>
+          </button>
+          <button type="button" class="bk-hero-btn share-card" onclick="shareJsonBackupFileNative()">
+            <b>📤 Drive / WA फ़ाइल शेयर</b>
+            <small>1-टैप में असली JSON फ़ाइल Drive या WhatsApp पर सेव</small>
+          </button>
+          <button type="button" class="bk-hero-btn file-card" onclick="runSingleFileAutoOverwriteBackup()">
+            <b>📁 1-फ़ाइल ओवरराइट</b>
+            <small>वही 1 फ़ाइल अपडेट होगी — स्टोरेज कभी नहीं भरेगा</small>
+          </button>
+          <button type="button" class="bk-hero-btn json-card" onclick="exportBackup()">
+            <b>⬇ JSON डाउनलोड</b>
+            <small>संपूर्ण चैंबर डेटा फोन / लैपटॉप में सेव</small>
+          </button>
+          <button type="button" class="bk-hero-btn rest-card" onclick="document.getElementById('importFile').click()">
+            <b>⬆ JSON से 100% रिस्टोर</b>
+            <small>1 क्लिक में पूरा ऐप ठीक वैसा ही वापस</small>
+          </button>
+          <button type="button" class="bk-hero-btn vault-card" onclick="mirrorChamberToSafeVault(false)">
+            <b>🛡 फोन सेफ़्टी वॉल्ट</b>
+            <small>ऑफ़लाइन IndexedDB मिरर तुरंत सुरक्षित</small>
+          </button>
+        </div>
+        <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importBackup(event)" />
 
-      <div class="row" style="margin-bottom:8px;">
-        <button type="button" class="btn btn-primary btn-sm" onclick="saveGoogleDriveSettings(true)">☁ सेव करें व सत्यापित Drive बैकअप लें</button>
-        <button type="button" class="btn btn-outline btn-sm" onclick="testGoogleDriveConnectionNow()">🧪 कनेक्शन लाइव जाँचें</button>
-      </div>
-      <div class="row" style="margin-bottom:8px;">
-        <button type="button" class="btn btn-wa btn-sm" onclick="restoreFromGoogleDriveNow()">⬇ Drive से डेटा रिस्टोर करें</button>
-        <button type="button" class="btn btn-soft btn-sm" onclick="openGoogleDriveBackupFolder()">📂 Drive फ़ोल्डर खोलें</button>
-      </div>
-      <div class="row" style="margin-bottom:10px;">
-        <button type="button" class="btn btn-soft btn-sm" onclick="openDataSafetyGuideModal()">📖 पूरा सेटअप व रिस्टोर गाइड</button>
-        <button type="button" class="btn btn-soft btn-sm" onclick="copyGoogleAppsScriptCode()">📋 Drive Script (v45) कॉपी करें</button>
-      </div>
-      <div id="gdDiagBox" class="diag-box"></div>
+        <div class="row" style="gap:6px; margin-bottom:11px;">
+          <button type="button" class="btn btn-soft btn-sm" onclick="copyEncryptedBackupCode()">📋 बैकअप कोड कॉपी करें</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="restoreFromBackupCode()">📥 बैकअप कोड से रिस्टोर</button>
+        </div>
 
-      <hr style="border:none; border-top:1px solid var(--border); margin:15px 0;" />
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-        <b style="font-size:0.93rem;">🔒 शाम की अनिवार्य इनकम चेकलिस्ट (Evening Hold) <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('evening_hold')" title="यह क्या है?">!</button></b>
+        <!-- COLLAPSIBLE ADVANCED AUTO GOOGLE DRIVE SCRIPT (HIDDEN BY DEFAULT SO ZERO CONFUSION!) -->
+        <div style="border-top:1px dashed var(--border); padding-top:10px; margin-bottom:12px;">
+          <button type="button" class="btn btn-soft btn-full btn-sm" onclick="toggleAdvancedDriveScriptBox()">
+            ⚙ एडवांस्ड: बैकग्राउंड Google Drive ऑटो-सिंक (1 ही फ़ाइल ओवरराइट • वैकल्पिक) ▾
+          </button>
+          <div id="advDriveScriptDrawer" style="display:none; margin-top:10px; padding:10px 11px; border-radius:13px; background:var(--surface-soft); border:1.2px solid var(--border-strong);">
+            <div class="alert-box alert-green" style="font-size:0.79rem; padding:9px 11px; margin-bottom:9px;">
+              <b>✔ स्मार्ट सिंगल-फ़ाइल ऑटो-ओवरराइट (v73):</b> नया बैकअप हमेशा पुराने बैकअप को हटाकर केवल <b>1 ही ताज़ा फ़ाइल</b> (<code>ASR_Chamber_Latest_Backup.json</code>) रखता है — आपका Google Drive कभी नहीं भरेगा।
+            </div>
+            <label>1. Google Drive Web App लिंक (/exec):</label>
+            <input type="url" id="gdScriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+            <label>2. Google Drive फ़ोल्डर लिंक (वैकल्पिक):</label>
+            <input type="url" id="gdFolderUrlInput" placeholder="https://drive.google.com/drive/folders/..." />
+            <div class="row" style="margin-bottom:7px;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="saveGoogleDriveSettings(true)">☁ सेव व Drive बैकअप</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="testGoogleDriveConnectionNow()">🧪 कनेक्शन जाँचें</button>
+            </div>
+            <div class="row" style="margin-bottom:7px;">
+              <button type="button" class="btn btn-wa btn-sm" onclick="restoreFromGoogleDriveNow()">⬇ Drive से रिस्टोर</button>
+              <button type="button" class="btn btn-soft btn-sm" onclick="openGoogleDriveBackupFolder()">📂 Drive फ़ोल्डर</button>
+            </div>
+            <div class="row" style="margin-bottom:6px;">
+              <button type="button" class="btn btn-soft btn-sm" onclick="copyGoogleAppsScriptCode()">📋 v73 सिंगल-फ़ाइल स्क्रिप्ट कॉपी</button>
+              <button type="button" class="btn btn-soft btn-sm" onclick="openDataSafetyGuideModal()">📖 सेटअप गाइड</button>
+            </div>
+            <div id="gdDiagBox" class="diag-box"></div>
+          </div>
+        </div>
+
+        <!-- EVENING RECONCILIATION HOLD SETTINGS -->
+        <div style="border-top:1px dashed var(--border); padding-top:11px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+            <b style="font-size:0.92rem;">🔒 शाम की अनिवार्य आय-व्यय मिलान चेकलिस्ट (Evening Hold) <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('evening_hold')" title="यह क्या है?">!</button></b>
+          </div>
+          <label class="privacy-toggle-row" style="background:var(--primary-soft); border-color:var(--border-strong); color:var(--text-strong); margin-bottom:10px;">
+            <input type="checkbox" id="eveningHoldToggle" checked onchange="saveEveningHoldSettings()" />
+            <span>शाम तय समय पर दैनिक आय-व्यय मिलान रिमाइंडर दिखाएँ</span>
+          </label>
+          <div class="row" style="margin-bottom:2px;">
+            <div><label>होल्ड समय (Evening Time)</label><input type="time" id="eveningHoldTimeInput" value="18:00" onchange="saveEveningHoldSettings()" /></div>
+            <div style="display:flex; align-items:flex-end; padding-bottom:13px;"><button type="button" class="btn btn-outline btn-full btn-sm" style="height:46px;" onclick="openEveningIncomeHoldModal(true)">📒 अभी मिलान खोलें</button></div>
+          </div>
+        </div>
       </div>
-      <label class="privacy-toggle-row" style="background:var(--primary-soft); border-color:var(--border-strong); color:var(--text-strong); margin-bottom:10px;">
-        <input type="checkbox" id="eveningHoldToggle" checked onchange="saveEveningHoldSettings()" />
-        <span>शाम तय समय के बाद ऐप होल्ड करें जब तक आज की इनकम या "आज कोई इनकम नहीं हुई" न भर दी जाए</span>
-      </label>
-      <div class="row" style="margin-bottom:4px;">
-        <div><label>होल्ड समय (Evening Time)</label><input type="time" id="eveningHoldTimeInput" value="18:00" onchange="saveEveningHoldSettings()" /></div>
-        <div style="display:flex; align-items:flex-end; padding-bottom:13px;"><button type="button" class="btn btn-outline btn-full btn-sm" style="height:46px;" onclick="openEveningIncomeHoldModal(true)">🔒 अभी चेकलिस्ट खोलें</button></div>
-      </div>
-    </div>
     </div>
 
     <div class="settings-pane" id="setPane-theme">
@@ -1610,7 +1661,7 @@
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v72.0 Legal Chambers Pro</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v73.0 Legal Chambers Pro</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -1954,7 +2005,7 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v72</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v73</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -1963,7 +2014,7 @@
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Sovereign Legal AI v72: Active</span>
+      <span id="aiBrainBadge">⚡ Sovereign Legal AI v73: Active</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -1983,7 +2034,7 @@
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendFromSheet();}"></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn" onclick="sendFromSheet()">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v72 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v73 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
     </div>
   </div>
 </div>
@@ -4431,7 +4482,7 @@
     <div id="luh-pane-updates" class="master-owner-only" style="display:none;">
       <div class="calc-step-box is-valid">
         <div class="calc-step-hdr">
-          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v72.0 Legal Chambers Pro</b></span>
+          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v73.0 Legal Chambers Pro</b></span>
           <span class="pill-tag saved" id="luhSyncBadge">सिंक तैयार</span>
         </div>
         <div style="font-size:0.80rem; color:var(--muted); margin-bottom:9px; line-height:1.5;">
@@ -4851,6 +4902,6 @@
   </div>
 </div>
 
-<script src="app.js?v=72"></script>
+<script src="app.js?v=73"></script>
 </body>
 </html>

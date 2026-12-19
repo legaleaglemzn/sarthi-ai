@@ -8072,3 +8072,310 @@ body.is-dark-theme .bi-stage-shell {
   line-height: 1.45;
   border-left: 3.5px solid var(--primary);
 }
+
+
+/* ==========================================================================
+   v73 FLAGSHIP 8K VECTOR-SHARP 3D EMBOSSED SYSTEM + SEMANTIC COLOR LANGUAGE
+   + BATTERY-SAFE GPU MICRO-ANIMATIONS + 9-THEME HARMONY POLISH
+   ========================================================================== */
+
+/* 8K Ultra-Crisp Typography & SVG Precision */
+html, body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+svg { shape-rendering: geometricPrecision; }
+
+/* ---- BATTERY-SAFE PURE-GPU MICRO-ANIMATIONS (transform/opacity ONLY — 0% CPU!) ---- */
+@keyframes v73PanelIn {
+  0%   { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes v73SheenSweep {
+  0%   { transform: translateX(-140%) skewX(-22deg); opacity: 0; }
+  35%  { opacity: 0.42; }
+  65%  { opacity: 0.42; }
+  100% { transform: translateX(260%) skewX(-22deg); opacity: 0; }
+}
+@keyframes v73SoftPulse {
+  0%, 100% { transform: scale(1); opacity: 0.95; }
+  50%      { transform: scale(1.22); opacity: 0.55; }
+}
+@keyframes v73ModalPop {
+  0%   { opacity: 0; transform: translateY(14px) scale(0.975); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.tab-panel.active {
+  animation: v73PanelIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.modal-bg.open .modal-box,
+.income-hold-overlay.open .income-hold-card {
+  animation: v73ModalPop 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.tel-pulse {
+  animation: v73SoftPulse 2.4s ease-in-out infinite;
+}
+
+/* Respect Reduced Motion & Battery Saver */
+@media (prefers-reduced-motion: reduce) {
+  .tab-panel.active, .modal-bg.open .modal-box, .tel-pulse, .kpi-box::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---- 3D TACTILE SCULPTED EMBOSS ELEVATION (LIGHT & DARK) ---- */
+.card {
+  border-radius: 20px !important;
+  box-shadow:
+    0 10px 26px rgba(15, 23, 42, 0.08),
+    0 2px 5px rgba(15, 23, 42, 0.05),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1.5px 0 rgba(15, 23, 42, 0.05) !important;
+}
+body.is-dark-theme .card {
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.48),
+    0 3px 8px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1.5px 0 rgba(0, 0, 0, 0.42) !important;
+}
+
+.kpi-box {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px !important;
+  box-shadow:
+    0 10px 24px rgba(15, 23, 42, 0.10),
+    inset 0 2px 0 rgba(255, 255, 255, 0.94),
+    inset 0 -2px 0 rgba(15, 23, 42, 0.06) !important;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.kpi-box:active { transform: translateY(2px) scale(0.985); }
+.kpi-box::before {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: 46%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  pointer-events: none;
+  animation: v73SheenSweep 7.5s ease-in-out infinite;
+}
+body.is-dark-theme .kpi-box::before {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+}
+
+/* Tactile 3D Pressable Buttons */
+.btn, .q-tile, .settings-nav-btn, .ct-tab-btn, .bi-rep-pill {
+  transition: transform 0.12s ease, box-shadow 0.14s ease;
+}
+.btn {
+  box-shadow:
+    0 4px 10px rgba(15, 23, 42, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.14);
+}
+.btn:active {
+  transform: translateY(1.5px) scale(0.98);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12), inset 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+/* ---- SEMANTIC COLOR-CODED 4 HERO QUICK TILES ON HOME ---- */
+.quick-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 9px !important;
+  margin-bottom: 12px !important;
+}
+@media (min-width: 600px) {
+  .quick-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+}
+.q-tile {
+  position: relative;
+  border-radius: 18px !important;
+  padding: 12px 10px !important;
+  font-weight: 800 !important;
+  font-size: 0.80rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  border: 1.4px solid transparent !important;
+  box-shadow:
+    0 8px 18px rgba(15, 23, 42, 0.10),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.14) !important;
+}
+.q-tile:active { transform: translateY(2px) scale(0.975); }
+.q-tile small { font-size: 0.66rem; font-weight: 700; opacity: 0.88; }
+
+.q-tile.sem-blue {
+  background: linear-gradient(145deg, #2563EB 0%, #1D4ED8 100%) !important;
+  color: #FFFFFF !important;
+}
+.q-tile.sem-green {
+  background: linear-gradient(145deg, #059669 0%, #047857 100%) !important;
+  color: #FFFFFF !important;
+}
+.q-tile.sem-gold {
+  background: linear-gradient(145deg, #D97706 0%, #B45309 100%) !important;
+  color: #FFFFFF !important;
+}
+.q-tile.sem-violet {
+  background: linear-gradient(145deg, #7C3AED 0%, #5B21B6 100%) !important;
+  color: #FFFFFF !important;
+}
+.q-tile.sem-blue .q-icon-badge,
+.q-tile.sem-green .q-icon-badge,
+.q-tile.sem-gold .q-icon-badge,
+.q-tile.sem-violet .q-icon-badge {
+  background: rgba(255, 255, 255, 0.22) !important;
+  color: #FFFFFF !important;
+  width: 36px; height: 36px; border-radius: 12px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 1.15rem;
+}
+
+/* Secondary Clean Micro-Utility Strip on Home */
+.home-micro-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.home-micro-btn {
+  border: 1.2px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-strong);
+  border-radius: 12px;
+  padding: 7px 4px;
+  font-size: 0.70rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: center;
+  font-family: inherit;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+body.is-dark-theme .home-micro-btn {
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* ---- SEMANTIC COLOR-CODED 5 BOTTOM NAVIGATION TABS ---- */
+nav button {
+  position: relative;
+  border-radius: 14px !important;
+  margin: 2px 3px !important;
+  transition: transform 0.14s ease, background 0.16s ease, color 0.16s ease;
+}
+nav button:active { transform: scale(0.93); }
+nav button:nth-child(1).active { color: #2563EB !important; background: rgba(37, 99, 235, 0.13) !important; }
+nav button:nth-child(1).active::after { background: linear-gradient(90deg, #2563EB, #38BDF8) !important; }
+nav button:nth-child(2).active { color: #7C3AED !important; background: rgba(124, 58, 237, 0.13) !important; }
+nav button:nth-child(2).active::after { background: linear-gradient(90deg, #7C3AED, #C084FC) !important; }
+nav button:nth-child(3).active { color: #059669 !important; background: rgba(5, 150, 105, 0.14) !important; }
+nav button:nth-child(3).active::after { background: linear-gradient(90deg, #059669, #34D399) !important; }
+nav button:nth-child(4).active { color: #D97706 !important; background: rgba(217, 119, 6, 0.14) !important; }
+nav button:nth-child(4).active::after { background: linear-gradient(90deg, #D97706, #FBBF24) !important; }
+nav button:nth-child(5).active { color: #0891B2 !important; background: rgba(8, 145, 178, 0.14) !important; }
+nav button:nth-child(5).active::after { background: linear-gradient(90deg, #0891B2, #22D3EE) !important; }
+
+body.is-dark-theme nav button:nth-child(1).active { color: #60A5FA !important; background: rgba(59, 130, 246, 0.22) !important; }
+body.is-dark-theme nav button:nth-child(2).active { color: #C084FC !important; background: rgba(168, 85, 247, 0.22) !important; }
+body.is-dark-theme nav button:nth-child(3).active { color: #34D399 !important; background: rgba(16, 185, 129, 0.22) !important; }
+body.is-dark-theme nav button:nth-child(4).active { color: #FBBF24 !important; background: rgba(245, 158, 11, 0.22) !important; }
+body.is-dark-theme nav button:nth-child(5).active { color: #22D3EE !important; background: rgba(6, 182, 212, 0.22) !important; }
+
+/* ---- SEMANTIC COLOR-CODED 4 SETTINGS TABS & 3 CHAMBER TOOLS TABS ---- */
+#setTabProfileBtn.active { background: linear-gradient(135deg, #2563EB, #1D4ED8) !important; }
+#setTabBackupBtn.active  { background: linear-gradient(135deg, #059669, #047857) !important; }
+#setTabThemeBtn.active   { background: linear-gradient(135deg, #7C3AED, #6D28D9) !important; }
+#setTabTeamBtn.active    { background: linear-gradient(135deg, #D97706, #B45309) !important; }
+
+#ctTabDraftBtn.active { background: linear-gradient(135deg, #2563EB, #1D4ED8) !important; }
+#ctTabCalcBtn.active  { background: linear-gradient(135deg, #7C3AED, #5B21B6) !important; }
+#ctTabMgmtBtn.active  { background: linear-gradient(135deg, #059669, #047857) !important; }
+
+/* ---- ZERO-HEADACHE 4-WAY BACKUP HUB CARDS ---- */
+.bk-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+.bk-hero-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 12px 11px;
+  border-radius: 15px;
+  border: 1.4px solid transparent;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  color: #FFFFFF !important;
+  box-shadow:
+    0 8px 18px rgba(15, 23, 42, 0.14),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.18);
+  transition: transform 0.12s ease;
+}
+.bk-hero-btn:active { transform: translateY(1.5px) scale(0.98); }
+.bk-hero-btn b { font-size: 0.83rem; font-weight: 900; line-height: 1.25; }
+.bk-hero-btn small { font-size: 0.69rem; font-weight: 600; opacity: 0.90; line-height: 1.3; }
+.bk-hero-btn.wa-card    { background: linear-gradient(135deg, #16A34A, #15803D); }
+.bk-hero-btn.share-card { background: linear-gradient(135deg, #2563EB, #1D4ED8); }
+.bk-hero-btn.file-card  { background: linear-gradient(135deg, #7C3AED, #5B21B6); }
+.bk-hero-btn.json-card  { background: linear-gradient(135deg, #D97706, #B45309); }
+.bk-hero-btn.rest-card  { background: linear-gradient(135deg, #0891B2, #0E7490); }
+.bk-hero-btn.vault-card { background: linear-gradient(135deg, #334155, #1E293B); }
+
+/* ---- 9-THEME HARMONY CONTRAST AUDIT (FIXES ALERT BOXES IN ALL 4 DARK THEMES!) ---- */
+body.is-dark-theme .alert-green {
+  background: rgba(16, 185, 129, 0.16) !important;
+  border: 1.3px solid rgba(52, 211, 153, 0.45) !important;
+  color: #D1FAE5 !important;
+}
+body.is-dark-theme .alert-blue {
+  background: rgba(59, 130, 246, 0.16) !important;
+  border: 1.3px solid rgba(96, 165, 250, 0.45) !important;
+  color: #DBEAFE !important;
+}
+body.is-dark-theme .alert-red {
+  background: rgba(239, 68, 68, 0.18) !important;
+  border: 1.3px solid rgba(248, 113, 113, 0.48) !important;
+  color: #FEE2E2 !important;
+}
+body.is-dark-theme .alert-violet {
+  background: rgba(139, 92, 246, 0.18) !important;
+  border: 1.3px solid rgba(192, 132, 252, 0.48) !important;
+  color: #EDE9FE !important;
+}
+body.is-dark-theme .alert-green b,
+body.is-dark-theme .alert-blue b,
+body.is-dark-theme .alert-red b,
+body.is-dark-theme .alert-violet b {
+  color: #FFFFFF !important;
+}
+
+/* Supreme Court Guidelines Box inside Calculators */
+.sc-latest-guide-box {
+  margin-top: 9px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: var(--primary-soft);
+  border: 1.3px solid var(--border-strong);
+  border-left: 4px solid var(--primary);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+body.is-dark-theme .sc-latest-guide-box {
+  background: rgba(56, 189, 248, 0.12);
+  color: #E2E8F0;
+}
+.sc-latest-guide-box b { color: var(--text-strong); }
