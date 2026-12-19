@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Gotu&family=Hind:wght@500;600;700&family=Khand:wght@600;700&family=Laila:wght@500;600;700&family=Lora:wght@500;600;700&family=Mukta:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&family=Rozha+One&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=70" />
+<link rel="stylesheet" href="style.css?v=72" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -328,66 +328,64 @@
     </div>
 
     <!-- 3. DAILY ROUTINE & CLEAN CHAMBER TOOLS -->
-    <div class="card no-print" id="dailyHabitsCard">
-      <div class="card-head">
-        <h2><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg> Daily Reminders &amp; Routine</h2>
-        <button class="btn btn-soft btn-sm" onclick="openAddTaskModal('medicine')">+ Add</button>
-      </div>
-      <div class="habit-grid" id="dailyHabitsList"></div>
-    </div>
+    <!-- Dedicated Reminders & Routine live exclusively in #topRemindersCard at top of Home! -->
 
     <div class="card no-print" id="chamberToolsCard">
-      <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5l8 3.5v6c0 5.2-3.4 9.2-8 10.5-4.6-1.3-8-5.3-8-10.5V6l8-3.5z"/></svg> Chamber Tools <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('chamber_tools')" title="यह क्या है?">!</button></h2></div>
-      <div class="principal-only" style="margin-bottom:9px;">
-        <button class="btn btn-primary btn-full btn-sm" id="homeAssocMgrBtn" onclick="openAssociateManagerModal()">👥 सहयोगी व स्वतंत्र चैंबर प्रबंधन (50+ Advocates) <span id="assocCountBadge"></span></button>
+      <div class="card-head" style="margin-bottom:8px;">
+        <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5l8 3.5v6c0 5.2-3.4 9.2-8 10.5-4.6-1.3-8-5.3-8-10.5V6l8-3.5z"/></svg> Chamber Tools &amp; Studio <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('chamber_tools')" title="यह क्या है?">!</button></h2>
       </div>
-      <div class="row" style="margin-bottom:9px;">
-        <button class="btn btn-accent btn-sm" data-perm="act_manage_portfolio" onclick="openPortfolioManagerModal()">Multi-Case (3–7+)</button>
-        <button class="btn btn-primary btn-sm" onclick="openVisitingCardModal()">3D Flip Cards</button>
+
+      <div class="ct-tabs-bar">
+        <button type="button" class="ct-tab-btn active" id="ctTabDraftBtn" onclick="switchChamberToolsTab('drafts')">📜 ड्राफ्टिंग व वाद</button>
+        <button type="button" class="ct-tab-btn" id="ctTabCalcBtn" onclick="switchChamberToolsTab('calcs')">🧮 कैलकुलेटर व कानून</button>
+        <button type="button" class="ct-tab-btn" id="ctTabMgmtBtn" onclick="switchChamberToolsTab('mgmt')">⚙ चैंबर प्रबंधन</button>
       </div>
-      <div class="row" style="margin-bottom:9px;">
-        <button class="btn btn-primary btn-sm" data-perm-any="view_fees,view_cashbook" onclick="openEveningIncomeHoldModal(true)">📒 दैनिक आय-व्यय मिलान</button>
-        <button class="btn btn-soft btn-sm" data-perm="view_analytics" onclick="openAnalyticsModal()">Monthly Analytics</button>
-        <button class="btn btn-soft btn-sm" data-perm="act_delete_case" onclick="openTrashModal()">Trash (30d) <span id="trashCntBadge"></span></button>
-      </div>
-      <div class="row" style="margin-bottom:9px;">
-        <button class="btn btn-soft btn-sm" data-perm="view_cases" onclick="openCourtDraftModal(null)">📜 कोर्ट ड्राफ्ट (हाजिरी माफी / स्थगन)</button>
-        <button class="btn btn-soft btn-sm" data-perm="view_cases" onclick="shareMunshiCauseListWA()">📋 मुंशी कोज़-लिस्ट</button>
-      </div>
-      <div class="row" style="margin-bottom:9px;">
-        <button class="btn btn-wa btn-sm" data-perm="act_share_portal" onclick="openBatchParchiQueueModal()">🎫 कल की पेशी बैच पर्ची क्यू</button>
-        <button class="btn btn-primary btn-sm" data-perm="mod_stamp_studio" onclick="openStampStudioModal()">🔖 TRUE COPY / OFFICE स्टाम्प</button>
-      </div>
-      <div class="row" style="margin-bottom:9px;">
-        <button class="btn btn-outline btn-sm" data-perm-any="mod_calc_upland,mod_calc_ni138,mod_calc_mact,mod_calc_maint144" onclick="openLegalCalcHub('upland')">🌾 रकबा • प्लॉट • स्टाम्प • 138</button>
-        <button class="btn btn-primary btn-sm" data-perm="mod_practice_suite" onclick="openPracticeSuiteModal('criminal')">⚖️ 11-क्षेत्र सूट (POCSO • NDPS • लेबर)</button>
-      </div>
-      <div class="row" style="margin-bottom:9px;">
+
+      <!-- TAB 1: DRAFTING & SUITS (Clean & Symmetrical — Zero Rejected Modules) -->
+      <div id="ctPaneDrafts" class="ct-grid">
         <button class="btn btn-primary btn-sm" data-perm="mod_civil_studio" onclick="openCivilSuitStudioModal()">🏛 दीवानी वाद / WS (25 प्रकार • CPC)</button>
         <button class="btn btn-primary btn-sm" data-perm="mod_revenue_studio" onclick="openRevenueSuitStudioModal()">🌾 राजस्व वाद / WS (22 प्रकार • UPRC)</button>
-      </div>
-      <div class="row" style="margin-bottom:9px;">
-        <button class="btn btn-outline btn-sm" data-perm="mod_inheritance" onclick="openInheritanceCalcModal('uprc')">👨‍👩‍👧‍👦 पैतृक हिस्सा (UPRC•हिंदू•मुस्लिम)</button>
-        <button class="btn btn-outline btn-sm" data-perm="mod_overrule_hub" onclick="openLegalUpdatesHubModal('overrule')">⚖️ ओवररूल चेकर व सर्कुलर हब</button>
-      </div>
-      <div class="row" style="margin-bottom:9px;">
         <button class="btn btn-outline btn-sm" data-perm="mod_65b_63" onclick="openElecEvidenceModal()">🔐 65B / 63(4) BSA + SHA-256</button>
         <button class="btn btn-outline btn-sm" data-perm="mod_birth_cert" onclick="openBirthCertStudioModal()">👶 जन्म प्रमाण-पत्र (JMFC / SDM)</button>
+        <button class="btn btn-soft btn-sm" data-perm="view_cases" onclick="openCourtDraftModal(null)">📜 कोर्ट ड्राफ्ट (हाजिरी माफी / स्थगन)</button>
+        <button class="btn btn-primary btn-sm" data-perm="mod_stamp_studio" onclick="openStampStudioModal()">🔖 TRUE COPY / OFFICE स्टाम्प</button>
       </div>
-      <div class="row" style="margin-bottom:9px;">
-        <button class="btn btn-soft btn-sm" onclick="openDataSafetyGuideModal()">☁ 1-क्लिक क्लाउड बैकअप व रिकवरी</button>
-        <button class="btn btn-primary btn-sm" data-perm="mod_appeal_lim" onclick="openAppealLimitationModal()">⏳ अपील / रिविज़न मियाद व धारा 5</button>
+
+      <!-- TAB 2: CALCULATORS & LAW -->
+      <div id="ctPaneCalcs" class="ct-grid" style="display:none;">
+        <button class="btn btn-primary btn-sm" data-perm-any="mod_calc_upland,mod_calc_ni138,mod_calc_mact,mod_calc_maint144" onclick="openLegalCalcHub('upland')">🌾 रकबा • प्लॉट • ₹5000 स्टाम्प • 138 • MACT</button>
+        <button class="btn btn-outline btn-sm" data-perm="mod_revenue_studio" onclick="openKhatauniParserModal()">📐 UP Bhulekh खतौनी स्मार्ट पार्सर</button>
+        <button class="btn btn-outline btn-sm" data-perm="mod_inheritance" onclick="openInheritanceCalcModal('uprc')">👨‍👩‍👧‍👦 पैतृक हिस्सा (UPRC • हिंदू • मुस्लिम)</button>
+        <button class="btn btn-primary btn-sm" data-perm="mod_appeal_lim" onclick="openAppealLimitationModal()">⏳ अपील / रिविज़न मियाद + धारा 5</button>
+        <button class="btn btn-primary btn-sm" data-perm="mod_practice_suite" onclick="openPracticeSuiteModal('criminal')">⚖️ 11-क्षेत्र सूट (POCSO • NDPS • CPA • लेबर)</button>
+        <button class="btn btn-outline btn-sm" data-perm="mod_overrule_hub" onclick="openLegalUpdatesHubModal('overrule')">⚖️ 65+ ओवररूल चेकर व सर्कुलर हब</button>
+        <button class="btn btn-soft btn-sm" onclick="openVisualCourtDatePicker(null, 'browse')">📅 सुंदर मुज़फ्फरनगर कोर्ट कैलेंडर</button>
+        <button class="btn btn-soft btn-sm" data-perm-any="view_fees,view_expenses,view_cashbook,view_analytics" onclick="openTab('accounts', document.querySelectorAll('nav button')[2]); setTimeout(() => document.getElementById('caGraphicalReportsCard')?.scrollIntoView({behavior:'smooth'}), 120)">📊 14 कार्यकारी ग्राफ़िकल रिपोर्ट्स</button>
       </div>
-      <div class="row" style="margin-bottom:9px;">
-        <button class="btn btn-accent btn-sm principal-only" id="homeSalesDemoBtn" onclick="toggleSalesDemoMode()">🎭 1-क्लिक सेल्स डेमो मोड</button>
-        <button class="btn btn-soft btn-sm" data-perm-any="view_fees,view_expenses,view_cashbook,view_analytics" onclick="openTab('accounts', document.querySelectorAll('nav button')[2]); setTimeout(() => document.getElementById('caGraphicalReportsCard')?.scrollIntoView({behavior:'smooth'}), 120)">📈 ग्राफ़ व तुलनात्मक रिपोर्ट</button>
+
+      <!-- TAB 3: CHAMBER MANAGEMENT -->
+      <div id="ctPaneMgmt" style="display:none;">
+        <div class="principal-only" style="margin-bottom:8px;">
+          <button class="btn btn-primary btn-full btn-sm" id="homeAssocMgrBtn" onclick="openAssociateManagerModal()">👥 सहयोगी व स्वतंत्र चैंबर प्रबंधन (50+ Advocates) <span id="assocCountBadge"></span></button>
+        </div>
+        <div class="ct-grid">
+          <button class="btn btn-primary btn-sm" data-perm="view_cases" onclick="openTomorrowPrepModal()">🌙 कल की कोर्ट तैयारी ब्रीफिंग</button>
+          <button class="btn btn-wa btn-sm" data-perm="act_share_portal" onclick="openBatchParchiQueueModal()">🎫 कल की पेशी बैच पर्ची क्यू</button>
+          <button class="btn btn-primary btn-sm" data-perm-any="view_fees,view_cashbook" onclick="openEveningIncomeHoldModal(true)">📒 दैनिक आय-व्यय मिलान</button>
+          <button class="btn btn-soft btn-sm" data-perm="view_cases" onclick="shareMunshiCauseListWA()">📋 मुंशी कोज़-लिस्ट (WA)</button>
+          <button class="btn btn-accent btn-sm" data-perm="act_manage_portfolio" onclick="openPortfolioManagerModal()">📂 Multi-Case पोर्टफोलियो (3–7+)</button>
+          <button class="btn btn-primary btn-sm" onclick="openVisitingCardModal()">💳 3D Flip विज़िटिंग कार्ड</button>
+          <button class="btn btn-soft btn-sm" data-perm="view_analytics" onclick="openAnalyticsModal()">📊 Monthly Analytics</button>
+          <button class="btn btn-soft btn-sm" data-perm="act_delete_case" onclick="openTrashModal()">🗑 Trash (30d) <span id="trashCntBadge"></span></button>
+          <button class="btn btn-outline btn-sm" onclick="openDataSafetyGuideModal()">☁ Google Drive बैकअप व रिकवरी</button>
+          <button class="btn btn-soft btn-sm" onclick="openDirectoryModal()">📒 कोर्ट व चैंबर डायरेक्टरी</button>
+          <button class="btn btn-soft btn-sm" data-perm="act_use_ai" onclick="openFileScanModal()">📄 Scan Doc / PDF</button>
+          <button class="btn btn-accent btn-sm principal-only" id="homeSalesDemoBtn" onclick="toggleSalesDemoMode()">🎭 1-क्लिक सेल्स डेमो मोड</button>
+        </div>
       </div>
-      <div class="row">
-        <button class="btn btn-soft btn-sm" data-perm="act_use_ai" onclick="openFileScanModal()">Scan Doc / PDF</button>
-        <button class="btn btn-outline btn-sm" data-perm="act_use_ai" onclick="openChatSheet()">✦ AI Smart Junior</button>
-      </div>
-      <div data-perm="act_use_ai" style="display:flex; align-items:center; justify-content:space-between; margin-top:11px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">वॉइस आदेश से केस / तारीख अपडेट करें:</span>
+
+      <div data-perm="act_use_ai" style="display:flex; align-items:center; justify-content:space-between; margin-top:10px; padding-top:9px; border-top:1px dashed var(--border);">
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">🎙 वॉइस आदेश से केस / तारीख अपडेट करें:</span>
         <button class="omni-btn omni-mic" style="border:1px solid var(--border); background:var(--surface-soft); height:36px;" id="omniMicBtn" onclick="toggleVoiceRecorder('omni')" title="Voice Command"><svg class="ico-svg sm" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 10.5a7 7 0 0 0 14 0"/><path d="M12 17.5V21.5"/><path d="M8.5 21.5h7"/></svg> बोलें</button>
       </div>
     </div>
@@ -504,13 +502,12 @@
       <div id="diaryFocusBanner"></div>
 
       <div class="chips" id="diaryFilterChips">
-        <button class="chip active-filter" onclick="filterDiary('all', this)">All Active</button>
-        <button class="chip" id="diaryByDateChip" onclick="filterDiary('bydate', this)">📅 तिथि-वार / पिछली तारीख़</button>
-        <button class="chip" onclick="filterDiary('demand', this)">Date Pending</button>
-        <button class="chip" onclick="filterDiary('court', this)">Court Cases</button>
-        <button class="chip" onclick="filterDiary('disposed', this)">⚖️ Disposed</button>
-        <button class="chip" onclick="filterDiary('recurring', this)">Daily / Routine</button>
-        <button class="chip" onclick="filterDiary('done', this)">Completed</button>
+        <button class="chip active-filter" onclick="filterDiary('all', this)">⚖️ सक्रिय मुकदमे</button>
+        <button class="chip" id="diaryByDateChip" onclick="filterDiary('bydate', this)">📅 तिथि-वार / पिछली</button>
+        <button class="chip" onclick="filterDiary('demand', this)">⚠ तारीख़ बाकी</button>
+        <button class="chip" onclick="filterDiary('disposed', this)">🏆 Disposed</button>
+        <button class="chip" onclick="filterDiary('done', this)">✔ पूर्ण</button>
+        <button class="chip" onclick="filterDiary('reminders', this)">⏰ रिमाइंडर (अलग)</button>
       </div>
       <div class="date-lookup-bar no-print" id="diaryDateLookupBar">
         <div class="date-lookup-row">
@@ -567,27 +564,27 @@
         </div>
       </div>
 
-      <!-- 4 CLICKABLE CA KPI CARDS FOR SELECTED PERIOD -->
+      <!-- 4 CLICKABLE CA KPI CARDS — शुद्ध आय (व्यय घटाकर) सबसे पहले! -->
       <div class="ca-kpi-grid" id="caKpiGrid">
-        <div class="ca-kpi-card ca-inc" onclick="openCaPeriodLedger('income')">
-          <div class="ca-kpi-lbl"><span>💰 कुल चैंबर आय</span><span>↗</span></div>
-          <div class="ca-kpi-val" id="caValTotalIncome" style="color:var(--ok);">₹0</div>
-          <div class="ca-kpi-sub" id="caSubTotalIncome">खर्चा प्राप्ति + फीस + अन्य</div>
+        <div class="ca-kpi-card ca-inc" onclick="openCaPeriodLedger('all')">
+          <div class="ca-kpi-lbl"><span>🏦 शुद्ध आय / बचत (Net Income)</span><span>↗</span></div>
+          <div class="ca-kpi-val" id="caValNetCash" style="color:var(--ok);">₹0</div>
+          <div class="ca-kpi-sub" id="caSubNetCash">कुल प्राप्ति − दफ़्तर व्यय = वास्तविक आय</div>
         </div>
         <div class="ca-kpi-card ca-kharcha" onclick="openCaPeriodLedger('expense_rec')">
-          <div class="ca-kpi-lbl"><span>🧾 खर्चा प्राप्ति (दैनिक आय)</span><span>↗</span></div>
+          <div class="ca-kpi-lbl"><span>🧾 खर्चा प्राप्ति</span><span>↗</span></div>
           <div class="ca-kpi-val" id="caValKharchaIn" style="color:var(--primary);">₹0</div>
           <div class="ca-kpi-sub" id="caSubKharchaIn">हाजिरी / नकल / ड्राफ्टिंग</div>
         </div>
-        <div class="ca-kpi-card ca-out" onclick="openCaPeriodLedger('out')">
-          <div class="ca-kpi-lbl"><span>💸 कुल व्यय (दफ़्तर खर्चा)</span><span>↗</span></div>
-          <div class="ca-kpi-val" id="caValOutflow" style="color:var(--danger);">₹0</div>
-          <div class="ca-kpi-sub" id="caSubOutflow">चैंबर से बाहर गया व्यय</div>
+        <div class="ca-kpi-card ca-net" onclick="openCaPeriodLedger('fee')">
+          <div class="ca-kpi-lbl"><span>💵 फीस व अन्य प्राप्ति</span><span>↗</span></div>
+          <div class="ca-kpi-val" id="caValTotalIncome" style="color:var(--primary);">₹0</div>
+          <div class="ca-kpi-sub" id="caSubTotalIncome">कुल सकल प्राप्ति (Gross)</div>
         </div>
-        <div class="ca-kpi-card ca-net" onclick="openCaPeriodLedger('all')">
-          <div class="ca-kpi-lbl"><span>🏦 शुद्ध बचत (Net Cash)</span><span>↗</span></div>
-          <div class="ca-kpi-val" id="caValNetCash" style="color:#6D28D9;">₹0</div>
-          <div class="ca-kpi-sub" id="caSubNetCash">कुल आय − कुल व्यय</div>
+        <div class="ca-kpi-card ca-out" onclick="openCaPeriodLedger('out')">
+          <div class="ca-kpi-lbl"><span>💸 कुल दफ़्तर व्यय</span><span>↗</span></div>
+          <div class="ca-kpi-val" id="caValOutflow" style="color:var(--danger);">₹0</div>
+          <div class="ca-kpi-sub" id="caSubOutflow">चैंबर से बाहर गया खर्चा</div>
         </div>
       </div>
 
@@ -605,28 +602,52 @@
     <div class="card" id="caGraphicalReportsCard" data-perm-any="view_fees,view_expenses,view_cashbook,view_analytics" style="margin-top:0;">
       <div class="card-head" style="margin-bottom:8px;">
         <div>
-          <h2 style="margin-bottom:2px;">📈 ग्राफ़िकल आय-व्यय व नए मुकदमों की तुलनात्मक रिपोर्ट</h2>
-          <div style="font-size:0.76rem; color:var(--muted); font-weight:700;">पिछले 6 माह की आमदनी, खर्चे, शुद्ध बचत और नए केस आने का आसान तुलनात्मक ग्राफ़</div>
+          <h2 style="margin-bottom:2px;">📊 कार्यकारी ग्राफ़िकल BI स्टूडियो (14 आधुनिक रिपोर्ट्स)</h2>
+          <div style="font-size:0.75rem; color:var(--muted); font-weight:700;">उच्च-रिज़ॉल्यूशन 2x रेटिना चार्ट — आय, व्यय, कोर्ट लोड, वसूली, जीत अनुपात व लीड विश्लेषण</div>
         </div>
-        <button type="button" class="btn btn-soft btn-sm" onclick="renderChamberFinancialGraphs()">↻ रिफ्रेश</button>
+        <div style="display:flex; gap:5px;">
+          <button type="button" class="btn btn-outline btn-sm" style="min-height:30px; padding:3px 9px; font-size:0.73rem;" onclick="downloadActiveBiChartPng()">⬇ PNG</button>
+          <button type="button" class="btn btn-soft btn-sm" style="min-height:30px; padding:3px 9px; font-size:0.73rem;" onclick="renderChamberFinancialGraphs()">↻</button>
+        </div>
       </div>
 
-      <div id="caCompareSummaryBadges" class="calc-result-grid" style="margin-top:0; margin-bottom:10px;"></div>
-
-      <div class="chart-canvas-box">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px; padding:0 4px; flex-wrap:wrap; gap:6px;">
-          <b style="font-size:0.80rem; color:var(--primary);">💰 पिछले 6 माह: कुल आय (हरा) बनाम व्यय (लाल) बनाम बचत (नीला)</b>
-          <span id="caIncGrowthBadge"></span>
-        </div>
-        <canvas id="caIncomeChartCanvas" width="760" height="270"></canvas>
+      <div class="bi-cat-bar">
+        <button type="button" class="bi-cat-btn active" id="biCatFinBtn" onclick="switchBiReportCategory('finance')">💰 वित्तीय रिपोर्ट्स (1–7)</button>
+        <button type="button" class="bi-cat-btn" id="biCatCaseBtn" onclick="switchBiReportCategory('cases')">⚖️ मुकदमे व कोर्ट BI (8–14)</button>
       </div>
 
-      <div class="chart-canvas-box">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px; padding:0 4px; flex-wrap:wrap; gap:6px;">
-          <b style="font-size:0.80rem; color:var(--primary);">⚖️ पिछले 6 माह: प्रत्येक माह आए नए मुकदमे (New Cases Intake)</b>
-          <span id="caCaseGrowthBadge"></span>
+      <div class="bi-report-grid" id="biFinReportPills">
+        <button type="button" class="bi-rep-pill active" data-rep="net_6m" onclick="selectBiReport('net_6m')">1. 💰 6-माह शुद्ध आय व व्यय</button>
+        <button type="button" class="bi-rep-pill" data-rep="income_mix" onclick="selectBiReport('income_mix')">2. 🍩 आय स्रोत विभाजन</button>
+        <button type="button" class="bi-rep-pill" data-rep="pay_modes" onclick="selectBiReport('pay_modes')">3. 💳 Cash बनाम UPI / बैंक</button>
+        <button type="button" class="bi-rep-pill" data-rep="fee_recovery" onclick="selectBiReport('fee_recovery')">4. 💵 फीस वसूली दक्षता %</button>
+        <button type="button" class="bi-rep-pill" data-rep="top_earners" onclick="selectBiReport('top_earners')">5. 🏆 शीर्ष 10 आय-प्रदायक केस</button>
+        <button type="button" class="bi-rep-pill" data-rep="kharcha_heads" onclick="selectBiReport('kharcha_heads')">6. 🧾 खर्चा प्राप्ति मद-वार</button>
+        <button type="button" class="bi-rep-pill" data-rep="outflow_heads" onclick="selectBiReport('outflow_heads')">7. 💸 दफ़्तर व्यय श्रेणी</button>
+      </div>
+
+      <div class="bi-report-grid" id="biCaseReportPills" style="display:none;">
+        <button type="button" class="bi-rep-pill" data-rep="new_cases_6m" onclick="selectBiReport('new_cases_6m')">8. 📈 मासिक नए केस ट्रेंड</button>
+        <button type="button" class="bi-rep-pill" data-rep="court_load" onclick="selectBiReport('court_load')">9. 🏛 न्यायालय-वार कार्यभार</button>
+        <button type="button" class="bi-rep-pill" data-rep="case_types" onclick="selectBiReport('case_types')">10. ⚖️ फौजदारी / दीवानी / राजस्व</button>
+        <button type="button" class="bi-rep-pill" data-rep="win_rate" onclick="selectBiReport('win_rate')">11. 🎯 जीत व निस्तारण अनुपात</button>
+        <button type="button" class="bi-rep-pill" data-rep="stage_funnel" onclick="selectBiReport('stage_funnel')">12. 📊 मुकदमा स्तर पाइपलाइन</button>
+        <button type="button" class="bi-rep-pill" data-rep="weekday_heat" onclick="selectBiReport('weekday_heat')">13. 📆 सप्ताह दिवस दबाव (सोम–शनि)</button>
+        <button type="button" class="bi-rep-pill" data-rep="lead_portal" onclick="selectBiReport('lead_portal')">14. 🤝 लीड व पोर्टल रूपांतरण</button>
+      </div>
+
+      <div class="bi-stage-shell">
+        <div class="bi-stage-head">
+          <div>
+            <div class="bi-stage-title" id="biStageTitle">💰 6-माह शुद्ध आय, सकल प्राप्ति व व्यय ट्रेंड</div>
+            <div class="bi-stage-sub" id="biStageSub">शुद्ध आय = कुल प्राप्ति − दफ़्तर व्यय</div>
+          </div>
+          <div id="biStageDeltaBadge"></div>
         </div>
-        <canvas id="caNewCasesChartCanvas" width="760" height="230"></canvas>
+        <div class="bi-kpi-strip" id="biStageKpis"></div>
+        <canvas id="biMasterCanvas" width="820" height="340"></canvas>
+        <div class="bi-legend-row" id="biStageLegend"></div>
+        <div class="bi-insight-line" id="biStageInsight"></div>
       </div>
 
       <!-- ULTRA-SIMPLE CUSTOM PERIOD REPORT GENERATOR -->
@@ -725,6 +746,7 @@
           <div id="ni138Out"></div>
           <div class="row" style="margin-top:9px; gap:7px;">
             <button type="button" class="btn btn-soft btn-sm" onclick="copyLegalCalcSummary('ni138')">📋 संपूर्ण रिपोर्ट कॉपी</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openNi138DraftModal()">📜 नोटिस / परिवाद / 143A ड्राफ्ट</button>
             <button type="button" class="btn btn-wa btn-sm" onclick="shareLegalCalcWA('ni138')">📲 WhatsApp शेयर</button>
           </div>
         </div>
@@ -1410,8 +1432,139 @@
 
   <!-- ==================== TAB 5: SETTINGS, 5 THEMES, CLOUD SYNC & UPI ==================== -->
   <section id="tab-settings" class="tab-panel">
+    <div class="settings-nav-shell no-print">
+      <div class="settings-nav-grid">
+        <button type="button" class="settings-nav-btn active" id="setTabProfileBtn" onclick="switchSettingsSubTab('profile')">👤 प्रोफ़ाइल व अलार्म<small>नाम • UPI • घंटी</small></button>
+        <button type="button" class="settings-nav-btn" id="setTabBackupBtn" onclick="switchSettingsSubTab('backup')">🛡 बैकअप व सुरक्षा<small>Drive • WhatsApp • JSON</small></button>
+        <button type="button" class="settings-nav-btn" id="setTabThemeBtn" onclick="switchSettingsSubTab('theme')">🎨 थीम व लेआउट<small>9 थीम • 10 फॉंट</small></button>
+        <button type="button" class="settings-nav-btn" id="setTabTeamBtn" onclick="switchSettingsSubTab('team')">👥 टीम व सिस्टम<small>सहयोगी • क्लाउड Vault</small></button>
+      </div>
+    </div>
 
-    <!-- 5 Curated Themes Picker -->
+    <div class="settings-pane active" id="setPane-profile">
+      <!-- ASSOCIATE ADVOCATE SELF INFO CARD (VISIBLE ONLY TO ASSOCIATE ADVOCATES) -->
+    <div class="card assoc-only" id="assocSelfSettingsCard">
+      <div class="card-head">
+        <h2>👥 आपकी सहयोगी अधिवक्ता प्रोफ़ाइल</h2>
+        <span class="pill-tag saved" id="assocSelfStatusPill">Active</span>
+      </div>
+      <div id="assocSelfDetailsBox"></div>
+      <div class="row" style="margin-top:12px; margin-bottom:8px;">
+        <button type="button" class="btn btn-primary btn-sm" id="assocCardInstallBtn" onclick="triggerAssociateAppInstall()">📲 फोन में ऐप इंस्टॉल करें</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="syncAssociateFromCloud(false)">↻ लाइसेंस / सिंक जाँचें</button>
+      </div>
+      <button type="button" class="btn btn-danger btn-full btn-sm" style="margin-top:10px;" onclick="logoutAssociateSession()">लॉगआउट / सत्र समाप्त करें</button>
+    </div>
+      <!-- Chamber Profile, UPI ID, Reminder Sound & Backup -->
+    <div class="card principal-only" id="principalProfileCard">
+      <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.8-1.6 2-2.2 3-2.2s2.2.6 3 2.2"/><path d="M14 9.5h4.5"/><path d="M14 13.5h3.5"/></svg> Chamber Card, UPI QR, Bell Sound &amp; Backup</h2></div>
+      <div class="row">
+        <div><label>Advocate Name</label><input type="text" id="vcAdvName" placeholder="Adv. Ankur S. Rajvardhan" /></div>
+        <div><label>Chamber Phone</label><input type="tel" id="vcPhone" placeholder="98XXXXXXXX" /></div>
+      </div>
+      <div class="row">
+        <div><label>Practice Subtitle</label><input type="text" id="vcRole" placeholder="Advocate • Criminal, Civil &amp; Revenue" /></div>
+        <div><label>Chamber UPI ID (For QR in Statements)</label><input type="text" id="vcUpi" placeholder="e.g., ankur@okaxis / 98xxxx@ybl" /></div>
+      </div>
+      <label>Chamber Address</label>
+      <input type="text" id="vcAddr" placeholder="District &amp; Sessions Court, Muzaffarnagar &amp; Jansath" />
+      <div class="row">
+        <div><label>छूटी तारीख अलार्म समय (Pending Alert)</label><input type="time" id="pendingAlertTime" value="14:00" onchange="saveGeneralSettings()" /></div>
+        <div><label>शाम कोज़-लिस्ट व बैच पर्ची अलार्म</label><input type="time" id="courtBriefTime" value="17:00" onchange="saveGeneralSettings()" /></div>
+      </div>
+      <div class="row">
+        <div>
+          <label>Font Size</label>
+          <select id="fontSizeSelect" onchange="setFontSize(this.value)">
+            <option value="1">Standard</option>
+            <option value="1.1">Large</option>
+            <option value="1.2">Extra Large</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>Reminder Notification Sound</label>
+          <select id="reminderSoundSelect" onchange="saveGeneralSettings()">
+            <option value="bell">Gentle Temple Bell (मंदिर की हल्की घंटी)</option>
+            <option value="chime">Soft Executive Chime</option>
+            <option value="mute">Silent (Vibrate Only)</option>
+          </select>
+        </div>
+        <div style="display:flex; align-items:flex-end; padding-bottom:13px;">
+          <button class="btn btn-outline btn-full btn-sm" style="height:46px;" onclick="testPhoneNotification()"><svg class="ico-svg sm" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg> Test Alert &amp; Bell</button>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="saveGeneralSettings()"><svg class="ico-svg sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Save Profile &amp; UPI</button>
+
+      <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+      <div class="row" style="margin-bottom:10px;">
+        <button class="btn btn-outline btn-sm" id="btnPendCalAlarm" onclick="open2PMAlarmInGoogleCal()"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> कस्टम तारीख अलार्म (G-Cal)</button>
+        <button class="btn btn-outline btn-sm" id="btnBriefCalAlarm" onclick="openDailyCourtInGoogleCal()"><svg class="ico-svg sm" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4"/><path d="M8 2.5v4"/><path d="M3 10h18"/></svg> कस्टम शाम पर्ची अलार्म (G-Cal)</button>
+      </div>
+      <div id="backupStatusBox" class="alert-box alert-blue" style="padding:10px 13px; font-size:0.82rem; margin-bottom:10px;"></div>
+      <div class="row" style="margin-bottom:8px;">
+        <button class="btn btn-primary btn-sm" onclick="exportBackup()"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg> JSON Backup डाउनलोड</button>
+        <button class="btn btn-soft btn-sm" onclick="document.getElementById('importFile').click()"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 20h16"/></svg> Restore JSON</button>
+        <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importBackup(event)" />
+      </div>
+      <div class="row">
+        <button class="btn btn-wa btn-sm" onclick="shareQuickTextBackupWA()">📲 WhatsApp सेल्फ-बैकअप समरी</button>
+        <button class="btn btn-outline btn-sm" onclick="mirrorChamberToSafeVault(false)">🛡 सेफ़्टी वॉल्ट सिंक</button>
+      </div>
+    </div>
+    </div>
+
+    <div class="settings-pane" id="setPane-backup">
+      <!-- ZERO-DATA-LOSS GOOGLE DRIVE AUTO-BACKUP + EVENING INCOME HOLD CONTROL (PRINCIPAL + INDEPENDENT CHAMBERS) -->
+    <div class="card principal-only" id="googleDriveSafetyCard">
+      <div class="card-head">
+        <h2>🛡 Google Drive ऑटो-बैकअप व डेटा सुरक्षा केंद्र <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('gdrive_backup')" title="यह क्या है?">!</button></h2>
+        <span class="pill-tag saved" id="gdStatusBadge">चेक हो रहा है</span>
+      </div>
+      <div class="alert-box alert-green" style="font-size:0.83rem; padding:11px 13px; margin-bottom:12px;">
+        <b>0% डेटा लॉस गारंटी (हर स्वतंत्र अधिवक्ता के लिए अनिवार्य सुरक्षा):</b><br>
+        • जैसे ही आप ऐप बंद या मिनिमाइज़ करेंगे, आपका पूरा चैंबर डेटा (केस, फीस, खर्चा, लीड्स, स्टैट्स) <b>अपने आप आपके Google Drive</b> में सेव हो जाएगा।<br>
+        • नया फोन लेने या डेटा मिटने पर <b>1 क्लिक में पूरा डेटा वापस (Restore)</b> आ जाएगा।
+      </div>
+
+      <label>1. Google Drive ऑटो-बैकअप Web App लिंक (ऐप बंद होते ही ऑटो-सेव हेतु):</label>
+      <input type="url" id="gdScriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+
+      <label>2. आपका Google Drive बैकअप फ़ोल्डर लिंक (वैकल्पिक — 1-टैप फ़ोल्डर खोलने हेतु):</label>
+      <input type="url" id="gdFolderUrlInput" placeholder="https://drive.google.com/drive/folders/..." />
+
+      <div class="row" style="margin-bottom:8px;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="saveGoogleDriveSettings(true)">☁ सेव करें व सत्यापित Drive बैकअप लें</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="testGoogleDriveConnectionNow()">🧪 कनेक्शन लाइव जाँचें</button>
+      </div>
+      <div class="row" style="margin-bottom:8px;">
+        <button type="button" class="btn btn-wa btn-sm" onclick="restoreFromGoogleDriveNow()">⬇ Drive से डेटा रिस्टोर करें</button>
+        <button type="button" class="btn btn-soft btn-sm" onclick="openGoogleDriveBackupFolder()">📂 Drive फ़ोल्डर खोलें</button>
+      </div>
+      <div class="row" style="margin-bottom:10px;">
+        <button type="button" class="btn btn-soft btn-sm" onclick="openDataSafetyGuideModal()">📖 पूरा सेटअप व रिस्टोर गाइड</button>
+        <button type="button" class="btn btn-soft btn-sm" onclick="copyGoogleAppsScriptCode()">📋 Drive Script (v45) कॉपी करें</button>
+      </div>
+      <div id="gdDiagBox" class="diag-box"></div>
+
+      <hr style="border:none; border-top:1px solid var(--border); margin:15px 0;" />
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+        <b style="font-size:0.93rem;">🔒 शाम की अनिवार्य इनकम चेकलिस्ट (Evening Hold) <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('evening_hold')" title="यह क्या है?">!</button></b>
+      </div>
+      <label class="privacy-toggle-row" style="background:var(--primary-soft); border-color:var(--border-strong); color:var(--text-strong); margin-bottom:10px;">
+        <input type="checkbox" id="eveningHoldToggle" checked onchange="saveEveningHoldSettings()" />
+        <span>शाम तय समय के बाद ऐप होल्ड करें जब तक आज की इनकम या "आज कोई इनकम नहीं हुई" न भर दी जाए</span>
+      </label>
+      <div class="row" style="margin-bottom:4px;">
+        <div><label>होल्ड समय (Evening Time)</label><input type="time" id="eveningHoldTimeInput" value="18:00" onchange="saveEveningHoldSettings()" /></div>
+        <div style="display:flex; align-items:flex-end; padding-bottom:13px;"><button type="button" class="btn btn-outline btn-full btn-sm" style="height:46px;" onclick="openEveningIncomeHoldModal(true)">🔒 अभी चेकलिस्ट खोलें</button></div>
+      </div>
+    </div>
+    </div>
+
+    <div class="settings-pane" id="setPane-theme">
+      <!-- 5 Curated Themes Picker -->
     <div class="card">
       <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0 0 19 2 2 0 0 0 2-2 1.8 1.8 0 0 0-.45-1.2 1.8 1.8 0 0 1 1.35-3h2.1A4.5 4.5 0 0 0 21.5 11C21.5 6.2 17.2 2.5 12 2.5z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="11.5" cy="7.5" r="1"/><circle cx="16" cy="9.5" r="1"/></svg> Appearance, 9 Themes (5 Light + 4 Luxury Dark) &amp; 10 Fonts <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('themes_fonts')" title="यह क्या है?">!</button></h2></div>
       <div class="theme-grid" id="settingsThemeGrid">
@@ -1457,26 +1610,14 @@
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v70.0 Legal Chambers Pro</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v72.0 Legal Chambers Pro</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
-
-    <!-- ASSOCIATE ADVOCATE SELF INFO CARD (VISIBLE ONLY TO ASSOCIATE ADVOCATES) -->
-    <div class="card assoc-only" id="assocSelfSettingsCard">
-      <div class="card-head">
-        <h2>👥 आपकी सहयोगी अधिवक्ता प्रोफ़ाइल</h2>
-        <span class="pill-tag saved" id="assocSelfStatusPill">Active</span>
-      </div>
-      <div id="assocSelfDetailsBox"></div>
-      <div class="row" style="margin-top:12px; margin-bottom:8px;">
-        <button type="button" class="btn btn-primary btn-sm" id="assocCardInstallBtn" onclick="triggerAssociateAppInstall()">📲 फोन में ऐप इंस्टॉल करें</button>
-        <button type="button" class="btn btn-outline btn-sm" onclick="syncAssociateFromCloud(false)">↻ लाइसेंस / सिंक जाँचें</button>
-      </div>
-      <button type="button" class="btn btn-danger btn-full btn-sm" style="margin-top:10px;" onclick="logoutAssociateSession()">लॉगआउट / सत्र समाप्त करें</button>
     </div>
 
-    <!-- PRINCIPAL ASSOCIATE ADVOCATE MANAGER CARD (PRINCIPAL ONLY) -->
+    <div class="settings-pane" id="setPane-team">
+      <!-- PRINCIPAL ASSOCIATE ADVOCATE MANAGER CARD (PRINCIPAL ONLY) -->
     <div class="card principal-only" id="principalAssocCard">
       <div class="card-head">
         <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> सहयोगी व स्वतंत्र चैंबर प्रबंधन (50+ Advocates) <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('assoc_mgr')" title="यह क्या है?">!</button></h2>
@@ -1485,8 +1626,7 @@
       <p class="sub-note">50+ अधिवक्ताओं को <b>स्वतंत्र चैंबर (100% निजी डेटा + फुल पावर + आपका Kill-Switch)</b> या अपने चैंबर के सहयोगी (26 अधिकार) के रूप में जोड़ें। जब चाहें 1 सेकंड में चालू या बंद करें।</p>
       <button type="button" class="btn btn-primary btn-full" onclick="openAssociateManagerModal()">👥 सहयोगी अधिवक्ता जोड़ें / अधिकार नियंत्रित करें</button>
     </div>
-
-    <!-- Unified PIN-Protected Admin Cloud & System Vault -->
+      <!-- Unified PIN-Protected Admin Cloud & System Vault -->
     <div class="card principal-only" id="principalVaultCard">
       <div class="card-head">
         <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5l8 3.5v6c0 5.2-3.4 9.2-8 10.5-4.6-1.3-8-5.3-8-10.5V6l8-3.5z"/></svg> Admin Cloud &amp; System Vault</h2>
@@ -1582,111 +1722,8 @@
         </div>
       </div>
     </div>
-
-    <!-- ZERO-DATA-LOSS GOOGLE DRIVE AUTO-BACKUP + EVENING INCOME HOLD CONTROL (PRINCIPAL + INDEPENDENT CHAMBERS) -->
-    <div class="card principal-only" id="googleDriveSafetyCard">
-      <div class="card-head">
-        <h2>🛡 Google Drive ऑटो-बैकअप व डेटा सुरक्षा केंद्र <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('gdrive_backup')" title="यह क्या है?">!</button></h2>
-        <span class="pill-tag saved" id="gdStatusBadge">चेक हो रहा है</span>
-      </div>
-      <div class="alert-box alert-green" style="font-size:0.83rem; padding:11px 13px; margin-bottom:12px;">
-        <b>0% डेटा लॉस गारंटी (हर स्वतंत्र अधिवक्ता के लिए अनिवार्य सुरक्षा):</b><br>
-        • जैसे ही आप ऐप बंद या मिनिमाइज़ करेंगे, आपका पूरा चैंबर डेटा (केस, फीस, खर्चा, लीड्स, स्टैट्स) <b>अपने आप आपके Google Drive</b> में सेव हो जाएगा।<br>
-        • नया फोन लेने या डेटा मिटने पर <b>1 क्लिक में पूरा डेटा वापस (Restore)</b> आ जाएगा।
-      </div>
-
-      <label>1. Google Drive ऑटो-बैकअप Web App लिंक (ऐप बंद होते ही ऑटो-सेव हेतु):</label>
-      <input type="url" id="gdScriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
-
-      <label>2. आपका Google Drive बैकअप फ़ोल्डर लिंक (वैकल्पिक — 1-टैप फ़ोल्डर खोलने हेतु):</label>
-      <input type="url" id="gdFolderUrlInput" placeholder="https://drive.google.com/drive/folders/..." />
-
-      <div class="row" style="margin-bottom:8px;">
-        <button type="button" class="btn btn-primary btn-sm" onclick="saveGoogleDriveSettings(true)">☁ सेव करें व सत्यापित Drive बैकअप लें</button>
-        <button type="button" class="btn btn-outline btn-sm" onclick="testGoogleDriveConnectionNow()">🧪 कनेक्शन लाइव जाँचें</button>
-      </div>
-      <div class="row" style="margin-bottom:8px;">
-        <button type="button" class="btn btn-wa btn-sm" onclick="restoreFromGoogleDriveNow()">⬇ Drive से डेटा रिस्टोर करें</button>
-        <button type="button" class="btn btn-soft btn-sm" onclick="openGoogleDriveBackupFolder()">📂 Drive फ़ोल्डर खोलें</button>
-      </div>
-      <div class="row" style="margin-bottom:10px;">
-        <button type="button" class="btn btn-soft btn-sm" onclick="openDataSafetyGuideModal()">📖 पूरा सेटअप व रिस्टोर गाइड</button>
-        <button type="button" class="btn btn-soft btn-sm" onclick="copyGoogleAppsScriptCode()">📋 Drive Script (v45) कॉपी करें</button>
-      </div>
-      <div id="gdDiagBox" class="diag-box"></div>
-
-      <hr style="border:none; border-top:1px solid var(--border); margin:15px 0;" />
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-        <b style="font-size:0.93rem;">🔒 शाम की अनिवार्य इनकम चेकलिस्ट (Evening Hold) <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('evening_hold')" title="यह क्या है?">!</button></b>
-      </div>
-      <label class="privacy-toggle-row" style="background:var(--primary-soft); border-color:var(--border-strong); color:var(--text-strong); margin-bottom:10px;">
-        <input type="checkbox" id="eveningHoldToggle" checked onchange="saveEveningHoldSettings()" />
-        <span>शाम तय समय के बाद ऐप होल्ड करें जब तक आज की इनकम या "आज कोई इनकम नहीं हुई" न भर दी जाए</span>
-      </label>
-      <div class="row" style="margin-bottom:4px;">
-        <div><label>होल्ड समय (Evening Time)</label><input type="time" id="eveningHoldTimeInput" value="18:00" onchange="saveEveningHoldSettings()" /></div>
-        <div style="display:flex; align-items:flex-end; padding-bottom:13px;"><button type="button" class="btn btn-outline btn-full btn-sm" style="height:46px;" onclick="openEveningIncomeHoldModal(true)">🔒 अभी चेकलिस्ट खोलें</button></div>
-      </div>
     </div>
 
-    <!-- Chamber Profile, UPI ID, Reminder Sound & Backup -->
-    <div class="card principal-only" id="principalProfileCard">
-      <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.8-1.6 2-2.2 3-2.2s2.2.6 3 2.2"/><path d="M14 9.5h4.5"/><path d="M14 13.5h3.5"/></svg> Chamber Card, UPI QR, Bell Sound &amp; Backup</h2></div>
-      <div class="row">
-        <div><label>Advocate Name</label><input type="text" id="vcAdvName" placeholder="Adv. Ankur S. Rajvardhan" /></div>
-        <div><label>Chamber Phone</label><input type="tel" id="vcPhone" placeholder="98XXXXXXXX" /></div>
-      </div>
-      <div class="row">
-        <div><label>Practice Subtitle</label><input type="text" id="vcRole" placeholder="Advocate • Criminal, Civil &amp; Revenue" /></div>
-        <div><label>Chamber UPI ID (For QR in Statements)</label><input type="text" id="vcUpi" placeholder="e.g., ankur@okaxis / 98xxxx@ybl" /></div>
-      </div>
-      <label>Chamber Address</label>
-      <input type="text" id="vcAddr" placeholder="District &amp; Sessions Court, Muzaffarnagar &amp; Jansath" />
-      <div class="row">
-        <div><label>छूटी तारीख अलार्म समय (Pending Alert)</label><input type="time" id="pendingAlertTime" value="14:00" onchange="saveGeneralSettings()" /></div>
-        <div><label>शाम कोज़-लिस्ट व बैच पर्ची अलार्म</label><input type="time" id="courtBriefTime" value="17:00" onchange="saveGeneralSettings()" /></div>
-      </div>
-      <div class="row">
-        <div>
-          <label>Font Size</label>
-          <select id="fontSizeSelect" onchange="setFontSize(this.value)">
-            <option value="1">Standard</option>
-            <option value="1.1">Large</option>
-            <option value="1.2">Extra Large</option>
-          </select>
-        </div>
-      </div>
-      <div class="row">
-        <div>
-          <label>Reminder Notification Sound</label>
-          <select id="reminderSoundSelect" onchange="saveGeneralSettings()">
-            <option value="bell">Gentle Temple Bell (मंदिर की हल्की घंटी)</option>
-            <option value="chime">Soft Executive Chime</option>
-            <option value="mute">Silent (Vibrate Only)</option>
-          </select>
-        </div>
-        <div style="display:flex; align-items:flex-end; padding-bottom:13px;">
-          <button class="btn btn-outline btn-full btn-sm" style="height:46px;" onclick="testPhoneNotification()"><svg class="ico-svg sm" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg> Test Alert &amp; Bell</button>
-        </div>
-      </div>
-      <button class="btn btn-primary btn-sm" onclick="saveGeneralSettings()"><svg class="ico-svg sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Save Profile &amp; UPI</button>
-
-      <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
-      <div class="row" style="margin-bottom:10px;">
-        <button class="btn btn-outline btn-sm" id="btnPendCalAlarm" onclick="open2PMAlarmInGoogleCal()"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> कस्टम तारीख अलार्म (G-Cal)</button>
-        <button class="btn btn-outline btn-sm" id="btnBriefCalAlarm" onclick="openDailyCourtInGoogleCal()"><svg class="ico-svg sm" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4"/><path d="M8 2.5v4"/><path d="M3 10h18"/></svg> कस्टम शाम पर्ची अलार्म (G-Cal)</button>
-      </div>
-      <div id="backupStatusBox" class="alert-box alert-blue" style="padding:10px 13px; font-size:0.82rem; margin-bottom:10px;"></div>
-      <div class="row" style="margin-bottom:8px;">
-        <button class="btn btn-primary btn-sm" onclick="exportBackup()"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg> JSON Backup डाउनलोड</button>
-        <button class="btn btn-soft btn-sm" onclick="document.getElementById('importFile').click()"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 20h16"/></svg> Restore JSON</button>
-        <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importBackup(event)" />
-      </div>
-      <div class="row">
-        <button class="btn btn-wa btn-sm" onclick="shareQuickTextBackupWA()">📲 WhatsApp सेल्फ-बैकअप समरी</button>
-        <button class="btn btn-outline btn-sm" onclick="mirrorChamberToSafeVault(false)">🛡 सेफ़्टी वॉल्ट सिंक</button>
-      </div>
-    </div>
     <div class="footer-brand">Creation Of Rajvardhan And Associates</div>
   </section>
 
@@ -1917,7 +1954,7 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v70</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v72</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -1926,7 +1963,7 @@
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Sovereign Legal AI v70: Active</span>
+      <span id="aiBrainBadge">⚡ Sovereign Legal AI v72: Active</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -1946,7 +1983,7 @@
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendFromSheet();}"></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn" onclick="sendFromSheet()">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v70 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v72 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
     </div>
   </div>
 </div>
@@ -2094,7 +2131,7 @@
       <div class="chips" id="next7WorkdaysChips"></div>
     </div>
     <div class="row">
-      <div><label>Next Hearing / Task Date</label><input type="date" id="tDate" oninput="checkDateHolidayBanner('tDate','tDateHolidayWarn')" /></div>
+      <div><label>Next Hearing / Task Date</label><div style="display:flex; gap:5px; align-items:center;"><input type="date" id="tDate" style="margin:0; flex:1;" oninput="checkDateHolidayBanner('tDate','tDateHolidayWarn')" /><button type="button" class="btn btn-outline btn-sm" style="min-height:40px; padding:0 10px; flex-shrink:0;" onclick="openVisualCourtDatePicker('tDate','tDateHolidayWarn')" title="मुज़फ्फरनगर कोर्ट कैलेंडर से तारीख चुनें">📅</button></div></div>
       <div><label>Time</label><input type="time" id="tTime" value="10:00" /></div>
     </div>
     <div id="tDateHolidayWarn"></div>
@@ -2121,9 +2158,10 @@
     <div id="modalPrevStatusBox" class="alert-box alert-blue" style="padding:8px 11px; font-size:0.80rem; margin-bottom:9px;"></div>
     <label style="color:var(--primary); font-weight:800;">अगली नियत तिथि चुनें (Next Date from Court):</label>
     <div class="next-date-picker-row">
-      <input type="date" id="modalCustomDate" onclick="openDateInputPicker(this)" oninput="checkDateHolidayBanner('modalCustomDate','modalHolidayWarn')" />
-      <button type="button" class="btn btn-primary btn-sm" style="flex-shrink:0; min-height:42px; padding:0 12px;" onclick="openDateInputPicker(document.getElementById('modalCustomDate'))">📅 कैलेंडर</button>
+      <input type="date" id="modalCustomDate" onchange="onNextDateManualChange()" />
+      <button type="button" class="btn btn-primary btn-sm" style="flex-shrink:0; min-height:42px; padding:0 12px;" onclick="toggleInlineNextDateVisualCal()">📅 सुंदर कोर्ट कैलेंडर</button>
     </div>
+    <div id="nextDateInlineVisualCal" class="vcal-wrap"></div>
     <div id="modalHolidayWarn"></div>
     <label>Quick Next Working Days:</label>
     <div class="chips" id="modal7Workdays"></div>
@@ -2203,7 +2241,7 @@
     </div>
     <label>Title (मुकदमे का नाम)</label><input type="text" id="edTitle" class="smart-type" />
     <div class="row">
-      <div><label>Date</label><input type="date" id="edDate" oninput="checkDateHolidayBanner('edDate','edHolidayWarn')" /></div>
+      <div><label>Date</label><div style="display:flex; gap:5px; align-items:center;"><input type="date" id="edDate" style="margin:0; flex:1;" oninput="checkDateHolidayBanner('edDate','edHolidayWarn')" /><button type="button" class="btn btn-outline btn-sm" style="min-height:40px; padding:0 10px; flex-shrink:0;" onclick="openVisualCourtDatePicker('edDate','edHolidayWarn')" title="मुज़फ्फरनगर कोर्ट कैलेंडर से तारीख चुनें">📅</button></div></div>
       <div><label>Time</label><input type="time" id="edTime" /></div>
     </div>
     <div id="edHolidayWarn"></div>
@@ -2806,7 +2844,7 @@
         </div>
       </div>
       <div class="row" style="gap:6px;">
-        <button type="button" class="btn btn-primary btn-sm" style="flex:1.5;" onclick="addEihKharchaPraptiItem()">✔ जोड़ें (+ अन्य केस भी जोड़ते जाएँ)</button>
+        <button type="button" class="btn btn-eih-step-add btn-sm" style="flex:1.5;" onclick="addEihKharchaPraptiItem()">+ चरण 1: यह राशि जोड़ें</button>
         <button type="button" class="btn btn-outline btn-sm" style="flex:0.8;" onclick="focusNextEihCaseSearch('kharcha_in')">+ अन्य केस</button>
       </div>
       <div id="eihKhMultiAddedBanner" style="display:none; margin-top:8px;" class="alert-box alert-green"></div>
@@ -2849,7 +2887,7 @@
         </div>
       </div>
       <input type="text" id="eihIncNoteInput" placeholder="संक्षिप्त टिप्पणी (वैकल्पिक — जैसे: जमानत किश्त / बहस शुल्क)" style="margin-bottom:9px; padding:8px 10px; font-size:0.84rem;" />
-      <button type="button" class="btn btn-primary btn-full btn-sm" onclick="addEihIncomeItem()">+ फीस / अन्य आय जोड़ें</button>
+      <button type="button" class="btn btn-eih-step-add btn-full btn-sm" onclick="addEihIncomeItem()">+ चरण 1: फीस / आय जोड़ें</button>
     </div>
 
     <!-- TAB 3: TODAY'S ACTUAL OUTFLOW / CHAMBER EXPENSE (अलग कॉलम — आज का व्यय) -->
@@ -2960,7 +2998,7 @@
         <div><label>अगली नियत तिथि (वैकल्पिक)</label><input type="date" id="eihProcNextDateInput" oninput="checkDateHolidayBanner('eihProcNextDateInput','eihProcHolWarn')" style="margin-bottom:8px; padding:8px 10px; font-size:0.86rem;" /></div>
       </div>
       <div id="eihProcHolWarn"></div>
-      <button type="button" class="btn btn-primary btn-full btn-sm" onclick="saveEihProceedingUpdate()">✔ आज की कार्यवाही व नई स्टेज दर्ज करें</button>
+      <button type="button" class="btn btn-eih-step-add btn-full btn-sm" onclick="saveEihProceedingUpdate()">+ चरण 1: आज की कार्यवाही दर्ज करें</button>
     </div>
 
     <!-- LIVE LEDGER OF RECORDED ENTRIES FOR SELECTED DATE -->
@@ -2973,7 +3011,7 @@
         <span id="eihFinalConfirmLabel" style="font-size:0.82rem; line-height:1.42;"><b>मैं पुष्टि करता हूँ कि इस तिथि का संपूर्ण आय-व्यय विवरण दर्ज हो चुका है।</b></span>
       </label>
       <div class="row" style="gap:8px;">
-        <button type="button" class="btn btn-primary btn-sm" style="flex:1.45;" onclick="finalizeDailyReconciliation()">✔ दैनिक मिलान पूर्ण करें व बंद करें</button>
+        <button type="button" class="btn btn-eih-final-hero btn-sm" style="flex:1.5;" onclick="finalizeDailyReconciliation()">✔ अंतिम चरण: दैनिक मिलान पूर्ण करें व बंद करें</button>
         <button type="button" class="btn btn-soft btn-sm" style="flex:0.85;" onclick="snoozeEveningHold10Min()">⏳ 10 मिनट बाद</button>
       </div>
     </div>
@@ -4393,7 +4431,7 @@
     <div id="luh-pane-updates" class="master-owner-only" style="display:none;">
       <div class="calc-step-box is-valid">
         <div class="calc-step-hdr">
-          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v70.0 Legal Chambers Pro</b></span>
+          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v72.0 Legal Chambers Pro</b></span>
           <span class="pill-tag saved" id="luhSyncBadge">सिंक तैयार</span>
         </div>
         <div style="font-size:0.80rem; color:var(--muted); margin-bottom:9px; line-height:1.5;">
@@ -4724,6 +4762,95 @@
   </div>
 </div>
 
-<script src="app.js?v=70"></script>
+
+<!-- ==================== v72 MODAL 1: VISUAL MUZAFFARNAGAR COURT DATE PICKER ==================== -->
+<div class="modal-bg center no-print" id="visualCourtDatePickerModal" style="z-index:118;">
+  <div class="modal-box" style="max-width:460px; max-height:92vh;">
+    <div class="card-head" style="margin-bottom:6px;">
+      <div>
+        <h2 style="font-size:1.02rem; margin-bottom:2px;">📅 मुज़फ्फरनगर कोर्ट स्मार्ट कैलेंडर</h2>
+        <div style="font-size:0.73rem; color:var(--muted); font-weight:700;">अवकाश, द्वितीय शनिवार, त्यौहार व हर दिन का केस लोड एक नज़र में</div>
+      </div>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('visualCourtDatePickerModal')">✕</button>
+    </div>
+    <div id="visualCourtPickerBody" class="vcal-wrap" style="margin:0;"></div>
+  </div>
+</div>
+
+<!-- ==================== v72 MODAL 2: UP BHULEKH KHATAUNI SMART PARSER ==================== -->
+<div class="modal-bg no-print" id="khatauniParserModal">
+  <div class="modal-box" style="max-width:680px; max-height:94vh;">
+    <div class="card-head" style="margin-bottom:6px;">
+      <div>
+        <h2 style="margin-bottom:2px;">📐 UP Bhulekh खतौनी स्मार्ट पार्सर (अंश → कच्चा बीघा)</h2>
+        <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">खतौनी के सह-खातेदारों के नाम व भिन्न अंश (1/3, 2/15) पेस्ट करें → प्रत्येक का सटीक हेक्टेयर, बीघा व गज तुरंत निकलें</div>
+      </div>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('khatauniParserModal')">✕ बंद</button>
+    </div>
+    <div class="row">
+      <div><label>कुल खाता रकबा (हेक्टेयर में) *</label><input type="number" step="0.0001" id="kpTotalHec" value="0.6150" oninput="runKhatauniParser()" /></div>
+      <div style="display:flex; align-items:flex-end;"><button type="button" class="btn btn-soft btn-full btn-sm" onclick="fillKhatauniParserSample()">⚡ सैंपल खतौनी भरें</button></div>
+    </div>
+    <label>सह-खातेदार व उनका अंश लिखें या UP Bhulekh से पेस्ट करें (एक लाइन में एक, जैसे: रामलाल 1/3):</label>
+    <textarea id="kpRawText" rows="5" placeholder="रामलाल पुत्र सोहन 1/3&#10;श्यामलाल पुत्र सोहन 1/3&#10;रमेश 1/6&#10;सुरेश 1/6" oninput="runKhatauniParser()"></textarea>
+    <div id="kpResultBox" style="margin-top:8px;"></div>
+    <div class="row" style="margin-top:9px; gap:6px;">
+      <button type="button" class="btn btn-primary btn-sm" onclick="exportKhatauniToSec116()">🌾 धारा 116 तकसीम वाद में भेजें</button>
+      <button type="button" class="btn btn-wa btn-sm" onclick="shareKhatauniParserWA()">📲 WhatsApp तालिका</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== v72 MODAL 3: TOMORROW'S COURT PREP BRIEFING DESK ==================== -->
+<div class="modal-bg no-print" id="tomorrowPrepModal">
+  <div class="modal-box" style="max-width:660px; max-height:94vh;">
+    <div class="card-head" style="margin-bottom:6px;">
+      <div>
+        <h2 style="margin-bottom:2px;">🌙 कल की कोर्ट तैयारी ब्रीफिंग (Next Working Day Prep)</h2>
+        <div id="tmPrepSubtitle" style="font-size:0.76rem; color:var(--primary); font-weight:800;"></div>
+      </div>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('tomorrowPrepModal')">✕ बंद</button>
+    </div>
+    <div id="tmPrepListBox"></div>
+    <div class="row" style="margin-top:9px; gap:6px;">
+      <button type="button" class="btn btn-wa btn-sm" onclick="shareTomorrowPrepWA()">📲 तैयारी शीट WhatsApp</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('tomorrowPrepModal'); openBatchParchiQueueModal()">🎫 बैच पेशी पर्ची भेजें</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== v72 MODAL 4: 138 NI ACT LEGAL NOTICE + COMPLAINT + 143A GENERATOR ==================== -->
+<div class="modal-bg no-print" id="ni138DraftModal">
+  <div class="modal-box" style="max-width:680px; max-height:94vh;">
+    <div class="card-head" style="margin-bottom:6px;">
+      <div>
+        <h2 style="margin-bottom:2px;">⚖️ 138 NI Act — विधिक नोटिस, परिवाद व 143A (20%) ड्राफ्ट</h2>
+        <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">कैलकुलेटर की तिथियों व चेक राशि से सीधे प्रिंट-रेडी A4 दस्तावेज़</div>
+      </div>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('ni138DraftModal')">✕ बंद</button>
+    </div>
+    <div class="seg-bar" style="grid-template-columns:repeat(3,1fr); margin-bottom:8px;">
+      <button type="button" class="seg-btn active" style="font-size:0.73rem; padding:7px 3px;" id="nidTabNotice" onclick="switchNi138DraftTab('notice')">✉ विधिक नोटिस</button>
+      <button type="button" class="seg-btn" style="font-size:0.73rem; padding:7px 3px;" id="nidTabComp" onclick="switchNi138DraftTab('complaint')">📜 धारा 138 परिवाद</button>
+      <button type="button" class="seg-btn" style="font-size:0.73rem; padding:7px 3px;" id="nidTab143a" onclick="switchNi138DraftTab('sec143a')">💰 143A (20%) अर्जी</button>
+    </div>
+    <div class="row">
+      <div><label>परिवादी (चेक धारक) नाम व पता</label><input type="text" id="nidComplainant" placeholder="उदाहरण: श्री रामकुमार पुत्र ... निवासी ..." oninput="renderNi138DraftPaper()" /></div>
+      <div><label>अभियुक्त (चेक जारीकर्ता) नाम व पता</label><input type="text" id="nidAccused" placeholder="उदाहरण: श्री सुरेश पुत्र ... निवासी ..." oninput="renderNi138DraftPaper()" /></div>
+    </div>
+    <div class="row">
+      <div><label>चेक संख्या व बैंक नाम</label><input type="text" id="nidChequeInfo" placeholder="उदाहरण: चेक सं. 452109 • SBI शाखा जानसठ" oninput="renderNi138DraftPaper()" /></div>
+      <div><label>अनादरण कारण (Return Memo)</label><input type="text" id="nidReason" value="Funds Insufficient (अपर्याप्त धनराशि)" oninput="renderNi138DraftPaper()" /></div>
+    </div>
+    <div id="nidPaperBox" class="petition-paper-box"></div>
+    <div class="row" style="margin-top:9px; gap:6px;">
+      <button type="button" class="btn btn-primary btn-sm" onclick="printPaperById('nidPaperBox','138 NI Act ड्राफ्ट')">🖨 प्रिंट / PDF</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="copyText('nidPaperBox')">📋 कॉपी</button>
+      <button type="button" class="btn btn-wa btn-sm" onclick="shareTextToWhatsApp('nidPaperBox')">📲 WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js?v=72"></script>
 </body>
 </html>

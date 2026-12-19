@@ -7692,3 +7692,383 @@ body.is-dark-theme .case-prev-history-card {
 body.is-dark-theme .today-updated-fold {
   background: rgba(16, 185, 129, 0.14);
 }
+
+
+/* ==========================================================================
+   v72 SCIENTIFIC & ARTISTIC INTERFACE REDESIGN:
+   1. CRYSTAL-CLEAR PLACEHOLDER (LIGHT ITALIC) vs FILLED INPUT (BOLD DARK)
+   2. FRONT-VISIBLE CASE META & 1-TAP ACTION BAR
+   3. LIGHT STEP-1 vs HERO FINAL BUTTON IN EVENING RECONCILIATION
+   4. SYMMETRICAL 4-TAB SETTINGS & 3-TAB CHAMBER TOOLS
+   5. STUNNING VISUAL MUZAFFARNAGAR COURT CALENDAR PICKER
+   6. 14 EXECUTIVE HIGH-DPI BI GRAPHICAL REPORTS STUDIO
+   ========================================================================== */
+
+/* ---- 1. PLACEHOLDER vs FILLED VALUE CONTRAST (IMPOSSIBLE TO CONFUSE!) ---- */
+input:not([type="checkbox"]):not([type="radio"]),
+textarea,
+select {
+  color: #090D16 !important;
+  font-weight: 700 !important;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+body.is-dark-theme input:not([type="checkbox"]):not([type="radio"]),
+body.is-dark-theme textarea,
+body.is-dark-theme select {
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #94A3B8 !important;
+  opacity: 0.52 !important;
+  font-weight: 400 !important;
+  font-style: italic !important;
+  letter-spacing: 0.005em;
+}
+body.is-dark-theme input::placeholder,
+body.is-dark-theme textarea::placeholder {
+  color: #94A3B8 !important;
+  opacity: 0.44 !important;
+  font-weight: 400 !important;
+  font-style: italic !important;
+}
+input:not([type="checkbox"]):not([type="radio"]):not(:placeholder-shown),
+textarea:not(:placeholder-shown) {
+  border-color: var(--primary) !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+}
+body.is-dark-theme input:not([type="checkbox"]):not([type="radio"]):not(:placeholder-shown),
+body.is-dark-theme textarea:not(:placeholder-shown) {
+  border-color: var(--primary) !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px var(--primary-soft) !important;
+  outline: none !important;
+}
+
+/* ---- 2. FRONT-VISIBLE CASE CLIENT NAME, PREVIOUS DATES & 1-TAP ACTION BAR ---- */
+.case-front-subline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.cf-client-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 0.72rem;
+}
+.cf-prev-date-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: var(--surface-soft);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  font-size: 0.70rem;
+  font-weight: 700;
+}
+.case-front-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+}
+.cfa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 29px;
+  padding: 3px 9px;
+  border-radius: 9px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+  border: 1.2px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-strong);
+  font-family: inherit;
+  transition: transform 0.12s ease;
+}
+.cfa-btn:active { transform: scale(0.96); }
+.cfa-btn.primary { background: var(--primary-grad); color: #FFFFFF !important; border-color: transparent; }
+.cfa-btn.danger  { background: var(--danger); color: #FFFFFF !important; border-color: transparent; }
+.cfa-btn.wa      { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok); }
+.cfa-btn.soft    { background: var(--primary-soft); color: var(--primary); border-color: var(--border-strong); }
+
+/* ---- 3. EVENING RECONCILIATION VISUAL HIERARCHY (LIGHT STEP-1 vs BOLD HERO FINAL) ---- */
+.btn-eih-step-add {
+  background: var(--ok-bg) !important;
+  color: var(--ok-text) !important;
+  border: 1.6px solid var(--ok) !important;
+  box-shadow: none !important;
+  font-weight: 800 !important;
+}
+body.is-dark-theme .btn-eih-step-add {
+  background: rgba(16, 185, 129, 0.18) !important;
+  color: #A7F3D0 !important;
+  border: 1.6px solid rgba(52, 211, 153, 0.65) !important;
+}
+.btn-eih-final-hero {
+  background: var(--primary-grad) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  min-height: 46px !important;
+  font-size: 0.92rem !important;
+  font-weight: 900 !important;
+  box-shadow: 0 8px 22px rgba(20, 47, 99, 0.34) !important;
+}
+
+/* ---- 4. SYMMETRICAL 4-TAB SETTINGS & 3-TAB CHAMBER TOOLS WORKSPACES ---- */
+.settings-nav-shell {
+  margin-bottom: 12px;
+  padding: 6px;
+  border-radius: 16px;
+  background: var(--glass-card-bg, var(--surface));
+  border: 1.3px solid var(--border-strong);
+  box-shadow: var(--shadow-xs);
+}
+.settings-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+@media (min-width: 560px) {
+  .settings-nav-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.settings-nav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 9px 6px;
+  border-radius: 12px;
+  border: 1.2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.77rem;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.settings-nav-btn small { font-size: 0.66rem; font-weight: 600; opacity: 0.82; }
+.settings-nav-btn.active {
+  background: var(--primary-grad);
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.26);
+}
+.settings-pane { display: none; }
+.settings-pane.active { display: block; }
+
+.ct-tabs-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  padding: 4px;
+  border-radius: 13px;
+  background: var(--surface-soft);
+  border: 1.2px solid var(--border-strong);
+  margin-bottom: 10px;
+}
+.ct-tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 800;
+  font-size: 0.75rem;
+  padding: 8px 4px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.ct-tab-btn.active {
+  background: var(--primary-grad);
+  color: #FFFFFF !important;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.24);
+}
+.ct-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.ct-grid > button {
+  min-height: 44px;
+  padding: 8px 7px !important;
+  font-size: 0.77rem !important;
+  line-height: 1.26 !important;
+  white-space: normal !important;
+  text-align: center !important;
+}
+
+/* ---- 5. STUNNING VISUAL MUZAFFARNAGAR COURT CALENDAR PICKER ---- */
+.vcal-wrap {
+  background: var(--surface-soft);
+  border: 1.4px solid var(--border-strong);
+  border-radius: 16px;
+  padding: 10px;
+  margin: 7px 0 9px;
+}
+.vcal-hdr { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; }
+.vcal-title { font-weight: 900; font-size: 0.94rem; color: var(--text-strong); text-align: center; flex: 1; }
+.vcal-nav-btn {
+  width: 34px; height: 34px; border-radius: 10px;
+  border: 1.3px solid var(--border-strong); background: var(--surface);
+  color: var(--text-strong); font-weight: 900; font-size: 0.95rem;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+}
+.vcal-dows { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-bottom: 4px; text-align: center; font-size: 0.70rem; font-weight: 800; color: var(--muted); }
+.vcal-dows div:first-child { color: var(--danger); }
+.vcal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.vcal-cell {
+  min-height: 46px; border-radius: 11px; border: 1.2px solid var(--border);
+  background: var(--surface); color: var(--text-strong);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 3px 2px; cursor: pointer; font-family: inherit;
+}
+.vcal-cell:active { transform: scale(0.94); }
+.vcal-cell.empty { background: transparent; border-color: transparent; cursor: default; pointer-events: none; }
+.vcal-day-num { font-size: 0.84rem; font-weight: 800; line-height: 1.1; }
+.vcal-sub-tag { font-size: 0.58rem; font-weight: 800; line-height: 1.05; margin-top: 2px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 2px; border-radius: 4px; }
+.vcal-cell.is-holiday { background: var(--err-bg) !important; border-color: var(--err-border) !important; color: var(--danger) !important; }
+.vcal-cell.is-holiday .vcal-sub-tag { color: var(--danger); }
+.vcal-cell.is-summer { background: rgba(139, 92, 246, 0.11); border-color: rgba(139, 92, 246, 0.35); }
+.vcal-cell.is-today { border: 2px solid var(--ok) !important; }
+.vcal-cell.is-selected { background: var(--primary-grad) !important; color: #FFFFFF !important; border-color: transparent !important; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.32); }
+.vcal-cell.is-selected .vcal-sub-tag, .vcal-cell.is-selected .vcal-load-pill { color: #FFFFFF !important; background: rgba(255, 255, 255, 0.24); }
+.vcal-load-pill { font-size: 0.59rem; font-weight: 800; padding: 1px 4px; border-radius: 99px; background: var(--primary-soft); color: var(--primary); margin-top: 2px; }
+.vcal-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; font-size: 0.70rem; font-weight: 700; color: var(--muted); justify-content: center; }
+.vcal-hol-detail { margin-top: 7px; padding: 7px 10px; border-radius: 10px; font-size: 0.77rem; font-weight: 700; line-height: 1.4; }
+
+/* ---- 6. EXECUTIVE 14-REPORT LEGAL BI ANALYTICS STUDIO ---- */
+.bi-cat-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 4px;
+  border-radius: 13px;
+  background: var(--surface-soft);
+  border: 1.2px solid var(--border-strong);
+  margin-bottom: 8px;
+}
+.bi-cat-btn {
+  border: none; background: transparent; color: var(--muted);
+  font-weight: 800; font-size: 0.76rem; padding: 7px 6px; border-radius: 10px;
+  cursor: pointer; font-family: inherit;
+}
+.bi-cat-btn.active { background: var(--primary-grad); color: #FFFFFF !important; box-shadow: 0 3px 10px rgba(37, 99, 235, 0.24); }
+
+.bi-report-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  margin-bottom: 10px;
+}
+@media (min-width: 580px) {
+  .bi-report-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.bi-rep-pill {
+  border: 1.2px solid var(--border-strong);
+  background: var(--surface-soft);
+  color: var(--text-strong);
+  border-radius: 10px;
+  padding: 7px 8px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  line-height: 1.25;
+  transition: transform 0.12s ease, border-color 0.14s ease;
+}
+.bi-rep-pill:active { transform: scale(0.97); }
+.bi-rep-pill.active {
+  background: var(--primary-grad);
+  color: #FFFFFF !important;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.26);
+}
+
+.bi-stage-shell {
+  border-radius: 18px;
+  padding: 13px 12px 11px;
+  background: linear-gradient(155deg, rgba(15, 23, 42, 0.03), rgba(37, 99, 235, 0.05));
+  border: 1.4px solid var(--border-strong);
+  margin-bottom: 11px;
+}
+body.is-dark-theme .bi-stage-shell {
+  background: linear-gradient(155deg, rgba(15, 23, 42, 0.72), rgba(30, 41, 59, 0.56));
+}
+.bi-stage-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 9px;
+}
+.bi-stage-title { font-size: 0.94rem; font-weight: 900; color: var(--text-strong); }
+.bi-stage-sub   { font-size: 0.74rem; font-weight: 700; color: var(--muted); margin-top: 2px; }
+.bi-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.bi-kpi-mini {
+  background: var(--surface);
+  border: 1.2px solid var(--border);
+  border-radius: 11px;
+  padding: 7px 8px;
+  text-align: center;
+}
+.bi-kpi-mini span { display: block; font-size: 0.67rem; font-weight: 700; color: var(--muted); }
+.bi-kpi-mini b    { display: block; font-size: 0.94rem; font-weight: 900; color: var(--text-strong); margin-top: 2px; }
+#biMasterCanvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+}
+.bi-legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.bi-leg-item { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 99px; background: var(--surface); border: 1px solid var(--border); }
+.bi-leg-dot  { width: 9px; height: 9px; border-radius: 99px; flex-shrink: 0; }
+.bi-insight-line {
+  margin-top: 9px;
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: var(--primary-soft);
+  color: var(--text-strong);
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.45;
+  border-left: 3.5px solid var(--primary);
+}
