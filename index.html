@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Eczar:wght@500;600;700;800&family=Fraunces:wght@600;700&family=Kalam:wght@400;700&family=Karma:wght@500;600;700&family=Lora:wght@500;600;700&family=Martel:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500;600;700;800&family=Outfit:wght@500;600;700;800&family=Palanquin+Dark:wght@500;600;700&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Sarala:wght@400;700&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&family=Teko:wght@500;600;700&family=Yantramanav:wght@500;700;900&family=Yatra+One&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=75" />
+<link rel="stylesheet" href="style.css?v=76" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -26,6 +26,10 @@
   <div class="aurora-orb o1"></div>
   <div class="aurora-orb o2"></div>
   <div class="aurora-orb o3"></div>
+  <div class="v76-ring r1"></div>
+  <div class="v76-ring r2"></div>
+  <div class="v76-scanline"></div>
+  <div class="v76-wave"></div>
   <div class="v74-silk-beam b1"></div>
   <div class="v74-silk-beam b2"></div>
   <span class="v75-mote m1"></span>
@@ -93,6 +97,7 @@
     </div>
     <div class="head-right">
       <button class="top-pill" id="headerInstallBtn" style="display:none; background:var(--ok-bg); color:var(--ok-text); border-color:var(--ok);" onclick="triggerAssociateAppInstall()" title="ऐप होम स्क्रीन पर इंस्टॉल करें">📲 इंस्टॉल</button>
+      <button class="top-update-pill" id="headerOnlineUpdateBtn" onclick="openOnlineMasterUpdateModal()" title="ऑनलाइन नवीनतम ऐप वर्ज़न, सुप्रीम कोर्ट जजमेंट व सर्कुलर अपडेट करें">⚡ अपडेट</button>
       <button class="top-sync-pill" id="headerLiveSyncBtn" onclick="triggerUniversalLiveRefresh()" title="लाइव सिंक व रिफ्रेश करें">↻ सिंक</button>
       <button class="top-pill" onclick="openQuickJumpModal()" title="हर जगह तुरंत जाएँ व कस्टमाइज़ करें">🧭 JUMP</button>
       <button class="ai-launch-pill" data-perm="act_use_ai" onclick="openChatSheet()" title="Dedicated AI Legal Assistant">✦ AI Junior</button>
@@ -1231,6 +1236,12 @@
               <div class="row">
                 <div><label>विपक्षी 3 (बीमा कंपनी — Insurance Co. &amp; Policy No.)</label><input type="text" id="mpInsurer" placeholder="The New India Assurance Co. Ltd., पॉलिसी सं. ... (वैधता ...)" oninput="buildMactPetitionText()" /></div>
               </div>
+              <div class="law-cite-rail" style="margin-bottom:7px;">
+                <button type="button" class="law-cite-pill" onclick="showFeatureHelp('comp_mact_166_3')"><span class="ex-dot">!</span> Sec. 166(3) (6-माह मियाद व SC)</button>
+                <button type="button" class="law-cite-pill" onclick="showFeatureHelp('comp_mact_166_2')"><span class="ex-dot">!</span> Sec. 166(2) (Malati Sardar SC)</button>
+                <button type="button" class="law-cite-pill" onclick="showFeatureHelp('comp_mact_rule204')"><span class="ex-dot">!</span> UP MV Rule 204 (Form-54 व बैंक खाता)</button>
+                <button type="button" class="law-cite-pill" onclick="showFeatureHelp('comp_mact_latest_sc')"><span class="ex-dot">!</span> Pranay Sethi • Kirti • Sidram SC</button>
+              </div>
               <div id="mpPetitionPaper" class="petition-paper-box"></div>
               <div class="row" style="margin-top:8px; gap:6px;">
                 <button type="button" class="btn btn-primary btn-sm" onclick="copyText('mpPetitionPaper')">📋 पूरा वाद-पत्र कॉपी</button>
@@ -1366,6 +1377,14 @@
         <!-- LIVE STATUTORY COMPLIANCE GATEKEEPER STRIP -->
         <div id="fcComplianceGateBox" class="fc-compliance-strip"></div>
         <div id="fcStatutoryWarnBox"></div>
+        <div class="law-cite-rail" style="margin-bottom:9px;">
+          <button type="button" class="law-cite-pill" onclick="showFeatureHelp('comp_fc_sec13')"><span class="ex-dot">!</span> Sec. 13 FCA (अधिवक्ता अनुमति क्यों?)</button>
+          <button type="button" class="law-cite-pill" onclick="showFeatureHelp('comp_fc_sec9')"><span class="ex-dot">!</span> Sec. 9 FCA (अनिवार्य मध्यस्थता)</button>
+          <button type="button" class="law-cite-pill" onclick="showFeatureHelp('comp_hma_sec14')"><span class="ex-dot">!</span> Sec. 14 HMA (1-वर्ष प्रतिबंध/अपवाद)</button>
+          <button type="button" class="law-cite-pill" onclick="showFeatureHelp('comp_fc_rajnesh')"><span class="ex-dot">!</span> Rajnesh v. Neha SC (Enclosure I/II)</button>
+          <button type="button" class="law-cite-pill" onclick="showFeatureHelp('comp_hma_13b')"><span class="ex-dot">!</span> Amardeep Singh SC (6-माह माफी)</button>
+          <button type="button" class="law-cite-pill" onclick="showFeatureHelp('comp_fc_sec19')"><span class="ex-dot">!</span> Sec. 19 FCA (30-दिन HC अपील)</button>
+        </div>
 
         <label>2. माननीय परिवार न्यायालय का नाम:</label>
         <input type="text" id="fcCourtName" value="न्यायालय श्रीमान प्रधान न्यायाधीश, परिवार न्यायालय, जानसठ, जनपद मुज़फ्फरनगर (उ.प्र.)।" oninput="renderFamilyCourtDraft()" />
@@ -1895,7 +1914,7 @@
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v75.0 Legal Chambers Pro</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v76.0 Legal Chambers Pro</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -2239,7 +2258,7 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v75</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v76</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -2248,7 +2267,7 @@
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Sovereign Legal AI v75: Active</span>
+      <span id="aiBrainBadge">⚡ Sovereign Legal AI v76: Active</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -2268,7 +2287,7 @@
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendFromSheet();}"></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn" onclick="sendFromSheet()">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v75 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v76 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
     </div>
   </div>
 </div>
@@ -3963,8 +3982,16 @@
     </div>
 
     <div class="seg-bar" style="margin-bottom:9px;">
-      <button type="button" class="seg-btn active" id="csModePlaintBtn" onclick="switchCivilStudioMode('plaint')">📜 नया दीवानी वाद-पत्र (20 प्रकार • वादी)</button>
+      <button type="button" class="seg-btn active" id="csModePlaintBtn" onclick="switchCivilStudioMode('plaint')">📜 नया दीवानी वाद-पत्र (25 प्रकार • वादी)</button>
       <button type="button" class="seg-btn" id="csModeWsBtn" onclick="switchCivilStudioMode('ws')">🛡️ जवाबदावा (WS) / आपत्ति / स्कैन उत्तर (प्रतिवादी)</button>
+    </div>
+    <div class="law-cite-rail" style="margin-bottom:9px;">
+      <button type="button" class="law-cite-pill" onclick="showFeatureHelp('comp_cpc_o7r1')"><span class="ex-dot">!</span> O.7 R.1 &amp; R.3 (वाद व चौहद्दी)</button>
+      <button type="button" class="law-cite-pill" onclick="showFeatureHelp('comp_cpc_o6r15')"><span class="ex-dot">!</span> O.6 R.15(4) (अनिवार्य शपथ-पत्र)</button>
+      <button type="button" class="law-cite-pill" onclick="showFeatureHelp('comp_cpc_sec80')"><span class="ex-dot">!</span> Sec. 80 CPC (सरकारी नोटिस/छूट)</button>
+      <button type="button" class="law-cite-pill" onclick="showFeatureHelp('comp_comm_12a')"><span class="ex-dot">!</span> Sec. 12A कमर्शियल (Patil SC)</button>
+      <button type="button" class="law-cite-pill" onclick="showFeatureHelp('comp_uprc_206_bar')"><span class="ex-dot">!</span> Sec. 206 UPRC (कृषि भूमि वर्जन)</button>
+      <button type="button" class="law-cite-pill" onclick="showFeatureHelp('comp_cpc_o7r11')"><span class="ex-dot">!</span> O.7 R.11 व Anathula SC</button>
     </div>
     <div class="law-cite-rail">
       <button type="button" class="law-cite-pill" onclick="showFeatureHelp('cs_cpc_essentials')"><span class="ex-dot">!</span> Order 6 &amp; Order 7 CPC अनिवार्य शर्तें</button>
@@ -4332,14 +4359,21 @@
     <div class="card-head" style="margin-bottom:6px;">
       <div>
         <h2 style="margin-bottom:2px;">🌾 उ.प्र. राजस्व वाद-पत्र स्टूडियो (UP Revenue Code 2006 &amp; Rules 2016)</h2>
-        <div style="font-size:0.75rem; color:var(--muted); font-weight:700;">10 प्रमुख राजस्व वाद — केवल विवरण भरें: अनिवार्य उ.प्र. शासन व ग्राम सभा पक्षकार, धारा 80/106 नोटिस, अनुसूची, सत्यापन व शपथ-पत्र स्वतः तैयार!</div>
+        <div style="font-size:0.75rem; color:var(--muted); font-weight:700;">22 संपूर्ण उ.प्र. राजस्व वाद — अनिवार्य उ.प्र. शासन व ग्राम सभा पक्षकार, धारा 80/106 नोटिस, नियम 109/22 अनुपालन, सत्यापन व शपथ-पत्र स्वतः तैयार!</div>
       </div>
       <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('revenueSuitStudioModal')">✕ बंद करें</button>
     </div>
 
     <div class="seg-bar" style="margin-bottom:9px;">
-      <button type="button" class="seg-btn active" id="rsModePlaintBtn" onclick="switchRevenueStudioMode('plaint')">🌾 नया राजस्व वाद (18 प्रकार • वादी)</button>
+      <button type="button" class="seg-btn active" id="rsModePlaintBtn" onclick="switchRevenueStudioMode('plaint')">🌾 नया राजस्व वाद (22 प्रकार • वादी)</button>
       <button type="button" class="seg-btn" id="rsModeWsBtn" onclick="switchRevenueStudioMode('ws')">🛡️ राजस्व जवाबदावा / कुर्रा आपत्ति / स्कैन उत्तर</button>
+    </div>
+    <div class="law-cite-rail" style="margin-bottom:9px;">
+      <button type="button" class="law-cite-pill" onclick="showFeatureHelp('comp_uprc_206_bar')"><span class="ex-dot">!</span> Sec. 206 UPRC (अधिकारिता)</button>
+      <button type="button" class="law-cite-pill" onclick="showFeatureHelp('comp_rev_state_gs')"><span class="ex-dot">!</span> उ.प्र. शासन + ग्राम सभा + 80/106 नोटिस</button>
+      <button type="button" class="law-cite-pill" onclick="showFeatureHelp('comp_rev_rule109')"><span class="ex-dot">!</span> नियम 109 (धारा 116 कुर्रा फाट)</button>
+      <button type="button" class="law-cite-pill" onclick="showFeatureHelp('comp_rev_rule22')"><span class="ex-dot">!</span> नियम 22 (धारा 24 मेड़बंदी)</button>
+      <button type="button" class="law-cite-pill" onclick="showFeatureHelp('comp_rev_rishipal')"><span class="ex-dot">!</span> Rishipal Singh HC (धारा 67)</button>
     </div>
     <div class="law-cite-rail">
       <button type="button" class="law-cite-pill" onclick="showFeatureHelp('rs_mandatory_parties')"><span class="ex-dot">!</span> उ.प्र. शासन + ग्राम सभा व धारा 80/106 नोटिस</button>
@@ -4716,7 +4750,7 @@
     <div id="luh-pane-updates" class="master-owner-only" style="display:none;">
       <div class="calc-step-box is-valid">
         <div class="calc-step-hdr">
-          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v75.0 Legal Chambers Pro</b></span>
+          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v76.0 Legal Chambers Pro</b></span>
           <span class="pill-tag saved" id="luhSyncBadge">सिंक तैयार</span>
         </div>
         <div style="font-size:0.80rem; color:var(--muted); margin-bottom:9px; line-height:1.5;">
@@ -5119,6 +5153,12 @@
       <button type="button" class="seg-btn" style="font-size:0.73rem; padding:7px 3px;" id="nidTabComp" onclick="switchNi138DraftTab('complaint')">📜 धारा 138 परिवाद</button>
       <button type="button" class="seg-btn" style="font-size:0.73rem; padding:7px 3px;" id="nidTab143a" onclick="switchNi138DraftTab('sec143a')">💰 143A (20%) अर्जी</button>
     </div>
+    <div class="law-cite-rail" style="margin-bottom:8px;">
+      <button type="button" class="law-cite-pill" onclick="showFeatureHelp('comp_ni_142_2')"><span class="ex-dot">!</span> Sec. 142(2) (Bridgestone SC)</button>
+      <button type="button" class="law-cite-pill" onclick="showFeatureHelp('comp_ni_223_bnss')"><span class="ex-dot">!</span> Sec. 223(1) BNSS (संज्ञान-पूर्व नोटिस)</button>
+      <button type="button" class="law-cite-pill" onclick="showFeatureHelp('comp_ni_143a')"><span class="ex-dot">!</span> Sec. 143A (Rakesh Ranjan SC 2024)</button>
+      <button type="button" class="law-cite-pill" onclick="showFeatureHelp('comp_ni_141')"><span class="ex-dot">!</span> Sec. 141 (फर्म/कंपनी — SMS Pharma)</button>
+    </div>
     <div class="row">
       <div><label>परिवादी (चेक धारक) नाम व पता</label><input type="text" id="nidComplainant" placeholder="उदाहरण: श्री रामकुमार पुत्र ... निवासी ..." oninput="renderNi138DraftPaper()" /></div>
       <div><label>अभियुक्त (चेक जारीकर्ता) नाम व पता</label><input type="text" id="nidAccused" placeholder="उदाहरण: श्री सुरेश पुत्र ... निवासी ..." oninput="renderNi138DraftPaper()" /></div>
@@ -5136,6 +5176,33 @@
   </div>
 </div>
 
-<script src="app.js?v=75"></script>
+
+<!-- ==================== v76 DEDICATED 1-CLICK ONLINE MASTER UPDATE MODAL ==================== -->
+<div class="modal-bg center no-print" id="onlineMasterUpdateModal" style="z-index:116;">
+  <div class="modal-box" style="max-width:480px; max-height:92vh;">
+    <div class="card-head" style="margin-bottom:8px;">
+      <div>
+        <h2 style="font-size:1.04rem; margin-bottom:2px;">⚡ ऑनलाइन लाइव अपडेट केंद्र (1-Click Sync)</h2>
+        <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">वर्तमान इंजन: <b style="color:var(--primary);">v76.0 Legal Chambers Pro</b> • 100% डेटा सुरक्षित</div>
+      </div>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('onlineMasterUpdateModal')">✕</button>
+    </div>
+    <div class="alert-box alert-green" style="font-size:0.80rem; padding:9px 11px; margin-bottom:10px;">
+      <b>इस 1 बटन से यह चारों कार्य अपने आप पूरे होंगे:</b><br>
+      1. GitHub / ऑनलाइन सर्वर से नवीनतम ऐप वर्ज़न (<code>sw.js</code>) की लाइव जाँच व इंस्टॉल<br>
+      2. ताज़ा सुप्रीम कोर्ट / इलाहाबाद हाईकोर्ट ओवररूल जजमेंट व DGP सर्कुलर फ़ीड (<code>legal-updates.json</code>) सिंक<br>
+      3. सहयोगी / स्वतंत्र चैंबर अधिकार व लाइव क्लाइंट पोर्टल सिंक (बिना अतिरिक्त अधिकार बढ़ाए)<br>
+      4. आपका सारा डेटा (केस, फीस, खर्चा, हिस्ट्री व सेटिंग्स) <b>100% सुरक्षित</b> रहेगा।
+    </div>
+    <div id="omuStatusLogBox" style="margin-bottom:10px; font-size:0.81rem; line-height:1.5;"></div>
+    <button type="button" class="btn btn-primary btn-full" id="omuRunNowBtn" style="min-height:46px; font-size:0.92rem; margin-bottom:8px;" onclick="runUniversalOnlineMasterUpdate()">⚡ अभी ऑनलाइन लेटेस्ट अपडेट जाँचें व लागू करें</button>
+    <div class="row" style="gap:6px;">
+      <button type="button" class="btn btn-outline btn-sm" onclick="forceRefreshAppCache()">🔄 कैश क्लियर कर ताज़ा लोड करें</button>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('onlineMasterUpdateModal'); openLegalUpdatesHubModal('updates')">📜 अपडेट इतिहास</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js?v=76"></script>
 </body>
 </html>
