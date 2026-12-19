@@ -13,11 +13,56 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Eczar:wght@500;600;700;800&family=Fraunces:wght@600;700&family=Kalam:wght@400;700&family=Karma:wght@500;600;700&family=Lora:wght@500;600;700&family=Martel:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500;600;700;800&family=Outfit:wght@500;600;700;800&family=Palanquin+Dark:wght@500;600;700&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Sarala:wght@400;700&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&family=Teko:wght@500;600;700&family=Yantramanav:wght@500;700;900&family=Yatra+One&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=76" />
+<script>
+(function(){
+  try {
+    document.documentElement.classList.add('asr-booting');
+    var bgMap = {
+      quantum:'#EEF4FF', champagne:'#FAF3E6', arctic:'#FDF1F6', midnight:'#EBF9FE', nebula:'#EBFAF3',
+      obsidian_dark:'#050A18', chambers_slate:'#08080C', royal_velvet_dark:'#0B0516', emerald_noir_dark:'#03100D'
+    };
+    var darkSet = { obsidian_dark:1, chambers_slate:1, royal_velvet_dark:1, emerald_noir_dark:1 };
+    var raw = localStorage.getItem('sarthi_v3_settings');
+    if (!raw) {
+      var av = localStorage.getItem('asr_v27_assoc_session_vault');
+      if (av) {
+        var avo = JSON.parse(av);
+        if (avo && avo.sessionMeta && avo.sessionMeta.assocId) {
+          raw = localStorage.getItem('indep_' + avo.sessionMeta.assocId + '__sarthi_v3_settings');
+        }
+      }
+    }
+    var st = raw ? JSON.parse(raw) : null;
+    var th = (st && st.theme && bgMap[st.theme]) ? st.theme : 'quantum';
+    window.__ASR_PRE_THEME = th;
+    window.__ASR_PRE_DARK = Boolean(darkSet[th]);
+    document.documentElement.style.backgroundColor = bgMap[th];
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', bgMap[th]);
+    setTimeout(function(){ document.documentElement.classList.remove('asr-booting'); }, 1800);
+  } catch(e) {
+    document.documentElement.classList.remove('asr-booting');
+  }
+})();
+</script>
+<link rel="stylesheet" href="style.css?v=77" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
 <body>
+<script>
+(function(){
+  try {
+    var th = window.__ASR_PRE_THEME || 'quantum';
+    if (th && th !== 'quantum') document.body.classList.add('theme-' + th);
+    if (window.__ASR_PRE_DARK) document.body.classList.add('is-dark-theme');
+  } catch(e) {}
+})();
+</script>
+<div id="asrPreBootCurtain" class="no-print" aria-hidden="true">
+  <div class="boot-seal-ring">ASR</div>
+  <div style="font-weight:900; font-size:0.96rem; letter-spacing:0.02em;">ASR Smart Junior</div>
+</div>
 
 <!-- 60fps 3D Floating Particles & Liquid Aurora Background -->
 <canvas id="advBg3dCanvas" class="no-print" aria-hidden="true"></canvas>
@@ -38,6 +83,10 @@
   <span class="v75-mote m4"></span>
   <span class="v75-mote m5"></span>
   <span class="v75-mote m6"></span>
+  <span class="v75-mote m7"></span>
+  <span class="v75-mote m8"></span>
+  <span class="v75-mote m9"></span>
+  <span class="v75-mote m10"></span>
 </div>
 
 <div class="toast no-print" id="toastBox"></div>
@@ -130,14 +179,22 @@
 
     <!-- v74 UNIFIED 3D EXECUTIVE COMMAND COCKPIT (LIVE CLOCK + KPI + MODE SWITCH) -->
     <div class="v74-hero-cockpit no-print">
+      <span class="v77-edge et" aria-hidden="true"></span>
+      <span class="v77-edge er" aria-hidden="true"></span>
+      <span class="v77-edge eb" aria-hidden="true"></span>
+      <span class="v77-edge el" aria-hidden="true"></span>
       <div class="v74-cockpit-top">
-        <div class="tel-clock"><span class="tel-pulse"></span><span id="liveChamberClock">--:--</span></div>
+        <div class="v74-cockpit-row1">
+          <div class="tel-clock"><span class="tel-pulse"></span><span id="liveChamberClock">लाइव चैंबर</span></div>
+          <div style="display:flex; gap:5px; align-items:center;">
+            <button type="button" class="btn btn-primary btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.70rem;" onclick="openLegalUpdatesHubModal('updates')">🔄 लॉग</button>
+            <button type="button" class="btn btn-soft btn-sm principal-only" style="min-height:26px; padding:2px 8px; font-size:0.70rem;" onclick="forceSyncAllPortalsNow()">↻ Sync</button>
+          </div>
+        </div>
         <div class="tel-pills">
           <span class="tel-chip awake" id="telWakeState" title="ऐप खुला रहने पर स्क्रीन बंद/डिम नहीं होगी">☀ Screen On</span>
           <span class="tel-chip" id="telPortalsCount">Portals: 0</span>
           <span class="tel-chip" id="telSyncState">Local</span>
-          <button type="button" class="btn btn-primary btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.70rem;" onclick="openLegalUpdatesHubModal('updates')">🔄 लॉग</button>
-          <button type="button" class="btn btn-soft btn-sm principal-only" style="min-height:26px; padding:2px 8px; font-size:0.70rem;" onclick="forceSyncAllPortalsNow()">Sync</button>
         </div>
       </div>
 
@@ -1914,7 +1971,7 @@
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v76.0 Legal Chambers Pro</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v77.0 Legal Chambers Pro</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -2258,7 +2315,7 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v76</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v77</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -2267,7 +2324,7 @@
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Sovereign Legal AI v76: Active</span>
+      <span id="aiBrainBadge">⚡ Sovereign Legal AI v77: Active</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -2287,7 +2344,7 @@
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendFromSheet();}"></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn" onclick="sendFromSheet()">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v76 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v77 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
     </div>
   </div>
 </div>
@@ -4750,7 +4807,7 @@
     <div id="luh-pane-updates" class="master-owner-only" style="display:none;">
       <div class="calc-step-box is-valid">
         <div class="calc-step-hdr">
-          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v76.0 Legal Chambers Pro</b></span>
+          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v77.0 Legal Chambers Pro</b></span>
           <span class="pill-tag saved" id="luhSyncBadge">सिंक तैयार</span>
         </div>
         <div style="font-size:0.80rem; color:var(--muted); margin-bottom:9px; line-height:1.5;">
@@ -5183,16 +5240,15 @@
     <div class="card-head" style="margin-bottom:8px;">
       <div>
         <h2 style="font-size:1.04rem; margin-bottom:2px;">⚡ ऑनलाइन लाइव अपडेट केंद्र (1-Click Sync)</h2>
-        <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">वर्तमान इंजन: <b style="color:var(--primary);">v76.0 Legal Chambers Pro</b> • 100% डेटा सुरक्षित</div>
+        <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">वर्तमान इंजन: <b style="color:var(--primary);">v77.0 Legal Chambers Pro</b> • 100% डेटा सुरक्षित</div>
       </div>
       <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('onlineMasterUpdateModal')">✕</button>
     </div>
-    <div class="alert-box alert-green" style="font-size:0.80rem; padding:9px 11px; margin-bottom:10px;">
-      <b>इस 1 बटन से यह चारों कार्य अपने आप पूरे होंगे:</b><br>
-      1. GitHub / ऑनलाइन सर्वर से नवीनतम ऐप वर्ज़न (<code>sw.js</code>) की लाइव जाँच व इंस्टॉल<br>
-      2. ताज़ा सुप्रीम कोर्ट / इलाहाबाद हाईकोर्ट ओवररूल जजमेंट व DGP सर्कुलर फ़ीड (<code>legal-updates.json</code>) सिंक<br>
-      3. सहयोगी / स्वतंत्र चैंबर अधिकार व लाइव क्लाइंट पोर्टल सिंक (बिना अतिरिक्त अधिकार बढ़ाए)<br>
-      4. आपका सारा डेटा (केस, फीस, खर्चा, हिस्ट्री व सेटिंग्स) <b>100% सुरक्षित</b> रहेगा।
+    <div class="alert-box alert-blue" style="font-size:0.79rem; padding:10px 12px; margin-bottom:10px; line-height:1.5;">
+      <b>📌 पारदर्शी सोर्स जानकारी (100% वास्तविक प्रक्रिया):</b><br>
+      • <b>1. ऐप वर्ज़न अपडेट (स्रोत: आपकी GitHub Pages रिपॉज़िटरी <code>sw.js</code>):</b> जैसे ही आप नया ZIP GitHub पर अपलोड करते हैं, यह बटन आपके व सभी 50+ सहयोगी/स्वतंत्र अधिवक्ताओं के फोन में नया वर्ज़न तुरंत इंस्टॉल कर देता है।<br>
+      • <b>2. लीगल फ़ीड अपडेट (स्रोत: <code>legal-updates.json</code>):</b> आपकी रिपॉज़िटरी की <code>legal-updates.json</code> फ़ाइल से नए SC/HC जजमेंट व सर्कुलर सभी ऐप्स में सिंक होते हैं (सरकारी वेबसाइट CORS सुरक्षा के कारण सीधे ऑटो-स्क्रैप नहीं होतीं — आधिकारिक पोर्टल हेतु नीचे सीधे लिंक हैं)।<br>
+      • <b>3. लाइसेंस व पोर्टल सिंक:</b> सहयोगियों के अधिकार (बिना बढ़ाए) व क्लाइंट संदेश तुरंत ताज़ा होते हैं। आपका डेटा <b>100% सुरक्षित</b> रहता है।
     </div>
     <div id="omuStatusLogBox" style="margin-bottom:10px; font-size:0.81rem; line-height:1.5;"></div>
     <button type="button" class="btn btn-primary btn-full" id="omuRunNowBtn" style="min-height:46px; font-size:0.92rem; margin-bottom:8px;" onclick="runUniversalOnlineMasterUpdate()">⚡ अभी ऑनलाइन लेटेस्ट अपडेट जाँचें व लागू करें</button>
@@ -5203,6 +5259,6 @@
   </div>
 </div>
 
-<script src="app.js?v=76"></script>
+<script src="app.js?v=77"></script>
 </body>
 </html>
