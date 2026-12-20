@@ -1,15 +1,17 @@
-const APP_VERSION = 80;
-const CACHE_NAME = 'asr-smart-junior-v80';
+const APP_VERSION = 81;
+const CACHE_NAME = 'asr-smart-junior-v81';
 const ASSETS = [
   './',
   './index.html',
-  './style.css?v=80',
-  './app.js?v=80',
+  './style.css?v=81',
+  './app.js?v=81',
   './manifest.json',
   './client.html',
   './client-manifest.json',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './adv-logo.png',
+  './adv-photo.jpg'
 ];
 
 const DB_NAME = 'ASR_EJunior_Vault';
