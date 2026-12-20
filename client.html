@@ -8,10 +8,10 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <link id="clientManifestLink" rel="manifest" href="client-manifest.json" />
 <link rel="icon" type="image/png" href="adv-logo.png" />
-<link rel="apple-touch-icon" href="icon-192.png" />
+<link rel="apple-touch-icon" href="icon-192.png?v=82" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Cinzel:wght@600;700;800&family=Eczar:wght@500;600;700;800&family=Martel:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500;600;700;800&family=Outfit:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Karma:wght@500;600;700&family=Lora:wght@500;600;700&family=Martel:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
 <script>
 (function(){
   try {
@@ -957,17 +957,17 @@
 <div class="cli-modal-bg no-print" id="cliThemeModal" onclick="if(event.target===this) closeCliThemeModal()">
   <div class="cli-modal-box">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <b style="font-size:0.96rem; color:var(--text-strong);">🎨 पोर्टल थीम चुनें (8 नाज़ुक थीम्स)</b>
+      <b style="font-size:0.96rem; color:var(--text-strong);">🎨 पोर्टल थीम चुनें</b>
       <button type="button" class="lang-pill" onclick="closeCliThemeModal()">✕</button>
     </div>
-    <div class="th-sec-hdr"><span>☀️ 4 नाज़ुक लाइट थीम्स</span><span>Day</span></div>
+    <div class="th-sec-hdr"><span>☀️ लाइट थीम्स</span><span>4</span></div>
     <div class="th-grid-2x2">
       <button type="button" class="th-btn" data-cth="quantum" onclick="setClientTheme('quantum')"><span class="th-btn-top"><span class="th-dot" style="background:linear-gradient(135deg,#FFFDFE,#D96C91,#A94B69);"></span>🌸 Sakura</span><span class="th-sub">सकुरा पंखुड़ियाँ</span></button>
       <button type="button" class="th-btn" data-cth="champagne" onclick="setClientTheme('champagne')"><span class="th-btn-top"><span class="th-dot" style="background:linear-gradient(135deg,#FFFDF9,#E6BF84,#946632);"></span>🕊️ Champagne</span><span class="th-sub">सिल्क लहरें</span></button>
       <button type="button" class="th-btn" data-cth="nebula" onclick="setClientTheme('nebula')"><span class="th-btn-top"><span class="th-dot" style="background:linear-gradient(135deg,#FAFEFC,#76CEBA,#257A66);"></span>🍃 Celadon</span><span class="th-sub">जल तरंगें</span></button>
       <button type="button" class="th-btn" data-cth="midnight" onclick="setClientTheme('midnight')"><span class="th-btn-top"><span class="th-dot" style="background:linear-gradient(135deg,#FAFDFE,#92B9F4,#2E5FA8);"></span>☁️ Cloud Mist</span><span class="th-sub">प्रिज्म किरणें</span></button>
     </div>
-    <div class="th-sec-hdr"><span>🌙 4 नाज़ुक वेलवेट डार्क थीम्स</span><span>Night</span></div>
+    <div class="th-sec-hdr"><span>🌙 डार्क थीम्स</span><span>4</span></div>
     <div class="th-grid-2x2">
       <button type="button" class="th-btn" data-cth="obsidian_dark" onclick="setClientTheme('obsidian_dark')"><span class="th-btn-top"><span class="th-dot" style="background:linear-gradient(135deg,#0C1220,#7CC4FA,#5B6BC4);"></span>🌌 Starlight</span><span class="th-sub">नक्षत्र तारे</span></button>
       <button type="button" class="th-btn" data-cth="chambers_slate" onclick="setClientTheme('chambers_slate')"><span class="th-btn-top"><span class="th-dot" style="background:linear-gradient(135deg,#121013,#E6C078,#8E6327);"></span>🕯️ Smoked 24K</span><span class="th-sub">सुनहरी चिंगारियाँ</span></button>
@@ -1226,7 +1226,7 @@ function isStandaloneMode() {
   return Boolean(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true);
 }
 
-const RUNNING_PORTAL_VERSION = 81;
+const RUNNING_PORTAL_VERSION = 82;
 let _cSwReloaded = false;
 async function checkForSilentAppUpdate(isResume = false) {
   if (_cSwReloaded || !navigator.onLine) return;
@@ -1487,20 +1487,14 @@ let clientGlassMode = 'day';
 try { clientGlassMode = localStorage.getItem('asr_cli_glass_mode') || 'day'; } catch (e) {}
 
 const CLI_FONT_MAP = {
-  royal_serif:     { body: "'Noto Serif Devanagari', 'Cinzel', Georgia, serif",          head: "'Cinzel', 'Noto Serif Devanagari', serif" },
-  tiro_court:      { body: "'Tiro Devanagari Hindi', 'Playfair Display', Georgia, serif", head: "'Playfair Display', 'Tiro Devanagari Hindi', serif" },
-  rozha_imperial:  { body: "'Noto Serif Devanagari', 'Cormorant Garamond', serif",        head: "'Rozha One', 'Cormorant Garamond', serif" },
-  mukta_executive: { body: "'Mukta', 'Plus Jakarta Sans', sans-serif",                    head: "'Plus Jakarta Sans', 'Mukta', sans-serif" },
-  hind_chambers:   { body: "'Hind', 'Sora', sans-serif",                                  head: "'Sora', 'Hind', sans-serif" },
-  rajdhani_pro:    { body: "'Rajdhani', 'Noto Sans Devanagari', sans-serif",              head: "'Rajdhani', 'Noto Sans Devanagari', sans-serif" },
-  gotu_palace:     { body: "'Gotu', 'Cormorant Garamond', serif",                         head: "'Cormorant Garamond', 'Gotu', serif" },
-  laila_regal:     { body: "'Laila', 'Lora', serif",                                      head: "'Lora', 'Laila', serif" },
-  khand_swiss:     { body: "'Khand', 'Space Grotesk', sans-serif",                        head: "'Khand', 'Space Grotesk', sans-serif" },
-  noto_crystal:    { body: "'Noto Sans Devanagari', 'Poppins', sans-serif",               head: "'Poppins', 'Noto Sans Devanagari', sans-serif" },
-  poppins:         { body: "'Poppins', 'Noto Sans Devanagari', sans-serif",               head: "'Poppins', 'Noto Sans Devanagari', sans-serif" }
+  rozha_imperial:  { body: "'Martel', 'Cormorant Garamond', 'Noto Serif Devanagari', serif", head: "'Martel', 'Cormorant Garamond', serif" },
+  gotu_palace:     { body: "'Karma', 'Lora', 'Noto Serif Devanagari', serif",                head: "'Karma', 'Lora', serif" },
+  georgia_classic: { body: "Georgia, 'Noto Serif Devanagari', serif",                        head: "Georgia, 'Noto Serif Devanagari', serif" },
+  times_judicial:  { body: "'Times New Roman', Times, 'Noto Serif Devanagari', serif",       head: "'Times New Roman', Times, 'Noto Serif Devanagari', serif" },
+  aparajita_hindi: { body: "'Aparajita', 'Tiro Devanagari Hindi', 'Noto Serif Devanagari', serif", head: "'Aparajita', 'Tiro Devanagari Hindi', 'Noto Serif Devanagari', serif" }
 };
 function applySyncedClientFont(fk) {
-  const key = CLI_FONT_MAP[fk] ? fk : 'royal_serif';
+  const key = CLI_FONT_MAP[fk] ? fk : 'rozha_imperial';
   const f = CLI_FONT_MAP[key];
   document.documentElement.style.setProperty('--cli-font', f.body);
   document.documentElement.style.setProperty('--cli-head-font', f.head);
@@ -2528,7 +2522,7 @@ function renderClientPortal() {
   const allCases = getAllCases();
   const d = getActiveCase();
   if (!d) return;
-  applySyncedClientFont(d.fontFamily || (portalRoot && portalRoot.fontFamily) || 'royal_serif');
+  applySyncedClientFont(d.fontFamily || (portalRoot && portalRoot.fontFamily) || 'rozha_imperial');
 
   const isIndep = isPortalIndependent(d);
   const firmHi = portalFirmHi(d);
@@ -3140,7 +3134,7 @@ function downloadClientSlipPng() {
         const uStr = cloudParams.user ? `&u=${encodeURIComponent(cloudParams.user)}` : '';
         const cStr = cloudParams.channelId ? `&c=${encodeURIComponent(cloudParams.channelId)}` : '';
         const kStr = cloudParams.encKey ? `#k=${encodeURIComponent(cloudParams.encKey)}` : '';
-        history.replaceState({}, '', `client.html?v=81&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
+        history.replaceState({}, '', `client.html?v=82&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
       } catch (e) {}
       await fetchLiveCloudCase(false);
       connectRealTimePushStream();

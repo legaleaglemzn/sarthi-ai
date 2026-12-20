@@ -9668,3 +9668,68 @@ nav button .ico-svg { width: 20px !important; height: 20px !important; }
 @media (prefers-reduced-motion: reduce) {
   .v80-world *, .v80-fg-veil *, .kpi-box, .ca-kpi-card, .v77-edge, .kpi-sheen, .case-date-inline-badge { animation: none !important; }
 }
+
+
+/* ==========================================================================
+   v82 ENHANCED 2.1s HIGH-TECH LAUNCH ANIMATION + EDITABLE HOME QUEUE ROWS
+   ========================================================================== */
+.v82-splash-ring-wrap {
+  position: relative;
+  width: 152px;
+  height: 152px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.v82-orbit-svg {
+  position: absolute;
+  inset: 0;
+  width: 152px;
+  height: 152px;
+  pointer-events: none;
+}
+.v82-orb-outer { transform-origin: 76px 76px; animation: v82OrbCW 5.2s linear infinite; }
+.v82-orb-inner { transform-origin: 76px 76px; animation: v82OrbCCW 3.8s linear infinite; }
+@keyframes v82OrbCW  { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes v82OrbCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+
+.v82-splash-bar-wrap {
+  width: 184px;
+  height: 2.5px;
+  border-radius: 99px;
+  background: rgba(148, 163, 184, 0.22);
+  overflow: hidden;
+  margin-top: 2px;
+}
+.v82-splash-bar-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--fx-c1, #7CC4FA), var(--fx-c2, #C7A3F5), var(--fx-c1, #7CC4FA));
+  transform-origin: left center;
+  animation: v82BarRun 2.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes v82BarRun {
+  0%   { transform: scaleX(0.05); }
+  55%  { transform: scaleX(0.74); }
+  100% { transform: scaleX(1); }
+}
+
+/* Editable Tomorrow / Upcoming Queue Row Styling on Home Page */
+.hq-edit-row {
+  padding: 10px 0;
+  border-top: 1px dashed var(--border-strong);
+}
+.hq-edit-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+}
+.hq-edit-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 7px;
+}
