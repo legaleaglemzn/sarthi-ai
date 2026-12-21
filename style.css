@@ -9944,3 +9944,52 @@ body.install-gate-locked .mandatory-install-gate {
   border-radius: 15px !important;
   box-shadow: 0 10px 24px var(--fx-glow) !important;
 }
+
+
+/* ==========================================================================
+   v92 ULTRA-LIGHT LOW-RAM PROTECTION (2GB-4GB ANDROID PHONES — ZERO OOM KILL!)
+   ========================================================================== */
+body.lite-ram-device .v80-fg-veil {
+  display: none !important;
+}
+body.lite-ram-device .v80-world > *:nth-child(n+7) {
+  display: none !important;
+}
+body.lite-ram-device .kpi-box,
+body.lite-ram-device .ca-kpi-card,
+body.lite-ram-device .v77-edge,
+body.lite-ram-device .v80-world * {
+  will-change: auto !important;
+}
+.v92-sync-code-box {
+  width: 100%;
+  min-height: 112px;
+  max-height: 180px;
+  font-family: monospace;
+  font-size: 0.74rem;
+  line-height: 1.35;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1.4px solid var(--border-strong);
+  background: var(--surface-solid);
+  color: var(--text-strong);
+  resize: vertical;
+  word-break: break-all;
+}
+.v92-outbox-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  background: var(--ok-bg);
+  color: var(--ok-text);
+  border: 1px solid var(--ok);
+}
+.v92-outbox-badge.pending {
+  background: var(--err-bg);
+  color: var(--danger);
+  border-color: var(--danger);
+}

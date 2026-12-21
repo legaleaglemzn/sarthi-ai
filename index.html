@@ -60,7 +60,7 @@
   }
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=91" />
+<link rel="stylesheet" href="style.css?v=92" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -1899,8 +1899,12 @@
         <button type="button" class="btn btn-primary btn-sm" id="assocCardInstallBtn" onclick="triggerAssociateAppInstall()">📲 फोन में ऐप इंस्टॉल करें</button>
         <button type="button" class="btn btn-outline btn-sm" onclick="triggerUniversalLiveRefresh()">↻ ताज़ा डेटा सिंक करें</button>
       </div>
+      <div class="row" style="margin-bottom:7px;">
+        <button type="button" class="btn btn-primary btn-sm" style="background:linear-gradient(135deg,#047857,#0F766E);" onclick="openAssocPasteSyncModal()">📋 ऑफ़लाइन सिंक कोड पेस्ट करें (0 मेमोरी एरर)</button>
+        <button type="button" class="btn btn-soft btn-sm" onclick="copyAssociateUpdatesCodeForMaster()">📤 मेरे अपडेट कोड भेजें</button>
+      </div>
       <div class="row" style="margin-bottom:8px;">
-        <button type="button" class="btn btn-soft btn-full btn-sm" onclick="document.getElementById('assocSyncFileInput').click()">📥 WhatsApp से मिली सिंक फ़ाइल लोड करें (ऑफ़लाइन)</button>
+        <button type="button" class="btn btn-outline btn-full btn-sm" style="font-size:0.75rem;" onclick="document.getElementById('assocSyncFileInput').click()">📥 विकल्प: .txt सिंक फ़ाइल से लोड करें</button>
         <input type="file" id="assocSyncFileInput" accept=".json,.asrdata,.txt" style="display:none;" onchange="importAssociateSyncFile(event)" />
       </div>
       <div id="assocMasterRescueWrap" style="margin-bottom:8px;">
@@ -2004,7 +2008,7 @@
 
         <div class="row" style="gap:6px; margin-bottom:8px;">
           <button type="button" class="btn btn-soft btn-sm" onclick="copyEncryptedBackupCode()">📋 बैकअप कोड कॉपी करें</button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="restoreFromBackupCode()">📥 बैकअप कोड से रिस्टोर</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="restoreFromBackupCode()">📥 बैकअप / सहयोगी कोड पेस्ट करें</button>
         </div>
         <div style="margin-bottom:11px;">
           <button type="button" class="btn btn-primary btn-full btn-sm" style="background:linear-gradient(135deg,#047857,#0F766E);" onclick="document.getElementById('rescueImportFile').click()">🔄 सहयोगी के फोन से पूरा चैंबर रिस्टोर करें (Master Rescue)</button>
@@ -2104,7 +2108,7 @@
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v91.0 Legal Chambers Pro</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v92.0 Legal Chambers Pro</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -2448,7 +2452,7 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v91</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v92</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -2457,7 +2461,7 @@
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Sovereign Legal AI v91: Active</span>
+      <span id="aiBrainBadge">⚡ Sovereign Legal AI v92: Active</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -2477,7 +2481,7 @@
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendFromSheet();}"></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn" onclick="sendFromSheet()">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v91 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v92 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
     </div>
   </div>
 </div>
@@ -3086,7 +3090,32 @@
       <button type="button" class="btn btn-primary btn-sm" onclick="previewAssocDesk()">👁 प्रीव्यू / टेस्ट खोलें</button>
       <button type="button" class="btn btn-outline btn-sm" id="asCloudSyncBtn" onclick="refreshAssocShareLinkNow()">↻ डेटा व लिंक सिंक</button>
     </div>
-    <button type="button" class="btn btn-soft btn-full btn-sm" id="asSendSyncFileBtn" onclick="shareAssociateDirectSyncFile()">📦 डायरेक्ट सिंक फ़ाइल WhatsApp करें (100% गारंटीड बैकअप)</button>
+    <div class="row" style="margin-bottom:7px;">
+      <button type="button" class="btn btn-primary btn-sm" style="background:linear-gradient(135deg,#047857,#0F766E);" onclick="copyOrShareAssocSyncCode(true)">📋 ऑफ़लाइन सिंक कोड WhatsApp करें (0 मेमोरी त्रुटि)</button>
+      <button type="button" class="btn btn-soft btn-sm" onclick="copyOrShareAssocSyncCode(false)">📋 कोड कॉपी</button>
+    </div>
+    <button type="button" class="btn btn-outline btn-full btn-sm" id="asSendSyncFileBtn" style="font-size:0.75rem;" onclick="shareAssociateDirectSyncFile()">📦 विकल्प: सिंक फ़ाइल (.txt) डाउनलोड करें</button>
+  </div>
+</div>
+
+
+<!-- ==================== v92 ZERO-LOW-MEMORY OFFLINE SYNC CODE MODAL ==================== -->
+<div class="modal-bg no-print" id="assocSyncCodeModal">
+  <div class="modal-box" style="max-height:90vh;">
+    <div class="card-head">
+      <h2 id="ascModalTitle">📋 ऑफ़लाइन सिंक कोड पेस्ट करें</h2>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('assocSyncCodeModal')">✕ बंद करें</button>
+    </div>
+    <p id="ascModalDesc" class="sub-note" style="margin-bottom:9px;">
+      प्रमुख अधिवक्ता द्वारा WhatsApp पर भेजा गया <b>ASR92:...</b> सिंक कोड कॉपी करके नीचे पेस्ट करें (फ़ाइल पिकर नहीं खुलेगा — किसी भी हल्के फोन में मेमोरी एरर नहीं आएगा)।
+    </p>
+    <div class="row" style="margin-bottom:8px;">
+      <button type="button" class="btn btn-soft btn-sm" onclick="autoPasteIntoAssocSyncBox()">⚡ क्लिपबोर्ड से ऑटो-पेस्ट</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('assocSyncCodeTextarea').value=''">🧹 साफ़ करें</button>
+    </div>
+    <textarea id="assocSyncCodeTextarea" class="v92-sync-code-box" placeholder="यहाँ ASR92:... या ASR92U:... या ASR73:... कोड पेस्ट करें..."></textarea>
+    <div id="ascModalStatus" style="font-size:0.78rem; font-weight:800; margin:7px 0; color:var(--primary);"></div>
+    <button type="button" class="btn btn-primary btn-full" onclick="applyPastedSyncCodeFromModal()">✔ सिंक कोड लागू करें (100% डेटा लोड)</button>
   </div>
 </div>
 
@@ -4941,7 +4970,7 @@
     <div id="luh-pane-updates" class="master-owner-only" style="display:none;">
       <div class="calc-step-box is-valid">
         <div class="calc-step-hdr">
-          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v91.0 Legal Chambers Pro</b></span>
+          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v92.0 Legal Chambers Pro</b></span>
           <span class="pill-tag saved" id="luhSyncBadge">सिंक तैयार</span>
         </div>
         <div style="font-size:0.80rem; color:var(--muted); margin-bottom:9px; line-height:1.5;">
@@ -5374,7 +5403,7 @@
     <div class="card-head" style="margin-bottom:8px;">
       <div>
         <h2 style="font-size:1.04rem; margin-bottom:2px;">⚡ ऑनलाइन लाइव अपडेट केंद्र (1-Click Sync)</h2>
-        <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">वर्तमान इंजन: <b style="color:var(--primary);">v91.0 Legal Chambers Pro</b> • 100% डेटा सुरक्षित</div>
+        <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">वर्तमान इंजन: <b style="color:var(--primary);">v92.0 Legal Chambers Pro</b> • 100% डेटा सुरक्षित</div>
       </div>
       <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('onlineMasterUpdateModal')">✕</button>
     </div>
@@ -5393,6 +5422,6 @@
   </div>
 </div>
 
-<script src="app.js?v=91"></script>
+<script src="app.js?v=92"></script>
 </body>
 </html>
