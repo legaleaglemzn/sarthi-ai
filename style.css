@@ -9806,3 +9806,38 @@ body.indep-chamber .master-owner-only {
   flex-shrink: 0 !important;
 }
 #installBanner.is-webview .btn { color: #9A3412 !important; }
+
+
+/* ==========================================================================
+   v85 DYNAMIC AUTO-REFLOW GRID SYSTEM FOR ASSOCIATE / ROLE-CUSTOMIZED VIEWS
+   (When tabs/buttons are hidden, remaining UI stays 100% full, balanced & airy!)
+   ========================================================================== */
+.v85-span-full {
+  grid-column: 1 / -1 !important;
+}
+.v85-cols-1 { grid-template-columns: 1fr !important; }
+.v85-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+.v85-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+.v85-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+
+.settings-nav-grid.v85-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+.settings-nav-grid.v85-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+.settings-nav-grid.v85-cols-1 { grid-template-columns: 1fr !important; }
+
+.v74-cockpit-kpis.v85-cols-1 .kpi-box {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px !important;
+}
+.v74-cockpit-kpis.v85-cols-1 .kpi-val {
+  font-size: 2rem !important;
+  margin: 0 !important;
+}
+nav {
+  display: flex !important;
+}
+nav button {
+  flex: 1 1 0 !important;
+}
