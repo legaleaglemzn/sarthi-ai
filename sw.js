@@ -1,10 +1,10 @@
-const APP_VERSION = 85;
-const CACHE_NAME = 'asr-smart-junior-v85';
+const APP_VERSION = 86;
+const CACHE_NAME = 'asr-smart-junior-v86';
 const ASSETS = [
   './',
   './index.html',
-  './style.css?v=85',
-  './app.js?v=85',
+  './style.css?v=86',
+  './app.js?v=86',
   './manifest.json',
   './client.html',
   './client-manifest.json',
@@ -66,10 +66,15 @@ function parseIso(str) { if (!str || !str.includes('-')) return new Date(); cons
 function fmtTime12(hhmm) { if (!hhmm || !hhmm.includes(':')) return '9:00 AM'; const [h, m] = hhmm.split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h >= 12 ? 'PM' : 'AM'}`; }
 function isTaskDueToday(t, now) {
   const iso = fmtDate(now);
+  if (!t) return false;
   if (t.repeat === 'daily') return true;
   if (t.repeat === 'workdays') return now.getDay() !== 0;
   if (t.repeat === 'weekly') return parseIso(t.date).getDay() === now.getDay();
   if (t.repeat === 'monthly') return parseIso(t.date).getDate() === now.getDate();
+  // v86 PERSISTENT REMINDER: Non-court pending reminders repeat EVERY DAY at scheduled time until marked Done!
+  if (t.type !== 'court' && t.status === 'pending') {
+    return (!t.date || t.date <= iso);
+  }
   return t.date === iso;
 }
 
@@ -131,7 +136,7 @@ async function checkAndScheduleReminders() {
     if (swNotifiedKeys.has(key)) continue;
 
     const labelBody = t.court ? `${t.title} (${t.court}) — ${fmtTime12(t.time || '09:00')}` : `${t.title} — ${fmtTime12(t.time || '09:00')}`;
-    if (diffMs <= 1500 && diffMs >= -30 * 60 * 1000) {
+    if (diffMs <= 1500 && (diffMs >= -30 * 60 * 1000 || (t.type !== 'court' && t.status === 'pending' && diffMs >= -12 * 60 * 60 * 1000))) {
       await markNotified(key);
       await showTrayNotification('ASR Smart Junior Reminder', labelBody, t.id, key);
     } else if (diffMs > 1500 && diffMs <= 60 * 60 * 1000) {
@@ -150,7 +155,7 @@ async function checkAndScheduleReminders() {
   const [ph, pm] = (swSettings.pendingAlertTime || '14:00').split(':').map(Number);
   const pendMins = (Number.isFinite(ph) ? ph : 14) * 60 + (Number.isFinite(pm) ? pm : 0);
   if (nowMins >= pendMins && nowMins <= pendMins + 30 && !swNotifiedKeys.has('pend_' + today + '_' + pendMins)) {
-    const pendingCount = swTasks.filter((t) => t.status === 'pending' && t.repeat === 'once' && t.type !== 'expiry' && t.date <= today).length;
+    const pendingCount = swTasks.filter((t) => t && t.type === 'court' && t.status === 'pending' && !t.disposed && (!t.date || !/^\d{4}-\d{2}-\d{2}$/.test(String(t.date).trim()) || t.date <= today)).length;
     if (pendingCount > 0) {
       await markNotified('pend_' + today + '_' + pendMins);
       await showTrayNotification(`${fmtTime12(swSettings.pendingAlertTime || '14:00')} Pending Court Dates`, `${pendingCount} मुकदमे की अगली तारीख भरना बाकी है।`, null, 'pend_' + today);
