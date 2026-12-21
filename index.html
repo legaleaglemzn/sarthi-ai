@@ -48,7 +48,7 @@
   }
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=82" />
+<link rel="stylesheet" href="style.css?v=83" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -220,7 +220,7 @@
   <div style="display:flex; gap:6px; flex-shrink:0; align-items:center;">
     <button type="button" class="btn btn-soft btn-sm" id="assocBarInstallBtn" style="min-height:30px; padding:4px 10px; font-size:0.75rem; background:#FFFFFF; color:#1E3A8A; font-weight:800;" onclick="triggerAssociateAppInstall()">📲 इंस्टॉल</button>
     <button type="button" class="btn btn-soft btn-sm" style="min-height:30px; padding:4px 10px; font-size:0.75rem; background:rgba(255,255,255,0.22); color:#FFFFFF; border:1px solid rgba(255,255,255,0.45); font-weight:800;" onclick="triggerUniversalLiveRefresh()">↻ सिंक</button>
-    <button type="button" class="btn btn-soft btn-sm" style="min-height:30px; padding:4px 10px; font-size:0.75rem;" onclick="syncAssociateFromCloud(false)">↻ Sync</button>
+    
   </div>
 </div>
 
@@ -278,6 +278,10 @@
       <span class="v77-edge er" aria-hidden="true"></span>
       <span class="v77-edge eb" aria-hidden="true"></span>
       <span class="v77-edge el" aria-hidden="true"></span>
+      <div class="assoc-cockpit-identity no-print" id="assocCockpitIdentityBar">
+        <span id="assocCockpitNameText">👤 सहयोगी अधिवक्ता</span>
+        <span class="pill-tag saved" id="assocCockpitModeBadge" style="font-size:0.68rem;">Active</span>
+      </div>
       <div class="v74-cockpit-top">
         <div class="v74-cockpit-row1">
           <div class="tel-clock"><span class="tel-pulse"></span><span id="liveChamberClock">लाइव चैंबर</span></div>
@@ -516,7 +520,7 @@
 
       <!-- TAB 3: CHAMBER MANAGEMENT -->
       <div id="ctPaneMgmt" style="display:none;">
-        <div class="principal-only" style="margin-bottom:8px;">
+        <div class="master-owner-only" style="margin-bottom:8px;">
           <button class="btn btn-primary btn-full btn-sm" id="homeAssocMgrBtn" onclick="openAssociateManagerModal()">👥 सहयोगी व स्वतंत्र चैंबर प्रबंधन (50+ Advocates) <span id="assocCountBadge"></span></button>
         </div>
         <div class="ct-grid">
@@ -882,7 +886,7 @@
       </div>
     </div>
 
-    <div class="card" id="legalCalcHubCard" data-perm-any="mod_calc_ni138,mod_calc_upland,mod_calc_mact,mod_calc_maint144" style="margin-top:0;">
+    <div class="card" id="legalCalcHubCard" data-perm-any="mod_calc_ni138,mod_calc_upland,mod_calc_mact,mod_calc_maint144,mod_family_court" style="margin-top:0;">
       <div class="card-head" style="margin-bottom:8px;">
         <div>
           <h2 style="margin-bottom:2px;">⚖️ सुप्रीम विधिक गणना व समाधान इंजन (Supreme Court Grade)</h2>
@@ -2072,7 +2076,7 @@
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v82.0 Legal Chambers Pro</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v83.0 Legal Chambers Pro</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -2080,7 +2084,7 @@
 
     <div class="settings-pane" id="setPane-team">
       <!-- PRINCIPAL ASSOCIATE ADVOCATE MANAGER CARD (PRINCIPAL ONLY) -->
-    <div class="card principal-only" id="principalAssocCard">
+    <div class="card master-owner-only" id="principalAssocCard">
       <div class="card-head">
         <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> सहयोगी व स्वतंत्र चैंबर प्रबंधन (50+ Advocates) <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('assoc_mgr')" title="यह क्या है?">!</button></h2>
         <span class="pill-tag saved" id="settingsAssocCntPill">0 Active</span>
@@ -2416,7 +2420,7 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v82</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v83</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -2425,7 +2429,7 @@
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Sovereign Legal AI v82: Active</span>
+      <span id="aiBrainBadge">⚡ Sovereign Legal AI v83: Active</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -2445,7 +2449,7 @@
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendFromSheet();}"></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn" onclick="sendFromSheet()">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v82 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v83 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
     </div>
   </div>
 </div>
@@ -4908,7 +4912,7 @@
     <div id="luh-pane-updates" class="master-owner-only" style="display:none;">
       <div class="calc-step-box is-valid">
         <div class="calc-step-hdr">
-          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v82.0 Legal Chambers Pro</b></span>
+          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v83.0 Legal Chambers Pro</b></span>
           <span class="pill-tag saved" id="luhSyncBadge">सिंक तैयार</span>
         </div>
         <div style="font-size:0.80rem; color:var(--muted); margin-bottom:9px; line-height:1.5;">
@@ -5341,7 +5345,7 @@
     <div class="card-head" style="margin-bottom:8px;">
       <div>
         <h2 style="font-size:1.04rem; margin-bottom:2px;">⚡ ऑनलाइन लाइव अपडेट केंद्र (1-Click Sync)</h2>
-        <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">वर्तमान इंजन: <b style="color:var(--primary);">v82.0 Legal Chambers Pro</b> • 100% डेटा सुरक्षित</div>
+        <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">वर्तमान इंजन: <b style="color:var(--primary);">v83.0 Legal Chambers Pro</b> • 100% डेटा सुरक्षित</div>
       </div>
       <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('onlineMasterUpdateModal')">✕</button>
     </div>
@@ -5360,6 +5364,6 @@
   </div>
 </div>
 
-<script src="app.js?v=82"></script>
+<script src="app.js?v=83"></script>
 </body>
 </html>

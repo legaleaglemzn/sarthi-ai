@@ -9733,3 +9733,37 @@ nav button .ico-svg { width: 20px !important; height: 20px !important; }
   gap: 5px;
   margin-top: 7px;
 }
+
+
+/* ==========================================================================
+   v83 ASSOCIATE IDENTITY VISIBILITY + ZERO LICENSE LEAK HARDENING
+   ========================================================================== */
+body.assoc-mode .master-owner-only,
+body.indep-chamber .master-owner-only {
+  display: none !important;
+}
+.assoc-session-bar {
+  color: #FFFFFF !important;
+  z-index: 52 !important;
+}
+.assoc-session-bar #assocBarTitle,
+.assoc-session-bar #assocBarSub {
+  color: #FFFFFF !important;
+}
+.assoc-cockpit-identity {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 11px;
+  margin-bottom: 9px;
+  border-radius: 13px;
+  background: var(--primary-soft);
+  border: 1.2px solid var(--border-strong);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--text-strong);
+}
+body.assoc-mode .assoc-cockpit-identity {
+  display: flex;
+}
