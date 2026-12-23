@@ -614,7 +614,8 @@ const ASSOC_PERMS_DEF = [
   { key: 'mod_practice_suite',   group: 'module', label: '⚖️ 11-क्षेत्र प्रैक्टिस सूट (NDPS•POCSO•CPA•लेबर)', desc: 'डिफ़ॉल्ट बेल, NDPS, CPC, POCSO, उपभोक्ता व लेबर।' },
   { key: 'mod_overrule_hub',     group: 'module', label: '⚖️ जजमेंट ओवररूल चेकर व कोर्ट/DGP सर्कुलर हब',   desc: '65+ ओवररूल जजमेंट चेकर व आधिकारिक सर्कुलर।' },
   { key: 'mod_stamp_studio',     group: 'module', label: '🔖 1-क्लिक TRUE COPY / OFFICE COPY स्टाम्प',       desc: 'फोटो व PDF पर चैंबर की आधिकारिक मुहर लगाना।' },
-  { key: 'mod_family_court',     group: 'module', label: '👨‍👩‍👧 परिवार न्यायालय स्टूडियो (16 वाद + Rajnesh)', desc: 'HMA 9/13/13B, 144 BNSS, GWA, DMMA व 100% अनुपालन पैकेट।' }
+  { key: 'mod_family_court',     group: 'module', label: '👨‍👩‍👧 परिवार न्यायालय स्टूडियो (16 वाद + Rajnesh)', desc: 'HMA 9/13/13B, 144 BNSS, GWA, DMMA व 100% अनुपालन पैकेट।' },
+  { key: 'act_peshi_parchi',     group: 'action', label: '🎫 8K सिंगल पेशी पर्ची भेजना (WhatsApp)',            desc: 'हर केस की व्यक्तिगत 8K 3D पेशी पर्ची बनाना व WhatsApp भेजना (निशुल्क बेसिक प्लान में शामिल)।' }
 ];
 
 const ASSOC_PRESETS = {
@@ -778,6 +779,142 @@ const MZN_DISTRICT_HOLIDAYS = {
   '2027-12-25': 'Christmas Day (क्रिसमस)'
 };
 const HC_2027_HOLIDAYS = MZN_DISTRICT_HOLIDAYS;
+
+// ---- ALLAHABAD HIGH COURT (PRAYAGRAJ & LUCKNOW BENCH) OFFICIAL HOLIDAY CALENDAR (2026 & 2027) ----
+const ALLAHABAD_HC_HOLIDAYS = {
+  '2026-01-01': 'New Year / Winter Recess (नववर्ष / शीतकालीन अवकाश)',
+  '2026-01-14': 'Makar Sankranti (मकर संक्रांति)',
+  '2026-01-23': 'Basant Panchami (बसंत पंचमी)',
+  '2026-01-26': 'Republic Day (गणतंत्र दिवस)',
+  '2026-02-15': 'Maha Shivaratri (महाशिवरात्रि)',
+  '2026-03-02': 'Holi Recess (होली अवकाश)',
+  '2026-03-03': 'Holika Dahan (होलिका दहन)',
+  '2026-03-04': 'Holi / Dhulendi (होली)',
+  '2026-03-05': 'Holi Recess (होली अवकाश)',
+  '2026-03-06': 'Holi Recess (होली अवकाश)',
+  '2026-03-21': 'Eid-ul-Fitr* (ईद-उल-फ़ित्र)',
+  '2026-03-26': 'Ram Navami (राम नवमी)',
+  '2026-03-31': 'Mahavir Jayanti (महावीर जयंती)',
+  '2026-04-03': 'Good Friday (गुड फ्राइडे)',
+  '2026-04-14': 'Dr. B.R. Ambedkar Jayanti (अंबेडकर जयंती)',
+  '2026-05-01': 'Buddha Purnima (बुद्ध पूर्णिमा)',
+  '2026-05-27': 'Eid-ul-Zuha / Bakrid* (ईद-उल-अज़हा)',
+  '2026-06-26': 'Muharram* (मोहर्रम)',
+  '2026-08-15': 'Independence Day (स्वतंत्रता दिवस)',
+  '2026-08-26': 'Eid-e-Milad* (ईद-ए-मिलाद)',
+  '2026-08-28': 'Raksha Bandhan (रक्षाबंधन)',
+  '2026-09-04': 'Shri Krishna Janmashtami (जन्माष्टमी)',
+  '2026-10-02': 'Mahatma Gandhi Jayanti (गांधी जयंती)',
+  '2026-10-19': 'Dussehra Recess — Mahanavami (महानवमी)',
+  '2026-10-20': 'Vijayadashami / Dussehra (विजयादशमी)',
+  '2026-10-21': 'Dussehra Recess (दशहरा अवकाश)',
+  '2026-11-06': 'Deepawali Recess — Dhanteras (धनतेरस)',
+  '2026-11-07': 'Deepawali Recess — Narak Chaturdashi (छोटी दीपावली)',
+  '2026-11-08': 'Deepawali (दीपावली)',
+  '2026-11-09': 'Govardhan Puja (गोवर्धन पूजा)',
+  '2026-11-10': 'Deepawali Recess (दीपावली अवकाश)',
+  '2026-11-11': 'Bhai Dooj (भाई दूज)',
+  '2026-11-24': 'Guru Nanak Jayanti (गुरु नानक जयंती)',
+  '2026-12-25': 'Christmas Day / Winter Vacation (क्रिसमस व शीतकालीन अवकाश)',
+  '2026-12-26': 'Winter Vacation (शीतकालीन अवकाश)',
+  '2026-12-27': 'Winter Vacation (शीतकालीन अवकाश)',
+  '2026-12-28': 'Winter Vacation (शीतकालीन अवकाश)',
+  '2026-12-29': 'Winter Vacation (शीतकालीन अवकाश)',
+  '2026-12-30': 'Winter Vacation (शीतकालीन अवकाश)',
+  '2026-12-31': 'Winter Vacation (शीतकालीन अवकाश)',
+
+  '2027-01-01': 'New Year / Winter Vacation (नववर्ष / शीतकालीन अवकाश)',
+  '2027-01-14': 'Makar Sankranti (मकर संक्रांति)',
+  '2027-01-26': 'Republic Day (गणतंत्र दिवस)',
+  '2027-02-11': 'Basant Panchami* (बसंत पंचमी)',
+  '2027-03-06': 'Maha Shivaratri* (महाशिवरात्रि)',
+  '2027-03-10': 'Eid-ul-Fitr* (ईद-उल-फ़ित्र)',
+  '2027-03-21': 'Holika Dahan* (होलिका दहन)',
+  '2027-03-22': 'Holi / Dhulendi* (होली)',
+  '2027-03-23': 'Holi Recess (होली अवकाश)',
+  '2027-03-24': 'Holi Recess (होली अवकाश)',
+  '2027-03-26': 'Good Friday (गुड फ्राइडे)',
+  '2027-04-14': 'Dr. B.R. Ambedkar Jayanti (अंबेडकर जयंती)',
+  '2027-04-15': 'Ram Navami* (राम नवमी)',
+  '2027-04-19': 'Mahavir Jayanti* (महावीर जयंती)',
+  '2027-05-17': 'Eid-ul-Zuha / Bakrid* (ईद-उल-अज़हा)',
+  '2027-05-20': 'Buddha Purnima* (बुद्ध पूर्णिमा)',
+  '2027-06-16': 'Muharram* (मोहर्रम)',
+  '2027-08-15': 'Independence Day (स्वतंत्रता दिवस)',
+  '2027-08-17': 'Raksha Bandhan* (रक्षाबंधन)',
+  '2027-08-25': 'Shri Krishna Janmashtami* (जन्माष्टमी)',
+  '2027-10-02': 'Mahatma Gandhi Jayanti (गांधी जयंती)',
+  '2027-10-08': 'Dussehra Recess — Mahashtami* (महाअष्टमी)',
+  '2027-10-09': 'Dussehra Recess — Mahanavami* (महानवमी)',
+  '2027-10-10': 'Vijayadashami / Dussehra* (विजयादशमी)',
+  '2027-10-11': 'Dussehra Recess (दशहरा अवकाश)',
+  '2027-10-27': 'Deepawali Recess — Dhanteras* (धनतेरस)',
+  '2027-10-28': 'Narak Chaturdashi* (छोटी दीपावली)',
+  '2027-10-29': 'Deepawali* (दीपावली)',
+  '2027-10-30': 'Govardhan Puja* (गोवर्धन पूजा)',
+  '2027-10-31': 'Bhai Dooj* (भाई दूज)',
+  '2027-11-01': 'Deepawali Recess (दीपावली अवकाश)',
+  '2027-11-14': 'Guru Nanak Jayanti* (गुरु नानक जयंती)',
+  '2027-12-25': 'Christmas Day / Winter Vacation (क्रिसमस व शीतकालीन अवकाश)',
+  '2027-12-26': 'Winter Vacation (शीतकालीन अवकाश)',
+  '2027-12-27': 'Winter Vacation (शीतकालीन अवकाश)',
+  '2027-12-28': 'Winter Vacation (शीतकालीन अवकाश)',
+  '2027-12-29': 'Winter Vacation (शीतकालीन अवकाश)',
+  '2027-12-30': 'Winter Vacation (शीतकालीन अवकाश)',
+  '2027-12-31': 'Winter Vacation (शीतकालीन अवकाश)'
+};
+
+let activeCalendarCourt = 'mzn';
+
+function getAllahabadHcHolidayInfo(isoDate) {
+  if (!isoDate) return null;
+  const d = parseLocalDate(isoDate), reasons = [];
+  if (ALLAHABAD_HC_HOLIDAYS[isoDate]) reasons.push(ALLAHABAD_HC_HOLIDAYS[isoDate]);
+  else {
+    const dynH = getDynamicGazettedHolidayForAnyYear(isoDate);
+    if (dynH) reasons.push(dynH);
+  }
+  const mm = d.getMonth(), dd = d.getDate(), dow = d.getDay();
+  if (mm === 11 && dd >= 25 && !reasons.some(r => /Winter/i.test(r))) reasons.push('Winter Vacation (इलाहाबाद हाईकोर्ट शीतकालीन अवकाश)');
+  if (dow === 0) reasons.push('Sunday (रविवार)');
+  if (dow === 6) reasons.push('Saturday — Allahabad High Court Closed (हाईकोर्ट शनिवार अवकाश)');
+  if (mm === 5) {
+    return {
+      isHoliday: true,
+      isSummerVacation: true,
+      reason: reasons.length ? reasons.join(' • ') : 'Summer Vacation — Allahabad High Court (ग्रीष्मावकाश • केवल अत्यावश्यक Vacation Bench)'
+    };
+  }
+  if (reasons.length) return { isHoliday: true, reason: reasons.join(' • ') };
+  return null;
+}
+
+function getCourtHolidayInfoByMode(isoDate, courtMode = 'mzn') {
+  return courtMode === 'ahc' ? getAllahabadHcHolidayInfo(isoDate) : getHolidayInfo(isoDate);
+}
+
+function setActiveCalendarCourt(courtMode) {
+  hapticTap(7);
+  activeCalendarCourt = (courtMode === 'ahc') ? 'ahc' : 'mzn';
+  document.getElementById('calCourtMznBtn')?.classList.toggle('active', activeCalendarCourt === 'mzn');
+  document.getElementById('calCourtAhcBtn')?.classList.toggle('active', activeCalendarCourt === 'ahc');
+  const tEl = document.getElementById('mainCalCourtTitle');
+  const sEl = document.getElementById('mainCalCourtSub');
+  const nEl = document.getElementById('mainCalCourtNote');
+  const lBtn = document.getElementById('addLocalHolBtn');
+  if (activeCalendarCourt === 'ahc') {
+    if (tEl) tEl.textContent = '⚖️ माननीय इलाहाबाद उच्च न्यायालय — अवकाश कैलेंडर';
+    if (sEl) sEl.textContent = 'High Court of Judicature at Allahabad (Prayagraj & Lucknow Bench • 2026–2027)';
+    if (nEl) nEl.innerHTML = '<b>नोट (इलाहाबाद हाईकोर्ट):</b> सभी रविवार, <b>सभी शनिवार (High Court Saturdays)</b>, जून माह का <b>ग्रीष्मावकाश (Summer Vacation — केवल Vacation Bench)</b>, 25–31 दिसंबर <b>शीतकालीन अवकाश</b> तथा होली/दशहरा/दीपावली रिसेस शामिल हैं। अंतिम पुष्टि हेतु इलाहाबाद उच्च न्यायालय की आधिकारिक अधिसूचना देखें।';
+    if (lBtn) lBtn.style.display = 'none';
+  } else {
+    if (tEl) tEl.textContent = '🏛 जिला एवं सत्र न्यायालय, मुज़फ्फरनगर — अवकाश कैलेंडर';
+    if (sEl) sEl.textContent = 'District & Sessions Court, Muzaffarnagar & Outlying Court Jansath (2026–2027)';
+    if (nEl) nEl.innerHTML = '<b>नोट (मुज़फ्फरनगर सत्र न्यायालय):</b> सभी रविवार, द्वितीय शनिवार (2nd Saturday), उ.प्र. अधीनस्थ न्यायालय राजपत्रित अवकाश एवं जून माह का दीवानी ग्रीष्मावकाश (फौजदारी न्यायालय खुले) शामिल हैं। जनपद न्यायाधीश द्वारा घोषित स्थानीय अवकाश ऊपर <b>"+ स्थानीय अवकाश"</b> से जोड़ें।';
+    if (lBtn) lBtn.style.display = '';
+  }
+  render2027Calendar();
+}
 
 function getHolidayInfo(isoDate) {
   if (!isoDate) return null;
@@ -1590,8 +1727,7 @@ function applyNavSnapshot(snap) {
       const btn = document.querySelector(`#tab-library .seg-btn:nth-child(${lIdx})`);
       if (btn) switchLibrarySub(snap.libSub || 'acts', btn, true);
     }
-    const restoreY = (typeof snap.scrollY === 'number' && snap.scrollY >= 0) ? snap.scrollY : (_tabScrollMemory[targetTab] || 0);
-    restoreExactScrollY(restoreY);
+    try { window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } catch (e) {}
   } finally {
     _restoringNav = false;
     saveCurrentNavState(null);
@@ -1702,36 +1838,53 @@ function handleNativeBackAction() {
       return true;
     }
   }
-  // 8. Fallback step-back to root dashboard if currently not on Home Dashboard
+  // 8. Fallback step-back to root Home -> Cases Desk before ever asking to Exit!
   if (activeTab === 'home' && homeSubView === 'stats') { switchHomeSubView('dashboard', true); return true; }
+  if (activeTab === 'home' && typeof _activeHomeWsTab !== 'undefined' && _activeHomeWsTab && _activeHomeWsTab !== 'cases') {
+    switchHomeWorkspaceTab('cases');
+    return true;
+  }
   if (activeTab === 'cases' && (focusedCaseId || diarySearchQuery)) { clearDiaryFocus(); return true; }
-  if (activeTab !== 'home') { applyNavSnapshot({ tab: 'home', homeSub: 'dashboard' }); return true; }
+  if (activeTab !== 'home') {
+    const navBtns = document.querySelectorAll('nav button');
+    openTab('home', navBtns[0] || null, true);
+    switchHomeSubView('dashboard', true);
+    return true;
+  }
   return false;
 }
 
 window.addEventListener('load', () => { ensureBackSentinel(); init3DTilt(); });
+window.addEventListener('pointerdown', () => { ensureBackSentinel(); }, { passive: true });
 
 window.addEventListener('popstate', () => {
   if (allowRealExit) return;
   const handled = handleNativeBackAction();
-  if (handled) { ensureBackSentinel(); return; }
-  const now = Date.now();
-  if (now - _lastBackPressAt < 2200) {
-    allowRealExit = true;
-    try { history.back(); } catch (e) {}
-    setTimeout(() => { try { window.close(); } catch (e) {} }, 120);
+  if (handled) {
+    ensureBackSentinel();
     return;
   }
-  _lastBackPressAt = now;
+  // v96 IRONCLAD EXIT GUARD: ALWAYS show clear Exit Confirmation popup (NEVER silently close the app!)
   ensureBackSentinel();
-  showToast('बाहर निकलने के लिए 2 सेकंड में फिर से Back दबाएँ');
+  const exM = document.getElementById('exitConfirmModal');
+  if (exM && !exM.classList.contains('open')) {
+    exM.classList.add('open');
+  }
 });
 
-function stayInApp() { document.getElementById('exitConfirmModal')?.classList.remove('open'); ensureBackSentinel(); }
-function confirmExitApp() { allowRealExit = true; document.getElementById('exitConfirmModal')?.classList.remove('open'); try { history.go(-2); } catch (e) {} setTimeout(() => window.close(), 150); }
+function stayInApp() {
+  document.getElementById('exitConfirmModal')?.classList.remove('open');
+  ensureBackSentinel();
+}
+function confirmExitApp() {
+  allowRealExit = true;
+  document.getElementById('exitConfirmModal')?.classList.remove('open');
+  try { history.go(-2); } catch (e) {}
+  setTimeout(() => { try { window.close(); } catch (e) {} }, 150);
+}
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 95;
+const RUNNING_APP_VERSION = 96;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -3108,7 +3261,7 @@ async function rebuildClientShareLink() {
     const selIds = getSelectedPortfolioCaseIds(t);
     if (isCloudConfigured() && pf && pf.gistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=95&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      url = `${base}client.html?v=96&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portal (${selIds.length} मुकदमे एक जगह):</b> क्लाइंट को एक ही लिंक में अपने सभी <b>${selIds.length} चुने हुए मुकदमे</b> (तारीख, धारा, थाना, अपराध सं. व फीस सहित) लाइव दिखेंगे।</div>`;
     } else {
       const items = [];
@@ -3125,7 +3278,7 @@ async function rebuildClientShareLink() {
     const pCnt = getCasePartiesList(t).length;
     if (isCloudConfigured() && t.clientGistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=95&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      url = `${base}client.html?v=96&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>`;
     } else {
       const payload = await buildClientCaseItem(t);
@@ -3272,7 +3425,7 @@ function renderPortfolioManagerList() {
     const validCases = pf.caseIds.map(id => tasks.find(x => x.id === Number(id))).filter(Boolean);
     if (!validCases.length) return '';
     const firstId = validCases[0].id;
-    const liveUrl = pf.gistId ? `${base}client.html?v=95&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
+    const liveUrl = pf.gistId ? `${base}client.html?v=96&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
     return `<div class="item-card today" style="padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
         <b>${escapeHtml(pf.label || validCases[0].person || validCases[0].title)}</b>
@@ -4182,6 +4335,7 @@ function isCasePortalShared(c) {
 
 function switchHomeSubView(mode, fromBack = false) {
   if (mode === 'stats' && !requirePerm('view_stats')) return;
+  try { window.scrollTo(0, 0); } catch (e) {}
   const _prevSnap = (!fromBack && !_restoringNav && homeSubView !== mode) ? getCurrentNavSnapshot() : null;
   hapticTap(10);
   homeSubView = (mode === 'stats') ? 'stats' : 'dashboard';
@@ -4862,6 +5016,7 @@ function openModal(id) {
   const el = document.getElementById(id); if (!el) return;
   if (!el.classList.contains('open')) _modalScrollStack.push({ id, scrollY: Math.round(window.scrollY || 0) });
   el.classList.add('open');
+  const _mbox = el.querySelector('.modal-box'); if (_mbox) _mbox.scrollTop = 0;
   pushBackGuard();
 }
 function closeModal(id) {
@@ -4917,7 +5072,9 @@ function openTab(name, btn, fromBack = false) {
   if (name === 'accounts' && isSharedAssociateMode()) safeRun(ensureValidAccountSubTab);
   safeRun(applyAssociateRBAC);
   try { saveCurrentNavState(_prevSnap); } catch (e) {}
-  try { if (!fromBack && !_restoringNav && typeof _tabScrollMemory[name] === 'number') restoreExactScrollY(_tabScrollMemory[name]); } catch (e) {}
+  try { pushBackGuard(); } catch (e) {}
+  // v96 MANDATE: Always open EVERY tab cleanly from the very TOP (never middle!)
+  try { window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } catch (e) {}
 }
 
 function jumpToAccounts(sub) {
@@ -4943,7 +5100,7 @@ async function forceRefreshAppCache() {
       await Promise.all(regs.map(r => r.unregister()));
     }
   } catch (e) {}
-  setTimeout(() => { location.replace(location.pathname + '?v=95&r=' + Date.now()); }, 250);
+  setTimeout(() => { location.replace(location.pathname + '?v=96&r=' + Date.now()); }, 250);
 }
 
 // SELF-HEALING CHAT SHEET UPGRADER (v51 — ZERO DOUBLE-FIRE, 100% VISIBLE USER QUESTIONS + DIRECT MIC!)
@@ -4955,7 +5112,7 @@ function ensureV35ChatSheetDOM() {
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.04rem;">ASR Sovereign Legal AI <span class="v35-ver-pill">v95</span></div>
+        <div style="font-weight:800; font-size:1.04rem;">ASR Sovereign Legal AI <span class="v35-ver-pill">v96</span></div>
         <div id="aiChatSubtitleLine" style="font-size:0.73rem; color:var(--primary); font-weight:700;">Sovereign Legal Neural Engine • राजवर्धन एंड एसोसिएट्स</div>
       </div>
       <div style="display:flex; gap:5px; align-items:center;">
@@ -5019,7 +5176,7 @@ function ensureV35ChatSheetDOM() {
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="किसी क्लाइंट के केस, तारीखें, पैसा या कानूनी सवाल बोलें या लिखें..."></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v95 AI तैयार है — चैंबर डेटाबेस (हिंदी/English) + डायरेक्ट माइक + क्लाउड AI सक्रिय।</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v96 AI तैयार है — चैंबर डेटाबेस (हिंदी/English) + डायरेक्ट माइक + क्लाउड AI सक्रिय।</div>
     </div>
   </div>`;
 
@@ -5227,7 +5384,7 @@ async function runAiQuickSelfTest() {
 
   chatHistory.push({ role: 'user', html: '🧪 Test AI System', plain: 'Test AI System' });
   const report = [
-    `<b>🧪 ASR Smart Junior v95 लाइव जाँच रिपोर्ट:</b>`,
+    `<b>🧪 ASR Smart Junior v96 लाइव जाँच रिपोर्ट:</b>`,
     `• Local Chamber Engine: <b style="color:var(--ok);">✔ सक्रिय (${tasks.length} केस, ${feeLedger.length} फीस खाते, ${expenseLedger.length} एक्सपेंस, ${cashbook.length} कैशबुक)</b>`,
     `• BNS→IPC & BNSS→CrPC One-Way Engine: <b style="color:var(--ok);">✔ सक्रिय (${SECTION_CONVERTER.length} धाराएँ)</b>`,
     `• Google Gemini Key: ${hasG ? `<b style="color:var(--ok);">✔ सेव है (${escapeHtml(getActiveGoogleModel())})</b>` : `<b style="color:var(--danger);">✖ खाली (Settings → AI Key में डालें)</b>`}`,
@@ -5246,7 +5403,7 @@ async function runAiQuickSelfTest() {
   chatHistory.push({ role: 'bot', html: report.join('<br>'), plain: 'AI Self-Test Report' });
   storeSet('sarthi_v3_chat', chatHistory);
   renderChatHistory();
-  if (st) st.textContent = 'जाँच पूर्ण (v95).';
+  if (st) st.textContent = 'जाँच पूर्ण (v96).';
 }
 
 // ==================== 11B. ULTRA-SMOOTH INSTANT JUMP-TO-TOP SEARCH ENGINE (ZERO BUTTON NEEDED!) ====================
@@ -5471,7 +5628,7 @@ function runPureGlobalSearch() {
               </div>
             </div>
             <div class="intl-row-right">
-              ${(t.type === 'court' && hasPerm('act_share_portal')) ? `<button type="button" class="intl-quick-slip-btn" title="पेशी पर्ची भेजें" onclick="event.stopPropagation(); clearGlobalSearch(); openPeshiParchiModal(${t.id})">🎫</button>` : ''}
+              ${(t.type === 'court' && hasPeshiParchiPerm()) ? `<button type="button" class="intl-quick-slip-btn" title="पेशी पर्ची भेजें" onclick="event.stopPropagation(); clearGlobalSearch(); openPeshiParchiModal(${t.id})">🎫</button>` : ''}
               <span class="intl-chev">›</span>
             </div>
           </div>
@@ -5784,7 +5941,7 @@ function renderDemandAndQueues() {
           ${hasPerm('act_edit_case') ? `<button type="button" class="cfa-btn soft" onclick="openEditTaskModal(${t.id})">✏️ Edit</button>` : ''}
           ${hasPerm('act_update_date') ? `<button type="button" class="cfa-btn primary" onclick="openNextDateModal(${t.id})">📅 तारीख़</button>` : ''}
           ${hasPerm('act_manage_expense') ? `<button type="button" class="cfa-btn" onclick="openQuickCaseKharchaModal(${t.id})">🧾 खर्चा</button>` : ''}
-          ${hasPerm('act_share_portal') ? `<button type="button" class="cfa-btn wa" onclick="openPeshiParchiModal(${t.id})">🎫 ${allDone ? 'पुनः भेजें ✔' : `पेशी पर्ची${st.withPhoneCnt > 1 ? ` (${st.sentCnt}/${st.withPhoneCnt})` : ''}`}</button>` : ''}
+          ${hasPeshiParchiPerm() ? `<button type="button" class="cfa-btn wa" onclick="openPeshiParchiModal(${t.id})">🎫 ${allDone ? 'पुनः भेजें ✔' : `पेशी पर्ची${st.withPhoneCnt > 1 ? ` (${st.sentCnt}/${st.withPhoneCnt})` : ''}`}</button>` : ''}
         </div>
       </div>`;
     }).join('')}</div>`;
@@ -5804,7 +5961,7 @@ function renderDemandAndQueues() {
           ${hasPerm('act_edit_case') ? `<button type="button" class="cfa-btn soft" onclick="openEditTaskModal(${t.id})">✏️ Edit</button>` : ''}
           ${hasPerm('act_update_date') ? `<button type="button" class="cfa-btn primary" onclick="openNextDateModal(${t.id})">📅 तारीख़</button>` : ''}
           ${hasPerm('act_manage_expense') ? `<button type="button" class="cfa-btn" onclick="openQuickCaseKharchaModal(${t.id})">🧾 खर्चा</button>` : ''}
-          ${hasPerm('act_share_portal') ? `<button type="button" class="cfa-btn wa" onclick="openPeshiParchiModal(${t.id})">🎫 ${allDone ? 'Sent ✔' : 'पेशी पर्ची'}</button>` : ''}
+          ${hasPeshiParchiPerm() ? `<button type="button" class="cfa-btn wa" onclick="openPeshiParchiModal(${t.id})">🎫 ${allDone ? 'Sent ✔' : 'पेशी पर्ची'}</button>` : ''}
         </div>
       </div>`;
     }).join('')}</div>`;
@@ -5969,7 +6126,7 @@ function buildCompactCaseTableHtml(items, opts = {}) {
         <div class="tbl-meta-inline">${metaParts}</div>
         ${buildCaseFrontSubAndActionsHtml(t, q)}
       </td>
-      <td class="tbl-act-cell">${(t.type === 'court' && hasPerm('act_share_portal')) ? `<button type="button" class="intl-quick-slip-btn" style="width:30px;height:30px;font-size:0.82rem;" title="पेशी पर्ची" onclick="event.stopPropagation(); openPeshiParchiModal(${t.id})">🎫</button>` : (isOpen ? '▴' : '▾')}</td>
+      <td class="tbl-act-cell">${(t.type === 'court' && hasPeshiParchiPerm()) ? `<button type="button" class="intl-quick-slip-btn" style="width:30px;height:30px;font-size:0.82rem;" title="पेशी पर्ची" onclick="event.stopPropagation(); openPeshiParchiModal(${t.id})">🎫</button>` : (isOpen ? '▴' : '▾')}</td>
     </tr>`;
     const detailRow = isOpen ? `<tr class="case-tbl-detail-row"><td colspan="3">${buildCaseCompleteDrawerHtml(t, idPrefix)}</td></tr>` : '';
     return mainRow + detailRow;
@@ -6074,7 +6231,7 @@ function buildCaseCompleteDrawerHtml(t, idPrefix = 'd') {
     <div class="case-dock">
       ${(!isArc && t.status !== 'disposed' && t.repeat === 'once' && hasPerm('act_update_date')) ? `<button class="btn ${pendingRed ? 'btn-danger' : 'btn-primary'} btn-sm" onclick="openNextDateModal(${t.id})">${SVG.cal} Next Date</button>` : ''}
       ${(t.type === 'court' && hasPerm('act_manage_expense')) ? `<button class="btn btn-wa btn-sm" onclick="openQuickCaseKharchaModal(${t.id})">🧾 खर्चा प्राप्त</button>` : ''}
-      ${(t.type === 'court' && t.status !== 'disposed' && hasPerm('act_share_portal')) ? `<button class="btn btn-wa btn-sm" onclick="openPeshiParchiModal(${t.id})">🎫 पेशी पर्ची</button>` : (!isArc && t.status !== 'disposed' && hasPerm('act_share_portal') ? buildWaButton(t, 'WhatsApp') : '')}
+      ${(t.type === 'court' && t.status !== 'disposed' && hasPeshiParchiPerm()) ? `<button class="btn btn-wa btn-sm" onclick="openPeshiParchiModal(${t.id})">🎫 पेशी पर्ची</button>` : (!isArc && t.status !== 'disposed' && hasPerm('act_share_portal') ? buildWaButton(t, 'WhatsApp') : '')}
       ${(t.type === 'court' && isCriminalCase(t) && t.status !== 'disposed' && hasPerm('mod_haziri_sthagan')) ? (t.partySide === 'prosecution' ? `<button class="btn btn-outline btn-sm" onclick="openCriminalHaziriMaafiModal(${t.id}, 'sthagan')">⏸ स्थगन (PDF)</button>` : `<button class="btn btn-outline btn-sm" onclick="openCriminalHaziriMaafiModal(${t.id}, 'haziri')">📝 हाजिरी माफी</button><button class="btn btn-soft btn-sm" onclick="openCriminalHaziriMaafiModal(${t.id}, 'sthagan')">⏸ स्थगन</button>`) : ''}
       ${(t.type === 'court' && isArrearTrackerPrimaryCase(t) && hasPerm('view_cases')) ? `<button class="btn btn-outline btn-sm" onclick="openCaseArrearTrackerModal(${t.id})">💰 Arrear</button>` : ''}
       ${(t.type === 'court' && hasPerm('act_share_portal')) ? `<button class="btn btn-outline btn-sm" onclick="openClientShareModal(${t.id})">${SVG.phoneApp} Portal</button>` : ''}
@@ -6145,7 +6302,7 @@ function buildInternationalCaseRowHtml(t, opts = {}) {
         ${buildCaseFrontSubAndActionsHtml(t, q)}
       </div>
       <div class="intl-row-right">
-        ${(t.type === 'court' && hasPerm('act_share_portal')) ? `<button type="button" class="intl-quick-slip-btn" title="1-Click पेशी पर्ची भेजें" onclick="event.stopPropagation(); openPeshiParchiModal(${t.id})">🎫</button>` : ''}
+        ${(t.type === 'court' && hasPeshiParchiPerm()) ? `<button type="button" class="intl-quick-slip-btn" title="1-Click पेशी पर्ची भेजें" onclick="event.stopPropagation(); openPeshiParchiModal(${t.id})">🎫</button>` : ''}
         <span class="intl-chev">▾</span>
       </div>
     </div>
@@ -6301,7 +6458,7 @@ function render7DayCourtPreview() {
               <div style="font-size:0.77rem; color:var(--muted); margin-top:2px;">${(() => { const _sc = c.section ? convertLegalSectionsSerial(c.section) : null; return [c.court, c.section ? 'u/s ' + c.section + (_sc ? ' (⇄ ' + _sc.compactBadge + ')' : '') : '', c.stage, formatTime12(c.time || '10:30')].filter(Boolean).map(escapeHtml).join(' • '); })()}</div>
             </div>
             <div style="display:flex; gap:5px; flex-shrink:0; align-items:center;">
-              ${hasPerm('act_share_portal') ? `<button type="button" class="btn ${allDone ? 'btn-soft' : (isTomorrow ? 'btn-parchi-glow' : 'btn-wa')} btn-sm" style="padding:5px 10px; min-height:32px; font-size:0.75rem;" onclick="openPeshiParchiModal(${c.id})">🎫 ${parchiLbl}</button>` : ''}
+              ${hasPeshiParchiPerm() ? `<button type="button" class="btn ${allDone ? 'btn-soft' : (isTomorrow ? 'btn-parchi-glow' : 'btn-wa')} btn-sm" style="padding:5px 10px; min-height:32px; font-size:0.75rem;" onclick="openPeshiParchiModal(${c.id})">🎫 ${parchiLbl}</button>` : ''}
               ${hasPerm('act_update_date') ? `<button class="btn btn-soft btn-sm" style="padding:4px 8px; min-height:32px; font-size:0.73rem;" onclick="openNextDateModal(${c.id})">Date</button>` : ''}
             </div>
           </div>`;
@@ -6569,7 +6726,7 @@ function confirmNextDate() {
   }
   showToast((isCloudConfigured() ? '✔ तारीख अपडेट + पोर्टल सिंक' : '✔ तारीख अपडेट हो गई') + qkToastPart + '!');
   const autoParchi = document.getElementById('modalAutoOpenParchi');
-  if (autoParchi && autoParchi.checked && t.type === 'court' && hasPerm('act_share_portal')) {
+  if (autoParchi && autoParchi.checked && t.type === 'court' && hasPeshiParchiPerm()) {
     setTimeout(() => openPeshiParchiModal(t.id), 180);
   }
 }
@@ -8057,35 +8214,58 @@ function render2027Calendar() {
   let html = EN_DAYS.map(d => `<div class="cal-dow">${d}</div>`).join('');
   for (let i = 0; i < firstDow; i++) html += `<div class="cal-cell empty"></div>`;
   const monthHolidays = [];
+  const isAhc = (activeCalendarCourt === 'ahc');
   for (let day = 1; day <= daysInMonth; day++) {
     const iso = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`, dObj = new Date(calYear, calMonth, day), dow = dObj.getDay();
-    const isSat2 = (dow === 6 && day >= 8 && day <= 14), dynH = getDynamicGazettedHolidayForAnyYear(iso), hasGaz = Boolean(dynH || localHolidays[iso]);
-    let cls = hasGaz ? 'holiday' : (dow === 0 ? 'sunday' : (isSat2 ? 'sat2' : ''));
+    let cls = '';
+    if (isAhc) {
+      const hcHol = ALLAHABAD_HC_HOLIDAYS[iso] || getDynamicGazettedHolidayForAnyYear(iso);
+      const isWinVac = (calMonth === 11 && day >= 25);
+      const isSumVac = (calMonth === 5);
+      if (hcHol || isWinVac) cls = 'holiday';
+      else if (dow === 0) cls = 'sunday';
+      else if (dow === 6) cls = 'sat2';
+      else if (isSumVac) cls = 'holiday';
+      if (hcHol) monthHolidays.push({ iso, label: hcHol });
+      else if (isWinVac && day === 25) monthHolidays.push({ iso, label: 'शीतकालीन अवकाश (25–31 दिसंबर — इलाहाबाद हाईकोर्ट)' });
+    } else {
+      const isSat2 = (dow === 6 && day >= 8 && day <= 14), dynH = getDynamicGazettedHolidayForAnyYear(iso), hasGaz = Boolean(dynH || localHolidays[iso]);
+      cls = hasGaz ? 'holiday' : (dow === 0 ? 'sunday' : (isSat2 ? 'sat2' : ''));
+      if (hasGaz || isSat2) monthHolidays.push({ iso, label: localHolidays[iso] ? `स्थानीय अवकाश (DJ मुज़फ्फरनगर): ${localHolidays[iso]}` : (dynH || 'द्वितीय शनिवार (Second Saturday)') });
+    }
     if (iso === today) cls += ' today-cell'; if (iso === selectedCalIso) cls += ' selected-cell';
-    if (hasGaz || isSat2) monthHolidays.push({ iso, label: localHolidays[iso] ? `स्थानीय अवकाश (DJ मुज़फ्फरनगर): ${localHolidays[iso]}` : (dynH || 'द्वितीय शनिवार (Second Saturday)') });
     html += `<div class="cal-cell ${cls}" onclick="selectCalDay('${iso}')">${day}${caseDatesSet.has(iso) ? '<span class="cal-dot"></span>' : ''}</div>`;
   }
   grid.innerHTML = html;
   const prefix = `${calYear}-${String(calMonth + 1).padStart(2, '0')}`;
   selectCalDay(selectedCalIso.startsWith(prefix) ? selectedCalIso : `${prefix}-01`, false);
   const hdrEl = document.getElementById('calMonthHolHeading');
-  if (hdrEl) hdrEl.textContent = `${FULL_MONTHS[calMonth]} ${calYear} — मुज़फ्फरनगर सत्र न्यायालय अवकाश`;
-  let mHtml = calMonth === 5 ? `<div class="alert-box alert-violet"><b>जून ग्रीष्मावकाश (${calYear}):</b> दीवानी न्यायालय बंद; फौजदारी / सत्र न्यायालय सामान्य रूप से खुले रहेंगे।</div>` : '';
-  mHtml += monthHolidays.length ? monthHolidays.map(h => `<div style="padding:8px 0; border-bottom:1px dashed var(--border); font-size:0.89rem;"><b>${niceDate(h.iso)}</b> — ${escapeHtml(h.label)}</div>`).join('') : '<p class="sub-note">इस माह केवल रविवार अवकाश हैं।</p>';
+  if (hdrEl) hdrEl.textContent = isAhc ? `${FULL_MONTHS[calMonth]} ${calYear} — इलाहाबाद हाईकोर्ट अवकाश` : `${FULL_MONTHS[calMonth]} ${calYear} — मुज़फ्फरनगर सत्र न्यायालय अवकाश`;
+  let mHtml = '';
+  if (calMonth === 5) {
+    mHtml += isAhc
+      ? `<div class="alert-box alert-violet"><b>इलाहाबाद हाईकोर्ट ग्रीष्मावकाश (जून ${calYear}):</b> संपूर्ण जून माह ग्रीष्मावकाश रहता है (केवल अत्यावश्यक मामलों हेतु Vacation Bench बैठती है)।</div>`
+      : `<div class="alert-box alert-violet"><b>जून ग्रीष्मावकाश (${calYear}):</b> दीवानी न्यायालय बंद; फौजदारी / सत्र न्यायालय सामान्य रूप से खुले रहेंगे।</div>`;
+  }
+  mHtml += monthHolidays.length
+    ? monthHolidays.map(h => `<div style="padding:8px 0; border-bottom:1px dashed var(--border); font-size:0.89rem;"><b>${niceDate(h.iso)}</b> — ${escapeHtml(h.label)}</div>`).join('')
+    : (isAhc ? '<p class="sub-note">इस माह केवल सभी शनिवार एवं रविवार अवकाश हैं।</p>' : '<p class="sub-note">इस माह केवल रविवार अवकाश हैं।</p>');
   document.getElementById('calMonthHolidayList').innerHTML = mHtml;
 }
 function selectCalDay(iso, rerender = true) {
   selectedCalIso = iso; if (rerender) render2027Calendar();
-  const info = getHolidayInfo(iso);
+  const isAhc = (activeCalendarCourt === 'ahc');
+  const info = getCourtHolidayInfoByMode(iso, activeCalendarCourt);
   const matched = getCasesListedOnAnyDate(iso);
   const caseListHtml = matched.length
     ? `<div style="margin-top:6px;"><b>इस तिथि पर नियत मुकदमे (${matched.length}):</b><br>`
       + matched.slice(0, 12).map(m => `• <b>${escapeHtml(m.caseObj.title)}</b> ${m.statusKind === 'updated' ? `<span style="color:var(--ok);">(अपडेटेड → ${niceDate(m.movedToDate)})</span>` : (m.statusKind === 'disposed' ? '<span>(निस्तारित)</span>' : '<span>(नियत)</span>')}`).join('<br>')
       + `<div style="margin-top:8px;"><button type="button" class="btn btn-primary btn-sm" onclick="openDateWiseCauseList('${iso}')">📋 ${niceDate(iso)} की पूरी पेशी सूची खोलें</button></div></div>`
     : '<br>इस तिथि पर कोई पेशी दर्ज नहीं।';
+  const courtLbl = isAhc ? 'इलाहाबाद उच्च न्यायालय' : 'सत्र न्यायालय मुज़फ्फरनगर';
   document.getElementById('calSelectedDayInfo').innerHTML = (info && info.isHoliday)
-    ? `<div class="alert-box alert-red" style="margin-bottom:0;"><b>सत्र न्यायालय मुज़फ्फरनगर अवकाश — ${niceDate(iso)}</b><br>${escapeHtml(info.reason)}${matched.length ? caseListHtml : ''}</div>`
-    : `<div class="alert-box alert-green" style="margin-bottom:0;"><b>न्यायालय कार्यदिवस — ${niceDate(iso)}</b>${info && info.summerCivilNote ? '<br>' + escapeHtml(info.summerCivilNote) : ''}${caseListHtml}</div>`;
+    ? `<div class="alert-box alert-red" style="margin-bottom:0;"><b>${courtLbl} अवकाश — ${niceDate(iso)}</b><br>${escapeHtml(info.reason)}${matched.length ? caseListHtml : ''}</div>`
+    : `<div class="alert-box alert-green" style="margin-bottom:0;"><b>${courtLbl} कार्यदिवस — ${niceDate(iso)}</b>${info && info.summerCivilNote ? '<br>' + escapeHtml(info.summerCivilNote) : ''}${caseListHtml}</div>`;
 }
 function openLocalHolidayModal() { document.getElementById('locHolDate').value = selectedCalIso || todayStr(0); document.getElementById('locHolName').value = ''; openModal('localHolidayModal'); }
 function saveLocalHoliday() { const dt = document.getElementById('locHolDate').value, nm = document.getElementById('locHolName').value.trim(); if (!dt || !nm) { showToast('तिथि व अवकाश का नाम भरें।'); return; } localHolidays[dt] = nm; storeSet('asr_v5_local_holidays', localHolidays); closeModal('localHolidayModal'); render2027Calendar(); renderDashboard(); autoSyncToCloud(); showToast('✔ स्थानीय अवकाश मुज़फ्फरनगर कैलेंडर में जुड़ गया!'); }
@@ -9166,7 +9346,7 @@ function renderChatHistory() {
   if (!box) return;
   if (!Array.isArray(chatHistory)) chatHistory = [];
   if (!chatHistory.length) {
-    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior AI v95</b> तैयार है।<br><br>आप किसी भी क्लाइंट, केस या कानून के बारे में सीधे बोलकर (🎙 माइक दबाएँ) या लिखकर पूछें:<br>• <i>"अनुज के कितने मुकदमे हैं, कौन-कौन सी तारीख लगी है और कितना पैसा आया?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
+    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior AI v96</b> तैयार है।<br><br>आप किसी भी क्लाइंट, केस या कानून के बारे में सीधे बोलकर (🎙 माइक दबाएँ) या लिखकर पूछें:<br>• <i>"अनुज के कितने मुकदमे हैं, कौन-कौन सी तारीख लगी है और कितना पैसा आया?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
     box.scrollTop = 0;
     return;
   }
@@ -9345,7 +9525,7 @@ async function sendChat(audioPart = null, displayLabel = null) {
     const _notFoundNote = (!_smartOffline && _entLeft.length && /(मुकदमे|मुकदमा|केस|डेट|तारीख|पैसा|पैसे|फीस|हिसाब|case|date|money|fee)/i.test(userText))
       ? `<b>🔍 डायरी में "${escapeHtml(_entLeft.join(' '))}" नाम से कोई मुकदमा या खाता प्रविष्टि दर्ज नहीं मिली।</b><br><small style="color:var(--muted);">कृपया नाम की स्पेलिंग जाँचें या पहले डायरी में मुकदमा दर्ज करें। क्लाउड AI के लिए ऊपर 🔑 API Keys जोड़ें।</small>`
       : '';
-    const helpHtml = _smartOffline || _notFoundNote || `<b>✦ ASR Smart Junior v95 (ऑफलाइन चैंबर इंजन):</b><br>आप सीधे ये कुछ भी पूछ या करवा सकते हैं:<br>• <b>डायरी/तारीख:</b> "अधूरी फाइलें दिखाओ", "नए परामर्श लीड", "जीते/डिस्पोज़ केस", "पिछले 7 दिन के केस"<br>• <b>कानूनी रणनीति:</b> "जिरह रणनीति", "जमानत आधार 480/482/483 BNSS", "173(4) BNSS ड्राफ्ट", "138 चेक बाउंस", "डिफ़ॉल्ट बेल 187 BNSS", "63(4) BSA इलेक्ट्रॉनिक साक्ष्य", "UP राजस्व धारा 24/34/116"<br>• <b>तुरंत कार्य:</b> "रामलाल में अगली तारीख 18 कर दो", "रामलाल की हाजिरी माफी लिखो", "5 कच्चा बीघा में कितने हेक्टेयर"<br><br><small style="color:var(--muted);">असीमित Cloud सुपर-AI हेतु Settings → Admin Vault में Google/Groq/OpenRouter Key जोड़ें।</small>`;
+    const helpHtml = _smartOffline || _notFoundNote || `<b>✦ ASR Smart Junior v96 (ऑफलाइन चैंबर इंजन):</b><br>आप सीधे ये कुछ भी पूछ या करवा सकते हैं:<br>• <b>डायरी/तारीख:</b> "अधूरी फाइलें दिखाओ", "नए परामर्श लीड", "जीते/डिस्पोज़ केस", "पिछले 7 दिन के केस"<br>• <b>कानूनी रणनीति:</b> "जिरह रणनीति", "जमानत आधार 480/482/483 BNSS", "173(4) BNSS ड्राफ्ट", "138 चेक बाउंस", "डिफ़ॉल्ट बेल 187 BNSS", "63(4) BSA इलेक्ट्रॉनिक साक्ष्य", "UP राजस्व धारा 24/34/116"<br>• <b>तुरंत कार्य:</b> "रामलाल में अगली तारीख 18 कर दो", "रामलाल की हाजिरी माफी लिखो", "5 कच्चा बीघा में कितने हेक्टेयर"<br><br><small style="color:var(--muted);">असीमित Cloud सुपर-AI हेतु Settings → Admin Vault में Google/Groq/OpenRouter Key जोड़ें।</small>`;
     chatHistory.push({ role: 'bot', html: helpHtml, plain: 'Local Chamber AI Help' });
     storeSet('sarthi_v3_chat', chatHistory);
     renderChatHistory();
@@ -9393,7 +9573,7 @@ async function sendChat(audioPart = null, displayLabel = null) {
     return `[${iso}] TotalIn:₹${mb.totalIn} Out:₹${mb.cbOutSum} | ${dItems}`;
   }).join('\n') || 'None';
 
-  const sysText = `You are "ASR Smart Junior PRO v95" — an ELITE, ULTRA-SHARP Senior Supreme Court, Allahabad High Court & Uttar Pradesh Trial Court Legal Strategist + Chamber Command AI exclusively serving ${getActiveAdvName()} (${getActiveFirmEn()}, ${getActiveChamberAddrEn()}). You deliver razor-sharp, courtroom-ready, zero-fluff answers with exact BNS/BNSS/BSA + IPC/CrPC/IEA sections, exact UP Revenue Code 2006 / MACT / 138 NI Act / 144 BNSS calculations, and 100% accurate case/date/fee figures from the chamber ledger below.
+  const sysText = `You are "ASR Smart Junior PRO v96" — an ELITE, ULTRA-SHARP Senior Supreme Court, Allahabad High Court & Uttar Pradesh Trial Court Legal Strategist + Chamber Command AI exclusively serving ${getActiveAdvName()} (${getActiveFirmEn()}, ${getActiveChamberAddrEn()}). You deliver razor-sharp, courtroom-ready, zero-fluff answers with exact BNS/BNSS/BSA + IPC/CrPC/IEA sections, exact UP Revenue Code 2006 / MACT / 138 NI Act / 144 BNSS calculations, and 100% accurate case/date/fee figures from the chamber ledger below.
 SUPER-INTELLIGENCE STANDARDS:
 • Think like a top 0.1% veteran trial & appellate Senior Advocate — NEVER give vague, generic, textbook or weak answers!
 • For cross-examination queries: provide razor-sharp leading questions exposing FIR delay, Sec. 180 BNSS / 161 CrPC contradictions u/s 148 BSA, medical-ocular mismatch, site plan defects, independent witness absence & Sec. 63(4) BSA electronic defects.
@@ -9986,8 +10166,8 @@ function buildMasterCompleteBackupObject() {
   const nowIso = new Date().toISOString();
   const safeSettings = { ...settings };
   return {
-    version: 95,
-    appVersion: 95,
+    version: 96,
+    appVersion: 96,
     chamber: getActiveFirmEn(),
     advocate: getActiveAdvName(),
     exportedAt: nowIso,
@@ -10217,7 +10397,8 @@ function requireMasterOwnerOnly(silent = false) {
 // Allowed for BOTH Master Principal AND Independent Chamber Owners (to manage their OWN Juniors / Munshis!)
 function canManageChamberAssociates(silent = false) {
   if (!isAssociateMode()) return true;
-  if (!silent) showToast('नए लाइसेंस / सहयोगी प्रबंधन केवल मुख्य मालिक (Master Owner) के लिए सुरक्षित है।');
+  if (isIndependentChamber() && !assocSession.revoked) return true; // Independent Chamber can ONLY manage their OWN Juniors (mode strictly locked to 'shared'!)
+  if (!silent) showToast('सहयोगी / जूनियर प्रबंधन केवल चैंबर मालिक अधिवक्ता के लिए उपलब्ध है।');
   return false;
 }
 
@@ -10264,6 +10445,10 @@ function getAssocTrialInfo(a) {
 }
 
 function setAssocLicenseType(licType) {
+  if (editingAssocMode === 'independent' && editingIndepPlanTier === 'supreme499' && licType === 'trial30') {
+    showToast('सुप्रीम ₹499 प्लान में 30-दिन डेमो लागू नहीं है (सीधा पूर्ण लाइसेंस)।');
+    licType = 'unlimited';
+  }
   editingAssocLicenseType = (licType === 'unlimited') ? 'unlimited' : 'trial30';
   document.getElementById('aeLicTrial30Btn')?.classList.toggle('active', editingAssocLicenseType === 'trial30');
   document.getElementById('aeLicUnlimitedBtn')?.classList.toggle('active', editingAssocLicenseType === 'unlimited');
@@ -10361,8 +10546,10 @@ function renderAssociateManagerList() {
 
     let detailLine = '', badgesHtml = '';
     if (isIndep) {
-      detailLine = `🏛️ <b>स्वतंत्र चैंबर मालिक (Full Power)</b> • 100% गुप्त डेटा${a.lastSeenAt ? ' • सक्रिय: ' + fmtShortStamp(a.lastSeenAt) : ''}`;
-      badgesHtml = `<div class="assoc-perm-badge-grid"><span class="indep-badge">🏛️ Full Power</span>${trialBadge}<span class="perm-chip-yes">🔒 100% Private</span></div>`;
+      const tMap = { free: '🆓 निशुल्क बेसिक (₹0)', pro299: '⚡ प्रो चैंबर (₹299)', supreme499: '👑 सुप्रीम ड्राफ्टिंग (₹499)' };
+      const tierLbl = tMap[a.planTier] || '🏛️ स्वतंत्र चैंबर';
+      detailLine = `🏛️ <b>${tierLbl}</b> • 100% गुप्त डेटा${a.lastSeenAt ? ' • सक्रिय: ' + fmtShortStamp(a.lastSeenAt) : ''}`;
+      badgesHtml = `<div class="assoc-perm-badge-grid"><span class="indep-badge">${tierLbl}</span>${trialBadge}<span class="perm-chip-yes">🔒 100% Private</span></div>`;
     } else {
       detailLine = `🤝 मेरे चैंबर का सहयोगी • ${viewOn}/12 देखना • ${actOn}/14 कार्य${a.lastSeenAt ? ' • ऑनलाइन: ' + fmtShortStamp(a.lastSeenAt) : ''}`;
       const topAllowed = ASSOC_PERMS_DEF.filter(p => a.perms && a.perms[p.key]).slice(0, 4).map(p => `<span class="perm-chip-yes">✔ ${escapeHtml(p.label.split('(')[0].trim())}</span>`).join('');
@@ -10395,14 +10582,100 @@ function renderAssociateManagerList() {
   }).join('');
 }
 
+let editingIndepPlanTier = 'pro299'; // 'free' | 'pro299' | 'supreme499'
+
+const INDEP_PLAN_PRESETS = {
+  free: {
+    view_dashboard: true, view_cases: true, view_client_phones: true,
+    view_fees: true, view_expenses: true, view_cashbook: true,
+    view_stats: false, view_analytics: false, view_messages: false,
+    view_library: true, view_directory: false, view_files_notes: false,
+    act_update_date: true, act_add_case: true, act_edit_case: true, act_delete_case: true,
+    act_share_portal: false, act_manage_portfolio: false,
+    act_add_fee: true, act_edit_fee: true, act_manage_expense: true, act_manage_cashbook: true,
+    act_send_notice: false, act_manage_witness: false, act_manage_files: false, act_use_ai: false,
+    act_peshi_parchi: true,
+    mod_civil_studio: false, mod_revenue_studio: false, mod_haziri_sthagan: false,
+    mod_65b_63: false, mod_birth_cert: false, mod_calc_ni138: false,
+    mod_calc_upland: false, mod_calc_mact: false, mod_calc_maint144: false,
+    mod_arrear_tracker: false, mod_inheritance: false, mod_appeal_lim: false,
+    mod_practice_suite: false, mod_overrule_hub: false, mod_stamp_studio: false, mod_family_court: false
+  },
+  pro299: {
+    view_dashboard: true, view_cases: true, view_client_phones: true,
+    view_fees: true, view_expenses: true, view_cashbook: true,
+    view_stats: true, view_analytics: true, view_messages: true,
+    view_library: true, view_directory: true, view_files_notes: true,
+    act_update_date: true, act_add_case: true, act_edit_case: true, act_delete_case: true,
+    act_share_portal: true, act_manage_portfolio: true,
+    act_add_fee: true, act_edit_fee: true, act_manage_expense: true, act_manage_cashbook: true,
+    act_send_notice: true, act_manage_witness: true, act_manage_files: true, act_use_ai: true,
+    act_peshi_parchi: true,
+    mod_civil_studio: false, mod_revenue_studio: false, mod_haziri_sthagan: false,
+    mod_65b_63: false, mod_birth_cert: false, mod_calc_ni138: false,
+    mod_calc_upland: false, mod_calc_mact: false, mod_calc_maint144: false,
+    mod_arrear_tracker: false, mod_inheritance: false, mod_appeal_lim: false,
+    mod_practice_suite: false, mod_overrule_hub: false, mod_stamp_studio: true, mod_family_court: false
+  },
+  supreme499: makeBlankPerms(true)
+};
+
+function selectIndepPlanTier(tierKey, preserveExistingPerms = false) {
+  hapticTap(9);
+  editingIndepPlanTier = ['free', 'pro299', 'supreme499'].includes(tierKey) ? tierKey : 'pro299';
+  document.getElementById('aeTierFreeBtn')?.classList.toggle('active', editingIndepPlanTier === 'free');
+  document.getElementById('aeTierPro299Btn')?.classList.toggle('active', editingIndepPlanTier === 'pro299');
+  document.getElementById('aeTierSup499Btn')?.classList.toggle('active', editingIndepPlanTier === 'supreme499');
+
+  const trialBtn = document.getElementById('aeLicTrial30Btn');
+  const infoBox = document.getElementById('aeIndependentInfoBox');
+
+  if (editingIndepPlanTier === 'supreme499') {
+    if (trialBtn) trialBtn.classList.add('is-locked-disabled');
+    setAssocLicenseType('unlimited');
+    if (infoBox) {
+      infoBox.className = 'alert-box alert-violet';
+      infoBox.innerHTML = '<b>👑 सुप्रीम ड्राफ्टिंग प्लान (₹499 — सीधा पूर्ण लाइसेंस, डेमो लागू नहीं):</b><br>• सभी <b>68 सुविधाएँ</b> (दीवानी 25 वाद, राजस्व 22 वाद, परिवार न्यायालय 16 वाद + Rajnesh, हाजिरी माफी PDF, 65B/63(4), 138 NI Act, MACT, रकबा/प्लॉट/हिस्सा व 11-क्षेत्र प्रैक्टिस सूट) 1 क्लिक में चालू!<br>• <b>आपका डेटा 0% दिखेगा</b> • आपका रिमोट Kill-Switch हमेशा रहेगा।';
+    }
+  } else if (editingIndepPlanTier === 'free') {
+    if (trialBtn) trialBtn.classList.remove('is-locked-disabled');
+    setAssocLicenseType('unlimited');
+    if (infoBox) {
+      infoBox.className = 'alert-box alert-green';
+      infoBox.innerHTML = '<b>🆓 निशुल्क बेसिक प्लान (₹0 — आजीवन मुफ़्त):</b><br>• आज की पेशी, 7-दिन सूची, तिथि-वार डायरी, 2:00 PM छूटी तारीख़ अलर्ट, रिमाइंडर घंटी, फीस/खर्चा/कैशबुक, <b>8K सिंगल पेशी पर्ची</b>, 18 Bare Acts, 2026–27 कैलेंडर व थीम/फ़ॉन्ट स्वतः चुने गए हैं।<br>• क्लाइंट पोर्टल, बैच पर्ची, AI, OCR व सभी 15 ड्राफ्टिंग स्टूडियो स्वतः बंद रहेंगे।';
+    }
+  } else {
+    if (trialBtn) trialBtn.classList.remove('is-locked-disabled');
+    setAssocLicenseType('trial30');
+    if (infoBox) {
+      infoBox.className = 'alert-box alert-blue';
+      infoBox.innerHTML = '<b>⚡ प्रो चैंबर प्लान (₹299 — 30 दिन का निशुल्क डेमो उपलब्ध):</b><br>• बेसिक की सभी सुविधाएँ + <b>लाइव क्लाइंट पोर्टल ऐप, बैच पेशी पर्ची, क्लाइंट स्टैटिस्टिक्स, CA खाता-ग्राफ़, UPI QR रसीद, Bulk OCR, AI Smart Junior, TRUE COPY स्टाम्प व Google Drive बैकअप</b> स्वतः चुने गए हैं।<br>• 14 सुप्रीम ड्राफ्टिंग व कैलकुलेटर स्टूडियो स्वतः बंद रहेंगे (जिन्हें आप ₹499 पर अपग्रेड होने पर 1 क्लिक में खोल सकते हैं)।';
+    }
+  }
+
+  if (!preserveExistingPerms) {
+    const pSet = editingIndepPlanTier === 'supreme499'
+      ? makeBlankPerms(true)
+      : { ...makeBlankPerms(false), ...(INDEP_PLAN_PRESETS[editingIndepPlanTier] || {}) };
+    renderAssocPermsCheckboxes(pSet);
+  }
+}
+
 function setAssocEditorMode(mode) {
-  editingAssocMode = (mode === 'shared') ? 'shared' : 'independent';
+  if (isIndependentChamber()) mode = 'shared';
+  editingAssocMode = (mode === 'independent') ? 'independent' : 'shared';
   document.getElementById('aeModeIndepBtn')?.classList.toggle('active', editingAssocMode === 'independent');
   document.getElementById('aeModeSharedBtn')?.classList.toggle('active', editingAssocMode === 'shared');
-  const infoBox = document.getElementById('aeIndependentInfoBox');
+  const tierWrap = document.getElementById('aeIndepTierTabsWrap');
   const permsWrap = document.getElementById('aeSharedPermsWrap');
-  if (infoBox) infoBox.style.display = editingAssocMode === 'independent' ? 'block' : 'none';
+  const trialBtn = document.getElementById('aeLicTrial30Btn');
+  if (tierWrap) tierWrap.style.display = (editingAssocMode === 'independent' && !isIndependentChamber()) ? 'block' : 'none';
   if (permsWrap) permsWrap.style.display = 'block';
+  if (editingAssocMode === 'independent' && !isIndependentChamber()) {
+    selectIndepPlanTier(editingIndepPlanTier || 'pro299', false);
+  } else {
+    if (trialBtn) trialBtn.classList.remove('is-locked-disabled');
+  }
 }
 
 function openAssociateEditorModal(assocId) {
@@ -10426,12 +10699,18 @@ function openAssociateEditorModal(assocId) {
   const modeWrap = document.getElementById('aeModeSelectorWrap');
   if (modeWrap) modeWrap.style.display = isIndependentChamber() ? 'none' : 'block';
   const curMode = isIndependentChamber() ? 'shared' : (existing ? (existing.mode || 'shared') : 'shared');
+  editingIndepPlanTier = (existing && existing.planTier) ? existing.planTier : 'pro299';
   setAssocEditorMode(curMode);
+  if (curMode === 'independent' && !isIndependentChamber()) {
+    selectIndepPlanTier(editingIndepPlanTier, Boolean(existing));
+  }
   if (isIndependentChamber()) {
-    document.getElementById('assocEditorHeading').textContent = existing ? `जूनियर / मुंशी संपादित करें — ${existing.name}` : `नया जूनियर / मुंशी जोड़ें (#${associates.length + 1})`;
+    document.getElementById('assocEditorHeading').textContent = existing ? `जूनियर / मुंशी संपादित करें — ${existing.name}` : `अपने चैंबर का नया जूनियर / मुंशी जोड़ें (#${associates.length + 1})`;
   }
 
-  const curLic = existing ? (existing.licenseType || (existing.expiresAt ? 'trial30' : 'unlimited')) : 'trial30';
+  const curLic = (curMode === 'independent' && editingIndepPlanTier === 'supreme499')
+    ? 'unlimited'
+    : (existing ? (existing.licenseType || (existing.expiresAt ? 'trial30' : 'unlimited')) : (curMode === 'independent' && editingIndepPlanTier === 'free' ? 'unlimited' : 'trial30'));
   setAssocLicenseType(curLic);
   if (existing && existing.expiresAt && curLic === 'trial30') {
     const ti = getAssocTrialInfo(existing);
@@ -10439,7 +10718,9 @@ function openAssociateEditorModal(assocId) {
     if (noteEl) noteEl.innerHTML = `वर्तमान ट्रायल स्थिति: <b>${escapeHtml(ti.expText)}</b> (सेव करने पर सुरक्षित रहेगा; आगे बढ़ाने के लिए सूची में "+30 दिन" दबाएँ)।`;
   }
 
-  const curPerms = existing ? ((existing.perms && Object.keys(existing.perms).length) ? { ...makeBlankPerms(false), ...existing.perms } : makeBlankPerms(existing.mode === 'independent')) : (curMode === 'independent' ? makeBlankPerms(true) : { ...makeBlankPerms(false), ...ASSOC_PRESETS.clerk });
+  const curPerms = existing
+    ? ((existing.perms && Object.keys(existing.perms).length) ? { ...makeBlankPerms(false), ...existing.perms } : makeBlankPerms(existing.mode === 'independent'))
+    : (curMode === 'independent' ? { ...makeBlankPerms(false), ...(INDEP_PLAN_PRESETS[editingIndepPlanTier] || makeBlankPerms(true)) } : { ...makeBlankPerms(false), ...ASSOC_PRESETS.clerk, act_peshi_parchi: true });
   renderAssocPermsCheckboxes(curPerms);
   openModal('assocEditorModal');
 }
@@ -10521,6 +10802,7 @@ async function saveAssociateFromEditor() {
   if (assoc) {
     assoc.name = name;
     assoc.mode = mode;
+    assoc.planTier = (mode === 'independent') ? editingIndepPlanTier : '';
     assoc.designation = designation;
     assoc.phone = phone;
     assoc.pin = pin;
@@ -10538,6 +10820,7 @@ async function saveAssociateFromEditor() {
       id: 'assoc_' + Date.now() + '_' + randomHex(4),
       name,
       mode,
+      planTier: (mode === 'independent') ? editingIndepPlanTier : '',
       licenseType,
       trialStartAt: nowIso,
       expiresAt: licenseType === 'unlimited' ? '' : default30Exp,
@@ -10771,13 +11054,13 @@ async function buildAssociateInviteUrlAsync(assoc) {
     const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
     const rParam = assoc.latestSha ? `&r=${encodeURIComponent(assoc.latestSha)}` : '';
     return {
-      url: `${base}?v=95&a=${encodeURIComponent(assoc.gistId)}${uParam}${rParam}&c=${encodeURIComponent(assoc.channelId)}#k=${encodeURIComponent(assoc.encKey)}`,
+      url: `${base}?v=96&a=${encodeURIComponent(assoc.gistId)}${uParam}${rParam}&c=${encodeURIComponent(assoc.channelId)}#k=${encodeURIComponent(assoc.encKey)}`,
       kind: 'cloud'
     };
   }
   const tinyM = packTinyAssocMeta(assoc);
   return {
-    url: `${base}?v=95&i=1&c=${encodeURIComponent(assoc.channelId)}#k=${encodeURIComponent(assoc.encKey)}&m=${tinyM}`,
+    url: `${base}?v=96&i=1&c=${encodeURIComponent(assoc.channelId)}#k=${encodeURIComponent(assoc.encKey)}&m=${tinyM}`,
     kind: 'instant'
   };
 }
@@ -11001,11 +11284,11 @@ function buildAssociateFilteredPayload(assoc) {
       if (!p.view_files_notes) { delete clone.witnesses; clone.voiceNoteCount = 0; }
       if (p.act_share_portal && t.type === 'court') {
         if (t.clientGistId && t.channelId && t.encKey) {
-          clone.clientShareUrl = `${base}client.html?v=95&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+          clone.clientShareUrl = `${base}client.html?v=96&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
         }
         if (p.act_manage_portfolio && t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
           const pf = clientPortfolios[t.portfolioKey];
-          clone.portfolioShareUrl = `${base}client.html?v=95&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+          clone.portfolioShareUrl = `${base}client.html?v=96&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
         }
       }
       if (!p.view_messages && !p.act_send_notice && !p.act_share_portal) {
@@ -11705,14 +11988,14 @@ async function publishAssociateToCloud(assoc, createIfMissing = false) {
 }
 
 function scheduleSyncAllAssociates() {
-  if (isAssociateMode() || !associates.length) return;
+  if (isSharedAssociateMode() || !associates.length) return;
   if (!associates.some(a => a && a.active !== false && a.mode !== 'independent')) return;
   clearTimeout(_assocSyncTimer);
   _assocSyncTimer = setTimeout(() => { syncAllAssociatesNow(true); }, 1800);
 }
 
 async function syncAllAssociatesNow(silent = false) {
-  if (isAssociateMode()) return;
+  if (isSharedAssociateMode()) return;
   const targets = silent
     ? associates.filter(a => a && a.active !== false && a.mode !== 'independent')
     : associates.filter(a => a && a.active !== false);
@@ -12600,11 +12883,13 @@ function applyAssociateRBAC() {
     hideAssocGate();
   }
 
-  // 4. ALWAYS CLOSE ANY LICENSE-ISSUING MODALS IN ASSOCIATE/INDEPENDENT MODE!
-  ['associateManagerModal', 'assocEditorModal', 'assocShareModal'].forEach(mid => {
-    const mEl = document.getElementById(mid);
-    if (mEl && mEl.classList.contains('open')) mEl.classList.remove('open');
-  });
+  // 4. ALWAYS CLOSE MANAGER MODALS IN SHARED ASSOCIATE MODE (Independent Chambers can only manage their OWN Juniors!)
+  if (!isIndep) {
+    ['associateManagerModal', 'assocEditorModal', 'assocShareModal'].forEach(mid => {
+      const mEl = document.getElementById(mid);
+      if (mEl && mEl.classList.contains('open')) mEl.classList.remove('open');
+    });
+  }
 
   // Update Sticky Header, Session Bar & Home Cockpit Identity Strip with Advocate's OWN Name!
   updateHeader();
@@ -12638,9 +12923,18 @@ function applyAssociateRBAC() {
         else if (!ch.hasAttribute('data-perm') && !ch.hasAttribute('data-perm-any')) ch.style.display = '';
       });
     }
+    const hMgrBtn = document.getElementById('homeAssocMgrBtn');
+    if (hMgrBtn) hMgrBtn.innerHTML = `👥 अपने जूनियर / मुंशी प्रबंधन <span id="assocCountBadge"></span>`;
+    const sCardH2 = document.querySelector('#principalAssocCard h2');
+    if (sCardH2) sCardH2.textContent = '👥 अपने चैंबर के जूनियर / मुंशी प्रबंधन';
+    const sCardP = document.querySelector('#principalAssocCard .sub-note');
+    if (sCardP) sCardP.innerHTML = 'केवल अपने चैंबर के <b>जूनियर अधिवक्ता / मुंशी</b> जोड़ें और उनके अधिकार व कार्य लाइव नियंत्रित करें। (नए स्वतंत्र लाइसेंस जारी करने की सुविधा केवल मुख्य लाइसेंस प्रदाता के पास है।)';
+    const mHdrH2 = document.querySelector('#associateManagerModal h2');
+    if (mHdrH2) mHdrH2.textContent = '👥 अपने चैंबर के जूनियर / मुंशी प्रबंधन';
     const stDesc = document.getElementById('homeStatsSubDesc');
-    if (stDesc) stDesc.textContent = 'केवल आपका चैंबर और आपके क्लाइंट्स — केस नाम, कार्य, तारीख व समय सहित';
+    if (stDesc) stDesc.textContent = 'केवल आपका चैंबर, आपके जूनियर/मुंशी और आपके क्लाइंट्स — केस नाम, कार्य, तारीख व समय सहित';
     const mrw = document.getElementById('assocMasterRescueWrap'); if (mrw) mrw.style.display = 'none';
+    updateAssocCountBadge();
     enforceCompleteInvisibleCustomization();
     updateAiBrainBadge();
     renderAssociateSelfCard();
@@ -12759,6 +13053,9 @@ async function applyAssociatePayload(payload, showUpdatedToast = false) {
     if (payload.aiGrant) saveSponsorAiGrantObj(payload.aiGrant);
     hydrateIndependentChamberLocalState(payload);
     connectAdvocateLiveInboxStream();
+    connectPrincipalAssociateStream();
+    setTimeout(() => { pollAllAssociateActions().catch(() => {}); }, 1600);
+    updateAssocCountBadge();
     updateAiBrainBadge();
   } else {
     if (!payload.isCompactLicenseOnly) {
@@ -14131,10 +14428,10 @@ function getLivePortalLinkForCase(t, autoOpenParchi = false) {
   const pFlag = autoOpenParchi ? '&parchi=1' : '';
   if (t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
     const pf = clientPortfolios[t.portfolioKey];
-    return `${base}client.html?v=95&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
+    return `${base}client.html?v=96&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
   }
   if (t.clientGistId && t.channelId && t.encKey) {
-    return `${base}client.html?v=95&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
+    return `${base}client.html?v=96&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
   }
   if (t.clientShareUrl) return t.clientShareUrl;
   return '';
@@ -14144,8 +14441,9 @@ function getParchiSentKey(caseId, dateIso, clientKey) {
   return `${caseId}_${dateIso}_${clientKey}`;
 }
 
+function hasPeshiParchiPerm() { return hasPerm('act_peshi_parchi') || hasPerm('act_share_portal'); }
 function openPeshiParchiModal(caseId) {
-  if (!requirePerm('act_share_portal')) return;
+  if (!hasPeshiParchiPerm()) { requirePerm('act_peshi_parchi'); return; }
   const t = tasks.find(x => x.id === Number(caseId)); if (!t) return;
   hapticTap(10);
   activePeshiParchiCaseId = t.id;
@@ -22442,7 +22740,7 @@ initV54LegalHubAndInstallUi = function() {
 // ============================================================================
 const VERIFIED_JUDGMENTS_DB = [["Asian Resurfacing of Road Agency Pvt. Ltd. v. CBI", "(2018) 16 SCC 299", "6 माह में स्टे (Stay) स्वतः समाप्त होना", "overruled", "2018 के फैसले में कहा गया था कि ट्रायल पर लगा अंतरिम स्टे 6 माह बाद अपने आप खत्म हो जाएगा।", "⛔ OVERRULED BY: High Court Bar Association, Allahabad v. State of U.P. (2024) 6 SCC 267 (5-Judge Constitution Bench SC) — अब कोई भी अंतरिम स्टे 6 माह बाद स्वतः समाप्त नहीं होता!", "High Court Bar Association Allahabad State of UP 2024 Asian Resurfacing overruled"], ["Shafhi Mohammad v. State of Himachal Pradesh", "(2018) 2 SCC 801", "65B इलेक्ट्रॉनिक साक्ष्य प्रमाण-पत्र छूट", "overruled", "2018 में 2-जज बेंच ने कहा था कि डिवाइस हाथ में न होने पर 65B(4) प्रमाण-पत्र से छूट मिल सकती है।", "⛔ OVERRULED BY: Arjun Panditrao Khotkar v. Kailash Kushanrao Gorantyal (2020) 7 SCC 1 (3-Judge SC) — द्वितीयक इलेक्ट्रॉनिक साक्ष्य के लिए 65B(4) / 63(4) BSA प्रमाण-पत्र पूर्णतः अनिवार्य है!", "Arjun Panditrao Khotkar Shafhi Mohammad overruled 65B"], ["Prakash v. Phulavati", "(2016) 2 SCC 36", "हिंदू उत्तराधिकार (पुत्री का पैतृक हिस्सा — पिता का 2005 में जीवित होना)", "overruled", "2016 में कहा गया था कि पुत्री को पैतृक संपत्ति में हिस्सा तभी मिलेगा जब पिता 09.09.2005 को जीवित हों।", "⛔ OVERRULED BY: Vineeta Sharma v. Rakesh Sharma (2020) 9 SCC 1 (3-Judge SC) — पुत्री को जन्म से ही कॉपार्सनरी अधिकार है, चाहे पिता 2005 से पहले ही स्वर्गवासी हो गए हों!", "Vineeta Sharma Rakesh Sharma 2020 Prakash Phulavati overruled"], ["S.R. Batra v. Taruna Batra", "(2007) 3 SCC 169", "घरेलू हिंसा (DV Act) — साझा गृहस्थी (Shared Household)", "overruled", "2007 में कहा गया था कि सास-ससुर के नाम वाले मकान को पत्नी \"Shared Household\" नहीं मान सकती।", "⛔ OVERRULED BY: Satish Chander Ahuja v. Sneha Ahuja (2021) 1 SCC 414 (3-Judge SC) — सास-ससुर का मकान जहाँ पत्नी विवाह के बाद रही हो, धारा 2(s) के तहत Shared Household हो सकता है!", "Satish Chander Ahuja Sneha Ahuja 2020 SR Batra overruled"], ["Sadanandan Bhadran v. Madhavan Sunil Kumar", "(1998) 6 SCC 514", "धारा 138 NI Act — चेक की पुनः प्रस्तुति (Re-presentation)", "overruled", "1998 में कहा गया था कि एक बार बाउंस पर नोटिस देने के बाद चेक दुबारा बैंक में लगाकर नया Cause of Action नहीं बन सकता।", "⛔ OVERRULED BY: MSR Leathers v. S. Palaniappan (2013) 1 SCC 177 (3-Judge SC) — चेक की 3 माह वैधता के भीतर जितनी बार चाहें बैंक में लगाकर नया 138 चक्र शुरू किया जा सकता है!", "MSR Leathers Palaniappan 2013 Sadanandan Bhadran overruled"], ["Dashrath Rupsingh Rathod v. State of Maharashtra", "(2014) 9 SCC 129", "धारा 138 NI Act — चेक बाउंस केस का क्षेत्रीय क्षेत्राधिकार", "overruled", "2014 में कहा गया था कि केस वहीं चलेगा जहाँ अभियुक्त (Drawer) का बैंक खाता है।", "⛔ SUPERSEDED BY STATUTE: NI (Amendment) Act, 2015 (Sec. 142(2)) — अब परिवाद वहीं चलेगा जहाँ परिवादी (Payee/Holder) का बैंक खाता स्थित है (Bridgestone India v. Inderpal Singh SC 2016)!", "Bridgestone India Inderpal Singh 142(2) Dashrath Rupsingh Rathod"], ["Mohan Lal v. State of Punjab", "(2018) 17 SCC 627", "NDPS Act — क्या सूचनादाता (Informant) स्वयं विवेचक (IO) हो सकता है?", "overruled", "2018 में कहा गया था कि यदि Informant स्वयं IO हो तो पूरा NDPS ट्रायल स्वतः दूषित होकर अभियुक्त बरी होगा।", "⛔ OVERRULED BY: Mukesh Singh v. State (Narcotic Branch of Delhi) (2020) 10 SCC 120 (5-Judge Constitution Bench SC) — केवल Informant के IO होने मात्र से ट्रायल स्वतः अमान्य नहीं होता; पक्षपात (Bias) साबित करना होगा!", "Mukesh Singh State 2020 Mohan Lal overruled NDPS"], ["E. Micheal Raj v. Intelligence Officer, NCB", "(2008) 5 SCC 161", "NDPS Act — केवल शुद्ध ड्रग मात्रा बनाम पूरा मिश्रण भार", "overruled", "2008 में कहा गया था कि NDPS में केवल शुद्ध मादक अंश (Pure Drug Content) का भार गिना जाएगा, मिलावट नहीं।", "⛔ OVERRULED BY: Hira Singh v. Union of India (2020) 20 SCC 272 (3-Judge SC) — अब पूरे मिश्रण (Neutral Substance सहित) का कुल भार Small/Commercial तय करने में गिना जाएगा!", "Hira Singh Union of India 2020 Micheal Raj overruled NDPS"], ["Kanhaiyalal v. Union of India / Raj Kumar Karwal", "(2008) 4 SCC 668", "NDPS धारा 67 के समक्ष संस्वीकृति (Confession to NCB Officer)", "overruled", "पूर्व में NCB अधिकारियों को पुलिस अधिकारी न मानकर धारा 67 के बयान को संस्वीकृति के रूप में ग्राह्य माना जाता था।", "⛔ OVERRULED BY: Tofan Singh v. State of Tamil Nadu (2021) 4 SCC 1 (3-Judge SC) — NDPS धारा 53 अधिकारी पुलिस अधिकारी हैं; धारा 67 में दिया गया संस्वीकृति बयान साक्ष्य में पूर्णतः अग्राह्य है!", "Tofan Singh State of Tamil Nadu 2020 Kanhaiyalal overruled"], ["Rajesh v. Rajbir Singh", "(2013) 9 SCC 54", "MACT — कंसोर्टियम ₹1 लाख व अंत्येष्टि ₹25,000", "overruled", "2013 में कंसोर्टियम ₹1,00,000 व अंत्येष्टि ₹25,000 तय किया गया था।", "⛔ OVERRULED BY: National Insurance Co. v. Pranay Sethi (2017) 16 SCC 680 (5-Judge Constitution Bench SC) — 2017 आधार ₹40,000 / ₹15,000 / ₹15,000 + हर 3 वर्ष में +10% वृद्धि लागू!", "National Insurance Pranay Sethi 2017 Rajesh Rajbir overruled"], ["Salauddin Abdulsamad Shaikh v. State of Maharashtra", "(1996) 1 SCC 667", "अग्रिम जमानत (438 CrPC / 482 BNSS) की सीमित अवधि", "overruled", "1996 में कहा गया था कि अग्रिम जमानत केवल सीमित अवधि तक रहनी चाहिए।", "⛔ OVERRULED BY: Sushila Aggarwal v. State (NCT of Delhi) (2020) 5 SCC 1 (5-Judge Constitution Bench SC) — अग्रिम जमानत सामान्यतः ट्रायल समाप्त होने तक जारी रह सकती है, स्वतः समयावधि सीमित नहीं!", "Sushila Aggarwal State NCT Delhi 2020 Salauddin overruled"], ["State (NCT of Delhi) v. Navjot Sandhu (Afsan Guru)", "(2005) 11 SCC 600", "इलेक्ट्रॉनिक साक्ष्य बिना 65B के धारा 63/65 में ग्राह्य", "overruled", "2005 में कहा गया था कि 65B के बिना भी इलेक्ट्रॉनिक साक्ष्य द्वितीयक साक्ष्य के रूप में पेश हो सकता है।", "⛔ OVERRULED BY: Anvar P.V. v. P.K. Basheer (2014) 10 SCC 473 एवं Arjun Panditrao Khotkar (2020) 7 SCC 1 — 65B एक पूर्ण संहिता (Complete Code) है!", "Anvar PV PK Basheer 2014 Navjot Sandhu overruled 65B"], ["Sowmithri Vishnu v. Union of India / Yusuf Abdul Aziz", "(1985) Supp SCC 137", "धारा 497 IPC — जारकर्म (Adultery) की संवैधानिकता", "overruled", "पूर्व निर्णयों में धारा 497 IPC (जारकर्म अपराध) को संवैधानिक ठहराया गया था।", "⛔ OVERRULED BY: Joseph Shine v. Union of India (2019) 3 SCC 39 (5-Judge Constitution Bench SC) — धारा 497 असंवैधानिक घोषित और BNS 2023 से पूर्णतः समाप्त!", "Joseph Shine Union of India 2018 497 IPC overruled"], ["Suresh Kumar Koushal v. Naz Foundation", "(2014) 1 SCC 1", "धारा 377 IPC — वयस्कों के सहमति से संबंध", "overruled", "2013 में धारा 377 IPC की संवैधानिकता बरकरार रखी गई थी।", "⛔ OVERRULED BY: Navtej Singh Johar v. Union of India (2018) 10 SCC 1 (5-Judge SC) — वयस्कों के निजी सहमति संबंध अपराध नहीं; BNS 2023 में 377 पूर्णतः निरस्त।", "Navtej Singh Johar Union of India 2018 377 overruled"], ["M.P. Sharma (1954) & Kharak Singh (1963)", "AIR 1954 SC 300", "निजता का मौलिक अधिकार (Right to Privacy)", "overruled", "पूर्व में निजता को अनुच्छेद 21 के तहत मौलिक अधिकार नहीं माना गया था।", "⛔ OVERRULED BY: Justice K.S. Puttaswamy v. Union of India (2017) 10 SCC 1 (9-Judge Constitution Bench SC) — निजता अनुच्छेद 21 का मूल मौलिक अधिकार है।", "KS Puttaswamy Union of India 2017 privacy 9 judge"], ["A.R. Antulay / P. Ramachandra Rao (Trial Delay)", "(2002) 4 SCC 578", "आपराधिक ट्रायल स्वतः बंद होने की समय-सीमा (Common Cause)", "good", "Common Cause (1996) व Raj Deo Sharma (1998) में ट्रायल स्वतः बंद करने के निर्देश को 7-जज पीठ ने निरस्त किया।", "✅ GOOD LAW (7-Judge Constitution Bench): P. Ramachandra Rao v. State of Karnataka (2002) आज भी मान्य है — न्यायालय स्वतः समय-सीमा तय कर ट्रायल बंद नहीं कर सकती।", "P Ramachandra Rao State of Karnataka 2002 7 judge"], ["Lalita Kumari v. Govt. of U.P.", "(2014) 2 SCC 1", "संज्ञेय अपराध में अनिवार्य FIR पंजीकरण (154 CrPC / 173 BNSS)", "modified", "5-जज संविधान पीठ ने संज्ञेय अपराध की सूचना पर अनिवार्य FIR का नियम दिया व सीमित श्रेणियों में 7-15 दिन प्रारंभिक जाँच की अनुमति दी।", "⚠ GOOD LAW — NOW READ WITH Sec. 173(3) BNSS 2023: 1 जुलाई 2024 से 3–7 वर्ष सज़ा वाले अपराधों में DSP अनुमति से 14 दिन की वैधानिक प्रारंभिक जाँच (Preliminary Enquiry) संहिताबद्ध है।", "Lalita Kumari Government of UP 2014 mandatory FIR"], ["Arnesh Kumar v. State of Bihar", "(2014) 8 SCC 273", "7 वर्ष तक सज़ा में बिना 41A / 35(3) BNSS नोटिस गिरफ्तारी वर्जित", "good", "498A सहित 7 वर्ष तक सज़ा वाले हर अपराध में गिरफ्तारी से पहले 41A CrPC / 35(3) BNSS नोटिस व चेकलिस्ट अनिवार्य।", "✅ GOOD LAW (पुनः पुष्ट): Satender Kumar Antil (2022) व Md. Asfak Alam (2023) में सुप्रीम कोर्ट ने Arnesh Kumar का कठोर अनुपालन अनिवार्य दोहराया है।", "Arnesh Kumar State of Bihar 2014 41A arrest"], ["Satender Kumar Antil v. CBI", "(2022) 10 SCC 51", "चार्जशीट के बाद समन पर जमानत व अनावश्यक गिरफ्तारी पर रोक", "good", "विवेचना में सहयोग करने वाले बिना-गिरफ्तार अभियुक्त को चार्जशीट के बाद जेल भेजने से रोकने के व्यापक दिशा-निर्देश।", "✅ GOOD LAW: वर्तमान में ट्रायल कोर्ट व हाईकोर्ट में जमानत का सबसे शक्तिशाली व सक्रिय बाध्यकारी निर्णय।", "Satender Kumar Antil CBI 2022 bail guidelines"], ["Arjun Panditrao Khotkar v. Kailash Kushanrao Gorantyal", "(2020) 7 SCC 1", "धारा 65B(4) IEA / 63(4) BSA इलेक्ट्रॉनिक साक्ष्य प्रमाण-पत्र", "good", "3-जज पीठ ने द्वितीयक इलेक्ट्रॉनिक साक्ष्य के लिए प्रमाण-पत्र को अनिवार्य ठहराया व मूल डिवाइस पेश होने पर छूट स्पष्ट की।", "✅ GOOD LAW: आज भी पूर्णतः मान्य और BSA 2023 की धारा 63(4) व अनुसूची में संहिताबद्ध।", "Arjun Panditrao Khotkar 2020 7 SCC 1"], ["National Insurance Co. v. Pranay Sethi", "(2017) 16 SCC 680", "MACT — Future Prospects व 3-वर्षीय 10% पारंपरिक मद वृद्धि", "good", "5-जज संविधान पीठ द्वारा MACT मुआवज़े के सर्वमान्य मानक तय किए गए।", "✅ GOOD LAW (5-Judge Binding Precedent): पूरे भारत में प्रत्येक MACT ट्रिब्यूनल पर बाध्यकारी।", "National Insurance Co Pranay Sethi 2017 16 SCC 680"], ["Sarla Verma v. Delhi Transport Corporation", "(2009) 6 SCC 121", "MACT — आयु गुणक (Multiplier) व निजी व्यय कटौती तालिका", "good", "आयु के अनुसार गुणक (18 से 5) व आश्रितों के अनुसार 1/2, 1/3, 1/4, 1/5 कटौती का मूल सिद्धांत।", "✅ GOOD LAW: Pranay Sethi (2017) संविधान पीठ द्वारा अनुमोदित एवं पूर्णतः मान्य।", "Sarla Verma Delhi Transport Corporation 2009"], ["Magma General Insurance v. Nanu Ram & Satinder Kaur", "(2018) 18 SCC 130 / (2021) 11 SCC 780", "MACT — Spousal, Parental व Filial कंसोर्टियम", "good", "प्रत्येक आश्रित (पत्नी, संतान, माता-पिता) को अलग-अलग कंसोर्टियम; अलग से Love & Affection नहीं।", "✅ GOOD LAW: आज भी प्रत्येक MACT अवार्ड में बाध्यकारी रूप से लागू।", "United India Insurance Satinder Kaur 2020 Magma General"], ["R. Valli v. Tamil Nadu State Transport Corp.", "(2022) 5 SCC 107", "MACT — Split Multiplier निषिद्ध", "good", "सेवानिवृत्ति के करीब होने पर भी Split Multiplier नहीं लगाया जा सकता — केवल मृत्यु के समय की आयु से पूर्ण गुणक लगेगा।", "✅ GOOD LAW: बीमा कंपनियों के Split Multiplier तर्क को खारिज करने वाला नवीनतम मान्य निर्णय।", "R Valli Tamil Nadu State Transport 2022 split multiplier"], ["Rajnesh v. Neha", "(2021) 2 SCC 324", "भरण-पोषण (125 CrPC / 144 BNSS) — आवेदन तिथि व आय शपथ-पत्र", "good", "सभी भरण-पोषण मामलों में आवेदन तिथि से देयता, दोनों पक्षों का Affidavit of Assets & Liabilities और ओवरलैपिंग आदेशों का समायोजन।", "✅ GOOD LAW: देश के हर फैमिली कोर्ट व मजिस्ट्रेट पर बाध्यकारी मुख्य निर्णय।", "Rajnesh v Neha 2020 maintenance guidelines Supreme Court"], ["Vineeta Sharma v. Rakesh Sharma", "(2020) 9 SCC 1", "हिंदू उत्तराधिकार (संशोधन 2005) — पुत्री को जन्मसिद्ध समान कॉपार्सनरी अधिकार", "good", "3-जज पीठ ने तय किया कि पुत्री को जन्म से ही पुत्र के बराबर पैतृक अधिकार है, भले ही पिता 2005 से पहले स्वर्गवासी हो गए हों।", "✅ GOOD LAW (3-Judge SC): सिविल/आबादी/गैर-कृषि पैतृक संपत्ति में पूर्णतः मान्य (नोट: उ.प्र. कृषि भूमि पर UPRC 2006 के विशेष प्रावधान लागू होते हैं)।", "Vineeta Sharma Rakesh Sharma 2020 9 SCC 1"], ["Priyanka Srivastava v. State of U.P.", "(2015) 6 SCC 287", "156(3) CrPC / 175(3) BNSS — पूर्व 154(1)/(3) आवेदन व शपथ-पत्र अनिवार्य", "good", "मजिस्ट्रेट से FIR आदेश माँगने से पहले थाने व SP को सूचना तथा समर्थित शपथ-पत्र दाखिल करना अनिवार्य।", "✅ GOOD LAW: अब BNSS 2023 की धारा 175(3) में सीधे कानून के रूप में शामिल कर लिया गया है।", "Priyanka Srivastava State of UP 2015 156(3) affidavit"], ["State of Haryana v. Bhajan Lal", "1992 Supp (1) SCC 335", "482 CrPC / 528 BNSS — FIR व चार्जशीट क्वैशिंग के 7 आधार", "good", "हाईकोर्ट द्वारा FIR या आपराधिक कार्यवाही निरस्त (Quash) करने के 7 प्रसिद्ध मानक आधार।", "✅ GOOD LAW: इलाहाबाद हाईकोर्ट व सुप्रीम कोर्ट में आज भी क्वैशिंग का आधार स्तंभ।", "State of Haryana Bhajan Lal 1992 482 quashing"], ["Hardeep Singh v. State of Punjab", "(2014) 3 SCC 92", "धारा 319 CrPC / 358 BNSS — अतिरिक्त अभियुक्त तलब करने का स्तर", "good", "5-जज संविधान पीठ: 319 में समन के लिए \"प्रथम दृष्टया से अधिक मजबूत साक्ष्य\" आवश्यक है; केवल मुख्य परीक्षा के आधार पर भी तलब संभव।", "✅ GOOD LAW (5-Judge Constitution Bench): आज भी 358 BNSS के लिए पूर्णतः मान्य।", "Hardeep Singh State of Punjab 2014 319 CrPC"], ["Gian Singh (2012) & State of M.P. v. Laxmi Narayan (2019)", "(2012) 10 SCC 303 / (2019) 5 SCC 688", "गैर-शमनीय अपराधों में समझौते पर 482/528 क्वैशिंग", "good", "पारिवारिक/दीवानी/व्यावसायिक विवादों में समझौते पर क्वैशिंग संभव; हत्या, बलात्कार, POCSO जैसे जघन्य अपराधों में नहीं।", "✅ GOOD LAW: हाईकोर्ट में समझौते के आधार पर मुकदमा खत्म कराने के मुख्य बाध्यकारी निर्णय।", "State of MP Laxmi Narayan 2019 Gian Singh quashing compromise"], ["ED v. Kapil Wadhawan", "(2023) SCC OnLine SC 972", "डिफ़ॉल्ट बेल (167(2) CrPC / 187(3) BNSS) — रिमांड दिन की गणना", "good", "3-जज पीठ ने तय किया कि 60/90 दिन की गणना में प्रथम न्यायिक रिमांड का दिन (Day of Remand) शामिल किया जाएगा।", "✅ GOOD LAW (3-Judge SC): Chaganti Satyanarayana विवाद समाप्त कर स्पष्ट नियम स्थापित।", "Enforcement Directorate Kapil Wadhawan 2023 default bail remand day"], ["Rakesh Kumar Paul v. State of Assam", "(2017) 15 SCC 67", "डिफ़ॉल्ट बेल — 10 वर्ष तक सज़ा (जैसे \"up to 10 years\") में 60 दिन", "good", "3-जज पीठ: जहाँ न्यूनतम 10 वर्ष न होकर \"10 वर्ष तक\" सज़ा हो, वहाँ डिफ़ॉल्ट बेल की अवधि 60 दिन है (90 दिन नहीं)।", "✅ GOOD LAW: क्रिमिनल ट्रायल में डिफ़ॉल्ट बेल का अत्यंत प्रभावी हथियार।", "Rakesh Kumar Paul State of Assam 2017 60 days default bail"], ["MSR Leathers v. S. Palaniappan", "(2013) 1 SCC 177", "138 NI Act — चेक की वैधता के भीतर पुनः प्रस्तुति वैध", "good", "3-जज पीठ: चेक की 3-माह वैधता में दुबारा बैंक में लगाकर नया मेमो व नया 30-दिन नोटिस चक्र पूरी तरह वैध।", "✅ GOOD LAW: Sadanandan Bhadran (1998) को ओवररूल कर स्थापित मान्य सिद्धांत।", "MSR Leathers S Palaniappan 2013 1 SCC 177"], ["Econ Antri Ltd. v. Rom Industries & Yogendra Pratap Singh", "(2014) 11 SCC 769 / (2014) 10 SCC 713", "138 NI Act — 15 दिन गणना व समय-पूर्व परिवाद अवैध", "good", "15 दिन पूरे होने से पहले (16वें दिन से पूर्व) दाखिल परिवाद अमान्य (Premature); 1 माह गणना में 16वाँ दिन छोड़ा जाएगा।", "✅ GOOD LAW (3-Judge SC): 138 NI Act की समय-सीमा पर सर्वोच्च मान्य कानून।", "Yogendra Pratap Singh Savitri Pandey 2014 premature complaint 138"], ["SCG Contracts India Pvt. Ltd. v. K.S. Chamankar", "(2019) 12 SCC 210", "कमर्शियल वाद में जवाबदावा (WS) हेतु 120 दिन कठोर सीमा", "good", "Commercial Courts Act में 120 दिन के बाद लिखित कथन दाखिल करने का अधिकार समाप्त — कोई देरी क्षमा नहीं।", "✅ GOOD LAW: कमर्शियल कोर्ट में आज भी कठोरता से लागू।", "SCG Contracts Chamankar 2019 120 days mandatory"], ["New India Assurance v. Hilli Multipurpose Cold Storage", "(2020) 5 SCC 757", "उपभोक्ता आयोग में लिखित कथन हेतु 45 दिन कठोर सीमा", "good", "5-जज संविधान पीठ: उपभोक्ता मामले में नोटिस से 30+15 = 45 दिन के बाद लिखित कथन स्वीकार नहीं हो सकता।", "✅ GOOD LAW (5-Judge Constitution Bench): CPA 2019 में पूर्णतः बाध्यकारी।", "Hilli Multipurpose Cold Storage 2020 5 judge 45 days"], ["Amardeep Singh v. Harveen Kaur", "(2017) 8 SCC 746", "HMA धारा 13B(2) — 6 माह प्रतीक्षा अवधि (Cooling-off) की माफी", "good", "13B(2) की 6 माह की अवधि निर्देशात्मक है; 18 माह से अलग रह रहे व समझौता कर चुके दंपत्ति में फैमिली कोर्ट इसे माफ कर सकती है।", "✅ GOOD LAW: Shilpa Sailesh (2023) संविधान पीठ द्वारा भी अनुमोदित।", "Amardeep Singh Harveen Kaur 2017 13B waiver"], ["Jarnail Singh v. State of Haryana", "(2013) 7 SCC 263", "POCSO / JJ Act — आयु निर्धारण की वरीयता (स्कूल → जन्म प्रमाण-पत्र → मेडिकल)", "good", "पीड़िता की आयु भी JJ Act के समान नियम (Sec. 94) से ही तय होगी — मैट्रिक/स्कूल प्रमाण-पत्र को सर्वोच्च प्राथमिकता।", "✅ GOOD LAW: POCSO ट्रायल में आयु विवाद पर प्रमुख मान्य निर्णय।", "Jarnail Singh State of Haryana 2013 age determination POCSO"], ["Yusuf @ Asif v. State (2023) & Simarnjit Singh v. State of Punjab (2023)", "2023 SCC OnLine SC 1328", "NDPS धारा 52A — मजिस्ट्रेट के समक्ष अनिवार्य सैंपलिंग", "good", "मौके पर ही बिना मजिस्ट्रेट की उपस्थिति के लिया गया NDPS सैंपल व इन्वेंटरी धारा 52A का उल्लंघन है, जिससे प्राथमिक साक्ष्य दूषित होता है।", "✅ GOOD LAW: NDPS जमानत व दोषमुक्ति के लिए अत्यंत प्रभावी नवीनतम निर्णय।", "Yusuf Asif State 2023 Section 52A NDPS sampling"], ["Rishipal Singh v. State of U.P. (Allahabad High Court)", "2022 SCC OnLine All 829", "उ.प्र. राजस्व संहिता धारा 67 — ग्राम सभा बेदखली प्रक्रिया व पैमाइश", "good", "इलाहाबाद उच्च न्यायालय ने धारा 67 UPRC में बिना समुचित पैमाइश, लेखपाल बयान, जिरह अवसर व कारणयुक्त आदेश के बेदखली व हर्जाना आदेश अवैध ठहराया।", "✅ GOOD LAW (Allahabad HC): उ.प्र. की हर तहसील कोर्ट में धारा 67 आपत्ति व अपील का मुख्य आधार।", "Rishipal Singh State of UP Section 67 UP Revenue Code Allahabad"], ["Gulabchand Upadhyay v. State of U.P. (Allahabad High Court)", "2002 (44) ACC 670", "धारा 156(3) CrPC / 175(3) BNSS — कब FIR आदेश व कब परिवाद", "good", "जब अभियुक्त अज्ञात हो, बरामदगी आवश्यक हो या पुलिस विवेचना के बिना साक्ष्य न मिल सके, तब FIR का आदेश अनिवार्य है।", "✅ GOOD LAW (Allahabad HC): उ.प्र. मजिस्ट्रेट व सेशन कोर्ट में 173(4)/175(3) BNSS बहस का प्रमुख आधार।", "Gulabchand Upadhyay State of UP 156(3) Allahabad"], ["D.K. Basu v. State of West Bengal", "(1997) 1 SCC 416", "गिरफ्तारी मेमो, परिजन को सूचना व चिकित्सीय जाँच अधिकार", "good", "गिरफ्तारी के समय मेमो, स्वतंत्र गवाह हस्ताक्षर, 48 घंटे मेडिकल व परिजन को सूचना के संवैधानिक नियम।", "✅ GOOD LAW: अब BNSS 2023 की धारा 36–48 व 53 में पूर्णतः संहिताबद्ध।", "DK Basu State of West Bengal 1997 arrest guidelines"], ["K.S. Puttaswamy (2017) & Selvi v. State of Karnataka (2010)", "(2010) 7 SCC 263", "बिना सहमति नार्को / पॉलीग्राफ / ब्रेन मैपिंग असंवैधानिक", "good", "अभियुक्त की स्वैच्छिक सहमति के बिना नार्को या पॉलीग्राफ टेस्ट अनुच्छेद 20(3) व 21 का उल्लंघन है।", "✅ GOOD LAW: आज भी पूर्णतः बाध्यकारी।", "Selvi State of Karnataka 2010 narco test"], ["Arunachala Gounder v. Ponnusamy", "(2022) 11 SCC 520", "हिंदू महिला की स्व-अर्जित संपत्ति व Sec. 15(2) पिता के वारिसों को प्रत्यावर्तन", "good", "यदि हिंदू महिला बिना संतान स्वर्गवासी हो तो पिता से प्राप्त संपत्ति पुनः पिता के वारिसों को लौटती है (Sec. 15(2)(a))।", "✅ GOOD LAW: सिविल उत्तराधिकार वादों में नवीनतम सुप्रीम कोर्ट मानक।", "Arunachala Gounder Ponnusamy 2022 Hindu Succession"], ["ADM Jabalpur v. Shivkant Shukla", "(1976) 2 SCC 521", "आपातकाल में बंदी प्रत्यक्षीकरण का निलंबन", "overruled", "1976 में कहा गया था कि आपातकाल में अनुच्छेद 21 निलंबित हो सकता है।", "⛔ OVERRULED BY: Justice K.S. Puttaswamy v. Union of India (2017) 10 SCC 1 (9-Judge SC) — अनुच्छेद 21 कभी निलंबित नहीं हो सकता!", "KS Puttaswamy ADM Jabalpur overruled 2017"], ["Smt. Gian Kaur v. State of Punjab (Passive Euthanasia)", "(1996) 2 SCC 648", "सम्मानपूर्वक मृत्यु / Living Will", "modified", "1996 में इच्छा-मृत्यु की संकीर्ण व्याख्या हुई थी।", "⚠ CLARIFIED BY: Common Cause v. Union of India (2018) 5 SCC 1 (5-Judge SC) — सम्मानपूर्वक मृत्यु व Living Will अनुच्छेद 21 का अंग है।", "Common Cause Union of India 2018 passive euthanasia"], ["Vijaysinh Chandubha Jadeja v. State of Gujarat", "(2011) 1 SCC 609", "NDPS धारा 50 — मजिस्ट्रेट के समक्ष तलाशी का कठोर अनुपालन", "good", "5-जज संविधान पीठ ने धारा 50 के कठोर अनुपालन (Strict Compliance) को अनिवार्य ठहराया।", "✅ GOOD LAW (5-Judge SC): व्यक्तिगत तलाशी में धारा 50 उल्लंघन दोषमुक्ति का ठोस आधार है।", "Vijaysinh Chandubha Jadeja 2011 Section 50 NDPS"], ["M/s. Meters and Instruments Pvt. Ltd. v. Kanchan Mehta", "(2018) 1 SCC 560", "धारा 138 NI Act — बिना परिवादी सहमति केस बंद करना", "overruled", "2018 में कहा गया था कि चेक राशि जमा पर बिना सहमति केस बंद हो सकता है।", "⛔ OVERRULED BY: In Re: Expeditious Trial u/s 138 NI Act (2021) 16 SCC 116 (5-Judge SC) — धारा 258 CrPC 138 परिवाद में लागू नहीं होती!", "In Re Expeditious Trial 138 NI Act 2021 Meters Instruments"], ["Subhash Kashinath Mahajan v. State of Maharashtra", "(2018) 6 SCC 454", "SC/ST Act — अग्रिम जमानत व प्रारंभिक जाँच", "overruled", "2018 में गिरफ्तारी पूर्व अनुमति व अग्रिम जमानत की छूट दी गई थी।", "⛔ RECALLED BY: UOI v. State of Maharashtra (2020) 4 SCC 761 व Prathvi Raj Chauhan (2020) 4 SCC 727 — धारा 18A वैध; केवल प्रथम दृष्टया अपराध न बनने पर अग्रिम जमानत!", "Prathvi Raj Chauhan 2020 SC ST Act anticipatory bail"], ["N.N. Global Mercantile v. Indo Unique Flame (5-Judge 2023)", "(2023) 7 SCC 1", "अपर्याप्त स्टाम्प वाले अनुबंध में आर्बिट्रेशन क्लॉज़", "overruled", "अप्रैल 2023 में बिना स्टाम्प आर्बिट्रेशन अनुबंध शून्य माना गया था।", "⛔ OVERRULED BY: In Re: Interplay Between Arbitration & Stamp Act (2024) 6 SCC 1 (7-Judge SC) — अपर्याप्त स्टाम्प सुधार योग्य त्रुटि है, आर्बिट्रेशन क्लॉज़ शून्य नहीं!", "In Re Interplay Arbitration Stamp Act 2023 7 judge"], ["P.V. Narasimha Rao v. State (CBI/SPE)", "(1998) 4 SCC 626", "सांसद/विधायक रिश्वतखोरी पर उन्मुक्ति", "overruled", "1998 में वोट हेतु रिश्वत पर अनुच्छेद 105(2)/194(2) उन्मुक्ति दी गई थी।", "⛔ OVERRULED BY: Sita Soren v. Union of India (2024) 5 SCC 629 (7-Judge SC) — रिश्वतखोरी पर कोई संवैधानिक उन्मुक्ति नहीं!", "Sita Soren Union of India 2024 7 judge"], ["Rajesh Sharma v. State of U.P.", "(2018) 10 SCC 472", "धारा 498A IPC — Family Welfare Committee", "modified", "2017 में 498A शिकायत को FWC भेजने का निर्देश दिया गया था।", "⚠ MODIFIED BY: Social Action Forum for Manav Adhikar v. UOI (2018) 10 SCC 443 (3-Judge SC) — FWC निर्देश समाप्त; Arnesh Kumar (41A) नियम लागू!", "Social Action Forum Manav Adhikar 2018 498A"], ["Pankaj Bansal (2023) & Prabir Purkayastha (2024)", "(2024) 7 SCC 576 / (2024) 8 SCC 254", "गिरफ्तारी के लिखित आधार (Grounds of Arrest in Writing)", "good", "अनुच्छेद 22(1) के अंतर्गत गिरफ्तार व्यक्ति को लिखित आधार देना अनिवार्य है।", "✅ GOOD LAW (पुनः पुष्ट — Vihaan Kumar v. State of Haryana 2025): लिखित आधार न देने पर गिरफ्तारी व रिमांड अवैध!", "Prabir Purkayastha Pankaj Bansal grounds of arrest"], ["Sushila Aggarwal v. State (NCT of Delhi)", "(2020) 5 SCC 1", "अग्रिम जमानत (438 CrPC / 482 BNSS) — अवधि", "good", "5-जज संविधान पीठ: अग्रिम जमानत ट्रायल समाप्त होने तक जारी रह सकती है।", "✅ GOOD LAW (5-Judge SC): पूरे भारत में बाध्यकारी नियम।", "Sushila Aggarwal State NCT Delhi 2020"], ["Ravinder Kaur Grewal v. Manjit Kaur", "(2019) 8 SCC 729", "प्रतिकूल कब्ज़ा (Adverse Possession) — वादी द्वारा दावा", "good", "3-जज पीठ ने 12 वर्ष के प्रतिकूल कब्ज़े पर वादी को भी स्वत्व घोषणा वाद का अधिकार दिया।", "✅ GOOD LAW (3-Judge SC): Gurdwara Sahib (2014) ओवररूल!", "Ravinder Kaur Grewal Manjit Kaur 2019"], ["Gurdwara Sahib v. Gram Panchayat Village Sirthala", "(2014) 1 SCC 669", "प्रतिकूल कब्ज़ा केवल बचाव है, दावा नहीं", "overruled", "2014 में प्रतिकूल कब्ज़ाधारी को स्वयं मुकदमा दायर करने से रोका गया था।", "⛔ OVERRULED BY: Ravinder Kaur Grewal v. Manjit Kaur (2019) 8 SCC 729 (3-Judge SC) — अब प्रतिकूल कब्ज़ा ढाल व तलवार दोनों है!", "Ravinder Kaur Grewal Gurdwara Sahib overruled"], ["Suraj Lamp & Industries Pvt. Ltd. v. State of Haryana", "(2012) 1 SCC 656", "GPA / Agreement to Sell से मालिकाना हक नहीं मिलता", "good", "3-जज पीठ: केवल पंजीकृत बैनामे (Sec. 54 TPA) से ही अचल संपत्ति का स्वत्व अंतरित होता है।", "✅ GOOD LAW (पुनः पुष्ट — Shakeel Ahmed 2023): दीवानी संपत्ति विवादों का प्रमुख कानून।", "Suraj Lamp Industries State of Haryana 2012"], ["Anathula Sudhakar v. P. Buchi Reddy", "(2008) 4 SCC 594", "केवल निषेधाज्ञा बनाम घोषणा + कब्ज़ा वाद के 4 नियम", "good", "यदि स्वत्व विवादित है या वादी कब्ज़े में नहीं है, तो केवल निषेधाज्ञा वाद पोषणीय नहीं है।", "✅ GOOD LAW: हर दीवानी निषेधाज्ञा वाद का आधार स्तंभ।", "Anathula Sudhakar Buchi Reddy 2008 injunction"], ["Dahiben v. Arvindbhai Kalyanji Bhanusali", "(2020) 7 SCC 366", "Order 7 Rule 11 CPC — चतुर ड्राफ्टिंग व मियाद बाहर वाद", "good", "वाद-पत्र पढ़ने से ही मियाद बाहर या वाद-हेतुक अभाव होने पर Order 7 Rule 11 में तत्काल खारिज।", "✅ GOOD LAW: प्रतिवादी के लिए सर्वोच्च हथियार।", "Dahiben Arvindbhai 2020 Order 7 Rule 11"], ["Katta Sujatha Reddy v. Siddamsetty Infra Projects", "(2023) 1 SCC 355", "Specific Relief (Amendment) Act, 2018 — भविष्यलक्षी प्रभाव", "good", "SRA 2018 संशोधन भविष्यलक्षी है तथा धारा 16(c) तत्परता अनिवार्य है।", "✅ GOOD LAW: विनिर्दिष्ट अनुपालन वादों का नवीनतम नियम।", "Katta Sujatha Reddy Specific Relief 2018"], ["State of Rajasthan v. Balchand / Jalaluddin Khan (2024)", "(1977) 4 SCC 308 / 2024 SC", "जमानत नियम है, जेल अपवाद (Bail is the Rule)", "good", "बिना ठोस कारण विचाराधीन व्यक्ति को जेल में न रखा जाए; लंबे ट्रायल पर अनुच्छेद 21 से जमानत।", "✅ GOOD LAW (Manish Sisodia 2024 व Jalaluddin Khan 2024 द्वारा पुष्ट)।", "Jalaluddin Khan Manish Sisodia 2024 bail"], ["Bachan Singh v. State of Punjab", "(1980) 2 SCC 684", "मृत्युदंड — विरलतम से विरल (Rarest of Rare)", "good", "5-जज संविधान पीठ ने Rarest of Rare मानक तय किया।", "✅ GOOD LAW (Manoj v. State of M.P. 2022 मनोवैज्ञानिक रिपोर्ट सहित)।", "Bachan Singh State of Punjab 1980 rarest of rare"], ["Sharad Birdhichand Sarda v. State of Maharashtra", "(1984) 4 SCC 116", "परिस्थितिजन्य साक्ष्य के 5 स्वर्णिम सिद्धांत (Panchsheel)", "good", "बिना प्रत्यक्षदर्शी वाले केसों में दोषसिद्धि हेतु कड़ियों की पूर्ण शृंखला के 5 सिद्धांत।", "✅ GOOD LAW: सत्र ट्रायल बचाव पक्ष का प्रमुख निर्णय।", "Sharad Birdhichand Sarda 1984 five golden principles"], ["T.T. Antony v. State of Kerala", "(2001) 6 SCC 181", "एक ही घटना पर दूसरी FIR अवैध", "good", "एक ही संव्यवहार पर दूसरी FIR अवैध है (क्रॉस-केस अपवाद — Babubhai 2010)।", "✅ GOOD LAW: दूसरी FIR क्वैशिंग का मुख्य आधार।", "TT Antony State of Kerala 2001 second FIR"], ["Sakiri Vasu v. State of U.P.", "(2008) 2 SCC 409", "156(3) CrPC / 175(3) BNSS — मजिस्ट्रेट द्वारा विवेचना निगरानी", "good", "निष्पक्ष विवेचना हेतु मजिस्ट्रेट की व्यापक निगरानी शक्ति।", "✅ GOOD LAW: उ.प्र. मजिस्ट्रेट कोर्ट में विवेचना निगरानी का आधार स्तंभ।", "Sakiri Vasu State of UP 2008 156(3)"]];
 const VERIFIED_CIRCULARS_HUB = [["ahc", "इलाहाबाद हाईकोर्ट — District Court Rules (General Rules Civil 1957 Vol I & II)", "सिविल जज (JD/SD) व जिला न्यायालयों हेतु General Rules (Civil) 1957 के Volume I व II का सीधा आधिकारिक पेज।", "https://www.allahabadhighcourt.in/rules/dc_rules.html", "आधिकारिक पेज खोलें"], ["ahc", "इलाहाबाद हाईकोर्ट — High Court Rules (संशोधित 2023 आधिकारिक PDF)", "इलाहाबाद उच्च न्यायालय नियमावली (Chapter I to VIII — 2023 संशोधित) का सीधा कार्यशील सरकारी PDF।", "https://www.allahabadhighcourt.in/rules/hcrulespartIchItoVIII_27-03-2023.pdf", "सीधा PDF खोलें"], ["ahc", "इलाहाबाद हाईकोर्ट — Circular Letters Compendium (अधीनस्थ न्यायालय परिपत्र PDF)", "जिला न्यायालयों, मुंसरिम, नाज़िर, कोर्ट फीस वापसी व जमानत सत्यापन संबंधी इलाहाबाद हाईकोर्ट के सर्कुलर लेटर्स संकलन।", "https://www.allahabadhighcourt.in/rules/cl_31-03-2011_volII_letters.pdf", "सर्कुलर PDF खोलें"], ["ahc", "इलाहाबाद उच्च न्यायालय — आधिकारिक मुख्य पोर्टल (नवीनतम सूचनाएँ व ऑर्डर)", "माननीय इलाहाबाद उच्च न्यायालय का मुख्य पोर्टल — ताज़ा नोटिस, रोस्टर व अधिसूचनाएँ।", "https://www.allahabadhighcourt.in/", "हाईकोर्ट पोर्टल खोलें"], ["sc", "सुप्रीम कोर्ट ऑफ इंडिया — Notices & Circulars (लाइव 2026 पोर्टल)", "माननीय सर्वोच्च न्यायालय की रजिस्ट्री द्वारा जारी सभी नवीनतम 2026 नोटिस, सर्कुलर व प्रैक्टिस डायरेक्शंस सीधे डाउनलोड करें।", "https://www.sci.gov.in/notices-and-circulars/", "SC सर्कुलर पोर्टल खोलें"], ["sc", "सुप्रीम कोर्ट — Compendium of Circulars, Guidelines & Practice Directions", "सुप्रीम कोर्ट के समस्त परिपत्रों व प्रैक्टिस डायरेक्शंस का आधिकारिक संकलन पोर्टल।", "https://www.sci.gov.in/important-links/compendium-of-circulars/", "संकलन पोर्टल खोलें"], ["sc", "सुप्रीम कोर्ट DigiSCR (100% निःशुल्क आधिकारिक जजमेंट खोज व सत्यापन)", "माननीय सर्वोच्च न्यायालय के सभी निर्णयों का आधिकारिक डिजिटल रिपोर्ट्स पोर्टल।", "https://digiscr.sci.gov.in/", "DigiSCR खोलें"], ["police", "DGP उत्तर प्रदेश पुलिस — आधिकारिक परिपत्र (2026 लाइव: BNSS 173(4) SOP, समन/वारंट, अशफाक आलम)", "डीजीपी उ.प्र. द्वारा जारी सभी ताज़ा 2026 परिपत्र सीधे डाउनलोड करें।", "https://uppolice.gov.in/pages/en/topmenu/police-units/dg-police-hqrs/en-dgp-up-circulars", "DGP सर्कुलर खोलें"], ["police", "उत्तर प्रदेश पुलिस — विभागीय परिपत्र व हिंदी आर्काइव", "डीजीपी मुख्यालय के विषय-वार सभी पुराने व नए परिपत्र एवं पुलिस हैंडबुक।", "https://uppolice.gov.in/article/en/department-circulars", "विभागीय परिपत्र खोलें"], ["police", "जिला एवं सत्र न्यायालय, मुज़फ्फरनगर — आधिकारिक पोर्टल व स्थानीय सर्कुलर", "जनपद न्यायालय मुज़फ्फरनगर व बाह्य न्यायालय जानसठ के ताज़ा सर्कुलर नोटिस, स्थानीय अवकाश व कॉज़-लिस्ट।", "https://muzaffarnagar.dcourts.gov.in/", "मुज़फ्फरनगर कोर्ट खोलें"], ["police", "मुज़फ्फरनगर कोर्ट — वाद संख्या से लाइव केस स्टेटस जाँचें", "मुज़फ्फरनगर व जानसठ न्यायालय के किसी भी मुकदमे का तुरंत लाइव स्टेटस।", "https://muzaffarnagar.dcourts.gov.in/case-status-search-by-case-number/", "केस स्टेटस खोलें"], ["revenue", "उत्तर प्रदेश राजस्व परिषद (Board of Revenue, UP) — आधिकारिक पोर्टल", "राजस्व न्यायालयों (तहसीलदार/SDM/कलेक्टर/आयुक्त) के शासनादेश व राजस्व संहिता सूचनाएँ।", "https://bor.up.nic.in/", "BOR UP पोर्टल खोलें"], ["revenue", "उ.प्र. राजस्व न्यायालय कम्प्यूटरीकृत प्रबंधन प्रणाली (VAAD UP)", "जानसठ व मुज़फ्फरनगर सहित पूरे उ.प्र. के राजस्व वादों की तारीख, आदेश व कॉज़-लिस्ट।", "https://vaad.up.nic.in/", "VAAD UP खोलें"], ["revenue", "उ.प्र. भूलेख (UP Bhulekh — ऑनलाइन खतौनी नकल)", "गाटा संख्या, खाता संख्या व नाम से उ.प्र. की रियल-टाइम खतौनी तुरंत देखें।", "https://upbhulekh.gov.in/", "UP Bhulekh खोलें"], ["revenue", "उ.प्र. भू-नक्शा (UP Bhu-Naksha — ग्राम सजरा मानचित्र)", "गाटा संख्या डालकर खेत का आधिकारिक नक्शा व पड़ोसी गाटे ऑनलाइन सत्यापित करें।", "https://upbhunaksha.gov.in/", "UP Bhu-Naksha खोलें"], ["police", "भारत सरकार CRS पोर्टल (विलंबित जन्म-मृत्यु प्रमाण-पत्र पंजीकरण)", "JMFC / SDM के धारा 13(3) आदेश के बाद डिजिटल QR जन्म प्रमाण-पत्र पंजीकरण हेतु आधिकारिक पोर्टल।", "https://dc.crsorgi.gov.in/", "CRS पोर्टल खोलें"], ["sc", "भारत सरकार IndiaCode — सभी केंद्रीय व राज्य Bare Acts पोर्टल", "भारत सरकार के विधि मंत्रालय का आधिकारिक डिजिटल अधिनियम (Bare Acts) भंडार।", "https://www.indiacode.nic.in/", "IndiaCode खोलें"]];
-const V59_CHANGELOG = [["v95.0 (वर्तमान)", "जीरो-हैंग फ़ाइनल आर्किटेक्चर + 1-क्लिक ऑटो डेटा रिकवरी + 100% सटीक टू-वे सिंक (50+ जूनियर्स के लिए तैयार): (1) मास्टर व सहयोगी के सभी 12 भारी EventSource कनेक्शन समाप्त (क्रोम हैंग व बटन लॉक की जड़ खत्म) — नया हल्का 5-सेकंड फ़ायरबेस स्मार्ट पोलर व नॉन-ब्लॉकिंग 0.1s इंस्टेंट बूट, (2) मास्टर डेटा का हर बदलाव फ़ायरबेस मास्टर वॉल्ट में स्वतः एन्क्रिप्टेड बैकअप + खाली डेटा ओवरराइट पर सख्त रोक + 0 केस होने पर होम पर 1-टैप '🔄 मेरा डेटा वापस लाएँ' और जूनियर से 1-टैप क्लाउड रिकवरी (बिना किसी फ़ाइल या कॉपी-पेस्ट के), (3) सहयोगी द्वारा तारीख़ बदलने पर String-सेफ़ केस मिलान + सही स्मार्ट हिस्ट्री मर्ज + 5 सेकंड में मास्टर व बाकी सभी जूनियर्स के बीच 100% टू-वे सिंक, (4) मास्टर फोन कभी गलती से सहयोगी मोड में लॉक नहीं होगा।"],["v94.0", "🔥 नेटिव Google Firebase Realtime Database स्थायी एकीकरण (asr-chamber • एशिया सर्वर — शून्य 403 रेट-लिमिट, शून्य ntfy.sh निर्भरता): (1) मास्टर व सभी सहयोगियों के बीच 0.3 सेकंड में रियल-टाइम 2-वे तारीख़, केस, फीस व खर्चा सिंक (Firebase EventSource put/patch लाइव स्ट्रीम + 1-PUT AES-256 एन्क्रिप्टेड स्नैपशॉट), (2) पहले से इंस्टॉल सहयोगी ऐप्स भी v94 अपडेट होते ही स्वतः Firebase से जुड़ जाएँगे (नया लिंक भेजने की ज़रूरत नहीं), (3) सहयोगी की हर गतिविधि (तारीख़, व्हाट्सऐप, पेशी पर्ची, पोर्टल लिंक, कॉल, AI सवाल व ऑनलाइन समय) मास्टर के स्टैटिस्टिक्स में तुरंत लाइव दिखेगी, (4) Settings व सहयोगी प्रबंधन में 1-टैप '🧪 Firebase लाइव टेस्ट' बटन, (5) स्वतंत्र चैंबर 100% पृथक (0% डेटा लीक)।"],["v93.0", "टू-वे तारीख़ सिंक व संपूर्ण सहयोगी स्टैटिस्टिक्स का अंतिम सटीक समाधान: (1) सिंक दबाने पर पुराना कमिट-SHA Gist अब नई तारीख़ को कभी ओवरराइट नहीं करेगा — प्रति-केस updatedAt मर्ज व अनपिन्ड CDN फ़ेच + सिंक क्रम ठीक (पहले आउटबॉक्स फ्लश → फिर लाइव डेल्टा → फिर सुरक्षित मर्ज), (2) pollAllAssociateActions अब since=all व स्थायी packet.id डिडुप्लिकेशन पर चलता है — सहयोगी का एक भी डेट अपडेट या स्टैट्स कभी नहीं छूटेगा, (3) संपूर्ण सहयोगी स्टैटिस्टिक्स टेलीमेट्री — सहयोगी किसको WhatsApp/पेशी पर्ची/पोर्टल लिंक भेज रहा है, किसको कॉल कर रहा है, कब ऑनलाइन हुआ और AI पर क्या पूछा, सब मास्टर ऐप के Home → 📊 स्टैटिस्टिक्स व 📋 स्टैट्स में लाइव दिखेगा, (4) वैकल्पिक 1-लाइन Firebase Realtime DB URL सपोर्ट (0.3s 2-वे सिंक, शून्य रेट-लिमिट)।"],["v92.0", "(1) 'Unable to complete previous operation due to low memory' एरर 100% समाप्त — अब ऑफ़लाइन डेटा के लिए बाहरी फ़ाइल पिकर की ज़रूरत नहीं, सीधे ऐप के अंदर '📋 ऑफ़लाइन सिंक कोड कॉपी / पेस्ट (ASR92:...)' (1-टैप ऑटो-पेस्ट सहित, 2GB RAM फोन पर भी 0 क्रैश), (2) रीयल-टाइम मल्टी-वे डेल्टा सिंक इंजन (<0.5 KB प्रति अपडेट) — मास्टर कोई तारीख़/केस/फीस/खर्चा बदले तो सभी सहयोगियों को <1 सेकंड में दिखेगा, और कोई सहयोगी बदले तो मास्टर + बाकी सभी सहयोगियों को तुरंत दिखेगा (बिना GitHub टोकन के भी व टोकन के साथ भी; स्वतंत्र चैंबर 0% लीक), (3) सहयोगी के फोन में ऑफ़लाइन-प्रूफ़ आउटबॉक्स कतार + ऑटो-रिट्राई + ऑफ़लाइन अपडेट कोड वापसी, (4) हल्के फोन (≤4GB RAM) के लिए ऑटो लो-रैम ऑप्टिमाइज़र।"],["v91.0", "डायरेक्ट सिंक फ़ाइल व बैकअप शेयर में आने वाली 'Permission denied' त्रुटि 100% समाप्त: Android Chrome सुरक्षा नीति के अनुसार Web Share अब मान्य text/plain (.txt) फ़ॉर्मेट से चलेगा और शेयर ब्लॉक होने पर स्वतः Downloads में सीधा डाउनलोड होगा (दोनों .txt व .json फ़ाइलें 1-क्लिक में रिस्टोर होंगी)।"],["v90.0", "(1) सहयोगी के फोन में रिफ्रेश करने पर थीम रीसेट होने का बग 100% समाप्त (डिवाइस-लेवल स्थायी UI प्रेफ़रेंस सेव व प्री-पेंट सुधार — अब चुनी हुई थीम व फ़ॉन्ट कभी नहीं बदलेंगे), (2) सहयोगी के फोन में Fastly CDN कमिट-SHA सिंक (gist.githubusercontent.com) सबसे पहले — Jio/Airtel नेटवर्क पर गिटहब 403 रेट-लिमिट कभी नहीं आएगा और 0-सेकंड में ताज़ा केस खुलेंगे, (3) होम स्क्रीन PWA आइकन से खुलने पर भी लोकल केस कैश तुरंत लोड + 0-केस होने पर 3.5s/9s ऑटो-रिट्राई, (4) पहले से इंस्टॉल सहयोगी ऐप भी लाइव सिंक सिग्नल से स्वतः स्थायी गिटहब CDN पर अपग्रेड होगा।"],["v89.0", "गिटहब 403 रेट-लिमिट त्रुटि का 100% स्थायी समाधान: (1) Connect & Sync Now अब एक साथ 37 क्लाइंट पोर्टल पर हमला नहीं करेगा — केवल 2–3 सुरक्षित कॉल में मुख्य चैंबर व सभी सहयोगी अधिवक्ताओं का डेटा सिंक होगा, (2) हर गिटहब राइट कॉल के बीच 1.1 सेकंड का ऑटो-पेसिंग व सटीक रीसेट-समय संदेश, (3) saveChamberToGitHub से अनावश्यक डबल GET कॉल समाप्त, (4) सहयोगी ऐप में गिटहब पोलिंग 15 सेकंड से घटाकर 3 मिनट की गई ताकि सहयोगी का आईपी कभी ब्लॉक न हो।"],["v88.0", "सहयोगी (जूनियर) अधिवक्ता डेटा व अधिकार सिंक 100% जड़ से ठीक (स्वतंत्र चैंबर 100% पृथक व ज़ीरो-लीक): (1) unpackTinyAssocMeta का टाइमस्टैम्प बग समाप्त — अब प्रमुख अधिवक्ता के हर अधिकार व लाइव अपडेट तुरंत लागू होंगे, (2) नया सेल्फ़-कंटेंड इंडिपेंडेंट बैच सिंक इंजन (हर बैच 30 केस का स्वतंत्र Gzip+AES पैकेट; Batch-0 में आज/कल/लंबित केस + सभी अधिकार — 1 पैकेट गिरने पर भी केस कभी 0 नहीं होंगे), (3) '📲 इंस्टॉल लिंक' खोलते ही शेयर सहयोगी का डेटा स्वतः अपलोड व सर्वर रीडबैक से सत्यापित + यदि गलती से स्वतंत्र चैंबर बना हो तो 1-क्लिक में जूनियर सहयोगी बदलने का विकल्प, (4) पुराने gistId वाले केस में भी बैच रिले फ़ॉलबैक सक्रिय, (5) बिना किसी डेडलॉक वाला Blob.stream() Gzip कोडेक व RBAC ओवरराइड सुरक्षा।"],["v87.0", "सहयोगी अधिवक्ता केस सिंक 100% जड़ से ठीक (पहले से दिए गए लिंक व इंस्टॉल ऐप पर भी काम करेगा): (1) CORS में फेल होने वाला PUT अटैचमेंट हमेशा के लिए हटाकर नया अल्ट्रा-कॉम्पैक्ट ट्यूपल+Gzip प्लेन-POST इंजन (250 मुकदमे केवल 3 छोटे पैकेट में, 0 CORS एरर, 0 ब्लोट) + हर सिंक के बाद असली सर्वर रीडबैक सत्यापन, (2) Master Rescue बैकअप को केस सिंक से अलग किया गया, (3) चैंबर के सभी केस (आज, कल, परसों, पिछली व भविष्य की तिथि-वार सूची सहित) 100% भेजे जाएँगे, (4) channelId आधारित स्थायी ऑफ़लाइन कैश (ऐप दोबारा खोलने पर केस कभी नहीं उड़ेंगे), (5) ऑन-डिमांड ऑटो-रीसिंक हैंडशेक व प्रमुख के ऐप में हर सहयोगी कार्ड पर 1-टैप '⚡ डेटा भेजें' बटन।"],["v86.0", "6 महा-अपग्रेड: (1) सभी छूटी हुई भविष्य की तारीख़ों (खाली, पुरानी या आज की) का 100% सटीक डिटेक्टर व पेंडिंग लिस्ट, (2) स्थायी दैनिक रिमाइंडर — जब तक 'पूर्ण' न करें, हर दिन नियत समय पर रिफ्लेक्ट व घंटी बजेगी (ऐप व बैकग्राउंड दोनों में), (3) सहयोगी, स्वतंत्र अधिवक्ता व क्लाइंट पोर्टल तीनों के लिए फुल-स्क्रीन अनिवार्य इंस्टॉल गेट (बिना इंस्टॉल किए कुछ नहीं दिखेगा), (4) छोटा 1–2 लाइन का इंस्टॉल लिंक (~130–195 अक्षर, 42-बिट परमिशन बिटमास्क के साथ), (5) सहयोगी के फोन से प्रमुख अधिवक्ता का 100% इमरजेंसी Master Rescue बैकअप व रिस्टोर (सभी अधिकार व कमांड सहित), (6) लाइसेंस सिस्टम 0-एरर ऑडिट पूर्ण।"],["v85.0", "सहयोगी / जूनियर अधिवक्ता डेटा सिंक व स्मार्ट इंटरफ़ेस महा-सुधार: (1) सिंगल-PUT एन्क्रिप्टेड बाइनरी अटैचमेंट रिले (0 रेट-लिमिट • 1 सेकंड में 100% अनुमत केस, फीस व खर्चा जूनियर के फोन पर) + इंस्टॉल लिंक में एम्बेडेड स्टार्टर पेशियाँ + 1-टैप ऑफ़लाइन डायरेक्ट सिंक फ़ाइल विकल्प + नया सहयोगी डिफ़ॉल्ट रूप से शेयर मोड पर, (2) सभी 49+ अनधिकृत बटन, टैब, माइक व JUMP विकल्प पूर्णतः गायब (कभी 'इजाजत नहीं' पॉपअप नहीं दिखेगा), (3) नया स्मार्ट ऑटो-रिफ़्लो लेआउट इंजन — जितने अधिकार चालू हैं, ऐप के सारे ग्रिड व टैब अपने आप पूरी चौड़ाई में संतुलित व भरे-भरे सजेंगे और अधिकार बढ़ाते ही तुरंत समायोजित हो जाएँगे।"],["v84.0", "सहयोगी पोर्टल के सभी 4 बग 100% जड़ से समाप्त: (1) bootAsrSmartJunior अब async होकर पहले पूरा सहयोगी मोड लोड करता है — जिससे सहयोगी का नाम स्टिकी हेडर, सेशन बार व होम कॉकपिट में 100% फ्रेम-1 से दिखता है, (2) WhatsApp-सेफ़ छोटा (<1000 अक्षर) #ak=&lic= लिंक + जीरो-फॉलथ्रू सुरक्षा व JUMP मोडल लॉक — अब किसी भी सहयोगी/स्वतंत्र चैंबर को नए लाइसेंस का विकल्प कभी नहीं दिखेगा, (3) बिना टोकन के भी पैस्ड+रिट्राइड Gzip एन्क्रिप्टेड चंक सिंक व लाइव SSE रिले — अधिकार व डेटा तुरंत रिफ्लेक्ट होंगे, (4) manifest.json 100% Chrome PWA मानक + हमेशा दिखने वाला इंस्टॉल बार + WhatsApp इन-ऐप ब्राउज़र डिटेक्टर।"],["v83.0", "सहयोगी व स्वतंत्र अधिवक्ता पोर्टल के तीनों बग 100% जड़ से समाप्त: (1) अब हर सहयोगी व स्वतंत्र अधिवक्ता का अपना नाम स्टिकी हेडर, टॉप सेशन बार और होम कमांड कॉकपिट तीनों जगह स्पष्ट दिखेगा, (2) किसी भी सहयोगी या स्वतंत्र चैंबर के पास नए लाइसेंस जारी करने या सहयोगी प्रबंधन का विकल्प पूर्णतः बंद (केवल Master Owner के लिए लॉक), (3) सहयोगी क्रिएशन व अधिकार अपडेट का डेटा सिंक 100% रियल-टाइम (GitHub API-फर्स्ट ज़ीरो-CDN-कैश + बिना टोकन के भी Gzip एन्क्रिप्टेड डेटा चंक रिले + टाइमस्टैम्प गार्ड + कैलकुलेटर/परिवार न्यायालय टैब एक्सेस फिक्स)।"],["v82.0", "केवल 5 चुनिंदा कानूनी फ़ॉन्ट्स (Martel, Karma, Georgia, Times New Roman व Aparajita — ऐप, पेशी पर्ची व क्लाइंट पोर्टल तीनों में) + पुराना ASR E-JUNIOR आइकन हटाकर आधिकारिक राजवर्धन एंड एसोसिएट्स सील से नए icon-192.png व icon-512.png तैयार + बेहतर 2.1 सेकंड का हाई-टेक स्टार्टिंग एनिमेशन + होम पेज की कल की पेशी व आगामी सूची 100% सीधे एडिटेबल (✏️ Edit, 📅 तारीख़, 🧾 खर्चा व 🎫 पर्ची) + पूरे ऐप से सभी अनावश्यक ब्रैकेट व हल्के शब्द समाप्त।"],["v81.0", "संपूर्ण क्लाइंट पोर्टल (client.html) A-ग्रेड 6D एम्बॉस्ड रीडिज़ाइन: मुख्य ऐप जैसी ही 8 नाज़ुक छुई-मुई थीम्स (ऊपर 4 लाइट + नीचे 4 डार्क) व थीम पिकर + बैकग्राउंड में एनिमेटेड न्यायिक हथौड़ा (Gavel), न्याय की तराजू (Scales), आधिकारिक सील लोगो वाटरमार्क व हर थीम की अलग एनिमेशन दुनिया + इंटरैक्टिव छुई-मुई टच-ब्लूम + 1.4s लोगो लॉन्च स्प्लैश + नीचे की तारीख/प्रगति/फीस/चैंबर पट्टी 100% केंद्रित 4-टैब स्विचर (दाएँ भागने का बग समाप्त) + अनावश्यक गुप्त संदेश व कागज़ वॉल्ट हटाया गया + बिल्कुल नया 6D एम्बॉस्ड विधिक चैंबर कार्ड (ऊपर राजवर्धन एंड एसोसिएट्स का आधिकारिक लोगो, बीच में मुख्य अधिवक्ता श्री अंकुर एस. राजवर्धन का असली पोर्ट्रेट फोटो व नीचे नाम/न्यायालय/QR/कॉल) + सिंक/अपडेट पर सभी क्लाइंट्स, सहयोगियों व स्वतंत्र चैंबरों में स्वतः v81 पोर्टल अपडेट।"],["v80.0", "अल्ट्रा-रिच छुई-मुई लिविंग एनिमेशन इंजन: सभी 8 थीम्स (ऊपर 4 नाज़ुक लाइट + नीचे 4 वेलवेट डार्क) में 3x ज़्यादा स्पष्ट व भरपूर 100% अलग एनिमेशन दुनिया (12 सकुरा पंखुड़ियाँ • 4 सिल्क लहरें व 10 मोती • 6 दोहरी जल तरंगें व 8 ओस कण • 4 प्रिज्म किरणें व बादल • 18 तारे, नक्षत्र जाल व 3 टूटते तारे • 14 सुनहरी चिंगारियाँ व 2 गोल्ड वेव • 4 ऑरोरा बोरियालिस पर्दे • 14 झिलमिलाते जुगनू) + पारदर्शी सिल्क-ग्लास कार्ड्स + स्क्रीन किनारों पर हल्की फोरग्राउंड वेल + असली 'छुई-मुई' टच-ब्लूम एनिमेशन (हर टैप पर थीम के रंग की नाज़ुक पंखुड़ी/चिंगारी/तरंग खिलती है) + Cases पेज (टेबल व कार्ड दोनों व्यू) पर लाइव ऑरोरा बार, स्पाइन शिमर व शीन एनिमेशन + संपूर्ण क्रैश-प्रूफ़िंग।"],["v79.0", "1.65 सेकंड का नया हाई-टेक वेक्टर कैलीग्राफी लॉन्च एनिमेशन (लाइव ड्रॉ होती न्याय की तराजू व डायमंड क्रेस्ट + होराइज़न लाइट + अनफोल्डिंग वर्डमार्क; साथ ही manifest.json का डार्क स्प्लैश रंग) + स्क्रॉलिंग अटकने की समस्या 100% समाप्त (0 box-shadow एनिमेशन + 0 backdrop-filter + पैसिव स्क्रॉल-स्मूद गार्ड — सबसे हल्के फोन पर भी 60–120fps मक्खन-सा स्क्रॉल) + 8 छुई-मुई जैसी नाज़ुक थीम्स (ऊपर 4 लाइट 2×2 और नीचे 4 वेलवेट डार्क 2×2) जिनमें 8 बिल्कुल अलग, शून्य-दोहराव वाली एनिमेशन दुनिया (सकुरा पंखुड़ियाँ • सिल्क लहरें • जल तरंगें • प्रिज्म किरणें • नक्षत्र तारे • सुनहरी चिंगारियाँ • ऑरोरा पर्दे • झिलमिलाते जुगनू) + Cases, Home व Cash पेज पर नाज़ुक फोरग्राउंड एनिमेशन।"],["v78.0", "हाई-टेक फ्यूचरिस्टिक होलोग्राफ़िक लॉन्च स्प्लैश (0ms से 3-रिंग क्वांटम एनिमेशन + प्रोग्रेस बार, कोई सफेद/डबल स्क्रीन नहीं) + 1-सेकंड ऊपर-नीचे झटके व साइडवेज़ सरकने का बग 100% जड़ से समाप्त (फिक्स्ड-विड्थ टैबुलर घड़ी + जीरो-शिफ्ट एनिमेशन) + 6 अल्ट्रा-नाज़ुक लक्ज़री थीम्स (3 लाइट + 3 डार्क — हर थीम में बिल्कुल अलग बैकग्राउंड व कार्ड दुनिया, चुनिंदा हीरो/KPI कार्ड्स में जीरो-शिफ्ट ग्लो ब्रीदिंग + केसेस पेज पर स्मूद एंट्रेंस) + 2030 फिनटेक स्टाइल 14 ग्राफ़िकल BI चार्ट (ओवरलैपिंग लेबल ₹5.0k₹5.0k हमेशा के लिए समाप्त) + 8K कोर्ट कैलेंडर में 12-माह स्क्रॉलेबल पट्टी व स्वाइप/व्हील स्क्रॉल + सभी वाद-पत्रों में 100% अनुपालन ऑडिट पूर्ण।"],["v77.0", "ऐप खुलते ही 1–2 सेकंड का सफेद/--:--/0 फ्लैश 100% समाप्त (प्री-पेंट थीम स्क्रिप्ट + क्रिस्टल बूट कर्टेन) + हेडर व टेलीमेट्री की सिंगल-रो सिमिट्री (कोई कटा आइकन नहीं) + हर थीम के लिए पूरी तरह अलग बैकग्राउंड व कार्ड एनिमेशन (केवल ब्रीदिंग नहीं — Orbital Edge Trace • 24K Gold Luster • Silk 3D Levitation • Ocean Sonar Tide • Bio-Jade Breathing • Tron HUD • Gold Eclipse • Cosmic Wormhole • Matrix Data Rain) + टैब व हीरो कॉकपिट के चारों ओर चलने वाली 4-एज पेरिमीटर लाइट लाइन + असली legal-updates.json फ़ाइल ZIP में शामिल (100% पारदर्शी ऑनलाइन अपडेट सोर्स) + सिविल, राजस्व, परिवार न्यायालय, MACT व 138 NI में O.6 R.14A, Sec. 206/214 UPRC व Sec. 10–11 CPC सहित पूर्ण अनुपालन।"],["v76.0", "भविष्य-स्तरीय 9-थीम अलग-अलग एनिमेशन वर्ल्ड्स (थीम बदलते ही बैकग्राउंड व कार्ड एनिमेशन पूरी तरह बदलेंगे: Quantum Astrolabe • Solar 24K Gold • Silk Vortex • Sonar Ripple • Bio-Helix • Hyperspace HUD • Gold Eclipse • Cosmic Wormhole • Matrix Data Rain) + हर कार्ड पर स्पष्ट जीवंत श्वास (Living Breathing Cards + Traveling Top Energy Line + 3D Holographic Modals) + सभी वाद-पत्र स्टूडियो (सिविल, राजस्व, परिवार न्यायालय, MACT व 138 NI) का 100% सुप्रीम कोर्ट/हाईकोर्ट अनुपालन ऑडिट और हर नियम पर 25 नए क्लिकेबल (!) विधिक स्रोत (Act/Section/Rule/SCC Citation व सीधा सत्यापन लिंक) + हेडर में समर्पित 1-क्लिक '⚡ अपडेट' ऑनलाइन लाइव अपडेट बटन।"],["v75.0", "संपूर्ण अपीयरेंस व 8K 3D एम्बॉस्ड रीडिज़ाइन: v64 का छिपा एनिमेशन-ब्लॉकर हटाकर हर फोन (2GB RAM सहित) पर 100% दृश्यमान 60fps 8K जीवंत बैकग्राउंड (ल्यूमिनस ऑर्ब्स + सिल्क बीम्स + 6 क्रिस्टल मोट्स) व हर टैब पर कार्ड-राइज़/शीन एनिमेशन + सभी 9 आधुनिक लक्ज़री थीम्स (5 लाइट + 4 OLED डार्क) + सभी 10 बिल्कुल नए हिंदी-अंग्रेज़ी फॉंट्स + पेशी पर्ची की सभी 5 नई 8K 3D एम्बॉस्ड थीम्स व नया लेआउट + परिवार न्यायालय (16 वाद + पूर्ण SC/HC अनुपालन) को बॉटम नेव से हटाकर सीधे MACT/138/144 हब व Chamber Tools में व्यवस्थित किया + सभी 50+ तारीख़ खानों पर सार्वभौमिक 8K मुज़फ्फरनगर अवकाश कैलेंडर + सहयोगी/स्वतंत्र चैंबरों हेतु ज़ीरो-राइट्स-एस्केलेशन ऑटो-अपडेट।"],["v74.0", "अल्ट्रा-लाइट 8K जीवंत बैकग्राउंड एनिमेशन (ल्यूमिनस ऑर्ब्स + क्रिस्टल सिल्क बीम्स + 8K माइक्रो-ग्रिड — बिना किसी GPU ब्लर के हल्के से हल्के फोन पर 60fps व कम बैटरी में) + बिल्कुल नया वैज्ञानिक होम कमांड कॉकपिट व 4-टैब होम वर्कस्पेस (शून्य लंबी स्क्रॉलिंग) + समर्पित 6वाँ बॉटम टैब 👨‍👩‍👧 परिवार न्यायालय (जानसठ / उ.प्र. हेतु 16 संपूर्ण फैमिली कोर्ट वाद व जवाबदावा, स्वतः धारा 13 FCA अधिवक्ता अनुमति अर्जी, Rajnesh v. Neha Enclosure I व II शपथ-पत्र, धारा 14 HMA 1-वर्ष गार्ड, स्पष्ट .......... [यहाँ तथ्य लिखें] मार्गदर्शन, शून्य-से-शिखर प्रैक्टिस गाइड व 12-बिंदु दाखिला चेकलिस्ट)।"],["v73.0", "जीरो-कन्फ्यूजन 6-बटन रंग-कोडित बैकअप केंद्र सीधे Settings → बैकअप टैब में (WhatsApp संपूर्ण बैकअप • 1-टैप Drive/WA JSON फ़ाइल शेयर • 1-फ़ाइल ऑटो-ओवरराइट बैकअप • JSON डाउनलोड/रिस्टोर • बैकअप कोड कॉपी/रिस्टोर • v73 सिंगल-फ़ाइल Google Drive स्क्रिप्ट जो पुराने बैकअप हटाकर Drive कभी नहीं भरती) + 8K वेक्टर-शार्प 3D एम्बॉस्ड इंटरफ़ेस + बैटरी-सेविंग माइक्रो-एनिमेशन + रंग-कोडित Home हीरो टाइल्स व बॉटम नेव + सभी 9 थीम में परफेक्ट डार्क/लाइट कॉन्ट्रास्ट + सभी 6 कैलकुलेटरों में नवीनतम सुप्रीम कोर्ट 2024–2025 गाइडलाइंस (Kirti, Sidram, Rakesh Ranjan Shrivastava, Jamboo Bhandari, Gimpex, Mohd. Abdul Samad, Revansiddappa, Pathapati Subba Reddy, Vihaan Kumar)।"],["v72.0", "संपूर्ण वैज्ञानिक व कलात्मक UI रीडिज़ाइन: 4-टैब स्वच्छ Settings (प्रोफ़ाइल • बैकअप • थीम • टीम) व 3-टैब Chamber Tools + हल्का इटैलिक प्लेसहोल्डर बनाम गहरा बोल्ड भरा हुआ टेक्स्ट + 14 आधुनिक 2x-रेटिना कार्यकारी ग्राफ़िकल BI रिपोर्ट्स (PNG डाउनलोड सहित) + संपूर्ण WhatsApp बैकअप (अगली तिथि, पिछली अधिकतम 2 तिथियाँ, सभी क्लाइंट, फोन नंबर व कुल क्लाइंट संख्या) + 100% समान 1-क्लिक Google Drive रिस्टोर + भविष्य की गलत तारीख़ (13 जन→9 जन) फिक्स + Cases से रिमाइंडर अलग + हर केस के फ्रंट पर क्लाइंट नाम, पिछली 1–2 तारीख़ें व 1-टैप Next Date/Edit/पर्ची/खर्चा + Cash & Fees में शुद्ध आय सबसे ऊपर + दैनिक मिलान में हल्का चरण-1 बनाम मुख्य अंतिम बटन + सुंदर विज़ुअल मुज़फ्फरनगर कोर्ट कैलेंडर।"],["v70.0", "अचानक हैंग / क्लिक व टैब अटकने के सभी 7 छिपे मूल कारण जड़ से समाप्त: (1) case_docs व bare_acts पर dbGetAllKeys ज़ीरो-RAM स्कैन (PDF/फोटो ब्लॉब RAM क्रैश समाप्त), (2) syncRemindersToSW में today/hhmm ReferenceError फिक्स, (3) 60Hz deviceorientation व 3D कैनवास लूप समाप्त, (4) ntfy.sh 6-कनेक्शन ब्लॉक व 25s पोलिंग स्टॉर्म ठीक, (5) storeGet null-पॉइज़निंग सुरक्षा व IndexedDB 3s एंटी-डेडलॉक टाइमआउट, (6) शाम 6 बजे Evening Hold लेज़ी-पॉपुलेट व हमेशा-सक्रिय ✕/बैक निकास + चिप योग फिक्स, (7) ग्लोबल एंटी-फ्रीज़ एरर वॉचडॉग।"],["v69.0", "मोबाइल GPU फ्रीज़ व टैब अटकने की समस्या जड़ से समाप्त — 60fps ज़ीरो-लैग क्रिस्टल ग्लास इंजन (सभी 9 लाइट व डार्क थीम में कांच जैसा पारदर्शी चमकदार इंटरफ़ेस, बिना किसी लैग/अटकाव के) + क्रैश-प्रूफ़ 5-टैब स्विचर + सुरक्षित तिथि-वार पिछली पेशी सूची व 1-क्लिक पिछली तारीख़/संपूर्ण इतिहास।"],["v68.0", "तिथि-वार / पिछली तारीख़ पेशी सूची सेक्शन (Home, Cases व Calendar तीनों में — कोई भी पिछली तारीख़ डालते ही उस दिन के सारे मुकदमे सामने आएँगे, भले ही उनकी अगली तारीख़ अपडेट होकर आगे बढ़ चुकी हो) + आज की पेशी में ही '✔ आज अपडेट हो चुके मुकदमे' सेक्शन + किसी भी मुकदमे पर 1 क्लिक करते ही उसकी पिछली तारीख़ और पूरा तिथिवार इतिहास सीधे ऊपर दिखेगा (+ पुरानी तारीख़ें जोड़ने/एडिट करने की पूर्ण सुविधा व हर बैकअप में 100% सुरक्षित)।"],["v67.0", "खर्चा प्राप्त मोडल में एक ही स्पष्ट '✔ सेव एंड क्लोज (Save & Close)' बटन + सेव होते ही तुरंत बंद होकर हरे रंग में '✔ सेव हो गया (Saved)!' पुष्टि (refreshAllAfterMoneyMutation का छिपा null क्रैश जड़ से समाप्त) + पेशी पर्ची पेज से सभी अनावश्यक/डुप्लिकेट टैब हटाकर स्वच्छ 1-टैप इंटरफ़ेस (डिज़ाइन/फॉंट 1-टैप ड्रॉअर में सुरक्षित) + सभी 9 लाइट व डार्क थीम में क्रिस्टल लिक्विड ग्लास (कांच जैसा पारदर्शी) इंटरफ़ेस।"],["v66.0", "हर वित्तीय प्रविष्टि (फीस / खर्चा प्राप्ति / कैशबुक / आश्वासन) एडिट करते समय मुकदमे का नाम पूरी तरह एडिटेबल — सक्रिय व 🏆 डिस्पोज़्ड (Disposed) दोनों मुकदमों में लाइव द्विभाषी सर्च से तुरंत ट्रांसफर + 1 क्लिक में खर्चा प्राप्ति को मुकदमा फीस (या उल्टा) में बदलने की सुविधा + संपूर्ण खाता सर्च द्विभाषी।"],["v65.0", "हर केस के अंदर व Cases/Home हेडर पर 1-टैप '🧾 खर्चा प्राप्त' बटन + मल्टी-एंट्री मोडल (वारंट रिकॉल, हाजिरी माफी, जमानत, स्थगन आदि — एक ही दिन में अनेक केसों व अनेक मदों में तुरंत एंट्री) + शाम के दैनिक मिलान में आज के सभी मुकदमों की 1-टैप चिप रेल व '+ अन्य केस' फ्लो + अगली तारीख़ भरते समय ही वैकल्पिक खर्चा प्राप्त सेव + सभी 9 आधुनिक, अत्यंत आकर्षक व आई-कैचिंग थीम (5 ल्यूमिनस लाइट + 4 रिच OLED डार्क)।"],["v64.0", "सभी 9 थीम (5 एडिटोरियल लाइट + 4 ट्रू-मैट डार्क) का मानव-डिज़ाइन स्तर पर नया कलर रीडिज़ाइन (शून्य AI नियॉन/ऑरोरा) + डार्क मोड में दैनिक आय-व्यय मिलान सहित सभी 40+ बॉक्स का वाइट-ऑन-वाइट बग समाप्त + दैनिक आय-व्यय मिलान व अकाउंट्स में द्विभाषी (हिंदी↔English) ऑल-डेट्स लाइव क्लिकेबल केस सर्च (सोनू/Sonu — पिछली, आज की या 20 दिन बाद की हर तारीख़ का केस तुरंत मिलेगा) + किसी भी पिछली तारीख़ का डायरेक्ट डेट पिकर + 138 NI Act (143A/148/2x/Damodar Prabhu), MACT 1-टैप UP न्यूनतम वेतन व UP इकरारनामा/वसीयत स्टाम्प।"],["v63.0", "प्रतिबंधित अधिकारों की सूची सहयोगी/स्वतंत्र चैंबर से 100% समाप्त + पुराने अधिवक्ता के अधिकार अपडेट करने पर दोबारा लिंक नहीं बनेगा (5–15 सेकंड में लाइव ऑटो-अपडेट) + लैपटॉप/इंस्टॉल्ड PWA क्रैश/लॉक फिक्स + हेडर व सेशन बार में 1-टैप '↻ सिंक' बटन + बंद किए गए फीचर/टैब/कैलकुलेटर पूरी तरह अदृश्य + Bare Acts में सीधा English Bare Act (IndianKanoon) व हिंदी Bare Act (टूटे PDF व अनावश्यक नियमावली हटाए) + डार्क मोड Disposal & Results व Daily Reminders क्लिपिंग फिक्स।"],["v62.0", "3 स्क्रीनशॉट के सभी UI बग 100% समाप्त (परमिशन चेकबॉक्स साइज़ फिक्स • बटन टेक्स्ट ओवरफ़्लो फिक्स • AI चैट ओवरलैप फिक्स) + लाइव अपडेट लॉग व AI इंजन नाम (Gemini/Groq/OpenRouter) केवल मुख्य मालिक तक गोपनीय + चारों डार्क थीम का संग्रहालय-स्तरीय कलर रीडिज़ाइन + 3 कस्टम वर्कस्पेस लेआउट (Executive Bento / Classic Open / Command Desk) व Density कस्टमाइज़र + हर कैलकुलेटर व वाद-पत्र स्टूडियो में 1-क्लिक '⚡ उदाहरण भरें' व सरल हिंदी निष्कर्ष + चक्रव्यूह सीनियर एडवोकेट AI।"],["v61.0", "बैक बटन स्क्रॉल लॉक फिक्स (ठीक वहीं लौटेगा, ऊपर नहीं भागेगा) + 41-अधिकार मास्टर फीचर चेकलिस्ट (स्वतंत्र चैंबर व सहयोगी दोनों पर 100% नियंत्रण + डेमो एक्सपायरी डैशबोर्ड) + 2 नई लक्ज़री डार्क थीम (Royal Velvet Night व Emerald Noir) + लैपटॉप/डेस्कटॉप ऑप्टिमाइज़ेशन + 11-क्षेत्र प्रैक्टिस सूट अलाइनमेंट फिक्स + प्रॉसीक्यूशन बनाम अभियुक्त स्थगन व हाजिरी माफी (जानसठ। नियम सहित) + मुस्लिम विधि (फराइज़: औल/रद्द/3 लाइनें) उत्तराधिकार कैलकुलेटर + 65 ओवररूल जजमेंट चेकर व इंटरनेट ऑटो-अपडेट स्विच + 100% कार्यशील वेरीफाइड Bare Act व सर्कुलर लिंक + 2026 (दिस.)/2027/2028+ ऑटो कैलेंडर + 25 दीवानी व 22 राजस्व वाद।"],["v60.0", "20-प्रकार दीवानी वाद + 18-प्रकार राजस्व वाद + पूरा लाइफसाइकिल (WS/आपत्ति/स्कैन उत्तर + ऑटो केस लिस्ट में जोड़ें) + केवल फ़ौजदारी केसों में सटीक HAJRI MAAFI (317 CrPC/355 BNSS) 1-टैप मुलजिम क्लिक PDF स्टूडियो + सिविल/क्रिमिनल अपील-रिविज़न मियाद व पश्चिम उ.प्र. धारा 5 देरी माफी अर्जी + हर केस के भीतर Maintenance (144/125) व MACT Arrear Tracker + PDF स्टेटमेंट + सभी 15 MACT सुप्रीम कोर्ट जजमेंट्स की विस्तृत (!) व्याख्या।"],["v59.0 (वर्तमान)", "मुकदमों के पूरे नाम (0% कटौती) + 13-प्रकार CPC दीवानी वाद स्टूडियो + 10-प्रकार UPRC राजस्व वाद स्टूडियो + JMFC/SDM विलंबित जन्म प्रमाण-पत्र + UPRC 2006 व HSA 1956 उत्तराधिकार हिस्सा कैलकुलेटर + 45+ वेरीफाइड जजमेंट ओवररूल चेकर + आधिकारिक कोर्ट/राजस्व/DGP सर्कुलर हब + 1-क्लिक लाइव अपडेट सिंक।"], ["v58.0", "2 आधुनिक आई-कम्फ़र्ट डार्क थीम (Midnight Obsidian व Chambers Slate), डेट-वाइज़ केस कलर फिक्स, ऊपर रिमाइंडर्स डेस्क, स्पष्ट बॉर्डर टैब बॉक्स, 6-माह ग्राफ़िकल आय-व्यय व नए केस तुलनात्मक रिपोर्ट, मुज़फ्फरनगर सत्र न्यायालय 2026–2027 कैलेंडर, 100% संपूर्ण बैकअप/रिस्टोर, 65B/63(4) BSA + लाइव SHA-256 Hash जनरेटर।"], ["v57.0", "स्वतंत्र चैंबरों को अपने जूनियर/मुंशी (26 अधिकार) बनाने की शक्ति, प्रमुख अधिवक्ता की API Keys का स्वतः कार्य करना, स्वतंत्र चैंबर की स्टैट्स गोपनीयता, उ.प्र. मानक 3 कच्चा बीघा = 0.2050 हेक्टेयर, GitHub ऑटो-अपडेट।"], ["v56.0", "8-आकार बैनामा प्लॉट शेप (हीरोन विधि + फुट-इंच), MACT संपूर्ण क्लेम वाद-पत्र जनरेटर, 11-क्षेत्र प्रैक्टिस सूट (डिफ़ॉल्ट बेल, NDPS, CPC, POCSO, CPA 2019, ग्रेच्युटी, EC Act, HMA, DV Act) व 60+ वेरीफाइड (!) लिंक।"]];
+const V59_CHANGELOG = [["v96.0 (वर्तमान)", "महा-अपग्रेड (100% फीचर सुरक्षित व एक्सप्रेसिव नया रूप): (1) स्वतंत्र चैंबर बनाते समय 1-क्लिक 3-टैब प्लान प्रणाली — 🆓 निशुल्क बेसिक ₹0 (डायरी+हिसाब+8K सिंगल पेशी पर्ची+Bare Acts), ⚡ प्रो चैंबर ₹299 (30-दिन डेमो+क्लाइंट पोर्टल+बैच पर्ची+AI+OCR+CA ग्राफ़), व 👑 सुप्रीम ड्राफ्टिंग ₹499 (सीधा पूर्ण लाइसेंस, कोई डेमो नहीं • सभी 68 फीचर), (2) स्वतंत्र चैंबर आगे कोई स्वतंत्र लाइसेंस नहीं दे पाएँगे — केवल अपने चैंबर के जूनियर/मुंशी ही बना सकेंगे (और जूनियर किसी को नहीं), (3) बैक बटन पर ऐप कभी बंद नहीं होगा — स्टेप-बाय-स्टेप वापसी व स्पष्ट Exit संवाद + हर टैब/स्क्रीन हमेशा सबसे ऊपर से खुलेगा, (4) हर 'अगली तारीख़' पर तुरंत पेशी-संख्या वाला विज़ुअल कैलेंडर सबसे ऊपर + 1-टैप बुकिंग, (5) मुज़फ्फरनगर जिला न्यायालय के साथ माननीय इलाहाबाद उच्च न्यायालय (2026–27) का पूर्ण अवकाश कैलेंडर, (6) स्पष्ट 6-टाइल एक्सप्रेसिव होम बेंटो लेआउट व हिंदी नेविगेशन।"],["v95.0", "जीरो-हैंग फ़ाइनल आर्किटेक्चर + 1-क्लिक ऑटो डेटा रिकवरी + 100% सटीक टू-वे सिंक (50+ जूनियर्स के लिए तैयार): (1) मास्टर व सहयोगी के सभी 12 भारी EventSource कनेक्शन समाप्त (क्रोम हैंग व बटन लॉक की जड़ खत्म) — नया हल्का 5-सेकंड फ़ायरबेस स्मार्ट पोलर व नॉन-ब्लॉकिंग 0.1s इंस्टेंट बूट, (2) मास्टर डेटा का हर बदलाव फ़ायरबेस मास्टर वॉल्ट में स्वतः एन्क्रिप्टेड बैकअप + खाली डेटा ओवरराइट पर सख्त रोक + 0 केस होने पर होम पर 1-टैप '🔄 मेरा डेटा वापस लाएँ' और जूनियर से 1-टैप क्लाउड रिकवरी (बिना किसी फ़ाइल या कॉपी-पेस्ट के), (3) सहयोगी द्वारा तारीख़ बदलने पर String-सेफ़ केस मिलान + सही स्मार्ट हिस्ट्री मर्ज + 5 सेकंड में मास्टर व बाकी सभी जूनियर्स के बीच 100% टू-वे सिंक, (4) मास्टर फोन कभी गलती से सहयोगी मोड में लॉक नहीं होगा।"],["v94.0", "🔥 नेटिव Google Firebase Realtime Database स्थायी एकीकरण (asr-chamber • एशिया सर्वर — शून्य 403 रेट-लिमिट, शून्य ntfy.sh निर्भरता): (1) मास्टर व सभी सहयोगियों के बीच 0.3 सेकंड में रियल-टाइम 2-वे तारीख़, केस, फीस व खर्चा सिंक (Firebase EventSource put/patch लाइव स्ट्रीम + 1-PUT AES-256 एन्क्रिप्टेड स्नैपशॉट), (2) पहले से इंस्टॉल सहयोगी ऐप्स भी v94 अपडेट होते ही स्वतः Firebase से जुड़ जाएँगे (नया लिंक भेजने की ज़रूरत नहीं), (3) सहयोगी की हर गतिविधि (तारीख़, व्हाट्सऐप, पेशी पर्ची, पोर्टल लिंक, कॉल, AI सवाल व ऑनलाइन समय) मास्टर के स्टैटिस्टिक्स में तुरंत लाइव दिखेगी, (4) Settings व सहयोगी प्रबंधन में 1-टैप '🧪 Firebase लाइव टेस्ट' बटन, (5) स्वतंत्र चैंबर 100% पृथक (0% डेटा लीक)।"],["v93.0", "टू-वे तारीख़ सिंक व संपूर्ण सहयोगी स्टैटिस्टिक्स का अंतिम सटीक समाधान: (1) सिंक दबाने पर पुराना कमिट-SHA Gist अब नई तारीख़ को कभी ओवरराइट नहीं करेगा — प्रति-केस updatedAt मर्ज व अनपिन्ड CDN फ़ेच + सिंक क्रम ठीक (पहले आउटबॉक्स फ्लश → फिर लाइव डेल्टा → फिर सुरक्षित मर्ज), (2) pollAllAssociateActions अब since=all व स्थायी packet.id डिडुप्लिकेशन पर चलता है — सहयोगी का एक भी डेट अपडेट या स्टैट्स कभी नहीं छूटेगा, (3) संपूर्ण सहयोगी स्टैटिस्टिक्स टेलीमेट्री — सहयोगी किसको WhatsApp/पेशी पर्ची/पोर्टल लिंक भेज रहा है, किसको कॉल कर रहा है, कब ऑनलाइन हुआ और AI पर क्या पूछा, सब मास्टर ऐप के Home → 📊 स्टैटिस्टिक्स व 📋 स्टैट्स में लाइव दिखेगा, (4) वैकल्पिक 1-लाइन Firebase Realtime DB URL सपोर्ट (0.3s 2-वे सिंक, शून्य रेट-लिमिट)।"],["v92.0", "(1) 'Unable to complete previous operation due to low memory' एरर 100% समाप्त — अब ऑफ़लाइन डेटा के लिए बाहरी फ़ाइल पिकर की ज़रूरत नहीं, सीधे ऐप के अंदर '📋 ऑफ़लाइन सिंक कोड कॉपी / पेस्ट (ASR92:...)' (1-टैप ऑटो-पेस्ट सहित, 2GB RAM फोन पर भी 0 क्रैश), (2) रीयल-टाइम मल्टी-वे डेल्टा सिंक इंजन (<0.5 KB प्रति अपडेट) — मास्टर कोई तारीख़/केस/फीस/खर्चा बदले तो सभी सहयोगियों को <1 सेकंड में दिखेगा, और कोई सहयोगी बदले तो मास्टर + बाकी सभी सहयोगियों को तुरंत दिखेगा (बिना GitHub टोकन के भी व टोकन के साथ भी; स्वतंत्र चैंबर 0% लीक), (3) सहयोगी के फोन में ऑफ़लाइन-प्रूफ़ आउटबॉक्स कतार + ऑटो-रिट्राई + ऑफ़लाइन अपडेट कोड वापसी, (4) हल्के फोन (≤4GB RAM) के लिए ऑटो लो-रैम ऑप्टिमाइज़र।"],["v91.0", "डायरेक्ट सिंक फ़ाइल व बैकअप शेयर में आने वाली 'Permission denied' त्रुटि 100% समाप्त: Android Chrome सुरक्षा नीति के अनुसार Web Share अब मान्य text/plain (.txt) फ़ॉर्मेट से चलेगा और शेयर ब्लॉक होने पर स्वतः Downloads में सीधा डाउनलोड होगा (दोनों .txt व .json फ़ाइलें 1-क्लिक में रिस्टोर होंगी)।"],["v90.0", "(1) सहयोगी के फोन में रिफ्रेश करने पर थीम रीसेट होने का बग 100% समाप्त (डिवाइस-लेवल स्थायी UI प्रेफ़रेंस सेव व प्री-पेंट सुधार — अब चुनी हुई थीम व फ़ॉन्ट कभी नहीं बदलेंगे), (2) सहयोगी के फोन में Fastly CDN कमिट-SHA सिंक (gist.githubusercontent.com) सबसे पहले — Jio/Airtel नेटवर्क पर गिटहब 403 रेट-लिमिट कभी नहीं आएगा और 0-सेकंड में ताज़ा केस खुलेंगे, (3) होम स्क्रीन PWA आइकन से खुलने पर भी लोकल केस कैश तुरंत लोड + 0-केस होने पर 3.5s/9s ऑटो-रिट्राई, (4) पहले से इंस्टॉल सहयोगी ऐप भी लाइव सिंक सिग्नल से स्वतः स्थायी गिटहब CDN पर अपग्रेड होगा।"],["v89.0", "गिटहब 403 रेट-लिमिट त्रुटि का 100% स्थायी समाधान: (1) Connect & Sync Now अब एक साथ 37 क्लाइंट पोर्टल पर हमला नहीं करेगा — केवल 2–3 सुरक्षित कॉल में मुख्य चैंबर व सभी सहयोगी अधिवक्ताओं का डेटा सिंक होगा, (2) हर गिटहब राइट कॉल के बीच 1.1 सेकंड का ऑटो-पेसिंग व सटीक रीसेट-समय संदेश, (3) saveChamberToGitHub से अनावश्यक डबल GET कॉल समाप्त, (4) सहयोगी ऐप में गिटहब पोलिंग 15 सेकंड से घटाकर 3 मिनट की गई ताकि सहयोगी का आईपी कभी ब्लॉक न हो।"],["v88.0", "सहयोगी (जूनियर) अधिवक्ता डेटा व अधिकार सिंक 100% जड़ से ठीक (स्वतंत्र चैंबर 100% पृथक व ज़ीरो-लीक): (1) unpackTinyAssocMeta का टाइमस्टैम्प बग समाप्त — अब प्रमुख अधिवक्ता के हर अधिकार व लाइव अपडेट तुरंत लागू होंगे, (2) नया सेल्फ़-कंटेंड इंडिपेंडेंट बैच सिंक इंजन (हर बैच 30 केस का स्वतंत्र Gzip+AES पैकेट; Batch-0 में आज/कल/लंबित केस + सभी अधिकार — 1 पैकेट गिरने पर भी केस कभी 0 नहीं होंगे), (3) '📲 इंस्टॉल लिंक' खोलते ही शेयर सहयोगी का डेटा स्वतः अपलोड व सर्वर रीडबैक से सत्यापित + यदि गलती से स्वतंत्र चैंबर बना हो तो 1-क्लिक में जूनियर सहयोगी बदलने का विकल्प, (4) पुराने gistId वाले केस में भी बैच रिले फ़ॉलबैक सक्रिय, (5) बिना किसी डेडलॉक वाला Blob.stream() Gzip कोडेक व RBAC ओवरराइड सुरक्षा।"],["v87.0", "सहयोगी अधिवक्ता केस सिंक 100% जड़ से ठीक (पहले से दिए गए लिंक व इंस्टॉल ऐप पर भी काम करेगा): (1) CORS में फेल होने वाला PUT अटैचमेंट हमेशा के लिए हटाकर नया अल्ट्रा-कॉम्पैक्ट ट्यूपल+Gzip प्लेन-POST इंजन (250 मुकदमे केवल 3 छोटे पैकेट में, 0 CORS एरर, 0 ब्लोट) + हर सिंक के बाद असली सर्वर रीडबैक सत्यापन, (2) Master Rescue बैकअप को केस सिंक से अलग किया गया, (3) चैंबर के सभी केस (आज, कल, परसों, पिछली व भविष्य की तिथि-वार सूची सहित) 100% भेजे जाएँगे, (4) channelId आधारित स्थायी ऑफ़लाइन कैश (ऐप दोबारा खोलने पर केस कभी नहीं उड़ेंगे), (5) ऑन-डिमांड ऑटो-रीसिंक हैंडशेक व प्रमुख के ऐप में हर सहयोगी कार्ड पर 1-टैप '⚡ डेटा भेजें' बटन।"],["v86.0", "6 महा-अपग्रेड: (1) सभी छूटी हुई भविष्य की तारीख़ों (खाली, पुरानी या आज की) का 100% सटीक डिटेक्टर व पेंडिंग लिस्ट, (2) स्थायी दैनिक रिमाइंडर — जब तक 'पूर्ण' न करें, हर दिन नियत समय पर रिफ्लेक्ट व घंटी बजेगी (ऐप व बैकग्राउंड दोनों में), (3) सहयोगी, स्वतंत्र अधिवक्ता व क्लाइंट पोर्टल तीनों के लिए फुल-स्क्रीन अनिवार्य इंस्टॉल गेट (बिना इंस्टॉल किए कुछ नहीं दिखेगा), (4) छोटा 1–2 लाइन का इंस्टॉल लिंक (~130–195 अक्षर, 42-बिट परमिशन बिटमास्क के साथ), (5) सहयोगी के फोन से प्रमुख अधिवक्ता का 100% इमरजेंसी Master Rescue बैकअप व रिस्टोर (सभी अधिकार व कमांड सहित), (6) लाइसेंस सिस्टम 0-एरर ऑडिट पूर्ण।"],["v85.0", "सहयोगी / जूनियर अधिवक्ता डेटा सिंक व स्मार्ट इंटरफ़ेस महा-सुधार: (1) सिंगल-PUT एन्क्रिप्टेड बाइनरी अटैचमेंट रिले (0 रेट-लिमिट • 1 सेकंड में 100% अनुमत केस, फीस व खर्चा जूनियर के फोन पर) + इंस्टॉल लिंक में एम्बेडेड स्टार्टर पेशियाँ + 1-टैप ऑफ़लाइन डायरेक्ट सिंक फ़ाइल विकल्प + नया सहयोगी डिफ़ॉल्ट रूप से शेयर मोड पर, (2) सभी 49+ अनधिकृत बटन, टैब, माइक व JUMP विकल्प पूर्णतः गायब (कभी 'इजाजत नहीं' पॉपअप नहीं दिखेगा), (3) नया स्मार्ट ऑटो-रिफ़्लो लेआउट इंजन — जितने अधिकार चालू हैं, ऐप के सारे ग्रिड व टैब अपने आप पूरी चौड़ाई में संतुलित व भरे-भरे सजेंगे और अधिकार बढ़ाते ही तुरंत समायोजित हो जाएँगे।"],["v84.0", "सहयोगी पोर्टल के सभी 4 बग 100% जड़ से समाप्त: (1) bootAsrSmartJunior अब async होकर पहले पूरा सहयोगी मोड लोड करता है — जिससे सहयोगी का नाम स्टिकी हेडर, सेशन बार व होम कॉकपिट में 100% फ्रेम-1 से दिखता है, (2) WhatsApp-सेफ़ छोटा (<1000 अक्षर) #ak=&lic= लिंक + जीरो-फॉलथ्रू सुरक्षा व JUMP मोडल लॉक — अब किसी भी सहयोगी/स्वतंत्र चैंबर को नए लाइसेंस का विकल्प कभी नहीं दिखेगा, (3) बिना टोकन के भी पैस्ड+रिट्राइड Gzip एन्क्रिप्टेड चंक सिंक व लाइव SSE रिले — अधिकार व डेटा तुरंत रिफ्लेक्ट होंगे, (4) manifest.json 100% Chrome PWA मानक + हमेशा दिखने वाला इंस्टॉल बार + WhatsApp इन-ऐप ब्राउज़र डिटेक्टर।"],["v83.0", "सहयोगी व स्वतंत्र अधिवक्ता पोर्टल के तीनों बग 100% जड़ से समाप्त: (1) अब हर सहयोगी व स्वतंत्र अधिवक्ता का अपना नाम स्टिकी हेडर, टॉप सेशन बार और होम कमांड कॉकपिट तीनों जगह स्पष्ट दिखेगा, (2) किसी भी सहयोगी या स्वतंत्र चैंबर के पास नए लाइसेंस जारी करने या सहयोगी प्रबंधन का विकल्प पूर्णतः बंद (केवल Master Owner के लिए लॉक), (3) सहयोगी क्रिएशन व अधिकार अपडेट का डेटा सिंक 100% रियल-टाइम (GitHub API-फर्स्ट ज़ीरो-CDN-कैश + बिना टोकन के भी Gzip एन्क्रिप्टेड डेटा चंक रिले + टाइमस्टैम्प गार्ड + कैलकुलेटर/परिवार न्यायालय टैब एक्सेस फिक्स)।"],["v82.0", "केवल 5 चुनिंदा कानूनी फ़ॉन्ट्स (Martel, Karma, Georgia, Times New Roman व Aparajita — ऐप, पेशी पर्ची व क्लाइंट पोर्टल तीनों में) + पुराना ASR E-JUNIOR आइकन हटाकर आधिकारिक राजवर्धन एंड एसोसिएट्स सील से नए icon-192.png व icon-512.png तैयार + बेहतर 2.1 सेकंड का हाई-टेक स्टार्टिंग एनिमेशन + होम पेज की कल की पेशी व आगामी सूची 100% सीधे एडिटेबल (✏️ Edit, 📅 तारीख़, 🧾 खर्चा व 🎫 पर्ची) + पूरे ऐप से सभी अनावश्यक ब्रैकेट व हल्के शब्द समाप्त।"],["v81.0", "संपूर्ण क्लाइंट पोर्टल (client.html) A-ग्रेड 6D एम्बॉस्ड रीडिज़ाइन: मुख्य ऐप जैसी ही 8 नाज़ुक छुई-मुई थीम्स (ऊपर 4 लाइट + नीचे 4 डार्क) व थीम पिकर + बैकग्राउंड में एनिमेटेड न्यायिक हथौड़ा (Gavel), न्याय की तराजू (Scales), आधिकारिक सील लोगो वाटरमार्क व हर थीम की अलग एनिमेशन दुनिया + इंटरैक्टिव छुई-मुई टच-ब्लूम + 1.4s लोगो लॉन्च स्प्लैश + नीचे की तारीख/प्रगति/फीस/चैंबर पट्टी 100% केंद्रित 4-टैब स्विचर (दाएँ भागने का बग समाप्त) + अनावश्यक गुप्त संदेश व कागज़ वॉल्ट हटाया गया + बिल्कुल नया 6D एम्बॉस्ड विधिक चैंबर कार्ड (ऊपर राजवर्धन एंड एसोसिएट्स का आधिकारिक लोगो, बीच में मुख्य अधिवक्ता श्री अंकुर एस. राजवर्धन का असली पोर्ट्रेट फोटो व नीचे नाम/न्यायालय/QR/कॉल) + सिंक/अपडेट पर सभी क्लाइंट्स, सहयोगियों व स्वतंत्र चैंबरों में स्वतः v81 पोर्टल अपडेट।"],["v80.0", "अल्ट्रा-रिच छुई-मुई लिविंग एनिमेशन इंजन: सभी 8 थीम्स (ऊपर 4 नाज़ुक लाइट + नीचे 4 वेलवेट डार्क) में 3x ज़्यादा स्पष्ट व भरपूर 100% अलग एनिमेशन दुनिया (12 सकुरा पंखुड़ियाँ • 4 सिल्क लहरें व 10 मोती • 6 दोहरी जल तरंगें व 8 ओस कण • 4 प्रिज्म किरणें व बादल • 18 तारे, नक्षत्र जाल व 3 टूटते तारे • 14 सुनहरी चिंगारियाँ व 2 गोल्ड वेव • 4 ऑरोरा बोरियालिस पर्दे • 14 झिलमिलाते जुगनू) + पारदर्शी सिल्क-ग्लास कार्ड्स + स्क्रीन किनारों पर हल्की फोरग्राउंड वेल + असली 'छुई-मुई' टच-ब्लूम एनिमेशन (हर टैप पर थीम के रंग की नाज़ुक पंखुड़ी/चिंगारी/तरंग खिलती है) + Cases पेज (टेबल व कार्ड दोनों व्यू) पर लाइव ऑरोरा बार, स्पाइन शिमर व शीन एनिमेशन + संपूर्ण क्रैश-प्रूफ़िंग।"],["v79.0", "1.65 सेकंड का नया हाई-टेक वेक्टर कैलीग्राफी लॉन्च एनिमेशन (लाइव ड्रॉ होती न्याय की तराजू व डायमंड क्रेस्ट + होराइज़न लाइट + अनफोल्डिंग वर्डमार्क; साथ ही manifest.json का डार्क स्प्लैश रंग) + स्क्रॉलिंग अटकने की समस्या 100% समाप्त (0 box-shadow एनिमेशन + 0 backdrop-filter + पैसिव स्क्रॉल-स्मूद गार्ड — सबसे हल्के फोन पर भी 60–120fps मक्खन-सा स्क्रॉल) + 8 छुई-मुई जैसी नाज़ुक थीम्स (ऊपर 4 लाइट 2×2 और नीचे 4 वेलवेट डार्क 2×2) जिनमें 8 बिल्कुल अलग, शून्य-दोहराव वाली एनिमेशन दुनिया (सकुरा पंखुड़ियाँ • सिल्क लहरें • जल तरंगें • प्रिज्म किरणें • नक्षत्र तारे • सुनहरी चिंगारियाँ • ऑरोरा पर्दे • झिलमिलाते जुगनू) + Cases, Home व Cash पेज पर नाज़ुक फोरग्राउंड एनिमेशन।"],["v78.0", "हाई-टेक फ्यूचरिस्टिक होलोग्राफ़िक लॉन्च स्प्लैश (0ms से 3-रिंग क्वांटम एनिमेशन + प्रोग्रेस बार, कोई सफेद/डबल स्क्रीन नहीं) + 1-सेकंड ऊपर-नीचे झटके व साइडवेज़ सरकने का बग 100% जड़ से समाप्त (फिक्स्ड-विड्थ टैबुलर घड़ी + जीरो-शिफ्ट एनिमेशन) + 6 अल्ट्रा-नाज़ुक लक्ज़री थीम्स (3 लाइट + 3 डार्क — हर थीम में बिल्कुल अलग बैकग्राउंड व कार्ड दुनिया, चुनिंदा हीरो/KPI कार्ड्स में जीरो-शिफ्ट ग्लो ब्रीदिंग + केसेस पेज पर स्मूद एंट्रेंस) + 2030 फिनटेक स्टाइल 14 ग्राफ़िकल BI चार्ट (ओवरलैपिंग लेबल ₹5.0k₹5.0k हमेशा के लिए समाप्त) + 8K कोर्ट कैलेंडर में 12-माह स्क्रॉलेबल पट्टी व स्वाइप/व्हील स्क्रॉल + सभी वाद-पत्रों में 100% अनुपालन ऑडिट पूर्ण।"],["v77.0", "ऐप खुलते ही 1–2 सेकंड का सफेद/--:--/0 फ्लैश 100% समाप्त (प्री-पेंट थीम स्क्रिप्ट + क्रिस्टल बूट कर्टेन) + हेडर व टेलीमेट्री की सिंगल-रो सिमिट्री (कोई कटा आइकन नहीं) + हर थीम के लिए पूरी तरह अलग बैकग्राउंड व कार्ड एनिमेशन (केवल ब्रीदिंग नहीं — Orbital Edge Trace • 24K Gold Luster • Silk 3D Levitation • Ocean Sonar Tide • Bio-Jade Breathing • Tron HUD • Gold Eclipse • Cosmic Wormhole • Matrix Data Rain) + टैब व हीरो कॉकपिट के चारों ओर चलने वाली 4-एज पेरिमीटर लाइट लाइन + असली legal-updates.json फ़ाइल ZIP में शामिल (100% पारदर्शी ऑनलाइन अपडेट सोर्स) + सिविल, राजस्व, परिवार न्यायालय, MACT व 138 NI में O.6 R.14A, Sec. 206/214 UPRC व Sec. 10–11 CPC सहित पूर्ण अनुपालन।"],["v76.0", "भविष्य-स्तरीय 9-थीम अलग-अलग एनिमेशन वर्ल्ड्स (थीम बदलते ही बैकग्राउंड व कार्ड एनिमेशन पूरी तरह बदलेंगे: Quantum Astrolabe • Solar 24K Gold • Silk Vortex • Sonar Ripple • Bio-Helix • Hyperspace HUD • Gold Eclipse • Cosmic Wormhole • Matrix Data Rain) + हर कार्ड पर स्पष्ट जीवंत श्वास (Living Breathing Cards + Traveling Top Energy Line + 3D Holographic Modals) + सभी वाद-पत्र स्टूडियो (सिविल, राजस्व, परिवार न्यायालय, MACT व 138 NI) का 100% सुप्रीम कोर्ट/हाईकोर्ट अनुपालन ऑडिट और हर नियम पर 25 नए क्लिकेबल (!) विधिक स्रोत (Act/Section/Rule/SCC Citation व सीधा सत्यापन लिंक) + हेडर में समर्पित 1-क्लिक '⚡ अपडेट' ऑनलाइन लाइव अपडेट बटन।"],["v75.0", "संपूर्ण अपीयरेंस व 8K 3D एम्बॉस्ड रीडिज़ाइन: v64 का छिपा एनिमेशन-ब्लॉकर हटाकर हर फोन (2GB RAM सहित) पर 100% दृश्यमान 60fps 8K जीवंत बैकग्राउंड (ल्यूमिनस ऑर्ब्स + सिल्क बीम्स + 6 क्रिस्टल मोट्स) व हर टैब पर कार्ड-राइज़/शीन एनिमेशन + सभी 9 आधुनिक लक्ज़री थीम्स (5 लाइट + 4 OLED डार्क) + सभी 10 बिल्कुल नए हिंदी-अंग्रेज़ी फॉंट्स + पेशी पर्ची की सभी 5 नई 8K 3D एम्बॉस्ड थीम्स व नया लेआउट + परिवार न्यायालय (16 वाद + पूर्ण SC/HC अनुपालन) को बॉटम नेव से हटाकर सीधे MACT/138/144 हब व Chamber Tools में व्यवस्थित किया + सभी 50+ तारीख़ खानों पर सार्वभौमिक 8K मुज़फ्फरनगर अवकाश कैलेंडर + सहयोगी/स्वतंत्र चैंबरों हेतु ज़ीरो-राइट्स-एस्केलेशन ऑटो-अपडेट।"],["v74.0", "अल्ट्रा-लाइट 8K जीवंत बैकग्राउंड एनिमेशन (ल्यूमिनस ऑर्ब्स + क्रिस्टल सिल्क बीम्स + 8K माइक्रो-ग्रिड — बिना किसी GPU ब्लर के हल्के से हल्के फोन पर 60fps व कम बैटरी में) + बिल्कुल नया वैज्ञानिक होम कमांड कॉकपिट व 4-टैब होम वर्कस्पेस (शून्य लंबी स्क्रॉलिंग) + समर्पित 6वाँ बॉटम टैब 👨‍👩‍👧 परिवार न्यायालय (जानसठ / उ.प्र. हेतु 16 संपूर्ण फैमिली कोर्ट वाद व जवाबदावा, स्वतः धारा 13 FCA अधिवक्ता अनुमति अर्जी, Rajnesh v. Neha Enclosure I व II शपथ-पत्र, धारा 14 HMA 1-वर्ष गार्ड, स्पष्ट .......... [यहाँ तथ्य लिखें] मार्गदर्शन, शून्य-से-शिखर प्रैक्टिस गाइड व 12-बिंदु दाखिला चेकलिस्ट)।"],["v73.0", "जीरो-कन्फ्यूजन 6-बटन रंग-कोडित बैकअप केंद्र सीधे Settings → बैकअप टैब में (WhatsApp संपूर्ण बैकअप • 1-टैप Drive/WA JSON फ़ाइल शेयर • 1-फ़ाइल ऑटो-ओवरराइट बैकअप • JSON डाउनलोड/रिस्टोर • बैकअप कोड कॉपी/रिस्टोर • v73 सिंगल-फ़ाइल Google Drive स्क्रिप्ट जो पुराने बैकअप हटाकर Drive कभी नहीं भरती) + 8K वेक्टर-शार्प 3D एम्बॉस्ड इंटरफ़ेस + बैटरी-सेविंग माइक्रो-एनिमेशन + रंग-कोडित Home हीरो टाइल्स व बॉटम नेव + सभी 9 थीम में परफेक्ट डार्क/लाइट कॉन्ट्रास्ट + सभी 6 कैलकुलेटरों में नवीनतम सुप्रीम कोर्ट 2024–2025 गाइडलाइंस (Kirti, Sidram, Rakesh Ranjan Shrivastava, Jamboo Bhandari, Gimpex, Mohd. Abdul Samad, Revansiddappa, Pathapati Subba Reddy, Vihaan Kumar)।"],["v72.0", "संपूर्ण वैज्ञानिक व कलात्मक UI रीडिज़ाइन: 4-टैब स्वच्छ Settings (प्रोफ़ाइल • बैकअप • थीम • टीम) व 3-टैब Chamber Tools + हल्का इटैलिक प्लेसहोल्डर बनाम गहरा बोल्ड भरा हुआ टेक्स्ट + 14 आधुनिक 2x-रेटिना कार्यकारी ग्राफ़िकल BI रिपोर्ट्स (PNG डाउनलोड सहित) + संपूर्ण WhatsApp बैकअप (अगली तिथि, पिछली अधिकतम 2 तिथियाँ, सभी क्लाइंट, फोन नंबर व कुल क्लाइंट संख्या) + 100% समान 1-क्लिक Google Drive रिस्टोर + भविष्य की गलत तारीख़ (13 जन→9 जन) फिक्स + Cases से रिमाइंडर अलग + हर केस के फ्रंट पर क्लाइंट नाम, पिछली 1–2 तारीख़ें व 1-टैप Next Date/Edit/पर्ची/खर्चा + Cash & Fees में शुद्ध आय सबसे ऊपर + दैनिक मिलान में हल्का चरण-1 बनाम मुख्य अंतिम बटन + सुंदर विज़ुअल मुज़फ्फरनगर कोर्ट कैलेंडर।"],["v70.0", "अचानक हैंग / क्लिक व टैब अटकने के सभी 7 छिपे मूल कारण जड़ से समाप्त: (1) case_docs व bare_acts पर dbGetAllKeys ज़ीरो-RAM स्कैन (PDF/फोटो ब्लॉब RAM क्रैश समाप्त), (2) syncRemindersToSW में today/hhmm ReferenceError फिक्स, (3) 60Hz deviceorientation व 3D कैनवास लूप समाप्त, (4) ntfy.sh 6-कनेक्शन ब्लॉक व 25s पोलिंग स्टॉर्म ठीक, (5) storeGet null-पॉइज़निंग सुरक्षा व IndexedDB 3s एंटी-डेडलॉक टाइमआउट, (6) शाम 6 बजे Evening Hold लेज़ी-पॉपुलेट व हमेशा-सक्रिय ✕/बैक निकास + चिप योग फिक्स, (7) ग्लोबल एंटी-फ्रीज़ एरर वॉचडॉग।"],["v69.0", "मोबाइल GPU फ्रीज़ व टैब अटकने की समस्या जड़ से समाप्त — 60fps ज़ीरो-लैग क्रिस्टल ग्लास इंजन (सभी 9 लाइट व डार्क थीम में कांच जैसा पारदर्शी चमकदार इंटरफ़ेस, बिना किसी लैग/अटकाव के) + क्रैश-प्रूफ़ 5-टैब स्विचर + सुरक्षित तिथि-वार पिछली पेशी सूची व 1-क्लिक पिछली तारीख़/संपूर्ण इतिहास।"],["v68.0", "तिथि-वार / पिछली तारीख़ पेशी सूची सेक्शन (Home, Cases व Calendar तीनों में — कोई भी पिछली तारीख़ डालते ही उस दिन के सारे मुकदमे सामने आएँगे, भले ही उनकी अगली तारीख़ अपडेट होकर आगे बढ़ चुकी हो) + आज की पेशी में ही '✔ आज अपडेट हो चुके मुकदमे' सेक्शन + किसी भी मुकदमे पर 1 क्लिक करते ही उसकी पिछली तारीख़ और पूरा तिथिवार इतिहास सीधे ऊपर दिखेगा (+ पुरानी तारीख़ें जोड़ने/एडिट करने की पूर्ण सुविधा व हर बैकअप में 100% सुरक्षित)।"],["v67.0", "खर्चा प्राप्त मोडल में एक ही स्पष्ट '✔ सेव एंड क्लोज (Save & Close)' बटन + सेव होते ही तुरंत बंद होकर हरे रंग में '✔ सेव हो गया (Saved)!' पुष्टि (refreshAllAfterMoneyMutation का छिपा null क्रैश जड़ से समाप्त) + पेशी पर्ची पेज से सभी अनावश्यक/डुप्लिकेट टैब हटाकर स्वच्छ 1-टैप इंटरफ़ेस (डिज़ाइन/फॉंट 1-टैप ड्रॉअर में सुरक्षित) + सभी 9 लाइट व डार्क थीम में क्रिस्टल लिक्विड ग्लास (कांच जैसा पारदर्शी) इंटरफ़ेस।"],["v66.0", "हर वित्तीय प्रविष्टि (फीस / खर्चा प्राप्ति / कैशबुक / आश्वासन) एडिट करते समय मुकदमे का नाम पूरी तरह एडिटेबल — सक्रिय व 🏆 डिस्पोज़्ड (Disposed) दोनों मुकदमों में लाइव द्विभाषी सर्च से तुरंत ट्रांसफर + 1 क्लिक में खर्चा प्राप्ति को मुकदमा फीस (या उल्टा) में बदलने की सुविधा + संपूर्ण खाता सर्च द्विभाषी।"],["v65.0", "हर केस के अंदर व Cases/Home हेडर पर 1-टैप '🧾 खर्चा प्राप्त' बटन + मल्टी-एंट्री मोडल (वारंट रिकॉल, हाजिरी माफी, जमानत, स्थगन आदि — एक ही दिन में अनेक केसों व अनेक मदों में तुरंत एंट्री) + शाम के दैनिक मिलान में आज के सभी मुकदमों की 1-टैप चिप रेल व '+ अन्य केस' फ्लो + अगली तारीख़ भरते समय ही वैकल्पिक खर्चा प्राप्त सेव + सभी 9 आधुनिक, अत्यंत आकर्षक व आई-कैचिंग थीम (5 ल्यूमिनस लाइट + 4 रिच OLED डार्क)।"],["v64.0", "सभी 9 थीम (5 एडिटोरियल लाइट + 4 ट्रू-मैट डार्क) का मानव-डिज़ाइन स्तर पर नया कलर रीडिज़ाइन (शून्य AI नियॉन/ऑरोरा) + डार्क मोड में दैनिक आय-व्यय मिलान सहित सभी 40+ बॉक्स का वाइट-ऑन-वाइट बग समाप्त + दैनिक आय-व्यय मिलान व अकाउंट्स में द्विभाषी (हिंदी↔English) ऑल-डेट्स लाइव क्लिकेबल केस सर्च (सोनू/Sonu — पिछली, आज की या 20 दिन बाद की हर तारीख़ का केस तुरंत मिलेगा) + किसी भी पिछली तारीख़ का डायरेक्ट डेट पिकर + 138 NI Act (143A/148/2x/Damodar Prabhu), MACT 1-टैप UP न्यूनतम वेतन व UP इकरारनामा/वसीयत स्टाम्प।"],["v63.0", "प्रतिबंधित अधिकारों की सूची सहयोगी/स्वतंत्र चैंबर से 100% समाप्त + पुराने अधिवक्ता के अधिकार अपडेट करने पर दोबारा लिंक नहीं बनेगा (5–15 सेकंड में लाइव ऑटो-अपडेट) + लैपटॉप/इंस्टॉल्ड PWA क्रैश/लॉक फिक्स + हेडर व सेशन बार में 1-टैप '↻ सिंक' बटन + बंद किए गए फीचर/टैब/कैलकुलेटर पूरी तरह अदृश्य + Bare Acts में सीधा English Bare Act (IndianKanoon) व हिंदी Bare Act (टूटे PDF व अनावश्यक नियमावली हटाए) + डार्क मोड Disposal & Results व Daily Reminders क्लिपिंग फिक्स।"],["v62.0", "3 स्क्रीनशॉट के सभी UI बग 100% समाप्त (परमिशन चेकबॉक्स साइज़ फिक्स • बटन टेक्स्ट ओवरफ़्लो फिक्स • AI चैट ओवरलैप फिक्स) + लाइव अपडेट लॉग व AI इंजन नाम (Gemini/Groq/OpenRouter) केवल मुख्य मालिक तक गोपनीय + चारों डार्क थीम का संग्रहालय-स्तरीय कलर रीडिज़ाइन + 3 कस्टम वर्कस्पेस लेआउट (Executive Bento / Classic Open / Command Desk) व Density कस्टमाइज़र + हर कैलकुलेटर व वाद-पत्र स्टूडियो में 1-क्लिक '⚡ उदाहरण भरें' व सरल हिंदी निष्कर्ष + चक्रव्यूह सीनियर एडवोकेट AI।"],["v61.0", "बैक बटन स्क्रॉल लॉक फिक्स (ठीक वहीं लौटेगा, ऊपर नहीं भागेगा) + 41-अधिकार मास्टर फीचर चेकलिस्ट (स्वतंत्र चैंबर व सहयोगी दोनों पर 100% नियंत्रण + डेमो एक्सपायरी डैशबोर्ड) + 2 नई लक्ज़री डार्क थीम (Royal Velvet Night व Emerald Noir) + लैपटॉप/डेस्कटॉप ऑप्टिमाइज़ेशन + 11-क्षेत्र प्रैक्टिस सूट अलाइनमेंट फिक्स + प्रॉसीक्यूशन बनाम अभियुक्त स्थगन व हाजिरी माफी (जानसठ। नियम सहित) + मुस्लिम विधि (फराइज़: औल/रद्द/3 लाइनें) उत्तराधिकार कैलकुलेटर + 65 ओवररूल जजमेंट चेकर व इंटरनेट ऑटो-अपडेट स्विच + 100% कार्यशील वेरीफाइड Bare Act व सर्कुलर लिंक + 2026 (दिस.)/2027/2028+ ऑटो कैलेंडर + 25 दीवानी व 22 राजस्व वाद।"],["v60.0", "20-प्रकार दीवानी वाद + 18-प्रकार राजस्व वाद + पूरा लाइफसाइकिल (WS/आपत्ति/स्कैन उत्तर + ऑटो केस लिस्ट में जोड़ें) + केवल फ़ौजदारी केसों में सटीक HAJRI MAAFI (317 CrPC/355 BNSS) 1-टैप मुलजिम क्लिक PDF स्टूडियो + सिविल/क्रिमिनल अपील-रिविज़न मियाद व पश्चिम उ.प्र. धारा 5 देरी माफी अर्जी + हर केस के भीतर Maintenance (144/125) व MACT Arrear Tracker + PDF स्टेटमेंट + सभी 15 MACT सुप्रीम कोर्ट जजमेंट्स की विस्तृत (!) व्याख्या।"],["v59.0 (वर्तमान)", "मुकदमों के पूरे नाम (0% कटौती) + 13-प्रकार CPC दीवानी वाद स्टूडियो + 10-प्रकार UPRC राजस्व वाद स्टूडियो + JMFC/SDM विलंबित जन्म प्रमाण-पत्र + UPRC 2006 व HSA 1956 उत्तराधिकार हिस्सा कैलकुलेटर + 45+ वेरीफाइड जजमेंट ओवररूल चेकर + आधिकारिक कोर्ट/राजस्व/DGP सर्कुलर हब + 1-क्लिक लाइव अपडेट सिंक।"], ["v58.0", "2 आधुनिक आई-कम्फ़र्ट डार्क थीम (Midnight Obsidian व Chambers Slate), डेट-वाइज़ केस कलर फिक्स, ऊपर रिमाइंडर्स डेस्क, स्पष्ट बॉर्डर टैब बॉक्स, 6-माह ग्राफ़िकल आय-व्यय व नए केस तुलनात्मक रिपोर्ट, मुज़फ्फरनगर सत्र न्यायालय 2026–2027 कैलेंडर, 100% संपूर्ण बैकअप/रिस्टोर, 65B/63(4) BSA + लाइव SHA-256 Hash जनरेटर।"], ["v57.0", "स्वतंत्र चैंबरों को अपने जूनियर/मुंशी (26 अधिकार) बनाने की शक्ति, प्रमुख अधिवक्ता की API Keys का स्वतः कार्य करना, स्वतंत्र चैंबर की स्टैट्स गोपनीयता, उ.प्र. मानक 3 कच्चा बीघा = 0.2050 हेक्टेयर, GitHub ऑटो-अपडेट।"], ["v56.0", "8-आकार बैनामा प्लॉट शेप (हीरोन विधि + फुट-इंच), MACT संपूर्ण क्लेम वाद-पत्र जनरेटर, 11-क्षेत्र प्रैक्टिस सूट (डिफ़ॉल्ट बेल, NDPS, CPC, POCSO, CPA 2019, ग्रेच्युटी, EC Act, HMA, DV Act) व 60+ वेरीफाइड (!) लिंक।"]];
 
 Object.assign(FEATURE_HELP_HINDI, {
   rs_mandatory_parties: {
@@ -25329,6 +25627,7 @@ function sanitizeAllRuntimeArraysOnBoot() {
 
 function switchSettingsSubTab(tab) {
   hapticTap(7);
+  try { window.scrollTo(0, 0); } catch (e) {}
   const t = ['profile', 'backup', 'theme', 'team'].includes(tab) ? tab : 'profile';
   const btnMap = { profile: 'setTabProfileBtn', backup: 'setTabBackupBtn', theme: 'setTabThemeBtn', team: 'setTabTeamBtn' };
   Object.entries(btnMap).forEach(([k, bId]) => {
@@ -25481,21 +25780,22 @@ function renderVisualCourtCalendarInto(containerId, year, month, selectedIso, mo
   let cellsHtml = '';
   for (let i = 0; i < firstDow; i++) cellsHtml += `<div class="vcal-cell empty"></div>`;
 
+  const isAhcV = (window._vcalCourtMode === 'ahc');
   for (let day = 1; day <= daysInMonth; day++) {
     const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-    const hInfo = getHolidayInfo(iso);
+    const hInfo = getCourtHolidayInfoByMode(iso, isAhcV ? 'ahc' : 'mzn');
     const isHol = Boolean(hInfo && hInfo.isHoliday);
-    const isSummer = (month === 5 && !isHol);
+    const isSummer = (!isAhcV && month === 5 && !isHol);
     const cnt = loadMap[iso] || 0;
     const isSel = (iso === selectedIso);
     const isTod = (iso === today);
 
     let subTag = '';
-    if (isHol) {
-      const rShort = String(hInfo.reason || 'अवकाश').split('(')[0].replace(/रविवार.*|Sunday.*/i, 'रवि').replace(/द्वितीय शनिवार|Second Saturday/i, '2nd Sat').trim().slice(0, 9);
-      subTag = `<span class="vcal-sub-tag">${escapeHtml(rShort || 'छुट्टी')}</span>`;
-    } else if (cnt > 0) {
+    if (cnt > 0 && !isHol) {
       subTag = `<span class="vcal-load-pill">${cnt} केस</span>`;
+    } else if (isHol) {
+      const rShort = String(hInfo.reason || 'अवकाश').split('(')[0].replace(/रविवार.*|Sunday.*/i, 'रवि').replace(/Saturday.*|हाईकोर्ट शनिवार.*/i, 'HC शनि').replace(/द्वितीय शनिवार|Second Saturday/i, '2nd Sat').replace(/Summer Vacation.*/i, 'ग्रीष्मा.').replace(/Winter Vacation.*/i, 'शीत.').trim().slice(0, 8);
+      subTag = cnt > 0 ? `<span class="vcal-load-pill" style="background:var(--danger);">${cnt}•छुट्टी</span>` : `<span class="vcal-sub-tag">${escapeHtml(rShort || 'छुट्टी')}</span>`;
     } else if (isSummer) {
       subTag = `<span class="vcal-sub-tag" style="color:#7C3AED;">दीवानी बंद</span>`;
     }
@@ -25504,15 +25804,19 @@ function renderVisualCourtCalendarInto(containerId, year, month, selectedIso, mo
     cellsHtml += `<button type="button" class="${cls}" onclick="selectVisualCourtDate('${iso}', '${mode}')"><span class="vcal-day-num">${day}</span>${subTag}</button>`;
   }
 
-  const selInfo = selectedIso ? getHolidayInfo(selectedIso) : null;
+  const selInfo = selectedIso ? getCourtHolidayInfoByMode(selectedIso, isAhcV ? 'ahc' : 'mzn') : null;
   const selCnt = selectedIso ? (loadMap[selectedIso] || 0) : 0;
   let detailHtml = '';
   if (selectedIso) {
     if (selInfo && selInfo.isHoliday) {
-      detailHtml = `<div class="vcal-hol-detail" style="background:var(--err-bg); color:var(--danger); border:1px solid var(--err-border);">⛔ <b>${niceDate(selectedIso)} — न्यायालय अवकाश:</b> ${escapeHtml(selInfo.reason)} (कृपया कोई अन्य कार्यदिवस चुनें)</div>`;
+      detailHtml = `<div class="vcal-hol-detail" style="background:var(--err-bg); color:var(--danger); border:1px solid var(--err-border);">⛔ <b>${niceDate(selectedIso)} — ${isAhcV ? 'हाईकोर्ट अवकाश' : 'न्यायालय अवकाश'}:</b> ${escapeHtml(selInfo.reason)}${selCnt ? ` • (${selCnt} केस नियत)` : ''}</div>`;
     } else {
-      detailHtml = `<div class="vcal-hol-detail" style="background:var(--ok-bg); color:var(--ok-text); border:1px solid var(--ok);">✔ <b>${niceDate(selectedIso)} — कार्यदिवस</b>${selCnt ? ` • पहले से <b>${selCnt} मुकदमे</b> नियत हैं` : ' • अभी कोई अन्य केस नहीं (खाली दिन)'}${selInfo && selInfo.summerCivilNote ? `<br><small>${escapeHtml(selInfo.summerCivilNote)}</small>` : ''}</div>`;
+      detailHtml = `<div class="vcal-hol-detail" style="background:var(--ok-bg); color:var(--ok-text); border:1px solid var(--ok);">✔ <b>${niceDate(selectedIso)} — कार्यदिवस</b>${selCnt ? ` • पहले से <b>${selCnt} पेशियाँ</b> नियत हैं` : ' • अभी कोई अन्य पेशी नहीं (खाली दिन)'}${selInfo && selInfo.summerCivilNote ? `<br><small>${escapeHtml(selInfo.summerCivilNote)}</small>` : ''}</div>`;
     }
+  }
+  if (mode === 'inline') {
+    const ibLbl = document.getElementById('ndInstantBookLabel');
+    if (ibLbl && selectedIso) ibLbl.innerHTML = `📅 बुक करने हेतु चयनित: <b>${niceDate(selectedIso)}</b>${selCnt ? ` (${selCnt} पेशी)` : ' (खाली दिन)'}`;
   }
 
   const yrsList = [2026, 2027, 2028];
@@ -25525,9 +25829,13 @@ function renderVisualCourtCalendarInto(containerId, year, month, selectedIso, mo
   ).join('');
 
   box.innerHTML = `
+    <div class="vcal-court-bar">
+      <button type="button" class="vcal-court-btn ${!isAhcV ? 'active' : ''}" onclick="setVisualCourtCalCourt('mzn', '${mode}')">🏛️ जिला कोर्ट मुज़.</button>
+      <button type="button" class="vcal-court-btn ${isAhcV ? 'active' : ''}" onclick="setVisualCourtCalCourt('ahc', '${mode}')">⚖️ इलाहाबाद हाईकोर्ट</button>
+    </div>
     <div class="vcal-hdr-pro">
       <button type="button" class="vcal-nav-btn" onclick="shiftVisualCourtCal(-1, '${mode}')">◀</button>
-      <div class="vcal-title">🏛 ${escapeHtml(monthNameHi)} ${year}</div>
+      <div class="vcal-title">${isAhcV ? '⚖️' : '🏛'} ${escapeHtml(monthNameHi)} ${year}</div>
       <button type="button" class="vcal-nav-btn" onclick="shiftVisualCourtCal(1, '${mode}')">▶</button>
     </div>
     <div class="vcal-quick-strip">${yrPills}</div>
@@ -25550,6 +25858,17 @@ function renderVisualCourtCalendarInto(containerId, year, month, selectedIso, mo
     if (rail && act) rail.scrollLeft = Math.max(0, act.offsetLeft - rail.clientWidth / 2 + act.clientWidth / 2);
   });
   attachVcalSwipeAndWheel(box, mode);
+}
+
+function setVisualCourtCalCourt(cMode, mode) {
+  hapticTap(7);
+  window._vcalCourtMode = (cMode === 'ahc') ? 'ahc' : 'mzn';
+  if (mode === 'inline') {
+    renderVisualCourtCalendarInto('nextDateInlineVisualCal', _vcalInlineYear, _vcalInlineMonth, document.getElementById('modalCustomDate')?.value || '', 'inline');
+  } else {
+    const sel = (_vcalPopupTargetInputId && document.getElementById(_vcalPopupTargetInputId)?.value) || todayStr(0);
+    renderVisualCourtCalendarInto('visualCourtPickerBody', _vcalPopupYear, _vcalPopupMonth, sel, 'popup');
+  }
 }
 
 function setVisualCourtCalMonth(mo, mode) {
@@ -25893,7 +26212,7 @@ function openTomorrowPrepModal() {
         <div style="font-size:0.76rem; color:var(--muted); margin-top:3px; font-weight:700;">🏛 ${escapeHtml(c.court || '-')} • ⚖️ ${escapeHtml(c.stage || 'पेशी')}${c.section ? ' • u/s ' + escapeHtml(c.section) : ''}${wits ? ` • लंबित गवाह: ${wits}` : ''}</div>
         <div style="font-size:0.75rem; color:var(--primary); margin-top:4px; font-weight:700;">📜 ${prevTxt}</div>
         <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:7px;">
-          ${hasPerm('act_share_portal') ? `<button type="button" class="btn btn-wa btn-sm" style="min-height:28px; padding:2px 9px; font-size:0.72rem;" onclick="openPeshiParchiModal(${c.id})">🎫 पर्ची</button>` : ''}
+          ${hasPeshiParchiPerm() ? `<button type="button" class="btn btn-wa btn-sm" style="min-height:28px; padding:2px 9px; font-size:0.72rem;" onclick="openPeshiParchiModal(${c.id})">🎫 पर्ची</button>` : ''}
           <button type="button" class="btn btn-soft btn-sm" style="min-height:28px; padding:2px 9px; font-size:0.72rem;" onclick="closeModal('tomorrowPrepModal'); focusSingleCaseInDiary(${c.id})">खोलें</button>
         </div>
       </div>`;
@@ -26546,7 +26865,7 @@ function jumpVisualCourtCalToday(mode) {
 function attachUniversalCourtDatePickers() {
   if (window._v75UnivCalAttached) return;
   window._v75UnivCalAttached = true;
-  const skipIds = new Set(['modalCustomDate', 'tDate', 'edDate']); // Already have dedicated 8K court calendar triggers!
+  const skipIds = new Set(['modalCustomDate']); // modalCustomDate already shows inline calendar right above it!
   document.querySelectorAll('input[type="date"]').forEach(inp => {
     if (!inp || !inp.id || skipIds.has(inp.id) || inp.dataset.v75Cal === '1') return;
     inp.dataset.v75Cal = '1';
@@ -26562,6 +26881,7 @@ function attachUniversalCourtDatePickers() {
     btn.title = '8K मुज़फ्फरनगर अवकाश कैलेंडर से तिथि चुनें';
     btn.textContent = '📅';
     btn.onclick = (ev) => { ev.stopPropagation(); openVisualCourtDatePicker(inp.id, null); };
+    if (inp.id === 'tDate' || inp.id === 'edDate') { inp.addEventListener('click', (ev) => { ev.preventDefault(); openVisualCourtDatePicker(inp.id, inp.id === 'tDate' ? 'tDateHolidayWarn' : null); }); }
     wrap.appendChild(btn);
   });
 }
@@ -27345,7 +27665,7 @@ async function flushAssocOutboxToPrincipal(forceNow = false) {
 // MASTER -> ALL ACTIVE SHARED ASSOCIATES: TINY <0.5 KB SURGICAL DELTA BROADCAST!
 // (STRICTLY ZERO-LEAK: NEVER sends anything to Independent Chambers, and strictly filters each associate's permissions!)
 async function broadcastChamberDeltaToAssociates(op, data, summary = '', excludeAssocId = '', fromFlush = false) {
-  if (isAssociateMode() || _asrSalesDemoActive) return;
+  if (isSharedAssociateMode() || _asrSalesDemoActive) return;
   const targets = (associates || []).filter(a => a && a.active !== false && a.mode !== 'independent' && a.channelId && a.encKey && a.id !== excludeAssocId);
   if (!targets.length) return;
 
@@ -27885,7 +28205,7 @@ function returnToMasterChamberFromAccidentalAssoc() {
   try { localStorage.removeItem('asr_v27_assoc_session_vault'); } catch (e) {}
   try { dbDelete('reminders_sync', 'assoc_vault'); } catch (e) {}
   try { document.cookie = 'asr_assoc_cp=; max-age=0; path=/'; } catch (e) {}
-  location.replace(getBaseSiteUrl() + 'index.html?v=95');
+  location.replace(getBaseSiteUrl() + 'index.html?v=96');
 }
 
 async function runOneTapMasterAutoRecovery(isSilent = false) {
