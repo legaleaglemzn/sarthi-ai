@@ -10226,3 +10226,79 @@ nav button .ico-svg {
   font-weight: 800;
   color: var(--ok-text);
 }
+
+
+/* ==========================================================================
+   v97 ASSOCIATE ZERO-BLINK SMOOTH ENGINE + COURT DROPDOWN + 65B/63 PART B UI
+   ========================================================================== */
+body.assoc-mode .v80-fg-veil,
+body.assoc-mode .v80-world > *:nth-child(n+6) {
+  display: none !important;
+}
+body.assoc-mode .kpi-box,
+body.assoc-mode .ca-kpi-card,
+body.assoc-mode .v77-edge,
+body.assoc-mode .v80-world * {
+  will-change: auto !important;
+}
+.court-select-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.court-select-row select {
+  flex: 1;
+  margin: 0 !important;
+  min-width: 0;
+}
+.court-add-mini-btn {
+  flex-shrink: 0;
+  min-height: 42px;
+  padding: 0 10px !important;
+  font-size: 0.76rem !important;
+  font-weight: 800 !important;
+  white-space: nowrap;
+}
+.ee-pill-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 9px;
+}
+.ee-pill-btn {
+  border: 1.4px solid var(--border-strong);
+  border-radius: 11px;
+  padding: 8px 6px;
+  background: var(--surface-solid);
+  color: var(--text-strong);
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: center;
+  line-height: 1.2;
+}
+.ee-pill-btn.active {
+  background: var(--primary-grad);
+  color: #FFFFFF;
+  border-color: transparent;
+}
+.rem-assoc-owner-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 7px;
+  margin-left: 5px;
+  border-radius: 99px;
+  font-size: 0.67rem;
+  font-weight: 800;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid var(--border-strong);
+  vertical-align: middle;
+}
+.rem-owner-filter-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  margin-bottom: 8px;
+}

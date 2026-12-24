@@ -60,7 +60,7 @@
   }
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=96" />
+<link rel="stylesheet" href="style.css?v=97" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -514,6 +514,11 @@
         <button type="button" class="seg-btn active" id="trTabDueBtn" onclick="setTopRemFilter('due')">आज व लंबित</button>
         <button type="button" class="seg-btn" id="trTabAllBtn" onclick="setTopRemFilter('all')">सभी सक्रिय</button>
         <button type="button" class="seg-btn" id="trTabDoneBtn" onclick="setTopRemFilter('done')">पूर्ण</button>
+      </div>
+      <div class="rem-owner-filter-bar principal-only" id="trOwnerFilterBar">
+        <button type="button" class="ee-pill-btn active" id="trOwnAllBtn" onclick="setTopRemOwnerFilter('all')">सभी रिमाइंडर</button>
+        <button type="button" class="ee-pill-btn" id="trOwnMineBtn" onclick="setTopRemOwnerFilter('mine')">🔒 मेरे निजी</button>
+        <button type="button" class="ee-pill-btn" id="trOwnAssocBtn" onclick="setTopRemOwnerFilter('assoc')">🤝 सहयोगियों के (<span id="trAssocRemCnt">0</span>)</button>
       </div>
       <div id="topRemindersListBox"></div>
     </div>
@@ -2135,7 +2140,7 @@
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v96.0 Legal Chambers Pro</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v97.0 Legal Chambers Pro</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -2486,7 +2491,7 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v96</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v97</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -2495,7 +2500,7 @@
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Sovereign Legal AI v96: Active</span>
+      <span id="aiBrainBadge">⚡ Sovereign Legal AI v97: Active</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -2515,7 +2520,7 @@
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendFromSheet();}"></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn" onclick="sendFromSheet()">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v96 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v97 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
     </div>
   </div>
 </div>
@@ -2600,7 +2605,16 @@
     </div>
     <div id="courtExtraFields">
       <div class="row">
-        <div><label>Court Name</label><input type="text" id="tCourt" class="smart-type" list="dlCourts" placeholder="e.g., CJM / ADJ-4" /></div>
+        <div>
+          <label style="display:flex; justify-content:space-between; align-items:center;">
+            <span>Court Name (ड्रॉपडाउन से चुनें) *</span>
+            <button type="button" class="btn btn-soft btn-sm" style="min-height:22px; padding:1px 7px; font-size:0.68rem;" onclick="openCourtManagerModal()">⚙ सूची प्रबंधन</button>
+          </label>
+          <div class="court-select-row">
+            <select id="tCourt" onchange="onCourtSelectChange('tCourt')"></select>
+            <button type="button" class="btn btn-primary btn-sm court-add-mini-btn" onclick="promptAddNewCourt('tCourt')" title="नया कोर्ट नाम जोड़ें">+ नया कोर्ट</button>
+          </div>
+        </div>
         <div><label>Case No. / 16-Digit CNR</label><input type="text" id="tCaseNo" class="smart-type" placeholder="e.g., ST 412/2026" /></div>
       </div>
       <div class="quick-fill-strip">
@@ -2781,7 +2795,16 @@
     </div>
     <div id="edHolidayWarn"></div>
     <div class="row">
-      <div><label>Court</label><input type="text" id="edCourt" class="smart-type" list="dlCourts" /></div>
+      <div>
+          <label style="display:flex; justify-content:space-between; align-items:center;">
+            <span>Court (ड्रॉपडाउन से चुनें)</span>
+            <button type="button" class="btn btn-soft btn-sm" style="min-height:22px; padding:1px 7px; font-size:0.68rem;" onclick="openCourtManagerModal()">⚙ सूची</button>
+          </label>
+          <div class="court-select-row">
+            <select id="edCourt" onchange="onCourtSelectChange('edCourt')"></select>
+            <button type="button" class="btn btn-primary btn-sm court-add-mini-btn" onclick="promptAddNewCourt('edCourt')" title="नया कोर्ट नाम जोड़ें">+ नया कोर्ट</button>
+          </div>
+        </div>
       <div><label>Case No. / CNR</label><input type="text" id="edCaseNo" class="smart-type" /></div>
     </div>
     <div class="row">
@@ -3916,6 +3939,23 @@
   </div>
 </div>
 
+
+<!-- ==================== v97 MASTER COURT DROPDOWN LIST MANAGER MODAL ==================== -->
+<div class="modal-bg center no-print" id="courtListManagerModal">
+  <div class="modal-box" style="max-height:88vh;">
+    <div class="card-head">
+      <h2>🏛️ कोर्ट नाम सूची प्रबंधन (Master Court List)</h2>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('courtListManagerModal')">✕ बंद करें</button>
+    </div>
+    <p class="sub-note" style="margin-bottom:8px;">यहाँ एक बार कोर्ट का नाम जोड़ दें — फिर हर नए व पुराने मुकदमे में सीधे ड्रॉपडाउन मेनू से चुनें (स्पेलिंग की गलती कभी नहीं होगी)।</p>
+    <div class="court-select-row" style="margin-bottom:10px;">
+      <input type="text" id="newCourtMasterInput" class="smart-type" placeholder="जैसे: Civil Judge (JD)/JM Jansath या ADJ-4" style="margin:0; flex:1;" onkeydown="if(event.key==='Enter') addCourtFromManagerModal()" />
+      <button type="button" class="btn btn-primary btn-sm court-add-mini-btn" onclick="addCourtFromManagerModal()">+ जोड़ें</button>
+    </div>
+    <div id="courtManagerListBox" style="max-height:50vh; overflow-y:auto;"></div>
+  </div>
+</div>
+
 <div class="modal-bg center no-print" id="exitConfirmModal">
   <div class="modal-box" style="text-align:center;">
     <div style="color:var(--primary); margin-bottom:8px;"><svg class="ico-svg lg" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M8 21h8"/><path d="M5 7l-2.5 6a3 3 0 0 0 5 0L5 7z"/><path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7z"/></svg></div>
@@ -4482,11 +4522,22 @@
           </select>
         </div>
         <div>
-          <label>प्रमाण-पत्र भाषा (Language)</label>
-          <select id="eeLang" onchange="buildElecEvidenceText()">
-            <option value="hi">हिंदी (उ.प्र. ट्रायल कोर्ट मानक)</option>
-            <option value="en">English (High Court / Sessions Standard)</option>
-          </select>
+          <label>प्रमाण-पत्र भाषा (1-क्लिक चुनें)</label>
+          <input type="hidden" id="eeLang" value="hi" />
+          <div class="ee-pill-bar" style="margin-bottom:0;">
+            <button type="button" class="ee-pill-btn active" id="eeLangHiBtn" onclick="setElecEvidenceLang('hi')">🇮🇳 हिंदी</button>
+            <button type="button" class="ee-pill-btn" id="eeLangEnBtn" onclick="setElecEvidenceLang('en')">🇬🇧 English</button>
+            <button type="button" class="ee-pill-btn" id="eeLangBiBtn" onclick="setElecEvidenceLang('both')">🌐 दोनों</button>
+          </div>
+        </div>
+      </div>
+      <div id="eePartScopeWrap" style="margin-top:8px;">
+        <label style="color:var(--primary); font-weight:800;">BSA 2023 अनुसूची भाग चुनें (Schedule Part A &amp; Part B — Expert):</label>
+        <input type="hidden" id="eePartScope" value="both" />
+        <div class="ee-pill-bar" style="margin-bottom:2px;">
+          <button type="button" class="ee-pill-btn active" id="eeScopeBothBtn" onclick="setElecEvidencePartScope('both')">📜 Part A + Part B (पूर्ण)</button>
+          <button type="button" class="ee-pill-btn" id="eeScopeABtn" onclick="setElecEvidencePartScope('partA')">📄 केवल Part A (पक्षकार)</button>
+          <button type="button" class="ee-pill-btn" id="eeScopeBBtn" onclick="setElecEvidencePartScope('partB')">🔬 केवल Part B (एक्सपर्ट)</button>
         </div>
       </div>
 
@@ -4530,19 +4581,31 @@
         <div><label>फ़ाइल का नाम, साइज व निर्माण/प्राप्ति तिथि-समय</label><input type="text" id="eeFileMeta" placeholder="फ़ाइल चुनने पर स्वतः भरेगा या मैन्युअल लिखें" oninput="buildElecEvidenceText()" /></div>
         <div><label>SHA-256 Hash वैल्यू (64 अक्षर — BSA अनुसूची अनिवार्य)</label><input type="text" id="eeHashManual" placeholder="फ़ाइल चुनते ही स्वतः भरेगी" oninput="buildElecEvidenceText()" /></div>
       </div>
-      <div id="eePartBExpertWrap">
-        <label style="color:var(--primary); font-weight:800;">भाग 'ब' (Part B — BSA 2023 अनुसूची विशेषज्ञ / Expert विवरण):</label>
+      <div id="eePartBExpertWrap" style="margin-top:8px; padding:10px 11px; border-radius:12px; background:var(--surface-soft); border:1.4px solid var(--primary);">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px; flex-wrap:wrap;">
+          <b style="color:var(--primary); font-size:0.82rem;">🔬 भाग 'ख' (PART B — विशेषज्ञ / Expert प्रमाण-पत्र • BSA 2023 अनुसूची अनिवार्य)</b>
+          <span class="pill-tag" style="font-size:0.68rem;">Sec. 63(4)(c) Schedule</span>
+        </div>
         <div class="row">
-          <div><label>विशेषज्ञ / तकनीकी सहायक का नाम व योग्यता (Part B)</label><input type="text" id="eeExpertName" placeholder="जैसे: श्री ... (B.Tech IT / कंप्यूटर विशेषज्ञ / फॉरेंसिक परीक्षक)" oninput="buildElecEvidenceText()" /></div>
-          <div><label>हैश एल्गोरिद्म (Hash Algorithm)</label><select id="eeHashAlgo" onchange="buildElecEvidenceText()"><option value="SHA-256 (FIPS 180-4 Standard)">SHA-256 (सर्वोच्च मानक)</option><option value="SHA-512">SHA-512</option><option value="MD5">MD5</option></select></div>
+          <div><label>विशेषज्ञ का पूर्ण नाम व पद (Expert Name &amp; Designation) *</label><input type="text" id="eeExpertName" placeholder="जैसे: श्री राहुल शर्मा, वरिष्ठ कंप्यूटर / साइबर विशेषज्ञ" oninput="buildElecEvidenceText()" /></div>
+          <div><label>शैक्षणिक योग्यता / अनुभव (Qualification)</label><input type="text" id="eeExpertQual" placeholder="जैसे: B.Tech (CS/IT) / MCA / Certified Digital Forensic Examiner" oninput="buildElecEvidenceText()" /></div>
+        </div>
+        <div class="row">
+          <div><label>प्रयोगशाला / कार्यालय व पता (Lab / Office Address)</label><input type="text" id="eeExpertOffice" placeholder="जैसे: डिजिटल फॉरेंसिक एवं आईटी केंद्र, मुज़फ्फरनगर (उ.प्र.)" oninput="buildElecEvidenceText()" /></div>
+          <div><label>हैश परीक्षण उपकरण व एल्गोरिद्म (Tool &amp; Algorithm)</label><select id="eeHashAlgo" onchange="buildElecEvidenceText()"><option value="SHA-256 (FIPS 180-4 Standard)">SHA-256 (सर्वोच्च मानक)</option><option value="SHA-512 (FIPS 180-4 Standard)">SHA-512 (512-बिट मानक)</option><option value="MD5">MD5</option></select></div>
+        </div>
+        <div class="row">
+          <div><label>परीक्षण सॉफ्टवेयर / माध्यम (Verification Tool)</label><input type="text" id="eeExpertTool" value="WebCrypto FIPS 180-4 / CertUtil SHA-256 Verifier" oninput="buildElecEvidenceText()" /></div>
+          <div><label>स्थान (Place)</label><input type="text" id="eePlace" placeholder="मुज़फ्फरनगर (उ.प्र.) / Muzaffarnagar (U.P.)" oninput="buildElecEvidenceText()" /></div>
         </div>
       </div>
     </div>
 
     <div id="eeCertPaper" class="petition-paper-box"></div>
-    <div class="row" style="margin-top:9px; gap:6px;">
+    <div class="row" style="margin-top:9px; gap:6px; flex-wrap:wrap;">
       <button type="button" class="btn btn-primary btn-sm" onclick="copyText('eeCertPaper')">📋 सर्टिफ़िकेट कॉपी</button>
       <button type="button" class="btn btn-outline btn-sm" onclick="printPaperById('eeCertPaper', 'Electronic Evidence Certificate')">🖨 प्रिंट / PDF</button>
+      <button type="button" class="btn btn-soft btn-sm" id="eePrintPartBOnlyBtn" onclick="printElecEvidencePartBOnly()">🔬 केवल Part B प्रिंट (एक्सपर्ट)</button>
       <button type="button" class="btn btn-wa btn-sm" onclick="shareTextToWhatsApp('eeCertPaper')">📲 WhatsApp</button>
     </div>
   </div>
@@ -5025,7 +5088,7 @@
     <div id="luh-pane-updates" class="master-owner-only" style="display:none;">
       <div class="calc-step-box is-valid">
         <div class="calc-step-hdr">
-          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v96.0 Legal Chambers Pro</b></span>
+          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v97.0 Legal Chambers Pro</b></span>
           <span class="pill-tag saved" id="luhSyncBadge">सिंक तैयार</span>
         </div>
         <div style="font-size:0.80rem; color:var(--muted); margin-bottom:9px; line-height:1.5;">
@@ -5458,7 +5521,7 @@
     <div class="card-head" style="margin-bottom:8px;">
       <div>
         <h2 style="font-size:1.04rem; margin-bottom:2px;">⚡ ऑनलाइन लाइव अपडेट केंद्र (1-Click Sync)</h2>
-        <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">वर्तमान इंजन: <b style="color:var(--primary);">v96.0 Legal Chambers Pro</b> • 100% डेटा सुरक्षित</div>
+        <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">वर्तमान इंजन: <b style="color:var(--primary);">v97.0 Legal Chambers Pro</b> • 100% डेटा सुरक्षित</div>
       </div>
       <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('onlineMasterUpdateModal')">✕</button>
     </div>
@@ -5477,6 +5540,6 @@
   </div>
 </div>
 
-<script src="app.js?v=96"></script>
+<script src="app.js?v=97"></script>
 </body>
 </html>
