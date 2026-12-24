@@ -60,7 +60,7 @@
   }
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=97" />
+<link rel="stylesheet" href="style.css?v=98" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -340,7 +340,7 @@
       <div id="masterZeroCaseRescueBanner" class="alert-box alert-green no-print" style="display:none; padding:13px 14px; margin-bottom:11px; border-width:1.8px;">
         <div style="font-weight:900; font-size:0.95rem; margin-bottom:4px; color:var(--text-strong);">🛡️ आपका चैंबर डेटा सुरक्षित है — 1 क्लिक में वापस लाएँ</div>
         <div style="font-size:0.79rem; color:var(--text); line-height:1.45; margin-bottom:10px;">
-          इस फोन में अभी 0 मुकदमे दिख रहे हैं। नीचे बटन दबाते ही ऐप अपने आप <b>फोन वॉल्ट व Firebase क्लाउड</b> से आपके सारे केस, फीस व सहयोगी वापस ले आएगा।
+          इस फोन में अभी 0 मुकदमे दिख रहे हैं। नीचे बटन दबाते ही ऐप अपने आप <b>फोन वॉल्ट व ASR क्लाउड सर्वर</b> से आपके सारे केस, फीस व सहयोगी वापस ले आएगा।
         </div>
         <div class="row" style="gap:7px;">
           <button type="button" class="btn btn-primary btn-sm" style="background:linear-gradient(135deg,#047857,#0F766E); min-height:42px; font-weight:900;" onclick="runOneTapMasterAutoRecovery(false)">🔄 1-क्लिक में मेरा डेटा वापस लाएँ</button>
@@ -2140,7 +2140,7 @@
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v97.0 Legal Chambers Pro</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v98.0 Legal Chambers Pro</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -2183,11 +2183,13 @@
         <input type="password" id="ghTokenInput" placeholder="Enter encrypted cloud sync token..." />
         <label>WhatsApp Broadcast Webhook URL (वैकल्पिक — 20 क्लाइंट्स को बैकग्राउंड ऑटो-सेंड हेतु)</label>
         <input type="url" id="waWebhookInput" placeholder="Optional: https://... (Make / n8n / WhatsApp Cloud API)" />
-        <label>🔥 Google Firebase रीयल-टाइम डेटाबेस (स्थायी 0.3 सेकंड 2-वे सिंक • शून्य 403 लिमिट)</label>
-        <input type="url" id="fbDbUrlInput" placeholder="https://asr-chamber-default-rtdb.asia-southeast1.firebasedatabase.app" onchange="saveFirebaseUrlQuick()" />
-        <div class="row" style="margin-bottom:8px;">
-          <button type="button" class="btn btn-primary btn-sm" style="background:linear-gradient(135deg,#047857,#0F766E);" onclick="testFirebaseConnectionNow()">🧪 Firebase लाइव टेस्ट</button>
-          <button type="button" class="btn btn-soft btn-sm" onclick="syncAllAssociatesNow(false)">⚡ सभी सहयोगी अभी सिंक करें</button>
+        <div class="master-owner-only" id="asrLiveEngineConfigWrap">
+          <label>⚡ ASR लाइव सिंक इंजन (0.3 सेकंड रीयल-टाइम 2-वे कनेक्शन)</label>
+          <input type="password" id="fbDbUrlInput" placeholder="ASR प्राइवेट सिंक एंडपॉइंट (स्वतः सक्रिय)" onchange="saveFirebaseUrlQuick()" />
+          <div class="row" style="margin-bottom:8px;">
+            <button type="button" class="btn btn-primary btn-sm" style="background:linear-gradient(135deg,#047857,#0F766E);" onclick="testFirebaseConnectionNow()">🧪 ASR लाइव सिंक टेस्ट</button>
+            <button type="button" class="btn btn-soft btn-sm" onclick="syncAllAssociatesNow(false)">⚡ सभी सहयोगी अभी सिंक करें</button>
+          </div>
         </div>
         <div id="fbDiagBox" style="display:none; font-size:0.79rem; font-weight:700; padding:8px 10px; border-radius:11px; margin-bottom:9px; background:var(--surface-soft); border:1.2px solid var(--border-strong);"></div>
 
@@ -2199,8 +2201,8 @@
 
         <hr style="border:none; border-top:1px solid var(--border); margin:18px 0;" />
 
-        <!-- PART 2: ASSISTANT ENGINE KEYS (STRICTLY MASTER OWNER ONLY!) -->
-        <div class="master-owner-only" id="settingsAiEngineVaultWrap">
+        <!-- PART 2: AI ENGINE KEYS (PRINCIPAL & INDEPENDENT CHAMBERS USE THEIR OWN KEYS; HIDDEN FROM SHARED ASSISTANTS!) -->
+        <div class="principal-only" id="settingsAiEngineVaultWrap">
         <label>App Display Title</label>
         <input type="text" id="brandInput" placeholder="ASR Smart Junior" />
 
@@ -2491,7 +2493,7 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v97</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v98</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -2500,7 +2502,7 @@
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Sovereign Legal AI v97: Active</span>
+      <span id="aiBrainBadge">⚡ Sovereign Legal AI v98: Active</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -2520,7 +2522,7 @@
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendFromSheet();}"></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn" onclick="sendFromSheet()">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v97 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v98 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
     </div>
   </div>
 </div>
@@ -2634,8 +2636,10 @@
       <div style="margin-bottom:8px;">
         <label>हम किस पक्ष से हैं? (Our Representation Side — फ़ौजदारी में हाजिरी माफी बनाम स्थगन हेतु)</label>
         <select id="tPartySide" style="margin:0;">
-          <option value="defence">🛡️ अभियुक्त / प्रतिवादी पक्ष (Accused / Defendant — हाजिरी माफी व स्थगन दोनों)</option>
-          <option value="prosecution">⚔️ अभियोजन / परिवादी / वादी पक्ष (Prosecution / Complainant — केवल स्थगन, हाजिरी माफी नहीं)</option>
+          <option value="defence">🛡️ बचाव पक्ष / एक्यूज़्ड (Accused / Defence — हाजिरी माफी व स्थगन दोनों)</option>
+          <option value="prosecution">⚔️ अभियोजन / परिवादी (Prosecution / Complainant — केवल स्थगन)</option>
+          <option value="plaintiff">⚖️ वादी / प्रार्थी (Plaintiff / Petitioner)</option>
+          <option value="defendant">🏛️ प्रतिवादी / विपक्षी (Defendant / Respondent)</option>
         </select>
       </div>
       <div class="quick-fill-strip">
@@ -2815,8 +2819,10 @@
     <div style="margin-bottom:8px;">
       <label>हम किस पक्ष से हैं? (Our Side)</label>
       <select id="edPartySide" style="margin:0;">
-        <option value="defence">🛡️ अभियुक्त / प्रतिवादी पक्ष (Accused / Defendant)</option>
-        <option value="prosecution">⚔️ अभियोजन / परिवादी / वादी पक्ष (Prosecution / Complainant)</option>
+        <option value="defence">🛡️ बचाव पक्ष / एक्यूज़्ड (Accused / Defence)</option>
+        <option value="prosecution">⚔️ अभियोजन / परिवादी (Prosecution / Complainant)</option>
+        <option value="plaintiff">⚖️ वादी / प्रार्थी (Plaintiff / Petitioner)</option>
+        <option value="defendant">🏛️ प्रतिवादी / विपक्षी (Defendant / Respondent)</option>
       </select>
     </div>
     <div class="row">
@@ -3956,6 +3962,24 @@
   </div>
 </div>
 
+
+<!-- ==================== v98 IN-APP SECURE INPUT MODAL (ZERO BROWSER ORIGIN POPUP!) ==================== -->
+<div class="modal-bg center no-print" id="asrInAppPromptModal" style="z-index:125;">
+  <div class="modal-box" style="max-width:440px;">
+    <div class="card-head" style="margin-bottom:6px;">
+      <h2 id="asrPromptTitle" style="font-size:0.96rem;">विवरण दर्ज करें</h2>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeAsrInAppPrompt(null)">✕</button>
+    </div>
+    <p id="asrPromptSub" class="sub-note" style="margin-bottom:8px; font-size:0.80rem;"></p>
+    <input type="text" id="asrPromptInput" style="display:block; margin-bottom:10px;" onkeydown="if(event.key==='Enter') submitAsrInAppPrompt()" />
+    <textarea id="asrPromptTextarea" class="v92-sync-code-box" style="display:none; margin-bottom:10px;"></textarea>
+    <div class="row" style="gap:7px;">
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeAsrInAppPrompt(null)">रद्द करें</button>
+      <button type="button" class="btn btn-primary btn-sm" id="asrPromptOkBtn" onclick="submitAsrInAppPrompt()">✔ सुरक्षित करें</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-bg center no-print" id="exitConfirmModal">
   <div class="modal-box" style="text-align:center;">
     <div style="color:var(--primary); margin-bottom:8px;"><svg class="ico-svg lg" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M8 21h8"/><path d="M5 7l-2.5 6a3 3 0 0 0 5 0L5 7z"/><path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7z"/></svg></div>
@@ -5088,16 +5112,16 @@
     <div id="luh-pane-updates" class="master-owner-only" style="display:none;">
       <div class="calc-step-box is-valid">
         <div class="calc-step-hdr">
-          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v97.0 Legal Chambers Pro</b></span>
+          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v98.0 Legal Chambers Pro</b></span>
           <span class="pill-tag saved" id="luhSyncBadge">सिंक तैयार</span>
         </div>
         <div style="font-size:0.80rem; color:var(--muted); margin-bottom:9px; line-height:1.5;">
-          नीचे दिए 1-क्लिक बटन से तुरंत जाँचें कि आपके GitHub पर कोई नया ऐप वर्ज़न, नया ओवररूल जजमेंट डेटा (<code>legal-updates.json</code>) या नया सर्कुलर उपलब्ध है या नहीं — बिना कोई डेटा खोए तुरंत लाइव सिंक होगा।
+          नीचे दिए 1-क्लिक बटन से तुरंत जाँचें कि ASR आधिकारिक सर्वर पर कोई नया ऐप वर्ज़न, नया ओवररूल जजमेंट डेटा या नया न्यायालय सर्कुलर उपलब्ध है या नहीं — बिना कोई डेटा खोए तुरंत लाइव सिंक होगा।
         </div>
         <div class="auto-sync-switch-bar">
           <div>
             <b style="font-size:0.82rem; color:var(--text-strong);">🌐 इंटरनेट लाइव ऑटो-अपडेट स्विच</b>
-            <div style="font-size:0.72rem; color:var(--muted);">चालू रखने पर ऐप खुलते ही GitHub से नए वर्ज़न, ओवररूल जजमेंट व सर्कुलर अपने आप सिंक करेगा</div>
+            <div style="font-size:0.72rem; color:var(--muted);">चालू रखने पर ऐप खुलते ही ASR क्लाउड सर्वर से नए वर्ज़न, ओवररूल जजमेंट व सर्कुलर अपने आप सिंक करेगा</div>
           </div>
           <label style="display:flex; align-items:center; gap:6px; margin:0; cursor:pointer; font-weight:800; color:var(--primary);">
             <input type="checkbox" id="autoLegalSyncSwitch" checked onchange="toggleAutoLegalSyncSwitch(this.checked)" style="width:20px !important; height:20px; margin:0;" />
@@ -5521,13 +5545,13 @@
     <div class="card-head" style="margin-bottom:8px;">
       <div>
         <h2 style="font-size:1.04rem; margin-bottom:2px;">⚡ ऑनलाइन लाइव अपडेट केंद्र (1-Click Sync)</h2>
-        <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">वर्तमान इंजन: <b style="color:var(--primary);">v97.0 Legal Chambers Pro</b> • 100% डेटा सुरक्षित</div>
+        <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">वर्तमान इंजन: <b style="color:var(--primary);">v98.0 Legal Chambers Pro</b> • 100% डेटा सुरक्षित</div>
       </div>
       <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('onlineMasterUpdateModal')">✕</button>
     </div>
     <div class="alert-box alert-blue" style="font-size:0.79rem; padding:10px 12px; margin-bottom:10px; line-height:1.5;">
       <b>📌 पारदर्शी सोर्स जानकारी (100% वास्तविक प्रक्रिया):</b><br>
-      • <b>1. ऐप वर्ज़न अपडेट (स्रोत: आपकी GitHub Pages रिपॉज़िटरी <code>sw.js</code>):</b> जैसे ही आप नया ZIP GitHub पर अपलोड करते हैं, यह बटन आपके व सभी 50+ सहयोगी/स्वतंत्र अधिवक्ताओं के फोन में नया वर्ज़न तुरंत इंस्टॉल कर देता है।<br>
+      • <b>1. ऐप वर्ज़न अपडेट (स्रोत: ASR आधिकारिक क्लाउड सर्वर):</b> जैसे ही नया ऐप वर्ज़न जारी होता है, यह बटन आपके व सभी 50+ सहयोगी/स्वतंत्र अधिवक्ताओं के फोन में नया वर्ज़न तुरंत इंस्टॉल कर देता है।<br>
       • <b>2. लीगल फ़ीड अपडेट (स्रोत: <code>legal-updates.json</code>):</b> आपकी रिपॉज़िटरी की <code>legal-updates.json</code> फ़ाइल से नए SC/HC जजमेंट व सर्कुलर सभी ऐप्स में सिंक होते हैं (सरकारी वेबसाइट CORS सुरक्षा के कारण सीधे ऑटो-स्क्रैप नहीं होतीं — आधिकारिक पोर्टल हेतु नीचे सीधे लिंक हैं)।<br>
       • <b>3. लाइसेंस व पोर्टल सिंक:</b> सहयोगियों के अधिकार (बिना बढ़ाए) व क्लाइंट संदेश तुरंत ताज़ा होते हैं। आपका डेटा <b>100% सुरक्षित</b> रहता है।
     </div>
@@ -5540,6 +5564,6 @@
   </div>
 </div>
 
-<script src="app.js?v=97"></script>
+<script src="app.js?v=98"></script>
 </body>
 </html>

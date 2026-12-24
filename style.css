@@ -10302,3 +10302,67 @@ body.assoc-mode .v80-world * {
   gap: 5px;
   margin-bottom: 8px;
 }
+
+
+/* ==========================================================================
+   v98 PARTY SIDE BADGES (FACE OF EVERY CASE) + CLEAR NEXT/PREV DATE + COURT EDIT
+   ========================================================================== */
+.case-side-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 0.70rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  cursor: pointer;
+  border: 1.2px solid transparent;
+  vertical-align: middle;
+}
+.case-side-pill.side-defence {
+  background: rgba(37, 99, 235, 0.14);
+  color: #1D4ED8;
+  border-color: rgba(37, 99, 235, 0.36);
+}
+.case-side-pill.side-prosecution {
+  background: rgba(220, 38, 38, 0.13);
+  color: #B91C1C;
+  border-color: rgba(220, 38, 38, 0.35);
+}
+.case-side-pill.side-plaintiff {
+  background: rgba(5, 150, 105, 0.14);
+  color: #047857;
+  border-color: rgba(5, 150, 105, 0.36);
+}
+.case-side-pill.side-defendant {
+  background: rgba(217, 119, 6, 0.14);
+  color: #B45309;
+  border-color: rgba(217, 119, 6, 0.36);
+}
+body.is-dark-theme .case-side-pill.side-defence { color: #93C5FD; background: rgba(59, 130, 246, 0.22); }
+body.is-dark-theme .case-side-pill.side-prosecution { color: #FCA5A5; background: rgba(239, 68, 68, 0.22); }
+body.is-dark-theme .case-side-pill.side-plaintiff { color: #6EE7B7; background: rgba(16, 185, 129, 0.22); }
+body.is-dark-theme .case-side-pill.side-defendant { color: #FCD34D; background: rgba(245, 158, 11, 0.22); }
+
+.court-mgr-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  padding: 8px 9px;
+  border-bottom: 1px dashed var(--border);
+}
+.court-mgr-edit-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+.court-mgr-edit-row input {
+  flex: 1;
+  margin: 0 !important;
+  padding: 6px 9px !important;
+  font-size: 0.82rem !important;
+}
