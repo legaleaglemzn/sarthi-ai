@@ -19,7 +19,7 @@
     window.__CLI_BOOT_MS = Date.now();
     var bgMap = {
       quantum:'#FCF8F9', champagne:'#FBF8F3', nebula:'#F3FAF7', midnight:'#F3F7FD',
-      obsidian_dark:'#0C1220', chambers_slate:'#121013', royal_velvet_dark:'#110D1B', emerald_noir_dark:'#0A1513'
+      obsidian_dark:'#171C26', chambers_slate:'#1B181B', royal_velvet_dark:'#1A1724', emerald_noir_dark:'#151F1E'
     };
     var darkSet = { obsidian_dark:1, chambers_slate:1, royal_velvet_dark:1, emerald_noir_dark:1 };
     var saved = localStorage.getItem('asr_cli_v81_theme');
@@ -1378,26 +1378,9 @@
     bottom: 14% !important; left: -6px !important; width: 158px !important; height: 158px !important;
     color: var(--primary) !important; opacity: 0.14 !important;
   }
-  .jud-pillar-wrap {
-    position: absolute; bottom: 11%; right: -8px; width: 144px; height: 144px;
-    color: var(--primary); opacity: 0.13; will-change: transform;
-    animation: judPillarFloat 8.4s ease-in-out infinite;
-  }
-  .jud-scroll-wrap {
-    position: absolute; top: 15%; left: -6px; width: 118px; height: 118px;
-    color: var(--primary); opacity: 0.12; will-change: transform;
-    animation: judScrollDrift 9.2s ease-in-out infinite;
-  }
-  body.is-dark-theme .jud-gavel-wrap,
-  body.is-dark-theme .jud-scales-wrap,
-  body.is-dark-theme .jud-pillar-wrap,
-  body.is-dark-theme .jud-scroll-wrap {
-    opacity: 0.19 !important;
-  }
-  @keyframes judPillarFloat {
-    0%, 100% { transform: translate3d(0, 0, 0) scale(0.97); }
-    50%      { transform: translate3d(-6px, -10px, 0) scale(1.04); }
-  }
+  
+  
+  
   @keyframes judScrollDrift {
     0%, 100% { transform: translate3d(0, 0, 0) rotate(-4deg); }
     50%      { transform: translate3d(6px, -9px, 0) rotate(4deg); }
@@ -1577,30 +1560,9 @@
   .cfg-firefly.f6 { left: 58%; top: 42%; animation-duration: 7.9s; animation-delay: -3.0s; }
 
   /* 5. SUPER SENIOR ADVOCATE VALUE-ADDITION UI COMPONENTS */
-  .cli-prestige-ribbon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 5px 7px;
-    padding: 6px 10px;
-    margin-bottom: 9px;
-    border-radius: 13px;
-    background: linear-gradient(135deg, var(--card-solid) 0%, var(--primary-soft) 100%);
-    border: 1.2px solid var(--border-strong);
-    font-size: 0.67rem;
-    font-weight: 800;
-    color: var(--text);
-    position: relative;
-    overflow: hidden;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07), inset 0 1px 0 var(--glass-inner);
-  }
-  .cli-prestige-ribbon .cpr-badge {
-    color: var(--primary);
-    font-weight: 900;
-    letter-spacing: 0.04em;
-  }
-  .cli-prestige-ribbon .cpr-sep { opacity: 0.45; }
+  
+  
+  
   .cli-senior-brief-box {
     padding: 9px 11px;
     margin: 9px 0 10px;
@@ -1647,6 +1609,288 @@
     animation: cVipBreath 3.8s ease-in-out infinite !important;
   }
 
+
+  /* ==========================================================================
+     v110.0 QUIET-LUXURY INTERNATIONAL 8 THEMES (SOFT DELICATE DARK & LIGHT)
+     + GRACEFUL ANIMATED LADY JUSTICE STATUE WATERMARK + CLEAN PRESTIGE LAYOUT
+     ========================================================================== */
+
+  /* --- 4 WHISPER-DELICATE INTERNATIONAL LIGHT THEMES --- */
+  :root {
+    --bg: #FCF8F9;
+    --bg-grad: linear-gradient(160deg, #FFFDFF 0%, #F7EDF0 55%, #FCF6F8 100%);
+    --splash-bg: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #F5EAEF 78%);
+    --splash-ink: #38242C;
+    --card-bg: linear-gradient(155deg, rgba(255,255,255,0.88) 0%, rgba(253,247,249,0.82) 100%);
+    --card-solid: #FFFFFF;
+    --surface-soft: rgba(248,238,242,0.82);
+    --bar-bg: rgba(255,253,254,0.95);
+    --text: #3F2C34;
+    --text-strong: #26161D;
+    --muted: #7C656F;
+    --border: rgba(176,112,134,0.14);
+    --border-strong: rgba(176,112,134,0.26);
+    --primary: #AE6D83;
+    --primary-2: #C78CA0;
+    --primary-grad: linear-gradient(135deg, #BF7E94 0%, #9E5E74 100%);
+    --primary-soft: rgba(174,109,131,0.10);
+    --ok: #3B8271;
+    --ok-bg: rgba(59,130,113,0.11);
+    --ok-text: #286355;
+    --danger: #C25A6B;
+    --err-bg: rgba(194,90,107,0.10);
+    --fx-c1: #D49AB0;
+    --fx-c2: #E8C0CE;
+    --fx-glow: rgba(212,154,176,0.26);
+  }
+  body.theme-champagne {
+    --bg: #FBF8F3;
+    --bg-grad: linear-gradient(160deg, #FFFEFB 0%, #F3EBDD 55%, #FAF5EC 100%);
+    --splash-bg: radial-gradient(circle at 50% 42%, #FFFEFC 0%, #F1E7D7 78%);
+    --splash-ink: #32271D;
+    --card-bg: linear-gradient(155deg, rgba(255,254,251,0.88) 0%, rgba(252,248,240,0.82) 100%);
+    --card-solid: #FFFEFC;
+    --surface-soft: rgba(246,239,227,0.84);
+    --bar-bg: rgba(255,253,249,0.95);
+    --text: #3F3327;
+    --text-strong: #241B12;
+    --muted: #7D6D5C;
+    --border: rgba(158,124,84,0.15);
+    --border-strong: rgba(158,124,84,0.28);
+    --primary: #997953;
+    --primary-2: #B89A74;
+    --primary-grad: linear-gradient(135deg, #AD8D66 0%, #866743 100%);
+    --primary-soft: rgba(153,121,83,0.10);
+    --fx-c1: #C8AA82;
+    --fx-c2: #E2CCA9;
+    --fx-glow: rgba(200,170,130,0.26);
+  }
+  body.theme-nebula {
+    --bg: #F4FAF7;
+    --bg-grad: linear-gradient(160deg, #FBFEFD 0%, #E7F3EE 55%, #F2F9F6 100%);
+    --splash-bg: radial-gradient(circle at 50% 42%, #FCFFFE 0%, #E4F2EC 78%);
+    --splash-ink: #1C352E;
+    --card-bg: linear-gradient(155deg, rgba(255,255,255,0.88) 0%, rgba(246,252,249,0.82) 100%);
+    --card-solid: #FFFFFF;
+    --surface-soft: rgba(235,246,241,0.84);
+    --bar-bg: rgba(252,255,254,0.95);
+    --text: #254038;
+    --text-strong: #142B24;
+    --muted: #5A776E;
+    --border: rgba(74,132,118,0.14);
+    --border-strong: rgba(74,132,118,0.26);
+    --primary: #4B8577;
+    --primary-2: #6DA396;
+    --primary-grad: linear-gradient(135deg, #5B9688 0%, #407568 100%);
+    --primary-soft: rgba(75,133,119,0.10);
+    --fx-c1: #7CB5A6;
+    --fx-c2: #AED6CB;
+    --fx-glow: rgba(124,181,166,0.26);
+  }
+  body.theme-midnight {
+    --bg: #F4F8FD;
+    --bg-grad: linear-gradient(160deg, #FCFDFF 0%, #E8F0FA 55%, #F2F7FC 100%);
+    --splash-bg: radial-gradient(circle at 50% 42%, #FDFFFF 0%, #E5EEF9 78%);
+    --splash-ink: #1C2D47;
+    --card-bg: linear-gradient(155deg, rgba(255,255,255,0.88) 0%, rgba(246,250,255,0.82) 100%);
+    --card-solid: #FFFFFF;
+    --surface-soft: rgba(236,243,252,0.84);
+    --bar-bg: rgba(252,254,255,0.95);
+    --text: #273A54;
+    --text-strong: #15253C;
+    --muted: #607592;
+    --border: rgba(78,116,170,0.14);
+    --border-strong: rgba(78,116,170,0.26);
+    --primary: #4E72A6;
+    --primary-2: #7597C8;
+    --primary-grad: linear-gradient(135deg, #6085B9 0%, #436496 100%);
+    --primary-soft: rgba(78,114,166,0.10);
+    --fx-c1: #84A6D6;
+    --fx-c2: #B6CCF0;
+    --fx-glow: rgba(132,166,214,0.26);
+  }
+
+  /* --- 4 WHISPER-DELICATE, SOFT-COLOR QUIET-LUXURY DARK THEMES --- */
+  body.theme-obsidian_dark {
+    --bg: #171C26 !important;
+    --bg-grad: linear-gradient(160deg, #171C26 0%, #202736 55%, #191F2B 100%) !important;
+    --splash-bg: radial-gradient(circle at 50% 42%, #252E40 0%, #161B25 78%) !important;
+    --splash-ink: #EBF1F8 !important;
+    --card-bg: linear-gradient(155deg, rgba(34, 42, 58, 0.88) 0%, rgba(27, 33, 47, 0.84) 100%) !important;
+    --card-solid: #202736 !important;
+    --surface-soft: rgba(168, 198, 230, 0.08) !important;
+    --bar-bg: rgba(24, 30, 42, 0.96) !important;
+    --text: #DCE4F0 !important;
+    --text-strong: #F2F6FB !important;
+    --muted: #9BAAC0 !important;
+    --border: rgba(180, 204, 232, 0.13) !important;
+    --border-strong: rgba(168, 198, 230, 0.24) !important;
+    --glass-inner: rgba(230, 240, 252, 0.10) !important;
+    --primary: #A8C6E6 !important;
+    --primary-2: #C2D5EE !important;
+    --primary-grad: linear-gradient(135deg, #5677A1 0%, #446086 100%) !important;
+    --primary-soft: rgba(168, 198, 230, 0.12) !important;
+    --ok: #96CFC2 !important;
+    --ok-bg: rgba(150, 207, 194, 0.13) !important;
+    --ok-text: #D7EFEA !important;
+    --danger: #E6A4AD !important;
+    --err-bg: rgba(230, 164, 173, 0.13) !important;
+    --fx-c1: #A8C6E6 !important;
+    --fx-c2: #C7D7F0 !important;
+    --fx-glow: rgba(168, 198, 230, 0.26) !important;
+  }
+  body.theme-chambers_slate {
+    --bg: #1B181B !important;
+    --bg-grad: linear-gradient(160deg, #1B181B 0%, #252124 55%, #1E1B1E 100%) !important;
+    --splash-bg: radial-gradient(circle at 50% 42%, #2D272A 0%, #1A171A 78%) !important;
+    --splash-ink: #F5EFE7 !important;
+    --card-bg: linear-gradient(155deg, rgba(42, 37, 40, 0.88) 0%, rgba(33, 29, 32, 0.84) 100%) !important;
+    --card-solid: #252124 !important;
+    --surface-soft: rgba(223, 198, 168, 0.08) !important;
+    --bar-bg: rgba(28, 25, 28, 0.96) !important;
+    --text: #E9E2DA !important;
+    --text-strong: #FAF6F0 !important;
+    --muted: #B2A69A !important;
+    --border: rgba(223, 198, 168, 0.13) !important;
+    --border-strong: rgba(223, 198, 168, 0.24) !important;
+    --glass-inner: rgba(248, 238, 224, 0.09) !important;
+    --primary: #DFC6A8 !important;
+    --primary-2: #EBD8C0 !important;
+    --primary-grad: linear-gradient(135deg, #8F755A 0%, #745D46 100%) !important;
+    --primary-soft: rgba(223, 198, 168, 0.12) !important;
+    --ok: #9ACCB9 !important;
+    --ok-bg: rgba(154, 204, 185, 0.13) !important;
+    --ok-text: #DDF0E9 !important;
+    --danger: #E6A4AC !important;
+    --err-bg: rgba(230, 164, 172, 0.13) !important;
+    --fx-c1: #DFC6A8 !important;
+    --fx-c2: #EEDBC6 !important;
+    --fx-glow: rgba(223, 198, 168, 0.25) !important;
+  }
+  body.theme-royal_velvet_dark {
+    --bg: #1A1724 !important;
+    --bg-grad: linear-gradient(160deg, #1A1724 0%, #242032 55%, #1D1A28 100%) !important;
+    --splash-bg: radial-gradient(circle at 50% 42%, #2B253B 0%, #191622 78%) !important;
+    --splash-ink: #F2EFF9 !important;
+    --card-bg: linear-gradient(155deg, rgba(40, 35, 55, 0.88) 0%, rgba(31, 27, 44, 0.84) 100%) !important;
+    --card-solid: #242033 !important;
+    --surface-soft: rgba(203, 187, 230, 0.08) !important;
+    --bar-bg: rgba(27, 24, 38, 0.96) !important;
+    --text: #E6E1F2 !important;
+    --text-strong: #F7F4FC !important;
+    --muted: #ACA2C2 !important;
+    --border: rgba(203, 187, 230, 0.14) !important;
+    --border-strong: rgba(203, 187, 230, 0.25) !important;
+    --glass-inner: rgba(238, 230, 252, 0.10) !important;
+    --primary: #CBBBE6 !important;
+    --primary-2: #DFD2F2 !important;
+    --primary-grad: linear-gradient(135deg, #7A6A9C 0%, #625382 100%) !important;
+    --primary-soft: rgba(203, 187, 230, 0.12) !important;
+    --ok: #9ACCB9 !important;
+    --ok-bg: rgba(154, 204, 185, 0.13) !important;
+    --ok-text: #DDF0E9 !important;
+    --danger: #E6A4B0 !important;
+    --err-bg: rgba(230, 164, 176, 0.13) !important;
+    --fx-c1: #CBBBE6 !important;
+    --fx-c2: #DFD2F2 !important;
+    --fx-glow: rgba(203, 187, 230, 0.26) !important;
+  }
+  body.theme-emerald_noir_dark {
+    --bg: #151F1E !important;
+    --bg-grad: linear-gradient(160deg, #151F1E 0%, #1E2B29 55%, #172220 100%) !important;
+    --splash-bg: radial-gradient(circle at 50% 42%, #223330 0%, #141E1D 78%) !important;
+    --splash-ink: #ECF6F3 !important;
+    --card-bg: linear-gradient(155deg, rgba(31, 45, 43, 0.88) 0%, rgba(24, 35, 34, 0.84) 100%) !important;
+    --card-solid: #1E2B29 !important;
+    --surface-soft: rgba(164, 207, 195, 0.08) !important;
+    --bar-bg: rgba(22, 32, 30, 0.96) !important;
+    --text: #DCECE7 !important;
+    --text-strong: #F0F9F6 !important;
+    --muted: #93B0A7 !important;
+    --border: rgba(164, 207, 195, 0.13) !important;
+    --border-strong: rgba(164, 207, 195, 0.24) !important;
+    --glass-inner: rgba(224, 245, 239, 0.09) !important;
+    --primary: #A4CFC3 !important;
+    --primary-2: #C2E2D9 !important;
+    --primary-grad: linear-gradient(135deg, #4B7C70 0%, #3C665B 100%) !important;
+    --primary-soft: rgba(164, 207, 195, 0.12) !important;
+    --ok: #9FD4C4 !important;
+    --ok-bg: rgba(159, 212, 196, 0.13) !important;
+    --ok-text: #DEF4ED !important;
+    --danger: #E6A4AD !important;
+    --err-bg: rgba(230, 164, 173, 0.13) !important;
+    --fx-c1: #A4CFC3 !important;
+    --fx-c2: #C6E3DA !important;
+    --fx-glow: rgba(164, 207, 195, 0.26) !important;
+  }
+
+  body.is-dark-theme .btn-wa,
+  body.is-dark-theme .mini-ico-btn.wa {
+    background: linear-gradient(135deg, #2E7D60 0%, #23654D 100%) !important;
+  }
+
+  /* --- GRACEFUL ANIMATED LADY JUSTICE (न्याय की मूर्ति) BACKGROUND WATERMARK --- */
+  .cli-jud-bg {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 1 !important;
+    pointer-events: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+  }
+  .lj-aura-halo {
+    position: absolute;
+    width: 310px;
+    height: 310px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--fx-glow, rgba(168,198,230,0.22)) 0%, transparent 68%);
+    will-change: transform, opacity;
+    animation: ljHaloBreath 6.2s ease-in-out infinite;
+  }
+  .lj-statue-svg {
+    width: min(74vw, 300px);
+    height: auto;
+    color: var(--primary);
+    opacity: 0.115;
+    will-change: transform;
+    animation: ljStatueFloat 7.5s ease-in-out infinite;
+  }
+  body.is-dark-theme .lj-statue-svg { opacity: 0.155; }
+  .lj-scales-group {
+    transform-origin: 54px 86px;
+    will-change: transform;
+    animation: ljScalesBalance 5.2s ease-in-out infinite;
+  }
+  @keyframes ljHaloBreath {
+    0%, 100% { transform: scale3d(0.90, 0.90, 1); opacity: 0.55; }
+    50%      { transform: scale3d(1.12, 1.12, 1); opacity: 0.95; }
+  }
+  @keyframes ljStatueFloat {
+    0%, 100% { transform: translate3d(0, 4px, 0) scale3d(0.99, 0.99, 1); }
+    50%      { transform: translate3d(0, -6px, 0) scale3d(1.02, 1.02, 1); }
+  }
+  @keyframes ljScalesBalance {
+    0%, 100% { transform: rotate(-4.5deg); }
+    50%      { transform: rotate(4.5deg); }
+  }
+
+  /* --- WHISPER-DELICATE REFINED FOREGROUND ANIMATION COLORS --- */
+  .cfg-law-badge { opacity: 0.18 !important; }
+  body.is-dark-theme .cfg-law-badge { opacity: 0.22 !important; }
+  .cfg-sakura   { background: linear-gradient(135deg, #EAB4C6 0%, #C98299 65%, #F6D8E2 100%) !important; }
+  .cfg-zen      { border-color: rgba(75, 133, 119, 0.42) !important; }
+  .cfg-dew      { background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, #99C9BC 55%, #558F80 100%) !important; }
+  .cfg-diamond  { background: linear-gradient(135deg, #FFFFFF 0%, #9BB7DF 55%, #5E83B8 100%) !important; }
+  .cfg-ember    { background: radial-gradient(circle, #FFF9F2 0%, #DFC6A8 56%, #A38667 100%) !important; }
+  .cfg-aurora   { background: linear-gradient(90deg, transparent 8%, rgba(178, 160, 214, 0.24) 42%, rgba(203, 187, 230, 0.20) 64%, transparent 92%) !important; }
+  .cfg-stardust { background: radial-gradient(circle, #FFFFFF 0%, #CBBBE6 58%, #8F7DB3 100%) !important; }
+  .cfg-jade-beam{ background: linear-gradient(90deg, transparent, rgba(164, 207, 195, 0.18), rgba(212, 237, 230, 0.14), transparent) !important; }
+  .cfg-firefly  { background: radial-gradient(circle, #F5FCF9 0%, #A4CFC3 55%, #5B8F82 100%) !important; }
+  .cp-ff        { background: radial-gradient(circle, #F5FCF9 0%, #A4CFC3 55%, transparent 100%) !important; box-shadow: 0 0 10px rgba(164,207,195,0.65) !important; }
+  .cp-aur       { opacity: 0.55 !important; }
+
 </style>
 </head>
 <body>
@@ -1677,42 +1921,34 @@
   <div class="cli-sp-bar"><span class="cli-sp-bar-fill"></span></div>
 </div>
 
-<!-- ANIMATED JUDICIAL EMBLEM WATERMARKS (GAVEL + SCALES + OFFICIAL SEAL) -->
+<!-- GRACEFUL ANIMATED LADY JUSTICE (न्याय की मूर्ति) SOVEREIGN WATERMARK -->
 <div class="cli-jud-bg no-print" aria-hidden="true">
-  <svg class="jud-gavel-wrap" viewBox="0 0 120 120" fill="none">
-    <rect x="46" y="18" width="44" height="22" rx="6" transform="rotate(38 68 29)" stroke="currentColor" stroke-width="3" fill="currentColor" fill-opacity="0.16"/>
-    <rect x="42" y="14" width="10" height="30" rx="4" transform="rotate(38 47 29)" stroke="currentColor" stroke-width="2.4"/>
-    <rect x="82" y="42" width="10" height="30" rx="4" transform="rotate(38 87 57)" stroke="currentColor" stroke-width="2.4"/>
-    <line x1="60" y1="45" x2="22" y2="94" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
-    <rect x="52" y="92" width="54" height="10" rx="5" stroke="currentColor" stroke-width="2.4" fill="currentColor" fill-opacity="0.18"/>
+  <div class="lj-aura-halo"></div>
+  <svg class="lj-statue-svg" viewBox="0 0 260 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M74 336H186L194 348H66L74 336Z" stroke="currentColor" stroke-width="2.4" fill="currentColor" fill-opacity="0.10"/>
+    <rect x="82" y="324" width="96" height="12" rx="3" stroke="currentColor" stroke-width="2.2" fill="currentColor" fill-opacity="0.08"/>
+    <path d="M130 94C116 94 108 104 106 118L94 218C90 256 84 294 80 324H180C176 294 170 256 166 218L154 118C152 104 144 94 130 94Z" stroke="currentColor" stroke-width="2.4" fill="currentColor" fill-opacity="0.09" stroke-linejoin="round"/>
+    <path d="M108 122C122 146 138 164 162 184M104 170C120 184 140 198 166 212M112 224L104 322M130 202V322M148 224L156 322" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.72"/>
+    <circle cx="130" cy="68" r="19" stroke="currentColor" stroke-width="2.4" fill="currentColor" fill-opacity="0.10"/>
+    <path d="M111 66H149" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M149 66C157 68 162 74 164 81" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+    <path d="M118 49L124 41L130 47L136 41L142 49" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M109 116L74 96L54 78" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M151 116L182 142L196 176" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M196 166V316" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M182 180H210" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="196" cy="162" r="4" fill="currentColor"/>
+    <path d="M196 316L192 302H200L196 316Z" fill="currentColor"/>
+    <g class="lj-scales-group">
+      <line x1="54" y1="68" x2="54" y2="86" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      <line x1="20" y1="86" x2="88" y2="86" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="54" cy="86" r="3.5" fill="currentColor"/>
+      <path d="M22 86L12 122H32L22 86Z" stroke="currentColor" stroke-width="1.9" fill="currentColor" fill-opacity="0.14"/>
+      <path d="M10 122C14 130 30 130 34 122H10Z" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.18"/>
+      <path d="M86 86L76 122H96L86 86Z" stroke="currentColor" stroke-width="1.9" fill="currentColor" fill-opacity="0.14"/>
+      <path d="M74 122C78 130 94 130 98 122H74Z" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.18"/>
+    </g>
   </svg>
-  <svg class="jud-scales-wrap" viewBox="0 0 120 120" fill="none">
-    <line x1="60" y1="16" x2="60" y2="98" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
-    <line x1="22" y1="34" x2="98" y2="34" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
-    <line x1="36" y1="98" x2="84" y2="98" stroke="currentColor" stroke-width="3.8" stroke-linecap="round"/>
-    <path d="M26 34L14 66H38L26 34Z" stroke="currentColor" stroke-width="2.4" fill="currentColor" fill-opacity="0.14"/>
-    <path d="M94 34L82 66H106L94 34Z" stroke="currentColor" stroke-width="2.4" fill="currentColor" fill-opacity="0.14"/>
-    <circle cx="60" cy="14" r="4.5" fill="currentColor"/>
-  </svg>
-  <!-- Sovereign Law Pillars & Open Constitution Statute Book (Bottom-Right Judicial Emblem) -->
-  <svg class="jud-pillar-wrap" viewBox="0 0 120 120" fill="none">
-    <path d="M18 32L60 14L102 32H18Z" stroke="currentColor" stroke-width="2.6" fill="currentColor" fill-opacity="0.14"/>
-    <rect x="22" y="34" width="76" height="6" rx="2" stroke="currentColor" stroke-width="2.2"/>
-    <rect x="28" y="42" width="10" height="44" rx="2" stroke="currentColor" stroke-width="2.2" fill="currentColor" fill-opacity="0.10"/>
-    <rect x="55" y="42" width="10" height="44" rx="2" stroke="currentColor" stroke-width="2.2" fill="currentColor" fill-opacity="0.10"/>
-    <rect x="82" y="42" width="10" height="44" rx="2" stroke="currentColor" stroke-width="2.2" fill="currentColor" fill-opacity="0.10"/>
-    <rect x="18" y="88" width="84" height="7" rx="2.5" stroke="currentColor" stroke-width="2.4" fill="currentColor" fill-opacity="0.14"/>
-    <rect x="12" y="97" width="96" height="7" rx="3" stroke="currentColor" stroke-width="2.4"/>
-  </svg>
-  <!-- Sovereign Legal Scroll / Quill Emblem (Top-Left Judicial Accent) -->
-  <svg class="jud-scroll-wrap" viewBox="0 0 120 120" fill="none">
-    <path d="M24 26H86C93 26 98 31 98 38V90C98 95 94 99 89 99H30C24 99 20 94 20 88V30C20 27.8 21.8 26 24 26Z" stroke="currentColor" stroke-width="2.5" fill="currentColor" fill-opacity="0.10"/>
-    <line x1="34" y1="44" x2="82" y2="44" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
-    <line x1="34" y1="58" x2="82" y2="58" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
-    <line x1="34" y1="72" x2="68" y2="72" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
-    <circle cx="78" cy="82" r="9" stroke="currentColor" stroke-width="2.4" fill="currentColor" fill-opacity="0.18"/>
-  </svg>
-  <img class="jud-logo-wm" id="cliBgSealImg" src="adv-logo.png" alt="" onerror="this.style.display='none'" />
 </div>
 
 <!-- 8 LIVING THEME-SPECIFIC ANIMATION WORLDS -->
@@ -1847,22 +2083,22 @@
 <div class="cli-modal-bg no-print" id="cliThemeModal" onclick="if(event.target===this) closeCliThemeModal()">
   <div class="cli-modal-box">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <b style="font-size:0.96rem; color:var(--text-strong);">🎨 पोर्टल थीम चुनें</b>
+      <b id="cliThModalTitle" style="font-size:0.96rem; color:var(--text-strong);">🎨 पोर्टल थीम चुनें</b>
       <button type="button" class="lang-pill" onclick="closeCliThemeModal()">✕</button>
     </div>
-    <div class="th-sec-hdr"><span>☀️ लाइट थीम्स</span><span>4</span></div>
+    <div class="th-sec-hdr"><span id="cliThLightHdr">☀️ कोमल लाइट थीम्स</span><span>4</span></div>
     <div class="th-grid-2x2">
-      <button type="button" class="th-btn" data-cth="quantum" onclick="setClientTheme('quantum')"><span class="th-btn-top"><span class="th-dot" style="background:linear-gradient(135deg,#FFFDFE,#D96C91,#A94B69);"></span>🌸 Sakura</span><span class="th-sub">सकुरा पंखुड़ियाँ</span></button>
-      <button type="button" class="th-btn" data-cth="champagne" onclick="setClientTheme('champagne')"><span class="th-btn-top"><span class="th-dot" style="background:linear-gradient(135deg,#FFFDF9,#E6BF84,#946632);"></span>🕊️ Champagne</span><span class="th-sub">सिल्क लहरें</span></button>
-      <button type="button" class="th-btn" data-cth="nebula" onclick="setClientTheme('nebula')"><span class="th-btn-top"><span class="th-dot" style="background:linear-gradient(135deg,#FAFEFC,#76CEBA,#257A66);"></span>🍃 Celadon</span><span class="th-sub">जल तरंगें</span></button>
-      <button type="button" class="th-btn" data-cth="midnight" onclick="setClientTheme('midnight')"><span class="th-btn-top"><span class="th-dot" style="background:linear-gradient(135deg,#FAFDFE,#92B9F4,#2E5FA8);"></span>☁️ Cloud Mist</span><span class="th-sub">प्रिज्म किरणें</span></button>
+      <button type="button" class="th-btn" data-cth="quantum" onclick="setClientTheme('quantum')"><span class="th-btn-top"><span class="th-dot" style="background:linear-gradient(135deg,#FDF9FA,#DFB2C0,#B57288);"></span>🌸 Rose Porcelain</span><span class="th-sub">Soft Sakura</span></button>
+      <button type="button" class="th-btn" data-cth="champagne" onclick="setClientTheme('champagne')"><span class="th-btn-top"><span class="th-dot" style="background:linear-gradient(135deg,#FDFBF7,#DFC9A8,#9C7A52);"></span>🕊️ Ivory Silk</span><span class="th-sub">Champagne Mist</span></button>
+      <button type="button" class="th-btn" data-cth="nebula" onclick="setClientTheme('nebula')"><span class="th-btn-top"><span class="th-dot" style="background:linear-gradient(135deg,#F7FBF9,#A8D5C8,#4E8A7B);"></span>🍃 Whisper Sage</span><span class="th-sub">Zen Ripples</span></button>
+      <button type="button" class="th-btn" data-cth="midnight" onclick="setClientTheme('midnight')"><span class="th-btn-top"><span class="th-dot" style="background:linear-gradient(135deg,#F7FAFD,#B5CBEB,#4F74A8);"></span>☁️ Powder Sky</span><span class="th-sub">Soft Prisms</span></button>
     </div>
-    <div class="th-sec-hdr"><span>🌙 डार्क थीम्स</span><span>4</span></div>
+    <div class="th-sec-hdr"><span id="cliThDarkHdr">🌙 नाज़ुक डार्क थीम्स</span><span>4</span></div>
     <div class="th-grid-2x2">
-      <button type="button" class="th-btn" data-cth="obsidian_dark" onclick="setClientTheme('obsidian_dark')"><span class="th-btn-top"><span class="th-dot" style="background:linear-gradient(135deg,#0C1220,#7CC4FA,#5B6BC4);"></span>🌌 Starlight</span><span class="th-sub">नक्षत्र तारे</span></button>
-      <button type="button" class="th-btn" data-cth="chambers_slate" onclick="setClientTheme('chambers_slate')"><span class="th-btn-top"><span class="th-dot" style="background:linear-gradient(135deg,#121013,#E6C078,#8E6327);"></span>🕯️ Smoked 24K</span><span class="th-sub">सुनहरी चिंगारियाँ</span></button>
-      <button type="button" class="th-btn" data-cth="royal_velvet_dark" onclick="setClientTheme('royal_velvet_dark')"><span class="th-btn-top"><span class="th-dot" style="background:linear-gradient(135deg,#110D1B,#CAA6F7,#B66092);"></span>🪻 Lavender</span><span class="th-sub">ऑरोरा पर्दे</span></button>
-      <button type="button" class="th-btn" data-cth="emerald_noir_dark" onclick="setClientTheme('emerald_noir_dark')"><span class="th-btn-top"><span class="th-dot" style="background:linear-gradient(135deg,#0A1513,#72E8C9,#2D9A81);"></span>🌲 Pine Mint</span><span class="th-sub">झिलमिलाते जुगनू</span></button>
+      <button type="button" class="th-btn" data-cth="obsidian_dark" onclick="setClientTheme('obsidian_dark')"><span class="th-btn-top"><span class="th-dot" style="background:linear-gradient(135deg,#181D28,#A8C6E6,#53739B);"></span>🌌 Soft Slate</span><span class="th-sub">Ice Mist</span></button>
+      <button type="button" class="th-btn" data-cth="chambers_slate" onclick="setClientTheme('chambers_slate')"><span class="th-btn-top"><span class="th-dot" style="background:linear-gradient(135deg,#1C191C,#DFC6A8,#8C7257);"></span>🕯️ Warm Charcoal</span><span class="th-sub">Soft Sand</span></button>
+      <button type="button" class="th-btn" data-cth="royal_velvet_dark" onclick="setClientTheme('royal_velvet_dark')"><span class="th-btn-top"><span class="th-dot" style="background:linear-gradient(135deg,#1C1927,#CBBBE6,#78689C);"></span>🪻 Twilight Lilac</span><span class="th-sub">Soft Aurora</span></button>
+      <button type="button" class="th-btn" data-cth="emerald_noir_dark" onclick="setClientTheme('emerald_noir_dark')"><span class="th-btn-top"><span class="th-dot" style="background:linear-gradient(135deg,#151F1E,#A4CFC3,#48786C);"></span>🌲 Pine Slate</span><span class="th-sub">Sage Mist</span></button>
     </div>
   </div>
 </div>
@@ -1894,17 +2130,17 @@
 
 <div class="wrap">
   <div class="notif-bar no-print" id="cNotifBar">
-    <span>तारीख व फीस अपडेट नोटिफिकेशन में पाने हेतु अलर्ट चालू करें</span>
-    <button class="btn btn-royal" style="min-height:32px; padding:4px 11px; font-size:0.72rem; flex:0 0 auto;" onclick="enableClientNotifications()">अलर्ट चालू करें</button>
+    <span id="cNotifText">तारीख व फीस अपडेट नोटिफिकेशन में पाने हेतु अलर्ट चालू करें</span>
+    <button class="btn btn-royal" id="cNotifBtn" style="min-height:32px; padding:4px 11px; font-size:0.72rem; flex:0 0 auto;" onclick="enableClientNotifications()">अलर्ट चालू करें</button>
   </div>
 
   <div class="update-banner" id="cUpdateBanner"></div>
 
   <div class="card pin-box" id="cPinView" style="display:none; text-align:center;">
-    <h2 style="margin:0 0 6px; font-family:var(--cli-head-font); color:var(--text-strong);">प्राइवेट केस लॉक (PIN)</h2>
-    <p style="font-size:0.86rem; color:var(--muted); margin:0 0 10px;">अपने अधिवक्ता महोदय द्वारा दिया गया सुरक्षा पिन दर्ज करें:</p>
+    <h2 id="cPinTitle" style="margin:0 0 6px; font-family:var(--cli-head-font); color:var(--text-strong);">प्राइवेट केस लॉक (PIN)</h2>
+    <p id="cPinSub" style="font-size:0.86rem; color:var(--muted); margin:0 0 10px;">अपने अधिवक्ता महोदय द्वारा दिया गया सुरक्षा पिन दर्ज करें:</p>
     <input type="password" id="cPinInput" maxlength="6" placeholder="••••" style="text-align:center; letter-spacing:0.3em; font-size:1.1rem;" onkeydown="if(event.key==='Enter') verifyClientPin()" />
-    <button class="btn btn-royal" style="width:100%;" onclick="verifyClientPin()">मेरा केस खोलें</button>
+    <button class="btn btn-royal" id="cPinBtn" style="width:100%;" onclick="verifyClientPin()">मेरा केस खोलें</button>
     <div id="cPinErr" style="color:var(--danger); font-size:0.82rem; margin-top:9px; font-weight:700;"></div>
   </div>
 
@@ -2505,10 +2741,10 @@ const CLI_THEMES = {
   champagne:         { bar:'#FBF8F3', isDark:false, label:'🕊️ Silk Champagne' },
   nebula:            { bar:'#F3FAF7', isDark:false, label:'🍃 Morning Celadon' },
   midnight:          { bar:'#F3F7FD', isDark:false, label:'☁️ Cloud Mist Sky' },
-  obsidian_dark:     { bar:'#0C1220', isDark:true,  label:'🌌 Starlight Slate' },
-  chambers_slate:    { bar:'#121013', isDark:true,  label:'🕯️ Smoked 24K Mist' },
-  royal_velvet_dark: { bar:'#110D1B', isDark:true,  label:'🪻 Dusk Lavender' },
-  emerald_noir_dark: { bar:'#0A1513', isDark:true,  label:'🌲 Pine Velvet Mint' }
+  obsidian_dark:     { bar:'#171C26', isDark:true,  label:'🌌 Soft Slate & Ice Mist' },
+  chambers_slate:    { bar:'#1B181B', isDark:true,  label:'🕯️ Warm Charcoal & Sand' },
+  royal_velvet_dark: { bar:'#1A1724', isDark:true,  label:'🪻 Twilight Lilac Slate' },
+  emerald_noir_dark: { bar:'#151F1E', isDark:true,  label:'🌲 Soft Pine & Sage Mist' }
 };
 let activeCliTheme = window.__CLI_PRE_THEME || 'champagne';
 let activeCliTab = 'dashboard';
@@ -2606,8 +2842,28 @@ function toggleClientLang() {
 }
 
 function updateLangButtonLabel() {
+  const isEn = (clientLang === 'en');
+  document.documentElement.lang = isEn ? 'en-IN' : 'hi-IN';
   const b = document.getElementById('langToggleBtn');
-  if (b) b.textContent = clientLang === 'hi' ? 'EN' : 'हिंदी';
+  if (b) b.textContent = isEn ? 'हिंदी' : 'EN';
+  const thBtn = document.getElementById('clientThemeToggleBtn');
+  if (thBtn) thBtn.textContent = isEn ? '🎨 Theme' : '🎨 थीम';
+  const thT = document.getElementById('cliThModalTitle');
+  if (thT) thT.textContent = isEn ? '🎨 Choose Portal Theme' : '🎨 पोर्टल थीम चुनें';
+  const thL = document.getElementById('cliThLightHdr');
+  if (thL) thL.textContent = isEn ? '☀️ Soft Light Themes' : '☀️ कोमल लाइट थीम्स';
+  const thD = document.getElementById('cliThDarkHdr');
+  if (thD) thD.textContent = isEn ? '🌙 Delicate Dark Themes' : '🌙 नाज़ुक डार्क थीम्स';
+  const nt = document.getElementById('cNotifText');
+  if (nt) nt.textContent = isEn ? 'Enable alerts for live hearing dates & fee updates' : 'तारीख व फीस अपडेट नोटिफिकेशन में पाने हेतु अलर्ट चालू करें';
+  const nb = document.getElementById('cNotifBtn');
+  if (nb) nb.textContent = isEn ? 'Enable Alerts' : 'अलर्ट चालू करें';
+  const pt = document.getElementById('cPinTitle');
+  if (pt) pt.textContent = isEn ? 'Private Case Lock (PIN)' : 'प्राइवेट केस लॉक (PIN)';
+  const ps = document.getElementById('cPinSub');
+  if (ps) ps.textContent = isEn ? 'Enter the security PIN provided by your Advocate:' : 'अपने अधिवक्ता महोदय द्वारा दिया गया सुरक्षा पिन दर्ज करें:';
+  const pb = document.getElementById('cPinBtn');
+  if (pb) pb.textContent = isEn ? 'Open My Case' : 'मेरा केस खोलें';
 }
 
 // ==================== 4C. ATTENDANCE RSVP (COMING / ABSENT) ====================
@@ -2858,7 +3114,7 @@ function openHearingSlip() {
         <div class="slip-grid">
           <div class="slip-cell"><div class="slip-lbl">माननीय न्यायालय</div><div class="slip-val">${esc(d.court || '-')}</div></div>
           <div class="slip-cell"><div class="slip-lbl">मुकदमा सं. / CNR</div><div class="slip-val">${esc(d.caseNo || '-')}</div></div>
-          <div class="slip-cell"><div class="slip-lbl">संबंधित धारा</div><div class="slip-val" style="color:#B45309;">${esc(d.section || 'पत्रावली अनुसार')}${(() => { const _cv = clientConvertSectionSerial(d.section); return _cv ? `<div style="font-size:0.68rem; color:#047857; margin-top:2px;">⇄ ${esc(_cv)}</div>` : ''; })()}</div></div>
+          <div class="slip-cell"><div class="slip-lbl">संबंधित धारा</div><div class="slip-val" style="color:#B45309;">${esc(d.section || (isEn ? 'As per record' : 'पत्रावली अनुसार'))}${(() => { const _cv = clientConvertSectionSerial(d.section); return _cv ? `<div style="font-size:0.68rem; color:#047857; margin-top:2px;">⇄ ${esc(_cv)}</div>` : ''; })()}</div></div>
           <div class="slip-cell"><div class="slip-lbl">थाना व अपराध सं.</div><div class="slip-val">${esc(psCrime)}</div></div>
           <div class="slip-cell"><div class="slip-lbl">वर्तमान स्तर</div><div class="slip-val" style="color:#047857;">${esc(d.stage || 'पेशी')}</div></div>
           <div class="slip-cell"><div class="slip-lbl">पक्षकार</div><div class="slip-val">${esc(party)}</div></div>
@@ -3104,7 +3360,13 @@ function togglePrepCheck(idx) {
 function renderPrepChecklist(c) {
   const box = document.getElementById('cliPrepBox'), pctEl = document.getElementById('cliPrepPct');
   if (!box) return;
-  const items = [
+  const isEn = (clientLang === 'en');
+  const items = isEn ? [
+    'Confirmed chamber reporting time at <b>10:30 AM</b>',
+    'Kept original <b>Aadhaar / Photo ID</b> ready to carry',
+    'Organized all relevant <b>case documents</b> in the file',
+    'Confirmed attendance with my <b>Advocate</b> one day prior'
+  ] : [
     'चैंबर पर पहुँचने का समय <b>10:30 बजे सुबह</b> सुनिश्चित कर लिया है',
     'अपना <b>मूल आधार कार्ड</b> साथ रख लिया है',
     'मुकदमे से संबंधित सभी आवश्यक कागजात फाइल में रख लिए हैं',
@@ -3114,19 +3376,50 @@ function renderPrepChecklist(c) {
   box.innerHTML = items.map((lbl, idx) => {
     const key = `${c.caseId || '0'}_${c.date || '0'}_${idx}`, chk = Boolean(prepStateMap[key]);
     if (chk) done++;
-    return `<div class="prep-item ${chk ? 'checked' : ''}" onclick="togglePrepCheck(${idx})"><div class="prep-box">${chk ? '✓' : ''}</div><div>${lbl}</div></div>`;
+    return `<div class="prep-item-row" onclick="togglePrepCheck(${idx})" style="cursor:pointer;"><input type="checkbox" ${chk ? 'checked' : ''} onclick="event.stopPropagation(); togglePrepCheck(${idx})" /><span>${lbl}</span></div>`;
   }).join('');
-  if (pctEl) pctEl.textContent = `${Math.round((done / items.length) * 100)}% तैयार`;
+  if (pctEl) pctEl.textContent = `${Math.round((done / items.length) * 100)}% ${isEn ? 'Ready' : 'तैयार'}`;
 }
 
 function analyzeCaseStage(stageText) {
   const s = String(stageText || '').toLowerCase();
-  if (/निर्णय|आदेश|order|judgment|decree|final order|फैसला/.test(s)) return { step: 5, meaning: 'मुकदमा अंतिम निर्णय / आदेश के चरण पर है। अधिवक्ता महोदय द्वारा समस्त विधिक तर्क माननीय न्यायालय में रखे जा चुके हैं।' };
-  if (/बहस|argument|अंतिम|final|313|351/.test(s)) return { step: 4, meaning: 'मुकदमा निर्णायक बहस / बयान के चरण पर है। अधिवक्ता महोदय द्वारा पत्रावली एवं विधिक नज़ीरों से मज़बूत पक्ष रखा जा रहा है।' };
-  if (/जिरह|साक्ष्य|गवाह|cross|evidence|pw|dw|बयान/.test(s)) return { step: 3, meaning: 'यह मुकदमे का मुख्य साक्ष्य एवं जिरह चरण है, जिसमें अधिवक्ता महोदय की सटीक जिरह केस की दिशा तय करती है।' };
-  if (/आरोप|चार्ज|charge|जवाब|ws|written|issues|वाद बिंदु|आपत्ति|जमानत|bail/.test(s)) return { step: 2, meaning: 'पत्रावली पर जवाब / आरोप / जमानत संबंधी आवश्यक विधिक कार्यवाही अधिवक्ता महोदय द्वारा संचालित है।' };
-  if (/समन|नोटिस|summon|notice|वारंट|warrant|हाजिरी|appearance|तामीला/.test(s)) return { step: 1, meaning: 'माननीय न्यायालय से पक्षकारों की उपस्थिति / समन तामीला का प्रारंभिक चरण प्रगति पर है।' };
-  return { step: 0, meaning: 'आपका मुकदमा माननीय न्यायालय में विधिवत पंजीकृत एवं अधिवक्ता महोदय की प्रत्यक्ष निगरानी में सक्रिय है।' };
+  const isEn = (clientLang === 'en');
+  if (/निर्णय|आदेश|order|judgment|decree|final order|फैसला/.test(s)) return {
+    step: 5,
+    meaning: isEn
+      ? 'The matter is at the final Order / Judgment stage. All legal submissions have been duly placed before the Hon’ble Court by Counsel.'
+      : 'मुकदमा अंतिम निर्णय / आदेश के चरण पर है। अधिवक्ता महोदय द्वारा समस्त विधिक तर्क माननीय न्यायालय में रखे जा चुके हैं।'
+  };
+  if (/बहस|argument|अंतिम|final|313|351/.test(s)) return {
+    step: 4,
+    meaning: isEn
+      ? 'The case is at the decisive Arguments / Statement stage. Counsel is presenting strong legal submissions and judicial precedents.'
+      : 'मुकदमा निर्णायक बहस / बयान के चरण पर है। अधिवक्ता महोदय द्वारा पत्रावली एवं विधिक नज़ीरों से मज़बूत पक्ष रखा जा रहा है।'
+  };
+  if (/जिरह|साक्ष्य|गवाह|cross|evidence|pw|dw|बयान/.test(s)) return {
+    step: 3,
+    meaning: isEn
+      ? 'This is the key Evidence & Cross-Examination stage where testimony and documentary proof shape the outcome of the case.'
+      : 'यह मुकदमे का मुख्य साक्ष्य एवं जिरह चरण है, जिसमें अधिवक्ता महोदय की सटीक जिरह केस की दिशा तय करती है।'
+  };
+  if (/आरोप|चार्ज|charge|जवाब|ws|written|issues|वाद बिंदु|आपत्ति|जमानत|bail/.test(s)) return {
+    step: 2,
+    meaning: isEn
+      ? 'Pleadings, framing of Charge / Written Statement, or Bail proceedings are actively being handled by your Counsel.'
+      : 'पत्रावली पर जवाब / आरोप / जमानत संबंधी आवश्यक विधिक कार्यवाही अधिवक्ता महोदय द्वारा संचालित है।'
+  };
+  if (/समन|नोटिस|summon|notice|वारंट|warrant|हाजिरी|appearance|तामीला/.test(s)) return {
+    step: 1,
+    meaning: isEn
+      ? 'The preliminary stage of Summons / Notice service and appearance before the Hon’ble Court is underway.'
+      : 'माननीय न्यायालय से पक्षकारों की उपस्थिति / समन तामीला का प्रारंभिक चरण प्रगति पर है।'
+  };
+  return {
+    step: 0,
+    meaning: isEn
+      ? 'Your matter is duly registered before the Hon’ble Court and actively monitored by your Advocate’s Chambers.'
+      : 'आपका मुकदमा माननीय न्यायालय में विधिवत पंजीकृत एवं अधिवक्ता महोदय की प्रत्यक्ष निगरानी में सक्रिय है।'
+  };
 }
 
 
@@ -3620,18 +3913,21 @@ function renderClientPortal() {
   const firmEn = portalFirmEn(d);
   const advNameEn = d.advName || 'Adv. Ankur S. Rajvardhan';
   const isAnkurChamber = !isIndep && /ankur|rajvardhan/i.test(advNameEn + ' ' + firmEn);
-  const advNameHi = isAnkurChamber ? 'श्री अंकुर एस. राजवर्धन (एडवोकेट)' : advNameEn;
-  const advDesigHi = isAnkurChamber ? 'मुख्य अधिवक्ता' : 'अधिवक्ता महोदय';
+  const isEn = (clientLang === 'en');
+  const advNameHi = isEn ? advNameEn : (isAnkurChamber ? 'श्री अंकुर एस. राजवर्धन (एडवोकेट)' : advNameEn);
+  const advDesigHi = isEn ? (isAnkurChamber ? 'Chief Advocate' : 'Advocate') : (isAnkurChamber ? 'मुख्य अधिवक्ता' : 'अधिवक्ता महोदय');
+  const firmDisp = isEn ? firmEn : firmHi;
 
-  // Update Header Logo, Firm Title & Background Watermark (White-label safe for Independent Chambers!)
+  // Update Header Logo, Firm Title & Footer (White-label & Bilingual!)
   const fNameEl = document.getElementById('cFirmName');
   if (fNameEl) fNameEl.textContent = firmEn.toUpperCase();
   const fTagEl = document.getElementById('cFirmTagline');
-  if (fTagEl) fTagEl.textContent = isIndep ? 'अधिकृत विधिक केस पोर्टल' : 'अधिकृत विधिक केस पोर्टल • जानसठ / मुज़फ्फरनगर';
+  if (fTagEl) fTagEl.textContent = isEn ? (isIndep ? 'Official Legal Case Portal' : 'Official Legal Case Portal • Jansath / Muzaffarnagar') : (isIndep ? 'अधिकृत विधिक केस पोर्टल' : 'अधिकृत विधिक केस पोर्टल • जानसठ / मुज़फ्फरनगर');
+  const ftEl = document.getElementById('cPortalFooter');
+  if (ftEl) ftEl.textContent = isEn ? (firmEn + ' • ' + portalOfficeEn(d)) : (firmHi + ' • ' + portalOfficeHi(d));
   const spTitle = document.getElementById('cliSplashFirmTitle');
   if (spTitle) spTitle.textContent = firmEn.toUpperCase();
-  const bgSeal = document.getElementById('cliBgSealImg');
-  if (bgSeal) bgSeal.style.display = isAnkurChamber ? 'block' : 'none';
+  // Graceful Lady Justice silhouette stays softly active across all chambers
   const hdrLogoWrap = document.getElementById('cliHeaderLogoWrap');
   if (hdrLogoWrap) {
     const customLogoUrl = d.advLogo || (portalRoot && portalRoot.advLogo) || (isAnkurChamber ? 'adv-logo.png' : '');
@@ -3686,8 +3982,8 @@ function renderClientPortal() {
     const needPick = !savedMe || showAccusedPicker;
     accusedIdentityHtml = `<div class="accused-id-card no-print">
       <div class="accused-id-top">
-        <div style="font-size:0.80rem; font-weight:800; color:var(--text-strong);">${savedMe ? `मेरी पहचान: <span style="color:var(--ok);">${esc(savedMe)}</span> (${partyOptions.length} पक्षकार)` : `अपना नाम चुनें (${partyOptions.length} पक्षकार)`}</div>
-        <button type="button" class="btn btn-glass" style="min-height:28px; padding:2px 9px; font-size:0.70rem;" onclick="toggleAccusedIdentityPicker()">${needPick ? 'बंद करें' : 'बदलें'}</button>
+        <div style="font-size:0.80rem; font-weight:800; color:var(--text-strong);">${savedMe ? `${isEn ? 'My Identity' : 'मेरी पहचान'}: <span style="color:var(--ok);">${esc(savedMe)}</span> (${partyOptions.length} ${isEn ? 'Parties' : 'पक्षकार'})` : `${isEn ? 'Select Your Name' : 'अपना नाम चुनें'} (${partyOptions.length} ${isEn ? 'Parties' : 'पक्षकार'})`}</div>
+        <button type="button" class="btn btn-glass" style="min-height:28px; padding:2px 9px; font-size:0.70rem;" onclick="toggleAccusedIdentityPicker()">${needPick ? (isEn ? 'Close' : 'बंद करें') : (isEn ? 'Change' : 'बदलें')}</button>
       </div>
       ${needPick ? `<div class="accused-roster-wrap">${partyOptions.map((p, idx) => `<button type="button" class="party-chip ${p === savedMe ? 'active' : ''}" onclick="savePartyName('${esc(p).replace(/'/g, '')}', true)">${idx + 1}. ${esc(p)}</button>`).join('')}</div>` : ''}
     </div>`;
@@ -3715,20 +4011,20 @@ function renderClientPortal() {
     rsvpHtml = `<div class="rsvp-card no-print">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:5px;">
         <b style="font-size:0.90rem; color:var(--text-strong);">${T('rsvpTitle')}</b>
-        ${remDays <= 2 ? `<span class="royal-badge">${remDays === 0 ? 'आज पेशी' : (remDays === 1 ? 'कल पेशी' : remDays + ' दिन शेष')}</span>` : ''}
+        ${remDays <= 2 ? `<span class="royal-badge">${remDays === 0 ? (isEn ? 'Today' : 'आज पेशी') : (remDays === 1 ? (isEn ? 'Tomorrow' : 'कल पेशी') : remDays + (isEn ? ' Days Left' : ' दिन शेष'))}</span>` : ''}
       </div>
       <div style="font-size:0.78rem; color:var(--muted); margin-bottom:9px;">${T('rsvpSub')}</div>
       ${curRsvp ? `<div class="appt-status-box ${curRsvp.status === 'absent' ? 'rescheduled' : 'approved'}">
         ${curRsvp.status === 'absent'
-          ? `✖ आपकी सूचना दर्ज: नहीं आ पाएँगे (हाजिरी माफी हेतु)${curRsvp.reason ? ' — ' + esc(curRsvp.reason) : ''}`
-          : `✔ आपकी उपस्थिति पुष्टि दर्ज: मैं नियत तिथि (${clientLang === 'en' ? niceD(d.date) : niceHindiD(d.date)}) पर कोर्ट आ रहा हूँ।`}
+          ? `${isEn ? '✖ Recorded: Unable to attend (Exemption requested)' : '✖ आपकी सूचना दर्ज: नहीं आ पाएँगे (हाजिरी माफी हेतु)'}${curRsvp.reason ? ' — ' + esc(curRsvp.reason) : ''}`
+          : `${isEn ? '✔ Attendance Confirmed: Attending Hon’ble Court on ' : '✔ आपकी उपस्थिति पुष्टि दर्ज: मैं नियत तिथि पर कोर्ट आ रहा हूँ — '}${isEn ? niceD(d.date) : niceHindiD(d.date)}`}
       </div>` : ''}
       <input type="text" id="rsvpReasonInput" placeholder="${T('rsvpReasonPh')}" style="padding:8px 11px; font-size:0.81rem;" />
       <div class="row" style="gap:7px;">
         <button type="button" class="btn btn-wa" style="min-height:39px; font-size:0.79rem;" onclick="sendAttendanceRSVP('coming')">${T('rsvpComing')}</button>
         <button type="button" class="btn btn-glass" style="min-height:39px; font-size:0.79rem; color:var(--danger); border-color:var(--danger);" onclick="sendAttendanceRSVP('absent')">${T('rsvpAbsent')}</button>
       </div>
-      ${remDays <= 1 ? `<button type="button" class="btn btn-royal" style="width:100%; margin-top:8px; min-height:40px; font-size:0.80rem;" onclick="sendClientArrivedCheckIn()">📍 मैं कोर्ट / चैंबर पहुँच गया हूँ (सूचित करें)</button>` : ''}
+      ${remDays <= 1 ? `<button type="button" class="btn btn-royal" style="width:100%; margin-top:8px; min-height:40px; font-size:0.80rem;" onclick="sendClientArrivedCheckIn()">${isEn ? '📍 I Have Reached Court / Chamber (Notify)' : '📍 मैं कोर्ट / चैंबर पहुँच गया हूँ (सूचित करें)'}</button>` : ''}
     </div>`;
   }
 
@@ -3751,8 +4047,8 @@ function renderClientPortal() {
 
   const latestOrderTxt = d.lastOrderSummary || ((d.history || []).slice().reverse().find(h => h.orderSummary)?.orderSummary || '');
   const histHtml = (d.history || []).slice().reverse().map(h =>
-    `<div class="timeline-item"><b style="color:var(--text-strong);">${clientLang === 'en' ? niceD(h.date) : niceHindiD(h.date)}</b><br><span style="color:var(--muted); font-size:0.81rem;">${esc(h.stage || 'कार्यवाही दर्ज')}</span>${h.orderSummary ? `<div style="margin-top:4px; font-size:0.80rem; color:var(--ok-text);"><b>आदेश सार:</b> ${esc(h.orderSummary)}</div>` : ''}</div>`
-  ).join('') || '<p style="color:var(--muted); font-size:0.82rem;">अभी कोई पिछला विवरण दर्ज नहीं।</p>';
+    `<div class="timeline-item"><b style="color:var(--text-strong);">${clientLang === 'en' ? niceD(h.date) : niceHindiD(h.date)}</b><br><span style="color:var(--muted); font-size:0.81rem;">${esc(h.stage || (isEn ? 'Proceeding Recorded' : 'कार्यवाही दर्ज'))}</span>${h.orderSummary ? `<div style="margin-top:4px; font-size:0.80rem; color:var(--ok-text);"><b>${isEn ? 'Order Summary:' : 'आदेश सार:'}</b> ${esc(h.orderSummary)}</div>` : ''}</div>`
+  ).join('') || `<p style="color:var(--muted); font-size:0.82rem;">${isEn ? 'No past hearing history recorded yet.' : 'अभी कोई पिछला विवरण दर्ज नहीं।'}</p>`;
 
   const stepsLabels = clientLang === 'en'
     ? ['Filing', 'Summons', 'Charge/WS', 'Evidence', 'Arguments', 'Judgment']
@@ -3760,12 +4056,12 @@ function renderClientPortal() {
   const milestoneHtml = stepsLabels.map((lbl, idx) => `<div class="ms-step ${idx < stageInfo.step ? 'done' : (idx === stageInfo.step ? 'current' : '')}">${lbl}</div>`).join('');
 
   const disposalBannerHtml = d.disposed
-    ? `<div class="disposed-hero-banner"><div style="font-weight:800; font-size:0.94rem;">⚖️ मुकदमा निस्तारित — ${esc(d.disposalType || 'Disposed')}</div><div style="font-size:0.81rem; margin-top:4px;"><b>निस्तारण तिथि:</b> ${clientLang === 'en' ? niceD(d.disposalDate || d.date) : niceHindiD(d.disposalDate || d.date)}${d.disposalNotes ? '<br><b>अंतिम आदेश:</b> ' + esc(d.disposalNotes) : ''}</div></div>`
+    ? `<div class="disposed-hero-banner"><div style="font-weight:800; font-size:0.94rem;">⚖️ ${isEn ? 'Case Disposed' : 'मुकदमा निस्तारित'} — ${esc(d.disposalType || 'Disposed')}</div><div style="font-size:0.81rem; margin-top:4px;"><b>${isEn ? 'Disposal Date:' : 'निस्तारण तिथि:'}</b> ${isEn ? niceD(d.disposalDate || d.date) : niceHindiD(d.disposalDate || d.date)}${d.disposalNotes ? `<br><b>${isEn ? 'Final Order:' : 'अंतिम आदेश:'}</b> ` + esc(d.disposalNotes) : ''}</div></div>`
     : '';
 
   const _advSelf = detectAdvocateSelfViewer();
   const advSelfBannerHtml = _advSelf.isSelf
-    ? `<div class="no-print" style="padding:7px 11px; border-radius:13px; margin-bottom:10px; background:var(--primary-soft); border:1.2px solid var(--border-strong); color:var(--primary); font-size:0.75rem; font-weight:800;">👨‍⚖️ एडवोकेट प्रीव्यू: ${esc(_advSelf.advName)} (यह क्लाइंट स्टैट्स में नहीं जुड़ेगा)</div>`
+    ? `<div class="no-print" style="padding:7px 11px; border-radius:13px; margin-bottom:10px; background:var(--primary-soft); border:1.2px solid var(--border-strong); color:var(--primary); font-size:0.75rem; font-weight:800;">👨‍⚖️ ${isEn ? 'Advocate Preview:' : 'एडवोकेट प्रीव्यू:'} ${esc(_advSelf.advName)} ${isEn ? '(Not counted in client stats)' : '(यह क्लाइंट स्टैट्स में नहीं जुड़ेगा)'}</div>`
     : '';
 
   // MINI ADVOCATE IDENTITY STRIP AT TOP OF TAB 1 (SO CLIENT SEES ADVOCATE PHOTO & LOGO IMMEDIATELY!)
@@ -3778,9 +4074,9 @@ function renderClientPortal() {
           : `<div class="mini-adv-photo" style="display:flex;align-items:center;justify-content:center;background:var(--primary-grad);color:#FFF;font-weight:900;font-size:1.05rem;">${esc((advNameEn || 'A').slice(0,2).toUpperCase())}</div>`;
       })()}
       <div class="mini-adv-info">
-        <div class="mini-adv-role">${esc(advDesigHi)} • ${esc(firmHi)}</div>
+        <div class="mini-adv-role">${esc(advDesigHi)} • ${esc(firmDisp)}</div>
         <div class="mini-adv-name">${esc(advNameHi)}</div>
-        <div class="mini-adv-sub">${esc(isAnkurChamber ? 'जिला न्यायालय मुज़फ्फरनगर व जानसठ' : (d.advAddr || 'अधिकृत विधि चैंबर'))}</div>
+        <div class="mini-adv-sub">${esc(isEn ? (isAnkurChamber ? 'District Court Muzaffarnagar & Jansath' : (d.advAddr || 'Authorized Legal Chambers')) : (isAnkurChamber ? 'जिला न्यायालय मुज़फ्फरनगर व जानसठ' : (d.advAddr || 'अधिकृत विधि चैंबर')))}</div>
       </div>
       <div class="mini-adv-acts" onclick="event.stopPropagation()">
         ${ph ? `<a class="mini-ico-btn" href="tel:${esc(d.advPhone)}" title="कॉल करें">📞</a>` : ''}
@@ -3872,13 +4168,6 @@ function renderClientPortal() {
 
     <!-- ==================== TAB 1: तारीख़ (ACTIVE HEARING DASHBOARD) ==================== -->
     <div class="cli-tab-pane ${activeCliTab === 'dashboard' ? 'active' : ''}" id="cliPane-dashboard">
-      <div class="cli-prestige-ribbon no-print">
-        <span class="cpr-badge">⚖️ ${isAnkurChamber ? 'SENIOR CHAMBERS VERIFIED' : 'VERIFIED LEGAL CHAMBERS'}</span>
-        <span class="cpr-sep">•</span>
-        <span>🔐 E2E सुरक्षित</span>
-        <span class="cpr-sep">•</span>
-        <span>📡 लाइव कोर्ट सिंक</span>
-      </div>
       ${miniAdvStripHtml}
       ${(() => {
         const rawWeb = String(d.advWebsite || (portalRoot && portalRoot.advWebsite) || (isAnkurChamber ? 'https://tinyurl.com/3wv36hms' : '')).trim();
@@ -3888,9 +4177,9 @@ function renderClientPortal() {
           <div class="firm-web-meta">
             <div class="firm-web-kicker">OFFICIAL FIRM WEBSITE</div>
             <div class="firm-web-title">${esc(firmEn)}</div>
-            <div class="firm-web-sub">आधिकारिक वेबसाइट • कानूनी सेवाएँ व चैंबर प्रोफ़ाइल देखें</div>
+            <div class="firm-web-sub">${isEn ? 'Official Website • Explore Legal Practice & Chamber Profile' : 'आधिकारिक वेबसाइट • कानूनी सेवाएँ व चैंबर प्रोफ़ाइल देखें'}</div>
           </div>
-          <span class="firm-web-cta">वेबसाइट ↗</span>
+          <span class="firm-web-cta">${isEn ? 'Visit ↗' : 'वेबसाइट ↗'}</span>
         </a>`;
       })()}
 
@@ -3931,7 +4220,7 @@ function renderClientPortal() {
               <span class="chrono-time-pill">${T('chamberTime')}</span>
             </div>
             ${passed
-              ? `<div style="font-size:0.78rem; color:var(--danger); font-weight:700; line-height:1.45;">यह तिथि पूर्ण हो चुकी है। माननीय न्यायालय से अगली तारीख़ मिलते ही <b>अधिवक्ता महोदय</b> इसे अपडेट करेंगे।</div>`
+              ? `<div style="font-size:0.78rem; color:var(--danger); font-weight:700; line-height:1.45;">${isEn ? 'This hearing date has passed. Your <b>Advocate</b> will update the next date as soon as fixed by the Hon’ble Court.' : 'यह तिथि पूर्ण हो चुकी है। माननीय न्यायालय से अगली तारीख़ मिलते ही <b>अधिवक्ता महोदय</b> इसे अपडेट करेंगे।'}</div>`
               : `<div class="cd-mini-grid">
                   <div class="cd-mini"><div class="cd-mini-num" id="cdDays">--</div><div class="cd-mini-lbl">${T('days')}</div></div>
                   <div class="cd-mini"><div class="cd-mini-num" id="cdHours">--</div><div class="cd-mini-lbl">${T('hrs')}</div></div>
@@ -3948,20 +4237,20 @@ function renderClientPortal() {
           <div class="cmd-spec-box"><div class="cmd-spec-lbl">${T('section')}</div><div class="cmd-spec-val" style="color:var(--primary);">${esc(d.section || 'पत्रावली अनुसार')}${(() => { const _cv = clientConvertSectionSerial(d.section); return _cv ? `<div style="font-size:0.71rem; color:var(--ok); margin-top:2px; font-weight:800;">⇄ ${esc(_cv)}</div>` : ''; })()}</div></div>
           <div class="cmd-spec-box"><div class="cmd-spec-lbl">${T('ps')}</div><div class="cmd-spec-val">${esc(d.policeStation || '-')}</div></div>
           <div class="cmd-spec-box"><div class="cmd-spec-lbl">${T('crimeNo')}</div><div class="cmd-spec-val">${esc(d.crimeNo || '-')}</div></div>
-          <div class="cmd-spec-box"><div class="cmd-spec-lbl">${T('stage')}</div><div class="cmd-spec-val">${esc(d.stage || 'प्रगति पर')}</div></div>
+          <div class="cmd-spec-box"><div class="cmd-spec-lbl">${T('stage')}</div><div class="cmd-spec-val">${esc(d.stage || (isEn ? 'In Progress' : 'प्रगति पर'))}</div></div>
         </div>
 
         <div class="cli-senior-brief-box">
-          <div class="csb-kicker">👨‍⚖️ वरिष्ठ अधिवक्ता मार्गदर्शन (${esc(d.stage || 'अगली पेशी')})</div>
+          <div class="csb-kicker">👨‍⚖️ ${isEn ? 'Counsel’s Stage Guidance' : 'अधिवक्ता मार्गदर्शन'} (${esc(d.stage || (isEn ? 'Next Hearing' : 'अगली पेशी'))})</div>
           <div class="csb-text">${esc(stageInfo.meaning)}</div>
         </div>
         <div class="cmd-actions no-print">
-          <button type="button" class="cmd-btn primary" onclick="openHearingSlip()">🎫 पेशी पर्ची</button>
+          <button type="button" class="cmd-btn primary" onclick="openHearingSlip()">${isEn ? '🎫 Hearing Slip' : '🎫 पेशी पर्ची'}</button>
           <button type="button" class="cmd-btn voice" onclick="speakCaseBriefHindi()">${T('listen')}</button>
           <button type="button" class="cmd-btn" onclick="addHearingToClientCalendar()">${T('saveCal')}</button>
           <button type="button" class="cmd-btn" onclick="openCourtMaps()">${T('courtMap')}</button>
           <button type="button" class="cmd-btn" onclick="openECourtsCheck()">${T('ecourts')}</button>
-          <button type="button" class="cmd-btn" onclick="shareHearingToFamilyWA()">📤 तारीख़ शेयर</button>
+          <button type="button" class="cmd-btn" onclick="shareHearingToFamilyWA()">${isEn ? '📤 Share Date' : '📤 तारीख़ शेयर'}</button>
         </div>
 
         <div class="cmd-footer">
@@ -3976,7 +4265,7 @@ function renderClientPortal() {
     <!-- ==================== TAB 2: प्रगति (PROGRESS, HISTORY & COURT-DAY PREP) ==================== -->
     <div class="cli-tab-pane ${activeCliTab === 'progress' ? 'active' : ''}" id="cliPane-progress">
       <div class="card" id="sec-progress">
-        <div class="card-title"><span>${T('progressTitle')}</span><span class="royal-badge">${esc(d.stage || 'सक्रिय')}</span></div>
+        <div class="card-title"><span>${T('progressTitle')}</span><span class="royal-badge">${esc(d.stage || (isEn ? 'Active' : 'सक्रिय'))}</span></div>
         <div class="milestone-track">${milestoneHtml}</div>
         <div class="stage-explain-box">${stageInfo.meaning}</div>
         ${latestOrderTxt ? `<div class="order-card-box"><div style="font-size:0.72rem; font-weight:800; color:var(--ok); margin-bottom:3px;">📋 ${T('lastOrderHdr')}</div><div>${esc(latestOrderTxt)}</div></div>` : ''}
@@ -3984,11 +4273,28 @@ function renderClientPortal() {
           <summary>${T('histAcc')} (${(d.history || []).length}) <span>▾</span></summary>
           <div style="margin-top:9px;">${histHtml}</div>
         </details>
-        ${partyOptions.length > 1 ? `<details class="clean-acc"><summary>सभी पंजीकृत पक्षकार (${partyOptions.length}) <span>▾</span></summary><div style="margin-top:8px; font-size:0.81rem; color:var(--muted); line-height:1.6;">${partyOptions.map((p, i) => `<b style="color:var(--text-strong);">${i + 1}.</b> ${esc(p)}`).join(' &nbsp;•&nbsp; ')}</div></details>` : ''}
+        ${partyOptions.length > 1 ? `<details class="clean-acc"><summary>${isEn ? 'All Registered Parties' : 'सभी पंजीकृत पक्षकार'} (${partyOptions.length}) <span>▾</span></summary><div style="margin-top:8px; font-size:0.81rem; color:var(--muted); line-height:1.6;">${partyOptions.map((p, i) => `<b style="color:var(--text-strong);">${i + 1}.</b> ${esc(p)}`).join(' &nbsp;•&nbsp; ')}</div></details>` : ''}
       </div>
 
       <div class="card" id="sec-prep">
         <div class="card-title"><span>${T('instTitle')}</span><span class="royal-badge" id="cliPrepPct">0% तैयार</span></div>
+        ${isEn ? `
+        <div class="checklist-row"><span class="chk-num">1</span><span>Please report to the Chamber at <b>10:30 AM</b> sharp.</span></div>
+        <div class="checklist-row"><span class="chk-num">2</span><span>Carry your <b>Original Photo ID (Aadhaar)</b> and all required case papers.</span></div>
+        <div class="checklist-row"><span class="chk-num">3</span><span>Confirm timing and attendance with your <b>Advocate</b> one day prior.</span></div>
+        <details class="clean-acc no-print">
+          <summary>Court-Day Preparation Checklist <span>▾</span></summary>
+          <div id="cliPrepBox" style="margin-top:8px;"></div>
+        </details>
+        <details class="clean-acc no-print">
+          <summary>Quick Legal Terms Guide (Cross-Exam, Evidence, Exemption, Bail) <span>▾</span></summary>
+          <div style="margin-top:8px; font-size:0.80rem; color:var(--muted); line-height:1.56;">
+            <p style="margin:0 0 6px;"><b style="color:var(--text-strong);">Cross-Examination:</b> Crucial stage where Counsel questions the opposite witness to highlight contradictions.</p>
+            <p style="margin:0 0 6px;"><b style="color:var(--text-strong);">Evidence:</b> Formal presentation of verified documents and witness testimony before the Court.</p>
+            <p style="margin:0 0 6px;"><b style="color:var(--text-strong);">Personal Exemption (Haziri Mafi):</b> Inform your Advocate a day in advance in case of illness or emergency.</p>
+            <p style="margin:0;"><b style="color:var(--text-strong);">Bail Conditions:</b> Regular appearance on every fixed date prevents issuance of Non-Bailable Warrants (NBW).</p>
+          </div>
+        </details>` : `
         <div class="checklist-row"><span class="chk-num">1</span><span>चैंबर पर पहुँचने का समय <b>10:30 बजे सुबह</b> है।</span></div>
         <div class="checklist-row"><span class="chk-num">2</span><span>न्यायालय आते समय अपना <b>मूल पहचान-पत्र</b> और मुकदमे से संबंधित आवश्यक कागज़ात साथ लाएँ।</span></div>
         <div class="checklist-row"><span class="chk-num">3</span><span>तारीख़ से एक दिन पहले अपने <b>अधिवक्ता महोदय</b> से समय व उपस्थिति की पुष्टि अवश्य कर लें।</span></div>
@@ -4004,7 +4310,7 @@ function renderClientPortal() {
             <p style="margin:0 0 6px;"><b style="color:var(--text-strong);">हाजिरी माफी:</b> बीमारी या अपरिहार्य कारण में एक दिन पूर्व अधिवक्ता को सूचित करें।</p>
             <p style="margin:0;"><b style="color:var(--text-strong);">जमानत शर्तें:</b> प्रत्येक नियत तिथि पर उपस्थिति आवश्यक है ताकि वारंट (NBW) जारी न हो।</p>
           </div>
-        </details>
+        </details>`}
       </div>
     </div>
 
@@ -4032,7 +4338,7 @@ function renderClientPortal() {
                 <button type="button" class="btn btn-glass" style="min-height:38px; padding:6px 10px; font-size:0.76rem; flex:0.65;" onclick="copyUpiId('${esc(upiId).replace(/'/g, '')}')">${clientLang === 'en' ? 'Copy' : 'कॉपी'}</button>
               </div>
             </div>
-          </div>` : `<div style="margin-top:9px; font-size:0.79rem; color:var(--muted);">ऑनलाइन फीस जमा करने हेतु चैंबर UPI विवरण शीघ्र उपलब्ध होगा।</div>`}
+          </div>` : `<div style="margin-top:9px; font-size:0.79rem; color:var(--muted);">${isEn ? 'Chamber UPI details for online fee payment will be available shortly.' : 'ऑनलाइन फीस जमा करने हेतु चैंबर UPI विवरण शीघ्र उपलब्ध होगा।'}</div>`}
       </div>
     </div>` : ''}
 
@@ -4046,9 +4352,9 @@ function renderClientPortal() {
           <div class="firm-web-meta">
             <div class="firm-web-kicker">OFFICIAL CHAMBER WEBSITE</div>
             <div class="firm-web-title">${esc(firmEn)}</div>
-            <div class="firm-web-sub">हमारी आधिकारिक वेबसाइट खोलकर पूर्ण परिचय देखें</div>
+            <div class="firm-web-sub">${isEn ? 'Open our Official Website for complete Chamber Profile' : 'हमारी आधिकारिक वेबसाइट खोलकर पूर्ण परिचय देखें'}</div>
           </div>
-          <span class="firm-web-cta">खोलें ↗</span>
+          <span class="firm-web-cta">${isEn ? 'Open ↗' : 'खोलें ↗'}</span>
         </a>`;
       })()}
       ${chamberCard6dHtml}
@@ -4056,22 +4362,22 @@ function renderClientPortal() {
       <div class="card" id="sec-card">
         <div class="card-title"><span>${T('officeTitle')}</span><span class="royal-badge">DIRECT DESK</span></div>
         <div class="office-box">
-          <b style="color:var(--primary);">कार्यालय:</b> ${esc(portalOfficeHi(d))}<br>
-          <b style="color:var(--primary);">न्यायालय चैंबर:</b> ${esc(d.advAddr || 'जिला एवं सत्र न्यायालय, मुज़फ्फरनगर एवं जानसठ')}
+          <b style="color:var(--primary);">${isEn ? 'Office:' : 'कार्यालय:'}</b> ${esc(isEn ? portalOfficeEn(d) : portalOfficeHi(d))}<br>
+          <b style="color:var(--primary);">${isEn ? 'Court Chamber:' : 'न्यायालय चैंबर:'}</b> ${esc(d.advAddr || (isEn ? 'District & Sessions Court, Muzaffarnagar & Jansath' : 'जिला एवं सत्र न्यायालय, मुज़फ्फरनगर एवं जानसठ'))}
         </div>
-        <div style="font-size:0.76rem; color:var(--muted); font-weight:700; margin-bottom:11px;">परामर्श अथवा चैंबर पर व्यक्तिगत भेंट हेतु कृपया पूर्व समय-निर्धारण के साथ ही पधारें।</div>
+        <div style="font-size:0.76rem; color:var(--muted); font-weight:700; margin-bottom:11px;">${isEn ? 'Please visit the Chamber for personal consultation strictly by prior appointment.' : 'परामर्श अथवा चैंबर पर व्यक्तिगत भेंट हेतु कृपया पूर्व समय-निर्धारण के साथ ही पधारें।'}</div>
 
         <div class="row no-print" style="margin-bottom:8px;">
-          ${ph ? `<a class="btn btn-royal" href="tel:${esc(d.advPhone)}">📞 कॉल — अधिवक्ता</a>` : ''}
-          <a class="btn btn-wa" href="${waHref}" target="_blank">💬 WhatsApp संपर्क</a>
+          ${ph ? `<a class="btn btn-royal" href="tel:${esc(d.advPhone)}">${isEn ? '📞 Call Advocate' : '📞 कॉल — अधिवक्ता'}</a>` : ''}
+          <a class="btn btn-wa" href="${waHref}" target="_blank">${isEn ? '💬 WhatsApp Chamber' : '💬 WhatsApp संपर्क'}</a>
         </div>
         <div class="row no-print" style="margin-bottom:8px;">
-          <button type="button" class="btn btn-pearl" onclick="openOfficeMaps()">📍 चैंबर लोकेशन (Maps)</button>
-          <button type="button" class="btn btn-glass" onclick="requestAppointmentWA()">🗓 भेंट समय माँगें</button>
+          <button type="button" class="btn btn-pearl" onclick="openOfficeMaps()">${isEn ? '📍 Chamber Directions' : '📍 चैंबर लोकेशन (Maps)'}</button>
+          <button type="button" class="btn btn-glass" onclick="requestAppointmentWA()">${isEn ? '🗓 Request Appointment' : '🗓 भेंट समय माँगें'}</button>
         </div>
         <div class="row no-print">
-          ${cloudParams ? `<button type="button" class="btn btn-glass" onclick="fetchLiveCloudCase(true); checkForSilentAppUpdate(true);">↻ ताज़ा अपडेट जाँचें</button>` : ''}
-          <button type="button" class="btn btn-pearl" onclick="openHearingSlip()">🖨 पेशी पर्ची (PDF)</button>
+          ${cloudParams ? `<button type="button" class="btn btn-glass" onclick="fetchLiveCloudCase(true); checkForSilentAppUpdate(true);">${isEn ? '↻ Check Live Update' : '↻ ताज़ा अपडेट जाँचें'}</button>` : ''}
+          <button type="button" class="btn btn-pearl" onclick="openHearingSlip()">${isEn ? '🖨 Hearing Slip (PDF)' : '🖨 पेशी पर्ची (PDF)'}</button>
         </div>
       </div>
     </div>
