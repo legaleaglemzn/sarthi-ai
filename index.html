@@ -60,7 +60,7 @@
   }
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=98" />
+<link rel="stylesheet" href="style.css?v=99" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -757,7 +757,6 @@
         <button class="chip" id="diaryByDateChip" onclick="filterDiary('bydate', this)">📅 तिथि-वार / पिछली</button>
         <button class="chip" onclick="filterDiary('demand', this)">⚠ तारीख़ बाकी</button>
         <button class="chip" onclick="filterDiary('disposed', this)">🏆 Disposed</button>
-        <button class="chip" onclick="filterDiary('done', this)">✔ पूर्ण</button>
         <button class="chip" onclick="filterDiary('reminders', this)">⏰ रिमाइंडर</button>
       </div>
       <div class="date-lookup-bar no-print" id="diaryDateLookupBar">
@@ -1289,9 +1288,11 @@
               <div>
                 <label>दावा प्रकार (Claim Type) *</label>
                 <select id="mactType" onchange="onMactTypeChange()">
-                  <option value="fatal">धारा 166 — मृत्यु दावा (Fatal Accident)</option>
-                  <option value="disability">धारा 166 — स्थायी विकलांगता / गंभीर चोट (Raj Kumar)</option>
-                  <option value="sec164">धारा 164 (2019 संशोधन) — नो-फॉल्ट निश्चित मुआवज़ा</option>
+                  <option value="fatal">1. धारा 166 — मृत्यु दावा (Fatal Accident — Pranay Sethi / Sarla Verma)</option>
+                  <option value="disability">2. धारा 166 — स्थायी विकलांगता / गंभीर चोट (Raj Kumar / Sidram / Kajal)</option>
+                  <option value="property">3. धारा 165/166 — तृतीय-पक्ष संपत्ति / वाहन क्षति दावा (Third-Party Property Damage)</option>
+                  <option value="sec164">4. धारा 164 (2019 संशोधन) — नो-फॉल्ट निश्चित मुआवज़ा (₹5L / ₹2.5L)</option>
+                  <option value="hitrun">5. धारा 161 — हिट एंड रन मोटर दुर्घटना योजना, 2022 (अज्ञात वाहन ₹2L / ₹50K)</option>
                 </select>
               </div>
               <div><label>मृतक / घायल की आयु (वर्ष में) *</label><input type="number" id="mactAge" placeholder="जैसे: 32" min="1" max="100" oninput="runMactCalc()" /></div>
@@ -1412,6 +1413,27 @@
             </select>
           </div>
 
+          <div id="mactPropertyFields" class="calc-step-box is-valid" style="display:none;">
+            <div class="calc-step-hdr"><span class="calc-step-num">धारा 165 / 166 — तृतीय-पक्ष संपत्ति / वाहन क्षति मुआवज़ा (Property Damage)</span></div>
+            <div class="row">
+              <div><label>अधिकृत वर्कशॉप मरम्मत अनुमान / सर्वेयर मूल्यांकन (₹) *</label><input type="number" id="mactPropRepair" value="0" min="0" placeholder="जैसे: 185000" oninput="runMactCalc()" /></div>
+              <div><label>टोइंग, क्रेन व रिकवरी व्यय (₹)</label><input type="number" id="mactPropTowing" value="0" min="0" placeholder="जैसे: 8500" oninput="runMactCalc()" /></div>
+            </div>
+            <div class="row">
+              <div><label>वाहन खड़ा रहने से व्यावसायिक आय हानि (Loss of Use ₹)</label><input type="number" id="mactPropIdleLoss" value="0" min="0" placeholder="जैसे: 25000" oninput="runMactCalc()" /></div>
+              <div><label>क्षतिग्रस्त संपत्ति / वाहन का विवरण</label><input type="text" id="mactPropDesc" placeholder="जैसे: कार/ट्रैक्टर/दुकान/फ़सल क्षति" oninput="runMactCalc(); buildMactPetitionText()" /></div>
+            </div>
+          </div>
+
+          <div id="mactHitRunFields" class="calc-step-box is-valid" style="display:none;">
+            <div class="calc-step-hdr"><span class="calc-step-num">धारा 161 MV Act — हिट एंड रन योजना, 2022 (अज्ञात वाहन सोलेशियम दावा — SDM / Claims Enquiry Officer)</span></div>
+            <label>दुर्घटना का परिणाम चुनें:</label>
+            <select id="mactHitRunKind" onchange="runMactCalc(); buildMactPetitionText()">
+              <option value="death">मृत्यु (Fatal Hit &amp; Run) — निश्चित ₹2,00,000 (Form I — SDM / जिलाधिकारी)</option>
+              <option value="grievous">गंभीर चोट (Grievous Hurt Hit &amp; Run) — निश्चित ₹50,000</option>
+            </select>
+          </div>
+
 
           <!-- MACT CLAIM PETITION COMPLETE FORM (AUTO-PULLS CALCULATED SUPREME COURT SCHEDULE!) -->
           <div id="mactPetitionBuilderBox" style="display:none;">
@@ -1439,6 +1461,11 @@
               </div>
               <div class="row">
                 <div><label>विपक्षी 3 (बीमा कंपनी — Insurance Co. &amp; Policy No.)</label><input type="text" id="mpInsurer" placeholder="The New India Assurance Co. Ltd., पॉलिसी सं. ... (वैधता ...)" oninput="buildMactPetitionText()" /></div>
+                <div><label>याची बैंक खाता, IFSC व आधार (Bajaj Allianz SC 2021 अनिवार्य)</label><input type="text" id="mpBankMeta" placeholder="SBI मुज़फ्फरनगर • A/c ... • IFSC: SBIN000... • आधार संलग्न" oninput="buildMactPetitionText()" /></div>
+              </div>
+              <div class="row">
+                <div><label>चिकित्सालय / पोस्टमार्टम व विकलांगता बोर्ड विवरण (Form-54)</label><input type="text" id="mpHospitalMeta" placeholder="जिला चिकित्सालय मुज़फ्फरनगर / मेरठ मेडिकल कॉलेज, PMR/MLR सं." oninput="buildMactPetitionText()" /></div>
+                <div><label>DAR / 6-माह मियाद स्थिति (Sec. 166(3) &amp; 166(4) MV Act)</label><input type="text" id="mpLimitationMeta" value="दुर्घटना तिथि से 6 माह की विधिक मियाद के भीतर (धारा 166(3) MV Act पूर्ण अनुपालन)" oninput="buildMactPetitionText()" /></div>
               </div>
               <div class="law-cite-rail" style="margin-bottom:7px;">
                 <button type="button" class="law-cite-pill" onclick="showFeatureHelp('comp_mact_166_3')"><span class="ex-dot">!</span> Sec. 166(3) (6-माह मियाद व SC)</button>
@@ -2140,7 +2167,7 @@
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v98.0 Legal Chambers Pro</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v99.0 Legal Chambers Pro</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -2493,7 +2520,7 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v98</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v99</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -2502,7 +2529,7 @@
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Sovereign Legal AI v98: Active</span>
+      <span id="aiBrainBadge">⚡ Sovereign Legal AI v99: Active</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -2522,7 +2549,7 @@
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendFromSheet();}"></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn" onclick="sendFromSheet()">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v98 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v99 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
     </div>
   </div>
 </div>
@@ -5112,7 +5139,7 @@
     <div id="luh-pane-updates" class="master-owner-only" style="display:none;">
       <div class="calc-step-box is-valid">
         <div class="calc-step-hdr">
-          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v98.0 Legal Chambers Pro</b></span>
+          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v99.0 Legal Chambers Pro</b></span>
           <span class="pill-tag saved" id="luhSyncBadge">सिंक तैयार</span>
         </div>
         <div style="font-size:0.80rem; color:var(--muted); margin-bottom:9px; line-height:1.5;">
@@ -5545,7 +5572,7 @@
     <div class="card-head" style="margin-bottom:8px;">
       <div>
         <h2 style="font-size:1.04rem; margin-bottom:2px;">⚡ ऑनलाइन लाइव अपडेट केंद्र (1-Click Sync)</h2>
-        <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">वर्तमान इंजन: <b style="color:var(--primary);">v98.0 Legal Chambers Pro</b> • 100% डेटा सुरक्षित</div>
+        <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">वर्तमान इंजन: <b style="color:var(--primary);">v99.0 Legal Chambers Pro</b> • 100% डेटा सुरक्षित</div>
       </div>
       <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('onlineMasterUpdateModal')">✕</button>
     </div>
@@ -5564,6 +5591,6 @@
   </div>
 </div>
 
-<script src="app.js?v=98"></script>
+<script src="app.js?v=99"></script>
 </body>
 </html>

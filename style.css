@@ -9949,10 +9949,7 @@ body.install-gate-locked .mandatory-install-gate {
 /* ==========================================================================
    v92 ULTRA-LIGHT LOW-RAM PROTECTION (2GB-4GB ANDROID PHONES — ZERO OOM KILL!)
    ========================================================================== */
-body.lite-ram-device .v80-fg-veil {
-  display: none !important;
-}
-body.lite-ram-device .v80-world > *:nth-child(n+7) {
+body.lite-ram-device .v80-world > *:nth-child(n+12) {
   display: none !important;
 }
 body.lite-ram-device .kpi-box,
@@ -10231,10 +10228,7 @@ nav button .ico-svg {
 /* ==========================================================================
    v97 ASSOCIATE ZERO-BLINK SMOOTH ENGINE + COURT DROPDOWN + 65B/63 PART B UI
    ========================================================================== */
-body.assoc-mode .v80-fg-veil,
-body.assoc-mode .v80-world > *:nth-child(n+6) {
-  display: none !important;
-}
+/* v99: Full GPU-composited animations enabled cleanly on Master, Assistant & Independent Chambers! */
 body.assoc-mode .kpi-box,
 body.assoc-mode .ca-kpi-card,
 body.assoc-mode .v77-edge,
@@ -10365,4 +10359,135 @@ body.is-dark-theme .case-side-pill.side-defendant { color: #FCD34D; background: 
   margin: 0 !important;
   padding: 6px 9px !important;
   font-size: 0.82rem !important;
+}
+
+
+/* ==========================================================================
+   v99 SUPER-RICH 60FPS GPU-COMPOSITED BACKGROUND ANIMATIONS (ALL 8 THEMES!)
+   (Zero backdrop-filter, zero canvas CPU drain -> silky on budget phones + Master/Assistant/Independent!)
+   ========================================================================== */
+.v80-world {
+  contain: layout style paint;
+}
+.v80-fg-veil {
+  opacity: 0.92 !important;
+  contain: layout style paint;
+}
+
+:root {
+  --glass-card-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.72) 0%, rgba(254, 244, 248, 0.62) 100%);
+}
+body.theme-champagne {
+  --glass-card-bg: linear-gradient(155deg, rgba(255, 253, 249, 0.72) 0%, rgba(252, 245, 235, 0.62) 100%);
+}
+body.theme-nebula {
+  --glass-card-bg: linear-gradient(155deg, rgba(250, 255, 253, 0.72) 0%, rgba(235, 249, 243, 0.62) 100%);
+}
+body.theme-midnight {
+  --glass-card-bg: linear-gradient(155deg, rgba(250, 253, 255, 0.72) 0%, rgba(236, 245, 255, 0.62) 100%);
+}
+body.theme-obsidian_dark {
+  --glass-card-bg: linear-gradient(155deg, rgba(20, 29, 48, 0.76) 0%, rgba(14, 21, 37, 0.68) 100%);
+}
+body.theme-chambers_slate {
+  --glass-card-bg: linear-gradient(155deg, rgba(30, 26, 32, 0.76) 0%, rgba(21, 18, 23, 0.68) 100%);
+}
+body.theme-royal_velvet_dark {
+  --glass-card-bg: linear-gradient(155deg, rgba(29, 22, 46, 0.76) 0%, rgba(19, 14, 32, 0.68) 100%);
+}
+body.theme-emerald_noir_dark {
+  --glass-card-bg: linear-gradient(155deg, rgba(16, 34, 30, 0.76) 0%, rgba(11, 24, 21, 0.68) 100%);
+}
+
+.v80-rose-halo {
+  background: radial-gradient(circle, rgba(226, 92, 140, 0.44) 0%, rgba(244, 158, 190, 0.20) 52%, transparent 74%) !important;
+}
+.v80-petal {
+  width: 17px !important;
+  height: 12px !important;
+  background: linear-gradient(135deg, #FF7CA8 0%, #F43F7E 55%, #FFD1E1 100%) !important;
+  box-shadow: 0 3px 10px rgba(225, 29, 108, 0.34) !important;
+}
+.v80-petal.alt {
+  width: 14px !important;
+  height: 10px !important;
+  background: linear-gradient(135deg, #FFA8C8 0%, #E11D74 100%) !important;
+}
+.v80-silk-svg { opacity: 0.92 !important; }
+.v80-pearl {
+  width: 12px !important;
+  height: 12px !important;
+  background: radial-gradient(circle at 32% 32%, #FFFFFF 0%, #E8C9A4 58%, #C08B5C 100%) !important;
+  box-shadow: 0 0 14px rgba(192, 139, 92, 0.52) !important;
+}
+.v80-ripple {
+  border-width: 2.2px !important;
+  border-color: rgba(15, 158, 128, 0.56) !important;
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.24) !important;
+}
+.v80-dew {
+  width: 12px !important;
+  height: 12px !important;
+  background: radial-gradient(circle at 30% 30%, #FFFFFF 0%, #5EEAD4 55%, #0D9488 100%) !important;
+  box-shadow: 0 0 14px rgba(13, 148, 136, 0.55) !important;
+}
+.v80-shaft {
+  width: 132px !important;
+  background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.34), rgba(255, 255, 255, 0.62), rgba(56, 189, 248, 0.32), transparent) !important;
+}
+.v80-diamond {
+  width: 12px !important;
+  height: 12px !important;
+  background: linear-gradient(135deg, #FFFFFF 0%, #60A5FA 60%, #2563EB 100%) !important;
+  box-shadow: 0 0 14px rgba(37, 99, 235, 0.68) !important;
+}
+.v80-const-svg { opacity: 0.78 !important; }
+.v80-star {
+  width: 5px !important;
+  height: 5px !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 0 12px 2px rgba(147, 197, 253, 0.92), 0 0 22px rgba(96, 165, 250, 0.55) !important;
+}
+.v80-shoot {
+  width: 145px !important;
+  height: 2.5px !important;
+  background: linear-gradient(90deg, #FFFFFF 0%, rgba(125, 211, 252, 0.85) 38%, transparent 100%) !important;
+  box-shadow: 0 0 12px rgba(147, 197, 253, 0.85) !important;
+}
+.v80-gold-wave {
+  height: 44vh !important;
+  background: radial-gradient(ellipse at top, rgba(226, 174, 134, 0.44), rgba(168, 128, 196, 0.16) 52%, transparent 74%) !important;
+}
+.v80-ember {
+  width: 7px !important;
+  height: 7px !important;
+  background: radial-gradient(circle, #FFF7ED 0%, #FDBA74 55%, #EA580C 100%) !important;
+  box-shadow: 0 0 14px 2px rgba(251, 146, 60, 0.78) !important;
+}
+.v80-aurora { filter: none !important; opacity: 0.88 !important; }
+.v80-sdust {
+  width: 8px !important;
+  height: 8px !important;
+  background: radial-gradient(circle, #FFFFFF 0%, #E9D5FF 55%, #A855F7 100%) !important;
+  box-shadow: 0 0 15px 2px rgba(192, 132, 252, 0.88) !important;
+}
+.v80-canopy {
+  width: 150px !important;
+  background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.30), rgba(167, 243, 208, 0.24), transparent) !important;
+}
+.v80-firefly {
+  width: 8px !important;
+  height: 8px !important;
+  background: radial-gradient(circle, #ECFDF5 0%, #6EE7B7 55%, #10B981 100%) !important;
+  box-shadow: 0 0 16px 3px rgba(52, 211, 153, 0.90) !important;
+}
+.v80-fg-veil .v80-petal,
+.v80-fg-veil .v80-pearl,
+.v80-fg-veil .v80-dew,
+.v80-fg-veil .v80-diamond,
+.v80-fg-veil .v80-star,
+.v80-fg-veil .v80-ember,
+.v80-fg-veil .v80-sdust,
+.v80-fg-veil .v80-firefly {
+  opacity: 0.78 !important;
 }
