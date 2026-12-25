@@ -55,13 +55,13 @@
     document.documentElement.style.backgroundColor = bgMap[th];
     var mc = document.querySelector('meta[name="theme-color"]');
     if (mc) mc.setAttribute('content', bgMap[th]);
-    setTimeout(function(){ document.documentElement.classList.remove('asr-booting'); }, 2900);
+    setTimeout(function(){ document.documentElement.classList.remove('asr-booting'); }, 4600);
   } catch(e) {
     document.documentElement.classList.remove('asr-booting');
   }
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=107" />
+<link rel="stylesheet" href="style.css?v=108" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -77,12 +77,13 @@
 </script>
 <div id="asrPreBootCurtain" class="no-print" aria-hidden="true">
   <div class="v102-splash-aura"></div>
-  <div class="v102-splash-stage">
-    <div class="v102-ring-outer"></div>
-    <div class="v102-ring-mid"></div>
+  <div class="v102-splash-stage v108-splash-stage">
+    <div class="v108-sp-comet-outer"></div>
+    <div class="v108-sp-radar-ring"></div>
+    <div class="v108-sp-comet-inner"></div>
     <div class="v102-ring-pulse"></div>
-    <div class="v102-medallion">
-      <img id="splashMedallionImg" src="icon-192.png?v=107" alt="ASR Smart Junior" onerror="this.style.display='none'" />
+    <div class="v102-medallion v108-medallion">
+      <img id="splashMedallionImg" src="icon-192.png?v=108" alt="ASR Smart Junior" onerror="this.style.display='none'" />
       <span class="v104-medallion-sheen" aria-hidden="true"></span>
     </div>
   </div>
@@ -244,7 +245,7 @@
     <div class="v107-logo-orbit-wrap" onclick="openTab('home', document.getElementById('navBtnHome'))">
       <span class="v107-orbit-comet" aria-hidden="true"></span>
       <span class="v107-orbit-dash" aria-hidden="true"></span>
-      <img id="headerBrandLogoImg" src="icon-192.png?v=107" alt="ASR Smart Junior" onerror="this.style.display='none'" />
+      <img id="headerBrandLogoImg" src="icon-192.png?v=108" alt="ASR Smart Junior" onerror="this.style.display='none'" />
     </div>
     <div class="v107-head-right-stack">
       <div class="v107-brand-copy">
@@ -257,6 +258,7 @@
         <button class="top-sync-pill" id="headerLiveSyncBtn" onclick="triggerUniversalLiveRefresh()" title="लाइव सिंक व रिफ्रेश करें">↻ सिंक</button>
         <button class="top-pill" onclick="openQuickJumpModal()" title="हर जगह तुरंत जाएँ व कस्टमाइज़ करें">🧭 JUMP</button>
         <button class="ai-launch-pill" data-perm="act_use_ai" onclick="openChatSheet()" title="Dedicated AI Legal Assistant">✦ AI Junior</button>
+        <button class="top-pill" id="fullScrBtn" onclick="toggleEdgeToEdgeFullscreen()" title="फुलस्क्रीन (नॉच तक)">⛶</button>
         <button class="top-pill" id="fontBtn" onclick="cycleFontSize()" title="Font Size">A</button>
         <button class="top-pill" id="themeBtn" onclick="openThemeModal()" title="8 Curated Themes"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0 0 19 2 2 0 0 0 2-2 1.8 1.8 0 0 0-.45-1.2 1.8 1.8 0 0 1 1.35-3h2.1A4.5 4.5 0 0 0 21.5 11C21.5 6.2 17.2 2.5 12 2.5z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="11.5" cy="7.5" r="1"/><circle cx="16" cy="9.5" r="1"/></svg></button>
       </div>
@@ -1946,7 +1948,7 @@
       </div>
       <div id="assocSelfDetailsBox"></div>
       <div class="adv-photo-uploader-box" style="margin-top:9px;">
-        <img id="assocProfilePhotoPreview" class="adv-photo-preview-img" src="icon-192.png?v=107" alt="Advocate Photo" />
+        <img id="assocProfilePhotoPreview" class="adv-photo-preview-img" src="icon-192.png?v=108" alt="Advocate Photo" />
         <div style="min-width:0; flex:1;">
           <div style="font-size:0.81rem; font-weight:900; color:var(--text-strong);">📸 अपनी प्रोफ़ाइल फ़ोटो लगाएँ</div>
           <div style="font-size:0.70rem; color:var(--muted); margin:2px 0 7px;">गैलरी से चुनें या सीधे कैमरे से खींचें</div>
@@ -2002,7 +2004,7 @@
     <div class="card principal-only" id="principalProfileCard">
       <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.8-1.6 2-2.2 3-2.2s2.2.6 3 2.2"/><path d="M14 9.5h4.5"/><path d="M14 13.5h3.5"/></svg> चैंबर प्रोफ़ाइल, फ़ोटो, UPI QR व अलार्म</h2></div>
       <div class="adv-photo-uploader-box" style="margin-bottom:12px;">
-        <img id="advProfilePhotoPreview" class="adv-photo-preview-img" src="adv-photo.jpg" alt="Advocate Photo" onerror="this.src='icon-192.png?v=107'" />
+        <img id="advProfilePhotoPreview" class="adv-photo-preview-img" src="adv-photo.jpg" alt="Advocate Photo" onerror="this.src='icon-192.png?v=108'" />
         <div style="min-width:0; flex:1;">
           <div style="font-size:0.84rem; font-weight:900; color:var(--text-strong);">📸 अधिवक्ता प्रोफ़ाइल फ़ोटो (पोर्टल व विज़िटिंग कार्ड)</div>
           <div style="font-size:0.71rem; color:var(--muted); margin:2px 0 7px;">अपनी फ़ोटो गैलरी से चुनें या कैमरे से खींचें — आपके क्लाइंट पोर्टल व कार्ड पर स्वतः दिखेगी।</div>
@@ -2016,7 +2018,7 @@
         <input type="file" id="advPhotoCameraInput" accept="image/*" capture="user" style="display:none;" onchange="handleAdvocatePhotoSelected(event)" />
       </div>
       <div class="adv-photo-uploader-box" style="margin-bottom:12px;">
-        <img id="advLogoPreviewImg" class="adv-photo-preview-img" src="icon-192.png?v=107" alt="Chamber Logo" />
+        <img id="advLogoPreviewImg" class="adv-photo-preview-img" src="icon-192.png?v=108" alt="Chamber Logo" />
         <div style="min-width:0; flex:1;">
           <div style="font-size:0.84rem; font-weight:900; color:var(--text-strong);">🏛️ अपना चैंबर लोगो लगाएँ (हेडर, स्प्लैश व क्लाइंट पोर्टल)</div>
           <div style="font-size:0.71rem; color:var(--muted); margin:2px 0 7px;">स्वतंत्र अधिवक्ता यहाँ अपना लोगो लगाएँ — आपके ऐप के होम पेज, जूनियर्स व क्लाइंट पोर्टल पर आपका अपना लोगो दिखेगा।</div>
@@ -2234,7 +2236,7 @@
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v107.0 Legal Chambers Pro</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v108.0 Legal Chambers Pro</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -2438,7 +2440,7 @@
 
 <!-- ==================== SHARE CLIENT COMPANION APP MODAL (MULTI-CASE & MULTI-PARTY) ==================== -->
 <div class="modal-bg no-print" id="clientShareModal">
-  <div class="modal-box v106-csm-box">
+  <div class="modal-box v108-csm-box">
     <div class="card-head" style="margin-bottom:8px; padding-bottom:7px;">
       <div style="min-width:0; flex:1;">
         <h2 style="margin-bottom:2px; font-size:0.96rem;">📲 क्लाइंट लाइव पोर्टल केंद्र</h2>
@@ -2454,7 +2456,7 @@
       <button type="button" class="v106-csm-tab principal-only" id="csmTabThemeBtn" onclick="switchClientShareSubTab('theme')">🎨 थीम व सेटिंग</button>
     </div>
 
-    <div class="v106-csm-scroll-body">
+    <div class="v108-csm-body">
       <!-- SUB-TAB 1: SHARE LINK, MODE, SEND ALL & ON-DEMAND QR -->
       <div class="v106-csm-pane active" id="csmPane-send">
         <div class="v106-mode-pills">
@@ -2636,7 +2638,7 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v107</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v108</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -2645,7 +2647,7 @@
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Sovereign Legal AI v107: Active</span>
+      <span id="aiBrainBadge">⚡ Sovereign Legal AI v108: Active</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -2665,7 +2667,7 @@
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendFromSheet();}"></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn" onclick="sendFromSheet()">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v107 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v108 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
     </div>
   </div>
 </div>
@@ -5262,7 +5264,7 @@
     <div id="luh-pane-updates" class="master-owner-only" style="display:none;">
       <div class="calc-step-box is-valid">
         <div class="calc-step-hdr">
-          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v107.0 Legal Chambers Pro</b></span>
+          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v108.0 Legal Chambers Pro</b></span>
           <span class="pill-tag saved" id="luhSyncBadge">सिंक तैयार</span>
         </div>
         <div style="font-size:0.80rem; color:var(--muted); margin-bottom:9px; line-height:1.5;">
@@ -5695,7 +5697,7 @@
     <div class="card-head" style="margin-bottom:8px;">
       <div>
         <h2 style="font-size:1.04rem; margin-bottom:2px;">⚡ ऑनलाइन लाइव अपडेट केंद्र (1-Click Sync)</h2>
-        <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">वर्तमान इंजन: <b style="color:var(--primary);">v107.0 Legal Chambers Pro</b> • 100% डेटा सुरक्षित</div>
+        <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">वर्तमान इंजन: <b style="color:var(--primary);">v108.0 Legal Chambers Pro</b> • 100% डेटा सुरक्षित</div>
       </div>
       <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('onlineMasterUpdateModal')">✕</button>
     </div>
@@ -5714,6 +5716,6 @@
   </div>
 </div>
 
-<script src="app.js?v=107"></script>
+<script src="app.js?v=108"></script>
 </body>
 </html>

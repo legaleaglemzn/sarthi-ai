@@ -8109,12 +8109,7 @@ svg { shape-rendering: geometricPrecision; }
 }
 
 /* Respect Reduced Motion & Battery Saver */
-@media (prefers-reduced-motion: reduce) {
-  .tab-panel.active, .modal-bg.open .modal-box, .tel-pulse, .kpi-box::before {
-    animation: none !important;
-    transition: none !important;
-  }
-}
+/* v108: Battery-saver safe pure-GPU animations always stay alive! */
 
 /* ---- 3D TACTILE SCULPTED EMBOSS ELEVATION (LIGHT & DARK) ---- */
 .card {
@@ -8507,9 +8502,7 @@ body.is-dark-theme .v74-crystal-grid {
 }
 
 /* Pause background animations cleanly when reduced-motion is enabled */
-@media (prefers-reduced-motion: reduce) {
-  .aurora-orb, .v74-silk-beam, .v74-crystal-grid { animation: none !important; }
-}
+/* v108: GPU background worlds stay alive! */
 
 /* Let Translucent Crystal Cards Reveal Living Background Motion! */
 :root {
@@ -9665,9 +9658,7 @@ nav button .ico-svg { width: 20px !important; height: 20px !important; }
 .pp-live-stage { border-radius: 18px !important; padding: 8px !important; background: var(--surface-soft) !important; border: 1.3px solid var(--border-strong) !important; }
 #ppLiveCanvas { border-radius: 12px !important; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.20) !important; }
 
-@media (prefers-reduced-motion: reduce) {
-  .v80-world *, .v80-fg-veil *, .kpi-box, .ca-kpi-card, .v77-edge, .kpi-sheen, .case-date-inline-badge { animation: none !important; }
-}
+/* v108: Never kill user-requested 8-theme living worlds in Battery Saver! */
 
 
 /* ==========================================================================
@@ -13106,10 +13097,10 @@ html.asr-scrolling .v107-logo-orbit-wrap * {
   z-index: 42 !important;
   pointer-events: none !important;
   overflow: hidden !important;
-  contain: strict !important;
+  contain: layout style !important;
 }
 .v80-fg-veil .v80-world {
-  contain: layout style paint !important;
+  contain: layout style !important;
 }
 
 /* --- THEME 1 (🌸 Sakura Porcelain): Sculpted Tumbling Pink Cherry Blossom Petals --- */
@@ -13332,4 +13323,355 @@ html.asr-scrolling .v107-logo-orbit-wrap * {
   0%, 100% { transform: translate3d(0, 0, 0) scale(0.78); opacity: 0.24; }
   40%      { transform: translate3d(-44px, 28px, 0) scale(1.40); opacity: 0.96; }
   75%      { transform: translate3d(28px, 48px, 0) scale(0.92); opacity: 0.56; }
+}
+
+
+/* ==========================================================================
+   v108.0 TRUE 60FPS 8-THEME LIVING WORLDS (ZERO BATTERY-SAVER KILL) +
+   BIG 96px/110px ORBITING HERO SEAL + 3.6s HOLOGRAPHIC SPLASH +
+   0ms INSTANT CLIENT PORTAL MODAL + COMPACT PROPORTIONATE TABS APP-WIDE
+   ========================================================================== */
+
+/* 1. BIG, UNMISTAKABLE COMMANDING LOGO (96px LOGO INSIDE 110px ORBITING RING — ZERO EMPTY GAP BELOW!) */
+header {
+  padding: max(5px, env(safe-area-inset-top)) 10px 5px !important;
+}
+.v107-head-grid {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+.v107-logo-orbit-wrap {
+  width: 110px !important;
+  height: 110px !important;
+  min-width: 110px !important;
+  flex-shrink: 0 !important;
+}
+#headerBrandLogoImg {
+  width: 94px !important;
+  height: 94px !important;
+  min-width: 94px !important;
+  min-height: 94px !important;
+  padding: 2.5px !important;
+}
+@media (min-width: 960px) {
+  .v107-logo-orbit-wrap {
+    width: 118px !important;
+    height: 118px !important;
+    min-width: 118px !important;
+  }
+  #headerBrandLogoImg {
+    width: 102px !important;
+    height: 102px !important;
+    min-width: 102px !important;
+    min-height: 102px !important;
+  }
+}
+.v107-orbit-comet {
+  padding: 3.5px !important;
+  animation: v107OrbitCW 2.4s linear infinite !important;
+}
+.v107-orbit-dash {
+  inset: 5px !important;
+  border-width: 1.5px !important;
+  opacity: 0.78 !important;
+}
+.v107-head-right-stack {
+  gap: 5px !important;
+}
+header .brand-title {
+  font-size: 1.12rem !important;
+}
+header .brand-sub {
+  font-size: 0.72rem !important;
+}
+header .pure-search-bar {
+  margin-top: 5px !important;
+  min-height: 34px !important;
+}
+
+/* 2. ULTRA-SMART 3.6s TRIPLE-RING HOLOGRAPHIC LAUNCH SPLASH */
+.v108-splash-stage {
+  width: 248px !important;
+  height: 248px !important;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.v108-sp-comet-outer {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: 3.5px;
+  background: conic-gradient(from 0deg, transparent 0deg, transparent 150deg, var(--fx-c2, #818CF8) 230deg, var(--fx-c1, #38BDF8) 310deg, #FFFFFF 352deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  will-change: transform;
+  animation: v107OrbitCW 2.1s linear infinite;
+}
+.v108-sp-radar-ring {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  border: 2px dashed var(--fx-c1, #60A5FA);
+  opacity: 0.72;
+  will-change: transform;
+  animation: v107OrbitCCW 5.8s linear infinite;
+}
+.v108-sp-comet-inner {
+  position: absolute;
+  inset: 28px;
+  border-radius: 50%;
+  padding: 2.5px;
+  background: conic-gradient(from 180deg, transparent 0deg, transparent 200deg, #FFFFFF 300deg, var(--fx-c2, #34D399) 355deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  will-change: transform;
+  animation: v107OrbitCW 3.0s linear infinite;
+}
+.v108-medallion {
+  width: 162px !important;
+  height: 162px !important;
+  animation: v107GpuBreath 2.2s ease-in-out infinite !important;
+}
+.v82-splash-bar-fill {
+  animation: v82BarRun 3.45s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+
+/* 3. ZERO-LAG 0.001s CLIENT PORTAL MODAL (FIXES 75524.jpg BLANK WHITE PANE PERMANENTLY!) */
+#clientShareModal .modal-box,
+.v108-csm-box {
+  display: block !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  max-height: 90vh !important;
+  padding: 14px 13px 14px !important;
+  background: var(--surface-solid) !important;
+  animation: none !important;
+  transform: none !important;
+}
+.v108-csm-body {
+  display: block !important;
+  overflow: visible !important;
+  padding: 2px 0 6px !important;
+}
+#clientShareModal .v106-csm-pane {
+  display: none !important;
+}
+#clientShareModal .v106-csm-pane.active {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+#clientShareModal .v106-csm-footer {
+  margin-top: 10px !important;
+  padding-top: 10px !important;
+  border-top: 1.4px solid var(--border-strong) !important;
+}
+
+/* 4. PROPORTIONATE COMPACT TABS ACROSS THE ENTIRE APP (RECLAIMS SPACE, ZERO CLUTTER!) */
+.v74-hero-cockpit {
+  padding: 9px 10px 8px !important;
+  margin-bottom: 8px !important;
+  border-radius: 18px !important;
+}
+.v74-cockpit-top {
+  margin-bottom: 6px !important;
+}
+.home-mode-bar {
+  margin-bottom: 7px !important;
+  padding: 3px !important;
+  border-radius: 12px !important;
+}
+.home-mode-btn {
+  padding: 6px 6px !important;
+  font-size: 0.74rem !important;
+  min-height: 32px !important;
+}
+.v74-cockpit-kpis {
+  gap: 7px !important;
+}
+.v74-cockpit-kpis .kpi-box {
+  padding: 8px 10px !important;
+  border-radius: 14px !important;
+}
+.v74-cockpit-kpis .kpi-val {
+  font-size: 1.38rem !important;
+  margin: 1px 0 !important;
+}
+#home-view-dashboard > .quick-grid {
+  gap: 7px !important;
+  margin-bottom: 8px !important;
+}
+#home-view-dashboard > .quick-grid .q-tile {
+  min-height: 66px !important;
+  padding: 7px 5px 6px !important;
+  border-radius: 14px !important;
+  gap: 2px !important;
+}
+#home-view-dashboard > .quick-grid .q-tile .q-icon-badge {
+  width: 28px !important;
+  height: 28px !important;
+  font-size: 0.96rem !important;
+  border-radius: 9px !important;
+  margin-bottom: 1px !important;
+}
+#home-view-dashboard > .quick-grid .q-tile span:not(.q-icon-badge) {
+  font-size: 0.74rem !important;
+}
+#home-view-dashboard > .quick-grid .q-tile small {
+  font-size: 0.62rem !important;
+}
+.home-micro-strip {
+  gap: 5px !important;
+  margin-bottom: 8px !important;
+}
+.home-micro-btn {
+  padding: 6px 5px !important;
+  min-height: 30px !important;
+  font-size: 0.70rem !important;
+  border-radius: 10px !important;
+}
+.home-ws-bar {
+  padding: 3px !important;
+  gap: 4px !important;
+  border-radius: 13px !important;
+  margin-bottom: 9px !important;
+}
+.home-ws-btn {
+  padding: 6px 4px !important;
+  border-radius: 10px !important;
+  font-size: 0.72rem !important;
+  flex-direction: row !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  min-height: 34px !important;
+}
+.home-ws-btn span:first-child {
+  font-size: 0.92rem !important;
+}
+#diaryFilterChips .chip {
+  min-height: 30px !important;
+  padding: 4px 10px !important;
+  font-size: 0.74rem !important;
+}
+.settings-nav-shell {
+  padding: 4px !important;
+  border-radius: 15px !important;
+  margin-bottom: 10px !important;
+}
+.settings-nav-grid {
+  gap: 5px !important;
+}
+.settings-nav-btn {
+  padding: 7px 8px !important;
+  border-radius: 11px !important;
+  font-size: 0.75rem !important;
+}
+.settings-nav-btn small {
+  font-size: 0.62rem !important;
+}
+#chamberToolsCard .ct-tab-btn {
+  padding: 7px 6px !important;
+  font-size: 0.75rem !important;
+}
+#chamberToolsCard .ct-grid > button {
+  min-height: 38px !important;
+  padding: 7px 9px !important;
+  font-size: 0.76rem !important;
+}
+.calc-hub-btn {
+  padding: 7px 4px !important;
+  font-size: 0.73rem !important;
+  min-height: 46px !important;
+}
+.ca-period-btn {
+  padding: 6px 3px !important;
+  font-size: 0.71rem !important;
+}
+nav {
+  padding: 4px 5px max(5px, env(safe-area-inset-bottom)) !important;
+}
+nav button {
+  padding: 5px 2px !important;
+  font-size: 0.69rem !important;
+  gap: 2px !important;
+  border-radius: 11px !important;
+}
+nav button .ico-svg {
+  width: 19px !important;
+  height: 19px !important;
+}
+body {
+  padding-bottom: 72px !important;
+}
+
+/* 5. HIGH-VISIBILITY, UNMISTAKABLE, MODERN 8-THEME ANIMATIONS (BOOSTED CONTRAST FOR LIGHT & DARK, PURE GPU!) */
+.v107-sakura {
+  width: 22px !important;
+  height: 13px !important;
+  background: linear-gradient(135deg, #FF5E99 0%, #E11D64 62%, #FFB3CF 100%) !important;
+}
+.v107-silk-band {
+  height: 110px !important;
+  background: linear-gradient(90deg, transparent 5%, rgba(196, 134, 62, 0.34) 45%, rgba(255, 244, 224, 0.56) 58%, transparent 95%) !important;
+}
+.v107-pearl-orb {
+  width: 17px !important;
+  height: 17px !important;
+  background: radial-gradient(circle at 30% 30%, #FFFFFF 0%, #E6B980 55%, #A66E2E 100%) !important;
+}
+.v107-zen-ring {
+  width: 210px !important;
+  height: 210px !important;
+  border: 2.6px solid rgba(13, 148, 136, 0.66) !important;
+}
+.v107-dew-drop {
+  width: 15px !important;
+  height: 20px !important;
+  background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, #2DD4BF 52%, #0F766E 100%) !important;
+}
+.v107-sunbeam {
+  width: 140px !important;
+  background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.30), rgba(255, 255, 255, 0.66), rgba(14, 165, 233, 0.28), transparent) !important;
+}
+.v107-crystal {
+  width: 19px !important;
+  height: 19px !important;
+  background: linear-gradient(135deg, #FFFFFF 0%, #3B82F6 52%, #1D4ED8 100%) !important;
+}
+.v107-twinkle {
+  width: 8px !important;
+  height: 8px !important;
+  background: #E0F2FE !important;
+}
+.v107-meteor {
+  width: 185px !important;
+  height: 3px !important;
+  background: linear-gradient(90deg, #FFFFFF 0%, #38BDF8 42%, transparent 100%) !important;
+}
+.v107-ember-rise {
+  width: 13px !important;
+  height: 13px !important;
+  background: radial-gradient(circle, #FFF7ED 0%, #F9A8D4 52%, #E11D74 100%) !important;
+}
+.v107-aurora-wave {
+  height: 220px !important;
+  background: linear-gradient(90deg, transparent 6%, rgba(168, 85, 247, 0.42) 40%, rgba(236, 72, 153, 0.36) 64%, transparent 94%) !important;
+}
+.v107-orchid-dust {
+  width: 12px !important;
+  height: 12px !important;
+}
+.v107-jade-beam {
+  width: 180px !important;
+  background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.36), rgba(167, 243, 208, 0.30), transparent) !important;
+}
+.v107-firefly-orb {
+  width: 13px !important;
+  height: 13px !important;
+  background: radial-gradient(circle, #FFFFFF 0%, #34D399 52%, #059669 100%) !important;
 }
