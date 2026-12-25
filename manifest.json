@@ -4,7 +4,7 @@
   "description": "Enterprise Advocate Diary, Client Case Portal, Fees & Legal Command Desk — Creation Of Rajvardhan And Associates",
   "start_url": "./index.html",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "orientation": "portrait",
   "background_color": "#0E1422",
   "theme_color": "#0E1422",
@@ -58,5 +58,9 @@
         }
       ]
     }
-  }
+  },
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ]
 }

@@ -2,7 +2,7 @@
 <html lang="hi-IN">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="theme-color" content="#0E1422" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -1123,6 +1123,64 @@
   }
   html.cli-scrolling .v106-cli-fg-orb { animation-play-state: paused !important; }
 
+
+  /* ===== v107.0 ULTRA-LIGHT 2GB-RAM 60FPS CLIENT PORTAL + ORBITING COMET RING LOGO ===== */
+  @keyframes cVipBreath {
+    0%, 100% { transform: scale3d(0.97, 0.97, 1); }
+    50%      { transform: scale3d(1.045, 1.045, 1); }
+  }
+  @keyframes cLiveDotBreath {
+    0%, 100% { transform: scale3d(0.92, 0.92, 1); opacity: 1; }
+    50%      { transform: scale3d(1.22, 1.22, 1); opacity: 0.72; }
+  }
+  @keyframes cliOrbitSpinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes cliOrbitSpinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+
+  header {
+    padding-top: max(8px, env(safe-area-inset-top)) !important;
+  }
+  .brand-crest {
+    position: relative !important;
+    width: 62px !important;
+    height: 62px !important;
+    min-width: 62px !important;
+    padding: 4px !important;
+    border-radius: 50% !important;
+    background: var(--card-solid) !important;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.20) !important;
+    animation: none !important;
+  }
+  .brand-crest::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    padding: 2.5px;
+    background: conic-gradient(from 0deg, transparent 0deg, transparent 190deg, var(--fx-c1, #38BDF8) 280deg, #FFFFFF 340deg, var(--fx-c2, #818CF8) 360deg);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    will-change: transform;
+    animation: cliOrbitSpinCW 3.2s linear infinite;
+    pointer-events: none;
+  }
+  .brand-crest::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 1.2px dashed var(--fx-c1, #60A5FA);
+    opacity: 0.55;
+    will-change: transform;
+    animation: cliOrbitSpinCCW 8s linear infinite;
+    pointer-events: none;
+  }
+  .brand-crest img {
+    animation: cVipBreath 3.2s ease-in-out infinite !important;
+    will-change: transform;
+  }
+  .v106-cli-fg-orb { display: none !important; }
+
 </style>
 </head>
 <body>
@@ -1147,7 +1205,6 @@
 </div>
 
 <!-- ANIMATED JUDICIAL EMBLEM WATERMARKS (GAVEL + SCALES + OFFICIAL SEAL) -->
-<span class="v106-cli-fg-orb o1 no-print" aria-hidden="true"></span><span class="v106-cli-fg-orb o2 no-print" aria-hidden="true"></span><span class="v106-cli-fg-orb o3 no-print" aria-hidden="true"></span><span class="v106-cli-fg-orb o4 no-print" aria-hidden="true"></span>
 <div class="cli-jud-bg no-print" aria-hidden="true">
   <svg class="jud-gavel-wrap" viewBox="0 0 120 120" fill="none">
     <rect x="46" y="18" width="44" height="22" rx="6" transform="rotate(38 68 29)" stroke="currentColor" stroke-width="3" fill="currentColor" fill-opacity="0.16"/>
@@ -1621,7 +1678,7 @@ function isStandaloneMode() {
   return Boolean(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true);
 }
 
-const RUNNING_PORTAL_VERSION = 106;
+const RUNNING_PORTAL_VERSION = 107;
 let _cSwReloaded = false;
 async function checkForSilentAppUpdate(isResume = false) {
   if (_cSwReloaded || !navigator.onLine) return;
@@ -3646,7 +3703,7 @@ function downloadClientSlipPng() {
         const uStr = cloudParams.user ? `&u=${encodeURIComponent(cloudParams.user)}` : '';
         const cStr = cloudParams.channelId ? `&c=${encodeURIComponent(cloudParams.channelId)}` : '';
         const kStr = cloudParams.encKey ? `#k=${encodeURIComponent(cloudParams.encKey)}` : '';
-        history.replaceState({}, '', `client.html?v=106&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
+        history.replaceState({}, '', `client.html?v=107&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
       } catch (e) {}
       await fetchLiveCloudCase(false);
       connectRealTimePushStream();

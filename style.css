@@ -12905,3 +12905,431 @@ nav button.active .ico-svg {
 html.asr-scrolling .v80-fg-veil * {
   animation-play-state: paused !important;
 }
+
+
+/* ==========================================================================
+   v107.0 ULTRA-LIGHT 2GB-RAM 60FPS ENGINE + COMPACT FULLSCREEN HEADER +
+   ORBITING COMET-LINE LOGO RING + 8 COMPLETELY UNIQUE THEME ANIMATION WORLDS
+   ========================================================================== */
+
+/* 1. COMPACT FULLSCREEN HEADER — ZERO WASTED SPACE BELOW LOGO, MAX DATA VISIBLE! */
+header {
+  padding: max(6px, env(safe-area-inset-top)) 10px 6px !important;
+  overflow: visible !important;
+}
+.v107-head-grid {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+.v107-head-right-stack {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+.v107-brand-copy {
+  min-width: 0;
+  line-height: 1.12;
+}
+header .brand-title {
+  font-size: 1.04rem !important;
+  font-weight: 900 !important;
+  line-height: 1.12 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+header .brand-sub {
+  font-size: 0.70rem !important;
+  font-weight: 800 !important;
+  margin-top: 1px !important;
+  line-height: 1.15 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.head-right.v107-action-rail {
+  margin: 0 !important;
+  padding: 2px 0 1px !important;
+  border-top: none !important;
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  justify-content: flex-start !important;
+  gap: 4px !important;
+  scrollbar-width: none !important;
+}
+.head-right.v107-action-rail::-webkit-scrollbar { display: none; }
+.head-right.v107-action-rail > button {
+  min-height: 27px !important;
+  padding: 3px 8px !important;
+  font-size: 0.71rem !important;
+  border-radius: 9px !important;
+  flex-shrink: 0 !important;
+}
+header .pure-search-bar {
+  margin-top: 6px !important;
+  min-height: 36px !important;
+  padding: 3px 8px !important;
+  border-radius: 12px !important;
+}
+header .pure-search-bar input {
+  font-size: 0.80rem !important;
+  padding: 3px 4px !important;
+}
+.container {
+  padding-top: 8px !important;
+}
+
+/* 2. COMMANDING CIRCULAR LOGO WITH LIVE ORBITING COMET LINE + COUNTER-RING (100% GPU — 0 SCROLL HANG!) */
+.v107-logo-orbit-wrap {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  min-width: 78px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  contain: layout style;
+}
+@media (min-width: 960px) {
+  .v107-logo-orbit-wrap {
+    width: 86px;
+    height: 86px;
+    min-width: 86px;
+  }
+}
+/* Glowing luminous comet-arc tracing smoothly around the circular logo border! */
+.v107-orbit-comet {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: 3px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 165deg,
+    var(--fx-c2, #6366F1) 235deg,
+    var(--fx-c1, #38BDF8) 305deg,
+    #FFFFFF 350deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  will-change: transform;
+  animation: v107OrbitCW 2.8s linear infinite;
+  pointer-events: none;
+}
+/* Secondary counter-rotating fine dashed precision ring! */
+.v107-orbit-dash {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 1.3px dashed var(--fx-c1, #60A5FA);
+  opacity: 0.62;
+  will-change: transform;
+  animation: v107OrbitCCW 9.5s linear infinite;
+  pointer-events: none;
+}
+#headerBrandLogoImg {
+  width: 64px !important;
+  height: 64px !important;
+  min-width: 64px !important;
+  min-height: 64px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  padding: 2px !important;
+  background: var(--surface-solid) !important;
+  border: 1.5px solid var(--border-strong) !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22) !important;
+  will-change: transform;
+  transform-origin: center center !important;
+  animation: v107GpuBreath 3.0s ease-in-out infinite !important;
+}
+@media (min-width: 960px) {
+  #headerBrandLogoImg {
+    width: 72px !important;
+    height: 72px !important;
+    min-width: 72px !important;
+    min-height: 72px !important;
+  }
+}
+@keyframes v107OrbitCW  { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes v107OrbitCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+@keyframes v107GpuBreath {
+  0%, 100% { transform: scale3d(0.95, 0.95, 1); }
+  50%      { transform: scale3d(1.06, 1.06, 1); }
+}
+
+/* 3. ZERO-JANK 2GB-RAM COMPOSITOR OVERRIDES (ELIMINATES ALL CPU `box-shadow` ANIMATIONS!) */
+@keyframes v106HeroSealBreath { 0%, 100% { transform: scale3d(0.96,0.96,1); } 50% { transform: scale3d(1.05,1.05,1); } }
+@keyframes v102HeroLogoBreath { 0%, 100% { transform: scale3d(0.96,0.96,1); } 50% { transform: scale3d(1.05,1.05,1); } }
+@keyframes v102AiPillBreath   { 0%, 100% { transform: scale3d(1,1,1); }       50% { transform: scale3d(1.04,1.04,1); } }
+@keyframes v101SealBreath     { 0%, 100% { transform: scale3d(0.96,0.96,1); } 50% { transform: scale3d(1.05,1.05,1); } }
+@keyframes v101AiPillBreath   { 0%, 100% { transform: scale3d(1,1,1); }       50% { transform: scale3d(1.04,1.04,1); } }
+@keyframes v101UrgentBreath   { 0%, 100% { transform: scale3d(1,1,1); opacity: 1; } 50% { transform: scale3d(1.03,1.03,1); opacity: 0.86; } }
+@keyframes v101TodayBreath    { 0%, 100% { transform: scale3d(1,1,1); opacity: 1; } 50% { transform: scale3d(1.03,1.03,1); opacity: 0.88; } }
+@keyframes v101DotBreath      { 0%, 100% { transform: scale3d(0.9,0.9,1); opacity: 1; } 50% { transform: scale3d(1.25,1.25,1); opacity: 0.65; } }
+@keyframes asrGentleBreath    { 0%, 100% { transform: scale3d(1,1,1); } 50% { transform: scale3d(1.03,1.03,1); } }
+@keyframes asrUrgentBreath    { 0%, 100% { opacity: 1; } 50% { opacity: 0.78; } }
+@keyframes asrTodayBreath     { 0%, 100% { opacity: 1; } 50% { opacity: 0.82; } }
+@keyframes micPulseRing       { 0%, 100% { transform: scale3d(1,1,1); } 50% { transform: scale3d(1.08,1.08,1); } }
+
+/* Lightweight single-pass shadows on 2GB RAM devices (keeps 8K crisp border without heavy blur radius!) */
+body.lite-ram-device .card,
+body.lite-ram-device .v74-hero-cockpit,
+body.lite-ram-device .kpi-box,
+body.lite-ram-device .intl-row-wrap {
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.10) !important;
+}
+/* NEVER pause the smooth GPU header logo orbit/breathing during scroll; pause only off-header background worlds while scrolling */
+html.asr-scrolling .v80-world * {
+  animation-play-state: paused !important;
+}
+html.asr-scrolling .v107-logo-orbit-wrap * {
+  animation-play-state: running !important;
+}
+
+/* 4. 8 COMPLETELY UNIQUE, SUPER-RICH, THEME-SPECIFIC GPU FOREGROUND WORLDS (0 REPETITION, 60FPS ON 2GB RAM!) */
+.v80-fg-veil {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 42 !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+  contain: strict !important;
+}
+.v80-fg-veil .v80-world {
+  contain: layout style paint !important;
+}
+
+/* --- THEME 1 (🌸 Sakura Porcelain): Sculpted Tumbling Pink Cherry Blossom Petals --- */
+.v107-sakura {
+  position: absolute;
+  width: 18px; height: 11px;
+  border-radius: 75% 15% 75% 15%;
+  background: linear-gradient(135deg, #FF9EC0 0%, #F43F7E 62%, #FFD6E5 100%);
+  will-change: transform, opacity;
+  animation: v107SakuraFall 10.5s linear infinite;
+}
+.v107-sakura.sk1 { left: 8%;  animation-duration: 9.2s;  animation-delay: -1s; }
+.v107-sakura.sk2 { left: 26%; animation-duration: 11.4s; animation-delay: -4.2s; width: 14px; height: 9px; }
+.v107-sakura.sk3 { left: 48%; animation-duration: 10.0s; animation-delay: -7.5s; }
+.v107-sakura.sk4 { left: 68%; animation-duration: 12.1s; animation-delay: -2.4s; width: 20px; height: 12px; }
+.v107-sakura.sk5 { left: 83%; animation-duration: 9.6s;  animation-delay: -5.8s; width: 15px; height: 9px; }
+.v107-sakura.sk6 { left: 92%; animation-duration: 11.8s; animation-delay: -8.6s; }
+@keyframes v107SakuraFall {
+  0%   { transform: translate3d(0, -6vh, 0) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.88; }
+  50%  { transform: translate3d(44px, 50vh, 0) rotate(175deg); opacity: 0.82; }
+  90%  { opacity: 0.65; }
+  100% { transform: translate3d(-24px, 105vh, 0) rotate(350deg); opacity: 0; }
+}
+
+/* --- THEME 2 (🕊️ Silk Champagne): Flowing Satin Silk Wave Ribbons & Ivory Pearls --- */
+.v107-silk-band {
+  position: absolute;
+  left: -30%; width: 160%; height: 84px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent 8%, rgba(217, 165, 104, 0.24) 45%, rgba(255, 251, 240, 0.36) 58%, transparent 92%);
+  will-change: transform, opacity;
+}
+.v107-silk-band.sb1 { top: 20%; animation: v107SilkDriftA 10s ease-in-out infinite; }
+.v107-silk-band.sb2 { bottom: 22%; animation: v107SilkDriftB 12.5s ease-in-out infinite; }
+@keyframes v107SilkDriftA { 0%,100% { transform: translate3d(-10%,0,0) rotate(-6deg); opacity: 0.35; } 50% { transform: translate3d(12%,18px,0) rotate(5deg); opacity: 0.72; } }
+@keyframes v107SilkDriftB { 0%,100% { transform: translate3d(10%,0,0) rotate(5deg); opacity: 0.32; } 50% { transform: translate3d(-12%,-18px,0) rotate(-6deg); opacity: 0.68; } }
+.v107-pearl-orb {
+  position: absolute;
+  width: 13px; height: 13px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #FFFFFF 0%, #F1D3AC 58%, #B8844A 100%);
+  will-change: transform, opacity;
+  animation: v107PearlRise 11s linear infinite;
+}
+.v107-pearl-orb.po1 { left: 12%; animation-duration: 10s; animation-delay: -2s; }
+.v107-pearl-orb.po2 { left: 38%; animation-duration: 12.5s; animation-delay: -6s; width: 10px; height: 10px; }
+.v107-pearl-orb.po3 { left: 66%; animation-duration: 11.2s; animation-delay: -3.5s; width: 15px; height: 15px; }
+.v107-pearl-orb.po4 { left: 86%; animation-duration: 9.8s; animation-delay: -7.5s; }
+@keyframes v107PearlRise {
+  0%   { transform: translate3d(0, 104vh, 0) scale(0.7); opacity: 0; }
+  15%  { opacity: 0.86; }
+  85%  { opacity: 0.74; }
+  100% { transform: translate3d(20px, -8vh, 0) scale(1.18); opacity: 0; }
+}
+
+/* --- THEME 3 (🍃 Morning Celadon): Concentric Expanding Zen Water Ripples & Emerald Dew --- */
+.v107-zen-ring {
+  position: absolute;
+  width: 170px; height: 170px; border-radius: 50%;
+  border: 2px solid rgba(13, 148, 136, 0.45);
+  will-change: transform, opacity;
+  animation: v107ZenExpand 7.2s ease-out infinite;
+}
+.v107-zen-ring.zr1 { left: -30px; top: 18%; animation-delay: 0s; }
+.v107-zen-ring.zr2 { left: -30px; top: 18%; animation-delay: -3.6s; }
+.v107-zen-ring.zr3 { right: -30px; bottom: 20%; animation-delay: -1.8s; }
+.v107-zen-ring.zr4 { right: -30px; bottom: 20%; animation-delay: -5.4s; }
+@keyframes v107ZenExpand {
+  0%   { transform: scale3d(0.18, 0.18, 1); opacity: 0.85; }
+  100% { transform: scale3d(1.75, 1.75, 1); opacity: 0; }
+}
+.v107-dew-drop {
+  position: absolute;
+  width: 11px; height: 15px; border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, #5EEAD4 55%, #0D9488 100%);
+  will-change: transform, opacity;
+  animation: v107PearlRise 10.5s ease-in-out infinite;
+}
+.v107-dew-drop.dd1 { left: 18%; animation-delay: -1.5s; }
+.v107-dew-drop.dd2 { left: 55%; animation-delay: -5.2s; }
+.v107-dew-drop.dd3 { left: 82%; animation-delay: -8.1s; }
+
+/* --- THEME 4 (☁️ Cloud Mist Sky): Diagonal Prism Sunbeams & Rotating Sapphire Crystals --- */
+.v107-sunbeam {
+  position: absolute;
+  top: -20%; height: 140%; width: 110px;
+  background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.22), rgba(255, 255, 255, 0.44), rgba(56, 189, 248, 0.20), transparent);
+  will-change: transform, opacity;
+  animation: v107BeamSweep 9.5s ease-in-out infinite;
+}
+.v107-sunbeam.sb1 { left: 12%; }
+.v107-sunbeam.sb2 { left: 62%; animation-delay: -4.8s; }
+@keyframes v107BeamSweep {
+  0%, 100% { transform: translate3d(-18%, 0, 0) rotate(-22deg); opacity: 0.32; }
+  50%      { transform: translate3d(22%, 0, 0) rotate(-22deg); opacity: 0.78; }
+}
+.v107-crystal {
+  position: absolute;
+  width: 14px; height: 14px;
+  background: linear-gradient(135deg, #FFFFFF 0%, #60A5FA 55%, #2563EB 100%);
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  will-change: transform, opacity;
+  animation: v107CrystalSpin 11s linear infinite;
+}
+.v107-crystal.cr1 { left: 14%; animation-delay: -1s; }
+.v107-crystal.cr2 { left: 42%; animation-delay: -4.5s; width: 18px; height: 18px; }
+.v107-crystal.cr3 { left: 72%; animation-delay: -7.2s; }
+.v107-crystal.cr4 { left: 88%; animation-delay: -2.8s; width: 12px; height: 12px; }
+@keyframes v107CrystalSpin {
+  0%   { transform: translate3d(0, 102vh, 0) rotate(0deg); opacity: 0; }
+  14%  { opacity: 0.88; }
+  86%  { opacity: 0.76; }
+  100% { transform: translate3d(24px, -8vh, 0) rotate(360deg); opacity: 0; }
+}
+
+/* --- THEME 5 (🌌 Midnight Sapphire): Twinkling Constellation Stars & Shooting Meteors --- */
+.v107-twinkle {
+  position: absolute;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #FFFFFF;
+  will-change: transform, opacity;
+  animation: v107StarPulse 2.8s ease-in-out infinite;
+}
+.v107-twinkle.tw1 { left: 12%; top: 18%; animation-delay: -0.4s; }
+.v107-twinkle.tw2 { left: 78%; top: 24%; animation-delay: -1.2s; width: 8px; height: 8px; }
+.v107-twinkle.tw3 { left: 24%; top: 56%; animation-delay: -2.0s; }
+.v107-twinkle.tw4 { left: 86%; top: 68%; animation-delay: -0.9s; width: 7px; height: 7px; }
+.v107-twinkle.tw5 { left: 46%; top: 82%; animation-delay: -1.7s; }
+@keyframes v107StarPulse {
+  0%, 100% { transform: scale3d(0.65, 0.65, 1); opacity: 0.25; }
+  50%      { transform: scale3d(1.55, 1.55, 1); opacity: 1; }
+}
+.v107-meteor {
+  position: absolute;
+  width: 140px; height: 2.2px; border-radius: 99px;
+  background: linear-gradient(90deg, #FFFFFF 0%, #7DD3FC 40%, transparent 100%);
+  will-change: transform, opacity;
+  opacity: 0;
+}
+.v107-meteor.mt1 { top: 10%; animation: v107MeteorStreak 7.5s ease-out infinite 0.8s; }
+.v107-meteor.mt2 { top: 38%; animation: v107MeteorStreak 10.2s ease-out infinite 4.5s; }
+@keyframes v107MeteorStreak {
+  0%   { transform: translate3d(112vw, -6vh, 0) rotate(-30deg); opacity: 0; }
+  5%   { opacity: 0.96; }
+  20%  { transform: translate3d(-24vw, 54vh, 0) rotate(-30deg); opacity: 0; }
+  100% { transform: translate3d(-24vw, 54vh, 0) rotate(-30deg); opacity: 0; }
+}
+
+/* --- THEME 6 (🕯️ Smoked Rose-Graphite): Warm Rising Rose-Gold Velvet Embers --- */
+.v107-ember-rise {
+  position: absolute;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: radial-gradient(circle, #FFF7ED 0%, #F3C6B8 52%, #E29587 100%);
+  will-change: transform, opacity;
+  animation: v107EmberFloat 9.8s ease-in-out infinite;
+}
+.v107-ember-rise.em1 { left: 10%; animation-duration: 8.8s; animation-delay: -1s; }
+.v107-ember-rise.em2 { left: 28%; animation-duration: 10.6s; animation-delay: -4s; width: 12px; height: 12px; }
+.v107-ember-rise.em3 { left: 49%; animation-duration: 9.4s; animation-delay: -6.5s; }
+.v107-ember-rise.em4 { left: 67%; animation-duration: 11.2s; animation-delay: -2.2s; width: 11px; height: 11px; }
+.v107-ember-rise.em5 { left: 82%; animation-duration: 9.0s; animation-delay: -5.4s; }
+.v107-ember-rise.em6 { left: 91%; animation-duration: 10.4s; animation-delay: -7.8s; width: 7px; height: 7px; }
+@keyframes v107EmberFloat {
+  0%   { transform: translate3d(0, 104vh, 0) scale(0.5); opacity: 0; }
+  15%  { opacity: 0.92; }
+  50%  { transform: translate3d(26px, 50vh, 0) scale(1.25); opacity: 0.84; }
+  88%  { opacity: 0.65; }
+  100% { transform: translate3d(-18px, -8vh, 0) scale(0.7); opacity: 0; }
+}
+
+/* --- THEME 7 (🪻 Amethyst Velvet): Undulating Northern Lights Aurora & Orchid Stardust --- */
+.v107-aurora-wave {
+  position: absolute;
+  left: -25%; width: 150%; height: 170px; border-radius: 50%;
+  background: linear-gradient(90deg, transparent 10%, rgba(167, 139, 250, 0.28) 42%, rgba(244, 114, 182, 0.24) 64%, transparent 90%);
+  will-change: transform, opacity;
+}
+.v107-aurora-wave.aw1 { top: 8%; animation: v107AuroraSwayA 9.5s ease-in-out infinite; }
+.v107-aurora-wave.aw2 { bottom: 16%; animation: v107AuroraSwayB 11.8s ease-in-out infinite; }
+@keyframes v107AuroraSwayA { 0%,100% { transform: translate3d(-12%,0,0) skewX(-14deg); opacity: 0.38; } 50% { transform: translate3d(12%,24px,0) skewX(14deg); opacity: 0.80; } }
+@keyframes v107AuroraSwayB { 0%,100% { transform: translate3d(12%,0,0) skewX(12deg); opacity: 0.34; } 50% { transform: translate3d(-12%,-22px,0) skewX(-12deg); opacity: 0.74; } }
+.v107-orchid-dust {
+  position: absolute;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: radial-gradient(circle, #FFFFFF 0%, #D8B4FE 58%, #A855F7 100%);
+  will-change: transform, opacity;
+  animation: v107EmberFloat 10.5s linear infinite;
+}
+.v107-orchid-dust.od1 { left: 16%; animation-delay: -1.2s; }
+.v107-orchid-dust.od2 { left: 44%; animation-delay: -4.8s; width: 11px; height: 11px; }
+.v107-orchid-dust.od3 { left: 74%; animation-delay: -7.1s; }
+.v107-orchid-dust.od4 { left: 88%; animation-delay: -3.0s; }
+
+/* --- THEME 8 (🌲 Nocturnal Jade): Organic Bioluminescent Emerald Fireflies & Moonbeam --- */
+.v107-jade-beam {
+  position: absolute;
+  top: -15%; left: 32%; width: 140px; height: 135%;
+  background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.22), rgba(167, 243, 208, 0.18), transparent);
+  will-change: transform, opacity;
+  animation: v107BeamSweep 11.5s ease-in-out infinite;
+}
+.v107-firefly-orb {
+  position: absolute;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: radial-gradient(circle, #ECFDF5 0%, #6EE7B7 55%, #10B981 100%);
+  will-change: transform, opacity;
+}
+.v107-firefly-orb.ff1 { left: 14%; top: 26%; animation: v107FlyA 7.2s ease-in-out infinite; }
+.v107-firefly-orb.ff2 { left: 78%; top: 22%; animation: v107FlyB 8.4s ease-in-out infinite -2s; width: 11px; height: 11px; }
+.v107-firefly-orb.ff3 { left: 34%; top: 58%; animation: v107FlyA 9.0s ease-in-out infinite -4s; }
+.v107-firefly-orb.ff4 { left: 82%; top: 64%; animation: v107FlyB 7.8s ease-in-out infinite -1s; }
+.v107-firefly-orb.ff5 { left: 18%; top: 78%; animation: v107FlyB 8.6s ease-in-out infinite -5s; width: 10px; height: 10px; }
+.v107-firefly-orb.ff6 { left: 60%; top: 42%; animation: v107FlyA 8.0s ease-in-out infinite -3s; }
+@keyframes v107FlyA {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(0.75); opacity: 0.22; }
+  35%      { transform: translate3d(42px, -32px, 0) scale(1.38); opacity: 0.96; }
+  70%      { transform: translate3d(-24px, -54px, 0) scale(0.95); opacity: 0.60; }
+}
+@keyframes v107FlyB {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(0.78); opacity: 0.24; }
+  40%      { transform: translate3d(-44px, 28px, 0) scale(1.40); opacity: 0.96; }
+  75%      { transform: translate3d(28px, 48px, 0) scale(0.92); opacity: 0.56; }
+}
