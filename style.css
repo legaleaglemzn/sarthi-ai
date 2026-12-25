@@ -10491,3 +10491,518 @@ body.theme-emerald_noir_dark {
 .v80-fg-veil .v80-firefly {
   opacity: 0.78 !important;
 }
+
+
+/* ==========================================================================
+   v100.0 CENTENARY EXECUTIVE 3D EDITION — 8K TACTILE EMBOSS, SHARP FONTS,
+   EXECUTIVE TOAST, INTERNATIONAL CASE LEDGER, BREATHING ACCENTS, WORKING
+   3-LAYOUT/3-DENSITY ENGINE, LAPTOP ARCHITECTURE & 4-DIGIT BIOMETRIC LOCK
+   ========================================================================== */
+
+/* 1. ULTRA-CRISP 8K TYPOGRAPHY & 3D TACTILE EMBOSS FINISH (ALL 8 THEMES & ALL ROLES) */
+html, body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+.card {
+  border-width: 1.35px !important;
+  box-shadow:
+    0 10px 28px rgba(15, 23, 42, 0.09),
+    0 2px 6px rgba(15, 23, 42, 0.05),
+    inset 0 1.5px 0 var(--glass-inner),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.05) !important;
+}
+body.is-dark-theme .card {
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.42),
+    0 2px 8px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35) !important;
+}
+.btn-primary, .btn-wa, .btn-danger, .btn-accent {
+  box-shadow:
+    0 4px 12px rgba(15, 23, 42, 0.16),
+    inset 0 1.2px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -1.5px 0 rgba(0, 0, 0, 0.18) !important;
+}
+.btn-soft, .btn-outline {
+  box-shadow:
+    0 2px 6px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 var(--glass-inner) !important;
+}
+.modal-box {
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.32),
+    inset 0 1.5px 0 var(--glass-inner) !important;
+}
+
+/* 2. PROFESSIONAL THEME-ADAPTIVE FLOATING EXECUTIVE TOAST (ZERO GIANT CIRCLE!) */
+#toastBox,
+.toast {
+  position: fixed !important;
+  bottom: 84px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: min(92vw, 430px) !important;
+  max-width: min(92vw, 430px) !important;
+  padding: 12px 16px !important;
+  border-radius: 15px !important;
+  font-size: 0.84rem !important;
+  line-height: 1.42 !important;
+  font-weight: 800 !important;
+  text-align: left !important;
+  letter-spacing: 0.005em !important;
+  background: var(--glass-modal-bg, rgba(15, 23, 42, 0.96)) !important;
+  color: var(--text-strong) !important;
+  border: 1.4px solid var(--border-strong) !important;
+  border-left: 5px solid var(--primary) !important;
+  box-shadow:
+    0 14px 34px rgba(15, 23, 42, 0.26),
+    inset 0 1px 0 var(--glass-inner) !important;
+  z-index: 99999 !important;
+  word-wrap: break-word !important;
+}
+body.is-dark-theme #toastBox,
+body.is-dark-theme .toast {
+  background: linear-gradient(145deg, rgba(17, 25, 42, 0.97), rgba(11, 17, 31, 0.97)) !important;
+  color: #F8FAFC !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+  border-left: 5px solid var(--primary) !important;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+}
+#toastBox.toast-saved {
+  border-left: 5px solid #10B981 !important;
+  border-color: rgba(16, 185, 129, 0.48) !important;
+  background: linear-gradient(135deg, rgba(6, 95, 70, 0.96), rgba(4, 120, 87, 0.96)) !important;
+  color: #ECFDF5 !important;
+}
+
+/* 3. SELECTED SUBTLE "BREATHING" ANIMATION (NON-INTRUSIVE, HIGH-CLASS VALUE ADD!) */
+@keyframes asrGentleBreath {
+  0%, 100% {
+    box-shadow: 0 0 0 0 var(--fx-glow, rgba(59, 130, 246, 0.30)), 0 4px 12px rgba(15, 23, 42, 0.14);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(59, 130, 246, 0), 0 6px 18px var(--fx-glow, rgba(59, 130, 246, 0.36));
+    transform: scale(1.018);
+  }
+}
+@keyframes asrUrgentBreath {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.34);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(220, 38, 38, 0);
+  }
+}
+@keyframes asrTodayBreath {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.36);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+  }
+}
+header .brand-logo,
+header .brand-crest,
+header img[src*="adv-logo"] {
+  animation: asrGentleBreath 4.6s ease-in-out infinite;
+}
+header button[onclick*="openChatSheet"] {
+  animation: asrGentleBreath 4.2s ease-in-out infinite;
+}
+.case-date-inline-badge.is-overdue {
+  animation: asrUrgentBreath 3.2s ease-in-out infinite;
+}
+.case-date-inline-badge.is-today {
+  animation: asrTodayBreath 3.6s ease-in-out infinite;
+}
+
+/* 4. INTERNATIONAL LAW-FIRM GRADE CASE LIST & LEDGER CARDS (ALL ROLES!) */
+.case-tbl-wrap {
+  border-radius: 18px !important;
+  overflow: hidden !important;
+  border: 1.4px solid var(--border-strong) !important;
+  box-shadow:
+    0 8px 24px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 var(--glass-inner) !important;
+}
+.case-compact-table thead th {
+  font-size: 0.72rem !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  padding: 9px 10px !important;
+  border-bottom: 1.5px solid var(--border-strong) !important;
+}
+.case-tbl-row td {
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
+  border-bottom: 1.2px solid var(--border) !important;
+  vertical-align: top !important;
+}
+.case-tbl-row .tbl-sno {
+  font-size: 0.78rem !important;
+  font-weight: 900 !important;
+  opacity: 0.78 !important;
+  padding-top: 14px !important;
+}
+.case-tbl-row .tbl-title-date-row {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 5px !important;
+  margin-bottom: 6px !important;
+}
+.case-tbl-row .tbl-title-name {
+  font-size: 0.98rem !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.28 !important;
+  color: var(--text-strong) !important;
+}
+.case-date-inline-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 4px 10px !important;
+  border-radius: 9px !important;
+  font-size: 0.76rem !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.01em !important;
+  border-width: 1.3px !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+}
+.case-tbl-row .tbl-meta-inline {
+  font-size: 0.79rem !important;
+  line-height: 1.48 !important;
+  padding: 5px 8px !important;
+  border-radius: 10px !important;
+  background: var(--surface-soft) !important;
+  border: 1px solid var(--border) !important;
+  margin-bottom: 7px !important;
+}
+.case-front-subline {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 5px !important;
+  margin-bottom: 8px !important;
+}
+.case-front-actions {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+  margin-top: 4px !important;
+}
+.case-front-actions .cfa-btn {
+  min-height: 34px !important;
+  padding: 5px 4px !important;
+  border-radius: 10px !important;
+  font-size: 0.74rem !important;
+  font-weight: 800 !important;
+  justify-content: center !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  box-shadow: 0 2px 7px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.26) !important;
+}
+
+/* 5. DRAMATIC, UNMISTAKABLY DISTINCT 3 LAYOUTS + 3 DENSITIES (WORKS FOR ALL ROLES!) */
+/* --- LAYOUT A: EXECUTIVE BENTO (3x2 sculpted 3D floating bento cards + 4-tab home) --- */
+body.layout-bento .card {
+  border-radius: 22px !important;
+}
+body.layout-bento #home-view-dashboard > .quick-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+}
+body.layout-bento #home-view-dashboard > .quick-grid .q-tile {
+  border-radius: 19px !important;
+  min-height: 94px !important;
+  flex-direction: column !important;
+  text-align: center !important;
+}
+
+/* --- LAYOUT B: CLASSIC OPEN (Unfolds ALL 4 Home panes openly + 2-col wide horizontal tiles!) --- */
+body.layout-classic .home-ws-bar {
+  display: none !important;
+}
+body.layout-classic .home-ws-pane {
+  display: block !important;
+  margin-bottom: 14px !important;
+}
+body.layout-classic #home-view-dashboard > .quick-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+body.layout-classic #home-view-dashboard > .quick-grid .q-tile {
+  flex-direction: row !important;
+  justify-content: flex-start !important;
+  text-align: left !important;
+  min-height: 58px !important;
+  padding: 10px 12px !important;
+  border-radius: 12px !important;
+  gap: 10px !important;
+}
+body.layout-classic #home-view-dashboard > .quick-grid .q-tile .q-icon-badge {
+  width: 34px !important;
+  height: 34px !important;
+  margin-bottom: 0 !important;
+  flex-shrink: 0 !important;
+}
+body.layout-classic #home-view-dashboard > .quick-grid .q-tile small {
+  display: none !important;
+}
+body.layout-classic .card {
+  border-radius: 12px !important;
+  border-top: 3px solid var(--primary) !important;
+}
+
+/* --- LAYOUT C: COMMAND DESK (Compact horizontal quick-ribbon + Today's Cases immediately at TOP!) --- */
+body.layout-cockpit #home-view-dashboard > .quick-grid {
+  display: flex !important;
+  overflow-x: auto !important;
+  gap: 7px !important;
+  padding-bottom: 4px !important;
+  margin-bottom: 8px !important;
+  scrollbar-width: none !important;
+}
+body.layout-cockpit #home-view-dashboard > .quick-grid::-webkit-scrollbar {
+  display: none !important;
+}
+body.layout-cockpit #home-view-dashboard > .quick-grid .q-tile {
+  flex: 0 0 auto !important;
+  min-width: 112px !important;
+  min-height: 44px !important;
+  flex-direction: row !important;
+  padding: 7px 11px !important;
+  border-radius: 11px !important;
+  gap: 6px !important;
+}
+body.layout-cockpit #home-view-dashboard > .quick-grid .q-tile .q-icon-badge {
+  width: 24px !important;
+  height: 24px !important;
+  font-size: 0.90rem !important;
+  margin: 0 !important;
+  border-radius: 7px !important;
+}
+body.layout-cockpit #home-view-dashboard > .quick-grid .q-tile small {
+  display: none !important;
+}
+body.layout-cockpit .home-micro-strip {
+  display: none !important;
+}
+body.layout-cockpit .card {
+  border-radius: 10px !important;
+  padding: 11px 12px !important;
+}
+body.layout-cockpit .home-ws-bar {
+  padding: 3px !important;
+  margin-bottom: 8px !important;
+  border-radius: 11px !important;
+}
+body.layout-cockpit .home-ws-btn {
+  padding: 7px 5px !important;
+  font-size: 0.74rem !important;
+}
+
+/* --- DENSITY MODES (UNMISTAKABLY VISIBLE ACROSS CARDS, TABLES & BUTTONS!) --- */
+body.density-airy .card { padding: 20px 18px !important; margin-bottom: 18px !important; }
+body.density-airy .case-tbl-row td { padding-top: 16px !important; padding-bottom: 16px !important; }
+body.density-airy .case-tbl-row .tbl-title-name { font-size: 1.04rem !important; }
+body.density-airy .case-front-actions .cfa-btn { min-height: 40px !important; font-size: 0.79rem !important; }
+
+body.density-balanced .card { padding: 14px 14px !important; margin-bottom: 13px !important; }
+
+body.density-compact .card { padding: 9px 10px !important; margin-bottom: 8px !important; }
+body.density-compact .case-tbl-row td { padding-top: 7px !important; padding-bottom: 7px !important; }
+body.density-compact .case-tbl-row .tbl-title-name { font-size: 0.89rem !important; }
+body.density-compact .case-tbl-row .tbl-meta-inline { padding: 3px 6px !important; font-size: 0.73rem !important; margin-bottom: 4px !important; }
+body.density-compact .case-front-actions .cfa-btn { min-height: 28px !important; font-size: 0.70rem !important; padding: 3px 3px !important; }
+body.density-compact .home-ws-btn { padding: 7px 4px !important; }
+
+/* 6. LAPTOP & DESKTOP EXECUTIVE ARCHITECTURE (@media min-width: 960px) */
+@media (min-width: 960px) {
+  body {
+    padding-bottom: 92px !important;
+  }
+  header {
+    max-width: 1220px !important;
+    margin: 10px auto 0 !important;
+    border-radius: 20px !important;
+    padding: 12px 20px !important;
+    border: 1.4px solid var(--border-strong) !important;
+  }
+  .container {
+    max-width: 1220px !important;
+    margin: 0 auto !important;
+    padding: 14px 20px 96px !important;
+  }
+  nav {
+    left: 50% !important;
+    right: auto !important;
+    bottom: 14px !important;
+    transform: translateX(-50%) !important;
+    width: min(680px, 90vw) !important;
+    border-radius: 22px !important;
+    border: 1.4px solid var(--border-strong) !important;
+    padding: 7px 12px !important;
+    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.18), inset 0 1px 0 var(--glass-inner) !important;
+  }
+  body.layout-bento #home-view-dashboard > .quick-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+  body.layout-classic #home-view-dashboard > .quick-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+  .home-micro-strip {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  }
+  #chamberToolsCard .ct-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+  .case-tbl-row .tbl-title-date-row {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+  .case-front-actions {
+    max-width: 520px !important;
+  }
+  .modal-box {
+    max-width: 780px !important;
+  }
+  #toastBox,
+  .toast {
+    left: auto !important;
+    right: 24px !important;
+    bottom: 24px !important;
+    transform: none !important;
+    width: 400px !important;
+  }
+}
+
+/* 7. 4-DIGIT PIN PAD + BIOMETRIC APP LOCK OVERLAY */
+#asrAppLockOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99995;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: var(--splash-bg, radial-gradient(circle at 50% 35%, #16223C 0%, #090F1D 80%));
+}
+#asrAppLockOverlay.open {
+  display: flex;
+}
+.asr-lock-card {
+  width: min(360px, 94vw);
+  border-radius: 24px;
+  padding: 22px 18px 18px;
+  background: var(--glass-modal-bg);
+  border: 1.5px solid var(--border-strong);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42), inset 0 1.5px 0 var(--glass-inner);
+  text-align: center;
+}
+.asr-pin-dots {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 14px 0 16px;
+}
+.asr-pin-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--primary);
+  background: transparent;
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+.asr-pin-dot.filled {
+  background: var(--primary);
+  transform: scale(1.16);
+  box-shadow: 0 0 10px var(--fx-glow);
+}
+.asr-pin-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  max-width: 264px;
+  margin: 0 auto 12px;
+}
+.asr-pin-key {
+  min-height: 52px;
+  border-radius: 15px;
+  border: 1.3px solid var(--border-strong);
+  background: var(--surface-solid);
+  color: var(--text-strong);
+  font-size: 1.24rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08), inset 0 1px 0 var(--glass-inner);
+  transition: transform 0.1s ease;
+}
+.asr-pin-key:active {
+  transform: scale(0.93);
+  background: var(--primary-soft);
+}
+.asr-pin-key.key-fn {
+  font-size: 0.86rem;
+  background: var(--surface-soft);
+}
+
+/* 8. TIMED PERMISSION BOOST STRIP & MASTER PIN PILL */
+.temp-perm-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 6px 0 8px;
+}
+.temp-perm-chip {
+  border: 1.3px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 6px 9px;
+  background: var(--surface-solid);
+  color: var(--text-strong);
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.temp-perm-chip.active {
+  background: linear-gradient(135deg, #D97706, #B45309);
+  color: #FFFFFF;
+  border-color: transparent;
+}
+.assoc-master-pin-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid var(--border-strong);
+  cursor: pointer;
+  margin-top: 4px;
+}
+.temp-perm-countdown-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 0.71rem;
+  font-weight: 800;
+  background: rgba(217, 119, 6, 0.15);
+  color: #B45309;
+  border: 1px solid rgba(217, 119, 6, 0.42);
+}
+body.is-dark-theme .temp-perm-countdown-pill {
+  color: #FCD34D;
+  background: rgba(245, 158, 11, 0.22);
+}

@@ -60,7 +60,7 @@
   }
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=99" />
+<link rel="stylesheet" href="style.css?v=100" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -237,6 +237,39 @@
 </div>
 
 <!-- ASSOCIATE PIN LOCK / INSTANT ACCESS REVOKED OVERLAY -->
+
+<!-- ==================== v100 UNIVERSAL 4-DIGIT PIN + BIOMETRIC APP LOCK OVERLAY ==================== -->
+<div id="asrAppLockOverlay" class="no-print" aria-modal="true" role="dialog">
+  <div class="asr-lock-card">
+    <div style="font-size:2.1rem; margin-bottom:4px;">🔐</div>
+    <h2 id="asrLockTitle" style="margin:0 0 3px; justify-content:center; font-size:1.08rem;">ASR Smart Junior लॉक है</h2>
+    <p id="asrLockSub" class="sub-note" style="margin:0 0 4px; font-size:0.79rem;">अनलॉक करने के लिए अपना 4-अंकीय PIN दर्ज करें या बायोमैट्रिक लगाएँ</p>
+    <div class="asr-pin-dots" id="asrPinDots">
+      <span class="asr-pin-dot"></span>
+      <span class="asr-pin-dot"></span>
+      <span class="asr-pin-dot"></span>
+      <span class="asr-pin-dot"></span>
+    </div>
+    <div id="asrLockErr" style="min-height:20px; font-size:0.79rem; font-weight:800; color:var(--danger); margin-bottom:8px;"></div>
+    <div class="asr-pin-keypad">
+      <button type="button" class="asr-pin-key" onclick="asrPinKeyTap('1')">1</button>
+      <button type="button" class="asr-pin-key" onclick="asrPinKeyTap('2')">2</button>
+      <button type="button" class="asr-pin-key" onclick="asrPinKeyTap('3')">3</button>
+      <button type="button" class="asr-pin-key" onclick="asrPinKeyTap('4')">4</button>
+      <button type="button" class="asr-pin-key" onclick="asrPinKeyTap('5')">5</button>
+      <button type="button" class="asr-pin-key" onclick="asrPinKeyTap('6')">6</button>
+      <button type="button" class="asr-pin-key" onclick="asrPinKeyTap('7')">7</button>
+      <button type="button" class="asr-pin-key" onclick="asrPinKeyTap('8')">8</button>
+      <button type="button" class="asr-pin-key" onclick="asrPinKeyTap('9')">9</button>
+      <button type="button" class="asr-pin-key key-fn" onclick="asrPinClear()">साफ़</button>
+      <button type="button" class="asr-pin-key" onclick="asrPinKeyTap('0')">0</button>
+      <button type="button" class="asr-pin-key key-fn" onclick="asrPinBackspace()">⌫</button>
+    </div>
+    <button type="button" class="btn btn-primary btn-full" id="asrBioUnlockBtn" style="display:none; background:linear-gradient(135deg,#047857,#0F766E); margin-bottom:6px;" onclick="unlockAppWithBiometric()">👆 फिंगरप्रिंट / फेस आईडी से अनलॉक करें</button>
+    <div id="asrLockForgotHint" style="font-size:0.72rem; color:var(--muted); font-weight:700; margin-top:4px;"></div>
+  </div>
+</div>
+
 <div class="assoc-gate-overlay no-print" id="assocGateOverlay">
   <div class="assoc-gate-card" id="assocGateCard"></div>
 </div>
@@ -383,6 +416,7 @@
       </div>
 
       <div class="home-micro-strip no-print">
+        <button type="button" class="home-micro-btn" onclick="openVisualCourtDatePicker(null,'browse','ahc')">⚖️ इलाहाबाद HC कैल.</button>
         <button type="button" class="home-micro-btn" data-perm="view_cases" onclick="openTomorrowPrepModal()">🌙 कल तैयारी</button>
         <button type="button" class="home-micro-btn" data-perm="act_add_case" onclick="openBulkModal()">📸 Bulk OCR</button>
         <button type="button" class="home-micro-btn" data-perm="mod_civil_studio" onclick="openCivilSuitStudioModal()">🏛 दीवानी वाद</button>
@@ -1817,7 +1851,7 @@
         <button class="seg-btn active" style="font-size:0.75rem; padding:8px 3px;" onclick="switchLibrarySub('acts', this)">Bare Acts</button>
         <button class="seg-btn" style="font-size:0.75rem; padding:8px 3px;" onclick="switchLibrarySub('sections', this)">IPC ↔ BNS</button>
         <button class="seg-btn" style="font-size:0.75rem; padding:8px 3px;" onclick="switchLibrarySub('glossary', this)">उर्दू शब्दकोश</button>
-        <button class="seg-btn" style="font-size:0.75rem; padding:8px 3px;" onclick="switchLibrarySub('cal2027', this)">मुज़फ्फरनगर Cal</button>
+        <button class="seg-btn" style="font-size:0.74rem; padding:8px 3px;" onclick="switchLibrarySub('cal2027', this)">मुज़. / हाईकोर्ट Cal</button>
       </div>
 
       <div id="lib-sub-acts">
@@ -1969,7 +2003,28 @@
       <div id="assocReturnToMasterWrap" style="display:none; margin-bottom:8px;">
         <button type="button" class="btn btn-primary btn-full btn-sm" onclick="returnToMasterChamberFromAccidentalAssoc()">👨‍⚖️ अपने मुख्य चैंबर (Master Mode) में वापस लौटें</button>
       </div>
-      <button type="button" class="btn btn-danger btn-full btn-sm" style="margin-top:10px;" onclick="logoutAssociateSession()">लॉगआउट / सत्र समाप्त करें</button>
+    </div>
+    <!-- v100 UNIVERSAL 4-DIGIT PIN + BIOMETRIC APP LOCK (FOR MASTER, ASSISTANT & INDEPENDENT CHAMBERS!) -->
+    <div class="card" id="appLockSecurityCard">
+      <div class="card-head" style="margin-bottom:6px;">
+        <h2>🔐 4-अंकीय ऐप लॉक व बायोमैट्रिक सुरक्षा</h2>
+        <span class="pill-tag" id="appLockStatusBadge">बंद (OFF)</span>
+      </div>
+      <p class="sub-note" id="appLockRoleNote" style="margin-bottom:9px; font-size:0.78rem;">अपनी ऐप को 4-अंकीय पासवर्ड (PIN) और फिंगरप्रिंट / फेस आईडी से सुरक्षित रखें।</p>
+      <div class="row" style="align-items:flex-end; margin-bottom:8px;">
+        <div>
+          <label>4-अंकीय नया ऐप पासवर्ड (केवल 4 अंक)</label>
+          <input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" id="appLockPinInput" placeholder="•••• (4 अंक)" style="margin:0; font-weight:900; letter-spacing:0.28em; text-align:center;" />
+        </div>
+        <div style="flex:0.85;">
+          <button type="button" class="btn btn-primary btn-full btn-sm" style="min-height:42px;" onclick="saveUserFourDigitAppLock()">✔ 4-अंकीय लॉक सेव करें</button>
+        </div>
+      </div>
+      <div class="row" style="gap:7px; margin-bottom:6px;">
+        <button type="button" class="btn btn-outline btn-sm" id="appLockBioSetupBtn" onclick="toggleAppBiometricUnlock()">👆 बायोमैट्रिक (फिंगरप्रिंट/फेस) चालू करें</button>
+        <button type="button" class="btn btn-soft btn-sm" id="appLockNowBtn" onclick="lockAppManuallyNow()">🔒 अभी लॉक करें</button>
+      </div>
+      <button type="button" class="btn btn-soft btn-full btn-sm" id="appLockDisableBtn" style="display:none; color:var(--danger); border-color:var(--err-border);" onclick="disableUserAppLock()">🔓 ऐप लॉक बंद करें</button>
     </div>
       <!-- Chamber Profile, UPI ID, Reminder Sound & Backup -->
     <div class="card principal-only" id="principalProfileCard">
@@ -2167,7 +2222,7 @@
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v99.0 Legal Chambers Pro</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v100.0 Legal Chambers Pro</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -2520,7 +2575,7 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v99</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v100</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -2529,7 +2584,7 @@
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Sovereign Legal AI v99: Active</span>
+      <span id="aiBrainBadge">⚡ Sovereign Legal AI v100: Active</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -2549,7 +2604,7 @@
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendFromSheet();}"></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn" onclick="sendFromSheet()">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v99 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v100 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
     </div>
   </div>
 </div>
@@ -3160,6 +3215,21 @@
         <button type="button" class="chip" onclick="applyAssocPreset('none')">सब हटाएँ (Blank)</button>
       </div>
       <div id="assocPermsCheckboxesArea"></div>
+    </div>
+
+        <div id="aeTempPermBoostBox" style="margin:8px 0 10px; padding:10px 11px; border-radius:13px; background:var(--surface-soft); border:1.3px solid var(--border-strong);">
+      <label style="margin-top:0; color:var(--primary); font-weight:900;">⏱️ बढ़ाए गए नए अधिकारों की समय-सीमा (Timed Permission Boost):</label>
+      <div style="font-size:0.73rem; color:var(--muted); margin-bottom:6px;">यदि आप ऊपर कोई अतिरिक्त अधिकार केवल सीमित समय के लिए दे रहे हैं, तो अवधि चुनें — समय पूरा होते ही वे बढ़ाए गए अधिकार अपने आप बंद हो जाएँगे।</div>
+      <div class="temp-perm-bar" id="aeTempPermChips">
+        <button type="button" class="temp-perm-chip active" data-mins="0" onclick="selectAssocTempBoostMins(0)">♾️ स्थायी</button>
+        <button type="button" class="temp-perm-chip" data-mins="10" onclick="selectAssocTempBoostMins(10)">⏱️ 10 मिनट</button>
+        <button type="button" class="temp-perm-chip" data-mins="20" onclick="selectAssocTempBoostMins(20)">⏱️ 20 मिनट</button>
+        <button type="button" class="temp-perm-chip" data-mins="30" onclick="selectAssocTempBoostMins(30)">⏱️ 30 मिनट</button>
+        <button type="button" class="temp-perm-chip" data-mins="60" onclick="selectAssocTempBoostMins(60)">⏱️ 1 घंटा</button>
+        <button type="button" class="temp-perm-chip" data-mins="120" onclick="selectAssocTempBoostMins(120)">⏱️ 2 घंटे</button>
+        <button type="button" class="temp-perm-chip" data-mins="240" onclick="selectAssocTempBoostMins(240)">⏱️ 4 घंटे</button>
+      </div>
+      <div id="aeTempPermActiveNote" style="font-size:0.74rem; font-weight:800; color:#B45309;"></div>
     </div>
 
     <label style="margin-top:6px;">लाइसेंस अवधि चुनें (Trial / Unlimited Validity):</label>
@@ -5139,7 +5209,7 @@
     <div id="luh-pane-updates" class="master-owner-only" style="display:none;">
       <div class="calc-step-box is-valid">
         <div class="calc-step-hdr">
-          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v99.0 Legal Chambers Pro</b></span>
+          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v100.0 Legal Chambers Pro</b></span>
           <span class="pill-tag saved" id="luhSyncBadge">सिंक तैयार</span>
         </div>
         <div style="font-size:0.80rem; color:var(--muted); margin-bottom:9px; line-height:1.5;">
@@ -5572,7 +5642,7 @@
     <div class="card-head" style="margin-bottom:8px;">
       <div>
         <h2 style="font-size:1.04rem; margin-bottom:2px;">⚡ ऑनलाइन लाइव अपडेट केंद्र (1-Click Sync)</h2>
-        <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">वर्तमान इंजन: <b style="color:var(--primary);">v99.0 Legal Chambers Pro</b> • 100% डेटा सुरक्षित</div>
+        <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">वर्तमान इंजन: <b style="color:var(--primary);">v100.0 Legal Chambers Pro</b> • 100% डेटा सुरक्षित</div>
       </div>
       <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('onlineMasterUpdateModal')">✕</button>
     </div>
@@ -5591,6 +5661,6 @@
   </div>
 </div>
 
-<script src="app.js?v=99"></script>
+<script src="app.js?v=100"></script>
 </body>
 </html>
