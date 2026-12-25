@@ -1074,6 +1074,55 @@
     --fx-c1: #6EE7B7; --fx-c2: #5EEAD4; --fx-glow: rgba(110, 231, 183, 0.34);
   }
 
+
+  /* ===== v106.0 BIGGER 64px UPRIGHT BREATHING CLIENT LOGO + NEXT-GEN AMBIENT MOTION ===== */
+  .brand-crest {
+    width: 64px !important;
+    height: 64px !important;
+    min-width: 64px !important;
+    padding: 3px !important;
+    background: linear-gradient(145deg, rgba(255,255,255,0.95) 0%, var(--primary) 52%, var(--fx-c2, var(--primary)) 100%) !important;
+    box-shadow: 0 8px 22px rgba(15,23,42,0.22), 0 0 0 2px var(--primary-soft) !important;
+  }
+  .command-center::after,
+  .firm-web-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.22) 50%, transparent 80%);
+    transform: translate3d(-150%, 0, 0);
+    animation: cliCardSheen 6.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes cliCardSheen {
+    0%, 58% { transform: translate3d(-150%, 0, 0); opacity: 0; }
+    72% { opacity: 1; }
+    100% { transform: translate3d(280%, 0, 0); opacity: 0; }
+  }
+  .v106-cli-fg-orb {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 38;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.90) 0%, var(--fx-c1, #60A5FA) 48%, transparent 74%);
+    box-shadow: 0 0 18px var(--fx-glow, rgba(59,130,246,0.45));
+    will-change: transform, opacity;
+  }
+  .v106-cli-fg-orb.o1 { width: 16px; height: 16px; left: 6%; top: 18%; animation: cliFgDriftA 9.5s ease-in-out infinite; }
+  .v106-cli-fg-orb.o2 { width: 11px; height: 11px; right: 7%; top: 34%; animation: cliFgDriftB 11.5s ease-in-out infinite; }
+  .v106-cli-fg-orb.o3 { width: 18px; height: 18px; left: 10%; bottom: 24%; animation: cliFgDriftB 12.5s ease-in-out infinite -4s; }
+  .v106-cli-fg-orb.o4 { width: 12px; height: 12px; right: 9%; bottom: 30%; animation: cliFgDriftA 10.5s ease-in-out infinite -3s; }
+  @keyframes cliFgDriftA {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(0.85); opacity: 0.32; }
+    50%      { transform: translate3d(22px, -36px, 0) scale(1.28); opacity: 0.82; }
+  }
+  @keyframes cliFgDriftB {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(0.90); opacity: 0.28; }
+    50%      { transform: translate3d(-24px, 32px, 0) scale(1.24); opacity: 0.78; }
+  }
+  html.cli-scrolling .v106-cli-fg-orb { animation-play-state: paused !important; }
+
 </style>
 </head>
 <body>
@@ -1098,6 +1147,7 @@
 </div>
 
 <!-- ANIMATED JUDICIAL EMBLEM WATERMARKS (GAVEL + SCALES + OFFICIAL SEAL) -->
+<span class="v106-cli-fg-orb o1 no-print" aria-hidden="true"></span><span class="v106-cli-fg-orb o2 no-print" aria-hidden="true"></span><span class="v106-cli-fg-orb o3 no-print" aria-hidden="true"></span><span class="v106-cli-fg-orb o4 no-print" aria-hidden="true"></span>
 <div class="cli-jud-bg no-print" aria-hidden="true">
   <svg class="jud-gavel-wrap" viewBox="0 0 120 120" fill="none">
     <rect x="46" y="18" width="44" height="22" rx="6" transform="rotate(38 68 29)" stroke="currentColor" stroke-width="3" fill="currentColor" fill-opacity="0.16"/>
@@ -1571,7 +1621,7 @@ function isStandaloneMode() {
   return Boolean(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true);
 }
 
-const RUNNING_PORTAL_VERSION = 105;
+const RUNNING_PORTAL_VERSION = 106;
 let _cSwReloaded = false;
 async function checkForSilentAppUpdate(isResume = false) {
   if (_cSwReloaded || !navigator.onLine) return;
@@ -2929,7 +2979,8 @@ function renderClientPortal() {
   if (!d) return;
   applySyncedClientFont(d.fontFamily || (portalRoot && portalRoot.fontFamily) || 'rozha_imperial');
   // v104 ADVOCATE-CONTROLLED LIVE CLIENT PORTAL THEME SYNC!
-  const advPushedTheme = (portalRoot && portalRoot.portalTheme) || d.portalTheme || '';
+  const qsCth = new URLSearchParams(location.search).get('cth') || '';
+  const advPushedTheme = (qsCth && CLI_THEMES[qsCth]) ? qsCth : ((portalRoot && portalRoot.portalTheme) || d.portalTheme || '');
   if (advPushedTheme && CLI_THEMES[advPushedTheme]) {
     let lastAppliedAdvTh = '';
     try { lastAppliedAdvTh = localStorage.getItem('asr_cli_adv_pushed_theme') || ''; } catch (e) {}
@@ -3595,7 +3646,7 @@ function downloadClientSlipPng() {
         const uStr = cloudParams.user ? `&u=${encodeURIComponent(cloudParams.user)}` : '';
         const cStr = cloudParams.channelId ? `&c=${encodeURIComponent(cloudParams.channelId)}` : '';
         const kStr = cloudParams.encKey ? `#k=${encodeURIComponent(cloudParams.encKey)}` : '';
-        history.replaceState({}, '', `client.html?v=105&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
+        history.replaceState({}, '', `client.html?v=106&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
       } catch (e) {}
       await fetchLiveCloudCase(false);
       connectRealTimePushStream();

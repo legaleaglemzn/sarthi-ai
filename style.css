@@ -12624,3 +12624,284 @@ html.asr-scrolling .v105-luxe-layer * {
   border-color: var(--ok);
   color: var(--ok-text);
 }
+
+
+/* ==========================================================================
+   v106.0 +30% COMMANDING 110px HERO SEAL + ZERO-LAG 3-TAB CLIENT PORTAL MODAL
+   + NEXT-GEN VISIBLE 60FPS FOREGROUND & MICRO-INTERACTION ANIMATION ENGINE
+   ========================================================================== */
+
+/* 1. +30% BIGGER COMMANDING HEADER LOGO (110px MOBILE • 116px LAPTOP!) + ZERO LEFT-EDGE CLIP! */
+header .brand {
+  gap: 14px !important;
+  align-items: center !important;
+  padding: 4px 0 6px !important;
+}
+header .brand img {
+  width: 110px !important;
+  height: 110px !important;
+  min-width: 110px !important;
+  min-height: 110px !important;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 50% !important;
+  padding: 4px !important;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.98) 0%, var(--primary) 50%, var(--primary-2, var(--primary)) 100%) !important;
+  box-shadow:
+    0 12px 30px rgba(15, 23, 42, 0.30),
+    0 0 0 3px var(--primary-soft) !important;
+  animation: v106HeroSealBreath 3.0s ease-in-out infinite !important;
+}
+@media (min-width: 960px) {
+  header .brand img {
+    width: 116px !important;
+    height: 116px !important;
+    min-width: 116px !important;
+    min-height: 116px !important;
+  }
+}
+@keyframes v106HeroSealBreath {
+  0%, 100% {
+    transform: scale(0.97);
+    box-shadow:
+      0 0 0 0 var(--fx-glow, rgba(16, 185, 129, 0.58)),
+      0 10px 26px rgba(15, 23, 42, 0.28);
+  }
+  50% {
+    transform: scale(1.07);
+    box-shadow:
+      0 0 0 13px rgba(16, 185, 129, 0),
+      0 14px 34px var(--fx-glow, rgba(16, 185, 129, 0.65));
+  }
+}
+/* Fix 75470.jpg left-edge clipping of "⚡ अपडेट" pill on mobile! */
+.head-right {
+  justify-content: flex-start !important;
+  padding: 7px 2px 3px !important;
+  scroll-padding-left: 4px !important;
+}
+
+/* 2. ULTRA-COMPACT, INSTANT-PAINT 3-TAB CLIENT PORTAL MODAL (#clientShareModal) */
+.v106-csm-box {
+  display: flex !important;
+  flex-direction: column !important;
+  max-height: 88vh !important;
+  padding: 15px 14px 12px !important;
+  overflow: hidden !important;
+}
+.v106-csm-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  padding: 4px;
+  border-radius: 13px;
+  background: var(--surface-soft);
+  border: 1.3px solid var(--border-strong);
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+.v106-csm-tab {
+  border: none;
+  border-radius: 10px;
+  padding: 8px 4px;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.v106-csm-tab.active {
+  background: var(--primary-grad);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px var(--fx-glow, rgba(37, 99, 235, 0.30));
+}
+.v106-csm-scroll-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 2px 1px 6px;
+}
+.v106-csm-pane {
+  display: none;
+}
+.v106-csm-pane.active {
+  display: block;
+}
+.v106-mode-pills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.v106-mode-pill {
+  border: 1.3px solid var(--border-strong);
+  border-radius: 11px;
+  padding: 8px 6px;
+  background: var(--surface-solid);
+  color: var(--text-strong);
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: center;
+}
+.v106-mode-pill.active {
+  background: var(--primary-grad);
+  color: #FFFFFF;
+  border-color: transparent;
+  box-shadow: 0 4px 12px var(--fx-glow, rgba(37, 99, 235, 0.28));
+}
+.v106-csm-footer {
+  flex-shrink: 0;
+  padding-top: 9px;
+  margin-top: 6px;
+  border-top: 1.3px solid var(--border-strong);
+}
+
+/* 3. NEXT-GEN VISIBLE FOREGROUND & UI MICRO-ANIMATIONS (ALL 8 THEMES • ALL ROLES • 60FPS GPU!) */
+/* Always render rich foreground prisms, flowing ribbon, sparks & periodic meteors ABOVE cards (click-through!) */
+.v80-fg-veil {
+  display: block !important;
+  opacity: 1 !important;
+  z-index: 42 !important;
+  pointer-events: none !important;
+}
+.v106-fg-ribbon {
+  position: absolute;
+  top: -8%;
+  left: -35%;
+  width: 170%;
+  height: 150px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent 10%, var(--fx-glow, rgba(59, 130, 246, 0.26)) 45%, rgba(255, 255, 255, 0.22) 55%, transparent 90%);
+  transform-origin: center;
+  will-change: transform, opacity;
+  animation: v106FgRibbonSweep 9.5s ease-in-out infinite;
+}
+@keyframes v106FgRibbonSweep {
+  0%, 100% { transform: translate3d(-12%, 4vh, 0) rotate(-9deg) scaleX(0.95); opacity: 0.35; }
+  50%      { transform: translate3d(12%, 34vh, 0) rotate(7deg) scaleX(1.12); opacity: 0.68; }
+}
+
+/* Faceted Floating Crystal Prisms (Theme-adaptive translucent glass diamonds!) */
+.v106-fg-prism {
+  position: absolute;
+  border-radius: 26% 74% 38% 62% / 58% 36% 64% 42%;
+  border: 1.6px solid var(--fx-c1, #60A5FA);
+  background: radial-gradient(circle at 28% 28%, rgba(255, 255, 255, 0.72) 0%, var(--fx-glow, rgba(59, 130, 246, 0.34)) 55%, transparent 82%);
+  box-shadow: 0 0 22px var(--fx-glow, rgba(59, 130, 246, 0.42)), inset 0 1px 4px rgba(255, 255, 255, 0.75);
+  will-change: transform, opacity;
+}
+.v106-fg-prism.pr-a {
+  width: 26px; height: 26px; left: 5%; top: 22%;
+  animation: v106PrismFloatA 10.5s ease-in-out infinite;
+}
+.v106-fg-prism.pr-b {
+  width: 20px; height: 20px; right: 5%; top: 44%;
+  animation: v106PrismFloatB 12.2s ease-in-out infinite -3s;
+}
+.v106-fg-prism.pr-c {
+  width: 24px; height: 24px; left: 12%; bottom: 22%;
+  animation: v106PrismFloatA 13.8s ease-in-out infinite -6s;
+}
+@keyframes v106PrismFloatA {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(0.86); opacity: 0.42; }
+  50%      { transform: translate3d(28px, -46px, 0) rotate(135deg) scale(1.22); opacity: 0.88; }
+}
+@keyframes v106PrismFloatB {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(25deg) scale(0.88); opacity: 0.40; }
+  50%      { transform: translate3d(-26px, 42px, 0) rotate(-120deg) scale(1.18); opacity: 0.85; }
+}
+
+/* Rising Radiant Lumina Sparks (Clearly visible drifting upward across every screen!) */
+.v106-fg-spark {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFFFFF 0%, var(--fx-c1, #60A5FA) 55%, transparent 100%);
+  box-shadow: 0 0 14px 2px var(--fx-glow, rgba(59, 130, 246, 0.65));
+  will-change: transform, opacity;
+  animation: v106SparkRise 9s linear infinite;
+}
+.v106-fg-spark.sp-1 { left: 9%;  animation-duration: 8.5s; animation-delay: -1s; }
+.v106-fg-spark.sp-2 { left: 26%; animation-duration: 10.2s; animation-delay: -4s; width: 10px; height: 10px; }
+.v106-fg-spark.sp-3 { left: 48%; animation-duration: 9.4s; animation-delay: -7s; }
+.v106-fg-spark.sp-4 { left: 68%; animation-duration: 11.1s; animation-delay: -2.5s; width: 9px; height: 9px; }
+.v106-fg-spark.sp-5 { left: 84%; animation-duration: 8.8s; animation-delay: -5.5s; }
+.v106-fg-spark.sp-6 { left: 93%; animation-duration: 10.6s; animation-delay: -8s; width: 7px; height: 7px; }
+@keyframes v106SparkRise {
+  0%   { transform: translate3d(0, 102vh, 0) scale(0.5); opacity: 0; }
+  12%  { opacity: 0.90; }
+  50%  { transform: translate3d(22px, 50vh, 0) scale(1.22); opacity: 0.82; }
+  88%  { opacity: 0.72; }
+  100% { transform: translate3d(-16px, -6vh, 0) scale(0.6); opacity: 0; }
+}
+
+/* Periodic Sleek Diagonal Shooting Light Trails */
+.v106-fg-meteor {
+  position: absolute;
+  width: 130px;
+  height: 2.2px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #FFFFFF 0%, var(--fx-c1, #60A5FA) 35%, transparent 100%);
+  box-shadow: 0 0 12px var(--fx-glow, rgba(59, 130, 246, 0.75));
+  will-change: transform, opacity;
+  opacity: 0;
+}
+.v106-fg-meteor.m1 {
+  top: 8%;
+  animation: v106MeteorPass 8.5s ease-out infinite 1.2s;
+}
+.v106-fg-meteor.m2 {
+  top: 32%;
+  animation: v106MeteorPass 11.5s ease-out infinite 5.8s;
+}
+@keyframes v106MeteorPass {
+  0%   { transform: translate3d(110vw, -6vh, 0) rotate(-28deg); opacity: 0; }
+  5%   { opacity: 0.95; }
+  19%  { transform: translate3d(-25vw, 52vh, 0) rotate(-28deg); opacity: 0; }
+  100% { transform: translate3d(-25vw, 52vh, 0) rotate(-28deg); opacity: 0; }
+}
+
+/* Modern Interactive UI Micro-Animations: Prismatic Cockpit Sheen & Spring Nav Pop */
+.v74-hero-cockpit {
+  position: relative;
+  overflow: hidden !important;
+}
+.v74-hero-cockpit::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 48%;
+  background: linear-gradient(108deg, transparent 20%, rgba(255, 255, 255, 0.22) 50%, transparent 80%);
+  transform: translate3d(-160%, 0, 0);
+  animation: v106CockpitSheen 6.2s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes v106CockpitSheen {
+  0%, 56% { transform: translate3d(-160%, 0, 0); opacity: 0; }
+  70%     { opacity: 1; }
+  100%    { transform: translate3d(280%, 0, 0); opacity: 0; }
+}
+nav button.active .ico-svg {
+  animation: v106NavIconPop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes v106NavIconPop {
+  0%   { transform: scale(0.80) translateY(2px); }
+  60%  { transform: scale(1.18) translateY(-2px); }
+  100% { transform: scale(1.06) translateY(-1px); }
+}
+.tab-panel.active > .card,
+.tab-panel.active > .v74-hero-cockpit {
+  animation: v106CardRiseIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes v106CardRiseIn {
+  0%   { opacity: 0.45; transform: translate3d(0, 10px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+html.asr-scrolling .v80-fg-veil * {
+  animation-play-state: paused !important;
+}
