@@ -897,6 +897,57 @@
   .cmig-steps ol { margin: 5px 0 0; padding-left: 18px; }
   .cmig-steps li { margin-bottom: 5px; }
 
+
+  /* ===== v101 8K 3D EMBOSSED EXECUTIVE CLIENT PORTAL DECORATION + BREATHING ACCENTS ===== */
+  html, body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  @keyframes cVipBreath {
+    0%, 100% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.34), 0 8px 20px rgba(15, 23, 42, 0.16);
+    }
+    50% {
+      transform: scale(1.035);
+      box-shadow: 0 0 0 8px rgba(37, 99, 235, 0), 0 12px 28px rgba(37, 99, 235, 0.28);
+    }
+  }
+  @keyframes cLiveDotBreath {
+    0%, 100% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+    50% { transform: scale(1.18); opacity: 0.92; box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+  }
+  .card, .hero-card, .case-card, .stat-card, .c-card {
+    border-radius: 20px !important;
+    border-width: 1.5px !important;
+    box-shadow:
+      0 14px 34px rgba(15, 23, 42, 0.14),
+      0 3px 8px rgba(15, 23, 42, 0.08),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.52),
+      inset 0 -1.5px 0 rgba(15, 23, 42, 0.08) !important;
+  }
+  .btn, button.primary, .c-btn {
+    border-radius: 13px !important;
+    box-shadow:
+      0 5px 14px rgba(15, 23, 42, 0.16),
+      inset 0 1.2px 0 rgba(255, 255, 255, 0.34),
+      inset 0 -1.5px 0 rgba(0, 0, 0, 0.18) !important;
+  }
+  .cmig-seal, .brand-logo, .adv-avatar, header img {
+    animation: cVipBreath 3.8s ease-in-out infinite !important;
+  }
+  .sync-dot, .live-dot, #cSyncDot {
+    animation: cLiveDotBreath 2.4s ease-in-out infinite !important;
+  }
+  .next-date-hero, .date-pill-hero, .hearing-date-box {
+    border-radius: 16px !important;
+    box-shadow:
+      0 8px 22px rgba(15, 23, 42, 0.14),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.45) !important;
+    animation: cVipBreath 4.2s ease-in-out infinite !important;
+  }
+
 </style>
 </head>
 <body>
@@ -1376,7 +1427,7 @@ function isStandaloneMode() {
   return Boolean(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true);
 }
 
-const RUNNING_PORTAL_VERSION = 100;
+const RUNNING_PORTAL_VERSION = 101;
 let _cSwReloaded = false;
 async function checkForSilentAppUpdate(isResume = false) {
   if (_cSwReloaded || !navigator.onLine) return;
@@ -3288,7 +3339,7 @@ function downloadClientSlipPng() {
         const uStr = cloudParams.user ? `&u=${encodeURIComponent(cloudParams.user)}` : '';
         const cStr = cloudParams.channelId ? `&c=${encodeURIComponent(cloudParams.channelId)}` : '';
         const kStr = cloudParams.encKey ? `#k=${encodeURIComponent(cloudParams.encKey)}` : '';
-        history.replaceState({}, '', `client.html?v=100&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
+        history.replaceState({}, '', `client.html?v=101&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
       } catch (e) {}
       await fetchLiveCloudCase(false);
       connectRealTimePushStream();

@@ -60,7 +60,7 @@
   }
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=100" />
+<link rel="stylesheet" href="style.css?v=101" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -370,16 +370,7 @@
 
     <div id="home-view-dashboard">
       <div id="assocDashRestrNote" class="assoc-restricted-box" style="display:none;">होम डैशबोर्ड देखने की अनुमति अभी बंद है। नीचे दिए गए अनुमत टैब का उपयोग करें।</div>
-      <div id="masterZeroCaseRescueBanner" class="alert-box alert-green no-print" style="display:none; padding:13px 14px; margin-bottom:11px; border-width:1.8px;">
-        <div style="font-weight:900; font-size:0.95rem; margin-bottom:4px; color:var(--text-strong);">🛡️ आपका चैंबर डेटा सुरक्षित है — 1 क्लिक में वापस लाएँ</div>
-        <div style="font-size:0.79rem; color:var(--text); line-height:1.45; margin-bottom:10px;">
-          इस फोन में अभी 0 मुकदमे दिख रहे हैं। नीचे बटन दबाते ही ऐप अपने आप <b>फोन वॉल्ट व ASR क्लाउड सर्वर</b> से आपके सारे केस, फीस व सहयोगी वापस ले आएगा।
-        </div>
-        <div class="row" style="gap:7px;">
-          <button type="button" class="btn btn-primary btn-sm" style="background:linear-gradient(135deg,#047857,#0F766E); min-height:42px; font-weight:900;" onclick="runOneTapMasterAutoRecovery(false)">🔄 1-क्लिक में मेरा डेटा वापस लाएँ</button>
-          <button type="button" class="btn btn-soft btn-sm" style="min-height:42px;" onclick="document.getElementById('importFile')?.click()">📂 बैकअप फ़ाइल चुनें</button>
-        </div>
-      </div>
+
 
       <!-- v96 EXPRESSIVE 6-TILE EXECUTIVE BENTO GRID (MAIN BUTTONS FRONT & CENTER!) -->
       <div class="quick-grid no-print">
@@ -964,13 +955,13 @@
     <div class="card" id="legalCalcHubCard" data-perm-any="mod_calc_ni138,mod_calc_upland,mod_calc_mact,mod_calc_maint144,mod_family_court" style="margin-top:0;">
       <div class="card-head" style="margin-bottom:8px;">
         <div>
-          <h2 style="margin-bottom:2px;">⚖️ सुप्रीम विधिक गणना व समाधान इंजन (Supreme Court Grade)</h2>
-          <div style="font-size:0.77rem; color:var(--muted); font-weight:700;">केवल कैलकुलेटर नहीं — हर चरण पर विधिक जाँच, ऑटो-पॉज़, कानून का (!) हवाला और व्यावहारिक कानूनी समाधान</div>
+          <h2 style="margin-bottom:2px;">⚖️ विधिक गणना एवं वाद-पत्र केंद्र (Legal Calculators &amp; Drafting)</h2>
+          <div style="font-size:0.77rem; color:var(--muted); font-weight:700;">नीचे जिस मॉड्यूल पर टैप करेंगे, केवल वही खुलेगा — हर चरण पर वैधानिक जाँच व प्रमाणित (!) संदर्भ सहित</div>
         </div>
       </div>
 
       <div class="calc-hub-tabs" id="legalCalcHubTabs">
-        <button type="button" class="calc-hub-btn active" data-calc="ni138" data-perm="mod_calc_ni138" onclick="switchLegalCalcTab('ni138')">⚖️ 138 NI Act<br><small>चेक बाउंस</small></button>
+        <button type="button" class="calc-hub-btn" data-calc="ni138" data-perm="mod_calc_ni138" onclick="switchLegalCalcTab('ni138')">⚖️ 138 NI Act<br><small>चेक बाउंस</small></button>
         <button type="button" class="calc-hub-btn" data-calc="upland" data-perm="mod_calc_upland" onclick="switchLegalCalcTab('upland')">🌾 यूपी रकबा<br><small>व ₹5000 स्टाम्प</small></button>
         <button type="button" class="calc-hub-btn" data-calc="mact" data-perm="mod_calc_mact" onclick="switchLegalCalcTab('mact')">🚗 MACT क्लेम<br><small>SC मुआवज़ा</small></button>
         <button type="button" class="calc-hub-btn" data-calc="maint144" data-perm="mod_calc_maint144" onclick="switchLegalCalcTab('maint144')">💰 144 / 125<br><small>भरण-पोषण</small></button>
@@ -978,8 +969,13 @@
         <button type="button" class="calc-hub-btn" data-calc="general" onclick="switchLegalCalcTab('general')">📅 परिसीमा<br><small>आयु / ब्याज</small></button>
       </div>
 
+      <div id="calcHubClosedHint" class="calc-hub-closed-hint">👆 ऊपर किसी भी विधिक कैलकुलेटर या वाद-पत्र स्टूडियो पर टैप करके खोलें</div>
+      <div id="calcPaneCloseStrip" class="calc-pane-close-strip" style="display:none;">
+        <span id="calcPaneActiveLabel">⚖️ चयनित विधिक मॉड्यूल</span>
+        <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 10px; font-size:0.73rem;" onclick="closeLegalCalcTab()">✕ बंद करें</button>
+      </div>
       <!-- ==================== PANE 1: SECTION 138 NI ACT STAGE-GATED LEGAL DECISION & SOLUTION ENGINE ==================== -->
-      <div class="calc-sub-pane active" id="calc-pane-ni138">
+      <div class="calc-sub-pane" id="calc-pane-ni138">
         <div class="calc-section-card">
           <div class="calc-section-hdr">
             <b style="color:var(--primary); font-size:0.93rem;">⚖️ धारा 138 NI Act — चरणबद्ध विधिक जाँच व समाधान</b>
@@ -1951,10 +1947,11 @@
         <div class="alert-box alert-blue" id="mainCalCourtNote" style="font-size:0.79rem; padding:9px 11px;">
           <b>नोट (मुज़फ्फरनगर सत्र न्यायालय):</b> सभी रविवार, द्वितीय शनिवार (2nd Saturday), उ.प्र. अधीनस्थ न्यायालय राजपत्रित अवकाश एवं जून माह का दीवानी ग्रीष्मावकाश (फौजदारी न्यायालय खुले) शामिल हैं। जनपद न्यायाधीश, मुज़फ्फरनगर द्वारा घोषित 5 स्थानीय अवकाश (जैसे काँवड़ शिवरात्रि / मेला / विशेष पर्व) ऊपर <b>"+ स्थानीय अवकाश"</b> से जोड़ें व अंतिम पुष्टि जिला न्यायालय के नोटिस बोर्ड से अवश्य करें।
         </div>
-        <div class="row" style="align-items:center; margin-bottom:8px;">
-          <button class="btn btn-soft btn-sm" style="flex:0;" onclick="changeCalMonth(-1)">◀</button>
-          <select id="calMonthSelect" style="margin:0; text-align:center; font-weight:800;" onchange="render2027Calendar()"></select>
-          <button class="btn btn-soft btn-sm" style="flex:0;" onclick="changeCalMonth(1)">▶</button>
+        <div class="row" style="align-items:center; margin-bottom:8px; gap:6px;">
+          <button type="button" class="btn btn-soft btn-sm" style="flex:0; min-width:38px;" onclick="changeCalMonth(-1)">◀</button>
+          <select id="calMonthSelect" style="margin:0; text-align:center; font-weight:800; flex:1;" onchange="render2027Calendar()"></select>
+          <button type="button" class="btn btn-soft btn-sm" style="flex:0; min-width:38px;" onclick="changeCalMonth(1)">▶</button>
+          <button type="button" class="btn btn-primary btn-sm" style="flex:0; white-space:nowrap; padding:0 10px;" onclick="jumpMainCalendarToToday()">🟢 आज</button>
         </div>
         <div class="cal-grid" id="cal2027Grid"></div>
         <div id="calSelectedDayInfo" style="margin-top:14px;"></div>
@@ -2090,6 +2087,16 @@
         </div>
 
         <div id="backupStatusBox" class="alert-box alert-blue" style="padding:10px 12px; font-size:0.81rem; margin-bottom:10px;"></div>
+        <div id="masterZeroCaseRescueBanner" class="alert-box alert-green master-owner-only no-print" style="display:none; padding:12px 13px; margin-bottom:10px; border-width:1.6px;">
+          <div style="font-weight:900; font-size:0.92rem; margin-bottom:4px; color:var(--text-strong);">🛡️ क्लाउड वॉल्ट से 1-क्लिक डेटा रिकवरी</div>
+          <div style="font-size:0.78rem; color:var(--text); line-height:1.42; margin-bottom:9px;">
+            यदि किसी नए या रिसेट फोन पर डेटा खाली दिखे, तो नीचे बटन दबाकर <b>फोन वॉल्ट व ASR क्लाउड सर्वर</b> से सारे केस, फीस व सहयोगी तुरंत वापस लाएँ।
+          </div>
+          <div class="row" style="gap:7px;">
+            <button type="button" class="btn btn-primary btn-sm" style="background:linear-gradient(135deg,#047857,#0F766E); min-height:40px; font-weight:900;" onclick="runOneTapMasterAutoRecovery(false)">🔄 1-क्लिक में डेटा वापस लाएँ</button>
+            <button type="button" class="btn btn-soft btn-sm" style="min-height:40px;" onclick="document.getElementById('importFile')?.click()">📂 बैकअप फ़ाइल चुनें</button>
+          </div>
+        </div>
 
         <!-- COLOR-CODED 3D EMBOSSED 6-ACTION BACKUP HUB (ZERO CONFUSION!) -->
         <div class="bk-hub-grid">
@@ -2222,7 +2229,7 @@
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v100.0 Legal Chambers Pro</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v101.0 Legal Chambers Pro</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -2575,7 +2582,7 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v100</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v101</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -2584,7 +2591,7 @@
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Sovereign Legal AI v100: Active</span>
+      <span id="aiBrainBadge">⚡ Sovereign Legal AI v101: Active</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -2604,7 +2611,7 @@
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendFromSheet();}"></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn" onclick="sendFromSheet()">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v100 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v101 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
     </div>
   </div>
 </div>
@@ -3223,6 +3230,7 @@
       <div class="temp-perm-bar" id="aeTempPermChips">
         <button type="button" class="temp-perm-chip active" data-mins="0" onclick="selectAssocTempBoostMins(0)">♾️ स्थायी</button>
         <button type="button" class="temp-perm-chip" data-mins="10" onclick="selectAssocTempBoostMins(10)">⏱️ 10 मिनट</button>
+        <button type="button" class="temp-perm-chip" data-mins="15" onclick="selectAssocTempBoostMins(15)">⏱️ 15 मिनट</button>
         <button type="button" class="temp-perm-chip" data-mins="20" onclick="selectAssocTempBoostMins(20)">⏱️ 20 मिनट</button>
         <button type="button" class="temp-perm-chip" data-mins="30" onclick="selectAssocTempBoostMins(30)">⏱️ 30 मिनट</button>
         <button type="button" class="temp-perm-chip" data-mins="60" onclick="selectAssocTempBoostMins(60)">⏱️ 1 घंटा</button>
@@ -5209,7 +5217,7 @@
     <div id="luh-pane-updates" class="master-owner-only" style="display:none;">
       <div class="calc-step-box is-valid">
         <div class="calc-step-hdr">
-          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v100.0 Legal Chambers Pro</b></span>
+          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v101.0 Legal Chambers Pro</b></span>
           <span class="pill-tag saved" id="luhSyncBadge">सिंक तैयार</span>
         </div>
         <div style="font-size:0.80rem; color:var(--muted); margin-bottom:9px; line-height:1.5;">
@@ -5642,7 +5650,7 @@
     <div class="card-head" style="margin-bottom:8px;">
       <div>
         <h2 style="font-size:1.04rem; margin-bottom:2px;">⚡ ऑनलाइन लाइव अपडेट केंद्र (1-Click Sync)</h2>
-        <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">वर्तमान इंजन: <b style="color:var(--primary);">v100.0 Legal Chambers Pro</b> • 100% डेटा सुरक्षित</div>
+        <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">वर्तमान इंजन: <b style="color:var(--primary);">v101.0 Legal Chambers Pro</b> • 100% डेटा सुरक्षित</div>
       </div>
       <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('onlineMasterUpdateModal')">✕</button>
     </div>
@@ -5661,6 +5669,6 @@
   </div>
 </div>
 
-<script src="app.js?v=100"></script>
+<script src="app.js?v=101"></script>
 </body>
 </html>

@@ -11006,3 +11006,371 @@ body.is-dark-theme .temp-perm-countdown-pill {
   color: #FCD34D;
   background: rgba(245, 158, 11, 0.22);
 }
+
+
+/* ==========================================================================
+   v101.0 SUPER-HD 8K 3D EMBOSSED EDITION — ZERO-GAP DESIGNER CASE REGISTER,
+   REAL VISIBLE BREATHING ACCENTS, GORGEOUS 3D CALENDARS & COLLAPSIBLE CALC HUB
+   ========================================================================== */
+
+/* 1. KILL THE 175px FOOTBALL-STADIUM VERTICAL GAP IN TABLE VIEW & CARD VIEW FOREVER! */
+.case-tbl-row .tbl-title-date-row,
+.intl-row-wrap .tbl-title-date-row {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  gap: 5px !important;
+  margin-bottom: 6px !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+.case-tbl-row .tbl-title-name,
+.intl-row-wrap .intl-title-line {
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  font-size: 1.00rem !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.012em !important;
+  line-height: 1.28 !important;
+  color: var(--text-strong) !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+body.is-dark-theme .case-tbl-row .tbl-title-name,
+body.is-dark-theme .intl-row-wrap .intl-title-line {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+@media (min-width: 960px) {
+  .case-tbl-row .tbl-title-date-row,
+  .intl-row-wrap .tbl-title-date-row {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+  }
+  .case-tbl-row .tbl-title-name,
+  .intl-row-wrap .intl-title-line {
+    flex: 1 1 auto !important;
+    width: auto !important;
+  }
+}
+
+/* 2. DESIGNER INTERNATIONAL LAW-FIRM CASE REGISTER (TABLE VIEW + CARD VIEW — ALL ROLES!) */
+.case-tbl-wrap {
+  border-radius: 20px !important;
+  border: 1.6px solid var(--border-strong) !important;
+  box-shadow:
+    0 14px 36px rgba(15, 23, 42, 0.14),
+    0 3px 10px rgba(15, 23, 42, 0.08),
+    inset 0 1.5px 0 var(--glass-inner) !important;
+  background: var(--surface-solid) !important;
+}
+.case-compact-table thead th {
+  background: linear-gradient(180deg, var(--surface-soft) 0%, var(--primary-soft) 100%) !important;
+  color: var(--primary) !important;
+  font-size: 0.72rem !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.05em !important;
+  padding: 10px 10px !important;
+  border-bottom: 1.8px solid var(--border-strong) !important;
+}
+.case-tbl-row td {
+  padding: 11px 8px 11px 7px !important;
+  border-bottom: 1.4px solid var(--border-strong) !important;
+  vertical-align: top !important;
+  transition: background 0.15s ease;
+}
+.case-tbl-row .tbl-sno {
+  width: 30px !important;
+  padding: 11px 2px 11px 6px !important;
+  text-align: center !important;
+  font-weight: 900 !important;
+  font-size: 0.76rem !important;
+  color: var(--primary) !important;
+}
+.case-tbl-row .tbl-act-cell {
+  width: 40px !important;
+  padding: 10px 6px 10px 2px !important;
+  vertical-align: top !important;
+}
+.case-tbl-row .tbl-meta-inline {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 4px 7px !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  line-height: 1.42 !important;
+  padding: 6px 9px !important;
+  border-radius: 11px !important;
+  background: var(--surface-soft) !important;
+  border: 1.2px solid var(--border-strong) !important;
+  box-shadow: inset 0 1px 0 var(--glass-inner) !important;
+  margin-bottom: 6px !important;
+}
+
+/* Sculpted 3D Embossed Designer Card View (.intl-row-wrap) */
+.intl-row-wrap {
+  border-radius: 20px !important;
+  margin-bottom: 11px !important;
+  border: 1.5px solid var(--border-strong) !important;
+  border-left-width: 5px !important;
+  box-shadow:
+    0 10px 26px rgba(15, 23, 42, 0.11),
+    0 2px 6px rgba(15, 23, 42, 0.06),
+    inset 0 1.5px 0 var(--glass-inner),
+    inset 0 -1.5px 0 rgba(15, 23, 42, 0.07) !important;
+  overflow: hidden !important;
+}
+body.is-dark-theme .intl-row-wrap {
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.44),
+    0 2px 8px rgba(0, 0, 0, 0.28),
+    inset 0 1.2px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1.5px 0 rgba(0, 0, 0, 0.42) !important;
+}
+.intl-row-head {
+  padding: 12px 11px !important;
+  gap: 8px !important;
+}
+.intl-row-meta-top {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 4px 6px !important;
+  padding: 5px 8px !important;
+  margin-bottom: 6px !important;
+  border-radius: 10px !important;
+  background: var(--surface-soft) !important;
+  border: 1px solid var(--border) !important;
+}
+.intl-quick-slip-btn {
+  border-radius: 11px !important;
+  box-shadow:
+    0 4px 10px rgba(15, 23, 42, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+}
+
+/* 3. TRUE 8K SUPER-HD 3D EMBOSSED VISUAL ARCHITECTURE (HEADER, CARDS, KPIS, NAV, CHIPS) */
+header {
+  border-bottom: 1.8px solid var(--border-strong) !important;
+  box-shadow:
+    0 10px 28px rgba(15, 23, 42, 0.12),
+    inset 0 1.5px 0 var(--glass-inner),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.08) !important;
+}
+body.is-dark-theme header {
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45) !important;
+}
+header .brand-title {
+  font-weight: 900 !important;
+  letter-spacing: -0.015em !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.30), 0 2px 6px rgba(15, 23, 42, 0.10);
+}
+body.is-dark-theme header .brand-title {
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+.kpi-box, .ca-kpi-card {
+  border-radius: 20px !important;
+  border: 1.6px solid var(--border-strong) !important;
+  box-shadow:
+    0 12px 28px rgba(15, 23, 42, 0.12),
+    0 2px 6px rgba(15, 23, 42, 0.07),
+    inset 0 1.8px 0 var(--glass-inner),
+    inset 0 -2px 0 rgba(15, 23, 42, 0.08) !important;
+}
+body.is-dark-theme .kpi-box,
+body.is-dark-theme .ca-kpi-card {
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.46),
+    inset 0 1.4px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.45) !important;
+}
+#home-view-dashboard > .quick-grid .q-tile {
+  border-width: 1.6px !important;
+  box-shadow:
+    0 10px 24px rgba(15, 23, 42, 0.12),
+    0 2px 5px rgba(15, 23, 42, 0.06),
+    inset 0 1.8px 0 var(--glass-inner),
+    inset 0 -2px 0 rgba(15, 23, 42, 0.08) !important;
+}
+.chip {
+  border-width: 1.4px !important;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08), inset 0 1px 0 var(--glass-inner) !important;
+}
+.chip.active-filter {
+  box-shadow: 0 5px 14px var(--fx-glow, rgba(37, 99, 235, 0.30)), inset 0 1.2px 0 rgba(255, 255, 255, 0.38) !important;
+}
+nav {
+  border-top: 1.6px solid var(--border-strong) !important;
+  box-shadow:
+    0 -10px 30px rgba(15, 23, 42, 0.14),
+    inset 0 1.5px 0 var(--glass-inner) !important;
+}
+nav button.active {
+  box-shadow:
+    0 4px 12px var(--fx-glow, rgba(37, 99, 235, 0.24)),
+    inset 0 1.2px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1.5px 0 rgba(15, 23, 42, 0.08) !important;
+}
+
+/* 4. REAL, CLEARLY VISIBLE YET TASTEFUL "BREATHING" ANIMATION (MATCHES ACTUAL DOM SELECTORS!) */
+@keyframes v101SealBreath {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 var(--fx-glow, rgba(59, 130, 246, 0.42)), 0 4px 12px rgba(15, 23, 42, 0.22);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 0 0 8px rgba(59, 130, 246, 0), 0 8px 22px var(--fx-glow, rgba(59, 130, 246, 0.48));
+  }
+}
+@keyframes v101AiPillBreath {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 var(--fx-glow, rgba(16, 185, 129, 0.48)), 0 4px 12px rgba(15, 23, 42, 0.22);
+  }
+  50% {
+    transform: scale(1.045);
+    box-shadow: 0 0 0 8px rgba(16, 185, 129, 0), 0 8px 20px var(--fx-glow, rgba(16, 185, 129, 0.52));
+  }
+}
+@keyframes v101UrgentBreath {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.52), 0 3px 10px rgba(185, 28, 28, 0.24);
+  }
+  50% {
+    transform: scale(1.028);
+    box-shadow: 0 0 0 8px rgba(239, 68, 68, 0), 0 5px 16px rgba(239, 68, 68, 0.36);
+  }
+}
+@keyframes v101TodayBreath {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.50), 0 3px 10px rgba(5, 150, 105, 0.22);
+  }
+  50% {
+    transform: scale(1.028);
+    box-shadow: 0 0 0 8px rgba(16, 185, 129, 0), 0 5px 16px rgba(16, 185, 129, 0.34);
+  }
+}
+@keyframes v101DotBreath {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+  50% { transform: scale(1.25); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+}
+
+header .brand img {
+  border-radius: 50% !important;
+  animation: v101SealBreath 3.6s ease-in-out infinite !important;
+}
+header .ai-launch-pill {
+  animation: v101AiPillBreath 3.4s ease-in-out infinite !important;
+}
+header .cloud-dot,
+.v80-live-dot {
+  animation: v101DotBreath 2.4s ease-in-out infinite !important;
+}
+.case-date-inline-badge.is-overdue {
+  animation: v101UrgentBreath 2.8s ease-in-out infinite !important;
+}
+.case-date-inline-badge.is-today {
+  animation: v101TodayBreath 3.1s ease-in-out infinite !important;
+}
+
+/* 5. GORGEOUS 3D EMBOSSED EXPRESSIVE CALENDARS (MUZAFFARNAGAR & ALLAHABAD HC) */
+#cal2027Grid,
+.vcal-grid {
+  gap: 5px !important;
+  padding: 6px !important;
+  border-radius: 16px !important;
+  background: var(--surface-soft) !important;
+  border: 1.4px solid var(--border-strong) !important;
+  box-shadow: inset 0 2px 8px rgba(15, 23, 42, 0.08) !important;
+}
+#cal2027Grid .cal-cell,
+.vcal-grid .vcal-cell {
+  border-radius: 12px !important;
+  border: 1.2px solid var(--border) !important;
+  background: var(--surface-solid) !important;
+  box-shadow:
+    0 3px 7px rgba(15, 23, 42, 0.07),
+    inset 0 1px 0 var(--glass-inner) !important;
+  font-weight: 800 !important;
+  transition: transform 0.12s ease, box-shadow 0.14s ease !important;
+}
+#cal2027Grid .cal-cell:active,
+.vcal-grid .vcal-cell:active {
+  transform: scale(0.93) !important;
+}
+#cal2027Grid .cal-cell.today-cell,
+.vcal-grid .vcal-cell.is-today {
+  border: 2px solid #10B981 !important;
+  background: linear-gradient(145deg, rgba(16, 185, 129, 0.22), var(--surface-solid)) !important;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.30) !important;
+}
+#cal2027Grid .cal-cell.selected-cell,
+.vcal-grid .vcal-cell.is-selected {
+  background: var(--primary-grad) !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+  box-shadow: 0 6px 16px var(--fx-glow, rgba(37, 99, 235, 0.36)), inset 0 1px 0 rgba(255, 255, 255, 0.40) !important;
+}
+#cal2027Grid .cal-cell.holiday,
+#cal2027Grid .cal-cell.sunday,
+.vcal-grid .vcal-cell.is-holiday {
+  background: linear-gradient(145deg, rgba(220, 38, 38, 0.14), var(--surface-solid)) !important;
+  border-color: rgba(220, 38, 38, 0.36) !important;
+}
+.vcal-court-bar {
+  padding: 4px !important;
+  border-radius: 14px !important;
+  background: var(--surface-soft) !important;
+  border: 1.3px solid var(--border-strong) !important;
+  box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.08) !important;
+}
+.vcal-court-btn {
+  border-radius: 10px !important;
+  padding: 8px 6px !important;
+  font-size: 0.77rem !important;
+  font-weight: 900 !important;
+  border: none !important;
+  background: transparent !important;
+}
+.vcal-court-btn.active {
+  background: var(--primary-grad) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 12px var(--fx-glow, rgba(37, 99, 235, 0.30)), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+}
+
+/* 6. COLLAPSIBLE LEGAL CALCULATOR HUB POLISH */
+.calc-hub-closed-hint {
+  text-align: center;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  border: 1.2px dashed var(--border-strong);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.calc-pane-close-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  margin: 6px 0 8px;
+  border-radius: 11px;
+  background: var(--primary-soft);
+  border: 1.2px solid var(--border-strong);
+  font-size: 0.77rem;
+  font-weight: 800;
+  color: var(--primary);
+}
