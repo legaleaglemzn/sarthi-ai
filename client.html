@@ -958,6 +958,75 @@
     animation: cVipBreath 4.2s ease-in-out infinite !important;
   }
 
+
+  /* ===== v104.0 8K DELICATE LUXURY CLIENT PORTAL + OFFICIAL WEBSITE EXECUTIVE STRIP ===== */
+  .firm-web-card {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 12px;
+    margin: 0 0 11px;
+    border-radius: 17px;
+    text-decoration: none;
+    background: linear-gradient(135deg, var(--card-solid) 0%, var(--primary-soft) 100%);
+    border: 1.3px solid var(--border-strong);
+    box-shadow:
+      0 8px 22px rgba(15, 23, 42, 0.10),
+      inset 0 1.2px 0 var(--glass-inner);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.15s ease, box-shadow 0.18s ease;
+  }
+  .firm-web-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 10%; right: 10%; height: 1.5px;
+    background: linear-gradient(90deg, transparent, var(--fx-c1, #60A5FA), transparent);
+    pointer-events: none;
+  }
+  .firm-web-card:active { transform: scale(0.98); }
+  .firm-web-orb {
+    width: 40px; height: 40px; border-radius: 13px; flex-shrink: 0;
+    background: var(--primary-grad);
+    color: #FFFFFF;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.15rem;
+    box-shadow: 0 5px 14px var(--fx-glow, rgba(37, 99, 235, 0.35)), inset 0 1px 0 rgba(255,255,255,0.42);
+    animation: cVipBreath 3.6s ease-in-out infinite;
+  }
+  .firm-web-meta { min-width: 0; flex: 1; }
+  .firm-web-kicker {
+    font-size: 0.62rem; font-weight: 900; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--primary); line-height: 1.15;
+  }
+  .firm-web-title {
+    font-family: var(--cli-head-font);
+    font-size: 0.89rem; font-weight: 900; color: var(--text-strong);
+    line-height: 1.22; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .firm-web-sub {
+    font-size: 0.70rem; font-weight: 700; color: var(--muted);
+    line-height: 1.25; margin-top: 1px;
+  }
+  .firm-web-cta {
+    flex-shrink: 0;
+    padding: 6px 11px;
+    border-radius: 99px;
+    background: var(--primary-grad);
+    color: #FFFFFF;
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: 0.01em;
+    box-shadow: 0 4px 12px var(--fx-glow, rgba(37, 99, 235, 0.30)), inset 0 1px 0 rgba(255,255,255,0.35);
+    white-space: nowrap;
+  }
+  .cli-sp-title, .cli-sp-sub {
+    width: 100%;
+    text-align: center !important;
+    padding: 0 22px !important;
+    box-sizing: border-box !important;
+  }
+
 </style>
 </head>
 <body>
@@ -1433,7 +1502,7 @@ function enforceClientMandatoryInstallGate() {
       <div class="royal-badge" style="margin-bottom:7px;">🔒 आधिकारिक सुरक्षित केस पोर्टल</div>
       <h2 style="margin:0 0 4px; font-family:var(--cli-head-font); font-size:1.18rem; color:var(--text-strong);">${esc(firmHi)}</h2>
       <div style="font-size:0.75rem; font-weight:800; color:var(--primary); margin-bottom:8px;">${esc(d.advName || 'मुख्य अधिवक्ता श्री अंकुर एस. राजवर्धन')}</div>
-      ${isAnkur ? `<img class="cmig-photo" src="adv-photo.jpg" alt="Advocate" onerror="this.style.display='none'" />` : ''}
+      ${(d.advPhoto || (portalRoot && portalRoot.advPhoto) || (isAnkur ? 'adv-photo.jpg' : '')) ? `<img class="cmig-photo" src="${esc(d.advPhoto || (portalRoot && portalRoot.advPhoto) || 'adv-photo.jpg')}" alt="Advocate" onerror="this.style.display='none'" />` : ''}
       <div style="font-size:0.92rem; font-weight:900; color:var(--text-strong); margin:6px 0 4px;">कृपया पहले यह ऐप अपने फोन में इंस्टॉल करें</div>
       <p style="margin:0 0 12px; font-size:0.80rem; color:var(--muted); line-height:1.48; font-weight:700;">
         अपनी अगली पेशी की तारीख़, कोर्ट विवरण, फीस रसीद व लाइव अलर्ट सुरक्षित रूप से देखने के लिए इस ऐप को फोन में इंस्टॉल करना आवश्यक है।
@@ -1455,7 +1524,7 @@ function isStandaloneMode() {
   return Boolean(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true);
 }
 
-const RUNNING_PORTAL_VERSION = 103;
+const RUNNING_PORTAL_VERSION = 104;
 let _cSwReloaded = false;
 async function checkForSilentAppUpdate(isResume = false) {
   if (_cSwReloaded || !navigator.onLine) return;
@@ -2812,6 +2881,19 @@ function renderClientPortal() {
   const d = getActiveCase();
   if (!d) return;
   applySyncedClientFont(d.fontFamily || (portalRoot && portalRoot.fontFamily) || 'rozha_imperial');
+  // v104 ADVOCATE-CONTROLLED LIVE CLIENT PORTAL THEME SYNC!
+  const advPushedTheme = (portalRoot && portalRoot.portalTheme) || d.portalTheme || '';
+  if (advPushedTheme && CLI_THEMES[advPushedTheme]) {
+    let lastAppliedAdvTh = '';
+    try { lastAppliedAdvTh = localStorage.getItem('asr_cli_adv_pushed_theme') || ''; } catch (e) {}
+    if (lastAppliedAdvTh !== advPushedTheme || activeCliTheme !== advPushedTheme) {
+      try {
+        localStorage.setItem('asr_cli_adv_pushed_theme', advPushedTheme);
+        localStorage.setItem('asr_cli_v81_theme', advPushedTheme);
+      } catch (e) {}
+      applyClientTheme(advPushedTheme);
+    }
+  }
 
   const isIndep = isPortalIndependent(d);
   const firmHi = portalFirmHi(d);
@@ -2967,9 +3049,12 @@ function renderClientPortal() {
   // MINI ADVOCATE IDENTITY STRIP AT TOP OF TAB 1 (SO CLIENT SEES ADVOCATE PHOTO & LOGO IMMEDIATELY!)
   const miniAdvStripHtml = `
     <div class="mini-adv-strip no-print" onclick="switchClientTab('card')">
-      ${isAnkurChamber
-        ? `<img class="mini-adv-photo" src="adv-photo.jpg" alt="Adv. Ankur S. Rajvardhan" onerror="this.style.display='none'" />`
-        : `<div class="mini-adv-photo" style="display:flex;align-items:center;justify-content:center;background:var(--primary-grad);color:#FFF;font-weight:900;font-size:1.05rem;">${esc((advNameEn || 'A').slice(0,2).toUpperCase())}</div>`}
+      ${(() => {
+        const pSrc = d.advPhoto || (portalRoot && portalRoot.advPhoto) || (isAnkurChamber ? 'adv-photo.jpg' : '');
+        return pSrc
+          ? `<img class="mini-adv-photo" src="${esc(pSrc)}" alt="${esc(advNameEn)}" onerror="this.style.display='none'" />`
+          : `<div class="mini-adv-photo" style="display:flex;align-items:center;justify-content:center;background:var(--primary-grad);color:#FFF;font-weight:900;font-size:1.05rem;">${esc((advNameEn || 'A').slice(0,2).toUpperCase())}</div>`;
+      })()}
       <div class="mini-adv-info">
         <div class="mini-adv-role">${esc(advDesigHi)} • ${esc(firmHi)}</div>
         <div class="mini-adv-name">${esc(advNameHi)}</div>
@@ -3005,7 +3090,7 @@ function renderClientPortal() {
                 <div class="lc6d-firm-en">${esc(firmEn)}</div>
               </div>
 
-              ${isAnkurChamber ? `<div class="lc6d-photo-bezel"><img src="adv-photo.jpg" alt="Adv. Ankur S. Rajvardhan" /></div>` : ''}
+              ${(d.advPhoto || (portalRoot && portalRoot.advPhoto) || (isAnkurChamber ? 'adv-photo.jpg' : '')) ? `<div class="lc6d-photo-bezel"><img src="${esc(d.advPhoto || (portalRoot && portalRoot.advPhoto) || 'adv-photo.jpg')}" alt="${esc(advNameEn)}" /></div>` : ''}
 
               <div class="lc6d-desig-kicker">${esc(advDesigHi)}</div>
               <div class="lc6d-adv-name">${esc(advNameHi)}</div>
@@ -3066,6 +3151,19 @@ function renderClientPortal() {
     <!-- ==================== TAB 1: तारीख़ (ACTIVE HEARING DASHBOARD) ==================== -->
     <div class="cli-tab-pane ${activeCliTab === 'dashboard' ? 'active' : ''}" id="cliPane-dashboard">
       ${miniAdvStripHtml}
+      ${(() => {
+        const rawWeb = String(d.advWebsite || (portalRoot && portalRoot.advWebsite) || (isAnkurChamber ? 'https://tinyurl.com/3wv36hms' : '')).trim();
+        if (!rawWeb || !/^https?:\/\//i.test(rawWeb)) return '';
+        return `<a class="firm-web-card no-print" href="${esc(rawWeb)}" target="_blank" rel="noopener noreferrer">
+          <div class="firm-web-orb">🌐</div>
+          <div class="firm-web-meta">
+            <div class="firm-web-kicker">OFFICIAL FIRM WEBSITE</div>
+            <div class="firm-web-title">${esc(firmEn)}</div>
+            <div class="firm-web-sub">आधिकारिक वेबसाइट • कानूनी सेवाएँ व चैंबर प्रोफ़ाइल देखें</div>
+          </div>
+          <span class="firm-web-cta">वेबसाइट ↗</span>
+        </a>`;
+      })()}
 
       <div class="command-center" id="sec-dashboard">
         <span class="cli-edge-top" aria-hidden="true"></span>
@@ -3207,6 +3305,19 @@ function renderClientPortal() {
 
     <!-- ==================== TAB 4: चैंबर कार्ड (6D EMBOSSED ADVOCATE CARD & DIRECT CONTACT) ==================== -->
     <div class="cli-tab-pane ${activeCliTab === 'card' ? 'active' : ''}" id="cliPane-card">
+      ${(() => {
+        const rawWeb = String(d.advWebsite || (portalRoot && portalRoot.advWebsite) || (isAnkurChamber ? 'https://tinyurl.com/3wv36hms' : '')).trim();
+        if (!rawWeb || !/^https?:\/\//i.test(rawWeb)) return '';
+        return `<a class="firm-web-card no-print" href="${esc(rawWeb)}" target="_blank" rel="noopener noreferrer" style="margin-bottom:12px;">
+          <div class="firm-web-orb">🌐</div>
+          <div class="firm-web-meta">
+            <div class="firm-web-kicker">OFFICIAL CHAMBER WEBSITE</div>
+            <div class="firm-web-title">${esc(firmEn)}</div>
+            <div class="firm-web-sub">हमारी आधिकारिक वेबसाइट खोलकर पूर्ण परिचय देखें</div>
+          </div>
+          <span class="firm-web-cta">खोलें ↗</span>
+        </a>`;
+      })()}
       ${chamberCard6dHtml}
 
       <div class="card" id="sec-card">
@@ -3436,7 +3547,7 @@ function downloadClientSlipPng() {
         const uStr = cloudParams.user ? `&u=${encodeURIComponent(cloudParams.user)}` : '';
         const cStr = cloudParams.channelId ? `&c=${encodeURIComponent(cloudParams.channelId)}` : '';
         const kStr = cloudParams.encKey ? `#k=${encodeURIComponent(cloudParams.encKey)}` : '';
-        history.replaceState({}, '', `client.html?v=103&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
+        history.replaceState({}, '', `client.html?v=104&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
       } catch (e) {}
       await fetchLiveCloudCase(false);
       connectRealTimePushStream();

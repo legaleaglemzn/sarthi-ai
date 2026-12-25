@@ -60,7 +60,7 @@
   }
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=103" />
+<link rel="stylesheet" href="style.css?v=104" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -81,12 +81,16 @@
     <div class="v102-ring-mid"></div>
     <div class="v102-ring-pulse"></div>
     <div class="v102-medallion">
-      <img src="icon-192.png?v=103" alt="ASR Smart Junior" onerror="this.style.display='none'" />
+      <img src="icon-192.png?v=104" alt="ASR Smart Junior" onerror="this.style.display='none'" />
+      <span class="v104-medallion-sheen" aria-hidden="true"></span>
     </div>
   </div>
   <div class="v79-splash-horizon"></div>
-  <div class="v79-splash-title">ASR SMART JUNIOR</div>
-  <div class="v79-splash-sub">Creation Of Rajvardhan &amp; Associates • Legal Chambers</div>
+  <div class="v104-splash-copy">
+    <div class="v79-splash-title">ASR SMART JUNIOR</div>
+    <div class="v79-splash-sub">Creation Of Rajvardhan &amp; Associates</div>
+    <div class="v104-splash-kicker">SOVEREIGN LEGAL CHAMBERS SUITE</div>
+  </div>
   <div class="v82-splash-bar-wrap"><div class="v82-splash-bar-fill"></div></div>
 </div>
 
@@ -343,7 +347,7 @@
 
       <div class="home-mode-bar" style="margin-bottom:9px; padding:3px;">
         <button type="button" class="home-mode-btn active" id="homeModeDashBtn" onclick="switchHomeSubView('dashboard')">🏠 चैंबर कमांड डेस्क</button>
-        <button type="button" class="home-mode-btn" id="homeModeStatsBtn" data-perm="view_stats" onclick="switchHomeSubView('stats')">📊 स्टैटिस्टिक्स व लॉग</button>
+        <button type="button" class="home-mode-btn principal-only" id="homeModeStatsBtn" onclick="switchHomeSubView('stats')">📊 स्टैटिस्टिक्स व लॉग</button>
       </div>
 
       <div class="v74-cockpit-kpis">
@@ -353,7 +357,7 @@
           <div class="kpi-val" id="kpiTodayCount">0</div>
           <div class="kpi-sub" id="kpiOverdueSub">सभी तारीख़ें अपडेटेड</div>
         </div>
-        <div class="kpi-box tilt-3d" data-perm="view_stats" onclick="switchHomeSubView('stats')">
+        <div class="kpi-box tilt-3d principal-only" id="homeKpiStatsBox" onclick="switchHomeSubView('stats')">
           <span class="kpi-sheen"></span>
           <div class="kpi-label"><span>📊 चैंबर स्टैट्स</span><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
           <div class="kpi-val" id="kpiStatsInstalled">0</div>
@@ -1976,6 +1980,18 @@
         <span class="pill-tag saved" id="assocSelfStatusPill">Active</span>
       </div>
       <div id="assocSelfDetailsBox"></div>
+      <div class="adv-photo-uploader-box" style="margin-top:9px;">
+        <img id="assocProfilePhotoPreview" class="adv-photo-preview-img" src="icon-192.png?v=104" alt="Advocate Photo" />
+        <div style="min-width:0; flex:1;">
+          <div style="font-size:0.81rem; font-weight:900; color:var(--text-strong);">📸 अपनी प्रोफ़ाइल फ़ोटो लगाएँ</div>
+          <div style="font-size:0.70rem; color:var(--muted); margin:2px 0 7px;">गैलरी से चुनें या सीधे कैमरे से खींचें</div>
+          <div style="display:flex; gap:5px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" style="min-height:30px; padding:3px 9px; font-size:0.72rem;" onclick="document.getElementById('advPhotoGalleryInput').click()">🖼️ गैलरी</button>
+            <button type="button" class="btn btn-outline btn-sm" style="min-height:30px; padding:3px 9px; font-size:0.72rem;" onclick="document.getElementById('advPhotoCameraInput').click()">📷 कैमरा</button>
+            <button type="button" class="btn btn-soft btn-sm" style="min-height:30px; padding:3px 8px; font-size:0.71rem;" onclick="resetCustomAdvocatePhoto()">↺ हटाएँ</button>
+          </div>
+        </div>
+      </div>
       <div class="row" style="margin-top:12px; margin-bottom:8px;">
         <button type="button" class="btn btn-primary btn-sm" id="assocCardInstallBtn" onclick="triggerAssociateAppInstall()">📲 फोन में ऐप इंस्टॉल करें</button>
         <button type="button" class="btn btn-outline btn-sm" onclick="triggerUniversalLiveRefresh()">↻ ताज़ा डेटा सिंक करें</button>
@@ -2019,7 +2035,21 @@
     </div>
       <!-- Chamber Profile, UPI ID, Reminder Sound & Backup -->
     <div class="card principal-only" id="principalProfileCard">
-      <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.8-1.6 2-2.2 3-2.2s2.2.6 3 2.2"/><path d="M14 9.5h4.5"/><path d="M14 13.5h3.5"/></svg> Chamber Card, UPI QR, Bell Sound &amp; Backup</h2></div>
+      <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.8-1.6 2-2.2 3-2.2s2.2.6 3 2.2"/><path d="M14 9.5h4.5"/><path d="M14 13.5h3.5"/></svg> चैंबर प्रोफ़ाइल, फ़ोटो, UPI QR व अलार्म</h2></div>
+      <div class="adv-photo-uploader-box" style="margin-bottom:12px;">
+        <img id="advProfilePhotoPreview" class="adv-photo-preview-img" src="adv-photo.jpg" alt="Advocate Photo" onerror="this.src='icon-192.png?v=104'" />
+        <div style="min-width:0; flex:1;">
+          <div style="font-size:0.84rem; font-weight:900; color:var(--text-strong);">📸 अधिवक्ता प्रोफ़ाइल फ़ोटो (पोर्टल व विज़िटिंग कार्ड)</div>
+          <div style="font-size:0.71rem; color:var(--muted); margin:2px 0 7px;">अपनी फ़ोटो गैलरी से चुनें या कैमरे से खींचें — आपके क्लाइंट पोर्टल व कार्ड पर स्वतः दिखेगी।</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" style="min-height:32px; padding:3px 10px; font-size:0.74rem;" onclick="document.getElementById('advPhotoGalleryInput').click()">🖼️ गैलरी से चुनें</button>
+            <button type="button" class="btn btn-outline btn-sm" style="min-height:32px; padding:3px 10px; font-size:0.74rem;" onclick="document.getElementById('advPhotoCameraInput').click()">📷 कैमरे से खींचें</button>
+            <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; padding:3px 9px; font-size:0.72rem;" onclick="resetCustomAdvocatePhoto()">↺ डिफ़ॉल्ट</button>
+          </div>
+        </div>
+        <input type="file" id="advPhotoGalleryInput" accept="image/*" style="display:none;" onchange="handleAdvocatePhotoSelected(event)" />
+        <input type="file" id="advPhotoCameraInput" accept="image/*" capture="user" style="display:none;" onchange="handleAdvocatePhotoSelected(event)" />
+      </div>
       <div class="row">
         <div><label>Advocate Name</label><input type="text" id="vcAdvName" placeholder="Adv. Ankur S. Rajvardhan" /></div>
         <div><label>Chamber Phone</label><input type="tel" id="vcPhone" placeholder="98XXXXXXXX" /></div>
@@ -2030,6 +2060,8 @@
       </div>
       <label>Chamber Address</label>
       <input type="text" id="vcAddr" placeholder="District &amp; Sessions Court, Muzaffarnagar &amp; Jansath" />
+      <label>🌐 आधिकारिक चैंबर वेबसाइट लिंक (क्लाइंट पोर्टल पर दिखेगा)</label>
+      <input type="url" id="vcWebsite" placeholder="https://tinyurl.com/3wv36hms" />
       <div class="row">
         <div><label>छूटी तारीख अलार्म समय (Pending Alert)</label><input type="time" id="pendingAlertTime" value="14:00" onchange="saveGeneralSettings()" /></div>
         <div><label>शाम कोज़-लिस्ट व बैच पर्ची अलार्म</label><input type="time" id="courtBriefTime" value="17:00" onchange="saveGeneralSettings()" /></div>
@@ -2196,7 +2228,27 @@
           <button type="button" class="theme-swatch" data-theme="emerald_noir_dark" onclick="setTheme('emerald_noir_dark')"><span class="theme-sw-top"><span class="swatch-dot" style="background:linear-gradient(135deg,#0C1715,#70E5C6,#2C967E);"></span>🌲 Pine Velvet Mint</span><span class="theme-sw-anim-tag">✨ झिलमिलाते जुगनू</span></button>
         </div>
       </div>
-      <div style="margin-top:10px; padding-top:9px; border-top:1px dashed var(--border);">
+      <div class="principal-only v104-client-theme-box" id="clientPortalThemeControlBox">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px; flex-wrap:wrap;">
+          <div>
+            <div style="font-size:0.86rem; font-weight:900; color:var(--text-strong);">🎨 क्लाइंट पोर्टल की लाइव थीम नियंत्रित करें</div>
+            <div style="font-size:0.72rem; color:var(--muted); font-weight:700;">यहाँ जो थीम चुनेंगे, वही आपके सभी क्लाइंट्स के पोर्टल पर लाइव लागू हो जाएगी!</div>
+          </div>
+          <span class="pill-tag saved" id="clientThemeCurPill" style="font-size:0.70rem;">Silk Champagne</span>
+        </div>
+        <div class="cli-theme-pick-grid" id="clientPortalThemeGrid">
+          <button type="button" class="cli-th-pill" data-cth="quantum" onclick="setClientPortalLiveTheme('quantum')">🌸 Sakura</button>
+          <button type="button" class="cli-th-pill active" data-cth="champagne" onclick="setClientPortalLiveTheme('champagne')">🕊️ Champagne</button>
+          <button type="button" class="cli-th-pill" data-cth="nebula" onclick="setClientPortalLiveTheme('nebula')">🍃 Celadon</button>
+          <button type="button" class="cli-th-pill" data-cth="midnight" onclick="setClientPortalLiveTheme('midnight')">☁️ Cloud Sky</button>
+          <button type="button" class="cli-th-pill" data-cth="obsidian_dark" onclick="setClientPortalLiveTheme('obsidian_dark')">🌌 Starlight</button>
+          <button type="button" class="cli-th-pill" data-cth="chambers_slate" onclick="setClientPortalLiveTheme('chambers_slate')">🕯️ 24K Mist</button>
+          <button type="button" class="cli-th-pill" data-cth="royal_velvet_dark" onclick="setClientPortalLiveTheme('royal_velvet_dark')">🪻 Lavender</button>
+          <button type="button" class="cli-th-pill" data-cth="emerald_noir_dark" onclick="setClientPortalLiveTheme('emerald_noir_dark')">🌲 Pine Mint</button>
+        </div>
+        <button type="button" class="btn btn-primary btn-full btn-sm" style="margin-top:8px;" onclick="pushClientPortalThemeToAllNow()">✨ सभी क्लाइंट पोर्टल्स पर यह थीम अभी लागू करें</button>
+      </div>
+      <div style="margin-top:12px; padding-top:11px; border-top:1px dashed var(--border);">
         <label style="margin-bottom:4px;">🧩 लेआउट अरेंजमेंट चुनें (अपनी पसंद अनुसार स्क्रीन सजाएँ):</label>
         <div class="layout-picker-grid">
           <button type="button" class="layout-pick-btn active" data-layout="bento" onclick="setAppUiLayout('bento')">✨ Executive Bento<br><small>आधुनिक ग्रिड</small></button>
@@ -2223,7 +2275,7 @@
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v103.0 Legal Chambers Pro</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v104.0 Legal Chambers Pro</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -2576,7 +2628,7 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v103</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v104</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -2585,7 +2637,7 @@
       </div>
     </div>
     <div class="ai-brain-strip">
-      <span id="aiBrainBadge">⚡ Sovereign Legal AI v103: Active</span>
+      <span id="aiBrainBadge">⚡ Sovereign Legal AI v104: Active</span>
       <div style="display:flex; gap:5px;">
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test AI</button>
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="closeChatSheet(); openTab('settings', document.querySelectorAll('nav button')[4])">⚙ AI Key</button>
@@ -2605,7 +2657,7 @@
         <textarea id="sheetChatInput" rows="1" enterkeyhint="send" autocomplete="off" placeholder="सीधे पूछें या आदेश दें (हिंदी / English)..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendFromSheet();}"></textarea>
         <button type="button" id="sheetSendBtn" class="btn btn-primary btn-sm chat-send-btn" onclick="sendFromSheet()">Send ➤</button>
       </div>
-      <div class="status-line" id="chatStatus" style="margin-top:5px;">v103 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
+      <div class="status-line" id="chatStatus" style="margin-top:5px;">v104 AI तैयार है — चैंबर डेटाबेस + क्लाउड AI सक्रिय।</div>
     </div>
   </div>
 </div>
@@ -5207,7 +5259,7 @@
     <div id="luh-pane-updates" class="master-owner-only" style="display:none;">
       <div class="calc-step-box is-valid">
         <div class="calc-step-hdr">
-          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v103.0 Legal Chambers Pro</b></span>
+          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v104.0 Legal Chambers Pro</b></span>
           <span class="pill-tag saved" id="luhSyncBadge">सिंक तैयार</span>
         </div>
         <div style="font-size:0.80rem; color:var(--muted); margin-bottom:9px; line-height:1.5;">
@@ -5640,7 +5692,7 @@
     <div class="card-head" style="margin-bottom:8px;">
       <div>
         <h2 style="font-size:1.04rem; margin-bottom:2px;">⚡ ऑनलाइन लाइव अपडेट केंद्र (1-Click Sync)</h2>
-        <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">वर्तमान इंजन: <b style="color:var(--primary);">v103.0 Legal Chambers Pro</b> • 100% डेटा सुरक्षित</div>
+        <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">वर्तमान इंजन: <b style="color:var(--primary);">v104.0 Legal Chambers Pro</b> • 100% डेटा सुरक्षित</div>
       </div>
       <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('onlineMasterUpdateModal')">✕</button>
     </div>
@@ -5659,6 +5711,6 @@
   </div>
 </div>
 
-<script src="app.js?v=103"></script>
+<script src="app.js?v=104"></script>
 </body>
 </html>
