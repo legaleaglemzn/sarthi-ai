@@ -318,7 +318,7 @@
   }
   .cli-sp-title { font-family: var(--cli-head-font); font-size: 1.12rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0; animation: cliSpFadeUp 0.65s ease 0.36s forwards; text-align: center; padding: 0 16px; }
   .cli-sp-sub { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; opacity: 0; margin-top: -8px; animation: cliSpFadeUp 0.55s ease 0.58s forwards; }
-  @keyframes cliSpPop    { 0% { opacity: 0; transform: scale(0.65) rotate(-18deg); } 100% { opacity: 1; transform: scale(1) rotate(0deg); } }
+  @keyframes cliSpPop    { 0% { opacity: 0; transform: scale(0.84); } 65% { opacity: 1; transform: scale(1.05); } 100% { opacity: 1; transform: scale(1); } }
   @keyframes cliSpLine   { to { transform: scaleX(1); } }
   @keyframes cliSpFadeUp { 0% { opacity: 0; transform: translate3d(0,8px,0); } 100% { opacity: 0.90; transform: translate3d(0,0,0); } }
 
@@ -337,12 +337,12 @@
     animation: judScalesBalance 7.6s ease-in-out infinite;
   }
   .jud-logo-wm {
-    position: absolute; left: 50%; top: 50%; width: 250px; height: 250px;
-    margin-left: -125px; margin-top: -125px; border-radius: 50%;
-    opacity: 0.065; will-change: transform;
-    animation: judSealOrbit 44s linear infinite;
+    position: absolute; left: 50%; top: 50%; width: 248px; height: 248px;
+    margin-left: -124px; margin-top: -124px; border-radius: 50%;
+    opacity: 0.075; will-change: transform, opacity;
+    animation: judSealBreath 4.6s ease-in-out infinite;
   }
-  body.is-dark-theme .jud-logo-wm { opacity: 0.08; filter: invert(0.08); }
+  body.is-dark-theme .jud-logo-wm { opacity: 0.095; filter: invert(0.08); }
   @keyframes judGavelTap {
     0%, 72%, 100% { transform: rotate(-8deg) translate3d(0,0,0); }
     80%           { transform: rotate(-22deg) translate3d(0,-5px,0); }
@@ -353,7 +353,7 @@
     0%, 100% { transform: rotate(-4.5deg) translate3d(0,0,0); }
     50%      { transform: rotate(4.5deg) translate3d(0,-6px,0); }
   }
-  @keyframes judSealOrbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes judSealBreath { 0%, 100% { transform: scale(0.95); opacity: 0.055; } 50% { transform: scale(1.07); opacity: 0.115; } }
 
   /* ---- 8 LIVING THEME-SPECIFIC ANIMATION WORLDS (ONLY ACTIVE 1 RENDERED!) ---- */
   .cli-bg-worlds { position: fixed; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
@@ -934,8 +934,18 @@
       inset 0 1.2px 0 rgba(255, 255, 255, 0.34),
       inset 0 -1.5px 0 rgba(0, 0, 0, 0.18) !important;
   }
-  .cmig-seal, .brand-logo, .adv-avatar, header img {
-    animation: cVipBreath 3.8s ease-in-out infinite !important;
+  header, .hdr-top, .brand { overflow: visible !important; }
+  .brand-crest {
+    width: 48px !important; height: 48px !important; min-width: 48px !important;
+    border-radius: 50% !important; overflow: visible !important;
+    animation: cVipBreath 3.2s ease-in-out infinite !important;
+  }
+  .brand-crest img {
+    width: 100% !important; height: 100% !important; border-radius: 50% !important;
+    object-fit: cover !important; animation: none !important; transform: none !important;
+  }
+  .cmig-seal, .lc6d-logo-ring, .cli-sp-seal {
+    animation: cVipBreath 3.4s ease-in-out infinite !important;
   }
   .sync-dot, .live-dot, #cSyncDot {
     animation: cLiveDotBreath 2.4s ease-in-out infinite !important;
@@ -1209,10 +1219,28 @@ function readCookieSession() {
 }
 
 async function persistClientSessionVault(cp, rootObj) {
+  // v102 IRONCLAD CACHE GUARD: NEVER overwrite a valid saved portalRoot with null!
+  let safeRoot = rootObj || null;
+  if (!safeRoot) {
+    try {
+      const prevRaw = localStorage.getItem('asr_client_vault_v23');
+      if (prevRaw) {
+        const prevObj = JSON.parse(prevRaw);
+        const sameTarget = Boolean(
+          prevObj && prevObj.portalRoot && (
+            !cp || !prevObj.cloudParams ||
+            (cp.channelId && prevObj.cloudParams.channelId === cp.channelId) ||
+            (cp.gistId && prevObj.cloudParams.gistId === cp.gistId)
+          )
+        );
+        if (sameTarget) safeRoot = prevObj.portalRoot;
+      }
+    } catch (e) {}
+  }
   const rec = {
     href: location.href,
     cloudParams: cp || null,
-    portalRoot: rootObj || null,
+    portalRoot: safeRoot,
     savedAt: Date.now()
   };
   try { localStorage.setItem('asr_client_vault_v23', JSON.stringify(rec)); } catch (e) {}
@@ -1427,7 +1455,7 @@ function isStandaloneMode() {
   return Boolean(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true);
 }
 
-const RUNNING_PORTAL_VERSION = 101;
+const RUNNING_PORTAL_VERSION = 103;
 let _cSwReloaded = false;
 async function checkForSilentAppUpdate(isResume = false) {
   if (_cSwReloaded || !navigator.onLine) return;
@@ -2377,25 +2405,63 @@ async function hydrateDecryptedMessages() {
   }
 }
 
+const ASR_CLI_LIVE_DB_URL = 'https://asr-chamber-default-rtdb.asia-southeast1.firebasedatabase.app';
+
+async function fetchWithCliTimeout(url, opts = {}, ms = 9000) {
+  const ctrl = new AbortController();
+  const tm = setTimeout(() => ctrl.abort(), ms);
+  try {
+    const r = await fetch(url, { ...opts, signal: ctrl.signal });
+    clearTimeout(tm);
+    return r;
+  } catch (e) { clearTimeout(tm); return null; }
+}
+
 async function fetchLiveCloudCase(isPoll = false) {
-  if (!cloudParams || !cloudParams.gistId) return;
+  if (!cloudParams || (!cloudParams.gistId && !cloudParams.channelId)) return;
   const ts = Date.now();
   const fname = cloudParams.mode === 'portfolio' ? 'portfolio.json' : 'case.json';
   let fresh = null;
+  const isFbOnlyId = String(cloudParams.gistId || '').startsWith('fb_');
 
-  if (cloudParams.user) {
+  // 1. PRIMARY: ASR HIGH-SPEED LIVE SERVER (0.3s, ZERO 403 rate limit on Jio/Airtel 5G!)
+  const fbKeys = [];
+  if (cloudParams.channelId) fbKeys.push('cli_' + cloudParams.channelId);
+  if (cloudParams.gistId) {
+    if (isFbOnlyId) fbKeys.push('cli_' + cloudParams.gistId.slice(3));
+    else fbKeys.push('cli_g_' + cloudParams.gistId);
+  }
+  for (const fk of [...new Set(fbKeys)]) {
+    if (fresh) break;
     try {
-      const rawUrl = `https://gist.githubusercontent.com/${encodeURIComponent(cloudParams.user)}/${encodeURIComponent(cloudParams.gistId)}/raw/${fname}?t=${ts}`;
-      const r1 = await fetch(rawUrl, { cache: 'no-store' });
-      if (r1.ok) fresh = await r1.json();
+      const rFb = await fetchWithCliTimeout(`${ASR_CLI_LIVE_DB_URL}/asr_ch/${encodeURIComponent(fk)}/portal.json?t=${ts}`, { cache: 'no-store' }, 8000);
+      if (rFb && rFb.ok) {
+        const obj = await rFb.json();
+        if (obj && typeof obj === 'object' && (obj.title || (Array.isArray(obj.cases) && obj.cases.length))) {
+          fresh = obj;
+        }
+      }
     } catch (e) {}
   }
 
-  if (!fresh) {
+  // 2. FASTLY CDN MIRROR (for legacy Gist links before Master mirrors to live DB)
+  if (!fresh && !isFbOnlyId && cloudParams.gistId && cloudParams.user) {
+    try {
+      const rawUrl = `https://gist.githubusercontent.com/${encodeURIComponent(cloudParams.user)}/${encodeURIComponent(cloudParams.gistId)}/raw/${fname}?t=${ts}`;
+      const r1 = await fetchWithCliTimeout(rawUrl, { cache: 'no-store' }, 9000);
+      if (r1 && r1.ok) {
+        const obj = await r1.json();
+        if (obj && (obj.title || (Array.isArray(obj.cases) && obj.cases.length))) fresh = obj;
+      }
+    } catch (e) {}
+  }
+
+  // 3. REST FALLBACK (only if both above returned empty)
+  if (!fresh && !isFbOnlyId && cloudParams.gistId) {
     try {
       const apiUrl = `https://api.github.com/gists/${encodeURIComponent(cloudParams.gistId)}?t=${ts}`;
-      const res = await fetch(apiUrl, { cache: 'no-store' });
-      if (res.ok) {
+      const res = await fetchWithCliTimeout(apiUrl, { cache: 'no-store' }, 9000);
+      if (res && res.ok) {
         const gist = await res.json();
         const files = gist && gist.files ? gist.files : {};
         const fileObj = files['portfolio.json'] || files['case.json'] || Object.values(files)[0];
@@ -2442,10 +2508,28 @@ async function fetchLiveCloudCase(isPoll = false) {
     return;
   }
 
-  document.getElementById('cSyncText').textContent = 'Saved Cache';
+  document.getElementById('cSyncText').textContent = portalRoot ? 'Saved Cache' : 'Offline';
   if (!portalRoot) {
     const saved = await restoreClientSessionVault();
-    if (saved && saved.portalRoot) { portalRoot = saved.portalRoot; await hydrateDecryptedMessages(); showCaseOrPin(); }
+    if (saved && saved.portalRoot) {
+      portalRoot = saved.portalRoot;
+      await hydrateDecryptedMessages();
+      showCaseOrPin();
+      return;
+    }
+    // NEVER leave the client staring at a blank empty page! Show clean 1-tap retry card!
+    const mv = document.getElementById('cMainView');
+    if (mv) {
+      mv.style.display = 'block';
+      mv.innerHTML = `<div class="card" style="text-align:center; padding:22px 16px;">
+        <div style="font-size:2rem; margin-bottom:8px;">🔄</div>
+        <h3 style="margin:0 0 6px; color:var(--text-strong);">केस विवरण लोड नहीं हो सका</h3>
+        <p style="font-size:0.84rem; color:var(--muted); margin:0 0 14px; line-height:1.5;">
+          नेटवर्क धीमा होने या सिंक अद्यतन के कारण केस अभी दिखाई नहीं दिया। कृपया नीचे <b>पुनः प्रयास करें</b> दबाएँ (या अपने अधिवक्ता महोदय से एक बार सिंक करा लें)।
+        </p>
+        <button type="button" class="btn btn-royal" style="width:100%;" onclick="fetchLiveCloudCase(false)">↻ पुनः प्रयास करें (Reload Case)</button>
+      </div>`;
+    }
   }
 }
 
@@ -3301,8 +3385,21 @@ function downloadClientSlipPng() {
   if (hashStr.startsWith('#k=')) encKey = decodeURIComponent(hashStr.slice(3));
 
   // CASE A: Launched directly with live cloud params (?g= or ?p=)
-  if (p || g) {
-    cloudParams = { mode: p ? 'portfolio' : 'single', gistId: p || g, user: u, channelId: c, encKey };
+  if (p || g || c) {
+    cloudParams = { mode: p ? 'portfolio' : 'single', gistId: p || g || ('fb_' + c), user: u, channelId: c, encKey };
+    // First hydrate any matching cached portalRoot immediately (0.1s instant paint + NEVER wipes cache!)
+    try {
+      const prevV = await restoreClientSessionVault();
+      if (prevV && prevV.portalRoot && prevV.cloudParams) {
+        const sameId = (cloudParams.channelId && prevV.cloudParams.channelId === cloudParams.channelId)
+          || (cloudParams.gistId && prevV.cloudParams.gistId === cloudParams.gistId);
+        if (sameId) {
+          portalRoot = prevV.portalRoot;
+          await hydrateDecryptedMessages();
+          showCaseOrPin();
+        }
+      }
+    } catch (e) {}
     await persistClientSessionVault(cloudParams, portalRoot);
     await fetchLiveCloudCase(false);
     connectRealTimePushStream();
@@ -3331,7 +3428,7 @@ function downloadClientSlipPng() {
       await hydrateDecryptedMessages();
       showCaseOrPin();
     }
-    if (restored.cloudParams && restored.cloudParams.gistId) {
+    if (restored.cloudParams && (restored.cloudParams.gistId || restored.cloudParams.channelId)) {
       cloudParams = restored.cloudParams;
       // Silently restore URL params in address bar without triggering a broken redirect!
       try {
@@ -3339,7 +3436,7 @@ function downloadClientSlipPng() {
         const uStr = cloudParams.user ? `&u=${encodeURIComponent(cloudParams.user)}` : '';
         const cStr = cloudParams.channelId ? `&c=${encodeURIComponent(cloudParams.channelId)}` : '';
         const kStr = cloudParams.encKey ? `#k=${encodeURIComponent(cloudParams.encKey)}` : '';
-        history.replaceState({}, '', `client.html?v=101&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
+        history.replaceState({}, '', `client.html?v=103&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
       } catch (e) {}
       await fetchLiveCloudCase(false);
       connectRealTimePushStream();

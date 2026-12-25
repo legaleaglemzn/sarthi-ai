@@ -11374,3 +11374,573 @@ header .cloud-dot,
   font-weight: 800;
   color: var(--primary);
 }
+
+
+/* ==========================================================================
+   v102.0 INTERNATIONAL LAW-FIRM EXECUTIVE EDITION + GRAND CIRCULAR SPLASH
+   + LARGER BREATHING BRAND SEAL + IRONCLAD RBAC ZERO-LEAK ENFORCEMENT
+   ========================================================================== */
+
+/* 1. GRAND PERFECTLY CIRCULAR 3D EMBOSSED STARTUP SPLASH (ZERO EGG / OVAL!) */
+.v102-splash-aura {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--fx-glow, rgba(59, 130, 246, 0.38)) 0%, rgba(15, 118, 110, 0.14) 48%, transparent 72%);
+  animation: v102AuraBreath 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+.v102-splash-stage {
+  position: relative;
+  width: 216px;
+  height: 216px;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.v102-ring-outer {
+  position: absolute;
+  inset: 0;
+  width: 216px;
+  height: 216px;
+  border-radius: 50%;
+  border: 2.2px dashed var(--fx-c1, #7CC4FA);
+  opacity: 0.72;
+  box-shadow: 0 0 24px var(--fx-glow, rgba(59, 130, 246, 0.35));
+  animation: v102SpinCW 9s linear infinite;
+}
+.v102-ring-mid {
+  position: absolute;
+  width: 178px;
+  height: 178px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: var(--fx-c2, #34D399);
+  border-right-color: var(--fx-c1, #7CC4FA);
+  border-bottom-color: rgba(255, 255, 255, 0.45);
+  animation: v102SpinCCW 4.2s linear infinite;
+}
+.v102-ring-pulse {
+  position: absolute;
+  width: 152px;
+  height: 152px;
+  border-radius: 50%;
+  border: 1.8px solid rgba(255, 255, 255, 0.42);
+  animation: v102SplashRingPulse 2s ease-in-out infinite;
+}
+.v102-medallion {
+  position: relative;
+  width: 136px;
+  height: 136px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  padding: 5px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.85) 0%, var(--fx-c1, #60A5FA) 55%, rgba(15, 23, 42, 0.75) 100%);
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.38),
+    0 0 28px var(--fx-glow, rgba(59, 130, 246, 0.46)),
+    inset 0 2px 3px rgba(255, 255, 255, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: v102MedallionBreath 2.1s ease-in-out infinite;
+}
+.v102-medallion img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+@keyframes v102SpinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes v102SpinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+@keyframes v102AuraBreath {
+  0%, 100% { transform: scale(0.86); opacity: 0.62; }
+  50% { transform: scale(1.14); opacity: 1; }
+}
+@keyframes v102SplashRingPulse {
+  0%, 100% { transform: scale(0.95); opacity: 0.35; }
+  50% { transform: scale(1.12); opacity: 0.88; }
+}
+@keyframes v102MedallionBreath {
+  0%, 100% { transform: scale(0.97); }
+  50% { transform: scale(1.06); }
+}
+
+/* 2. LARGER EXECUTIVE HEADER SEAL (56x56px) + UNCLIPPED, UNMISTAKABLE BREATHING PULSE! */
+header,
+.head-top,
+.brand {
+  overflow: visible !important;
+}
+header .brand {
+  gap: 12px !important;
+  align-items: center !important;
+  padding: 2px 0 !important;
+}
+header .brand img {
+  width: 56px !important;
+  height: 56px !important;
+  min-width: 56px !important;
+  min-height: 56px !important;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 50% !important;
+  padding: 2px !important;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.90), var(--primary), rgba(15, 23, 42, 0.45)) !important;
+  border: none !important;
+  object-fit: cover !important;
+  transform-origin: center center !important;
+  animation: v102HeroLogoBreath 3.0s ease-in-out infinite !important;
+}
+@media (min-width: 960px) {
+  header .brand img {
+    width: 62px !important;
+    height: 62px !important;
+    min-width: 62px !important;
+    min-height: 62px !important;
+  }
+}
+@keyframes v102HeroLogoBreath {
+  0%, 100% {
+    transform: scale(0.97);
+    box-shadow:
+      0 0 0 0 var(--fx-glow, rgba(16, 185, 129, 0.55)),
+      0 6px 16px rgba(15, 23, 42, 0.28);
+  }
+  50% {
+    transform: scale(1.10);
+    box-shadow:
+      0 0 0 11px rgba(16, 185, 129, 0),
+      0 10px 26px var(--fx-glow, rgba(16, 185, 129, 0.62));
+  }
+}
+@keyframes v102AiPillBreath {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 var(--fx-glow, rgba(59, 130, 246, 0.50)), 0 4px 12px rgba(15, 23, 42, 0.20);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 0 0 9px rgba(59, 130, 246, 0), 0 8px 22px var(--fx-glow, rgba(59, 130, 246, 0.58));
+  }
+}
+header .ai-launch-pill {
+  animation: v102AiPillBreath 3.1s ease-in-out infinite !important;
+}
+
+/* 3. INTERNATIONAL LAW-FIRM ARCHITECTURE & CLEAN VISUAL HIERARCHY (ALL 3 PORTALS!) */
+.brand-title {
+  font-size: 1.15rem !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.015em !important;
+  line-height: 1.15 !important;
+}
+.brand-sub {
+  font-size: 0.78rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.01em !important;
+  margin-top: 2px !important;
+}
+.head-right {
+  margin-top: 7px !important;
+  padding-top: 7px !important;
+  border-top: 1px solid var(--border) !important;
+  gap: 6px !important;
+}
+.pure-search-bar {
+  margin-top: 8px !important;
+  border-radius: 15px !important;
+  border: 1.5px solid var(--border-strong) !important;
+  box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.06), 0 3px 10px rgba(15, 23, 42, 0.06) !important;
+}
+.assoc-cockpit-strip {
+  border-radius: 16px !important;
+  border: 1.5px solid var(--border-strong) !important;
+  padding: 10px 13px !important;
+  margin-bottom: 11px !important;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.10), inset 0 1.2px 0 var(--glass-inner) !important;
+}
+.card-head {
+  padding-bottom: 8px !important;
+  margin-bottom: 10px !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+.card-head h2 {
+  font-size: 0.98rem !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.01em !important;
+}
+
+/* 4. IRONCLAD UNIVERSAL RBAC ZERO-LEAK OVERRIDE (MUST BE AT VERY END OF style.css!) */
+[data-rbac-hidden="1"],
+body.assoc-mode [data-rbac-hidden="1"],
+body.layout-bento [data-rbac-hidden="1"],
+body.layout-classic [data-rbac-hidden="1"],
+body.layout-cockpit [data-rbac-hidden="1"] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+
+/* ==========================================================================
+   v103.0 ULTRA-CLEAN COMPACT CASE LIST (TABLE & CARD) + ENCLOSED CASE WORKSPACE
+   (4-5 cases visible at once, zero text clipping, unmistakable open-file frame!)
+   ========================================================================== */
+
+/* --- A. TABLE VIEW: ULTRA-COMPACT, FULL-WIDTH LAW-FIRM REGISTER (NO WASTED 40px RIGHT COL!) --- */
+.case-compact-table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  table-layout: fixed !important;
+}
+.case-compact-table col.col-sno  { width: 26px !important; }
+.case-compact-table col.col-main { width: auto !important; }
+.case-compact-table thead th {
+  padding: 7px 8px !important;
+  font-size: 0.70rem !important;
+}
+.case-tbl-row td {
+  padding: 8px 9px 8px 4px !important;
+  border-bottom: 1.2px solid var(--border-strong) !important;
+  vertical-align: top !important;
+}
+.case-tbl-row .tbl-sno {
+  width: 26px !important;
+  padding: 9px 2px 8px 4px !important;
+  text-align: center !important;
+  font-size: 0.74rem !important;
+  font-weight: 900 !important;
+  color: var(--primary) !important;
+}
+.case-tbl-row.is-open > td {
+  border-bottom: none !important;
+  background: var(--primary-soft) !important;
+}
+.case-tbl-row.is-open .case-front-actions {
+  display: none !important;
+}
+
+/* Line 1: Case Title + Date Pill + Chevron cleanly aligned */
+.v103-row-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+.v103-row-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 0.92rem;
+  font-weight: 900;
+  line-height: 1.24;
+  color: var(--text-strong);
+  word-break: break-word;
+}
+.v103-row-top-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.v103-chev-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: var(--surface-solid);
+  border: 1px solid var(--border-strong);
+  color: var(--primary);
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+/* Compact Date Badge (zero bloat, crisp high-contrast) */
+.case-date-inline-badge {
+  padding: 2.5px 7px !important;
+  border-radius: 8px !important;
+  font-size: 0.70rem !important;
+  font-weight: 900 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+}
+
+/* Line 2: Clean flat metadata line (no clunky heavy inner box eating space!) */
+.v103-meta-line {
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.36;
+  color: var(--text);
+  margin-bottom: 4px;
+  word-break: break-word;
+}
+.v103-meta-line .v103-cno {
+  color: var(--primary);
+  font-weight: 900;
+}
+.v103-meta-line .v103-sep {
+  opacity: 0.45;
+  margin: 0 3px;
+}
+
+/* Line 3: Compact Party/Prev + Quick Actions Strip */
+.case-front-subline {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 4px 5px !important;
+  margin-bottom: 5px !important;
+}
+.case-side-pill {
+  padding: 1.5px 6px !important;
+  font-size: 0.66rem !important;
+  line-height: 1.2 !important;
+}
+.cf-client-chip,
+.cf-prev-date-chip {
+  padding: 1.5px 6px !important;
+  font-size: 0.67rem !important;
+  line-height: 1.2 !important;
+  border-radius: 7px !important;
+}
+.case-front-actions {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 5px !important;
+  margin-top: 2px !important;
+}
+.case-front-actions .cfa-btn {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  min-height: 29px !important;
+  padding: 3px 4px !important;
+  border-radius: 8px !important;
+  font-size: 0.71rem !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+}
+
+/* --- B. CARD VIEW: SCULPTED SEPARATE EXECUTIVE CARDS (CLEARLY DISTINCT FROM TABLE!) --- */
+.intl-row-wrap {
+  border-radius: 17px !important;
+  margin-bottom: 9px !important;
+  border: 1.5px solid var(--border-strong) !important;
+  border-left-width: 5px !important;
+  background: var(--surface-solid) !important;
+  box-shadow:
+    0 6px 18px rgba(15, 23, 42, 0.09),
+    inset 0 1.2px 0 var(--glass-inner) !important;
+  overflow: hidden !important;
+}
+.intl-row-wrap.is-expanded {
+  border-color: var(--primary) !important;
+  box-shadow:
+    0 14px 32px rgba(15, 23, 42, 0.18),
+    0 0 0 1.5px var(--primary-soft) !important;
+  margin-bottom: 14px !important;
+}
+.intl-row-wrap.is-expanded .case-front-actions {
+  display: none !important;
+}
+.intl-row-head {
+  padding: 9px 10px !important;
+  gap: 6px !important;
+  display: block !important;
+}
+.intl-row-main {
+  width: 100% !important;
+}
+.intl-row-drawer {
+  padding: 0 !important;
+  border-top: none !important;
+}
+
+/* --- C. ENCLOSED CASE FILE WORKSPACE (OPENED CASE — ZERO SPILL / ZERO CONFUSION!) --- */
+.case-tbl-detail-row > td {
+  padding: 0 6px 14px !important;
+  background: var(--surface-soft) !important;
+  border-bottom: 2.5px solid var(--border-strong) !important;
+}
+.cw-shell {
+  margin: 4px 2px 4px;
+  border-radius: 16px;
+  border: 1.8px solid var(--primary);
+  background: var(--surface-solid);
+  box-shadow:
+    0 12px 28px rgba(15, 23, 42, 0.16),
+    inset 0 1.5px 0 var(--glass-inner);
+  overflow: hidden;
+}
+.intl-row-wrap .cw-shell {
+  margin: 0 7px 9px;
+}
+.cw-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 11px;
+  background: var(--primary-grad);
+  color: #FFFFFF;
+}
+.cw-header-left {
+  min-width: 0;
+  flex: 1;
+}
+.cw-header-kicker {
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.88;
+}
+.cw-header-title {
+  font-size: 0.88rem;
+  font-weight: 900;
+  line-height: 1.22;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cw-close-btn {
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  border-radius: 9px;
+  padding: 4px 10px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.cw-body {
+  padding: 10px 10px 8px;
+}
+
+/* Structured 2-Column Legal Spec Grid (replaces messy pile of 8 gray pills!) */
+.cw-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.cw-spec-cell {
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  min-width: 0;
+}
+.cw-spec-cell.full {
+  grid-column: 1 / -1;
+}
+.cw-spec-lbl {
+  font-size: 0.63rem;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 1px;
+}
+.cw-spec-val {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--text-strong);
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+/* Compact Status Strip (Fees | Kharcha | Portal) */
+.cw-status-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.cw-status-grid > * {
+  margin: 0 !important;
+  flex: 1 1 130px;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.74rem !important;
+  padding: 6px 8px !important;
+  border-radius: 10px !important;
+}
+
+/* Categorized Action Sections (ZERO Clutter, ZERO Duplicates!) */
+.cw-act-sec {
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--border-strong);
+}
+.cw-act-sec-title {
+  font-size: 0.68rem;
+  font-weight: 900;
+  color: var(--primary);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.cw-act-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.cw-act-grid > button,
+.cw-act-grid > a {
+  min-height: 35px !important;
+  padding: 5px 5px !important;
+  font-size: 0.73rem !important;
+  font-weight: 800 !important;
+  border-radius: 10px !important;
+  justify-content: center !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.cw-act-grid.cols-4 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (min-width: 680px) {
+  .cw-act-grid,
+  .cw-act-grid.cols-4 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* Clear Bottom Close Footer separating THIS opened case from NEXT case */
+.cw-footer-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  border: none;
+  border-top: 1.2px solid var(--border-strong);
+  background: var(--surface-soft);
+  color: var(--primary);
+  padding: 8px 10px;
+  font-size: 0.75rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+.cw-footer-close:active {
+  background: var(--primary-soft);
+}
