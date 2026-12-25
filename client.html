@@ -1027,6 +1027,53 @@
     box-sizing: border-box !important;
   }
 
+
+  /* ===== v105.0 SOPHISTICATED 2026 DELICATE DARK THEMES FOR CLIENT PORTAL ===== */
+  body.theme-obsidian_dark {
+    --bg: #070B14;
+    --card-bg: linear-gradient(155deg, rgba(16, 24, 44, 0.86) 0%, rgba(11, 17, 32, 0.82) 100%);
+    --card-solid: #0E1526;
+    --primary: #7DD3FC;
+    --primary-soft: rgba(125, 211, 252, 0.14);
+    --primary-grad: linear-gradient(135deg, #38BDF8 0%, #818CF8 100%);
+    --text: #E2E8F0; --text-strong: #F8FAFC; --muted: #94A3B8;
+    --border: rgba(148, 184, 255, 0.14); --border-strong: rgba(125, 211, 252, 0.28);
+    --fx-c1: #7DD3FC; --fx-c2: #A5B4FC; --fx-glow: rgba(125, 211, 252, 0.34);
+  }
+  body.theme-chambers_slate {
+    --bg: #110D13;
+    --card-bg: linear-gradient(155deg, rgba(28, 22, 34, 0.86) 0%, rgba(20, 15, 25, 0.82) 100%);
+    --card-solid: #17121C;
+    --primary: #F3C6B8;
+    --primary-soft: rgba(243, 198, 184, 0.14);
+    --primary-grad: linear-gradient(135deg, #E29587 0%, #C08497 100%);
+    --text: #EDE4E9; --text-strong: #FDF7FA; --muted: #B09DA8;
+    --border: rgba(243, 198, 184, 0.14); --border-strong: rgba(243, 198, 184, 0.28);
+    --fx-c1: #F3C6B8; --fx-c2: #F2A7C2; --fx-glow: rgba(242, 167, 194, 0.32);
+  }
+  body.theme-royal_velvet_dark {
+    --bg: #0C0916;
+    --card-bg: linear-gradient(155deg, rgba(25, 19, 44, 0.86) 0%, rgba(18, 13, 33, 0.82) 100%);
+    --card-solid: #150F26;
+    --primary: #D8B4FE;
+    --primary-soft: rgba(216, 180, 254, 0.14);
+    --primary-grad: linear-gradient(135deg, #A78BFA 0%, #EC4899 100%);
+    --text: #EDE9FE; --text-strong: #FAF5FF; --muted: #A79BBF;
+    --border: rgba(216, 180, 254, 0.15); --border-strong: rgba(216, 180, 254, 0.30);
+    --fx-c1: #D8B4FE; --fx-c2: #F472B6; --fx-glow: rgba(216, 180, 254, 0.34);
+  }
+  body.theme-emerald_noir_dark {
+    --bg: #061211;
+    --card-bg: linear-gradient(155deg, rgba(13, 32, 30, 0.86) 0%, rgba(9, 23, 22, 0.82) 100%);
+    --card-solid: #0B1C1A;
+    --primary: #6EE7B7;
+    --primary-soft: rgba(110, 231, 183, 0.14);
+    --primary-grad: linear-gradient(135deg, #10B981 0%, #14B8A6 100%);
+    --text: #DDF7EE; --text-strong: #F0FDF9; --muted: #8AB5A8;
+    --border: rgba(110, 231, 183, 0.14); --border-strong: rgba(110, 231, 183, 0.28);
+    --fx-c1: #6EE7B7; --fx-c2: #5EEAD4; --fx-glow: rgba(110, 231, 183, 0.34);
+  }
+
 </style>
 </head>
 <body>
@@ -1497,7 +1544,7 @@ function enforceClientMandatoryInstallGate() {
 
     card.innerHTML = `
       <div class="cmig-seal">
-        ${isAnkur ? `<img src="adv-logo.png" alt="Logo" />` : `<div style="width:100%;height:100%;border-radius:50%;background:var(--primary-grad);color:#FFF;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.4rem;">${esc((firmEn || 'A').slice(0,2).toUpperCase())}</div>`}
+        ${(d.advLogo || (portalRoot && portalRoot.advLogo) || (isAnkur ? 'adv-logo.png' : '')) ? `<img src="${esc(d.advLogo || (portalRoot && portalRoot.advLogo) || 'adv-logo.png')}" alt="Logo" />` : `<div style="width:100%;height:100%;border-radius:50%;background:var(--primary-grad);color:#FFF;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.4rem;">${esc((firmEn || 'A').slice(0,2).toUpperCase())}</div>`}
       </div>
       <div class="royal-badge" style="margin-bottom:7px;">🔒 आधिकारिक सुरक्षित केस पोर्टल</div>
       <h2 style="margin:0 0 4px; font-family:var(--cli-head-font); font-size:1.18rem; color:var(--text-strong);">${esc(firmHi)}</h2>
@@ -1524,7 +1571,7 @@ function isStandaloneMode() {
   return Boolean(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true);
 }
 
-const RUNNING_PORTAL_VERSION = 104;
+const RUNNING_PORTAL_VERSION = 105;
 let _cSwReloaded = false;
 async function checkForSilentAppUpdate(isResume = false) {
   if (_cSwReloaded || !navigator.onLine) return;
@@ -2914,8 +2961,9 @@ function renderClientPortal() {
   if (bgSeal) bgSeal.style.display = isAnkurChamber ? 'block' : 'none';
   const hdrLogoWrap = document.getElementById('cliHeaderLogoWrap');
   if (hdrLogoWrap) {
-    hdrLogoWrap.innerHTML = isAnkurChamber
-      ? `<img src="adv-logo.png" alt="Rajvardhan & Associates" onerror="this.style.display='none'" />`
+    const customLogoUrl = d.advLogo || (portalRoot && portalRoot.advLogo) || (isAnkurChamber ? 'adv-logo.png' : '');
+    hdrLogoWrap.innerHTML = customLogoUrl
+      ? `<img src="${esc(customLogoUrl)}" alt="${esc(firmEn)}" onerror="this.style.display='none'" />`
       : `<span style="font-family:var(--cli-head-font); font-weight:900; font-size:0.86rem; color:var(--primary);">${esc((firmEn || 'A').slice(0,2).toUpperCase())}</span>`;
   }
 
@@ -3082,8 +3130,8 @@ function renderClientPortal() {
 
               <div class="lc6d-logo-row">
                 <div class="lc6d-logo-ring">
-                  ${isAnkurChamber
-                    ? `<img src="adv-logo.png" alt="Rajvardhan & Associates Logo" />`
+                  ${(d.advLogo || (portalRoot && portalRoot.advLogo) || (isAnkurChamber ? 'adv-logo.png' : ''))
+                    ? `<img src="${esc(d.advLogo || (portalRoot && portalRoot.advLogo) || 'adv-logo.png')}" alt="${esc(firmEn)} Logo" />`
                     : `<span style="font-family:'Cinzel',serif;font-weight:900;font-size:1.35rem;color:#12241E;">${esc((firmEn || 'A').slice(0,2).toUpperCase())}</span>`}
                 </div>
                 <div class="lc6d-firm-hi">${esc(firmHi)}</div>
@@ -3547,7 +3595,7 @@ function downloadClientSlipPng() {
         const uStr = cloudParams.user ? `&u=${encodeURIComponent(cloudParams.user)}` : '';
         const cStr = cloudParams.channelId ? `&c=${encodeURIComponent(cloudParams.channelId)}` : '';
         const kStr = cloudParams.encKey ? `#k=${encodeURIComponent(cloudParams.encKey)}` : '';
-        history.replaceState({}, '', `client.html?v=104&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
+        history.replaceState({}, '', `client.html?v=105&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
       } catch (e) {}
       await fetchLiveCloudCase(false);
       connectRealTimePushStream();
