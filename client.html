@@ -19,7 +19,7 @@
     window.__CLI_BOOT_MS = Date.now();
     var bgMap = {
       quantum:'#FCF8F9', champagne:'#FBF8F3', nebula:'#F3FAF7', midnight:'#F3F7FD',
-      obsidian_dark:'#171C26', chambers_slate:'#1B181B', royal_velvet_dark:'#1A1724', emerald_noir_dark:'#151F1E'
+      obsidian_dark:'#14223A', chambers_slate:'#231A16', royal_velvet_dark:'#201836', emerald_noir_dark:'#112A2B'
     };
     var darkSet = { obsidian_dark:1, chambers_slate:1, royal_velvet_dark:1, emerald_noir_dark:1 };
     var saved = localStorage.getItem('asr_cli_v81_theme');
@@ -1611,285 +1611,328 @@
 
 
   /* ==========================================================================
-     v110.0 QUIET-LUXURY INTERNATIONAL 8 THEMES (SOFT DELICATE DARK & LIGHT)
-     + GRACEFUL ANIMATED LADY JUSTICE STATUE WATERMARK + CLEAN PRESTIGE LAYOUT
+     v111.0 NATURAL VIBRANT JEWEL 8 THEMES (ZERO CHALKY WASH-OUT, ZERO HARSH BLACK)
+     + UNMISTAKABLY VISIBLE ANIMATED LADY JUSTICE (न्याय की मूर्ति)
      ========================================================================== */
 
-  /* --- 4 WHISPER-DELICATE INTERNATIONAL LIGHT THEMES --- */
+  /* --- 4 FRESH, NATURAL, VIBRANT LIGHT THEMES (CRISP, LIVELY & INVITING!) --- */
   :root {
-    --bg: #FCF8F9;
-    --bg-grad: linear-gradient(160deg, #FFFDFF 0%, #F7EDF0 55%, #FCF6F8 100%);
-    --splash-bg: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #F5EAEF 78%);
-    --splash-ink: #38242C;
-    --card-bg: linear-gradient(155deg, rgba(255,255,255,0.88) 0%, rgba(253,247,249,0.82) 100%);
+    /* LIGHT 1: 🌸 Rose Blossom */
+    --bg: #FFF5F7;
+    --bg-grad: linear-gradient(160deg, #FFFFFF 0%, #FDE4EC 52%, #FFF3F7 100%);
+    --splash-bg: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #FADCE6 78%);
+    --splash-ink: #33101E;
+    --card-bg: linear-gradient(155deg, rgba(255,255,255,0.82) 0%, rgba(255,246,249,0.74) 100%);
     --card-solid: #FFFFFF;
-    --surface-soft: rgba(248,238,242,0.82);
-    --bar-bg: rgba(255,253,254,0.95);
-    --text: #3F2C34;
-    --text-strong: #26161D;
-    --muted: #7C656F;
-    --border: rgba(176,112,134,0.14);
-    --border-strong: rgba(176,112,134,0.26);
-    --primary: #AE6D83;
-    --primary-2: #C78CA0;
-    --primary-grad: linear-gradient(135deg, #BF7E94 0%, #9E5E74 100%);
-    --primary-soft: rgba(174,109,131,0.10);
-    --ok: #3B8271;
-    --ok-bg: rgba(59,130,113,0.11);
-    --ok-text: #286355;
-    --danger: #C25A6B;
-    --err-bg: rgba(194,90,107,0.10);
-    --fx-c1: #D49AB0;
-    --fx-c2: #E8C0CE;
-    --fx-glow: rgba(212,154,176,0.26);
+    --surface-soft: rgba(253,234,241,0.82);
+    --bar-bg: rgba(255,252,253,0.95);
+    --text: #3A1D28;
+    --text-strong: #220B14;
+    --muted: #7C4E60;
+    --border: rgba(225,29,100,0.16);
+    --border-strong: rgba(225,29,100,0.32);
+    --primary: #D91B60;
+    --primary-2: #F43F7E;
+    --primary-grad: linear-gradient(135deg, #EC3B7A 0%, #BE185D 100%);
+    --primary-soft: rgba(217,27,96,0.11);
+    --ok: #059669;
+    --ok-bg: rgba(5,150,105,0.12);
+    --ok-text: #047857;
+    --danger: #DC2626;
+    --err-bg: rgba(220,38,38,0.11);
+    --fx-c1: #F43F7E;
+    --fx-c2: #FB7185;
+    --fx-glow: rgba(244,63,126,0.34);
   }
   body.theme-champagne {
-    --bg: #FBF8F3;
-    --bg-grad: linear-gradient(160deg, #FFFEFB 0%, #F3EBDD 55%, #FAF5EC 100%);
-    --splash-bg: radial-gradient(circle at 50% 42%, #FFFEFC 0%, #F1E7D7 78%);
-    --splash-ink: #32271D;
-    --card-bg: linear-gradient(155deg, rgba(255,254,251,0.88) 0%, rgba(252,248,240,0.82) 100%);
-    --card-solid: #FFFEFC;
-    --surface-soft: rgba(246,239,227,0.84);
-    --bar-bg: rgba(255,253,249,0.95);
-    --text: #3F3327;
-    --text-strong: #241B12;
-    --muted: #7D6D5C;
-    --border: rgba(158,124,84,0.15);
-    --border-strong: rgba(158,124,84,0.28);
-    --primary: #997953;
-    --primary-2: #B89A74;
-    --primary-grad: linear-gradient(135deg, #AD8D66 0%, #866743 100%);
-    --primary-soft: rgba(153,121,83,0.10);
-    --fx-c1: #C8AA82;
-    --fx-c2: #E2CCA9;
-    --fx-glow: rgba(200,170,130,0.26);
+    /* LIGHT 2: 🕊️ Royal Honey & Ivory */
+    --bg: #FFFBF2;
+    --bg-grad: linear-gradient(160deg, #FFFFFA 0%, #F9E8C8 52%, #FDF5E4 100%);
+    --splash-bg: radial-gradient(circle at 50% 42%, #FFFFFC 0%, #F6E3BE 78%);
+    --splash-ink: #2C1B0A;
+    --card-bg: linear-gradient(155deg, rgba(255,254,250,0.82) 0%, rgba(253,246,232,0.74) 100%);
+    --card-solid: #FFFDF8;
+    --surface-soft: rgba(250,238,214,0.82);
+    --bar-bg: rgba(255,253,247,0.95);
+    --text: #3B2712;
+    --text-strong: #211406;
+    --muted: #7D5E38;
+    --border: rgba(202,122,18,0.18);
+    --border-strong: rgba(202,122,18,0.34);
+    --primary: #C27410;
+    --primary-2: #EA9824;
+    --primary-grad: linear-gradient(135deg, #E5921E 0%, #B45309 100%);
+    --primary-soft: rgba(194,116,16,0.12);
+    --fx-c1: #F59E0B;
+    --fx-c2: #FBBF24;
+    --fx-glow: rgba(245,158,11,0.34);
   }
   body.theme-nebula {
-    --bg: #F4FAF7;
-    --bg-grad: linear-gradient(160deg, #FBFEFD 0%, #E7F3EE 55%, #F2F9F6 100%);
-    --splash-bg: radial-gradient(circle at 50% 42%, #FCFFFE 0%, #E4F2EC 78%);
-    --splash-ink: #1C352E;
-    --card-bg: linear-gradient(155deg, rgba(255,255,255,0.88) 0%, rgba(246,252,249,0.82) 100%);
+    /* LIGHT 3: 🍃 Fresh Emerald Meadow */
+    --bg: #F0FDF7;
+    --bg-grad: linear-gradient(160deg, #FAFFFC 0%, #D2F6E5 52%, #ECFBF4 100%);
+    --splash-bg: radial-gradient(circle at 50% 42%, #FBFFFD 0%, #CEF3E1 78%);
+    --splash-ink: #0B2B20;
+    --card-bg: linear-gradient(155deg, rgba(255,255,255,0.82) 0%, rgba(240,253,247,0.74) 100%);
     --card-solid: #FFFFFF;
-    --surface-soft: rgba(235,246,241,0.84);
-    --bar-bg: rgba(252,255,254,0.95);
-    --text: #254038;
-    --text-strong: #142B24;
-    --muted: #5A776E;
-    --border: rgba(74,132,118,0.14);
-    --border-strong: rgba(74,132,118,0.26);
-    --primary: #4B8577;
-    --primary-2: #6DA396;
-    --primary-grad: linear-gradient(135deg, #5B9688 0%, #407568 100%);
-    --primary-soft: rgba(75,133,119,0.10);
-    --fx-c1: #7CB5A6;
-    --fx-c2: #AED6CB;
-    --fx-glow: rgba(124,181,166,0.26);
+    --surface-soft: rgba(220,247,235,0.82);
+    --bar-bg: rgba(250,255,253,0.95);
+    --text: #133A2E;
+    --text-strong: #08241B;
+    --muted: #3F7262;
+    --border: rgba(5,150,105,0.16);
+    --border-strong: rgba(5,150,105,0.32);
+    --primary: #059669;
+    --primary-2: #10B981;
+    --primary-grad: linear-gradient(135deg, #10B981 0%, #0D9488 100%);
+    --primary-soft: rgba(5,150,105,0.11);
+    --fx-c1: #10B981;
+    --fx-c2: #34D399;
+    --fx-glow: rgba(16,185,129,0.34);
   }
   body.theme-midnight {
-    --bg: #F4F8FD;
-    --bg-grad: linear-gradient(160deg, #FCFDFF 0%, #E8F0FA 55%, #F2F7FC 100%);
-    --splash-bg: radial-gradient(circle at 50% 42%, #FDFFFF 0%, #E5EEF9 78%);
-    --splash-ink: #1C2D47;
-    --card-bg: linear-gradient(155deg, rgba(255,255,255,0.88) 0%, rgba(246,250,255,0.82) 100%);
+    /* LIGHT 4: ☁️ Clear Azure Sky */
+    --bg: #F0F7FF;
+    --bg-grad: linear-gradient(160deg, #FAFCFF 0%, #D6E9FF 52%, #EDF5FF 100%);
+    --splash-bg: radial-gradient(circle at 50% 42%, #FCFDFF 0%, #D2E6FF 78%);
+    --splash-ink: #0F2242;
+    --card-bg: linear-gradient(155deg, rgba(255,255,255,0.82) 0%, rgba(242,248,255,0.74) 100%);
     --card-solid: #FFFFFF;
-    --surface-soft: rgba(236,243,252,0.84);
-    --bar-bg: rgba(252,254,255,0.95);
-    --text: #273A54;
-    --text-strong: #15253C;
-    --muted: #607592;
-    --border: rgba(78,116,170,0.14);
-    --border-strong: rgba(78,116,170,0.26);
-    --primary: #4E72A6;
-    --primary-2: #7597C8;
-    --primary-grad: linear-gradient(135deg, #6085B9 0%, #436496 100%);
-    --primary-soft: rgba(78,114,166,0.10);
-    --fx-c1: #84A6D6;
-    --fx-c2: #B6CCF0;
-    --fx-glow: rgba(132,166,214,0.26);
+    --surface-soft: rgba(224,239,255,0.82);
+    --bar-bg: rgba(250,253,255,0.95);
+    --text: #183154;
+    --text-strong: #0B1D38;
+    --muted: #4A6890;
+    --border: rgba(37,99,235,0.16);
+    --border-strong: rgba(37,99,235,0.32);
+    --primary: #2563EB;
+    --primary-2: #3B82F6;
+    --primary-grad: linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%);
+    --primary-soft: rgba(37,99,235,0.11);
+    --fx-c1: #3B82F6;
+    --fx-c2: #38BDF8;
+    --fx-glow: rgba(59,130,246,0.34);
   }
 
-  /* --- 4 WHISPER-DELICATE, SOFT-COLOR QUIET-LUXURY DARK THEMES --- */
+  /* --- 4 RICH, BALANCED, VIBRANT JEWEL DARK THEMES (NOT PITCH-BLACK, NOT CHALKY/FADED!) --- */
   body.theme-obsidian_dark {
-    --bg: #171C26 !important;
-    --bg-grad: linear-gradient(160deg, #171C26 0%, #202736 55%, #191F2B 100%) !important;
-    --splash-bg: radial-gradient(circle at 50% 42%, #252E40 0%, #161B25 78%) !important;
-    --splash-ink: #EBF1F8 !important;
-    --card-bg: linear-gradient(155deg, rgba(34, 42, 58, 0.88) 0%, rgba(27, 33, 47, 0.84) 100%) !important;
-    --card-solid: #202736 !important;
-    --surface-soft: rgba(168, 198, 230, 0.08) !important;
-    --bar-bg: rgba(24, 30, 42, 0.96) !important;
-    --text: #DCE4F0 !important;
-    --text-strong: #F2F6FB !important;
-    --muted: #9BAAC0 !important;
-    --border: rgba(180, 204, 232, 0.13) !important;
-    --border-strong: rgba(168, 198, 230, 0.24) !important;
-    --glass-inner: rgba(230, 240, 252, 0.10) !important;
-    --primary: #A8C6E6 !important;
-    --primary-2: #C2D5EE !important;
-    --primary-grad: linear-gradient(135deg, #5677A1 0%, #446086 100%) !important;
-    --primary-soft: rgba(168, 198, 230, 0.12) !important;
-    --ok: #96CFC2 !important;
-    --ok-bg: rgba(150, 207, 194, 0.13) !important;
-    --ok-text: #D7EFEA !important;
-    --danger: #E6A4AD !important;
-    --err-bg: rgba(230, 164, 173, 0.13) !important;
-    --fx-c1: #A8C6E6 !important;
-    --fx-c2: #C7D7F0 !important;
-    --fx-glow: rgba(168, 198, 230, 0.26) !important;
+    /* DARK 1: 🌌 Royal Sapphire Night */
+    --bg: #14223A !important;
+    --bg-grad: linear-gradient(160deg, #14223A 0%, #1F3557 52%, #172844 100%) !important;
+    --splash-bg: radial-gradient(circle at 50% 42%, #243E68 0%, #132038 78%) !important;
+    --splash-ink: #F4F9FF !important;
+    --card-bg: linear-gradient(155deg, rgba(30, 50, 82, 0.80) 0%, rgba(22, 37, 64, 0.74) 100%) !important;
+    --card-solid: #1B2E4D !important;
+    --surface-soft: rgba(56, 189, 248, 0.12) !important;
+    --bar-bg: rgba(20, 34, 58, 0.95) !important;
+    --text: #E2EEFC !important;
+    --text-strong: #FFFFFF !important;
+    --muted: #A3BEDD !important;
+    --border: rgba(96, 165, 250, 0.22) !important;
+    --border-strong: rgba(56, 189, 248, 0.38) !important;
+    --glass-inner: rgba(224, 242, 254, 0.16) !important;
+    --primary: #38BDF8 !important;
+    --primary-2: #60A5FA !important;
+    --primary-grad: linear-gradient(135deg, #0EA5E9 0%, #2563EB 100%) !important;
+    --primary-soft: rgba(56, 189, 248, 0.16) !important;
+    --ok: #34D399 !important;
+    --ok-bg: rgba(52, 211, 153, 0.16) !important;
+    --ok-text: #D1FAE5 !important;
+    --danger: #FB7185 !important;
+    --err-bg: rgba(251, 113, 133, 0.16) !important;
+    --fx-c1: #38BDF8 !important;
+    --fx-c2: #60A5FA !important;
+    --fx-glow: rgba(56, 189, 248, 0.42) !important;
   }
   body.theme-chambers_slate {
-    --bg: #1B181B !important;
-    --bg-grad: linear-gradient(160deg, #1B181B 0%, #252124 55%, #1E1B1E 100%) !important;
-    --splash-bg: radial-gradient(circle at 50% 42%, #2D272A 0%, #1A171A 78%) !important;
-    --splash-ink: #F5EFE7 !important;
-    --card-bg: linear-gradient(155deg, rgba(42, 37, 40, 0.88) 0%, rgba(33, 29, 32, 0.84) 100%) !important;
-    --card-solid: #252124 !important;
-    --surface-soft: rgba(223, 198, 168, 0.08) !important;
-    --bar-bg: rgba(28, 25, 28, 0.96) !important;
-    --text: #E9E2DA !important;
-    --text-strong: #FAF6F0 !important;
-    --muted: #B2A69A !important;
-    --border: rgba(223, 198, 168, 0.13) !important;
-    --border-strong: rgba(223, 198, 168, 0.24) !important;
-    --glass-inner: rgba(248, 238, 224, 0.09) !important;
-    --primary: #DFC6A8 !important;
-    --primary-2: #EBD8C0 !important;
-    --primary-grad: linear-gradient(135deg, #8F755A 0%, #745D46 100%) !important;
-    --primary-soft: rgba(223, 198, 168, 0.12) !important;
-    --ok: #9ACCB9 !important;
-    --ok-bg: rgba(154, 204, 185, 0.13) !important;
-    --ok-text: #DDF0E9 !important;
-    --danger: #E6A4AC !important;
-    --err-bg: rgba(230, 164, 172, 0.13) !important;
-    --fx-c1: #DFC6A8 !important;
-    --fx-c2: #EEDBC6 !important;
-    --fx-glow: rgba(223, 198, 168, 0.25) !important;
+    /* DARK 2: 🕯️ Royal Mahogany & Molten Gold */
+    --bg: #231A16 !important;
+    --bg-grad: linear-gradient(160deg, #231A16 0%, #34261E 52%, #281E18 100%) !important;
+    --splash-bg: radial-gradient(circle at 50% 42%, #3E2C20 0%, #201713 78%) !important;
+    --splash-ink: #FFF9EE !important;
+    --card-bg: linear-gradient(155deg, rgba(54, 40, 32, 0.80) 0%, rgba(40, 29, 24, 0.74) 100%) !important;
+    --card-solid: #2E221B !important;
+    --surface-soft: rgba(251, 191, 36, 0.12) !important;
+    --bar-bg: rgba(35, 26, 22, 0.95) !important;
+    --text: #F5E9D6 !important;
+    --text-strong: #FFFBF2 !important;
+    --muted: #CBB69A !important;
+    --border: rgba(251, 191, 36, 0.22) !important;
+    --border-strong: rgba(251, 191, 36, 0.38) !important;
+    --glass-inner: rgba(254, 243, 199, 0.16) !important;
+    --primary: #FBBF24 !important;
+    --primary-2: #F59E0B !important;
+    --primary-grad: linear-gradient(135deg, #F59E0B 0%, #D97706 100%) !important;
+    --primary-soft: rgba(251, 191, 36, 0.16) !important;
+    --ok: #34D399 !important;
+    --ok-bg: rgba(52, 211, 153, 0.16) !important;
+    --ok-text: #D1FAE5 !important;
+    --danger: #FB7185 !important;
+    --err-bg: rgba(251, 113, 133, 0.16) !important;
+    --fx-c1: #FBBF24 !important;
+    --fx-c2: #FDE68A !important;
+    --fx-glow: rgba(251, 191, 36, 0.42) !important;
   }
   body.theme-royal_velvet_dark {
-    --bg: #1A1724 !important;
-    --bg-grad: linear-gradient(160deg, #1A1724 0%, #242032 55%, #1D1A28 100%) !important;
-    --splash-bg: radial-gradient(circle at 50% 42%, #2B253B 0%, #191622 78%) !important;
-    --splash-ink: #F2EFF9 !important;
-    --card-bg: linear-gradient(155deg, rgba(40, 35, 55, 0.88) 0%, rgba(31, 27, 44, 0.84) 100%) !important;
-    --card-solid: #242033 !important;
-    --surface-soft: rgba(203, 187, 230, 0.08) !important;
-    --bar-bg: rgba(27, 24, 38, 0.96) !important;
-    --text: #E6E1F2 !important;
-    --text-strong: #F7F4FC !important;
-    --muted: #ACA2C2 !important;
-    --border: rgba(203, 187, 230, 0.14) !important;
-    --border-strong: rgba(203, 187, 230, 0.25) !important;
-    --glass-inner: rgba(238, 230, 252, 0.10) !important;
-    --primary: #CBBBE6 !important;
-    --primary-2: #DFD2F2 !important;
-    --primary-grad: linear-gradient(135deg, #7A6A9C 0%, #625382 100%) !important;
-    --primary-soft: rgba(203, 187, 230, 0.12) !important;
-    --ok: #9ACCB9 !important;
-    --ok-bg: rgba(154, 204, 185, 0.13) !important;
-    --ok-text: #DDF0E9 !important;
-    --danger: #E6A4B0 !important;
-    --err-bg: rgba(230, 164, 176, 0.13) !important;
-    --fx-c1: #CBBBE6 !important;
-    --fx-c2: #DFD2F2 !important;
-    --fx-glow: rgba(203, 187, 230, 0.26) !important;
+    /* DARK 3: 🪻 Royal Amethyst & Orchid */
+    --bg: #201836 !important;
+    --bg-grad: linear-gradient(160deg, #201836 0%, #302252 52%, #251C3E 100%) !important;
+    --splash-bg: radial-gradient(circle at 50% 42%, #3B2966 0%, #1E1633 78%) !important;
+    --splash-ink: #FAF5FF !important;
+    --card-bg: linear-gradient(155deg, rgba(50, 36, 84, 0.80) 0%, rgba(36, 26, 62, 0.74) 100%) !important;
+    --card-solid: #2A1E47 !important;
+    --surface-soft: rgba(192, 132, 252, 0.13) !important;
+    --bar-bg: rgba(32, 24, 54, 0.95) !important;
+    --text: #EDE5FC !important;
+    --text-strong: #FFFFFF !important;
+    --muted: #BDAAD9 !important;
+    --border: rgba(192, 132, 252, 0.22) !important;
+    --border-strong: rgba(192, 132, 252, 0.40) !important;
+    --glass-inner: rgba(243, 232, 255, 0.16) !important;
+    --primary: #C084FC !important;
+    --primary-2: #E879F9 !important;
+    --primary-grad: linear-gradient(135deg, #A855F7 0%, #7C3AED 100%) !important;
+    --primary-soft: rgba(192, 132, 252, 0.16) !important;
+    --ok: #34D399 !important;
+    --ok-bg: rgba(52, 211, 153, 0.16) !important;
+    --ok-text: #D1FAE5 !important;
+    --danger: #FB7185 !important;
+    --err-bg: rgba(251, 113, 133, 0.16) !important;
+    --fx-c1: #C084FC !important;
+    --fx-c2: #F0ABFC !important;
+    --fx-glow: rgba(192, 132, 252, 0.42) !important;
   }
   body.theme-emerald_noir_dark {
-    --bg: #151F1E !important;
-    --bg-grad: linear-gradient(160deg, #151F1E 0%, #1E2B29 55%, #172220 100%) !important;
-    --splash-bg: radial-gradient(circle at 50% 42%, #223330 0%, #141E1D 78%) !important;
-    --splash-ink: #ECF6F3 !important;
-    --card-bg: linear-gradient(155deg, rgba(31, 45, 43, 0.88) 0%, rgba(24, 35, 34, 0.84) 100%) !important;
-    --card-solid: #1E2B29 !important;
-    --surface-soft: rgba(164, 207, 195, 0.08) !important;
-    --bar-bg: rgba(22, 32, 30, 0.96) !important;
-    --text: #DCECE7 !important;
-    --text-strong: #F0F9F6 !important;
-    --muted: #93B0A7 !important;
-    --border: rgba(164, 207, 195, 0.13) !important;
-    --border-strong: rgba(164, 207, 195, 0.24) !important;
-    --glass-inner: rgba(224, 245, 239, 0.09) !important;
-    --primary: #A4CFC3 !important;
-    --primary-2: #C2E2D9 !important;
-    --primary-grad: linear-gradient(135deg, #4B7C70 0%, #3C665B 100%) !important;
-    --primary-soft: rgba(164, 207, 195, 0.12) !important;
-    --ok: #9FD4C4 !important;
-    --ok-bg: rgba(159, 212, 196, 0.13) !important;
-    --ok-text: #DEF4ED !important;
-    --danger: #E6A4AD !important;
-    --err-bg: rgba(230, 164, 173, 0.13) !important;
-    --fx-c1: #A4CFC3 !important;
-    --fx-c2: #C6E3DA !important;
-    --fx-glow: rgba(164, 207, 195, 0.26) !important;
+    /* DARK 4: 🌲 Royal Lagoon Teal */
+    --bg: #112A2B !important;
+    --bg-grad: linear-gradient(160deg, #112A2B 0%, #193E40 52%, #143233 100%) !important;
+    --splash-bg: radial-gradient(circle at 50% 42%, #1E4D4F 0%, #102728 78%) !important;
+    --splash-ink: #F0FDFA !important;
+    --card-bg: linear-gradient(155deg, rgba(25, 62, 64, 0.80) 0%, rgba(18, 46, 48, 0.74) 100%) !important;
+    --card-solid: #163638 !important;
+    --surface-soft: rgba(45, 212, 191, 0.12) !important;
+    --bar-bg: rgba(17, 42, 43, 0.95) !important;
+    --text: #DCF6F4 !important;
+    --text-strong: #FFFFFF !important;
+    --muted: #93C4C1 !important;
+    --border: rgba(45, 212, 191, 0.22) !important;
+    --border-strong: rgba(45, 212, 191, 0.38) !important;
+    --glass-inner: rgba(204, 251, 241, 0.16) !important;
+    --primary: #2DD4BF !important;
+    --primary-2: #34D399 !important;
+    --primary-grad: linear-gradient(135deg, #14B8A6 0%, #059669 100%) !important;
+    --primary-soft: rgba(45, 212, 191, 0.16) !important;
+    --ok: #34D399 !important;
+    --ok-bg: rgba(52, 211, 153, 0.16) !important;
+    --ok-text: #D1FAE5 !important;
+    --danger: #FB7185 !important;
+    --err-bg: rgba(251, 113, 133, 0.16) !important;
+    --fx-c1: #2DD4BF !important;
+    --fx-c2: #5EEAD4 !important;
+    --fx-glow: rgba(45, 212, 191, 0.42) !important;
   }
 
-  body.is-dark-theme .btn-wa,
-  body.is-dark-theme .mini-ico-btn.wa {
-    background: linear-gradient(135deg, #2E7D60 0%, #23654D 100%) !important;
+  /* Crisp vibrant WhatsApp button matching natural jewel tones */
+  .btn-wa, .mini-ico-btn.wa {
+    background: linear-gradient(135deg, #16A34A 0%, #15803D 100%) !important;
   }
 
-  /* --- GRACEFUL ANIMATED LADY JUSTICE (न्याय की मूर्ति) BACKGROUND WATERMARK --- */
+  /* --- UNMISTAKABLY VISIBLE, GRACEFULLY ANIMATED LADY JUSTICE (न्याय की मूर्ति) --- */
+  /* Elevated to z-index: 36 (pointer-events: none) so cards NEVER bury her, placed gracefully on right-lower stage! */
   .cli-jud-bg {
     position: fixed !important;
     inset: 0 !important;
-    z-index: 1 !important;
+    z-index: 36 !important;
     pointer-events: none !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
     overflow: hidden !important;
+    contain: layout style !important;
+  }
+  .lj-stage-wrap {
+    position: absolute;
+    right: -14px;
+    bottom: 72px;
+    width: 236px;
+    height: 326px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+  @media (min-width: 640px) {
+    .lj-stage-wrap {
+      right: 4%;
+      bottom: 84px;
+      width: 268px;
+      height: 370px;
+    }
   }
   .lj-aura-halo {
     position: absolute;
-    width: 310px;
-    height: 310px;
+    width: 240px;
+    height: 240px;
+    top: 8px;
     border-radius: 50%;
-    background: radial-gradient(circle, var(--fx-glow, rgba(168,198,230,0.22)) 0%, transparent 68%);
+    background: radial-gradient(circle, var(--fx-glow, rgba(245,158,11,0.34)) 0%, transparent 68%);
     will-change: transform, opacity;
-    animation: ljHaloBreath 6.2s ease-in-out infinite;
+    animation: ljHaloBreath 4.2s ease-in-out infinite;
   }
   .lj-statue-svg {
-    width: min(74vw, 300px);
+    position: relative;
+    width: 100%;
     height: auto;
     color: var(--primary);
-    opacity: 0.115;
+    opacity: 0.24;
     will-change: transform;
-    animation: ljStatueFloat 7.5s ease-in-out infinite;
+    animation: ljStatueFloat 5.4s ease-in-out infinite;
   }
-  body.is-dark-theme .lj-statue-svg { opacity: 0.155; }
+  body.is-dark-theme .lj-statue-svg {
+    opacity: 0.28;
+  }
   .lj-scales-group {
-    transform-origin: 54px 86px;
+    transform-origin: 56px 88px;
     will-change: transform;
-    animation: ljScalesBalance 5.2s ease-in-out infinite;
+    animation: ljScalesBalance 3.8s ease-in-out infinite;
+  }
+  .lj-sword-glint {
+    will-change: transform, opacity;
+    animation: ljSwordGlintRun 3.4s ease-in-out infinite;
   }
   @keyframes ljHaloBreath {
-    0%, 100% { transform: scale3d(0.90, 0.90, 1); opacity: 0.55; }
-    50%      { transform: scale3d(1.12, 1.12, 1); opacity: 0.95; }
+    0%, 100% { transform: scale3d(0.84, 0.84, 1); opacity: 0.45; }
+    50%      { transform: scale3d(1.16, 1.16, 1); opacity: 0.92; }
   }
   @keyframes ljStatueFloat {
-    0%, 100% { transform: translate3d(0, 4px, 0) scale3d(0.99, 0.99, 1); }
-    50%      { transform: translate3d(0, -6px, 0) scale3d(1.02, 1.02, 1); }
+    0%, 100% { transform: translate3d(0, 6px, 0) scale3d(0.98, 0.98, 1); }
+    50%      { transform: translate3d(0, -10px, 0) scale3d(1.03, 1.03, 1); }
   }
   @keyframes ljScalesBalance {
-    0%, 100% { transform: rotate(-4.5deg); }
-    50%      { transform: rotate(4.5deg); }
+    0%, 100% { transform: rotate(-11deg); }
+    50%      { transform: rotate(11deg); }
+  }
+  @keyframes ljSwordGlintRun {
+    0%   { transform: translate3d(0, 0, 0) scale(0.4); opacity: 0; }
+    18%  { opacity: 0.95; }
+    65%  { transform: translate3d(0, 126px, 0) scale(1.2); opacity: 0; }
+    100% { transform: translate3d(0, 126px, 0) scale(0.4); opacity: 0; }
+  }
+  /* Keep Lady Justice gently balancing smoothly even while scrolling! */
+  html.cli-scrolling .cli-jud-bg * {
+    animation-play-state: running !important;
   }
 
-  /* --- WHISPER-DELICATE REFINED FOREGROUND ANIMATION COLORS --- */
-  .cfg-law-badge { opacity: 0.18 !important; }
-  body.is-dark-theme .cfg-law-badge { opacity: 0.22 !important; }
-  .cfg-sakura   { background: linear-gradient(135deg, #EAB4C6 0%, #C98299 65%, #F6D8E2 100%) !important; }
-  .cfg-zen      { border-color: rgba(75, 133, 119, 0.42) !important; }
-  .cfg-dew      { background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, #99C9BC 55%, #558F80 100%) !important; }
-  .cfg-diamond  { background: linear-gradient(135deg, #FFFFFF 0%, #9BB7DF 55%, #5E83B8 100%) !important; }
-  .cfg-ember    { background: radial-gradient(circle, #FFF9F2 0%, #DFC6A8 56%, #A38667 100%) !important; }
-  .cfg-aurora   { background: linear-gradient(90deg, transparent 8%, rgba(178, 160, 214, 0.24) 42%, rgba(203, 187, 230, 0.20) 64%, transparent 92%) !important; }
-  .cfg-stardust { background: radial-gradient(circle, #FFFFFF 0%, #CBBBE6 58%, #8F7DB3 100%) !important; }
-  .cfg-jade-beam{ background: linear-gradient(90deg, transparent, rgba(164, 207, 195, 0.18), rgba(212, 237, 230, 0.14), transparent) !important; }
-  .cfg-firefly  { background: radial-gradient(circle, #F5FCF9 0%, #A4CFC3 55%, #5B8F82 100%) !important; }
-  .cp-ff        { background: radial-gradient(circle, #F5FCF9 0%, #A4CFC3 55%, transparent 100%) !important; box-shadow: 0 0 10px rgba(164,207,195,0.65) !important; }
-  .cp-aur       { opacity: 0.55 !important; }
+  /* --- RESTORE NATURAL VIBRANT COLORS ON 8 THEME FOREGROUND ANIMATIONS --- */
+  .cfg-law-badge { opacity: 0.22 !important; }
+  body.is-dark-theme .cfg-law-badge { opacity: 0.28 !important; }
+  .cfg-sakura   { background: linear-gradient(135deg, #FF6BA0 0%, #E11D64 62%, #FFC2D8 100%) !important; }
+  .cfg-zen      { border-color: rgba(5, 150, 105, 0.52) !important; }
+  .cfg-dew      { background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, #34D399 52%, #059669 100%) !important; }
+  .cfg-diamond  { background: linear-gradient(135deg, #FFFFFF 0%, #3B82F6 52%, #1D4ED8 100%) !important; }
+  .cfg-ember    { background: radial-gradient(circle, #FFFBEB 0%, #FBBF24 52%, #D97706 100%) !important; }
+  .cfg-aurora   { background: linear-gradient(90deg, transparent 6%, rgba(168, 85, 247, 0.34) 40%, rgba(232, 121, 249, 0.28) 64%, transparent 94%) !important; }
+  .cfg-stardust { background: radial-gradient(circle, #FFFFFF 0%, #C084FC 55%, #7C3AED 100%) !important; }
+  .cfg-jade-beam{ background: linear-gradient(90deg, transparent, rgba(45, 212, 191, 0.26), rgba(94, 234, 212, 0.20), transparent) !important; }
+  .cfg-firefly  { background: radial-gradient(circle, #FFFFFF 0%, #2DD4BF 52%, #059669 100%) !important; }
+  .cp-ff        { background: radial-gradient(circle, #FFFFFF 0%, #2DD4BF 52%, transparent 100%) !important; box-shadow: 0 0 12px rgba(45,212,191,0.85) !important; }
 
 </style>
 </head>
@@ -1921,34 +1964,55 @@
   <div class="cli-sp-bar"><span class="cli-sp-bar-fill"></span></div>
 </div>
 
-<!-- GRACEFUL ANIMATED LADY JUSTICE (न्याय की मूर्ति) SOVEREIGN WATERMARK -->
+<!-- GRACEFUL ANIMATED LADY JUSTICE (न्याय की मूर्ति) — CLEARLY VISIBLE, CLICK-THROUGH, 60FPS GPU -->
 <div class="cli-jud-bg no-print" aria-hidden="true">
-  <div class="lj-aura-halo"></div>
-  <svg class="lj-statue-svg" viewBox="0 0 260 360" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M74 336H186L194 348H66L74 336Z" stroke="currentColor" stroke-width="2.4" fill="currentColor" fill-opacity="0.10"/>
-    <rect x="82" y="324" width="96" height="12" rx="3" stroke="currentColor" stroke-width="2.2" fill="currentColor" fill-opacity="0.08"/>
-    <path d="M130 94C116 94 108 104 106 118L94 218C90 256 84 294 80 324H180C176 294 170 256 166 218L154 118C152 104 144 94 130 94Z" stroke="currentColor" stroke-width="2.4" fill="currentColor" fill-opacity="0.09" stroke-linejoin="round"/>
-    <path d="M108 122C122 146 138 164 162 184M104 170C120 184 140 198 166 212M112 224L104 322M130 202V322M148 224L156 322" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.72"/>
-    <circle cx="130" cy="68" r="19" stroke="currentColor" stroke-width="2.4" fill="currentColor" fill-opacity="0.10"/>
-    <path d="M111 66H149" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>
-    <path d="M149 66C157 68 162 74 164 81" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
-    <path d="M118 49L124 41L130 47L136 41L142 49" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M109 116L74 96L54 78" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M151 116L182 142L196 176" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M196 166V316" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
-    <path d="M182 180H210" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-    <circle cx="196" cy="162" r="4" fill="currentColor"/>
-    <path d="M196 316L192 302H200L196 316Z" fill="currentColor"/>
-    <g class="lj-scales-group">
-      <line x1="54" y1="68" x2="54" y2="86" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-      <line x1="20" y1="86" x2="88" y2="86" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
-      <circle cx="54" cy="86" r="3.5" fill="currentColor"/>
-      <path d="M22 86L12 122H32L22 86Z" stroke="currentColor" stroke-width="1.9" fill="currentColor" fill-opacity="0.14"/>
-      <path d="M10 122C14 130 30 130 34 122H10Z" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.18"/>
-      <path d="M86 86L76 122H96L86 86Z" stroke="currentColor" stroke-width="1.9" fill="currentColor" fill-opacity="0.14"/>
-      <path d="M74 122C78 130 94 130 98 122H74Z" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.18"/>
-    </g>
-  </svg>
+  <div class="lj-stage-wrap">
+    <div class="lj-aura-halo"></div>
+    <svg class="lj-statue-svg" viewBox="0 0 260 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ljSwordGrad" x1="196" y1="158" x2="196" y2="322" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="currentColor" stop-opacity="0.95"/>
+          <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+          <stop offset="100%" stop-color="currentColor" stop-opacity="0.85"/>
+        </linearGradient>
+      </defs>
+      <!-- Classical Marble Pedestal -->
+      <path d="M72 336H188L198 350H62L72 336Z" stroke="currentColor" stroke-width="2.6" fill="currentColor" fill-opacity="0.16"/>
+      <rect x="80" y="322" width="100" height="14" rx="3" stroke="currentColor" stroke-width="2.4" fill="currentColor" fill-opacity="0.13"/>
+      <!-- Flowing Classical Robe of Lady Justice -->
+      <path d="M130 92C115 92 106 103 104 118L92 218C88 256 82 292 78 322H182C178 292 172 256 168 218L156 118C154 103 145 92 130 92Z" stroke="currentColor" stroke-width="2.7" fill="currentColor" fill-opacity="0.13" stroke-linejoin="round"/>
+      <!-- Sculpted Sash & Robe Drapes -->
+      <path d="M107 120C122 146 139 165 163 185M103 168C120 183 141 197 167 212M111 224L103 320M130 200V320M149 224L157 320" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" opacity="0.82"/>
+      <!-- Head, Radiant Crown & Blindfold of Impartial Justice -->
+      <circle cx="130" cy="66" r="19" stroke="currentColor" stroke-width="2.7" fill="currentColor" fill-opacity="0.15"/>
+      <path d="M110 64H150" stroke="currentColor" stroke-width="4.6" stroke-linecap="round"/>
+      <path d="M150 64C159 66 165 73 168 82" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M115 48L121 38L130 45L139 38L145 48" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="currentColor" fill-opacity="0.18"/>
+      <!-- Left Arm Raising the Scales of Justice -->
+      <path d="M108 114L76 96L56 78" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Right Arm Holding the Sword of Justice -->
+      <path d="M152 114L182 140L196 174" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Upright Ceremonial Sword of Justice -->
+      <path d="M196 164V318" stroke="url(#ljSwordGrad)" stroke-width="3.8" stroke-linecap="round"/>
+      <path d="M180 179H212" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+      <circle cx="196" cy="159" r="4.6" fill="currentColor"/>
+      <path d="M196 320L191 304H201L196 320Z" fill="currentColor"/>
+      <!-- Shimmering Glint Traveling Down the Sword Blade -->
+      <circle class="lj-sword-glint" cx="196" cy="186" r="4.5" fill="#FFFFFF"/>
+      <!-- Actively Balancing Scales of Justice (Clearly Animated ±11deg!) -->
+      <g class="lj-scales-group">
+        <line x1="56" y1="68" x2="56" y2="88" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+        <line x1="16" y1="88" x2="96" y2="88" stroke="currentColor" stroke-width="3.0" stroke-linecap="round"/>
+        <circle cx="56" cy="88" r="4.2" fill="currentColor"/>
+        <!-- Left Scale Chains & Pan -->
+        <path d="M20 88L8 128H32L20 88Z" stroke="currentColor" stroke-width="2.2" fill="currentColor" fill-opacity="0.16"/>
+        <path d="M6 128C11 138 29 138 34 128H6Z" stroke="currentColor" stroke-width="2.4" fill="currentColor" fill-opacity="0.28"/>
+        <!-- Right Scale Chains & Pan -->
+        <path d="M92 88L80 128H104L92 88Z" stroke="currentColor" stroke-width="2.2" fill="currentColor" fill-opacity="0.16"/>
+        <path d="M78 128C83 138 101 138 106 128H78Z" stroke="currentColor" stroke-width="2.4" fill="currentColor" fill-opacity="0.28"/>
+      </g>
+    </svg>
+  </div>
 </div>
 
 <!-- 8 LIVING THEME-SPECIFIC ANIMATION WORLDS -->
@@ -2088,17 +2152,17 @@
     </div>
     <div class="th-sec-hdr"><span id="cliThLightHdr">☀️ कोमल लाइट थीम्स</span><span>4</span></div>
     <div class="th-grid-2x2">
-      <button type="button" class="th-btn" data-cth="quantum" onclick="setClientTheme('quantum')"><span class="th-btn-top"><span class="th-dot" style="background:linear-gradient(135deg,#FDF9FA,#DFB2C0,#B57288);"></span>🌸 Rose Porcelain</span><span class="th-sub">Soft Sakura</span></button>
-      <button type="button" class="th-btn" data-cth="champagne" onclick="setClientTheme('champagne')"><span class="th-btn-top"><span class="th-dot" style="background:linear-gradient(135deg,#FDFBF7,#DFC9A8,#9C7A52);"></span>🕊️ Ivory Silk</span><span class="th-sub">Champagne Mist</span></button>
-      <button type="button" class="th-btn" data-cth="nebula" onclick="setClientTheme('nebula')"><span class="th-btn-top"><span class="th-dot" style="background:linear-gradient(135deg,#F7FBF9,#A8D5C8,#4E8A7B);"></span>🍃 Whisper Sage</span><span class="th-sub">Zen Ripples</span></button>
-      <button type="button" class="th-btn" data-cth="midnight" onclick="setClientTheme('midnight')"><span class="th-btn-top"><span class="th-dot" style="background:linear-gradient(135deg,#F7FAFD,#B5CBEB,#4F74A8);"></span>☁️ Powder Sky</span><span class="th-sub">Soft Prisms</span></button>
+      <button type="button" class="th-btn" data-cth="quantum" onclick="setClientTheme('quantum')"><span class="th-btn-top"><span class="th-dot" style="background:linear-gradient(135deg,#FFF5F7,#F43F7E,#BE185D);"></span>🌸 Rose Blossom</span><span class="th-sub">Sakura Petals</span></button>
+      <button type="button" class="th-btn" data-cth="champagne" onclick="setClientTheme('champagne')"><span class="th-btn-top"><span class="th-dot" style="background:linear-gradient(135deg,#FFFBF2,#F59E0B,#B45309);"></span>🕊️ Royal Honey</span><span class="th-sub">Golden Silk</span></button>
+      <button type="button" class="th-btn" data-cth="nebula" onclick="setClientTheme('nebula')"><span class="th-btn-top"><span class="th-dot" style="background:linear-gradient(135deg,#F0FDF7,#10B981,#0D9488);"></span>🍃 Emerald Dew</span><span class="th-sub">Zen Ripples</span></button>
+      <button type="button" class="th-btn" data-cth="midnight" onclick="setClientTheme('midnight')"><span class="th-btn-top"><span class="th-dot" style="background:linear-gradient(135deg,#F0F7FF,#3B82F6,#1D4ED8);"></span>☁️ Azure Sky</span><span class="th-sub">Crystal Beams</span></button>
     </div>
-    <div class="th-sec-hdr"><span id="cliThDarkHdr">🌙 नाज़ुक डार्क थीम्स</span><span>4</span></div>
+    <div class="th-sec-hdr"><span id="cliThDarkHdr">🌙 रॉयल डार्क थीम्स</span><span>4</span></div>
     <div class="th-grid-2x2">
-      <button type="button" class="th-btn" data-cth="obsidian_dark" onclick="setClientTheme('obsidian_dark')"><span class="th-btn-top"><span class="th-dot" style="background:linear-gradient(135deg,#181D28,#A8C6E6,#53739B);"></span>🌌 Soft Slate</span><span class="th-sub">Ice Mist</span></button>
-      <button type="button" class="th-btn" data-cth="chambers_slate" onclick="setClientTheme('chambers_slate')"><span class="th-btn-top"><span class="th-dot" style="background:linear-gradient(135deg,#1C191C,#DFC6A8,#8C7257);"></span>🕯️ Warm Charcoal</span><span class="th-sub">Soft Sand</span></button>
-      <button type="button" class="th-btn" data-cth="royal_velvet_dark" onclick="setClientTheme('royal_velvet_dark')"><span class="th-btn-top"><span class="th-dot" style="background:linear-gradient(135deg,#1C1927,#CBBBE6,#78689C);"></span>🪻 Twilight Lilac</span><span class="th-sub">Soft Aurora</span></button>
-      <button type="button" class="th-btn" data-cth="emerald_noir_dark" onclick="setClientTheme('emerald_noir_dark')"><span class="th-btn-top"><span class="th-dot" style="background:linear-gradient(135deg,#151F1E,#A4CFC3,#48786C);"></span>🌲 Pine Slate</span><span class="th-sub">Sage Mist</span></button>
+      <button type="button" class="th-btn" data-cth="obsidian_dark" onclick="setClientTheme('obsidian_dark')"><span class="th-btn-top"><span class="th-dot" style="background:linear-gradient(135deg,#14223A,#38BDF8,#2563EB);"></span>🌌 Royal Sapphire</span><span class="th-sub">Starlight Sky</span></button>
+      <button type="button" class="th-btn" data-cth="chambers_slate" onclick="setClientTheme('chambers_slate')"><span class="th-btn-top"><span class="th-dot" style="background:linear-gradient(135deg,#231A16,#FBBF24,#D97706);"></span>🕯️ Amber Gold</span><span class="th-sub">Golden Embers</span></button>
+      <button type="button" class="th-btn" data-cth="royal_velvet_dark" onclick="setClientTheme('royal_velvet_dark')"><span class="th-btn-top"><span class="th-dot" style="background:linear-gradient(135deg,#201836,#C084FC,#7C3AED);"></span>🪻 Royal Amethyst</span><span class="th-sub">Northern Aurora</span></button>
+      <button type="button" class="th-btn" data-cth="emerald_noir_dark" onclick="setClientTheme('emerald_noir_dark')"><span class="th-btn-top"><span class="th-dot" style="background:linear-gradient(135deg,#112A2B,#2DD4BF,#059669);"></span>🌲 Lagoon Teal</span><span class="th-sub">Emerald Fireflies</span></button>
     </div>
   </div>
 </div>
@@ -2741,10 +2805,10 @@ const CLI_THEMES = {
   champagne:         { bar:'#FBF8F3', isDark:false, label:'🕊️ Silk Champagne' },
   nebula:            { bar:'#F3FAF7', isDark:false, label:'🍃 Morning Celadon' },
   midnight:          { bar:'#F3F7FD', isDark:false, label:'☁️ Cloud Mist Sky' },
-  obsidian_dark:     { bar:'#171C26', isDark:true,  label:'🌌 Soft Slate & Ice Mist' },
-  chambers_slate:    { bar:'#1B181B', isDark:true,  label:'🕯️ Warm Charcoal & Sand' },
-  royal_velvet_dark: { bar:'#1A1724', isDark:true,  label:'🪻 Twilight Lilac Slate' },
-  emerald_noir_dark: { bar:'#151F1E', isDark:true,  label:'🌲 Soft Pine & Sage Mist' }
+  obsidian_dark:     { bar:'#14223A', isDark:true,  label:'🌌 Royal Sapphire' },
+  chambers_slate:    { bar:'#231A16', isDark:true,  label:'🕯️ Royal Amber Gold' },
+  royal_velvet_dark: { bar:'#201836', isDark:true,  label:'🪻 Royal Amethyst' },
+  emerald_noir_dark: { bar:'#112A2B', isDark:true,  label:'🌲 Royal Lagoon Teal' }
 };
 let activeCliTheme = window.__CLI_PRE_THEME || 'champagne';
 let activeCliTab = 'dashboard';
@@ -3068,6 +3132,7 @@ function printOfficialFeeReceipt() {
 // ==================== 4G. OFFICIAL QUARTER-A4 (A6) HEARING SLIP (पेशी पर्ची) ====================
 function openHearingSlip() {
   const d = getActiveCase(); if (!d) return;
+  const isEn = (clientLang === 'en');
   const dObj = parseD(d.date);
   const serialId = 'ASR-' + String(d.caseId || '2026').slice(-5);
   const authHash = 'VER-' + String(d.caseId || '2026').slice(-4) + '-' + String(d.date || '').replace(/-/g, '').slice(-4);
@@ -4234,7 +4299,7 @@ function renderClientPortal() {
         <div class="cmd-legal-strip">
           <div class="cmd-spec-box"><div class="cmd-spec-lbl">${T('court')}</div><div class="cmd-spec-val">${esc(d.court || '-')}</div></div>
           <div class="cmd-spec-box"><div class="cmd-spec-lbl">${T('caseNo')}</div><div class="cmd-spec-val">${esc(d.caseNo || '-')}</div></div>
-          <div class="cmd-spec-box"><div class="cmd-spec-lbl">${T('section')}</div><div class="cmd-spec-val" style="color:var(--primary);">${esc(d.section || 'पत्रावली अनुसार')}${(() => { const _cv = clientConvertSectionSerial(d.section); return _cv ? `<div style="font-size:0.71rem; color:var(--ok); margin-top:2px; font-weight:800;">⇄ ${esc(_cv)}</div>` : ''; })()}</div></div>
+          <div class="cmd-spec-box"><div class="cmd-spec-lbl">${T('section')}</div><div class="cmd-spec-val" style="color:var(--primary);">${esc(d.section || (isEn ? 'As per record' : 'पत्रावली अनुसार'))}${(() => { const _cv = clientConvertSectionSerial(d.section); return _cv ? `<div style="font-size:0.71rem; color:var(--ok); margin-top:2px; font-weight:800;">⇄ ${esc(_cv)}</div>` : ''; })()}</div></div>
           <div class="cmd-spec-box"><div class="cmd-spec-lbl">${T('ps')}</div><div class="cmd-spec-val">${esc(d.policeStation || '-')}</div></div>
           <div class="cmd-spec-box"><div class="cmd-spec-lbl">${T('crimeNo')}</div><div class="cmd-spec-val">${esc(d.crimeNo || '-')}</div></div>
           <div class="cmd-spec-box"><div class="cmd-spec-lbl">${T('stage')}</div><div class="cmd-spec-val">${esc(d.stage || (isEn ? 'In Progress' : 'प्रगति पर'))}</div></div>
