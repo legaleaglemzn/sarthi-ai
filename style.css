@@ -14182,3 +14182,826 @@ body.is-dark-theme .st-btn-clk-chip {
   opacity: 0.80;
   font-weight: 700;
 }
+
+
+/* ============================================================================
+   v116.0 MASTER SYMMETRY, ALIGNMENT & TEXT-CONTAINMENT ENGINE (APP-WIDE!)
+   + BUSINESS-BILLING SIGNATURE DUAL-LAYER BACKGROUND & FOREGROUND ANIMATIONS
+   ============================================================================ */
+
+/* --- A. GLOBAL BOX-CONTAINMENT LAW (ZERO TEXT EVER SPILLS OUT OF ITS BOX!) --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+.card, .modal-box, .v74-hero-cockpit, .kpi-box, .ca-kpi-card, .stats-col-card,
+.item-card, .alert-box, .calc-section-card, .calc-step-box, .safety-heartbeat-bar,
+.hb-layer-pill, .stat-swipe-content, .bk-hero-btn, .q-tile {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+.btn, .chip, .qf-chip, .seg-btn, .home-mode-btn, .home-ws-btn, .home-micro-btn,
+.home-list-sw-btn, .ct-tab-btn, .ca-period-btn, .bi-cat-btn, .bi-rep-pill,
+.calc-hub-btn, .fc-subnav-btn, .fc-out-tab-btn, .mc-law-tab, .settings-nav-btn,
+.stats-4col-tab-btn, .st-flt-chip, .vcal-court-btn, .layout-pick-btn, .font-opt-btn {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.row {
+  align-items: stretch !important;
+}
+.row > * {
+  min-width: 0 !important;
+}
+
+/* --- B. CRISP SOLID-FROSTED HEADER & BOTTOM NAV (ZERO TEXT BLEEDING BEHIND!) --- */
+header {
+  background: var(--surface-solid, #FFFFFF) !important;
+  background-image: linear-gradient(180deg, var(--surface-solid, #FFFFFF) 0%, var(--surface-solid, #FFFFFF) 88%, var(--surface-soft) 100%) !important;
+  border-bottom: 1.5px solid var(--border-strong) !important;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.09) !important;
+  padding: max(6px, env(safe-area-inset-top)) 10px 7px !important;
+  z-index: 65 !important;
+}
+body.is-dark-theme header {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+}
+.v107-head-grid {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+.v107-logo-orbit-wrap {
+  width: 82px !important;
+  height: 82px !important;
+  min-width: 82px !important;
+  flex-shrink: 0 !important;
+}
+#headerBrandLogoImg {
+  width: 68px !important;
+  height: 68px !important;
+  min-width: 68px !important;
+  min-height: 68px !important;
+}
+@media (min-width: 900px) {
+  .v107-logo-orbit-wrap {
+    width: 94px !important;
+    height: 94px !important;
+    min-width: 94px !important;
+  }
+  #headerBrandLogoImg {
+    width: 80px !important;
+    height: 80px !important;
+    min-width: 80px !important;
+    min-height: 80px !important;
+  }
+}
+.v107-head-right-stack {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 6px !important;
+}
+.v116-brand-top-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+.v107-brand-copy {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+header .brand-title {
+  font-size: 1.02rem !important;
+  font-weight: 900 !important;
+  line-height: 1.15 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+header .brand-sub {
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  font-size: 0.67rem !important;
+  font-weight: 800 !important;
+  line-height: 1.18 !important;
+  margin-top: 2px !important;
+  min-width: 0 !important;
+}
+header #brandSubText {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.v116-head-util-icons {
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  flex-shrink: 0 !important;
+}
+.v116-ico-pill {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  padding: 0 !important;
+  border-radius: 9px !important;
+  border: 1.2px solid var(--border-strong) !important;
+  background: var(--surface-soft) !important;
+  color: var(--text-strong) !important;
+  font-size: 0.74rem !important;
+  font-weight: 900 !important;
+  font-family: inherit !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.v116-ico-pill .ico-svg {
+  width: 15px !important;
+  height: 15px !important;
+}
+
+/* ZERO-CLIP 4-COLUMN SYMMETRICAL HEADER ACTION BAR */
+.head-right.v107-action-rail.v116-action-grid4 {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 5px !important;
+  width: 100% !important;
+  overflow: visible !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.head-right.v107-action-rail.v116-action-grid4 > button {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 30px !important;
+  height: 30px !important;
+  padding: 2px 3px !important;
+  font-size: 0.69rem !important;
+  font-weight: 900 !important;
+  border-radius: 10px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  margin: 0 !important;
+}
+header .pure-search-bar {
+  margin-top: 7px !important;
+  min-height: 38px !important;
+  padding: 3px 9px !important;
+  border-radius: 13px !important;
+  background: var(--surface-soft) !important;
+  border: 1.3px solid var(--border-strong) !important;
+}
+
+/* SOLID CRISP BOTTOM NAV (ZERO BLEED-THROUGH, EXACT 5 EQUAL COLUMNS!) */
+nav {
+  background: var(--surface-solid, #FFFFFF) !important;
+  border-top: 1.5px solid var(--border-strong) !important;
+  box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.11) !important;
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 3px !important;
+  padding: 5px 6px max(6px, env(safe-area-inset-bottom)) !important;
+  z-index: 65 !important;
+}
+body.is-dark-theme nav {
+  box-shadow: 0 -8px 26px rgba(0, 0, 0, 0.50) !important;
+}
+nav button {
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 6px 2px !important;
+  border-radius: 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  font-size: 0.68rem !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+nav button span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* --- C. HOME 6-TILE BENTO GRID + PERFECT 3x2 MICRO STRIP + 4-TAB WORKSPACE BAR --- */
+#home-view-dashboard > .quick-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  margin-bottom: 9px !important;
+  align-items: stretch !important;
+}
+#home-view-dashboard > .quick-grid .q-tile {
+  min-height: 76px !important;
+  height: 100% !important;
+  padding: 9px 5px 8px !important;
+  border-radius: 15px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  text-align: center !important;
+}
+#home-view-dashboard > .quick-grid .q-tile span:not(.q-icon-badge),
+#home-view-dashboard > .quick-grid .q-tile small {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  line-height: 1.22 !important;
+}
+#home-view-dashboard > .quick-grid .q-tile span:not(.q-icon-badge) {
+  font-size: 0.75rem !important;
+  font-weight: 900 !important;
+}
+#home-view-dashboard > .quick-grid .q-tile small {
+  font-size: 0.62rem !important;
+  font-weight: 700 !important;
+}
+
+/* PERFECT 3x2 SYMMETRICAL MICRO-UTILITY GRID (ZERO ORPHAN!) */
+.home-micro-strip,
+.home-micro-strip.v116-micro-3x2 {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 7px !important;
+  margin-bottom: 10px !important;
+  align-items: stretch !important;
+}
+.home-micro-btn {
+  width: 100% !important;
+  min-height: 36px !important;
+  height: 36px !important;
+  padding: 4px 5px !important;
+  border-radius: 11px !important;
+  font-size: 0.70rem !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+}
+
+/* RAZOR-SHARP 4-TAB HOME WORKSPACE BAR */
+.home-ws-bar {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 5px !important;
+  padding: 4px !important;
+  border-radius: 14px !important;
+  margin-bottom: 10px !important;
+  align-items: stretch !important;
+}
+.home-ws-btn {
+  width: 100% !important;
+  min-height: 36px !important;
+  height: 36px !important;
+  padding: 4px 3px !important;
+  border-radius: 10px !important;
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  font-size: 0.71rem !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+}
+.home-ws-btn span:last-child {
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+.home-ws-btn.active {
+  background: var(--primary-grad) !important;
+  color: #FFFFFF !important;
+}
+#hwsTabCasesBtn.active  { background: linear-gradient(135deg, #2563EB, #1D4ED8) !important; }
+#hwsTabRemBtn.active    { background: linear-gradient(135deg, #D97706, #B45309) !important; }
+#hwsTabToolsBtn.active  { background: linear-gradient(135deg, #7C3AED, #5B21B6) !important; }
+#hwsTabHealthBtn.active { background: linear-gradient(135deg, #059669, #047857) !important; }
+
+/* --- D. TODAY CAUSE LIST CARD: 2 SYMMETRICAL FULL-WIDTH ACTION ROWS + 2x2 SWITCHER --- */
+.card-head.v116-cause-card-head {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 9px !important;
+  margin-bottom: 10px !important;
+}
+.v116-cause-title-wrap {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+.v116-cause-title-wrap h2 {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-wrap: nowrap !important;
+  font-size: 0.96rem !important;
+}
+.v116-cause-title-wrap #homeCaseListHeading {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.v116-cause-toolbar {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 7px !important;
+  width: 100% !important;
+}
+.v116-cause-row1 {
+  display: grid !important;
+  grid-template-columns: 1.32fr 1fr 0.84fr !important;
+  gap: 6px !important;
+  align-items: stretch !important;
+  width: 100% !important;
+}
+.v116-cause-row1 .today-sort-toggle {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  width: 100% !important;
+  height: 36px !important;
+  padding: 2px !important;
+  border-radius: 11px !important;
+  align-items: stretch !important;
+}
+.v116-cause-row1 .today-sort-btn {
+  width: 100% !important;
+  padding: 0 4px !important;
+  font-size: 0.72rem !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 9px !important;
+}
+.v116-cause-row1 > .btn {
+  width: 100% !important;
+  min-height: 36px !important;
+  height: 36px !important;
+  padding: 4px 6px !important;
+  font-size: 0.73rem !important;
+  white-space: nowrap !important;
+}
+.v116-cause-row2 {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 7px !important;
+  width: 100% !important;
+}
+.v116-cause-row2 > .btn {
+  width: 100% !important;
+  min-height: 38px !important;
+  height: 38px !important;
+  padding: 4px 8px !important;
+  font-size: 0.78rem !important;
+  font-weight: 900 !important;
+  white-space: nowrap !important;
+}
+
+.home-list-switcher {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+  margin-bottom: 10px !important;
+}
+@media (min-width: 580px) {
+  .home-list-switcher {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
+.home-list-sw-btn {
+  width: 100% !important;
+  min-height: 36px !important;
+  height: 36px !important;
+  padding: 4px 6px !important;
+  font-size: 0.74rem !important;
+  font-weight: 800 !important;
+  border-radius: 11px !important;
+  white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* --- E. APP-WIDE ORPHAN ELIMINATION & SYMMETRY ACROSS TABS 2, 3, 4, 5 & MODALS --- */
+/* Tab 2 (Cases) Card Header Buttons -> Clean 2x2 Grid on Mobile! */
+#tab-cases > .card > .card-head {
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+}
+#tab-cases > .card > .card-head > div:last-child {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+  width: 100% !important;
+}
+@media (min-width: 600px) {
+  #tab-cases > .card > .card-head > div:last-child {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
+#tab-cases > .card > .card-head > div:last-child > button {
+  width: 100% !important;
+  min-height: 36px !important;
+  font-size: 0.75rem !important;
+  padding: 4px 6px !important;
+  white-space: nowrap !important;
+}
+
+/* Auto-eliminate half-width orphans in EVERY 2-column grid app-wide! */
+.ct-grid > button:last-child:nth-child(odd),
+.bi-report-grid > button:last-child:nth-child(odd),
+.font-picker-grid > button:last-child:nth-child(odd) {
+  grid-column: 1 / -1 !important;
+}
+@media (min-width: 580px) {
+  .bi-report-grid > button:last-child:nth-child(odd) {
+    grid-column: auto !important;
+  }
+}
+.ct-grid > button,
+.bi-rep-pill,
+.bk-hero-btn,
+.calc-hub-btn,
+.fc-subnav-btn,
+.fc-out-tab-btn,
+.settings-nav-btn,
+.stats-4col-tab-btn {
+  height: 100% !important;
+  white-space: normal !important;
+  word-break: break-word !important;
+}
+
+/* Uniform Chip Bars across Cases, Library, Statistics & Modals */
+.chips {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  align-items: center !important;
+}
+.chips .chip {
+  min-height: 32px !important;
+  padding: 5px 10px !important;
+  font-size: 0.74rem !important;
+  border-radius: 99px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  white-space: nowrap !important;
+}
+.seg-bar {
+  display: grid !important;
+  grid-auto-flow: column !important;
+  grid-auto-columns: minmax(0, 1fr) !important;
+  gap: 4px !important;
+  padding: 4px !important;
+  border-radius: 13px !important;
+}
+.seg-bar .seg-btn {
+  min-height: 34px !important;
+  padding: 5px 4px !important;
+  font-size: 0.74rem !important;
+  border-radius: 10px !important;
+  white-space: nowrap !important;
+}
+.ca-period-bar {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 5px !important;
+  padding: 4px !important;
+}
+@media (min-width: 600px) {
+  .ca-period-bar { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+}
+.ca-period-btn {
+  min-height: 34px !important;
+  padding: 5px 4px !important;
+  font-size: 0.72rem !important;
+  white-space: nowrap !important;
+}
+.ca-kpi-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  align-items: stretch !important;
+}
+@media (min-width: 620px) {
+  .ca-kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+}
+.ca-kpi-card {
+  height: 100% !important;
+  justify-content: space-between !important;
+}
+.calc-hub-tabs {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+  align-items: stretch !important;
+}
+.calc-hub-btn {
+  min-height: 54px !important;
+  padding: 7px 4px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  line-height: 1.22 !important;
+}
+.hb-layers-row {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+  align-items: stretch !important;
+}
+.hb-layer-pill {
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  text-align: center !important;
+  padding: 7px 5px !important;
+}
+.v74-cockpit-kpis {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  align-items: stretch !important;
+}
+.v74-cockpit-kpis .kpi-box {
+  height: 100% !important;
+}
+.home-mode-bar {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 5px !important;
+}
+.home-mode-btn {
+  min-height: 36px !important;
+  height: 36px !important;
+  font-size: 0.75rem !important;
+  white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+}
+.stats-4col-tabs {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+  align-items: stretch !important;
+}
+@media (min-width: 640px) {
+  .stats-4col-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+}
+.stats-4col-tab-btn {
+  min-height: 48px !important;
+  padding: 7px 5px !important;
+  line-height: 1.24 !important;
+}
+
+/* ============================================================================
+   F. BUSINESS-BILLING SIGNATURE DUAL-LAYER BACKGROUND + FOREGROUND ANIMATIONS
+      (IRIDESCENT AURORA HALOS, GLASS BUBBLE RIPPLES, TWINKLING 4-POINT ✦ STARS,
+      FLOATING TRANSLUCENT PETALS & GLOSSY PEARLS — 60FPS PURE GPU, ALL 8 THEMES!)
+   ============================================================================ */
+.v116-biz-bg-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  contain: layout style;
+}
+.v116-biz-fg-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  contain: layout style;
+}
+
+/* 1. Soft Luminous Pastel Aurora Halos (Background Depth) */
+.v116-bg-aura {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform, opacity;
+  animation: v116AuraDrift 14s ease-in-out infinite;
+}
+.v116-bg-aura.ba1 {
+  width: 340px; height: 340px; top: -60px; right: -80px;
+  background: radial-gradient(circle, var(--fx-glow, rgba(56, 189, 248, 0.28)) 0%, transparent 70%);
+}
+.v116-bg-aura.ba2 {
+  width: 360px; height: 360px; bottom: 8%; left: -100px;
+  background: radial-gradient(circle, rgba(167, 139, 250, 0.24) 0%, transparent 70%);
+  animation-duration: 17s; animation-delay: -5s;
+}
+.v116-bg-aura.ba3 {
+  width: 280px; height: 280px; top: 42%; right: -60px;
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.22) 0%, transparent 70%);
+  animation-duration: 15s; animation-delay: -9s;
+}
+@keyframes v116AuraDrift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(0.92); opacity: 0.55; }
+  50%      { transform: translate3d(26px, -24px, 0) scale(1.14); opacity: 0.92; }
+}
+
+/* 2. Silky Flowing Diagonal Prism Ribbons */
+.v116-bg-ribbon {
+  position: absolute;
+  left: -30%;
+  width: 160%;
+  height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent 8%, var(--fx-glow, rgba(56, 189, 248, 0.24)) 42%, rgba(255, 255, 255, 0.34) 55%, rgba(167, 139, 250, 0.20) 70%, transparent 94%);
+  will-change: transform, opacity;
+  animation: v116RibbonFlow 13s ease-in-out infinite;
+}
+.v116-bg-ribbon.br1 { top: 18%; }
+.v116-bg-ribbon.br2 { bottom: 16%; animation-duration: 16s; animation-direction: reverse; }
+body.is-dark-theme .v116-bg-ribbon {
+  background: linear-gradient(90deg, transparent 8%, var(--fx-glow, rgba(56, 189, 248, 0.26)) 45%, rgba(255, 255, 255, 0.14) 56%, rgba(192, 132, 252, 0.22) 70%, transparent 94%);
+}
+@keyframes v116RibbonFlow {
+  0%, 100% { transform: translate3d(-8%, 0, 0) rotate(-6deg); opacity: 0.36; }
+  50%      { transform: translate3d(10%, 18px, 0) rotate(5deg); opacity: 0.72; }
+}
+
+/* 3. Expanding Iridescent Glass Bubble Ripples (Signature Business-App Look!) */
+.v116-bg-bubble {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid var(--fx-c1, rgba(56, 189, 248, 0.45));
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.32), transparent 68%);
+  will-change: transform, opacity;
+  animation: v116BubbleFloat 12s ease-in-out infinite;
+}
+.v116-bg-bubble.bb1 { width: 138px; height: 138px; left: 10%; top: 24%; opacity: 0.34; }
+.v116-bg-bubble.bb2 { width: 96px; height: 96px; right: 8%; top: 44%; opacity: 0.30; animation-duration: 10.5s; animation-delay: -3.5s; }
+.v116-bg-bubble.bb3 { width: 120px; height: 120px; left: 56%; bottom: 20%; opacity: 0.28; animation-duration: 13.5s; animation-delay: -6.2s; }
+.v116-bg-bubble.bb4 { width: 76px; height: 76px; left: 16%; bottom: 14%; opacity: 0.32; animation-duration: 9.8s; animation-delay: -2s; }
+@keyframes v116BubbleFloat {
+  0%, 100% { transform: translate3d(0, 12px, 0) scale(0.90); opacity: 0.20; }
+  50%      { transform: translate3d(14px, -22px, 0) scale(1.10); opacity: 0.48; }
+}
+
+/* 4. Translucent Pastel Botanical Petals (Background Drift) */
+.v116-bg-leaf {
+  position: absolute;
+  width: 24px; height: 34px;
+  border-radius: 50% 0 50% 50%;
+  background: linear-gradient(135deg, var(--fx-c1, #38BDF8) 0%, var(--fx-c2, #C084FC) 100%);
+  opacity: 0.28;
+  will-change: transform, opacity;
+  animation: v116LeafRise 14s linear infinite;
+}
+.v116-bg-leaf.bl1 { left: 7%; animation-duration: 12.5s; animation-delay: -1s; }
+.v116-bg-leaf.bl2 { left: 32%; animation-duration: 15s; animation-delay: -5.5s; width: 19px; height: 27px; }
+.v116-bg-leaf.bl3 { left: 68%; animation-duration: 13.5s; animation-delay: -8.5s; }
+.v116-bg-leaf.bl4 { left: 88%; animation-duration: 16s; animation-delay: -3.2s; width: 21px; height: 30px; }
+@keyframes v116LeafRise {
+  0%   { transform: translate3d(0, 104vh, 0) rotate(0deg); opacity: 0; }
+  14%  { opacity: 0.34; }
+  84%  { opacity: 0.28; }
+  100% { transform: translate3d(28px, -12vh, 0) rotate(220deg); opacity: 0; }
+}
+
+/* 5. Twinkling 4-Point Diamond Stars (✦) in Background */
+.v116-bg-star {
+  position: absolute;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--fx-c1, #60A5FA);
+  will-change: transform, opacity;
+  animation: v116StarTwinkle 3.4s ease-in-out infinite;
+}
+.v116-bg-star.bs1 { left: 14%; top: 18%; font-size: 18px; animation-delay: -0.4s; }
+.v116-bg-star.bs2 { right: 16%; top: 28%; font-size: 14px; animation-delay: -1.4s; color: var(--fx-c2, #A78BFA); }
+.v116-bg-star.bs3 { left: 52%; top: 36%; font-size: 15px; animation-delay: -2.2s; }
+.v116-bg-star.bs4 { left: 22%; top: 64%; font-size: 19px; animation-delay: -0.9s; color: var(--fx-c2, #34D399); }
+.v116-bg-star.bs5 { right: 20%; top: 72%; font-size: 15px; animation-delay: -1.9s; }
+.v116-bg-star.bs6 { left: 66%; top: 82%; font-size: 17px; animation-delay: -2.8s; color: var(--fx-c2, #F472B6); }
+@keyframes v116StarTwinkle {
+  0%, 100% { transform: scale(0.65) rotate(0deg); opacity: 0.22; }
+  50%      { transform: scale(1.28) rotate(35deg); opacity: 0.78; }
+}
+
+/* 6. WHISPER-DELICATE FOREGROUND LAYER (FLOATS ABOVE EDGES — ZERO TEXT OBSTRUCTION!) */
+.v116-fg-ring {
+  position: absolute;
+  width: 112px; height: 112px;
+  border-radius: 50%;
+  border: 1.8px solid var(--fx-c1, rgba(56, 189, 248, 0.42));
+  will-change: transform, opacity;
+  animation: v116FgRipple 7.6s ease-out infinite;
+}
+.v116-fg-ring.fr1 { left: -28px; top: 30%; }
+.v116-fg-ring.fr2 { right: -28px; bottom: 22%; animation-delay: -3.8s; border-color: var(--fx-c2, rgba(167, 139, 250, 0.42)); }
+@keyframes v116FgRipple {
+  0%   { transform: scale(0.28); opacity: 0.52; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+
+.v116-fg-spark {
+  position: absolute;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--fx-c1, #38BDF8);
+  text-shadow: 0 0 8px var(--fx-glow, rgba(56, 189, 248, 0.45));
+  will-change: transform, opacity;
+  animation: v116FgSparkFloat 5.2s ease-in-out infinite;
+}
+.v116-fg-spark.fs1 { left: 4%; top: 22%; animation-delay: -0.3s; }
+.v116-fg-spark.fs2 { right: 5%; top: 34%; font-size: 15px; animation-delay: -1.6s; color: var(--fx-c2, #A78BFA); }
+.v116-fg-spark.fs3 { left: 6%; top: 58%; font-size: 14px; animation-delay: -2.9s; }
+.v116-fg-spark.fs4 { right: 4%; top: 68%; animation-delay: -4.1s; color: var(--fx-c2, #34D399); }
+.v116-fg-spark.fs5 { right: 10%; bottom: 14%; font-size: 15px; animation-delay: -2.1s; }
+@keyframes v116FgSparkFloat {
+  0%, 100% { transform: translate3d(0, 6px, 0) scale(0.70) rotate(0deg); opacity: 0.18; }
+  50%      { transform: translate3d(0, -14px, 0) scale(1.22) rotate(45deg); opacity: 0.72; }
+}
+
+.v116-fg-petal {
+  position: absolute;
+  width: 14px; height: 20px;
+  border-radius: 50% 0 50% 50%;
+  background: linear-gradient(135deg, var(--fx-c1, #38BDF8) 0%, var(--fx-c2, #F472B6) 100%);
+  will-change: transform, opacity;
+  animation: v116FgPetalDrift 11.5s linear infinite;
+}
+.v116-fg-petal.fp1 { left: 3%; animation-duration: 10.5s; animation-delay: -1.2s; }
+.v116-fg-petal.fp2 { right: 4%; animation-duration: 12.2s; animation-delay: -4.8s; width: 12px; height: 17px; }
+.v116-fg-petal.fp3 { left: 90%; animation-duration: 11.2s; animation-delay: -7.5s; }
+.v116-fg-petal.fp4 { left: 10%; animation-duration: 13.0s; animation-delay: -3.0s; width: 11px; height: 16px; }
+@keyframes v116FgPetalDrift {
+  0%   { transform: translate3d(0, -8vh, 0) rotate(0deg); opacity: 0; }
+  12%  { opacity: 0.42; }
+  88%  { opacity: 0.34; }
+  100% { transform: translate3d(18px, 106vh, 0) rotate(260deg); opacity: 0; }
+}
+
+.v116-fg-orb {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #FFFFFF 0%, var(--fx-c1, #60A5FA) 54%, transparent 100%);
+  will-change: transform, opacity;
+  animation: v116FgOrbFloat 9.8s ease-in-out infinite;
+}
+.v116-fg-orb.fo1 { width: 13px; height: 13px; left: 5%; top: 44%; animation-delay: -0.8s; }
+.v116-fg-orb.fo2 { width: 11px; height: 11px; right: 5%; top: 52%; animation-duration: 11.2s; animation-delay: -3.4s; }
+.v116-fg-orb.fo3 { width: 14px; height: 14px; left: 8%; bottom: 18%; animation-duration: 10.6s; animation-delay: -6.1s; }
+.v116-fg-orb.fo4 { width: 10px; height: 10px; right: 8%; top: 18%; animation-duration: 9.2s; animation-delay: -2.3s; }
+@keyframes v116FgOrbFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(0.75); opacity: 0.24; }
+  50%      { transform: translate3d(12px, -24px, 0) scale(1.22); opacity: 0.64; }
+}
+
+/* Smooth 60fps scroll pause for heavy loops */
+html.asr-scrolling .v116-biz-bg-layer *,
+html.asr-scrolling .v116-biz-fg-layer * {
+  animation-play-state: paused !important;
+}
