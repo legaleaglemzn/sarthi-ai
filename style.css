@@ -15005,3 +15005,41 @@ html.asr-scrolling .v116-biz-bg-layer *,
 html.asr-scrolling .v116-biz-fg-layer * {
   animation-play-state: paused !important;
 }
+
+
+/* ==========================================================================
+   v117 AI CHAT HEADER NO-WRAP FIX, ZERO-CUTOFF VOICE BAR & SMART REMINDER UI
+   ========================================================================== */
+#chatSheetBg .chat-sheet-head .btn {
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: keep-all !important;
+  flex-shrink: 0 !important;
+  min-width: max-content !important;
+  padding: 5px 11px !important;
+}
+#chatSheetBg .chat-sheet-head > div:first-child {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.v117-voice-status-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 11px;
+  margin-bottom: 7px;
+  border-radius: 12px;
+  background: rgba(220, 38, 38, 0.12);
+  border: 1.4px solid rgba(220, 38, 38, 0.42);
+  color: var(--danger, #b91c1c);
+  font-size: 0.77rem;
+  font-weight: 800;
+}
+.v117-voice-status-bar.open {
+  display: flex;
+}
+.v117-clarify-box {
+  border-left: 3.5px solid #d97706;
+  padding-left: 10px;
+}

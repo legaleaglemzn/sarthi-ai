@@ -1891,7 +1891,7 @@ function confirmExitApp() {
 }
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 116;
+const RUNNING_APP_VERSION = 117;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -5952,7 +5952,7 @@ function ensureV35ChatSheetDOM() {
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.04rem;">ASR Sovereign Legal AI <span class="v35-ver-pill">v108</span></div>
+        <div style="font-weight:800; font-size:1.04rem;">ASR Sovereign Legal AI <span class="v35-ver-pill">v117</span></div>
         <div id="aiChatSubtitleLine" style="font-size:0.73rem; color:var(--primary); font-weight:700;">Sovereign Legal Neural Engine • राजवर्धन एंड एसोसिएट्स</div>
       </div>
       <div style="display:flex; gap:5px; align-items:center;">
@@ -5971,7 +5971,7 @@ function ensureV35ChatSheetDOM() {
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test</button>
       </div>
     </div>
-    <div class="ai-key-drawer master-owner-only" id="aiInlineKeyDrawer">
+    <div class="ai-key-drawer principal-only" id="aiInlineKeyDrawer">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;">
         <b style="font-size:0.86rem; color:var(--primary);">🔑 Google Gemini / Groq / OpenRouter API Keys प्रबंधन</b>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.72rem;" onclick="toggleInlineAiKeyDrawer(false)">✕ बंद</button>
@@ -10101,7 +10101,175 @@ function buildPersonMultiCaseDossierResponse(raw) {
   };
 }
 
+let _v117PendingRemDraft = null;
+const _V117_HI_DIGITS = { '०':'0','१':'1','२':'2','३':'3','४':'4','५':'5','६':'6','७':'7','८':'8','९':'9' };
+const _V117_FILLERS = new Set([
+  'भी','का','की','के','को','में','पर','से','ने','है','हैं','था','थे','थी',
+  'कि','तो','ही','और','या','एवं','एक','कुछ','कोई','जो','यह','वह',
+  'मुझे','मेरा','मेरी','मेरे','आप','तुम','जरा','ज़रा','कृपया','प्लीज','प्लीज़','please',
+  'लगाओ','लगा','लगाना','लगवा','लगवाओ','करो','कर','करना','दो','दें','देना','दीजिए',
+  'सेट','सेव','डालो','डाल','बनाओ','बना','रिमाइंडर','रिमाइन्डर','reminder','अलार्म','alarm',
+  'याद','दिलाओ','दिला','दिलाना','दिलादेना','सुबह','सवेरे','शाम','दोपहर','रात','रात्रि','बजे',
+  'आज','कल','परसों','परसो','रोज','रोज़','प्रतिदिन','डेली','हर','दिन','am','pm','at','for','to','a','the','set','add','me'
+]);
+
+function _v117StripEdgeFillers(str) {
+  const toks = String(str || '').replace(/[.,!?;:"'()\[\]]+/g, ' ').trim().split(/\s+/).filter(Boolean);
+  let s = 0, e = toks.length - 1;
+  while (s <= e && _V117_FILLERS.has(toks[s].toLowerCase())) s++;
+  while (e >= s && _V117_FILLERS.has(toks[e].toLowerCase())) e--;
+  const out = toks.slice(s, e + 1).join(' ').trim();
+  if (!out || out.length < 2) return '';
+  const real = out.split(/\s+/).filter(t => !_V117_FILLERS.has(t.toLowerCase()));
+  return real.length ? out : '';
+}
+
+function _v117ParseReminderDateTime(rawText) {
+  const s = String(rawText || '').replace(/[०-९]/g, ch => _V117_HI_DIGITS[ch] || ch).replace(/\s+/g, ' ').trim();
+  let repeat = 'once';
+  if (/(daily|every\s*day|रोज़ाना|रोजाना|हर\s*रोज़|हर\s*रोज|प्रतिदिन|हर\s*दिन|डेली)/i.test(s)) repeat = 'daily';
+  else if (/(कार्यदिवस|workdays|सोम\s*से\s*शनि)/i.test(s)) repeat = 'workdays';
+  else if (/(साप्ताहिक|हर\s*हफ्ते|हर\s*हफ़्ते|हर\s*सप्ताह|weekly)/i.test(s)) repeat = 'weekly';
+  else if (/(मासिक|हर\s*महीने|हर\s*माह|monthly)/i.test(s)) repeat = 'monthly';
+
+  let dateVal = null;
+  if (/(परसों|परसो|day\s*after\s*tomorrow)/i.test(s)) dateVal = todayStr(2);
+  else if (/(?:^|\s)(कल|tomorrow)(?=\s|$|[,.!?])/i.test(s)) dateVal = todayStr(1);
+  else if (/(?:^|\s)(आज|today)(?=\s|$|[,.!?])/i.test(s)) dateVal = todayStr(0);
+
+  if (!dateVal) {
+    const dm = s.match(/(?:^|\s)(\d{1,2})\s*[\/\-]\s*(\d{1,2})(?:\s*[\/\-]\s*(\d{2,4}))?(?=\s|$|[,.!?])/);
+    if (dm) {
+      const dd = parseInt(dm[1], 10), mm = parseInt(dm[2], 10);
+      let yy = dm[3] ? parseInt(dm[3], 10) : new Date().getFullYear();
+      if (yy < 100) yy += 2000;
+      if (dd >= 1 && dd <= 31 && mm >= 1 && mm <= 12) dateVal = `${yy}-${String(mm).padStart(2, '0')}-${String(dd).padStart(2, '0')}`;
+    }
+  }
+
+  let timeStr = '';
+  const isMorn = /(सुबह|सवेरे|प्रातः|प्रात:|तड़के|morning)/i.test(s);
+  const isAft = /(दोपहर|afternoon)/i.test(s);
+  const isEve = /(शाम|सायं|evening)/i.test(s);
+  const isNight = /(रात|रात्रि|night)/i.test(s);
+  const normHr = (h, mer) => {
+    let hh = parseInt(h, 10);
+    const ml = String(mer || '').toLowerCase().replace(/\./g, '');
+    if (ml === 'pm' && hh < 12) hh += 12;
+    else if (ml === 'am' && hh === 12) hh = 0;
+    else if (!ml) {
+      if ((isEve || isNight) && hh >= 1 && hh <= 11) hh += 12;
+      else if (isNight && hh === 12) hh = 0;
+      else if (isAft && hh >= 1 && hh <= 5) hh += 12;
+      else if (isMorn && hh === 12) hh = 0;
+    }
+    return (hh >= 0 && hh <= 23) ? hh : null;
+  };
+
+  const relMinM = s.match(/(?:in\s+)?(\d{1,3})\s*(?:minutes?|mins?|मिनट)\s*(?:बाद|baad|later)?/i);
+  const hiTimeM = s.match(/(\d{1,2})\s*बजकर\s*(\d{1,2})\s*मिनट/i);
+  const colonM = s.match(/(\d{1,2})\s*:\s*(\d{2})\s*(a\.?m\.?|p\.?m\.?)?/i);
+  const bajeM = s.match(/(?:सुबह|सवेरे|शाम|दोपहर|रात|at)?\s*(\d{1,2})\s*(?:बजे|a\.?m\.?|p\.?m\.?)/i);
+  const sadheM = s.match(/(?:साढ़े|साढे)\s*(\d{1,2})/i);
+  const sawaM = s.match(/सवा\s*(\d{1,2})/i);
+  const pauneM = s.match(/पौने\s*(\d{1,2})/i);
+
+  if (relMinM && /(बाद|baad|later|in\s+\d+)/i.test(s)) {
+    const dt = new Date(Date.now() + Math.max(1, parseInt(relMinM[1], 10)) * 60000);
+    dateVal = formatDateObj(dt);
+    timeStr = `${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
+  } else if (hiTimeM) {
+    const hh = normHr(hiTimeM[1], /pm/i.test(s) ? 'pm' : (/am/i.test(s) ? 'am' : ''));
+    const mm = parseInt(hiTimeM[2], 10);
+    if (hh !== null && mm >= 0 && mm <= 59) timeStr = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+  } else if (colonM) {
+    const hh = normHr(colonM[1], colonM[3]);
+    const mm = parseInt(colonM[2], 10);
+    if (hh !== null && mm >= 0 && mm <= 59) timeStr = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+  } else if (bajeM) {
+    const mer = /p\.?m/i.test(bajeM[0]) ? 'pm' : (/a\.?m/i.test(bajeM[0]) ? 'am' : '');
+    const hh = normHr(bajeM[1], mer);
+    if (hh !== null) timeStr = `${String(hh).padStart(2, '0')}:00`;
+  } else if (sadheM) {
+    const hh = normHr(sadheM[1], '');
+    if (hh !== null) timeStr = `${String(hh).padStart(2, '0')}:30`;
+  } else if (sawaM) {
+    const hh = normHr(sawaM[1], '');
+    if (hh !== null) timeStr = `${String(hh).padStart(2, '0')}:15`;
+  } else if (pauneM) {
+    let hh = normHr(pauneM[1], '');
+    if (hh !== null) { hh = (hh + 23) % 24; timeStr = `${String(hh).padStart(2, '0')}:45`; }
+  }
+  return { dateVal, timeStr, repeat };
+}
+
+function _v117ExtractReminderTitle(rawText) {
+  const s = String(rawText || '').replace(/[०-९]/g, ch => _V117_HI_DIGITS[ch] || ch).replace(/\s+/g, ' ').trim();
+  const kiIdx = s.search(/(?:^|\s)कि\s+/);
+  if (kiIdx !== -1) {
+    let afterKi = s.slice(kiIdx).replace(/^(?:^|\s)कि\s+/, '').trim();
+    afterKi = afterKi.replace(/(?:^|\s)(का|की|के)?\s*(रिमाइंडर|रिमाइन्डर|अलार्म|reminder|alarm)\s*(लगाओ|लगा\s*दो|लगा|सेट\s*करो|सेव\s*करो|कर\s*दो)?\s*$/i, '').trim();
+    const c = _v117StripEdgeFillers(afterKi);
+    if (c) return c;
+  }
+  const stripped = s
+    .replace(/(remind\s+me\s+to|set\s+a|add\s+a|reminder\s+for|reminder|alarm)/gi, ' ')
+    .replace(/(?:^|\s)(हर\s*रोज़|हर\s*रोज|रोज़ाना|रोजाना|प्रतिदिन|डेली|हर\s*दिन|हर\s*महीने|हर\s*माह|हर\s*हफ्ते|हर\s*हफ़्ते|हर\s*सप्ताह|कार्यदिवस|daily|weekly|monthly)(?=\s|$|[,.!?])/gi, ' ')
+    .replace(/(?:^|\s)(परसों|परसो|आज|कल|today|tomorrow|day\s*after\s*tomorrow)(?=\s|$|[,.!?])/gi, ' ')
+    .replace(/(?:^|\s)\d{1,2}\s*[\/\-]\s*\d{1,2}(?:\s*[\/\-]\s*\d{2,4})?(?=\s|$|[,.!?])/g, ' ')
+    .replace(/(?:in\s+)?\d{1,3}\s*(?:minutes?|mins?|मिनट)\s*(?:बाद|baad|later)?/gi, ' ')
+    .replace(/\d{1,2}\s*बजकर\s*\d{1,2}\s*मिनट/gi, ' ')
+    .replace(/(?:^|\s)(सुबह|सवेरे|प्रातः|प्रात:|तड़के|दोपहर|शाम|सायं|रात|रात्रि|at|on)?\s*\d{1,2}\s*:\s*\d{2}\s*(?:a\.?m\.?|p\.?m\.?)?(?:\s*बजे)?/gi, ' ')
+    .replace(/(?:^|\s)(साढ़े|साढे|सवा|पौने)\s*\d{1,2}(?:\s*बजे)?/gi, ' ')
+    .replace(/(?:^|\s)(सुबह|सवेरे|शाम|दोपहर|रात)?\s*\d{1,2}\s*(?:बजे|a\.?m\.?|p\.?m\.?)/gi, ' ')
+    .replace(/(?:^|\s)(सुबह|सवेरे|प्रातः|दोपहर|शाम|सायं|रात|रात्रि)(?=\s|$|[,.!?])/gi, ' ')
+    .replace(/(?:^|\s)(रिमाइंडर|रिमाइन्डर|अलार्म|याद\s*दिलाओ|याद\s*दिला\s*देना|याद\s*दिला\s*दो|याद\s*दिलाना|लगा\s*दो|लगा\s*दें|लगा\s*दीजिए|लगाओ|सेट\s*कर\s*दो|सेट\s*करो|सेव\s*कर\s*दो|सेव\s*करो)(?=\s|$|[,.!?])/gi, ' ')
+    .replace(/\s+/g, ' ').trim();
+  return _v117StripEdgeFillers(stripped);
+}
+
+function undoAiReminderV117(taskId) {
+  const before = tasks.length;
+  tasks = tasks.filter(x => Number(x.id) !== Number(taskId));
+  if (tasks.length !== before) {
+    storeSet('sarthi_v3_tasks', tasks);
+    try { renderDashboard(); renderDemandAndQueues(); renderDiary(); if (typeof renderTopReminders === 'function') renderTopReminders(); } catch (e) {}
+    syncRemindersToSW().catch(() => {});
+    autoSyncToCloud();
+    showToast('🗑 रिमाइंडर हटा दिया गया!', true);
+  } else {
+    showToast('यह रिमाइंडर पहले ही हटाया जा चुका है।');
+  }
+}
+
 async function tryLocalCommand(text) {
+  const _rawTrim = (text || '').trim();
+  // 0. Complete pending 2-turn reminder clarification if Advocate just replied with the missing task name!
+  if (_v117PendingRemDraft && _rawTrim) {
+    if (/^(रद्द|cancel|नहीं|छोड़ो|stop|बंद)$/i.test(_rawTrim)) {
+      _v117PendingRemDraft = null;
+      return { handled: true, reply: 'अधूरा रिमाइंडर रद्द कर दिया गया।', html: '<div class="v117-clarify-box">अधूरा रिमाइंडर रद्द कर दिया गया।</div>' };
+    }
+    const looksLikeOtherQuery = /[?]|^(क्या|कौन|कैसे|क्यों|धारा|bns|bnss|ipc|crpc|आज\s+के|पिछली|अधूरी|फीस|पैसा|हिसाब)/i.test(_rawTrim);
+    if (!looksLikeOtherQuery && _rawTrim.length <= 130) {
+      const dt2 = _v117ParseReminderDateTime(_rawTrim);
+      const task2 = /(remind|रिमाइंडर|अलार्म|याद दिला)/i.test(_rawTrim) ? _v117ExtractReminderTitle(_rawTrim) : _v117StripEdgeFillers(_rawTrim);
+      if (task2) {
+        const perm2 = await ensureNotificationPermission(true);
+        const dateVal2 = dt2.dateVal || _v117PendingRemDraft.dateVal || todayStr(0);
+        const timeStr2 = dt2.timeStr || _v117PendingRemDraft.timeStr || '10:00';
+        const rep2 = dt2.repeat !== 'once' ? dt2.repeat : (_v117PendingRemDraft.repeat || 'once');
+        const typeVal2 = /(medicine|tablet|दवा|दवाई)/i.test(task2) ? 'medicine' : 'life';
+        const newId2 = Date.now();
+        tasks.push({ id: newId2, type: typeVal2, repeat: rep2, title: task2, court: '', stage: '', date: dateVal2, time: timeStr2, person: '', phone: '', status: 'pending', lastCompletedDate: null, history: [{ date: dateVal2, stage: 'Instant Reminder' }] });
+        _v117PendingRemDraft = null;
+        storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDemandAndQueues(); renderDiary(); if (typeof renderTopReminders === 'function') renderTopReminders(); await syncRemindersToSW(); autoSyncToCloud();
+        const repLbl = rep2 === 'daily' ? ' (रोज़ाना)' : (rep2 === 'weekly' ? ' (साप्ताहिक)' : (rep2 === 'monthly' ? ' (मासिक)' : (rep2 === 'workdays' ? ' (कार्यदिवस)' : '')));
+        const reply2 = `✔ रिमाइंडर सहेजा गया!\n• कार्य: ${task2}\n• तारीख: ${niceDate(dateVal2)}\n• समय: ${formatTime12(timeStr2)}${repLbl}`;
+        return { handled: true, taskId: newId2, needPerm: perm2 !== 'granted', reply: reply2, html: escapeHtml(reply2).replace(/\n/g, '<br>') };
+      }
+    }
+  }
   const _v41Res = await tryV41SuperLocalCommand(text);
   if (_v41Res && _v41Res.handled) return _v41Res;
   const raw = (text || '').trim(), low = raw.toLowerCase();
@@ -10363,28 +10531,32 @@ async function tryLocalCommand(text) {
     return { handled: true, reply: outHtml.replace(/<[^>]+>/g, '\n'), html: outHtml };
   }
 
-  // 13. INSTANT REMINDER CREATION
-  if (/(remind|रिमाइंडर|याद दिला|अलार्म|दवाई)/i.test(raw) && !low.includes('show') && !low.includes('दिखा') && raw.length < 160) {
-    const perm = await ensureNotificationPermission(true), isDaily = /(daily|every day|रोज|रोज़|प्रतिदिन|हर दिन)/i.test(raw), isTmrw = /(tomorrow|कल)/i.test(raw);
-    let dateVal = isTmrw ? todayStr(1) : todayStr(0), timeStr = '';
-    const relMinM = raw.match(/(?:in\s+)?(\d{1,3})\s*(?:minutes?|mins?|मिनट)\s*(?:बाद|baad|later)?/i), hiTimeM = raw.match(/(\d{1,2})\s*बजकर\s*(\d{1,2})\s*मिनट/i), stdTimeM = raw.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm|बजे)?/i);
-    if (relMinM && /(बाद|baad|later|in\s+\d+)/i.test(raw)) {
-      const dt = new Date(Date.now() + Math.max(1, parseInt(relMinM[1], 10)) * 60000); dateVal = formatDateObj(dt); timeStr = `${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
-    } else if (hiTimeM) {
-      let hh = parseInt(hiTimeM[1], 10), mm = parseInt(hiTimeM[2], 10); if (/(शाम|evening|रात|night|दोपहर|pm)/i.test(raw) && hh < 12) hh += 12; timeStr = `${String(Math.min(23, hh)).padStart(2, '0')}:${String(Math.min(59, mm)).padStart(2, '0')}`;
-    } else if (stdTimeM) {
-      let hh = parseInt(stdTimeM[1], 10), mm = parseInt(stdTimeM[2] || '0', 10), mer = (stdTimeM[3] || '').toLowerCase();
-      if (mer === 'pm' && hh < 12) hh += 12; if (mer === 'am' && hh === 12) hh = 0; if (!mer && /(शाम|evening|रात|night|दोपहर)/i.test(raw) && hh < 12) hh += 12;
-      timeStr = `${String(Math.min(23, hh)).padStart(2, '0')}:${String(Math.min(59, mm)).padStart(2, '0')}`;
-    } else { const dt = new Date(Date.now() + 5 * 60000); timeStr = `${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`; }
+  // 13. SMART CLARIFICATION-AWARE REMINDER CREATION (v117 — ZERO "कार्य: भी" GARBAGE!)
+  if (/(remind|रिमाइंडर|रिमाइन्डर|याद दिला|अलार्म|दवाई)/i.test(raw) && !low.includes('show') && !low.includes('दिखा') && raw.length < 220) {
+    const perm = await ensureNotificationPermission(true);
+    const dt = _v117ParseReminderDateTime(raw);
+    const dateVal = dt.dateVal || todayStr(0);
+    const timeStr = dt.timeStr || '';
+    const repMode = dt.repeat || 'once';
+    const typeVal = /(medicine|tablet|दवा|दवाई)/i.test(raw) ? 'medicine' : (/(बीमा|इंश्योरेंस|expiry|लाइसेंस|नवीनीकरण)/i.test(raw) ? 'expiry' : 'life');
+    let cleanTitle = _v117ExtractReminderTitle(raw);
+    if (!cleanTitle && typeVal === 'medicine') cleanTitle = 'दवाई खानी है';
 
-    const typeVal = /(medicine|tablet|दवा|दवाई)/i.test(raw) ? 'medicine' : 'life';
-    let cleanTitle = raw.replace(/(remind me to|set a|add a|daily|reminder for|reminder|रिमाइंडर लगाओ|रिमाइंडर लगा दो|रिमाइंडर|याद दिलाओ|रोज़|रोज|कल|आज अभी|शाम|सुबह|दोपहर|रात|का|की|in\s+\d+\s*(?:minutes?|mins?)|\d+\s*मिनट\s*बाद|\d{1,2}\s*बजकर\s*\d{1,2}\s*मिनट|at\s*\d{1,2}(:\d{2})?\s*(am|pm)?|\d{1,2}(:\d{2})?\s*(am|pm|बजे)?)/gi, '').replace(/\s+/g, ' ').trim();
-    if (!cleanTitle || cleanTitle.length < 2) cleanTitle = typeVal === 'medicine' ? 'दवाई खानी है' : 'Important Reminder';
+    if (!cleanTitle) {
+      _v117PendingRemDraft = { dateVal, timeStr: timeStr || '10:00', repeat: repMode };
+      const whenTxt = timeStr ? `<b>${escapeHtml(niceDate(dateVal))} — ${escapeHtml(formatTime12(timeStr))}</b>` : `<b>${escapeHtml(niceDate(dateVal))}</b>`;
+      const askReply = `मैंने समय नोट कर लिया है (${niceDate(dateVal)}${timeStr ? ', ' + formatTime12(timeStr) : ''})। कृपया बताइए किस काम का रिमाइंडर लगाना है?`;
+      const askHtml = `<div class="v117-clarify-box">मैंने समय नोट कर लिया है: ${whenTxt}<br>कृपया बताइए <b>किस काम का</b> रिमाइंडर लगाना है? <i>(जैसे: "सहारनपुर बात करनी है")</i></div>`;
+      return { handled: true, reply: askReply, html: askHtml };
+    }
+
+    const finalTime = timeStr || (() => { const d5 = new Date(Date.now() + 5 * 60000); return `${String(d5.getHours()).padStart(2, '0')}:${String(d5.getMinutes()).padStart(2, '0')}`; })();
+    _v117PendingRemDraft = null;
     const newId = Date.now();
-    tasks.push({ id: newId, type: typeVal, repeat: isDaily ? 'daily' : 'once', title: cleanTitle, court: '', stage: '', date: dateVal, time: timeStr, person: '', phone: '', status: 'pending', lastCompletedDate: null, history: [{ date: dateVal, stage: 'Instant Reminder' }] });
-    storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDemandAndQueues(); renderDiary(); await syncRemindersToSW(); autoSyncToCloud();
-    const reply = `रिमाइंडर सहेजा गया!\n• कार्य: ${cleanTitle}\n• तारीख: ${niceDate(dateVal)}\n• समय: ${formatTime12(timeStr)}${isDaily ? ' (रोज़ाना)' : ''}`;
+    tasks.push({ id: newId, type: typeVal, repeat: repMode, title: cleanTitle, court: '', stage: '', date: dateVal, time: finalTime, person: '', phone: '', status: 'pending', lastCompletedDate: null, history: [{ date: dateVal, stage: 'Instant Reminder' }] });
+    storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDemandAndQueues(); renderDiary(); if (typeof renderTopReminders === 'function') renderTopReminders(); await syncRemindersToSW(); autoSyncToCloud();
+    const repLbl = repMode === 'daily' ? ' (रोज़ाना)' : (repMode === 'weekly' ? ' (साप्ताहिक)' : (repMode === 'monthly' ? ' (मासिक)' : (repMode === 'workdays' ? ' (कार्यदिवस)' : '')));
+    const reply = `✔ रिमाइंडर सहेजा गया!\n• कार्य: ${cleanTitle}\n• तारीख: ${niceDate(dateVal)}\n• समय: ${formatTime12(finalTime)}${repLbl}`;
     return { handled: true, taskId: newId, needPerm: perm !== 'granted', reply, html: escapeHtml(reply).replace(/\n/g, '<br>') };
   }
 
@@ -10415,14 +10587,14 @@ function renderChatHistory() {
   if (!box) return;
   if (!Array.isArray(chatHistory)) chatHistory = [];
   if (!chatHistory.length) {
-    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior AI v108</b> तैयार है।<br><br>आप किसी भी क्लाइंट, केस या कानून के बारे में सीधे बोलकर (🎙 माइक दबाएँ) या लिखकर पूछें:<br>• <i>"अनुज के कितने मुकदमे हैं, कौन-कौन सी तारीख लगी है और कितना पैसा आया?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
+    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior AI v117</b> तैयार है।<br><br>आप किसी भी क्लाइंट, केस या कानून के बारे में सीधे बोलकर (🎙 माइक दबाएँ) या लिखकर पूछें:<br>• <i>"अनुज के कितने मुकदमे हैं, कौन-कौन सी तारीख लगी है और कितना पैसा आया?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
     box.scrollTop = 0;
     return;
   }
   box.innerHTML = chatHistory.map(m => {
     let tools = '';
     if (m.role === 'bot' && m.waHref) tools += `<a class="btn btn-wa btn-sm" href="${m.waHref}" target="_blank">${SVG.wa} Send WhatsApp</a>`;
-    if (m.role === 'bot' && m.taskId) tools += `<button class="btn btn-outline btn-sm" onclick="addTaskToGoogleCal(${m.taskId})">${SVG.bell} Lock-Screen Alarm</button>`;
+    if (m.role === 'bot' && m.taskId) tools += `<button class="btn btn-outline btn-sm" onclick="addTaskToGoogleCal(${m.taskId})">${SVG.bell} Lock-Screen Alarm</button><button class="btn btn-soft btn-sm" style="color:var(--danger);" onclick="undoAiReminderV117(${m.taskId})">🗑 हटाएँ</button>`;
     if (m.role === 'bot' && m.needPerm) tools += `<button class="btn btn-primary btn-sm" onclick="testPhoneNotification()">Enable Notifications</button>`;
     if (m.role === 'user') {
       return `<div class="msg msg-user"><span class="msg-user-label">आपका सवाल</span>${m.html || escapeHtml(m.plain || '')}</div>`;
@@ -10880,25 +11052,72 @@ function dispatchDirectVoiceText(target, rawText) {
     if (glInp) { glInp.value = txt; glInp.focus(); renderLegalGlossary(); }
     return;
   }
-  // omni or sheet -> Open AI Chat & send directly!
+  // v117: NEVER auto-send in AI chat — let Advocate review full sentence & tap Send!
   openChatSheet();
   const inp = document.getElementById('sheetChatInput');
-  if (inp) inp.value = txt;
+  if (inp) {
+    inp.value = txt;
+    inp.style.height = 'auto';
+    inp.style.height = Math.min(110, Math.max(44, inp.scrollHeight)) + 'px';
+    inp.focus();
+  }
   _liveChatDraft = txt;
-  setTimeout(() => { sendFromSheet(); }, 120);
+  const st = document.getElementById('chatStatus');
+  if (st) st.textContent = '✔ आपकी पूरी बात लिख दी गई है — जाँचकर Send ➤ दबाएँ।';
+}
+
+let _v117WhisperRec = null;
+let _v117WhisperStream = null;
+let _v117WhisperChunks = [];
+let _v117VoiceBasePrefix = '';
+
+function _v117SetInlineVoiceBanner(active, msg) {
+  let vb = document.getElementById('v117VoiceStatusBar');
+  if (!vb) {
+    const foot = document.querySelector('#chatSheetBg .chat-footer');
+    if (foot) {
+      vb = document.createElement('div');
+      vb.id = 'v117VoiceStatusBar';
+      vb.className = 'v117-voice-status-bar';
+      vb.innerHTML = `<span id="v117VoiceStatusMsg">🎙 सुन रहा हूँ...</span><button type="button" class="btn btn-danger btn-sm" style="min-height:28px; padding:2px 10px; font-size:0.73rem;" onclick="stopDirectVoiceInput(true)">⏹ रोकें</button>`;
+      foot.insertBefore(vb, foot.firstChild);
+    }
+  }
+  if (vb) {
+    vb.classList.toggle('open', Boolean(active));
+    const mEl = document.getElementById('v117VoiceStatusMsg');
+    if (mEl && msg) mEl.textContent = msg;
+  }
+  const st = document.getElementById('chatStatus');
+  if (st && msg) st.textContent = msg;
 }
 
 function stopDirectVoiceInput(shouldSend = true) {
-  const combined = `${_directVoiceFinal} ${_directVoiceInterim}`.trim();
+  // Handle Groq Whisper MediaRecorder mode if active
+  if (_v117WhisperRec && _v117WhisperRec.state === 'recording') {
+    _directVoiceActive = false;
+    setAllMicButtonsRecordingState(false);
+    const barW = document.getElementById('voiceLiveBar');
+    if (barW) barW.classList.remove('open');
+    _v117SetInlineVoiceBanner(false, shouldSend ? '⏳ Groq Whisper से शुद्ध हिंदी में लिखा जा रहा है...' : 'रिकॉर्डिंग रद्द।');
+    const recRef = _v117WhisperRec;
+    if (!shouldSend) recRef.onstop = () => { try { _v117WhisperStream && _v117WhisperStream.getTracks().forEach(tr => tr.stop()); } catch (e) {} _v117WhisperStream = null; };
+    try { recRef.stop(); } catch (e) {}
+    _v117WhisperRec = null;
+    return;
+  }
+  const combined = `${_v117VoiceBasePrefix} ${_directVoiceFinal} ${_directVoiceInterim}`.replace(/\s+/g, ' ').trim();
   const target = _directVoiceTarget;
   _directVoiceActive = false;
   setAllMicButtonsRecordingState(false);
+  _v117SetInlineVoiceBanner(false, combined ? '✔ बोलना पूरा — जाँचकर Send ➤ दबाएँ।' : 'तैयार है।');
   const bar = document.getElementById('voiceLiveBar');
   if (bar) bar.classList.remove('open');
   try { if (_directVoiceRec) { _directVoiceRec.onend = null; _directVoiceRec.stop(); } } catch (e) {}
   _directVoiceRec = null;
   _directVoiceFinal = '';
   _directVoiceInterim = '';
+  _v117VoiceBasePrefix = '';
   if (shouldSend && combined) {
     dispatchDirectVoiceText(target, combined);
   }
@@ -10908,26 +11127,85 @@ async function startDirectVoiceInput(origin = 'sheet') {
   if ((origin === 'omni' || origin === 'sheet') && !requirePerm('act_use_ai')) return;
   hapticTap(10);
 
-  // If already listening, stop and dispatch what was spoken!
   if (_directVoiceActive) {
     stopDirectVoiceInput(true);
     return;
   }
 
-  // If non-HTTPS non-localhost, explain immediately
   if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
     showToast('⚠ डायरेक्ट माइक के लिए सुरक्षित HTTPS लिंक पर ऐप खोलना आवश्यक है।');
     return;
   }
 
+  if (origin === 'omni') {
+    openChatSheet();
+    await new Promise(r => setTimeout(r, 120));
+    origin = 'sheet';
+  }
+
+  // MODE A (SUPER-ACCURATE HINDI): Groq Whisper tap-to-start / tap-to-stop when Groq Key is set!
+  const groqKey = getEffectiveAiKey('groqKey');
+  if (origin === 'sheet' && groqKey && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && typeof MediaRecorder !== 'undefined') {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const inp = document.getElementById('sheetChatInput');
+      _v117VoiceBasePrefix = (inp && inp.value) ? inp.value.trim() : '';
+      _v117WhisperStream = stream;
+      _v117WhisperChunks = [];
+      const mime = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : (MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : '');
+      const rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+      _v117WhisperRec = rec;
+      _directVoiceTarget = 'sheet';
+      _directVoiceActive = true;
+      setAllMicButtonsRecordingState(true, 'sheet');
+      _v117SetInlineVoiceBanner(true, '🎙 Groq Whisper सुन रहा है — आराम से पूरा बोलकर "⏹ रोकें" दबाएँ।');
+
+      rec.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) _v117WhisperChunks.push(ev.data); };
+      rec.onstop = async () => {
+        try { _v117WhisperStream && _v117WhisperStream.getTracks().forEach(tr => tr.stop()); } catch (e) {}
+        _v117WhisperStream = null;
+        const blob = new Blob(_v117WhisperChunks, { type: mime || 'audio/webm' });
+        if (blob.size < 450) { _v117SetInlineVoiceBanner(false, 'आवाज़ बहुत छोटी थी — फिर से बोलें।'); return; }
+        try {
+          const fd = new FormData();
+          fd.append('file', blob, mime.includes('mp4') ? 'voice.m4a' : 'voice.webm');
+          fd.append('model', 'whisper-large-v3-turbo');
+          fd.append('language', 'hi');
+          fd.append('prompt', 'मुजफ्फरनगर, जानसठ, मीरापुर, रामराज, सहारनपुर, रिमाइंडर, मुकदमा, जमानत, पेशी, हाजिरी माफी, जिरह, BNS, BNSS');
+          const res = await fetchWithTimeout('https://api.groq.com/openai/v1/audio/transcriptions', {
+            method: 'POST',
+            headers: { 'Authorization': `Bearer ${groqKey}` },
+            body: fd
+          }, 25000);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const j = await res.json();
+          const spoken = String(j && j.text ? j.text : '').trim();
+          const fullTxt = `${_v117VoiceBasePrefix} ${spoken}`.replace(/\s+/g, ' ').trim();
+          _v117VoiceBasePrefix = '';
+          if (fullTxt) dispatchDirectVoiceText('sheet', fullTxt);
+          else _v117SetInlineVoiceBanner(false, 'कोई शब्द सुनाई नहीं दिया — दोबारा बोलें।');
+        } catch (wErr) {
+          _v117SetInlineVoiceBanner(false, 'Whisper त्रुटि (' + (wErr.message || wErr) + ') — दोबारा प्रयास करें।');
+        }
+      };
+      rec.start();
+      return;
+    } catch (permErr) {
+      const nm = (permErr && permErr.name) || '';
+      if (nm === 'NotAllowedError' || nm === 'PermissionDeniedError') {
+        showToast('🎙 माइक अनुमति बंद है — Chrome में ऊपर ताले (🔒) → Microphone Allow करें।');
+        return;
+      }
+    }
+  }
+
+  // MODE B: Continuous Web Speech API (ZERO premature cutoff on pauses + NO auto-send!)
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) {
-    // Graceful fallback to audio recording if browser lacks Web Speech API
     await fallbackMediaRecorderVoice(origin);
     return;
   }
 
-  // Explicitly warm up mic permission first so Android Chrome prompts cleanly & unlocks audio!
   if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
     try {
       const testStream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -10946,6 +11224,8 @@ async function startDirectVoiceInput(origin = 'sheet') {
   _directVoiceTarget = origin || 'sheet';
   _directVoiceFinal = '';
   _directVoiceInterim = '';
+  const curSheetInp = origin === 'sheet' ? document.getElementById('sheetChatInput') : null;
+  _v117VoiceBasePrefix = (curSheetInp && curSheetInp.value) ? curSheetInp.value.trim() : '';
   _directVoiceActive = true;
   updateVoiceLangButtonUi();
 
@@ -10954,17 +11234,18 @@ async function startDirectVoiceInput(origin = 'sheet') {
   const titleEl = document.getElementById('voiceLiveTitle');
   if (titleEl) {
     titleEl.textContent = origin === 'sec_search' ? '🎙 धारा या विषय बोलें (जैसे: 302 IPC / हत्या)...'
-      : (origin === 'global_search' ? '🎙 केस या क्लाइंट का नाम बोलें...' : '🎙 सुन रहा है... अपना सवाल साफ़ बोलें');
+      : (origin === 'global_search' ? '🎙 केस या क्लाइंट का नाम बोलें...' : '🎙 सुन रहा है — पूरा बोलकर "⏹ रोकें" दबाएँ');
   }
-  if (tBox) tBox.textContent = 'माइक चालू है — अभी बोलिए...';
+  if (tBox) tBox.textContent = 'माइक चालू है — आराम से पूरा बोलिए...';
   if (bar) bar.classList.add('open');
+  if (origin === 'sheet') _v117SetInlineVoiceBanner(true, '🎙 सुन रहा है (रुकने पर नहीं कटेगा) — पूरा बोलकर "⏹ रोकें" दबाएँ।');
   setAllMicButtonsRecordingState(true, origin);
 
   try {
     const rec = new SR();
     _directVoiceRec = rec;
     rec.lang = _directVoiceLang || 'hi-IN';
-    rec.continuous = false;
+    rec.continuous = true;
     rec.interimResults = true;
     rec.maxAlternatives = 1;
 
@@ -10977,12 +11258,16 @@ async function startDirectVoiceInput(origin = 'sheet') {
       }
       _directVoiceFinal = fin.trim();
       _directVoiceInterim = intr.trim();
-      const liveTxt = `${_directVoiceFinal} ${_directVoiceInterim}`.trim();
+      const liveTxt = `${_v117VoiceBasePrefix} ${_directVoiceFinal} ${_directVoiceInterim}`.replace(/\s+/g, ' ').trim();
       if (tBox) tBox.textContent = liveTxt || 'सुन रहा है...';
-      // Live preview right inside input box too!
       if (_directVoiceTarget === 'sheet') {
         const inp = document.getElementById('sheetChatInput');
-        if (inp && liveTxt) { inp.value = liveTxt; _liveChatDraft = liveTxt; }
+        if (inp && liveTxt) {
+          inp.value = liveTxt;
+          _liveChatDraft = liveTxt;
+          inp.style.height = 'auto';
+          inp.style.height = Math.min(110, Math.max(44, inp.scrollHeight)) + 'px';
+        }
       } else if (_directVoiceTarget === 'global_search') {
         const gInp = document.getElementById('globalSearchInput');
         if (gInp && liveTxt) { gInp.value = liveTxt; runPureGlobalSearch(); }
@@ -10994,13 +11279,12 @@ async function startDirectVoiceInput(origin = 'sheet') {
 
     rec.onerror = (ev) => {
       const code = (ev && ev.error) || '';
+      if (code === 'no-speech' || code === 'aborted') return;
       if (code === 'not-allowed' || code === 'service-not-allowed') {
         showToast('🎙 Chrome Site Settings में Microphone को Allow करें।');
-      } else if (code === 'no-speech') {
-        showToast('🎙 कोई आवाज़ सुनाई नहीं दी — माइक के पास साफ़ बोलकर पुनः प्रयास करें।');
       } else if (code === 'network') {
         showToast('🎙 वॉइस पहचान के लिए इंटरनेट कनेक्शन आवश्यक है।');
-      } else if (code !== 'aborted') {
+      } else {
         showToast('🎙 माइक त्रुटि: ' + code);
       }
       stopDirectVoiceInput(false);
@@ -11008,9 +11292,16 @@ async function startDirectVoiceInput(origin = 'sheet') {
 
     rec.onend = () => {
       if (!_directVoiceActive) return;
-      const spoken = `${_directVoiceFinal} ${_directVoiceInterim}`.trim();
-      stopDirectVoiceInput(Boolean(spoken));
-      if (!spoken) showToast('🎙 कोई शब्द सुनाई नहीं दिया — दोबारा माइक दबाकर बोलें।');
+      // Android Chrome auto-pauses after ~5s silence; accumulate text & keep listening until user clicks Stop!
+      const soFar = `${_v117VoiceBasePrefix} ${_directVoiceFinal} ${_directVoiceInterim}`.replace(/\s+/g, ' ').trim();
+      _v117VoiceBasePrefix = soFar;
+      _directVoiceFinal = '';
+      _directVoiceInterim = '';
+      try {
+        rec.start();
+      } catch (e) {
+        stopDirectVoiceInput(true);
+      }
     };
 
     rec.start();
