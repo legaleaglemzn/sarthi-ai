@@ -1891,7 +1891,7 @@ function confirmExitApp() {
 }
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 118;
+const RUNNING_APP_VERSION = 119;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -5895,7 +5895,12 @@ function openTab(name, btn, fromBack = false) {
   activeTab = name;
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
   const targetPanel = document.getElementById('tab-' + name);
-  if (targetPanel) targetPanel.classList.add('active');
+  if (targetPanel) {
+    targetPanel.classList.remove('v119-tab-glide');
+    targetPanel.classList.add('active');
+    void targetPanel.offsetWidth;
+    targetPanel.classList.add('v119-tab-glide');
+  }
   document.querySelectorAll('nav button').forEach(b => {
     const dt = b.getAttribute('data-tab');
     b.classList.toggle('active', dt ? (dt === name) : (b === btn));
@@ -5959,7 +5964,7 @@ function ensureV35ChatSheetDOM() {
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.04rem;">ASR Sovereign Legal AI <span class="v35-ver-pill">v118</span></div>
+        <div style="font-weight:800; font-size:1.04rem;">ASR Sovereign Legal AI <span class="v35-ver-pill">v119</span></div>
         <div id="aiChatSubtitleLine" style="font-size:0.73rem; color:var(--primary); font-weight:700;">Sovereign Legal Neural Engine • राजवर्धन एंड एसोसिएट्स</div>
       </div>
       <div style="display:flex; gap:5px; align-items:center;">
@@ -6850,11 +6855,21 @@ function toggleCaseRowExpand(caseId) {
   const willOpen = !expandedCaseIds.has(cid);
   expandedCaseIds.clear();
   if (willOpen) expandedCaseIds.add(cid);
+  const taskObj = willOpen ? tasks.find(x => x && Number(x.id) === cid) : null;
   document.querySelectorAll('.intl-row-wrap').forEach(el => {
     const isMe = Number(el.getAttribute('data-cid')) === cid && willOpen;
-    el.classList.toggle('is-expanded', isMe);
-    const ch = el.querySelector('.v103-chev-pill');
-    if (ch) ch.textContent = isMe ? '▲' : '▾';
+    if (!isMe) {
+      el.classList.remove('is-expanded');
+    } else {
+      const stage = el.querySelector('.v119-acc-stage');
+      if (stage && !stage.dataset.loaded && taskObj) {
+        const pfx = el.getAttribute('data-pfx') || 'h';
+        stage.innerHTML = buildCaseCompleteDrawerHtml(taskObj, pfx, 'card');
+        stage.dataset.loaded = '1';
+      }
+      void el.offsetHeight;
+      requestAnimationFrame(() => el.classList.add('is-expanded'));
+    }
   });
 }
 
@@ -6911,24 +6926,52 @@ function setDiaryViewMode(mode) {
 function toggleTableCaseExpand(caseId) {
   hapticTap(7);
   const cid = Number(caseId);
-  const wasOpen = expandedCaseIds.has(cid);
-  if (wasOpen) {
-    const openShell = document.querySelector(`.case-tbl-detail-row[data-detail-cid="${cid}"] .cw-shell, .case-tbl-detail-row[data-detail-cid="${cid}"] .cw-rem-shell`);
-    expandedCaseIds.delete(cid);
-    if (openShell) {
-      openShell.classList.add('v118-drawer-closing');
-      setTimeout(() => {
-        if (activeTab === 'home') renderTodayCauseList();
-        if (activeTab === 'cases') renderDiary();
-      }, 200);
-      return;
-    }
-  } else {
-    expandedCaseIds.clear();
-    expandedCaseIds.add(cid);
+  const willOpen = !expandedCaseIds.has(cid);
+  expandedCaseIds.clear();
+  if (willOpen) expandedCaseIds.add(cid);
+
+  const cards = document.querySelectorAll('.v119-row-card[data-cid]');
+  if (!cards.length) {
+    if (activeTab === 'home') renderTodayCauseList();
+    if (activeTab === 'cases') renderDiary();
+    return;
   }
-  if (activeTab === 'home') renderTodayCauseList();
-  if (activeTab === 'cases') renderDiary();
+
+  // 1. Gracefully collapse every other open card in-place (1fr -> 0fr over 380ms!)
+  cards.forEach(card => {
+    const myCid = Number(card.getAttribute('data-cid'));
+    if (myCid !== cid || !willOpen) {
+      card.classList.remove('is-open');
+    }
+  });
+
+  // 2. Smoothly glide open the tapped card in-place (0fr -> 1fr over 460ms!)
+  if (willOpen) {
+    const taskObj = tasks.find(x => x && Number(x.id) === cid);
+    cards.forEach(card => {
+      if (Number(card.getAttribute('data-cid')) !== cid) return;
+      const stage = card.querySelector('.v119-acc-stage');
+      if (stage && !stage.dataset.loaded && taskObj) {
+        const pfx = card.getAttribute('data-pfx') || 'tb';
+        stage.innerHTML = buildCaseCompleteDrawerHtml(taskObj, pfx, 'table');
+        stage.dataset.loaded = '1';
+      }
+      // Force single layout frame so grid-template-rows animates cleanly from 0fr -> 1fr!
+      void card.offsetHeight;
+      requestAnimationFrame(() => {
+        card.classList.add('is-open');
+        setTimeout(() => {
+          try {
+            const rect = card.getBoundingClientRect();
+            const vh = window.innerHeight || 700;
+            if (rect.bottom > vh - 86) {
+              card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+          } catch (e) {}
+        }, 260);
+      });
+    });
+  }
 }
 
 // ULTRA-COMPACT ZERO-CONFUSION CASE TABLE (DAY + DATE ALWAYS INLINE WITH CASE NAME — NO MIDDLE DIVIDERS!)
@@ -7024,31 +7067,41 @@ function buildCompactCaseTableHtml(items, opts = {}) {
       t.stage ? `<span style="color:var(--muted);">${highlightMatchHtml(t.stage, q)}</span>` : ''
     ].filter(Boolean).join('<span class="v103-sep">•</span>');
 
-    const rowCls = `dt-pal-${pal} ${pendingRed ? 'demand-red' : ''} ${isDisp ? 'disposed-case' : ''} ${isOpen ? 'is-open' : ''}`;
-    const mainRow = `<tr class="case-tbl-row ${rowCls}" onclick="toggleTableCaseExpand(${t.id})">
-      <td class="tbl-sno">${idx + 1}</td>
-      <td class="tbl-main-cell">
-        <div class="v103-row-top">
-          <span class="v103-row-title">${t.pinned ? '📌 ' : ''}${highlightMatchHtml(t.title, q)}${unreadDot} ${getCustodyBailBadgeHtml(t)}${getClientArrivedBadgeHtml(t)}</span>
-          <span class="v103-row-top-right">${dateBadge}<span class="v103-chev-pill">${isOpen ? '▲' : '▾'}</span></span>
+    const rowCls = `v119-pal-${pal} ${pendingRed ? 'demand-red' : ''} ${isDisp ? 'disposed-case' : ''} ${isOpen ? 'is-open' : ''}`;
+    const snoStr = String(idx + 1).padStart(2, '0');
+    const drawerHtml = isOpen ? buildCaseCompleteDrawerHtml(t, idPrefix, 'table') : '';
+    return `<div class="v119-row-card ${rowCls}" data-cid="${t.id}" data-pfx="${escapeHtml(idPrefix)}">
+      <div class="v119-row-head" onclick="toggleTableCaseExpand(${t.id})">
+        <div class="v119-sno-badge">${snoStr}</div>
+        <div class="v119-row-body">
+          <div class="v103-row-top">
+            <span class="v103-row-title">${t.pinned ? '📌 ' : ''}${highlightMatchHtml(t.title, q)}${unreadDot} ${getCustodyBailBadgeHtml(t)}${getClientArrivedBadgeHtml(t)}</span>
+            <span class="v103-row-top-right">${dateBadge}<span class="v119-chev-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></span>
+          </div>
+          ${metaParts ? `<div class="v103-meta-line">${metaParts}</div>` : ''}
+          ${buildCaseFrontSubAndActionsHtml(t, q)}
         </div>
-        ${metaParts ? `<div class="v103-meta-line">${metaParts}</div>` : ''}
-        ${buildCaseFrontSubAndActionsHtml(t, q)}
-      </td>
-    </tr>`;
-    const detailRow = isOpen ? `<tr class="case-tbl-detail-row" data-detail-cid="${t.id}"><td colspan="2">${buildCaseCompleteDrawerHtml(t, idPrefix, 'table')}</td></tr>` : '';
-    return mainRow + detailRow;
+      </div>
+      <div class="v119-acc-grid">
+        <div class="v119-acc-inner">
+          <div class="v119-acc-stage" ${isOpen ? 'data-loaded="1"' : ''}>${drawerHtml}</div>
+        </div>
+      </div>
+    </div>`;
   }).join('');
 
   const _allRems = ordered.length > 0 && ordered.every(x => x && x.type !== 'court');
   const _hdrTitle = _allRems
-    ? 'रिमाइंडर सूची • नियत तिथि व समय (विवरण हेतु टैप करें)'
+    ? 'रिमाइंडर सूची • नियत तिथि व समय'
     : 'मुकदमा सूची • नियत तिथि • न्यायालय व धारा';
-  return `<div class="case-tbl-wrap"><table class="case-compact-table">
-    <colgroup><col class="col-sno"><col class="col-main"></colgroup>
-    <thead><tr><th class="tbl-sno">#</th><th>${_hdrTitle}</th></tr></thead>
-    <tbody>${rowsHtml}</tbody>
-  </table></div>`;
+  const _cntPill = `${ordered.length} प्रविष्टियाँ`;
+  return `<div class="v119-ledger-wrap">
+    <div class="v119-ledger-hdr">
+      <span>${_hdrTitle}</span>
+      <span class="v119-ledger-cnt">${_cntPill}</span>
+    </div>
+    <div class="v119-ledger-list">${rowsHtml}</div>
+  </div>`;
 }
 
 // CRYSTAL-CLEAR ENCLOSED CASE FILE WORKSPACE (ZERO DUPLICATES, ZERO CLUTTER, CLEAR SEPARATION!)
@@ -7303,18 +7356,22 @@ function buildInternationalCaseRowHtml(t, opts = {}) {
     dispTag
   ].filter(Boolean).join('<span class="v103-sep">•</span>');
 
-  return `<div class="intl-row-wrap dt-pal-${_palIdx} ${cls} ${forceOpen ? 'is-expanded' : ''}" data-cid="${t.id}">
+  return `<div class="intl-row-wrap v119-pal-${_palIdx} ${cls} ${forceOpen ? 'is-expanded' : ''}" data-cid="${t.id}" data-pfx="${escapeHtml(idPrefix)}">
     <div class="intl-row-head" onclick="toggleCaseRowExpand(${t.id})">
       <div class="intl-row-main">
         <div class="v103-row-top">
           <div class="v103-row-title">${t.pinned ? '📌 ' : ''}${highlightMatchHtml(t.title, q)}${unreadDot} ${getCustodyBailBadgeHtml(t)}${getClientArrivedBadgeHtml(t)}</div>
-          <span class="v103-row-top-right">${dateBadge}<span class="v103-chev-pill">${forceOpen ? '▲' : '▾'}</span></span>
+          <span class="v103-row-top-right">${dateBadge}<span class="v119-chev-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></span>
         </div>
         ${metaParts ? `<div class="v103-meta-line">${metaParts}</div>` : ''}
         ${buildCaseFrontSubAndActionsHtml(t, q)}
       </div>
     </div>
-    <div class="intl-row-drawer">${buildCaseCompleteDrawerHtml(t, idPrefix, 'card')}</div>
+    <div class="v119-acc-grid">
+      <div class="v119-acc-inner">
+        <div class="v119-acc-stage" ${forceOpen ? 'data-loaded="1"' : ''}>${forceOpen ? buildCaseCompleteDrawerHtml(t, idPrefix, 'card') : ''}</div>
+      </div>
+    </div>
   </div>`;
 }
 
@@ -10642,7 +10699,7 @@ function renderChatHistory() {
   if (!box) return;
   if (!Array.isArray(chatHistory)) chatHistory = [];
   if (!chatHistory.length) {
-    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior AI v118</b> तैयार है।<br><br>आप किसी भी क्लाइंट, केस या कानून के बारे में सीधे बोलकर (🎙 माइक दबाएँ) या लिखकर पूछें:<br>• <i>"अनुज के कितने मुकदमे हैं, कौन-कौन सी तारीख लगी है और कितना पैसा आया?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
+    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior AI v119</b> तैयार है।<br><br>आप किसी भी क्लाइंट, केस या कानून के बारे में सीधे बोलकर (🎙 माइक दबाएँ) या लिखकर पूछें:<br>• <i>"अनुज के कितने मुकदमे हैं, कौन-कौन सी तारीख लगी है और कितना पैसा आया?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
     box.scrollTop = 0;
     return;
   }
@@ -11446,7 +11503,7 @@ function updateHeader() {
     return;
   }
   if (bTitle) bTitle.textContent = settings.brandName || 'ASR Smart Junior';
-  if (bSub) bSub.textContent = 'Creation Of Rajvardhan And Associates';
+  if (bSub) bSub.textContent = 'Rajvardhan & Associates';
 }
 function saveSettings() {
   if (!requirePrincipalOnly()) return;
