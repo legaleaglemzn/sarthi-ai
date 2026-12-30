@@ -1891,7 +1891,7 @@ function confirmExitApp() {
 }
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 114;
+const RUNNING_APP_VERSION = 115;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -2781,7 +2781,7 @@ async function mirrorAllExistingClientPortalsToLiveDbSilently(forceRerun = false
   let pushedCnt = 0;
   try {
     const sharedCases = (tasks || []).filter(t => t && t.type === 'court' && (t.clientGistId || t.clientShareUrl || t.portfolioKey));
-    for (const c of sharedCases.slice(0, 60)) {
+    for (const c of sharedCases) {
       try {
         ensureCaseSecurityKeys(c);
         const item = await buildClientCaseItem(c);
@@ -3226,17 +3226,12 @@ async function openClientShareModal(caseId, forceMode = null) {
   window._csmPortfolioRenderedFor = null;
   window._csmValidSavedIds = validSaved;
 
+  // v115 ZERO-LEAK GUARD: Immediately clear previous case's link & banner so another client's link can NEVER linger!
+  const _prevLi = document.getElementById('csLinkInput'); if (_prevLi) _prevLi.value = '';
+  const _prevBm = document.getElementById('csModeBanner'); if (_prevBm) _prevBm.innerHTML = '';
+  const _prevSt = document.getElementById('csSyncStatus'); if (_prevSt) _prevSt.textContent = '';
+
   switchClientShareSubTab('send', true);
-  const _sameClientPeers = (tasks || []).filter(x => {
-    if (!x || x.type !== 'court' || x.id === t.id) return false;
-    const pN = normalizeMatchStr(t.person), pPh = cleanPhone(t.phone);
-    const hitN = pN && pN.length >= 3 && (normalizeMatchStr(x.person) === pN || normalizeMatchStr(x.coParties).includes(pN));
-    const hitPh = pPh && pPh.length >= 10 && (cleanPhone(x.phone) === pPh || String(x.coParties || '').includes(pPh.slice(-10)));
-    return Boolean(hitN || hitPh);
-  });
-  const _multiHintHtml = (clientShareMode === 'single' && _sameClientPeers.length > 0 && hasPerm('act_manage_portfolio'))
-    ? `<div class="alert-box alert-violet" style="padding:8px 11px; font-size:0.79rem; margin-top:6px;"><b>💡 इस क्लाइंट के कुल ${_sameClientPeers.length + 1} मुकदमे मिले!</b> एक ही पोर्टल में सभी मुकदमे स्पष्ट दिखाने के लिए: <button type="button" class="btn btn-primary btn-sm" style="margin-top:5px; width:100%; min-height:34px;" onclick="setClientShareMode('portfolio'); setTimeout(selectSameClientCasesInPicker, 90);">📂 सभी ${_sameClientPeers.length + 1} मुकदमों का मल्टी-केस पोर्टल बनाएँ</button></div>`
-    : '';
   if (clientShareMode === 'portfolio') {
     renderPortfolioPicker(t, validSaved);
     window._csmPortfolioRenderedFor = t.id;
@@ -3244,8 +3239,11 @@ async function openClientShareModal(caseId, forceMode = null) {
   setClientShareMode(clientShareMode, true);
   openModal('clientShareModal');
 
-  // Non-blocking background sync so modal paints 100% smoothly with ZERO lag or blank tiles!
-  setTimeout(() => { publishSingleCaseToCloud(true).catch(() => {}); }, 80);
+  // Non-blocking background sync pinned strictly to this exact caseId (prevents modal-switch race!)
+  const _pinnedCaseId = caseId;
+  setTimeout(() => {
+    if (activeClientShareCaseId === _pinnedCaseId) publishSingleCaseToCloud(true).catch(() => {});
+  }, 80);
 }
 
 function switchClientShareSubTab(tabKey, silent = false) {
@@ -3415,16 +3413,31 @@ async function rebuildClientShareLink() {
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>अधिकृत लाइव क्लाइंट लिंक तैयार:</b> आप यह लाइव लिंक सीधे WhatsApp से क्लाइंट को भेज सकते हैं।</div>`;
       document.getElementById('csLinkInput').value = url;
       if (document.getElementById('csQrCollapseWrap')?.style.display === 'block') renderQrInto(document.getElementById('csQrBox'), url);
-      return;
+      return url;
     }
   }
+
+  let _multiHintHtml = '';
+  if (clientShareMode === 'single' && hasPerm('act_manage_portfolio')) {
+    const _sameClientPeers = (tasks || []).filter(x => {
+      if (!x || x.type !== 'court' || x.id === t.id) return false;
+      const pN = normalizeMatchStr(t.person), pPh = cleanPhone(t.phone);
+      const hitN = pN && pN.length >= 3 && (normalizeMatchStr(x.person) === pN || normalizeMatchStr(x.coParties).includes(pN));
+      const hitPh = pPh && pPh.length >= 10 && (cleanPhone(x.phone) === pPh || String(x.coParties || '').includes(pPh.slice(-10)));
+      return Boolean(hitN || hitPh);
+    });
+    if (_sameClientPeers.length > 0) {
+      _multiHintHtml = `<div class="alert-box alert-violet" style="padding:8px 11px; font-size:0.79rem; margin-top:6px;"><b>💡 इस क्लाइंट के कुल ${_sameClientPeers.length + 1} मुकदमे मिले!</b> एक ही पोर्टल में सभी मुकदमे स्पष्ट दिखाने के लिए: <button type="button" class="btn btn-primary btn-sm" style="margin-top:5px; width:100%; min-height:34px;" onclick="setClientShareMode('portfolio'); setTimeout(selectSameClientCasesInPicker, 90);">📂 सभी ${_sameClientPeers.length + 1} मुकदमों का मल्टी-केस पोर्टल बनाएँ</button></div>`;
+    }
+  }
+
   if (clientShareMode === 'portfolio') {
     const pKey = getPortfolioKeyForCase(t);
     const pf = clientPortfolios[pKey];
     const selIds = getSelectedPortfolioCaseIds(t);
     if (pf && pf.gistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=114&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      url = `${base}client.html?v=115&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portal (${selIds.length} मुकदमे एक जगह):</b> क्लाइंट को एक ही लिंक में अपने सभी <b>${selIds.length} चुने हुए मुकदमे</b> (तारीख, धारा, थाना, अपराध सं. व फीस सहित) लाइव दिखेंगे।</div>`;
     } else {
       const items = [];
@@ -3441,7 +3454,7 @@ async function rebuildClientShareLink() {
     const pCnt = getCasePartiesList(t).length;
     if (t.clientGistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=114&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      url = `${base}client.html?v=115&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>` + _multiHintHtml;
     } else {
       const payload = await buildClientCaseItem(t);
@@ -3451,8 +3464,29 @@ async function rebuildClientShareLink() {
     }
   }
 
-  document.getElementById('csLinkInput').value = url;
+  const _liOut = document.getElementById('csLinkInput');
+  if (_liOut) _liOut.value = url;
   if (document.getElementById('csQrCollapseWrap')?.style.display === 'block') renderQrInto(document.getElementById('csQrBox'), url);
+  return url;
+}
+
+async function getVerifiedShareLinkForActiveCase(t) {
+  if (!t) return '';
+  await ensureSharePublishedBeforeAction();
+  let link = (document.getElementById('csLinkInput')?.value || '').trim();
+  if (!link) {
+    link = (await rebuildClientShareLink()) || '';
+  }
+  // v115 IRONCLAD LINK-OWNERSHIP CHECK: Verify the link strictly belongs to THIS case or portfolio (0% wrong-client link!)
+  if (link && !isAssociateMode() && !link.includes('#snap=')) {
+    const expectedCh = (clientShareMode === 'portfolio')
+      ? ((clientPortfolios[getPortfolioKeyForCase(t)] || {}).channelId || '')
+      : (t.channelId || '');
+    if (expectedCh && !link.includes(encodeURIComponent(expectedCh))) {
+      link = (await rebuildClientShareLink()) || '';
+    }
+  }
+  return link;
 }
 
 async function publishSingleCaseToCloud(silent = false) {
@@ -3506,8 +3540,8 @@ async function ensureSharePublishedBeforeAction() {
 
 async function sendClientLinkWA() {
   const t = tasks.find(x => x.id === activeClientShareCaseId); if (!t) return;
-  await ensureSharePublishedBeforeAction();
-  const link = document.getElementById('csLinkInput').value;
+  const link = await getVerifiedShareLinkForActiveCase(t);
+  if (!link) { showToast('कृपया 2 सेकंड प्रतीक्षा करें — इस केस का लाइव लिंक बन रहा है।'); return; }
   const pinLine = t.clientPin ? `\nसुरक्षा पिन (Private PIN): *${t.clientPin}*` : '';
   const selCnt = clientShareMode === 'portfolio' ? getSelectedPortfolioCaseIds(t).length : 1;
   const multiNote = clientShareMode === 'portfolio' ? `आपके सभी ${selCnt} मुकदमों` : `आपके मुकदमे (*${t.title}*)`;
@@ -3519,8 +3553,8 @@ async function sendClientLinkWA() {
 
 async function sendGroupAccusedLinkWA() {
   const t = tasks.find(x => x.id === activeClientShareCaseId); if (!t) return;
-  await ensureSharePublishedBeforeAction();
-  const link = document.getElementById('csLinkInput').value;
+  const link = await getVerifiedShareLinkForActiveCase(t);
+  if (!link) { showToast('कृपया 2 सेकंड प्रतीक्षा करें — लाइव लिंक तैयार हो रहा है।'); return; }
   const parties = getCasePartiesList(t);
   const pinLine = t.clientPin ? `\nसुरक्षा पिन (PIN): *${t.clientPin}*` : '';
   const msg = `*अधिकृत सामूहिक केस पोर्टल सूचना — ${getActiveFirmHi()}*\nमुकदमा: *${t.title}*${t.court ? ` (${t.court})` : ''}${t.section ? ` • धारा: ${t.section}` : ''}\n\nइस मुकदमे के सभी पक्षकार / सह-अभियुक्त (${parties.length > 1 ? parties.length + ' पक्षकार' : 'सभी मुलजिम'}) नीचे दिए गए *एक ही आधिकारिक लिंक* को अपने-अपने मोबाइल में खोलकर इंस्टॉल कर लें और पोर्टल के ऊपर अपना नाम चुन लें।\n\nअगली तारीख, चैंबर निर्देश एवं आधिकारिक सूचनाएँ सभी पक्षकारों को एक साथ लाइव प्राप्त होंगी:\n\n${link}${pinLine}\n\n— *कार्यालय: ${getActiveFirmHi()}*\n${getActiveChamberAddrHi()}`;
@@ -3529,8 +3563,9 @@ async function sendGroupAccusedLinkWA() {
 }
 
 async function copyClientShareLink() {
-  await ensureSharePublishedBeforeAction();
-  const link = document.getElementById('csLinkInput').value;
+  const _tCp = tasks.find(x => x.id === activeClientShareCaseId);
+  const link = await getVerifiedShareLinkForActiveCase(_tCp);
+  if (!link) { showToast('लिंक अभी तैयार हो रहा है — कृपया पुनः प्रयास करें।'); return; }
   const _ctSh = tasks.find(x => x.id === activeClientShareCaseId); if (isAssociateMode() && _ctSh) sendAssociateActivityTelemetry('portal', `📋 क्लाइंट पोर्टल लिंक कॉपी किया: ${_ctSh.person || _ctSh.title}`, _ctSh.id, _ctSh.title);
   navigator.clipboard?.writeText(link).then(() => showToast('Client Portal Link Copied!'));
 }
@@ -3543,9 +3578,10 @@ function appendAdvPreviewParams(rawUrl) {
   return parts[0] + `${sep}adv_preview=1&viewer=${advNm}&cth=${cth}` + (parts[1] ? '#' + parts[1] : '');
 }
 async function previewClientApp() {
-  await ensureSharePublishedBeforeAction();
-  const link = document.getElementById('csLinkInput').value;
+  const _tPv = tasks.find(x => x.id === activeClientShareCaseId);
+  const link = await getVerifiedShareLinkForActiveCase(_tPv);
   if (link) window.open(appendAdvPreviewParams(link), '_blank');
+  else showToast('प्रीव्यू लिंक अभी तैयार हो रहा है — कृपया पुनः प्रयास करें।');
 }
 
 // DEDICATED MULTI-CASE PORTFOLIO MANAGER (3, 4, 5, 7+ CASES IN ONE VIEW!)
@@ -3584,7 +3620,7 @@ function renderPortfolioManagerList() {
     const validCases = pf.caseIds.map(id => tasks.find(x => x.id === Number(id))).filter(Boolean);
     if (!validCases.length) return '';
     const firstId = validCases[0].id;
-    const liveUrl = pf.gistId ? `${base}client.html?v=114&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
+    const liveUrl = pf.gistId ? `${base}client.html?v=115&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
     return `<div class="item-card today" style="padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
         <b>${escapeHtml(pf.label || validCases[0].person || validCases[0].title)}</b>
@@ -12387,11 +12423,11 @@ function buildAssociateFilteredPayload(assoc) {
       if (!p.view_files_notes) { delete clone.witnesses; clone.voiceNoteCount = 0; }
       if (p.act_share_portal && t.type === 'court') {
         if (t.clientGistId && t.channelId && t.encKey) {
-          clone.clientShareUrl = `${base}client.html?v=114&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+          clone.clientShareUrl = `${base}client.html?v=115&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
         }
         if (p.act_manage_portfolio && t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
           const pf = clientPortfolios[t.portfolioKey];
-          clone.portfolioShareUrl = `${base}client.html?v=114&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+          clone.portfolioShareUrl = `${base}client.html?v=115&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
         }
       }
       if (!p.view_messages && !p.act_send_notice && !p.act_share_portal) {
@@ -15807,10 +15843,10 @@ function getLivePortalLinkForCase(t, autoOpenParchi = false) {
   const pFlag = autoOpenParchi ? '&parchi=1' : '';
   if (t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
     const pf = clientPortfolios[t.portfolioKey];
-    return `${base}client.html?v=114&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
+    return `${base}client.html?v=115&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
   }
   if (t.clientGistId && t.channelId && t.encKey) {
-    return `${base}client.html?v=114&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
+    return `${base}client.html?v=115&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
   }
   if (t.clientShareUrl) return t.clientShareUrl;
   return '';
@@ -27352,6 +27388,29 @@ function sanitizeAllRuntimeArraysOnBoot() {
   if (!Array.isArray(feePromises)) feePromises = [];
   if (!settings || typeof settings !== 'object') settings = {};
   tasks = tasks.filter(Boolean);
+  // v115 ZERO-COLLISION GUARD: Ensure NO TWO different court cases EVER share the same channelId or clientGistId!
+  try {
+    const seenCh = new Set(), seenGist = new Set();
+    let fixedDup = false;
+    for (const t of tasks) {
+      if (!t || t.type !== 'court') continue;
+      if (t.channelId) {
+        if (seenCh.has(t.channelId)) {
+          t.channelId = 'asrv18_' + randomHex(18);
+          t.encKey = randomHex(32);
+          t.clientGistId = '';
+          fixedDup = true;
+        } else seenCh.add(t.channelId);
+      }
+      if (t.clientGistId) {
+        if (seenGist.has(t.clientGistId)) {
+          t.clientGistId = '';
+          fixedDup = true;
+        } else seenGist.add(t.clientGistId);
+      }
+    }
+    if (fixedDup) storeSet('sarthi_v3_tasks', tasks);
+  } catch (e) {}
 }
 
 
@@ -29955,7 +30014,7 @@ function returnToMasterChamberFromAccidentalAssoc() {
   try { localStorage.removeItem('asr_v27_assoc_session_vault'); } catch (e) {}
   try { dbDelete('reminders_sync', 'assoc_vault'); } catch (e) {}
   try { document.cookie = 'asr_assoc_cp=; max-age=0; path=/'; } catch (e) {}
-  location.replace(getBaseSiteUrl() + 'index.html?v=114');
+  location.replace(getBaseSiteUrl() + 'index.html?v=115');
 }
 
 async function runOneTapMasterAutoRecovery(isSilent = false) {
@@ -30901,11 +30960,11 @@ function renderShareIndividualSendQueue(t) {
 async function sendPortalLinkToSpecificMulzim(idx) {
   const t = tasks.find(x => x && x.id === activeClientShareCaseId); if (!t) return;
   await saveShareRosterToCaseAndSync(true);
-  await ensureSharePublishedBeforeAction();
+  const link = await getVerifiedShareLinkForActiveCase(t);
+  if (!link) { showToast('लिंक अभी तैयार हो रहा है — कृपया 2 सेकंड बाद पुनः दबाएँ।'); return; }
   const contacts = getAllCaseClientContacts(t).filter(c => cleanPhone(c.phone));
   const c = contacts[idx]; if (!c) return;
   const ph = cleanPhone(c.phone);
-  const link = document.getElementById('csLinkInput')?.value || '';
   const pinLine = t.clientPin ? `\nसुरक्षा पिन (Private PIN): *${t.clientPin}*` : '';
   const msg = `*अधिकृत डिजिटल केस पोर्टल — ${getActiveFirmHi()}*\nपक्षकार: *${c.name}*\n\nआपके मुकदमे (*${t.title}*${t.court ? ', ' + t.court : ''}) की लाइव नियत तिथि, धारा, कार्यवाही इतिहास एवं आधिकारिक सूचना हेतु आपका निजी पोर्टल लिंक:\n\n${link}${pinLine}\n\n— *कार्यालय: ${getActiveFirmHi()}*\n${getActiveChamberAddrHi()}`;
   _shareSentPhonesSet.add(t.id + '_' + ph);
@@ -30917,8 +30976,8 @@ async function sendPortalLinkToSpecificMulzim(idx) {
 async function sendPortalToAllMulzimsSmart() {
   const t = tasks.find(x => x && x.id === activeClientShareCaseId); if (!t) return;
   await saveShareRosterToCaseAndSync(true);
-  await ensureSharePublishedBeforeAction();
-  const link = document.getElementById('csLinkInput')?.value || '';
+  const link = await getVerifiedShareLinkForActiveCase(t);
+  if (!link) { showToast('लिंक अभी तैयार हो रहा है — कृपया 2 सेकंड बाद पुनः दबाएँ।'); return; }
   const contacts = getAllCaseClientContacts(t);
   const withPhone = contacts.filter(c => cleanPhone(c.phone));
   const pinLine = t.clientPin ? `\nसुरक्षा पिन (PIN): *${t.clientPin}*` : '';

@@ -2460,25 +2460,58 @@ function readCookieSession() {
   return null;
 }
 
-async function persistClientSessionVault(cp, rootObj) {
-  // v102 IRONCLAD CACHE GUARD: NEVER overwrite a valid saved portalRoot with null!
-  let safeRoot = rootObj || null;
-  if (!safeRoot) {
-    try {
-      const prevRaw = localStorage.getItem('asr_client_vault_v23');
-      if (prevRaw) {
-        const prevObj = JSON.parse(prevRaw);
-        const sameTarget = Boolean(
-          prevObj && prevObj.portalRoot && (
-            !cp || !prevObj.cloudParams ||
-            (cp.channelId && prevObj.cloudParams.channelId === cp.channelId) ||
-            (cp.gistId && prevObj.cloudParams.gistId === cp.gistId)
-          )
-        );
-        if (sameTarget) safeRoot = prevObj.portalRoot;
-      }
-    } catch (e) {}
+function getIsolatedCacheKeyForParams(cp) {
+  if (!cp) return '';
+  const m = cp.mode === 'portfolio' ? 'p' : 'g';
+  const id = String(cp.channelId || cp.gistId || '').trim();
+  return id ? ('asr_cli_iso_v115_' + m + '_' + id) : '';
+}
+
+function doesPortalMatchCloudParams(obj, cp) {
+  if (!obj || typeof obj !== 'object') return false;
+  if (!cp) return true;
+  const wantPf = (cp.mode === 'portfolio');
+  const gotPf = Boolean(obj.isPortfolio && Array.isArray(obj.cases));
+  if (wantPf && !gotPf) return false;
+  if (!wantPf && gotPf) return false;
+  if (cp.channelId && obj.channelId && String(obj.channelId) !== String(cp.channelId)) return false;
+  if (!cp.channelId && cp.gistId && !String(cp.gistId).startsWith('fb_') && obj.token && !String(obj.token).startsWith('c_')) {
+    if (String(obj.token) !== String(cp.gistId)) return false;
   }
+  return true;
+}
+
+function saveIsolatedCaseCache(cp, rootObj) {
+  try {
+    const k = getIsolatedCacheKeyForParams(cp);
+    if (!k || !rootObj || !doesPortalMatchCloudParams(rootObj, cp)) return;
+    localStorage.setItem(k, JSON.stringify({ cloudParams: cp, portalRoot: rootObj, savedAt: Date.now() }));
+  } catch (e) {}
+}
+
+function loadIsolatedCaseCache(cp) {
+  try {
+    const k = getIsolatedCacheKeyForParams(cp);
+    if (!k) return null;
+    const raw = localStorage.getItem(k);
+    if (!raw) return null;
+    const obj = JSON.parse(raw);
+    if (obj && obj.portalRoot && doesPortalMatchCloudParams(obj.portalRoot, cp)) return obj.portalRoot;
+  } catch (e) {}
+  return null;
+}
+
+async function persistClientSessionVault(cp, rootObj) {
+  // v115 STRICT PER-LINK ISOLATION: Always store this exact link's data under its OWN unique key!
+  const validRoot = (rootObj && doesPortalMatchCloudParams(rootObj, cp)) ? rootObj : null;
+  if (validRoot && cp) saveIsolatedCaseCache(cp, validRoot);
+
+  // If opened by the Advocate themselves (checking multiple WhatsApp links), DO NOT overwrite global PWA vault!
+  try {
+    if (typeof detectAdvocateSelfViewer === 'function' && detectAdvocateSelfViewer().isSelf) return;
+  } catch (e) {}
+
+  let safeRoot = validRoot || (cp ? loadIsolatedCaseCache(cp) : null);
   const rec = {
     href: location.href,
     cloudParams: cp || null,
@@ -2697,7 +2730,7 @@ function isStandaloneMode() {
   return Boolean(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true);
 }
 
-const RUNNING_PORTAL_VERSION = 114;
+const RUNNING_PORTAL_VERSION = 115;
 let _cSwReloaded = false;
 async function checkForSilentAppUpdate(isResume = false) {
   if (_cSwReloaded || !navigator.onLine) return;
@@ -3757,7 +3790,7 @@ async function fetchLiveCloudCase(isPoll = false) {
       const rFb = await fetchWithCliTimeout(`${ASR_CLI_LIVE_DB_URL}/asr_ch/${encodeURIComponent(fk)}/portal.json?t=${ts}`, { cache: 'no-store' }, 8000);
       if (rFb && rFb.ok) {
         const obj = await rFb.json();
-        if (obj && typeof obj === 'object' && (obj.title || (Array.isArray(obj.cases) && obj.cases.length))) {
+        if (obj && typeof obj === 'object' && (obj.title || (Array.isArray(obj.cases) && obj.cases.length)) && doesPortalMatchCloudParams(obj, cloudParams)) {
           fresh = obj;
         }
       }
@@ -3830,8 +3863,16 @@ async function fetchLiveCloudCase(isPoll = false) {
 
   document.getElementById('cSyncText').textContent = portalRoot ? 'Saved Cache' : 'Offline';
   if (!portalRoot) {
+    // v115 ZERO CROSS-CASE LEAK: ONLY load cached data that STRICTLY matches THIS exact URL's case/portfolio!
+    const isoCached = loadIsolatedCaseCache(cloudParams);
+    if (isoCached) {
+      portalRoot = isoCached;
+      await hydrateDecryptedMessages();
+      showCaseOrPin();
+      return;
+    }
     const saved = await restoreClientSessionVault();
-    if (saved && saved.portalRoot) {
+    if (saved && saved.portalRoot && doesPortalMatchCloudParams(saved.portalRoot, cloudParams)) {
       portalRoot = saved.portalRoot;
       await hydrateDecryptedMessages();
       showCaseOrPin();
@@ -4828,18 +4869,17 @@ function downloadClientSlipPng() {
 
   // CASE A: Launched directly with live cloud params (?g= or ?p=)
   if (p || g || c) {
+    portalRoot = null;
+    activeCaseIdx = 0;
+    try { sessionStorage.removeItem('asr_cli_active_case_idx'); } catch (e) {}
     cloudParams = { mode: p ? 'portfolio' : 'single', gistId: p || g || ('fb_' + c), user: u, channelId: c, encKey };
-    // First hydrate any matching cached portalRoot immediately (0.1s instant paint + NEVER wipes cache!)
+    // Hydrate ONLY from this exact link's isolated cache (0% chance of another person's case flashing!)
     try {
-      const prevV = await restoreClientSessionVault();
-      if (prevV && prevV.portalRoot && prevV.cloudParams) {
-        const sameId = (cloudParams.channelId && prevV.cloudParams.channelId === cloudParams.channelId)
-          || (cloudParams.gistId && prevV.cloudParams.gistId === cloudParams.gistId);
-        if (sameId) {
-          portalRoot = prevV.portalRoot;
-          await hydrateDecryptedMessages();
-          showCaseOrPin();
-        }
+      const exactCached = loadIsolatedCaseCache(cloudParams);
+      if (exactCached) {
+        portalRoot = exactCached;
+        await hydrateDecryptedMessages();
+        showCaseOrPin();
       }
     } catch (e) {}
     await persistClientSessionVault(cloudParams, portalRoot);
@@ -4878,7 +4918,7 @@ function downloadClientSlipPng() {
         const uStr = cloudParams.user ? `&u=${encodeURIComponent(cloudParams.user)}` : '';
         const cStr = cloudParams.channelId ? `&c=${encodeURIComponent(cloudParams.channelId)}` : '';
         const kStr = cloudParams.encKey ? `#k=${encodeURIComponent(cloudParams.encKey)}` : '';
-        history.replaceState({}, '', `client.html?v=114&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
+        history.replaceState({}, '', `client.html?v=115&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
       } catch (e) {}
       await fetchLiveCloudCase(false);
       connectRealTimePushStream();
