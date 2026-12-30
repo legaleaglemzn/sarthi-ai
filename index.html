@@ -61,7 +61,7 @@
   }
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=120" />
+<link rel="stylesheet" href="style.css?v=116" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -292,7 +292,7 @@
       <div class="v116-brand-top-row">
         <div class="v107-brand-copy">
           <div class="brand-title" id="brandTitle">ASR Smart Junior</div>
-          <span class="brand-sub" id="brandSubLine"><span class="cloud-dot" id="headerCloudDot"></span><span id="brandSubText">Rajvardhan &amp; Associates</span></span>
+          <span class="brand-sub" id="brandSubLine"><span class="cloud-dot" id="headerCloudDot"></span><span id="brandSubText">Creation Of Rajvardhan And Associates</span></span>
         </div>
         <div class="v116-head-util-icons">
           <button type="button" class="v116-ico-pill" id="headerInstallBtn" style="display:none; background:var(--ok-bg); color:var(--ok-text); border-color:var(--ok);" onclick="triggerAssociateAppInstall()" title="ऐप होम स्क्रीन पर इंस्टॉल करें">📲</button>
@@ -304,7 +304,7 @@
       <div class="head-right v107-action-rail v116-action-grid4">
         <button type="button" class="top-update-pill" id="headerOnlineUpdateBtn" onclick="openOnlineMasterUpdateModal()" title="ऑनलाइन अपडेट">⚡ अपडेट</button>
         <button type="button" class="top-sync-pill" id="headerLiveSyncBtn" onclick="triggerUniversalLiveRefresh()" title="लाइव सिंक">↻ सिंक</button>
-        <button type="button" class="top-pill" onclick="openQuickJumpModal()" title="त्वरित मेनू">🧭 मेनू</button>
+        <button type="button" class="top-pill" onclick="openQuickJumpModal()" title="क्विक जंप">🧭 JUMP</button>
         <button type="button" class="ai-launch-pill" data-perm="act_use_ai" onclick="openChatSheet()" title="AI Smart Junior">✦ AI</button>
       </div>
     </div>
@@ -313,7 +313,7 @@
   <!-- 100% PURE CASE & RECORD SEARCH BAR (COMPLETELY SEPARATE FROM AI!) -->
   <div class="pure-search-bar" data-perm-any="view_cases,view_fees,view_library">
     <svg class="ico-svg sm" style="color:var(--primary);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="M20 20l-3.8-3.8"/></svg>
-    <input type="search" id="globalSearchInput" autocomplete="off" placeholder="मुकदमा, नाम, केस नं., धारा या थाना खोजें..." oninput="runPureGlobalSearch()" onkeydown="if(event.key==='Enter') executeGlobalSearchJump()" />
+    <input type="search" id="globalSearchInput" autocomplete="off" placeholder="तुरंत खोजें — बस 1 अक्षर, केस नं., नाम या धारा लिखें (तुरंत ऊपर आएगा)..." oninput="runPureGlobalSearch()" onkeydown="if(event.key==='Enter') executeGlobalSearchJump()" />
     <span class="srch-live-pill" id="globalSearchCountPill">0</span>
     <button type="button" class="srch-mic-btn" id="globalSearchMicBtn" data-perm="act_use_ai" onclick="startDirectVoiceInput('global_search')" title="बोलकर केस खोजें"><svg class="ico-svg sm" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 10.5a7 7 0 0 0 14 0"/><path d="M12 17.5V21.5"/><path d="M8.5 21.5h7"/></svg></button>
     <button type="button" class="search-clear-btn" id="globalSearchClear" onclick="clearGlobalSearch()" title="Clear">×</button>
@@ -441,7 +441,7 @@
     <div class="card today-hero-card" id="todayCauseListCard" data-perm="view_cases">
       <div class="card-head v116-cause-card-head">
         <div class="v116-cause-title-wrap">
-          <h2 style="margin-bottom:2px;"><svg class="ico-svg" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4"/><path d="M8 2.5v4"/><path d="M3 10h18"/></svg> <span id="homeCaseListHeading">आज की पेशियाँ</span> <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('home_cases')" title="यह क्या है?">!</button></h2>
+          <h2 style="margin-bottom:2px;"><svg class="ico-svg" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4"/><path d="M8 2.5v4"/><path d="M3 10h18"/></svg> <span id="homeCaseListHeading">आज की पेशियाँ (Compact Table)</span> <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('home_cases')" title="यह क्या है?">!</button></h2>
           <div id="todayDateSubtitle" style="font-size:0.78rem; color:var(--primary); font-weight:700;"></div>
         </div>
         <div class="v116-cause-toolbar no-print">
@@ -492,7 +492,7 @@
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
         <div style="display:flex; align-items:center; gap:6px; font-weight:800; font-size:0.86rem; color:var(--text-strong);">
           <span class="tel-pulse"></span>
-          <span>🛡 डेटा सुरक्षा स्थिति</span>
+          <span>🛡 Data Backup Status</span>
           <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('safety_heartbeat')" title="यह क्या है?">!</button>
         </div>
         <div style="display:flex; gap:5px; flex-wrap:wrap;">
@@ -568,7 +568,7 @@
       <div class="home-ws-pane" id="homeWsPane-tools">
         <div class="card no-print" id="chamberToolsCard">
       <div class="card-head" style="margin-bottom:8px;">
-        <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5l8 3.5v6c0 5.2-3.4 9.2-8 10.5-4.6-1.3-8-5.3-8-10.5V6l8-3.5z"/></svg> चैंबर टूल्स एवं स्टूडियो <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('chamber_tools')" title="यह क्या है?">!</button></h2>
+        <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5l8 3.5v6c0 5.2-3.4 9.2-8 10.5-4.6-1.3-8-5.3-8-10.5V6l8-3.5z"/></svg> Chamber Tools &amp; Studio <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('chamber_tools')" title="यह क्या है?">!</button></h2>
       </div>
 
       <div class="ct-tabs-bar">
@@ -633,7 +633,7 @@
         <!-- 2C. INCOMPLETE FILE & MISSING DETAILS SCANNER -->
     <div class="card no-print" id="incompleteFileScannerCard" data-perm="view_cases">
       <div class="card-head" style="margin-bottom:8px;">
-        <h2>🔍 अधूरी फ़ाइलें <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('incomplete_scanner')" title="यह क्या है?">!</button></h2>
+        <h2>🔍 Incomplete Files <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('incomplete_scanner')" title="यह क्या है?">!</button></h2>
         <div style="display:flex; gap:6px; align-items:center;">
           <span class="pill-tag red" id="incScanCountBadge">0 अधूरी</span>
           <button type="button" class="btn btn-soft btn-sm" style="min-height:28px; padding:3px 9px; font-size:0.74rem;" onclick="renderIncompleteFileScanner(true)">↻ स्कैन</button>
@@ -646,7 +646,7 @@
     <!-- 2E. NEW CONSULTATION (VISITOR INTAKE) LEAD BOX -->
     <div class="card principal-only no-print" id="visitorLeadCard">
       <div class="card-head" style="margin-bottom:8px;">
-        <h2>🤝 परामर्श लीड्स <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('visitor_leads')" title="यह क्या है?">!</button></h2>
+        <h2>🤝 Consultation Leads <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('visitor_leads')" title="यह क्या है?">!</button></h2>
         <span class="pill-tag" id="visitorLeadCountPill">0 लीड</span>
       </div>
       <div class="row">
@@ -668,7 +668,7 @@
     <!-- 2F. CASE DISPOSAL RECORD -->
     <div class="card no-print" id="victoryCounterCard" data-perm="view_cases">
       <div class="card-head" style="margin-bottom:10px;">
-        <h2>🏆 निस्तारण एवं परिणाम <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('victory_board')" title="यह क्या है?">!</button></h2>
+        <h2>🏆 Disposal &amp; Results <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('victory_board')" title="यह क्या है?">!</button></h2>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:28px; padding:3px 9px; font-size:0.74rem;" onclick="openDisposedCasesList()">सभी देखें</button>
       </div>
       <div id="victoryBoardBody"></div>
@@ -682,7 +682,7 @@
       <div class="card">
         <div class="card-head">
           <div>
-            <h2 style="margin-bottom:2px;"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg> चैंबर स्टैटिस्टिक्स <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('stats_4sec')" title="यह क्या है?">!</button></h2>
+            <h2 style="margin-bottom:2px;"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg> Statistics <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('stats_4sec')" title="यह क्या है?">!</button></h2>
             <div id="homeStatsSubDesc" style="font-size:0.81rem; color:var(--muted); font-weight:600;">प्रमुख अधिवक्ता, सहयोगी (चैंबर), स्वतंत्र अधिवक्ता और क्लाइंट्स — केस नाम, क्या जोड़ा/हटाया/एडिट किया, तारीख व सटीक समय सहित</div>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -784,19 +784,19 @@
         <span id="casesTabLiveCountPill" style="opacity:0.92;">सक्रिय</span>
       </div>
       <div class="card-head">
-        <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M8 21h8"/><path d="M5 7l-2.5 6a3 3 0 0 0 5 0L5 7z"/><path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7z"/></svg> मुकदमा डायरी एवं रजिस्टर <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('cases_diary')" title="यह क्या है?">!</button></h2>
-        <div class="v118-cases-actions-grid">
-          <button class="btn btn-accent btn-sm" data-perm="act_manage_portfolio" onclick="openPortfolioManagerModal()">📂 मल्टी-केस</button>
-          <button class="btn btn-outline btn-sm" data-perm="act_add_case" onclick="openBulkModal()">📸 डायरी स्कैन</button>
-          <button class="btn btn-wa btn-sm" data-perm="act_manage_expense" onclick="openQuickCaseKharchaModal(null)">🧾 खर्चा प्राप्ति</button>
-          <button class="btn btn-primary btn-sm" data-perm="act_add_case" onclick="openAddTaskModal('court')"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg> नया मुकदमा</button>
+        <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M8 21h8"/><path d="M5 7l-2.5 6a3 3 0 0 0 5 0L5 7z"/><path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7z"/></svg> Cases &amp; Advocate Diary <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('cases_diary')" title="यह क्या है?">!</button></h2>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-accent btn-sm" data-perm="act_manage_portfolio" onclick="openPortfolioManagerModal()">Multi-Case</button>
+          <button class="btn btn-outline btn-sm" data-perm="act_add_case" onclick="openBulkModal()">Bulk OCR</button>
+          <button class="btn btn-wa btn-sm" data-perm="act_manage_expense" onclick="openQuickCaseKharchaModal(null)">🧾 + खर्चा प्राप्त</button>
+          <button class="btn btn-primary btn-sm" data-perm="act_add_case" onclick="openAddTaskModal('court')"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg> Add Case</button>
         </div>
       </div>
 
       <!-- DEDICATED INSTANT SEARCH INSIDE CASES TAB (ZERO IRRELEVANT RESULTS!) -->
       <div class="diary-search-wrap">
         <svg class="ico-svg sm" style="color:var(--primary);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="M20 20l-3.8-3.8"/></svg>
-        <input type="search" id="diarySearchInput" autocomplete="off" placeholder="केस नं., नाम, धारा या थाना खोजें..." oninput="onDiarySearchInput()" />
+        <input type="search" id="diarySearchInput" autocomplete="off" placeholder="तुरंत खोजें — अक्षर, केस नं., धारा, थाना या नाम लिखें (ऊपर जंप होगा)..." oninput="onDiarySearchInput()" />
         <span class="srch-live-pill" id="diarySearchCountPill">0</span>
         <button type="button" class="search-clear-btn" id="diarySearchClear" onclick="clearDiarySearch()" title="Clear">×</button>
         <div class="today-sort-toggle" style="flex-shrink:0;">
@@ -808,9 +808,9 @@
 
       <div class="chips" id="diaryFilterChips">
         <button class="chip active-filter" onclick="filterDiary('all', this)">⚖️ सक्रिय मुकदमे</button>
-        <button class="chip" id="diaryByDateChip" onclick="filterDiary('bydate', this)">📅 तिथि-वार</button>
+        <button class="chip" id="diaryByDateChip" onclick="filterDiary('bydate', this)">📅 तिथि-वार / पिछली</button>
         <button class="chip" onclick="filterDiary('demand', this)">⚠ तारीख़ बाकी</button>
-        <button class="chip" onclick="filterDiary('disposed', this)">🏆 निस्तारित</button>
+        <button class="chip" onclick="filterDiary('disposed', this)">🏆 Disposed</button>
         <button class="chip" onclick="filterDiary('reminders', this)">⏰ रिमाइंडर</button>
       </div>
       <div class="date-lookup-bar no-print" id="diaryDateLookupBar">
@@ -838,14 +838,14 @@
 
     <!-- EXECUTIVE CA-GRADE PERIOD & MONTH-WISE CHAMBER ACCOUNTING DASHBOARD -->
     <div class="card" id="caAccountsDashCard" data-perm-any="view_fees,view_expenses,view_cashbook">
-      <div class="v119-sec-head-stack">
-        <div class="v119-sec-title-row">
-          <h2>📊 चैंबर आय-व्यय खाता <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('fees_accounts')" title="यह क्या है?">!</button></h2>
-          <span class="v119-date-pill" id="caPeriodSubtitle">आज का विवरण</span>
+      <div class="card-head" style="margin-bottom:8px;">
+        <div>
+          <h2 style="margin-bottom:2px;">📊 चैंबर CA अकाउंट्स व आय-व्यय खाता <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('fees_accounts')" title="यह क्या है?">!</button></h2>
+          <div id="caPeriodSubtitle" style="font-size:0.76rem; color:var(--primary); font-weight:800;">खर्चा प्राप्ति + फीस + अन्य आय = कुल चैंबर आय | − दफ़्तर व्यय = शुद्ध बचत</div>
         </div>
-        <div class="v119-dual-cta-bar no-print">
-          <button type="button" class="btn btn-primary btn-sm" data-perm-any="act_manage_expense,act_add_fee,act_manage_cashbook" onclick="openEveningIncomeHoldModal(true)">➕ आज का हिसाब दर्ज करें</button>
-          <button type="button" class="btn btn-outline btn-sm" data-perm-any="view_fees,view_expenses,view_cashbook" onclick="exportCaPeriodCSV()">⬇ CSV रिपोर्ट</button>
+        <div style="display:flex; gap:5px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" data-perm-any="act_manage_expense,act_add_fee,act_manage_cashbook" style="min-height:30px; padding:4px 9px; font-size:0.74rem;" onclick="openEveningIncomeHoldModal(true)">+ आज का हिसाब</button>
+          <button type="button" class="btn btn-outline btn-sm" data-perm-any="view_fees,view_expenses,view_cashbook" style="min-height:30px; padding:4px 9px; font-size:0.74rem;" onclick="exportCaPeriodCSV()">⬇ CSV</button>
         </div>
       </div>
 
@@ -874,22 +874,22 @@
       <!-- 4 CLICKABLE CA KPI CARDS — शुद्ध आय (व्यय घटाकर) सबसे पहले! -->
       <div class="ca-kpi-grid" id="caKpiGrid">
         <div class="ca-kpi-card ca-inc" data-perm-any="view_fees,view_expenses,view_cashbook" onclick="openCaPeriodLedger('all')">
-          <div class="ca-kpi-lbl"><span>🏦 शुद्ध आय / बचत</span><span class="v119-kpi-arrow">↗</span></div>
+          <div class="ca-kpi-lbl"><span>🏦 शुद्ध आय / बचत (Net Income)</span><span>↗</span></div>
           <div class="ca-kpi-val" id="caValNetCash" style="color:var(--ok);">₹0</div>
           <div class="ca-kpi-sub" id="caSubNetCash">कुल प्राप्ति − दफ़्तर व्यय = वास्तविक आय</div>
         </div>
         <div class="ca-kpi-card ca-kharcha" data-perm="view_expenses" onclick="openCaPeriodLedger('expense_rec')">
-          <div class="ca-kpi-lbl"><span>🧾 खर्चा प्राप्ति</span><span class="v119-kpi-arrow">↗</span></div>
+          <div class="ca-kpi-lbl"><span>🧾 खर्चा प्राप्ति</span><span>↗</span></div>
           <div class="ca-kpi-val" id="caValKharchaIn" style="color:var(--primary);">₹0</div>
           <div class="ca-kpi-sub" id="caSubKharchaIn">हाजिरी / नकल / ड्राफ्टिंग</div>
         </div>
         <div class="ca-kpi-card ca-net" data-perm="view_fees" onclick="openCaPeriodLedger('fee')">
-          <div class="ca-kpi-lbl"><span>💵 फीस व अन्य आय</span><span class="v119-kpi-arrow">↗</span></div>
+          <div class="ca-kpi-lbl"><span>💵 फीस व अन्य प्राप्ति</span><span>↗</span></div>
           <div class="ca-kpi-val" id="caValTotalIncome" style="color:var(--primary);">₹0</div>
           <div class="ca-kpi-sub" id="caSubTotalIncome">कुल सकल प्राप्ति (Gross)</div>
         </div>
         <div class="ca-kpi-card ca-out" data-perm="view_cashbook" onclick="openCaPeriodLedger('out')">
-          <div class="ca-kpi-lbl"><span>💸 कुल दफ़्तर व्यय</span><span class="v119-kpi-arrow">↗</span></div>
+          <div class="ca-kpi-lbl"><span>💸 कुल दफ़्तर व्यय</span><span>↗</span></div>
           <div class="ca-kpi-val" id="caValOutflow" style="color:var(--danger);">₹0</div>
           <div class="ca-kpi-sub" id="caSubOutflow">चैंबर से बाहर गया खर्चा</div>
         </div>
@@ -899,23 +899,22 @@
       <div id="caMonthlyRegisterBox" style="display:none;"></div>
 
       <!-- QUICK BAR: OPEN FULL PERIOD LEDGER -->
-      <div class="v119-ca-foot-grid no-print">
-        <button type="button" class="btn btn-outline btn-sm" onclick="openCaPeriodLedger('all')">📋 अवधि का पूरा खाता</button>
-        <button type="button" class="btn btn-soft btn-sm" data-perm-any="view_fees,view_expenses,view_cashbook" onclick="openChamberCashDetailModal('all')">♾ संपूर्ण खाता</button>
+      <div class="row no-print" style="margin-top:4px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="openCaPeriodLedger('all')">📋 इस अवधि का पूरा खाता देखें व एडिट करें</button>
+        <button type="button" class="btn btn-soft btn-sm" data-perm-any="view_fees,view_expenses,view_cashbook" style="flex:0.7;" onclick="openChamberCashDetailModal('all')">♾ संपूर्ण खाता</button>
       </div>
     </div>
 
     <!-- v58 SIMPLE GRAPHICAL REPORTS, COMPARATIVE MONTHLY ANALYTICS & CUSTOM REPORT GENERATOR -->
     <div class="card" id="caGraphicalReportsCard" data-perm-any="view_fees,view_expenses,view_cashbook,view_analytics" style="margin-top:0;">
-      <div class="v119-sec-head-stack">
-        <div class="v119-sec-title-row">
-          <h2>📈 ग्राफ़िकल विश्लेषण स्टूडियो</h2>
-          <span class="v119-date-pill">14 रिपोर्ट्स</span>
+      <div class="card-head" style="margin-bottom:8px;">
+        <div>
+          <h2 style="margin-bottom:2px;">📊 कार्यकारी ग्राफ़िकल BI स्टूडियो (14 आधुनिक रिपोर्ट्स)</h2>
+          <div style="font-size:0.75rem; color:var(--muted); font-weight:700;">उच्च-रिज़ॉल्यूशन 2x रेटिना चार्ट — आय, व्यय, कोर्ट लोड, वसूली, जीत अनुपात व लीड विश्लेषण</div>
         </div>
-        <div class="v119-sec-sub">आय, व्यय, कोर्ट लोड, वसूली, जीत अनुपात एवं लीड्स का विज़ुअल चार्ट</div>
-        <div class="v119-dual-cta-bar no-print">
-          <button type="button" class="btn btn-outline btn-sm" onclick="downloadActiveBiChartPng()">⬇ PNG चार्ट डाउनलोड</button>
-          <button type="button" class="btn btn-soft btn-sm" onclick="renderChamberFinancialGraphs()">↻ चार्ट रीफ़्रेश करें</button>
+        <div style="display:flex; gap:5px;">
+          <button type="button" class="btn btn-outline btn-sm" style="min-height:30px; padding:3px 9px; font-size:0.73rem;" onclick="downloadActiveBiChartPng()">⬇ PNG</button>
+          <button type="button" class="btn btn-soft btn-sm" style="min-height:30px; padding:3px 9px; font-size:0.73rem;" onclick="renderChamberFinancialGraphs()">↻</button>
         </div>
       </div>
 
@@ -1887,11 +1886,11 @@
         </div>
         <p class="sub-note">हर अधिनियम के <b>सीधे ऑथराइज्ड सरकारी PDF लिंक (IndiaCode / Legislative)</b> व संबंधित <b>नियमावली (Rules)</b> यहीं ऐप के अंदर खुलेंगे — कोई Google Search नहीं! एक बार <b>Save Offline</b> करने पर बिना इंटरनेट भी कोर्ट में खुलेंगे।</p>
         <input type="search" id="actSearchInput" placeholder="Search BNS, BNSS, BSA, IPC, CrPC, CPC, TPA, SRA, NI Act..." oninput="renderBareActs()" />
-        <div class="chips v119-grid-4-chips" id="actCatChips">
-          <button class="chip active-filter" onclick="filterActs('all', this)">सभी (18)</button>
-          <button class="chip" onclick="filterActs('criminal', this)">फौजदारी</button>
-          <button class="chip" onclick="filterActs('civil', this)">दीवानी</button>
-          <button class="chip" onclick="filterActs('special', this)">विशेष व उ.प्र.</button>
+        <div class="chips" id="actCatChips">
+          <button class="chip active-filter" onclick="filterActs('all', this)">All (18)</button>
+          <button class="chip" onclick="filterActs('criminal', this)">Criminal</button>
+          <button class="chip" onclick="filterActs('civil', this)">Civil</button>
+          <button class="chip" onclick="filterActs('special', this)">Special &amp; UP</button>
         </div>
         <div id="bareActsList"></div>
       </div>
@@ -2257,7 +2256,7 @@
     <div class="settings-pane" id="setPane-theme">
       <!-- 5 Curated Themes Picker -->
     <div class="card">
-      <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0 0 19 2 2 0 0 0 2-2 1.8 1.8 0 0 0-.45-1.2 1.8 1.8 0 0 1 1.35-3h2.1A4.5 4.5 0 0 0 21.5 11C21.5 6.2 17.2 2.5 12 2.5z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="11.5" cy="7.5" r="1"/><circle cx="16" cy="9.5" r="1"/></svg> रूप-रंग, थीम एवं फ़ॉन्ट <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('themes_fonts')" title="यह क्या है?">!</button></h2></div>
+      <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0 0 19 2 2 0 0 0 2-2 1.8 1.8 0 0 0-.45-1.2 1.8 1.8 0 0 1 1.35-3h2.1A4.5 4.5 0 0 0 21.5 11C21.5 6.2 17.2 2.5 12 2.5z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="11.5" cy="7.5" r="1"/><circle cx="16" cy="9.5" r="1"/></svg> Appearance — 8 Themes &amp; 5 Legal Fonts <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('themes_fonts')" title="यह क्या है?">!</button></h2></div>
       <div id="settingsThemeGrid">
         <div class="theme-sec-hdr"><span>☀️ लाइट थीम्स</span><span>4 थीम्स</span></div>
         <div class="theme-grid-2x2">
@@ -2301,7 +2300,7 @@
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v120.0 Celestial 8K Silk Pro</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v116.0 Legal Chambers Pro</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -2320,7 +2319,7 @@
       <!-- Unified PIN-Protected Admin Cloud & System Vault -->
     <div class="card principal-only" id="principalVaultCard">
       <div class="card-head">
-        <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5l8 3.5v6c0 5.2-3.4 9.2-8 10.5-4.6-1.3-8-5.3-8-10.5V6l8-3.5z"/></svg> क्लाउड एवं सुरक्षा वॉल्ट</h2>
+        <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5l8 3.5v6c0 5.2-3.4 9.2-8 10.5-4.6-1.3-8-5.3-8-10.5V6l8-3.5z"/></svg> Admin Cloud &amp; System Vault</h2>
         <span id="lockBadge" class="pill-tag">Unlocked</span>
       </div>
 
@@ -2703,7 +2702,7 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v120</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v116</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -4213,8 +4212,8 @@
 <nav class="no-print">
   <button id="navBtnHome" data-tab="home" class="active" onclick="openTab('home', this)"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg><span>होम</span></button>
   <button id="navBtnCases" data-tab="cases" data-perm="view_cases" onclick="openTab('cases', this)"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M8 21h8"/><path d="M5 7l-2.5 6a3 3 0 0 0 5 0L5 7z"/><path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7z"/></svg><span>मुकदमे</span></button>
-  <button id="navBtnAccounts" data-tab="accounts" data-perm-any="view_fees,view_expenses,view_cashbook,mod_calc_ni138,mod_calc_upland,mod_calc_mact,mod_calc_maint144,mod_family_court" onclick="openTab('accounts', this)"><svg class="ico-svg" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M16 12h5.5"/><circle cx="16.5" cy="12" r="1"/></svg><span>खाता व वाद</span></button>
-  <button id="navBtnLibrary" data-tab="library" data-perm="view_library" onclick="openTab('library', this)"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg><span>कानून व कैल.</span></button>
+  <button id="navBtnAccounts" data-tab="accounts" data-perm-any="view_fees,view_expenses,view_cashbook,mod_calc_ni138,mod_calc_upland,mod_calc_mact,mod_calc_maint144,mod_family_court" onclick="openTab('accounts', this)"><svg class="ico-svg" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M16 12h5.5"/><circle cx="16.5" cy="12" r="1"/></svg><span>कैश व वाद</span></button>
+  <button id="navBtnLibrary" data-tab="library" data-perm="view_library" onclick="openTab('library', this)"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg><span>कानून/कैल.</span></button>
   <button id="navBtnSettings" data-tab="settings" onclick="openTab('settings', this)"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>सेटिंग्स</span></button>
 </nav>
 
@@ -5329,7 +5328,7 @@
     <div id="luh-pane-updates" class="master-owner-only" style="display:none;">
       <div class="calc-step-box is-valid">
         <div class="calc-step-hdr">
-          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v120.0 Celestial 8K Silk Pro</b></span>
+          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v116.0 Legal Chambers Pro</b></span>
           <span class="pill-tag saved" id="luhSyncBadge">सिंक तैयार</span>
         </div>
         <div style="font-size:0.80rem; color:var(--muted); margin-bottom:9px; line-height:1.5;">
@@ -5762,7 +5761,7 @@
     <div class="card-head" style="margin-bottom:8px;">
       <div>
         <h2 style="font-size:1.04rem; margin-bottom:2px;">⚡ ऑनलाइन लाइव अपडेट केंद्र (1-Click Sync)</h2>
-        <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">वर्तमान इंजन: <b style="color:var(--primary);">v120.0 Celestial 8K Silk Pro</b> • 100% डेटा सुरक्षित</div>
+        <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">वर्तमान इंजन: <b style="color:var(--primary);">v116.0 Legal Chambers Pro</b> • 100% डेटा सुरक्षित</div>
       </div>
       <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('onlineMasterUpdateModal')">✕</button>
     </div>
@@ -5781,6 +5780,6 @@
   </div>
 </div>
 
-<script src="app.js?v=120"></script>
+<script src="app.js?v=116"></script>
 </body>
 </html>

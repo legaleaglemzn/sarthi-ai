@@ -1891,7 +1891,7 @@ function confirmExitApp() {
 }
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 120;
+const RUNNING_APP_VERSION = 116;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -2074,8 +2074,7 @@ function updateAssocInstallUi() {
   // Never show tiny corner install button for Associates (they use the Full-Screen Mandatory Install Gate!)
   if (hBtn) {
     hBtn.style.display = (installed || isAssociateMode()) ? 'none' : 'inline-flex';
-    hBtn.innerHTML = '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 19h16"/></svg>';
-    hBtn.title = deferredInstallPrompt ? 'ऐप इंस्टॉल करें (1-टैप)' : 'होम स्क्रीन पर ऐप इंस्टॉल करें';
+    hBtn.textContent = deferredInstallPrompt ? '📲 1-टैप इंस्टॉल' : '📲 इंस्टॉल';
   }
   const ib = document.getElementById('installBanner');
   const ibTxt = document.getElementById('installBannerText');
@@ -4622,8 +4621,8 @@ function switchHomeSubView(mode, fromBack = false) {
   saveCurrentNavState(_prevSnap);
   const dEl = document.getElementById('home-view-dashboard');
   const sEl = document.getElementById('home-view-stats');
-  if (dEl) { dEl.style.display = homeSubView === 'dashboard' ? 'block' : 'none'; if (homeSubView === 'dashboard') v120SilkEnter(dEl); }
-  if (sEl) { sEl.style.display = homeSubView === 'stats' ? 'block' : 'none'; if (homeSubView === 'stats') v120SilkEnter(sEl); }
+  if (dEl) dEl.style.display = homeSubView === 'dashboard' ? 'block' : 'none';
+  if (sEl) sEl.style.display = homeSubView === 'stats' ? 'block' : 'none';
   document.getElementById('homeModeDashBtn')?.classList.toggle('active', homeSubView === 'dashboard');
   document.getElementById('homeModeStatsBtn')?.classList.toggle('active', homeSubView === 'stats');
   if (homeSubView === 'stats') {
@@ -5854,7 +5853,6 @@ function addTaskToGoogleCal(id) { const t = tasks.find(x => x.id === id); if (!t
 // ==================== 11. NAVIGATION, OMNI BAR & SMART SHEET ====================
 function openModal(id) {
   const el = document.getElementById(id); if (!el) return;
-  el.classList.remove('v118-closing');
   if (!el.classList.contains('open')) _modalScrollStack.push({ id, scrollY: Math.round(window.scrollY || 0) });
   el.classList.add('open');
   const _mbox = el.querySelector('.modal-box'); if (_mbox) _mbox.scrollTop = 0;
@@ -5863,29 +5861,15 @@ function openModal(id) {
 function closeModal(id) {
   const el = document.getElementById(id); if (!el) return;
   if (id === 'addTaskModal' || id === 'editTaskModal' || id === 'nextDateModal') clearActiveModalDraft();
-  if (!el.classList.contains('open')) return;
-  el.classList.add('v118-closing');
-  const finishClose = () => {
-    el.classList.remove('open', 'v118-closing');
-    let savedY = null;
-    for (let i = _modalScrollStack.length - 1; i >= 0; i--) {
-      if (_modalScrollStack[i].id === id) { savedY = _modalScrollStack.splice(i, 1)[0].scrollY; break; }
-    }
-    if (typeof savedY === 'number' && !getTopmostOpenModal()) restoreExactScrollY(savedY);
-  };
-  setTimeout(finishClose, 190);
+  el.classList.remove('open');
+  let savedY = null;
+  for (let i = _modalScrollStack.length - 1; i >= 0; i--) {
+    if (_modalScrollStack[i].id === id) { savedY = _modalScrollStack.splice(i, 1)[0].scrollY; break; }
+  }
+  if (typeof savedY === 'number' && !getTopmostOpenModal()) restoreExactScrollY(savedY);
 }
 function openFileScanModal() {
   if (!requirePerm('act_use_ai')) return; openModal('fileScanModal'); }
-
-function v120SilkEnter(el) {
-  if (!el) return;
-  try {
-    el.classList.remove('v120-silk-enter');
-    void el.offsetWidth;
-    el.classList.add('v120-silk-enter');
-  } catch (e) {}
-}
 
 function openTab(name, btn, fromBack = false) {
   try {
@@ -5904,12 +5888,7 @@ function openTab(name, btn, fromBack = false) {
   activeTab = name;
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
   const targetPanel = document.getElementById('tab-' + name);
-  if (targetPanel) {
-    targetPanel.classList.remove('v119-tab-glide');
-    targetPanel.classList.add('active');
-    void targetPanel.offsetWidth;
-    targetPanel.classList.add('v119-tab-glide');
-  }
+  if (targetPanel) targetPanel.classList.add('active');
   document.querySelectorAll('nav button').forEach(b => {
     const dt = b.getAttribute('data-tab');
     b.classList.toggle('active', dt ? (dt === name) : (b === btn));
@@ -5973,7 +5952,7 @@ function ensureV35ChatSheetDOM() {
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.04rem;">ASR Sovereign Legal AI <span class="v35-ver-pill">v120</span></div>
+        <div style="font-weight:800; font-size:1.04rem;">ASR Sovereign Legal AI <span class="v35-ver-pill">v108</span></div>
         <div id="aiChatSubtitleLine" style="font-size:0.73rem; color:var(--primary); font-weight:700;">Sovereign Legal Neural Engine • राजवर्धन एंड एसोसिएट्स</div>
       </div>
       <div style="display:flex; gap:5px; align-items:center;">
@@ -5992,7 +5971,7 @@ function ensureV35ChatSheetDOM() {
         <button type="button" class="btn btn-soft btn-sm master-owner-only" style="min-height:26px; padding:2px 8px; font-size:0.71rem;" onclick="runAiQuickSelfTest()">🧪 Test</button>
       </div>
     </div>
-    <div class="ai-key-drawer principal-only" id="aiInlineKeyDrawer">
+    <div class="ai-key-drawer master-owner-only" id="aiInlineKeyDrawer">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;">
         <b style="font-size:0.86rem; color:var(--primary);">🔑 Google Gemini / Groq / OpenRouter API Keys प्रबंधन</b>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.72rem;" onclick="toggleInlineAiKeyDrawer(false)">✕ बंद</button>
@@ -6198,10 +6177,7 @@ function openChatSheet() {
 function closeChatSheet() {
   const inp = document.getElementById('sheetChatInput');
   if (inp) try { inp.blur(); } catch (e) {}
-  const bg = document.getElementById('chatSheetBg');
-  if (!bg || !bg.classList.contains('open')) return;
-  bg.classList.add('v118-closing');
-  setTimeout(() => { bg.classList.remove('open', 'v118-closing'); }, 210);
+  document.getElementById('chatSheetBg')?.classList.remove('open');
 }
 
 function quickChat(text) {
@@ -6864,21 +6840,11 @@ function toggleCaseRowExpand(caseId) {
   const willOpen = !expandedCaseIds.has(cid);
   expandedCaseIds.clear();
   if (willOpen) expandedCaseIds.add(cid);
-  const taskObj = willOpen ? tasks.find(x => x && Number(x.id) === cid) : null;
   document.querySelectorAll('.intl-row-wrap').forEach(el => {
     const isMe = Number(el.getAttribute('data-cid')) === cid && willOpen;
-    if (!isMe) {
-      el.classList.remove('is-expanded');
-    } else {
-      const stage = el.querySelector('.v119-acc-stage');
-      if (stage && !stage.dataset.loaded && taskObj) {
-        const pfx = el.getAttribute('data-pfx') || 'h';
-        stage.innerHTML = buildCaseCompleteDrawerHtml(taskObj, pfx, 'card');
-        stage.dataset.loaded = '1';
-      }
-      void el.offsetHeight;
-      requestAnimationFrame(() => el.classList.add('is-expanded'));
-    }
+    el.classList.toggle('is-expanded', isMe);
+    const ch = el.querySelector('.v103-chev-pill');
+    if (ch) ch.textContent = isMe ? '▲' : '▾';
   });
 }
 
@@ -6935,52 +6901,13 @@ function setDiaryViewMode(mode) {
 function toggleTableCaseExpand(caseId) {
   hapticTap(7);
   const cid = Number(caseId);
-  const willOpen = !expandedCaseIds.has(cid);
-  expandedCaseIds.clear();
-  if (willOpen) expandedCaseIds.add(cid);
-
-  const cards = document.querySelectorAll('.v119-row-card[data-cid]');
-  if (!cards.length) {
-    if (activeTab === 'home') renderTodayCauseList();
-    if (activeTab === 'cases') renderDiary();
-    return;
+  if (expandedCaseIds.has(cid)) expandedCaseIds.delete(cid);
+  else {
+    expandedCaseIds.clear();
+    expandedCaseIds.add(cid);
   }
-
-  // 1. Gracefully collapse every other open card in-place (1fr -> 0fr over 380ms!)
-  cards.forEach(card => {
-    const myCid = Number(card.getAttribute('data-cid'));
-    if (myCid !== cid || !willOpen) {
-      card.classList.remove('is-open');
-    }
-  });
-
-  // 2. Smoothly glide open the tapped card in-place (0fr -> 1fr over 460ms!)
-  if (willOpen) {
-    const taskObj = tasks.find(x => x && Number(x.id) === cid);
-    cards.forEach(card => {
-      if (Number(card.getAttribute('data-cid')) !== cid) return;
-      const stage = card.querySelector('.v119-acc-stage');
-      if (stage && !stage.dataset.loaded && taskObj) {
-        const pfx = card.getAttribute('data-pfx') || 'tb';
-        stage.innerHTML = buildCaseCompleteDrawerHtml(taskObj, pfx, 'table');
-        stage.dataset.loaded = '1';
-      }
-      // Force single layout frame so grid-template-rows animates cleanly from 0fr -> 1fr!
-      void card.offsetHeight;
-      requestAnimationFrame(() => {
-        card.classList.add('is-open');
-        setTimeout(() => {
-          try {
-            const rect = card.getBoundingClientRect();
-            const vh = window.innerHeight || 700;
-            if (rect.bottom > vh - 86) {
-              card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }
-          } catch (e) {}
-        }, 260);
-      });
-    });
-  }
+  if (activeTab === 'home') renderTodayCauseList();
+  if (activeTab === 'cases') renderDiary();
 }
 
 // ULTRA-COMPACT ZERO-CONFUSION CASE TABLE (DAY + DATE ALWAYS INLINE WITH CASE NAME — NO MIDDLE DIVIDERS!)
@@ -6995,7 +6922,7 @@ function buildInlineCaseDateBadgeHtml(t, today) {
   const mon = EN_MONTHS[dObj.getMonth()] || '';
   const yr = dObj.getFullYear();
   let cls = '';
-  let prefix = (t.type !== 'court') ? '⏰ ' : '📅 अगली: ';
+  let prefix = '📅 अगली: ';
   if (isDisp) { cls = 'is-disposed'; prefix = '⚖️ निस्तारित: '; }
   else if (pendingRed) { cls = 'is-overdue'; prefix = '⛔ छूटी: '; }
   else if (dl === 0) { cls = 'is-today'; prefix = '🟢 आज: '; }
@@ -7076,41 +7003,27 @@ function buildCompactCaseTableHtml(items, opts = {}) {
       t.stage ? `<span style="color:var(--muted);">${highlightMatchHtml(t.stage, q)}</span>` : ''
     ].filter(Boolean).join('<span class="v103-sep">•</span>');
 
-    const rowCls = `v119-pal-${pal} ${pendingRed ? 'demand-red' : ''} ${isDisp ? 'disposed-case' : ''} ${isOpen ? 'is-open' : ''}`;
-    const snoStr = String(idx + 1).padStart(2, '0');
-    const drawerHtml = isOpen ? buildCaseCompleteDrawerHtml(t, idPrefix, 'table') : '';
-    return `<div class="v119-row-card ${rowCls}" data-cid="${t.id}" data-pfx="${escapeHtml(idPrefix)}">
-      <div class="v119-row-head" onclick="toggleTableCaseExpand(${t.id})">
-        <div class="v119-sno-badge">${snoStr}</div>
-        <div class="v119-row-body">
-          <div class="v103-row-top">
-            <span class="v103-row-title">${t.pinned ? '📌 ' : ''}${highlightMatchHtml(t.title, q)}${unreadDot} ${getCustodyBailBadgeHtml(t)}${getClientArrivedBadgeHtml(t)}</span>
-            <span class="v103-row-top-right">${dateBadge}<span class="v119-chev-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></span>
-          </div>
-          ${metaParts ? `<div class="v103-meta-line">${metaParts}</div>` : ''}
-          ${buildCaseFrontSubAndActionsHtml(t, q)}
+    const rowCls = `dt-pal-${pal} ${pendingRed ? 'demand-red' : ''} ${isDisp ? 'disposed-case' : ''} ${isOpen ? 'is-open' : ''}`;
+    const mainRow = `<tr class="case-tbl-row ${rowCls}" onclick="toggleTableCaseExpand(${t.id})">
+      <td class="tbl-sno">${idx + 1}</td>
+      <td class="tbl-main-cell">
+        <div class="v103-row-top">
+          <span class="v103-row-title">${t.pinned ? '📌 ' : ''}${highlightMatchHtml(t.title, q)}${unreadDot} ${getCustodyBailBadgeHtml(t)}${getClientArrivedBadgeHtml(t)}</span>
+          <span class="v103-row-top-right">${dateBadge}<span class="v103-chev-pill">${isOpen ? '▲' : '▾'}</span></span>
         </div>
-      </div>
-      <div class="v119-acc-grid">
-        <div class="v119-acc-inner">
-          <div class="v119-acc-stage" ${isOpen ? 'data-loaded="1"' : ''}>${drawerHtml}</div>
-        </div>
-      </div>
-    </div>`;
+        ${metaParts ? `<div class="v103-meta-line">${metaParts}</div>` : ''}
+        ${buildCaseFrontSubAndActionsHtml(t, q)}
+      </td>
+    </tr>`;
+    const detailRow = isOpen ? `<tr class="case-tbl-detail-row"><td colspan="2">${buildCaseCompleteDrawerHtml(t, idPrefix, 'table')}</td></tr>` : '';
+    return mainRow + detailRow;
   }).join('');
 
-  const _allRems = ordered.length > 0 && ordered.every(x => x && x.type !== 'court');
-  const _hdrTitle = _allRems
-    ? 'रिमाइंडर सूची • नियत तिथि व समय'
-    : 'मुकदमा सूची • नियत तिथि • न्यायालय व धारा';
-  const _cntPill = `${ordered.length} प्रविष्टियाँ`;
-  return `<div class="v119-ledger-wrap">
-    <div class="v119-ledger-hdr">
-      <span>${_hdrTitle}</span>
-      <span class="v119-ledger-cnt">${_cntPill}</span>
-    </div>
-    <div class="v119-ledger-list">${rowsHtml}</div>
-  </div>`;
+  return `<div class="case-tbl-wrap"><table class="case-compact-table">
+    <colgroup><col class="col-sno"><col class="col-main"></colgroup>
+    <thead><tr><th class="tbl-sno">#</th><th>मुकदमा सूची • नियत तिथि • न्यायालय व धारा (विवरण हेतु टैप करें)</th></tr></thead>
+    <tbody>${rowsHtml}</tbody>
+  </table></div>`;
 }
 
 // CRYSTAL-CLEAR ENCLOSED CASE FILE WORKSPACE (ZERO DUPLICATES, ZERO CLUTTER, CLEAR SEPARATION!)
@@ -7118,37 +7031,6 @@ function buildCaseCompleteDrawerHtml(t, idPrefix = 'd', viewKind = 'table') {
   const today = todayStr(0), isArc = t.status === 'done', doneToday = (!isArc && t.repeat !== 'once' && t.lastCompletedDate === today), pendingRed = isDateUpdatePending(t);
   const isDisp = (t.status === 'disposed' || t.disposed);
   const closeCall = viewKind === 'card' ? `toggleCaseRowExpand(${t.id})` : `toggleTableCaseExpand(${t.id})`;
-
-  // v118 COMPACT, DELICATE DEDICATED REMINDER DRAWER (NO GIANT COURT-CASE JARGON!)
-  if (t.type !== 'court') {
-    const catMap = { medicine: '💊 दवाई / स्वास्थ्य', expiry: '⏳ वैधता / नवीनीकरण', life: '📌 चैंबर रिमाइंडर' };
-    const repMap = { once: 'एक बार', daily: 'रोज़ाना', workdays: 'कार्यदिवस', weekly: 'साप्ताहिक', monthly: 'मासिक' };
-    const catLbl = catMap[t.type] || '📌 रिमाइंडर';
-    const repLbl = repMap[t.repeat] || 'एक बार';
-    const waRemText = `⏰ रिमाइंडर (${getActiveFirmHi()}):\n• कार्य: ${t.title}\n• तिथि: ${niceDate(t.date)}\n• समय: ${formatTime12(t.time || '10:00')}`;
-    const remBtns = [];
-    if (isArc) {
-      remBtns.push(`<button type="button" class="btn btn-primary btn-sm" onclick="restoreTask(${t.id})">↩ सक्रिय करें</button>`);
-    } else if (!doneToday) {
-      remBtns.push(`<button type="button" class="btn btn-primary btn-sm" onclick="markDone(${t.id})">✔ पूर्ण करें</button>`);
-    }
-    if (hasPerm('act_edit_case')) {
-      remBtns.push(`<button type="button" class="btn btn-soft btn-sm" onclick="openEditTaskModal(${t.id})">✏️ संपादित</button>`);
-    }
-    remBtns.push(`<button type="button" class="btn btn-outline btn-sm" onclick="addTaskToGoogleCal(${t.id})">🔔 अलार्म</button>`);
-    remBtns.push(`<a class="btn btn-wa btn-sm" href="https://wa.me/?text=${encodeURIComponent(waRemText)}" target="_blank">💬 WhatsApp</a>`);
-    if (hasPerm('act_delete_case')) {
-      remBtns.push(`<button type="button" class="btn btn-soft btn-sm" style="color:var(--danger);" onclick="deleteTask(${t.id})">🗑 हटाएँ</button>`);
-    }
-    return `<div class="cw-rem-shell" onclick="event.stopPropagation()">
-      <div class="cw-rem-top">
-        <span class="cw-rem-cat">${catLbl}</span>
-        <span class="cw-rem-meta">📅 ${escapeHtml(niceDate(t.date))} • 🕒 ${escapeHtml(formatTime12(t.time || '10:00'))} • 🔁 ${repLbl}</span>
-        <button type="button" class="cw-rem-close" onclick="${closeCall}">▲ बंद</button>
-      </div>
-      <div class="cw-rem-actions">${remBtns.join('')}</div>
-    </div>`;
-  }
 
   const hInfo = getHolidayInfo(t.date);
   const holBadge = (!isArc && t.type === 'court' && hInfo && hInfo.isHoliday)
@@ -7317,7 +7199,7 @@ function buildCaseCompleteDrawerHtml(t, idPrefix = 'd', viewKind = 'table') {
   return `<div class="cw-shell" onclick="event.stopPropagation()">
     <div class="cw-header-bar">
       <div class="cw-header-left">
-        <div class="cw-header-kicker">📂 मुकदमा विवरण • त्वरित नियंत्रण</div>
+        <div class="cw-header-kicker">📂 खुली केस फ़ाइल • पूर्ण विवरण व नियंत्रण</div>
         <div class="cw-header-title">${escapeHtml(t.title || 'मुकदमा')}</div>
       </div>
       <button type="button" class="cw-close-btn" onclick="${closeCall}">▲ बंद करें</button>
@@ -7328,10 +7210,11 @@ function buildCaseCompleteDrawerHtml(t, idPrefix = 'd', viewKind = 'table') {
       ${statusPills.length ? `<div class="cw-status-grid">${statusPills.join('')}${buildCasePromiseBadgeHtml(t.id)}</div>` : buildCasePromiseBadgeHtml(t.id)}
       ${dispStripHtml}${ordSumHtml}${oppStripHtml}${holBadge}
       ${prevHistoryCardHtml}
-      ${sec1Primary.length ? `<div class="cw-act-sec"><div class="cw-act-sec-title">⚡ कार्यवाही एवं अपडेट</div><div class="cw-act-grid">${sec1Primary.join('')}</div></div>` : ''}
-      ${sec2DraftPortal.length ? `<div class="cw-act-sec"><div class="cw-act-sec-title">📜 ड्राफ्ट एवं क्लाइंट</div><div class="cw-act-grid">${sec2DraftPortal.join('')}</div></div>` : ''}
-      ${sec3Records.length ? `<div class="cw-act-sec"><div class="cw-act-sec-title">🗂 अभिलेख एवं नियंत्रण</div><div class="cw-act-grid cols-4">${sec3Records.join('')}</div></div>` : ''}
+      ${sec1Primary.length ? `<div class="cw-act-sec"><div class="cw-act-sec-title">⚡ मुख्य कार्य</div><div class="cw-act-grid">${sec1Primary.join('')}</div></div>` : ''}
+      ${sec2DraftPortal.length ? `<div class="cw-act-sec"><div class="cw-act-sec-title">📜 कोर्ट ड्राफ्ट व क्लाइंट</div><div class="cw-act-grid">${sec2DraftPortal.join('')}</div></div>` : ''}
+      ${sec3Records.length ? `<div class="cw-act-sec"><div class="cw-act-sec-title">🗂 फ़ाइल व रिकॉर्ड</div><div class="cw-act-grid cols-4">${sec3Records.join('')}</div></div>` : ''}
     </div>
+    <button type="button" class="cw-footer-close" onclick="${closeCall}">▲ "${escapeHtml((t.title || 'मुकदमा').slice(0, 28))}" की फ़ाइल बंद करें</button>
   </div>`;
 }
 
@@ -7365,22 +7248,18 @@ function buildInternationalCaseRowHtml(t, opts = {}) {
     dispTag
   ].filter(Boolean).join('<span class="v103-sep">•</span>');
 
-  return `<div class="intl-row-wrap v119-pal-${_palIdx} ${cls} ${forceOpen ? 'is-expanded' : ''}" data-cid="${t.id}" data-pfx="${escapeHtml(idPrefix)}">
+  return `<div class="intl-row-wrap dt-pal-${_palIdx} ${cls} ${forceOpen ? 'is-expanded' : ''}" data-cid="${t.id}">
     <div class="intl-row-head" onclick="toggleCaseRowExpand(${t.id})">
       <div class="intl-row-main">
         <div class="v103-row-top">
           <div class="v103-row-title">${t.pinned ? '📌 ' : ''}${highlightMatchHtml(t.title, q)}${unreadDot} ${getCustodyBailBadgeHtml(t)}${getClientArrivedBadgeHtml(t)}</div>
-          <span class="v103-row-top-right">${dateBadge}<span class="v119-chev-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></span>
+          <span class="v103-row-top-right">${dateBadge}<span class="v103-chev-pill">${forceOpen ? '▲' : '▾'}</span></span>
         </div>
         ${metaParts ? `<div class="v103-meta-line">${metaParts}</div>` : ''}
         ${buildCaseFrontSubAndActionsHtml(t, q)}
       </div>
     </div>
-    <div class="v119-acc-grid">
-      <div class="v119-acc-inner">
-        <div class="v119-acc-stage" ${forceOpen ? 'data-loaded="1"' : ''}>${forceOpen ? buildCaseCompleteDrawerHtml(t, idPrefix, 'card') : ''}</div>
-      </div>
-    </div>
+    <div class="intl-row-drawer">${buildCaseCompleteDrawerHtml(t, idPrefix, 'card')}</div>
   </div>`;
 }
 
@@ -8900,7 +8779,7 @@ function showReceiptBanner(client, phone, got, due, label, dt) {
 }
 
 // ==================== 16. BARE ACTS, 2027 HC CALENDAR & SMART SEC. 4 LIMITATION CALCULATOR ====================
-function switchLibrarySub(sub, btn, fromBack = false) { const _prevSnap = (!fromBack && !_restoringNav && _activeLibSub !== sub) ? getCurrentNavSnapshot() : null; _activeLibSub = sub; ['acts', 'sections', 'glossary', 'cal2027'].forEach(s => { const el = document.getElementById('lib-sub-' + s); if (el) { el.style.display = s === sub ? 'block' : 'none'; if (s === sub) v120SilkEnter(el); } }); if (btn && btn.parentElement) { btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); } if (sub === 'cal2027') { if (!_calUserBrowsedMonth) initCalMonthSelect(); render2027Calendar(); } if (sub === 'glossary') renderLegalGlossary(); saveCurrentNavState(_prevSnap); }
+function switchLibrarySub(sub, btn, fromBack = false) { const _prevSnap = (!fromBack && !_restoringNav && _activeLibSub !== sub) ? getCurrentNavSnapshot() : null; _activeLibSub = sub; ['acts', 'sections', 'glossary', 'cal2027'].forEach(s => { const el = document.getElementById('lib-sub-' + s); if (el) el.style.display = s === sub ? 'block' : 'none'; }); if (btn && btn.parentElement) { btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); } if (sub === 'cal2027') { if (!_calUserBrowsedMonth) initCalMonthSelect(); render2027Calendar(); } if (sub === 'glossary') renderLegalGlossary(); saveCurrentNavState(_prevSnap); }
 async function refreshSavedPdfIds() { savedPdfIds = new Set(await dbGetAllKeys('bare_acts')); }
 function filterActs(cat, btn) { actCategoryFilter = cat; document.querySelectorAll('#actCatChips .chip').forEach(c => c.classList.remove('active-filter')); if (btn) btn.classList.add('active-filter'); renderBareActs(); }
 let _activeBareActModalObj = null;
@@ -9111,16 +8990,8 @@ function clearMagnaCartaSearch() {
 
 function toggleMagnaCartaRow(itemId) {
   hapticTap(6);
-  const willOpen = !_mcExpandedIds.has(itemId);
-  if (willOpen) _mcExpandedIds.add(itemId);
-  else _mcExpandedIds.delete(itemId);
-  const card = document.querySelector(`.mc-item[data-mcid="${CSS.escape(String(itemId))}"]`);
-  if (card) {
-    card.classList.toggle('is-open', willOpen);
-    const lbl = card.querySelector('.mc-toggle-lbl');
-    if (lbl) lbl.textContent = willOpen ? '▲ बंद' : '▼ परिभाषा';
-    return;
-  }
+  if (_mcExpandedIds.has(itemId)) _mcExpandedIds.delete(itemId);
+  else _mcExpandedIds.add(itemId);
   renderSectionTable();
 }
 
@@ -9207,7 +9078,7 @@ function renderSectionTable() {
     const [tLbl, tCls] = tagMap[item.status] || tagMap.same;
     const oldL = lawLblOld[item.law] || 'पुरानी धारा';
     const newL = lawLblNew[item.law] || 'नई धारा';
-    return `<div class="mc-item ${isOpen ? 'is-open' : ''}" data-mcid="${escapeHtml(item.id)}">
+    return `<div class="mc-item ${isOpen ? 'is-open' : ''}">
       <div class="mc-row-head" onclick="toggleMagnaCartaRow('${item.id}')">
         <div class="mc-pair-grid">
           <div class="mc-sec-box mc-sec-old">
@@ -9224,34 +9095,30 @@ function renderSectionTable() {
           <span class="mc-title-txt">${highlightMatchHtml(item.title, rawQ)}</span>
           <div style="display:flex; align-items:center; gap:5px;">
             <span class="mc-tag ${tCls}">${tLbl}</span>
-            <span class="mc-toggle-lbl" style="font-size:0.75rem; color:var(--primary); font-weight:800;">${isOpen ? '▲ बंद' : '▼ परिभाषा'}</span>
+            <span style="font-size:0.75rem; color:var(--primary); font-weight:800;">${isOpen ? '▲ बंद' : '▼ परिभाषा'}</span>
           </div>
         </div>
       </div>
-      <div class="v120-mc-acc-grid">
-        <div class="v120-mc-acc-inner">
-          <div class="mc-drawer">
-            <div class="mc-def-grid">
-              <div class="mc-def-card mc-def-old">
-                <b style="color:#334155; display:block; margin-bottom:4px;">📜 ${escapeHtml(item.oldSec)} (${oldL} — वैधानिक परिभाषा व प्रावधान)</b>
-                <div>${highlightMatchHtml(item.oldDef, rawQ)}</div>
-              </div>
-              <div class="mc-def-card mc-def-new">
-                <b style="color:#1E3A8A; display:block; margin-bottom:4px;">⚖️ ${escapeHtml(item.newSec)} (${newL} — वैधानिक परिभाषा व प्रावधान)</b>
-                <div>${highlightMatchHtml(item.newDef, rawQ)}</div>
-              </div>
-            </div>
-            <div class="mc-change-box">
-              <b>🔍 क्या बदलाव हुआ (Statutory Change Analysis):</b> ${highlightMatchHtml(item.changeNote, rawQ)}
-            </div>
-            <div class="row" style="gap:6px;">
-              <button type="button" class="btn btn-soft btn-sm" onclick="copyMagnaCartaItem('${item.id}')">📋 कॉपी करें</button>
-              <button type="button" class="btn btn-wa btn-sm" onclick="shareMagnaCartaWA('${item.id}')">📲 WhatsApp शेयर</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="openMagnaCartaBareAct('${item.law}', true)">📖 नया एक्ट PDF</button>
-            </div>
+      ${isOpen ? `<div class="mc-drawer">
+        <div class="mc-def-grid">
+          <div class="mc-def-card mc-def-old">
+            <b style="color:#334155; display:block; margin-bottom:4px;">📜 ${escapeHtml(item.oldSec)} (${oldL} — वैधानिक परिभाषा व प्रावधान)</b>
+            <div>${highlightMatchHtml(item.oldDef, rawQ)}</div>
+          </div>
+          <div class="mc-def-card mc-def-new">
+            <b style="color:#1E3A8A; display:block; margin-bottom:4px;">⚖️ ${escapeHtml(item.newSec)} (${newL} — वैधानिक परिभाषा व प्रावधान)</b>
+            <div>${highlightMatchHtml(item.newDef, rawQ)}</div>
           </div>
         </div>
-      </div>
+        <div class="mc-change-box">
+          <b>🔍 क्या बदलाव हुआ (Statutory Change Analysis):</b> ${highlightMatchHtml(item.changeNote, rawQ)}
+        </div>
+        <div class="row" style="gap:6px;">
+          <button type="button" class="btn btn-soft btn-sm" onclick="copyMagnaCartaItem('${item.id}')">📋 कॉपी करें</button>
+          <button type="button" class="btn btn-wa btn-sm" onclick="shareMagnaCartaWA('${item.id}')">📲 WhatsApp शेयर</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="openMagnaCartaBareAct('${item.law}', true)">📖 नया एक्ट PDF</button>
+        </div>
+      </div>` : ''}
     </div>`;
   }).join('');
 }
@@ -9393,7 +9260,7 @@ function selectCalDay(iso, rerender = true) {
       + `<div style="margin-top:8px;"><button type="button" class="btn btn-primary btn-sm" onclick="openDateWiseCauseList('${iso}')">📋 ${niceDate(iso)} की पूरी पेशी सूची खोलें</button></div></div>`
     : '<br>इस तिथि पर कोई पेशी दर्ज नहीं।';
   const courtLbl = isAhc ? 'इलाहाबाद उच्च न्यायालय' : 'सत्र न्यायालय मुज़फ्फरनगर';
-  const _csdEl = document.getElementById('calSelectedDayInfo'); if (_csdEl) v120SilkEnter(_csdEl); document.getElementById('calSelectedDayInfo').innerHTML = (info && info.isHoliday)
+  document.getElementById('calSelectedDayInfo').innerHTML = (info && info.isHoliday)
     ? `<div class="alert-box alert-red" style="margin-bottom:0;"><b>${courtLbl} अवकाश — ${niceDate(iso)}</b><br>${escapeHtml(info.reason)}${matched.length ? caseListHtml : ''}</div>`
     : `<div class="alert-box alert-green" style="margin-bottom:0;"><b>${courtLbl} कार्यदिवस — ${niceDate(iso)}</b>${info && info.summerCivilNote ? '<br>' + escapeHtml(info.summerCivilNote) : ''}${caseListHtml}</div>`;
 }
@@ -10234,175 +10101,7 @@ function buildPersonMultiCaseDossierResponse(raw) {
   };
 }
 
-let _v117PendingRemDraft = null;
-const _V117_HI_DIGITS = { '०':'0','१':'1','२':'2','३':'3','४':'4','५':'5','६':'6','७':'7','८':'8','९':'9' };
-const _V117_FILLERS = new Set([
-  'भी','का','की','के','को','में','पर','से','ने','है','हैं','था','थे','थी',
-  'कि','तो','ही','और','या','एवं','एक','कुछ','कोई','जो','यह','वह',
-  'मुझे','मेरा','मेरी','मेरे','आप','तुम','जरा','ज़रा','कृपया','प्लीज','प्लीज़','please',
-  'लगाओ','लगा','लगाना','लगवा','लगवाओ','करो','कर','करना','दो','दें','देना','दीजिए',
-  'सेट','सेव','डालो','डाल','बनाओ','बना','रिमाइंडर','रिमाइन्डर','reminder','अलार्म','alarm',
-  'याद','दिलाओ','दिला','दिलाना','दिलादेना','सुबह','सवेरे','शाम','दोपहर','रात','रात्रि','बजे',
-  'आज','कल','परसों','परसो','रोज','रोज़','प्रतिदिन','डेली','हर','दिन','am','pm','at','for','to','a','the','set','add','me'
-]);
-
-function _v117StripEdgeFillers(str) {
-  const toks = String(str || '').replace(/[.,!?;:"'()\[\]]+/g, ' ').trim().split(/\s+/).filter(Boolean);
-  let s = 0, e = toks.length - 1;
-  while (s <= e && _V117_FILLERS.has(toks[s].toLowerCase())) s++;
-  while (e >= s && _V117_FILLERS.has(toks[e].toLowerCase())) e--;
-  const out = toks.slice(s, e + 1).join(' ').trim();
-  if (!out || out.length < 2) return '';
-  const real = out.split(/\s+/).filter(t => !_V117_FILLERS.has(t.toLowerCase()));
-  return real.length ? out : '';
-}
-
-function _v117ParseReminderDateTime(rawText) {
-  const s = String(rawText || '').replace(/[०-९]/g, ch => _V117_HI_DIGITS[ch] || ch).replace(/\s+/g, ' ').trim();
-  let repeat = 'once';
-  if (/(daily|every\s*day|रोज़ाना|रोजाना|हर\s*रोज़|हर\s*रोज|प्रतिदिन|हर\s*दिन|डेली)/i.test(s)) repeat = 'daily';
-  else if (/(कार्यदिवस|workdays|सोम\s*से\s*शनि)/i.test(s)) repeat = 'workdays';
-  else if (/(साप्ताहिक|हर\s*हफ्ते|हर\s*हफ़्ते|हर\s*सप्ताह|weekly)/i.test(s)) repeat = 'weekly';
-  else if (/(मासिक|हर\s*महीने|हर\s*माह|monthly)/i.test(s)) repeat = 'monthly';
-
-  let dateVal = null;
-  if (/(परसों|परसो|day\s*after\s*tomorrow)/i.test(s)) dateVal = todayStr(2);
-  else if (/(?:^|\s)(कल|tomorrow)(?=\s|$|[,.!?])/i.test(s)) dateVal = todayStr(1);
-  else if (/(?:^|\s)(आज|today)(?=\s|$|[,.!?])/i.test(s)) dateVal = todayStr(0);
-
-  if (!dateVal) {
-    const dm = s.match(/(?:^|\s)(\d{1,2})\s*[\/\-]\s*(\d{1,2})(?:\s*[\/\-]\s*(\d{2,4}))?(?=\s|$|[,.!?])/);
-    if (dm) {
-      const dd = parseInt(dm[1], 10), mm = parseInt(dm[2], 10);
-      let yy = dm[3] ? parseInt(dm[3], 10) : new Date().getFullYear();
-      if (yy < 100) yy += 2000;
-      if (dd >= 1 && dd <= 31 && mm >= 1 && mm <= 12) dateVal = `${yy}-${String(mm).padStart(2, '0')}-${String(dd).padStart(2, '0')}`;
-    }
-  }
-
-  let timeStr = '';
-  const isMorn = /(सुबह|सवेरे|प्रातः|प्रात:|तड़के|morning)/i.test(s);
-  const isAft = /(दोपहर|afternoon)/i.test(s);
-  const isEve = /(शाम|सायं|evening)/i.test(s);
-  const isNight = /(रात|रात्रि|night)/i.test(s);
-  const normHr = (h, mer) => {
-    let hh = parseInt(h, 10);
-    const ml = String(mer || '').toLowerCase().replace(/\./g, '');
-    if (ml === 'pm' && hh < 12) hh += 12;
-    else if (ml === 'am' && hh === 12) hh = 0;
-    else if (!ml) {
-      if ((isEve || isNight) && hh >= 1 && hh <= 11) hh += 12;
-      else if (isNight && hh === 12) hh = 0;
-      else if (isAft && hh >= 1 && hh <= 5) hh += 12;
-      else if (isMorn && hh === 12) hh = 0;
-    }
-    return (hh >= 0 && hh <= 23) ? hh : null;
-  };
-
-  const relMinM = s.match(/(?:in\s+)?(\d{1,3})\s*(?:minutes?|mins?|मिनट)\s*(?:बाद|baad|later)?/i);
-  const hiTimeM = s.match(/(\d{1,2})\s*बजकर\s*(\d{1,2})\s*मिनट/i);
-  const colonM = s.match(/(\d{1,2})\s*:\s*(\d{2})\s*(a\.?m\.?|p\.?m\.?)?/i);
-  const bajeM = s.match(/(?:सुबह|सवेरे|शाम|दोपहर|रात|at)?\s*(\d{1,2})\s*(?:बजे|a\.?m\.?|p\.?m\.?)/i);
-  const sadheM = s.match(/(?:साढ़े|साढे)\s*(\d{1,2})/i);
-  const sawaM = s.match(/सवा\s*(\d{1,2})/i);
-  const pauneM = s.match(/पौने\s*(\d{1,2})/i);
-
-  if (relMinM && /(बाद|baad|later|in\s+\d+)/i.test(s)) {
-    const dt = new Date(Date.now() + Math.max(1, parseInt(relMinM[1], 10)) * 60000);
-    dateVal = formatDateObj(dt);
-    timeStr = `${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
-  } else if (hiTimeM) {
-    const hh = normHr(hiTimeM[1], /pm/i.test(s) ? 'pm' : (/am/i.test(s) ? 'am' : ''));
-    const mm = parseInt(hiTimeM[2], 10);
-    if (hh !== null && mm >= 0 && mm <= 59) timeStr = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
-  } else if (colonM) {
-    const hh = normHr(colonM[1], colonM[3]);
-    const mm = parseInt(colonM[2], 10);
-    if (hh !== null && mm >= 0 && mm <= 59) timeStr = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
-  } else if (bajeM) {
-    const mer = /p\.?m/i.test(bajeM[0]) ? 'pm' : (/a\.?m/i.test(bajeM[0]) ? 'am' : '');
-    const hh = normHr(bajeM[1], mer);
-    if (hh !== null) timeStr = `${String(hh).padStart(2, '0')}:00`;
-  } else if (sadheM) {
-    const hh = normHr(sadheM[1], '');
-    if (hh !== null) timeStr = `${String(hh).padStart(2, '0')}:30`;
-  } else if (sawaM) {
-    const hh = normHr(sawaM[1], '');
-    if (hh !== null) timeStr = `${String(hh).padStart(2, '0')}:15`;
-  } else if (pauneM) {
-    let hh = normHr(pauneM[1], '');
-    if (hh !== null) { hh = (hh + 23) % 24; timeStr = `${String(hh).padStart(2, '0')}:45`; }
-  }
-  return { dateVal, timeStr, repeat };
-}
-
-function _v117ExtractReminderTitle(rawText) {
-  const s = String(rawText || '').replace(/[०-९]/g, ch => _V117_HI_DIGITS[ch] || ch).replace(/\s+/g, ' ').trim();
-  const kiIdx = s.search(/(?:^|\s)कि\s+/);
-  if (kiIdx !== -1) {
-    let afterKi = s.slice(kiIdx).replace(/^(?:^|\s)कि\s+/, '').trim();
-    afterKi = afterKi.replace(/(?:^|\s)(का|की|के)?\s*(रिमाइंडर|रिमाइन्डर|अलार्म|reminder|alarm)\s*(लगाओ|लगा\s*दो|लगा|सेट\s*करो|सेव\s*करो|कर\s*दो)?\s*$/i, '').trim();
-    const c = _v117StripEdgeFillers(afterKi);
-    if (c) return c;
-  }
-  const stripped = s
-    .replace(/(remind\s+me\s+to|set\s+a|add\s+a|reminder\s+for|reminder|alarm)/gi, ' ')
-    .replace(/(?:^|\s)(हर\s*रोज़|हर\s*रोज|रोज़ाना|रोजाना|प्रतिदिन|डेली|हर\s*दिन|हर\s*महीने|हर\s*माह|हर\s*हफ्ते|हर\s*हफ़्ते|हर\s*सप्ताह|कार्यदिवस|daily|weekly|monthly)(?=\s|$|[,.!?])/gi, ' ')
-    .replace(/(?:^|\s)(परसों|परसो|आज|कल|today|tomorrow|day\s*after\s*tomorrow)(?=\s|$|[,.!?])/gi, ' ')
-    .replace(/(?:^|\s)\d{1,2}\s*[\/\-]\s*\d{1,2}(?:\s*[\/\-]\s*\d{2,4})?(?=\s|$|[,.!?])/g, ' ')
-    .replace(/(?:in\s+)?\d{1,3}\s*(?:minutes?|mins?|मिनट)\s*(?:बाद|baad|later)?/gi, ' ')
-    .replace(/\d{1,2}\s*बजकर\s*\d{1,2}\s*मिनट/gi, ' ')
-    .replace(/(?:^|\s)(सुबह|सवेरे|प्रातः|प्रात:|तड़के|दोपहर|शाम|सायं|रात|रात्रि|at|on)?\s*\d{1,2}\s*:\s*\d{2}\s*(?:a\.?m\.?|p\.?m\.?)?(?:\s*बजे)?/gi, ' ')
-    .replace(/(?:^|\s)(साढ़े|साढे|सवा|पौने)\s*\d{1,2}(?:\s*बजे)?/gi, ' ')
-    .replace(/(?:^|\s)(सुबह|सवेरे|शाम|दोपहर|रात)?\s*\d{1,2}\s*(?:बजे|a\.?m\.?|p\.?m\.?)/gi, ' ')
-    .replace(/(?:^|\s)(सुबह|सवेरे|प्रातः|दोपहर|शाम|सायं|रात|रात्रि)(?=\s|$|[,.!?])/gi, ' ')
-    .replace(/(?:^|\s)(रिमाइंडर|रिमाइन्डर|अलार्म|याद\s*दिलाओ|याद\s*दिला\s*देना|याद\s*दिला\s*दो|याद\s*दिलाना|लगा\s*दो|लगा\s*दें|लगा\s*दीजिए|लगाओ|सेट\s*कर\s*दो|सेट\s*करो|सेव\s*कर\s*दो|सेव\s*करो)(?=\s|$|[,.!?])/gi, ' ')
-    .replace(/\s+/g, ' ').trim();
-  return _v117StripEdgeFillers(stripped);
-}
-
-function undoAiReminderV117(taskId) {
-  const before = tasks.length;
-  tasks = tasks.filter(x => Number(x.id) !== Number(taskId));
-  if (tasks.length !== before) {
-    storeSet('sarthi_v3_tasks', tasks);
-    try { renderDashboard(); renderDemandAndQueues(); renderDiary(); if (typeof renderTopReminders === 'function') renderTopReminders(); } catch (e) {}
-    syncRemindersToSW().catch(() => {});
-    autoSyncToCloud();
-    showToast('🗑 रिमाइंडर हटा दिया गया!', true);
-  } else {
-    showToast('यह रिमाइंडर पहले ही हटाया जा चुका है।');
-  }
-}
-
 async function tryLocalCommand(text) {
-  const _rawTrim = (text || '').trim();
-  // 0. Complete pending 2-turn reminder clarification if Advocate just replied with the missing task name!
-  if (_v117PendingRemDraft && _rawTrim) {
-    if (/^(रद्द|cancel|नहीं|छोड़ो|stop|बंद)$/i.test(_rawTrim)) {
-      _v117PendingRemDraft = null;
-      return { handled: true, reply: 'अधूरा रिमाइंडर रद्द कर दिया गया।', html: '<div class="v117-clarify-box">अधूरा रिमाइंडर रद्द कर दिया गया।</div>' };
-    }
-    const looksLikeOtherQuery = /[?]|^(क्या|कौन|कैसे|क्यों|धारा|bns|bnss|ipc|crpc|आज\s+के|पिछली|अधूरी|फीस|पैसा|हिसाब)/i.test(_rawTrim);
-    if (!looksLikeOtherQuery && _rawTrim.length <= 130) {
-      const dt2 = _v117ParseReminderDateTime(_rawTrim);
-      const task2 = /(remind|रिमाइंडर|अलार्म|याद दिला)/i.test(_rawTrim) ? _v117ExtractReminderTitle(_rawTrim) : _v117StripEdgeFillers(_rawTrim);
-      if (task2) {
-        const perm2 = await ensureNotificationPermission(true);
-        const dateVal2 = dt2.dateVal || _v117PendingRemDraft.dateVal || todayStr(0);
-        const timeStr2 = dt2.timeStr || _v117PendingRemDraft.timeStr || '10:00';
-        const rep2 = dt2.repeat !== 'once' ? dt2.repeat : (_v117PendingRemDraft.repeat || 'once');
-        const typeVal2 = /(medicine|tablet|दवा|दवाई)/i.test(task2) ? 'medicine' : 'life';
-        const newId2 = Date.now();
-        tasks.push({ id: newId2, type: typeVal2, repeat: rep2, title: task2, court: '', stage: '', date: dateVal2, time: timeStr2, person: '', phone: '', status: 'pending', lastCompletedDate: null, history: [{ date: dateVal2, stage: 'Instant Reminder' }] });
-        _v117PendingRemDraft = null;
-        storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDemandAndQueues(); renderDiary(); if (typeof renderTopReminders === 'function') renderTopReminders(); await syncRemindersToSW(); autoSyncToCloud();
-        const repLbl = rep2 === 'daily' ? ' (रोज़ाना)' : (rep2 === 'weekly' ? ' (साप्ताहिक)' : (rep2 === 'monthly' ? ' (मासिक)' : (rep2 === 'workdays' ? ' (कार्यदिवस)' : '')));
-        const reply2 = `✔ रिमाइंडर सहेजा गया!\n• कार्य: ${task2}\n• तारीख: ${niceDate(dateVal2)}\n• समय: ${formatTime12(timeStr2)}${repLbl}`;
-        return { handled: true, taskId: newId2, needPerm: perm2 !== 'granted', reply: reply2, html: escapeHtml(reply2).replace(/\n/g, '<br>') };
-      }
-    }
-  }
   const _v41Res = await tryV41SuperLocalCommand(text);
   if (_v41Res && _v41Res.handled) return _v41Res;
   const raw = (text || '').trim(), low = raw.toLowerCase();
@@ -10664,32 +10363,28 @@ async function tryLocalCommand(text) {
     return { handled: true, reply: outHtml.replace(/<[^>]+>/g, '\n'), html: outHtml };
   }
 
-  // 13. SMART CLARIFICATION-AWARE REMINDER CREATION (v117 — ZERO "कार्य: भी" GARBAGE!)
-  if (/(remind|रिमाइंडर|रिमाइन्डर|याद दिला|अलार्म|दवाई)/i.test(raw) && !low.includes('show') && !low.includes('दिखा') && raw.length < 220) {
-    const perm = await ensureNotificationPermission(true);
-    const dt = _v117ParseReminderDateTime(raw);
-    const dateVal = dt.dateVal || todayStr(0);
-    const timeStr = dt.timeStr || '';
-    const repMode = dt.repeat || 'once';
-    const typeVal = /(medicine|tablet|दवा|दवाई)/i.test(raw) ? 'medicine' : (/(बीमा|इंश्योरेंस|expiry|लाइसेंस|नवीनीकरण)/i.test(raw) ? 'expiry' : 'life');
-    let cleanTitle = _v117ExtractReminderTitle(raw);
-    if (!cleanTitle && typeVal === 'medicine') cleanTitle = 'दवाई खानी है';
+  // 13. INSTANT REMINDER CREATION
+  if (/(remind|रिमाइंडर|याद दिला|अलार्म|दवाई)/i.test(raw) && !low.includes('show') && !low.includes('दिखा') && raw.length < 160) {
+    const perm = await ensureNotificationPermission(true), isDaily = /(daily|every day|रोज|रोज़|प्रतिदिन|हर दिन)/i.test(raw), isTmrw = /(tomorrow|कल)/i.test(raw);
+    let dateVal = isTmrw ? todayStr(1) : todayStr(0), timeStr = '';
+    const relMinM = raw.match(/(?:in\s+)?(\d{1,3})\s*(?:minutes?|mins?|मिनट)\s*(?:बाद|baad|later)?/i), hiTimeM = raw.match(/(\d{1,2})\s*बजकर\s*(\d{1,2})\s*मिनट/i), stdTimeM = raw.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm|बजे)?/i);
+    if (relMinM && /(बाद|baad|later|in\s+\d+)/i.test(raw)) {
+      const dt = new Date(Date.now() + Math.max(1, parseInt(relMinM[1], 10)) * 60000); dateVal = formatDateObj(dt); timeStr = `${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
+    } else if (hiTimeM) {
+      let hh = parseInt(hiTimeM[1], 10), mm = parseInt(hiTimeM[2], 10); if (/(शाम|evening|रात|night|दोपहर|pm)/i.test(raw) && hh < 12) hh += 12; timeStr = `${String(Math.min(23, hh)).padStart(2, '0')}:${String(Math.min(59, mm)).padStart(2, '0')}`;
+    } else if (stdTimeM) {
+      let hh = parseInt(stdTimeM[1], 10), mm = parseInt(stdTimeM[2] || '0', 10), mer = (stdTimeM[3] || '').toLowerCase();
+      if (mer === 'pm' && hh < 12) hh += 12; if (mer === 'am' && hh === 12) hh = 0; if (!mer && /(शाम|evening|रात|night|दोपहर)/i.test(raw) && hh < 12) hh += 12;
+      timeStr = `${String(Math.min(23, hh)).padStart(2, '0')}:${String(Math.min(59, mm)).padStart(2, '0')}`;
+    } else { const dt = new Date(Date.now() + 5 * 60000); timeStr = `${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`; }
 
-    if (!cleanTitle) {
-      _v117PendingRemDraft = { dateVal, timeStr: timeStr || '10:00', repeat: repMode };
-      const whenTxt = timeStr ? `<b>${escapeHtml(niceDate(dateVal))} — ${escapeHtml(formatTime12(timeStr))}</b>` : `<b>${escapeHtml(niceDate(dateVal))}</b>`;
-      const askReply = `मैंने समय नोट कर लिया है (${niceDate(dateVal)}${timeStr ? ', ' + formatTime12(timeStr) : ''})। कृपया बताइए किस काम का रिमाइंडर लगाना है?`;
-      const askHtml = `<div class="v117-clarify-box">मैंने समय नोट कर लिया है: ${whenTxt}<br>कृपया बताइए <b>किस काम का</b> रिमाइंडर लगाना है? <i>(जैसे: "सहारनपुर बात करनी है")</i></div>`;
-      return { handled: true, reply: askReply, html: askHtml };
-    }
-
-    const finalTime = timeStr || (() => { const d5 = new Date(Date.now() + 5 * 60000); return `${String(d5.getHours()).padStart(2, '0')}:${String(d5.getMinutes()).padStart(2, '0')}`; })();
-    _v117PendingRemDraft = null;
+    const typeVal = /(medicine|tablet|दवा|दवाई)/i.test(raw) ? 'medicine' : 'life';
+    let cleanTitle = raw.replace(/(remind me to|set a|add a|daily|reminder for|reminder|रिमाइंडर लगाओ|रिमाइंडर लगा दो|रिमाइंडर|याद दिलाओ|रोज़|रोज|कल|आज अभी|शाम|सुबह|दोपहर|रात|का|की|in\s+\d+\s*(?:minutes?|mins?)|\d+\s*मिनट\s*बाद|\d{1,2}\s*बजकर\s*\d{1,2}\s*मिनट|at\s*\d{1,2}(:\d{2})?\s*(am|pm)?|\d{1,2}(:\d{2})?\s*(am|pm|बजे)?)/gi, '').replace(/\s+/g, ' ').trim();
+    if (!cleanTitle || cleanTitle.length < 2) cleanTitle = typeVal === 'medicine' ? 'दवाई खानी है' : 'Important Reminder';
     const newId = Date.now();
-    tasks.push({ id: newId, type: typeVal, repeat: repMode, title: cleanTitle, court: '', stage: '', date: dateVal, time: finalTime, person: '', phone: '', status: 'pending', lastCompletedDate: null, history: [{ date: dateVal, stage: 'Instant Reminder' }] });
-    storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDemandAndQueues(); renderDiary(); if (typeof renderTopReminders === 'function') renderTopReminders(); await syncRemindersToSW(); autoSyncToCloud();
-    const repLbl = repMode === 'daily' ? ' (रोज़ाना)' : (repMode === 'weekly' ? ' (साप्ताहिक)' : (repMode === 'monthly' ? ' (मासिक)' : (repMode === 'workdays' ? ' (कार्यदिवस)' : '')));
-    const reply = `✔ रिमाइंडर सहेजा गया!\n• कार्य: ${cleanTitle}\n• तारीख: ${niceDate(dateVal)}\n• समय: ${formatTime12(finalTime)}${repLbl}`;
+    tasks.push({ id: newId, type: typeVal, repeat: isDaily ? 'daily' : 'once', title: cleanTitle, court: '', stage: '', date: dateVal, time: timeStr, person: '', phone: '', status: 'pending', lastCompletedDate: null, history: [{ date: dateVal, stage: 'Instant Reminder' }] });
+    storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDemandAndQueues(); renderDiary(); await syncRemindersToSW(); autoSyncToCloud();
+    const reply = `रिमाइंडर सहेजा गया!\n• कार्य: ${cleanTitle}\n• तारीख: ${niceDate(dateVal)}\n• समय: ${formatTime12(timeStr)}${isDaily ? ' (रोज़ाना)' : ''}`;
     return { handled: true, taskId: newId, needPerm: perm !== 'granted', reply, html: escapeHtml(reply).replace(/\n/g, '<br>') };
   }
 
@@ -10720,14 +10415,14 @@ function renderChatHistory() {
   if (!box) return;
   if (!Array.isArray(chatHistory)) chatHistory = [];
   if (!chatHistory.length) {
-    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior AI v120</b> तैयार है।<br><br>आप किसी भी क्लाइंट, केस या कानून के बारे में सीधे बोलकर (🎙 माइक दबाएँ) या लिखकर पूछें:<br>• <i>"अनुज के कितने मुकदमे हैं, कौन-कौन सी तारीख लगी है और कितना पैसा आया?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
+    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior AI v108</b> तैयार है।<br><br>आप किसी भी क्लाइंट, केस या कानून के बारे में सीधे बोलकर (🎙 माइक दबाएँ) या लिखकर पूछें:<br>• <i>"अनुज के कितने मुकदमे हैं, कौन-कौन सी तारीख लगी है और कितना पैसा आया?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
     box.scrollTop = 0;
     return;
   }
   box.innerHTML = chatHistory.map(m => {
     let tools = '';
     if (m.role === 'bot' && m.waHref) tools += `<a class="btn btn-wa btn-sm" href="${m.waHref}" target="_blank">${SVG.wa} Send WhatsApp</a>`;
-    if (m.role === 'bot' && m.taskId) tools += `<button class="btn btn-outline btn-sm" onclick="addTaskToGoogleCal(${m.taskId})">${SVG.bell} Lock-Screen Alarm</button><button class="btn btn-soft btn-sm" style="color:var(--danger);" onclick="undoAiReminderV117(${m.taskId})">🗑 हटाएँ</button>`;
+    if (m.role === 'bot' && m.taskId) tools += `<button class="btn btn-outline btn-sm" onclick="addTaskToGoogleCal(${m.taskId})">${SVG.bell} Lock-Screen Alarm</button>`;
     if (m.role === 'bot' && m.needPerm) tools += `<button class="btn btn-primary btn-sm" onclick="testPhoneNotification()">Enable Notifications</button>`;
     if (m.role === 'user') {
       return `<div class="msg msg-user"><span class="msg-user-label">आपका सवाल</span>${m.html || escapeHtml(m.plain || '')}</div>`;
@@ -11185,72 +10880,25 @@ function dispatchDirectVoiceText(target, rawText) {
     if (glInp) { glInp.value = txt; glInp.focus(); renderLegalGlossary(); }
     return;
   }
-  // v117: NEVER auto-send in AI chat — let Advocate review full sentence & tap Send!
+  // omni or sheet -> Open AI Chat & send directly!
   openChatSheet();
   const inp = document.getElementById('sheetChatInput');
-  if (inp) {
-    inp.value = txt;
-    inp.style.height = 'auto';
-    inp.style.height = Math.min(110, Math.max(44, inp.scrollHeight)) + 'px';
-    inp.focus();
-  }
+  if (inp) inp.value = txt;
   _liveChatDraft = txt;
-  const st = document.getElementById('chatStatus');
-  if (st) st.textContent = '✔ आपकी पूरी बात लिख दी गई है — जाँचकर Send ➤ दबाएँ।';
-}
-
-let _v117WhisperRec = null;
-let _v117WhisperStream = null;
-let _v117WhisperChunks = [];
-let _v117VoiceBasePrefix = '';
-
-function _v117SetInlineVoiceBanner(active, msg) {
-  let vb = document.getElementById('v117VoiceStatusBar');
-  if (!vb) {
-    const foot = document.querySelector('#chatSheetBg .chat-footer');
-    if (foot) {
-      vb = document.createElement('div');
-      vb.id = 'v117VoiceStatusBar';
-      vb.className = 'v117-voice-status-bar';
-      vb.innerHTML = `<span id="v117VoiceStatusMsg">🎙 सुन रहा हूँ...</span><button type="button" class="btn btn-danger btn-sm" style="min-height:28px; padding:2px 10px; font-size:0.73rem;" onclick="stopDirectVoiceInput(true)">⏹ रोकें</button>`;
-      foot.insertBefore(vb, foot.firstChild);
-    }
-  }
-  if (vb) {
-    vb.classList.toggle('open', Boolean(active));
-    const mEl = document.getElementById('v117VoiceStatusMsg');
-    if (mEl && msg) mEl.textContent = msg;
-  }
-  const st = document.getElementById('chatStatus');
-  if (st && msg) st.textContent = msg;
+  setTimeout(() => { sendFromSheet(); }, 120);
 }
 
 function stopDirectVoiceInput(shouldSend = true) {
-  // Handle Groq Whisper MediaRecorder mode if active
-  if (_v117WhisperRec && _v117WhisperRec.state === 'recording') {
-    _directVoiceActive = false;
-    setAllMicButtonsRecordingState(false);
-    const barW = document.getElementById('voiceLiveBar');
-    if (barW) barW.classList.remove('open');
-    _v117SetInlineVoiceBanner(false, shouldSend ? '⏳ Groq Whisper से शुद्ध हिंदी में लिखा जा रहा है...' : 'रिकॉर्डिंग रद्द।');
-    const recRef = _v117WhisperRec;
-    if (!shouldSend) recRef.onstop = () => { try { _v117WhisperStream && _v117WhisperStream.getTracks().forEach(tr => tr.stop()); } catch (e) {} _v117WhisperStream = null; };
-    try { recRef.stop(); } catch (e) {}
-    _v117WhisperRec = null;
-    return;
-  }
-  const combined = `${_v117VoiceBasePrefix} ${_directVoiceFinal} ${_directVoiceInterim}`.replace(/\s+/g, ' ').trim();
+  const combined = `${_directVoiceFinal} ${_directVoiceInterim}`.trim();
   const target = _directVoiceTarget;
   _directVoiceActive = false;
   setAllMicButtonsRecordingState(false);
-  _v117SetInlineVoiceBanner(false, combined ? '✔ बोलना पूरा — जाँचकर Send ➤ दबाएँ।' : 'तैयार है।');
   const bar = document.getElementById('voiceLiveBar');
   if (bar) bar.classList.remove('open');
   try { if (_directVoiceRec) { _directVoiceRec.onend = null; _directVoiceRec.stop(); } } catch (e) {}
   _directVoiceRec = null;
   _directVoiceFinal = '';
   _directVoiceInterim = '';
-  _v117VoiceBasePrefix = '';
   if (shouldSend && combined) {
     dispatchDirectVoiceText(target, combined);
   }
@@ -11260,85 +10908,26 @@ async function startDirectVoiceInput(origin = 'sheet') {
   if ((origin === 'omni' || origin === 'sheet') && !requirePerm('act_use_ai')) return;
   hapticTap(10);
 
+  // If already listening, stop and dispatch what was spoken!
   if (_directVoiceActive) {
     stopDirectVoiceInput(true);
     return;
   }
 
+  // If non-HTTPS non-localhost, explain immediately
   if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
     showToast('⚠ डायरेक्ट माइक के लिए सुरक्षित HTTPS लिंक पर ऐप खोलना आवश्यक है।');
     return;
   }
 
-  if (origin === 'omni') {
-    openChatSheet();
-    await new Promise(r => setTimeout(r, 120));
-    origin = 'sheet';
-  }
-
-  // MODE A (SUPER-ACCURATE HINDI): Groq Whisper tap-to-start / tap-to-stop when Groq Key is set!
-  const groqKey = getEffectiveAiKey('groqKey');
-  if (origin === 'sheet' && groqKey && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && typeof MediaRecorder !== 'undefined') {
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const inp = document.getElementById('sheetChatInput');
-      _v117VoiceBasePrefix = (inp && inp.value) ? inp.value.trim() : '';
-      _v117WhisperStream = stream;
-      _v117WhisperChunks = [];
-      const mime = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : (MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : '');
-      const rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
-      _v117WhisperRec = rec;
-      _directVoiceTarget = 'sheet';
-      _directVoiceActive = true;
-      setAllMicButtonsRecordingState(true, 'sheet');
-      _v117SetInlineVoiceBanner(true, '🎙 Groq Whisper सुन रहा है — आराम से पूरा बोलकर "⏹ रोकें" दबाएँ।');
-
-      rec.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) _v117WhisperChunks.push(ev.data); };
-      rec.onstop = async () => {
-        try { _v117WhisperStream && _v117WhisperStream.getTracks().forEach(tr => tr.stop()); } catch (e) {}
-        _v117WhisperStream = null;
-        const blob = new Blob(_v117WhisperChunks, { type: mime || 'audio/webm' });
-        if (blob.size < 450) { _v117SetInlineVoiceBanner(false, 'आवाज़ बहुत छोटी थी — फिर से बोलें।'); return; }
-        try {
-          const fd = new FormData();
-          fd.append('file', blob, mime.includes('mp4') ? 'voice.m4a' : 'voice.webm');
-          fd.append('model', 'whisper-large-v3-turbo');
-          fd.append('language', 'hi');
-          fd.append('prompt', 'मुजफ्फरनगर, जानसठ, मीरापुर, रामराज, सहारनपुर, रिमाइंडर, मुकदमा, जमानत, पेशी, हाजिरी माफी, जिरह, BNS, BNSS');
-          const res = await fetchWithTimeout('https://api.groq.com/openai/v1/audio/transcriptions', {
-            method: 'POST',
-            headers: { 'Authorization': `Bearer ${groqKey}` },
-            body: fd
-          }, 25000);
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          const j = await res.json();
-          const spoken = String(j && j.text ? j.text : '').trim();
-          const fullTxt = `${_v117VoiceBasePrefix} ${spoken}`.replace(/\s+/g, ' ').trim();
-          _v117VoiceBasePrefix = '';
-          if (fullTxt) dispatchDirectVoiceText('sheet', fullTxt);
-          else _v117SetInlineVoiceBanner(false, 'कोई शब्द सुनाई नहीं दिया — दोबारा बोलें।');
-        } catch (wErr) {
-          _v117SetInlineVoiceBanner(false, 'Whisper त्रुटि (' + (wErr.message || wErr) + ') — दोबारा प्रयास करें।');
-        }
-      };
-      rec.start();
-      return;
-    } catch (permErr) {
-      const nm = (permErr && permErr.name) || '';
-      if (nm === 'NotAllowedError' || nm === 'PermissionDeniedError') {
-        showToast('🎙 माइक अनुमति बंद है — Chrome में ऊपर ताले (🔒) → Microphone Allow करें।');
-        return;
-      }
-    }
-  }
-
-  // MODE B: Continuous Web Speech API (ZERO premature cutoff on pauses + NO auto-send!)
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) {
+    // Graceful fallback to audio recording if browser lacks Web Speech API
     await fallbackMediaRecorderVoice(origin);
     return;
   }
 
+  // Explicitly warm up mic permission first so Android Chrome prompts cleanly & unlocks audio!
   if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
     try {
       const testStream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -11357,8 +10946,6 @@ async function startDirectVoiceInput(origin = 'sheet') {
   _directVoiceTarget = origin || 'sheet';
   _directVoiceFinal = '';
   _directVoiceInterim = '';
-  const curSheetInp = origin === 'sheet' ? document.getElementById('sheetChatInput') : null;
-  _v117VoiceBasePrefix = (curSheetInp && curSheetInp.value) ? curSheetInp.value.trim() : '';
   _directVoiceActive = true;
   updateVoiceLangButtonUi();
 
@@ -11367,18 +10954,17 @@ async function startDirectVoiceInput(origin = 'sheet') {
   const titleEl = document.getElementById('voiceLiveTitle');
   if (titleEl) {
     titleEl.textContent = origin === 'sec_search' ? '🎙 धारा या विषय बोलें (जैसे: 302 IPC / हत्या)...'
-      : (origin === 'global_search' ? '🎙 केस या क्लाइंट का नाम बोलें...' : '🎙 सुन रहा है — पूरा बोलकर "⏹ रोकें" दबाएँ');
+      : (origin === 'global_search' ? '🎙 केस या क्लाइंट का नाम बोलें...' : '🎙 सुन रहा है... अपना सवाल साफ़ बोलें');
   }
-  if (tBox) tBox.textContent = 'माइक चालू है — आराम से पूरा बोलिए...';
+  if (tBox) tBox.textContent = 'माइक चालू है — अभी बोलिए...';
   if (bar) bar.classList.add('open');
-  if (origin === 'sheet') _v117SetInlineVoiceBanner(true, '🎙 सुन रहा है (रुकने पर नहीं कटेगा) — पूरा बोलकर "⏹ रोकें" दबाएँ।');
   setAllMicButtonsRecordingState(true, origin);
 
   try {
     const rec = new SR();
     _directVoiceRec = rec;
     rec.lang = _directVoiceLang || 'hi-IN';
-    rec.continuous = true;
+    rec.continuous = false;
     rec.interimResults = true;
     rec.maxAlternatives = 1;
 
@@ -11391,16 +10977,12 @@ async function startDirectVoiceInput(origin = 'sheet') {
       }
       _directVoiceFinal = fin.trim();
       _directVoiceInterim = intr.trim();
-      const liveTxt = `${_v117VoiceBasePrefix} ${_directVoiceFinal} ${_directVoiceInterim}`.replace(/\s+/g, ' ').trim();
+      const liveTxt = `${_directVoiceFinal} ${_directVoiceInterim}`.trim();
       if (tBox) tBox.textContent = liveTxt || 'सुन रहा है...';
+      // Live preview right inside input box too!
       if (_directVoiceTarget === 'sheet') {
         const inp = document.getElementById('sheetChatInput');
-        if (inp && liveTxt) {
-          inp.value = liveTxt;
-          _liveChatDraft = liveTxt;
-          inp.style.height = 'auto';
-          inp.style.height = Math.min(110, Math.max(44, inp.scrollHeight)) + 'px';
-        }
+        if (inp && liveTxt) { inp.value = liveTxt; _liveChatDraft = liveTxt; }
       } else if (_directVoiceTarget === 'global_search') {
         const gInp = document.getElementById('globalSearchInput');
         if (gInp && liveTxt) { gInp.value = liveTxt; runPureGlobalSearch(); }
@@ -11412,12 +10994,13 @@ async function startDirectVoiceInput(origin = 'sheet') {
 
     rec.onerror = (ev) => {
       const code = (ev && ev.error) || '';
-      if (code === 'no-speech' || code === 'aborted') return;
       if (code === 'not-allowed' || code === 'service-not-allowed') {
         showToast('🎙 Chrome Site Settings में Microphone को Allow करें।');
+      } else if (code === 'no-speech') {
+        showToast('🎙 कोई आवाज़ सुनाई नहीं दी — माइक के पास साफ़ बोलकर पुनः प्रयास करें।');
       } else if (code === 'network') {
         showToast('🎙 वॉइस पहचान के लिए इंटरनेट कनेक्शन आवश्यक है।');
-      } else {
+      } else if (code !== 'aborted') {
         showToast('🎙 माइक त्रुटि: ' + code);
       }
       stopDirectVoiceInput(false);
@@ -11425,16 +11008,9 @@ async function startDirectVoiceInput(origin = 'sheet') {
 
     rec.onend = () => {
       if (!_directVoiceActive) return;
-      // Android Chrome auto-pauses after ~5s silence; accumulate text & keep listening until user clicks Stop!
-      const soFar = `${_v117VoiceBasePrefix} ${_directVoiceFinal} ${_directVoiceInterim}`.replace(/\s+/g, ' ').trim();
-      _v117VoiceBasePrefix = soFar;
-      _directVoiceFinal = '';
-      _directVoiceInterim = '';
-      try {
-        rec.start();
-      } catch (e) {
-        stopDirectVoiceInput(true);
-      }
+      const spoken = `${_directVoiceFinal} ${_directVoiceInterim}`.trim();
+      stopDirectVoiceInput(Boolean(spoken));
+      if (!spoken) showToast('🎙 कोई शब्द सुनाई नहीं दिया — दोबारा माइक दबाकर बोलें।');
     };
 
     rec.start();
@@ -11524,7 +11100,7 @@ function updateHeader() {
     return;
   }
   if (bTitle) bTitle.textContent = settings.brandName || 'ASR Smart Junior';
-  if (bSub) bSub.textContent = 'Rajvardhan & Associates';
+  if (bSub) bSub.textContent = 'Creation Of Rajvardhan And Associates';
 }
 function saveSettings() {
   if (!requirePrincipalOnly()) return;
@@ -17366,9 +16942,6 @@ function setCaPeriod(p) {
   hapticTap(7);
   _caPeriod = ['today', 'week', 'month', 'monthly_table', 'fy', 'all'].includes(p) ? p : 'today';
   renderCaAccountsDashboard();
-  v120SilkEnter(document.getElementById('caKpiGrid'));
-  const mr = document.getElementById('caMonthlyRegisterBox');
-  if (mr && mr.style.display !== 'none') v120SilkEnter(mr);
 }
 
 function populateCaPeriodSelectors(allEntries) {
@@ -20707,11 +20280,7 @@ function switchLegalCalcTab(key, forceOpen = false) {
   }
   _activeLegalCalcKey = key;
   ['ni138', 'upland', 'mact', 'maint144', 'family', 'general'].forEach(k => {
-    const pn = document.getElementById('calc-pane-' + k);
-    if (pn) {
-      pn.classList.toggle('active', k === key);
-      if (k === key) v120SilkEnter(pn);
-    }
+    document.getElementById('calc-pane-' + k)?.classList.toggle('active', k === key);
   });
   document.querySelectorAll('#legalCalcHubTabs .calc-hub-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-calc') === key));
   const hint = document.getElementById('calcHubClosedHint'); if (hint) hint.style.display = 'none';
@@ -21205,9 +20774,9 @@ function switchUpLandSub(mode) {
   const aEl = document.getElementById('upLandAreaPane');
   const pEl = document.getElementById('upLandPlotPane');
   const sEl = document.getElementById('upLandStampPane');
-  if (aEl) { aEl.style.display = m === 'area' ? 'block' : 'none'; if (m === 'area') v120SilkEnter(aEl); }
-  if (pEl) { pEl.style.display = m === 'plot' ? 'block' : 'none'; if (m === 'plot') v120SilkEnter(pEl); }
-  if (sEl) { sEl.style.display = m === 'stamp' ? 'block' : 'none'; if (m === 'stamp') v120SilkEnter(sEl); }
+  if (aEl) aEl.style.display = m === 'area' ? 'block' : 'none';
+  if (pEl) pEl.style.display = m === 'plot' ? 'block' : 'none';
+  if (sEl) sEl.style.display = m === 'stamp' ? 'block' : 'none';
   if (m === 'plot') renderPlotShapeInputs();
   if (m === 'stamp') onUpDeedTypeChange();
 }
@@ -27856,8 +27425,7 @@ function switchSettingsSubTab(tab) {
   const btnMap = { profile: 'setTabProfileBtn', backup: 'setTabBackupBtn', theme: 'setTabThemeBtn', team: 'setTabTeamBtn' };
   Object.entries(btnMap).forEach(([k, bId]) => {
     document.getElementById(bId)?.classList.toggle('active', k === t);
-    const pn = document.getElementById('setPane-' + k);
-    if (pn) { pn.classList.toggle('active', k === t); if (k === t) v120SilkEnter(pn); }
+    document.getElementById('setPane-' + k)?.classList.toggle('active', k === t);
   });
 }
 
@@ -27868,10 +27436,7 @@ function switchChamberToolsTab(tab) {
   Object.entries(map).forEach(([k, [bId, pId]]) => {
     document.getElementById(bId)?.classList.toggle('active', k === t);
     const pane = document.getElementById(pId);
-    if (pane) {
-      pane.style.display = (k === t) ? (k === 'mgmt' ? 'block' : 'grid') : 'none';
-      if (k === t) v120SilkEnter(pane);
-    }
+    if (pane) pane.style.display = (k === t) ? (k === 'mgmt' ? 'block' : 'grid') : 'none';
   });
 }
 
@@ -28598,11 +28163,7 @@ function switchHomeWorkspaceTab(pane) {
   const map = { cases: 'hwsTabCasesBtn', reminders: 'hwsTabRemBtn', tools: 'hwsTabToolsBtn', health: 'hwsTabHealthBtn' };
   Object.entries(map).forEach(([k, bId]) => {
     document.getElementById(bId)?.classList.toggle('active', k === p);
-    const pn = document.getElementById('homeWsPane-' + k);
-    if (pn) {
-      pn.classList.toggle('active', k === p);
-      if (k === p) v120SilkEnter(pn);
-    }
+    document.getElementById('homeWsPane-' + k)?.classList.toggle('active', k === p);
   });
   if (p === 'reminders' && typeof renderTopRemindersDesk === 'function') renderTopRemindersDesk();
 }
@@ -28615,8 +28176,7 @@ function switchFamilyCourtSubTab(sub) {
   const btnMap = { draft: 'fcSubDraftBtn', affidavit: 'fcSubAffBtn', guide: 'fcSubGuideBtn', checklist: 'fcSubCheckBtn' };
   Object.entries(btnMap).forEach(([k, bId]) => {
     document.getElementById(bId)?.classList.toggle('active', k === s);
-    const pn = document.getElementById('fcPane-' + k);
-    if (pn) { pn.classList.toggle('active', k === s); if (k === s) v120SilkEnter(pn); }
+    document.getElementById('fcPane-' + k)?.classList.toggle('active', k === s);
   });
   if (s === 'draft') renderFamilyCourtDraft();
   if (s === 'affidavit') renderStandaloneRajneshAffidavit();
