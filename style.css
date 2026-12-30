@@ -15904,3 +15904,531 @@ nav button {
 nav button.active {
   transform: translateY(-2px);
 }
+
+
+/* ==========================================================================
+   v120.0 CELESTIAL 8K EMBOSSED SILK & SUPER-HD AMOLED INTERIOR DESIGN ENGINE
+   1. RESTORED & 10x ELEVATED UNMISTAKABLE 8-DATE JEWEL-SILK CASE COLORS!
+      (Every unique hearing date shines in its own delicate luminous jewel wash
+       in BOTH Light Silk-Porcelain AND Deep AMOLED Dark themes!)
+   2. ZERO TRUNCATION HEADER ("Rajvardhan & Associates" 100% full & crisp!)
+   3. UNIVERSAL SILK-GLIDE MOTION ON ALL 5 PAGES, ALL SUB-TABS, ALL ACCORDIONS!
+      - Staggered cascading card reveals across Home, Cases, Accounts, Library, Settings
+      - True 0fr -> 1fr CSS Grid Silk Accordion on Cases + Reminders + Magna Carta IPC↔BNS
+   4. ULTRA-DELICATE, SHINY 8K EMBOSSED CERAMIC/GLASS SPECULAR INTERIOR DESIGN:
+      - Multi-layer jewel bevels, sunlit top-left micro-rims, satin-gloss pill buttons,
+        luminous floating navigation capsule, AMOLED pure-contrast depth!
+   ========================================================================== */
+
+/* ---------- 1. ZERO TRUNCATION HEADER + JEWEL CRYSTAL ORB ICONS ---------- */
+header {
+  padding: 10px 12px 10px !important;
+  border-bottom: 1.4px solid var(--border-strong) !important;
+  background: var(--glass-bar-bg) !important;
+  box-shadow:
+    0 12px 32px rgba(15, 23, 42, 0.08),
+    0 2px 6px rgba(15, 23, 42, 0.04),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.05) !important;
+}
+body.is-dark-theme header {
+  background: rgba(7, 10, 18, 0.94) !important;
+  border-bottom: 1.2px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+}
+.v116-brand-top-row {
+  gap: 4px !important;
+}
+header .brand-title {
+  font-size: 1.04rem !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.022em !important;
+  line-height: 1.15 !important;
+}
+header .brand-sub {
+  font-size: 0.69rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.014em !important;
+  gap: 3px !important;
+}
+header #brandSubText {
+  overflow: visible !important;
+  text-overflow: clip !important;
+  white-space: nowrap !important;
+}
+.v116-head-util-icons {
+  gap: 3px !important;
+}
+.v116-ico-pill {
+  width: 26px !important;
+  height: 26px !important;
+  min-width: 26px !important;
+  min-height: 26px !important;
+  border-radius: 9px !important;
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--surface-soft) 100%) !important;
+  border: 1.2px solid var(--border-strong) !important;
+  box-shadow:
+    0 3px 8px rgba(15, 23, 42, 0.08),
+    inset 0 1.2px 0 #FFFFFF,
+    inset 0 -1px 0 rgba(15, 23, 42, 0.06) !important;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease !important;
+}
+.v116-ico-pill:active {
+  transform: scale(0.90) !important;
+}
+body.is-dark-theme .v116-ico-pill {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.06) 100%) !important;
+  border-color: rgba(255, 255, 255, 0.20) !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
+}
+
+/* Glossy 8K Embossed Header Action Rail */
+.head-right.v116-action-grid4 > button {
+  border-radius: 13px !important;
+  box-shadow:
+    0 5px 14px rgba(15, 23, 42, 0.10),
+    inset 0 1.4px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1.5px 0 rgba(0, 0, 0, 0.10) !important;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease !important;
+}
+.head-right.v116-action-grid4 > button:active {
+  transform: scale(0.94) !important;
+}
+
+/* ---------- 2. RESTORED & 10x ELEVATED UNMISTAKABLE 8-DATE JEWEL-SILK COLORS! ---------- */
+/* Every unique date gets its own unmistakable, glossy, ultra-delicate luminous porcelain-silk tint! */
+.v119-row-card,
+.intl-row-wrap {
+  border-radius: 20px !important;
+  border: 1.4px solid var(--row-border, var(--border-strong)) !important;
+  border-left: 5px solid var(--row-accent, var(--primary)) !important;
+  box-shadow:
+    0 10px 26px rgba(15, 23, 42, 0.08),
+    0 2px 6px rgba(15, 23, 42, 0.04),
+    inset 0 1.6px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1.5px 0 rgba(15, 23, 42, 0.05) !important;
+}
+
+/* LIGHT THEMES: 8 Vivid-Yet-Delicate Pearlescent Satin-Silk Date Palettes (100% Distinct at a Glance!) */
+.v119-pal-0 {
+  --row-accent: #2563EB;
+  --row-border: rgba(37, 99, 235, 0.36);
+  --row-pill-bg: rgba(37, 99, 235, 0.13);
+  background: linear-gradient(142deg, #DBEAFE 0%, #EFF6FF 54%, #F8FBFF 100%) !important;
+}
+.v119-pal-1 {
+  --row-accent: #DB2777;
+  --row-border: rgba(219, 39, 119, 0.36);
+  --row-pill-bg: rgba(219, 39, 119, 0.13);
+  background: linear-gradient(142deg, #FCE7F3 0%, #FDF2F8 54%, #FFF9FC 100%) !important;
+}
+.v119-pal-2 {
+  --row-accent: #059669;
+  --row-border: rgba(5, 150, 105, 0.36);
+  --row-pill-bg: rgba(5, 150, 105, 0.13);
+  background: linear-gradient(142deg, #D1FAE5 0%, #ECFDF5 54%, #F7FEFB 100%) !important;
+}
+.v119-pal-3 {
+  --row-accent: #D97706;
+  --row-border: rgba(217, 119, 6, 0.38);
+  --row-pill-bg: rgba(217, 119, 6, 0.14);
+  background: linear-gradient(142deg, #FEF3C7 0%, #FFFBEB 54%, #FFFDF5 100%) !important;
+}
+.v119-pal-4 {
+  --row-accent: #7C3AED;
+  --row-border: rgba(124, 58, 237, 0.36);
+  --row-pill-bg: rgba(124, 58, 237, 0.13);
+  background: linear-gradient(142deg, #EDE9FE 0%, #F5F3FF 54%, #FAF9FF 100%) !important;
+}
+.v119-pal-5 {
+  --row-accent: #0891B2;
+  --row-border: rgba(8, 145, 178, 0.36);
+  --row-pill-bg: rgba(8, 145, 178, 0.13);
+  background: linear-gradient(142deg, #CFFAFE 0%, #ECFEFF 54%, #F7FEFF 100%) !important;
+}
+.v119-pal-6 {
+  --row-accent: #EA580C;
+  --row-border: rgba(234, 88, 12, 0.36);
+  --row-pill-bg: rgba(234, 88, 12, 0.13);
+  background: linear-gradient(142deg, #FFEDD5 0%, #FFF7ED 54%, #FFFBF7 100%) !important;
+}
+.v119-pal-7 {
+  --row-accent: #4F46E5;
+  --row-border: rgba(79, 70, 229, 0.36);
+  --row-pill-bg: rgba(79, 70, 229, 0.13);
+  background: linear-gradient(142deg, #E0E7FF 0%, #EEF2FF 54%, #F8F9FF 100%) !important;
+}
+
+/* DARK THEMES: 8 Rich Super-HD AMOLED Luminous Jewel-Velvet Date Palettes! */
+body.is-dark-theme .v119-row-card,
+body.is-dark-theme .intl-row-wrap {
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.56),
+    inset 0 1.2px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45) !important;
+}
+body.is-dark-theme .v119-pal-0 {
+  --row-accent: #60A5FA; --row-border: rgba(96, 165, 250, 0.44); --row-pill-bg: rgba(59, 130, 246, 0.24);
+  background: linear-gradient(142deg, #102446 0%, #0B1830 58%, #091224 100%) !important;
+}
+body.is-dark-theme .v119-pal-1 {
+  --row-accent: #F472B6; --row-border: rgba(244, 114, 182, 0.44); --row-pill-bg: rgba(236, 72, 153, 0.24);
+  background: linear-gradient(142deg, #34132C 0%, #220D1E 58%, #180915 100%) !important;
+}
+body.is-dark-theme .v119-pal-2 {
+  --row-accent: #34D399; --row-border: rgba(52, 211, 153, 0.44); --row-pill-bg: rgba(16, 185, 129, 0.24);
+  background: linear-gradient(142deg, #0D2E25 0%, #081F1A 58%, #061613 100%) !important;
+}
+body.is-dark-theme .v119-pal-3 {
+  --row-accent: #FBBF24; --row-border: rgba(251, 191, 36, 0.46); --row-pill-bg: rgba(245, 158, 11, 0.24);
+  background: linear-gradient(142deg, #33250B 0%, #221808 58%, #171005 100%) !important;
+}
+body.is-dark-theme .v119-pal-4 {
+  --row-accent: #C084FC; --row-border: rgba(192, 132, 252, 0.44); --row-pill-bg: rgba(168, 85, 247, 0.24);
+  background: linear-gradient(142deg, #251542 0%, #180E2C 58%, #110A20 100%) !important;
+}
+body.is-dark-theme .v119-pal-5 {
+  --row-accent: #22D3EE; --row-border: rgba(34, 211, 238, 0.44); --row-pill-bg: rgba(6, 182, 212, 0.24);
+  background: linear-gradient(142deg, #0B2D3A 0%, #081E28 58%, #06151D 100%) !important;
+}
+body.is-dark-theme .v119-pal-6 {
+  --row-accent: #FB923C; --row-border: rgba(251, 146, 60, 0.44); --row-pill-bg: rgba(249, 115, 22, 0.24);
+  background: linear-gradient(142deg, #351C0E 0%, #231209 58%, #180C06 100%) !important;
+}
+body.is-dark-theme .v119-pal-7 {
+  --row-accent: #818CF8; --row-border: rgba(129, 140, 248, 0.44); --row-pill-bg: rgba(99, 102, 241, 0.24);
+  background: linear-gradient(142deg, #1A1F46 0%, #111532 58%, #0C0F24 100%) !important;
+}
+
+/* Overdue Demand Red — High-Visibility Ruby Satin */
+.v119-row-card.demand-red,
+.intl-row-wrap.demand-red {
+  --row-accent: #DC2626 !important;
+  --row-border: rgba(220, 38, 38, 0.46) !important;
+  --row-pill-bg: rgba(220, 38, 38, 0.14) !important;
+  background: linear-gradient(142deg, #FEE2E2 0%, #FEF2F2 56%, #FFF8F8 100%) !important;
+}
+body.is-dark-theme .v119-row-card.demand-red,
+body.is-dark-theme .intl-row-wrap.demand-red {
+  --row-accent: #F87171 !important;
+  --row-border: rgba(248, 113, 113, 0.52) !important;
+  background: linear-gradient(142deg, #3A1217 0%, #250B0F 58%, #19070A 100%) !important;
+}
+
+/* Glossy 3D Embossed Serial Number Jewel Medallion */
+.v119-sno-badge {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 11px !important;
+  background: var(--row-pill-bg, var(--primary-soft)) !important;
+  border: 1.3px solid var(--row-border, var(--border-strong)) !important;
+  color: var(--row-accent, var(--primary)) !important;
+  font-weight: 900 !important;
+  font-size: 0.74rem !important;
+  box-shadow:
+    0 3px 8px rgba(15, 23, 42, 0.08),
+    inset 0 1.3px 0 rgba(255, 255, 255, 0.85) !important;
+}
+body.is-dark-theme .v119-sno-badge {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+}
+
+/* Delicate Glossy Specular Highlight across top edge of every Case Card */
+.v119-row-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 10px; right: 10px; height: 1.5px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.92), transparent);
+  pointer-events: none;
+  z-index: 2;
+}
+body.is-dark-theme .v119-row-card::before {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+}
+
+/* ---------- 3. SUPER-HD 8K EMBOSSED SHINY INTERIOR DESIGN ACROSS ALL 5 PAGES ---------- */
+/* Sculpted Ceramic-Porcelain Cards (Light) & True Super-HD AMOLED Velvet-Glass Cards (Dark) */
+.card {
+  border-radius: 26px !important;
+  padding: 18px 15px !important;
+  margin-bottom: 16px !important;
+  border: 1.35px solid var(--border-strong) !important;
+  box-shadow:
+    0 16px 40px rgba(15, 23, 42, 0.09),
+    0 3px 8px rgba(15, 23, 42, 0.04),
+    inset 0 2px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -2px 0 rgba(15, 23, 42, 0.04) !important;
+}
+body.is-dark-theme .card {
+  background: linear-gradient(158deg, rgba(22, 28, 44, 0.86) 0%, rgba(11, 15, 26, 0.90) 100%) !important;
+  border: 1.25px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.64),
+    0 2px 10px rgba(0, 0, 0, 0.36),
+    inset 0 1.4px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1.5px 0 rgba(0, 0, 0, 0.48) !important;
+}
+.card::before {
+  height: 2.5px !important;
+  left: 26px !important;
+  right: 26px !important;
+  opacity: 0.72 !important;
+  box-shadow: 0 2px 10px var(--fx-glow, rgba(169, 75, 105, 0.28));
+}
+
+/* 8K Embossed Hero Command Cockpit on Home Page */
+.v74-hero-cockpit {
+  border-radius: 26px !important;
+  border: 1.4px solid var(--border-strong) !important;
+  box-shadow:
+    0 18px 44px rgba(15, 23, 42, 0.10),
+    0 3px 8px rgba(15, 23, 42, 0.05),
+    inset 0 2px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -2px 0 rgba(15, 23, 42, 0.05) !important;
+}
+body.is-dark-theme .v74-hero-cockpit {
+  background: linear-gradient(155deg, rgba(20, 27, 46, 0.88) 0%, rgba(9, 13, 24, 0.92) 100%) !important;
+  border: 1.3px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.68),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.20) !important;
+}
+
+/* 8K Satin-Gloss Sculpted Quick Action Tiles on Home */
+#home-view-dashboard > .quick-grid .q-tile {
+  border-radius: 20px !important;
+  box-shadow:
+    0 10px 26px rgba(15, 23, 42, 0.09),
+    0 2px 5px rgba(15, 23, 42, 0.04),
+    inset 0 2px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -2px 0 rgba(15, 23, 42, 0.06) !important;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease !important;
+}
+#home-view-dashboard > .quick-grid .q-tile:active {
+  transform: translateY(2px) scale(0.95) !important;
+}
+#home-view-dashboard > .quick-grid .q-tile .q-icon-badge {
+  box-shadow:
+    0 6px 14px rgba(15, 23, 42, 0.18),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.45) !important;
+}
+body.is-dark-theme #home-view-dashboard > .quick-grid .q-tile {
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.56),
+    inset 0 1.2px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Glossy Jewel 3D Embossed Action Buttons inside Every Case Card (तारीख़ | पर्ची | खर्चा | एडिट) */
+.case-front-actions .cfa-btn {
+  position: relative !important;
+  overflow: hidden !important;
+  min-height: 36px !important;
+  border-radius: 12px !important;
+  font-weight: 800 !important;
+  box-shadow:
+    0 4px 10px rgba(15, 23, 42, 0.08),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.88),
+    inset 0 -1.5px 0 rgba(15, 23, 42, 0.06) !important;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease !important;
+}
+.case-front-actions .cfa-btn:active {
+  transform: scale(0.94) !important;
+}
+.case-front-actions .cfa-btn.primary,
+.case-front-actions .cfa-btn.danger {
+  box-shadow:
+    0 6px 14px rgba(15, 23, 42, 0.18),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.18) !important;
+}
+.case-front-actions .cfa-btn:not(.primary):not(.danger) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.78) 100%) !important;
+}
+body.is-dark-theme .case-front-actions .cfa-btn:not(.primary):not(.danger) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.06) 100%) !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+}
+
+/* Global Glossy 8K Embossed Buttons & Pills */
+.btn {
+  border-radius: 14px !important;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease !important;
+}
+.btn-primary, .btn-wa, .btn-danger, .btn-accent {
+  box-shadow:
+    0 8px 18px rgba(15, 23, 42, 0.16),
+    inset 0 1.6px 0 rgba(255, 255, 255, 0.40),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.18) !important;
+}
+.btn-outline, .btn-soft {
+  box-shadow:
+    0 4px 10px rgba(15, 23, 42, 0.06),
+    inset 0 1.4px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1.5px 0 rgba(15, 23, 42, 0.05) !important;
+}
+body.is-dark-theme .btn-outline,
+body.is-dark-theme .btn-soft {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+}
+
+/* 8K Jewel-Embossed KPI Cards (Accounts & Home) */
+#caKpiGrid .ca-kpi-card {
+  border-radius: 20px !important;
+  box-shadow:
+    0 12px 28px rgba(15, 23, 42, 0.08),
+    inset 0 2px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -2px 0 rgba(15, 23, 42, 0.05) !important;
+}
+body.is-dark-theme #caKpiGrid .ca-kpi-card {
+  background: linear-gradient(155deg, rgba(24, 32, 52, 0.92) 0%, rgba(12, 17, 30, 0.94) 100%) !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.60),
+    inset 0 1.4px 0 rgba(255, 255, 255, 0.18) !important;
+}
+
+/* 8K Jewel-Framed Library Cards (Magna Carta IPC↔BNS, Bare Acts, Urdu Glossary) */
+.mc-item,
+.glossary-card {
+  border-radius: 19px !important;
+  border: 1.3px solid var(--border-strong) !important;
+  box-shadow:
+    0 8px 22px rgba(15, 23, 42, 0.07),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.94) !important;
+  transition: border-color 0.28s ease, box-shadow 0.30s ease !important;
+}
+body.is-dark-theme .mc-item,
+body.is-dark-theme .glossary-card {
+  background: linear-gradient(155deg, rgba(22, 29, 46, 0.90), rgba(12, 17, 29, 0.94)) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.54), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+}
+
+/* ---------- 4. TRUE 0fr -> 1fr SILK ACCORDION ON MAGNA CARTA (LIBRARY PAGE!) ---------- */
+.v120-mc-acc-grid {
+  display: grid !important;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: grid-template-rows, opacity;
+}
+.mc-item.is-open > .v120-mc-acc-grid {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.v120-mc-acc-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+.mc-item .mc-drawer {
+  transform: translate3d(0, -8px, 0);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mc-item.is-open .mc-drawer {
+  transform: translate3d(0, 0, 0);
+}
+
+/* ---------- 5. UNIVERSAL SILK-GLIDE ANIMATION ACROSS ALL 5 PAGES & ALL SUB-TABS ---------- */
+@keyframes v120SilkReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.988);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+@keyframes v120CardCascade {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.v120-silk-enter {
+  animation: v120SilkReveal 0.42s cubic-bezier(0.16, 1, 0.3, 1) both !important;
+}
+
+/* Choreographed Cascading Card Entrance Across ALL 5 Tabs (Home, Cases, Accounts, Library, Settings!) */
+.tab-panel.active.v119-tab-glide > .card,
+.tab-panel.active.v119-tab-glide > .v74-hero-cockpit,
+.tab-panel.active.v119-tab-glide > .settings-nav-shell,
+.tab-panel.active.v119-tab-glide .settings-pane.active > .card,
+.tab-panel.active.v119-tab-glide #home-view-dashboard > .quick-grid,
+.tab-panel.active.v119-tab-glide #home-view-dashboard > .home-ws-bar,
+.tab-panel.active.v119-tab-glide .home-ws-pane.active > .card {
+  animation: v120CardCascade 0.46s cubic-bezier(0.16, 1, 0.3, 1) both !important;
+}
+.tab-panel.active.v119-tab-glide > :nth-child(2),
+.tab-panel.active.v119-tab-glide #home-view-dashboard > :nth-child(2) { animation-delay: 0.04s !important; }
+.tab-panel.active.v119-tab-glide > :nth-child(3),
+.tab-panel.active.v119-tab-glide #home-view-dashboard > :nth-child(3) { animation-delay: 0.08s !important; }
+.tab-panel.active.v119-tab-glide > :nth-child(4),
+.tab-panel.active.v119-tab-glide #home-view-dashboard > :nth-child(4) { animation-delay: 0.12s !important; }
+.tab-panel.active.v119-tab-glide > :nth-child(5),
+.tab-panel.active.v119-tab-glide #home-view-dashboard > :nth-child(5) { animation-delay: 0.16s !important; }
+
+/* Smooth Modal Backdrop Fade + Silk Sheet Rise (All Modals & Popups!) */
+@keyframes v120BackdropIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes v120SheetGlideUp {
+  0% { opacity: 0; transform: translate3d(0, 32px, 0) scale(0.975); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.modal-bg.open,
+.chat-sheet-bg.open,
+.income-hold-overlay.open {
+  animation: v120BackdropIn 0.26s ease both !important;
+}
+.modal-bg.open .modal-box,
+.chat-sheet-bg.open .chat-sheet,
+.income-hold-overlay.open .income-hold-card {
+  animation: v120SheetGlideUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) both !important;
+}
+
+/* Liquid-Glass Sculpted Floating Bottom Dock */
+nav {
+  border-radius: 24px 24px 0 0 !important;
+  border-top: 1.4px solid var(--border-strong) !important;
+  box-shadow:
+    0 -12px 34px rgba(15, 23, 42, 0.10),
+    inset 0 2px 0 rgba(255, 255, 255, 0.96) !important;
+}
+body.is-dark-theme nav {
+  background: rgba(7, 10, 18, 0.96) !important;
+  border-top: 1.2px solid rgba(255, 255, 255, 0.15) !important;
+  box-shadow:
+    0 -14px 38px rgba(0, 0, 0, 0.68),
+    inset 0 1.2px 0 rgba(255, 255, 255, 0.16) !important;
+}
+nav button {
+  border-radius: 16px !important;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.28s ease,
+    box-shadow 0.28s ease,
+    color 0.24s ease !important;
+}
+nav button.active {
+  transform: translateY(-2.5px) !important;
+  box-shadow:
+    0 6px 16px rgba(15, 23, 42, 0.10),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.85) !important;
+}
+body.is-dark-theme nav button.active {
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.50),
+    inset 0 1.2px 0 rgba(255, 255, 255, 0.20) !important;
+}

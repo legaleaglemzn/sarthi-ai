@@ -1891,7 +1891,7 @@ function confirmExitApp() {
 }
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 119;
+const RUNNING_APP_VERSION = 120;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -4622,8 +4622,8 @@ function switchHomeSubView(mode, fromBack = false) {
   saveCurrentNavState(_prevSnap);
   const dEl = document.getElementById('home-view-dashboard');
   const sEl = document.getElementById('home-view-stats');
-  if (dEl) dEl.style.display = homeSubView === 'dashboard' ? 'block' : 'none';
-  if (sEl) sEl.style.display = homeSubView === 'stats' ? 'block' : 'none';
+  if (dEl) { dEl.style.display = homeSubView === 'dashboard' ? 'block' : 'none'; if (homeSubView === 'dashboard') v120SilkEnter(dEl); }
+  if (sEl) { sEl.style.display = homeSubView === 'stats' ? 'block' : 'none'; if (homeSubView === 'stats') v120SilkEnter(sEl); }
   document.getElementById('homeModeDashBtn')?.classList.toggle('active', homeSubView === 'dashboard');
   document.getElementById('homeModeStatsBtn')?.classList.toggle('active', homeSubView === 'stats');
   if (homeSubView === 'stats') {
@@ -5878,6 +5878,15 @@ function closeModal(id) {
 function openFileScanModal() {
   if (!requirePerm('act_use_ai')) return; openModal('fileScanModal'); }
 
+function v120SilkEnter(el) {
+  if (!el) return;
+  try {
+    el.classList.remove('v120-silk-enter');
+    void el.offsetWidth;
+    el.classList.add('v120-silk-enter');
+  } catch (e) {}
+}
+
 function openTab(name, btn, fromBack = false) {
   try {
     if (!_restoringNav && activeTab) _tabScrollMemory[activeTab] = Math.round(window.scrollY || 0);
@@ -5964,7 +5973,7 @@ function ensureV35ChatSheetDOM() {
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.04rem;">ASR Sovereign Legal AI <span class="v35-ver-pill">v119</span></div>
+        <div style="font-weight:800; font-size:1.04rem;">ASR Sovereign Legal AI <span class="v35-ver-pill">v120</span></div>
         <div id="aiChatSubtitleLine" style="font-size:0.73rem; color:var(--primary); font-weight:700;">Sovereign Legal Neural Engine • राजवर्धन एंड एसोसिएट्स</div>
       </div>
       <div style="display:flex; gap:5px; align-items:center;">
@@ -8891,7 +8900,7 @@ function showReceiptBanner(client, phone, got, due, label, dt) {
 }
 
 // ==================== 16. BARE ACTS, 2027 HC CALENDAR & SMART SEC. 4 LIMITATION CALCULATOR ====================
-function switchLibrarySub(sub, btn, fromBack = false) { const _prevSnap = (!fromBack && !_restoringNav && _activeLibSub !== sub) ? getCurrentNavSnapshot() : null; _activeLibSub = sub; ['acts', 'sections', 'glossary', 'cal2027'].forEach(s => { const el = document.getElementById('lib-sub-' + s); if (el) el.style.display = s === sub ? 'block' : 'none'; }); if (btn && btn.parentElement) { btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); } if (sub === 'cal2027') { if (!_calUserBrowsedMonth) initCalMonthSelect(); render2027Calendar(); } if (sub === 'glossary') renderLegalGlossary(); saveCurrentNavState(_prevSnap); }
+function switchLibrarySub(sub, btn, fromBack = false) { const _prevSnap = (!fromBack && !_restoringNav && _activeLibSub !== sub) ? getCurrentNavSnapshot() : null; _activeLibSub = sub; ['acts', 'sections', 'glossary', 'cal2027'].forEach(s => { const el = document.getElementById('lib-sub-' + s); if (el) { el.style.display = s === sub ? 'block' : 'none'; if (s === sub) v120SilkEnter(el); } }); if (btn && btn.parentElement) { btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); } if (sub === 'cal2027') { if (!_calUserBrowsedMonth) initCalMonthSelect(); render2027Calendar(); } if (sub === 'glossary') renderLegalGlossary(); saveCurrentNavState(_prevSnap); }
 async function refreshSavedPdfIds() { savedPdfIds = new Set(await dbGetAllKeys('bare_acts')); }
 function filterActs(cat, btn) { actCategoryFilter = cat; document.querySelectorAll('#actCatChips .chip').forEach(c => c.classList.remove('active-filter')); if (btn) btn.classList.add('active-filter'); renderBareActs(); }
 let _activeBareActModalObj = null;
@@ -9102,8 +9111,16 @@ function clearMagnaCartaSearch() {
 
 function toggleMagnaCartaRow(itemId) {
   hapticTap(6);
-  if (_mcExpandedIds.has(itemId)) _mcExpandedIds.delete(itemId);
-  else _mcExpandedIds.add(itemId);
+  const willOpen = !_mcExpandedIds.has(itemId);
+  if (willOpen) _mcExpandedIds.add(itemId);
+  else _mcExpandedIds.delete(itemId);
+  const card = document.querySelector(`.mc-item[data-mcid="${CSS.escape(String(itemId))}"]`);
+  if (card) {
+    card.classList.toggle('is-open', willOpen);
+    const lbl = card.querySelector('.mc-toggle-lbl');
+    if (lbl) lbl.textContent = willOpen ? '▲ बंद' : '▼ परिभाषा';
+    return;
+  }
   renderSectionTable();
 }
 
@@ -9190,7 +9207,7 @@ function renderSectionTable() {
     const [tLbl, tCls] = tagMap[item.status] || tagMap.same;
     const oldL = lawLblOld[item.law] || 'पुरानी धारा';
     const newL = lawLblNew[item.law] || 'नई धारा';
-    return `<div class="mc-item ${isOpen ? 'is-open' : ''}">
+    return `<div class="mc-item ${isOpen ? 'is-open' : ''}" data-mcid="${escapeHtml(item.id)}">
       <div class="mc-row-head" onclick="toggleMagnaCartaRow('${item.id}')">
         <div class="mc-pair-grid">
           <div class="mc-sec-box mc-sec-old">
@@ -9207,30 +9224,34 @@ function renderSectionTable() {
           <span class="mc-title-txt">${highlightMatchHtml(item.title, rawQ)}</span>
           <div style="display:flex; align-items:center; gap:5px;">
             <span class="mc-tag ${tCls}">${tLbl}</span>
-            <span style="font-size:0.75rem; color:var(--primary); font-weight:800;">${isOpen ? '▲ बंद' : '▼ परिभाषा'}</span>
+            <span class="mc-toggle-lbl" style="font-size:0.75rem; color:var(--primary); font-weight:800;">${isOpen ? '▲ बंद' : '▼ परिभाषा'}</span>
           </div>
         </div>
       </div>
-      ${isOpen ? `<div class="mc-drawer">
-        <div class="mc-def-grid">
-          <div class="mc-def-card mc-def-old">
-            <b style="color:#334155; display:block; margin-bottom:4px;">📜 ${escapeHtml(item.oldSec)} (${oldL} — वैधानिक परिभाषा व प्रावधान)</b>
-            <div>${highlightMatchHtml(item.oldDef, rawQ)}</div>
+      <div class="v120-mc-acc-grid">
+        <div class="v120-mc-acc-inner">
+          <div class="mc-drawer">
+            <div class="mc-def-grid">
+              <div class="mc-def-card mc-def-old">
+                <b style="color:#334155; display:block; margin-bottom:4px;">📜 ${escapeHtml(item.oldSec)} (${oldL} — वैधानिक परिभाषा व प्रावधान)</b>
+                <div>${highlightMatchHtml(item.oldDef, rawQ)}</div>
+              </div>
+              <div class="mc-def-card mc-def-new">
+                <b style="color:#1E3A8A; display:block; margin-bottom:4px;">⚖️ ${escapeHtml(item.newSec)} (${newL} — वैधानिक परिभाषा व प्रावधान)</b>
+                <div>${highlightMatchHtml(item.newDef, rawQ)}</div>
+              </div>
+            </div>
+            <div class="mc-change-box">
+              <b>🔍 क्या बदलाव हुआ (Statutory Change Analysis):</b> ${highlightMatchHtml(item.changeNote, rawQ)}
+            </div>
+            <div class="row" style="gap:6px;">
+              <button type="button" class="btn btn-soft btn-sm" onclick="copyMagnaCartaItem('${item.id}')">📋 कॉपी करें</button>
+              <button type="button" class="btn btn-wa btn-sm" onclick="shareMagnaCartaWA('${item.id}')">📲 WhatsApp शेयर</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="openMagnaCartaBareAct('${item.law}', true)">📖 नया एक्ट PDF</button>
+            </div>
           </div>
-          <div class="mc-def-card mc-def-new">
-            <b style="color:#1E3A8A; display:block; margin-bottom:4px;">⚖️ ${escapeHtml(item.newSec)} (${newL} — वैधानिक परिभाषा व प्रावधान)</b>
-            <div>${highlightMatchHtml(item.newDef, rawQ)}</div>
-          </div>
         </div>
-        <div class="mc-change-box">
-          <b>🔍 क्या बदलाव हुआ (Statutory Change Analysis):</b> ${highlightMatchHtml(item.changeNote, rawQ)}
-        </div>
-        <div class="row" style="gap:6px;">
-          <button type="button" class="btn btn-soft btn-sm" onclick="copyMagnaCartaItem('${item.id}')">📋 कॉपी करें</button>
-          <button type="button" class="btn btn-wa btn-sm" onclick="shareMagnaCartaWA('${item.id}')">📲 WhatsApp शेयर</button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="openMagnaCartaBareAct('${item.law}', true)">📖 नया एक्ट PDF</button>
-        </div>
-      </div>` : ''}
+      </div>
     </div>`;
   }).join('');
 }
@@ -9372,7 +9393,7 @@ function selectCalDay(iso, rerender = true) {
       + `<div style="margin-top:8px;"><button type="button" class="btn btn-primary btn-sm" onclick="openDateWiseCauseList('${iso}')">📋 ${niceDate(iso)} की पूरी पेशी सूची खोलें</button></div></div>`
     : '<br>इस तिथि पर कोई पेशी दर्ज नहीं।';
   const courtLbl = isAhc ? 'इलाहाबाद उच्च न्यायालय' : 'सत्र न्यायालय मुज़फ्फरनगर';
-  document.getElementById('calSelectedDayInfo').innerHTML = (info && info.isHoliday)
+  const _csdEl = document.getElementById('calSelectedDayInfo'); if (_csdEl) v120SilkEnter(_csdEl); document.getElementById('calSelectedDayInfo').innerHTML = (info && info.isHoliday)
     ? `<div class="alert-box alert-red" style="margin-bottom:0;"><b>${courtLbl} अवकाश — ${niceDate(iso)}</b><br>${escapeHtml(info.reason)}${matched.length ? caseListHtml : ''}</div>`
     : `<div class="alert-box alert-green" style="margin-bottom:0;"><b>${courtLbl} कार्यदिवस — ${niceDate(iso)}</b>${info && info.summerCivilNote ? '<br>' + escapeHtml(info.summerCivilNote) : ''}${caseListHtml}</div>`;
 }
@@ -10699,7 +10720,7 @@ function renderChatHistory() {
   if (!box) return;
   if (!Array.isArray(chatHistory)) chatHistory = [];
   if (!chatHistory.length) {
-    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior AI v119</b> तैयार है।<br><br>आप किसी भी क्लाइंट, केस या कानून के बारे में सीधे बोलकर (🎙 माइक दबाएँ) या लिखकर पूछें:<br>• <i>"अनुज के कितने मुकदमे हैं, कौन-कौन सी तारीख लगी है और कितना पैसा आया?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
+    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior AI v120</b> तैयार है।<br><br>आप किसी भी क्लाइंट, केस या कानून के बारे में सीधे बोलकर (🎙 माइक दबाएँ) या लिखकर पूछें:<br>• <i>"अनुज के कितने मुकदमे हैं, कौन-कौन सी तारीख लगी है और कितना पैसा आया?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
     box.scrollTop = 0;
     return;
   }
@@ -17345,6 +17366,9 @@ function setCaPeriod(p) {
   hapticTap(7);
   _caPeriod = ['today', 'week', 'month', 'monthly_table', 'fy', 'all'].includes(p) ? p : 'today';
   renderCaAccountsDashboard();
+  v120SilkEnter(document.getElementById('caKpiGrid'));
+  const mr = document.getElementById('caMonthlyRegisterBox');
+  if (mr && mr.style.display !== 'none') v120SilkEnter(mr);
 }
 
 function populateCaPeriodSelectors(allEntries) {
@@ -20683,7 +20707,11 @@ function switchLegalCalcTab(key, forceOpen = false) {
   }
   _activeLegalCalcKey = key;
   ['ni138', 'upland', 'mact', 'maint144', 'family', 'general'].forEach(k => {
-    document.getElementById('calc-pane-' + k)?.classList.toggle('active', k === key);
+    const pn = document.getElementById('calc-pane-' + k);
+    if (pn) {
+      pn.classList.toggle('active', k === key);
+      if (k === key) v120SilkEnter(pn);
+    }
   });
   document.querySelectorAll('#legalCalcHubTabs .calc-hub-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-calc') === key));
   const hint = document.getElementById('calcHubClosedHint'); if (hint) hint.style.display = 'none';
@@ -21177,9 +21205,9 @@ function switchUpLandSub(mode) {
   const aEl = document.getElementById('upLandAreaPane');
   const pEl = document.getElementById('upLandPlotPane');
   const sEl = document.getElementById('upLandStampPane');
-  if (aEl) aEl.style.display = m === 'area' ? 'block' : 'none';
-  if (pEl) pEl.style.display = m === 'plot' ? 'block' : 'none';
-  if (sEl) sEl.style.display = m === 'stamp' ? 'block' : 'none';
+  if (aEl) { aEl.style.display = m === 'area' ? 'block' : 'none'; if (m === 'area') v120SilkEnter(aEl); }
+  if (pEl) { pEl.style.display = m === 'plot' ? 'block' : 'none'; if (m === 'plot') v120SilkEnter(pEl); }
+  if (sEl) { sEl.style.display = m === 'stamp' ? 'block' : 'none'; if (m === 'stamp') v120SilkEnter(sEl); }
   if (m === 'plot') renderPlotShapeInputs();
   if (m === 'stamp') onUpDeedTypeChange();
 }
@@ -27828,7 +27856,8 @@ function switchSettingsSubTab(tab) {
   const btnMap = { profile: 'setTabProfileBtn', backup: 'setTabBackupBtn', theme: 'setTabThemeBtn', team: 'setTabTeamBtn' };
   Object.entries(btnMap).forEach(([k, bId]) => {
     document.getElementById(bId)?.classList.toggle('active', k === t);
-    document.getElementById('setPane-' + k)?.classList.toggle('active', k === t);
+    const pn = document.getElementById('setPane-' + k);
+    if (pn) { pn.classList.toggle('active', k === t); if (k === t) v120SilkEnter(pn); }
   });
 }
 
@@ -27839,7 +27868,10 @@ function switchChamberToolsTab(tab) {
   Object.entries(map).forEach(([k, [bId, pId]]) => {
     document.getElementById(bId)?.classList.toggle('active', k === t);
     const pane = document.getElementById(pId);
-    if (pane) pane.style.display = (k === t) ? (k === 'mgmt' ? 'block' : 'grid') : 'none';
+    if (pane) {
+      pane.style.display = (k === t) ? (k === 'mgmt' ? 'block' : 'grid') : 'none';
+      if (k === t) v120SilkEnter(pane);
+    }
   });
 }
 
@@ -28566,7 +28598,11 @@ function switchHomeWorkspaceTab(pane) {
   const map = { cases: 'hwsTabCasesBtn', reminders: 'hwsTabRemBtn', tools: 'hwsTabToolsBtn', health: 'hwsTabHealthBtn' };
   Object.entries(map).forEach(([k, bId]) => {
     document.getElementById(bId)?.classList.toggle('active', k === p);
-    document.getElementById('homeWsPane-' + k)?.classList.toggle('active', k === p);
+    const pn = document.getElementById('homeWsPane-' + k);
+    if (pn) {
+      pn.classList.toggle('active', k === p);
+      if (k === p) v120SilkEnter(pn);
+    }
   });
   if (p === 'reminders' && typeof renderTopRemindersDesk === 'function') renderTopRemindersDesk();
 }
@@ -28579,7 +28615,8 @@ function switchFamilyCourtSubTab(sub) {
   const btnMap = { draft: 'fcSubDraftBtn', affidavit: 'fcSubAffBtn', guide: 'fcSubGuideBtn', checklist: 'fcSubCheckBtn' };
   Object.entries(btnMap).forEach(([k, bId]) => {
     document.getElementById(bId)?.classList.toggle('active', k === s);
-    document.getElementById('fcPane-' + k)?.classList.toggle('active', k === s);
+    const pn = document.getElementById('fcPane-' + k);
+    if (pn) { pn.classList.toggle('active', k === s); if (k === s) v120SilkEnter(pn); }
   });
   if (s === 'draft') renderFamilyCourtDraft();
   if (s === 'affidavit') renderStandaloneRajneshAffidavit();
