@@ -13974,3 +13974,187 @@ body.is-dark-theme .st-sess-pill.dur {
 body.is-dark-theme .st-case-mini-chip {
   color: #6EE7B7;
 }
+
+
+/* ============================================================================
+   v113.0 FORENSIC INTEREST VERDICT + STEP-BY-STEP JOURNEY TIMELINE UI
+   ============================================================================ */
+.st-flt-chip.st-flt-high:not(.active) {
+  border-color: #D97706;
+  color: #B45309;
+  background: rgba(245, 158, 11, 0.13);
+}
+.st-flt-chip.st-flt-acc:not(.active) {
+  border-color: #DC2626;
+  color: #B91C1C;
+  background: rgba(239, 68, 68, 0.12);
+}
+body.is-dark-theme .st-flt-chip.st-flt-high:not(.active) { color: #FDE68A; }
+body.is-dark-theme .st-flt-chip.st-flt-acc:not(.active)  { color: #FCA5A5; }
+
+.st-verdict-banner {
+  padding: 7px 9px;
+  border-radius: 10px;
+  margin-bottom: 7px;
+  font-size: 0.76rem;
+  border: 1.3px solid transparent;
+}
+.st-verdict-banner.v-high {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(245, 158, 11, 0.14));
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #065F46;
+}
+.st-verdict-banner.v-mid {
+  background: rgba(37, 99, 235, 0.12);
+  border-color: rgba(37, 99, 235, 0.36);
+  color: #1E40AF;
+}
+.st-verdict-banner.v-low {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.42);
+  color: #92400E;
+}
+.st-verdict-banner.v-acc {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(220, 38, 38, 0.46);
+  color: #991B1B;
+}
+body.is-dark-theme .st-verdict-banner.v-high { color: #6EE7B7; }
+body.is-dark-theme .st-verdict-banner.v-mid  { color: #93C5FD; }
+body.is-dark-theme .st-verdict-banner.v-low  { color: #FDE68A; }
+body.is-dark-theme .st-verdict-banner.v-acc  { color: #FCA5A5; }
+.st-verdict-reason {
+  font-size: 0.70rem;
+  font-weight: 700;
+  opacity: 0.90;
+  margin-top: 2px;
+}
+.st-score-pill {
+  padding: 2px 7px;
+  border-radius: 99px;
+  font-size: 0.67rem;
+  font-weight: 900;
+  background: rgba(15, 23, 42, 0.10);
+}
+body.is-dark-theme .st-score-pill {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.st-timeline-wrap {
+  margin-top: 6px;
+}
+.st-tl-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-left: 4px;
+  border-left: 2px dashed var(--border-strong);
+  margin-left: 8px;
+}
+.st-tl-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 5px 7px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  position: relative;
+}
+.st-tl-row.is-sys {
+  background: transparent;
+  border-style: dashed;
+  opacity: 0.86;
+}
+.st-tl-row.st-tl-extra {
+  display: none;
+}
+.st-timeline-wrap.tl-expanded .st-tl-row.st-tl-extra {
+  display: flex;
+}
+.st-tl-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--primary-grad);
+  color: #FFFFFF;
+  font-size: 0.66rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+.st-tl-row.is-sys .st-tl-num {
+  background: var(--muted);
+}
+.st-tl-body {
+  min-width: 0;
+  flex: 1;
+}
+.st-tl-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.st-tl-lbl {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--text-strong);
+}
+.st-tl-dur {
+  font-size: 0.68rem;
+  font-weight: 900;
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: rgba(14, 165, 233, 0.14);
+  color: #0369A1;
+}
+body.is-dark-theme .st-tl-dur { color: #7DD3FC; }
+.st-tl-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.st-tl-off {
+  color: var(--primary);
+  font-weight: 900;
+}
+.st-tl-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+.st-tl-act-chip {
+  font-size: 0.66rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 7px;
+  background: var(--card-solid, #FFFFFF);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+}
+body.is-dark-theme .st-tl-act-chip {
+  background: rgba(15, 23, 42, 0.68);
+}
+.st-tl-more-btn {
+  width: 100%;
+  margin-top: 5px;
+  padding: 5px 8px;
+  border-radius: 9px;
+  border: 1.2px dashed var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-family: inherit;
+  font-size: 0.71rem;
+  font-weight: 900;
+  cursor: pointer;
+}
