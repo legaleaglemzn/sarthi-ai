@@ -2523,7 +2523,7 @@ function isStandaloneMode() {
   return Boolean(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true);
 }
 
-const RUNNING_PORTAL_VERSION = 108;
+const RUNNING_PORTAL_VERSION = 112;
 let _cSwReloaded = false;
 async function checkForSilentAppUpdate(isResume = false) {
   if (_cSwReloaded || !navigator.onLine) return;
@@ -4651,7 +4651,7 @@ function downloadClientSlipPng() {
         const uStr = cloudParams.user ? `&u=${encodeURIComponent(cloudParams.user)}` : '';
         const cStr = cloudParams.channelId ? `&c=${encodeURIComponent(cloudParams.channelId)}` : '';
         const kStr = cloudParams.encKey ? `#k=${encodeURIComponent(cloudParams.encKey)}` : '';
-        history.replaceState({}, '', `client.html?v=108&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
+        history.replaceState({}, '', `client.html?v=112&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
       } catch (e) {}
       await fetchLiveCloudCase(false);
       connectRealTimePushStream();
@@ -4664,6 +4664,130 @@ function downloadClientSlipPng() {
 
   document.getElementById('cEmptyView').style.display = 'block';
 })();
+
+// ==================== 7. v112 DEEP CLIENT PORTAL SESSION & OPTION TRACKER ====================
+const _cliV112Sess = {
+  sessionId: 'cs' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
+  startedAt: new Date().toISOString(),
+  lastActiveAt: new Date().toISOString(),
+  durationSec: 0,
+  currentLabel: '📅 तारीख़ डैशबोर्ड',
+  lastTickMs: Date.now(),
+  lastInteractMs: Date.now(),
+  optionsMap: new Map([['📅 तारीख़ डैशबोर्ड', { label: '📅 तारीख़ डैशबोर्ड', sec: 0, count: 1 }]]),
+  dirty: true,
+  lastFlushMs: 0
+};
+const CLI_TAB_LABELS_V112 = {
+  dashboard: '📅 तारीख़ डैशबोर्ड',
+  progress: '📊 केस प्रगति व इतिहास',
+  fees: '💰 फीस व UPI QR',
+  card: '🪪 चैंबर 6D कार्ड व संपर्क'
+};
+function trackCliV112Option(label) {
+  try {
+    const clean = String(label || '').trim();
+    if (!clean) return;
+    _cliV112Sess.lastInteractMs = Date.now();
+    _cliV112Sess.lastActiveAt = new Date().toISOString();
+    _cliV112Sess.currentLabel = clean;
+    if (_cliV112Sess.optionsMap.has(clean)) {
+      _cliV112Sess.optionsMap.get(clean).count += 1;
+    } else {
+      _cliV112Sess.optionsMap.set(clean, { label: clean, sec: 0, count: 1 });
+    }
+    _cliV112Sess.dirty = true;
+  } catch (e) {}
+}
+function tickCliV112Clock() {
+  try {
+    const now = Date.now();
+    if (document.hidden) { _cliV112Sess.lastTickMs = now; return; }
+    const dt = Math.round((now - _cliV112Sess.lastTickMs) / 1000);
+    _cliV112Sess.lastTickMs = now;
+    if (dt > 0 && dt <= 15 && (now - _cliV112Sess.lastInteractMs) < 120000) {
+      _cliV112Sess.durationSec += dt;
+      _cliV112Sess.lastActiveAt = new Date().toISOString();
+      const cur = _cliV112Sess.currentLabel || '📅 तारीख़ डैशबोर्ड';
+      if (!_cliV112Sess.optionsMap.has(cur)) _cliV112Sess.optionsMap.set(cur, { label: cur, sec: dt, count: 1 });
+      else _cliV112Sess.optionsMap.get(cur).sec += dt;
+      _cliV112Sess.dirty = true;
+    }
+  } catch (e) {}
+}
+async function flushCliV112Session(isUrgent = false) {
+  try {
+    const selfInfo = detectAdvocateSelfViewer();
+    if (selfInfo.isSelf) return;
+    if (!isUrgent && !_cliV112Sess.dirty) return;
+    const now = Date.now();
+    if (!isUrgent && (now - _cliV112Sess.lastFlushMs < 25000)) return;
+    if (_cliV112Sess.durationSec < 2 && _cliV112Sess.optionsMap.size <= 1) return;
+    const c = getActiveCase();
+    if (!c) return;
+    const creds = await getCaseCryptoCredentials(c);
+    if (!creds.channelId || !creds.encKey) return;
+    _cliV112Sess.lastFlushMs = now;
+    _cliV112Sess.dirty = false;
+    const payload = {
+      id: 'csess_' + String(c.caseId || '0') + '_' + _cliV112Sess.sessionId,
+      type: 'portal_session_detail',
+      sessionId: _cliV112Sess.sessionId,
+      caseId: String(c.caseId || c.token || '0'),
+      caseTitle: c.title || '',
+      party: getSavedPartyName(c) || c.person || 'Client',
+      isAdvocateSelf: false,
+      viewerRole: 'client',
+      mode: isStandaloneMode() ? 'Installed App' : 'Sent Link (Browser)',
+      device: isStandaloneMode() ? 'Installed App (PWA)' : 'Mobile Browser Link',
+      startedAt: _cliV112Sess.startedAt,
+      lastActiveAt: _cliV112Sess.lastActiveAt,
+      durationSec: _cliV112Sess.durationSec,
+      options: [..._cliV112Sess.optionsMap.values()].slice(0, 20),
+      at: _cliV112Sess.lastActiveAt
+    };
+    const cipher = await e2eEncryptObj(payload, creds.encKey);
+    fetch(`${RELAY_BASE}/${encodeURIComponent(creds.channelId + '_a')}`, { method: 'POST', body: cipher, keepalive: true }).catch(() => {});
+  } catch (e) {}
+}
+(function initCliV112Hooks() {
+  const touch = () => { _cliV112Sess.lastInteractMs = Date.now(); };
+  ['pointerdown', 'keydown', 'scroll'].forEach(ev => window.addEventListener(ev, touch, { passive: true }));
+  const _oTab = switchClientTab;
+  switchClientTab = function(tk) { const r = _oTab.apply(this, arguments); trackCliV112Option(CLI_TAB_LABELS_V112[tk] || tk); return r; };
+  const _oSlip = openHearingSlip;
+  openHearingSlip = function() { const r = _oSlip.apply(this, arguments); trackCliV112Option('🎫 पेशी पर्ची खोली'); return r; };
+  const _oRcpt = openOfficialFeeReceipt;
+  openOfficialFeeReceipt = function() { const r = _oRcpt.apply(this, arguments); trackCliV112Option('📄 PDF फीस रसीद देखी'); return r; };
+  const _oSpk = speakCaseBriefHindi;
+  speakCaseBriefHindi = function() { const r = _oSpk.apply(this, arguments); trackCliV112Option('🔊 केस विवरण सुना (Audio)'); return r; };
+  const _oCal = addHearingToClientCalendar;
+  addHearingToClientCalendar = function() { const r = _oCal.apply(this, arguments); trackCliV112Option('📅 कैलेंडर रिमाइंडर'); return r; };
+  const _oMap = openCourtMaps;
+  openCourtMaps = function() { const r = _oMap.apply(this, arguments); trackCliV112Option('🗺️ कोर्ट रास्ता (Maps)'); return r; };
+  const _oOff = openOfficeMaps;
+  openOfficeMaps = function() { const r = _oOff.apply(this, arguments); trackCliV112Option('📍 चैंबर लोकेशन'); return r; };
+  const _oEc = openECourtsCheck;
+  openECourtsCheck = function() { const r = _oEc.apply(this, arguments); trackCliV112Option('🌐 eCourts जाँचा'); return r; };
+  const _oSh = shareHearingToFamilyWA;
+  shareHearingToFamilyWA = function() { const r = _oSh.apply(this, arguments); trackCliV112Option('📤 परिवार को तारीख़ शेयर'); return r; };
+  const _oLang = toggleClientLang;
+  toggleClientLang = function() { const r = _oLang.apply(this, arguments); trackCliV112Option('🌐 भाषा बदली'); return r; };
+  document.addEventListener('click', (ev) => {
+    const a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+    if (!a) return;
+    const h = a.getAttribute('href') || '';
+    if (h.startsWith('tel:')) trackCliV112Option('📞 अधिवक्ता को कॉल');
+    else if (h.includes('wa.me/')) trackCliV112Option('💬 WhatsApp खोला');
+    else if (h.startsWith('upi://')) trackCliV112Option('💳 UPI पेमेंट खोला');
+    else if (a.classList.contains('firm-web-card')) trackCliV112Option('🌐 आधिकारिक वेबसाइट खोली');
+  }, true);
+  setInterval(tickCliV112Clock, 5000);
+  setInterval(() => { flushCliV112Session(false); }, 30000);
+  document.addEventListener('visibilitychange', () => { tickCliV112Clock(); if (document.hidden) flushCliV112Session(true); });
+  window.addEventListener('pagehide', () => { tickCliV112Clock(); flushCliV112Session(true); });
+})();
+
 </script>
 </body>
 </html>

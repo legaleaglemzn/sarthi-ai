@@ -1891,7 +1891,7 @@ function confirmExitApp() {
 }
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 108;
+const RUNNING_APP_VERSION = 112;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -3414,7 +3414,7 @@ async function rebuildClientShareLink() {
     const selIds = getSelectedPortfolioCaseIds(t);
     if (pf && pf.gistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=108&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      url = `${base}client.html?v=112&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portal (${selIds.length} मुकदमे एक जगह):</b> क्लाइंट को एक ही लिंक में अपने सभी <b>${selIds.length} चुने हुए मुकदमे</b> (तारीख, धारा, थाना, अपराध सं. व फीस सहित) लाइव दिखेंगे।</div>`;
     } else {
       const items = [];
@@ -3431,7 +3431,7 @@ async function rebuildClientShareLink() {
     const pCnt = getCasePartiesList(t).length;
     if (t.clientGistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=108&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      url = `${base}client.html?v=112&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>`;
     } else {
       const payload = await buildClientCaseItem(t);
@@ -3574,7 +3574,7 @@ function renderPortfolioManagerList() {
     const validCases = pf.caseIds.map(id => tasks.find(x => x.id === Number(id))).filter(Boolean);
     if (!validCases.length) return '';
     const firstId = validCases[0].id;
-    const liveUrl = pf.gistId ? `${base}client.html?v=108&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
+    const liveUrl = pf.gistId ? `${base}client.html?v=112&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
     return `<div class="item-card today" style="padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
         <b>${escapeHtml(pf.label || validCases[0].person || validCases[0].title)}</b>
@@ -3824,6 +3824,29 @@ async function ingestDecryptedInboxEvent(t, data) {
         recordPermanentAudit('client', data.party || t.person || 'Client', 'case:' + t.id, 'portal', `क्लाइंट पोर्टल देखा (${viaLbl})`, t.id, t.title, evId, data.at);
       }
     }
+  } else if (data.type === 'portal_session_detail' && data.at) {
+    const evId = data.id || ('csess_' + t.id + '_' + String(data.sessionId || data.at));
+    if (deletedStatsIds.has(evId)) return false;
+    if (data.isAdvocateSelf || data.viewerRole === 'principal') return false;
+    const durSec = Math.max(0, Number(data.durationSec || 0));
+    const opts = Array.isArray(data.options) ? data.options : [];
+    const viaLbl = data.mode === 'Installed App' ? 'डाउनलोडेड ऐप से' : 'लिंक से';
+    const durStr = typeof fmtStatsDurationHi === 'function' ? fmtStatsDurationHi(durSec) : (durSec + ' से.');
+    const optCount = opts.length;
+    const sumTxt = `📱 क्लाइंट पोर्टल सेशन (${viaLbl}) • ${durStr} रुके${optCount ? ' • ' + optCount + ' ऑप्शन्स खोले' : ''}`;
+    const metaObj = {
+      isSession: true,
+      sessionId: String(data.sessionId || evId),
+      durationSec: durSec,
+      startedAt: data.startedAt || data.at,
+      lastActiveAt: data.lastActiveAt || data.at,
+      mode: data.mode || 'Browser',
+      device: data.device || 'Mobile',
+      options: opts.slice(0, 24),
+      casesViewed: [t.title].filter(Boolean)
+    };
+    recordPermanentAudit('client', data.party || t.person || 'Client', 'case:' + t.id, 'portal', sumTxt, t.id, t.title, evId, data.lastActiveAt || data.at, false, metaObj);
+    changed = true;
   } else if (data.type === 'attendance_rsvp' && data.at) {
     const evId = data.id || ('rsvp_' + data.at);
     if (!t.attendanceRsvp || t.attendanceRsvp.id !== evId) {
@@ -4500,8 +4523,11 @@ function switchHomeSubView(mode, fromBack = false) {
   document.getElementById('homeModeDashBtn')?.classList.toggle('active', homeSubView === 'dashboard');
   document.getElementById('homeModeStatsBtn')?.classList.toggle('active', homeSubView === 'stats');
   if (homeSubView === 'stats') {
+    if (typeof onEnterHomeStatsView === 'function') onEnterHomeStatsView();
     renderHomeStatsTab();
     Promise.allSettled([pollAllClientInboxes(), pollAllAssociateActions()]).then(() => renderHomeStatsTab());
+  } else {
+    if (typeof onLeaveHomeStatsView === 'function') onLeaveHomeStatsView();
   }
 }
 
@@ -4544,11 +4570,36 @@ function mergePermanentAuditLogs(incomingList) {
   }
 }
 
-function recordPermanentAudit(actorRole, actorName, actorId, category, summary, caseId = null, caseTitle = '', customId = null, customAt = null, blocked = false) {
+function recordPermanentAudit(actorRole, actorName, actorId, category, summary, caseId = null, caseTitle = '', customId = null, customAt = null, blocked = false, metaObj = null) {
   if (!summary) return;
   permanentAuditLog = Array.isArray(permanentAuditLog) ? permanentAuditLog : [];
   const evId = customId || ('pa_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6));
-  if (permanentAuditLog.some(x => x.id === evId)) return;
+  const existIdx = permanentAuditLog.findIndex(x => x && x.id === evId);
+  if (existIdx !== -1) {
+    // v112 IN-PLACE SESSION UPDATE: When live session duration/options grow for the same sessionId, update seamlessly!
+    if (metaObj && typeof metaObj === 'object' && metaObj.isSession) {
+      const prev = permanentAuditLog[existIdx];
+      const prevDur = Number((prev.meta && prev.meta.durationSec) || 0);
+      const newDur = Number(metaObj.durationSec || 0);
+      const prevOpts = Array.isArray(prev.meta && prev.meta.options) ? prev.meta.options.length : 0;
+      const newOpts = Array.isArray(metaObj.options) ? metaObj.options.length : 0;
+      if (newDur >= prevDur || newOpts >= prevOpts) {
+        permanentAuditLog[existIdx] = {
+          ...prev,
+          summary: String(summary).trim(),
+          caseTitle: String(caseTitle || prev.caseTitle || '').trim(),
+          at: customAt || new Date().toISOString(),
+          meta: { ...(prev.meta || {}), ...metaObj }
+        };
+        permanentAuditLog.sort((a, b) => (b.at || '').localeCompare(a.at || ''));
+        storeSet('asr_v28_perm_audit', permanentAuditLog);
+        dbPut('reminders_sync', { key: 'perm_audit_log', value: permanentAuditLog }).catch(() => {});
+        if (typeof updateHomeStatsUnreadDot === 'function') updateHomeStatsUnreadDot();
+        if (homeSubView === 'stats') renderHomeStatsTab();
+      }
+    }
+    return;
+  }
   const rec = {
     id: evId,
     actorRole: actorRole || 'principal',
@@ -4561,10 +4612,12 @@ function recordPermanentAudit(actorRole, actorName, actorId, category, summary, 
     at: customAt || new Date().toISOString(),
     blocked: Boolean(blocked)
   };
+  if (metaObj && typeof metaObj === 'object') rec.meta = metaObj;
   permanentAuditLog.unshift(rec);
   // PERMANENT RETENTION: Never delete or truncate! Mirror in BOTH localStorage + IndexedDB!
   storeSet('asr_v28_perm_audit', permanentAuditLog);
   dbPut('reminders_sync', { key: 'perm_audit_log', value: permanentAuditLog }).catch(() => {});
+  if (typeof updateHomeStatsUnreadDot === 'function') updateHomeStatsUnreadDot();
   if (homeSubView === 'stats') renderHomeStatsTab();
 }
 
@@ -4751,55 +4804,253 @@ function bindStatsSwipeAndLongPress(containerEl) {
   }, true);
 }
 
+// ============================================================================
+// v112.0 ULTRA-RICH DEEP STATISTICS ENGINE:
+//  1) ZERO-DUPLICATE DEDUPER (fixes legacy duplicate rows like 10:52:27 AM x2)
+//  2) UNREAD "NEW SINCE LAST CHECK" SPOTLIGHT BOX + PER-TAB UNREAD BADGES
+//  3) DATE-WISE DISTINCT JEWEL COLOR BANDS (Today/Yesterday/6 Unique Date Colors)
+//  4) FULL SESSION DURATION + EVERY OPENED OPTION CHIPS + VIEWED CASES TIMELINE
+// ============================================================================
+const ASR_STATS_SEEN_KEY = 'asr_v112_stats_seen_map';
+let statsQuickFilter = 'all';
+let _statsSessionBaseline = null;
+let _statsOpenedAtMs = 0;
+
+function loadStatsSeenMap() {
+  try {
+    const raw = localStorage.getItem(ASR_STATS_SEEN_KEY);
+    if (raw) {
+      const obj = JSON.parse(raw);
+      if (obj && typeof obj === 'object') return obj;
+    }
+  } catch (e) {}
+  // First-time default: 24 hours ago so today's fresh items immediately glow in the NEW zone while older dates stay archived!
+  const defIso = new Date(Date.now() - 86400000).toISOString();
+  return { principal: defIso, associate: defIso, independent: defIso, client: defIso, global: defIso, initialized: false };
+}
+
+function saveStatsSeenMap(mp) {
+  try { localStorage.setItem(ASR_STATS_SEEN_KEY, JSON.stringify(mp)); } catch (e) {}
+}
+
+function getEffectiveSeenBaseline(roleType) {
+  const src = _statsSessionBaseline || loadStatsSeenMap();
+  return String(src[roleType] || src.global || '');
+}
+
+function isStatEventNew(ev, roleType) {
+  if (!ev || !ev.at) return false;
+  const base = getEffectiveSeenBaseline(roleType || ev.actorRole || 'principal');
+  if (!base) return true;
+  return String(ev.at) > base;
+}
+
+function onEnterHomeStatsView() {
+  if (!_statsSessionBaseline) {
+    _statsSessionBaseline = { ...loadStatsSeenMap() };
+  }
+  _statsOpenedAtMs = Date.now();
+}
+
+function onLeaveHomeStatsView() {
+  // Auto-mark seen only if Principal stayed on Statistics for >= 3 seconds (so accidental tap doesn't clear NEW!)
+  if (_statsOpenedAtMs && (Date.now() - _statsOpenedAtMs >= 3000)) {
+    const nowIso = new Date().toISOString();
+    const mp = loadStatsSeenMap();
+    mp[mobileStatsCol || 'principal'] = nowIso;
+    mp.global = nowIso;
+    mp.initialized = true;
+    saveStatsSeenMap(mp);
+  }
+  _statsSessionBaseline = null;
+  _statsOpenedAtMs = 0;
+  updateHomeStatsUnreadDot();
+}
+
+function markAllStatsSeenNow(onlyRole = '') {
+  hapticTap(10);
+  const nowIso = new Date().toISOString();
+  const mp = loadStatsSeenMap();
+  if (onlyRole) {
+    mp[onlyRole] = nowIso;
+  } else {
+    mp.principal = nowIso;
+    mp.associate = nowIso;
+    mp.independent = nowIso;
+    mp.client = nowIso;
+    mp.global = nowIso;
+  }
+  mp.initialized = true;
+  saveStatsSeenMap(mp);
+  _statsSessionBaseline = { ...mp };
+  renderHomeStatsTab();
+  updateHomeStatsUnreadDot();
+  showToast(onlyRole ? '✔ इस सेक्शन की सभी नई स्टैटिस्टिक्स देखी हुई मार्क हो गईं!' : '✔ सभी नई स्टैटिस्टिक्स देखी हुई मार्क हो गईं! अब केवल अगली नई गतिविधियाँ ऊपर दिखेंगी।');
+}
+
+function setStatsQuickFilter(mode, btn) {
+  hapticTap(7);
+  statsQuickFilter = ['all', 'new', 'sessions', 'today'].includes(mode) ? mode : 'all';
+  document.querySelectorAll('#statsV112FilterChips .st-flt-chip').forEach(b => b.classList.toggle('active', b.getAttribute('data-stf') === statsQuickFilter));
+  renderHomeStatsTab();
+}
+
+function fmtStatsDurationHi(sec) {
+  const s = Math.max(0, Math.round(Number(sec || 0)));
+  if (s < 5) return 'कुछ सेकंड';
+  if (s < 60) return `${s} सेकंड`;
+  const hrs = Math.floor(s / 3600);
+  const mins = Math.floor((s % 3600) / 60);
+  const remS = s % 60;
+  if (hrs > 0) return `${hrs} घंटे ${mins} मि.`;
+  return remS > 0 ? `${mins} मि. ${remS} से.` : `${mins} मिनट`;
+}
+
+function fmtStatsTimeOnly(iso) {
+  if (!iso) return '';
+  try {
+    const d = new Date(iso);
+    const h = d.getHours(), m = String(d.getMinutes()).padStart(2, '0');
+    return `${h % 12 || 12}:${m} ${h >= 12 ? 'PM' : 'AM'}`;
+  } catch (e) { return ''; }
+}
+
+function getLocalIsoDateFromStamp(iso) {
+  if (!iso) return '0000-00-00';
+  try {
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso).slice(0, 10);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  } catch (e) { return String(iso).slice(0, 10); }
+}
+
+const STATS_DATE_PALETTE = [
+  { key: 'amber',  accent: '#D97706', bgLight: 'rgba(254, 243, 199, 0.78)', bgDark: 'rgba(217, 119, 6, 0.16)',  border: 'rgba(217, 119, 6, 0.42)',  textLight: '#92400E', textDark: '#FDE68A' },
+  { key: 'violet', accent: '#7C3AED', bgLight: 'rgba(237, 233, 254, 0.78)', bgDark: 'rgba(124, 58, 237, 0.18)', border: 'rgba(124, 58, 237, 0.42)', textLight: '#5B21B6', textDark: '#DDD6FE' },
+  { key: 'rose',   accent: '#DB2777', bgLight: 'rgba(252, 231, 243, 0.78)', bgDark: 'rgba(219, 39, 119, 0.17)', border: 'rgba(219, 39, 119, 0.42)', textLight: '#9D174D', textDark: '#FBCFE8' },
+  { key: 'teal',   accent: '#0D9488', bgLight: 'rgba(204, 251, 241, 0.78)', bgDark: 'rgba(13, 148, 136, 0.18)', border: 'rgba(13, 148, 136, 0.42)', textLight: '#115E59', textDark: '#99F6E4' },
+  { key: 'indigo', accent: '#4F46E5', bgLight: 'rgba(224, 231, 255, 0.78)', bgDark: 'rgba(79, 70, 229, 0.18)',  border: 'rgba(79, 70, 229, 0.42)',  textLight: '#3730A3', textDark: '#C7D2FE' },
+  { key: 'coral',  accent: '#C2410C', bgLight: 'rgba(255, 237, 213, 0.78)', bgDark: 'rgba(194, 65, 12, 0.18)',  border: 'rgba(194, 65, 12, 0.42)',  textLight: '#9A3412', textDark: '#FED7AA' }
+];
+
+function getStatsDateTheme(dateIso) {
+  const t0 = todayStr(0);
+  const t1 = todayStr(-1);
+  if (dateIso === t0) {
+    return { key: 'today', labelPrefix: '🟢 आज • ', accent: '#059669', bgLight: 'rgba(209, 250, 229, 0.84)', bgDark: 'rgba(5, 150, 105, 0.20)', border: 'rgba(5, 150, 105, 0.46)', textLight: '#065F46', textDark: '#6EE7B7' };
+  }
+  if (dateIso === t1) {
+    return { key: 'yesterday', labelPrefix: '🔵 कल • ', accent: '#2563EB', bgLight: 'rgba(219, 234, 254, 0.84)', bgDark: 'rgba(37, 99, 235, 0.20)', border: 'rgba(37, 99, 235, 0.46)', textLight: '#1E40AF', textDark: '#93C5FD' };
+  }
+  let h = 0;
+  for (let i = 0; i < dateIso.length; i++) h = ((h * 31) + dateIso.charCodeAt(i)) % 997;
+  const p = STATS_DATE_PALETTE[Math.abs(h) % STATS_DATE_PALETTE.length];
+  return { ...p, labelPrefix: '📅 ' };
+}
+
+function fmtStatsDateHeading(dateIso) {
+  try {
+    const [y, m, d] = dateIso.split('-').map(Number);
+    const dt = new Date(y, m - 1, d);
+    return `${d} ${EN_MONTHS[dt.getMonth()]} ${y} (${HI_DAYS_APP[dt.getDay()]})`;
+  } catch (e) { return dateIso; }
+}
+
 function getAllUnifiedPermanentEvents() {
   const byId = new Map();
+  const bySig = new Map();
   const indepIdSet = new Set((associates || []).filter(a => a && a.mode === 'independent').map(a => a.id));
 
+  const tryAdd = (ev) => {
+    if (!ev || !ev.id || deletedStatsIds.has(ev.id)) return;
+    const rawCore = String(ev.id).replace(/^(?:aact_|atel_|iaud_|ablk_|adv_vw_)/, '');
+    if (deletedStatsIds.has(rawCore)) return;
+
+    // Cross-ID check (prevents heartbeat/telemetry from showing twice under `ahb_...` and `aact_ahb_...`)
+    const existingIdKey = [ev.id, rawCore, 'aact_' + rawCore, 'atel_' + rawCore, 'iaud_' + rawCore, 'ablk_' + rawCore].find(k => byId.has(k));
+    if (existingIdKey) {
+      const prev = byId.get(existingIdKey);
+      // Keep whichever version has richer session metadata!
+      if (ev.meta && !prev.meta) byId.set(existingIdKey, { ...prev, ...ev, id: prev.id });
+      return;
+    }
+
+    // Semantic exact-second dedupe (eliminates legacy duplicate rows already saved in localStorage!)
+    const secStamp = String(ev.at || '').slice(0, 19);
+    const sig = `${ev.actorRole || ''}|${ev.actorId || ev.actorName || ''}|${String(ev.summary || '').trim()}|${secStamp}`;
+    if (bySig.has(sig)) {
+      const prevId = bySig.get(sig);
+      const prev = byId.get(prevId);
+      if (prev && ev.meta && !prev.meta) byId.set(prevId, { ...prev, ...ev, id: prev.id });
+      return;
+    }
+    byId.set(ev.id, ev);
+    bySig.set(sig, ev.id);
+  };
+
   for (const ev of (permanentAuditLog || [])) {
-    if (ev && ev.id && !deletedStatsIds.has(ev.id)) {
+    if (ev && ev.id) {
       let role = ev.actorRole || 'principal';
       if (role === 'associate' && indepIdSet.has(ev.actorId)) role = 'independent';
-      byId.set(ev.id, { ...ev, actorRole: role });
+      tryAdd({ ...ev, actorRole: role });
     }
   }
   for (const c of tasks.filter(t => t.type === 'court')) {
     const st = c.clientStats || { installs: [], views: [] };
     (st.installs || []).forEach(ev => {
       const id = ev.id || ('inst_' + c.id + '_' + ev.at);
-      if (!byId.has(id) && !deletedStatsIds.has(id)) {
-        byId.set(id, {
-          id, actorRole: 'client', actorName: ev.party || c.person || 'Client', actorId: 'case:' + c.id,
-          category: 'portal', summary: `मोबाइल में क्लाइंट ऐप इंस्टॉल किया (${ev.device || 'PWA'})`,
-          caseId: c.id, caseTitle: c.title, at: ev.at, blocked: false
-        });
-      }
+      tryAdd({
+        id, actorRole: 'client', actorName: ev.party || c.person || 'Client', actorId: 'case:' + c.id,
+        category: 'portal', summary: `मोबाइल में क्लाइंट ऐप इंस्टॉल किया (${ev.device || 'PWA'})`,
+        caseId: c.id, caseTitle: c.title, at: ev.at, blocked: false
+      });
     });
     (st.views || []).forEach(ev => {
       const id = ev.id || ('vw_' + c.id + '_' + ev.at);
-      if (!byId.has(id) && !deletedStatsIds.has(id)) {
-        byId.set(id, {
-          id, actorRole: 'client', actorName: ev.party || c.person || 'Client', actorId: 'case:' + c.id,
-          category: 'portal', summary: `क्लाइंट पोर्टल देखा (${ev.mode === 'Installed App' ? 'डाउनलोडेड ऐप से' : 'भेजे गए लिंक से'})`,
-          caseId: c.id, caseTitle: c.title, at: ev.at, blocked: false
-        });
-      }
+      tryAdd({
+        id, actorRole: 'client', actorName: ev.party || c.person || 'Client', actorId: 'case:' + c.id,
+        category: 'portal', summary: `क्लाइंट पोर्टल देखा (${ev.mode === 'Installed App' ? 'डाउनलोडेड ऐप से' : 'भेजे गए लिंक से'})`,
+        caseId: c.id, caseTitle: c.title, at: ev.at, blocked: false
+      });
     });
   }
   for (const a of (associates || [])) {
     const aRole = (a && a.mode === 'independent') ? 'independent' : 'associate';
     (a.activityLog || []).forEach(lg => {
-      const id = (aRole === 'independent' ? 'iaud_' : 'aact_') + (lg.id || (a.id + '_' + lg.at));
-      if (!byId.has(id) && !byId.has('ablk_' + lg.id) && !byId.has('aact_' + lg.id) && !deletedStatsIds.has(id)) {
-        byId.set(id, {
-          id, actorRole: aRole, actorName: a.name, actorId: a.id,
-          category: lg.blocked ? 'admin' : (lg.category || inferAuditCategory(lg.actionType)),
-          summary: lg.summary || lg.actionType || 'Action',
-          caseId: null, caseTitle: lg.caseTitle || '', at: lg.at, blocked: Boolean(lg.blocked)
-        });
-      }
+      const rawId = lg.id || (a.id + '_' + lg.at);
+      const id = /^(?:asess_|isess_|ahb_|iaud_|aact_|atel_)/.test(String(rawId))
+        ? String(rawId)
+        : ((aRole === 'independent' ? 'iaud_' : 'aact_') + rawId);
+      tryAdd({
+        id, actorRole: aRole, actorName: a.name, actorId: a.id,
+        category: lg.blocked ? 'admin' : (lg.category || inferAuditCategory(lg.actionType)),
+        summary: lg.summary || lg.actionType || 'Action',
+        caseId: null, caseTitle: lg.caseTitle || '', at: lg.at, blocked: Boolean(lg.blocked),
+        meta: lg.meta || null
+      });
     });
   }
   return [...byId.values()].sort((a, b) => (b.at || '').localeCompare(a.at || ''));
+}
+
+function updateHomeStatsUnreadDot() {
+  try {
+    const dot = document.getElementById('homeStatsUnreadDot');
+    if (!dot || isSharedAssociateMode()) return;
+    const isIndep = isIndependentChamber();
+    const all = getAllUnifiedPermanentEvents();
+    const unread = all.filter(ev => {
+      if (isIndep && ev.actorRole === 'independent') return false;
+      if (ev.actorRole === 'principal') return false; // highlight external activity (associate/independent/client) on Home button!
+      return isStatEventNew(ev, ev.actorRole);
+    }).length;
+    if (unread > 0) {
+      dot.textContent = `+${unread > 99 ? '99' : unread} नई`;
+      dot.style.display = 'inline-flex';
+    } else {
+      dot.style.display = 'none';
+    }
+  } catch (e) {}
 }
 
 function setMobileStatsCol(col) {
@@ -4822,7 +5073,8 @@ function getFilteredPermanentStatsEvents() {
   const qToks = q ? q.split(/\s+/).filter(Boolean) : [];
   if (!qToks.length) return allEvents;
   return allEvents.filter(ev => {
-    const hay = `${ev.actorName || ''} ${ev.actorRole || ''} ${ev.summary || ''} ${ev.caseTitle || ''} ${fmtStatsDateTimeExact(ev.at)}`.toLowerCase();
+    const optStr = (ev.meta && Array.isArray(ev.meta.options)) ? ev.meta.options.map(o => o.label || o).join(' ') : '';
+    const hay = `${ev.actorName || ''} ${ev.actorRole || ''} ${ev.summary || ''} ${ev.caseTitle || ''} ${optStr} ${fmtStatsDateTimeExact(ev.at)}`.toLowerCase();
     return qToks.every(tk => hay.includes(tk));
   });
 }
@@ -4832,19 +5084,22 @@ function exportPermanentStatsCSV() {
   const evs = getFilteredPermanentStatsEvents();
   if (!evs.length) { showToast('डाउनलोड करने के लिए कोई रिकॉर्ड नहीं है।'); return; }
   const escCsv = (v) => '"' + String(v || '').replace(/"/g, '""') + '"';
-  const rows = [['Date_Time', 'Section', 'Actor_Name', 'Case_Title', 'Action_Summary', 'Status'].join(',')];
+  const rows = [['Date_Time', 'Section', 'Actor_Name', 'Case_Title', 'Duration_Sec', 'Opened_Options', 'Action_Summary', 'Status'].join(',')];
   evs.forEach(e => {
     const roleLbl = e.actorRole === 'principal' ? 'प्रमुख अधिवक्ता'
       : (e.actorRole === 'independent' ? 'स्वतंत्र अधिवक्ता'
         : (e.actorRole === 'associate' ? 'सहयोगी अधिवक्ता' : 'सभी क्लाइंट्स'));
-    rows.push([escCsv(fmtStatsDateTimeExact(e.at)), escCsv(roleLbl), escCsv(e.actorName), escCsv(e.caseTitle), escCsv(e.summary), escCsv(e.blocked ? 'BLOCKED' : 'RECORDED')].join(','));
+    const dur = (e.meta && e.meta.durationSec) ? Number(e.meta.durationSec) : 0;
+    const opts = (e.meta && Array.isArray(e.meta.options)) ? e.meta.options.map(o => o.label ? `${o.label}${o.sec ? ' (' + o.sec + 's)' : ''}` : String(o)).join(' → ') : '';
+    rows.push([escCsv(fmtStatsDateTimeExact(e.at)), escCsv(roleLbl), escCsv(e.actorName), escCsv(e.caseTitle), escCsv(dur), escCsv(opts), escCsv(e.summary), escCsv(e.blocked ? 'BLOCKED' : 'RECORDED')].join(','));
   });
   const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `ASR_Statistics_${todayStr(0)}.csv`; a.click();
-  showToast(`✔ ${evs.length} Statistics रिकॉर्ड CSV में डाउनलोड हो गए!`);
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `ASR_Deep_Statistics_${todayStr(0)}.csv`; a.click();
+  showToast(`✔ ${evs.length} विस्तृत Statistics रिकॉर्ड CSV में डाउनलोड हो गए!`);
 }
 
-function getStatsActionVerbTag(summary) {
+function getStatsActionVerbTag(summary, meta) {
+  if (meta && meta.isSession) return `<span class="stats-act-tag sess">⏱️ ${fmtStatsDurationHi(meta.durationSec || 0)}</span>`;
   const s = String(summary || '');
   if (/हटाया|डिलीट|Trash|बंद|समाप्त/i.test(s)) return `<span class="stats-act-tag del">🗑 हटाया</span>`;
   if (/एडिट|बदला|बदली|अपडेट|तारीख|डिस्पोज़|Restore/i.test(s)) return `<span class="stats-act-tag edit">✏️ अपडेट</span>`;
@@ -4854,41 +5109,158 @@ function getStatsActionVerbTag(summary) {
   return '';
 }
 
+function buildRichStatsCardHtml(ev, roleType, dateTheme, isNewCard) {
+  const canJumpCase = Boolean(ev.caseId && roleType !== 'independent');
+  const actorPrefix = roleType === 'independent' ? '🏛️ ' : (roleType === 'associate' ? '🤝 ' : (roleType === 'client' ? '📱 ' : '👨‍⚖️ '));
+  const verbBadge = getStatsActionVerbTag(ev.summary, ev.meta);
+  const caseChip = ev.caseTitle ? `<span class="stats-case-chip">📁 ${escapeHtml(ev.caseTitle)}</span>` : '';
+  const whoLine = roleType === 'principal'
+    ? `<b style="color:var(--primary);">${actorPrefix}${escapeHtml(ev.actorName)}</b>`
+    : `<b>${actorPrefix}${escapeHtml(ev.actorName)}</b>`;
+  const isSel = selectedStatsIds.has(ev.id);
+  const safeIdAttr = escapeHtml(ev.id).replace(/'/g, '');
+  const isDark = document.body.classList.contains('is-dark-theme');
+
+  // Rich Session Details (Exact Time Spent + Every Opened Option Chip + Viewed Cases!)
+  let detailHtml = '';
+  if (ev.meta && typeof ev.meta === 'object') {
+    const m = ev.meta;
+    const opts = Array.isArray(m.options) ? m.options : [];
+    const casesV = Array.isArray(m.casesViewed) ? m.casesViewed.filter(Boolean) : [];
+    const durTxt = fmtStatsDurationHi(m.durationSec || 0);
+    const spanTxt = (m.startedAt && m.lastActiveAt && m.startedAt !== m.lastActiveAt)
+      ? `${fmtStatsTimeOnly(m.startedAt)} → ${fmtStatsTimeOnly(m.lastActiveAt)}`
+      : fmtStatsTimeOnly(ev.at);
+
+    const optChipsHtml = opts.length
+      ? `<div class="st-opt-block">
+          <div class="st-opt-lbl">🧭 खोले गए ऑप्शन्स / स्क्रीन (${opts.length}):</div>
+          <div class="st-opt-chips">${opts.map(o => {
+            const lbl = typeof o === 'string' ? o : (o.label || 'Option');
+            const sec = (typeof o === 'object' && o.sec) ? Number(o.sec) : 0;
+            const cnt = (typeof o === 'object' && o.count && o.count > 1) ? ` ×${o.count}` : '';
+            const secTag = sec >= 5 ? ` · ${fmtStatsDurationHi(sec)}` : '';
+            return `<span class="st-opt-chip">${escapeHtml(lbl)}${escapeHtml(cnt)}<small>${escapeHtml(secTag)}</small></span>`;
+          }).join('')}</div>
+        </div>`
+      : '';
+
+    const viewedCasesHtml = casesV.length
+      ? `<div class="st-opt-block" style="margin-top:4px;">
+          <div class="st-opt-lbl">📂 देखे / खोले गए मुकदमे (${casesV.length}):</div>
+          <div class="st-opt-chips">${casesV.map(ct => `<span class="st-case-mini-chip">⚖️ ${escapeHtml(ct)}</span>`).join('')}</div>
+        </div>`
+      : '';
+
+    detailHtml = `<div class="st-session-detail-box">
+      <div class="st-sess-kpi-row">
+        <span class="st-sess-pill dur">⏱️ ऐप में रहे: <b>${escapeHtml(durTxt)}</b></span>
+        <span class="st-sess-pill span">🕒 ${escapeHtml(spanTxt)}</span>
+        ${m.mode ? `<span class="st-sess-pill">${m.mode === 'Installed App' ? '📲 इंस्टॉल्ड ऐप' : '🌐 लिंक'}</span>` : ''}
+      </div>
+      ${optChipsHtml}
+      ${viewedCasesHtml}
+    </div>`;
+  }
+
+  const cardBgStyle = isNewCard
+    ? ''
+    : `border-left: 4px solid ${dateTheme.accent}; background: ${isDark ? dateTheme.bgDark : dateTheme.bgLight};`;
+
+  return `<div class="stat-swipe-wrap ${isSel ? 'stat-selected' : ''} ${isNewCard ? 'stat-is-new-card' : ''}" data-evid="${escapeHtml(ev.id)}">
+    <div class="stat-swipe-bg">🗑 डिलीट</div>
+    <div class="stat-swipe-content" style="${cardBgStyle}">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; width:100%;">
+        <div style="font-size:0.84rem; line-height:1.35; flex:1; min-width:0; ${canJumpCase ? 'cursor:pointer;' : ''}" ${canJumpCase ? `onclick="if(!statsSelectMode) focusSingleCaseInDiary(${ev.caseId})"` : ''}>${isNewCard ? '<span class="st-new-badge-pulse">🆕 नई</span> ' : ''}${whoLine}${ev.blocked ? ' <span class="actor-badge blocked">⛔ Blocked</span>' : ''}</div>
+        <div style="display:flex; align-items:center; gap:4px; flex-shrink:0;">
+          ${verbBadge}
+          <button type="button" class="stat-row-del-btn" title="डिलीट करें" onclick="event.stopPropagation(); deleteStatEventById('${safeIdAttr}')">×</button>
+        </div>
+      </div>
+      ${caseChip && !detailHtml ? `<div>${caseChip}</div>` : ''}
+      <div style="font-size:0.82rem; font-weight:700; color:var(--text); line-height:1.42;">${escapeHtml(ev.summary)}</div>
+      ${detailHtml}
+      <div style="font-size:0.72rem; font-weight:800; color:${isDark ? dateTheme.textDark : dateTheme.textLight}; opacity:0.90;">🕒 ${fmtStatsDateTimeExact(ev.at)}</div>
+    </div>
+  </div>`;
+}
+
+function renderDateGroupedListHtml(events, roleType, isNewZone) {
+  const groups = [];
+  const gMap = new Map();
+  for (const ev of events) {
+    const dk = getLocalIsoDateFromStamp(ev.at);
+    if (!gMap.has(dk)) {
+      const grp = { dateIso: dk, items: [], totalSec: 0 };
+      gMap.set(dk, grp);
+      groups.push(grp);
+    }
+    const g = gMap.get(dk);
+    g.items.push(ev);
+    if (ev.meta && ev.meta.durationSec) g.totalSec += Number(ev.meta.durationSec || 0);
+  }
+  const isDark = document.body.classList.contains('is-dark-theme');
+  return groups.map(g => {
+    const dt = getStatsDateTheme(g.dateIso);
+    const durBadge = g.totalSec >= 5 ? ` • ⏱️ ${fmtStatsDurationHi(g.totalSec)}` : '';
+    const hdrStyle = `background:${isDark ? dt.bgDark : dt.bgLight}; border:1.3px solid ${dt.border}; border-left:4.5px solid ${dt.accent}; color:${isDark ? dt.textDark : dt.textLight};`;
+    return `<div class="st-date-group-block">
+      <div class="st-date-ribbon" style="${hdrStyle}">
+        <span>${dt.labelPrefix}${fmtStatsDateHeading(g.dateIso)}</span>
+        <span class="st-date-cnt-pill" style="background:${dt.accent}; color:#FFFFFF;">${g.items.length} गतिविधि${durBadge}</span>
+      </div>
+      ${g.items.map(ev => buildRichStatsCardHtml(ev, roleType, dt, isNewZone)).join('')}
+    </div>`;
+  }).join('');
+}
+
 function renderSingleStatsColumn(containerId, list, emptyMsg, roleType) {
   const el = document.getElementById(containerId);
   if (!el) return;
   bindStatsSwipeAndLongPress(el);
-  if (!list.length) {
-    el.innerHTML = `<div style="text-align:center; padding:18px 8px; color:var(--muted); font-size:0.84rem;">${emptyMsg}</div>`;
+
+  // Apply quick filter
+  let shown = list;
+  if (statsQuickFilter === 'new') shown = list.filter(ev => isStatEventNew(ev, roleType));
+  else if (statsQuickFilter === 'sessions') shown = list.filter(ev => ev.meta && ev.meta.isSession);
+  else if (statsQuickFilter === 'today') {
+    const t0 = todayStr(0);
+    shown = list.filter(ev => getLocalIsoDateFromStamp(ev.at) === t0);
+  }
+
+  if (!shown.length) {
+    const emptyTxt = statsQuickFilter === 'new'
+      ? '✔ पिछली बार देखने के बाद इस सेक्शन में कोई नई गतिविधि नहीं आई है।'
+      : (statsQuickFilter === 'sessions' ? 'अभी कोई विस्तृत सेशन रिकॉर्ड नहीं मिला (नए अपडेट के बाद ऐप खोलते ही दिखने लगेगा)।' : emptyMsg);
+    el.innerHTML = `<div style="text-align:center; padding:18px 8px; color:var(--muted); font-size:0.84rem; font-weight:700;">${emptyTxt}</div>`;
     return;
   }
-  el.innerHTML = list.slice(0, 400).map(ev => {
-    const canJumpCase = Boolean(ev.caseId && roleType !== 'independent');
-    const actorPrefix = roleType === 'independent' ? '🏛️ ' : (roleType === 'associate' ? '🤝 ' : (roleType === 'client' ? '📱 ' : '👨‍⚖️ '));
-    const verbBadge = getStatsActionVerbTag(ev.summary);
-    const caseChip = ev.caseTitle ? `<span class="stats-case-chip">📁 ${escapeHtml(ev.caseTitle)}</span>` : '';
-    const whoLine = roleType === 'principal'
-      ? `<b style="color:var(--primary);">${actorPrefix}${escapeHtml(ev.actorName)}</b>`
-      : `<b>${actorPrefix}${escapeHtml(ev.actorName)}</b>`;
-    const isSel = selectedStatsIds.has(ev.id);
-    const safeIdAttr = escapeHtml(ev.id).replace(/'/g, '');
 
-    return `<div class="stat-swipe-wrap ${isSel ? 'stat-selected' : ''}" data-evid="${escapeHtml(ev.id)}">
-      <div class="stat-swipe-bg">🗑 डिलीट</div>
-      <div class="stat-swipe-content">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; width:100%;">
-          <div style="font-size:0.84rem; line-height:1.35; flex:1; min-width:0; ${canJumpCase ? 'cursor:pointer;' : ''}" ${canJumpCase ? `onclick="if(!statsSelectMode) focusSingleCaseInDiary(${ev.caseId})"` : ''}>${whoLine}${ev.blocked ? ' <span class="actor-badge blocked">⛔ Blocked</span>' : ''}</div>
-          <div style="display:flex; align-items:center; gap:4px; flex-shrink:0;">
-            ${verbBadge}
-            <button type="button" class="stat-row-del-btn" title="डिलीट करें" onclick="event.stopPropagation(); deleteStatEventById('${safeIdAttr}')">×</button>
-          </div>
-        </div>
-        ${caseChip ? `<div>${caseChip}</div>` : ''}
-        <div style="font-size:0.84rem; font-weight:700; color:var(--text); line-height:1.42;">${escapeHtml(ev.summary)}</div>
-        <div style="font-size:0.74rem; font-weight:800; color:var(--muted);">🕒 ${fmtStatsDateTimeExact(ev.at)}</div>
+  const sliced = shown.slice(0, 400);
+  const newItems = sliced.filter(ev => isStatEventNew(ev, roleType));
+  const oldItems = sliced.filter(ev => !isStatEventNew(ev, roleType));
+
+  let html = '';
+  // 1. DEDICATED GLOWING TOP SPOTLIGHT ZONE FOR BRAND-NEW UNREAD STATISTICS!
+  if (newItems.length > 0) {
+    html += `<div class="st-new-spotlight-zone">
+      <div class="st-new-spotlight-hdr">
+        <span>✨ नई स्टैटिस्टिक्स — पिछली बार के बाद (${newItems.length})</span>
+        <button type="button" class="st-zone-seen-btn" onclick="markAllStatsSeenNow('${roleType}')">✔ देखी मानें</button>
       </div>
+      ${renderDateGroupedListHtml(newItems, roleType, true)}
     </div>`;
-  }).join('');
+  }
+
+  // 2. CLEAR SEPARATOR + DATE-COLORED ARCHIVE OF PREVIOUSLY SEEN STATISTICS
+  if (oldItems.length > 0) {
+    html += `<div class="st-old-archive-zone">
+      ${newItems.length > 0 ? `<div class="st-archive-divider"><span>🗂 पहले देखी गई स्टैटिस्टिक्स (${oldItems.length})</span></div>` : ''}
+      ${renderDateGroupedListHtml(oldItems, roleType, false)}
+    </div>`;
+  }
+
+  el.innerHTML = html;
 }
 
 function populateStatsDropdown(selectId, allLabel, assocList, eventsList, currentVal) {
@@ -4920,11 +5292,11 @@ function populateStatsDropdown(selectId, allLabel, assocList, eventsList, curren
 
 function renderHomeStatsTab() {
   if (isSharedAssociateMode()) { const sEl = document.getElementById('home-view-stats'); if (sEl) sEl.style.display = 'none'; return; }
+  if (!_statsSessionBaseline) _statsSessionBaseline = { ...loadStatsSeenMap() };
   const matched = getFilteredPermanentStatsEvents();
   const isIndepView = isIndependentChamber();
   const principalList = matched.filter(e => e.actorRole === 'principal');
   const allSharedList = matched.filter(e => e.actorRole === 'associate');
-  // STRICT PRIVACY: Independent Chambers NEVER see other independent chambers' statistics!
   const allIndepList = isIndepView ? [] : matched.filter(e => e.actorRole === 'independent');
   const clientList = matched.filter(e => e.actorRole === 'client');
   if (isIndepView && mobileStatsCol === 'independent') mobileStatsCol = 'principal';
@@ -4938,11 +5310,40 @@ function renderHomeStatsTab() {
   const sharedShown = statsSharedAssocFilter === 'all' ? allSharedList : allSharedList.filter(e => e.actorId === statsSharedAssocFilter);
   const indepShown = statsIndepAssocFilter === 'all' ? allIndepList : allIndepList.filter(e => e.actorId === statsIndepAssocFilter);
 
+  // Unread counts per column
+  const newP = principalList.filter(e => isStatEventNew(e, 'principal')).length;
+  const newA = allSharedList.filter(e => isStatEventNew(e, 'associate')).length;
+  const newI = allIndepList.filter(e => isStatEventNew(e, 'independent')).length;
+  const newC = clientList.filter(e => isStatEventNew(e, 'client')).length;
+  const totalNew = newP + newA + newI + newC;
+
   const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  const setNewDot = (id, n) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (n > 0) { el.textContent = `+${n} नई`; el.style.display = 'inline-block'; }
+    else { el.style.display = 'none'; }
+  };
   setTxt('stColCntPrincipal', `(${principalList.length})`);
   setTxt('stColCntAssociate', `(${allSharedList.length})`);
   setTxt('stColCntIndependent', `(${allIndepList.length})`);
   setTxt('stColCntClient', `(${clientList.length})`);
+  setNewDot('stColNewPrincipal', newP);
+  setNewDot('stColNewAssociate', newA);
+  setNewDot('stColNewIndependent', newI);
+  setNewDot('stColNewClient', newC);
+  setTxt('stFltNewCnt', `(${totalNew})`);
+
+  const markBtn = document.getElementById('statsMarkAllSeenBtn');
+  if (markBtn) markBtn.style.display = totalNew > 0 ? 'inline-flex' : 'none';
+  const lastStrip = document.getElementById('statsV112LastVisitStrip');
+  if (lastStrip) {
+    const gBase = getEffectiveSeenBaseline(mobileStatsCol);
+    lastStrip.style.display = 'flex';
+    lastStrip.innerHTML = totalNew > 0
+      ? `<span>✨ पिछली जाँच (${fmtStatsDateTimeExact(gBase)}) के बाद <b>${totalNew} नई गतिविधियाँ</b> ऊपर हाइलाइट हैं</span>`
+      : `<span>✔ आप सभी स्टैटिस्टिक्स देख चुके हैं (अंतिम जाँच: ${fmtStatsDateTimeExact(gBase)})</span>`;
+  }
 
   setTxt('stHeadPrincipal', String(principalList.length));
   setTxt('stHeadAssociate', String(sharedShown.length));
@@ -4957,6 +5358,7 @@ function renderHomeStatsTab() {
   const grid = document.getElementById('stats3ColGrid');
   if (grid) grid.setAttribute('data-mobile-col', mobileStatsCol);
   updateStatsBulkBar();
+  updateHomeStatsUnreadDot();
 }
 
 // ==================== 8C. CLIENT PORTAL STATISTICS (INSTALL + VIEW DATE/DAY/TIME) ====================
@@ -5255,7 +5657,7 @@ async function forceRefreshAppCache() {
       await Promise.all(regs.map(r => r.unregister()));
     }
   } catch (e) {}
-  setTimeout(() => { location.replace(location.pathname + '?v=108&r=' + Date.now()); }, 250);
+  setTimeout(() => { location.replace(location.pathname + '?v=112&r=' + Date.now()); }, 250);
 }
 
 // SELF-HEALING CHAT SHEET UPGRADER (v51 — ZERO DOUBLE-FIRE, 100% VISIBLE USER QUESTIONS + DIRECT MIC!)
@@ -11504,13 +11906,13 @@ async function buildAssociateInviteUrlAsync(assoc) {
     const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
     const rParam = assoc.latestSha ? `&r=${encodeURIComponent(assoc.latestSha)}` : '';
     return {
-      url: `${base}?v=108&a=${encodeURIComponent(assoc.gistId)}${uParam}${rParam}&c=${encodeURIComponent(assoc.channelId)}#k=${encodeURIComponent(assoc.encKey)}`,
+      url: `${base}?v=112&a=${encodeURIComponent(assoc.gistId)}${uParam}${rParam}&c=${encodeURIComponent(assoc.channelId)}#k=${encodeURIComponent(assoc.encKey)}`,
       kind: 'cloud'
     };
   }
   const tinyM = packTinyAssocMeta(assoc);
   return {
-    url: `${base}?v=108&i=1&c=${encodeURIComponent(assoc.channelId)}#k=${encodeURIComponent(assoc.encKey)}&m=${tinyM}`,
+    url: `${base}?v=112&i=1&c=${encodeURIComponent(assoc.channelId)}#k=${encodeURIComponent(assoc.encKey)}&m=${tinyM}`,
     kind: 'instant'
   };
 }
@@ -11738,11 +12140,11 @@ function buildAssociateFilteredPayload(assoc) {
       if (!p.view_files_notes) { delete clone.witnesses; clone.voiceNoteCount = 0; }
       if (p.act_share_portal && t.type === 'court') {
         if (t.clientGistId && t.channelId && t.encKey) {
-          clone.clientShareUrl = `${base}client.html?v=108&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+          clone.clientShareUrl = `${base}client.html?v=112&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
         }
         if (p.act_manage_portfolio && t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
           const pf = clientPortfolios[t.portfolioKey];
-          clone.portfolioShareUrl = `${base}client.html?v=108&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+          clone.portfolioShareUrl = `${base}client.html?v=112&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
         }
       }
       if (!p.view_messages && !p.act_send_notice && !p.act_share_portal) {
@@ -12544,6 +12946,46 @@ async function handleIncomingAssociateAction(assoc, packet) {
     return true;
   }
 
+  // v112 HANDLE RICH ASSOCIATE SESSION & OPTION-LEVEL ACTIVITY TELEMETRY (TIME SPENT + ALL OPENED OPTIONS!)
+  if (packet.actionType === 'assoc_session_detail') {
+    const td = packet.payload || {};
+    const sessKey = 'asess_' + assoc.id + '_' + String(td.sessionId || packet.id || Date.now());
+    const durSec = Math.max(0, Number(td.durationSec || 0));
+    const opts = Array.isArray(td.options) ? td.options : [];
+    const casesViewed = Array.isArray(td.casesViewed) ? td.casesViewed : [];
+    const durStr = typeof fmtStatsDurationHi === 'function' ? fmtStatsDurationHi(durSec) : (durSec + ' से.');
+    const tSum = `${isIndepAssoc ? '🏛️ स्वतंत्र अधिवक्ता' : '🤝 सहयोगी अधिवक्ता'} सेशन • ⏱️ ${durStr} ऐप में रहे • ${opts.length} ऑप्शन्स खोले${casesViewed.length ? ' • ' + casesViewed.length + ' केस देखे' : ''}`;
+    const metaObj = {
+      isSession: true,
+      sessionId: String(td.sessionId || sessKey),
+      durationSec: durSec,
+      startedAt: td.startedAt || packet.at || new Date().toISOString(),
+      lastActiveAt: td.lastActiveAt || packet.at || new Date().toISOString(),
+      options: opts.slice(0, 30),
+      casesViewed: casesViewed.slice(0, 15),
+      device: td.device || '',
+      caseCount: Number(td.caseCount || 0)
+    };
+    const existLogIdx = assoc.activityLog.findIndex(l => l && l.id === sessKey);
+    const logRow = {
+      id: sessKey, actionType: 'assoc_session_detail', category: 'portal',
+      caseTitle: casesViewed.slice(0, 3).join(', '),
+      permKey: '', summary: tSum, at: metaObj.lastActiveAt, blocked: false, meta: metaObj
+    };
+    if (existLogIdx !== -1) assoc.activityLog[existLogIdx] = logRow;
+    else assoc.activityLog.unshift(logRow);
+    storeSet('asr_v27_associates', associates);
+    recordPermanentAudit(actorRole, assoc.name, assoc.id, 'portal', tSum, null, casesViewed.slice(0, 3).join(', '), sessKey, metaObj.lastActiveAt, false, metaObj);
+    try {
+      if (packet.id && assoc.channelId && assoc.encKey) {
+        const ackEnc = await e2eEncryptObj({ type: 'assoc_ack_v92', actionId: packet.id, at: new Date().toISOString() }, assoc.encKey);
+        const _afb = getActiveFirebaseDbUrl(); if (_afb) fetchWithTimeout(`${_afb}/asr_ch/${encodeURIComponent(assoc.channelId)}/s/${encodeURIComponent('ack_' + packet.id)}.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(ackEnc) }, 6000).catch(() => {});
+      }
+    } catch (e) {}
+    if (homeSubView === 'stats') renderHomeStatsTab();
+    return true;
+  }
+
   // v97 HANDLE SHARED ASSOCIATE'S PERSONAL REMINDERS -> ALWAYS VISIBLE TO PRINCIPAL (NEVER LEAKED BACK TO OTHER ASSOCIATES!)
   if (!isIndepAssoc && assoc.active !== false && (packet.actionType === 'assoc_reminder_upsert' || packet.actionType === 'assoc_reminder_delete')) {
     const rd = packet.payload || {};
@@ -12612,18 +13054,25 @@ async function handleIncomingAssociateAction(assoc, packet) {
     const caseTitle = String(packet.caseTitle || '').trim();
     const summary = String(packet.summary || packet.actionType || 'Activity').trim();
     const cat = packet.category || 'case';
-    assoc.activityLog.unshift({
-      id: recId,
-      actionType: 'indep_audit',
+    const metaObj = (packet.meta && typeof packet.meta === 'object') ? packet.meta : null;
+    const isSess = Boolean(metaObj && metaObj.isSession);
+    const storeId = isSess ? ('isess_' + assoc.id + '_' + String(metaObj.sessionId || recId)) : ('iaud_' + recId);
+    const existLogIdx = assoc.activityLog.findIndex(l => l && (l.id === recId || l.id === storeId));
+    const logItem = {
+      id: storeId,
+      actionType: isSess ? 'indep_session_detail' : 'indep_audit',
       category: cat,
       caseTitle,
       permKey: '',
       summary,
       at: packet.at || new Date().toISOString(),
       blocked: false
-    });
+    };
+    if (metaObj) logItem.meta = metaObj;
+    if (existLogIdx !== -1) assoc.activityLog[existLogIdx] = logItem;
+    else assoc.activityLog.unshift(logItem);
     storeSet('asr_v27_associates', associates);
-    recordPermanentAudit('independent', assoc.name, assoc.id, cat, summary, null, caseTitle, 'iaud_' + recId, packet.at, false);
+    recordPermanentAudit('independent', assoc.name, assoc.id, cat, summary, null, caseTitle, storeId, packet.at, false, metaObj);
     renderDashboard();
     if (homeSubView === 'stats') renderHomeStatsTab();
     if (document.getElementById('associateManagerModal')?.classList.contains('open')) renderAssociateManagerList();
@@ -13008,7 +13457,7 @@ function saveIndepAuditQueue(q) {
   try { localStorage.setItem(getIndepAuditQueueKey(), JSON.stringify((q || []).slice(-300))); } catch (e) {}
 }
 
-async function sendIndependentAuditToPrincipal(category, summary, caseId = null, caseTitle = '', customId = null, customAt = null) {
+async function sendIndependentAuditToPrincipal(category, summary, caseId = null, caseTitle = '', customId = null, customAt = null, metaObj = null) {
   if (!isIndependentChamber() || !assocCloudParams || !assocCloudParams.channelId || !assocCloudParams.encKey) return;
   const pkt = {
     id: customId || ('ia_' + Date.now() + '_' + randomHex(4)),
@@ -13021,6 +13470,7 @@ async function sendIndependentAuditToPrincipal(category, summary, caseId = null,
     summary: String(summary || '').trim(),
     at: customAt || new Date().toISOString()
   };
+  if (metaObj && typeof metaObj === 'object') pkt.meta = metaObj;
   try {
     const cipher = await e2eEncryptObj(pkt, assocCloudParams.encKey);
     const _fbI1 = getActiveFirebaseDbUrl(); const res = _fbI1 ? await fetchWithTimeout(`${_fbI1}/asr_ch/${encodeURIComponent(assocCloudParams.channelId)}/p/${encodeURIComponent(pkt.id)}.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cipher) }, 7000) : await fetchWithTimeout(`${RELAY_BASE}/${encodeURIComponent(assocCloudParams.channelId + '_p')}`, { method: 'POST', body: cipher }, 6000);
@@ -15092,10 +15542,10 @@ function getLivePortalLinkForCase(t, autoOpenParchi = false) {
   const pFlag = autoOpenParchi ? '&parchi=1' : '';
   if (t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
     const pf = clientPortfolios[t.portfolioKey];
-    return `${base}client.html?v=108&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
+    return `${base}client.html?v=112&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
   }
   if (t.clientGistId && t.channelId && t.encKey) {
-    return `${base}client.html?v=108&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
+    return `${base}client.html?v=112&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
   }
   if (t.clientShareUrl) return t.clientShareUrl;
   return '';
@@ -29240,7 +29690,7 @@ function returnToMasterChamberFromAccidentalAssoc() {
   try { localStorage.removeItem('asr_v27_assoc_session_vault'); } catch (e) {}
   try { dbDelete('reminders_sync', 'assoc_vault'); } catch (e) {}
   try { document.cookie = 'asr_assoc_cp=; max-age=0; path=/'; } catch (e) {}
-  location.replace(getBaseSiteUrl() + 'index.html?v=108');
+  location.replace(getBaseSiteUrl() + 'index.html?v=112');
 }
 
 async function runOneTapMasterAutoRecovery(isSilent = false) {
@@ -29953,11 +30403,11 @@ function renderAdvocatePhotoPreviews() {
   const isMaster = !isAssociateMode();
   const pImg = document.getElementById('advProfilePhotoPreview');
   if (pImg) {
-    pImg.src = custom || (isMaster ? 'adv-photo.jpg' : 'icon-192.png?v=108');
+    pImg.src = custom || (isMaster ? 'adv-photo.jpg' : 'icon-192.png?v=112');
   }
   const aImg = document.getElementById('assocProfilePhotoPreview');
   if (aImg) {
-    aImg.src = custom || 'icon-192.png?v=108';
+    aImg.src = custom || 'icon-192.png?v=112';
   }
 }
 
@@ -30080,7 +30530,7 @@ function makeMonogramSvgDataUrl(labelText) {
 function applyActiveChamberLogoEverywhere() {
   const customLogo = getActiveChamberLogoDataUrl();
   const isIndep = isIndependentChamber();
-  const fallbackSrc = isIndep ? makeMonogramSvgDataUrl(getActiveFirmEn()) : 'icon-192.png?v=108';
+  const fallbackSrc = isIndep ? makeMonogramSvgDataUrl(getActiveFirmEn()) : 'icon-192.png?v=112';
   const finalSrc = customLogo || fallbackSrc;
 
   const hImg = document.getElementById('headerBrandLogoImg');
@@ -30502,3 +30952,277 @@ if (document.readyState === 'loading') {
 } else {
   bootAsrSmartJunior();
 }
+
+
+// ============================================================================
+// 52. v112.0 DEEP BEHAVIORAL SESSION & OPTION TRACKER (EXACT TIME + OPTIONS!)
+// ============================================================================
+const ASR_TAB_LABELS_V112 = {
+  home: '🏠 होम डैशबोर्ड',
+  cases: '⚖️ मुकदमे व डायरी',
+  accounts: '💰 कैश व वाद (अकाउंट्स)',
+  library: '📚 कानून व कैलेंडर',
+  settings: '⚙️ सेटिंग्स'
+};
+const ASR_MODAL_LABELS_V112 = {
+  addTaskModal: '➕ नया केस फॉर्म',
+  editTaskModal: '✏️ केस एडिट फॉर्म',
+  nextDateModal: '📅 अगली तारीख़ अपडेट',
+  peshiParchiModal: '🎫 पेशी पर्ची स्टूडियो',
+  clientShareModal: '📲 क्लाइंट पोर्टल शेयर',
+  portfolioManagerModal: '📂 मल्टी-केस पोर्टफोलियो',
+  clientStatsModal: '📊 क्लाइंट स्टैटिस्टिक्स',
+  officialMsgModal: '💬 आधिकारिक संदेश बॉक्स',
+  bulkCaseModal: '📑 बल्क OCR एंट्री',
+  sevenDayViewModal: '🗓 7-दिन कोर्ट सूची',
+  directoryModal: '📞 चैंबर डायरेक्टरी',
+  fileScanModal: '🔍 फ़ाइल / PDF स्कैनर',
+  feePayModal: '💵 फीस किश्त रसीद',
+  editFeeModal: '✏️ फीस एडिट',
+  caseFeeQuickModal: '💳 लाइव केस फीस',
+  caseDocsModal: '📁 केस फाइल्स लॉकर',
+  witnessModal: '👥 गवाह सूची (Witness)',
+  voiceNoteModal: '🎙 ऑफ़लाइन वॉइस नोट्स',
+  trashModal: '🗑 रीसाइकल बिन',
+  analyticsModal: '📈 मासिक एनालिटिक्स',
+  courtDraftModal: '📜 कोर्ट प्रार्थना-पत्र ड्राफ्ट',
+  disposeCaseModal: '⚖️ मुकदमा डिस्पोज़ल',
+  visitingCardModal: '🪪 3D विज़िटिंग कार्ड',
+  themeModal: '🎨 थीम पिकर',
+  associateManagerModal: '👥 सहयोगी प्रबंधन'
+};
+const ASR_CALC_LABELS_V112 = {
+  ni138: '⚖️ 138 NI Act चेक बाउंस',
+  upland: '🌾 यूपी रकबा व स्टाम्प',
+  mact: '🚗 MACT मुआवज़ा व वाद',
+  maint144: '💰 144/125 भरण-पोषण',
+  family: '👨‍👩‍👧 परिवार न्यायालय स्टूडियो',
+  general: '📅 परिसीमा / आयु / ब्याज'
+};
+const ASR_LIB_LABELS_V112 = {
+  acts: '📖 Bare Acts PDF',
+  sections: '⇄ IPC↔BNS तुलना',
+  glossary: '📘 उर्दू शब्दकोश',
+  cal2027: '🗓 कोर्ट अवकाश कैलेंडर'
+};
+
+const _v112Sess = {
+  sessionId: 's' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
+  startedAt: new Date().toISOString(),
+  lastActiveAt: new Date().toISOString(),
+  durationSec: 0,
+  currentLabel: '🏠 होम डैशबोर्ड',
+  lastTickMs: Date.now(),
+  lastInteractMs: Date.now(),
+  optionsMap: new Map(), // label -> { label, sec, count, firstAt }
+  casesViewed: [],
+  dirty: false,
+  lastFlushMs: 0
+};
+
+function trackV112OptionOpen(label, caseTitle = '') {
+  try {
+    if (!isAssociateMode()) return;
+    const clean = String(label || '').trim();
+    if (!clean) return;
+    _v112Sess.lastInteractMs = Date.now();
+    _v112Sess.lastActiveAt = new Date().toISOString();
+    _v112Sess.currentLabel = clean;
+    if (_v112Sess.optionsMap.has(clean)) {
+      const entry = _v112Sess.optionsMap.get(clean);
+      entry.count = (entry.count || 1) + 1;
+    } else {
+      _v112Sess.optionsMap.set(clean, { label: clean, sec: 0, count: 1, firstAt: _v112Sess.lastActiveAt });
+    }
+    if (caseTitle) {
+      const ct = String(caseTitle).trim();
+      if (ct && !_v112Sess.casesViewed.includes(ct)) _v112Sess.casesViewed.unshift(ct);
+      if (_v112Sess.casesViewed.length > 15) _v112Sess.casesViewed.length = 15;
+    }
+    _v112Sess.dirty = true;
+  } catch (e) {}
+}
+
+function tickV112SessionClock() {
+  try {
+    if (!isAssociateMode()) return;
+    const now = Date.now();
+    if (document.hidden) { _v112Sess.lastTickMs = now; return; }
+    const dt = Math.round((now - _v112Sess.lastTickMs) / 1000);
+    _v112Sess.lastTickMs = now;
+    // Count only active foreground dwell (ignore idle > 2 min)
+    if (dt > 0 && dt <= 15 && (now - _v112Sess.lastInteractMs) < 120000) {
+      _v112Sess.durationSec += dt;
+      _v112Sess.lastActiveAt = new Date().toISOString();
+      const cur = _v112Sess.currentLabel || '🏠 होम डैशबोर्ड';
+      if (!_v112Sess.optionsMap.has(cur)) {
+        _v112Sess.optionsMap.set(cur, { label: cur, sec: dt, count: 1, firstAt: _v112Sess.startedAt });
+      } else {
+        _v112Sess.optionsMap.get(cur).sec += dt;
+      }
+      _v112Sess.dirty = true;
+    }
+  } catch (e) {}
+}
+
+async function flushV112AssociateSession(isUrgent = false) {
+  try {
+    if (!isAssociateMode() || !assocCloudParams || !assocCloudParams.channelId || !assocCloudParams.encKey) return;
+    if (!isUrgent && !_v112Sess.dirty) return;
+    const now = Date.now();
+    if (!isUrgent && (now - _v112Sess.lastFlushMs < 28000)) return;
+    if (_v112Sess.durationSec < 3 && _v112Sess.optionsMap.size === 0) return;
+
+    _v112Sess.lastFlushMs = now;
+    _v112Sess.dirty = false;
+
+    const optsArr = [..._v112Sess.optionsMap.values()].slice(0, 28);
+    const metaPayload = {
+      isSession: true,
+      sessionId: _v112Sess.sessionId,
+      startedAt: _v112Sess.startedAt,
+      lastActiveAt: _v112Sess.lastActiveAt,
+      durationSec: _v112Sess.durationSec,
+      options: optsArr,
+      casesViewed: _v112Sess.casesViewed.slice(0, 12),
+      caseCount: Array.isArray(tasks) ? tasks.length : 0,
+      device: isStandaloneMode() ? 'Installed App' : 'Browser'
+    };
+
+    if (isIndependentChamber()) {
+      const durStr = fmtStatsDurationHi(metaPayload.durationSec);
+      const sumTxt = `🏛️ स्वतंत्र अधिवक्ता सेशन • ⏱️ ${durStr} ऐप में रहे • ${optsArr.length} ऑप्शन्स खोले${metaPayload.casesViewed.length ? ' • ' + metaPayload.casesViewed.length + ' केस देखे' : ''}`;
+      const pkt = {
+        id: 'isess_' + _v112Sess.sessionId,
+        type: 'indep_audit',
+        assocId: assocSession.assocId,
+        assocName: assocSession.name,
+        category: 'portal',
+        remoteCaseId: null,
+        caseTitle: metaPayload.casesViewed.slice(0, 3).join(', '),
+        summary: sumTxt,
+        at: metaPayload.lastActiveAt,
+        meta: metaPayload
+      };
+      const cipher = await e2eEncryptObj(pkt, assocCloudParams.encKey);
+      const fb = getActiveFirebaseDbUrl();
+      if (fb) {
+        fetch(`${fb}/asr_ch/${encodeURIComponent(assocCloudParams.channelId)}/p/${encodeURIComponent(pkt.id)}.json`, {
+          method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cipher), keepalive: true
+        }).catch(() => {});
+      }
+      return;
+    }
+
+    // Shared Associate Chamber
+    const pkt = {
+      id: 'asess_' + _v112Sess.sessionId,
+      type: 'assoc_action',
+      assocId: assocSession.assocId,
+      assocName: assocSession.name,
+      actionType: 'assoc_session_detail',
+      permKey: '',
+      summary: `⏱️ ${fmtStatsDurationHi(metaPayload.durationSec)} • ${optsArr.length} ऑप्शन्स`,
+      payload: metaPayload,
+      at: metaPayload.lastActiveAt
+    };
+    const cipher = await e2eEncryptObj(pkt, assocCloudParams.encKey);
+    const fb = getActiveFirebaseDbUrl();
+    if (fb) {
+      fetch(`${fb}/asr_ch/${encodeURIComponent(assocCloudParams.channelId)}/p/${encodeURIComponent(pkt.id)}.json`, {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cipher), keepalive: true
+      }).catch(() => {});
+    }
+  } catch (e) {}
+}
+
+(function initV112DeepTrackerHooks() {
+  if (window._v112TrackerInit) return;
+  window._v112TrackerInit = true;
+
+  // Record user presence on pointer/key/scroll
+  const touchInteract = () => { _v112Sess.lastInteractMs = Date.now(); };
+  ['pointerdown', 'keydown', 'scroll'].forEach(ev => window.addEventListener(ev, touchInteract, { passive: true }));
+
+  // Wrap openTab
+  if (typeof openTab === 'function') {
+    const _origOpenTab = openTab;
+    openTab = function(name, btn, fromBack) {
+      const res = _origOpenTab.apply(this, arguments);
+      trackV112OptionOpen(ASR_TAB_LABELS_V112[name] || ('📑 ' + name));
+      return res;
+    };
+  }
+  // Wrap openModal
+  if (typeof openModal === 'function') {
+    const _origOpenModal = openModal;
+    openModal = function(id) {
+      const res = _origOpenModal.apply(this, arguments);
+      const lbl = ASR_MODAL_LABELS_V112[id];
+      if (lbl) {
+        let ct = '';
+        if (id === 'editTaskModal' && typeof editTaskId === 'number') ct = (tasks.find(x => x.id === editTaskId) || {}).title || '';
+        else if (id === 'nextDateModal' && typeof modalTaskId === 'number') ct = (tasks.find(x => x.id === modalTaskId) || {}).title || '';
+        trackV112OptionOpen(lbl, ct);
+      }
+      return res;
+    };
+  }
+  // Wrap Legal Calculator & Library sub-tabs + AI Chat + Evening Hold
+  if (typeof switchLegalCalcTab === 'function') {
+    const _origCalc = switchLegalCalcTab;
+    switchLegalCalcTab = function(k) {
+      const r = _origCalc.apply(this, arguments);
+      if (ASR_CALC_LABELS_V112[k]) trackV112OptionOpen(ASR_CALC_LABELS_V112[k]);
+      return r;
+    };
+  }
+  if (typeof switchLibrarySub === 'function') {
+    const _origLib = switchLibrarySub;
+    switchLibrarySub = function(k) {
+      const r = _origLib.apply(this, arguments);
+      if (ASR_LIB_LABELS_V112[k]) trackV112OptionOpen(ASR_LIB_LABELS_V112[k]);
+      return r;
+    };
+  }
+  if (typeof openChatSheet === 'function') {
+    const _origChat = openChatSheet;
+    openChatSheet = function() {
+      const r = _origChat.apply(this, arguments);
+      trackV112OptionOpen('🤖 AI Smart Junior चैट');
+      return r;
+    };
+  }
+  if (typeof openEveningIncomeHoldModal === 'function') {
+    const _origEih = openEveningIncomeHoldModal;
+    openEveningIncomeHoldModal = function() {
+      const r = _origEih.apply(this, arguments);
+      trackV112OptionOpen('📒 शाम का आय-व्यय हिसाब');
+      return r;
+    };
+  }
+  if (typeof openPeshiParchiModal === 'function') {
+    const _origPP = openPeshiParchiModal;
+    openPeshiParchiModal = function(cid) {
+      const r = _origPP.apply(this, arguments);
+      const cObj = cid ? tasks.find(x => Number(x.id) === Number(cid)) : null;
+      trackV112OptionOpen('🎫 पेशी पर्ची स्टूडियो', cObj ? cObj.title : '');
+      return r;
+    };
+  }
+
+  // 5-second clock + 35-second auto-flush + urgent flush on app hide/close
+  setInterval(tickV112SessionClock, 5000);
+  setInterval(() => { flushV112AssociateSession(false); }, 35000);
+  document.addEventListener('visibilitychange', () => {
+    tickV112SessionClock();
+    if (document.hidden) flushV112AssociateSession(true);
+  });
+  window.addEventListener('pagehide', () => {
+    tickV112SessionClock();
+    flushV112AssociateSession(true);
+  });
+
+  // Update Home screen unread badge shortly after boot
+  setTimeout(() => { try { updateHomeStatsUnreadDot(); } catch (e) {} }, 1800);
+})();
