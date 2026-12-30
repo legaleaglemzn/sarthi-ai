@@ -15043,3 +15043,332 @@ html.asr-scrolling .v116-biz-fg-layer * {
   border-left: 3.5px solid #d97706;
   padding-left: 10px;
 }
+
+
+/* ==========================================================================
+   v118 EXECUTIVE INTERIOR DESIGN, PRECISION ALIGNMENT & SILKY MOTION ENGINE
+   - Fixes Top Header Install Button vertical overflow -> crisp 30x30 icon pill
+   - Fixes Active Filter Chip white-on-white invisible text bug (⏰ रिमाइंडर)
+   - Moves foreground floating orbs behind cards (delicate, zero text overlap!)
+   - Ultra-compact, silky-animated Reminder Drawer (.cw-rem-shell)
+   - Smooth cubic-bezier open/close animations for Drawers, Tabs, Modals & Chat
+   - Balanced 2x2 Action Grids, Spacious Typography & Open Visual Hierarchy
+   ========================================================================== */
+
+/* 1. DELICATE AMBIENT LAYERING — NEVER FLOAT BLURRY DOTS ON TOP OF TEXT OR BUTTONS! */
+.v80-fg-veil {
+  z-index: 1 !important;
+  opacity: 0.34 !important;
+}
+.v116-biz-fg-layer {
+  opacity: 0.38 !important;
+}
+
+/* 2. RAZOR-SHARP HEADER UTILITY ICONS (FIXES OVERFLOWING '📲 इंस्टॉल'!) */
+.v116-head-util-icons {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  flex-shrink: 0 !important;
+}
+.v116-ico-pill,
+#headerInstallBtn.v116-ico-pill {
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  max-width: 30px !important;
+  min-height: 30px !important;
+  max-height: 30px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  border-radius: 10px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease !important;
+}
+.v116-ico-pill:active {
+  transform: scale(0.90) !important;
+}
+header .brand-title {
+  font-size: 1.04rem !important;
+  letter-spacing: -0.015em !important;
+}
+header .brand-sub {
+  font-size: 0.72rem !important;
+  opacity: 0.88 !important;
+}
+.head-right.v107-action-rail.v116-action-grid4 {
+  gap: 6px !important;
+  margin-top: 2px !important;
+}
+.head-right.v107-action-rail.v116-action-grid4 > button {
+  height: 32px !important;
+  min-height: 32px !important;
+  font-size: 0.73rem !important;
+  border-radius: 11px !important;
+  letter-spacing: 0.01em !important;
+  transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease !important;
+}
+.head-right.v107-action-rail.v116-action-grid4 > button:active {
+  transform: scale(0.95) !important;
+}
+
+/* 3. FIX INVISIBLE ACTIVE CHIP BUG (⏰ रिमाइंडर & ALL FILTER CHIPS IN LIGHT + DARK!) */
+body:not(.is-dark-theme) .chip.active-filter,
+body:not(.is-dark-theme) .chip.date-chip.selected,
+body:not(.is-dark-theme) #diaryFilterChips .chip.active-filter,
+body:not(.is-dark-theme) #actCatChips .chip.active-filter {
+  background: var(--primary-grad) !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+  box-shadow: 0 5px 14px var(--fx-glow, rgba(37, 99, 235, 0.28)), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+  font-weight: 800 !important;
+}
+body.is-dark-theme .chip.active-filter,
+body.is-dark-theme .chip.date-chip.selected,
+body.is-dark-theme #diaryFilterChips .chip.active-filter {
+  background: var(--primary-grad) !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+  box-shadow: 0 5px 14px var(--fx-glow, rgba(56, 189, 248, 0.30)) !important;
+  font-weight: 800 !important;
+}
+.chip {
+  padding: 7px 12px !important;
+  font-size: 0.80rem !important;
+  font-weight: 700 !important;
+  border-radius: 99px !important;
+  transition: transform 0.14s ease, background 0.2s ease, color 0.18s ease, box-shadow 0.2s ease !important;
+}
+.chip:active {
+  transform: scale(0.94) !important;
+}
+
+/* 4. SYMMETRICAL 2x2 EXECUTIVE ACTION BAR ON CASES TAB */
+.v118-cases-actions-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  width: 100% !important;
+  margin-top: 6px !important;
+}
+@media (min-width: 680px) {
+  .v118-cases-actions-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
+.v118-cases-actions-grid > button {
+  width: 100% !important;
+  min-height: 40px !important;
+  height: 40px !important;
+  padding: 6px 10px !important;
+  border-radius: 12px !important;
+  font-size: 0.80rem !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  letter-spacing: 0.01em !important;
+}
+
+/* 5. ULTRA-COMPACT, DELICATE REMINDER DRAWER (.cw-rem-shell) */
+.cw-rem-shell {
+  margin: 4px 2px 6px;
+  padding: 10px 11px;
+  border-radius: 14px;
+  border: 1.4px solid var(--border-strong);
+  border-left: 4px solid var(--primary);
+  background: var(--surface-solid);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.10), inset 0 1px 0 var(--glass-inner);
+  transform-origin: top center;
+  animation: v118DrawerOpen 0.30s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.cw-rem-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px dashed var(--border-strong);
+}
+.cw-rem-cat {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.71rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.cw-rem-meta {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text);
+  flex: 1 1 auto;
+  min-width: 140px;
+}
+.cw-rem-close {
+  border: 1px solid var(--border-strong);
+  background: var(--surface-soft);
+  color: var(--muted);
+  border-radius: 8px;
+  padding: 3px 9px;
+  font-size: 0.70rem;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+.cw-rem-close:active { transform: scale(0.92); }
+.cw-rem-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+  gap: 6px;
+}
+.cw-rem-actions > button,
+.cw-rem-actions > a {
+  min-height: 34px !important;
+  padding: 5px 7px !important;
+  font-size: 0.74rem !important;
+  font-weight: 800 !important;
+  border-radius: 10px !important;
+  white-space: nowrap !important;
+}
+
+/* 6. SILKY OPEN & CLOSE ANIMATIONS FOR CASE DRAWERS, TABS, MODALS & CHAT SHEET */
+@keyframes v118DrawerOpen {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0) scaleY(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scaleY(1);
+  }
+}
+@keyframes v118DrawerClose {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scaleY(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scaleY(0.92);
+  }
+}
+.cw-shell {
+  margin: 4px 2px 6px !important;
+  border-radius: 16px !important;
+  transform-origin: top center;
+  animation: v118DrawerOpen 0.30s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.cw-shell.v118-drawer-closing,
+.cw-rem-shell.v118-drawer-closing {
+  animation: v118DrawerClose 0.20s cubic-bezier(0.4, 0, 1, 1) forwards !important;
+  pointer-events: none;
+}
+.cw-body {
+  padding: 9px 10px 10px !important;
+}
+.cw-header-bar {
+  padding: 7px 10px !important;
+}
+
+/* Card-view drawer smooth reveal */
+.intl-row-wrap.is-expanded .intl-row-drawer {
+  display: block;
+  animation: v118DrawerOpen 0.30s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+/* Smooth Tab & Sub-Pane Transitions */
+@keyframes v118TabEnter {
+  0%   { opacity: 0; transform: translate3d(0, 10px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.tab-panel.active,
+.home-ws-pane.active,
+.settings-pane.active,
+.calc-sub-pane.active,
+.fc-pane.active {
+  animation: v118TabEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+/* Smooth Modal Open + Close Transitions */
+@keyframes v118BackdropIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes v118BackdropOut { from { opacity: 1; } to { opacity: 0; } }
+@keyframes v118SheetUp     { from { opacity: 0; transform: translate3d(0, 26px, 0) scale(0.98); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
+@keyframes v118SheetDown   { from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } to { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.98); } }
+
+.modal-bg.open {
+  animation: v118BackdropIn 0.22s ease both;
+}
+.modal-bg.open .modal-box {
+  animation: v118SheetUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+.modal-bg.v118-closing {
+  animation: v118BackdropOut 0.19s ease forwards !important;
+  pointer-events: none !important;
+}
+.modal-bg.v118-closing .modal-box {
+  animation: v118SheetDown 0.19s cubic-bezier(0.4, 0, 1, 1) forwards !important;
+}
+
+/* Smooth AI Chat Sheet Open + Close Transitions */
+.chat-sheet-bg.open {
+  animation: v118BackdropIn 0.22s ease both;
+}
+.chat-sheet-bg.open .chat-sheet {
+  animation: v118SheetUp 0.30s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+.chat-sheet-bg.v118-closing {
+  animation: v118BackdropOut 0.21s ease forwards !important;
+  pointer-events: none !important;
+}
+.chat-sheet-bg.v118-closing .chat-sheet {
+  animation: v118SheetDown 0.21s cubic-bezier(0.4, 0, 1, 1) forwards !important;
+}
+
+/* 7. OPEN, AIRY, DELICATE INTERIOR SPACING ACROSS ALL 5 PAGES */
+.container {
+  padding: 14px 13px 26px !important;
+}
+.card {
+  padding: 15px 14px !important;
+  margin-bottom: 14px !important;
+  border-radius: 20px !important;
+}
+.card-head {
+  margin-bottom: 10px !important;
+  gap: 8px !important;
+}
+.card-head h2 {
+  font-size: 1.02rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.01em !important;
+}
+.diary-search-wrap,
+.pure-search-bar {
+  border-radius: 14px !important;
+  min-height: 42px !important;
+}
+.case-tbl-row td {
+  padding: 10px 8px !important;
+  transition: background 0.18s ease !important;
+}
+.v103-chev-pill {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+nav {
+  border-radius: 18px 18px 0 0 !important;
+  padding: 6px 8px max(8px, env(safe-area-inset-bottom)) !important;
+}
+nav button {
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, color 0.18s ease !important;
+}

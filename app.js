@@ -1891,7 +1891,7 @@ function confirmExitApp() {
 }
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 117;
+const RUNNING_APP_VERSION = 118;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -2074,7 +2074,8 @@ function updateAssocInstallUi() {
   // Never show tiny corner install button for Associates (they use the Full-Screen Mandatory Install Gate!)
   if (hBtn) {
     hBtn.style.display = (installed || isAssociateMode()) ? 'none' : 'inline-flex';
-    hBtn.textContent = deferredInstallPrompt ? '📲 1-टैप इंस्टॉल' : '📲 इंस्टॉल';
+    hBtn.innerHTML = '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 19h16"/></svg>';
+    hBtn.title = deferredInstallPrompt ? 'ऐप इंस्टॉल करें (1-टैप)' : 'होम स्क्रीन पर ऐप इंस्टॉल करें';
   }
   const ib = document.getElementById('installBanner');
   const ibTxt = document.getElementById('installBannerText');
@@ -5853,6 +5854,7 @@ function addTaskToGoogleCal(id) { const t = tasks.find(x => x.id === id); if (!t
 // ==================== 11. NAVIGATION, OMNI BAR & SMART SHEET ====================
 function openModal(id) {
   const el = document.getElementById(id); if (!el) return;
+  el.classList.remove('v118-closing');
   if (!el.classList.contains('open')) _modalScrollStack.push({ id, scrollY: Math.round(window.scrollY || 0) });
   el.classList.add('open');
   const _mbox = el.querySelector('.modal-box'); if (_mbox) _mbox.scrollTop = 0;
@@ -5861,12 +5863,17 @@ function openModal(id) {
 function closeModal(id) {
   const el = document.getElementById(id); if (!el) return;
   if (id === 'addTaskModal' || id === 'editTaskModal' || id === 'nextDateModal') clearActiveModalDraft();
-  el.classList.remove('open');
-  let savedY = null;
-  for (let i = _modalScrollStack.length - 1; i >= 0; i--) {
-    if (_modalScrollStack[i].id === id) { savedY = _modalScrollStack.splice(i, 1)[0].scrollY; break; }
-  }
-  if (typeof savedY === 'number' && !getTopmostOpenModal()) restoreExactScrollY(savedY);
+  if (!el.classList.contains('open')) return;
+  el.classList.add('v118-closing');
+  const finishClose = () => {
+    el.classList.remove('open', 'v118-closing');
+    let savedY = null;
+    for (let i = _modalScrollStack.length - 1; i >= 0; i--) {
+      if (_modalScrollStack[i].id === id) { savedY = _modalScrollStack.splice(i, 1)[0].scrollY; break; }
+    }
+    if (typeof savedY === 'number' && !getTopmostOpenModal()) restoreExactScrollY(savedY);
+  };
+  setTimeout(finishClose, 190);
 }
 function openFileScanModal() {
   if (!requirePerm('act_use_ai')) return; openModal('fileScanModal'); }
@@ -5952,7 +5959,7 @@ function ensureV35ChatSheetDOM() {
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.04rem;">ASR Sovereign Legal AI <span class="v35-ver-pill">v117</span></div>
+        <div style="font-weight:800; font-size:1.04rem;">ASR Sovereign Legal AI <span class="v35-ver-pill">v118</span></div>
         <div id="aiChatSubtitleLine" style="font-size:0.73rem; color:var(--primary); font-weight:700;">Sovereign Legal Neural Engine • राजवर्धन एंड एसोसिएट्स</div>
       </div>
       <div style="display:flex; gap:5px; align-items:center;">
@@ -6177,7 +6184,10 @@ function openChatSheet() {
 function closeChatSheet() {
   const inp = document.getElementById('sheetChatInput');
   if (inp) try { inp.blur(); } catch (e) {}
-  document.getElementById('chatSheetBg')?.classList.remove('open');
+  const bg = document.getElementById('chatSheetBg');
+  if (!bg || !bg.classList.contains('open')) return;
+  bg.classList.add('v118-closing');
+  setTimeout(() => { bg.classList.remove('open', 'v118-closing'); }, 210);
 }
 
 function quickChat(text) {
@@ -6901,8 +6911,19 @@ function setDiaryViewMode(mode) {
 function toggleTableCaseExpand(caseId) {
   hapticTap(7);
   const cid = Number(caseId);
-  if (expandedCaseIds.has(cid)) expandedCaseIds.delete(cid);
-  else {
+  const wasOpen = expandedCaseIds.has(cid);
+  if (wasOpen) {
+    const openShell = document.querySelector(`.case-tbl-detail-row[data-detail-cid="${cid}"] .cw-shell, .case-tbl-detail-row[data-detail-cid="${cid}"] .cw-rem-shell`);
+    expandedCaseIds.delete(cid);
+    if (openShell) {
+      openShell.classList.add('v118-drawer-closing');
+      setTimeout(() => {
+        if (activeTab === 'home') renderTodayCauseList();
+        if (activeTab === 'cases') renderDiary();
+      }, 200);
+      return;
+    }
+  } else {
     expandedCaseIds.clear();
     expandedCaseIds.add(cid);
   }
@@ -6922,7 +6943,7 @@ function buildInlineCaseDateBadgeHtml(t, today) {
   const mon = EN_MONTHS[dObj.getMonth()] || '';
   const yr = dObj.getFullYear();
   let cls = '';
-  let prefix = '📅 अगली: ';
+  let prefix = (t.type !== 'court') ? '⏰ ' : '📅 अगली: ';
   if (isDisp) { cls = 'is-disposed'; prefix = '⚖️ निस्तारित: '; }
   else if (pendingRed) { cls = 'is-overdue'; prefix = '⛔ छूटी: '; }
   else if (dl === 0) { cls = 'is-today'; prefix = '🟢 आज: '; }
@@ -7015,13 +7036,17 @@ function buildCompactCaseTableHtml(items, opts = {}) {
         ${buildCaseFrontSubAndActionsHtml(t, q)}
       </td>
     </tr>`;
-    const detailRow = isOpen ? `<tr class="case-tbl-detail-row"><td colspan="2">${buildCaseCompleteDrawerHtml(t, idPrefix, 'table')}</td></tr>` : '';
+    const detailRow = isOpen ? `<tr class="case-tbl-detail-row" data-detail-cid="${t.id}"><td colspan="2">${buildCaseCompleteDrawerHtml(t, idPrefix, 'table')}</td></tr>` : '';
     return mainRow + detailRow;
   }).join('');
 
+  const _allRems = ordered.length > 0 && ordered.every(x => x && x.type !== 'court');
+  const _hdrTitle = _allRems
+    ? 'रिमाइंडर सूची • नियत तिथि व समय (विवरण हेतु टैप करें)'
+    : 'मुकदमा सूची • नियत तिथि • न्यायालय व धारा';
   return `<div class="case-tbl-wrap"><table class="case-compact-table">
     <colgroup><col class="col-sno"><col class="col-main"></colgroup>
-    <thead><tr><th class="tbl-sno">#</th><th>मुकदमा सूची • नियत तिथि • न्यायालय व धारा (विवरण हेतु टैप करें)</th></tr></thead>
+    <thead><tr><th class="tbl-sno">#</th><th>${_hdrTitle}</th></tr></thead>
     <tbody>${rowsHtml}</tbody>
   </table></div>`;
 }
@@ -7031,6 +7056,37 @@ function buildCaseCompleteDrawerHtml(t, idPrefix = 'd', viewKind = 'table') {
   const today = todayStr(0), isArc = t.status === 'done', doneToday = (!isArc && t.repeat !== 'once' && t.lastCompletedDate === today), pendingRed = isDateUpdatePending(t);
   const isDisp = (t.status === 'disposed' || t.disposed);
   const closeCall = viewKind === 'card' ? `toggleCaseRowExpand(${t.id})` : `toggleTableCaseExpand(${t.id})`;
+
+  // v118 COMPACT, DELICATE DEDICATED REMINDER DRAWER (NO GIANT COURT-CASE JARGON!)
+  if (t.type !== 'court') {
+    const catMap = { medicine: '💊 दवाई / स्वास्थ्य', expiry: '⏳ वैधता / नवीनीकरण', life: '📌 चैंबर रिमाइंडर' };
+    const repMap = { once: 'एक बार', daily: 'रोज़ाना', workdays: 'कार्यदिवस', weekly: 'साप्ताहिक', monthly: 'मासिक' };
+    const catLbl = catMap[t.type] || '📌 रिमाइंडर';
+    const repLbl = repMap[t.repeat] || 'एक बार';
+    const waRemText = `⏰ रिमाइंडर (${getActiveFirmHi()}):\n• कार्य: ${t.title}\n• तिथि: ${niceDate(t.date)}\n• समय: ${formatTime12(t.time || '10:00')}`;
+    const remBtns = [];
+    if (isArc) {
+      remBtns.push(`<button type="button" class="btn btn-primary btn-sm" onclick="restoreTask(${t.id})">↩ सक्रिय करें</button>`);
+    } else if (!doneToday) {
+      remBtns.push(`<button type="button" class="btn btn-primary btn-sm" onclick="markDone(${t.id})">✔ पूर्ण करें</button>`);
+    }
+    if (hasPerm('act_edit_case')) {
+      remBtns.push(`<button type="button" class="btn btn-soft btn-sm" onclick="openEditTaskModal(${t.id})">✏️ संपादित</button>`);
+    }
+    remBtns.push(`<button type="button" class="btn btn-outline btn-sm" onclick="addTaskToGoogleCal(${t.id})">🔔 अलार्म</button>`);
+    remBtns.push(`<a class="btn btn-wa btn-sm" href="https://wa.me/?text=${encodeURIComponent(waRemText)}" target="_blank">💬 WhatsApp</a>`);
+    if (hasPerm('act_delete_case')) {
+      remBtns.push(`<button type="button" class="btn btn-soft btn-sm" style="color:var(--danger);" onclick="deleteTask(${t.id})">🗑 हटाएँ</button>`);
+    }
+    return `<div class="cw-rem-shell" onclick="event.stopPropagation()">
+      <div class="cw-rem-top">
+        <span class="cw-rem-cat">${catLbl}</span>
+        <span class="cw-rem-meta">📅 ${escapeHtml(niceDate(t.date))} • 🕒 ${escapeHtml(formatTime12(t.time || '10:00'))} • 🔁 ${repLbl}</span>
+        <button type="button" class="cw-rem-close" onclick="${closeCall}">▲ बंद</button>
+      </div>
+      <div class="cw-rem-actions">${remBtns.join('')}</div>
+    </div>`;
+  }
 
   const hInfo = getHolidayInfo(t.date);
   const holBadge = (!isArc && t.type === 'court' && hInfo && hInfo.isHoliday)
@@ -7199,7 +7255,7 @@ function buildCaseCompleteDrawerHtml(t, idPrefix = 'd', viewKind = 'table') {
   return `<div class="cw-shell" onclick="event.stopPropagation()">
     <div class="cw-header-bar">
       <div class="cw-header-left">
-        <div class="cw-header-kicker">📂 खुली केस फ़ाइल • पूर्ण विवरण व नियंत्रण</div>
+        <div class="cw-header-kicker">📂 मुकदमा विवरण • त्वरित नियंत्रण</div>
         <div class="cw-header-title">${escapeHtml(t.title || 'मुकदमा')}</div>
       </div>
       <button type="button" class="cw-close-btn" onclick="${closeCall}">▲ बंद करें</button>
@@ -7210,11 +7266,10 @@ function buildCaseCompleteDrawerHtml(t, idPrefix = 'd', viewKind = 'table') {
       ${statusPills.length ? `<div class="cw-status-grid">${statusPills.join('')}${buildCasePromiseBadgeHtml(t.id)}</div>` : buildCasePromiseBadgeHtml(t.id)}
       ${dispStripHtml}${ordSumHtml}${oppStripHtml}${holBadge}
       ${prevHistoryCardHtml}
-      ${sec1Primary.length ? `<div class="cw-act-sec"><div class="cw-act-sec-title">⚡ मुख्य कार्य</div><div class="cw-act-grid">${sec1Primary.join('')}</div></div>` : ''}
-      ${sec2DraftPortal.length ? `<div class="cw-act-sec"><div class="cw-act-sec-title">📜 कोर्ट ड्राफ्ट व क्लाइंट</div><div class="cw-act-grid">${sec2DraftPortal.join('')}</div></div>` : ''}
-      ${sec3Records.length ? `<div class="cw-act-sec"><div class="cw-act-sec-title">🗂 फ़ाइल व रिकॉर्ड</div><div class="cw-act-grid cols-4">${sec3Records.join('')}</div></div>` : ''}
+      ${sec1Primary.length ? `<div class="cw-act-sec"><div class="cw-act-sec-title">⚡ कार्यवाही एवं अपडेट</div><div class="cw-act-grid">${sec1Primary.join('')}</div></div>` : ''}
+      ${sec2DraftPortal.length ? `<div class="cw-act-sec"><div class="cw-act-sec-title">📜 ड्राफ्ट एवं क्लाइंट</div><div class="cw-act-grid">${sec2DraftPortal.join('')}</div></div>` : ''}
+      ${sec3Records.length ? `<div class="cw-act-sec"><div class="cw-act-sec-title">🗂 अभिलेख एवं नियंत्रण</div><div class="cw-act-grid cols-4">${sec3Records.join('')}</div></div>` : ''}
     </div>
-    <button type="button" class="cw-footer-close" onclick="${closeCall}">▲ "${escapeHtml((t.title || 'मुकदमा').slice(0, 28))}" की फ़ाइल बंद करें</button>
   </div>`;
 }
 
@@ -10587,7 +10642,7 @@ function renderChatHistory() {
   if (!box) return;
   if (!Array.isArray(chatHistory)) chatHistory = [];
   if (!chatHistory.length) {
-    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior AI v117</b> तैयार है।<br><br>आप किसी भी क्लाइंट, केस या कानून के बारे में सीधे बोलकर (🎙 माइक दबाएँ) या लिखकर पूछें:<br>• <i>"अनुज के कितने मुकदमे हैं, कौन-कौन सी तारीख लगी है और कितना पैसा आया?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
+    box.innerHTML = `<div class="msg msg-bot"><b>✦ ASR Smart Junior AI v118</b> तैयार है।<br><br>आप किसी भी क्लाइंट, केस या कानून के बारे में सीधे बोलकर (🎙 माइक दबाएँ) या लिखकर पूछें:<br>• <i>"अनुज के कितने मुकदमे हैं, कौन-कौन सी तारीख लगी है और कितना पैसा आया?"</i><br>• <i>"पिछली तारीख के सभी मुकदमे दिखाओ"</i><br>• <i>"115(2), 352, 351(2), 109 BNS"</i> या <i>"173(4), 187, 482 BNSS"</i><br>• <i>"State vs Ramesh की अगली तारीख 15 दिसंबर कर दो"</i></div>`;
     box.scrollTop = 0;
     return;
   }
