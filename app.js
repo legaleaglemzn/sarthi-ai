@@ -1891,7 +1891,7 @@ function confirmExitApp() {
 }
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 113;
+const RUNNING_APP_VERSION = 114;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -3227,6 +3227,16 @@ async function openClientShareModal(caseId, forceMode = null) {
   window._csmValidSavedIds = validSaved;
 
   switchClientShareSubTab('send', true);
+  const _sameClientPeers = (tasks || []).filter(x => {
+    if (!x || x.type !== 'court' || x.id === t.id) return false;
+    const pN = normalizeMatchStr(t.person), pPh = cleanPhone(t.phone);
+    const hitN = pN && pN.length >= 3 && (normalizeMatchStr(x.person) === pN || normalizeMatchStr(x.coParties).includes(pN));
+    const hitPh = pPh && pPh.length >= 10 && (cleanPhone(x.phone) === pPh || String(x.coParties || '').includes(pPh.slice(-10)));
+    return Boolean(hitN || hitPh);
+  });
+  const _multiHintHtml = (clientShareMode === 'single' && _sameClientPeers.length > 0 && hasPerm('act_manage_portfolio'))
+    ? `<div class="alert-box alert-violet" style="padding:8px 11px; font-size:0.79rem; margin-top:6px;"><b>💡 इस क्लाइंट के कुल ${_sameClientPeers.length + 1} मुकदमे मिले!</b> एक ही पोर्टल में सभी मुकदमे स्पष्ट दिखाने के लिए: <button type="button" class="btn btn-primary btn-sm" style="margin-top:5px; width:100%; min-height:34px;" onclick="setClientShareMode('portfolio'); setTimeout(selectSameClientCasesInPicker, 90);">📂 सभी ${_sameClientPeers.length + 1} मुकदमों का मल्टी-केस पोर्टल बनाएँ</button></div>`
+    : '';
   if (clientShareMode === 'portfolio') {
     renderPortfolioPicker(t, validSaved);
     window._csmPortfolioRenderedFor = t.id;
@@ -3414,7 +3424,7 @@ async function rebuildClientShareLink() {
     const selIds = getSelectedPortfolioCaseIds(t);
     if (pf && pf.gistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=113&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      url = `${base}client.html?v=114&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portal (${selIds.length} मुकदमे एक जगह):</b> क्लाइंट को एक ही लिंक में अपने सभी <b>${selIds.length} चुने हुए मुकदमे</b> (तारीख, धारा, थाना, अपराध सं. व फीस सहित) लाइव दिखेंगे।</div>`;
     } else {
       const items = [];
@@ -3431,8 +3441,8 @@ async function rebuildClientShareLink() {
     const pCnt = getCasePartiesList(t).length;
     if (t.clientGistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=113&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
-      ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>`;
+      url = `${base}client.html?v=114&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>` + _multiHintHtml;
     } else {
       const payload = await buildClientCaseItem(t);
       const snap = encodeBase64Utf8(JSON.stringify(payload));
@@ -3574,7 +3584,7 @@ function renderPortfolioManagerList() {
     const validCases = pf.caseIds.map(id => tasks.find(x => x.id === Number(id))).filter(Boolean);
     if (!validCases.length) return '';
     const firstId = validCases[0].id;
-    const liveUrl = pf.gistId ? `${base}client.html?v=113&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
+    const liveUrl = pf.gistId ? `${base}client.html?v=114&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
     return `<div class="item-card today" style="padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
         <b>${escapeHtml(pf.label || validCases[0].person || validCases[0].title)}</b>
@@ -3847,12 +3857,14 @@ async function ingestDecryptedInboxEvent(t, data) {
       exitState: String(data.exitState || ''),
       mode: data.mode || 'Browser',
       device: data.device || 'Mobile',
-      timeline: timeline.slice(0, 35),
+      clickedButtons: Array.isArray(data.clickedButtons) ? data.clickedButtons.slice(0, 45) : [],
+      timeline: timeline.slice(0, 40),
       options: opts.slice(0, 24),
-      casesViewed: [t.title].filter(Boolean)
+      casesViewed: Array.isArray(data.casesViewed) && data.casesViewed.length ? data.casesViewed.slice(0, 12) : [t.title].filter(Boolean)
     };
     const vd = typeof evaluateStatsInterestVerdict === 'function' ? evaluateStatsInterestVerdict(metaObj) : { badge: '👁 देखा' };
-    const sumTxt = `${vd.badge} (${viaLbl}) • ⏱️ ${durStr} रुके • ${timeline.length || opts.length} चरण`;
+    const btnCnt = metaObj.clickedButtons.length;
+    const sumTxt = `${vd.badge} (${viaLbl}) • ⏱️ ${durStr} पोर्टल पर रुके${btnCnt ? ' • ' + btnCnt + ' बटन क्लिक' : ''} • ${timeline.length || opts.length} चरण`;
     recordPermanentAudit('client', data.party || t.person || 'Client', 'case:' + t.id, 'portal', sumTxt, t.id, t.title, evId, data.lastActiveAt || data.at, false, metaObj);
     changed = true;
   } else if (data.type === 'attendance_rsvp' && data.at) {
@@ -3954,33 +3966,71 @@ function refreshAfterInboxChange(t) {
   autoSyncToCloud(t.id);
 }
 
+const _v114CliSessRevSeen = {};
+
+async function pollSingleCaseFirebaseSessions(t, overrideChannelId = '', overrideEncKey = '') {
+  const chId = String(overrideChannelId || (t && t.channelId) || '').trim();
+  const eKey = String(overrideEncKey || (t && t.encKey) || '').trim();
+  if (!t || !chId || !eKey) return false;
+  const fbBase = getActiveFirebaseDbUrl();
+  if (!fbBase) return false;
+  let changed = false;
+  try {
+    const r = await fetchWithTimeout(`${fbBase}/asr_ch/${encodeURIComponent('cli_' + chId)}/sess.json?t=${Date.now()}`, { cache: 'no-store' }, 7500);
+    if (!r || !r.ok) return false;
+    const obj = await r.json();
+    if (!obj || typeof obj !== 'object') return false;
+    for (const [k, cipher] of Object.entries(obj)) {
+      if (!cipher || typeof cipher !== 'string') continue;
+      const data = await e2eDecryptObj(cipher, eKey);
+      if (!data || typeof data !== 'object') continue;
+      const revKey = chId + ':' + k;
+      const curRev = Number(data.rev || 1);
+      if (_v114CliSessRevSeen[revKey] && curRev <= _v114CliSessRevSeen[revKey] && !data.isFinal) continue;
+      _v114CliSessRevSeen[revKey] = curRev;
+      if (await ingestDecryptedInboxEvent(t, data)) changed = true;
+      const ageMs = Date.now() - Date.parse(data.lastActiveAt || data.at || 0);
+      if (data.isFinal || (Number.isFinite(ageMs) && ageMs > 600000)) {
+        fetch(`${fbBase}/asr_ch/${encodeURIComponent('cli_' + chId)}/sess/${encodeURIComponent(k)}.json`, { method: 'DELETE' }).catch(() => {});
+      }
+    }
+  } catch (e) {}
+  return changed;
+}
+
 async function pollSingleCaseInbox(t) {
   if (!t || !t.channelId || !t.encKey) return false;
+  let changed = false;
+  try {
+    if (await pollSingleCaseFirebaseSessions(t)) changed = true;
+  } catch (e) {}
+
   const since = ntfyLastTsMap[t.channelId] ? String(ntfyLastTsMap[t.channelId]) : 'all';
   try {
-    const res = await fetchWithTimeout(`${RELAY_BASE}/${encodeURIComponent(t.channelId + '_a')}/json?poll=1&since=${encodeURIComponent(since)}`, {}, 9000);
-    if (!res.ok) return false;
-    const rawText = await res.text();
-    if (!rawText.trim()) return false;
-
-    let changed = false, maxTs = Number(ntfyLastTsMap[t.channelId] || 0);
-    const lines = rawText.trim().split('\n');
-    for (const ln of lines) {
-      let row = null;
-      try { row = JSON.parse(ln); } catch (e) { continue; }
-      if (!row || row.event !== 'message' || !row.message) continue;
-      if (row.time && Number(row.time) > maxTs) maxTs = Number(row.time);
-      const data = await e2eDecryptObj(row.message, t.encKey);
-      if (!data) continue;
-      if (await ingestDecryptedInboxEvent(t, data)) changed = true;
+    const res = await fetchWithTimeout(`${RELAY_BASE}/${encodeURIComponent(t.channelId + '_a')}/json?poll=1&since=${encodeURIComponent(since)}`, {}, 8500);
+    if (res && res.ok) {
+      const rawText = await res.text();
+      if (rawText.trim()) {
+        let maxTs = Number(ntfyLastTsMap[t.channelId] || 0);
+        const lines = rawText.trim().split('\n');
+        for (const ln of lines) {
+          let row = null;
+          try { row = JSON.parse(ln); } catch (e) { continue; }
+          if (!row || row.event !== 'message' || !row.message) continue;
+          if (row.time && Number(row.time) > maxTs) maxTs = Number(row.time);
+          const data = await e2eDecryptObj(row.message, t.encKey);
+          if (!data) continue;
+          if (await ingestDecryptedInboxEvent(t, data)) changed = true;
+        }
+        if (maxTs > 0) {
+          ntfyLastTsMap[t.channelId] = maxTs + 1;
+          storeSet('asr_v18_ntfy_ts', ntfyLastTsMap);
+        }
+      }
     }
-    if (maxTs > 0) {
-      ntfyLastTsMap[t.channelId] = maxTs + 1;
-      storeSet('asr_v18_ntfy_ts', ntfyLastTsMap);
-    }
-    if (changed) refreshAfterInboxChange(t);
-    return changed;
-  } catch (e) { return false; }
+  } catch (e) {}
+  if (changed) refreshAfterInboxChange(t);
+  return changed;
 }
 
 // INSTANT (<1 SEC) REAL-TIME MULTI-TOPIC SSE PUSH FOR ADVOCATE PHONE NOTIFICATIONS!
@@ -4025,17 +4075,26 @@ async function pollAllClientInboxes() {
   if (_pollingInbox || !navigator.onLine) return;
   _pollingInbox = true;
   try {
-    // Only poll cases that actually have a shared client portal (prevents 50+ useless HTTP requests!)
-    const activeCourt = (tasks || []).filter(t => t && t.type === 'court' && t.channelId && t.encKey && (t.clientGistId || t.clientShareUrl || t.portfolioKey)).slice(0, 25);
-    for (const t of activeCourt) {
+    const activeCourt = (tasks || []).filter(t => t && t.type === 'court' && t.channelId && t.encKey && (t.clientGistId || t.clientShareUrl || t.portfolioKey));
+    for (let i = 0; i < activeCourt.length; i += 8) {
       if (document.hidden || !navigator.onLine) break;
-      await pollSingleCaseInbox(t);
+      const batch = activeCourt.slice(i, i + 8);
+      await Promise.allSettled(batch.map(t => pollSingleCaseInbox(t)));
+    }
+    for (const pf of Object.values(clientPortfolios || {})) {
+      if (!pf || !pf.channelId || !pf.encKey || !Array.isArray(pf.caseIds) || !pf.caseIds.length) continue;
+      const hostCase = tasks.find(x => x && Number(x.id) === Number(pf.caseIds[0]));
+      if (hostCase) {
+        const chg = await pollSingleCaseFirebaseSessions(hostCase, pf.channelId, pf.encKey);
+        if (chg) refreshAfterInboxChange(hostCase);
+      }
     }
   } catch (e) {} finally {
     _pollingInbox = false;
   }
 }
-setInterval(() => { if (!document.hidden && navigator.onLine) pollAllClientInboxes(); }, 90000);
+setInterval(() => { if (!document.hidden && navigator.onLine) pollAllClientInboxes(); }, 45000);
+setInterval(() => { if (!document.hidden && navigator.onLine && homeSubView === 'stats') pollAllClientInboxes(); }, 16000);
 window.addEventListener('online', () => { if (isSharedAssociateMode()) { flushAssocOutboxToPrincipal(); pollAssociateLicenseSignals(true); } else { pollAllAssociateActions(); } pollAllClientInboxes(); connectAdvocateLiveInboxStream(); });
 
 // ==================== 8D. CLIENT ACTION BANNER (APPOINTMENTS, RSVP & ENCRYPTED DOCS) ====================
@@ -5141,7 +5200,8 @@ function evaluateStatsInterestVerdict(meta) {
   const tl = Array.isArray(meta.timeline) ? meta.timeline : [];
   const opts = Array.isArray(meta.options) ? meta.options : [];
   const realSteps = tl.filter(x => x && !x.isSystem).length || opts.length;
-  const actionCount = tl.reduce((acc, x) => acc + (Array.isArray(x && x.actions) ? x.actions.length : 0), 0);
+  const clkBtns = Array.isArray(meta.clickedButtons) ? meta.clickedButtons : [];
+  const actionCount = Math.max(clkBtns.length, tl.reduce((acc, x) => acc + (Array.isArray(x && x.actions) ? x.actions.length : 0), 0));
   const casesCnt = Array.isArray(meta.casesViewed) ? meta.casesViewed.length : 0;
 
   // Score out of 100 based on genuine human interaction signals
@@ -5275,6 +5335,18 @@ function buildRichStatsCardHtml(ev, roleType, dateTheme, isNewCard) {
       </div>`;
     }
 
+    const clickedBtns = Array.isArray(m.clickedButtons) ? m.clickedButtons : [];
+    const clickedBtnsHtml = clickedBtns.length
+      ? `<div class="st-opt-block" style="margin-top:6px;">
+          <div class="st-opt-lbl">🔘 क्लिक किए गए बटन व विकल्प (${clickedBtns.length}):</div>
+          <div class="st-opt-chips">${clickedBtns.map(b => {
+            const lbl = typeof b === 'string' ? b : (b.label || 'Button');
+            const off = (typeof b === 'object' && b.offsetSec !== undefined) ? ` (${fmtOffsetBadgeHi(b.offsetSec)})` : '';
+            return `<span class="st-btn-clk-chip">${escapeHtml(lbl)}<small>${escapeHtml(off)}</small></span>`;
+          }).join('')}</div>
+        </div>`
+      : '';
+
     const viewedCasesHtml = casesV.length
       ? `<div class="st-opt-block" style="margin-top:6px;">
           <div class="st-opt-lbl">📂 खोले / देखे गए मुकदमे (${casesV.length}):</div>
@@ -5306,6 +5378,7 @@ function buildRichStatsCardHtml(ev, roleType, dateTheme, isNewCard) {
         ${exitTxt ? `<span class="st-sess-pill">${escapeHtml(exitTxt)}</span>` : ''}
         ${m.mode ? `<span class="st-sess-pill">${m.mode === 'Installed App' ? '📲 इंस्टॉल्ड ऐप' : '🌐 लिंक'}</span>` : ''}
       </div>
+      ${clickedBtnsHtml}
       ${timelineHtml}
       ${viewedCasesHtml}
     </div>`;
@@ -5606,9 +5679,25 @@ function renderClientStatsModal() {
       ? installs.slice(0, 8).map(ev => `<div class="stat-log-row"><span><b>${escapeHtml(ev.party || 'Client')}</b> (${escapeHtml(ev.device || 'PWA')})</span><span style="color:var(--ok); font-weight:700;">${fmtStatsDateTime(ev.at)}</span></div>`).join('')
       : '<div style="font-size:0.79rem; color:var(--muted);">क्लाइंट ने अभी फोन पर ऐप इंस्टॉल नहीं किया है।</div>';
 
-    const viewsHtml = views.length
+    const cliSessList = (permanentAuditLog || []).filter(e => e && e.actorRole === 'client' && Number(e.caseId) === Number(c.id) && e.meta && e.meta.isSession && !deletedStatsIds.has(e.id));
+    const sessSummaryHtml = cliSessList.length
+      ? cliSessList.slice(0, 8).map(s => {
+          const m = s.meta || {};
+          const vd = typeof evaluateStatsInterestVerdict === 'function' ? evaluateStatsInterestVerdict(m) : { badge: '👁 देखा', score: 0 };
+          const btns = Array.isArray(m.clickedButtons) ? m.clickedButtons : [];
+          const btnLine = btns.length
+            ? `<div style="margin-top:4px; display:flex; flex-wrap:wrap; gap:4px;">${btns.slice(0, 12).map(b => `<span class="st-btn-clk-chip">${escapeHtml(b.label || b)}</span>`).join('')}</div>`
+            : '';
+          return `<div style="padding:7px 9px; margin-bottom:6px; border-radius:10px; background:var(--surface-soft); border:1px solid var(--border-strong); font-size:0.76rem;">
+            <div style="display:flex; justify-content:space-between; gap:6px; flex-wrap:wrap;"><b>${escapeHtml(s.actorName || 'Client')} • ${escapeHtml(vd.badge)}</b><span style="color:var(--primary); font-weight:800;">⏱️ ${fmtStatsDurationHi(m.durationSec || 0)} • 👆 ${Number(m.tapCount || 0)} क्लिक</span></div>
+            <div style="font-size:0.70rem; color:var(--muted); margin-top:2px;">🕒 ${fmtStatsDateTimeExact(s.at)} • ${m.scrollCount ? '📜 स्क्रॉल किया' : '🚫 बिना स्क्रॉल'}</div>
+            ${btnLine}
+          </div>`;
+        }).join('')
+      : '';
+    const viewsHtml = (sessSummaryHtml ? `<div style="margin-bottom:7px;"><div style="font-size:0.74rem; font-weight:900; color:var(--ok); margin-bottom:4px;">⏱️ पोर्टल पर बिताया समय व क्लिक किए गए बटन (${cliSessList.length} सेशन):</div>${sessSummaryHtml}</div>` : '') + (views.length
       ? views.slice(0, 15).map(ev => `<div class="stat-log-row"><span><b>${escapeHtml(ev.party || 'Client')}</b> • ${escapeHtml(ev.mode || 'Browser')}</span><span style="color:var(--primary); font-weight:700;">${fmtStatsDateTime(ev.at)}</span></div>`).join('')
-      : '<div style="font-size:0.79rem; color:var(--muted);">अभी तक पोर्टल खुलने का कोई रिकॉर्ड नहीं।</div>';
+      : '<div style="font-size:0.79rem; color:var(--muted);">अभी तक पोर्टल खुलने का कोई रिकॉर्ड नहीं।</div>');
 
     return `<div class="stat-client-card">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
@@ -5815,7 +5904,7 @@ async function forceRefreshAppCache() {
       await Promise.all(regs.map(r => r.unregister()));
     }
   } catch (e) {}
-  setTimeout(() => { location.replace(location.pathname + '?v=113&r=' + Date.now()); }, 250);
+  setTimeout(() => { location.replace(location.pathname + '?v=114&r=' + Date.now()); }, 250);
 }
 
 // SELF-HEALING CHAT SHEET UPGRADER (v51 — ZERO DOUBLE-FIRE, 100% VISIBLE USER QUESTIONS + DIRECT MIC!)
@@ -12064,13 +12153,13 @@ async function buildAssociateInviteUrlAsync(assoc) {
     const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
     const rParam = assoc.latestSha ? `&r=${encodeURIComponent(assoc.latestSha)}` : '';
     return {
-      url: `${base}?v=113&a=${encodeURIComponent(assoc.gistId)}${uParam}${rParam}&c=${encodeURIComponent(assoc.channelId)}#k=${encodeURIComponent(assoc.encKey)}`,
+      url: `${base}?v=114&a=${encodeURIComponent(assoc.gistId)}${uParam}${rParam}&c=${encodeURIComponent(assoc.channelId)}#k=${encodeURIComponent(assoc.encKey)}`,
       kind: 'cloud'
     };
   }
   const tinyM = packTinyAssocMeta(assoc);
   return {
-    url: `${base}?v=113&i=1&c=${encodeURIComponent(assoc.channelId)}#k=${encodeURIComponent(assoc.encKey)}&m=${tinyM}`,
+    url: `${base}?v=114&i=1&c=${encodeURIComponent(assoc.channelId)}#k=${encodeURIComponent(assoc.encKey)}&m=${tinyM}`,
     kind: 'instant'
   };
 }
@@ -12298,11 +12387,11 @@ function buildAssociateFilteredPayload(assoc) {
       if (!p.view_files_notes) { delete clone.witnesses; clone.voiceNoteCount = 0; }
       if (p.act_share_portal && t.type === 'court') {
         if (t.clientGistId && t.channelId && t.encKey) {
-          clone.clientShareUrl = `${base}client.html?v=113&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+          clone.clientShareUrl = `${base}client.html?v=114&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
         }
         if (p.act_manage_portfolio && t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
           const pf = clientPortfolios[t.portfolioKey];
-          clone.portfolioShareUrl = `${base}client.html?v=113&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+          clone.portfolioShareUrl = `${base}client.html?v=114&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
         }
       }
       if (!p.view_messages && !p.act_send_notice && !p.act_share_portal) {
@@ -13133,6 +13222,7 @@ async function handleIncomingAssociateAction(assoc, packet) {
       maxScrollPx: Number(td.maxScrollPx || 0),
       bgCount: Number(td.bgCount || 0),
       exitState: String(td.exitState || ''),
+      clickedButtons: Array.isArray(td.clickedButtons) ? td.clickedButtons.slice(0, 45) : [],
       timeline: timeline.slice(0, 45),
       options: opts.slice(0, 30),
       casesViewed: casesViewed.slice(0, 15),
@@ -15717,10 +15807,10 @@ function getLivePortalLinkForCase(t, autoOpenParchi = false) {
   const pFlag = autoOpenParchi ? '&parchi=1' : '';
   if (t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
     const pf = clientPortfolios[t.portfolioKey];
-    return `${base}client.html?v=113&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
+    return `${base}client.html?v=114&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
   }
   if (t.clientGistId && t.channelId && t.encKey) {
-    return `${base}client.html?v=113&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
+    return `${base}client.html?v=114&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
   }
   if (t.clientShareUrl) return t.clientShareUrl;
   return '';
@@ -29865,7 +29955,7 @@ function returnToMasterChamberFromAccidentalAssoc() {
   try { localStorage.removeItem('asr_v27_assoc_session_vault'); } catch (e) {}
   try { dbDelete('reminders_sync', 'assoc_vault'); } catch (e) {}
   try { document.cookie = 'asr_assoc_cp=; max-age=0; path=/'; } catch (e) {}
-  location.replace(getBaseSiteUrl() + 'index.html?v=113');
+  location.replace(getBaseSiteUrl() + 'index.html?v=114');
 }
 
 async function runOneTapMasterAutoRecovery(isSilent = false) {
@@ -30578,11 +30668,11 @@ function renderAdvocatePhotoPreviews() {
   const isMaster = !isAssociateMode();
   const pImg = document.getElementById('advProfilePhotoPreview');
   if (pImg) {
-    pImg.src = custom || (isMaster ? 'adv-photo.jpg' : 'icon-192.png?v=113');
+    pImg.src = custom || (isMaster ? 'adv-photo.jpg' : 'icon-192.png?v=114');
   }
   const aImg = document.getElementById('assocProfilePhotoPreview');
   if (aImg) {
-    aImg.src = custom || 'icon-192.png?v=113';
+    aImg.src = custom || 'icon-192.png?v=114';
   }
 }
 
@@ -30705,7 +30795,7 @@ function makeMonogramSvgDataUrl(labelText) {
 function applyActiveChamberLogoEverywhere() {
   const customLogo = getActiveChamberLogoDataUrl();
   const isIndep = isIndependentChamber();
-  const fallbackSrc = isIndep ? makeMonogramSvgDataUrl(getActiveFirmEn()) : 'icon-192.png?v=113';
+  const fallbackSrc = isIndep ? makeMonogramSvgDataUrl(getActiveFirmEn()) : 'icon-192.png?v=114';
   const finalSrc = customLogo || fallbackSrc;
 
   const hImg = document.getElementById('headerBrandLogoImg');
@@ -31256,6 +31346,7 @@ const _v113Sess = {
       actions: []
     }
   ],
+  clickedButtons: [],
   casesViewed: [],
   dirty: true,
   lastFlushMs: 0,
@@ -31334,6 +31425,12 @@ function recordV113InnerAction(actionText, caseTitle = '') {
     _v113Sess.lastInteractMs = nowMs;
     _v113Sess.lastActiveAt = new Date(nowMs).toISOString();
     const cur = _v113Sess.timeline[_v113Sess.timeline.length - 1];
+    const offsetSec = Math.max(0, Math.round((nowMs - _v113Sess.bootMs) / 1000));
+    const prevB = _v113Sess.clickedButtons[_v113Sess.clickedButtons.length - 1];
+    if (!prevB || prevB.label !== clean || (offsetSec - Number(prevB.offsetSec || 0)) > 1) {
+      _v113Sess.clickedButtons.push({ label: clean, offsetSec, at: new Date(nowMs).toISOString() });
+      if (_v113Sess.clickedButtons.length > 45) _v113Sess.clickedButtons = _v113Sess.clickedButtons.slice(-45);
+    }
     if (cur && !cur.isSystem) {
       cur.actions = Array.isArray(cur.actions) ? cur.actions : [];
       if (!cur.actions.includes(clean) && cur.actions.length < 10) {
@@ -31374,6 +31471,7 @@ function buildV113SessionPayload(overrideExit = '') {
     maxScrollPx: _v113Sess.maxScrollPx,
     bgCount: _v113Sess.bgCount,
     exitState: _v113Sess.exitState,
+    clickedButtons: _v113Sess.clickedButtons.slice(-45),
     timeline: _v113Sess.timeline.slice(0, 45),
     options: [...optMap.values()].slice(0, 28),
     casesViewed: _v113Sess.casesViewed.slice(0, 14),

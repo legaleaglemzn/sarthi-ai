@@ -14158,3 +14158,27 @@ body.is-dark-theme .st-tl-act-chip {
   font-weight: 900;
   cursor: pointer;
 }
+
+
+/* v114.0 CLICKED BUTTONS CHIP IN STATISTICS */
+.st-btn-clk-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 8px;
+  font-size: 0.69rem;
+  font-weight: 800;
+  background: rgba(245, 158, 11, 0.14);
+  color: #92400E;
+  border: 1px solid rgba(217, 119, 6, 0.36);
+}
+body.is-dark-theme .st-btn-clk-chip {
+  background: rgba(245, 158, 11, 0.20);
+  color: #FDE68A;
+  border-color: rgba(251, 191, 36, 0.40);
+}
+.st-btn-clk-chip small {
+  opacity: 0.80;
+  font-weight: 700;
+}

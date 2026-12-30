@@ -1934,6 +1934,180 @@
   .cfg-firefly  { background: radial-gradient(circle, #FFFFFF 0%, #2DD4BF 52%, #059669 100%) !important; }
   .cp-ff        { background: radial-gradient(circle, #FFFFFF 0%, #2DD4BF 52%, transparent 100%) !important; box-shadow: 0 0 12px rgba(45,212,191,0.85) !important; }
 
+
+  /* ==========================================================================
+     v114.0 EXPRESSIVE MULTI-CASE COMMAND CENTER (CRYSTAL CLEAR FOR EVERY CLIENT!)
+     ========================================================================== */
+  .pf-exp-shell {
+    position: relative;
+    overflow: hidden;
+    background: var(--card-bg);
+    border: 1.8px solid var(--primary);
+    border-radius: 22px;
+    padding: 13px;
+    margin-bottom: 13px;
+    box-shadow: 0 12px 30px var(--fx-glow, rgba(15, 23, 42, 0.14)), inset 0 1.5px 0 var(--glass-inner);
+  }
+  .pf-exp-hdr {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+  .pf-exp-title {
+    font-family: var(--cli-head-font);
+    font-size: 1.02rem;
+    font-weight: 900;
+    color: var(--text-strong);
+    line-height: 1.25;
+  }
+  .pf-exp-guide {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--primary);
+    background: var(--primary-soft);
+    border: 1px dashed var(--border-strong);
+    border-radius: 11px;
+    padding: 7px 10px;
+    margin-bottom: 10px;
+    line-height: 1.42;
+  }
+  .pf-exp-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .pf-exp-card {
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    position: relative;
+    border-radius: 16px;
+    padding: 11px 12px;
+    background: var(--card-solid);
+    border: 1.6px solid var(--border-strong);
+    color: var(--text-strong);
+    box-shadow: 0 5px 15px rgba(15, 23, 42, 0.08);
+    transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .pf-exp-card:active { transform: scale(0.985); }
+  .pf-exp-card.is-active {
+    border: 2.2px solid var(--primary);
+    background: linear-gradient(155deg, var(--card-solid) 0%, var(--primary-soft) 100%);
+    box-shadow: 0 10px 24px var(--fx-glow, rgba(15, 23, 42, 0.16));
+  }
+  .pf-exp-card:not(.is-active) {
+    border: 1.8px dashed var(--primary);
+  }
+  .pf-exp-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .pf-ord-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-size: 0.72rem;
+    font-weight: 900;
+    background: var(--primary-grad);
+    color: #FFFFFF;
+    letter-spacing: 0.02em;
+  }
+  .pf-exp-card:not(.is-active) .pf-ord-badge {
+    background: var(--surface-soft);
+    color: var(--primary);
+    border: 1.2px solid var(--primary);
+  }
+  .pf-state-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 99px;
+    font-size: 0.69rem;
+    font-weight: 900;
+  }
+  .pf-state-pill.open-now {
+    background: var(--ok-bg);
+    color: var(--ok-text);
+    border: 1px solid var(--ok);
+  }
+  .pf-state-pill.tap-open {
+    background: var(--primary-grad);
+    color: #FFFFFF;
+    box-shadow: 0 3px 10px var(--fx-glow);
+    animation: cVipBreath 2.6s ease-in-out infinite;
+  }
+  .pf-exp-case-name {
+    font-family: var(--cli-head-font);
+    font-size: 0.98rem;
+    font-weight: 900;
+    color: var(--text-strong);
+    line-height: 1.28;
+    word-break: break-word;
+  }
+  .pf-exp-date-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+    padding: 6px 9px;
+    border-radius: 10px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+  .pf-exp-date-row.is-passed {
+    background: var(--err-bg);
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+  .pf-exp-meta {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--muted);
+    line-height: 1.38;
+  }
+  .pf-exp-cta-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 10px;
+    border-radius: 10px;
+    font-size: 0.76rem;
+    font-weight: 900;
+    margin-top: 2px;
+  }
+  .pf-exp-cta-bar.is-active {
+    background: var(--ok-bg);
+    color: var(--ok-text);
+  }
+  .pf-exp-cta-bar.is-other {
+    background: var(--primary-grad);
+    color: #FFFFFF;
+  }
+  .pf-next-jump-card {
+    background: var(--card-bg);
+    border: 1.6px solid var(--primary);
+    border-radius: 18px;
+    padding: 12px;
+    margin-bottom: 12px;
+    box-shadow: 0 8px 22px var(--fx-glow, rgba(15, 23, 42, 0.12));
+  }
+
 </style>
 </head>
 <body>
@@ -2523,7 +2697,7 @@ function isStandaloneMode() {
   return Boolean(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true);
 }
 
-const RUNNING_PORTAL_VERSION = 113;
+const RUNNING_PORTAL_VERSION = 114;
 let _cSwReloaded = false;
 async function checkForSilentAppUpdate(isResume = false) {
   if (_cSwReloaded || !navigator.onLine) return;
@@ -3914,8 +4088,11 @@ function showCaseOrPin() {
 
 function selectPortfolioCase(idx) {
   activeCaseIdx = idx;
+  activeCliTab = 'dashboard';
   try { sessionStorage.setItem('asr_cli_active_case_idx', String(idx)); } catch (e) {}
   renderClientPortal();
+  const selC = getActiveCase();
+  if (selC) showClientToast(`⚖️ मुकदमा क्र. ${idx + 1} खुला: ${selC.title || ''}`);
   const el = document.getElementById('sec-dashboard');
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -4042,29 +4219,78 @@ function renderClientPortal() {
   const waHref = ph ? `https://wa.me/${ph}?text=${encodeURIComponent(waMsg)}` : `https://wa.me/?text=${encodeURIComponent(waMsg)}`;
   const updatedStr = d.updatedAt ? niceD(d.updatedAt.slice(0, 10)) : niceD(fmtIso(new Date()));
 
+  const HI_ORDINALS = ['प्रथम मुकदमा', 'द्वितीय मुकदमा', 'तृतीय मुकदमा', 'चतुर्थ मुकदमा', 'पंचम मुकदमा', 'षष्ठम मुकदमा', 'सप्तम मुकदमा', 'अष्टम मुकदमा'];
+  const EN_ORDINALS = ['First Case', 'Second Case', 'Third Case', 'Fourth Case', 'Fifth Case', 'Sixth Case', 'Seventh Case', 'Eighth Case'];
+  const getCaseOrdinalLbl = (idx) => isEn
+    ? `Case No. ${idx + 1} (${EN_ORDINALS[idx] || ('Case #' + (idx + 1))})`
+    : `मुकदमा क्र. ${idx + 1} • ${HI_ORDINALS[idx] || ((idx + 1) + 'वाँ मुकदमा')}`;
+
   let accusedIdentityHtml = '';
   if (partyOptions.length > 1) {
     const needPick = !savedMe || showAccusedPicker;
     accusedIdentityHtml = `<div class="accused-id-card no-print">
       <div class="accused-id-top">
-        <div style="font-size:0.80rem; font-weight:800; color:var(--text-strong);">${savedMe ? `${isEn ? 'My Identity' : 'मेरी पहचान'}: <span style="color:var(--ok);">${esc(savedMe)}</span> (${partyOptions.length} ${isEn ? 'Parties' : 'पक्षकार'})` : `${isEn ? 'Select Your Name' : 'अपना नाम चुनें'} (${partyOptions.length} ${isEn ? 'Parties' : 'पक्षकार'})`}</div>
-        <button type="button" class="btn btn-glass" style="min-height:28px; padding:2px 9px; font-size:0.70rem;" onclick="toggleAccusedIdentityPicker()">${needPick ? (isEn ? 'Close' : 'बंद करें') : (isEn ? 'Change' : 'बदलें')}</button>
+        <div style="font-size:0.79rem; font-weight:800; color:var(--text-strong);">${savedMe ? `👤 ${isEn ? 'Selected Party' : 'पंजीकृत पक्षकार'}: <span style="color:var(--ok);">${esc(savedMe)}</span> <small style="color:var(--muted);">(${partyOptions.length} ${isEn ? 'Parties in this case' : 'पक्षकार इस मुकदमे में'})</small>` : `👤 ${isEn ? 'Select Your Name in This Case' : 'इस मुकदमे में अपना नाम चुनें'} (${partyOptions.length} ${isEn ? 'Parties' : 'पक्षकार'})`}</div>
+        <button type="button" class="btn btn-glass" style="min-height:28px; padding:2px 9px; font-size:0.70rem;" onclick="toggleAccusedIdentityPicker()">${needPick ? (isEn ? 'Hide' : 'छिपाएँ') : (isEn ? 'Change Name' : 'नाम बदलें')}</button>
       </div>
       ${needPick ? `<div class="accused-roster-wrap">${partyOptions.map((p, idx) => `<button type="button" class="party-chip ${p === savedMe ? 'active' : ''}" onclick="savePartyName('${esc(p).replace(/'/g, '')}', true)">${idx + 1}. ${esc(p)}</button>`).join('')}</div>` : ''}
     </div>`;
   }
 
   let multiCaseBarHtml = '';
+  let bottomOtherCasesHtml = '';
   if (allCases.length > 1) {
     const anyVisibleFees = allCases.some(c => !c.hideFees);
     const grandDue = allCases.filter(c => !c.hideFees).reduce((s, c) => s + Math.max(0, Number(c.feeDue !== undefined ? c.feeDue : (Number(c.feeTotal || 0) - Number(c.feeRec || 0)))), 0);
-    multiCaseBarHtml = `<div class="pf-bar">
-      <div class="pf-bar-top">
-        <span style="font-size:0.86rem; font-weight:800; color:var(--text-strong);">${clientLang === 'en' ? 'Total Cases:' : 'आपके कुल मुकदमे:'} ${allCases.length}</span>
-        ${anyVisibleFees ? `<span class="royal-badge">${clientLang === 'en' ? 'Total Due:' : 'कुल बकाया:'} ₹${grandDue.toLocaleString('en-IN')}</span>` : ''}
+    const cardsHtml = allCases.map((c, idx) => {
+      const isAct = idx === activeCaseIdx;
+      const cPass = isHearingPassed(c.date);
+      const cTgt = parseD(c.date).setHours(10, 30, 0, 0);
+      const cRem = Math.max(0, Math.floor((cTgt - Date.now()) / 86400000));
+      const dateStr = isEn ? niceD(c.date) : niceHindiD(c.date);
+      const remTag = c.disposed
+        ? (isEn ? '⚖️ Disposed' : '⚖️ निस्तारित')
+        : (cPass ? (isEn ? '🔴 Hearing Done' : '🔴 तिथि पूर्ण') : (cRem === 0 ? (isEn ? '🟢 Today!' : '🟢 आज पेशी!') : (cRem === 1 ? (isEn ? '🟡 Tomorrow' : '🟡 कल पेशी') : `⏳ ${cRem} ${isEn ? 'days left' : 'दिन शेष'}`)));
+      return `<button type="button" class="pf-exp-card ${isAct ? 'is-active' : ''}" onclick="selectPortfolioCase(${idx})">
+        <div class="pf-exp-top">
+          <span class="pf-ord-badge">⚖️ ${esc(getCaseOrdinalLbl(idx))}</span>
+          <span class="pf-state-pill ${isAct ? 'open-now' : 'tap-open'}">${isAct ? (isEn ? '✔ Currently Open' : '✔ अभी यही खुला है') : (isEn ? '👆 Tap to Open' : '👆 देखने हेतु टैप करें')}</span>
+        </div>
+        <div class="pf-exp-case-name">${esc(c.title || 'Case Details')}</div>
+        <div class="pf-exp-date-row ${cPass && !c.disposed ? 'is-passed' : ''}">
+          <span>📅 ${isEn ? 'Next Date:' : 'अगली तारीख़:'} <b>${esc(dateStr)}</b></span>
+          <span>${esc(remTag)}</span>
+        </div>
+        <div class="pf-exp-meta">🏛 ${esc(c.court || (isEn ? 'Hon’ble Court' : 'माननीय न्यायालय'))}${c.section ? ` • धारा: ${esc(c.section)}` : ''}${c.stage ? ` • स्तर: ${esc(c.stage)}` : ''}</div>
+        <div class="pf-exp-cta-bar ${isAct ? 'is-active' : 'is-other'}">
+          <span>${isAct ? (isEn ? '✔ Full details of this case are displayed below' : '✔ नीचे इस मुकदमे का पूरा विवरण खुला है') : (isEn ? `👉 Open Case No. ${idx + 1} Date & Full Details` : `👉 मुकदमा क्र. ${idx + 1} की तारीख़ व पूरा विवरण खोलें`)}</span>
+          <span>${isAct ? '▼' : '➔'}</span>
+        </div>
+      </button>`;
+    }).join('');
+
+    multiCaseBarHtml = `<div class="pf-exp-shell no-print" id="sec-multicase">
+      <span class="cli-edge-top" aria-hidden="true"></span>
+      <div class="pf-exp-hdr">
+        <div class="pf-exp-title">📂 ${isEn ? `Your Registered Cases (${allCases.length} Cases Linked)` : `आपके कुल ${allCases.length} पंजीकृत मुकदमे (एक ही पोर्टल में)`}</div>
+        ${anyVisibleFees ? `<span class="royal-badge">${isEn ? 'Combined Due:' : 'कुल बकाया:'} ₹${grandDue.toLocaleString('en-IN')}</span>` : ''}
       </div>
-      <div class="pf-pill-rail no-print">
-        ${allCases.map((c, idx) => `<button type="button" class="pf-rail-btn ${idx === activeCaseIdx ? 'active' : ''}" onclick="selectPortfolioCase(${idx})">#${idx + 1} ${esc((c.title || 'Case').slice(0, 24))}</button>`).join('')}
+      <div class="pf-exp-guide">
+        💡 ${isEn
+          ? 'You have multiple cases registered with our Chambers. Tap any case card below to immediately view its Next Hearing Date, Court, Section & Order History:'
+          : 'आपके एक से अधिक मुकदमे हमारे चैंबर में पंजीकृत हैं। जिस मुकदमे की तारीख़ व पूरा विवरण देखना हो, बस नीचे उस मुकदमे के कार्ड पर टैप करें:'}
+      </div>
+      <div class="pf-exp-grid">${cardsHtml}</div>
+    </div>`;
+
+    const otherList = allCases.map((c, idx) => ({ c, idx })).filter(x => x.idx !== activeCaseIdx);
+    bottomOtherCasesHtml = `<div class="pf-next-jump-card no-print">
+      <div style="font-size:0.84rem; font-weight:900; color:var(--text-strong); margin-bottom:7px;">🔄 ${isEn ? 'Switch to Your Other Case:' : 'अपना दूसरा मुकदमा व उसकी तारीख़ देखें:'}</div>
+      <div style="display:flex; flex-direction:column; gap:7px;">
+        ${otherList.map(({ c, idx }) => `<button type="button" class="btn btn-royal" style="width:100%; justify-content:space-between; padding:10px 13px; text-align:left; min-height:46px;" onclick="selectPortfolioCase(${idx})">
+          <span style="min-width:0; flex:1; line-height:1.3;"><b>${esc(getCaseOrdinalLbl(idx))}</b><br><small style="opacity:0.92; font-weight:700;">${esc(c.title || 'Case')} • 📅 ${esc(isEn ? niceD(c.date) : niceHindiD(c.date))}</small></span>
+          <span style="flex-shrink:0; font-weight:900;">${isEn ? 'View ➔' : 'खोलें ➔'}</span>
+        </button>`).join('')}
       </div>
     </div>`;
   }
@@ -4227,8 +4453,8 @@ function renderClientPortal() {
 
   view.innerHTML = `
     ${advSelfBannerHtml}
-    ${accusedIdentityHtml}
     ${multiCaseBarHtml}
+    ${accusedIdentityHtml}
     ${disposalBannerHtml}
 
     <!-- ==================== TAB 1: तारीख़ (ACTIVE HEARING DASHBOARD) ==================== -->
@@ -4258,7 +4484,7 @@ function renderClientPortal() {
 
         <div class="cmd-case-banner">
           <div style="min-width:0; flex:1;">
-            <div class="cmd-case-kicker">${allCases.length > 1 ? `#${activeCaseIdx + 1} / ${allCases.length}` : T('activeCase')}</div>
+            <div class="cmd-case-kicker">${allCases.length > 1 ? `⚖️ ${esc(getCaseOrdinalLbl(activeCaseIdx))} (${activeCaseIdx + 1} / ${allCases.length})` : T('activeCase')}</div>
             <div class="cmd-case-title">${esc(d.title || 'Case Details')}</div>
           </div>
           <div class="orbit-gauge">
@@ -4324,6 +4550,7 @@ function renderClientPortal() {
         </div>
       </div>
 
+      ${bottomOtherCasesHtml}
       ${rsvpHtml}
     </div>
 
@@ -4651,7 +4878,7 @@ function downloadClientSlipPng() {
         const uStr = cloudParams.user ? `&u=${encodeURIComponent(cloudParams.user)}` : '';
         const cStr = cloudParams.channelId ? `&c=${encodeURIComponent(cloudParams.channelId)}` : '';
         const kStr = cloudParams.encKey ? `#k=${encodeURIComponent(cloudParams.encKey)}` : '';
-        history.replaceState({}, '', `client.html?v=113&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
+        history.replaceState({}, '', `client.html?v=114&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
       } catch (e) {}
       await fetchLiveCloudCase(false);
       connectRealTimePushStream();
@@ -4665,8 +4892,9 @@ function downloadClientSlipPng() {
   document.getElementById('cEmptyView').style.display = 'block';
 })();
 
-// ==================== 7. v113 FORENSIC CLIENT PORTAL JOURNEY & INTEREST TRACKER ====================
-const _cliV113Sess = {
+// ==================== 7. v114 FIREBASE + NTFY FORENSIC CLIENT TRACKER (100% TIME + EVERY BUTTON CLICK!) ====================
+const ASR_CLI_PENDING_SESS_KEY = 'asr_cli_v114_pending_sess';
+const _cliV114Sess = {
   sessionId: 'cs' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
   bootMs: Date.now(),
   startedAt: new Date().toISOString(),
@@ -4678,38 +4906,66 @@ const _cliV113Sess = {
   scrollCount: 0,
   maxScrollPx: 0,
   bgCount: 0,
-  exitState: 'सक्रिय',
+  exitState: 'सक्रिय (पोर्टल खुला है)',
   rev: 0,
   timeline: [
     { seq: 1, offsetSec: 0, label: '📅 तारीख़ डैशबोर्ड', at: new Date().toISOString(), durSec: 0, scrolled: false, actions: [] }
   ],
+  clickedButtons: [],
+  casesViewed: [],
   dirty: true,
-  lastFlushMs: 0
+  lastFlushMs: 0,
+  debounceTm: null
 };
-const CLI_TAB_LABELS_V113 = {
+const CLI_TAB_LABELS_V114 = {
   dashboard: '📅 तारीख़ डैशबोर्ड',
   progress: '📊 केस प्रगति व इतिहास',
   fees: '💰 फीस व UPI QR',
   card: '🪪 चैंबर 6D कार्ड व संपर्क'
 };
-function finalizeCliV113Step() {
-  const cur = _cliV113Sess.timeline[_cliV113Sess.timeline.length - 1];
+
+function finalizeCliV114Step() {
+  const cur = _cliV114Sess.timeline[_cliV114Sess.timeline.length - 1];
   if (cur && !cur.isSystem && !document.hidden) {
-    cur.durSec = Number(cur.durSec || 0) + Math.max(0, Math.round((Date.now() - _cliV113Sess.stepStartMs) / 1000));
-    _cliV113Sess.stepStartMs = Date.now();
+    cur.durSec = Number(cur.durSec || 0) + Math.max(0, Math.round((Date.now() - _cliV114Sess.stepStartMs) / 1000));
+    _cliV114Sess.stepStartMs = Date.now();
   }
 }
-function pushCliV113Step(label, isSystem = false) {
+
+function recordCliV114ButtonClick(label) {
+  try {
+    const clean = String(label || '').replace(/\s+/g, ' ').trim().slice(0, 62);
+    if (!clean) return;
+    const nowMs = Date.now();
+    const offsetSec = Math.max(0, Math.round((nowMs - _cliV114Sess.bootMs) / 1000));
+    const atIso = new Date(nowMs).toISOString();
+    const prevBtn = _cliV114Sess.clickedButtons[_cliV114Sess.clickedButtons.length - 1];
+    if (prevBtn && prevBtn.label === clean && (offsetSec - Number(prevBtn.offsetSec || 0)) <= 1) return;
+    _cliV114Sess.clickedButtons.push({ label: clean, offsetSec, at: atIso });
+    if (_cliV114Sess.clickedButtons.length > 50) _cliV114Sess.clickedButtons = _cliV114Sess.clickedButtons.slice(-50);
+
+    const cur = _cliV114Sess.timeline[_cliV114Sess.timeline.length - 1];
+    if (cur && !cur.isSystem) {
+      cur.actions = cur.actions || [];
+      if (!cur.actions.includes(clean) && cur.actions.length < 12) cur.actions.push(clean);
+    }
+    _cliV114Sess.lastActiveAt = atIso;
+    _cliV114Sess.dirty = true;
+    scheduleCliV114QuickFlush();
+  } catch (e) {}
+}
+
+function pushCliV114Step(label, isSystem = false) {
   try {
     const clean = String(label || '').trim();
     if (!clean) return;
-    finalizeCliV113Step();
-    const last = _cliV113Sess.timeline[_cliV113Sess.timeline.length - 1];
+    finalizeCliV114Step();
+    const last = _cliV114Sess.timeline[_cliV114Sess.timeline.length - 1];
     if (last && last.label === clean && Boolean(last.isSystem) === Boolean(isSystem)) return;
     const nowMs = Date.now();
-    _cliV113Sess.timeline.push({
-      seq: _cliV113Sess.timeline.length + 1,
-      offsetSec: Math.max(0, Math.round((nowMs - _cliV113Sess.bootMs) / 1000)),
+    _cliV114Sess.timeline.push({
+      seq: _cliV114Sess.timeline.length + 1,
+      offsetSec: Math.max(0, Math.round((nowMs - _cliV114Sess.bootMs) / 1000)),
       label: clean,
       at: new Date(nowMs).toISOString(),
       durSec: 0,
@@ -4717,47 +4973,69 @@ function pushCliV113Step(label, isSystem = false) {
       isSystem: Boolean(isSystem),
       actions: []
     });
-    if (_cliV113Sess.timeline.length > 35) _cliV113Sess.timeline = _cliV113Sess.timeline.slice(-35);
-    _cliV113Sess.stepStartMs = nowMs;
-    _cliV113Sess.lastActiveAt = new Date(nowMs).toISOString();
-    _cliV113Sess.dirty = true;
+    if (_cliV114Sess.timeline.length > 40) _cliV114Sess.timeline = [..._cliV114Sess.timeline.slice(0, 3), ..._cliV114Sess.timeline.slice(-37)];
+    _cliV114Sess.stepStartMs = nowMs;
+    _cliV114Sess.lastActiveAt = new Date(nowMs).toISOString();
+    _cliV114Sess.dirty = true;
+    if (!isSystem) scheduleCliV114QuickFlush();
   } catch (e) {}
 }
-function addCliV113Action(txt) {
+
+function scheduleCliV114QuickFlush() {
+  clearTimeout(_cliV114Sess.debounceTm);
+  _cliV114Sess.debounceTm = setTimeout(() => { flushCliV114Session(false); }, 3000);
+}
+
+async function sendCliV114PayloadNow(payload, creds) {
+  if (!payload || !creds || !creds.channelId || !creds.encKey) return false;
   try {
-    const clean = String(txt || '').trim().slice(0, 56);
-    if (!clean) return;
-    const cur = _cliV113Sess.timeline[_cliV113Sess.timeline.length - 1];
-    if (cur && !cur.isSystem) {
-      cur.actions = cur.actions || [];
-      if (!cur.actions.includes(clean) && cur.actions.length < 8) cur.actions.push(clean);
+    const cipher = await e2eEncryptObj(payload, creds.encKey);
+    const fbUrl = `${ASR_CLI_LIVE_DB_URL}/asr_ch/${encodeURIComponent('cli_' + creds.channelId)}/sess/${encodeURIComponent(payload.sessionId)}.json`;
+    const fbReq = fetch(fbUrl, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(cipher),
+      keepalive: true
+    }).catch(() => null);
+
+    if (cipher.length < 3500) {
+      fetch(`${RELAY_BASE}/${encodeURIComponent(creds.channelId + '_a')}`, {
+        method: 'POST', body: cipher, keepalive: true
+      }).catch(() => {});
     }
-    _cliV113Sess.dirty = true;
-  } catch (e) {}
+    const r = await fbReq;
+    return Boolean(r && r.ok);
+  } catch (e) { return false; }
 }
-async function flushCliV113Session(isUrgent = false, overrideExit = '') {
+
+async function flushCliV114Session(isUrgent = false, overrideExit = '', isFinal = false) {
   try {
     const selfInfo = detectAdvocateSelfViewer();
     if (selfInfo.isSelf) return;
-    if (!isUrgent && !_cliV113Sess.dirty) return;
+    if (!isUrgent && !_cliV114Sess.dirty) return;
     const now = Date.now();
-    if (!isUrgent && (now - _cliV113Sess.lastFlushMs < 18000)) return;
+    if (!isUrgent && (now - _cliV114Sess.lastFlushMs < 10000)) return;
     const c = getActiveCase();
     if (!c) return;
     const creds = await getCaseCryptoCredentials(c);
     if (!creds.channelId || !creds.encKey) return;
-    finalizeCliV113Step();
-    const liveChunk = document.hidden ? 0 : Math.max(0, now - _cliV113Sess.fgStartMs);
-    const durSec = Math.max(0, Math.round((_cliV113Sess.accumFgMs + liveChunk) / 1000));
-    if (overrideExit) _cliV113Sess.exitState = overrideExit;
-    _cliV113Sess.rev += 1;
-    _cliV113Sess.lastFlushMs = now;
-    _cliV113Sess.dirty = false;
+
+    finalizeCliV114Step();
+    const liveChunk = document.hidden ? 0 : Math.max(0, now - _cliV114Sess.fgStartMs);
+    const durSec = Math.max(0, Math.round((_cliV114Sess.accumFgMs + liveChunk) / 1000));
+    if (overrideExit) _cliV114Sess.exitState = overrideExit;
+    if (c.title && !_cliV114Sess.casesViewed.includes(c.title)) _cliV114Sess.casesViewed.push(c.title);
+
+    _cliV114Sess.rev += 1;
+    _cliV114Sess.lastFlushMs = now;
+    _cliV114Sess.dirty = false;
+
     const payload = {
-      id: 'csess_' + String(c.caseId || '0') + '_' + _cliV113Sess.sessionId,
+      id: 'csess_' + String(c.caseId || '0') + '_' + _cliV114Sess.sessionId,
       type: 'portal_session_detail',
-      rev: _cliV113Sess.rev,
-      sessionId: _cliV113Sess.sessionId,
+      rev: _cliV114Sess.rev,
+      isFinal: Boolean(isFinal),
+      sessionId: _cliV114Sess.sessionId,
       caseId: String(c.caseId || c.token || '0'),
       caseTitle: c.title || '',
       party: getSavedPartyName(c) || c.person || 'Client',
@@ -4765,84 +5043,182 @@ async function flushCliV113Session(isUrgent = false, overrideExit = '') {
       viewerRole: 'client',
       mode: isStandaloneMode() ? 'Installed App' : 'Sent Link (Browser)',
       device: isStandaloneMode() ? 'Installed App (PWA)' : 'Mobile Browser Link',
-      startedAt: _cliV113Sess.startedAt,
+      startedAt: _cliV114Sess.startedAt,
       lastActiveAt: new Date(now).toISOString(),
       durationSec: durSec,
-      tapCount: _cliV113Sess.tapCount,
-      scrollCount: _cliV113Sess.scrollCount,
-      maxScrollPx: _cliV113Sess.maxScrollPx,
-      bgCount: _cliV113Sess.bgCount,
-      exitState: _cliV113Sess.exitState,
-      timeline: _cliV113Sess.timeline.slice(0, 35),
-      options: _cliV113Sess.timeline.filter(x => !x.isSystem).map(x => ({ label: x.label, sec: x.durSec, count: 1 })),
+      tapCount: _cliV114Sess.tapCount,
+      scrollCount: _cliV114Sess.scrollCount,
+      maxScrollPx: _cliV114Sess.maxScrollPx,
+      bgCount: _cliV114Sess.bgCount,
+      exitState: _cliV114Sess.exitState,
+      clickedButtons: _cliV114Sess.clickedButtons.slice(-45),
+      casesViewed: _cliV114Sess.casesViewed.slice(0, 12),
+      timeline: _cliV114Sess.timeline.slice(0, 40),
+      options: _cliV114Sess.timeline.filter(x => !x.isSystem).map(x => ({ label: x.label, sec: x.durSec, count: 1 })),
       at: new Date(now).toISOString()
     };
-    const cipher = await e2eEncryptObj(payload, creds.encKey);
-    fetch(`${RELAY_BASE}/${encodeURIComponent(creds.channelId + '_a')}`, { method: 'POST', body: cipher, keepalive: true }).catch(() => {});
+
+    try { localStorage.setItem(ASR_CLI_PENDING_SESS_KEY, JSON.stringify({ payload, creds })); } catch (e) {}
+    const ok = await sendCliV114PayloadNow(payload, creds);
+    if (ok && isFinal) {
+      try { localStorage.removeItem(ASR_CLI_PENDING_SESS_KEY); } catch (e) {}
+    }
   } catch (e) {}
 }
-(function initCliV113Hooks() {
+
+async function flushPreviousOfflineCliV114Session() {
+  try {
+    const raw = localStorage.getItem(ASR_CLI_PENDING_SESS_KEY);
+    if (!raw) return;
+    const saved = JSON.parse(raw);
+    if (saved && saved.payload && saved.creds && saved.payload.sessionId !== _cliV114Sess.sessionId) {
+      saved.payload.isFinal = true;
+      if (!saved.payload.exitState || saved.payload.exitState.includes('सक्रिय')) saved.payload.exitState = 'पोर्टल बंद किया';
+      const ok = await sendCliV114PayloadNow(saved.payload, saved.creds);
+      if (ok) localStorage.removeItem(ASR_CLI_PENDING_SESS_KEY);
+    }
+  } catch (e) {}
+}
+
+(function initCliV114Hooks() {
   document.addEventListener('click', (ev) => {
-    _cliV113Sess.tapCount += 1; _cliV113Sess.dirty = true;
-    const a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
-    if (!a) return;
-    const h = a.getAttribute('href') || '';
-    if (h.startsWith('tel:')) addCliV113Action('📞 अधिवक्ता को कॉल किया');
-    else if (h.includes('wa.me/')) addCliV113Action('💬 WhatsApp खोला');
-    else if (h.startsWith('upi://')) addCliV113Action('💳 UPI पेमेंट खोला');
-    else if (a.classList.contains('firm-web-card')) addCliV113Action('🌐 आधिकारिक वेबसाइट खोली');
+    _cliV114Sess.tapCount += 1;
+    _cliV114Sess.dirty = true;
+    const target = ev.target;
+    if (!target || !target.closest) return;
+
+    const a = target.closest('a[href]');
+    if (a) {
+      const h = a.getAttribute('href') || '';
+      if (h.startsWith('tel:')) recordCliV114ButtonClick('📞 अधिवक्ता को कॉल किया');
+      else if (h.includes('wa.me/')) recordCliV114ButtonClick('💬 WhatsApp चैंबर खोला');
+      else if (h.startsWith('upi://')) recordCliV114ButtonClick('💳 UPI पेमेंट बटन दबाया');
+      else if (a.classList.contains('firm-web-card')) recordCliV114ButtonClick('🌐 आधिकारिक वेबसाइट खोली');
+      return;
+    }
+
+    const summ = target.closest('summary');
+    if (summ) {
+      const st = (summ.innerText || summ.textContent || '').replace(/[▾▲]/g, '').replace(/\s+/g, ' ').trim();
+      if (st) recordCliV114ButtonClick('📂 खोला: ' + st.slice(0, 42));
+      return;
+    }
+
+    if (target.closest('.vc3d-stage')) {
+      recordCliV114ButtonClick('🪪 6D चैंबर कार्ड घुमाया (Flip)');
+      return;
+    }
+    if (target.closest('.prep-item-row')) {
+      recordCliV114ButtonClick('✅ पेशी तैयारी चेकलिस्ट टिक की');
+      return;
+    }
+
+    const btn = target.closest('button');
+    if (btn) {
+      if (btn.classList.contains('pf-exp-card')) return;
+      if (btn.classList.contains('dock-item')) return;
+      const bTxt = (btn.innerText || btn.textContent || btn.getAttribute('title') || '').replace(/\s+/g, ' ').trim();
+      if (!bTxt || /^(✕|×|close|बंद|बंद करें)$/i.test(bTxt)) return;
+      recordCliV114ButtonClick('🔘 ' + bTxt.slice(0, 48));
+    }
   }, true);
+
   let _csc = null;
   window.addEventListener('scroll', () => {
     const sy = Math.round(window.scrollY || 0);
-    if (sy > _cliV113Sess.maxScrollPx) _cliV113Sess.maxScrollPx = sy;
+    if (sy > _cliV114Sess.maxScrollPx) _cliV114Sess.maxScrollPx = sy;
     if (!_csc) {
-      _cliV113Sess.scrollCount += 1;
-      const cur = _cliV113Sess.timeline[_cliV113Sess.timeline.length - 1];
+      _cliV114Sess.scrollCount += 1;
+      const cur = _cliV114Sess.timeline[_cliV114Sess.timeline.length - 1];
       if (cur && !cur.isSystem && sy >= 50) cur.scrolled = true;
-      _cliV113Sess.dirty = true;
+      _cliV114Sess.dirty = true;
       _csc = setTimeout(() => { _csc = null; }, 1200);
     }
   }, { passive: true });
+
   const _oTab = switchClientTab;
-  switchClientTab = function(tk) { const r = _oTab.apply(this, arguments); pushCliV113Step(CLI_TAB_LABELS_V113[tk] || tk); return r; };
+  switchClientTab = function(tk) {
+    const r = _oTab.apply(this, arguments);
+    const lbl = CLI_TAB_LABELS_V114[tk] || tk;
+    pushCliV114Step(lbl);
+    recordCliV114ButtonClick('टैब खोला: ' + lbl);
+    return r;
+  };
+  const _oSelCase = selectPortfolioCase;
+  selectPortfolioCase = function(idx) {
+    const r = _oSelCase.apply(this, arguments);
+    const selC = getActiveCase();
+    const cLbl = `⚖️ मुकदमा क्र. ${Number(idx) + 1}: ${(selC && selC.title) || 'Case'}`;
+    if (selC && selC.title && !_cliV114Sess.casesViewed.includes(selC.title)) _cliV114Sess.casesViewed.push(selC.title);
+    pushCliV114Step(cLbl);
+    recordCliV114ButtonClick(cLbl);
+    return r;
+  };
+  const _oParty = savePartyName;
+  savePartyName = function(nm) {
+    const r = _oParty.apply(this, arguments);
+    if (nm) recordCliV114ButtonClick('👤 पहचान चुनी: ' + String(nm).slice(0, 32));
+    return r;
+  };
+  const _oTh = setClientTheme;
+  setClientTheme = function(th) {
+    const r = _oTh.apply(this, arguments);
+    recordCliV114ButtonClick('🎨 थीम बदली: ' + th);
+    return r;
+  };
   const _oSlip = openHearingSlip;
-  openHearingSlip = function() { const r = _oSlip.apply(this, arguments); pushCliV113Step('🎫 पेशी पर्ची खोली'); return r; };
+  openHearingSlip = function() { const r = _oSlip.apply(this, arguments); pushCliV114Step('🎫 पेशी पर्ची खोली'); recordCliV114ButtonClick('🎫 पेशी पर्ची खोली'); return r; };
   const _oRcpt = openOfficialFeeReceipt;
-  openOfficialFeeReceipt = function() { const r = _oRcpt.apply(this, arguments); pushCliV113Step('📄 PDF फीस रसीद देखी'); return r; };
+  openOfficialFeeReceipt = function() { const r = _oRcpt.apply(this, arguments); pushCliV114Step('📄 PDF फीस रसीद देखी'); recordCliV114ButtonClick('📄 PDF फीस रसीद देखी'); return r; };
   const _oSpk = speakCaseBriefHindi;
-  speakCaseBriefHindi = function() { const r = _oSpk.apply(this, arguments); addCliV113Action('🔊 केस विवरण सुना (Audio)'); return r; };
+  speakCaseBriefHindi = function() { const r = _oSpk.apply(this, arguments); recordCliV114ButtonClick('🔊 केस विवरण सुना (Audio)'); return r; };
   const _oCal = addHearingToClientCalendar;
-  addHearingToClientCalendar = function() { const r = _oCal.apply(this, arguments); addCliV113Action('📅 कैलेंडर रिमाइंडर'); return r; };
+  addHearingToClientCalendar = function() { const r = _oCal.apply(this, arguments); recordCliV114ButtonClick('📅 कैलेंडर रिमाइंडर सेव'); return r; };
   const _oMap = openCourtMaps;
-  openCourtMaps = function() { const r = _oMap.apply(this, arguments); addCliV113Action('🗺️ कोर्ट रास्ता (Maps)'); return r; };
+  openCourtMaps = function() { const r = _oMap.apply(this, arguments); recordCliV114ButtonClick('🗺️ कोर्ट रास्ता (Maps)'); return r; };
   const _oOff = openOfficeMaps;
-  openOfficeMaps = function() { const r = _oOff.apply(this, arguments); addCliV113Action('📍 चैंबर लोकेशन'); return r; };
+  openOfficeMaps = function() { const r = _oOff.apply(this, arguments); recordCliV114ButtonClick('📍 चैंबर लोकेशन (Maps)'); return r; };
   const _oEc = openECourtsCheck;
-  openECourtsCheck = function() { const r = _oEc.apply(this, arguments); addCliV113Action('🌐 eCourts जाँचा'); return r; };
+  openECourtsCheck = function() { const r = _oEc.apply(this, arguments); recordCliV114ButtonClick('🌐 eCourts जाँचा'); return r; };
   const _oSh = shareHearingToFamilyWA;
-  shareHearingToFamilyWA = function() { const r = _oSh.apply(this, arguments); addCliV113Action('📤 परिवार को तारीख़ शेयर'); return r; };
+  shareHearingToFamilyWA = function() { const r = _oSh.apply(this, arguments); recordCliV114ButtonClick('📤 परिवार को तारीख़ शेयर'); return r; };
   const _oLang = toggleClientLang;
-  toggleClientLang = function() { const r = _oLang.apply(this, arguments); addCliV113Action('🌐 भाषा बदली'); return r; };
+  toggleClientLang = function() { const r = _oLang.apply(this, arguments); recordCliV114ButtonClick('🌐 भाषा बदली (' + clientLang.toUpperCase() + ')'); return r; };
+  const _oUpi = copyUpiId;
+  copyUpiId = function() { const r = _oUpi.apply(this, arguments); recordCliV114ButtonClick('📋 UPI ID कॉपी की'); return r; };
+  const _oRsvp = sendAttendanceRSVP;
+  sendAttendanceRSVP = function(st) { const r = _oRsvp.apply(this, arguments); recordCliV114ButtonClick(st === 'absent' ? '✖ हाजिरी माफी (RSVP) भेजी' : '✔ कोर्ट आने की पुष्टि (RSVP)'); return r; };
+  const _oArr = sendClientArrivedCheckIn;
+  sendClientArrivedCheckIn = function() { const r = _oArr.apply(this, arguments); recordCliV114ButtonClick('📍 कोर्ट पहुँचने की सूचना भेजी'); return r; };
+  const _oDlSlip = downloadClientSlipPng;
+  downloadClientSlipPng = function() { const r = _oDlSlip.apply(this, arguments); recordCliV114ButtonClick('📥 HD पेशी पर्ची सेव की'); return r; };
+
   document.addEventListener('visibilitychange', () => {
     const now = Date.now();
     if (document.hidden) {
-      finalizeCliV113Step();
-      _cliV113Sess.accumFgMs += Math.max(0, now - _cliV113Sess.fgStartMs);
-      _cliV113Sess.bgCount += 1;
-      pushCliV113Step('⏸ बैकग्राउंड में गए / बंद किया', true);
-      flushCliV113Session(true, 'बैकग्राउंड में गया / बंद');
+      finalizeCliV114Step();
+      _cliV114Sess.accumFgMs += Math.max(0, now - _cliV114Sess.fgStartMs);
+      _cliV114Sess.bgCount += 1;
+      pushCliV114Step('⏸ बैकग्राउंड में गए / बंद किया', true);
+      flushCliV114Session(true, 'बैकग्राउंड में गया / बंद', true);
     } else {
-      _cliV113Sess.fgStartMs = now; _cliV113Sess.stepStartMs = now;
-      pushCliV113Step('▶ वापस पोर्टल पर लौटे', true);
+      _cliV114Sess.fgStartMs = now;
+      _cliV114Sess.stepStartMs = now;
+      pushCliV114Step('▶ वापस पोर्टल पर लौटे', true);
     }
   });
   window.addEventListener('pagehide', () => {
-    if (!document.hidden) { finalizeCliV113Step(); _cliV113Sess.accumFgMs += Math.max(0, Date.now() - _cliV113Sess.fgStartMs); }
-    flushCliV113Session(true, 'पोर्टल बंद किया');
+    if (!document.hidden) {
+      finalizeCliV114Step();
+      _cliV114Sess.accumFgMs += Math.max(0, Date.now() - _cliV114Sess.fgStartMs);
+    }
+    flushCliV114Session(true, 'पोर्टल बंद किया', true);
   });
-  setTimeout(() => { flushCliV113Session(true); }, 3500);
-  setInterval(() => { if (!document.hidden) flushCliV113Session(false); }, 20000);
+
+  setTimeout(() => { flushPreviousOfflineCliV114Session(); }, 1200);
+  setTimeout(() => { flushCliV114Session(true); }, 2600);
+  setInterval(() => { if (!document.hidden) flushCliV114Session(false); }, 15000);
+  window.addEventListener('online', () => { flushPreviousOfflineCliV114Session(); flushCliV114Session(false); });
 })();
 
 </script>
