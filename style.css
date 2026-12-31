@@ -16320,3 +16320,87 @@ body .v122-cp-fbtn.active {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(-4px); }
 }
+
+
+/* ============================================================================
+   v125.0 PROACTIVE POLISH — FULL HEADER TITLE, COMPACT NOTIF BAR & EDGE-ONLY ORBS
+   ============================================================================ */
+
+/* Compact 1-line notification permission strip on Home */
+.adv-notif-bar.v125-compact-notif {
+  padding: 7px 10px !important;
+  margin-bottom: 8px !important;
+  border-radius: 13px !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+}
+.v125-notif-txt {
+  font-size: 0.75rem !important;
+  font-weight: 800 !important;
+  line-height: 1.32 !important;
+  min-width: 0 !important;
+  flex: 1 !important;
+}
+.v125-notif-x {
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 8px !important;
+  border: 1px solid var(--border-strong) !important;
+  background: var(--surface-soft) !important;
+  color: var(--muted) !important;
+  font-size: 0.75rem !important;
+  font-weight: 900 !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Keep full `ASR Smart Junior` readable even on compact 360px phones alongside `⬇ ऐप लें` */
+@media (max-width: 420px) {
+  .v107-logo-orbit-wrap {
+    width: 70px !important;
+    height: 70px !important;
+    min-width: 70px !important;
+  }
+  #headerBrandLogoImg {
+    width: 58px !important;
+    height: 58px !important;
+    min-width: 58px !important;
+    min-height: 58px !important;
+  }
+  header .brand-title {
+    font-size: 0.94rem !important;
+  }
+  header .brand-sub {
+    font-size: 0.63rem !important;
+  }
+  .v116-ico-pill {
+    width: 26px !important;
+    height: 26px !important;
+    min-width: 26px !important;
+    min-height: 26px !important;
+    max-width: 26px !important;
+  }
+  .v123-dl-hdr-pill {
+    height: 26px !important;
+    min-height: 26px !important;
+    padding: 0 6px !important;
+    font-size: 0.63rem !important;
+  }
+}
+
+/* Pin legacy foreground pearl orbs / embers strictly to outer edges so they NEVER sit over text or chips! */
+.v80-fg-veil .v107-pearl-orb.po1,
+.v80-fg-veil .v107-ember-rise.em1,
+.v80-fg-veil .v107-orchid-dust.od1 { left: 1.5% !important; opacity: 0.34 !important; }
+.v80-fg-veil .v107-pearl-orb.po2,
+.v80-fg-veil .v107-ember-rise.em2,
+.v80-fg-veil .v107-orchid-dust.od2 { left: 3% !important; opacity: 0.28 !important; }
+.v80-fg-veil .v107-pearl-orb.po3,
+.v80-fg-veil .v107-ember-rise.em3,
+.v80-fg-veil .v107-orchid-dust.od3 { left: auto !important; right: 2% !important; opacity: 0.34 !important; }
+.v80-fg-veil .v107-pearl-orb.po4,
+.v80-fg-veil .v107-ember-rise.em4,
+.v80-fg-veil .v107-orchid-dust.od4 { left: auto !important; right: 4% !important; opacity: 0.28 !important; }
