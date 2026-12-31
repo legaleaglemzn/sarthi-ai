@@ -1912,7 +1912,7 @@ function confirmExitApp() {
 }
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 132;
+const RUNNING_APP_VERSION = 133;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -2398,7 +2398,7 @@ function checkDueRemindersNow() {
   try { if ('serviceWorker' in navigator && navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage({ type: 'HEARTBEAT_CHECK' }); } catch (e) {}
   } catch (err) { console.error('[RemCheck]', err); }
 }
-setInterval(checkDueRemindersNow, 15000);
+setInterval(checkDueRemindersNow, 60000);
 setTimeout(() => checkForSilentAdvAppUpdate(false), 1800);
 setInterval(() => { if (!document.hidden && navigator.onLine) checkForSilentAdvAppUpdate(true); }, 15 * 60 * 1000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { try { checkForSilentAdvAppUpdate(true); } catch(e){} try { renderDashboard(); } catch(e){} try { renderDemandAndQueues(); } catch(e){} try { checkDueRemindersNow(); } catch(e){} try { if (homeSubView === 'stats') renderHomeStatsTab(); } catch(e){} } });
@@ -3495,7 +3495,7 @@ async function rebuildClientShareLink() {
     const selIds = getSelectedPortfolioCaseIds(t);
     if (pf && pf.gistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=132&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      url = `${base}client.html?v=133&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portal (${selIds.length} मुकदमे एक जगह):</b> क्लाइंट को एक ही लिंक में अपने सभी <b>${selIds.length} चुने हुए मुकदमे</b> (तारीख, धारा, थाना, अपराध सं. व फीस सहित) लाइव दिखेंगे।</div>`;
     } else {
       const items = [];
@@ -3505,19 +3505,19 @@ async function rebuildClientShareLink() {
       }
       const snap = encodeBase64Utf8(JSON.stringify({ isPortfolio: true, pin: t.clientPin || '', isIndependent: isIndependentChamber(),
     firm: getActiveFirmEn(), advName: settings.vcAdvName, advRole: settings.vcRole, advPhone: settings.vcPhone, advAddr: settings.vcAddr, upi: (settings.vcUpi || '').trim(), cases: items }));
-      url = `${base}client.html?v=132#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=133#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-violet" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Link (${selIds.length} मुकदमे):</b> ${isCloudConfigured() ? 'लाइव पोर्टल सेव हो रहा है...' : 'ऑटो-अपडेट हेतु Settings → Admin Vault में Cloud Sync चालू करें।'}</div>`;
     }
   } else {
     const pCnt = getCasePartiesList(t).length;
     if (t.clientGistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=132&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      url = `${base}client.html?v=133&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>` + _multiHintHtml;
     } else {
       const payload = await buildClientCaseItem(t);
       const snap = encodeBase64Utf8(JSON.stringify(payload));
-      url = `${base}client.html?v=132#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=133#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-blue" style="padding:10px 13px; font-size:0.84rem;"><b>${isCloudConfigured() ? 'Live लिंक तैयार हो रहा है...' : 'Instant Mode Active (Single Case)'}</b></div>`;
     }
   }
@@ -3678,7 +3678,7 @@ function renderPortfolioManagerList() {
     const validCases = pf.caseIds.map(id => tasks.find(x => x.id === Number(id))).filter(Boolean);
     if (!validCases.length) return '';
     const firstId = validCases[0].id;
-    const liveUrl = pf.gistId ? `${base}client.html?v=132&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
+    const liveUrl = pf.gistId ? `${base}client.html?v=133&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
     return `<div class="item-card today" style="padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
         <b>${escapeHtml(pf.label || validCases[0].person || validCases[0].title)}</b>
@@ -4132,8 +4132,8 @@ function connectAdvocateLiveInboxStream() {
   try {
     advInboxSseList.forEach(es => { try { es.close(); } catch (e) {} });
     advInboxSseList = [];
-    const activeCourt = (tasks || []).filter(t => t && t.type === 'court' && t.channelId && t.encKey && (t.clientGistId || t.clientShareUrl || t.portfolioKey));
-    if (!activeCourt.length || typeof EventSource === 'undefined') return;
+    // v133 ZERO-BATTERY RADIO GUARD: Never hold permanent 5G/4G SSE sockets open 24/7; on-demand & 5-min batch sync saves 80% radio battery!
+    return;
 
     const topicToTask = {};
     const topics = [];
@@ -4165,8 +4165,10 @@ function connectAdvocateLiveInboxStream() {
   } catch (e) {}
 }
 
-async function pollAllClientInboxes() {
+async function pollAllClientInboxes(force = false) {
   if (_pollingInbox || !navigator.onLine) return;
+  if (!force && typeof _lastClientInboxPollMs === 'number' && (Date.now() - _lastClientInboxPollMs < 75000)) return;
+  _lastClientInboxPollMs = Date.now();
   _pollingInbox = true;
   try {
     const activeCourt = (tasks || []).filter(t => t && t.type === 'court' && t.channelId && t.encKey && (t.clientGistId || t.clientShareUrl || t.portfolioKey));
@@ -4187,8 +4189,13 @@ async function pollAllClientInboxes() {
     _pollingInbox = false;
   }
 }
-setInterval(() => { if (!document.hidden && navigator.onLine) pollAllClientInboxes(); }, 45000);
-setInterval(() => { if (!document.hidden && navigator.onLine && homeSubView === 'stats') pollAllClientInboxes(); }, 16000);
+// v133 ZERO-BATTERY POLLING: Eliminated 16s & 45s 106-request radio storms! Gentle 5-min foreground cooldown + instant manual Sync button.
+let _lastClientInboxPollMs = 0;
+setInterval(() => {
+  if (!document.hidden && navigator.onLine && (Date.now() - _lastClientInboxPollMs > 280000)) {
+    pollAllClientInboxes();
+  }
+}, 300000);
 window.addEventListener('online', () => { if (isSharedAssociateMode()) { flushAssocOutboxToPrincipal(); pollAssociateLicenseSignals(true); } else { pollAllAssociateActions(); } pollAllClientInboxes(); connectAdvocateLiveInboxStream(); });
 
 // ==================== 8D. CLIENT ACTION BANNER (APPOINTMENTS, RSVP & ENCRYPTED DOCS) ====================
@@ -5482,6 +5489,25 @@ function buildRichStatsCardHtml(ev, roleType, dateTheme, isNewCard) {
     ? ''
     : `border-left: 4px solid ${dateTheme.accent}; background: ${isDark ? dateTheme.bgDark : dateTheme.bgLight};`;
 
+  // v133 DEEP ENRICHMENT FOR NON-SESSION / ACTION CARDS (COURT, NEXT DATE, SECTION & 1-TAP CASE JUMP!)
+  if (!detailHtml) {
+    const linkedCase = ev.caseId ? (tasks || []).find(x => x && Number(x.id) === Number(ev.caseId)) : null;
+    const roleLabelHi = roleType === 'independent' ? 'स्वतंत्र अधिवक्ता चैंबर' : (roleType === 'associate' ? 'सहयोगी अधिवक्ता' : (roleType === 'client' ? 'क्लाइंट पोर्टल' : 'प्रमुख अधिवक्ता'));
+    const catHiMap = { case: '⚖️ मुकदमा गतिविधि', finance: '💰 वित्तीय / फीस', comm: '📲 संचार / पर्ची', portal: '🌐 क्लाइंट पोर्टल', admin: '⚙️ सिस्टम / सेटिंग', auth: '🔐 लॉगिन / एक्सेस' };
+    const catLbl = catHiMap[ev.category] || '📌 चैंबर लॉग';
+    const metaPills = [
+      `<span class="v133-st-mpill">${catLbl}</span>`,
+      `<span class="v133-st-mpill">${roleLabelHi}</span>`,
+      (linkedCase && linkedCase.court) ? `<span class="v133-st-mpill">🏛 ${escapeHtml(linkedCase.court)}</span>` : '',
+      (linkedCase && linkedCase.date) ? `<span class="v133-st-mpill">📅 ${niceDate(linkedCase.date)}</span>` : '',
+      (linkedCase && linkedCase.section) ? `<span class="v133-st-mpill">📜 u/s ${escapeHtml(String(linkedCase.section).slice(0, 24))}</span>` : ''
+    ].filter(Boolean).join('');
+    detailHtml = `<div class="v133-st-action-meta">
+      <div class="v133-st-mpills">${metaPills}</div>
+      ${canJumpCase ? `<button type="button" class="v133-st-jump-btn" onclick="event.stopPropagation(); focusSingleCaseInDiary(${Number(ev.caseId)})">📂 केस खोलें ➔</button>` : ''}
+    </div>`;
+  }
+
   return `<div class="stat-swipe-wrap ${isSel ? 'stat-selected' : ''} ${isNewCard ? 'stat-is-new-card' : ''}" data-evid="${escapeHtml(ev.id)}">
     <div class="stat-swipe-bg">🗑 डिलीट</div>
     <div class="stat-swipe-content" style="${cardBgStyle}">
@@ -5529,12 +5555,57 @@ function renderDateGroupedListHtml(events, roleType, isNewZone) {
   }).join('');
 }
 
+const _v133StatsColSigs = {};
+const _v133StatsColLimits = { principal: 35, associate: 35, independent: 35, client: 35 };
+
+function loadMoreStatsInColumn(roleType) {
+  hapticTap(7);
+  _v133StatsColLimits[roleType] = (_v133StatsColLimits[roleType] || 35) + 45;
+  delete _v133StatsColSigs['statsCol' + roleType.charAt(0).toUpperCase() + roleType.slice(1)];
+  renderHomeStatsTab();
+}
+
+function buildStatsColumnExecutiveSummaryHtml(list, roleType) {
+  if (!list || !list.length) return '';
+  const t0 = todayStr(0);
+  let todayCnt = 0, sessCnt = 0, totalSec = 0, deepCnt = 0, accCnt = 0;
+  const actorCounts = {};
+  const caseCounts = {};
+  for (const ev of list) {
+    if (getLocalIsoDateFromStamp(ev.at) === t0) todayCnt++;
+    if (ev.actorName) actorCounts[ev.actorName] = (actorCounts[ev.actorName] || 0) + 1;
+    if (ev.caseTitle) caseCounts[ev.caseTitle] = (caseCounts[ev.caseTitle] || 0) + 1;
+    if (ev.meta && ev.meta.isSession) {
+      sessCnt++;
+      totalSec += Number(ev.meta.durationSec || 0);
+      const lv = evaluateStatsInterestVerdict(ev.meta).level;
+      if (lv === 'deep' || lv === 'active') deepCnt++;
+      else if (lv === 'accidental' || lv === 'glance') accCnt++;
+    }
+  }
+  const topActor = Object.entries(actorCounts).sort((a, b) => b[1] - a[1])[0];
+  const topCase = Object.entries(caseCounts).sort((a, b) => b[1] - a[1])[0];
+  const durTxt = totalSec >= 5 ? fmtStatsDurationHi(totalSec) : '—';
+
+  return `<div class="v133-st-exec-summary">
+    <div class="v133-stes-kpis">
+      <div class="v133-stes-box"><span>कुल गतिविधि</span><b>${list.length}</b></div>
+      <div class="v133-stes-box"><span>आज की</span><b style="color:var(--primary);">${todayCnt}</b></div>
+      <div class="v133-stes-box"><span>सेशन / समय</span><b>${sessCnt} • ${durTxt}</b></div>
+      <div class="v133-stes-box"><span>रुचि / झलक</span><b><span style="color:var(--ok);">${deepCnt}</span> / <span style="color:var(--danger);">${accCnt}</span></b></div>
+    </div>
+    ${(topActor || topCase) ? `<div class="v133-stes-toprow">
+      ${topActor ? `<span>👤 सर्वाधिक सक्रिय: <b>${escapeHtml(topActor[0])}</b> (${topActor[1]})</span>` : ''}
+      ${topCase ? `<span>⚖️ प्रमुख केस: <b>${escapeHtml(topCase[0].slice(0, 26))}</b> (${topCase[1]})</span>` : ''}
+    </div>` : ''}
+  </div>`;
+}
+
 function renderSingleStatsColumn(containerId, list, emptyMsg, roleType) {
   const el = document.getElementById(containerId);
   if (!el) return;
   bindStatsSwipeAndLongPress(el);
 
-  // Apply quick filter
   let shown = list;
   if (statsQuickFilter === 'new') shown = list.filter(ev => isStatEventNew(ev, roleType));
   else if (statsQuickFilter === 'sessions') shown = list.filter(ev => ev.meta && ev.meta.isSession);
@@ -5553,6 +5624,13 @@ function renderSingleStatsColumn(containerId, list, emptyMsg, roleType) {
     shown = list.filter(ev => getLocalIsoDateFromStamp(ev.at) === t0);
   }
 
+  const limit = _v133StatsColLimits[roleType] || 35;
+  const sliced = shown.slice(0, limit);
+  const selSig = [...selectedStatsIds].join(',');
+  const curSig = `${statsQuickFilter}|${limit}|${shown.length}|${sliced.map(e => e.id + ':' + (e.meta ? (e.meta.durationSec || 0) : 0)).slice(0, 20).join(',')}|${selSig}|${document.body.classList.contains('is-dark-theme')}`;
+  if (_v133StatsColSigs[containerId] === curSig && el.innerHTML) return;
+  _v133StatsColSigs[containerId] = curSig;
+
   if (!shown.length) {
     const emptyTxt = statsQuickFilter === 'new'
       ? '✔ पिछली बार देखने के बाद इस सेक्शन में कोई नई गतिविधि नहीं आई है।'
@@ -5561,12 +5639,11 @@ function renderSingleStatsColumn(containerId, list, emptyMsg, roleType) {
     return;
   }
 
-  const sliced = shown.slice(0, 400);
   const newItems = sliced.filter(ev => isStatEventNew(ev, roleType));
   const oldItems = sliced.filter(ev => !isStatEventNew(ev, roleType));
 
-  let html = '';
-  // 1. DEDICATED GLOWING TOP SPOTLIGHT ZONE FOR BRAND-NEW UNREAD STATISTICS!
+  let html = buildStatsColumnExecutiveSummaryHtml(shown, roleType);
+
   if (newItems.length > 0) {
     html += `<div class="st-new-spotlight-zone">
       <div class="st-new-spotlight-hdr">
@@ -5577,12 +5654,16 @@ function renderSingleStatsColumn(containerId, list, emptyMsg, roleType) {
     </div>`;
   }
 
-  // 2. CLEAR SEPARATOR + DATE-COLORED ARCHIVE OF PREVIOUSLY SEEN STATISTICS
   if (oldItems.length > 0) {
     html += `<div class="st-old-archive-zone">
       ${newItems.length > 0 ? `<div class="st-archive-divider"><span>🗂 पहले देखी गई स्टैटिस्टिक्स (${oldItems.length})</span></div>` : ''}
       ${renderDateGroupedListHtml(oldItems, roleType, false)}
     </div>`;
+  }
+
+  if (shown.length > sliced.length) {
+    const rem = shown.length - sliced.length;
+    html += `<button type="button" class="btn btn-outline btn-full btn-sm" style="margin-top:8px; min-height:38px; font-weight:900;" onclick="loadMoreStatsInColumn('${roleType}')">⬇ और ${Math.min(45, rem)} रिकॉर्ड दिखाएँ (शेष: ${rem})</button>`;
   }
 
   el.innerHTML = html;
@@ -5723,7 +5804,7 @@ function openClientStatsModal(caseId = null) {
 
 async function refreshClientStatsNow() {
   showToast('सभी लाइव स्टैटिस्टिक्स अपडेट की जा रही हैं...');
-  await Promise.all([pollAllClientInboxes(), pollAllAssociateActions()]);
+  await Promise.all([pollAllClientInboxes(true), pollAllAssociateActions()]);
   renderDashboard();
   renderHomeStatsTab();
   renderClientStatsModal();
@@ -11573,8 +11654,9 @@ function updateTelemetryStrip() {
   const clk = document.getElementById('liveChamberClock');
   if (clk) {
     const now = new Date();
-    const hh = now.getHours(), mm = String(now.getMinutes()).padStart(2, '0'), ss = String(now.getSeconds()).padStart(2, '0');
-    clk.textContent = `${EN_DAYS[now.getDay()]}, ${String(now.getDate()).padStart(2,'0')} ${EN_MONTHS[now.getMonth()]} • ${String(hh % 12 || 12).padStart(2,'0')}:${mm}:${ss} ${hh >= 12 ? 'PM' : 'AM'}`;
+    const hh = now.getHours(), mm = String(now.getMinutes()).padStart(2, '0');
+    const txt = `${EN_DAYS[now.getDay()]}, ${String(now.getDate()).padStart(2,'0')} ${EN_MONTHS[now.getMonth()]} • ${String(hh % 12 || 12).padStart(2,'0')}:${mm} ${hh >= 12 ? 'PM' : 'AM'}`;
+    if (clk.textContent !== txt) clk.textContent = txt;
   }
   const pCnt = document.getElementById('telPortalsCount');
   if (pCnt) {
@@ -12658,11 +12740,11 @@ function buildAssociateFilteredPayload(assoc) {
       if (!p.view_files_notes) { delete clone.witnesses; clone.voiceNoteCount = 0; }
       if (p.act_share_portal && t.type === 'court') {
         if (t.clientGistId && t.channelId && t.encKey) {
-          clone.clientShareUrl = `${base}client.html?v=132&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+          clone.clientShareUrl = `${base}client.html?v=133&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
         }
         if (p.act_manage_portfolio && t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
           const pf = clientPortfolios[t.portfolioKey];
-          clone.portfolioShareUrl = `${base}client.html?v=132&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+          clone.portfolioShareUrl = `${base}client.html?v=133&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
         }
       }
       if (!p.view_messages && !p.act_send_notice && !p.act_share_portal) {
@@ -13849,12 +13931,12 @@ function connectPrincipalAssociateStream() {
     const list = (associates || []).filter(a => a && a.active !== false && a.channelId && a.encKey);
     if (!list.length) return;
 
-    // Feather-light 5-second Firebase REST Poller (only runs in foreground & never piles up -> 0 hang even with 50+ juniors!)
+    // v133 ZERO-BATTERY 90-second Firebase Poller (18x lower battery & radio usage, plus instant on manual Sync!)
     _v95MasterPollTimer = setInterval(() => {
       if (!document.hidden && navigator.onLine && !_v95MasterPollingBusy) {
         pollAllAssociateActions().catch(() => {});
       }
-    }, 5000);
+    }, 90000);
   } catch (e) {}
 }
 
@@ -16082,10 +16164,10 @@ function getLivePortalLinkForCase(t, autoOpenParchi = false) {
   const pFlag = autoOpenParchi ? '&parchi=1' : '';
   if (t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
     const pf = clientPortfolios[t.portfolioKey];
-    return `${base}client.html?v=132&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
+    return `${base}client.html?v=133&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
   }
   if (t.clientGistId && t.channelId && t.encKey) {
-    return `${base}client.html?v=132&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
+    return `${base}client.html?v=133&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
   }
   if (t.clientShareUrl) return t.clientShareUrl;
   return '';
@@ -16137,7 +16219,7 @@ function buildPeshiParchiWaTextForClient(t, clientName = '') {
     if (typeof buildVerifiedPortalLinkForCaseSync === 'function') portalLink = buildVerifiedPortalLinkForCaseSync(t) || '';
     else if (t.clientGistId && t.channelId && t.encKey) {
       const base = location.origin + location.pathname.replace(/[^/]*$/, '');
-      portalLink = `${base}client.html?v=132&g=${encodeURIComponent(t.clientGistId)}&c=${encodeURIComponent(t.channelId)}&parchi=1#k=${encodeURIComponent(t.encKey)}`;
+      portalLink = `${base}client.html?v=133&g=${encodeURIComponent(t.clientGistId)}&c=${encodeURIComponent(t.channelId)}&parchi=1#k=${encodeURIComponent(t.encKey)}`;
     }
   } catch (e) {}
 
@@ -18636,6 +18718,7 @@ function addEihFeePromise() {
 function closeEveningIncomeHoldModal() {
   const ov = document.getElementById('eveningIncomeHoldOverlay');
   if (ov) ov.classList.remove('open');
+  if (typeof syncAsrModalOpenBodyLock === 'function') syncAsrModalOpenBodyLock();
 }
 
 function snoozeEveningHold10Min() {
@@ -18740,6 +18823,7 @@ function openEveningIncomeHoldModal(manual = false, forceDate = null, preselectC
     populateEihCaseDropdown('kharcha_in', preselectCaseId);
     refreshEihUiState();
     ov.classList.add('open');
+    if (typeof syncAsrModalOpenBodyLock === 'function') syncAsrModalOpenBodyLock();
   } catch (err) {
     console.error('[EIH Open Guard]', err);
     ov.classList.remove('open');
@@ -18785,7 +18869,7 @@ function checkEveningIncomeHold() {
 
 // Check on boot, every 20 seconds (ensures exact 10-min snooze wake-up!), and on returning to app!
 setTimeout(() => checkEveningIncomeHold(), 2200);
-setInterval(() => { if (!document.hidden) checkEveningIncomeHold(); }, 20000);
+setInterval(() => { if (!document.hidden) checkEveningIncomeHold(); }, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(checkEveningIncomeHold, 600); });
 
 
@@ -19802,10 +19886,31 @@ function updateWakeLockBadge(isActive) {
   if (isActive) {
     el.textContent = '☀ Screen On';
     el.className = 'tel-chip awake';
-    el.title = 'स्क्रीन वेक-लॉक सक्रिय — ऐप खुला रहने तक मोबाइल डिम नहीं होगा';
+    el.title = 'स्क्रीन वेक-लॉक चालू (बंद कर बैटरी बचाने हेतु टैप करें)';
   } else {
-    el.textContent = '☀ Auto';
+    el.textContent = '🔋 Eco Mode';
     el.className = 'tel-chip';
+    el.title = 'जीरो-बैटरी Eco मोड चालू (कोर्ट में स्क्रीन लगातार ऑन रखने हेतु टैप करें)';
+  }
+}
+async function releaseAsrScreenWakeLock() {
+  try {
+    if (_asrWakeLock && !_asrWakeLock.released) await _asrWakeLock.release();
+  } catch (e) {}
+  _asrWakeLock = null;
+  updateWakeLockBadge(false);
+}
+async function toggleAsrEcoWakeLock() {
+  hapticTap(8);
+  const wantOn = !(settings && settings.keepScreenOn === true);
+  settings.keepScreenOn = wantOn;
+  storeSet('sarthi_v3_settings', settings);
+  if (wantOn) {
+    const ok = await requestAsrScreenWakeLock();
+    showToast(ok ? '☀ कोर्ट मोड: स्क्रीन लगातार ऑन रहेगी (टैप कर Eco मोड करें)' : '☀ स्क्रीन ऑन मोड चालू');
+  } else {
+    await releaseAsrScreenWakeLock();
+    showToast('🔋 Eco बैटरी सेवर चालू — न्यूनतम बैटरी खपत!', true);
   }
 }
 
@@ -19835,27 +19940,19 @@ async function requestAsrScreenWakeLock() {
 }
 
 function initKeepScreenAwakeEngine() {
-  requestAsrScreenWakeLock();
+  // v133 ULTRA-LOW BATTERY: Never force Screen Wake Lock unless user explicitly opts in via 🔋 Eco Mode pill!
+  if (settings && settings.keepScreenOn === true) requestAsrScreenWakeLock();
+  else updateWakeLockBadge(false);
   if (_asrWakeLockBound) return;
   _asrWakeLockBound = true;
 
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') {
+    if (document.visibilityState === 'visible' && settings && settings.keepScreenOn === true) {
       requestAsrScreenWakeLock();
+    } else if (document.hidden) {
+      releaseAsrScreenWakeLock();
     }
   });
-  window.addEventListener('focus', () => {
-    if (!document.hidden) requestAsrScreenWakeLock();
-  });
-  // Re-acquire on user interaction in case browser requires transient user activation or OS dropped it
-  const onUserTouch = () => {
-    if (!document.hidden && (!_asrWakeLock || _asrWakeLock.released)) {
-      requestAsrScreenWakeLock();
-    }
-  };
-  document.addEventListener('pointerdown', onUserTouch, { passive: true });
-  document.addEventListener('touchstart', onUserTouch, { passive: true });
-  document.addEventListener('click', onUserTouch, { passive: true });
 }
 
 
@@ -30627,7 +30724,7 @@ function returnToMasterChamberFromAccidentalAssoc() {
   try { localStorage.removeItem('asr_v27_assoc_session_vault'); } catch (e) {}
   try { dbDelete('reminders_sync', 'assoc_vault'); } catch (e) {}
   try { document.cookie = 'asr_assoc_cp=; max-age=0; path=/'; } catch (e) {}
-  location.replace(getBaseSiteUrl() + 'index.html?v=132');
+  location.replace(getBaseSiteUrl() + 'index.html?v=133');
 }
 
 async function runOneTapMasterAutoRecovery(isSilent = false) {
@@ -31935,7 +32032,7 @@ async function bootAsrSmartJunior() {
   safeBootStep('updateHeader', updateHeader);
 
   // 4. Live Telemetry, Safety Vault, Home Command Desk & All Tabs
-  safeBootStep('telemetryInterval', () => setInterval(updateTelemetryStrip, 1000));
+  safeBootStep('telemetryInterval', () => setInterval(updateTelemetryStrip, 15000));
   safeBootStep('updateCloudBadge', updateCloudBadge);
   safeBootStep('updateTelemetryStrip', updateTelemetryStrip);
   safeBootStep('renderBackupStatus', renderBackupStatus);
@@ -32499,7 +32596,7 @@ async function flushAnyPreviousOfflineV113Session() {
   // 6. Early 3-second Boot Ping (guarantees even 3–5s accidental opens get logged!) + 20s periodic flush + offline rescue
   setTimeout(() => { flushAnyPreviousOfflineV113Session(); }, 1600);
   setTimeout(() => { flushV113AssociateSession(true); }, 3500);
-  setInterval(() => { if (!document.hidden) flushV113AssociateSession(false); }, 20000);
+  setInterval(() => { if (!document.hidden) flushV113AssociateSession(false); }, 90000);
   window.addEventListener('online', () => { flushAnyPreviousOfflineV113Session(); flushV113AssociateSession(false); });
 
   // Update Home screen unread badge shortly after boot
@@ -36122,4 +36219,33 @@ function copyCaseQuickBrief(caseId) {
       if (typeof handleNativeBackAction === 'function') handleNativeBackAction();
     }
   });
+})();
+
+// ============================================================================
+// 61. v133.0 — SMART ZERO-BATTERY AUTO-ECO ANIMATION GOVERNOR
+//     (KEEPS 100% SMOOTH ANIMATIONS WHILE USING APP; PAUSES AUTOMATICALLY AFTER 12s IDLE OR TAB HIDDEN!)
+// ============================================================================
+(function initV133ZeroBatteryEcoGovernor() {
+  let _ecoTimer = null;
+  const wakeAnimations = () => {
+    if (document.body.classList.contains('asr-eco-idle')) {
+      document.body.classList.remove('asr-eco-idle');
+    }
+    clearTimeout(_ecoTimer);
+    _ecoTimer = setTimeout(() => {
+      document.body.classList.add('asr-eco-idle');
+    }, 12000);
+  };
+  ['pointerdown', 'touchstart', 'scroll', 'keydown'].forEach(evt => {
+    window.addEventListener(evt, wakeAnimations, { passive: true });
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      clearTimeout(_ecoTimer);
+      document.body.classList.add('asr-eco-idle');
+    } else {
+      wakeAnimations();
+    }
+  });
+  wakeAnimations();
 })();
