@@ -1891,7 +1891,7 @@ function confirmExitApp() {
 }
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 121;
+const RUNNING_APP_VERSION = 122;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -2074,7 +2074,7 @@ function updateAssocInstallUi() {
   // Never show tiny corner install button for Associates (they use the Full-Screen Mandatory Install Gate!)
   if (hBtn) {
     hBtn.style.display = (installed || isAssociateMode()) ? 'none' : 'inline-flex';
-    hBtn.textContent = '📲';
+    hBtn.innerHTML = '<svg class="ico-svg v122-inst-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 16.5v1.5A2.5 2.5 0 0 0 6.5 20.5h11a2.5 2.5 0 0 0 2.5-2.5v-1.5"/></svg>';
     hBtn.title = deferredInstallPrompt ? '1-टैप में ऐप इंस्टॉल करें' : 'ऐप होम स्क्रीन पर इंस्टॉल करें';
   }
   const ib = document.getElementById('installBanner');
@@ -3438,7 +3438,7 @@ async function rebuildClientShareLink() {
     const selIds = getSelectedPortfolioCaseIds(t);
     if (pf && pf.gistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=121&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      url = `${base}client.html?v=122&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portal (${selIds.length} मुकदमे एक जगह):</b> क्लाइंट को एक ही लिंक में अपने सभी <b>${selIds.length} चुने हुए मुकदमे</b> (तारीख, धारा, थाना, अपराध सं. व फीस सहित) लाइव दिखेंगे।</div>`;
     } else {
       const items = [];
@@ -3455,7 +3455,7 @@ async function rebuildClientShareLink() {
     const pCnt = getCasePartiesList(t).length;
     if (t.clientGistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=121&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      url = `${base}client.html?v=122&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>` + _multiHintHtml;
     } else {
       const payload = await buildClientCaseItem(t);
@@ -3621,7 +3621,7 @@ function renderPortfolioManagerList() {
     const validCases = pf.caseIds.map(id => tasks.find(x => x.id === Number(id))).filter(Boolean);
     if (!validCases.length) return '';
     const firstId = validCases[0].id;
-    const liveUrl = pf.gistId ? `${base}client.html?v=121&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
+    const liveUrl = pf.gistId ? `${base}client.html?v=122&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
     return `<div class="item-card today" style="padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
         <b>${escapeHtml(pf.label || validCases[0].person || validCases[0].title)}</b>
@@ -7513,21 +7513,49 @@ function renderDashboard() {
 }
 function toggleDailyHabit(id) { hapticTap(10); const t = tasks.find(x => x.id === id); if (!t) return; const today = todayStr(0); t.lastCompletedDate = (t.lastCompletedDate === today) ? null : today; storeSet('sarthi_v3_tasks', tasks); renderDashboard(); renderDiary(); syncRemindersToSW(); autoSyncToCloud(); }
 
+function setAddTaskCategory(catVal) {
+  const safeVal = (catVal === 'court') ? 'court' : 'life';
+  const sel = document.getElementById('tType');
+  if (sel) sel.value = safeVal;
+  hapticTap(7);
+  onTypeChange();
+}
 function openAddTaskModal(defaultType = 'court', presetDate = null) {
   if (!requirePerm('act_add_case')) return;
-  document.getElementById('tType').value = defaultType;
-  document.getElementById('tRepeat').value = defaultType === 'medicine' ? 'daily' : 'once';
-  document.getElementById('tDate').value = presetDate || todayStr(0);
-  document.getElementById('tDateHolidayWarn').innerHTML = '';
+  const normalizedType = (defaultType === 'court') ? 'court' : 'life';
+  const tTypeEl = document.getElementById('tType');
+  if (tTypeEl) tTypeEl.value = normalizedType;
+  const tRepEl = document.getElementById('tRepeat');
+  if (tRepEl) tRepEl.value = defaultType === 'medicine' ? 'daily' : 'once';
+  const tDateEl = document.getElementById('tDate');
+  if (tDateEl) tDateEl.value = presetDate || todayStr(0);
+  const wEl = document.getElementById('tDateHolidayWarn');
+  if (wEl) wEl.innerHTML = '';
   populatePartyContactsContainer('addPartyContactsList', [], 1);
   refreshSmartDatalists();
   populateSingleCourtSelect('tCourt', '');
   syncSmartTypingBadges();
-  onTypeChange(); render7WorkingDayChips('next7WorkdaysChips', 'tDate', 'tDateHolidayWarn');
+  onTypeChange();
+  render7WorkingDayChips('next7WorkdaysChips', 'tDate', 'tDateHolidayWarn');
   updateLiveSectionConvPreview('tSection', 'tSectionConvPreview');
   openModal('addTaskModal');
 }
-function onTypeChange() { const isC = document.getElementById('tType').value === 'court'; document.getElementById('courtExtraFields').style.display = isC ? 'block' : 'none'; const fEx = document.getElementById('courtFeeExtraAdd'); if (fEx) fEx.style.display = isC ? 'block' : 'none'; }
+function onTypeChange() {
+  const selVal = document.getElementById('tType')?.value || 'court';
+  const isC = (selVal === 'court');
+  const cBtn = document.getElementById('tCatCourtBtn');
+  const rBtn = document.getElementById('tCatRemBtn');
+  if (cBtn) cBtn.classList.toggle('active', isC);
+  if (rBtn) rBtn.classList.toggle('active', !isC);
+  const ce = document.getElementById('courtExtraFields'); if (ce) ce.style.display = isC ? 'block' : 'none';
+  const fe = document.getElementById('courtFeeExtraAdd'); if (fe) fe.style.display = isC ? 'block' : 'none';
+  const pf = document.getElementById('tTitlePrefixBar'); if (pf) pf.style.display = isC ? 'grid' : 'none';
+  const rw = document.getElementById('tRepeatWrap'); if (rw) rw.style.display = isC ? 'none' : 'block';
+  const tl = document.getElementById('tTitleLbl'); if (tl) tl.textContent = isC ? 'मुकदमे का नाम (Title) *' : 'रिमाइंडर विवरण (Reminder Title) *';
+  const ti = document.getElementById('tTitle'); if (ti) ti.placeholder = isC ? 'जैसे: State Vs Ramesh / जमानत अर्जी' : 'जैसे: नकल दाखिल करनी है / मुवक्किल को कॉल / मीटिंग';
+  const sh = document.getElementById('tSchedHdr'); if (sh) sh.textContent = isC ? '4. अगली तारीख़ व समय (Schedule)' : '2. रिमाइंडर तिथि, समय व दोहराव';
+  const dl = document.getElementById('tDateLbl'); if (dl) dl.textContent = isC ? 'नियत तिथि (Hearing Date)' : 'रिमाइंडर तिथि (Date)';
+}
 
 async function addTaskFromForm() {
   if (!requirePerm('act_add_case')) return;
@@ -12424,11 +12452,11 @@ function buildAssociateFilteredPayload(assoc) {
       if (!p.view_files_notes) { delete clone.witnesses; clone.voiceNoteCount = 0; }
       if (p.act_share_portal && t.type === 'court') {
         if (t.clientGistId && t.channelId && t.encKey) {
-          clone.clientShareUrl = `${base}client.html?v=121&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+          clone.clientShareUrl = `${base}client.html?v=122&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
         }
         if (p.act_manage_portfolio && t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
           const pf = clientPortfolios[t.portfolioKey];
-          clone.portfolioShareUrl = `${base}client.html?v=121&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+          clone.portfolioShareUrl = `${base}client.html?v=122&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
         }
       }
       if (!p.view_messages && !p.act_send_notice && !p.act_share_portal) {
@@ -15844,10 +15872,10 @@ function getLivePortalLinkForCase(t, autoOpenParchi = false) {
   const pFlag = autoOpenParchi ? '&parchi=1' : '';
   if (t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
     const pf = clientPortfolios[t.portfolioKey];
-    return `${base}client.html?v=121&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
+    return `${base}client.html?v=122&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
   }
   if (t.clientGistId && t.channelId && t.encKey) {
-    return `${base}client.html?v=121&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
+    return `${base}client.html?v=122&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
   }
   if (t.clientShareUrl) return t.clientShareUrl;
   return '';
@@ -26957,8 +26985,11 @@ function openQuickCaseKharchaModal(caseId = null) {
   const cObj = _qckCaseId ? tasks.find(x => x.id === _qckCaseId) : null;
   toggleQckCasePicker(!Boolean(cObj));
   renderQckCasePicker(_qckCaseId);
+  syncQckHeadChipUi('पेशी खर्चा प्राप्ति');
+  setQckPayMode('Cash', true);
   updateQckHeaderAndRecent();
   openModal('quickCaseKharchaModal');
+  setTimeout(() => refreshExecutiveCaseTrigger('qckCaseSelect'), 30);
   setTimeout(() => {
     if (cObj) document.getElementById('qckAmtInput')?.focus();
     else document.getElementById('qckCaseSearch')?.focus();
@@ -30015,7 +30046,7 @@ function returnToMasterChamberFromAccidentalAssoc() {
   try { localStorage.removeItem('asr_v27_assoc_session_vault'); } catch (e) {}
   try { dbDelete('reminders_sync', 'assoc_vault'); } catch (e) {}
   try { document.cookie = 'asr_assoc_cp=; max-age=0; path=/'; } catch (e) {}
-  location.replace(getBaseSiteUrl() + 'index.html?v=121');
+  location.replace(getBaseSiteUrl() + 'index.html?v=122');
 }
 
 async function runOneTapMasterAutoRecovery(isSilent = false) {
@@ -30936,26 +30967,144 @@ function renderShareIndividualSendQueue(t) {
   const box = document.getElementById('csIndividualSendQueue');
   if (!box || !t) return;
   const contacts = getAllCaseClientContacts(t);
-  if (!contacts.length) {
-    box.innerHTML = '';
-    return;
-  }
-  const withPhone = contacts.filter(c => cleanPhone(c.phone));
-  if (!withPhone.length) {
-    box.innerHTML = '<div style="font-size:0.74rem; color:var(--muted); font-weight:700;">💡 ऊपर मुलजिमों के WhatsApp नंबर जोड़कर "✔ सेव व लाइव अपडेट" दबाएँ — फिर यहीं से 1-टैप में भेजें।</div>';
-    return;
-  }
-  box.innerHTML = `<div style="font-size:0.72rem; font-weight:800; color:var(--primary); margin-bottom:5px;">⚡ 1-टैप व्यक्तिगत भेजें (${withPhone.length} नंबर तैयार — टैप करते ही WhatsApp खुलेगा):</div>
-    <div class="v105-send-queue-grid">
-      ${withPhone.map((c, i) => {
-        const ph = cleanPhone(c.phone);
-        const sent = _shareSentPhonesSet.has(t.id + '_' + ph);
-        return `<button type="button" class="v105-send-chip ${sent ? 'sent' : ''}" onclick="sendPortalLinkToSpecificMulzim(${i})">
-          <span style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">#${i + 1} ${escapeHtml(c.name)}</span>
-          <span style="flex-shrink:0;">${sent ? '✔' : '💬'}</span>
-        </button>`;
-      }).join('')}
+
+  const cardsHtml = contacts.map((c, i) => {
+    const ph = cleanPhone(c.phone);
+    const sentPortal = ph ? _shareSentPhonesSet.has(t.id + '_' + ph) : false;
+    const sentParchi = ph ? Boolean(parchiSentMap[getParchiSentKey(t.id, t.date, ph)]) : false;
+    const cleanName = String(c.name || '').trim();
+    const shortSub = cleanName ? `${cleanName}${ph ? ' • ' + ph.slice(-10) : ' • नंबर नहीं'}` : (ph ? ph.slice(-10) : 'नंबर जोड़ें');
+    return `<div class="v122-mz-card ${sentPortal || sentParchi ? 'is-sent' : ''}">
+      <div class="v122-mz-top">
+        <div class="v122-mz-info">
+          <div class="v122-mz-title">मुलजिम ${i + 1} को भेजें</div>
+          <div class="v122-mz-sub">${escapeHtml(shortSub)}</div>
+        </div>
+        ${!ph ? `<button type="button" class="v122-mz-addph" onclick="promptAddPhoneForMulzimInShare(${i})">📞 नंबर डालें</button>` : `<span class="v122-mz-num-ok">✔ WA तैयार</span>`}
+      </div>
+      <div class="v122-mz-acts">
+        <button type="button" class="v122-mz-btn portal ${sentPortal ? 'done' : ''}" onclick="sendPortalLinkToMulzimByAllIdx(${i})">
+          ${sentPortal ? '✔ पोर्टल भेजा' : '🔗 पोर्टल भेजें'}
+        </button>
+        <button type="button" class="v122-mz-btn parchi ${sentParchi ? 'done' : ''}" onclick="sendParchiToMulzimByAllIdx(${i})">
+          ${sentParchi ? '✔ पर्ची भेजी' : '🎫 पेशी पर्ची भेजें'}
+        </button>
+      </div>
     </div>`;
+  }).join('');
+
+  box.innerHTML = `<div class="v122-mz-hdr">
+      <span>⚡ मुलजिम-वार सीधा WhatsApp भेजें (${contacts.length})</span>
+      <button type="button" class="v122-mz-plus-pill" onclick="toggleQuickAddMulzimInShare(true)">➕ मुलजिम जोड़ें</button>
+    </div>
+    ${contacts.length ? `<div class="v122-mz-list">${cardsHtml}</div>` : `<div class="v122-mz-empty">अभी कोई मुलजिम दर्ज नहीं है — नीचे <b>➕ अन्य मुलजिम जोड़ें</b> दबाकर WhatsApp नंबर जोड़ें।</div>`}
+    <button type="button" class="v122-mz-add-row-btn" onclick="toggleQuickAddMulzimInShare(true)">➕ अन्य मुलजिम जोड़ें (नाम व WhatsApp नंबर सहित)</button>`;
+}
+
+function toggleQuickAddMulzimInShare(show) {
+  const box = document.getElementById('csQuickAddMulzimBox');
+  if (!box) return;
+  const open = (show === undefined) ? (box.style.display === 'none') : Boolean(show);
+  box.style.display = open ? 'block' : 'none';
+  if (open) {
+    setTimeout(() => document.getElementById('csQaName')?.focus(), 60);
+  }
+}
+
+async function saveQuickAddMulzimInShare() {
+  const t = tasks.find(x => x && x.id === activeClientShareCaseId); if (!t) return;
+  const nmEl = document.getElementById('csQaName');
+  const phEl = document.getElementById('csQaPhone');
+  const nm = (nmEl?.value || '').trim();
+  const ph = (phEl?.value || '').trim();
+  if (!ph || !cleanPhone(ph)) {
+    showToast('कृपया सही 10-अंकीय WhatsApp नंबर दर्ज करें।');
+    phEl?.focus();
+    return;
+  }
+  const existing = getAllCaseClientContacts(t);
+  const finalName = nm || (`मुलजिम ${existing.length + 1}`);
+  const merged = [...existing, { name: finalName, phone: ph }];
+  applyUnifiedRosterToCaseObj(t, merged);
+  t.updatedAt = new Date().toISOString();
+  storeSet('sarthi_v3_tasks', tasks);
+  populatePartyContactsContainer('sharePartyContactsList', getAllCaseClientContacts(t), 1);
+  const mCnt = document.getElementById('csMulzimTabCnt');
+  if (mCnt) mCnt.textContent = String(Math.max(1, getAllCaseClientContacts(t).length));
+  if (nmEl) nmEl.value = '';
+  if (phEl) phEl.value = '';
+  renderShareAccusedBanner(t);
+  renderShareIndividualSendQueue(t);
+  renderDashboard(); renderDiary();
+  publishSingleCaseToCloud(true).catch(() => {});
+  showToast(`✔ मुलजिम ${getAllCaseClientContacts(t).length} (${finalName}) जुड़ गया — अब सीधे भेजें!`, true);
+}
+
+async function promptAddPhoneForMulzimInShare(idx) {
+  const t = tasks.find(x => x && x.id === activeClientShareCaseId); if (!t) return;
+  const contacts = getAllCaseClientContacts(t);
+  const target = contacts[idx]; if (!target) return;
+  const entered = await openAsrInAppPrompt({
+    title: `📞 मुलजिम ${idx + 1} (${target.name}) का WhatsApp नंबर`,
+    subtitle: '10-अंकीय मोबाइल नंबर दर्ज करें:',
+    placeholder: 'जैसे: 98XXXXXXXX',
+    defaultValue: target.phone || ''
+  });
+  if (!entered || !cleanPhone(entered)) return;
+  contacts[idx].phone = entered.trim();
+  applyUnifiedRosterToCaseObj(t, contacts);
+  t.updatedAt = new Date().toISOString();
+  storeSet('sarthi_v3_tasks', tasks);
+  populatePartyContactsContainer('sharePartyContactsList', getAllCaseClientContacts(t), 1);
+  renderShareAccusedBanner(t);
+  renderShareIndividualSendQueue(t);
+  renderDashboard(); renderDiary();
+  publishSingleCaseToCloud(true).catch(() => {});
+  showToast(`✔ मुलजिम ${idx + 1} का WhatsApp नंबर सेव हो गया!`, true);
+}
+
+async function sendPortalLinkToMulzimByAllIdx(idx) {
+  const t = tasks.find(x => x && x.id === activeClientShareCaseId); if (!t) return;
+  const contacts = getAllCaseClientContacts(t);
+  const c = contacts[idx]; if (!c) return;
+  const ph = cleanPhone(c.phone);
+  if (!ph) { await promptAddPhoneForMulzimInShare(idx); return; }
+  const link = await getVerifiedShareLinkForActiveCase(t);
+  if (!link) { showToast('लिंक तैयार हो रहा है — कृपया 2 सेकंड बाद पुनः दबाएँ।'); return; }
+  const pinLine = t.clientPin ? `\nसुरक्षा पिन (Private PIN): *${t.clientPin}*` : '';
+  const msg = `*अधिकृत डिजिटल केस पोर्टल — ${getActiveFirmHi()}*\nपक्षकार: *${c.name}*\n\nआपके मुकदमे (*${t.title}*${t.court ? ', ' + t.court : ''}) की लाइव नियत तिथि, धारा, कार्यवाही इतिहास एवं आधिकारिक सूचना हेतु आपका निजी पोर्टल लिंक:\n\n${link}${pinLine}\n\n— *कार्यालय: ${getActiveFirmHi()}*\n${getActiveChamberAddrHi()}`;
+  _shareSentPhonesSet.add(t.id + '_' + ph);
+  renderShareIndividualSendQueue(t);
+  if (isAssociateMode()) sendAssociateActivityTelemetry('portal', `🔗 पोर्टल लिंक WhatsApp भेजा: मुलजिम ${idx + 1} (${c.name})`, t.id, t.title);
+  window.open(`https://wa.me/${ph}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+async function sendParchiToMulzimByAllIdx(idx) {
+  const t = tasks.find(x => x && x.id === activeClientShareCaseId); if (!t) return;
+  const contacts = getAllCaseClientContacts(t);
+  const c = contacts[idx]; if (!c) return;
+  const ph = cleanPhone(c.phone);
+  if (!ph) { await promptAddPhoneForMulzimInShare(idx); return; }
+  const link = await getVerifiedShareLinkForActiveCase(t);
+  // Copy crisp HD Peshi Parchi image to clipboard simultaneously for 1-tap paste if desired!
+  try {
+    const off = document.createElement('canvas');
+    if (typeof renderPeshiParchiOnCanvas === 'function') {
+      renderPeshiParchiOnCanvas(off, t, c.name || `मुलजिम ${idx + 1}`, 1500, 2000);
+      if (off.toBlob && navigator.clipboard && window.ClipboardItem) {
+        off.toBlob(b => { if (b) navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]).catch(() => {}); }, 'image/png');
+      }
+    }
+  } catch (e) {}
+  parchiSentMap[getParchiSentKey(t.id, t.date, ph)] = Date.now();
+  storeSet('asr_v29_parchi_sent', parchiSentMap);
+  renderShareIndividualSendQueue(t);
+  const dtHi = typeof niceHindiFullDate === 'function' ? niceHindiFullDate(t.date) : niceDate(t.date);
+  const parchiLink = link ? (link.includes('?') ? link.replace('#', '&parchi=1#') : link + '?parchi=1') : '';
+  const msg = `*🎫 आधिकारिक पेशी पर्ची सूचना — ${getActiveFirmHi()}*\nपक्षकार: *${c.name || ('मुलजिम ' + (idx + 1))}*\nमुकदमा: *${t.title}*${t.court ? `\nन्यायालय: ${t.court}` : ''}${t.section ? `\nधारा: ${t.section}` : ''}\nनियत तिथि: *${dtHi}*\nचैंबर समय: *प्रातः 10:30 बजे* (मूल आधार कार्ड व कागजात साथ लाएँ)\n${parchiLink ? `\n🎫 डिजिटल पेशी पर्ची खोलें:\n${parchiLink}\n` : ''}\n— *कार्यालय: ${getActiveFirmHi()}*\n${getActiveChamberAddrHi()}`;
+  if (isAssociateMode()) sendAssociateActivityTelemetry('parchi', `🎫 पेशी पर्ची भेजी: मुलजिम ${idx + 1} (${c.name})`, t.id, t.title);
+  showToast(`🎫 मुलजिम ${idx + 1} की पेशी पर्ची तैयार (HD इमेज कॉपी + WhatsApp खुला)!`);
+  window.open(`https://wa.me/${ph}?text=${encodeURIComponent(msg)}`, '_blank');
 }
 
 async function sendPortalLinkToSpecificMulzim(idx) {
@@ -31774,4 +31923,237 @@ async function flushAnyPreviousOfflineV113Session() {
 
   // Update Home screen unread badge shortly after boot
   setTimeout(() => { try { updateHomeStatsUnreadDot(); } catch (e) {} }, 1800);
+})();
+
+// ============================================================================
+// v122.0 QUICK KHARCHA CHIP/MODE ENGINE + UNIVERSAL EXECUTIVE CASE PICKER
+// (UPGRADES EVERY CASE DROPDOWN ACROSS THE ENTIRE APP — ZERO NATIVE 1947 LIST!)
+// ============================================================================
+function syncQckHeadChipUi(val) {
+  const clean = String(val || 'पेशी खर्चा प्राप्ति').trim();
+  const inp = document.getElementById('qckHeadInput');
+  if (inp) inp.value = clean;
+  const tag = document.getElementById('qckSelectedHeadTag');
+  if (tag) tag.textContent = clean;
+  document.querySelectorAll('#qckHeadChipsGrid .v122-head-chip').forEach(btn => {
+    btn.classList.toggle('active', (btn.getAttribute('data-head') || '') === clean);
+  });
+}
+function selectQckHeadChip(btn) {
+  if (!btn) return;
+  hapticTap(7);
+  const val = btn.getAttribute('data-head') || btn.textContent.trim();
+  syncQckHeadChipUi(val);
+}
+function setQckPayMode(modeVal, silent = false) {
+  const sel = document.getElementById('qckModeSelect');
+  if (sel) sel.value = modeVal;
+  document.querySelectorAll('#qckModeSeg .v122-mode-btn').forEach(b => {
+    b.classList.toggle('active', (b.getAttribute('data-mode') || '') === modeVal);
+  });
+  if (!silent) hapticTap(6);
+}
+
+const V122_CASE_SELECT_IDS = [
+  'qckCaseSelect', 'edFeeCaseSelect', 'cdCaseSelect', 'pmQuickCaseSelect',
+  'eihKhCaseSelect', 'eihIncCaseSelect', 'eihExpCaseSelect', 'eihPromCaseSelect',
+  'eihProcCaseSelect', 'qmeCaseSelect'
+];
+let _ecpTargetSelectId = '';
+let _ecpFilterMode = 'all';
+
+function v122ShortPartySummary(t) {
+  if (!t) return '';
+  const list = typeof getCasePartiesList === 'function' ? getCasePartiesList(t) : [t.person].filter(Boolean);
+  if (!list.length) return '';
+  if (list.length === 1) return list[0].slice(0, 32);
+  return `${list[0].slice(0, 22)} +${list.length - 1} अन्य`;
+}
+
+function v122ExtractCaseIdFromOptionVal(val) {
+  const s = String(val || '').trim();
+  if (!s) return null;
+  if (s.startsWith('CASE:')) return Number(s.slice(5)) || null;
+  if (/^\d{5,}$/.test(s)) return Number(s);
+  return null;
+}
+
+function refreshExecutiveCaseTrigger(selectId) {
+  const sel = document.getElementById(selectId);
+  if (!sel) return;
+  let trig = document.getElementById('v122Trig_' + selectId);
+  if (!trig) {
+    trig = document.createElement('button');
+    trig.type = 'button';
+    trig.id = 'v122Trig_' + selectId;
+    trig.className = 'v122-case-trigger';
+    trig.onclick = () => openExecutiveCasePicker(selectId);
+    sel.classList.add('v122-hidden-native-sel');
+    sel.insertAdjacentElement('afterend', trig);
+  }
+  const curVal = sel.value || '';
+  const cid = v122ExtractCaseIdFromOptionVal(curVal);
+  const cObj = cid ? (tasks || []).find(x => x && Number(x.id) === Number(cid)) : null;
+  if (cObj) {
+    const dt = cObj.date ? niceDate(cObj.date) : '';
+    const subParts = [cObj.court, v122ShortPartySummary(cObj)].filter(Boolean).join(' • ');
+    trig.innerHTML = `<div class="v122-ct-body">
+        <div class="v122-ct-title">⚖️ ${escapeHtml(cObj.title || 'मुकदमा')}</div>
+        <div class="v122-ct-meta">${dt ? `<span class="v122-ct-date">${escapeHtml(dt)}</span>` : ''}${subParts ? `<span>${escapeHtml(subParts)}</span>` : ''}</div>
+      </div>
+      <span class="v122-ct-chev">▾</span>`;
+  } else {
+    const optTxt = (sel.options && sel.selectedIndex >= 0 && sel.options[sel.selectedIndex])
+      ? sel.options[sel.selectedIndex].textContent.trim()
+      : 'मुकदमा चुनें...';
+    trig.innerHTML = `<div class="v122-ct-body">
+        <div class="v122-ct-title">${escapeHtml(optTxt)}</div>
+      </div>
+      <span class="v122-ct-chev">▾</span>`;
+  }
+}
+
+function setExecCasePickerFilter(mode) {
+  _ecpFilterMode = mode || 'all';
+  hapticTap(6);
+  document.querySelectorAll('#ecpFilterPills .v122-cp-fbtn').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-ef') === _ecpFilterMode);
+  });
+  renderExecutiveCasePickerList();
+}
+
+function openExecutiveCasePicker(selectId) {
+  const sel = document.getElementById(selectId);
+  if (!sel) return;
+  _ecpTargetSelectId = selectId;
+  _ecpFilterMode = 'all';
+  document.querySelectorAll('#ecpFilterPills .v122-cp-fbtn').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-ef') === 'all');
+  });
+  const inp = document.getElementById('ecpSearchInput');
+  if (inp) inp.value = '';
+  renderExecutiveCasePickerList();
+  openModal('execCasePickerModal');
+  setTimeout(() => document.getElementById('ecpSearchInput')?.focus(), 100);
+}
+
+function selectFromExecutiveCasePicker(optVal) {
+  const sel = document.getElementById(_ecpTargetSelectId);
+  if (sel) {
+    sel.value = optVal;
+    sel.dispatchEvent(new Event('change', { bubbles: true }));
+    refreshExecutiveCaseTrigger(_ecpTargetSelectId);
+  }
+  hapticTap(8);
+  closeModal('execCasePickerModal');
+}
+
+function renderExecutiveCasePickerList() {
+  const sel = document.getElementById(_ecpTargetSelectId);
+  const box = document.getElementById('ecpListContainer');
+  if (!sel || !box) return;
+  const q = (document.getElementById('ecpSearchInput')?.value || '').trim().toLowerCase();
+  const curVal = sel.value || '';
+  const today = todayStr(0);
+
+  const opts = Array.from(sel.options || []);
+  const cards = [];
+  let specialMisc = null;
+  let emptyPlaceholder = null;
+
+  opts.forEach(o => {
+    const val = o.value || '';
+    if (val === '__MISC__' || val === 'MISC') {
+      specialMisc = { val, label: o.textContent.trim() };
+      return;
+    }
+    const cid = v122ExtractCaseIdFromOptionVal(val);
+    if (!cid) {
+      if (!val) emptyPlaceholder = { val, label: o.textContent.trim() };
+      return;
+    }
+    const cObj = (tasks || []).find(x => x && Number(x.id) === Number(cid));
+    if (!cObj) return;
+    const isToday = (cObj.status === 'pending' && cObj.date === today);
+    const isClosed = (cObj.status !== 'pending' || Boolean(cObj.disposed));
+    if (_ecpFilterMode === 'today' && !isToday) return;
+    if (_ecpFilterMode === 'active' && isClosed) return;
+    if (_ecpFilterMode === 'closed' && !isClosed) return;
+
+    if (q) {
+      const hay = `${cObj.title || ''} ${cObj.person || ''} ${cObj.coParties || ''} ${cObj.court || ''} ${cObj.caseNo || ''} ${cObj.section || ''} ${cObj.date || ''}`.toLowerCase();
+      if (!hay.includes(q)) return;
+    }
+    cards.push({ val, cObj, isToday, isClosed });
+  });
+
+  const subEl = document.getElementById('ecpModalSub');
+  if (subEl) subEl.textContent = `${cards.length} मुकदमे उपलब्ध — 1-टैप में चुनें`;
+
+  let html = '';
+  if (emptyPlaceholder && !q && _ecpFilterMode === 'all') {
+    const isSel = (curVal === emptyPlaceholder.val);
+    html += `<button type="button" class="v122-ecp-card v122-ecp-misc ${isSel ? 'active' : ''}" onclick="selectFromExecutiveCasePicker('${escapeHtml(emptyPlaceholder.val).replace(/'/g, '')}')">
+      <div class="v122-ecp-row1"><span class="v122-ecp-title">${escapeHtml(emptyPlaceholder.label)}</span>${isSel ? '<span class="v122-ecp-chk">✔</span>' : ''}</div>
+    </button>`;
+  }
+
+  if (!cards.length) {
+    html += `<div class="v122-mz-empty" style="margin:10px 0;">कोई मेल खाता मुकदमा नहीं मिला।</div>`;
+  } else {
+    html += cards.map(({ val, cObj, isToday, isClosed }) => {
+      const isSel = (curVal === val);
+      const dtStr = cObj.date ? niceDate(cObj.date) : 'तिथि नहीं';
+      const partyTxt = v122ShortPartySummary(cObj);
+      return `<button type="button" class="v122-ecp-card ${isSel ? 'active' : ''}" onclick="selectFromExecutiveCasePicker('${escapeHtml(val).replace(/'/g, '')}')">
+        <div class="v122-ecp-row1">
+          <span class="v122-ecp-title">${escapeHtml(cObj.title || 'मुकदमा')}</span>
+          <span class="v122-ecp-date ${isToday ? 'is-today' : (isClosed ? 'is-closed' : '')}">${isToday ? '⭐ आज' : escapeHtml(dtStr)}</span>
+        </div>
+        <div class="v122-ecp-row2">
+          ${cObj.court ? `<span class="v122-ecp-pill">🏛 ${escapeHtml(cObj.court)}</span>` : ''}
+          ${partyTxt ? `<span class="v122-ecp-pill">👤 ${escapeHtml(partyTxt)}</span>` : ''}
+          ${cObj.section ? `<span class="v122-ecp-pill sec">⚖️ ${escapeHtml(String(cObj.section).slice(0, 26))}</span>` : ''}
+          ${cObj.caseNo ? `<span class="v122-ecp-pill">${escapeHtml(cObj.caseNo)}</span>` : ''}
+          ${isSel ? `<span class="v122-ecp-chk">✔ चुना हुआ</span>` : ''}
+        </div>
+      </button>`;
+    }).join('');
+  }
+
+  if (specialMisc && (!q || 'अन्य फुटकर misc'.includes(q))) {
+    const isSel = (curVal === specialMisc.val);
+    html += `<button type="button" class="v122-ecp-card v122-ecp-misc ${isSel ? 'active' : ''}" onclick="selectFromExecutiveCasePicker('${escapeHtml(specialMisc.val).replace(/'/g, '')}')">
+      <div class="v122-ecp-row1"><span class="v122-ecp-title">📌 अन्य / फुटकर व्यक्ति (गैर-दर्ज केस)</span>${isSel ? '<span class="v122-ecp-chk">✔</span>' : ''}</div>
+    </button>`;
+  }
+
+  box.innerHTML = html;
+}
+
+(function initUniversalExecutiveCasePickers() {
+  const bindAll = () => {
+    V122_CASE_SELECT_IDS.forEach(sid => {
+      const sel = document.getElementById(sid);
+      if (!sel) return;
+      if (!sel.dataset.v122Bound) {
+        sel.dataset.v122Bound = '1';
+        sel.addEventListener('change', () => refreshExecutiveCaseTrigger(sid));
+        const obs = new MutationObserver(() => refreshExecutiveCaseTrigger(sid));
+        obs.observe(sel, { childList: true, subtree: true });
+      }
+      refreshExecutiveCaseTrigger(sid);
+    });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(bindAll, 250));
+  else setTimeout(bindAll, 250);
+  // Also refresh triggers whenever any modal opens!
+  const _origOpenModalV122 = typeof openModal === 'function' ? openModal : null;
+  if (_origOpenModalV122) {
+    openModal = function(id) {
+      const r = _origOpenModalV122.apply(this, arguments);
+      setTimeout(bindAll, 40);
+      return r;
+    };
+  }
 })();
