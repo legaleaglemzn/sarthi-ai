@@ -14,7 +14,7 @@ window.addEventListener('beforeinstallprompt', function(e) {
   window.dispatchEvent(new CustomEvent('asr-install-ready'));
 });
 </script>
-<link id="clientManifestLink" rel="manifest" href="client-manifest.json?v=125" />
+<link id="clientManifestLink" rel="manifest" href="client-manifest.json" />
 <link rel="icon" type="image/png" href="adv-logo.png" />
 <link rel="apple-touch-icon" href="icon-192.png?v=82" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -2809,7 +2809,6 @@ async function handleSmartClientInstallClick() {
         const bar = document.getElementById('cInstallBar');
         if (bar) bar.style.display = 'none';
         deferredInstall = null;
-        window.__ASR_DEFERRED_INSTALL = null;
         reportClientTelemetry('portal_install');
         showClientToast('✔ ऐप इंस्टॉल हो रहा है — अब होम स्क्रीन आइकन से खोलें!');
         return;

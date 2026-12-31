@@ -1973,6 +1973,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 function isRunningStandalonePWA() {
   return Boolean(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true);
 }
+function isAppInstalledStandalone() { return isRunningStandalonePWA(); }
 
 function isInAppWebView() {
   const ua = navigator.userAgent || '';
@@ -2075,7 +2076,7 @@ function updateAssocInstallUi() {
   if (!deferredInstallPrompt && window.__ASR_DEFERRED_INSTALL) deferredInstallPrompt = window.__ASR_DEFERRED_INSTALL;
   if (hBtn) {
     hBtn.style.display = (installed || isAssociateMode()) ? 'none' : 'inline-flex';
-    hBtn.innerHTML = '<svg class="ico-svg v122-inst-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 16.5v1.5A2.5 2.5 0 0 0 6.5 20.5h11a2.5 2.5 0 0 0 2.5-2.5v-1.5"/></svg><span>ऐप लें</span>';
+    hBtn.innerHTML = '<svg class="ico-svg v122-inst-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 16.5v1.5A2.5 2.5 0 0 0 6.5 20.5h11a2.5 2.5 0 0 0 2.5-2.5v-1.5"/></svg><span>ऐप</span>';
     hBtn.title = deferredInstallPrompt ? '1-टैप में तुरंत डाउनलोड व इंस्टॉल करें' : 'मोबाइल ऐप डाउनलोड करें';
   }
   const homeDlStrip = document.getElementById('homeInstantDownloadStrip');
@@ -2190,20 +2191,16 @@ window.addEventListener('beforeinstallprompt', (e) => {
   window.__ASR_DEFERRED_INSTALL = e;
   const ib = document.getElementById('installBanner');
   if (ib) ib.style.display = 'flex';
-  const ibBtn = document.getElementById('installBtn');
-  if (ibBtn) ibBtn.onclick = () => triggerInstantDirectDownload();
+  const ibtn = document.getElementById('installBtn');
+  if (ibtn) ibtn.onclick = () => triggerInstantDirectDownload();
   const rtm = document.getElementById('assocReturnToMasterWrap');
   if (rtm) rtm.style.display = isRealMasterPrincipalDevice() ? 'block' : 'none';
   updateAssocInstallUi();
 });
 window.addEventListener('appinstalled', () => {
   deferredInstallPrompt = null;
-  window.__ASR_DEFERRED_INSTALL = null;
-  try { localStorage.setItem('asr_v124_app_installed', '1'); } catch (e) {}
   const ib = document.getElementById('installBanner');
   if (ib) ib.style.display = 'none';
-  const hs = document.getElementById('homeInstantDownloadStrip');
-  if (hs) hs.style.display = 'none';
   updateAssocInstallUi();
 });
 
@@ -32231,7 +32228,7 @@ function getAndroidChromeIntentUrl() {
 }
 
 function openInstantAppDownloadModal(fromUserTap = false) {
-  if (isAppInstalledStandalone()) {
+  if (isRunningStandalonePWA()) {
     if (fromUserTap) showToast('✔ यह ऐप पहले से आपके फोन पर इंस्टॉल है!');
     return;
   }
@@ -32283,7 +32280,7 @@ function dismissInstantDownloadPopup() {
 }
 
 function isKnownInstalledOnThisDevice() {
-  if (isAppInstalledStandalone()) {
+  if (isRunningStandalonePWA()) {
     try { localStorage.setItem('asr_v124_app_installed', '1'); } catch (e) {}
     return true;
   }
@@ -32295,7 +32292,7 @@ function isKnownInstalledOnThisDevice() {
 
 function triggerInstantDirectDownload() {
   hapticTap(14);
-  if (isAppInstalledStandalone()) {
+  if (isRunningStandalonePWA()) {
     showToast('✔ यह ऐप पहले से आपके फोन पर इंस्टॉल है!');
     closeModal('instantAppDownloadModal');
     return;
@@ -32361,16 +32358,11 @@ function triggerInstantDirectDownload() {
   const isIOS = /iPad|iPhone|iPod/i.test(navigator.userAgent || '');
   const alreadyFlag = isKnownInstalledOnThisDevice();
 
-  const isCustomOrSubBrowser = /; wv\)|WhatsApp|FBAN|FBAV|Instagram|Line\/|SamsungBrowser|MiuiBrowser|Opera|UCBrowser|Phoenix/i.test(navigator.userAgent || '');
   if (st2) {
     st2.style.display = 'block';
-    if (alreadyFlag) {
-      st2.textContent = '✅ यह ऐप पहले से आपके फोन की होम स्क्रीन पर इंस्टॉल है! (जिस नए फोन में यह ऐप नहीं होगी, वहाँ Chrome में यह बटन दबाते ही 1-टैप डाउनलोड शुरू होगा।)';
-    } else if (isCustomOrSubBrowser) {
-      st2.textContent = '🌐 यह लिंक अभी इन-ऐप ब्राउज़र में खुला है — नीचे नीला बटन दबाकर सीधे Google Chrome में खोलें और 1-टैप डाउनलोड करें:';
-    } else {
-      st2.textContent = '⚡ यदि Chrome का 1-टैप बॉक्स न खुला हो (या पहले एक बार रद्द किया हो), तो ऊपर ⋮ से 2 सेकंड में इंस्टॉल करें:';
-    }
+    st2.textContent = alreadyFlag
+      ? 'ℹ️ यह ऐप पहले से आपके फोन पर इंस्टॉल हो चुकी है (या Chrome ने ऑटो-प्रॉम्प्ट रोका है)। नीचे दिए गए 2 टैप से तुरंत होम स्क्रीन पर जोड़ें:'
+      : '⚡ ब्राउज़र सुरक्षा के कारण 1-टैप पॉप-अप अभी सक्रिय नहीं है — नीचे 2 सेकंड में सीधे होम स्क्रीन पर जोड़ें:';
   }
   if (fb2) {
     fb2.style.display = 'block';
@@ -32380,21 +32372,15 @@ function triggerInstantDirectDownload() {
       fb2.innerHTML = `<div class="v124-menu-arrow-bar"><span>ऊपर दाएँ कोने के <b>तीन बिंदु (⋮)</b> पर टैप करें</span><span class="v124-bounce-arrow">↗️</span></div>
         <ol style="margin:0; padding-left:18px;">
           <li>ऊपर दाएँ कोने में <b>⋮ (3 डॉट)</b> दबाएँ।</li>
-          <li><b>"Install app"</b> या <b>"Add to Home screen"</b> चुनें।</li>
+          <li><b>"Add to Home screen"</b> या <b>"Install app"</b> चुनें।</li>
           <li><b>Install</b> दबाएँ — ऐप तुरंत आपकी होम स्क्रीन पर आइकन बनकर आ जाएगी!</li>
         </ol>
-        <div style="margin-top:8px;">
-          <a class="btn btn-primary btn-full btn-sm" style="min-height:38px;" href="${getAndroidChromeIntentUrl()}">🌐 सीधे Google Chrome में खोलें (1-टैप इंस्टॉल)</a>
+        <div class="v122-grid-2" style="margin-top:8px; gap:6px;">
+          <a class="btn btn-primary btn-sm" style="min-height:36px; text-decoration:none;" href="${getAndroidChromeIntentUrl()}">🌐 Chrome में खोलें</a>
+          <button type="button" class="btn btn-outline btn-sm" style="min-height:36px;" onclick="copyAppLinkForChromeInstall()">📋 लिंक कॉपी करें</button>
         </div>`;
     }
   }
-}
-
-function shareAppDownloadLinkWhatsApp() {
-  const cleanUrl = `${location.origin}${location.pathname.replace(/index\.html$/i, '')}`;
-  const firmHi = typeof getActiveFirmHi === 'function' ? getActiveFirmHi() : 'राजवर्धन एंड एसोसिएट्स';
-  const msg = `*📲 ASR Smart Junior — ${firmHi}*\n\nआधिकारिक एडवोकेट डायरी व डिजिटल चैंबर मोबाइल ऐप अपने फोन में डाउनलोड करने के लिए नीचे दिए गए लिंक को Google Chrome में खोलें और *"⬇ ऐप लें / डाउनलोड"* दबाएँ:\n\n${cleanUrl}`;
-  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
 }
 
 (function initV123AutoDownloadAndWebsite() {
@@ -32404,16 +32390,18 @@ function shareAppDownloadLinkWhatsApp() {
   window.addEventListener('asr-install-ready', () => {
     if (window.__ASR_DEFERRED_INSTALL) deferredInstallPrompt = window.__ASR_DEFERRED_INSTALL;
     updateAssocInstallUi();
+    if (!isRunningStandalonePWA() && !isAssociateMode() && !document.body.classList.contains('install-gate-locked')) {
+      try {
+        if (sessionStorage.getItem('asr_v123_inst_pop_dismissed') !== '1' && !document.querySelector('.modal-bg.open')) {
+          setTimeout(() => {
+            if (!isRunningStandalonePWA() && !document.querySelector('.modal-bg.open')) openInstantAppDownloadModal(false);
+          }, 900);
+        }
+      } catch (e) {}
+    }
   });
-  if (isAppInstalledStandalone()) {
+  if (isRunningStandalonePWA()) {
     try { localStorage.setItem('asr_v124_app_installed', '1'); } catch (e) {}
-  } else if (typeof navigator.getInstalledRelatedApps === 'function') {
-    navigator.getInstalledRelatedApps().then(apps => {
-      if (Array.isArray(apps) && apps.length > 0) {
-        try { localStorage.setItem('asr_v124_app_installed', '1'); } catch (e) {}
-        updateAssocInstallUi();
-      }
-    }).catch(() => {});
   }
   window.addEventListener('appinstalled', () => {
     try { localStorage.setItem('asr_v124_app_installed', '1'); } catch (e) {}
@@ -32429,12 +32417,12 @@ function shareAppDownloadLinkWhatsApp() {
   const tryAutoPopup = () => {
     updateHomeWebsiteBanner();
     updateAssocInstallUi();
-    if (isAppInstalledStandalone() || isAssociateMode() || isKnownInstalledOnThisDevice()) return;
+    if (isRunningStandalonePWA() || isAssociateMode() || isKnownInstalledOnThisDevice()) return;
     if (document.body.classList.contains('install-gate-locked')) return;
     try { if (sessionStorage.getItem('asr_v123_inst_pop_dismissed') === '1') return; } catch (e) {}
     // Wait until splash clears, then show sleek 1-tap Download popup automatically!
     setTimeout(() => {
-      if (isAppInstalledStandalone() || isAssociateMode()) return;
+      if (isRunningStandalonePWA() || isAssociateMode()) return;
       if (document.querySelector('.modal-bg.open')) return;
       openInstantAppDownloadModal(false);
     }, 1600);
@@ -32442,3 +32430,8 @@ function shareAppDownloadLinkWhatsApp() {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(tryAutoPopup, 600));
   else setTimeout(tryAutoPopup, 600);
 })();
+
+function copyAppLinkForChromeInstall() {
+  try { navigator.clipboard.writeText(location.href); } catch (e) {}
+  showToast('✔ ऐप लिंक कॉपी हो गया — इसे Google Chrome में खोलें और 1-टैप में इंस्टॉल करें!', true);
+}

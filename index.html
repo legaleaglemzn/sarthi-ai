@@ -15,7 +15,7 @@ window.addEventListener('beforeinstallprompt', function(e) {
   window.dispatchEvent(new CustomEvent('asr-install-ready'));
 });
 </script>
-<link id="mainAppManifestLink" rel="manifest" href="manifest.json?v=125" />
+<link id="mainAppManifestLink" rel="manifest" href="manifest.json" />
 <!-- Real HTTPS manifest.json kept active so Chrome Android native PWA Install works 100% in Associate & Independent Chamber Modes! -->
 <link rel="icon" type="image/png" href="icon-192.png?v=82" />
 <link rel="apple-touch-icon" href="icon-192.png?v=82" />
@@ -303,7 +303,7 @@ window.addEventListener('beforeinstallprompt', function(e) {
           <span class="brand-sub" id="brandSubLine"><span class="cloud-dot" id="headerCloudDot"></span><span id="brandSubText">Creation Of Rajvardhan And Associates</span></span>
         </div>
         <div class="v116-head-util-icons">
-          <button type="button" class="v123-dl-hdr-pill" id="headerInstallBtn" style="display:none;" onclick="triggerInstantDirectDownload()" title="मोबाइल ऐप तुरंत डाउनलोड करें"><svg class="ico-svg v122-inst-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 16.5v1.5A2.5 2.5 0 0 0 6.5 20.5h11a2.5 2.5 0 0 0 2.5-2.5v-1.5"/></svg><span>ऐप लें</span></button>
+          <button type="button" class="v123-dl-hdr-pill" id="headerInstallBtn" style="display:none;" onclick="triggerInstantDirectDownload()" title="मोबाइल ऐप तुरंत डाउनलोड व इंस्टॉल करें"><svg class="ico-svg v122-inst-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 16.5v1.5A2.5 2.5 0 0 0 6.5 20.5h11a2.5 2.5 0 0 0 2.5-2.5v-1.5"/></svg><span>ऐप</span></button>
           <button type="button" class="v116-ico-pill" id="fullScrBtn" onclick="toggleEdgeToEdgeFullscreen()" title="फुलस्क्रीन (नॉच तक)">⛶</button>
           <button type="button" class="v116-ico-pill" id="fontBtn" onclick="cycleFontSize()" title="फ़ॉन्ट आकार">A</button>
           <button type="button" class="v116-ico-pill" id="themeBtn" onclick="openThemeModal()" title="8 थीम्स"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0 0 19 2 2 0 0 0 2-2 1.8 1.8 0 0 0-.45-1.2 1.8 1.8 0 0 1 1.35-3h2.1A4.5 4.5 0 0 0 21.5 11C21.5 6.2 17.2 2.5 12 2.5z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="11.5" cy="7.5" r="1"/><circle cx="16" cy="9.5" r="1"/></svg></button>
@@ -335,12 +335,9 @@ window.addEventListener('beforeinstallprompt', function(e) {
   <!-- ==================== TAB 1: EXECUTIVE HOME ==================== -->
   <section id="tab-home" class="tab-panel active">
 
-    <div class="adv-notif-bar v125-compact-notif no-print" id="advNotifBar">
-      <span class="v125-notif-txt">🔔 क्लाइंट संदेश व पेशी अलर्ट चालू करें</span>
-      <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
-        <button type="button" class="btn btn-primary btn-sm" style="min-height:30px; padding:3px 10px; font-size:0.72rem;" onclick="enableAdvocateNotifications()">चालू करें</button>
-        <button type="button" class="v125-notif-x" onclick="document.getElementById('advNotifBar').style.display='none'" title="बंद करें">✕</button>
-      </div>
+    <div class="adv-notif-bar no-print" id="advNotifBar">
+      <span>क्लाइंट का संदेश, RSVP व भेंट अनुरोध सीधे फोन नोटिफिकेशन में पाने हेतु अलर्ट चालू करें</span>
+      <button type="button" class="btn btn-primary btn-sm" style="flex:0 0 auto;" onclick="enableAdvocateNotifications()">अलर्ट चालू करें</button>
     </div>
 
     <!-- v74 UNIFIED 3D EXECUTIVE COMMAND COCKPIT (LIVE CLOCK + KPI + MODE SWITCH) -->
@@ -6039,7 +6036,6 @@ window.addEventListener('beforeinstallprompt', function(e) {
         </button>
       </div>
       <div id="instPopFallbackSteps" class="v123-inst-fallback" style="display:none;"></div>
-      <button type="button" class="btn btn-soft btn-full btn-sm" style="margin-top:8px; min-height:38px; font-size:0.76rem;" onclick="shareAppDownloadLinkWhatsApp()">📤 यह ऐप लिंक WhatsApp पर शेयर करें</button>
       <button type="button" class="v123-inst-later-btn" onclick="dismissInstantDownloadPopup()">अभी ब्राउज़र में ही जारी रखें</button>
     </div>
   </div>
