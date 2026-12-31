@@ -7,6 +7,14 @@
 <meta name="theme-color" content="#E5E0FA" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
+<script>
+window.__ASR_DEFERRED_INSTALL = null;
+window.addEventListener('beforeinstallprompt', function(e) {
+  e.preventDefault();
+  window.__ASR_DEFERRED_INSTALL = e;
+  window.dispatchEvent(new CustomEvent('asr-install-ready'));
+});
+</script>
 <link id="mainAppManifestLink" rel="manifest" href="manifest.json" />
 <!-- Real HTTPS manifest.json kept active so Chrome Android native PWA Install works 100% in Associate & Independent Chamber Modes! -->
 <link rel="icon" type="image/png" href="icon-192.png?v=82" />
@@ -61,7 +69,7 @@
   }
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=122" />
+<link rel="stylesheet" href="style.css?v=123" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -83,7 +91,7 @@
     <div class="v108-sp-comet-inner"></div>
     <div class="v102-ring-pulse"></div>
     <div class="v102-medallion v108-medallion">
-      <img id="splashMedallionImg" src="icon-192.png?v=122" alt="ASR Smart Junior" onerror="this.style.display='none'" />
+      <img id="splashMedallionImg" src="icon-192.png?v=123" alt="ASR Smart Junior" onerror="this.style.display='none'" />
       <span class="v104-medallion-sheen" aria-hidden="true"></span>
     </div>
   </div>
@@ -286,7 +294,7 @@
     <div class="v107-logo-orbit-wrap" onclick="openTab('home', document.getElementById('navBtnHome'))">
       <span class="v107-orbit-comet" aria-hidden="true"></span>
       <span class="v107-orbit-dash" aria-hidden="true"></span>
-      <img id="headerBrandLogoImg" src="icon-192.png?v=122" alt="ASR Smart Junior" onerror="this.style.display='none'" />
+      <img id="headerBrandLogoImg" src="icon-192.png?v=123" alt="ASR Smart Junior" onerror="this.style.display='none'" />
     </div>
     <div class="v107-head-right-stack">
       <div class="v116-brand-top-row">
@@ -295,7 +303,7 @@
           <span class="brand-sub" id="brandSubLine"><span class="cloud-dot" id="headerCloudDot"></span><span id="brandSubText">Creation Of Rajvardhan And Associates</span></span>
         </div>
         <div class="v116-head-util-icons">
-          <button type="button" class="v116-ico-pill v122-modern-install-btn" id="headerInstallBtn" style="display:none;" onclick="triggerAssociateAppInstall()" title="ऐप इंस्टॉल करें" aria-label="Install App"><svg class="ico-svg v122-inst-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 16.5v1.5A2.5 2.5 0 0 0 6.5 20.5h11a2.5 2.5 0 0 0 2.5-2.5v-1.5"/></svg></button>
+          <button type="button" class="v123-dl-hdr-pill" id="headerInstallBtn" style="display:none;" onclick="openInstantAppDownloadModal(true)" title="मोबाइल ऐप तुरंत डाउनलोड करें"><svg class="ico-svg v122-inst-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 16.5v1.5A2.5 2.5 0 0 0 6.5 20.5h11a2.5 2.5 0 0 0 2.5-2.5v-1.5"/></svg><span>ऐप लें</span></button>
           <button type="button" class="v116-ico-pill" id="fullScrBtn" onclick="toggleEdgeToEdgeFullscreen()" title="फुलस्क्रीन (नॉच तक)">⛶</button>
           <button type="button" class="v116-ico-pill" id="fontBtn" onclick="cycleFontSize()" title="फ़ॉन्ट आकार">A</button>
           <button type="button" class="v116-ico-pill" id="themeBtn" onclick="openThemeModal()" title="8 थीम्स"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0 0 19 2 2 0 0 0 2-2 1.8 1.8 0 0 0-.45-1.2 1.8 1.8 0 0 1 1.35-3h2.1A4.5 4.5 0 0 0 21.5 11C21.5 6.2 17.2 2.5 12 2.5z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="11.5" cy="7.5" r="1"/><circle cx="16" cy="9.5" r="1"/></svg></button>
@@ -381,6 +389,29 @@
     <div id="home-view-dashboard">
       <div id="assocDashRestrNote" class="assoc-restricted-box" style="display:none; padding:18px 16px; border-radius:18px;">🔒 <b>प्रमुख अधिवक्ता महोदय द्वारा अभी आपके डैशबोर्ड अधिकार सीमित रखे गए हैं।</b><br><small style="display:block; margin-top:5px; color:var(--muted);">जैसे ही प्रमुख अधिवक्ता महोदय अधिकार प्रदान करेंगे, आपका चैंबर डेस्क स्वतः सक्रिय हो जाएगा।</small></div>
 
+
+      <!-- v123 EXPRESSIVE 1-TAP APP DOWNLOAD STRIP (ONLY VISIBLE IN BROWSER WHEN NOT INSTALLED!) -->
+      <div id="homeInstantDownloadStrip" class="v123-dl-banner no-print" style="display:none;" onclick="triggerInstantDirectDownload()">
+        <div class="v123-dl-icon-orb">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 16.5v1.5A2.5 2.5 0 0 0 6.5 20.5h11a2.5 2.5 0 0 0 2.5-2.5v-1.5"/></svg>
+        </div>
+        <div class="v123-dl-copy">
+          <div class="v123-dl-title">मोबाइल ऐप तुरंत डाउनलोड करें</div>
+          <div class="v123-dl-sub">1-टैप में डाउनलोड होकर सीधे होम स्क्रीन पर आ जाएगी</div>
+        </div>
+        <span class="v123-dl-cta">⬇ डाउनलोड</span>
+      </div>
+
+      <!-- v123 PROMINENT OFFICIAL FIRM WEBSITE CARD ON HOME PAGE -->
+      <a id="homeOfficialWebsiteCard" class="v123-web-hero-card no-print" href="https://legaleaglemzn.github.io/rajvardhanandassociates/" target="_blank" rel="noopener noreferrer">
+        <div class="v123-web-orb">🌐</div>
+        <div class="v123-web-copy">
+          <div class="v123-web-kicker">OFFICIAL CHAMBER WEBSITE</div>
+          <div class="v123-web-title" id="homeOfficialWebsiteTitle">राजवर्धन एंड एसोसिएट्स — आधिकारिक वेबसाइट</div>
+          <div class="v123-web-sub" id="homeOfficialWebsiteSub">कानूनी सेवाएँ, चैंबर प्रोफ़ाइल व विधिक जानकारी देखें</div>
+        </div>
+        <span class="v123-web-cta">वेबसाइट ↗</span>
+      </a>
 
       <!-- v96 EXPRESSIVE 6-TILE EXECUTIVE BENTO GRID (MAIN BUTTONS FRONT & CENTER!) -->
       <div class="quick-grid no-print">
@@ -779,9 +810,9 @@
     <div class="card">
       <span class="v77-edge et" aria-hidden="true"></span>
       <span class="v77-edge eb" aria-hidden="true"></span>
-      <div class="v80-cases-live-bar no-print">
-        <span><span class="v80-live-dot"></span>सक्रिय चैंबर केस डायरी • लाइव अनुशासन व इतिहास</span>
-        <span id="casesTabLiveCountPill" style="opacity:0.92;">सक्रिय</span>
+      <div class="v80-cases-live-bar v123-cases-live-bar no-print">
+        <span class="v123-live-left"><span class="v80-live-dot"></span><span>सक्रिय चैंबर केस डायरी</span></span>
+        <span class="v123-live-right" id="casesTabLiveCountPill">सक्रिय: 0</span>
       </div>
       <div class="card-head">
         <h2><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M8 21h8"/><path d="M5 7l-2.5 6a3 3 0 0 0 5 0L5 7z"/><path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7z"/></svg> Cases &amp; Advocate Diary <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('cases_diary')" title="यह क्या है?">!</button></h2>
@@ -2012,7 +2043,7 @@
       </div>
       <div id="assocSelfDetailsBox"></div>
       <div class="adv-photo-uploader-box" style="margin-top:9px;">
-        <img id="assocProfilePhotoPreview" class="adv-photo-preview-img" src="icon-192.png?v=122" alt="Advocate Photo" />
+        <img id="assocProfilePhotoPreview" class="adv-photo-preview-img" src="icon-192.png?v=123" alt="Advocate Photo" />
         <div style="min-width:0; flex:1;">
           <div style="font-size:0.81rem; font-weight:900; color:var(--text-strong);">📸 अपनी प्रोफ़ाइल फ़ोटो लगाएँ</div>
           <div style="font-size:0.70rem; color:var(--muted); margin:2px 0 7px;">गैलरी से चुनें या सीधे कैमरे से खींचें</div>
@@ -2068,7 +2099,7 @@
     <div class="card principal-only" id="principalProfileCard">
       <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.8-1.6 2-2.2 3-2.2s2.2.6 3 2.2"/><path d="M14 9.5h4.5"/><path d="M14 13.5h3.5"/></svg> चैंबर प्रोफ़ाइल, फ़ोटो, UPI QR व अलार्म</h2></div>
       <div class="adv-photo-uploader-box" style="margin-bottom:12px;">
-        <img id="advProfilePhotoPreview" class="adv-photo-preview-img" src="adv-photo.jpg" alt="Advocate Photo" onerror="this.src='icon-192.png?v=122'" />
+        <img id="advProfilePhotoPreview" class="adv-photo-preview-img" src="adv-photo.jpg" alt="Advocate Photo" onerror="this.src='icon-192.png?v=123'" />
         <div style="min-width:0; flex:1;">
           <div style="font-size:0.84rem; font-weight:900; color:var(--text-strong);">📸 अधिवक्ता प्रोफ़ाइल फ़ोटो (पोर्टल व विज़िटिंग कार्ड)</div>
           <div style="font-size:0.71rem; color:var(--muted); margin:2px 0 7px;">अपनी फ़ोटो गैलरी से चुनें या कैमरे से खींचें — आपके क्लाइंट पोर्टल व कार्ड पर स्वतः दिखेगी।</div>
@@ -2082,7 +2113,7 @@
         <input type="file" id="advPhotoCameraInput" accept="image/*" capture="user" style="display:none;" onchange="handleAdvocatePhotoSelected(event)" />
       </div>
       <div class="adv-photo-uploader-box" style="margin-bottom:12px;">
-        <img id="advLogoPreviewImg" class="adv-photo-preview-img" src="icon-192.png?v=122" alt="Chamber Logo" />
+        <img id="advLogoPreviewImg" class="adv-photo-preview-img" src="icon-192.png?v=123" alt="Chamber Logo" />
         <div style="min-width:0; flex:1;">
           <div style="font-size:0.84rem; font-weight:900; color:var(--text-strong);">🏛️ अपना चैंबर लोगो लगाएँ (हेडर, स्प्लैश व क्लाइंट पोर्टल)</div>
           <div style="font-size:0.71rem; color:var(--muted); margin:2px 0 7px;">स्वतंत्र अधिवक्ता यहाँ अपना लोगो लगाएँ — आपके ऐप के होम पेज, जूनियर्स व क्लाइंट पोर्टल पर आपका अपना लोगो दिखेगा।</div>
@@ -2300,7 +2331,7 @@
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v122.0 Legal Chambers Pro</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v123.0 Legal Chambers Pro</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -2715,7 +2746,7 @@
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v122</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v123</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -5453,7 +5484,7 @@
     <div id="luh-pane-updates" class="master-owner-only" style="display:none;">
       <div class="calc-step-box is-valid">
         <div class="calc-step-hdr">
-          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v122.0 Legal Chambers Pro</b></span>
+          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v123.0 Legal Chambers Pro</b></span>
           <span class="pill-tag saved" id="luhSyncBadge">सिंक तैयार</span>
         </div>
         <div style="font-size:0.80rem; color:var(--muted); margin-bottom:9px; line-height:1.5;">
@@ -5927,7 +5958,7 @@
     <div class="card-head" style="margin-bottom:8px;">
       <div>
         <h2 style="font-size:1.04rem; margin-bottom:2px;">⚡ ऑनलाइन लाइव अपडेट केंद्र (1-Click Sync)</h2>
-        <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">वर्तमान इंजन: <b style="color:var(--primary);">v122.0 Legal Chambers Pro</b> • 100% डेटा सुरक्षित</div>
+        <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">वर्तमान इंजन: <b style="color:var(--primary);">v123.0 Legal Chambers Pro</b> • 100% डेटा सुरक्षित</div>
       </div>
       <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('onlineMasterUpdateModal')">✕</button>
     </div>
@@ -5946,7 +5977,7 @@
   </div>
 </div>
 
-<script src="app.js?v=122"></script>
+<script src="app.js?v=123"></script>
 
 <!-- ==================== v122 UNIVERSAL EXECUTIVE CASE PICKER MODAL (REPLACES ALL UGLY NATIVE DROPDOWNS!) ==================== -->
 <div class="modal-bg no-print" id="execCasePickerModal" style="z-index:99985;" onclick="if(event.target===this) closeModal('execCasePickerModal')">
@@ -5976,6 +6007,37 @@
     </div>
 
     <div class="v122-modal-scroll v122-cp-list" id="ecpListContainer"></div>
+  </div>
+</div>
+
+<!-- ==================== v123 AUTOMATIC 1-TAP INSTANT APP DOWNLOAD POPUP MODAL ==================== -->
+<div class="modal-bg center no-print" id="instantAppDownloadModal" style="z-index:99992;" onclick="if(event.target===this) dismissInstantDownloadPopup()">
+  <div class="modal-box v122-exec-modal v123-inst-popup-box">
+    <div class="v123-inst-pop-hero">
+      <button type="button" class="v122-close-x v123-inst-pop-x" onclick="dismissInstantDownloadPopup()" aria-label="बंद करें">✕</button>
+      <div class="v123-inst-seal-ring">
+        <img src="icon-192.png?v=123" alt="ASR Smart Junior" onerror="this.style.display='none'" />
+      </div>
+      <div class="v123-inst-pop-badge">⚡ 1-टैप आधिकारिक मोबाइल ऐप</div>
+      <h2 class="v123-inst-pop-title" id="instPopFirmTitle">ASR Smart Junior</h2>
+      <p class="v123-inst-pop-desc" id="instPopDesc">यह ऐप अभी आपके फोन में डाउनलोड नहीं है। नीचे बटन दबाते ही ऐप तुरंत डाउनलोड होकर अपने-आप आपके फोन की <b>होम स्क्रीन</b> पर आ जाएगी।</p>
+    </div>
+    <div class="v123-inst-pop-body">
+      <div class="v123-inst-perks">
+        <div class="v123-inst-perk"><span>⚡</span><span>सीधे होम स्क्रीन पर आइकन</span></div>
+        <div class="v123-inst-perk"><span>🔔</span><span>लाइव तारीख़ व अलर्ट</span></div>
+        <div class="v123-inst-perk"><span>🔒</span><span>सुरक्षित ऑफ़लाइन डेटा</span></div>
+      </div>
+      <div id="instPopStatusMsg" class="v123-inst-status" style="display:none;"></div>
+      <div id="instPopActionWrap">
+        <button type="button" class="btn btn-primary btn-full v123-inst-big-cta" id="instPopMainBtn" onclick="triggerInstantDirectDownload()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 16.5v1.5A2.5 2.5 0 0 0 6.5 20.5h11a2.5 2.5 0 0 0 2.5-2.5v-1.5"/></svg>
+          <span>अभी ऐप डाउनलोड व इंस्टॉल करें</span>
+        </button>
+      </div>
+      <div id="instPopFallbackSteps" class="v123-inst-fallback" style="display:none;"></div>
+      <button type="button" class="v123-inst-later-btn" onclick="dismissInstantDownloadPopup()">अभी ब्राउज़र में ही जारी रखें</button>
+    </div>
   </div>
 </div>
 </body>

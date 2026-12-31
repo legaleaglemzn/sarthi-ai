@@ -4,7 +4,7 @@
   "description": "Authorized Encrypted Live Case Portal & Sovereign Legal Desk — Rajvardhan And Associates",
   "start_url": "./client.html",
   "scope": "./",
-  "display": "fullscreen",
+  "display": "standalone",
   "orientation": "portrait",
   "background_color": "#0E1422",
   "theme_color": "#0E1422",
@@ -35,8 +35,6 @@
       "purpose": "maskable"
     }
   ],
-  "display_override": [
-    "fullscreen",
-    "standalone"
-  ]
+  "id": "./client.html",
+  "prefer_related_applications": false
 }

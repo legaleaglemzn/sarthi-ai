@@ -6,6 +6,14 @@
 <meta name="theme-color" content="#0E1422" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
+<script>
+window.__ASR_DEFERRED_INSTALL = null;
+window.addEventListener('beforeinstallprompt', function(e) {
+  e.preventDefault();
+  window.__ASR_DEFERRED_INSTALL = e;
+  window.dispatchEvent(new CustomEvent('asr-install-ready'));
+});
+</script>
 <link id="clientManifestLink" rel="manifest" href="client-manifest.json" />
 <link rel="icon" type="image/png" href="adv-logo.png" />
 <link rel="apple-touch-icon" href="icon-192.png?v=82" />
@@ -2674,7 +2682,8 @@ function enforceClientMandatoryInstallGate() {
             <li>Chrome खुलते ही नीचे वाला <b>📲 ऐप इंस्टॉल करें</b> बटन दबाकर इंस्टॉल करें।</li>
           </ol>
         </div>
-        <button type="button" class="btn btn-royal" style="width:100%; min-height:48px; font-size:0.92rem;" onclick="copyCliGateLink()">📋 लिंक कॉपी करें (Chrome में खोलें)</button>`;
+        <a class="btn btn-royal" style="width:100%; min-height:48px; font-size:0.92rem; margin-bottom:8px;" href="intent://${location.host}${location.pathname}${location.search}${location.hash}#Intent;scheme=https;package=com.android.chrome;end">🌐 1-टैप में Chrome में खोलें (सीधा डाउनलोड)</a>
+        <button type="button" class="btn btn-pearl" style="width:100%; min-height:42px; font-size:0.84rem;" onclick="copyCliGateLink()">📋 लिंक कॉपी करें</button>`;
     } else if (isIOS) {
       actionHtml = `
         <div class="cmig-steps">
@@ -2730,7 +2739,7 @@ function isStandaloneMode() {
   return Boolean(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true);
 }
 
-const RUNNING_PORTAL_VERSION = 122;
+const RUNNING_PORTAL_VERSION = 123;
 let _cSwReloaded = false;
 async function checkForSilentAppUpdate(isResume = false) {
   if (_cSwReloaded || !navigator.onLine) return;
@@ -2829,8 +2838,15 @@ function initAlwaysVisibleClientInstallBar() {
   btn.onclick = handleSmartClientInstallClick;
 }
 
+if (window.__ASR_DEFERRED_INSTALL && !deferredInstall) deferredInstall = window.__ASR_DEFERRED_INSTALL;
 window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault(); deferredInstall = e; enforceClientMandatoryInstallGate();
+  e.preventDefault(); deferredInstall = e; window.__ASR_DEFERRED_INSTALL = e;
+  enforceClientMandatoryInstallGate();
+  initAlwaysVisibleClientInstallBar();
+});
+window.addEventListener('asr-install-ready', () => {
+  if (window.__ASR_DEFERRED_INSTALL) deferredInstall = window.__ASR_DEFERRED_INSTALL;
+  enforceClientMandatoryInstallGate();
   initAlwaysVisibleClientInstallBar();
 });
 window.addEventListener('DOMContentLoaded', () => { setTimeout(initAlwaysVisibleClientInstallBar, 350); });
@@ -4502,7 +4518,7 @@ function renderClientPortal() {
     <div class="cli-tab-pane ${activeCliTab === 'dashboard' ? 'active' : ''}" id="cliPane-dashboard">
       ${miniAdvStripHtml}
       ${(() => {
-        const rawWeb = String(d.advWebsite || (portalRoot && portalRoot.advWebsite) || (isAnkurChamber ? 'https://tinyurl.com/3wv36hms' : '')).trim();
+        const rawWeb = String(d.advWebsite || (portalRoot && portalRoot.advWebsite) || (isAnkurChamber ? 'https://legaleaglemzn.github.io/rajvardhanandassociates/' : '')).trim();
         if (!rawWeb || !/^https?:\/\//i.test(rawWeb)) return '';
         return `<a class="firm-web-card no-print" href="${esc(rawWeb)}" target="_blank" rel="noopener noreferrer">
           <div class="firm-web-orb">🌐</div>
@@ -4678,7 +4694,7 @@ function renderClientPortal() {
     <!-- ==================== TAB 4: चैंबर कार्ड (6D EMBOSSED ADVOCATE CARD & DIRECT CONTACT) ==================== -->
     <div class="cli-tab-pane ${activeCliTab === 'card' ? 'active' : ''}" id="cliPane-card">
       ${(() => {
-        const rawWeb = String(d.advWebsite || (portalRoot && portalRoot.advWebsite) || (isAnkurChamber ? 'https://tinyurl.com/3wv36hms' : '')).trim();
+        const rawWeb = String(d.advWebsite || (portalRoot && portalRoot.advWebsite) || (isAnkurChamber ? 'https://legaleaglemzn.github.io/rajvardhanandassociates/' : '')).trim();
         if (!rawWeb || !/^https?:\/\//i.test(rawWeb)) return '';
         return `<a class="firm-web-card no-print" href="${esc(rawWeb)}" target="_blank" rel="noopener noreferrer" style="margin-bottom:12px;">
           <div class="firm-web-orb">🌐</div>
@@ -4918,7 +4934,7 @@ function downloadClientSlipPng() {
         const uStr = cloudParams.user ? `&u=${encodeURIComponent(cloudParams.user)}` : '';
         const cStr = cloudParams.channelId ? `&c=${encodeURIComponent(cloudParams.channelId)}` : '';
         const kStr = cloudParams.encKey ? `#k=${encodeURIComponent(cloudParams.encKey)}` : '';
-        history.replaceState({}, '', `client.html?v=122&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
+        history.replaceState({}, '', `client.html?v=123&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
       } catch (e) {}
       await fetchLiveCloudCase(false);
       connectRealTimePushStream();
