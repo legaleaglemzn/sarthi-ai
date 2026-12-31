@@ -1891,7 +1891,7 @@ function confirmExitApp() {
 }
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 126;
+const RUNNING_APP_VERSION = 127;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -3474,7 +3474,7 @@ async function rebuildClientShareLink() {
     const selIds = getSelectedPortfolioCaseIds(t);
     if (pf && pf.gistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=126&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      url = `${base}client.html?v=127&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portal (${selIds.length} मुकदमे एक जगह):</b> क्लाइंट को एक ही लिंक में अपने सभी <b>${selIds.length} चुने हुए मुकदमे</b> (तारीख, धारा, थाना, अपराध सं. व फीस सहित) लाइव दिखेंगे।</div>`;
     } else {
       const items = [];
@@ -3491,7 +3491,7 @@ async function rebuildClientShareLink() {
     const pCnt = getCasePartiesList(t).length;
     if (t.clientGistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=126&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      url = `${base}client.html?v=127&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>` + _multiHintHtml;
     } else {
       const payload = await buildClientCaseItem(t);
@@ -3657,7 +3657,7 @@ function renderPortfolioManagerList() {
     const validCases = pf.caseIds.map(id => tasks.find(x => x.id === Number(id))).filter(Boolean);
     if (!validCases.length) return '';
     const firstId = validCases[0].id;
-    const liveUrl = pf.gistId ? `${base}client.html?v=126&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
+    const liveUrl = pf.gistId ? `${base}client.html?v=127&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
     return `<div class="item-card today" style="padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
         <b>${escapeHtml(pf.label || validCases[0].person || validCases[0].title)}</b>
@@ -7156,94 +7156,127 @@ function buildCaseCompleteDrawerHtml(t, idPrefix = 'd', viewKind = 'table') {
   const prevHistoryCardHtml = (t.type === 'court') ? buildInstantCasePrevHistoryCardHtml(t, idPrefix, normHist) : '';
   const transferHistoryStripHtml = (t.type === 'court') ? buildCourtTransferHistoryStripHtml(t) : '';
 
-  // 3. Organized 3-Section Action Groups (ZERO Duplicates, Crystal Clear Labels!)
-  const sec1Primary = [];
+  // 3. v127 CRYSTAL-CLEAR, ZERO-CONFUSION, ZERO-ORPHAN CASE WORKSPACE!
+  // GROUP 1: रोज़ाना मुख्य कार्य (2x2 Big Clear Grid)
+  const grpDaily = [];
   if (!isArc && !isDisp && t.repeat === 'once' && hasPerm('act_update_date')) {
-    sec1Primary.push(`<button type="button" class="btn ${pendingRed ? 'btn-danger' : 'btn-primary'} btn-sm" onclick="openNextDateModal(${t.id})">📅 अगली तारीख़</button>`);
+    grpDaily.push(`<button type="button" class="v127-cw-big ${pendingRed ? 'is-danger' : 'is-primary'}" onclick="openNextDateModal(${t.id})"><span class="v127-cw-ico">📅</span><span class="v127-cw-txt"><b>अगली तारीख़</b><small>${pendingRed ? 'तारीख़ भरना बाकी!' : 'नई तिथि चढ़ाएँ'}</small></span></button>`);
   }
   if (t.type === 'court' && !isDisp && hasPeshiParchiPerm()) {
-    sec1Primary.push(`<button type="button" class="btn btn-wa btn-sm" onclick="openPeshiParchiModal(${t.id})">🎫 पेशी पर्ची</button>`);
+    grpDaily.push(`<button type="button" class="v127-cw-big is-wa" onclick="openPeshiParchiModal(${t.id})"><span class="v127-cw-ico">🎫</span><span class="v127-cw-txt"><b>पेशी पर्ची</b><small>HD पर्ची भेजें</small></span></button>`);
   }
   if (t.type === 'court' && hasPerm('act_manage_expense')) {
-    sec1Primary.push(`<button type="button" class="btn btn-wa btn-sm" onclick="openQuickCaseKharchaModal(${t.id})">🧾 खर्चा प्राप्त</button>`);
+    grpDaily.push(`<button type="button" class="v127-cw-big is-emerald" onclick="openQuickCaseKharchaModal(${t.id})"><span class="v127-cw-ico">🧾</span><span class="v127-cw-txt"><b>खर्चा प्राप्त</b><small>आज का खर्चा लिखें</small></span></button>`);
   }
   if (t.type === 'court' && hasPerm('act_add_fee')) {
-    sec1Primary.push(`<button type="button" class="btn btn-soft btn-sm" onclick="openQuickCaseFeeModal(${t.id})">💵 फीस दर्ज</button>`);
-  }
-  if (hasPerm('act_edit_case')) {
-    sec1Primary.push(`<button type="button" class="btn btn-soft btn-sm" onclick="openEditTaskModal(${t.id})">✏️ एडिट करें</button>`);
-  }
-  if (t.type === 'court' && !isDisp && hasPerm('act_edit_case')) {
-    sec1Primary.push(`<button type="button" class="btn btn-outline btn-sm" onclick="openCourtTransferModal(${t.id})">🏛 कोर्ट ट्रांसफर</button>`);
-  }
-  if (t.type === 'court' && t.section) {
-    sec1Primary.push(`<button type="button" class="btn btn-soft btn-sm" onclick="openCompoundableCheckerModal(${t.id})">🤝 समझौता जाँच</button>`);
+    grpDaily.push(`<button type="button" class="v127-cw-big is-gold" onclick="openQuickCaseFeeModal(${t.id})"><span class="v127-cw-ico">💵</span><span class="v127-cw-txt"><b>फीस दर्ज करें</b><small>जमा / बकाया खाता</small></span></button>`);
   }
 
-  const sec2DraftPortal = [];
-  if (t.type === 'court' && isCriminalCase(t) && !isDisp && hasPerm('mod_haziri_sthagan')) {
-    if (t.partySide === 'prosecution' || t.partySide === 'plaintiff') {
-      sec2DraftPortal.push(`<button type="button" class="btn btn-outline btn-sm" onclick="openCriminalHaziriMaafiModal(${t.id}, 'sthagan')">⏸ स्थगन PDF</button>`);
-    } else {
-      sec2DraftPortal.push(`<button type="button" class="btn btn-outline btn-sm" onclick="openCriminalHaziriMaafiModal(${t.id}, 'haziri')">📝 हाजिरी माफी</button>`);
-      sec2DraftPortal.push(`<button type="button" class="btn btn-soft btn-sm" onclick="openCriminalHaziriMaafiModal(${t.id}, 'sthagan')">⏸ स्थगन PDF</button>`);
-    }
-  }
+  // EXPRESSIVE EXTRA COPIES (207 CrPC / 230 BNSS) HERO SECTION INSIDE EVERY CASE!
+  const ecCount = Number(t.extraCopiesCount || 0);
+  const extraCopiesHeroHtml = (t.type === 'court')
+    ? `<div class="v127-ec-hero-card">
+        <div class="v127-ec-hero-top">
+          <div class="v127-ec-hero-left">
+            <span class="v127-ec-badge-ico">📑</span>
+            <div style="min-width:0;">
+              <div class="v127-ec-hero-title">अतिरिक्त कॉपीज़ व अधूरी नक़लें <span class="v127-ec-sec-tag">207 CrPC / 230 BNSS</span></div>
+              <div class="v127-ec-hero-sub">अधूरी नक़लें, केस डायरी, फर्द या मेडिकल यहीं 8K में स्कैन कर इस केस में स्थायी सुरक्षित रखें (स्पेस कभी नहीं भरेगा)</div>
+            </div>
+          </div>
+          <span class="v127-ec-cnt-pill ${ecCount > 0 ? 'has-items' : ''}" id="ecCountPill_${t.id}">${ecCount > 0 ? `✔ ${ecCount} पेज सुरक्षित` : '0 पेज'}</span>
+        </div>
+        <div class="v127-ec-hero-btns">
+          <button type="button" class="v127-ec-btn scan" onclick="openDocScanner8kModal(${t.id})">📸 अभी 8K स्कैन जोड़ें</button>
+          <button type="button" class="v127-ec-btn view" onclick="openExtraCopiesModal(${t.id})">📂 सुरक्षित कॉपीज़ खोलें (${ecCount})</button>
+        </div>
+      </div>`
+    : '';
+
+  // GROUP 2: क्लाइंट संपर्क व सूचना (2x2 Clean Grid)
+  const grpClient = [];
   if (t.type === 'court' && hasPerm('act_share_portal')) {
-    sec2DraftPortal.push(`<button type="button" class="btn btn-outline btn-sm" onclick="openClientShareModal(${t.id})">📲 पोर्टल लिंक</button>`);
-  }
-  if (t.type === 'court' && hasPerm('view_messages')) {
-    sec2DraftPortal.push(`<button type="button" class="btn btn-soft btn-sm" onclick="openOfficialMsgModal(${t.id})">🔔 नोटिस${Number(t.unreadClientMsgs || 0) > 0 ? ` (${t.unreadClientMsgs})` : ''}</button>`);
+    grpClient.push(`<button type="button" class="v127-cw-btn is-outline" onclick="openClientShareModal(${t.id})">📲 पोर्टल लिंक</button>`);
   }
   if (!isArc && hasPerm('act_share_portal')) {
-    sec2DraftPortal.push(buildWaButton(t, 'Quick WA'));
+    grpClient.push(buildWaButton(t, 'Quick WA').replace('btn btn-wa btn-sm', 'v127-cw-btn is-wa-soft'));
   }
-  if (t.type === 'court' && hasPerm('view_cases')) {
-    sec2DraftPortal.push(`<button type="button" class="btn btn-soft btn-sm" onclick="openCourtDraftModal(${t.id})">📜 अन्य ड्राफ्ट</button>`);
+  if (t.type === 'court' && hasPerm('view_messages')) {
+    grpClient.push(`<button type="button" class="v127-cw-btn" onclick="openOfficialMsgModal(${t.id})">🔔 नोटिस${Number(t.unreadClientMsgs || 0) > 0 ? ` (${t.unreadClientMsgs})` : ''}</button>`);
   }
-  if (t.type === 'court' && isArrearTrackerPrimaryCase(t) && hasPerm('mod_arrear_tracker')) {
-    sec2DraftPortal.push(`<button type="button" class="btn btn-outline btn-sm" onclick="openCaseArrearTrackerModal(${t.id})">💰 Arrear</button>`);
+  if (t.type === 'court') {
+    grpClient.push(`<button type="button" class="v127-cw-btn is-outline" onclick="openCommProofModal(${t.id})">🛡️ सूचना प्रमाण</button>`);
   }
 
-  const sec3Records = [];
+  // GROUP 3: कोर्ट प्रार्थना-पत्र व कानूनी जाँच (Balanced 2-Col Grid)
+  const grpDrafts = [];
+  if (t.type === 'court' && isCriminalCase(t) && !isDisp && hasPerm('mod_haziri_sthagan')) {
+    if (t.partySide === 'prosecution' || t.partySide === 'plaintiff') {
+      grpDrafts.push(`<button type="button" class="v127-cw-btn is-outline" onclick="openCriminalHaziriMaafiModal(${t.id}, 'sthagan')">⏸ स्थगन PDF</button>`);
+    } else {
+      grpDrafts.push(`<button type="button" class="v127-cw-btn is-outline" onclick="openCriminalHaziriMaafiModal(${t.id}, 'haziri')">📝 हाजिरी माफी</button>`);
+      grpDrafts.push(`<button type="button" class="v127-cw-btn" onclick="openCriminalHaziriMaafiModal(${t.id}, 'sthagan')">⏸ स्थगन PDF</button>`);
+    }
+  }
   if (t.type === 'court' && hasPerm('view_cases')) {
-    sec3Records.push(`<button type="button" class="btn btn-outline btn-sm" onclick="openCaseProceedingModal(${t.id})">📜 कार्यवाही (${(t.history || []).length})</button>`);
+    grpDrafts.push(`<button type="button" class="v127-cw-btn" onclick="openCourtDraftModal(${t.id})">📜 अन्य ड्राफ्ट</button>`);
+  }
+  if (t.type === 'court' && t.section) {
+    grpDrafts.push(`<button type="button" class="v127-cw-btn" onclick="openCompoundableCheckerModal(${t.id})">🤝 समझौता जाँच</button>`);
+  }
+  if (t.type === 'court' && isArrearTrackerPrimaryCase(t) && hasPerm('mod_arrear_tracker')) {
+    grpDrafts.push(`<button type="button" class="v127-cw-btn is-outline" onclick="openCaseArrearTrackerModal(${t.id})">💰 Arrear ट्रैकर</button>`);
+  }
+
+  // GROUP 4: फ़ाइल रिकॉर्ड व साक्ष्य (Clean 3-Col Grid)
+  const grpRecords = [];
+  if (t.type === 'court' && hasPerm('view_cases')) {
+    grpRecords.push(`<button type="button" class="v127-cw-mini" onclick="openCaseProceedingModal(${t.id})">📜 कार्यवाही (${(t.history || []).length})</button>`);
   }
   if (t.type === 'court' && (hasPerm('view_fees') || hasPerm('view_expenses') || hasPerm('view_cashbook'))) {
-    sec3Records.push(`<button type="button" class="btn btn-outline btn-sm" onclick="openCaseFinancialLedgerModal(${t.id})">📒 केस हिसाब</button>`);
+    grpRecords.push(`<button type="button" class="v127-cw-mini" onclick="openCaseFinancialLedgerModal(${t.id})">📒 केस हिसाब</button>`);
   }
   if (t.type === 'court' && hasPerm('view_files_notes')) {
     const witCnt = Array.isArray(t.witnesses) ? t.witnesses.length : 0;
     const vnCnt = Number(t.voiceNoteCount || 0);
-    sec3Records.push(`<button type="button" class="btn btn-soft btn-sm" onclick="openCaseDocsModal(${t.id})">📂 फ़ाइलें</button>`);
-    sec3Records.push(`<button type="button" class="btn btn-soft btn-sm" onclick="openWitnessModal(${t.id})">👥 गवाह${witCnt ? ` (${witCnt})` : ''}</button>`);
-    sec3Records.push(`<button type="button" class="btn btn-soft btn-sm" onclick="openVoiceNoteModal(${t.id})">🎙 वॉइस${vnCnt ? ` (${vnCnt})` : ''}</button>`);
+    grpRecords.push(`<button type="button" class="v127-cw-mini" onclick="openCaseDocsModal(${t.id})">📂 अन्य फ़ाइलें</button>`);
+    grpRecords.push(`<button type="button" class="v127-cw-mini" onclick="openWitnessModal(${t.id})">👥 गवाह${witCnt ? ` (${witCnt})` : ''}</button>`);
+    grpRecords.push(`<button type="button" class="v127-cw-mini" onclick="openVoiceNoteModal(${t.id})">🎙 वॉइस${vnCnt ? ` (${vnCnt})` : ''}</button>`);
   }
   if (t.type === 'court' && t.caseNo) {
-    sec3Records.push(`<button type="button" class="btn btn-soft btn-sm" onclick="openECourtsCNR('${escapeHtml(t.caseNo).replace(/'/g, '')}')">🌐 eCourts</button>`);
+    grpRecords.push(`<button type="button" class="v127-cw-mini" onclick="openECourtsCNR('${escapeHtml(t.caseNo).replace(/'/g, '')}')">🌐 eCourts</button>`);
   }
-  if (!isArc) {
-    sec3Records.push(`<button type="button" class="btn btn-soft btn-sm" onclick="addTaskToGoogleCal(${t.id})">⏰ अलार्म</button>`);
+
+  // GROUP 5: केस सेटिंग व प्रबंधन (Clean 3-Col Grid + Separate Safe Delete Row)
+  const grpManage = [];
+  if (hasPerm('act_edit_case')) {
+    grpManage.push(`<button type="button" class="v127-cw-mini" onclick="openEditTaskModal(${t.id})">✏️ केस एडिट</button>`);
+  }
+  if (t.type === 'court' && !isDisp && hasPerm('act_edit_case')) {
+    grpManage.push(`<button type="button" class="v127-cw-mini" onclick="openCourtTransferModal(${t.id})">🏛 ट्रांसफर</button>`);
   }
   if (t.type === 'court' && hasPerm('view_stats')) {
-    sec3Records.push(`<button type="button" class="btn btn-soft btn-sm" onclick="openClientStatsModal(${t.id})">📊 स्टैट्स</button>`);
+    grpManage.push(`<button type="button" class="v127-cw-mini" onclick="openClientStatsModal(${t.id})">📊 स्टैट्स</button>`);
+  }
+  if (!isArc) {
+    grpManage.push(`<button type="button" class="v127-cw-mini" onclick="addTaskToGoogleCal(${t.id})">⏰ अलार्म</button>`);
   }
   if (t.type === 'court') {
-    sec3Records.push(`<button type="button" class="btn btn-soft btn-sm" onclick="toggleCasePin(${t.id})">${t.pinned ? '📌 Pinned' : '📌 Pin'}</button>`);
+    grpManage.push(`<button type="button" class="v127-cw-mini" onclick="toggleCasePin(${t.id})">${t.pinned ? '📌 Pinned' : '📌 Pin'}</button>`);
   }
   if (t.type === 'court' && hasPerm('act_edit_case')) {
-    sec3Records.push(isDisp
-      ? `<button type="button" class="btn btn-primary btn-sm" onclick="restoreTask(${t.id})">↩ पुनः चालू</button>`
-      : `<button type="button" class="btn btn-soft btn-sm" style="border-color:rgba(124,58,237,0.45); color:#7C3AED;" onclick="openDisposeCaseModal(${t.id})">⚖️ Dispose</button>`);
+    grpManage.push(isDisp
+      ? `<button type="button" class="v127-cw-mini is-violet" onclick="restoreTask(${t.id})">↩ पुनः चालू</button>`
+      : `<button type="button" class="v127-cw-mini is-violet" onclick="openDisposeCaseModal(${t.id})">⚖️ Dispose</button>`);
   }
   if (t.type !== 'court' && hasPerm('act_edit_case')) {
-    sec3Records.push(isArc
-      ? `<button type="button" class="btn btn-primary btn-sm" onclick="restoreTask(${t.id})">Restore</button>`
-      : (!doneToday ? `<button type="button" class="btn btn-soft btn-sm" onclick="markDone(${t.id})">✔ Done</button>` : ''));
+    grpManage.push(isArc
+      ? `<button type="button" class="v127-cw-mini" onclick="restoreTask(${t.id})">↩ Restore</button>`
+      : (!doneToday ? `<button type="button" class="v127-cw-mini" onclick="markDone(${t.id})">✔ Done</button>` : ''));
   }
-  if (hasPerm('act_delete_case')) {
-    sec3Records.push(`<button type="button" class="btn btn-soft btn-sm" style="color:var(--danger);" onclick="deleteTask(${t.id})">🗑 हटाएँ</button>`);
-  }
+  const deleteBarHtml = hasPerm('act_delete_case')
+    ? `<button type="button" class="v127-cw-del-bar" onclick="deleteTask(${t.id})">🗑 यह मुकदमा हटाएँ (30 दिन Trash में सुरक्षित रहेगा)</button>`
+    : '';
 
   return `<div class="cw-shell" onclick="event.stopPropagation()">
     <div class="cw-header-bar">
@@ -7260,9 +7293,18 @@ function buildCaseCompleteDrawerHtml(t, idPrefix = 'd', viewKind = 'table') {
       ${dispStripHtml}${ordSumHtml}${oppStripHtml}${holBadge}
       ${transferHistoryStripHtml}
       ${prevHistoryCardHtml}
-      ${sec1Primary.length ? `<div class="cw-act-sec"><div class="cw-act-sec-title">⚡ मुख्य कार्य</div><div class="cw-act-grid">${sec1Primary.join('')}</div></div>` : ''}
-      ${sec2DraftPortal.length ? `<div class="cw-act-sec"><div class="cw-act-sec-title">📜 कोर्ट ड्राफ्ट व क्लाइंट</div><div class="cw-act-grid">${sec2DraftPortal.join('')}</div></div>` : ''}
-      ${sec3Records.length ? `<div class="cw-act-sec"><div class="cw-act-sec-title">🗂 फ़ाइल व रिकॉर्ड</div><div class="cw-act-grid cols-4">${sec3Records.join('')}</div></div>` : ''}
+
+      ${grpDaily.length ? `<div class="v127-cw-block"><div class="v127-cw-btitle">1. ⚡ रोज़ के मुख्य काम</div><div class="v127-cw-grid2">${grpDaily.join('')}</div></div>` : ''}
+
+      ${extraCopiesHeroHtml}
+
+      ${grpClient.length ? `<div class="v127-cw-block"><div class="v127-cw-btitle">2. 📲 क्लाइंट से संपर्क व सूचना</div><div class="v127-cw-grid2 v127-auto-span">${grpClient.join('')}</div></div>` : ''}
+
+      ${grpDrafts.length ? `<div class="v127-cw-block"><div class="v127-cw-btitle">3. 📜 कोर्ट प्रार्थना-पत्र व कानूनी जाँच</div><div class="v127-cw-grid2 v127-auto-span">${grpDrafts.join('')}</div></div>` : ''}
+
+      ${grpRecords.length ? `<div class="v127-cw-block"><div class="v127-cw-btitle">4. 🗂 केस रिकॉर्ड, गवाह व हिसाब</div><div class="v127-cw-grid3">${grpRecords.join('')}</div></div>` : ''}
+
+      ${grpManage.length ? `<div class="v127-cw-block"><div class="v127-cw-btitle">5. ⚙️ केस सेटिंग व प्रबंधन</div><div class="v127-cw-grid3">${grpManage.join('')}</div>${deleteBarHtml}</div>` : deleteBarHtml}
     </div>
     <button type="button" class="cw-footer-close" onclick="${closeCall}">▲ "${escapeHtml((t.title || 'मुकदमा').slice(0, 28))}" की फ़ाइल बंद करें</button>
   </div>`;
@@ -7625,7 +7667,7 @@ async function addTaskFromForm() {
   const firstParty = allAddRoster[0] || { name: (document.getElementById('tPerson')?.value || '').trim(), phone: (document.getElementById('tPhone')?.value || '').trim() };
   const restRoster = allAddRoster.length > 0 ? allAddRoster.slice(1) : [];
   const mergedCoStr = restRoster.map(r => r.name).filter(Boolean).join(', ');
-  const newObj = { id: newId, type: document.getElementById('tType').value, repeat: document.getElementById('tRepeat').value, title, court: document.getElementById('tCourt').value.trim(), caseNo: document.getElementById('tCaseNo').value.trim(), section: document.getElementById('tSection').value.trim(), partySide: (document.getElementById('tPartySide')?.value || 'defence'), policeStation: (document.getElementById('tPoliceStation')?.value || '').trim(), crimeNo: (document.getElementById('tCrimeNo')?.value || '').trim(), stage: stageVal, coParties: mergedCoStr, coPartyContacts: restRoster, oppName: document.getElementById('tOppName').value.trim(), oppPhone: document.getElementById('tOppPhone').value.trim(), oppChamber: (document.getElementById('tOppChamber')?.value || '').trim(), lastOrderSummary: initOrdSum, custodyDate: (document.getElementById('tCustodyDate')?.value || '').trim(), bailLimitDays: Number(document.getElementById('tBailLimitDays')?.value || 60), pinned: false, date: dateVal, time: timeVal, person: firstParty.name || '', phone: firstParty.phone || '', status: 'pending', lastCompletedDate: null, officialMessages: [], history: [{ date: dateVal, stage: stageVal || 'Initial Entry', orderSummary: initOrdSum }] };
+  const newObj = { id: newId, referralSource: (document.getElementById('tReferral')?.value || '').trim(), type: document.getElementById('tType').value, repeat: document.getElementById('tRepeat').value, title, court: document.getElementById('tCourt').value.trim(), caseNo: document.getElementById('tCaseNo').value.trim(), section: document.getElementById('tSection').value.trim(), partySide: (document.getElementById('tPartySide')?.value || 'defence'), policeStation: (document.getElementById('tPoliceStation')?.value || '').trim(), crimeNo: (document.getElementById('tCrimeNo')?.value || '').trim(), stage: stageVal, coParties: mergedCoStr, coPartyContacts: restRoster, oppName: document.getElementById('tOppName').value.trim(), oppPhone: document.getElementById('tOppPhone').value.trim(), oppChamber: (document.getElementById('tOppChamber')?.value || '').trim(), lastOrderSummary: initOrdSum, custodyDate: (document.getElementById('tCustodyDate')?.value || '').trim(), bailLimitDays: Number(document.getElementById('tBailLimitDays')?.value || 60), pinned: false, date: dateVal, time: timeVal, person: firstParty.name || '', phone: firstParty.phone || '', status: 'pending', lastCompletedDate: null, officialMessages: [], history: [{ date: dateVal, stage: stageVal || 'Initial Entry', orderSummary: initOrdSum }] };
   ensureCaseSecurityKeys(newObj);
   tasks.push(newObj);
   storeSet('sarthi_v3_tasks', tasks);
@@ -7658,7 +7700,7 @@ function openEditTaskModal(id) {
   const t = tasks.find(x => x.id === id); if (!t) return; editTaskId = id;
   document.getElementById('edTitle').value = t.title || ''; document.getElementById('edDate').value = t.date || todayStr(0); document.getElementById('edTime').value = t.time || '10:30';
   populateSingleCourtSelect('edCourt', t.court || ''); document.getElementById('edCaseNo').value = t.caseNo || ''; document.getElementById('edSection').value = t.section || '';
-  setValSafe('edPartySide', t.partySide || 'defence'); document.getElementById('edPoliceStation').value = t.policeStation || ''; document.getElementById('edCrimeNo').value = t.crimeNo || '';
+  setValSafe('edPartySide', t.partySide || 'defence'); setValSafe('edReferral', t.referralSource || ''); document.getElementById('edPoliceStation').value = t.policeStation || ''; document.getElementById('edCrimeNo').value = t.crimeNo || '';
   document.getElementById('edStage').value = t.stage || ''; document.getElementById('edPerson').value = t.person || ''; document.getElementById('edPhone').value = t.phone || '';
   document.getElementById('edCoParties').value = t.coParties || '';
   populatePartyContactsContainer('editPartyContactsList', getAllCaseClientContacts(t), 1);
@@ -7679,7 +7721,7 @@ function saveEditTask() {
     applySmartDateHistoryUpdate(t, oldDate, newEdDate, document.getElementById('edStage').value.trim() || t.stage || '', (document.getElementById('edOrderSummary')?.value || '').trim());
   }
   t.court = document.getElementById('edCourt').value.trim(); t.caseNo = document.getElementById('edCaseNo').value.trim(); t.section = document.getElementById('edSection').value.trim();
-  t.partySide = document.getElementById('edPartySide')?.value || 'defence'; t.policeStation = document.getElementById('edPoliceStation').value.trim(); t.crimeNo = document.getElementById('edCrimeNo').value.trim();
+  t.partySide = document.getElementById('edPartySide')?.value || 'defence'; t.referralSource = (document.getElementById('edReferral')?.value || '').trim(); t.policeStation = document.getElementById('edPoliceStation').value.trim(); t.crimeNo = document.getElementById('edCrimeNo').value.trim();
   t.stage = document.getElementById('edStage').value.trim(); t.updatedAt = new Date().toISOString();
   applyUnifiedRosterToCaseObj(t, readPartyContactsFromContainer('editPartyContactsList'));
   t.oppName = (document.getElementById('edOppName')?.value || '').trim(); t.oppPhone = (document.getElementById('edOppPhone')?.value || '').trim(); t.oppChamber = (document.getElementById('edOppChamber')?.value || '').trim(); t.lastOrderSummary = (document.getElementById('edOrderSummary')?.value || '').trim(); t.custodyDate = (document.getElementById('edCustodyDate')?.value || '').trim(); t.bailLimitDays = Number(document.getElementById('edBailLimitDays')?.value || 60);
@@ -12507,11 +12549,11 @@ function buildAssociateFilteredPayload(assoc) {
       if (!p.view_files_notes) { delete clone.witnesses; clone.voiceNoteCount = 0; }
       if (p.act_share_portal && t.type === 'court') {
         if (t.clientGistId && t.channelId && t.encKey) {
-          clone.clientShareUrl = `${base}client.html?v=126&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+          clone.clientShareUrl = `${base}client.html?v=127&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
         }
         if (p.act_manage_portfolio && t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
           const pf = clientPortfolios[t.portfolioKey];
-          clone.portfolioShareUrl = `${base}client.html?v=126&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+          clone.portfolioShareUrl = `${base}client.html?v=127&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
         }
       }
       if (!p.view_messages && !p.act_send_notice && !p.act_share_portal) {
@@ -15927,10 +15969,10 @@ function getLivePortalLinkForCase(t, autoOpenParchi = false) {
   const pFlag = autoOpenParchi ? '&parchi=1' : '';
   if (t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
     const pf = clientPortfolios[t.portfolioKey];
-    return `${base}client.html?v=126&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
+    return `${base}client.html?v=127&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
   }
   if (t.clientGistId && t.channelId && t.encKey) {
-    return `${base}client.html?v=126&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
+    return `${base}client.html?v=127&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
   }
   if (t.clientShareUrl) return t.clientShareUrl;
   return '';
@@ -30119,7 +30161,7 @@ function returnToMasterChamberFromAccidentalAssoc() {
   try { localStorage.removeItem('asr_v27_assoc_session_vault'); } catch (e) {}
   try { dbDelete('reminders_sync', 'assoc_vault'); } catch (e) {}
   try { document.cookie = 'asr_assoc_cp=; max-age=0; path=/'; } catch (e) {}
-  location.replace(getBaseSiteUrl() + 'index.html?v=126');
+  location.replace(getBaseSiteUrl() + 'index.html?v=127');
 }
 
 async function runOneTapMasterAutoRecovery(isSilent = false) {
@@ -32030,7 +32072,7 @@ function setQckPayMode(modeVal, silent = false) {
 const V122_CASE_SELECT_IDS = [
   'qckCaseSelect', 'edFeeCaseSelect', 'cdCaseSelect', 'pmQuickCaseSelect',
   'eihKhCaseSelect', 'eihIncCaseSelect', 'eihExpCaseSelect', 'eihPromCaseSelect',
-  'eihProcCaseSelect', 'qmeCaseSelect'
+  'eihProcCaseSelect', 'qmeCaseSelect', 'ds8kTargetCaseSelect'
 ];
 let _ecpTargetSelectId = '';
 let _ecpFilterMode = 'all';
@@ -33066,4 +33108,1214 @@ function copyCompoundableReport() {
   const txt = `🤝 समझौता योग्यता रिपोर्ट (Sec. 359 BNSS / 320 CrPC)\nधाराएँ: ${raw}\n\n` +
     list.map((x, i) => `${i + 1}. धारा ${x.sec} (${x.code}) — ${x.status === 'l1' ? '[• बिना अनुमति - Table 1]' : (x.status === 'l2' ? '[•• कोर्ट अनुमति - Table 2]' : '[⎯ गैर-समझौता - हाईकोर्ट 528 BNSS]')}\n   • ${x.name}\n   • उपाय/पक्षकार: ${x.who}`).join('\n\n');
   navigator.clipboard?.writeText(txt).then(() => showToast('✔ समझौता रिपोर्ट कॉपी हो गई!', true));
+}
+
+// ============================================================================
+// 57. v127.0 — 30-DAY COURT-LOAD HEATMAP (#28), REFERRAL STATS (#26) & COMM PROOF (#24)
+// ============================================================================
+function openCourtLoadHeatmapModal() {
+  hapticTap(10);
+  renderCourtLoadHeatmap();
+  openModal('courtLoadHeatmapModal');
+}
+
+function renderCourtLoadHeatmap() {
+  const grid = document.getElementById('courtLoadHeatmapGrid');
+  if (!grid) return;
+  const start = new Date();
+  const cells = [];
+  for (let i = 0; i < 30; i++) {
+    const d = new Date(start);
+    d.setDate(start.getDate() + i);
+    const iso = formatDateObj(d);
+    const dow = d.getDay();
+    const isSun = (dow === 0);
+    const hol = typeof getHolidayInfo === 'function' ? getHolidayInfo(iso) : null;
+    const isHol = isSun || Boolean(hol && hol.isHoliday);
+    const cnt = (tasks || []).filter(t => t && t.type === 'court' && t.status === 'pending' && !t.disposed && t.date === iso).length;
+    let cls = 'green';
+    if (isHol || cnt >= 6) cls = 'red';
+    else if (cnt >= 3) cls = 'yellow';
+    const dayLbl = `${d.getDate()} ${EN_MONTHS[d.getMonth()]}`;
+    const wkLbl = ['रवि','सोम','मंगल','बुध','गुरु','शुक्र','शनि'][dow];
+    cells.push(`<button type="button" class="v127-hm-cell ${cls}" onclick="showHeatmapDayDetail('${iso}')">
+      <div class="v127-hm-d">${dayLbl}</div>
+      <div class="v127-hm-w">${wkLbl}</div>
+      <div class="v127-hm-c">${isHol ? '⛔ छुट्टी' : (cnt + ' केस')}</div>
+    </button>`);
+  }
+  grid.innerHTML = cells.join('');
+}
+
+function showHeatmapDayDetail(iso) {
+  hapticTap(6);
+  const box = document.getElementById('courtLoadDayDetail');
+  if (!box) return;
+  const hol = typeof getHolidayInfo === 'function' ? getHolidayInfo(iso) : null;
+  const list = (tasks || []).filter(t => t && t.type === 'court' && t.status === 'pending' && !t.disposed && t.date === iso);
+  let html = `<div style="font-weight:900; margin-bottom:5px;">📅 ${niceDate(iso)} — ${list.length} सक्रिय मुकदमे</div>`;
+  if (hol && hol.isHoliday) html += `<div style="color:var(--danger); font-weight:800; margin-bottom:5px;">⛔ न्यायालय अवकाश: ${escapeHtml(hol.reason)}</div>`;
+  if (!list.length) {
+    html += `<div style="color:var(--ok); font-weight:700;">✔ यह दिन बिल्कुल खाली है — नई तारीख़ माँगने के लिए सर्वोत्तम!</div>`;
+  } else {
+    html += list.map((t, i) => `<div style="padding:4px 0; border-bottom:1px dashed var(--border); font-size:0.78rem;"><b>${i+1}. ${escapeHtml(t.title)}</b> — ${escapeHtml(t.court || '')} (${escapeHtml(t.stage || '')})</div>`).join('');
+  }
+  box.innerHTML = html;
+}
+
+// --- FEATURE #24: DEFENSIBLE COMMUNICATION PROOF LOG ---
+let _activeCpCaseId = null;
+function openCommProofModal(caseId) {
+  const t = tasks.find(x => x && Number(x.id) === Number(caseId));
+  if (!t) return;
+  hapticTap(10);
+  _activeCpCaseId = t.id;
+  const sub = document.getElementById('cpModalCaseSub');
+  if (sub) sub.textContent = `${t.title} • ${t.court || ''}`;
+
+  const logs = [];
+  if (Array.isArray(t.officialMessages)) {
+    t.officialMessages.forEach(m => {
+      logs.push({ at: m.at || '', type: 'संदेश/नोटिस', desc: `${m.from === 'advocate' ? 'अधिवक्ता द्वारा भेजा' : 'क्लाइंट का संदेश'}: ${String(m.text || '').slice(0, 90)}` });
+    });
+  }
+  if (t.clientStats && Array.isArray(t.clientStats.views)) {
+    t.clientStats.views.forEach(v => {
+      logs.push({ at: v.at || '', type: 'पोर्टल विज़िट', desc: `${v.party || 'Client'} ने पोर्टल खोला (${v.mode || 'Browser'})` });
+    });
+  }
+  if (t.clientStats && Array.isArray(t.clientStats.installs)) {
+    t.clientStats.installs.forEach(inst => {
+      logs.push({ at: inst.at || '', type: 'ऐप इंस्टॉल', desc: `${inst.party || 'Client'} ने क्लाइंट ऐप इंस्टॉल किया` });
+    });
+  }
+  if (typeof permanentAuditLog !== 'undefined' && Array.isArray(permanentAuditLog)) {
+    permanentAuditLog.filter(e => e && Number(e.caseId) === Number(t.id)).forEach(e => {
+      if (!logs.some(l => l.desc === e.summary && l.at === e.at)) {
+        logs.push({ at: e.at || '', type: e.category || 'ऑडिट', desc: e.summary || '' });
+      }
+    });
+  }
+  logs.sort((a, b) => (b.at || '').localeCompare(a.at || ''));
+
+  const sum = document.getElementById('cpSummaryBanner');
+  if (sum) sum.innerHTML = `<b>कुल प्रमाणित प्रविष्टियाँ: ${logs.length}</b> • यह लॉग किसी भी पक्षकार के "तारीख़ नहीं बताई" वाले आरोप के विरुद्ध समय-सटीक प्रमाण है।`;
+  const listEl = document.getElementById('cpTimelineList');
+  if (listEl) {
+    listEl.innerHTML = logs.length
+      ? logs.slice(0, 40).map(l => `<div class="v127-cp-row"><div class="v127-cp-top"><b>${escapeHtml(l.type)}</b><span>${escapeHtml(l.at ? l.at.slice(0, 16).replace('T', ' ') : '')}</span></div><div class="v127-cp-desc">${escapeHtml(l.desc)}</div></div>`).join('')
+      : '<div class="v122-mz-empty">इस मुकदमे में अभी कोई डिजिटल संचार रिकॉर्ड नहीं है।</div>';
+  }
+  openModal('commProofModal');
+}
+
+function getCommProofPlainText() {
+  const t = tasks.find(x => x && Number(x.id) === Number(_activeCpCaseId));
+  if (!t) return '';
+  const listEl = document.getElementById('cpTimelineList');
+  return `🛡️ सूचना प्रमाण लॉग (Defensible Communication Proof)\nमुकदमा: ${t.title}\nन्यायालय: ${t.court || '-'}\n— ${getActiveFirmHi()}\n\n` + (listEl ? listEl.innerText : '');
+}
+function copyCommProofText() {
+  navigator.clipboard?.writeText(getCommProofPlainText()).then(() => showToast('✔ सूचना प्रमाण लॉग कॉपी हो गया!', true));
+}
+function printCommProofReport() {
+  const txt = getCommProofPlainText();
+  const w = window.open('', '_blank');
+  if (!w) { copyCommProofText(); return; }
+  w.document.write(`<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><title>सूचना प्रमाण लॉग</title><style>body{font-family:'Noto Sans Devanagari',sans-serif;padding:22px;line-height:1.6;}pre{white-space:pre-wrap;font-family:inherit;font-size:13px;}</style></head><body><pre>${escapeHtml(txt)}</pre><script>setTimeout(()=>window.print(),250);</script></body></html>`);
+  w.document.close();
+}
+
+// --- FEATURE #26: REFERRAL SOURCE ANALYTICS ---
+function openReferralStatsModal() {
+  hapticTap(10);
+  const body = document.getElementById('referralStatsBody');
+  if (!body) return;
+  const map = {};
+  (tasks || []).filter(t => t && t.type === 'court').forEach(t => {
+    const k = (t.referralSource || '').trim() || 'अनिर्दिष्ट (Unspecified)';
+    map[k] = (map[k] || 0) + 1;
+  });
+  const total = Object.values(map).reduce((a, b) => a + b, 0) || 1;
+  const rows = Object.entries(map).sort((a, b) => b[1] - a[1]);
+  body.innerHTML = rows.map(([src, cnt]) => {
+    const pct = Math.round((cnt / total) * 100);
+    return `<div style="margin-bottom:9px;">
+      <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:800; margin-bottom:3px;"><span>${escapeHtml(src)}</span><span>${cnt} केस (${pct}%)</span></div>
+      <div style="height:8px; border-radius:99px; background:var(--surface-soft); overflow:hidden;"><div style="height:100%; width:${pct}%; background:var(--primary-grad);"></div></div>
+    </div>`;
+  }).join('');
+  openModal('referralStatsModal');
+}
+
+// ============================================================================
+// 58. v127.0 — UNLIMITED PERMANENT EXTRA COPIES VAULT (INDEXEDDB — 0 KB LOCALSTORAGE!)
+//     + PURE 8K DOCUMENT SCANNER ENGINE (EXACT RAJVARDHAN v13 AUTO-CROP + DESKEW + 8K WHITE)
+// ============================================================================
+const ASR_EC_DB_NAME = 'ASR_ExtraCopies_Unlimited_DB';
+let _asrEcDb = null;
+
+function openExtraCopiesDB() {
+  if (_asrEcDb) return Promise.resolve(_asrEcDb);
+  return new Promise((resolve) => {
+    try {
+      const req = indexedDB.open(ASR_EC_DB_NAME, 1);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains('copies')) {
+          const st = db.createObjectStore('copies', { keyPath: 'id' });
+          st.createIndex('caseId', 'caseId', { unique: false });
+        }
+      };
+      req.onsuccess = (e) => {
+        _asrEcDb = e.target.result;
+        _asrEcDb.onclose = () => { _asrEcDb = null; };
+        resolve(_asrEcDb);
+      };
+      req.onerror = () => resolve(null);
+    } catch (e) { resolve(null); }
+  });
+}
+
+async function ecDbPutCopy(rec) {
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}
+  const db = await openExtraCopiesDB();
+  if (!db) return false;
+  return new Promise((resolve) => {
+    try {
+      const tx = db.transaction('copies', 'readwrite');
+      tx.objectStore('copies').put(rec);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => resolve(false);
+    } catch (e) { resolve(false); }
+  });
+}
+
+async function ecDbGetByCase(caseId) {
+  const db = await openExtraCopiesDB();
+  if (!db) return [];
+  return new Promise((resolve) => {
+    try {
+      const tx = db.transaction('copies', 'readonly');
+      const idx = tx.objectStore('copies').index('caseId');
+      const req = idx.getAll(Number(caseId));
+      req.onsuccess = () => {
+        const arr = Array.isArray(req.result) ? req.result : [];
+        arr.sort((a, b) => Number(a.createdMs || 0) - Number(b.createdMs || 0));
+        resolve(arr);
+      };
+      req.onerror = () => resolve([]);
+    } catch (e) { resolve([]); }
+  });
+}
+
+async function ecDbDeleteCopy(copyId) {
+  const db = await openExtraCopiesDB();
+  if (!db) return false;
+  return new Promise((resolve) => {
+    try {
+      const tx = db.transaction('copies', 'readwrite');
+      tx.objectStore('copies').delete(String(copyId));
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => resolve(false);
+    } catch (e) { resolve(false); }
+  });
+}
+
+async function syncCaseExtraCopiesCount(caseId) {
+  const list = await ecDbGetByCase(caseId);
+  const t = tasks.find(x => x && Number(x.id) === Number(caseId));
+  if (t) {
+    t.extraCopiesCount = list.length;
+    storeSet('sarthi_v3_tasks', tasks);
+  }
+  const pill = document.getElementById('ecCountPill_' + Number(caseId));
+  if (pill) {
+    pill.textContent = list.length > 0 ? `✔ ${list.length} पेज सुरक्षित` : '0 पेज';
+    pill.classList.toggle('has-items', list.length > 0);
+  }
+  return list;
+}
+
+// --- EXTRA COPIES VIEWER MODAL & LIGHTBOX ---
+let _activeEcCaseId = null;
+let _activeEcList = [];
+let _activeEcLbItem = null;
+
+async function openExtraCopiesModal(caseId) {
+  const t = tasks.find(x => x && Number(x.id) === Number(caseId));
+  if (!t) return;
+  hapticTap(10);
+  _activeEcCaseId = t.id;
+  const sub = document.getElementById('ecModalCaseSub');
+  if (sub) sub.textContent = `⚖️ ${t.title}${t.court ? ' • ' + t.court : ''}`;
+  openModal('extraCopiesModal');
+  await renderExtraCopiesModalList();
+}
+
+async function renderExtraCopiesModalList() {
+  const grid = document.getElementById('ecCopiesGrid');
+  const szPill = document.getElementById('ecStorageSizePill');
+  if (!grid || !_activeEcCaseId) return;
+  const list = await syncCaseExtraCopiesCount(_activeEcCaseId);
+  _activeEcList = list;
+  const totalBytes = list.reduce((s, it) => s + Number(it.byteSize || 0), 0);
+  const mbTxt = totalBytes >= 1048576 ? (totalBytes / 1048576).toFixed(2) + ' MB' : Math.round(totalBytes / 1024) + ' KB';
+  if (szPill) szPill.textContent = `${list.length} पेज • ${mbTxt}`;
+
+  if (!list.length) {
+    grid.innerHTML = `<div class="v127-ec-empty-box">
+      <div style="font-size:2rem; margin-bottom:6px;">📑</div>
+      <b>इस मुकदमे में अभी कोई अतिरिक्त कॉपी स्कैन नहीं हुई है।</b>
+      <div style="font-size:0.75rem; color:var(--muted); margin-top:4px;">207 CrPC / 230 BNSS की अधूरी नक़लें, केस डायरी या मेडिकल रिपोर्ट ऊपर <b>"📸 8K स्कैनर से नया पेज जोड़ें"</b> दबाकर स्थायी सुरक्षित करें।</div>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map((it, idx) => {
+    const kb = Math.max(1, Math.round(Number(it.byteSize || 0) / 1024));
+    const dt = it.savedAt ? niceDate(it.savedAt.slice(0, 10)) : '';
+    return `<div class="v127-ec-thumb-card" onclick="ec_openLightbox(${idx})">
+      <div class="v127-ec-thumb-img-wrap">
+        <img src="${it.dataUrl}" alt="Page ${idx + 1}" loading="lazy" />
+        <span class="v127-ec-pg-badge">पेज ${idx + 1}</span>
+        <button type="button" class="v127-ec-del-mini" onclick="event.stopPropagation(); ec_deleteCopyById('${escapeHtml(it.id)}')" title="हटाएँ">✕</button>
+      </div>
+      <div class="v127-ec-thumb-meta">
+        <div class="v127-ec-thumb-tag">${escapeHtml(it.tag || 'अतिरिक्त कॉपी')}</div>
+        <div class="v127-ec-thumb-sub">${escapeHtml(dt)} • ${kb} KB</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function ds8k_launchFromExtraCopiesModal() {
+  const cid = _activeEcCaseId;
+  closeModal('extraCopiesModal');
+  openDocScanner8kModal(cid);
+}
+
+function ec_openLightbox(idx) {
+  const it = _activeEcList[idx];
+  if (!it) return;
+  _activeEcLbItem = it;
+  const ti = document.getElementById('ecLbTitle');
+  if (ti) ti.textContent = `पेज ${idx + 1} • ${it.tag || 'अतिरिक्त कॉपी'}`;
+  const im = document.getElementById('ecLbImg');
+  if (im) im.src = it.dataUrl;
+  openModal('ecLightboxModal');
+}
+
+async function ec_deleteCopyById(id) {
+  hapticTap(10);
+  await ecDbDeleteCopy(id);
+  await renderExtraCopiesModalList();
+  renderDashboard(); renderDiary();
+  showToast('कॉपी हटा दी गई।');
+}
+
+async function ec_deleteLightboxItem() {
+  if (!_activeEcLbItem) return;
+  const id = _activeEcLbItem.id;
+  closeModal('ecLightboxModal');
+  await ec_deleteCopyById(id);
+}
+
+function ec_downloadLightboxItem() {
+  if (!_activeEcLbItem) return;
+  const a = document.createElement('a');
+  a.download = `ExtraCopy_${_activeEcLbItem.caseId}_${Date.now()}.jpg`;
+  a.href = _activeEcLbItem.dataUrl;
+  a.click();
+  showToast('✔ स्कैन कॉपी गैलरी में सेव हो गई!');
+}
+
+async function ec_shareLightboxItem() {
+  if (!_activeEcLbItem) return;
+  try {
+    const res = await fetch(_activeEcLbItem.dataUrl);
+    const blob = await res.blob();
+    const file = new File([blob], `ExtraCopy_${Date.now()}.jpg`, { type: 'image/jpeg' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], title: _activeEcLbItem.tag || 'Extra Copy' });
+      return;
+    }
+  } catch (e) {}
+  ec_downloadLightboxItem();
+}
+
+function ec_exportAllAsA4Pdf() {
+  if (!_activeEcList.length) { showToast('पहले कम से कम 1 पेज स्कैन करें।'); return; }
+  const t = tasks.find(x => x && Number(x.id) === Number(_activeEcCaseId));
+  const safeName = String((t && t.title) || 'Case').replace(/[^a-zA-Z0-9\u0900-\u097F_-]+/g, '_').slice(0, 32);
+  ds8k_buildAndDownloadPdf(_activeEcList.map(x => ({ url: x.dataUrl, w: x.w || 1200, h: x.h || 1600 })), `ExtraCopies_${safeName}_${_activeEcList.length}Pages.pdf`);
+}
+
+// ============================================================================
+// PURE 8K DOCUMENT SCANNER ENGINE (EXACT RAJVARDHAN CAM PRO v13 SCANNER ONLY!)
+// ============================================================================
+let _dsStream = null;
+let _dsTorchOn = false;
+let _dsAutoAdj = true;
+let _dsTargetCaseId = null;
+let _dsIsCropped = false;
+let _dsCompareMode = false;
+let _dsFilter = 'ultra8k';
+let _dsCorners = [];
+let _dsDragMode = null;
+let _dsDragStartPt = null;
+let _dsDragStartCorners = null;
+let _dsLoupePt = null;
+let _dsSessionSavedCount = 0;
+
+const _dsRawCanvas = document.createElement('canvas');
+const _dsWarpedCanvas = document.createElement('canvas');
+const _dsCleanCanvas = document.createElement('canvas');
+
+function ds8k_setLoader(show, msg = '8K स्मार्ट स्कैन प्रोसेसिंग...') {
+  const el = document.getElementById('ds8kLoader');
+  const tx = document.getElementById('ds8kLoaderTxt');
+  if (tx) tx.textContent = msg;
+  if (el) el.style.display = show ? 'flex' : 'none';
+}
+
+function ds8k_populateTargetCaseSelect(preselectId) {
+  const sel = document.getElementById('ds8kTargetCaseSelect');
+  if (!sel) return;
+  const courtCases = (tasks || []).filter(x => x && x.type === 'court');
+  courtCases.sort((a, b) => (a.status === 'pending' ? 0 : 1) - (b.status === 'pending' ? 0 : 1) || (a.date || '9999').localeCompare(b.date || '9999'));
+  sel.innerHTML = `<option value="">-- मुकदमा चुनें --</option>` +
+    courtCases.map(c => `<option value="${c.id}">${escapeHtml(c.title)}${c.date ? ' [' + niceDate(c.date) + ']' : ''}</option>`).join('');
+  if (preselectId && courtCases.some(c => Number(c.id) === Number(preselectId))) {
+    sel.value = String(preselectId);
+  }
+}
+
+function openDocScanner8kModal(targetCaseId = null) {
+  hapticTap(10);
+  _dsTargetCaseId = targetCaseId ? Number(targetCaseId) : null;
+  _dsSessionSavedCount = 0;
+  ds8k_populateTargetCaseSelect(_dsTargetCaseId);
+  const tObj = _dsTargetCaseId ? tasks.find(x => x && Number(x.id) === _dsTargetCaseId) : null;
+  const pill = document.getElementById('ds8kHeaderTargetPill');
+  if (pill) pill.textContent = tObj ? `📄 स्कैन ➔ ${tObj.title.slice(0, 22)}` : '📄 8K डॉक्यूमेंट स्कैनर';
+
+  const badge = document.getElementById('ds8kBatchBadge');
+  if (badge) badge.style.display = 'none';
+  const rIco = document.getElementById('ds8kRightIco'), rLbl = document.getElementById('ds8kRightLbl');
+  if (rIco) rIco.textContent = '📱';
+  if (rLbl) rLbl.textContent = 'HD कैमरा';
+
+  document.getElementById('ds8kCamStage').style.display = 'flex';
+  document.getElementById('ds8kStudioStage').style.display = 'none';
+  document.getElementById('docScanner8kModal').classList.add('open');
+  ds8k_bindOverlayGestures();
+  ds8k_startCamera();
+}
+
+function closeDocScanner8kModal() {
+  ds8k_stopCamera();
+  document.getElementById('docScanner8kModal')?.classList.remove('open');
+  if (_dsTargetCaseId && _dsSessionSavedCount > 0) {
+    renderDashboard(); renderDiary();
+  }
+}
+
+function ds8k_stopCamera() {
+  _dsTorchOn = false;
+  document.getElementById('ds8kFlashBtn')?.classList.remove('active');
+  if (_dsStream) {
+    try { _dsStream.getTracks().forEach(tr => tr.stop()); } catch (e) {}
+    _dsStream = null;
+  }
+  const vid = document.getElementById('ds8kVideo');
+  if (vid) { vid.srcObject = null; vid.classList.remove('live'); }
+}
+
+async function ds8k_startCamera() {
+  ds8k_stopCamera();
+  const vid = document.getElementById('ds8kVideo');
+  const fb = document.getElementById('ds8kCamFallback');
+  if (!vid || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    if (fb) fb.classList.add('show');
+    return;
+  }
+  const attempts = [
+    { video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false },
+    { video: { facingMode: 'environment' }, audio: false },
+    { video: true, audio: false }
+  ];
+  for (const c of attempts) {
+    try {
+      const st = await Promise.race([
+        navigator.mediaDevices.getUserMedia(c),
+        new Promise((_, rej) => setTimeout(() => rej(new Error('TIMEOUT')), 3800))
+      ]);
+      _dsStream = st;
+      vid.srcObject = st;
+      vid.muted = true;
+      vid.setAttribute('playsinline', '');
+      await vid.play();
+      vid.classList.add('live');
+      if (fb) fb.classList.remove('show');
+      return;
+    } catch (e) {}
+  }
+  if (fb) fb.classList.add('show');
+}
+
+function ds8k_toggleAutoAdj() {
+  _dsAutoAdj = !_dsAutoAdj;
+  hapticTap(7);
+  document.getElementById('ds8kAutoAdjBtn')?.classList.toggle('active', _dsAutoAdj);
+  const h = document.getElementById('ds8kCamHint');
+  if (h) h.textContent = _dsAutoAdj ? '✨ 1-क्लिक ऑटो क्रॉप + सीधा + 8K सफ़ेद चालू है' : '✂️ मैन्युअल कोने एडजस्ट मोड चालू है';
+}
+
+async function ds8k_toggleTorch() {
+  if (!_dsStream) { showToast('पहले लाइव कैमरा चालू करें'); return; }
+  const track = _dsStream.getVideoTracks()[0];
+  const caps = track && track.getCapabilities ? track.getCapabilities() : {};
+  if (!caps.torch) { showToast('इस ब्राउज़र में फ़्लैश समर्थित नहीं है'); return; }
+  _dsTorchOn = !_dsTorchOn;
+  try {
+    await track.applyConstraints({ advanced: [{ torch: _dsTorchOn }] });
+    document.getElementById('ds8kFlashBtn')?.classList.toggle('active', _dsTorchOn);
+  } catch (e) {}
+}
+
+function ds8k_onRightDockClick() {
+  if (_dsSessionSavedCount > 0 && _dsTargetCaseId) {
+    const cid = _dsTargetCaseId;
+    closeDocScanner8kModal();
+    openExtraCopiesModal(cid);
+  } else {
+    document.getElementById('ds8kNativeCamInp')?.click();
+  }
+}
+
+function ds8k_captureFromVideo() {
+  const vid = document.getElementById('ds8kVideo');
+  if (!_dsStream || !vid || vid.readyState < 2) {
+    document.getElementById('ds8kNativeCamInp')?.click();
+    return;
+  }
+  hapticTap(14);
+  const vw = vid.videoWidth || 1920, vh = vid.videoHeight || 1080;
+  _dsRawCanvas.width = vw; _dsRawCanvas.height = vh;
+  _dsRawCanvas.getContext('2d').drawImage(vid, 0, 0, vw, vh);
+  ds8k_processIncomingRaw();
+}
+
+function ds8k_handleFileInput(ev) {
+  const file = ev && ev.target && ev.target.files ? ev.target.files[0] : null;
+  if (!file) return;
+  const img = new Image();
+  img.onload = () => {
+    const maxDim = 2600;
+    let w = img.naturalWidth, h = img.naturalHeight;
+    if (Math.max(w, h) > maxDim) { const s = maxDim / Math.max(w, h); w = Math.round(w * s); h = Math.round(h * s); }
+    _dsRawCanvas.width = w; _dsRawCanvas.height = h;
+    _dsRawCanvas.getContext('2d').drawImage(img, 0, 0, w, h);
+    URL.revokeObjectURL(img.src);
+    ds8k_processIncomingRaw();
+  };
+  img.src = URL.createObjectURL(file);
+  ev.target.value = '';
+}
+
+function ds8k_processIncomingRaw() {
+  ds8k_stopCamera();
+  _dsCorners = ds8k_autoDetectCorners(_dsRawCanvas);
+  if (_dsAutoAdj) {
+    ds8k_setLoader(true, '✨ स्मार्ट ऑटो-क्रॉप + सीधा + 8K सफ़ेद...');
+    setTimeout(() => {
+      ds8k_perspectiveWarp(_dsRawCanvas, _dsCorners);
+      ds8k_openStudioStage(false);
+      _dsFilter = 'ultra8k';
+      document.querySelectorAll('#ds8kFilterChips .ds8k-fchip[data-df]').forEach(c => c.classList.toggle('active', c.dataset.df === 'ultra8k'));
+      ds8k_runCleanEngine();
+      ds8k_setLoader(false);
+      showToast('✨ 8K साफ़ पेज तैयार — सेव करने के लिए नीचे दबाएँ!');
+    }, 45);
+  } else {
+    ds8k_openStudioStage(true);
+  }
+}
+
+function ds8k_backToCamera() {
+  document.getElementById('ds8kStudioStage').style.display = 'none';
+  document.getElementById('ds8kCamStage').style.display = 'flex';
+  ds8k_startCamera();
+}
+
+function ds8k_openStudioStage(showCrop) {
+  document.getElementById('ds8kCamStage').style.display = 'none';
+  document.getElementById('ds8kStudioStage').style.display = 'flex';
+  _dsIsCropped = !showCrop;
+  _dsCompareMode = false;
+  document.getElementById('ds8kStudioTitle').textContent = showCrop ? '✂️ कोने एडजस्ट करें' : '✨ 8K डॉक्यूमेंट स्टूडियो';
+  document.getElementById('ds8kCropPanel').style.display = showCrop ? 'flex' : 'none';
+  document.getElementById('ds8kExportPanel').style.display = showCrop ? 'none' : 'flex';
+  document.getElementById('ds8kCompareBtn').style.display = showCrop ? 'none' : 'inline-flex';
+  document.getElementById('ds8kCompareBar').style.display = 'none';
+  const ov = document.getElementById('ds8kOverlayCanvas');
+  if (ov) ov.style.display = showCrop ? 'block' : 'none';
+  if (showCrop) {
+    ds8k_renderToPreview(_dsRawCanvas);
+    ds8k_drawCropOverlay();
+  }
+}
+
+function ds8k_renderToPreview(src) {
+  const pv = document.getElementById('ds8kPreviewCanvas');
+  if (!pv) return;
+  pv.width = src.width; pv.height = src.height;
+  pv.getContext('2d').drawImage(src, 0, 0);
+  ds8k_syncOverlaySize();
+}
+
+function ds8k_renderStudioView() {
+  if (!_dsCompareMode) { ds8k_renderToPreview(_dsCleanCanvas); return; }
+  const pv = document.getElementById('ds8kPreviewCanvas');
+  if (!pv) return;
+  const w = _dsCleanCanvas.width, h = _dsCleanCanvas.height;
+  pv.width = w; pv.height = h;
+  const ctx = pv.getContext('2d');
+  const splitX = Math.round(w * (parseInt(document.getElementById('ds8kCompareSlider')?.value || '50', 10) / 100));
+  ctx.drawImage(_dsWarpedCanvas, 0, 0, w, h);
+  ctx.drawImage(_dsCleanCanvas, splitX, 0, w - splitX, h, splitX, 0, w - splitX, h);
+  ctx.fillStyle = '#00f5d4'; ctx.fillRect(splitX - 2, 0, 4, h);
+}
+
+function ds8k_toggleCompare() {
+  _dsCompareMode = !_dsCompareMode;
+  document.getElementById('ds8kCompareBtn')?.classList.toggle('active', _dsCompareMode);
+  document.getElementById('ds8kCompareBar').style.display = _dsCompareMode ? 'flex' : 'none';
+  ds8k_renderStudioView();
+}
+
+function ds8k_rotate90() {
+  hapticTap(7);
+  const src = _dsIsCropped ? _dsWarpedCanvas : _dsRawCanvas;
+  const tmp = document.createElement('canvas');
+  tmp.width = src.height; tmp.height = src.width;
+  const tctx = tmp.getContext('2d');
+  tctx.translate(tmp.width / 2, tmp.height / 2);
+  tctx.rotate(Math.PI / 2);
+  tctx.drawImage(src, -src.width / 2, -src.height / 2);
+  src.width = tmp.width; src.height = tmp.height;
+  src.getContext('2d').drawImage(tmp, 0, 0);
+  if (!_dsIsCropped) { _dsCorners = ds8k_autoDetectCorners(_dsRawCanvas); ds8k_openStudioStage(true); }
+  else ds8k_runCleanEngine();
+}
+
+function ds8k_reAutoDetect() {
+  _dsCorners = ds8k_autoDetectCorners(_dsRawCanvas);
+  ds8k_drawCropOverlay();
+  showToast('🎯 स्मार्ट Auto-Crop लागू!');
+}
+
+function ds8k_selectFullPage() {
+  _dsCorners = [
+    { x: 0, y: 0 }, { x: _dsRawCanvas.width, y: 0 },
+    { x: _dsRawCanvas.width, y: _dsRawCanvas.height }, { x: 0, y: _dsRawCanvas.height }
+  ];
+  ds8k_drawCropOverlay();
+  showToast('⬜ पूरा पेज चुन लिया गया!');
+}
+
+function ds8k_applyCropAndClean() {
+  ds8k_setLoader(true, '✨ सीधा व 8K सफ़ेद किया जा रहा है...');
+  setTimeout(() => {
+    ds8k_perspectiveWarp(_dsRawCanvas, _dsCorners);
+    ds8k_openStudioStage(false);
+    _dsFilter = 'ultra8k';
+    document.querySelectorAll('#ds8kFilterChips .ds8k-fchip[data-df]').forEach(c => c.classList.toggle('active', c.dataset.df === 'ultra8k'));
+    ds8k_runCleanEngine();
+    ds8k_setLoader(false);
+    showToast('✨ 8K साफ़ पेज तैयार!');
+  }, 40);
+}
+
+function ds8k_setFilter(f) {
+  _dsFilter = f;
+  hapticTap(6);
+  document.querySelectorAll('#ds8kFilterChips .ds8k-fchip[data-df]').forEach(c => c.classList.toggle('active', c.dataset.df === f));
+  ds8k_runCleanEngine();
+}
+
+// --- EXACT v13 INTELLIGENT CORNER DETECTOR (COLOR SOBEL + NMS + DUAL-BAND HOUGH) ---
+function ds8k_autoDetectCorners(canvas) {
+  const w = canvas.width, h = canvas.height;
+  const maxDim = 210, scale = maxDim / Math.max(w, h);
+  const sw = Math.max(40, Math.round(w * scale)), sh = Math.max(40, Math.round(h * scale));
+  const tmp = document.createElement('canvas'); tmp.width = sw; tmp.height = sh;
+  tmp.getContext('2d').drawImage(canvas, 0, 0, sw, sh);
+  const raw = tmp.getContext('2d').getImageData(0, 0, sw, sh).data;
+  const N = sw * sh;
+  let R = new Float32Array(N), G = new Float32Array(N), B = new Float32Array(N);
+  for (let i = 0; i < N; i++) { R[i] = raw[i*4]; G[i] = raw[i*4+1]; B[i] = raw[i*4+2]; }
+  function blur3x3(src) {
+    const out = new Float32Array(N);
+    for (let y = 0; y < sh; y++) {
+      const ym = Math.max(0, y - 1) * sw, y0 = y * sw, yp = Math.min(sh - 1, y + 1) * sw;
+      for (let x = 0; x < sw; x++) {
+        const xm = Math.max(0, x - 1), xp = Math.min(sw - 1, x + 1);
+        out[y0 + x] = (src[ym+xm]+src[ym+x]+src[ym+xp]+src[y0+xm]+src[y0+x]+src[y0+xp]+src[yp+xm]+src[yp+x]+src[yp+xp]) / 9;
+      }
+    }
+    return out;
+  }
+  for (let p = 0; p < 2; p++) { R = blur3x3(R); G = blur3x3(G); B = blur3x3(B); }
+  const lum = new Float32Array(N);
+  for (let i = 0; i < N; i++) lum[i] = 0.299*R[i] + 0.587*G[i] + 0.114*B[i];
+  const gmag = new Float32Array(N), lgx = new Float32Array(N), lgy = new Float32Array(N);
+  for (let y = 1; y < sh - 1; y++) {
+    const ym = (y-1)*sw, y0 = y*sw, yp = (y+1)*sw;
+    for (let x = 1; x < sw - 1; x++) {
+      const i = y0 + x;
+      const rx = -R[ym+x-1]+R[ym+x+1]-2*R[y0+x-1]+2*R[y0+x+1]-R[yp+x-1]+R[yp+x+1];
+      const ry = -R[ym+x-1]-2*R[ym+x]-R[ym+x+1]+R[yp+x-1]+2*R[yp+x]+R[yp+x+1];
+      const gx = -G[ym+x-1]+G[ym+x+1]-2*G[y0+x-1]+2*G[y0+x+1]-G[yp+x-1]+G[yp+x+1];
+      const gy = -G[ym+x-1]-2*G[ym+x]-G[ym+x+1]+G[yp+x-1]+2*G[yp+x]+G[yp+x+1];
+      const bx = -B[ym+x-1]+B[ym+x+1]-2*B[y0+x-1]+2*B[y0+x+1]-B[yp+x-1]+B[yp+x+1];
+      const by = -B[ym+x-1]-2*B[ym+x]-B[ym+x+1]+B[yp+x-1]+2*B[yp+x]+B[yp+x+1];
+      gmag[i] = Math.sqrt(rx*rx+ry*ry+gx*gx+gy*gy+bx*bx+by*by) / 3.0;
+      lgx[i] = -lum[ym+x-1]+lum[ym+x+1]-2*lum[y0+x-1]+2*lum[y0+x+1]-lum[yp+x-1]+lum[yp+x+1];
+      lgy[i] = -lum[ym+x-1]-2*lum[ym+x]-lum[ym+x+1]+lum[yp+x-1]+2*lum[yp+x]+lum[yp+x+1];
+    }
+  }
+  const gmagV = new Float32Array(N), gmagH = new Float32Array(N);
+  for (let y = 1; y < sh - 1; y++) for (let x = 1; x < sw - 1; x++) {
+    const i = y*sw + x, v = gmag[i];
+    if (v >= gmag[i-sw] && v >= gmag[i+sw]) gmagV[i] = v;
+    if (v >= gmag[i-1] && v >= gmag[i+1]) gmagH[i] = v;
+  }
+  const slopes = [];
+  for (let s = -0.42; s <= 0.421; s += 0.02) slopes.push(s);
+  function fitSide(side) {
+    let bestScore = -1, best = null;
+    const scoreMap = new Float32Array(N);
+    if (side === 'top' || side === 'bottom') {
+      const yStart = side === 'top' ? 3 : Math.floor(sh*0.52);
+      const yEnd = side === 'top' ? Math.floor(sh*0.48) : sh - 4;
+      const sign = side === 'top' ? 1 : -1;
+      for (let y = yStart; y < yEnd; y++) {
+        const outerPref = side === 'top' ? (1.0 - 0.45*(y/(sh*0.5))) : (0.55 + 0.45*((y-sh*0.5)/(sh*0.5)));
+        for (let x = 3; x < sw - 3; x++) {
+          const i = y*sw + x, gv = gmagV[i];
+          if (gv <= 10) continue;
+          if (!(Math.abs(lgy[i]) > Math.abs(lgx[i])*0.65 || gv > 16)) continue;
+          let inR=0,inG=0,inB=0,outR=0,outG=0,outB=0;
+          for (let k=3; k<=12; k++) {
+            const yi = Math.max(0,Math.min(sh-1,y+sign*k))*sw + x;
+            const yo = Math.max(0,Math.min(sh-1,y-sign*k))*sw + x;
+            if (R[yi]>inR) inR=R[yi]; if (G[yi]>inG) inG=G[yi]; if (B[yi]>inB) inB=B[yi];
+            if (R[yo]>outR) outR=R[yo]; if (G[yo]>outG) outG=G[yo]; if (B[yo]>outB) outB=B[yo];
+          }
+          const cdiff = Math.hypot(inR-outR, inG-outG, inB-outB);
+          const ldiff = (0.299*inR+0.587*inG+0.114*inB) - (0.299*outR+0.587*outG+0.114*outB);
+          const inSat = Math.max(inR,inG,inB)>10 ? (Math.max(inR,inG,inB)-Math.min(inR,inG,inB))/Math.max(inR,inG,inB) : 0;
+          const outSat = Math.max(outR,outG,outB)>10 ? (Math.max(outR,outG,outB)-Math.min(outR,outG,outB))/Math.max(outR,outG,outB) : 0;
+          if (cdiff > 20 && (ldiff > 6 || (cdiff > 42 && inSat > outSat + 0.12))) {
+            scoreMap[i] = gv * (1.0 + Math.min(120, cdiff)/50.0) * outerPref;
+          }
+        }
+      }
+      const xMin = Math.floor(sw*0.08), xMax = Math.floor(sw*0.92), cx = sw/2.0, totalPts = Math.floor((xMax-xMin)/2);
+      for (let si=0; si<slopes.length; si++) {
+        const m = slopes[si];
+        for (let y0=yStart; y0<yEnd; y0+=2) {
+          let sum=0, sup=0, validCnt=0;
+          for (let x=xMin; x<xMax; x+=2) {
+            const yy = Math.round(y0 + m*(x-cx));
+            if (yy >= 2 && yy < sh - 2) {
+              validCnt++;
+              const idx = yy*sw + x;
+              const v = Math.max(scoreMap[idx], scoreMap[idx-sw], scoreMap[idx+sw]);
+              if (v > 0) { sum += v; sup++; }
+            }
+          }
+          if (validCnt < totalPts*0.4) continue;
+          const supRatio = sup / totalPts, sc = sum * (0.4 + 0.6*supRatio);
+          if (sc > bestScore) { bestScore = sc; best = { m, b: y0 - m*cx, sc, supRatio }; }
+        }
+      }
+    } else {
+      const xStart = side === 'left' ? 3 : Math.floor(sw*0.52);
+      const xEnd = side === 'left' ? Math.floor(sw*0.48) : sw - 4;
+      const sign = side === 'left' ? 1 : -1;
+      for (let x = xStart; x < xEnd; x++) {
+        const outerPref = side === 'left' ? (1.0 - 0.45*(x/(sw*0.5))) : (0.55 + 0.45*((x-sw*0.5)/(sw*0.5)));
+        for (let y = 3; y < sh - 3; y++) {
+          const i = y*sw + x, gh = gmagH[i];
+          if (gh <= 10) continue;
+          if (!(Math.abs(lgx[i]) > Math.abs(lgy[i])*0.65 || gh > 16)) continue;
+          let inR=0,inG=0,inB=0,outR=0,outG=0,outB=0;
+          const row = y*sw;
+          for (let k=3; k<=12; k++) {
+            const xi = row + Math.max(0,Math.min(sw-1,x+sign*k));
+            const xo = row + Math.max(0,Math.min(sw-1,x-sign*k));
+            if (R[xi]>inR) inR=R[xi]; if (G[xi]>inG) inG=G[xi]; if (B[xi]>inB) inB=B[xi];
+            if (R[xo]>outR) outR=R[xo]; if (G[xo]>outG) outG=G[xo]; if (B[xo]>outB) outB=B[xo];
+          }
+          const cdiff = Math.hypot(inR-outR, inG-outG, inB-outB);
+          const ldiff = (0.299*inR+0.587*inG+0.114*inB) - (0.299*outR+0.587*outG+0.114*outB);
+          const inSat = Math.max(inR,inG,inB)>10 ? (Math.max(inR,inG,inB)-Math.min(inR,inG,inB))/Math.max(inR,inG,inB) : 0;
+          const outSat = Math.max(outR,outG,outB)>10 ? (Math.max(outR,outG,outB)-Math.min(outR,outG,outB))/Math.max(outR,outG,outB) : 0;
+          if (cdiff > 20 && (ldiff > 6 || (cdiff > 42 && inSat > outSat + 0.12))) {
+            scoreMap[i] = gh * (1.0 + Math.min(120, cdiff)/50.0) * outerPref;
+          }
+        }
+      }
+      const yMin = Math.floor(sh*0.08), yMax = Math.floor(sh*0.92), cy = sh/2.0, totalPts = Math.floor((yMax-yMin)/2);
+      for (let si=0; si<slopes.length; si++) {
+        const m = slopes[si];
+        for (let x0=xStart; x0<xEnd; x0+=2) {
+          let sum=0, sup=0, validCnt=0;
+          for (let y=yMin; y<yMax; y+=2) {
+            const xx = Math.round(x0 + m*(y-cy));
+            if (xx >= 2 && xx < sw - 2) {
+              validCnt++;
+              const idx = y*sw + xx;
+              const v = Math.max(scoreMap[idx], scoreMap[idx-1], scoreMap[idx+1]);
+              if (v > 0) { sum += v; sup++; }
+            }
+          }
+          if (validCnt < totalPts*0.4) continue;
+          const supRatio = sup / totalPts, sc = sum * (0.4 + 0.6*supRatio);
+          if (sc > bestScore) { bestScore = sc; best = { m, b: x0 - m*cy, sc, supRatio }; }
+        }
+      }
+    }
+    return best;
+  }
+  const top = fitSide('top'), bot = fitSide('bottom'), left = fitSide('left'), right = fitSide('right');
+  const pick = (p, def) => (!p || p.supRatio < 0.24 || p.sc < 340) ? def : { m: p.m, b: p.b };
+  const lt = pick(top,{m:0,b:0}), lb = pick(bot,{m:0,b:sh-1}), ll = pick(left,{m:0,b:0}), lr = pick(right,{m:0,b:sw-1});
+  function intersect(hL, vL) {
+    const denom = 1.0 - hL.m * vL.m;
+    if (Math.abs(denom) < 1e-4) return { x: sw/2, y: sh/2 };
+    const y = (hL.m * vL.b + hL.b) / denom, x = vL.m * y + vL.b;
+    return { x: Math.max(0, Math.min(sw-1, x)), y: Math.max(0, Math.min(sh-1, y)) };
+  }
+  const inv = 1.0 / scale;
+  const pts = [intersect(lt,ll), intersect(lt,lr), intersect(lb,lr), intersect(lb,ll)].map(p => ({ x: Math.max(0, Math.min(w, p.x*inv)), y: Math.max(0, Math.min(h, p.y*inv)) }));
+  let area = 0;
+  for (let i=0; i<4; i++) { const j=(i+1)%4; area += pts[i].x*pts[j].y - pts[j].x*pts[i].y; }
+  let sign = 0, convex = true;
+  for (let i=0; i<4; i++) {
+    const a=pts[i], b=pts[(i+1)%4], c=pts[(i+2)%4], cr=(b.x-a.x)*(c.y-b.y)-(b.y-a.y)*(c.x-b.x);
+    if (Math.abs(cr)>1e-3) { const s=cr>0?1:-1; if (sign===0) sign=s; else if (sign!==s) convex=false; }
+  }
+  if (!convex || Math.abs(area)*0.5 < w*h*0.18) {
+    return [{x:w*0.02,y:h*0.02},{x:w*0.98,y:h*0.02},{x:w*0.98,y:h*0.98},{x:w*0.02,y:h*0.98}];
+  }
+  return pts;
+}
+
+function ds8k_solveHomography(src, dst) {
+  const A=[], B=[];
+  for (let i=0; i<4; i++) {
+    const x=dst[i].x, y=dst[i].y, u=src[i].x, v=src[i].y;
+    A.push([x,y,1,0,0,0,-u*x,-u*y]); B.push(u);
+    A.push([0,0,0,x,y,1,-v*x,-v*y]); B.push(v);
+  }
+  for (let i=0; i<8; i++) {
+    let maxR=i; for (let k=i+1; k<8; k++) if (Math.abs(A[k][i])>Math.abs(A[maxR][i])) maxR=k;
+    [A[i],A[maxR]]=[A[maxR],A[i]]; [B[i],B[maxR]]=[B[maxR],B[i]];
+    for (let k=i+1; k<8; k++) { const f=A[k][i]/A[i][i]; B[k]-=f*B[i]; for (let j=i; j<8; j++) A[k][j]-=f*A[i][j]; }
+  }
+  const h=new Array(8);
+  for (let i=7; i>=0; i--) { let s=B[i]; for (let j=i+1; j<8; j++) s-=A[i][j]*h[j]; h[i]=s/A[i][i]; }
+  return [...h, 1];
+}
+
+function ds8k_perspectiveWarp(srcCanvas, pts) {
+  const [tl,tr,br,bl] = pts;
+  let outW = Math.round(Math.max(Math.hypot(tr.x-tl.x,tr.y-tl.y), Math.hypot(br.x-bl.x,br.y-bl.y)));
+  let outH = Math.round(Math.max(Math.hypot(bl.x-tl.x,bl.y-tl.y), Math.hypot(br.x-tr.x,br.y-tr.y)));
+  const maxOut = 1850;
+  if (Math.max(outW, outH) > maxOut) { const s = maxOut / Math.max(outW, outH); outW = Math.round(outW*s); outH = Math.round(outH*s); }
+  outW = Math.max(80, outW); outH = Math.max(80, outH);
+  _dsWarpedCanvas.width = outW; _dsWarpedCanvas.height = outH;
+  const sData = srcCanvas.getContext('2d').getImageData(0,0,srcCanvas.width,srcCanvas.height).data;
+  const dCtx = _dsWarpedCanvas.getContext('2d'), dImg = dCtx.createImageData(outW, outH), dd = dImg.data;
+  const H = ds8k_solveHomography(pts, [{x:0,y:0},{x:outW-1,y:0},{x:outW-1,y:outH-1},{x:0,y:outH-1}]);
+  const sw = srcCanvas.width, sh = srcCanvas.height;
+  for (let y=0; y<outH; y++) for (let x=0; x<outW; x++) {
+    const denom = H[6]*x + H[7]*y + 1, sx = (H[0]*x + H[1]*y + H[2])/denom, sy = (H[3]*x + H[4]*y + H[5])/denom;
+    const ix = sx|0, iy = sy|0, di = (y*outW+x)*4;
+    if (ix>=0 && ix<sw-1 && iy>=0 && iy<sh-1) {
+      const fx = sx-ix, fy = sy-iy, i00 = (iy*sw+ix)*4, i10 = i00+4, i01 = i00+sw*4, i11 = i01+4;
+      for (let c=0; c<3; c++) dd[di+c] = (sData[i00+c]*(1-fx)+sData[i10+c]*fx)*(1-fy) + (sData[i01+c]*(1-fx)+sData[i11+c]*fx)*fy;
+      dd[di+3] = 255;
+    } else { dd[di]=dd[di+1]=dd[di+2]=dd[di+3]=255; }
+  }
+  dCtx.putImageData(dImg, 0, 0);
+  ds8k_autoDeskewCanvas(_dsWarpedCanvas);
+}
+
+function ds8k_autoDeskewCanvas(canvas) {
+  const w = canvas.width, h = canvas.height;
+  if (w < 120 || h < 120) return;
+  const sw = 200, sh = Math.round(h * (200 / w));
+  const tmp = document.createElement('canvas'); tmp.width = sw; tmp.height = sh;
+  tmp.getContext('2d').drawImage(canvas, 0, 0, sw, sh);
+  const d = tmp.getContext('2d').getImageData(0, 0, sw, sh).data;
+  const bin = new Uint8Array(sw * sh);
+  for (let i=0; i<sw*sh; i++) bin[i] = (0.299*d[i*4]+0.587*d[i*4+1]+0.114*d[i*4+2]) < 155 ? 1 : 0;
+  let bestAngle = 0, bestScore = -1, zeroScore = 0;
+  const cx = sw/2, cy = sh/2;
+  for (let deg = -6; deg <= 6; deg += 0.75) {
+    const rad = deg*Math.PI/180, cos = Math.cos(rad), sin = Math.sin(rad);
+    const proj = new Int32Array(sh);
+    for (let y=8; y<sh-8; y+=2) for (let x=8; x<sw-8; x+=2) if (bin[y*sw+x]) {
+      const ny = Math.round((x-cx)*sin + (y-cy)*cos + cy);
+      if (ny>=0 && ny<sh) proj[ny]++;
+    }
+    let sc = 0; for (let y=0; y<sh; y++) sc += proj[y]*proj[y];
+    if (deg === 0) zeroScore = sc;
+    if (sc > bestScore) { bestScore = sc; bestAngle = deg; }
+  }
+  if (Math.abs(bestAngle) >= 0.75 && bestScore > zeroScore * 1.12) {
+    const rot = document.createElement('canvas'); rot.width = w; rot.height = h;
+    const rctx = rot.getContext('2d');
+    rctx.fillStyle = '#ffffff'; rctx.fillRect(0, 0, w, h);
+    rctx.translate(w/2, h/2); rctx.rotate(bestAngle * Math.PI / 180);
+    rctx.drawImage(canvas, -w/2, -h/2);
+    canvas.getContext('2d').drawImage(rot, 0, 0);
+  }
+}
+
+function ds8k_estimatePaperIllumination(srcData, w, h) {
+  const scale = Math.max(1, Math.round(Math.max(w, h) / 110));
+  const gw = Math.max(8, Math.ceil(w/scale)), gh = Math.max(8, Math.ceil(h/scale));
+  const gridR = new Float32Array(gw*gh), gridG = new Float32Array(gw*gh), gridB = new Float32Array(gw*gh);
+  for (let gy=0; gy<gh; gy++) {
+    const y0 = gy*scale, y1 = Math.min(h, y0+scale);
+    for (let gx=0; gx<gw; gx++) {
+      const x0 = gx*scale, x1 = Math.min(w, x0+scale), step = Math.max(1, (scale/5)|0), samples = [];
+      for (let y=y0; y<y1; y+=step) for (let x=x0; x<x1; x+=step) {
+        const i=(y*w+x)*4; samples.push([0.299*srcData[i]+0.587*srcData[i+1]+0.114*srcData[i+2], srcData[i], srcData[i+1], srcData[i+2]]);
+      }
+      let r=240,g=240,b=240;
+      if (samples.length) { samples.sort((a,b)=>a[0]-b[0]); const p=samples[Math.min(samples.length-1, Math.floor(samples.length*0.88))]; r=p[1]; g=p[2]; b=p[3]; }
+      const gi = gy*gw+gx; gridR[gi]=Math.max(45,r); gridG[gi]=Math.max(45,g); gridB[gi]=Math.max(45,b);
+    }
+  }
+  function smooth(arr) {
+    const tmp = new Float32Array(gw*gh);
+    for (let p=0; p<3; p++) {
+      for (let y=0; y<gh; y++) for (let x=0; x<gw; x++) { let s=0,c=0; for (let dx=-2; dx<=2; dx++) { s+=arr[y*gw+Math.max(0,Math.min(gw-1,x+dx))]; c++; } tmp[y*gw+x]=s/c; }
+      for (let y=0; y<gh; y++) for (let x=0; x<gw; x++) { let s=0,c=0; for (let dy=-2; dy<=2; dy++) { s+=tmp[Math.max(0,Math.min(gh-1,y+dy))*gw+x]; c++; } arr[y*gw+x]=s/c; }
+    }
+  }
+  smooth(gridR); smooth(gridG); smooth(gridB);
+  return { gridR, gridG, gridB, gw, gh, scale };
+}
+
+function ds8k_unsharpMask(data, w, h, amount) {
+  if (amount <= 0) return;
+  const copy = new Uint8ClampedArray(data), k = amount * 0.019;
+  for (let y=1; y<h-1; y++) for (let x=1; x<w-1; x++) {
+    const i=(y*w+x)*4, top=i-w*4, bot=i+w*4, left=i-4, right=i+4;
+    for (let c=0; c<3; c++) {
+      const blur = (copy[top+c]+copy[bot+c]+copy[left+c]+copy[right+c]+copy[i+c]*2)/6;
+      const v = copy[i+c] + (copy[i+c]-blur)*k;
+      data[i+c] = v<0?0:(v>255?255:v);
+    }
+  }
+}
+
+function ds8k_runCleanEngine() {
+  const w = _dsWarpedCanvas.width, h = _dsWarpedCanvas.height;
+  _dsCleanCanvas.width = w; _dsCleanCanvas.height = h;
+  const ctx = _dsCleanCanvas.getContext('2d'); ctx.drawImage(_dsWarpedCanvas, 0, 0);
+  if (_dsFilter === 'original') { ds8k_renderStudioView(); return; }
+  const imgData = ctx.getImageData(0, 0, w, h), d = imgData.data;
+  const { gridR, gridG, gridB, gw, gh, scale } = ds8k_estimatePaperIllumination(d, w, h);
+  const whiteCut = parseInt(document.getElementById('ds8kSlWhite')?.value || '218', 10) - 8;
+  const sharpAmt = parseInt(document.getElementById('ds8kSlSharp')?.value || '72', 10);
+  const blackCut = _dsFilter === 'legal' ? Math.max(85, whiteCut - 82) : Math.max(65, whiteCut - 98);
+
+  for (let y=0; y<h; y++) {
+    const gyf = y/scale, gy0 = Math.min(gh-1, gyf|0), gy1 = Math.min(gh-1, gy0+1), fy = gyf-gy0;
+    for (let x=0; x<w; x++) {
+      const gxf = x/scale, gx0 = Math.min(gw-1, gxf|0), gx1 = Math.min(gw-1, gx0+1), fx = gxf-gx0;
+      const i00 = gy0*gw+gx0, i10 = gy0*gw+gx1, i01 = gy1*gw+gx0, i11 = gy1*gw+gx1;
+      const bgR = (gridR[i00]*(1-fx)+gridR[i10]*fx)*(1-fy) + (gridR[i01]*(1-fx)+gridR[i11]*fx)*fy;
+      const bgG = (gridG[i00]*(1-fx)+gridG[i10]*fx)*(1-fy) + (gridG[i01]*(1-fx)+gridG[i11]*fx)*fy;
+      const bgB = (gridB[i00]*(1-fx)+gridB[i10]*fx)*(1-fy) + (gridB[i01]*(1-fx)+gridB[i11]*fx)*fy;
+      const idx = (y*w+x)*4;
+      const nr = Math.min(255,(d[idx]/bgR)*255), ng = Math.min(255,(d[idx+1]/bgG)*255), nb = Math.min(255,(d[idx+2]/bgB)*255);
+      const lum = 0.299*nr + 0.587*ng + 0.114*nb;
+      const maxC = Math.max(nr,ng,nb), minC = Math.min(nr,ng,nb);
+      const sat = maxC > 10 ? (maxC - minC) / maxC : 0;
+
+      if (_dsFilter === 'laserbw') {
+        if (lum >= whiteCut) d[idx]=d[idx+1]=d[idx+2]=255;
+        else if (lum <= blackCut) d[idx]=d[idx+1]=d[idx+2]=0;
+        else { const t=(lum-blackCut)/(whiteCut-blackCut); d[idx]=d[idx+1]=d[idx+2]=Math.pow(t,1.35)*255; }
+      } else if (_dsFilter === 'ultra8k' || _dsFilter === 'legal') {
+        if (lum >= whiteCut && sat < 0.24) {
+          d[idx]=d[idx+1]=d[idx+2]=255;
+        } else if (sat >= 0.24 && lum < 228) {
+          const boost = _dsFilter === 'legal' ? 1.35 : 1.22;
+          d[idx] = Math.min(255, Math.max(0, (nr-128)*boost+115));
+          d[idx+1] = Math.min(255, Math.max(0, (ng-128)*boost+115));
+          d[idx+2] = Math.min(255, Math.max(0, (nb-128)*boost+115));
+        } else {
+          const t = Math.max(0, Math.min(1, (lum-blackCut)/(whiteCut-blackCut)));
+          d[idx]=d[idx+1]=d[idx+2]=Math.pow(t*t*(3-2*t), 1.35)*255;
+        }
+      } else {
+        if (lum >= whiteCut + 6 && sat < 0.20) d[idx]=d[idx+1]=d[idx+2]=255;
+        else {
+          const boost = _dsFilter === 'whiteboard' ? 1.32 : 1.12;
+          d[idx] = Math.min(255, Math.max(0, (nr-128)*boost+124));
+          d[idx+1] = Math.min(255, Math.max(0, (ng-128)*boost+124));
+          d[idx+2] = Math.min(255, Math.max(0, (nb-128)*boost+124));
+        }
+      }
+    }
+  }
+  ds8k_unsharpMask(d, w, h, sharpAmt);
+  if (sharpAmt > 35) ds8k_unsharpMask(d, w, h, Math.round(sharpAmt*0.45));
+  ctx.putImageData(imgData, 0, 0);
+  ds8k_renderStudioView();
+}
+
+// --- INTERACTIVE CROP OVERLAY WITH 2.5x MAGNIFIER LOUPE ---
+function ds8k_syncOverlaySize() {
+  const pv = document.getElementById('ds8kPreviewCanvas');
+  const ov = document.getElementById('ds8kOverlayCanvas');
+  if (!pv || !ov) return;
+  const r = pv.getBoundingClientRect();
+  ov.width = r.width; ov.height = r.height;
+  ov.style.width = r.width + 'px'; ov.style.height = r.height + 'px';
+  ov.style.left = pv.offsetLeft + 'px'; ov.style.top = pv.offsetTop + 'px';
+}
+
+function ds8k_drawCropOverlay() {
+  ds8k_syncOverlaySize();
+  const ov = document.getElementById('ds8kOverlayCanvas');
+  if (!ov || !ov.width || !ov.height || !_dsRawCanvas.width) return;
+  const oCtx = ov.getContext('2d');
+  const ow = ov.width, oh = ov.height, sx = ow / _dsRawCanvas.width, sy = oh / _dsRawCanvas.height;
+  oCtx.clearRect(0, 0, ow, oh);
+  oCtx.fillStyle = 'rgba(0,0,0,0.52)'; oCtx.fillRect(0, 0, ow, oh);
+  oCtx.save();
+  oCtx.beginPath();
+  _dsCorners.forEach((c, i) => i === 0 ? oCtx.moveTo(c.x*sx, c.y*sy) : oCtx.lineTo(c.x*sx, c.y*sy));
+  oCtx.closePath();
+  oCtx.globalCompositeOperation = 'destination-out'; oCtx.fill(); oCtx.restore();
+
+  oCtx.beginPath();
+  _dsCorners.forEach((c, i) => i === 0 ? oCtx.moveTo(c.x*sx, c.y*sy) : oCtx.lineTo(c.x*sx, c.y*sy));
+  oCtx.closePath();
+  oCtx.strokeStyle = '#00f5d4'; oCtx.lineWidth = 2.8; oCtx.stroke();
+
+  [[0,1],[1,2],[2,3],[3,0]].forEach(([a,b]) => {
+    const mx = ((_dsCorners[a].x+_dsCorners[b].x)*0.5)*sx, my = ((_dsCorners[a].y+_dsCorners[b].y)*0.5)*sy;
+    const ang = Math.atan2((_dsCorners[b].y-_dsCorners[a].y)*sy, (_dsCorners[b].x-_dsCorners[a].x)*sx);
+    const isAct = _dsDragMode && _dsDragMode.type==='edge' && _dsDragMode.i1===a && _dsDragMode.i2===b;
+    oCtx.save(); oCtx.translate(mx, my); oCtx.rotate(ang);
+    oCtx.fillStyle = isAct ? '#fbbf24' : '#00f5d4';
+    oCtx.fillRect(-16, -5, 32, 10);
+    oCtx.strokeStyle = '#0B132B'; oCtx.lineWidth = 1.8; oCtx.strokeRect(-16, -5, 32, 10);
+    oCtx.restore();
+  });
+
+  _dsCorners.forEach((c, idx) => {
+    const isAct = _dsDragMode && _dsDragMode.type==='corner' && _dsDragMode.idx===idx;
+    oCtx.beginPath(); oCtx.arc(c.x*sx, c.y*sy, isAct ? 17 : 14, 0, Math.PI*2);
+    oCtx.fillStyle = isAct ? 'rgba(251,191,36,0.35)' : 'rgba(0,245,212,0.28)'; oCtx.fill();
+    oCtx.beginPath(); oCtx.arc(c.x*sx, c.y*sy, isAct ? 8.5 : 7, 0, Math.PI*2);
+    oCtx.fillStyle = isAct ? '#fbbf24' : '#00f5d4'; oCtx.fill();
+    oCtx.strokeStyle = '#fff'; oCtx.lineWidth = 2; oCtx.stroke();
+  });
+
+  if (_dsLoupePt && _dsDragMode && _dsDragMode.type !== 'move') {
+    const r = Math.min(54, Math.max(42, Math.min(ow, oh)*0.16));
+    const lx = (_dsLoupePt.x*sx < ow*0.5) ? (ow - r - 10) : (r + 10), ly = r + 10, zoom = 2.5;
+    const shw = (r/sx)/zoom, shh = (r/sy)/zoom;
+    oCtx.save();
+    oCtx.beginPath(); oCtx.arc(lx, ly, r, 0, Math.PI*2); oCtx.clip();
+    oCtx.fillStyle = '#000'; oCtx.fillRect(lx-r, ly-r, r*2, r*2);
+    oCtx.drawImage(_dsRawCanvas, _dsLoupePt.x-shw, _dsLoupePt.y-shh, shw*2, shh*2, lx-r, ly-r, r*2, r*2);
+    oCtx.strokeStyle = '#fbbf24'; oCtx.lineWidth = 1.5;
+    oCtx.beginPath(); oCtx.moveTo(lx-12, ly); oCtx.lineTo(lx+12, ly); oCtx.moveTo(lx, ly-12); oCtx.lineTo(lx, ly+12); oCtx.stroke();
+    oCtx.restore();
+    oCtx.beginPath(); oCtx.arc(lx, ly, r, 0, Math.PI*2); oCtx.strokeStyle = '#fbbf24'; oCtx.lineWidth = 3; oCtx.stroke();
+  }
+}
+
+let _dsOverlayBound = false;
+function ds8k_bindOverlayGestures() {
+  if (_dsOverlayBound) return;
+  const ov = document.getElementById('ds8kOverlayCanvas');
+  if (!ov) return;
+  _dsOverlayBound = true;
+  const getPt = (e) => {
+    const rect = ov.getBoundingClientRect();
+    const t = e.touches ? e.touches[0] : e;
+    return { x: (t.clientX - rect.left) * (_dsRawCanvas.width / rect.width), y: (t.clientY - rect.top) * (_dsRawCanvas.height / rect.height) };
+  };
+  const dSeg = (p, a, b) => {
+    const dx=b.x-a.x, dy=b.y-a.y, l2=dx*dx+dy*dy;
+    if (l2<1e-4) return Math.hypot(p.x-a.x, p.y-a.y);
+    const t = Math.max(0, Math.min(1, ((p.x-a.x)*dx+(p.y-a.y)*dy)/l2));
+    return Math.hypot(p.x-(a.x+t*dx), p.y-(a.y+t*dy));
+  };
+  ov.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    try { ov.setPointerCapture(e.pointerId); } catch (er) {}
+    const p = getPt(e); _dsDragStartPt = p; _dsDragStartCorners = _dsCorners.map(c => ({x:c.x, y:c.y}));
+    const refD = Math.min(_dsRawCanvas.width, _dsRawCanvas.height);
+    let bestC = -1, minD = Infinity;
+    _dsCorners.forEach((c, i) => { const d = Math.hypot(c.x-p.x, c.y-p.y); if (d < minD) { minD = d; bestC = i; } });
+    if (minD < refD * 0.16) {
+      _dsDragMode = { type: 'corner', idx: bestC }; _dsLoupePt = { x: _dsCorners[bestC].x, y: _dsCorners[bestC].y }; ds8k_drawCropOverlay(); return;
+    }
+    const edges = [{i1:0,i2:1,name:'top'},{i1:1,i2:2,name:'right'},{i1:2,i2:3,name:'bottom'},{i1:3,i2:0,name:'left'}];
+    let bestE = null, minED = Infinity;
+    edges.forEach(ed => { const d = dSeg(p, _dsCorners[ed.i1], _dsCorners[ed.i2]); if (d < minED) { minED = d; bestE = ed; } });
+    if (bestE && minED < refD * 0.30) {
+      _dsDragMode = { type: 'edge', i1: bestE.i1, i2: bestE.i2, name: bestE.name };
+      _dsLoupePt = { x: (_dsCorners[bestE.i1].x+_dsCorners[bestE.i2].x)*0.5, y: (_dsCorners[bestE.i1].y+_dsCorners[bestE.i2].y)*0.5 };
+      ds8k_drawCropOverlay(); return;
+    }
+    _dsDragMode = { type: 'move' }; _dsLoupePt = null; ds8k_drawCropOverlay();
+  });
+  ov.addEventListener('pointermove', (e) => {
+    if (!_dsDragMode || !_dsDragStartPt || !_dsDragStartCorners) return;
+    e.preventDefault();
+    const p = getPt(e), dx = p.x - _dsDragStartPt.x, dy = p.y - _dsDragStartPt.y;
+    const W = _dsRawCanvas.width, H = _dsRawCanvas.height;
+    const cX = v => Math.max(0, Math.min(W, v)), cY = v => Math.max(0, Math.min(H, v));
+    if (_dsDragMode.type === 'corner') {
+      const i = _dsDragMode.idx;
+      _dsCorners[i] = { x: cX(_dsDragStartCorners[i].x + dx), y: cY(_dsDragStartCorners[i].y + dy) };
+      _dsLoupePt = { x: _dsCorners[i].x, y: _dsCorners[i].y };
+    } else if (_dsDragMode.type === 'edge') {
+      const { i1, i2, name } = _dsDragMode;
+      if (name === 'top' || name === 'bottom') {
+        _dsCorners[i1] = { x: _dsDragStartCorners[i1].x, y: cY(_dsDragStartCorners[i1].y + dy) };
+        _dsCorners[i2] = { x: _dsDragStartCorners[i2].x, y: cY(_dsDragStartCorners[i2].y + dy) };
+      } else {
+        _dsCorners[i1] = { x: cX(_dsDragStartCorners[i1].x + dx), y: _dsDragStartCorners[i1].y };
+        _dsCorners[i2] = { x: cX(_dsDragStartCorners[i2].x + dx), y: _dsDragStartCorners[i2].y };
+      }
+      _dsLoupePt = { x: (_dsCorners[i1].x+_dsCorners[i2].x)*0.5, y: (_dsCorners[i1].y+_dsCorners[i2].y)*0.5 };
+    } else {
+      for (let i=0; i<4; i++) _dsCorners[i] = { x: cX(_dsDragStartCorners[i].x + dx), y: cY(_dsDragStartCorners[i].y + dy) };
+    }
+    ds8k_drawCropOverlay();
+  });
+  const endD = () => { if (!_dsDragMode) return; _dsDragMode = null; _dsDragStartPt = null; _dsDragStartCorners = null; _dsLoupePt = null; ds8k_drawCropOverlay(); };
+  window.addEventListener('pointerup', endD);
+  window.addEventListener('pointercancel', endD);
+}
+
+// --- SAVE SCANNED PAGE PERMANENTLY INTO CASE'S UNLIMITED INDEXEDDB EXTRA COPIES VAULT ---
+async function ds8k_saveScanToSelectedCase(scanNext = false) {
+  const selVal = document.getElementById('ds8kTargetCaseSelect')?.value || (_dsTargetCaseId ? String(_dsTargetCaseId) : '');
+  const cid = Number(selVal || 0);
+  if (!cid) {
+    showToast('कृपया पहले चुनें कि यह स्कैन किस मुकदमे में जोड़ना है!');
+    document.getElementById('ds8kTargetCaseSelect')?.focus();
+    return;
+  }
+  const tObj = tasks.find(x => x && Number(x.id) === cid);
+  if (!tObj) { showToast('चुना गया मुकदमा नहीं मिला।'); return; }
+  _dsTargetCaseId = cid;
+
+  hapticTap(14);
+  const tag = (document.getElementById('ds8kDocTagSelect')?.value || '207 CrPC अधूरी नक़ल').trim();
+  const dataUrl = _dsCleanCanvas.toDataURL('image/jpeg', 0.82);
+  const byteSize = Math.round((dataUrl.length * 3) / 4);
+  const rec = {
+    id: 'ec_' + cid + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    caseId: cid,
+    tag,
+    dataUrl,
+    w: _dsCleanCanvas.width,
+    h: _dsCleanCanvas.height,
+    byteSize,
+    createdMs: Date.now(),
+    savedAt: new Date().toISOString()
+  };
+
+  const ok = await ecDbPutCopy(rec);
+  if (!ok) { showToast('स्टोरेज त्रुटि — कृपया पुनः प्रयास करें।'); return; }
+
+  _dsSessionSavedCount += 1;
+  await syncCaseExtraCopiesCount(cid);
+  const badge = document.getElementById('ds8kBatchBadge');
+  if (badge) { badge.textContent = String(_dsSessionSavedCount); badge.style.display = 'flex'; }
+  const rIco = document.getElementById('ds8kRightIco'), rLbl = document.getElementById('ds8kRightLbl');
+  if (rIco) rIco.textContent = '📑';
+  if (rLbl) rLbl.textContent = 'कॉपीज़ देखें';
+
+  if (scanNext) {
+    showToast(`✔ पेज #${_dsSessionSavedCount} "${tObj.title}" में सेव! अब अगला पेज स्कैन करें...`, true);
+    ds8k_backToCamera();
+  } else {
+    showToast(`✔ "${tag}" स्थायी रूप से "${tObj.title}" में सेव हो गया!`, true);
+    closeDocScanner8kModal();
+    openExtraCopiesModal(cid);
+  }
+}
+
+function ds8k_buildAndDownloadPdf(items, filename) {
+  const enc = s => new TextEncoder().encode(s), parts = [], offsets = [];
+  let len = 0;
+  const push = u8 => { parts.push(u8); len += u8.length; };
+  const addObj = str => { offsets.push(len); push(enc(str)); };
+  const pageW = 595.28, pageH = 841.89, n = items.length;
+  push(enc('%PDF-1.4\n'));
+  addObj('1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n');
+  const kids = []; for (let i=0; i<n; i++) kids.push(`${3+i*3} 0 R`);
+  addObj(`2 0 obj << /Type /Pages /Kids [${kids.join(' ')}] /Count ${n} >> endobj\n`);
+  items.forEach((it, i) => {
+    const pObj = 3+i*3, imObj = 4+i*3, cObj = 5+i*3;
+    const bin = atob(it.url.split(',')[1]), bytes = new Uint8Array(bin.length);
+    for (let k=0; k<bin.length; k++) bytes[k] = bin.charCodeAt(k);
+    const s = Math.min((pageW-16)/it.w, (pageH-16)/it.h), dw = (it.w*s).toFixed(2), dh = (it.h*s).toFixed(2);
+    const dx = ((pageW-dw)/2).toFixed(2), dy = ((pageH-dh)/2).toFixed(2);
+    addObj(`${pObj} 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${pageH}] /Resources << /XObject << /Im0 ${imObj} 0 R >> >> /Contents ${cObj} 0 R >> endobj\n`);
+    offsets.push(len);
+    push(enc(`${imObj} 0 obj << /Type /XObject /Subtype /Image /Width ${it.w} /Height ${it.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${bytes.length} >> stream\n`));
+    push(bytes); push(enc('\nendstream endobj\n'));
+    const st = `q ${dw} 0 0 ${dh} ${dx} ${dy} cm /Im0 Do Q`;
+    addObj(`${cObj} 0 obj << /Length ${st.length} >> stream\n${st}\nendstream endobj\n`);
+  });
+  const xrefPos = len;
+  push(enc(`xref\n0 ${offsets.length+1}\n0000000000 65535 f \n`));
+  offsets.forEach(o => push(enc(String(o).padStart(10,'0') + ' 00000 n \n')));
+  push(enc(`trailer << /Size ${offsets.length+1} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`));
+  const a = document.createElement('a'); a.download = filename;
+  a.href = URL.createObjectURL(new Blob(parts, { type: 'application/pdf' })); a.click();
+  showToast(`✔ ${n}-पेज A4 PDF डाउनलोड हो गई!`, true);
+}
+
+function ds8k_downloadCurrentPdf() {
+  ds8k_buildAndDownloadPdf([{ url: _dsCleanCanvas.toDataURL('image/jpeg', 0.90), w: _dsCleanCanvas.width, h: _dsCleanCanvas.height }], `ASR_Scan8K_${Date.now()}.pdf`);
+}
+function ds8k_downloadCurrentJpg() {
+  const a = document.createElement('a'); a.download = `ASR_Scan8K_${Date.now()}.jpg`;
+  a.href = _dsCleanCanvas.toDataURL('image/jpeg', 0.92); a.click();
+  showToast('✔ 8K JPG गैलरी में सेव हो गई!');
+}
+async function ds8k_shareCurrentScan() {
+  _dsCleanCanvas.toBlob(async (blob) => {
+    if (!blob) return;
+    const file = new File([blob], `ASR_Scan8K_${Date.now()}.jpg`, { type: 'image/jpeg' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file], title: 'ASR 8K Document Scan' }); return; } catch (e) {}
+    }
+    ds8k_downloadCurrentJpg();
+  }, 'image/jpeg', 0.92);
 }
