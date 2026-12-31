@@ -17636,3 +17636,32 @@ body.is-dark-theme .v105-sec-card {
   margin-bottom: 5px !important;
   color: #000000 !important;
 }
+
+
+/* ============================================================================
+   v130.0 — CLICKABLE ACTIVE / TODAY / TOMORROW PILLS IN CASES TAB LIVE BAR
+   ============================================================================ */
+#casesTabLiveCountPill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+}
+.v130-ql-chip {
+  padding: 3px 7px !important;
+  border-radius: 99px !important;
+  background: var(--surface-solid) !important;
+  color: var(--text-strong) !important;
+  border: 1px solid var(--border-strong) !important;
+  font-size: 0.68rem !important;
+  font-weight: 900 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+}
+.v130-ql-chip.hi {
+  background: var(--primary-grad) !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+}

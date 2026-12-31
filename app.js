@@ -1836,6 +1836,17 @@ function handleNativeBackAction() {
   // 4. Close Global Search Dropdown if open
   const gsr = document.getElementById('globalSearchResults');
   if (gsr && gsr.style.display !== 'none' && gsr.style.display !== '') { clearGlobalSearch(); return true; }
+  // 4B. v130 FIX: If viewing a single focused case or open case drawer on Cases tab, Back returns smoothly to full list!
+  if (activeTab === 'cases' && focusedCaseId) {
+    clearDiaryFocus();
+    return true;
+  }
+  if ((activeTab === 'cases' || activeTab === 'home') && expandedCaseIds && expandedCaseIds.size > 0) {
+    expandedCaseIds.clear();
+    if (activeTab === 'cases') renderDiary();
+    else renderTodayCauseList();
+    return true;
+  }
   // 5. Close Evening Hold only if manually opened
   const eih = document.getElementById('eveningIncomeHoldOverlay');
   if (eih && eih.classList.contains('open')) {
@@ -1901,7 +1912,7 @@ function confirmExitApp() {
 }
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 129;
+const RUNNING_APP_VERSION = 130;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -3484,7 +3495,7 @@ async function rebuildClientShareLink() {
     const selIds = getSelectedPortfolioCaseIds(t);
     if (pf && pf.gistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=129&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      url = `${base}client.html?v=130&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portal (${selIds.length} मुकदमे एक जगह):</b> क्लाइंट को एक ही लिंक में अपने सभी <b>${selIds.length} चुने हुए मुकदमे</b> (तारीख, धारा, थाना, अपराध सं. व फीस सहित) लाइव दिखेंगे।</div>`;
     } else {
       const items = [];
@@ -3494,19 +3505,19 @@ async function rebuildClientShareLink() {
       }
       const snap = encodeBase64Utf8(JSON.stringify({ isPortfolio: true, pin: t.clientPin || '', isIndependent: isIndependentChamber(),
     firm: getActiveFirmEn(), advName: settings.vcAdvName, advRole: settings.vcRole, advPhone: settings.vcPhone, advAddr: settings.vcAddr, upi: (settings.vcUpi || '').trim(), cases: items }));
-      url = `${base}client.html?v=50#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=130#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-violet" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Link (${selIds.length} मुकदमे):</b> ${isCloudConfigured() ? 'लाइव पोर्टल सेव हो रहा है...' : 'ऑटो-अपडेट हेतु Settings → Admin Vault में Cloud Sync चालू करें।'}</div>`;
     }
   } else {
     const pCnt = getCasePartiesList(t).length;
     if (t.clientGistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=129&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      url = `${base}client.html?v=130&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>` + _multiHintHtml;
     } else {
       const payload = await buildClientCaseItem(t);
       const snap = encodeBase64Utf8(JSON.stringify(payload));
-      url = `${base}client.html?v=50#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=130#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-blue" style="padding:10px 13px; font-size:0.84rem;"><b>${isCloudConfigured() ? 'Live लिंक तैयार हो रहा है...' : 'Instant Mode Active (Single Case)'}</b></div>`;
     }
   }
@@ -3667,7 +3678,7 @@ function renderPortfolioManagerList() {
     const validCases = pf.caseIds.map(id => tasks.find(x => x.id === Number(id))).filter(Boolean);
     if (!validCases.length) return '';
     const firstId = validCases[0].id;
-    const liveUrl = pf.gistId ? `${base}client.html?v=129&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
+    const liveUrl = pf.gistId ? `${base}client.html?v=130&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
     return `<div class="item-card today" style="padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
         <b>${escapeHtml(pf.label || validCases[0].person || validCases[0].title)}</b>
@@ -5918,7 +5929,7 @@ function closeModal(id) {
 function openFileScanModal() {
   if (!requirePerm('act_use_ai')) return; openModal('fileScanModal'); }
 
-function openTab(name, btn, fromBack = false) {
+function openTab(name, btn, fromBack = false, preserveFocus = false) {
   try {
     if (!_restoringNav && activeTab) _tabScrollMemory[activeTab] = Math.round(window.scrollY || 0);
   } catch (e) {}
@@ -5932,7 +5943,8 @@ function openTab(name, btn, fromBack = false) {
     if (name === 'library' && !requirePerm('view_library')) return;
   }
   try { hapticTap(8); } catch (e) {}
-  if (name === 'cases' && !fromBack && btn) {
+  // v130 FIX: Only clear focusedCaseId when user manually taps bottom Cases nav tab (NOT when preserveFocus=true!)
+  if (name === 'cases' && !fromBack && !preserveFocus && btn) {
     focusedCaseId = null;
   }
   activeTab = name;
@@ -5952,8 +5964,7 @@ function openTab(name, btn, fromBack = false) {
     safeRun(renderDemandAndQueues); safeRun(render7DayCourtPreview); safeRun(pollAllClientInboxes);
   }
   if (name === 'cases') safeRun(renderDiary);
-  if (name === 'accounts') { safeRun(renderFamilyCourtDraft); safeRun(renderStandaloneRajneshAffidavit); }
-  if (name === 'accounts') { safeRun(refreshClientDropdowns); safeRun(renderAccountsAll); }
+  if (name === 'accounts') { safeRun(renderFamilyCourtDraft); safeRun(renderStandaloneRajneshAffidavit); safeRun(refreshClientDropdowns); safeRun(renderAccountsAll); }
   if (name === 'library') { safeRun(renderBareActs); safeRun(renderSectionTable); safeRun(render2027Calendar); }
   if (name === 'settings') {
     safeRun(applyTheme); safeRun(applyAppFont); safeRun(renderLockState); safeRun(updateCloudBadge);
@@ -6425,18 +6436,26 @@ function clearGlobalSearch() {
 
 function focusSingleCaseInDiary(caseId) {
   if (!requirePerm('view_cases')) return;
+  const cid = Number(caseId);
+  const t = tasks.find(x => x && Number(x.id) === cid);
+  if (!t) {
+    showToast('यह मुकदमा सक्रिय सूची में नहीं मिला (संभवतः डिलीट या Trash में है)।');
+    return;
+  }
   hapticTap(10);
   clearGlobalSearch();
-  focusedCaseId = Number(caseId);
-  expandedCaseIds.add(Number(caseId));
+  focusedCaseId = cid;
+  expandedCaseIds.clear();
+  expandedCaseIds.add(cid);
+  _caseDrawerActiveTab[cid] = 'actions';
   diarySearchQuery = '';
   const dInp = document.getElementById('diarySearchInput'); if (dInp) dInp.value = '';
   const dClr = document.getElementById('diarySearchClear'); if (dClr) dClr.classList.remove('show');
   const dPill = document.getElementById('diarySearchCountPill'); if (dPill) dPill.classList.remove('show');
-  const t = tasks.find(x => x.id === focusedCaseId);
-  diaryFilter = (t && (t.status === 'disposed' || t.disposed)) ? 'disposed' : 'all';
+  diaryFilter = (t.status === 'disposed' || t.disposed) ? 'disposed' : 'all';
   document.querySelectorAll('#diaryFilterChips .chip').forEach((c, idx) => c.classList.toggle('active-filter', (diaryFilter === 'disposed' && idx === 3) || (diaryFilter === 'all' && idx === 0)));
-  openTab('cases', document.querySelectorAll('nav button')[1]);
+  // v130 CRITICAL FIX: pass preserveFocus=true so openTab('cases') NEVER wipes focusedCaseId!
+  openTab('cases', document.querySelectorAll('nav button')[1], false, true);
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -7114,7 +7133,7 @@ function buildCaseCompleteDrawerHtml(t, idPrefix = 'd', viewKind = 'table') {
   if (t.court || t.stage) {
     specCells.push(`<div class="cw-spec-cell"><div class="cw-spec-lbl">🏛 न्यायालय व स्तर</div><div class="cw-spec-val">${escapeHtml(t.court || '-')}${t.stage ? ` • <span style="color:var(--primary);">${escapeHtml(t.stage)}</span>` : ''}</div></div>`);
   }
-  const idParts = [t.caseNo ? `वाद सं. ${t.caseNo}` : '', t.policeStation ? `थाना ${t.policeStation}` : '', t.crimeNo ? `अपराध ${t.crimeNo}` : ''].filter(Boolean);
+  const idParts = [t.caseNo ? `वाद सं. ${t.caseNo}` : '', t.policeStation ? `थाना ${t.policeStation}` : '', t.crimeNo ? `अपराध ${t.crimeNo}` : '', t.fileRack ? `📁 रैक: ${t.fileRack}` : ''].filter(Boolean);
   if (idParts.length) {
     specCells.push(`<div class="cw-spec-cell"><div class="cw-spec-lbl">📁 वाद / थाना / अपराध सं.</div><div class="cw-spec-val">${escapeHtml(idParts.join(' • '))}</div></div>`);
   }
@@ -7274,6 +7293,9 @@ function buildCaseCompleteDrawerHtml(t, idPrefix = 'd', viewKind = 'table') {
   }
   if (t.type === 'court' && t.caseNo) {
     grpRecords.push(`<button type="button" class="v127-cw-mini" onclick="openECourtsCNR('${escapeHtml(t.caseNo).replace(/'/g, '')}')">🌐 eCourts</button>`);
+  }
+  if (t.type === 'court') {
+    grpRecords.push(`<button type="button" class="v127-cw-mini" onclick="copyCaseQuickBrief(${t.id})">📋 ब्रीफ़ कॉपी</button>`);
   }
 
   // GROUP 5: केस सेटिंग व प्रबंधन (Clean 3-Col Grid + Separate Safe Delete Row)
@@ -7691,6 +7713,7 @@ function openAddTaskModal(defaultType = 'court', presetDate = null) {
   const wEl = document.getElementById('tDateHolidayWarn');
   if (wEl) wEl.innerHTML = '';
   selectCaseReferralType('add', 'स्वयं (Independent)', '');
+  setValSafe('tFileRack', '');
   populatePartyContactsContainer('addPartyContactsList', [], 1);
   refreshSmartDatalists();
   populateSingleCourtSelect('tCourt', '');
@@ -7730,7 +7753,7 @@ async function addTaskFromForm() {
   const firstParty = allAddRoster[0] || { name: (document.getElementById('tPerson')?.value || '').trim(), phone: (document.getElementById('tPhone')?.value || '').trim() };
   const restRoster = allAddRoster.length > 0 ? allAddRoster.slice(1) : [];
   const mergedCoStr = restRoster.map(r => r.name).filter(Boolean).join(', ');
-  const newObj = { id: newId, referralSource: (document.getElementById('tReferral')?.value || 'स्वयं (Independent)').trim(), referralPerson: (document.getElementById('tReferralPerson')?.value || '').trim(), type: document.getElementById('tType').value, repeat: document.getElementById('tRepeat').value, title, court: document.getElementById('tCourt').value.trim(), caseNo: document.getElementById('tCaseNo').value.trim(), section: document.getElementById('tSection').value.trim(), partySide: (document.getElementById('tPartySide')?.value || 'defence'), policeStation: (document.getElementById('tPoliceStation')?.value || '').trim(), crimeNo: (document.getElementById('tCrimeNo')?.value || '').trim(), stage: stageVal, coParties: mergedCoStr, coPartyContacts: restRoster, oppName: document.getElementById('tOppName').value.trim(), oppPhone: document.getElementById('tOppPhone').value.trim(), oppChamber: (document.getElementById('tOppChamber')?.value || '').trim(), lastOrderSummary: initOrdSum, custodyDate: (document.getElementById('tCustodyDate')?.value || '').trim(), bailLimitDays: Number(document.getElementById('tBailLimitDays')?.value || 60), pinned: false, date: dateVal, time: timeVal, person: firstParty.name || '', phone: firstParty.phone || '', status: 'pending', lastCompletedDate: null, officialMessages: [], history: [{ date: dateVal, stage: stageVal || 'Initial Entry', orderSummary: initOrdSum }] };
+  const newObj = { id: newId, fileRack: (document.getElementById('tFileRack')?.value || '').trim(), referralSource: (document.getElementById('tReferral')?.value || 'स्वयं (Independent)').trim(), referralPerson: (document.getElementById('tReferralPerson')?.value || '').trim(), type: document.getElementById('tType').value, repeat: document.getElementById('tRepeat').value, title, court: document.getElementById('tCourt').value.trim(), caseNo: document.getElementById('tCaseNo').value.trim(), section: document.getElementById('tSection').value.trim(), partySide: (document.getElementById('tPartySide')?.value || 'defence'), policeStation: (document.getElementById('tPoliceStation')?.value || '').trim(), crimeNo: (document.getElementById('tCrimeNo')?.value || '').trim(), stage: stageVal, coParties: mergedCoStr, coPartyContacts: restRoster, oppName: document.getElementById('tOppName').value.trim(), oppPhone: document.getElementById('tOppPhone').value.trim(), oppChamber: (document.getElementById('tOppChamber')?.value || '').trim(), lastOrderSummary: initOrdSum, custodyDate: (document.getElementById('tCustodyDate')?.value || '').trim(), bailLimitDays: Number(document.getElementById('tBailLimitDays')?.value || 60), pinned: false, date: dateVal, time: timeVal, person: firstParty.name || '', phone: firstParty.phone || '', status: 'pending', lastCompletedDate: null, officialMessages: [], history: [{ date: dateVal, stage: stageVal || 'Initial Entry', orderSummary: initOrdSum }] };
   ensureCaseSecurityKeys(newObj);
   tasks.push(newObj);
   storeSet('sarthi_v3_tasks', tasks);
@@ -7763,7 +7786,7 @@ function openEditTaskModal(id) {
   const t = tasks.find(x => x.id === id); if (!t) return; editTaskId = id;
   document.getElementById('edTitle').value = t.title || ''; document.getElementById('edDate').value = t.date || todayStr(0); document.getElementById('edTime').value = t.time || '10:30';
   populateSingleCourtSelect('edCourt', t.court || ''); document.getElementById('edCaseNo').value = t.caseNo || ''; document.getElementById('edSection').value = t.section || '';
-  setValSafe('edPartySide', t.partySide || 'defence'); selectCaseReferralType('edit', t.referralSource || 'स्वयं (Independent)', t.referralPerson || ''); document.getElementById('edPoliceStation').value = t.policeStation || ''; document.getElementById('edCrimeNo').value = t.crimeNo || '';
+  setValSafe('edPartySide', t.partySide || 'defence'); selectCaseReferralType('edit', t.referralSource || 'स्वयं (Independent)', t.referralPerson || ''); setValSafe('edFileRack', t.fileRack || ''); document.getElementById('edPoliceStation').value = t.policeStation || ''; document.getElementById('edCrimeNo').value = t.crimeNo || '';
   document.getElementById('edStage').value = t.stage || ''; document.getElementById('edPerson').value = t.person || ''; document.getElementById('edPhone').value = t.phone || '';
   document.getElementById('edCoParties').value = t.coParties || '';
   populatePartyContactsContainer('editPartyContactsList', getAllCaseClientContacts(t), 1);
@@ -7784,7 +7807,7 @@ function saveEditTask() {
     applySmartDateHistoryUpdate(t, oldDate, newEdDate, document.getElementById('edStage').value.trim() || t.stage || '', (document.getElementById('edOrderSummary')?.value || '').trim());
   }
   t.court = document.getElementById('edCourt').value.trim(); t.caseNo = document.getElementById('edCaseNo').value.trim(); t.section = document.getElementById('edSection').value.trim();
-  t.partySide = document.getElementById('edPartySide')?.value || 'defence'; t.referralSource = (document.getElementById('edReferral')?.value || 'स्वयं (Independent)').trim(); t.referralPerson = (t.referralSource === 'स्वयं (Independent)') ? '' : (document.getElementById('edReferralPerson')?.value || '').trim(); t.policeStation = document.getElementById('edPoliceStation').value.trim(); t.crimeNo = document.getElementById('edCrimeNo').value.trim();
+  t.partySide = document.getElementById('edPartySide')?.value || 'defence'; t.referralSource = (document.getElementById('edReferral')?.value || 'स्वयं (Independent)').trim(); t.referralPerson = (t.referralSource === 'स्वयं (Independent)') ? '' : (document.getElementById('edReferralPerson')?.value || '').trim(); t.fileRack = (document.getElementById('edFileRack')?.value || '').trim(); t.policeStation = document.getElementById('edPoliceStation').value.trim(); t.crimeNo = document.getElementById('edCrimeNo').value.trim();
   t.stage = document.getElementById('edStage').value.trim(); t.updatedAt = new Date().toISOString();
   applyUnifiedRosterToCaseObj(t, readPartyContactsFromContainer('editPartyContactsList'));
   t.oppName = (document.getElementById('edOppName')?.value || '').trim(); t.oppPhone = (document.getElementById('edOppPhone')?.value || '').trim(); t.oppChamber = (document.getElementById('edOppChamber')?.value || '').trim(); t.lastOrderSummary = (document.getElementById('edOrderSummary')?.value || '').trim(); t.custodyDate = (document.getElementById('edCustodyDate')?.value || '').trim(); t.bailLimitDays = Number(document.getElementById('edBailLimitDays')?.value || 60);
@@ -8131,7 +8154,10 @@ function renderDiary() {
   if (cPill) {
     const _actC = (tasks || []).filter(t => t && t.type === 'court' && t.status === 'pending' && !t.disposed);
     const _todC = _actC.filter(t => t.date === todayStr(0)).length;
-    cPill.textContent = `सक्रिय: ${_actC.length}${_todC ? ` • आज: ${_todC}` : ''}`;
+    const _tmrC = _actC.filter(t => t.date === todayStr(1)).length;
+    cPill.innerHTML = `<span class="v130-ql-chip" onclick="filterDiary('all', document.querySelector('#diaryFilterChips .chip'))">सक्रिय: ${_actC.length}</span>`
+      + `<span class="v130-ql-chip hi" onclick="setDiaryLookupDate(todayStr(0))">आज: ${_todC}</span>`
+      + `<span class="v130-ql-chip" onclick="setDiaryLookupDate(todayStr(1))">कल: ${_tmrC}</span>`;
   }
   const list = document.getElementById('diaryList'), focusBanner = document.getElementById('diaryFocusBanner');
   if (isSharedAssociateMode() && !hasPerm('view_cases')) { if (list) list.innerHTML = '<div class="assoc-restricted-box">🔒 केस डायरी देखने का अधिकार अभी बंद है।</div>'; if (focusBanner) focusBanner.innerHTML = ''; return; }
@@ -8360,17 +8386,25 @@ function refreshClientDropdowns() {
 function onFeeClientSelectChange() {
   const _fc = document.getElementById('feeClientSelect'); if (!_fc) return;
   const val = _fc.value;
-  document.getElementById('feeMiscBox').classList.toggle('open', val === '__MISC__');
-  document.getElementById('feeNewClientBox').style.display = val === '__NEW__' ? 'block' : 'none';
-  document.getElementById('feePaidLabel').textContent = val === '__MISC__' ? 'Received Fee — प्राप्त फीस (मैन्युअल भरें ₹)' : 'Received Now (प्राप्त फीस ₹)';
-  if (val && val.startsWith('CASEID:')) { const c = tasks.find(x => x.id === Number(val.slice(7))); if (c && c.phone) document.getElementById('feePhone').value = c.phone; } else if (val && val !== '__MISC__' && val !== '__NEW__') { const ph = getClientPhoneLookup()[val.toLowerCase()]; if (ph) document.getElementById('feePhone').value = ph; }
+  document.getElementById('feeMiscBox')?.classList.toggle('open', val === '__MISC__');
+  const ncb = document.getElementById('feeNewClientBox'); if (ncb) ncb.style.display = val === '__NEW__' ? 'block' : 'none';
+  const fpl = document.getElementById('feePaidLabel'); if (fpl) fpl.textContent = val === '__MISC__' ? 'Received Fee — प्राप्त फीस (मैन्युअल भरें ₹)' : 'Received Now (प्राप्त फीस ₹)';
+  const fp = document.getElementById('feePhone');
+  if (fp) {
+    if (val && val.startsWith('CASEID:')) { const c = tasks.find(x => x.id === Number(val.slice(7))); if (c && c.phone) fp.value = c.phone; }
+    else if (val && val !== '__MISC__' && val !== '__NEW__') { const ph = getClientPhoneLookup()[val.toLowerCase()]; if (ph) fp.value = ph; }
+  }
 }
 function onExpClientSelectChange() {
   const _ec = document.getElementById('expClientSelect'); if (!_ec) return;
   const val = _ec.value;
-  document.getElementById('expMiscBox').classList.toggle('open', val === '__MISC__');
-  document.getElementById('expNewClientBox').style.display = val === '__NEW__' ? 'block' : 'none';
-  if (val && val.startsWith('CASEID:')) { const c = tasks.find(x => x.id === Number(val.slice(7))); if (c && c.phone) document.getElementById('expPhone').value = c.phone; } else if (val && val !== '__MISC__' && val !== '__NEW__') { const ph = getClientPhoneLookup()[val.toLowerCase()]; if (ph) document.getElementById('expPhone').value = ph; }
+  document.getElementById('expMiscBox')?.classList.toggle('open', val === '__MISC__');
+  const encb = document.getElementById('expNewClientBox'); if (encb) encb.style.display = val === '__NEW__' ? 'block' : 'none';
+  const ep = document.getElementById('expPhone');
+  if (ep) {
+    if (val && val.startsWith('CASEID:')) { const c = tasks.find(x => x.id === Number(val.slice(7))); if (c && c.phone) ep.value = c.phone; }
+    else if (val && val !== '__MISC__' && val !== '__NEW__') { const ph = getClientPhoneLookup()[val.toLowerCase()]; if (ph) ep.value = ph; }
+  }
 }
 function filterAccountClientDropdown(searchInputId, selectId) {
   const q = (document.getElementById(searchInputId)?.value || '').trim();
@@ -12617,11 +12651,11 @@ function buildAssociateFilteredPayload(assoc) {
       if (!p.view_files_notes) { delete clone.witnesses; clone.voiceNoteCount = 0; }
       if (p.act_share_portal && t.type === 'court') {
         if (t.clientGistId && t.channelId && t.encKey) {
-          clone.clientShareUrl = `${base}client.html?v=129&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+          clone.clientShareUrl = `${base}client.html?v=130&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
         }
         if (p.act_manage_portfolio && t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
           const pf = clientPortfolios[t.portfolioKey];
-          clone.portfolioShareUrl = `${base}client.html?v=129&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+          clone.portfolioShareUrl = `${base}client.html?v=130&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
         }
       }
       if (!p.view_messages && !p.act_send_notice && !p.act_share_portal) {
@@ -16037,10 +16071,10 @@ function getLivePortalLinkForCase(t, autoOpenParchi = false) {
   const pFlag = autoOpenParchi ? '&parchi=1' : '';
   if (t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
     const pf = clientPortfolios[t.portfolioKey];
-    return `${base}client.html?v=129&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
+    return `${base}client.html?v=130&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
   }
   if (t.clientGistId && t.channelId && t.encKey) {
-    return `${base}client.html?v=129&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
+    return `${base}client.html?v=130&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
   }
   if (t.clientShareUrl) return t.clientShareUrl;
   return '';
@@ -25711,10 +25745,21 @@ function setCriminalAppMode(mode) {
   if (lbl) lbl.textContent = _activeCrimAppMode === 'sthagan'
     ? '1. किस अभियुक्त / पक्षकार की ओर से स्थगन देना है? (क्लिक करें)'
     : '1. किस मुलजिम (अभियुक्त) की हाजिरी माफी बनानी है? (क्लिक करें)';
+  const rmBar = document.getElementById('hmReasonModeBar');
+  if (rmBar) rmBar.style.display = (_activeCrimAppMode === 'sthagan') ? 'none' : 'grid';
+  if (_activeCrimAppMode === 'sthagan' && typeof setHmReasonMode === 'function') {
+    _hmReasonMode = 'combined';
+    const pC = document.getElementById('hmCombinedReasonPane'); if (pC) pC.style.display = 'block';
+    const pI = document.getElementById('hmIndividualReasonPane'); if (pI) pI.style.display = 'none';
+  }
   const rEl = document.getElementById('hmReasonInput');
   if (rEl) {
-    if (_activeCrimAppMode === 'sthagan' && rEl.value === 'शहर से बाहर') rEl.value = _hmPartySide === 'prosecution' ? 'गवाह अचानक अस्वस्थ व शहर से बाहर' : 'अधिवक्ता अन्य न्यायालय में व्यस्त';
-    else if (_activeCrimAppMode === 'haziri' && (rEl.value.includes('गवाह') || rEl.value.includes('अधिवक्ता'))) rEl.value = 'शहर से बाहर';
+    const curR = (rEl.value || '').trim();
+    if (_activeCrimAppMode === 'sthagan' && (curR === 'शहर से बाहर' || curR === 'आवश्यक कार्यवश शहर से बाहर गए')) {
+      rEl.value = _hmPartySide === 'prosecution' ? 'गवाह अचानक अस्वस्थ व शहर से बाहर' : 'अधिवक्ता अन्य न्यायालय में व्यस्त';
+    } else if (_activeCrimAppMode === 'haziri' && (curR.includes('गवाह') || curR.includes('अधिवक्ता'))) {
+      rEl.value = 'आवश्यक कार्यवश शहर से बाहर गए';
+    }
   }
   renderCriminalHaziriMaafiPreview();
 }
@@ -30447,7 +30492,7 @@ function returnToMasterChamberFromAccidentalAssoc() {
   try { localStorage.removeItem('asr_v27_assoc_session_vault'); } catch (e) {}
   try { dbDelete('reminders_sync', 'assoc_vault'); } catch (e) {}
   try { document.cookie = 'asr_assoc_cp=; max-age=0; path=/'; } catch (e) {}
-  location.replace(getBaseSiteUrl() + 'index.html?v=129');
+  location.replace(getBaseSiteUrl() + 'index.html?v=130');
 }
 
 async function runOneTapMasterAutoRecovery(isSilent = false) {
@@ -35897,3 +35942,49 @@ function switchCaseDrawerTab(caseId, tabKey, btnEl) {
   shell.querySelectorAll('.v129-cw-tab').forEach(b => b.classList.toggle('active', b.getAttribute('data-cwt') === tabKey));
   shell.querySelectorAll('.v129-cw-pane').forEach(p => p.classList.toggle('active', p.getAttribute('data-cwp') === tabKey));
 }
+
+// ============================================================================
+// 60. v130.0 — 1-TAP CASE BRIEF COPY + DESKTOP KEYBOARD SHORTCUTS (Ctrl+K / Esc)
+// ============================================================================
+function copyCaseQuickBrief(caseId) {
+  const t = tasks.find(x => x && Number(x.id) === Number(caseId));
+  if (!t) return;
+  hapticTap(9);
+  const conv = t.section ? convertLegalSectionsSerial(t.section, false) : null;
+  const lines = [
+    `⚖️ *${t.title || 'मुकदमा'}*`,
+    t.court ? `🏛 न्यायालय: ${t.court}` : '',
+    t.caseNo ? `📁 वाद सं.: ${t.caseNo}${t.crimeNo ? ' | अपराध सं.: ' + t.crimeNo : ''}` : (t.crimeNo ? `📁 अपराध सं.: ${t.crimeNo}` : ''),
+    t.policeStation ? `🚓 थाना: ${t.policeStation}` : '',
+    t.section ? `📜 धारा: ${t.section}${conv ? ' (' + conv.compactBadge + ')' : ''}` : '',
+    `📅 नियत तिथि: ${niceDate(t.date)}${t.stage ? ' • स्तर: ' + t.stage : ''}`,
+    t.person ? `👤 पक्षकार: ${t.person}${t.coParties ? ', ' + t.coParties : ''}` : '',
+    t.fileRack ? `🗂 चैंबर फ़ाइल रैक: ${t.fileRack}` : '',
+    t.lastOrderSummary ? `📝 अंतिम आदेश: ${t.lastOrderSummary}` : '',
+    `— ${typeof getActiveFirmHi === 'function' ? getActiveFirmHi() : 'राजवर्धन एंड एसोसिएट्स'}`
+  ].filter(Boolean);
+  const text = lines.join('\n');
+  navigator.clipboard?.writeText(text).then(() => showToast('✔ केस संक्षिप्त ब्रीफ़ कॉपी हो गया — WhatsApp पर पेस्ट करें!', true));
+}
+
+(function initV130DesktopShortcuts() {
+  document.addEventListener('keydown', (e) => {
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+    const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable);
+    if ((e.ctrlKey || e.metaKey) && String(e.key || '').toLowerCase() === 'k') {
+      e.preventDefault();
+      const gs = document.getElementById('globalSearchInput');
+      if (gs) { gs.focus(); gs.select(); }
+      return;
+    }
+    if (!isTyping && e.key === '/') {
+      e.preventDefault();
+      const gs = document.getElementById('globalSearchInput');
+      if (gs) gs.focus();
+      return;
+    }
+    if (e.key === 'Escape') {
+      if (typeof handleNativeBackAction === 'function') handleNativeBackAction();
+    }
+  });
+})();
