@@ -1891,7 +1891,7 @@ function confirmExitApp() {
 }
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 123;
+const RUNNING_APP_VERSION = 124;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -2080,7 +2080,30 @@ function updateAssocInstallUi() {
   }
   const homeDlStrip = document.getElementById('homeInstantDownloadStrip');
   if (homeDlStrip) {
-    homeDlStrip.style.display = (installed || isAssociateMode()) ? 'none' : 'flex';
+    const hasNative = Boolean(deferredInstallPrompt || window.__ASR_DEFERRED_INSTALL);
+    const inWvNow = typeof isInAppWebView === 'function' && isInAppWebView();
+    const knownDone = (typeof isKnownInstalledOnThisDevice === 'function') && isKnownInstalledOnThisDevice();
+    // Hide misleading banner if already installed on this device & browser isn't offering reinstall!
+    const shouldShowStrip = !installed && !isAssociateMode() && (hasNative || inWvNow || !knownDone);
+    homeDlStrip.style.display = shouldShowStrip ? 'flex' : 'none';
+    if (shouldShowStrip) {
+      const tEl = homeDlStrip.querySelector('.v123-dl-title');
+      const sEl = homeDlStrip.querySelector('.v123-dl-sub');
+      const cEl = homeDlStrip.querySelector('.v123-dl-cta');
+      if (inWvNow) {
+        if (tEl) tEl.textContent = 'Chrome में खोलकर मोबाइल ऐप डाउनलोड करें';
+        if (sEl) sEl.textContent = '1-टैप में Chrome खुलेगा और ऐप सीधे होम स्क्रीन पर आएगी';
+        if (cEl) cEl.textContent = '🌐 Chrome खोलें';
+      } else if (hasNative) {
+        if (tEl) tEl.textContent = 'मोबाइल ऐप तुरंत डाउनलोड करें (1-टैप तैयार)';
+        if (sEl) sEl.textContent = 'बटन दबाते ही तुरंत इंस्टॉल होकर होम स्क्रीन पर आ जाएगी';
+        if (cEl) cEl.textContent = '⬇ तुरंत डाउनलोड';
+      } else {
+        if (tEl) tEl.textContent = 'मोबाइल ऐप होम स्क्रीन पर जोड़ें';
+        if (sEl) sEl.textContent = 'टैप करें — 2 सेकंड में फोन की होम स्क्रीन पर ऐप आइकन बनेगा';
+        if (cEl) cEl.textContent = '⬇ ऐप जोड़ें';
+      }
+    }
   }
   const ib = document.getElementById('installBanner');
   const ibTxt = document.getElementById('installBannerText');
@@ -2111,18 +2134,19 @@ function updateAssocInstallUi() {
 
 async function triggerAssociateAppInstall() {
   hapticTap(12);
+  const ev = deferredInstallPrompt || window.__ASR_DEFERRED_INSTALL;
   if (isAssociateMode() && assocCloudParams && assocSession) {
-    await persistAssocSessionVault(assocCloudParams, {
+    persistAssocSessionVault(assocCloudParams, {
       assocId: assocSession.assocId,
       name: assocSession.name,
       mode: assocSession.mode || 'shared',
       revoked: Boolean(assocSession.revoked)
-    });
+    }).catch(() => {});
   }
-  if (deferredInstallPrompt) {
+  if (ev) {
     try {
-      deferredInstallPrompt.prompt();
-      const res = await deferredInstallPrompt.userChoice;
+      ev.prompt();
+      const res = await ev.userChoice;
       if (res && res.outcome === 'accepted') {
         showToast('✔ ऐप आपके फोन की होम स्क्रीन पर इंस्टॉल हो रहा है!');
         const ib = document.getElementById('installBanner');
@@ -3443,7 +3467,7 @@ async function rebuildClientShareLink() {
     const selIds = getSelectedPortfolioCaseIds(t);
     if (pf && pf.gistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=123&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      url = `${base}client.html?v=124&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portal (${selIds.length} मुकदमे एक जगह):</b> क्लाइंट को एक ही लिंक में अपने सभी <b>${selIds.length} चुने हुए मुकदमे</b> (तारीख, धारा, थाना, अपराध सं. व फीस सहित) लाइव दिखेंगे।</div>`;
     } else {
       const items = [];
@@ -3460,7 +3484,7 @@ async function rebuildClientShareLink() {
     const pCnt = getCasePartiesList(t).length;
     if (t.clientGistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=123&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      url = `${base}client.html?v=124&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>` + _multiHintHtml;
     } else {
       const payload = await buildClientCaseItem(t);
@@ -3626,7 +3650,7 @@ function renderPortfolioManagerList() {
     const validCases = pf.caseIds.map(id => tasks.find(x => x.id === Number(id))).filter(Boolean);
     if (!validCases.length) return '';
     const firstId = validCases[0].id;
-    const liveUrl = pf.gistId ? `${base}client.html?v=123&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
+    const liveUrl = pf.gistId ? `${base}client.html?v=124&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
     return `<div class="item-card today" style="padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
         <b>${escapeHtml(pf.label || validCases[0].person || validCases[0].title)}</b>
@@ -12468,11 +12492,11 @@ function buildAssociateFilteredPayload(assoc) {
       if (!p.view_files_notes) { delete clone.witnesses; clone.voiceNoteCount = 0; }
       if (p.act_share_portal && t.type === 'court') {
         if (t.clientGistId && t.channelId && t.encKey) {
-          clone.clientShareUrl = `${base}client.html?v=123&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+          clone.clientShareUrl = `${base}client.html?v=124&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
         }
         if (p.act_manage_portfolio && t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
           const pf = clientPortfolios[t.portfolioKey];
-          clone.portfolioShareUrl = `${base}client.html?v=123&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+          clone.portfolioShareUrl = `${base}client.html?v=124&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
         }
       }
       if (!p.view_messages && !p.act_send_notice && !p.act_share_portal) {
@@ -15888,10 +15912,10 @@ function getLivePortalLinkForCase(t, autoOpenParchi = false) {
   const pFlag = autoOpenParchi ? '&parchi=1' : '';
   if (t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
     const pf = clientPortfolios[t.portfolioKey];
-    return `${base}client.html?v=123&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
+    return `${base}client.html?v=124&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
   }
   if (t.clientGistId && t.channelId && t.encKey) {
-    return `${base}client.html?v=123&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
+    return `${base}client.html?v=124&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
   }
   if (t.clientShareUrl) return t.clientShareUrl;
   return '';
@@ -30062,7 +30086,7 @@ function returnToMasterChamberFromAccidentalAssoc() {
   try { localStorage.removeItem('asr_v27_assoc_session_vault'); } catch (e) {}
   try { dbDelete('reminders_sync', 'assoc_vault'); } catch (e) {}
   try { document.cookie = 'asr_assoc_cp=; max-age=0; path=/'; } catch (e) {}
-  location.replace(getBaseSiteUrl() + 'index.html?v=123');
+  location.replace(getBaseSiteUrl() + 'index.html?v=124');
 }
 
 async function runOneTapMasterAutoRecovery(isSilent = false) {
@@ -32250,30 +32274,21 @@ function dismissInstantDownloadPopup() {
   closeModal('instantAppDownloadModal');
 }
 
-async function waitForDeferredInstallPrompt(maxWaitMs = 2000) {
-  if (deferredInstallPrompt) return deferredInstallPrompt;
-  if (window.__ASR_DEFERRED_INSTALL) {
-    deferredInstallPrompt = window.__ASR_DEFERRED_INSTALL;
-    return deferredInstallPrompt;
+function isKnownInstalledOnThisDevice() {
+  if (isAppInstalledStandalone()) {
+    try { localStorage.setItem('asr_v124_app_installed', '1'); } catch (e) {}
+    return true;
   }
-  return new Promise((resolve) => {
-    let done = false;
-    const finish = (evObj) => {
-      if (done) return;
-      done = true;
-      window.removeEventListener('asr-install-ready', onReady);
-      resolve(evObj || deferredInstallPrompt || window.__ASR_DEFERRED_INSTALL || null);
-    };
-    const onReady = () => finish(window.__ASR_DEFERRED_INSTALL);
-    window.addEventListener('asr-install-ready', onReady);
-    setTimeout(() => finish(null), maxWaitMs);
-  });
+  try {
+    if (localStorage.getItem('asr_v124_app_installed') === '1') return true;
+  } catch (e) {}
+  return false;
 }
 
-async function triggerInstantDirectDownload() {
+function triggerInstantDirectDownload() {
   hapticTap(14);
   if (isAppInstalledStandalone()) {
-    showToast('✔ ऐप पहले से आपके फोन पर इंस्टॉल है!');
+    showToast('✔ यह ऐप पहले से आपके फोन पर इंस्टॉल है!');
     closeModal('instantAppDownloadModal');
     return;
   }
@@ -32283,64 +32298,82 @@ async function triggerInstantDirectDownload() {
     return;
   }
 
-  const stBox = document.getElementById('instPopStatusMsg');
-  const mainBtn = document.getElementById('instPopMainBtn');
-  const fbBox = document.getElementById('instPopFallbackSteps');
+  // v124 CRITICAL FIX: Capture & fire native Chrome WebAPK prompt SYNCHRONOUSLY with ZERO `await` before `.prompt()`!
+  const promptEv = deferredInstallPrompt || window.__ASR_DEFERRED_INSTALL || null;
 
-  if (mainBtn) {
-    mainBtn.disabled = true;
-    mainBtn.innerHTML = '<span>⚡ इंस्टॉलर शुरू हो रहा है...</span>';
-  }
-  if (stBox) {
-    stBox.style.display = 'block';
-    stBox.textContent = '⚡ डाउनलोड तैयार हो रहा है — कृपया "Install" दबाएँ, ऐप सीधे आपकी होम स्क्रीन पर जुड़ जाएगी...';
-  }
-
-  // Persist Associate session if applicable before triggering install
+  // Save Associate session in background without blocking the user gesture!
   if (isAssociateMode() && assocCloudParams && assocSession) {
     try {
-      await persistAssocSessionVault(assocCloudParams, {
+      persistAssocSessionVault(assocCloudParams, {
         assocId: assocSession.assocId,
         name: assocSession.name,
         mode: assocSession.mode || 'shared',
         revoked: Boolean(assocSession.revoked)
-      });
+      }).catch(() => {});
     } catch (e) {}
   }
 
-  const promptEv = await waitForDeferredInstallPrompt(2100);
+  const stBox = document.getElementById('instPopStatusMsg');
+  const mainBtn = document.getElementById('instPopMainBtn');
+  const fbBox = document.getElementById('instPopFallbackSteps');
+
   if (promptEv) {
     try {
       promptEv.prompt();
-      const choice = await promptEv.userChoice;
-      if (choice && choice.outcome === 'accepted') {
-        deferredInstallPrompt = null;
-        window.__ASR_DEFERRED_INSTALL = null;
-        closeModal('instantAppDownloadModal');
-        const ib = document.getElementById('installBanner'); if (ib) ib.style.display = 'none';
-        const hs = document.getElementById('homeInstantDownloadStrip'); if (hs) hs.style.display = 'none';
-        updateAssocInstallUi();
-        showToast('🎉 डाउनलोड शुरू हो गया! 5 सेकंड में ऐप अपने-आप आपकी होम स्क्रीन पर आ जाएगी!', true);
-        return;
-      } else {
-        if (stBox) stBox.textContent = 'आपने डाउनलोड रद्द किया — जब चाहें ऊपर "⬇ ऐप लें" बटन से फिर डाउनलोड कर सकते हैं।';
-        if (mainBtn) { mainBtn.disabled = false; mainBtn.innerHTML = '<span>⬇ अभी ऐप डाउनलोड व इंस्टॉल करें (1-टैप)</span>'; }
-        return;
+      if (stBox) {
+        stBox.style.display = 'block';
+        stBox.textContent = '⚡ इंस्टॉल पॉप-अप खुल गया है — "Install" दबाते ही ऐप सीधे आपकी होम स्क्रीन पर जुड़ जाएगी!';
       }
-    } catch (e) {}
+      Promise.resolve(promptEv.userChoice).then((choice) => {
+        if (choice && choice.outcome === 'accepted') {
+          deferredInstallPrompt = null;
+          window.__ASR_DEFERRED_INSTALL = null;
+          try { localStorage.setItem('asr_v124_app_installed', '1'); } catch (e) {}
+          closeModal('instantAppDownloadModal');
+          const ib = document.getElementById('installBanner'); if (ib) ib.style.display = 'none';
+          const hs = document.getElementById('homeInstantDownloadStrip'); if (hs) hs.style.display = 'none';
+          updateAssocInstallUi();
+          showToast('🎉 डाउनलोड शुरू! 5 सेकंड में ऐप अपने-आप आपकी होम स्क्रीन पर आ जाएगी!', true);
+        } else {
+          if (stBox) stBox.textContent = 'आपने इंस्टॉल रद्द किया — ऊपर "⬇ ऐप लें" बटन से कभी भी डाउनलोड कर सकते हैं।';
+          if (mainBtn) { mainBtn.disabled = false; mainBtn.innerHTML = '<span>⬇ अभी ऐप डाउनलोड व इंस्टॉल करें (1-टैप)</span>'; }
+        }
+      }).catch(() => {});
+      return;
+    } catch (err) {}
   }
 
-  // If browser did not expose native prompt (e.g. already installed once / iOS / non-Chrome browser)
-  if (mainBtn) { mainBtn.disabled = false; mainBtn.innerHTML = '<span>⬇ पुनः प्रयास करें</span>'; }
-  if (fbBox) {
-    fbBox.style.display = 'block';
-    const isIOS = /iPad|iPhone|iPod/i.test(navigator.userAgent || '');
-    fbBox.innerHTML = isIOS
-      ? '<b>iPhone में तुरंत जोड़ें:</b> नीचे <b>Share (⬆️)</b> → <b>"Add to Home Screen"</b> → <b>Add</b> दबाएँ।'
-      : '<b>यदि ऑटो पॉप-अप न खुला हो (या ऐप पहले से फोन में हो):</b> ऊपर दाईं ओर <b>⋮</b> दबाएँ → <b>"Install app" / "Add to Home screen"</b> पर टैप करें।';
-  }
+  // If Chrome did not expose native prompt (e.g., app already installed on home screen OR non-Chrome browser / iOS):
+  // Immediately open our clear modal with exact 1-glance visual instructions & Chrome direct launcher!
   if (!document.getElementById('instantAppDownloadModal')?.classList.contains('open')) {
     openInstantAppDownloadModal(true);
+  }
+  const st2 = document.getElementById('instPopStatusMsg');
+  const fb2 = document.getElementById('instPopFallbackSteps');
+  const isIOS = /iPad|iPhone|iPod/i.test(navigator.userAgent || '');
+  const alreadyFlag = isKnownInstalledOnThisDevice();
+
+  if (st2) {
+    st2.style.display = 'block';
+    st2.textContent = alreadyFlag
+      ? 'ℹ️ यह ऐप पहले से आपके फोन पर इंस्टॉल हो चुकी है (या Chrome ने ऑटो-प्रॉम्प्ट रोका है)। नीचे दिए गए 2 टैप से तुरंत होम स्क्रीन पर जोड़ें:'
+      : '⚡ ब्राउज़र सुरक्षा के कारण 1-टैप पॉप-अप अभी सक्रिय नहीं है — नीचे 2 सेकंड में सीधे होम स्क्रीन पर जोड़ें:';
+  }
+  if (fb2) {
+    fb2.style.display = 'block';
+    if (isIOS) {
+      fb2.innerHTML = `<b>iPhone / Safari में 2 टैप में जोड़ें:</b><br>1. नीचे <b>Share (⬆️)</b> बटन दबाएँ।<br>2. <b>"Add to Home Screen"</b> → ऊपर <b>Add</b> दबाएँ।`;
+    } else {
+      fb2.innerHTML = `<div class="v124-menu-arrow-bar"><span>ऊपर दाएँ कोने के <b>तीन बिंदु (⋮)</b> पर टैप करें</span><span class="v124-bounce-arrow">↗️</span></div>
+        <ol style="margin:0; padding-left:18px;">
+          <li>ऊपर दाएँ कोने में <b>⋮ (3 डॉट)</b> दबाएँ।</li>
+          <li><b>"Add to Home screen"</b> या <b>"Install app"</b> चुनें।</li>
+          <li><b>Install</b> दबाएँ — ऐप तुरंत आपकी होम स्क्रीन पर आइकन बनकर आ जाएगी!</li>
+        </ol>
+        <div style="margin-top:8px;">
+          <a class="btn btn-outline btn-full btn-sm" style="min-height:36px;" href="${getAndroidChromeIntentUrl()}">🌐 सीधे Google Chrome ऐप में खोलें</a>
+        </div>`;
+    }
   }
 }
 
@@ -32352,7 +32385,11 @@ async function triggerInstantDirectDownload() {
     if (window.__ASR_DEFERRED_INSTALL) deferredInstallPrompt = window.__ASR_DEFERRED_INSTALL;
     updateAssocInstallUi();
   });
+  if (isAppInstalledStandalone()) {
+    try { localStorage.setItem('asr_v124_app_installed', '1'); } catch (e) {}
+  }
   window.addEventListener('appinstalled', () => {
+    try { localStorage.setItem('asr_v124_app_installed', '1'); } catch (e) {}
     window.__ASR_DEFERRED_INSTALL = null;
     deferredInstallPrompt = null;
     closeModal('instantAppDownloadModal');
@@ -32365,7 +32402,7 @@ async function triggerInstantDirectDownload() {
   const tryAutoPopup = () => {
     updateHomeWebsiteBanner();
     updateAssocInstallUi();
-    if (isAppInstalledStandalone() || isAssociateMode()) return;
+    if (isAppInstalledStandalone() || isAssociateMode() || isKnownInstalledOnThisDevice()) return;
     if (document.body.classList.contains('install-gate-locked')) return;
     try { if (sessionStorage.getItem('asr_v123_inst_pop_dismissed') === '1') return; } catch (e) {}
     // Wait until splash clears, then show sleek 1-tap Download popup automatically!

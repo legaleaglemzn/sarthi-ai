@@ -1,10 +1,10 @@
-const APP_VERSION = 123;
-const CACHE_NAME = 'asr-smart-junior-v123';
+const APP_VERSION = 124;
+const CACHE_NAME = 'asr-smart-junior-v124';
 const ASSETS = [
   './',
   './index.html',
-  './style.css?v=123',
-  './app.js?v=123',
+  './style.css?v=124',
+  './app.js?v=124',
   './manifest.json',
   './client.html',
   './client-manifest.json',

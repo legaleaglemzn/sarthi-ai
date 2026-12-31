@@ -2739,7 +2739,7 @@ function isStandaloneMode() {
   return Boolean(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true);
 }
 
-const RUNNING_PORTAL_VERSION = 123;
+const RUNNING_PORTAL_VERSION = 124;
 let _cSwReloaded = false;
 async function checkForSilentAppUpdate(isResume = false) {
   if (_cSwReloaded || !navigator.onLine) return;
@@ -2796,13 +2796,15 @@ setTimeout(() => checkForSilentAppUpdate(false), 1800);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) checkForSilentAppUpdate(true); });
 
 async function handleSmartClientInstallClick() {
+  // v124 CRITICAL: Invoke native prompt() SYNCHRONOUSLY on line 1 BEFORE any await so Chrome never drops user gesture!
+  const ev = deferredInstall || window.__ASR_DEFERRED_INSTALL;
   if (cloudParams || portalRoot) {
-    try { await persistClientSessionVault(cloudParams, portalRoot); } catch (e) {}
+    persistClientSessionVault(cloudParams, portalRoot).catch(() => {});
   }
-  if (deferredInstall) {
+  if (ev) {
     try {
-      deferredInstall.prompt();
-      const ch = await deferredInstall.userChoice;
+      ev.prompt();
+      const ch = await ev.userChoice;
       if (ch && ch.outcome === 'accepted') {
         const bar = document.getElementById('cInstallBar');
         if (bar) bar.style.display = 'none';
@@ -4934,7 +4936,7 @@ function downloadClientSlipPng() {
         const uStr = cloudParams.user ? `&u=${encodeURIComponent(cloudParams.user)}` : '';
         const cStr = cloudParams.channelId ? `&c=${encodeURIComponent(cloudParams.channelId)}` : '';
         const kStr = cloudParams.encKey ? `#k=${encodeURIComponent(cloudParams.encKey)}` : '';
-        history.replaceState({}, '', `client.html?v=123&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
+        history.replaceState({}, '', `client.html?v=124&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
       } catch (e) {}
       await fetchLiveCloudCase(false);
       connectRealTimePushStream();

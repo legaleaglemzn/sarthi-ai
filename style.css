@@ -16234,3 +16234,89 @@ body.is-dark-theme .help-tip-btn {
   text-overflow: ellipsis !important;
   margin: 0 0 4px 0 !important;
 }
+
+
+/* ============================================================================
+   v124.0 CRITICAL CONTRAST FIX: ACTIVE TABS & CHIPS NEVER VANISH IN ANY THEME
+   + INSTANT VISUAL INSTALL POINTER ANIMATION
+   ============================================================================ */
+
+/* Override Line 7473/7482 generic `.chip { background: white !important }` for ALL active chips & tabs! */
+body:not(.is-dark-theme) .chip.active-filter,
+body:not(.is-dark-theme) .chip.selected,
+body:not(.is-dark-theme) .chip.date-chip.selected,
+body:not(.is-dark-theme) #diaryFilterChips .chip.active-filter,
+body.is-dark-theme .chip.active-filter,
+body.is-dark-theme .chip.selected,
+body.is-dark-theme .chip.date-chip.selected,
+body.is-dark-theme #diaryFilterChips .chip.active-filter {
+  background: var(--primary-grad) !important;
+  color: #FFFFFF !important;
+  border: 1.4px solid transparent !important;
+  box-shadow: 0 5px 14px var(--fx-glow, rgba(37, 99, 235, 0.30)), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+  opacity: 1 !important;
+}
+
+/* Guarantee crisp dark text on inactive chips in Light Themes & crisp bright text in Dark Themes */
+body:not(.is-dark-theme) #diaryFilterChips .chip:not(.active-filter),
+body:not(.is-dark-theme) .chips .chip:not(.active-filter):not(.selected) {
+  background: rgba(255, 255, 255, 0.88) !important;
+  color: var(--text-strong) !important;
+  border: 1.2px solid var(--border-strong) !important;
+}
+body.is-dark-theme #diaryFilterChips .chip:not(.active-filter),
+body.is-dark-theme .chips .chip:not(.active-filter):not(.selected) {
+  background: rgba(255, 255, 255, 0.10) !important;
+  color: #F1F5F9 !important;
+  border: 1.2px solid rgba(255, 255, 255, 0.20) !important;
+}
+
+/* Also lock EVERY other active segmented tab across all 8 Light & Dark themes so ZERO tab can ever vanish! */
+body .home-list-sw-btn.active,
+body .seg-btn.active,
+body .today-sort-btn.active,
+body .home-mode-btn.active,
+body .ct-tab-btn.active,
+body .ca-period-btn.active,
+body .bi-cat-btn.active,
+body .bi-rep-pill.active,
+body .ee-pill-btn.active,
+body .v122-head-chip.active,
+body .v122-cat-pill.active,
+body .v122-mode-btn.active,
+body .v122-cp-fbtn.active {
+  background: var(--primary-grad) !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+}
+
+/* Tighter header download pill so `ASR Smart Junior` stays readable on narrow screens */
+.v123-dl-hdr-pill {
+  padding: 0 7px !important;
+  font-size: 0.65rem !important;
+}
+
+/* Visual bouncing pointer inside install fallback guide pointing straight to Chrome ⋮ */
+.v124-menu-arrow-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 11px;
+  margin-bottom: 8px;
+  border-radius: 11px;
+  background: var(--primary-soft);
+  border: 1.3px solid var(--primary);
+  color: var(--primary);
+  font-size: 0.77rem;
+  font-weight: 900;
+}
+.v124-bounce-arrow {
+  display: inline-block;
+  font-size: 1.05rem;
+  animation: v124ArrowUp 1.1s ease-in-out infinite;
+}
+@keyframes v124ArrowUp {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
