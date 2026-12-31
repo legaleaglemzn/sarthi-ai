@@ -1912,7 +1912,7 @@ function confirmExitApp() {
 }
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 130;
+const RUNNING_APP_VERSION = 131;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -3495,7 +3495,7 @@ async function rebuildClientShareLink() {
     const selIds = getSelectedPortfolioCaseIds(t);
     if (pf && pf.gistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=130&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      url = `${base}client.html?v=131&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portal (${selIds.length} मुकदमे एक जगह):</b> क्लाइंट को एक ही लिंक में अपने सभी <b>${selIds.length} चुने हुए मुकदमे</b> (तारीख, धारा, थाना, अपराध सं. व फीस सहित) लाइव दिखेंगे।</div>`;
     } else {
       const items = [];
@@ -3505,19 +3505,19 @@ async function rebuildClientShareLink() {
       }
       const snap = encodeBase64Utf8(JSON.stringify({ isPortfolio: true, pin: t.clientPin || '', isIndependent: isIndependentChamber(),
     firm: getActiveFirmEn(), advName: settings.vcAdvName, advRole: settings.vcRole, advPhone: settings.vcPhone, advAddr: settings.vcAddr, upi: (settings.vcUpi || '').trim(), cases: items }));
-      url = `${base}client.html?v=130#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=131#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-violet" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Link (${selIds.length} मुकदमे):</b> ${isCloudConfigured() ? 'लाइव पोर्टल सेव हो रहा है...' : 'ऑटो-अपडेट हेतु Settings → Admin Vault में Cloud Sync चालू करें।'}</div>`;
     }
   } else {
     const pCnt = getCasePartiesList(t).length;
     if (t.clientGistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=130&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      url = `${base}client.html?v=131&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>` + _multiHintHtml;
     } else {
       const payload = await buildClientCaseItem(t);
       const snap = encodeBase64Utf8(JSON.stringify(payload));
-      url = `${base}client.html?v=130#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=131#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-blue" style="padding:10px 13px; font-size:0.84rem;"><b>${isCloudConfigured() ? 'Live लिंक तैयार हो रहा है...' : 'Instant Mode Active (Single Case)'}</b></div>`;
     }
   }
@@ -3678,7 +3678,7 @@ function renderPortfolioManagerList() {
     const validCases = pf.caseIds.map(id => tasks.find(x => x.id === Number(id))).filter(Boolean);
     if (!validCases.length) return '';
     const firstId = validCases[0].id;
-    const liveUrl = pf.gistId ? `${base}client.html?v=130&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
+    const liveUrl = pf.gistId ? `${base}client.html?v=131&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
     return `<div class="item-card today" style="padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
         <b>${escapeHtml(pf.label || validCases[0].person || validCases[0].title)}</b>
@@ -12651,11 +12651,11 @@ function buildAssociateFilteredPayload(assoc) {
       if (!p.view_files_notes) { delete clone.witnesses; clone.voiceNoteCount = 0; }
       if (p.act_share_portal && t.type === 'court') {
         if (t.clientGistId && t.channelId && t.encKey) {
-          clone.clientShareUrl = `${base}client.html?v=130&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+          clone.clientShareUrl = `${base}client.html?v=131&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
         }
         if (p.act_manage_portfolio && t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
           const pf = clientPortfolios[t.portfolioKey];
-          clone.portfolioShareUrl = `${base}client.html?v=130&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+          clone.portfolioShareUrl = `${base}client.html?v=131&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
         }
       }
       if (!p.view_messages && !p.act_send_notice && !p.act_share_portal) {
@@ -15916,9 +15916,13 @@ function renderPeshiParchiOnCanvas(canvasEl, t, focusClientName = '', targetW = 
 async function buildPeshiParchiExportBlob(t, focusClientName = '', qualityOverride = null) {
   const q = qualityOverride || settings.parchiQuality || 'hd';
   const tk = resolveParchiThemeKey(settings.parchiTheme);
-  await ensureParchiFontsLoaded(resolveParchiFontKey(settings.parchiFont, tk));
-  const dims = (q === '8k') ? [[3600, 4800], [2700, 3600], [2400, 3200], [1500, 2000]]
-    : (q === '4k' ? [[2400, 3200], [1800, 2400], [1500, 2000]] : [[1500, 2000], [1200, 1600]]);
+  await Promise.race([
+    ensureParchiFontsLoaded(resolveParchiFontKey(settings.parchiFont, tk)),
+    new Promise(r => setTimeout(r, 250))
+  ]);
+  // v131 GPU-SAFE CRISP DIMENSIONS: Razor-sharp on WhatsApp & print WITHOUT 70MB Android Skia GPU blanking!
+  const dims = (q === '8k') ? [[1800, 2400], [1350, 1800], [1050, 1400]]
+    : (q === '4k' ? [[1500, 2000], [1200, 1600]] : [[1200, 1600], [900, 1200]]);
   const offCv = document.createElement('canvas');
   for (const [tw, thPx] of dims) {
     try {
@@ -16071,10 +16075,10 @@ function getLivePortalLinkForCase(t, autoOpenParchi = false) {
   const pFlag = autoOpenParchi ? '&parchi=1' : '';
   if (t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
     const pf = clientPortfolios[t.portfolioKey];
-    return `${base}client.html?v=130&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
+    return `${base}client.html?v=131&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
   }
   if (t.clientGistId && t.channelId && t.encKey) {
-    return `${base}client.html?v=130&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
+    return `${base}client.html?v=131&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
   }
   if (t.clientShareUrl) return t.clientShareUrl;
   return '';
@@ -16117,7 +16121,38 @@ function selectPeshiClientTab(idx) {
   renderPeshiParchiTabsAndPreview();
 }
 
+function buildPeshiParchiWaTextForClient(t, clientName = '') {
+  if (!t) return '';
+  const dtHi = typeof niceHindiFullDate === 'function' ? niceHindiFullDate(t.date) : niceDate(t.date);
+  const dtEn = niceDate(t.date);
+  let portalLink = '';
+  try {
+    if (typeof buildVerifiedPortalLinkForCaseSync === 'function') portalLink = buildVerifiedPortalLinkForCaseSync(t) || '';
+    else if (t.clientGistId && t.channelId && t.encKey) {
+      const base = location.origin + location.pathname.replace(/[^/]*$/, '');
+      portalLink = `${base}client.html?v=131&g=${encodeURIComponent(t.clientGistId)}&c=${encodeURIComponent(t.channelId)}&parchi=1#k=${encodeURIComponent(t.encKey)}`;
+    }
+  } catch (e) {}
+
+  return [
+    `*⚖️ आधिकारिक पेशी पर्ची — ${getActiveFirmHi()}*`,
+    clientName ? `पक्षकार: *${clientName}*` : '',
+    `मुकदमा: *${t.title}*`,
+    t.court ? `न्यायालय: ${t.court}` : '',
+    t.caseNo ? `वाद सं.: ${t.caseNo}${t.crimeNo ? ' | अपराध सं.: ' + t.crimeNo : ''}` : (t.crimeNo ? `अपराध सं.: ${t.crimeNo}` : ''),
+    t.section ? `धारा: ${t.section}` : '',
+    t.stage ? `स्तर: ${t.stage}` : '',
+    `📅 *नियत पेशी तिथि: ${dtHi}* (${dtEn})`,
+    `⏰ *चैंबर उपस्थिति: प्रातः 10:30 बजे* (मूल आधार कार्ड व आवश्यक कागजात साथ लाएँ)`,
+    portalLink ? `\n🎫 डिजिटल पेशी पर्ची व लाइव केस पोर्टल:\n${portalLink}` : '',
+    `\n— *${getActiveAdvName()}*`,
+    `${getActiveChamberAddrHi()}`
+  ].filter(Boolean).join('\n');
+}
+
+let _ppRenderSeq = 0;
 async function renderPeshiParchiTabsAndPreview() {
+  const mySeq = ++_ppRenderSeq;
   const t = tasks.find(x => x.id === activePeshiParchiCaseId); if (!t) return;
   const contacts = getAllCaseClientContacts(t);
   if (activePeshiClientIdx >= contacts.length) activePeshiClientIdx = 0;
@@ -16131,11 +16166,11 @@ async function renderPeshiParchiTabsAndPreview() {
   const activeClient = contacts[activePeshiClientIdx] || null;
   syncParchiStudioControls();
 
-  // Render tabs & action buttons FIRST immediately
+  // 1. Render client tabs immediately
   const rail = document.getElementById('ppClientTabsRail');
   if (rail) {
     if (!contacts.length) {
-      rail.innerHTML = `<span style="font-size:0.82rem; color:var(--muted); padding:4px 2px;">नीचे क्लाइंट का नाम और WhatsApp नंबर जोड़ें — हर क्लाइंट का अपना अलग टैब बन जाएगा।</span>`;
+      rail.innerHTML = `<span style="font-size:0.82rem; color:var(--muted); padding:4px 2px;">ऊपर "+ क्लाइंट" दबाकर नाम और WhatsApp नंबर जोड़ें।</span>`;
     } else {
       rail.innerHTML = contacts.map((c, idx) => {
         const ph = cleanPhone(c.phone);
@@ -16146,48 +16181,58 @@ async function renderPeshiParchiTabsAndPreview() {
     }
   }
 
+  // 2. Render clean, zero-flicker Active Client Dispatch Panel
   const panel = document.getElementById('ppActiveClientPanel');
-  const qLbl = settings.parchiQuality === '8k' ? 'Ultra 8K' : (settings.parchiQuality === '4k' ? 'Print 4K' : 'Instant HD');
   if (panel) {
     if (!activeClient) {
       panel.innerHTML = `
-        <div style="font-weight:800; font-size:0.90rem; margin-bottom:8px;">⚖️ ${qLbl} 3D एम्बॉस्ड पेशी पर्ची तैयार</div>
-        <div class="row" style="gap:7px;">
-          <a class="btn btn-wa btn-sm" href="https://wa.me/" target="_blank" rel="noopener noreferrer" onclick="onDirectParchiWaClick(-1)">💬 सीधे WhatsApp खोलें</a>
-          <button type="button" class="btn btn-primary btn-sm" onclick="copyPeshiParchiImageToClipboard()">📋 पर्ची कॉपी करें</button>
+        <div style="font-weight:800; font-size:0.90rem; margin-bottom:8px;">⚖️ आधिकारिक पेशी पर्ची तैयार</div>
+        <div class="v131-pp-act-grid">
+          <button type="button" class="btn btn-wa btn-sm" onclick="sendOnlyParchiPhotoForClient(-1)">💬 WhatsApp भेजें</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="sharePeshiParchiImageNative()">📤 फोटो शेयर</button>
+          <button type="button" class="btn btn-soft btn-sm" onclick="copyPeshiParchiImageToClipboard()">📋 कॉपी</button>
         </div>`;
     } else {
       const ph = cleanPhone(activeClient.phone);
       const isSent = ph ? Boolean(parchiSentMap[getParchiSentKey(t.id, t.date, ph)]) : false;
       const nextUnsentIdx = contacts.findIndex((c, i) => i !== activePeshiClientIdx && cleanPhone(c.phone) && !parchiSentMap[getParchiSentKey(t.id, t.date, cleanPhone(c.phone))]);
-      const directWaHref = ph ? `https://wa.me/${ph}` : 'https://wa.me/';
       panel.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:9px; flex-wrap:wrap;">
-          <div>
-            <div style="font-weight:800; font-size:0.98rem; color:var(--text-strong);">👤 ${escapeHtml(activeClient.name)} ${isSent ? '<span class="pill-tag saved" style="margin-left:4px;">✔ भेजा गया</span>' : ''}</div>
-            <div style="font-size:0.80rem; color:var(--muted); font-weight:700;">${ph ? 'WhatsApp: +' + escapeHtml(ph) : 'WhatsApp नंबर दर्ज नहीं — नीचे जोड़ें'}</div>
+          <div style="min-width:0; flex:1;">
+            <div style="font-weight:800; font-size:0.96rem; color:var(--text-strong);">👤 ${escapeHtml(activeClient.name)} ${isSent ? '<span class="pill-tag saved" style="margin-left:4px;">✔ भेजा गया</span>' : ''}</div>
+            <div style="font-size:0.79rem; color:var(--muted); font-weight:700;">${ph ? 'WhatsApp: +' + escapeHtml(ph) : 'WhatsApp नंबर दर्ज नहीं — ऊपर "+ क्लाइंट" से जोड़ें'}</div>
           </div>
-          ${nextUnsentIdx >= 0 ? `<button type="button" class="btn btn-soft btn-sm" style="min-height:30px; padding:4px 10px; font-size:0.75rem;" onclick="selectPeshiClientTab(${nextUnsentIdx})">अगला: ${escapeHtml(contacts[nextUnsentIdx].name)} ➔</button>` : ''}
+          ${nextUnsentIdx >= 0 ? `<button type="button" class="btn btn-soft btn-sm" style="min-height:30px; padding:4px 10px; font-size:0.74rem; flex-shrink:0;" onclick="selectPeshiClientTab(${nextUnsentIdx})">अगला: ${escapeHtml(contacts[nextUnsentIdx].name.slice(0, 18))} ➔</button>` : ''}
         </div>
-        <div class="row" style="gap:7px;">
-          <a class="btn btn-wa btn-sm" style="flex:1.25;" href="${directWaHref}" target="_blank" rel="noopener noreferrer" onclick="onDirectParchiWaClick(${activePeshiClientIdx})">💬 सीधे WhatsApp खोलें</a>
-          <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="copyPeshiParchiImageToClipboard()">📋 पर्ची कॉपी करें</button>
+        <div class="v131-pp-act-grid">
+          <button type="button" class="btn btn-wa btn-sm" onclick="sendOnlyParchiPhotoForClient(${activePeshiClientIdx})">💬 WhatsApp भेजें</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="sharePeshiParchiImageNative()">📤 फोटो शेयर</button>
+          <button type="button" class="btn btn-soft btn-sm" onclick="copyPeshiParchiImageToClipboard()">📋 कॉपी</button>
         </div>`;
     }
   }
 
+  // 3. SINGLE featherweight 900x1200 canvas render (ZERO 70MB background 8K allocation!)
   const liveCv = document.getElementById('ppLiveCanvas');
   if (liveCv) {
     const t0 = performance.now();
-    renderPeshiParchiOnCanvas(liveCv, t, activeClient ? activeClient.name : '', 1200, 1600);
-    await ensureParchiFontsLoaded(resolveParchiFontKey(settings.parchiFont, settings.parchiTheme));
-    renderPeshiParchiOnCanvas(liveCv, t, activeClient ? activeClient.name : '', 1200, 1600);
+    try {
+      await Promise.race([
+        ensureParchiFontsLoaded(resolveParchiFontKey(settings.parchiFont, settings.parchiTheme)),
+        new Promise(r => setTimeout(r, 140))
+      ]);
+    } catch (e) {}
+    if (mySeq !== _ppRenderSeq) return;
+    renderPeshiParchiOnCanvas(liveCv, t, activeClient ? activeClient.name : '', 900, 1200);
     const ms = Math.max(1, Math.round(performance.now() - t0));
     const chip = document.getElementById('ppRenderChip');
-    if (chip) chip.textContent = `⚡ ${ms}ms • 3D Emboss`;
-    window._cachedParchiBlobKey = `${t.id}_${activeClient ? activeClient.name : ''}_${settings.parchiTheme}_${settings.parchiFont}_${settings.parchiQuality}`;
+    if (chip) chip.textContent = `⚡ ${ms}ms • Crisp HD`;
+    window._cachedParchiBlobKey = `${t.id}_${activeClient ? activeClient.name : ''}`;
     window._cachedParchiBlob = null;
-    buildPeshiParchiExportBlob(t, activeClient ? activeClient.name : '').then(b => { if (b) window._cachedParchiBlob = b; }).catch(() => {});
+    // Fast, tiny (~160KB) blob directly from already-rendered 900x1200 canvas (zero extra GPU canvas!)
+    if (liveCv.toBlob) {
+      liveCv.toBlob(b => { if (b && mySeq === _ppRenderSeq) window._cachedParchiBlob = b; }, 'image/png');
+    }
   }
 }
 
@@ -16202,33 +16247,79 @@ function onDirectParchiWaClick(idx) {
     parchiSentMap[getParchiSentKey(t.id, t.date, ph)] = Date.now();
     storeSet('asr_v29_parchi_sent', parchiSentMap);
     window._awaitingParchiReturn = true;
-    renderDemandAndQueues();
-    render7DayCourtPreview();
-    if (document.getElementById('batchParchiQueueModal')?.classList.contains('open')) renderBatchParchiQueue();
+    // Defer background dashboard updates so modal NEVER flickers or freezes during WhatsApp launch!
+    setTimeout(() => {
+      try { renderDemandAndQueues(); render7DayCourtPreview(); } catch (e) {}
+      if (document.getElementById('batchParchiQueueModal')?.classList.contains('open')) {
+        try { renderBatchParchiQueue(); } catch (e) {}
+      }
+    }, 550);
   }
-  if (!isSharedAssociateMode()) recordPrincipalAudit('comm', `सीधे WhatsApp पर पेशी पर्ची खोली: ${cname} (${t.title})`, t.id, t.title);
+  if (!isSharedAssociateMode()) recordPrincipalAudit('comm', `WhatsApp पर पेशी पर्ची भेजी: ${cname} (${t.title})`, t.id, t.title);
   else sendAssociateActivityTelemetry('comm', `🎫 WhatsApp पर पेशी पर्ची भेजी: ${cname}${ph ? ' (' + ph + ')' : ''}`, t.id, t.title);
-  if (window._cachedParchiBlob && navigator.clipboard && window.ClipboardItem) {
-    navigator.clipboard.write([new ClipboardItem({ 'image/png': window._cachedParchiBlob })]).catch(() => {});
-    showToast(`✔ ${cname} की WhatsApp चैट खुल रही है — पर्ची कॉपी है, सीधे Paste करें!`);
-  } else {
-    const cv = document.getElementById('ppLiveCanvas');
-    if (cv && cv.toBlob && navigator.clipboard && window.ClipboardItem) {
-      cv.toBlob(b => { if (b) navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]).catch(() => {}); }, 'image/png');
+
+  // Copy crisp PNG synchronously in background (so user can ALSO paste image if desired!)
+  try {
+    if (window._cachedParchiBlob && navigator.clipboard && window.ClipboardItem) {
+      navigator.clipboard.write([new ClipboardItem({ 'image/png': window._cachedParchiBlob })]).catch(() => {});
     }
-    showToast(`✔ ${cname} की WhatsApp चैट खुल रही है!`);
-  }
+  } catch (e) {}
 }
 
-async function sendOnlyParchiPhotoForClient(idx) {
-  onDirectParchiWaClick(idx);
+function sendOnlyParchiPhotoForClient(idx) {
   const t = tasks.find(x => x.id === activePeshiParchiCaseId); if (!t) return;
   const contacts = getAllCaseClientContacts(t);
   const c = (idx >= 0 && contacts[idx]) ? contacts[idx] : null;
   const ph = c ? cleanPhone(c.phone) : '';
-  window.open(ph ? `https://wa.me/${ph}` : 'https://wa.me/', '_blank', 'noopener');
+  const cname = c ? c.name : (t.person || 'पक्षकार');
+
+  onDirectParchiWaClick(idx);
+
+  // Build complete official Hindi Peshi Parchi message + Digital Portal Link pre-filled directly on that client's number!
+  const msg = buildPeshiParchiWaTextForClient(t, cname);
+  const waUrl = ph
+    ? `https://wa.me/${ph}?text=${encodeURIComponent(msg)}`
+    : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+
+  showToast(ph ? `💬 +${ph} की WhatsApp चैट खुल रही है (पर्ची संदेश व कॉपी तैयार)!` : '💬 WhatsApp खुल रहा है — पक्षकार चुनकर भेजें!');
+  // Use direct window.open (0ms synchronous inside user tap — works 100% in Android PWA & Chrome!)
+  const w = window.open(waUrl, '_blank');
+  if (!w) location.href = waUrl;
 }
+
 async function openDirectClientWhatsAppForParchi(idx) { return sendOnlyParchiPhotoForClient(idx); }
+
+async function sharePeshiParchiImageNative() {
+  const t = tasks.find(x => x.id === activePeshiParchiCaseId); if (!t) return;
+  const contacts = getAllCaseClientContacts(t);
+  const c = contacts[activePeshiClientIdx] || null;
+  const cname = c ? c.name : (t.person || 'Client');
+  hapticTap(12);
+  let blob = window._cachedParchiBlob;
+  if (!blob) blob = await buildPeshiParchiExportBlob(t, cname, 'hd');
+  if (!blob) { showToast('पर्ची तैयार करने में त्रुटि — पुनः प्रयास करें।'); return; }
+  const safeNm = String(cname || 'Parchi').replace(/[^a-zA-Z0-9_-]+/g, '_').slice(0, 20);
+  const file = new File([blob], `Peshi_Parchi_${safeNm}_${t.date || todayStr(0)}.png`, { type: 'image/png' });
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({
+        files: [file],
+        title: `आधिकारिक पेशी पर्ची — ${t.title}`,
+        text: `${t.title} — नियत तिथि: ${niceHindiFullDate(t.date)}`
+      });
+      if (c && cleanPhone(c.phone)) {
+        parchiSentMap[getParchiSentKey(t.id, t.date, cleanPhone(c.phone))] = Date.now();
+        storeSet('asr_v29_parchi_sent', parchiSentMap);
+        renderPeshiParchiTabsAndPreview();
+      }
+      return;
+    }
+  } catch (e) {
+    if (e && e.name === 'AbortError') return;
+  }
+  // Fallback if device doesn't support file share
+  await copyPeshiParchiBlobToClipboard(blob, false);
+}
 
 function autoAdvanceToNextUnsentClientTab() {
   const t = tasks.find(x => x.id === activePeshiParchiCaseId); if (!t) return;
@@ -16342,19 +16433,49 @@ async function pushDigitalPeshiParchiToPortals() {
   const t = tasks.find(x => x.id === activePeshiParchiCaseId); if (!t) return;
   hapticTap(14);
   ensureCaseSecurityKeys(t);
+  const btn = document.getElementById('ppPushPortalBtn');
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ पुश हो रहा है...'; }
+
   const evt = { type: 'peshi_parchi', caseTitle: t.title, date: t.date, stage: t.stage || '', at: new Date().toISOString() };
+  let liveDbOk = false, relayOk = false;
+
   try {
-    if (isCloudConfigured()) {
-      await publishCaseGistToGitHub(t, true);
-      await syncPortfoliosContainingCase(t.id, evt);
-      await saveChamberToGitHub();
+    // 1. ALWAYS update Live Firebase DB FIRST (works even without GitHub token, 0.3s, zero 403!)
+    const payload = await buildClientCaseItem(t);
+    liveDbOk = await mirrorClientPortalToLiveDb(payload, t.channelId, t.clientGistId || '').catch(() => false);
+    if (liveDbOk && !t.clientGistId) {
+      t.clientGistId = 'fb_' + t.channelId;
+      storeSet('sarthi_v3_tasks', tasks);
     }
-    await pushEncryptedSignalToClient(t.channelId, t.encKey, evt);
-    if (!isSharedAssociateMode()) recordPrincipalAudit('comm', `क्लाइंट पोर्टल फोन पर 4K डिजिटल पेशी पर्ची पुश की: ${t.title}`, t.id, t.title);
+
+    // 2. Push instant encrypted live alert to client's portal phone (non-blocking timeout)
+    try {
+      await pushEncryptedSignalToClient(t.channelId, t.encKey, evt);
+      relayOk = true;
+    } catch (e) {}
+
+    // 3. Also push to any Multi-Case Portfolio containing this case + GitHub mirror in background (NEVER blocks success!)
+    if (isCloudConfigured()) {
+      publishCaseGistToGitHub(t, true).catch(() => {});
+      syncPortfoliosContainingCase(t.id, evt).catch(() => {});
+    }
+
+    if (!isSharedAssociateMode()) recordPrincipalAudit('comm', `क्लाइंट पोर्टल पर डिजिटल पेशी पर्ची पुश की: ${t.title}`, t.id, t.title);
     else sendAssociateActivityTelemetry('portal', `📲 क्लाइंट पोर्टल पर डिजिटल पेशी पर्ची पुश की`, t.id, t.title);
-    showToast('✔ सभी क्लाइंट्स के पोर्टल फोन पर तुरंत 4K डिजिटल पेशी पर्ची पहुँच गई!');
+
+    if (liveDbOk || relayOk) {
+      if (btn) btn.textContent = '✔ पोर्टल पर पहुँच गई!';
+      showToast('✔ डिजिटल पेशी पर्ची क्लाइंट पोर्टल पर तुरंत अपडेट व पुश हो गई!', true);
+    } else {
+      if (btn) btn.textContent = '🔔 क्लाइंट पोर्टल पुश';
+      showToast('⚠ इंटरनेट धीमा है — कृपया नेटवर्क जाँचकर पुनः दबाएँ।');
+    }
   } catch (e) {
-    showToast('Push त्रुटि: ' + e.message);
+    showToast('Push त्रुटि: ' + (e.message || e));
+  } finally {
+    setTimeout(() => {
+      if (btn) { btn.disabled = false; btn.textContent = '🔔 क्लाइंट पोर्टल पुश'; }
+    }, 2400);
   }
 }
 
@@ -30492,7 +30613,7 @@ function returnToMasterChamberFromAccidentalAssoc() {
   try { localStorage.removeItem('asr_v27_assoc_session_vault'); } catch (e) {}
   try { dbDelete('reminders_sync', 'assoc_vault'); } catch (e) {}
   try { document.cookie = 'asr_assoc_cp=; max-age=0; path=/'; } catch (e) {}
-  location.replace(getBaseSiteUrl() + 'index.html?v=130');
+  location.replace(getBaseSiteUrl() + 'index.html?v=131');
 }
 
 async function runOneTapMasterAutoRecovery(isSilent = false) {

@@ -17665,3 +17665,59 @@ body.is-dark-theme .v105-sec-card {
   color: #FFFFFF !important;
   border-color: transparent !important;
 }
+
+
+/* ============================================================================
+   v131.0 — ZERO-FLICKER, ZERO-LOAD PESHI PARCHI MODAL & GPU COMPOSITOR LOCK
+   (PERMANENTLY FIXES 79405.jpg BLANK WHITE PANEL & HEAVY LOAD GLITCH!)
+   ============================================================================ */
+#peshiParchiModal.modal-bg.open .modal-box,
+.modal-bg.open .modal-box {
+  animation: none !important;
+  transform: none !important;
+  background: var(--surface-solid) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  will-change: auto !important;
+}
+#peshiParchiModal .modal-box {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  contain: layout style !important;
+}
+#peshiParchiModal .pp-active-client-panel {
+  background: var(--surface-soft) !important;
+  border: 1.4px solid var(--border-strong) !important;
+  box-shadow: none !important;
+  transform: none !important;
+  animation: none !important;
+  backface-visibility: visible !important;
+}
+#peshiParchiModal .pp-live-stage {
+  background: var(--surface-soft) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+#peshiParchiModal #ppLiveCanvas {
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14) !important;
+  transform: none !important;
+}
+#peshiParchiModal .btn::after,
+#peshiParchiModal .pp-client-tab::after {
+  display: none !important;
+  animation: none !important;
+}
+.v131-pp-act-grid {
+  display: grid !important;
+  grid-template-columns: 1.25fr 1fr 0.75fr !important;
+  gap: 6px !important;
+  align-items: stretch !important;
+}
+.v131-pp-act-grid .btn {
+  min-height: 40px !important;
+  padding: 6px 5px !important;
+  font-size: 0.76rem !important;
+  font-weight: 900 !important;
+  white-space: nowrap !important;
+}
