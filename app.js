@@ -1891,7 +1891,7 @@ function confirmExitApp() {
 }
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 125;
+const RUNNING_APP_VERSION = 126;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -2069,6 +2069,8 @@ function copyMandatoryGateLink() {
 
 function updateAssocInstallUi() {
   const installed = isRunningStandalonePWA();
+  const isKnownInst = (typeof isKnownInstalledOnThisDevice === 'function') && isKnownInstalledOnThisDevice();
+  document.body.classList.toggle('asr-pwa-installed', Boolean(installed || isKnownInst));
   const inWv = isInAppWebView();
   const locked = enforceAssociateMandatoryInstallGate();
   const hBtn = document.getElementById('headerInstallBtn');
@@ -3472,7 +3474,7 @@ async function rebuildClientShareLink() {
     const selIds = getSelectedPortfolioCaseIds(t);
     if (pf && pf.gistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=125&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      url = `${base}client.html?v=126&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portal (${selIds.length} मुकदमे एक जगह):</b> क्लाइंट को एक ही लिंक में अपने सभी <b>${selIds.length} चुने हुए मुकदमे</b> (तारीख, धारा, थाना, अपराध सं. व फीस सहित) लाइव दिखेंगे।</div>`;
     } else {
       const items = [];
@@ -3489,7 +3491,7 @@ async function rebuildClientShareLink() {
     const pCnt = getCasePartiesList(t).length;
     if (t.clientGistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=125&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      url = `${base}client.html?v=126&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>` + _multiHintHtml;
     } else {
       const payload = await buildClientCaseItem(t);
@@ -3655,7 +3657,7 @@ function renderPortfolioManagerList() {
     const validCases = pf.caseIds.map(id => tasks.find(x => x.id === Number(id))).filter(Boolean);
     if (!validCases.length) return '';
     const firstId = validCases[0].id;
-    const liveUrl = pf.gistId ? `${base}client.html?v=125&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
+    const liveUrl = pf.gistId ? `${base}client.html?v=126&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
     return `<div class="item-card today" style="padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
         <b>${escapeHtml(pf.label || validCases[0].person || validCases[0].title)}</b>
@@ -7030,7 +7032,7 @@ function buildCompactCaseTableHtml(items, opts = {}) {
 
     const conv = t.section ? convertLegalSectionsSerial(t.section, false) : null;
     const secInline = t.section
-      ? `<span class="tbl-inline-sec">u/s ${highlightMatchHtml(t.section, q)}</span>${conv ? ` <span class="tbl-inline-conv">⇄ ${escapeHtml(conv.compactBadge)}</span>` : ''}`
+      ? `${renderCompoundableAnnotatedSectionsHtml(t.section, t.id, q)}${conv ? ` <span class="tbl-inline-conv">⇄ ${escapeHtml(conv.compactBadge)}</span>` : ''}`
       : '';
     const metaParts = [
       t.caseNo ? `<span class="v103-cno">वाद ${highlightMatchHtml(t.caseNo, q)}</span>` : (t.crimeNo ? `<span class="v103-cno">Cr. ${highlightMatchHtml(t.crimeNo, q)}</span>` : ''),
@@ -7061,7 +7063,7 @@ function buildCompactCaseTableHtml(items, opts = {}) {
   }).join('');
 
   return `<div class="case-tbl-wrap"><table class="case-compact-table v123-full-tbl">
-    <thead><tr><th>मुकदमा सूची • स्थिति पट्टी व एक-पंक्ति केस नाम (विवरण हेतु टैप करें)</th></tr></thead>
+    <thead><tr><th><div class="v126-tbl-hdr-flex"><span>मुकदमा सूची (विवरण हेतु टैप करें)</span><span class="v126-mini-leg" onclick="event.stopPropagation(); openCompoundableCheckerModal(null)" title="समझौता योग्य धारा संकेत"><span class="l1">•</span>बिना अनुमति <span class="l2">••</span>अनुमति <span class="nc">⎯</span>528</span></div></th></tr></thead>
     <tbody>${rowsHtml}</tbody>
   </table></div>`;
 }
@@ -7152,6 +7154,7 @@ function buildCaseCompleteDrawerHtml(t, idPrefix = 'd', viewKind = 'table') {
 
   const normHist = (t.type === 'court') ? getCaseNormalizedDateHistory(t) : { previousEntry: null, pastEntries: [], allEntries: [] };
   const prevHistoryCardHtml = (t.type === 'court') ? buildInstantCasePrevHistoryCardHtml(t, idPrefix, normHist) : '';
+  const transferHistoryStripHtml = (t.type === 'court') ? buildCourtTransferHistoryStripHtml(t) : '';
 
   // 3. Organized 3-Section Action Groups (ZERO Duplicates, Crystal Clear Labels!)
   const sec1Primary = [];
@@ -7169,6 +7172,12 @@ function buildCaseCompleteDrawerHtml(t, idPrefix = 'd', viewKind = 'table') {
   }
   if (hasPerm('act_edit_case')) {
     sec1Primary.push(`<button type="button" class="btn btn-soft btn-sm" onclick="openEditTaskModal(${t.id})">✏️ एडिट करें</button>`);
+  }
+  if (t.type === 'court' && !isDisp && hasPerm('act_edit_case')) {
+    sec1Primary.push(`<button type="button" class="btn btn-outline btn-sm" onclick="openCourtTransferModal(${t.id})">🏛 कोर्ट ट्रांसफर</button>`);
+  }
+  if (t.type === 'court' && t.section) {
+    sec1Primary.push(`<button type="button" class="btn btn-soft btn-sm" onclick="openCompoundableCheckerModal(${t.id})">🤝 समझौता जाँच</button>`);
   }
 
   const sec2DraftPortal = [];
@@ -7249,6 +7258,7 @@ function buildCaseCompleteDrawerHtml(t, idPrefix = 'd', viewKind = 'table') {
       ${secConvDrawerHtml}
       ${statusPills.length ? `<div class="cw-status-grid">${statusPills.join('')}${buildCasePromiseBadgeHtml(t.id)}</div>` : buildCasePromiseBadgeHtml(t.id)}
       ${dispStripHtml}${ordSumHtml}${oppStripHtml}${holBadge}
+      ${transferHistoryStripHtml}
       ${prevHistoryCardHtml}
       ${sec1Primary.length ? `<div class="cw-act-sec"><div class="cw-act-sec-title">⚡ मुख्य कार्य</div><div class="cw-act-grid">${sec1Primary.join('')}</div></div>` : ''}
       ${sec2DraftPortal.length ? `<div class="cw-act-sec"><div class="cw-act-sec-title">📜 कोर्ट ड्राफ्ट व क्लाइंट</div><div class="cw-act-grid">${sec2DraftPortal.join('')}</div></div>` : ''}
@@ -7274,7 +7284,7 @@ function buildInternationalCaseRowHtml(t, opts = {}) {
 
   const _secConvRow = t.section ? convertLegalSectionsSerial(t.section, false) : null;
   const secInline = t.section
-    ? `<span class="tbl-inline-sec">u/s ${highlightMatchHtml(t.section, q)}</span>${_secConvRow ? ` <span class="tbl-inline-conv">⇄ ${escapeHtml(_secConvRow.compactBadge)}</span>` : ''}`
+    ? `${renderCompoundableAnnotatedSectionsHtml(t.section, t.id, q)}${_secConvRow ? ` <span class="tbl-inline-conv">⇄ ${escapeHtml(_secConvRow.compactBadge)}</span>` : ''}`
     : '';
   const dispTag = (t.status === 'disposed' || t.disposed) ? `<span class="disposal-pill">⚖️ ${escapeHtml((t.disposalType || 'Disposed').split('(')[0].trim())}</span>` : '';
   const unreadDot = (Number(t.unreadClientMsgs || 0) > 0 && hasPerm('view_messages')) ? `<span class="unread-dot-badge" style="margin-left:3px;">${t.unreadClientMsgs}</span>` : '';
@@ -12497,11 +12507,11 @@ function buildAssociateFilteredPayload(assoc) {
       if (!p.view_files_notes) { delete clone.witnesses; clone.voiceNoteCount = 0; }
       if (p.act_share_portal && t.type === 'court') {
         if (t.clientGistId && t.channelId && t.encKey) {
-          clone.clientShareUrl = `${base}client.html?v=125&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+          clone.clientShareUrl = `${base}client.html?v=126&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
         }
         if (p.act_manage_portfolio && t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
           const pf = clientPortfolios[t.portfolioKey];
-          clone.portfolioShareUrl = `${base}client.html?v=125&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+          clone.portfolioShareUrl = `${base}client.html?v=126&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
         }
       }
       if (!p.view_messages && !p.act_send_notice && !p.act_share_portal) {
@@ -15917,10 +15927,10 @@ function getLivePortalLinkForCase(t, autoOpenParchi = false) {
   const pFlag = autoOpenParchi ? '&parchi=1' : '';
   if (t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
     const pf = clientPortfolios[t.portfolioKey];
-    return `${base}client.html?v=125&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
+    return `${base}client.html?v=126&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
   }
   if (t.clientGistId && t.channelId && t.encKey) {
-    return `${base}client.html?v=125&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
+    return `${base}client.html?v=126&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
   }
   if (t.clientShareUrl) return t.clientShareUrl;
   return '';
@@ -24165,11 +24175,23 @@ ${suitNo}
 }
 
 // ==================== 28D. STUDIO 2: 65B IEA & 63(4) BSA CERTIFICATE + REAL WEBCRYPTO SHA-256 GENERATOR ====================
-function openElecEvidenceModal() {
+function openElecEvidenceModal(defaultTab = 'cert') {
   if (!requirePerm('mod_65b_63')) return;
   hapticTap(10);
   onElecEvidenceModeChange();
+  switchElecEvidenceTab(defaultTab === 'cross' ? 'cross' : 'cert', true);
   openModal('elecEvidenceModal');
+}
+function switchElecEvidenceTab(tabKey, silent = false) {
+  if (!silent) hapticTap(7);
+  const isCross = (tabKey === 'cross');
+  document.getElementById('eeModeCertBtn')?.classList.toggle('active', !isCross);
+  document.getElementById('eeModeCrossBtn')?.classList.toggle('active', isCross);
+  const p1 = document.getElementById('eeCertTabPane');
+  const p2 = document.getElementById('eeCrossTabPane');
+  if (p1) p1.style.display = isCross ? 'none' : 'block';
+  if (p2) p2.style.display = isCross ? 'block' : 'none';
+  if (isCross) renderEsakshyaCrossChecklist();
 }
 
 function setElecEvidenceLang(langKey) {
@@ -26002,15 +26024,21 @@ function switchCivilStudioMode(mode) {
 
 function switchRevenueStudioMode(mode) {
   hapticTap(7);
-  const isWs = mode === 'ws';
-  document.getElementById('rsModePlaintBtn')?.classList.toggle('active', !isWs);
-  document.getElementById('rsModeWsBtn')?.classList.toggle('active', isWs);
-  const p1 = document.getElementById('rsPlaintModePane'), p2 = document.getElementById('rsWsModePane');
-  if (p1) p1.style.display = isWs ? 'none' : 'block';
-  if (p2) p2.style.display = isWs ? 'block' : 'none';
-  if (isWs) {
+  const m = ['plaint', 'ws', 'lim'].includes(mode) ? mode : 'plaint';
+  document.getElementById('rsModePlaintBtn')?.classList.toggle('active', m === 'plaint');
+  document.getElementById('rsModeWsBtn')?.classList.toggle('active', m === 'ws');
+  document.getElementById('rsModeLimBtn')?.classList.toggle('active', m === 'lim');
+  const p1 = document.getElementById('rsPlaintModePane');
+  const p2 = document.getElementById('rsWsModePane');
+  const p3 = document.getElementById('rsLimModePane');
+  if (p1) p1.style.display = m === 'plaint' ? 'block' : 'none';
+  if (p2) p2.style.display = m === 'ws' ? 'block' : 'none';
+  if (p3) p3.style.display = m === 'lim' ? 'block' : 'none';
+  if (m === 'ws') {
     const nd = document.getElementById('rsWsNextDate'); if (nd && !nd.value) nd.value = getNext7WorkingDays(todayStr(0), false)[0].iso;
     buildRevenueWsOrObjText();
+  } else if (m === 'lim') {
+    renderUprcCivilLimitationChart();
   } else {
     const sd = document.getElementById('rsSaveDate'); if (sd && !sd.value) sd.value = todayStr(0);
   }
@@ -30091,7 +30119,7 @@ function returnToMasterChamberFromAccidentalAssoc() {
   try { localStorage.removeItem('asr_v27_assoc_session_vault'); } catch (e) {}
   try { dbDelete('reminders_sync', 'assoc_vault'); } catch (e) {}
   try { document.cookie = 'asr_assoc_cp=; max-age=0; path=/'; } catch (e) {}
-  location.replace(getBaseSiteUrl() + 'index.html?v=125');
+  location.replace(getBaseSiteUrl() + 'index.html?v=126');
 }
 
 async function runOneTapMasterAutoRecovery(isSilent = false) {
@@ -32434,4 +32462,608 @@ function triggerInstantDirectDownload() {
 function copyAppLinkForChromeInstall() {
   try { navigator.clipboard.writeText(location.href); } catch (e) {}
   showToast('✔ ऐप लिंक कॉपी हो गया — इसे Google Chrome में खोलें और 1-टैप में इंस्टॉल करें!', true);
+}
+
+// ============================================================================
+// 53. v126.0 FEATURE #20 — UPRC 2006 & CIVIL LIMITATION READY CHART (OFFLINE)
+// ============================================================================
+const UPRC_CIVIL_LIMITATION_DB = [
+  { cat: 'uprc', sec: 'धारा 24 UPRC (नियम 22)', title: 'मेड़बंदी / सीमा विवाद (Boundary Dispute)', court: 'उपजिलाधिकारी (SDM)', period: 'मूल वाद: कोई सीमा नहीं • निस्तारण: 3 माह', appeal: 'प्रथम अपील धारा 24(4): आयुक्त (Commissioner) — 30 दिन' },
+  { cat: 'uprc', sec: 'धारा 34 / 35 UPRC', title: 'दाखिल-खारिज / नामान्तरण (Mutation)', court: 'तहसीलदार', period: 'रिपोर्ट: बैनामा/विरासत के 3 माह भीतर', appeal: 'अपील धारा 35(2): उपजिलाधिकारी (SDM) — 30 दिन' },
+  { cat: 'uprc', sec: 'धारा 38 UPRC', title: 'खतौनी / नक्शा / खसरा दुरुस्ती (Record Correction)', court: 'कलेक्टर (नक्शा) / SDM (खतौनी)', period: 'कोई निश्चित सीमा नहीं', appeal: 'अपील धारा 38(4): आयुक्त (Commissioner) — 30 दिन' },
+  { cat: 'uprc', sec: 'धारा 67 UPRC (नियम 67)', title: 'ग्राम सभा भूमि से बेदखली व क्षतिपूर्ति', court: 'सहायक कलेक्टर / तहसीलदार', period: 'प्रक्रिया: नोटिस RC प्रपत्र 20 पर 90 दिन में निस्तारण', appeal: 'अपील धारा 67(5): कलेक्टर (Collector) — 30 दिन' },
+  { cat: 'uprc', sec: 'धारा 67-क UPRC', title: 'आबादी / आवास स्थल का बंदोबस्त', court: 'उपजिलाधिकारी (SDM)', period: '29 नवम्बर 2012 से पूर्व निर्मित आवास', appeal: 'निगरानी धारा 210: आयुक्त / राजस्व परिषद — 60 दिन' },
+  { cat: 'uprc', sec: 'धारा 80 UPRC', title: 'कृषि से अकृषिक भूमि घोषणा (Non-Agricultural)', court: 'उपजिलाधिकारी (SDM)', period: 'आवेदन पर 45 कार्यदिवस में निस्तारण', appeal: 'निगरानी धारा 210: आयुक्त / राजस्व परिषद — 60 दिन' },
+  { cat: 'uprc', sec: 'धारा 116 UPRC (नियम 109)', title: 'बंटवारा / सह-खातेदारों का विभाजन (कुर्रा फाट)', court: 'उपजिलाधिकारी (SDM)', period: 'मूल वाद: कोई सीमा नहीं • लक्ष्य: 6 माह', appeal: 'प्रथम अपील धारा 207 (आयुक्त): 30 दिन • द्वितीय धारा 208 (परिषद): 90 दिन' },
+  { cat: 'uprc', sec: 'धारा 134 UPRC', title: 'अनधिकृत कब्जेदार की बेदखली (संक्रमणीय भूमिधर)', court: 'उपजिलाधिकारी (SDM)', period: 'मूल वाद: कोई सीमा नहीं (Schedule III)', appeal: 'प्रथम अपील धारा 207: आयुक्त — 30 दिन' },
+  { cat: 'uprc', sec: 'धारा 144 / 145 UPRC', title: 'भूमिधरी अधिकार घोषणात्मक वाद (Declaratory Suit)', court: 'उपजिलाधिकारी (SDM)', period: 'मूल वाद: कोई सीमा नहीं (उ.प्र. शासन व ग्राम सभा पक्षकार अनिवार्य)', appeal: 'प्रथम अपील धारा 207: 30 दिन • द्वितीय धारा 208: 90 दिन' },
+  { cat: 'uprc', sec: 'धारा 128 UPRC (पूर्व 198)', title: 'आवंटन / पट्टा निरस्तीकरण (Lease Cancellation)', court: 'कलेक्टर (Collector)', period: 'पट्टा आवंटन की तिथि से 5 वर्ष के भीतर', appeal: 'निगरानी धारा 210: राजस्व परिषद / आयुक्त — 60 दिन' },
+  { cat: 'uprc', sec: 'धारा 207 UPRC', title: 'प्रथम अपील (डिक्री / अंतिम आदेश के विरुद्ध)', court: 'आयुक्त (Commissioner) / कलेक्टर', period: 'आदेश / डिक्री की तिथि से 30 दिन', appeal: 'द्वितीय अपील धारा 208 (सारवान विधि प्रश्न पर): 90 दिन' },
+  { cat: 'uprc', sec: 'धारा 208 UPRC', title: 'द्वितीय अपील (Second Appeal — सारवान विधि प्रश्न)', court: 'राजस्व परिषद (Board of Revenue)', period: 'प्रथम अपीलीय डिक्री से 90 दिन', appeal: 'रिट याचिका (Art. 226/227): इलाहाबाद हाईकोर्ट' },
+  { cat: 'uprc', sec: 'धारा 209(h) / नियम 183', title: 'एकपक्षीय आदेश अपास्त / पुनर्स्थापना (Restoration)', court: 'वही राजस्व न्यायालय', period: 'आदेश की तिथि (या समन न मिलने पर जानकारी) से 30 दिन', appeal: 'अस्वीकृति पर अपील/निगरानी — 30 / 60 दिन' },
+  { cat: 'uprc', sec: 'धारा 210 UPRC', title: 'निगरानी (Revision — जहाँ अपील न हो)', court: 'राजस्व परिषद / आयुक्त', period: 'आदेश की तिथि से 60 दिन', appeal: 'रिट याचिका: इलाहाबाद हाईकोर्ट' },
+  { cat: 'uprc', sec: 'धारा 211 UPRC', title: 'पुनर्विलोकन (Review — केवल राजस्व परिषद)', court: 'राजस्व परिषद (Board of Revenue)', period: 'आदेश की तिथि से 30 दिन', appeal: 'रिट याचिका: इलाहाबाद हाईकोर्ट' },
+  { cat: 'civil', sec: 'Art. 116(b) Limitation Act', title: 'प्रथम दीवानी अपील (ज़िला न्यायाधीश के समक्ष)', court: 'ज़िला न्यायाधीश (District Judge)', period: 'डिक्री / आदेश की तिथि से 30 दिन', appeal: 'Sec. 96 CPC / Order 41 CPC (नकल समय घटेगा)' },
+  { cat: 'civil', sec: 'Art. 116(a) Limitation Act', title: 'प्रथम / द्वितीय दीवानी अपील (उच्च न्यायालय)', court: 'इलाहाबाद उच्च न्यायालय (High Court)', period: 'डिक्री / आदेश की तिथि से 90 दिन', appeal: 'Sec. 96 / Sec. 100 CPC' },
+  { cat: 'civil', sec: 'Art. 131 Limitation Act', title: 'दीवानी निगरानी (Civil Revision u/s 115 CPC)', court: 'ज़िला न्यायाधीश / उच्च न्यायालय', period: 'आदेश की तिथि से 90 दिन', appeal: 'अधिकारिता त्रुटि पर (UP Amendment Sec. 115)' },
+  { cat: 'civil', sec: 'Art. 124 Limitation Act', title: 'पुनर्विलोकन (Review u/O 47 Rule 1 CPC)', court: 'वही दीवानी न्यायालय (SC को छोड़कर)', period: 'डिक्री / आदेश की तिथि से 30 दिन', appeal: 'अभिलेख पर स्पष्ट त्रुटि (Error Apparent)' },
+  { cat: 'civil', sec: 'Art. 123 Limitation Act', title: 'एकपक्षीय डिक्री अपास्त (Order 9 Rule 13 CPC)', court: 'वही दीवानी न्यायालय', period: 'डिक्री से 30 दिन (समन न मिलने पर जानकारी से 30 दिन)', appeal: 'Misc. Appeal u/O 43 Rule 1(d): 30 दिन' },
+  { cat: 'civil', sec: 'Art. 122 Limitation Act', title: 'ख़ारिज वाद पुनर्स्थापना (Order 9 Rule 9 CPC)', court: 'वही दीवानी न्यायालय', period: 'ख़ारिजी आदेश की तिथि से 30 दिन', appeal: 'Misc. Appeal u/O 43 Rule 1(c): 30 दिन' },
+  { cat: 'civil', sec: 'Art. 120 & 121 Limitation Act', title: 'मृत पक्षकार प्रतिस्थापन (Order 22 CPC)', court: 'वही न्यायालय', period: 'मृत्यु से 90 दिन (उपशमन/Abatement अपास्त हेतु +60 दिन)', appeal: 'देरी पर धारा 5 Limitation Act प्रार्थना-पत्र' },
+  { cat: 'civil', sec: 'Art. 19–25 Limitation Act', title: 'धन वसूली / ऋण / चेक दीवानी वाद', court: 'सिविल जज (JD / SD) मूल्यानुसार', period: '3 वर्ष (ऋण / देय तिथि से)', appeal: 'प्रथम अपील: 30 / 90 दिन' },
+  { cat: 'civil', sec: 'Art. 54 Limitation Act', title: 'संविदा का विनिर्दिष्ट अनुपालन (Specific Performance)', court: 'सिविल जज (JD / SD)', period: '3 वर्ष (तय तिथि या इनकार की जानकारी से)', appeal: 'प्रथम अपील: 30 / 90 दिन' },
+  { cat: 'civil', sec: 'Art. 59 Limitation Act', title: 'बैनामा / विलेख निरस्तीकरण (Cancellation of Deed)', court: 'सिविल जज (JD / SD)', period: '3 वर्ष (तथ्य की पहली जानकारी से)', appeal: 'प्रथम अपील: 30 / 90 दिन' },
+  { cat: 'civil', sec: 'Art. 65 Limitation Act', title: 'स्वत्व आधारित अचल संपत्ति कब्ज़ा वाद', court: 'सिविल जज (JD / SD)', period: '12 वर्ष (विपक्षी का प्रतिकूल कब्ज़ा होने से)', appeal: 'प्रथम अपील: 30 / 90 दिन' },
+  { cat: 'civil', sec: 'Art. 136 Limitation Act', title: 'दीवानी डिक्री निष्पादन (Execution u/O 21 CPC)', court: 'डिक्री पारित न्यायालय', period: '12 वर्ष (स्थायी निषेधाज्ञा हेतु कोई समय-सीमा नहीं)', appeal: 'Mandatory Injunction (Art. 135): 3 वर्ष' }
+];
+
+let _uprcLimFilter = 'all';
+function setUprcLimFilter(f) {
+  _uprcLimFilter = ['all', 'uprc', 'civil'].includes(f) ? f : 'all';
+  hapticTap(6);
+  document.querySelectorAll('#rsLimFilterBar .v126-lim-fbtn').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-lf') === _uprcLimFilter);
+  });
+  renderUprcCivilLimitationChart();
+}
+
+function renderUprcCivilLimitationChart() {
+  const wrap = document.getElementById('rsLimChartTableWrap');
+  if (!wrap) return;
+  const q = (document.getElementById('rsLimSearchInput')?.value || '').trim().toLowerCase();
+  const list = UPRC_CIVIL_LIMITATION_DB.filter(row => {
+    if (_uprcLimFilter !== 'all' && row.cat !== _uprcLimFilter) return false;
+    if (!q) return true;
+    return `${row.sec} ${row.title} ${row.court} ${row.period} ${row.appeal}`.toLowerCase().includes(q);
+  });
+  if (!list.length) {
+    wrap.innerHTML = '<div class="v122-mz-empty">कोई मेल खाती धारा या समय-सीमा नहीं मिली।</div>';
+    return;
+  }
+  wrap.innerHTML = list.map(r => `
+    <div class="v126-lim-card ${r.cat}">
+      <div class="v126-lim-row1">
+        <span class="v126-lim-sec-pill ${r.cat}">${r.cat === 'uprc' ? '🌾' : '🏛'} ${escapeHtml(r.sec)}</span>
+        <span class="v126-lim-court-pill">${escapeHtml(r.court)}</span>
+      </div>
+      <div class="v126-lim-title">${escapeHtml(r.title)}</div>
+      <div class="v126-lim-meta-grid">
+        <div class="v126-lim-mcell"><span>⏳ समय-सीमा:</span> <b>${escapeHtml(r.period)}</b></div>
+        <div class="v126-lim-mcell"><span>⚖️ अपील / निगरानी:</span> <b>${escapeHtml(r.appeal)}</b></div>
+      </div>
+    </div>`).join('');
+}
+
+function copyUprcCivilLimitationChart() {
+  const lines = [
+    '=== उ.प्र. राजस्व संहिता (UPRC 2006) व दीवानी सीमा-अवधि रेडी चार्ट ===',
+    ...UPRC_CIVIL_LIMITATION_DB.map((r, i) => `${i + 1}. [${r.sec}] ${r.title} | न्यायालय: ${r.court} | सीमा: ${r.period} | अपील: ${r.appeal}`)
+  ];
+  navigator.clipboard?.writeText(lines.join('\n')).then(() => showToast('✔ संपूर्ण UPRC व दीवानी मियाद चार्ट कॉपी हो गया!', true));
+}
+
+// ============================================================================
+// 54. v126.0 FEATURE #19 — RICH E-SAKSHYA & SEC. 63 BSA CROSS-EXAM CHECKLIST
+// ============================================================================
+const ESAKSHYA_CROSS_DB = [
+  { id: 'es1', cat: 'esakshya', sev: 'fatal', title: 'ई-साक्ष्य ऐप (e-Sakshya) से मौके पर ऑडियो-वीडियो रिकॉर्डिंग न होना', law: 'Sec. 105 BNSS 2023 (अनिवार्य तलाशी व जब्ती वीडियोग्राफी)', q: 'क्या यह सही है कि आपने तलाशी व बरामदगी की कार्यवाही की ई-साक्ष्य ऐप या किसी मोबाइल से मौके पर कोई ऑडियो-वीडियो रिकॉर्डिंग नहीं की और न ही केस डायरी में इसका कोई कारण दर्ज किया?' },
+  { id: 'es2', cat: 'esakshya', sev: 'fatal', title: 'ई-साक्ष्य Session ID (SID) का फर्द बरामदगी / FIR / GD से लिंक न होना', law: 'e-Sakshya SOP + CCTNS / ICJS एकीकरण नियम', q: 'क्या फर्द बरामदगी या जनरल डायरी (GD) में ई-साक्ष्य ऐप द्वारा जनरेट हुई यूनिक Session ID (SID) का कोई उल्लेख नहीं है?' },
+  { id: 'es3', cat: 'esakshya', sev: 'fatal', title: '7 वर्ष या अधिक सज़ा वाले अपराध में फ़ोरेंसिक एक्सपर्ट टीम का मौके पर न आना', law: 'Sec. 176(3) BNSS 2023 (अनिवार्य फ़ोरेंसिक निरीक्षण व वीडियोग्राफी)', q: 'चूँकि आरोपित अपराध में 7 वर्ष या अधिक की सज़ा है, क्या यह सही है कि आपने मौके पर फ़ोरेंसिक विशेषज्ञ टीम को नहीं बुलाया और न ही उनके द्वारा साक्ष्य संग्रह की वीडियोग्राफी कराई?' },
+  { id: 'es4', cat: 'esakshya', sev: 'major', title: 'वीडियो में केवल बरामदगी के बाद का दृश्य — पूरी तलाशी प्रक्रिया गायब होना', law: 'Sec. 105 BNSS (संपूर्ण तलाशी + सूची तैयार करने की प्रक्रिया)', q: 'क्या यह सही है कि प्रस्तुत वीडियो में तलाशी शुरू होने से पहले पुलिस टीम की जामा-तलाशी और बरामदगी की वास्तविक प्रक्रिया दिखाई नहीं देती, बल्कि पहले से रखी वस्तु दिखाई गई है?' },
+  { id: 'es5', cat: 'esakshya', sev: 'major', title: 'स्वतंत्र पब्लिक गवाह (Independent Witness) का वीडियो में न दिखना', law: 'Sec. 103(4) & 105 BNSS (स्वतंत्र साक्षी अनिवार्य)', q: 'क्या वीडियो रिकॉर्डिंग में कोई भी स्वतंत्र स्थानीय नागरिक मौजूद नहीं दिखता और न ही किसी को बुलाने का कोई प्रयास वीडियो में दर्ज है?' },
+
+  { id: 't1', cat: 'time48', sev: 'fatal', title: 'तलाशी रिकॉर्ड 48 घंटे के भीतर मजिस्ट्रेट को न भेजना', law: 'Sec. 185(5) BNSS 2023 (कठोर 48-घंटे वैधानिक समय-सीमा)', q: 'क्या यह सही है कि आपने तलाशी से संबंधित अभिलेख व इलेक्ट्रॉनिक रिकॉर्ड की प्रति 48 घंटे के भीतर निकटतम मजिस्ट्रेट को प्रेषित नहीं की और इसकी कोई प्राप्ति रसीद पत्रावली पर नहीं है?' },
+  { id: 't2', cat: 'time48', sev: 'fatal', title: 'ऑडियो-वीडियो रिकॉर्डिंग "Without Delay" DM/SDM/JMFC को न भेजना', law: 'Sec. 105 BNSS (अविलंब मजिस्ट्रेट प्रेषण नियम)', q: 'बरामदगी के कितने दिन बाद वीडियो रिकॉर्डिंग माननीय मजिस्ट्रेट को भेजी गई? क्या इस अत्यधिक देरी के दौरान वीडियो के साथ छेड़छाड़ की पूर्ण संभावना थी?' },
+  { id: 't3', cat: 'time48', sev: 'major', title: 'अपलोड टाइमस्टाम्प व घटना/तलाशी समय में भारी अंतर (Delay in Upload)', law: 'e-Sakshya Cloud Sync Log & Sec. 105/185(5) BNSS', q: 'क्या यह सही है कि वीडियो घटना के कई घंटे/दिन बाद थाने पर बैठकर अपलोड किया गया, न कि मौके पर उसी समय?' },
+  { id: 't4', cat: 'time48', sev: 'major', title: 'मजिस्ट्रेट के पास प्रेषण का कोई डिलीवरी लॉग / डाक रजिस्टर प्रविष्टि न होना', law: 'Sec. 185(5) BNSS & UP Police Regulations', q: 'क्या आपके पास ऐसा कोई सरकारी रजिस्टर या मजिस्ट्रेट न्यायालय की मुहर लगी प्राप्ति है जिससे साबित हो कि रिकॉर्ड 48 घंटे के अंदर पहुँचा था?' },
+
+  { id: 'h1', cat: 'hash', sev: 'fatal', title: 'प्रमाण-पत्र में हैश वैल्यू (SHA-256 / MD5) व एल्गोरिद्म का उल्लेख न होना', law: 'Sec. 63(4) BSA 2023 + अनुसूची (Schedule Form — अनिवार्य Hash Value)', q: 'क्या धारा 63(4) BSA के साथ संलग्न प्रमाण-पत्र में इलेक्ट्रॉनिक फ़ाइल की SHA-256 या MD5 हैश वैल्यू तथा हैश एल्गोरिद्म का कोई उल्लेख नहीं है?' },
+  { id: 'h2', cat: 'hash', sev: 'fatal', title: 'मूल फ़ाइल व कोर्ट में दाखिल पेनड्राइव/सीडी की हैश वैल्यू का मिलान न होना', law: 'Sec. 63(4) BSA Schedule (Bit-for-Bit Integrity Proof)', q: 'क्या आपने मौके पर बनी मूल फ़ाइल की हैश वैल्यू और न्यायालय में दाखिल पेनड्राइव की फ़ाइल की हैश वैल्यू का कोई तुलनात्मक मिलान (Hash Verification) कराया?' },
+  { id: 'h3', cat: 'hash', sev: 'major', title: 'हैश वैल्यू किस सॉफ्टवेयर से, कब और किसने निकाली — रिकॉर्ड से गायब', law: 'Forensic Integrity & Sec. 63(4) BSA Part-B', q: 'आप यह नहीं बता सकते कि प्रमाण-पत्र में लिखी हैश वैल्यू किस सॉफ्टवेयर/टूल से, किस तारीख को और किस तकनीकी अधिकारी द्वारा निकाली गई?' },
+  { id: 'h4', cat: 'hash', sev: 'major', title: 'वीडियो/ऑडियो को WhatsApp / Bluetooth से ट्रांसफर करना (मेटाडेटा व हैश नष्ट)', law: 'Digital Forensics — Re-encoding destroys Original Hash', q: 'क्या यह सही है कि आपने वीडियो को मूल फोन से दूसरे फोन/कंप्यूटर में WhatsApp या Bluetooth द्वारा भेजा, जिससे मूल फ़ाइल कंप्रेस व परिवर्तित हो गई?' },
+  { id: 'h5', cat: 'hash', sev: 'major', title: 'वीडियो/ऑडियो में कट, जंप या लगातार रिकॉर्डिंग का टूटना (Editing Doubt)', law: 'Sec. 63 BSA + Forensic Authentication', q: 'क्या यह सही है कि प्रस्तुत वीडियो कई छोटे-छोटे टुकड़ों में है और बीच के हिस्से काट दिए गए हैं, और इसे FSL (फ़ोरेंसिक लैब) से एडिटिंग जाँच हेतु नहीं भेजा गया?' },
+
+  { id: 'c1', cat: 'cert63', sev: 'fatal', title: 'Arjun Panditrao Khotkar (2020) उल्लंघन — बिना लिखित प्रमाण-पत्र के सेकेंडरी साक्ष्य', law: 'Arjun Panditrao Khotkar v. Kailash Kushanrao Gorantyal (2020) 7 SCC 1 (3-Judge Bench)', q: 'क्या यह सही है कि मूल डिवाइस (मोबाइल/DVR/सर्वर) न्यायालय में पेश नहीं किया गया और उसके बिना वैध लिखित प्रमाण-पत्र के केवल पेनड्राइव/प्रिंटआउट दाखिल किया गया है?' },
+  { id: 'c2', cat: 'cert63', sev: 'fatal', title: 'BSA 2023 का नया अनिवार्य Part-B (Expert Certificate) संलग्न न होना', law: 'Sec. 63(4)(c) BSA 2023 + Schedule Form (Part-A + Part-B दोनों अनिवार्य)', q: 'क्या इस प्रकरण में केवल Part-A दाखिल है और धारा 63(4) BSA की अनुसूची के अनुसार तकनीकी विशेषज्ञ (Expert) द्वारा हस्ताक्षरित Part-B प्रमाण-पत्र पत्रावली पर नहीं है?' },
+  { id: 'c3', cat: 'cert63', sev: 'fatal', title: 'Part-A पर अनधिकृत व्यक्ति (जिसके पास डिवाइस का Lawful Control नहीं था) के हस्ताक्षर', law: 'Anvar P.V. v. P.K. Basheer (2014) 10 SCC 473 & Sec. 63(4) BSA', q: 'क्या यह सही है कि जिस डिवाइस/सर्वर से डेटा निकाला गया वह आपके विधिसम्मत नियंत्रण (Lawful Control) या नियमित संचालन में नहीं था, फिर भी आपने प्रमाण-पत्र पर हस्ताक्षर किए?' },
+  { id: 'c4', cat: 'cert63', sev: 'fatal', title: 'CDR / Tower Location के साथ टेलीकॉम नोडल ऑफिसर का वैध प्रमाण-पत्र न होना', law: 'Ravinder Singh @ Kaku v. State of Punjab (2022) 7 SCC 581', q: 'क्या यह सही है कि दाखिल कॉल डिटेल (CDR) पर संबंधित टेलीकॉम कंपनी के अधिकृत नोडल अधिकारी का वैध प्रमाण-पत्र व परीक्षण साक्ष्य पत्रावली पर नहीं है?' },
+  { id: 'c5', cat: 'cert63', sev: 'major', title: 'प्रमाण-पत्र बहुत देर से (ट्रायल के बीच में) दाखिल — बचाव पक्ष को पूर्वाग्रह', law: 'State of Karnataka v. T. Naseer @ Nasir (2023 SCC OnLine SC 1447)', q: 'क्या यह सही है कि आरोप-पत्र (Chargesheet) के साथ कोई प्रमाण-पत्र दाखिल नहीं किया गया था और गवाही शुरू होने के बाद कमियाँ छिपाने हेतु यह प्रमाण-पत्र तैयार किया गया?' },
+  { id: 'c6', cat: 'cert63', sev: 'major', title: 'प्रमाण-पत्र में डिवाइस का मेक, मॉडल, IMEI/सीरियल नं. व "Properly Operating" का अभाव', law: 'Sec. 63(2)(a)–(d) & 63(4) BSA 2023', q: 'क्या आपके प्रमाण-पत्र में उस मोबाइल/कंप्यूटर का IMEI नंबर, सीरियल नंबर, मॉडल तथा उस अवधि में उसके सुचारु रूप से कार्य करने का कोई विशिष्ट विवरण दर्ज नहीं है?' },
+
+  { id: 'k1', cat: 'custody', sev: 'fatal', title: 'मूल मोबाइल / DVR / हार्ड डिस्क को मौके पर सील-सर्वमोहर कर मालखाना रजिस्टर में न चढ़ाना', law: 'Chain of Custody + Sec. 57 BSA (Exp. 4–7 Proper Custody)', q: 'क्या आपने मूल मोबाइल/DVR को मौके पर सील करके मालखाना रजिस्टर (रजिस्टर नं. 19) में दाखिल किया? यदि नहीं, तो डेटा सुरक्षित रहने की क्या गारंटी है?' },
+  { id: 'k2', cat: 'custody', sev: 'major', title: 'फ़ैराडे बैग (Faraday Bag) या राइट-ब्लॉकर (Write-Blocker) का उपयोग न करना', law: 'Digital Forensic Seizure Protocol', q: 'क्या जब्त मोबाइल को नेटवर्क से काटने हेतु फ़ैराडे बैग में नहीं रखा गया और न ही डेटा कॉपी करते समय Write-Blocker का प्रयोग किया गया?' },
+  { id: 'k3', cat: 'custody', sev: 'fatal', title: 'चेन ऑफ़ कस्टडी फॉर्म गायब — मालखाना → FSL → कोर्ट के बीच के वाहक व तिथि अस्पष्ट', law: 'Chain of Custody Mandate (Sec. 57 BSA Proper Custody खंडन)', q: 'क्या पत्रावली पर कोई Chain of Custody फॉर्म संलग्न नहीं है जिससे पता चले कि जब्ती से कोर्ट में पेशी तक यह पेनड्राइव/डिवाइस किस-किस के पास और किस हालत में रहा?' },
+  { id: 'k4', cat: 'custody', sev: 'major', title: 'प्राइमरी एविडेंस (Sec. 57 BSA Exp. 4–7) का दावा — पर उचित अभिरक्षा (Proper Custody) असिद्ध', law: 'Sec. 57 BSA Explanations 4 to 7', q: 'क्या यह सही है कि जिस सर्वर या क्लाउड स्टोरेज से वीडियो पेश किया जा रहा है, उसकी नियमित लॉग-बुक व सुरक्षित अभिरक्षा (Proper Custody) का कोई प्रमाण नहीं है?' },
+
+  { id: 'm1', cat: 'meta', sev: 'major', title: 'EXIF मेटाडेटा / GPS निर्देशांक घटनास्थल से मेल नहीं खाते (या गायब हैं)', law: 'Metadata Verification & Sec. 105 BNSS', q: 'क्या वीडियो/फोटो के मेटाडेटा (GPS कोऑर्डिनेट व क्रिएशन टाइम) की जाँच आपने नहीं की और न ही मेटाडेटा रिपोर्ट पत्रावली पर दाखिल की?' },
+  { id: 'm2', cat: 'meta', sev: 'major', title: 'CCTV / DVR की घड़ी में समय अंतर (Clock Drift) का सत्यापन न होना', law: 'CCTV Forensic Accuracy', q: 'क्या आपने DVR जब्त करते समय DVR की घड़ी का भारतीय मानक समय (IST) से मिलान करके कोई अंतर (Time Offset) फर्द में दर्ज किया था?' },
+  { id: 'm3', cat: 'meta', sev: 'fatal', title: 'घटनास्थल के उपलब्ध CCTV / बेस्ट इलेक्ट्रॉनिक साक्ष्य को जानबूझकर न जुटाना', law: 'Tomaso Bruno v. State of U.P. (2015) 7 SCC 178 + Sec. 119 BSA (114(g) IEA)', q: 'क्या घटनास्थल के आस-पास लगे CCTV कैमरों की फुटेज आपने जानबूझकर एकत्र नहीं की क्योंकि उससे अभियोजन की कहानी झूठी साबित हो जाती?' },
+  { id: 'm4', cat: 'meta', sev: 'fatal', title: 'जिरह से पूर्व अभियुक्त को इलेक्ट्रॉनिक साक्ष्य की क्लोन कॉपी व ट्रांसक्रिप्ट न देना', law: 'Sec. 230 BNSS (207 CrPC) + P. Gopalkrishnan @ Dileep v. State of Kerala (2020) 9 SCC 161', q: 'क्या यह सही है कि जिरह से पूर्व अभियुक्त को इस वीडियो/ऑडियो की क्लोन प्रति व प्रमाणित ट्रांसक्रिप्ट धारा 230 BNSS के अंतर्गत उपलब्ध नहीं कराई गई?' }
+];
+
+let _esakCatFilter = 'all';
+let _esakCheckedSet = new Set();
+try {
+  const _svEs = JSON.parse(localStorage.getItem('asr_v126_esak_ticks') || '[]');
+  if (Array.isArray(_svEs)) _esakCheckedSet = new Set(_svEs);
+} catch (e) {}
+
+function setEsakshyaCrossCat(cat) {
+  _esakCatFilter = cat || 'all';
+  hapticTap(6);
+  document.querySelectorAll('#eeCrossCatRail .v126-esak-cbtn').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-ec') === _esakCatFilter);
+  });
+  renderEsakshyaCrossChecklist();
+}
+
+function toggleEsakshyaTick(id) {
+  hapticTap(7);
+  if (_esakCheckedSet.has(id)) _esakCheckedSet.delete(id);
+  else _esakCheckedSet.add(id);
+  try { localStorage.setItem('asr_v126_esak_ticks', JSON.stringify([..._esakCheckedSet])); } catch (e) {}
+  renderEsakshyaCrossChecklist();
+}
+
+function resetEsakshyaCrossTicks() {
+  hapticTap(8);
+  _esakCheckedSet.clear();
+  try { localStorage.removeItem('asr_v126_esak_ticks'); } catch (e) {}
+  renderEsakshyaCrossChecklist();
+  showToast('चेकलिस्ट रीसेट हो गई।');
+}
+
+function renderEsakshyaCrossChecklist() {
+  const box = document.getElementById('eeCrossChecklistContainer');
+  if (!box) return;
+  const total = ESAKSHYA_CROSS_DB.length;
+  const tickedCount = _esakCheckedSet.size;
+  const fatalCount = ESAKSHYA_CROSS_DB.filter(x => _esakCheckedSet.has(x.id) && x.sev === 'fatal').length;
+
+  const sp = document.getElementById('eeCrossScorePill');
+  if (sp) sp.textContent = `${tickedCount} / ${total} कमियाँ`;
+  const mf = document.getElementById('eeCrossMeterFill');
+  if (mf) mf.style.width = `${Math.min(100, Math.round((tickedCount / total) * 100))}%`;
+  const vl = document.getElementById('eeCrossVerdictLine');
+  if (vl) {
+    if (tickedCount === 0) vl.textContent = 'पत्रावली में जो-जो तकनीकी व कानूनी कमियाँ दिखें उन पर टिक लगाएँ — सटीक जिरह प्रश्न व सुप्रीम कोर्ट नज़ीर तैयार हो जाएगी।';
+    else if (fatalCount >= 3) vl.innerHTML = `<b style="color:var(--danger);">🔥 घातक कमियाँ (${fatalCount} Fatal + ${tickedCount - fatalCount} Major):</b> इलेक्ट्रॉनिक साक्ष्य धारा 63 BSA / Arjun Panditrao (2020) के तहत <b>अग्राह्य (Inadmissible)</b> होने का प्रबल आधार!`;
+    else vl.innerHTML = `<b style="color:var(--primary);">⚔️ ${tickedCount} कमियाँ चिन्हित (${fatalCount} घातक):</b> नीचे दिए गए सटीक प्रश्नों से गवाह की जिरह करें या शीट कॉपी/प्रिंट करें।`;
+  }
+
+  const shown = ESAKSHYA_CROSS_DB.filter(x => _esakCatFilter === 'all' || x.cat === _esakCatFilter);
+  box.innerHTML = shown.map((item, idx) => {
+    const isChk = _esakCheckedSet.has(item.id);
+    return `<div class="v126-esak-item ${isChk ? 'checked' : ''} ${item.sev}" onclick="toggleEsakshyaTick('${item.id}')">
+      <div class="v126-esak-chkbox">${isChk ? '✔' : ''}</div>
+      <div class="v126-esak-body">
+        <div class="v126-esak-title-row">
+          <span class="v126-esak-title">${idx + 1}. ${escapeHtml(item.title)}</span>
+          <span class="v126-esak-sev ${item.sev}">${item.sev === 'fatal' ? '🔴 घातक' : '🟠 प्रमुख'}</span>
+        </div>
+        <div class="v126-esak-law">⚖️ ${escapeHtml(item.law)}</div>
+        <div class="v126-esak-q"><b>❓ जिरह प्रश्न:</b> "${escapeHtml(item.q)}"</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function buildEsakshyaCrossExportText() {
+  const picked = ESAKSHYA_CROSS_DB.filter(x => _esakCheckedSet.has(x.id));
+  const useList = picked.length ? picked : ESAKSHYA_CROSS_DB;
+  const hdr = picked.length
+    ? `⚔️ ई-साक्ष्य व धारा 63 BSA जिरह शीट (${picked.length} चिन्हित कमियाँ)`
+    : `⚔️ संपूर्ण ई-साक्ष्य व धारा 63 BSA जिरह चेकलिस्ट (${useList.length} बिंदु)`;
+  const body = useList.map((x, i) =>
+    `${i + 1}. [${x.sev === 'fatal' ? 'घातक कमी' : 'प्रमुख कमी'}] ${x.title}\n   • कानून/नज़ीर: ${x.law}\n   • जिरह प्रश्न: "${x.q}"`
+  ).join('\n\n');
+  return `${hdr}\n— ${typeof getActiveFirmHi === 'function' ? getActiveFirmHi() : 'राजवर्धन एंड एसोसिएट्स'}\n${'='.repeat(48)}\n\n${body}`;
+}
+
+function copyEsakshyaCrossSheet() {
+  const txt = buildEsakshyaCrossExportText();
+  navigator.clipboard?.writeText(txt).then(() => showToast('✔ ई-साक्ष्य व 63 BSA जिरह शीट कॉपी हो गई!', true));
+}
+
+function printEsakshyaCrossSheet() {
+  const txt = buildEsakshyaCrossExportText();
+  const w = window.open('', '_blank');
+  if (!w) { copyEsakshyaCrossSheet(); return; }
+  w.document.write(`<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><title>ई-साक्ष्य व 63 BSA जिरह शीट</title><style>body{font-family:'Noto Sans Devanagari',sans-serif;padding:24px;line-height:1.6;color:#111;}pre{white-space:pre-wrap;font-family:inherit;font-size:13.5px;}</style></head><body><pre>${escapeHtml(txt)}</pre><script>setTimeout(()=>window.print(),250);</script></body></html>`);
+  w.document.close();
+}
+
+// ============================================================================
+// 55. v126.0 FEATURE #12 — COURT TRANSFER HISTORY ENGINE
+// ============================================================================
+let _activeTransferCaseId = null;
+
+function openCourtTransferModal(caseId) {
+  if (!requirePerm('act_edit_case')) return;
+  const t = tasks.find(x => x && Number(x.id) === Number(caseId));
+  if (!t) return;
+  hapticTap(10);
+  _activeTransferCaseId = t.id;
+  const sub = document.getElementById('ctModalCaseTitle');
+  if (sub) sub.textContent = t.title || 'मुकदमा';
+  const oldBox = document.getElementById('ctOldCourtBox');
+  if (oldBox) oldBox.innerHTML = `<b>🏛 ${escapeHtml(t.court || 'कोर्ट दर्ज नहीं')}</b>${t.caseNo ? ` • वाद सं. ${escapeHtml(t.caseNo)}` : ''}`;
+  populateSingleCourtSelect('ctNewCourtSelect', '');
+  setValSafe('ctDateInput', todayStr(0));
+  setValSafe('ctNewCaseNoInput', '');
+  setValSafe('ctReasonInput', '');
+  const histBox = document.getElementById('ctPastHistoryBox');
+  if (histBox) histBox.innerHTML = buildCourtTransferHistoryStripHtml(t, true);
+  openModal('courtTransferModal');
+}
+
+function saveCourtTransferFromModal() {
+  if (!requirePerm('act_edit_case')) return;
+  const t = tasks.find(x => x && Number(x.id) === Number(_activeTransferCaseId));
+  if (!t) return;
+  const newCourt = (document.getElementById('ctNewCourtSelect')?.value || '').trim();
+  if (!newCourt) { showToast('कृपया नई कोर्ट का नाम चुनें या "+ नया" से जोड़ें।'); return; }
+  const oldCourt = String(t.court || 'अज्ञात कोर्ट').trim();
+  if (oldCourt.toLowerCase() === newCourt.toLowerCase()) {
+    showToast('नई कोर्ट और पुरानी कोर्ट एक ही हैं — कृपया अलग कोर्ट चुनें।');
+    return;
+  }
+  const dt = document.getElementById('ctDateInput')?.value || todayStr(0);
+  const newCaseNo = (document.getElementById('ctNewCaseNoInput')?.value || '').trim();
+  const reason = (document.getElementById('ctReasonInput')?.value || '').trim() || 'न्यायालय ट्रांसफर आदेश';
+
+  hapticTap(14);
+  t.courtTransferHistory = Array.isArray(t.courtTransferHistory) ? t.courtTransferHistory : [];
+  const rec = {
+    id: 'ct_' + Date.now(),
+    fromCourt: oldCourt,
+    toCourt: newCourt,
+    date: dt,
+    reason,
+    oldCaseNo: t.caseNo || '',
+    newCaseNo: newCaseNo || t.caseNo || '',
+    at: new Date().toISOString()
+  };
+  t.courtTransferHistory.unshift(rec);
+  t.court = newCourt;
+  if (newCaseNo) t.caseNo = newCaseNo;
+  t.history = Array.isArray(t.history) ? t.history : [];
+  t.history.push({
+    date: dt,
+    stage: `🏛 कोर्ट ट्रांसफर: ${oldCourt} ➔ ${newCourt}`,
+    orderSummary: `${reason}${newCaseNo && newCaseNo !== rec.oldCaseNo ? ` (नया वाद सं. ${newCaseNo})` : ''}`
+  });
+  t.updatedAt = new Date().toISOString();
+  storeSet('sarthi_v3_tasks', tasks);
+
+  if (typeof recordPermanentAudit === 'function') {
+    recordPermanentAudit(isAssociateMode() ? (isIndependentChamber() ? 'independent' : 'associate') : 'principal', getActiveAdvName(), 'court_transfer', 'case', `🏛 कोर्ट ट्रांसफर: ${oldCourt} ➔ ${newCourt} (${reason})`, t.id, t.title);
+  }
+  if (isSharedAssociateMode()) {
+    sendAssociateActionToPrincipal('act_edit_case', 'edit_task', {
+      caseId: t.id,
+      patch: { court: t.court, caseNo: t.caseNo, courtTransferHistory: t.courtTransferHistory, history: t.history }
+    }, `🏛 कोर्ट ट्रांसफर: ${t.title} (${oldCourt} ➔ ${newCourt})`);
+  } else {
+    broadcastChamberDeltaToAssociates('upsert_task', t, `🏛 कोर्ट ट्रांसफर: ${t.title}`);
+    autoSyncToCloud(t.id);
+  }
+
+  closeModal('courtTransferModal');
+  renderDashboard(); renderDiary();
+  showToast(`✔ कोर्ट ट्रांसफर सेव: ${oldCourt} ➔ ${newCourt}`, true);
+}
+
+function buildCourtTransferHistoryStripHtml(t, alwaysWrap = false) {
+  const list = Array.isArray(t && t.courtTransferHistory) ? t.courtTransferHistory : [];
+  if (!list.length) {
+    return alwaysWrap ? '<div class="v122-mz-empty">इस मुकदमे का अभी तक कोई कोर्ट ट्रांसफर दर्ज नहीं है।</div>' : '';
+  }
+  return `<div class="v126-ct-hist-box">
+    <div class="v126-ct-hist-hdr"><span>🏛 कोर्ट ट्रांसफर इतिहास (${list.length})</span><button type="button" class="v122-inline-link" onclick="openCourtTransferModal(${t.id})">+ नया ट्रांसफर</button></div>
+    <div class="v126-ct-hist-list">
+      ${list.slice(0, 6).map(r => `<div class="v126-ct-row">
+        <div class="v126-ct-route"><span class="v126-ct-old">${escapeHtml(r.fromCourt)}</span> <span class="v126-ct-arr">➔</span> <span class="v126-ct-new">${escapeHtml(r.toCourt)}</span></div>
+        <div class="v126-ct-meta">📅 ${niceDate(r.date)}${r.reason ? ` • ${escapeHtml(r.reason)}` : ''}${r.newCaseNo && r.oldCaseNo && r.newCaseNo !== r.oldCaseNo ? ` • वाद सं.: ${escapeHtml(r.oldCaseNo)} ➔ ${escapeHtml(r.newCaseNo)}` : ''}</div>
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+// ============================================================================
+// 56. v126.0 FEATURE #17 — COMPOUNDABLE OFFENCE CHECKER (359 BNSS / 320 CrPC)
+// ============================================================================
+const CMP_IPC_L1 = {
+  '298': { name: 'धार्मिक भावना आहत करने वाले शब्द', who: 'जिस व्यक्ति की धार्मिक भावना आहत हुई' },
+  '323': { name: 'स्वेच्छा से साधारण चोट पहुँचाना', who: 'चोटिल व्यक्ति (Injured)' },
+  '334': { name: 'गंभीर प्रकोपन पर साधारण चोट', who: 'चोटिल व्यक्ति' },
+  '335': { name: 'गंभीर प्रकोपन पर गंभीर चोट', who: 'चोटिल व्यक्ति' },
+  '341': { name: 'सदोष अवरोध (रास्ता रोकना)', who: 'अवरुद्ध व्यक्ति' },
+  '342': { name: 'सदोष परिरोध (बंधक बनाना)', who: 'परिरुद्ध व्यक्ति' },
+  '343': { name: '3+ दिन सदोष परिरोध', who: 'परिरुद्ध व्यक्ति' },
+  '344': { name: '10+ दिन सदोष परिरोध', who: 'परिरुद्ध व्यक्ति' },
+  '346': { name: 'गुप्त स्थान पर सदोष परिरोध', who: 'परिरुद्ध व्यक्ति' },
+  '352': { name: 'हमला या आपराधिक बल', who: 'पीड़ित व्यक्ति' },
+  '355': { name: 'अनादर के आशय से हमला', who: 'पीड़ित व्यक्ति' },
+  '358': { name: 'प्रकोपन पर हमला', who: 'पीड़ित व्यक्ति' },
+  '379': { name: 'चोरी (Theft)', who: 'चुराई गई संपत्ति का स्वामी' },
+  '403': { name: 'संपत्ति का बेईमानी से दुर्विनियोग', who: 'संपत्ति का स्वामी' },
+  '411': { name: 'चोरी की संपत्ति बेईमानी से प्राप्त करना', who: 'चुराई गई संपत्ति का स्वामी' },
+  '414': { name: 'चोरी की संपत्ति छिपाने में सहायता', who: 'संपत्ति का स्वामी' },
+  '417': { name: 'छल (Cheating)', who: 'ठगा गया व्यक्ति' },
+  '421': { name: 'कपटपूर्ण संपत्ति अंतरण', who: 'प्रभावित लेनदार' },
+  '422': { name: 'ऋण उपलब्ध होने से रोकना', who: 'प्रभावित लेनदार' },
+  '423': { name: 'मिथ्या प्रतिफल वाला विलेख', who: 'प्रभावित व्यक्ति' },
+  '424': { name: 'संपत्ति का कपटपूर्ण छिपाव', who: 'प्रभावित व्यक्ति' },
+  '426': { name: 'रिष्टि (Mischief — निजी हानि)', who: 'हानि उठाने वाला व्यक्ति' },
+  '427': { name: '₹50+ की रिष्टि (Mischief)', who: 'हानि उठाने वाला व्यक्ति' },
+  '428': { name: 'जीव-जंतु को क्षति / वध', who: 'पशु स्वामी' },
+  '429': { name: 'कीमती पशु को क्षति / वध', who: 'पशु स्वामी' },
+  '430': { name: 'सिंचाई कार्य को क्षति', who: 'हानि उठाने वाला व्यक्ति' },
+  '447': { name: 'आपराधिक अतिचार (Criminal Trespass)', who: 'कब्ज़ेदार व्यक्ति' },
+  '448': { name: 'गृह अतिचार (House Trespass)', who: 'कब्ज़ेदार व्यक्ति' },
+  '451': { name: 'अपराध हेतु गृह अतिचार (चोरी के अलावा)', who: 'कब्ज़ेदार व्यक्ति' },
+  '482': { name: 'मिथ्या संपत्ति चिह्न का प्रयोग', who: 'प्रभावित व्यक्ति' },
+  '483': { name: 'संपत्ति चिह्न का कूटकरण', who: 'प्रभावित व्यक्ति' },
+  '486': { name: 'कूटकृत चिह्नित माल बेचना', who: 'प्रभावित व्यक्ति' },
+  '491': { name: 'असहाय व्यक्ति की देखभाल का भंग', who: 'संविदा पक्षकार' },
+  '498': { name: 'विवाहित स्त्री को फुसलाना', who: 'स्त्री का पति' },
+  '500': { name: 'मानहानि (Defamation — निजी)', who: 'मानहानि पीड़ित व्यक्ति' },
+  '501': { name: 'मानहानिकारक विषय मुद्रित करना', who: 'पीड़ित व्यक्ति' },
+  '502': { name: 'मानहानिकारक सामग्री बेचना', who: 'पीड़ित व्यक्ति' },
+  '504': { name: 'गाली-गलौज / लोक शांति भंग हेतु अपमान', who: 'अपमानित व्यक्ति' },
+  '506': { name: 'आपराधिक अभित्रास / धमकी', who: 'धमकी पीड़ित व्यक्ति' },
+  '508': { name: 'दैवी अप्रसाद के भय से कार्य कराना', who: 'पीड़ित व्यक्ति' }
+};
+
+const CMP_IPC_L2 = {
+  '312': { name: 'गर्भपात कारित करना', who: 'जिस महिला का गर्भपात हुआ (कोर्ट अनुमति)' },
+  '325': { name: 'स्वेच्छा से गंभीर चोट (Grievous Hurt)', who: 'चोटिल व्यक्ति (कोर्ट अनुमति)' },
+  '337': { name: 'उतावलेपन/उपेक्षा से साधारण चोट', who: 'चोटिल व्यक्ति (कोर्ट अनुमति)' },
+  '338': { name: 'उतावलेपन/उपेक्षा से गंभीर चोट', who: 'चोटिल व्यक्ति (कोर्ट अनुमति)' },
+  '357': { name: 'सदोष परिरोध के प्रयत्न में हमला', who: 'पीड़ित व्यक्ति (कोर्ट अनुमति)' },
+  '381': { name: 'लिपिक या सेवक द्वारा चोरी', who: 'संपत्ति स्वामी (कोर्ट अनुमति)' },
+  '406': { name: 'आपराधिक न्यास भंग (CBT)', who: 'संपत्ति स्वामी (कोर्ट अनुमति)' },
+  '407': { name: 'वाहक द्वारा न्यास भंग', who: 'संपत्ति स्वामी (कोर्ट अनुमति)' },
+  '408': { name: 'लिपिक/सेवक द्वारा न्यास भंग', who: 'संपत्ति स्वामी (कोर्ट अनुमति)' },
+  '418': { name: 'संरक्षित हित वाले व्यक्ति से छल', who: 'ठगा गया व्यक्ति (कोर्ट अनुमति)' },
+  '419': { name: 'प्रतिरूपण द्वारा छल', who: 'ठगा गया व्यक्ति (कोर्ट अनुमति)' },
+  '420': { name: 'छल व संपत्ति परिदान (Cheating 420)', who: 'ठगा गया व्यक्ति (कोर्ट अनुमति)' },
+  '494': { name: 'पति/पत्नी के जीवनकाल में पुनर्विवाह (Bigamy)', who: 'पूर्व पति या पत्नी (कोर्ट अनुमति)' },
+  '509': { name: 'स्त्री की लज्जा का अनादर (शब्द/इशारा)', who: 'संबंधित स्त्री (कोर्ट अनुमति)' }
+};
+
+const CMP_BNS_L1 = {
+  '302': { name: 'धार्मिक भावना आहत करना (BNS 302 / IPC 298)', who: 'आहत व्यक्ति' },
+  '115(2)': { name: 'स्वेच्छा से साधारण चोट (BNS 115(2) / IPC 323)', who: 'चोटिल व्यक्ति' },
+  '115': { name: 'स्वेच्छा से साधारण चोट (BNS 115(2) / IPC 323)', who: 'चोटिल व्यक्ति' },
+  '122(1)': { name: 'प्रकोपन पर साधारण चोट (IPC 334)', who: 'चोटिल व्यक्ति' },
+  '122(2)': { name: 'प्रकोपन पर गंभीर चोट (IPC 335)', who: 'चोटिल व्यक्ति' },
+  '126(2)': { name: 'सदोष अवरोध (IPC 341)', who: 'अवरुद्ध व्यक्ति' },
+  '126': { name: 'सदोष अवरोध (BNS 126(2) / IPC 341)', who: 'अवरुद्ध व्यक्ति' },
+  '127(2)': { name: 'सदोष परिरोध (IPC 342)', who: 'परिरुद्ध व्यक्ति' },
+  '127(3)': { name: '3+ दिन सदोष परिरोध (IPC 343)', who: 'परिरुद्ध व्यक्ति' },
+  '127(4)': { name: '10+ दिन सदोष परिरोध (IPC 344)', who: 'परिरुद्ध व्यक्ति' },
+  '127(6)': { name: 'गुप्त परिरोध (IPC 346)', who: 'परिरुद्ध व्यक्ति' },
+  '131': { name: 'हमला या आपराधिक बल (IPC 352)', who: 'पीड़ित व्यक्ति' },
+  '133': { name: 'अनादर हेतु हमला (IPC 355)', who: 'पीड़ित व्यक्ति' },
+  '136': { name: 'प्रकोपन पर हमला (IPC 358)', who: 'पीड़ित व्यक्ति' },
+  '303(2)': { name: 'चोरी (BNS 303(2) / IPC 379)', who: 'संपत्ति का स्वामी' },
+  '303': { name: 'चोरी (BNS 303(2) / IPC 379)', who: 'संपत्ति का स्वामी' },
+  '314': { name: 'बेईमानी से संपत्ति दुर्विनियोग (IPC 403)', who: 'संपत्ति का स्वामी' },
+  '317(2)': { name: 'चोरी की संपत्ति प्राप्त करना (IPC 411)', who: 'संपत्ति का स्वामी' },
+  '317(5)': { name: 'चोरी की संपत्ति छिपाने में सहायता (IPC 414)', who: 'संपत्ति का स्वामी' },
+  '318(2)': { name: 'छल (BNS 318(2) / IPC 417)', who: 'ठगा गया व्यक्ति' },
+  '320': { name: 'कपटपूर्ण संपत्ति अंतरण (IPC 421)', who: 'प्रभावित लेनदार' },
+  '321': { name: 'ऋण रोकना (IPC 422)', who: 'प्रभावित लेनदार' },
+  '322': { name: 'मिथ्या प्रतिफल विलेख (IPC 423)', who: 'प्रभावित व्यक्ति' },
+  '323': { name: 'कपटपूर्ण छिपाव (IPC 424)', who: 'प्रभावित व्यक्ति' },
+  '324(2)': { name: 'रिष्टि / Mischief (IPC 426)', who: 'हानि उठाने वाला' },
+  '324(4)': { name: '₹20,000+ रिष्टि (IPC 427)', who: 'हानि उठाने वाला' },
+  '325': { name: 'पशु को क्षति/वध (IPC 428/429)', who: 'पशु स्वामी' },
+  '326(A)': { name: 'सिंचाई कार्य क्षति (IPC 430)', who: 'प्रभावित व्यक्ति' },
+  '329(3)': { name: 'आपराधिक अतिचार (IPC 447)', who: 'कब्ज़ेदार व्यक्ति' },
+  '329(4)': { name: 'गृह अतिचार (IPC 448)', who: 'कब्ज़ेदार व्यक्ति' },
+  '332(C)': { name: 'अपराध हेतु गृह अतिचार (IPC 451)', who: 'कब्ज़ेदार व्यक्ति' },
+  '345(3)': { name: 'मिथ्या संपत्ति चिह्न (IPC 482)', who: 'प्रभावित व्यक्ति' },
+  '347(1)': { name: 'संपत्ति चिह्न कूटकरण (IPC 483)', who: 'प्रभावित व्यक्ति' },
+  '349': { name: 'कूटकृत चिह्नित माल (IPC 486)', who: 'प्रभावित व्यक्ति' },
+  '357': { name: 'असहाय देखभाल भंग (IPC 491)', who: 'संविदा पक्षकार' },
+  '84': { name: 'विवाहित स्त्री को फुसलाना (IPC 498)', who: 'स्त्री का पति' },
+  '356(2)': { name: 'मानहानि (IPC 500)', who: 'पीड़ित व्यक्ति' },
+  '356(3)': { name: 'मानहानिकारक मुद्रण (IPC 501)', who: 'पीड़ित व्यक्ति' },
+  '356(4)': { name: 'मानहानिकारक बिक्री (IPC 502)', who: 'पीड़ित व्यक्ति' },
+  '352': { name: 'शांति भंग हेतु जानबूझकर अपमान (IPC 504)', who: 'अपमानित व्यक्ति' },
+  '351(2)': { name: 'आपराधिक अभित्रास / धमकी (IPC 506)', who: 'धमकी पीड़ित' },
+  '351(3)': { name: 'मृत्यु/गंभीर चोट की धमकी (IPC 506(2))', who: 'धमकी पीड़ित' },
+  '351': { name: 'आपराधिक अभित्रास / धमकी (IPC 506)', who: 'धमकी पीड़ित' },
+  '354': { name: 'दैवी अप्रसाद भय (IPC 508)', who: 'पीड़ित व्यक्ति' }
+};
+
+const CMP_BNS_L2 = {
+  '88': { name: 'गर्भपात कारित करना (IPC 312)', who: 'संबंधित महिला (कोर्ट अनुमति)' },
+  '117(2)': { name: 'स्वेच्छा से गंभीर चोट (IPC 325)', who: 'चोटिल व्यक्ति (कोर्ट अनुमति)' },
+  '117': { name: 'स्वेच्छा से गंभीर चोट (BNS 117(2) / IPC 325)', who: 'चोटिल व्यक्ति (कोर्ट अनुमति)' },
+  '125(A)': { name: 'उपेक्षा से साधारण चोट (IPC 337)', who: 'चोटिल व्यक्ति (कोर्ट अनुमति)' },
+  '125(B)': { name: 'उपेक्षा से गंभीर चोट (IPC 338)', who: 'चोटिल व्यक्ति (कोर्ट अनुमति)' },
+  '135': { name: 'सदोष परिरोध प्रयत्न में हमला (IPC 357)', who: 'पीड़ित व्यक्ति (कोर्ट अनुमति)' },
+  '306': { name: 'लिपिक/सेवक द्वारा चोरी (IPC 381)', who: 'संपत्ति स्वामी (कोर्ट अनुमति)' },
+  '316(2)': { name: 'आपराधिक न्यास भंग (IPC 406)', who: 'संपत्ति स्वामी (कोर्ट अनुमति)' },
+  '316(3)': { name: 'वाहक द्वारा न्यास भंग (IPC 407)', who: 'संपत्ति स्वामी (कोर्ट अनुमति)' },
+  '316(4)': { name: 'सेवक द्वारा न्यास भंग (IPC 408)', who: 'संपत्ति स्वामी (कोर्ट अनुमति)' },
+  '318(3)': { name: 'संरक्षित हित से छल (IPC 418)', who: 'ठगा गया व्यक्ति (कोर्ट अनुमति)' },
+  '319(2)': { name: 'प्रतिरूपण द्वारा छल (IPC 419)', who: 'ठगा गया व्यक्ति (कोर्ट अनुमति)' },
+  '318(4)': { name: 'छल व संपत्ति परिदान (IPC 420)', who: 'ठगा गया व्यक्ति (कोर्ट अनुमति)' },
+  '82(1)': { name: 'द्विविवाह / Bigamy (IPC 494)', who: 'पूर्व पति/पत्नी (कोर्ट अनुमति)' },
+  '79': { name: 'स्त्री की लज्जा का अनादर (IPC 509)', who: 'संबंधित स्त्री (कोर्ट अनुमति)' }
+};
+
+function detectClauseLawCode(clauseStr, globalStr) {
+  const s = String(clauseStr || '').toLowerCase();
+  const g = String(globalStr || '').toLowerCase();
+  if (/\b138\b/.test(s) && /ni|negotiable|एन\.?आई|चेक/i.test(s + ' ' + g)) return 'NI138';
+  if (/pocso|ndps|arms|आर्म्स|sc\/st|scst|gangster|गैंगस्टर|up\s*gangster|dp\s*act|दहेज|dowry|excise|आबकारी|it\s*act|cow|गोवध|essential|ec\s*act/i.test(s)) return 'SPECIAL_NC';
+  if (/\bbnss\b|नागरिक सुरक्षा/i.test(s)) return 'BNSS';
+  if (/\bcr\.?p\.?c\b/i.test(s)) return 'CRPC';
+  if (/\bbns\b|न्याय संहिता/i.test(s)) return 'BNS';
+  if (/\bi\.?p\.?c\b|भा\.?द\.?वि/i.test(s)) return 'IPC';
+  if (/\b(?:115\(2\)|117\(2\)|118\([12]\)|351\([23]\)|318\([234]\)|316\([234]\)|303\(2\)|309\([46]\)|103\([12]\)|109\(1\)|191\([23]\)|3\(5\)|61\(2\))\b/i.test(clauseStr)) return 'BNS';
+  if (/\bbns\b|न्याय संहिता/i.test(g) && !/\bi\.?p\.?c\b/i.test(g)) return 'BNS';
+  return 'IPC';
+}
+
+function classifySingleSectionCompoundability(tok, lawCode) {
+  const raw = String(tok || '').trim();
+  const u = raw.toUpperCase().replace(/\s+/g, '');
+  const base = u.replace(/\(.*$/, '');
+
+  if (lawCode === 'NI138' && base === '138') {
+    return { status: 'l1', code: 'NI Act', sec: raw, name: 'चेक बाउंस (Sec. 138 NI Act — Sec. 147 NI Act अंतर्गत समझौता योग्य)', who: 'परिवादी (Complainant) — बिना पूर्व अनुमति (Damodar S. Prabhu गाइडलाइन)' };
+  }
+  if (lawCode === 'SPECIAL_NC') {
+    return { status: 'nc', code: 'Special Act', sec: raw, name: 'विशेष अधिनियम अपराध (गैर-समझौता योग्य)', who: 'ट्रायल कोर्ट में समझौता नहीं — हाईकोर्ट 528 BNSS / 482 CrPC (जहाँ अनुमेय)' };
+  }
+  if (lawCode === 'BNSS' || lawCode === 'CRPC') {
+    return { status: 'proc', code: lawCode, sec: raw, name: 'प्रक्रियात्मक धारा (' + lawCode + ')', who: 'प्रक्रियात्मक प्रावधान' };
+  }
+  if (lawCode === 'BNS') {
+    const h1 = CMP_BNS_L1[u] || CMP_BNS_L1[base];
+    if (h1) return { status: 'l1', code: 'BNS', sec: raw, name: h1.name, who: h1.who, limb: 'Sec. 359(1) BNSS (Table 1 — प्रथम लिम्ब)' };
+    const h2 = CMP_BNS_L2[u] || CMP_BNS_L2[base];
+    if (h2) return { status: 'l2', code: 'BNS', sec: raw, name: h2.name, who: h2.who, limb: 'Sec. 359(2) BNSS (Table 2 — द्वितीय लिम्ब)' };
+    return { status: 'nc', code: 'BNS', sec: raw, name: `धारा ${raw} BNS (गैर-समझौता योग्य)`, who: 'ट्रायल कोर्ट में समझौता वर्जित — उच्च न्यायालय 528 BNSS (Quashing) आवश्यक', limb: 'Non-Compoundable (528 BNSS)' };
+  }
+  const i1 = CMP_IPC_L1[u] || CMP_IPC_L1[base];
+  if (i1) return { status: 'l1', code: 'IPC', sec: raw, name: i1.name, who: i1.who, limb: 'Sec. 320(1) CrPC (Table 1 — प्रथम लिम्ब)' };
+  const i2 = CMP_IPC_L2[u] || CMP_IPC_L2[base];
+  if (i2) return { status: 'l2', code: 'IPC', sec: raw, name: i2.name, who: i2.who, limb: 'Sec. 320(2) CrPC (Table 2 — द्वितीय लिम्ब)' };
+  return { status: 'nc', code: 'IPC', sec: raw, name: `धारा ${raw} IPC (गैर-समझौता योग्य)`, who: 'ट्रायल कोर्ट में समझौता वर्जित — उच्च न्यायालय 482 CrPC / 528 BNSS (Quashing)', limb: 'Non-Compoundable (528 BNSS / 482 CrPC)' };
+}
+
+function analyzeCaseSectionsCompoundability(rawSec) {
+  const s = String(rawSec || '').trim();
+  if (!s) return [];
+  const clauses = s.split(/(?:\s+(?:and|&|with|r\/w|तथा|एवं)\s+|\s*[;+]\s*)/i).filter(Boolean);
+  const results = [];
+  const seen = new Set();
+  for (const cl of clauses) {
+    const lawCode = detectClauseLawCode(cl, s);
+    if (lawCode === 'SPECIAL_NC') {
+      const key = 'SP:' + cl.trim().toLowerCase();
+      if (!seen.has(key)) {
+        seen.add(key);
+        results.push({ status: 'nc', code: 'Special Act', sec: cl.trim(), name: `${cl.trim()} (विशेष अधिनियम — गैर-समझौता योग्य)`, who: 'हाईकोर्ट 528 BNSS / 482 CrPC (अपवाद छोड़कर)', limb: 'Non-Compoundable' });
+      }
+      continue;
+    }
+    const toks = cl.match(/\b\d{1,3}[A-Za-z]?(?:\([0-9A-Za-z]+\))?\b/g) || [];
+    for (const tk of toks) {
+      if (/^(18|19|20)\d{2}$/.test(tk)) continue;
+      const k = lawCode + ':' + tk.toUpperCase();
+      if (seen.has(k)) continue;
+      seen.add(k);
+      results.push(classifySingleSectionCompoundability(tk, lawCode));
+    }
+  }
+  return results;
+}
+
+function renderCompoundableAnnotatedSectionsHtml(rawSec, caseId, q = '') {
+  const s = String(rawSec || '').trim();
+  if (!s) return '';
+  if (/\b(uprc|cpc|hma|sma|order\s*\d|धारा\s*(?:24|34|38|67|80|116|144)\s*uprc|राजस्व)\b/i.test(s) && !/\b(ipc|bns|bnss|crpc|ni\s*act|138)\b/i.test(s)) {
+    return `<span class="tbl-inline-sec">u/s ${highlightMatchHtml(s, q)}</span>`;
+  }
+  const parts = s.split(/(\s+(?:and|&|with|r\/w|तथा|एवं)\s+|\s*[;+]\s*)/i);
+  const annotated = parts.map(part => {
+    if (!part || /^(?:\s+(?:and|&|with|r\/w|तथा|एवं)\s+|\s*[;+]\s*)$/i.test(part)) return escapeHtml(part);
+    const lawCode = detectClauseLawCode(part, s);
+    if (lawCode === 'SPECIAL_NC') {
+      return `<span class="sec-cmp-tok cmp-nc" title="गैर-समझौता योग्य (528 BNSS / हाईकोर्ट)">${highlightMatchHtml(part, q)}</span>`;
+    }
+    return part.replace(/\b\d{1,3}[A-Za-z]?(?:\([0-9A-Za-z]+\))?\b/g, (tok) => {
+      if (/^(18|19|20)\d{2}$/.test(tok)) return escapeHtml(tok);
+      const info = classifySingleSectionCompoundability(tok, lawCode);
+      if (info.status === 'proc') return highlightMatchHtml(tok, q);
+      const cls = info.status === 'l1' ? 'cmp-l1' : (info.status === 'l2' ? 'cmp-l2' : 'cmp-nc');
+      const tip = info.status === 'l1' ? `${tok}: बिना कोर्ट अनुमति समझौता (•)` : (info.status === 'l2' ? `${tok}: कोर्ट अनुमति से समझौता (••)` : `${tok}: गैर-समझौता — हाईकोर्ट 528 BNSS (⎯)`);
+      return `<span class="sec-cmp-tok ${cls}" title="${escapeHtml(tip)}">${highlightMatchHtml(tok, q)}</span>`;
+    });
+  }).join('');
+
+  const clickCall = caseId ? `event.stopPropagation(); openCompoundableCheckerModal(${Number(caseId)})` : `event.stopPropagation(); openCompoundableCheckerModal(null, '${escapeHtml(s).replace(/'/g, '')}')`;
+  return `<span class="tbl-inline-sec v126-sec-cmp-wrap" onclick="${clickCall}" title="समझौता योग्यता विस्तार से देखें (359 BNSS / 320 CrPC)">u/s ${annotated}</span>`;
+}
+
+function openCompoundableCheckerModal(caseId = null, presetSec = '') {
+  hapticTap(9);
+  const t = caseId ? tasks.find(x => x && Number(x.id) === Number(caseId)) : null;
+  const sub = document.getElementById('cmpModalCaseSub');
+  const inp = document.getElementById('cmpQuickCheckInput');
+  const secStr = t ? String(t.section || '').trim() : String(presetSec || '').trim();
+  if (sub) sub.textContent = t ? `⚖️ ${t.title}${t.court ? ' (' + t.court + ')' : ''}` : 'कोई भी BNS / IPC धारा लिखकर 1 सेकंड में जाँचें';
+  if (inp) inp.value = secStr;
+  renderCompoundableCheckerFromInput();
+  openModal('compoundableCheckerModal');
+  if (!secStr) setTimeout(() => inp?.focus(), 100);
+}
+
+function renderCompoundableCheckerFromInput() {
+  const raw = (document.getElementById('cmpQuickCheckInput')?.value || '').trim();
+  const vBox = document.getElementById('cmpOverallVerdictBox');
+  const lBox = document.getElementById('cmpBreakdownListBox');
+  if (!vBox || !lBox) return;
+  if (!raw) {
+    vBox.innerHTML = `<div class="alert-box alert-blue" style="padding:9px 11px; font-size:0.78rem;">ऊपर किसी भी मुकदमे की धारा लिखें — जैसे <b>147, 323, 504, 506 IPC</b> या <b>115(2), 352, 318(4) BNS</b>।</div>`;
+    lBox.innerHTML = '';
+    return;
+  }
+  const list = analyzeCaseSectionsCompoundability(raw).filter(x => x.status !== 'proc');
+  if (!list.length) {
+    vBox.innerHTML = '<div class="v122-mz-empty">इस प्रविष्टि में कोई दंडात्मक धारा (IPC/BNS) नहीं मिली।</div>';
+    lBox.innerHTML = '';
+    return;
+  }
+  const hasNC = list.some(x => x.status === 'nc');
+  const hasL2 = list.some(x => x.status === 'l2');
+
+  if (hasNC) {
+    vBox.innerHTML = `<div class="v126-cmp-verdict nc">
+      <b>🔴 गैर-समझौता धारा शामिल — हाईकोर्ट 528 BNSS / 482 CrPC आवश्यक!</b>
+      <div>इस मुकदमे में कम से कम एक <b>Non-Compoundable (⎯)</b> धारा है। ट्रायल कोर्ट में सीधे समझौता नहीं हो सकता — समझौते के आधार पर FIR/मुकदमा निरस्त (Quash) कराने हेतु <b>इलाहाबाद हाईकोर्ट में धारा 528 BNSS (पूर्व 482 CrPC)</b> (Gian Singh / Narinder Singh / Laxmi Narayan गाइडलाइंस के अधीन) जाना होगा।</div>
+    </div>`;
+  } else if (hasL2) {
+    vBox.innerHTML = `<div class="v126-cmp-verdict l2">
+      <b>🟡 न्यायालय की अनुमति से समझौता योग्य (Table 2 — Sec. 359(2) BNSS / 320(2) CrPC)</b>
+      <div>इसमें द्वितीय लिम्ब (••) की धारा शामिल है — संबंधित ट्रायल कोर्ट में समझौता अर्ज़ी व अनुमति प्रार्थना-पत्र दाखिल कर मुकदमा समाप्त कराया जा सकता है।</div>
+    </div>`;
+  } else {
+    vBox.innerHTML = `<div class="v126-cmp-verdict l1">
+      <b>🟢 पूर्णतः समझौता योग्य — बिना कोर्ट की अनुमति (Table 1 — Sec. 359(1) BNSS / 320(1) CrPC)</b>
+      <div>सभी धाराएँ प्रथम लिम्ब (•) में आती हैं — पीड़ित/पक्षकार सीधे ट्रायल कोर्ट में समझौता दाखिल कर मुकदमा दोषमुक्त (Acquittal) करा सकते हैं।</div>
+    </div>`;
+  }
+
+  lBox.innerHTML = list.map(x => {
+    const badge = x.status === 'l1'
+      ? '<span class="v126-cmp-badge l1">• बिना अनुमति (Limb 1)</span>'
+      : (x.status === 'l2' ? '<span class="v126-cmp-badge l2">•• कोर्ट अनुमति (Limb 2)</span>' : '<span class="v126-cmp-badge nc">⎯ गैर-समझौता (528 BNSS)</span>');
+    return `<div class="v126-cmp-card ${x.status}">
+      <div class="v126-cmp-top">
+        <span class="v126-cmp-sec">धारा ${escapeHtml(x.sec)} (${escapeHtml(x.code)})</span>
+        ${badge}
+      </div>
+      <div class="v126-cmp-name">${escapeHtml(x.name)}</div>
+      <div class="v126-cmp-who"><b>कौन समझौता कर सकता है / उपाय:</b> ${escapeHtml(x.who)}</div>
+    </div>`;
+  }).join('');
+}
+
+function copyCompoundableReport() {
+  const raw = (document.getElementById('cmpQuickCheckInput')?.value || '').trim();
+  const list = analyzeCaseSectionsCompoundability(raw).filter(x => x.status !== 'proc');
+  if (!list.length) { showToast('पहले कोई धारा दर्ज करें।'); return; }
+  const txt = `🤝 समझौता योग्यता रिपोर्ट (Sec. 359 BNSS / 320 CrPC)\nधाराएँ: ${raw}\n\n` +
+    list.map((x, i) => `${i + 1}. धारा ${x.sec} (${x.code}) — ${x.status === 'l1' ? '[• बिना अनुमति - Table 1]' : (x.status === 'l2' ? '[•• कोर्ट अनुमति - Table 2]' : '[⎯ गैर-समझौता - हाईकोर्ट 528 BNSS]')}\n   • ${x.name}\n   • उपाय/पक्षकार: ${x.who}`).join('\n\n');
+  navigator.clipboard?.writeText(txt).then(() => showToast('✔ समझौता रिपोर्ट कॉपी हो गई!', true));
 }

@@ -15823,7 +15823,7 @@ select.v122-hidden-native-sel {
 
 /* 2. EXPRESSIVE HOME 1-TAP APP DOWNLOAD STRIP (ONLY IN BROWSER) */
 .v123-dl-banner {
-  display: flex !important;
+  display: flex;
   align-items: center !important;
   gap: 10px !important;
   padding: 10px 12px !important;
@@ -16334,3 +16334,331 @@ header .brand-title {
 .v123-dl-banner:active {
   transform: scale(0.985) !important;
 }
+
+
+/* ============================================================================
+   v126.0 INSTALLED-APP DOWNLOAD BAR FIX + INLINE COMPOUNDABLE DOTS/UNDERLINE
+   + UPRC LIMITATION CHART + RICH E-SAKSHYA CHECKLIST + COURT TRANSFER TIMELINE
+   ============================================================================ */
+
+/* 1. 100% PERMANENTLY HIDE BOTTOM DOWNLOAD STRIP INSIDE INSTALLED APP */
+@media (display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui) {
+  #homeInstantDownloadStrip {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    border: none !important;
+  }
+}
+body.asr-pwa-installed #homeInstantDownloadStrip {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: none !important;
+}
+
+/* 2. INLINE SECTION COMPOUNDABILITY INDICATORS (• Limb 1 | •• Limb 2 | ⎯ Non-Compoundable) */
+.v126-sec-cmp-wrap {
+  cursor: pointer !important;
+  display: inline-flex !important;
+  flex-wrap: wrap !important;
+  align-items: baseline !important;
+  gap: 1px !important;
+  padding-bottom: 5px !important;
+}
+.sec-cmp-tok {
+  position: relative !important;
+  display: inline-block !important;
+  padding-bottom: 5px !important;
+  line-height: 1.25 !important;
+  font-weight: 900 !important;
+}
+.sec-cmp-tok.cmp-l1::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 0 !important;
+  width: 4.5px !important;
+  height: 4.5px !important;
+  border-radius: 50% !important;
+  transform: translateX(-50%) !important;
+  background: #10B981 !important;
+  box-shadow: 0 0 4px rgba(16, 185, 129, 0.72) !important;
+}
+.sec-cmp-tok.cmp-l2::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 0 !important;
+  width: 4.2px !important;
+  height: 4.2px !important;
+  border-radius: 50% !important;
+  transform: translateX(-50%) !important;
+  background: transparent !important;
+  box-shadow: -3.2px 0 0 #F59E0B, 3.2px 0 0 #F59E0B !important;
+}
+.sec-cmp-tok.cmp-nc::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 1px !important;
+  right: 1px !important;
+  bottom: 0.5px !important;
+  height: 2.2px !important;
+  border-radius: 99px !important;
+  background: #EF4444 !important;
+}
+.v126-tbl-hdr-flex {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+  width: 100% !important;
+}
+.v126-mini-leg {
+  font-size: 0.65rem !important;
+  font-weight: 800 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  opacity: 0.94 !important;
+}
+.v126-mini-leg .l1 { color: #10B981 !important; font-size: 0.92rem !important; vertical-align: middle !important; }
+.v126-mini-leg .l2 { color: #F59E0B !important; font-size: 0.92rem !important; vertical-align: middle !important; margin-left: 4px !important; }
+.v126-mini-leg .nc { color: #EF4444 !important; font-weight: 900 !important; margin-left: 4px !important; }
+
+.v126-cmp-legend-box {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  padding: 9px 11px !important;
+  border-radius: 13px !important;
+  background: var(--surface-soft) !important;
+  border: 1.2px solid var(--border-strong) !important;
+  font-size: 0.74rem !important;
+  font-weight: 700 !important;
+}
+.v126-leg-item { display: flex !important; align-items: center !important; gap: 6px !important; }
+.v126-leg-mark { display: inline-flex !important; align-items: center !important; justify-content: center !important; width: 22px !important; font-weight: 900 !important; font-size: 1rem !important; }
+.v126-leg-mark.l1 { color: #10B981 !important; }
+.v126-leg-mark.l2 { color: #F59E0B !important; }
+.v126-leg-mark.nc { color: #EF4444 !important; }
+.v126-cmp-verdict {
+  padding: 10px 12px !important;
+  border-radius: 13px !important;
+  font-size: 0.77rem !important;
+  line-height: 1.46 !important;
+  border: 1.4px solid transparent !important;
+}
+.v126-cmp-verdict.l1 { background: rgba(16, 185, 129, 0.14) !important; border-color: #10B981 !important; color: var(--text-strong) !important; }
+.v126-cmp-verdict.l2 { background: rgba(245, 158, 11, 0.14) !important; border-color: #F59E0B !important; color: var(--text-strong) !important; }
+.v126-cmp-verdict.nc { background: rgba(239, 68, 68, 0.14) !important; border-color: #EF4444 !important; color: var(--text-strong) !important; }
+.v126-cmp-verdict b { display: block !important; margin-bottom: 3px !important; font-size: 0.82rem !important; }
+.v126-cmp-card {
+  padding: 9px 11px !important;
+  border-radius: 13px !important;
+  background: var(--surface-soft) !important;
+  border: 1.2px solid var(--border-strong) !important;
+  border-left: 4px solid var(--primary) !important;
+  margin-bottom: 7px !important;
+}
+.v126-cmp-card.l1 { border-left-color: #10B981 !important; }
+.v126-cmp-card.l2 { border-left-color: #F59E0B !important; }
+.v126-cmp-card.nc { border-left-color: #EF4444 !important; }
+.v126-cmp-top { display: flex !important; justify-content: space-between !important; align-items: center !important; gap: 6px !important; flex-wrap: wrap !important; margin-bottom: 4px !important; }
+.v126-cmp-sec { font-size: 0.84rem !important; font-weight: 900 !important; color: var(--text-strong) !important; }
+.v126-cmp-badge { padding: 2px 8px !important; border-radius: 99px !important; font-size: 0.68rem !important; font-weight: 900 !important; }
+.v126-cmp-badge.l1 { background: rgba(16, 185, 129, 0.18) !important; color: #047857 !important; }
+.v126-cmp-badge.l2 { background: rgba(245, 158, 11, 0.20) !important; color: #B45309 !important; }
+.v126-cmp-badge.nc { background: rgba(239, 68, 68, 0.18) !important; color: #B91C1C !important; }
+body.is-dark-theme .v126-cmp-badge.l1 { color: #6EE7B7 !important; }
+body.is-dark-theme .v126-cmp-badge.l2 { color: #FDE68A !important; }
+body.is-dark-theme .v126-cmp-badge.nc { color: #FCA5A5 !important; }
+.v126-cmp-name { font-size: 0.78rem !important; font-weight: 800 !important; color: var(--text) !important; margin-bottom: 2px !important; }
+.v126-cmp-who { font-size: 0.72rem !important; color: var(--muted) !important; line-height: 1.4 !important; }
+
+/* 3. UPRC 2006 & CIVIL LIMITATION READY CHART */
+.v126-lim-head-card {
+  background: var(--surface-soft) !important;
+  border: 1.2px solid var(--border-strong) !important;
+  border-radius: 15px !important;
+  padding: 10px 11px !important;
+  margin-bottom: 9px !important;
+}
+.v126-lim-filters {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 5px !important;
+}
+.v126-lim-fbtn {
+  min-height: 32px !important;
+  padding: 4px 4px !important;
+  border-radius: 9px !important;
+  border: 1.1px solid var(--border-strong) !important;
+  background: var(--surface-solid) !important;
+  color: var(--text-strong) !important;
+  font-family: inherit !important;
+  font-size: 0.71rem !important;
+  font-weight: 800 !important;
+  cursor: pointer !important;
+}
+.v126-lim-fbtn.active {
+  background: var(--primary-grad) !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+}
+.v126-lim-table-wrap {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 7px !important;
+  max-height: 52vh !important;
+  overflow-y: auto !important;
+  padding-right: 2px !important;
+}
+.v126-lim-card {
+  padding: 10px 11px !important;
+  border-radius: 13px !important;
+  background: var(--surface-soft) !important;
+  border: 1.2px solid var(--border-strong) !important;
+  border-left: 4px solid #059669 !important;
+}
+.v126-lim-card.civil { border-left-color: #2563EB !important; }
+.v126-lim-row1 { display: flex !important; justify-content: space-between !important; align-items: center !important; gap: 6px !important; flex-wrap: wrap !important; margin-bottom: 4px !important; }
+.v126-lim-sec-pill { padding: 2px 8px !important; border-radius: 99px !important; font-size: 0.70rem !important; font-weight: 900 !important; background: rgba(5, 150, 105, 0.14) !important; color: #047857 !important; }
+.v126-lim-sec-pill.civil { background: rgba(37, 99, 235, 0.14) !important; color: #1D4ED8 !important; }
+body.is-dark-theme .v126-lim-sec-pill { color: #6EE7B7 !important; }
+body.is-dark-theme .v126-lim-sec-pill.civil { color: #93C5FD !important; }
+.v126-lim-court-pill { font-size: 0.69rem !important; font-weight: 800 !important; color: var(--muted) !important; }
+.v126-lim-title { font-size: 0.84rem !important; font-weight: 900 !important; color: var(--text-strong) !important; margin-bottom: 5px !important; line-height: 1.32 !important; }
+.v126-lim-meta-grid { display: grid !important; grid-template-columns: 1fr !important; gap: 3px !important; font-size: 0.73rem !important; color: var(--text) !important; line-height: 1.38 !important; }
+.v126-lim-mcell span { color: var(--muted) !important; font-weight: 700 !important; }
+
+/* 4. RICH E-SAKSHYA & 63 BSA CROSS-EXAMINATION CHECKLIST */
+.v126-esak-hero {
+  background: var(--surface-soft) !important;
+  border: 1.4px solid var(--border-strong) !important;
+  border-radius: 15px !important;
+  padding: 11px 12px !important;
+  margin-bottom: 9px !important;
+}
+.v126-esak-top { display: flex !important; justify-content: space-between !important; align-items: flex-start !important; gap: 8px !important; margin-bottom: 7px !important; }
+.v126-esak-score-pill {
+  padding: 4px 10px !important;
+  border-radius: 99px !important;
+  background: var(--primary-grad) !important;
+  color: #FFFFFF !important;
+  font-size: 0.72rem !important;
+  font-weight: 900 !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+.v126-esak-meter-track { height: 7px !important; border-radius: 99px !important; background: var(--surface-solid) !important; border: 1px solid var(--border) !important; overflow: hidden !important; margin-bottom: 6px !important; }
+.v126-esak-meter-fill { height: 100% !important; background: linear-gradient(90deg, #F59E0B, #EF4444) !important; transition: width 0.25s ease !important; }
+.v126-esak-verdict { font-size: 0.74rem !important; font-weight: 700 !important; color: var(--text) !important; line-height: 1.42 !important; margin-bottom: 8px !important; }
+.v126-esak-cat-rail { display: flex !important; gap: 5px !important; overflow-x: auto !important; padding-bottom: 2px !important; scrollbar-width: none !important; }
+.v126-esak-cat-rail::-webkit-scrollbar { display: none; }
+.v126-esak-cbtn {
+  flex: 0 0 auto !important;
+  min-height: 30px !important;
+  padding: 4px 9px !important;
+  border-radius: 99px !important;
+  border: 1.1px solid var(--border-strong) !important;
+  background: var(--surface-solid) !important;
+  color: var(--text-strong) !important;
+  font-family: inherit !important;
+  font-size: 0.70rem !important;
+  font-weight: 800 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+}
+.v126-esak-cbtn.active { background: var(--primary-grad) !important; color: #FFFFFF !important; border-color: transparent !important; }
+.v126-esak-list { display: flex !important; flex-direction: column !important; gap: 7px !important; max-height: 48vh !important; overflow-y: auto !important; padding-right: 2px !important; margin-bottom: 9px !important; }
+.v126-esak-item {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 9px !important;
+  padding: 10px 11px !important;
+  border-radius: 13px !important;
+  background: var(--surface-soft) !important;
+  border: 1.3px solid var(--border-strong) !important;
+  cursor: pointer !important;
+  transition: border-color 0.16s ease, background 0.16s ease !important;
+}
+.v126-esak-item.checked {
+  border-color: #EF4444 !important;
+  background: rgba(239, 68, 68, 0.09) !important;
+}
+.v126-esak-chkbox {
+  width: 22px !important;
+  height: 22px !important;
+  min-width: 22px !important;
+  border-radius: 7px !important;
+  border: 1.6px solid var(--border-strong) !important;
+  background: var(--surface-solid) !important;
+  color: #FFFFFF !important;
+  font-size: 0.78rem !important;
+  font-weight: 900 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin-top: 2px !important;
+}
+.v126-esak-item.checked .v126-esak-chkbox {
+  background: #EF4444 !important;
+  border-color: #EF4444 !important;
+}
+.v126-esak-body { min-width: 0 !important; flex: 1 !important; }
+.v126-esak-title-row { display: flex !important; justify-content: space-between !important; align-items: flex-start !important; gap: 6px !important; margin-bottom: 3px !important; }
+.v126-esak-title { font-size: 0.80rem !important; font-weight: 900 !important; color: var(--text-strong) !important; line-height: 1.34 !important; }
+.v126-esak-sev { font-size: 0.65rem !important; font-weight: 900 !important; padding: 2px 6px !important; border-radius: 99px !important; white-space: nowrap !important; flex-shrink: 0 !important; }
+.v126-esak-sev.fatal { background: rgba(239, 68, 68, 0.16) !important; color: #DC2626 !important; }
+.v126-esak-sev.major { background: rgba(245, 158, 11, 0.18) !important; color: #B45309 !important; }
+body.is-dark-theme .v126-esak-sev.fatal { color: #FCA5A5 !important; }
+body.is-dark-theme .v126-esak-sev.major { color: #FDE68A !important; }
+.v126-esak-law { font-size: 0.70rem !important; font-weight: 800 !important; color: var(--primary) !important; margin-bottom: 4px !important; line-height: 1.35 !important; }
+.v126-esak-q { font-size: 0.73rem !important; font-weight: 700 !important; color: var(--text) !important; background: var(--surface-solid) !important; border: 1px dashed var(--border-strong) !important; border-radius: 9px !important; padding: 6px 8px !important; line-height: 1.44 !important; }
+.v126-esak-actions { display: grid !important; grid-template-columns: 1.2fr 1fr 0.65fr !important; gap: 6px !important; }
+
+/* 5. COURT TRANSFER HISTORY BOX */
+.v126-old-court-pill {
+  padding: 9px 11px !important;
+  border-radius: 11px !important;
+  background: var(--surface-solid) !important;
+  border: 1.2px solid var(--border-strong) !important;
+  font-size: 0.84rem !important;
+  color: var(--text-strong) !important;
+}
+.v126-ct-hist-box {
+  padding: 9px 11px !important;
+  border-radius: 13px !important;
+  background: rgba(124, 58, 237, 0.08) !important;
+  border: 1.3px solid rgba(124, 58, 237, 0.34) !important;
+  margin-bottom: 8px !important;
+}
+.v126-ct-hist-hdr {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 6px !important;
+  font-size: 0.76rem !important;
+  font-weight: 900 !important;
+  color: #7C3AED !important;
+  margin-bottom: 6px !important;
+}
+body.is-dark-theme .v126-ct-hist-hdr { color: #C4B5FD !important; }
+.v126-ct-hist-list { display: flex !important; flex-direction: column !important; gap: 5px !important; }
+.v126-ct-row {
+  padding: 6px 8px !important;
+  border-radius: 9px !important;
+  background: var(--surface-solid) !important;
+  border: 1px solid var(--border) !important;
+}
+.v126-ct-route { font-size: 0.76rem !important; font-weight: 800 !important; line-height: 1.35 !important; }
+.v126-ct-old { color: var(--muted) !important; text-decoration: line-through !important; }
+.v126-ct-arr { color: #7C3AED !important; font-weight: 900 !important; margin: 0 3px !important; }
+.v126-ct-new { color: var(--text-strong) !important; }
+.v126-ct-meta { font-size: 0.69rem !important; font-weight: 700 !important; color: var(--muted) !important; margin-top: 2px !important; }
