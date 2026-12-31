@@ -1901,7 +1901,7 @@ function confirmExitApp() {
 }
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 128;
+const RUNNING_APP_VERSION = 129;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -3484,7 +3484,7 @@ async function rebuildClientShareLink() {
     const selIds = getSelectedPortfolioCaseIds(t);
     if (pf && pf.gistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=128&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      url = `${base}client.html?v=129&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portal (${selIds.length} मुकदमे एक जगह):</b> क्लाइंट को एक ही लिंक में अपने सभी <b>${selIds.length} चुने हुए मुकदमे</b> (तारीख, धारा, थाना, अपराध सं. व फीस सहित) लाइव दिखेंगे।</div>`;
     } else {
       const items = [];
@@ -3501,7 +3501,7 @@ async function rebuildClientShareLink() {
     const pCnt = getCasePartiesList(t).length;
     if (t.clientGistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=128&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      url = `${base}client.html?v=129&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>` + _multiHintHtml;
     } else {
       const payload = await buildClientCaseItem(t);
@@ -3667,7 +3667,7 @@ function renderPortfolioManagerList() {
     const validCases = pf.caseIds.map(id => tasks.find(x => x.id === Number(id))).filter(Boolean);
     if (!validCases.length) return '';
     const firstId = validCases[0].id;
-    const liveUrl = pf.gistId ? `${base}client.html?v=128&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
+    const liveUrl = pf.gistId ? `${base}client.html?v=129&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
     return `<div class="item-card today" style="padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
         <b>${escapeHtml(pf.label || validCases[0].person || validCases[0].title)}</b>
@@ -5932,6 +5932,9 @@ function openTab(name, btn, fromBack = false) {
     if (name === 'library' && !requirePerm('view_library')) return;
   }
   try { hapticTap(8); } catch (e) {}
+  if (name === 'cases' && !fromBack && btn) {
+    focusedCaseId = null;
+  }
   activeTab = name;
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
   const targetPanel = document.getElementById('tab-' + name);
@@ -6887,7 +6890,13 @@ function toggleCaseRowExpand(caseId) {
   const cid = Number(caseId);
   const willOpen = !expandedCaseIds.has(cid);
   expandedCaseIds.clear();
-  if (willOpen) expandedCaseIds.add(cid);
+  if (willOpen) {
+    expandedCaseIds.add(cid);
+    _caseDrawerActiveTab[cid] = 'actions';
+  } else if (focusedCaseId && Number(focusedCaseId) === cid) {
+    focusedCaseId = null;
+    if (activeTab === 'cases') { renderDiary(); return; }
+  }
   document.querySelectorAll('.intl-row-wrap').forEach(el => {
     const isMe = Number(el.getAttribute('data-cid')) === cid && willOpen;
     el.classList.toggle('is-expanded', isMe);
@@ -6949,10 +6958,16 @@ function setDiaryViewMode(mode) {
 function toggleTableCaseExpand(caseId) {
   hapticTap(7);
   const cid = Number(caseId);
-  if (expandedCaseIds.has(cid)) expandedCaseIds.delete(cid);
-  else {
+  const wasOpen = expandedCaseIds.has(cid);
+  if (wasOpen) {
+    expandedCaseIds.delete(cid);
+    if (focusedCaseId && Number(focusedCaseId) === cid) {
+      focusedCaseId = null;
+    }
+  } else {
     expandedCaseIds.clear();
     expandedCaseIds.add(cid);
+    _caseDrawerActiveTab[cid] = 'actions';
   }
   if (activeTab === 'home') renderTodayCauseList();
   if (activeTab === 'cases') renderDiary();
@@ -7034,7 +7049,7 @@ function buildCompactCaseTableHtml(items, opts = {}) {
   const rowsHtml = ordered.map((t, idx) => {
     const dk = t.date || 'NO_DATE';
     const pal = dateColorIdx[dk] || 0;
-    const isOpen = expandedCaseIds.has(Number(t.id)) || Boolean(opts.forceOpenSingle && ordered.length === 1);
+    const isOpen = expandedCaseIds.has(Number(t.id));
     const pendingRed = isDateUpdatePending(t);
     const isDisp = (t.status === 'disposed' || t.disposed);
     const dateBadge = buildInlineCaseDateBadgeHtml(t, today);
@@ -7292,36 +7307,68 @@ function buildCaseCompleteDrawerHtml(t, idPrefix = 'd', viewKind = 'table') {
     ? `<button type="button" class="v127-cw-del-bar" onclick="deleteTask(${t.id})">🗑 यह मुकदमा हटाएँ (30 दिन Trash में सुरक्षित रहेगा)</button>`
     : '';
 
-  return `<div class="cw-shell" onclick="event.stopPropagation()">
-    <div class="cw-header-bar">
+  // v129 ULTRA-SIMPLE 3-TAB CASE WORKSPACE (EVEN A 1ST-TIME USER UNDERSTANDS IN 1 SECOND!)
+  const curTab = _caseDrawerActiveTab[t.id] || 'actions';
+  const collapsedConvHtml = _secConvDrawer
+    ? `<details class="v129-conv-acc"><summary>⚖️ ${escapeHtml(_secConvDrawer.serialText)} <span>विवरण देखें ▾</span></summary><div class="sec-conv-pairs" style="margin-top:6px;">${_secConvDrawer.allDetailed.map(x => `<span class="sec-pair-chip">${escapeHtml(x.src)}→<b>${escapeHtml(x.dst)} ${escapeHtml(x.targetAct)}</b> <small style="color:var(--muted); font-weight:600;">(${escapeHtml((x.desc || '').split('(')[0].trim())})</small></span>`).join('')}</div></details>`
+    : '';
+
+  const quickBackAllBtn = (focusedCaseId && Number(focusedCaseId) === Number(t.id))
+    ? `<button type="button" class="v129-cw-allbtn" onclick="clearDiaryFocus()">← सभी केस</button>`
+    : '';
+
+  return `<div class="cw-shell v129-cw-shell" onclick="event.stopPropagation()">
+    <div class="cw-header-bar v129-cw-hdr">
       <div class="cw-header-left">
-        <div class="cw-header-kicker">📂 खुली केस फ़ाइल • पूर्ण विवरण व नियंत्रण</div>
+        <div class="cw-header-kicker">📂 खुली केस फ़ाइल • ${escapeHtml(t.court || 'न्यायालय')}</div>
         <div class="cw-header-title">${escapeHtml(t.title || 'मुकदमा')}</div>
       </div>
-      <button type="button" class="cw-close-btn" onclick="${closeCall}">▲ बंद करें</button>
+      <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
+        ${quickBackAllBtn}
+        <button type="button" class="cw-close-btn" onclick="${closeCall}">▲ बंद करें</button>
+      </div>
     </div>
-    <div class="cw-body">
-      <div class="cw-spec-grid">${specCells.join('')}</div>
-      ${secConvDrawerHtml}
-      ${statusPills.length ? `<div class="cw-status-grid">${statusPills.join('')}${buildCasePromiseBadgeHtml(t.id)}</div>` : buildCasePromiseBadgeHtml(t.id)}
-      ${dispStripHtml}${ordSumHtml}${oppStripHtml}${holBadge}
-      ${buildCaseReferralBadgeStripHtml(t)}
-      ${transferHistoryStripHtml}
-      ${prevHistoryCardHtml}
 
-      ${grpDaily.length ? `<div class="v127-cw-block"><div class="v127-cw-btitle">1. ⚡ रोज़ के मुख्य काम</div><div class="v127-cw-grid2">${grpDaily.join('')}</div></div>` : ''}
-
-      ${extraCopiesHeroHtml}
-
-      ${grpClient.length ? `<div class="v127-cw-block"><div class="v127-cw-btitle">2. 📲 क्लाइंट से संपर्क व सूचना</div><div class="v127-cw-grid2 v127-auto-span">${grpClient.join('')}</div></div>` : ''}
-
-      ${grpDrafts.length ? `<div class="v127-cw-block"><div class="v127-cw-btitle">3. 📜 कोर्ट प्रार्थना-पत्र व कानूनी जाँच</div><div class="v127-cw-grid2 v127-auto-span">${grpDrafts.join('')}</div></div>` : ''}
-
-      ${grpRecords.length ? `<div class="v127-cw-block"><div class="v127-cw-btitle">4. 🗂 केस रिकॉर्ड, गवाह व हिसाब</div><div class="v127-cw-grid3">${grpRecords.join('')}</div></div>` : ''}
-
-      ${grpManage.length ? `<div class="v127-cw-block"><div class="v127-cw-btitle">5. ⚙️ केस सेटिंग व प्रबंधन</div><div class="v127-cw-grid3">${grpManage.join('')}</div>${deleteBarHtml}</div>` : deleteBarHtml}
+    <!-- 3 SIMPLE TABS INSIDE OPEN CASE FILE (ZERO CONFUSION, ZERO LONG SCROLL!) -->
+    <div class="v129-cw-tabs">
+      <button type="button" class="v129-cw-tab ${curTab === 'actions' ? 'active' : ''}" data-cwt="actions" onclick="switchCaseDrawerTab(${t.id}, 'actions', this)">⚡ मुख्य काम</button>
+      <button type="button" class="v129-cw-tab ${curTab === 'details' ? 'active' : ''}" data-cwt="details" onclick="switchCaseDrawerTab(${t.id}, 'details', this)">📋 विवरण व इतिहास</button>
+      <button type="button" class="v129-cw-tab ${curTab === 'records' ? 'active' : ''}" data-cwt="records" onclick="switchCaseDrawerTab(${t.id}, 'records', this)">🗂 रिकॉर्ड व सेटिंग</button>
     </div>
-    <button type="button" class="cw-footer-close" onclick="${closeCall}">▲ "${escapeHtml((t.title || 'मुकदमा').slice(0, 28))}" की फ़ाइल बंद करें</button>
+
+    <div class="cw-body v129-cw-body">
+      <!-- PANE 1: मुख्य काम (INSTANTLY VISIBLE ON SCREEN 1!) -->
+      <div class="v129-cw-pane ${curTab === 'actions' ? 'active' : ''}" data-cwp="actions">
+        ${statusPills.length ? `<div class="cw-status-grid" style="margin-bottom:8px;">${statusPills.join('')}${buildCasePromiseBadgeHtml(t.id)}</div>` : buildCasePromiseBadgeHtml(t.id)}
+        ${holBadge}
+
+        ${grpDaily.length ? `<div class="v127-cw-block"><div class="v127-cw-btitle">⚡ रोज़ के 4 मुख्य काम</div><div class="v127-cw-grid2">${grpDaily.join('')}</div></div>` : ''}
+
+        ${extraCopiesHeroHtml}
+
+        ${grpDrafts.length ? `<div class="v127-cw-block"><div class="v127-cw-btitle">📜 कोर्ट प्रार्थना-पत्र व समझौता जाँच</div><div class="v127-cw-grid2 v127-auto-span">${grpDrafts.join('')}</div></div>` : ''}
+
+        ${grpClient.length ? `<div class="v127-cw-block"><div class="v127-cw-btitle">📲 क्लाइंट से संपर्क व सूचना प्रमाण</div><div class="v127-cw-grid2 v127-auto-span">${grpClient.join('')}</div></div>` : ''}
+      </div>
+
+      <!-- PANE 2: विवरण व इतिहास (CLEAN ORGANIZED SPECS + COLLAPSIBLE IPC CONVERSION!) -->
+      <div class="v129-cw-pane ${curTab === 'details' ? 'active' : ''}" data-cwp="details">
+        <div class="cw-spec-grid">${specCells.join('')}</div>
+        ${collapsedConvHtml}
+        ${buildCaseReferralBadgeStripHtml(t)}
+        ${dispStripHtml}${ordSumHtml}${oppStripHtml}
+        ${transferHistoryStripHtml}
+        ${prevHistoryCardHtml}
+      </div>
+
+      <!-- PANE 3: रिकॉर्ड व सेटिंग (ALL FILES, WITNESS, VOICE, ECOURTS, EDIT, TRANSFER, DELETE) -->
+      <div class="v129-cw-pane ${curTab === 'records' ? 'active' : ''}" data-cwp="records">
+        ${grpRecords.length ? `<div class="v127-cw-block"><div class="v127-cw-btitle">🗂 केस रिकॉर्ड, गवाह व हिसाब</div><div class="v127-cw-grid3">${grpRecords.join('')}</div></div>` : ''}
+        ${grpManage.length ? `<div class="v127-cw-block"><div class="v127-cw-btitle">⚙️ केस सेटिंग व प्रबंधन</div><div class="v127-cw-grid3">${grpManage.join('')}</div>${deleteBarHtml}</div>` : deleteBarHtml}
+      </div>
+    </div>
+
+    <button type="button" class="cw-footer-close" onclick="${closeCall}">▲ "${escapeHtml((t.title || 'मुकदमा').slice(0, 28))}" बंद करें</button>
   </div>`;
 }
 
@@ -7914,6 +7961,11 @@ function toggleMorePanel(id) { const el = document.getElementById('more_' + id);
 function toggleHistory(id) { const el = document.getElementById('hist_' + id); if (el) el.classList.toggle('open'); }
 function filterDiary(f, btn) {
   hapticTap(8);
+  focusedCaseId = null;
+  diarySearchQuery = '';
+  const dInp = document.getElementById('diarySearchInput'); if (dInp) dInp.value = '';
+  const dClr = document.getElementById('diarySearchClear'); if (dClr) dClr.classList.remove('show');
+  expandedCaseIds.clear();
   diaryFilter = (f === 'done') ? 'all' : f;
   document.querySelectorAll('#diaryFilterChips .chip').forEach(c => c.classList.remove('active-filter'));
   if (btn) btn.classList.add('active-filter');
@@ -12565,11 +12617,11 @@ function buildAssociateFilteredPayload(assoc) {
       if (!p.view_files_notes) { delete clone.witnesses; clone.voiceNoteCount = 0; }
       if (p.act_share_portal && t.type === 'court') {
         if (t.clientGistId && t.channelId && t.encKey) {
-          clone.clientShareUrl = `${base}client.html?v=128&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+          clone.clientShareUrl = `${base}client.html?v=129&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
         }
         if (p.act_manage_portfolio && t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
           const pf = clientPortfolios[t.portfolioKey];
-          clone.portfolioShareUrl = `${base}client.html?v=128&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+          clone.portfolioShareUrl = `${base}client.html?v=129&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
         }
       }
       if (!p.view_messages && !p.act_send_notice && !p.act_share_portal) {
@@ -15985,10 +16037,10 @@ function getLivePortalLinkForCase(t, autoOpenParchi = false) {
   const pFlag = autoOpenParchi ? '&parchi=1' : '';
   if (t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
     const pf = clientPortfolios[t.portfolioKey];
-    return `${base}client.html?v=128&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
+    return `${base}client.html?v=129&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
   }
   if (t.clientGistId && t.channelId && t.encKey) {
-    return `${base}client.html?v=128&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
+    return `${base}client.html?v=129&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
   }
   if (t.clientShareUrl) return t.clientShareUrl;
   return '';
@@ -25667,6 +25719,10 @@ function setCriminalAppMode(mode) {
   renderCriminalHaziriMaafiPreview();
 }
 
+let _hmReasonMode = 'combined'; // 'combined' | 'individual'
+let _hmPerAccusedReasons = {};  // { [accusedName]: reasonString }
+let _hmActiveVoiceRec = null;
+
 function openCriminalHaziriMaafiModal(caseId, requestedMode = 'haziri') {
   if (!requirePerm('mod_haziri_sthagan')) return;
   const t = tasks.find(x => x.id === Number(caseId));
@@ -25677,13 +25733,16 @@ function openCriminalHaziriMaafiModal(caseId, requestedMode = 'haziri') {
   _hmPartySide = ((t.partySide === 'prosecution' || t.partySide === 'plaintiff')) ? 'prosecution' : 'defence';
   _hmMulzimPool = extractAccusedNamesFromCriminalCase(t);
   _hmSelectedMulzims = new Set([_hmMulzimPool[0]]);
+  _hmReasonMode = 'combined';
+  _hmPerAccusedReasons = {};
+  _hmMulzimPool.forEach(nm => { _hmPerAccusedReasons[nm] = 'आवश्यक कार्यवश शहर से बाहर गए'; });
 
   const parsed = parseCaseNoAndYear(t.caseNo || t.crimeNo || '');
   let comp = 'सरकार';
   const mC = String(t.title || '').match(/^(.+?)\s+(?:vs\.?|v\.|versus|बनाम)\s+/i);
   if (mC && mC[1]) comp = /^(state|state of u\.?p\.?|u\.?p\.? state)$/i.test(mC[1].trim()) ? 'सरकार' : mC[1].trim();
 
-  setValSafe('hmCourtInput', formatCourtJansathFullStop(t.court || 'सिविल जज जे० डी०/जे० एम० महोदय, जानसठ।'));
+  setValSafe('hmCourtInput', formatCourtJansathFullStop(t.court || 'न्यायालय श्रीमान सिविल जज (जू०डि०) / जे०एम० महोदय, जानसठ।'));
   setValSafe('hmCaseNumInput', parsed.num || '____');
   setValSafe('hmCaseYearInput', parsed.year || String(new Date().getFullYear()));
   setValSafe('hmComplainantInput', comp);
@@ -25693,10 +25752,114 @@ function openCriminalHaziriMaafiModal(caseId, requestedMode = 'haziri') {
   setValSafe('hmDateInput', todayStr(0));
 
   const startMode = (_hmPartySide === 'prosecution') ? 'sthagan' : (requestedMode === 'sthagan' ? 'sthagan' : 'haziri');
-  setValSafe('hmReasonInput', startMode === 'sthagan' ? (_hmPartySide === 'prosecution' ? 'गवाह अचानक अस्वस्थ व शहर से बाहर' : 'अधिवक्ता अन्य न्यायालय में व्यस्त') : 'शहर से बाहर');
+  setValSafe('hmReasonInput', startMode === 'sthagan'
+    ? (_hmPartySide === 'prosecution' ? 'गवाह अचानक अस्वस्थ व शहर से बाहर' : 'अधिवक्ता अन्य न्यायालय में व्यस्त')
+    : 'आवश्यक कार्यवश शहर से बाहर गए');
+
   renderHmMulzimPills();
+  setHmReasonMode('combined', true);
   setCriminalAppMode(startMode);
   openModal('criminalHaziriMaafiModal');
+}
+
+function setHmReasonMode(mode, silent = false) {
+  _hmReasonMode = (mode === 'individual') ? 'individual' : 'combined';
+  if (!silent) hapticTap(7);
+  document.getElementById('hmReasonModeCombinedBtn')?.classList.toggle('active', _hmReasonMode === 'combined');
+  document.getElementById('hmReasonModeIndividualBtn')?.classList.toggle('active', _hmReasonMode === 'individual');
+  const pC = document.getElementById('hmCombinedReasonPane');
+  const pI = document.getElementById('hmIndividualReasonPane');
+  if (pC) pC.style.display = _hmReasonMode === 'combined' ? 'block' : 'none';
+  if (pI) pI.style.display = _hmReasonMode === 'individual' ? 'block' : 'none';
+  if (_hmReasonMode === 'individual') renderHmPerAccusedReasonInputs();
+  renderCriminalHaziriMaafiPreview();
+}
+
+function renderHmPerAccusedReasonInputs() {
+  const box = document.getElementById('hmPerAccusedReasonsBox');
+  if (!box) return;
+  const selArr = [..._hmSelectedMulzims];
+  if (!selArr.length) {
+    box.innerHTML = '<div class="v122-mz-empty">कृपया ऊपर से कम से कम 1 मुलजिम चुनें।</div>';
+    return;
+  }
+  box.innerHTML = selArr.map((nm, i) => {
+    const val = _hmPerAccusedReasons[nm] || 'आवश्यक कार्यवश शहर से बाहर गए';
+    const inpId = 'hmPerReasonInp_' + i;
+    return `<div class="v129-hm-per-card">
+      <div class="v129-hm-per-name">(${i + 1}) 👤 ${escapeHtml(nm)}</div>
+      <div class="v129-voice-row" style="margin-bottom:5px;">
+        <input type="text" id="${inpId}" class="v122-inp" value="${escapeHtml(val)}" placeholder="कारण लिखें या बोलें..." style="margin:0; flex:1; min-height:36px; font-size:0.79rem;" oninput="updateHmPerAccusedReason(${i}, this.value)" />
+        <button type="button" class="v129-mic-btn" style="min-height:36px; padding:0 9px;" onclick="startHmVoiceReason('${inpId}', this, ${i})" title="बोलकर कारण भरें">🎤</button>
+      </div>
+      <div class="v122-chip-wrap">
+        <button type="button" class="v122-mini-chip" onclick="setHmPerAccusedReasonChip(${i},'आवश्यक कार्यवश शहर से बाहर गए')">🚗 बाहर गए</button>
+        <button type="button" class="v122-mini-chip" onclick="setHmPerAccusedReasonChip(${i},'अचानक अस्वस्थ / बीमार')">🤒 बीमार</button>
+        <button type="button" class="v122-mini-chip" onclick="setHmPerAccusedReasonChip(${i},'अन्य प्रकरण में जिला कारागार में निरुद्ध')">🔒 जेल में</button>
+        <button type="button" class="v122-mini-chip" onclick="setHmPerAccusedReasonChip(${i},'अति आवश्यक पारिवारिक कार्य में व्यस्त')">🏠 जरूरी काम</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function updateHmPerAccusedReason(selIdx, val) {
+  const selArr = [..._hmSelectedMulzims];
+  const nm = selArr[selIdx];
+  if (!nm) return;
+  _hmPerAccusedReasons[nm] = String(val || '').trim();
+  renderCriminalHaziriMaafiPreview();
+}
+
+function setHmPerAccusedReasonChip(selIdx, val) {
+  hapticTap(6);
+  const selArr = [..._hmSelectedMulzims];
+  const nm = selArr[selIdx];
+  if (!nm) return;
+  _hmPerAccusedReasons[nm] = val;
+  const el = document.getElementById('hmPerReasonInp_' + selIdx);
+  if (el) el.value = val;
+  renderCriminalHaziriMaafiPreview();
+}
+
+function startHmVoiceReason(inputId, btnEl, perAccusedIdx = null) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    showToast('इस ब्राउज़र में वॉइस टाइपिंग उपलब्ध नहीं है — कृपया कीबोर्ड के माइक से बोलें।');
+    document.getElementById(inputId)?.focus();
+    return;
+  }
+  if (_hmActiveVoiceRec) {
+    try { _hmActiveVoiceRec.stop(); } catch (e) {}
+    _hmActiveVoiceRec = null;
+  }
+  hapticTap(10);
+  const rec = new SR();
+  _hmActiveVoiceRec = rec;
+  rec.lang = 'hi-IN';
+  rec.interimResults = false;
+  rec.maxAlternatives = 1;
+  if (btnEl) btnEl.classList.add('listening');
+  showToast('🎤 अब हिंदी में कारण बोलें (जैसे: बुखार आ गया है / शहर से बाहर गया है)...');
+
+  rec.onresult = (ev) => {
+    const spoken = (ev.results && ev.results[0] && ev.results[0][0]) ? String(ev.results[0][0].transcript || '').trim() : '';
+    if (spoken) {
+      const inp = document.getElementById(inputId);
+      if (inp) inp.value = spoken;
+      if (perAccusedIdx !== null && perAccusedIdx !== undefined) {
+        updateHmPerAccusedReason(perAccusedIdx, spoken);
+      } else {
+        renderCriminalHaziriMaafiPreview();
+      }
+      showToast(`✔ कारण दर्ज: "${spoken}"`, true);
+    }
+  };
+  rec.onerror = () => { showToast('आवाज़ स्पष्ट नहीं मिली — पुनः 🎤 दबाकर बोलें।'); };
+  rec.onend = () => {
+    if (btnEl) btnEl.classList.remove('listening');
+    _hmActiveVoiceRec = null;
+  };
+  try { rec.start(); } catch (e) { if (btnEl) btnEl.classList.remove('listening'); }
 }
 
 function renderHmMulzimPills() {
@@ -25705,34 +25868,47 @@ function renderHmMulzimPills() {
     const isSel = _hmSelectedMulzims.has(nm);
     return `<button type="button" class="mulzim-pill ${isSel ? 'active' : ''}" onclick="toggleHmMulzim(${idx})">${isSel ? '✔ ' : '👤 '}${escapeHtml(nm)}</button>`;
   }).join('');
+  if (_hmReasonMode === 'individual') renderHmPerAccusedReasonInputs();
 }
+
 function toggleHmMulzim(idx) {
   hapticTap(7);
   const nm = _hmMulzimPool[idx]; if (!nm) return;
   if (_hmSelectedMulzims.has(nm)) { if (_hmSelectedMulzims.size > 1) _hmSelectedMulzims.delete(nm); }
-  else _hmSelectedMulzims.add(nm);
+  else {
+    _hmSelectedMulzims.add(nm);
+    if (!_hmPerAccusedReasons[nm]) _hmPerAccusedReasons[nm] = (document.getElementById('hmReasonInput')?.value || 'आवश्यक कार्यवश शहर से बाहर गए').trim();
+  }
   renderHmMulzimPills(); renderCriminalHaziriMaafiPreview();
 }
+
 function toggleAllHmMulzims() {
   hapticTap(8);
   _hmSelectedMulzims = (_hmSelectedMulzims.size === _hmMulzimPool.length) ? new Set([_hmMulzimPool[0]]) : new Set(_hmMulzimPool);
+  _hmMulzimPool.forEach(nm => { if (!_hmPerAccusedReasons[nm]) _hmPerAccusedReasons[nm] = 'आवश्यक कार्यवश शहर से बाहर गए'; });
   renderHmMulzimPills(); renderCriminalHaziriMaafiPreview();
 }
+
 function addExtraHmMulzim() {
   const inp = document.getElementById('hmAddMulzimInput');
   const raw = (inp?.value || '').trim(); if (!raw) return;
   raw.split(/[,;]+/).map(s => s.trim()).filter(Boolean).forEach(nm => {
     if (!_hmMulzimPool.includes(nm)) _hmMulzimPool.push(nm);
     _hmSelectedMulzims.add(nm);
+    if (!_hmPerAccusedReasons[nm]) _hmPerAccusedReasons[nm] = 'आवश्यक कार्यवश शहर से बाहर गए';
   });
   if (inp) inp.value = '';
   renderHmMulzimPills(); renderCriminalHaziriMaafiPreview();
 }
+
 function setHmField(id, val) { hapticTap(6); setValSafe(id, val); renderCriminalHaziriMaafiPreview(); }
 
 function getHmDataSnapshot() {
   const selectedArr = [..._hmSelectedMulzims];
   const mulzimDisp = selectedArr.length ? selectedArr.join(', ') : 'अभियुक्त';
+  const casePartyRight = (_hmMulzimPool.length > 1)
+    ? `${_hmMulzimPool[0]} आदि`
+    : (mulzimDisp || 'अभियुक्त');
   const isPlural = selectedArr.length > 1;
   const isoDt = document.getElementById('hmDateInput')?.value || todayStr(0);
   const dObj = parseLocalDate(isoDt);
@@ -25741,60 +25917,136 @@ function getHmDataSnapshot() {
   const firmUp = getActiveFirmEn().toUpperCase() + '.';
   const phone = (settings.vcPhone || '').trim();
   const comp = (document.getElementById('hmComplainantInput')?.value || 'सरकार').trim();
+  const perReasons = selectedArr.map(nm => ({
+    name: nm,
+    reason: String(_hmPerAccusedReasons[nm] || document.getElementById('hmReasonInput')?.value || 'आवश्यक कार्यवश शहर से बाहर गए').trim()
+  }));
+
   return {
-    mode: _activeCrimAppMode, partySide: _hmPartySide,
-    court: formatCourtJansathFullStop(document.getElementById('hmCourtInput')?.value || 'न्यायालय श्रीमान सिविल जज जे० डी०/जे० एम० महोदय, जानसठ।'),
+    mode: _activeCrimAppMode,
+    partySide: _hmPartySide,
+    reasonMode: _hmReasonMode,
+    selectedArr,
+    perReasons,
+    court: formatCourtJansathFullStop(document.getElementById('hmCourtInput')?.value || 'न्यायालय श्रीमान सिविल जज (जू०डि०) / जे०एम० महोदय, जानसठ।'),
     caseNum: (document.getElementById('hmCaseNumInput')?.value || '____').trim(),
     caseYear: (document.getElementById('hmCaseYearInput')?.value || String(new Date().getFullYear())).trim(),
-    complainant: comp, mulzimDisp,
+    complainant: comp,
+    casePartyRight,
+    mulzimDisp,
     applicantName: (_hmPartySide === 'prosecution' && _activeCrimAppMode === 'sthagan') ? (comp === 'सरकार' ? 'वादी / अभियोजन पक्ष' : comp) : mulzimDisp,
     isPlural,
     section: (document.getElementById('hmSectionInput')?.value || '').trim(),
     ps: (document.getElementById('hmPsInput')?.value || 'जानसठ').trim(),
     stage: (document.getElementById('hmStageInput')?.value || 'साक्ष्य').trim(),
-    reason: (document.getElementById('hmReasonInput')?.value || 'शहर से बाहर').trim(),
-    ddmmyyyy, showTicket: Boolean(document.getElementById('hmShowTicketBox')?.checked),
-    advName: rawAdv || 'ANKUR SAINI', firmUp, phone
+    reason: (document.getElementById('hmReasonInput')?.value || 'आवश्यक कार्यवश शहर से बाहर गए').trim(),
+    ddmmyyyy,
+    showTicket: Boolean(document.getElementById('hmShowTicketBox')?.checked),
+    advName: rawAdv || 'ANKUR SAINI',
+    firmUp,
+    phone
   };
 }
 
-function buildExactHaziriMaafiHtml(d) {
+function buildExactHaziriMaafiBodyParts(d) {
   const isSthagan = (d.mode === 'sthagan');
   const isPros = (d.partySide === 'prosecution');
-  const prarthiWord = isPros ? 'प्रार्थी / वादी' : (d.isPlural ? 'प्रार्थीगण/अभियुक्तगण' : 'प्रार्थी/अभियुक्त');
+  const prarthiWord = isPros ? 'प्रार्थी / वादी' : (d.isPlural ? 'प्रार्थीगण / अभियुक्तगण' : 'प्रार्थी / अभियुक्त');
+  const titleText = isSthagan
+    ? 'प्रार्थना पत्र अंतर्गत धारा 309 Cr.P.C. / 346 BNSS वास्ते स्थगन।'
+    : 'प्रार्थना पत्र अंतर्गत धारा 317 Cr.P.C. / 355 BNSS वास्ते हाजिरी माफी।';
+
+  let p1Html = '', p1Plain = '';
+  if (isSthagan) {
+    p1Html = `&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;निवेदन है कि वाद/परिवाद उपरोक्त में आज की तिथि वास्ते <b>${escapeHtml(d.stage)}</b> नियत है। परंतु आज <span class="hm-u">${escapeHtml(d.reason)}</span> होने के कारण आज ${escapeHtml(d.stage)} की कार्यवाही पूर्ण किया जाना संभव नहीं है। जिस कारण न्यायहित में आज की कार्यवाही स्थगित करते हुए अग्रिम सामान्य तिथि नियत की जानी अत्यंत आवश्यक है।`;
+    p1Plain = `निवेदन है कि वाद/परिवाद उपरोक्त में आज की तिथि वास्ते ${d.stage} नियत है। परंतु आज ${d.reason} होने के कारण आज ${d.stage} की कार्यवाही पूर्ण किया जाना संभव नहीं है। जिस कारण न्यायहित में आज की कार्यवाही स्थगित करते हुए अग्रिम सामान्य तिथि नियत की जानी अत्यंत आवश्यक है।`;
+  } else if (d.reasonMode === 'individual' && d.perReasons.length > 1) {
+    const itemsHtml = d.perReasons.map((pr, idx) =>
+      `<b>(${idx + 1}) ${escapeHtml(pr.name)}</b> — <span class="hm-u">${escapeHtml(pr.reason)}</span> होने के कारण`
+    ).join('; ');
+    const itemsPlain = d.perReasons.map((pr, idx) =>
+      `(${idx + 1}) ${pr.name} — ${pr.reason} होने के कारण`
+    ).join('; ');
+    p1Html = `&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;निवेदन है कि वाद/परिवाद उपरोक्त में आज की तिथि वास्ते <b>${escapeHtml(d.stage)}</b> नियत है। परंतु आज की नियत तिथि पर ${prarthiWord} निम्न कारणों से माननीय न्यायालय में व्यक्तिगत रूप से उपस्थित होने में असमर्थ हैं — ${itemsHtml}। जिस कारण न्यायहित में उपरोक्त अभियुक्तगण की आज की व्यक्तिगत उपस्थिति क्षमा करते हुए उनके अधिवक्ता के माध्यम से उपस्थिति स्वीकार की जानी अत्यंत आवश्यक है।`;
+    p1Plain = `निवेदन है कि वाद/परिवाद उपरोक्त में आज की तिथि वास्ते ${d.stage} नियत है। परंतु आज की नियत तिथि पर ${prarthiWord} निम्न कारणों से माननीय न्यायालय में व्यक्तिगत रूप से उपस्थित होने में असमर्थ हैं — ${itemsPlain}। जिस कारण न्यायहित में उपरोक्त अभियुक्तगण की आज की व्यक्तिगत उपस्थिति क्षमा करते हुए उनके अधिवक्ता के माध्यम से उपस्थिति स्वीकार की जानी अत्यंत आवश्यक है।`;
+  } else {
+    const singleReason = (d.reasonMode === 'individual' && d.perReasons[0]) ? d.perReasons[0].reason : d.reason;
+    const namedLead = d.isPlural ? `${prarthiWord} (${escapeHtml(d.mulzimDisp)})` : `${prarthiWord} (${escapeHtml(d.mulzimDisp)})`;
+    const namedPlain = `${prarthiWord} (${d.mulzimDisp})`;
+    p1Html = `&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;निवेदन है कि वाद/परिवाद उपरोक्त में आज की तिथि वास्ते <b>${escapeHtml(d.stage)}</b> नियत है। परंतु ${namedLead} आज <span class="hm-u">${escapeHtml(singleReason)}</span> होने के कारण माननीय न्यायालय में व्यक्तिगत रूप से उपस्थित होने में ${d.isPlural ? 'असमर्थ हैं' : 'असमर्थ है'}। जिस कारण वाद उपरोक्त में ${prarthiWord} की आज की व्यक्तिगत उपस्थिति क्षमा करते हुए उनके अधिवक्ता के माध्यम से उपस्थिति स्वीकार की जानी न्यायहित में अत्यंत आवश्यक है।`;
+    p1Plain = `निवेदन है कि वाद/परिवाद उपरोक्त में आज की तिथि वास्ते ${d.stage} नियत है। परंतु ${namedPlain} आज ${singleReason} होने के कारण माननीय न्यायालय में व्यक्तिगत रूप से उपस्थित होने में ${d.isPlural ? 'असमर्थ हैं' : 'असमर्थ है'}। जिस कारण वाद उपरोक्त में ${prarthiWord} की आज की व्यक्तिगत उपस्थिति क्षमा करते हुए उनके अधिवक्ता के माध्यम से उपस्थिति स्वीकार की जानी न्यायहित में अत्यंत आवश्यक है।`;
+  }
+
+  const p2Html = isSthagan
+    ? `&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;अतः श्रीमान जी से विनम्र प्रार्थना है कि उपरोक्त तथ्यों को दृष्टिगत रखते हुए वाद उपरोक्त में आज की कार्यवाही स्थगित करते हुए अग्रिम सामान्य तिथि नियत करने की कृपा करें।`
+    : `&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;अतः श्रीमान जी से विनम्र प्रार्थना है कि उपरोक्त तथ्यों को दृष्टिगत रखते हुए वाद उपरोक्त में ${prarthiWord} की आज की व्यक्तिगत उपस्थिति क्षमा करते हुए, अधिवक्ता के माध्यम से उपस्थिति स्वीकार करने की कृपा करें।`;
+  const p2Plain = isSthagan
+    ? `अतः श्रीमान जी से विनम्र प्रार्थना है कि उपरोक्त तथ्यों को दृष्टिगत रखते हुए वाद उपरोक्त में आज की कार्यवाही स्थगित करते हुए अग्रिम सामान्य तिथि नियत करने की कृपा करें।`
+    : `अतः श्रीमान जी से विनम्र प्रार्थना है कि उपरोक्त तथ्यों को दृष्टिगत रखते हुए वाद उपरोक्त में ${prarthiWord} की आज की व्यक्तिगत उपस्थिति क्षमा करते हुए, अधिवक्ता के माध्यम से उपस्थिति स्वीकार करने की कृपा करें।`;
+
+  return { prarthiWord, titleText, p1Html, p1Plain, p2Html, p2Plain };
+}
+
+// EXACT WESTERN UP COURT FORMAT (LINE-BY-LINE AS MANDATED BY ADVOCATE!)
+function buildExactHaziriMaafiHtml(d) {
+  const { prarthiWord, titleText, p1Html, p2Html } = buildExactHaziriMaafiBodyParts(d);
   const ticketHtml = d.showTicket ? `<div class="hm-ticket-box">Sir,<br>&nbsp;&nbsp;&nbsp;&nbsp;Tickets are not<br>available,<br>&nbsp;&nbsp;&nbsp;&nbsp;kindly consider.</div>` : '';
-  const headingTxt = isSthagan ? 'प्रार्थना पत्र वास्ते स्थगन (अंतर्गत धारा 309 Cr.P.C./346 BNSS) -' : 'प्रार्थना पत्र अंतर्गत धारा 317 Cr.P.C./355 BNSS -';
-  const bodyP1 = isSthagan
-    ? `&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;निवेदन है कि वाद/परिवाद उपरोक्त में आज की तिथि वास्ते ${escapeHtml(d.stage)} नियत है। परंतु आज <span class="hm-u">${escapeHtml(d.reason)}</span> होने के कारण आज ${escapeHtml(d.stage)} की कार्यवाही पूर्ण किया जाना संभव नहीं है। जिस कारण न्यायहित में आज की कार्यवाही स्थगित करते हुए अग्रिम सामान्य तिथि नियत की जानी अत्यंत आवश्यक है।`
-    : `&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;निवेदन है कि वाद/परिवाद उपरोक्त में आज की तिथि वास्ते ${escapeHtml(d.stage)} नियत है। परंतु ${prarthiWord} आज <span class="hm-u">${escapeHtml(d.reason)}</span> होने के कारण माननीय न्यायालय में व्यक्तिगत रूप से उपस्थित होने में ${d.isPlural ? 'असमर्थ हैं' : 'असमर्थ है'}। जिस कारण वाद उपरोक्त में ${prarthiWord} की आज की व्यक्तिगत उपस्थिति क्षमा करते हुए उनके अधिवक्ता के माध्यम से उपस्थिति स्वीकार की जानी न्यायहित में अत्यंत आवश्यक है।`;
-  const bodyP2 = isSthagan
-    ? `&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;अतः श्रीमान जी से प्रार्थना है कि उपरोक्त तथ्यों को दृष्टिगत रखते हुए वाद उपरोक्त में आज की कार्यवाही स्थगित करते हुए अग्रिम सामान्य तिथि नियत करने की कृपा करें।`
-    : `&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;अतः श्रीमान जी से प्रार्थना है कि उपरोक्त तथ्यों को दृष्टिगत रखते हुए वाद उपरोक्त में ${prarthiWord} की आज की व्यक्तिगत उपस्थिति क्षमा करते हुए, अधिवक्ता के माध्यम से उपस्थिति स्वीकार करने की कृपा करें।`;
-  return `<div class="hm-paper-sheet">${ticketHtml}<div class="hm-frame-box">
-    <div class="hm-header-row"><div class="hm-court-title">${escapeHtml(d.court)}</div><div class="hm-caseno-block">वाद संख्या - ${escapeHtml(d.caseNum)} &nbsp;&nbsp; सन् - ${escapeHtml(d.caseYear)}</div></div>
-    <div class="hm-parties-row"><span>${escapeHtml(d.complainant)}</span><span>बनाम</span><span>${escapeHtml(d.mulzimDisp)}</span></div>
-    <div class="hm-sec-line"><span class="hm-u">अंतर्गत धारा</span> - ${escapeHtml(d.section || '___________')}</div>
-    <div class="hm-sec-line"><span class="hm-u">थाना</span> - ${escapeHtml(d.ps)}।</div>
-    <div class="hm-heading-317">${headingTxt}</div>
-    <div style="margin-bottom:6px;">महोदय,</div>
-    <p class="hm-body-p">${bodyP1}</p>
-    <p class="hm-body-p">${bodyP2}</p>
-    <div class="hm-sign-grid">
-      <div><div><b>दिनांक</b> - ${escapeHtml(d.ddmmyyyy)}</div><div style="margin-top:12px;"><span class="hm-u">प्रस्तुतकर्ता</span> -</div><div><span class="hm-u">द्वारा अधिवक्ता</span></div></div>
-      <div style="text-align:center; min-width:140px;"><div><b>${prarthiWord}</b></div><div style="margin-top:26px; font-weight:800; font-size:0.96rem;">${escapeHtml(d.applicantName)}</div></div>
+
+  return `<div class="hm-paper-sheet v129-hm-sheet">${ticketHtml}<div class="hm-frame-box v129-hm-frame">
+    <!-- LINE 1: COURT NAME STRICTLY IN ONE SINGLE LINE -->
+    <div class="v129-hm-court-1line">${escapeHtml(d.court)}</div>
+
+    <!-- LINE 2: CASE NO. & YEAR RIGHT BELOW COURT NAME -->
+    <div class="v129-hm-caseno-line">वाद संख्या - <b>${escapeHtml(d.caseNum)}</b> &nbsp;&nbsp;/&nbsp;&nbsp; सन् - <b>${escapeHtml(d.caseYear)}</b></div>
+
+    <!-- LINE 3: CASE TITLE (सरकार बनाम ...) -->
+    <div class="v129-hm-parties-row">
+      <span class="v129-hm-p-left">${escapeHtml(d.complainant)}</span>
+      <span class="v129-hm-p-mid">बनाम</span>
+      <span class="v129-hm-p-right">${escapeHtml(d.casePartyRight)}</span>
     </div>
+
+    <!-- LINES 4 & 5: STRICTLY RIGHT-HAND SIDE — अंतर्गत धारा & BELOW IT थाना -->
+    <div class="v129-hm-rhs-meta">
+      <div class="v129-hm-rhs-line"><span class="hm-u">अंतर्गत धारा</span> - ${escapeHtml(d.section || '___________')}</div>
+      <div class="v129-hm-rhs-line"><span class="hm-u">थाना</span> - ${escapeHtml(d.ps)}।</div>
+    </div>
+
+    <!-- LINE 6: APPLICATION TITLE -->
+    <div class="v129-hm-app-title">${escapeHtml(titleText)}</div>
+
+    <!-- LINE 7: SALUTATION & FULL BODY -->
+    <div class="v129-hm-mahoday">महोदय,</div>
+    <p class="hm-body-p">${p1Html}</p>
+    <p class="hm-body-p">${p2Html}</p>
+
+    <!-- SIGNATURE & ADVOCATE FOOTER -->
+    <div class="hm-sign-grid">
+      <div>
+        <div><b>दिनांक</b> - ${escapeHtml(d.ddmmyyyy)}</div>
+        <div style="margin-top:14px;"><span class="hm-u">प्रस्तुतकर्ता</span> -</div>
+        <div><span class="hm-u">द्वारा अधिवक्ता</span></div>
+      </div>
+      <div style="text-align:center; min-width:155px;">
+        <div><b>${prarthiWord}</b></div>
+        <div style="margin-top:26px; font-weight:800; font-size:0.96rem; line-height:1.4;">${escapeHtml(d.applicantName)}</div>
+      </div>
+    </div>
+
     <div class="hm-adv-block">
       <div style="font-size:1.05rem; font-weight:800;">${escapeHtml(d.advName)} <span style="font-size:0.78rem; font-weight:600;">(Advocate)</span></div>
       <div style="font-size:0.74rem; font-weight:700; text-decoration:underline; letter-spacing:0.02em; margin-top:2px;">${escapeHtml(d.firmUp)}</div>
-      ${d.phone ? `<div style="font-size:0.92rem; font-weight:700; margin-top:4px;">Ph. ${escapeHtml(d.phone)}</div>` : ''}
+      ${d.phone ? `<div style="font-size:0.92rem; font-weight:700; margin-top:3px;">Ph. ${escapeHtml(d.phone)}</div>` : ''}
     </div>
     <div class="hm-date-stamp">${escapeHtml(d.ddmmyyyy)}</div>
   </div></div>`;
 }
 
 function renderCriminalHaziriMaafiPreview() {
-  const stage = document.getElementById('hmLivePreviewStage'); if (stage) stage.innerHTML = buildExactHaziriMaafiHtml(getHmDataSnapshot());
+  const stage = document.getElementById('hmLivePreviewStage');
+  if (stage) stage.innerHTML = buildExactHaziriMaafiHtml(getHmDataSnapshot());
 }
+
 function printExactHaziriMaafiPDF() {
   const d = getHmDataSnapshot();
   const sheetHtml = buildExactHaziriMaafiHtml(d);
@@ -25802,16 +26054,34 @@ function printExactHaziriMaafiPDF() {
   if (!w) { window.print(); return; }
   w.document.write(`<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><title>${d.mode === 'sthagan' ? 'Sthagan' : 'Haziri Maafi'} — ${escapeHtml(d.applicantName)}</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <style>@page{size:A4 portrait;margin:14mm 16mm 14mm 28mm;}body{margin:0;padding:0;background:#FFF;color:#000;font-family:'Noto Sans Devanagari','Mangal',sans-serif;}.hm-paper-sheet{max-width:100%;padding:0;box-shadow:none;font-size:14.5pt;line-height:1.62;}.hm-ticket-box{width:170px;margin:0 auto 14px;border:1px solid #222;padding:6px 10px;font-family:Georgia,serif;font-size:10pt;line-height:1.35;}.hm-frame-box{border:1.5px solid #000;padding:18px 22px 24px;min-height:225mm;box-sizing:border-box;position:relative;}.hm-header-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px;}.hm-court-title{font-weight:800;font-size:15.5pt;flex:1;}.hm-caseno-block{font-weight:700;font-size:13.5pt;text-align:right;white-space:nowrap;}.hm-parties-row{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14.5pt;margin:12px 10px 14px;}.hm-sec-line{margin:6px 0;font-size:14pt;}.hm-u{text-decoration:underline;text-underline-offset:4px;}.hm-heading-317{font-weight:800;font-size:15pt;text-decoration:underline;text-underline-offset:4px;margin:16px 0 12px;}.hm-body-p{text-align:justify;margin:0 0 12px;}.hm-sign-grid{display:flex;justify-content:space-between;align-items:flex-start;margin-top:26px;}.hm-adv-block{text-align:right;margin-top:22px;font-family:'Plus Jakarta Sans',Arial,sans-serif;}.hm-date-stamp{position:absolute;bottom:14px;left:22px;border:1px solid #444;padding:3px 10px;font-size:10.5pt;}</style>
+  <style>
+    @page { size: A4 portrait; margin: 15mm 16mm 15mm 30mm; }
+    body { margin: 0; padding: 0; background: #FFF; color: #000; font-family: 'Noto Sans Devanagari','Mangal',sans-serif; }
+    .hm-paper-sheet { max-width: 100%; padding: 0; box-shadow: none; font-size: 14pt; line-height: 1.66; }
+    .hm-ticket-box { width: 175px; margin: 0 auto 12px; border: 1px solid #222; padding: 5px 9px; font-family: Georgia,serif; font-size: 9.5pt; line-height: 1.32; }
+    .v129-hm-frame { border: 1.4px solid #000; padding: 18px 22px 26px; min-height: 222mm; box-sizing: border-box; position: relative; }
+    .v129-hm-court-1line { text-align: center; font-weight: 800; font-size: 14.5pt; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 8px; }
+    .v129-hm-caseno-line { text-align: center; font-size: 13.5pt; font-weight: 700; margin-bottom: 12px; }
+    .v129-hm-parties-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-weight: 800; font-size: 14pt; margin: 8px 8px 12px; }
+    .v129-hm-rhs-meta { display: flex; flex-direction: column; align-items: flex-end; text-align: right; margin: 4px 0 14px; gap: 4px; }
+    .v129-hm-rhs-line { font-size: 13.5pt; font-weight: 700; max-width: 78%; }
+    .v129-hm-app-title { text-align: center; font-weight: 800; font-size: 14.5pt; text-decoration: underline; text-underline-offset: 4px; margin: 14px 0 12px; }
+    .v129-hm-mahoday { margin-bottom: 6px; font-weight: 700; }
+    .hm-u { text-decoration: underline; text-underline-offset: 4px; }
+    .hm-body-p { text-align: justify; margin: 0 0 12px; }
+    .hm-sign-grid { display: flex; justify-content: space-between; align-items: flex-start; margin-top: 26px; }
+    .hm-adv-block { text-align: right; margin-top: 22px; font-family: 'Plus Jakarta Sans',Arial,sans-serif; }
+    .hm-date-stamp { position: absolute; bottom: 14px; left: 22px; border: 1px solid #444; padding: 3px 10px; font-size: 10.5pt; }
+  </style>
   </head><body>${sheetHtml}</body></html>`);
-  w.document.close(); setTimeout(() => { w.focus(); w.print(); }, 350);
+  w.document.close();
+  setTimeout(() => { w.focus(); w.print(); }, 350);
 }
+
 function getHaziriMaafiPlainText() {
   const d = getHmDataSnapshot();
-  const isSthagan = (d.mode === 'sthagan');
-  const pW = d.partySide === 'prosecution' ? 'प्रार्थी/वादी' : (d.isPlural ? 'प्रार्थीगण/अभियुक्तगण' : 'प्रार्थी/अभियुक्त');
-  if (isSthagan) return `${d.court}\nवाद संख्या - ${d.caseNum}   सन् - ${d.caseYear}\n${d.complainant} बनाम ${d.mulzimDisp}\nअंतर्गत धारा - ${d.section}\nथाना - ${d.ps}।\n\nप्रार्थना पत्र वास्ते स्थगन (अंतर्गत धारा 309 Cr.P.C./346 BNSS) -\n\nमहोदय,\nनिवेदन है कि वाद/परिवाद उपरोक्त में आज की तिथि वास्ते ${d.stage} नियत है। परंतु आज ${d.reason} होने के कारण आज ${d.stage} की कार्यवाही पूर्ण किया जाना संभव नहीं है। अतः न्यायहित में आज की कार्यवाही स्थगित करते हुए अग्रिम सामान्य तिथि नियत करने की कृपा करें।\n\nदिनांक - ${d.ddmmyyyy}\n${pW}: ${d.applicantName}\nप्रस्तुतकर्ता - द्वारा अधिवक्ता: ${d.advName} (Advocate), ${d.firmUp}${d.phone ? ' Ph. ' + d.phone : ''}`;
-  return `${d.court}\nवाद संख्या - ${d.caseNum}   सन् - ${d.caseYear}\n${d.complainant} बनाम ${d.mulzimDisp}\nअंतर्गत धारा - ${d.section}\nथाना - ${d.ps}।\n\nप्रार्थना पत्र अंतर्गत धारा 317 Cr.P.C./355 BNSS -\n\nमहोदय,\nनिवेदन है कि वाद/परिवाद उपरोक्त में आज की तिथि वास्ते ${d.stage} नियत है। परंतु ${pW} आज ${d.reason} होने के कारण माननीय न्यायालय में व्यक्तिगत रूप से उपस्थित होने में ${d.isPlural ? 'असमर्थ हैं' : 'असमर्थ है'}। अतः व्यक्तिगत उपस्थिति क्षमा करते हुए अधिवक्ता के माध्यम से उपस्थिति स्वीकार करने की कृपा करें।\n\nदिनांक - ${d.ddmmyyyy}\n${pW}: ${d.applicantName}\nप्रस्तुतकर्ता - द्वारा अधिवक्ता: ${d.advName} (Advocate), ${d.firmUp}${d.phone ? ' Ph. ' + d.phone : ''}`;
+  const { prarthiWord, titleText, p1Plain, p2Plain } = buildExactHaziriMaafiBodyParts(d);
+  return `${d.court}\nवाद संख्या - ${d.caseNum} / सन् - ${d.caseYear}\n${d.complainant} बनाम ${d.casePartyRight}\n                    अंतर्गत धारा - ${d.section}\n                    थाना - ${d.ps}।\n\n${titleText}\n\nमहोदय,\n${p1Plain}\n${p2Plain}\n\nदिनांक - ${d.ddmmyyyy}\n${prarthiWord}: ${d.applicantName}\nप्रस्तुतकर्ता - द्वारा अधिवक्ता: ${d.advName} (Advocate), ${d.firmUp}${d.phone ? ' Ph. ' + d.phone : ''}`;
 }
 function copyHaziriMaafiText() { navigator.clipboard?.writeText(getHaziriMaafiPlainText()).then(() => showToast('✔ प्रार्थना पत्र कॉपी हो गया!')); }
 function shareHaziriMaafiWA() { window.open(`https://wa.me/?text=${encodeURIComponent(getHaziriMaafiPlainText())}`, '_blank'); }
@@ -30177,7 +30447,7 @@ function returnToMasterChamberFromAccidentalAssoc() {
   try { localStorage.removeItem('asr_v27_assoc_session_vault'); } catch (e) {}
   try { dbDelete('reminders_sync', 'assoc_vault'); } catch (e) {}
   try { document.cookie = 'asr_assoc_cp=; max-age=0; path=/'; } catch (e) {}
-  location.replace(getBaseSiteUrl() + 'index.html?v=128');
+  location.replace(getBaseSiteUrl() + 'index.html?v=129');
 }
 
 async function runOneTapMasterAutoRecovery(isSilent = false) {
@@ -35612,4 +35882,18 @@ async function ds8k_shareCurrentScan() {
     }
     ds8k_downloadCurrentJpg();
   }, 'image/jpeg', 0.90);
+}
+
+// ============================================================================
+// 59. v129.0 — OPEN CASE FILE 3-TAB SWITCHER (ZERO-CONFUSION CASE WORKSPACE)
+// ============================================================================
+const _caseDrawerActiveTab = {};
+function switchCaseDrawerTab(caseId, tabKey, btnEl) {
+  hapticTap(6);
+  const cid = Number(caseId);
+  _caseDrawerActiveTab[cid] = tabKey;
+  const shell = btnEl ? btnEl.closest('.cw-shell') : null;
+  if (!shell) return;
+  shell.querySelectorAll('.v129-cw-tab').forEach(b => b.classList.toggle('active', b.getAttribute('data-cwt') === tabKey));
+  shell.querySelectorAll('.v129-cw-pane').forEach(p => p.classList.toggle('active', p.getAttribute('data-cwp') === tabKey));
 }

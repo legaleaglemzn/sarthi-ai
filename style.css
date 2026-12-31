@@ -17324,3 +17324,315 @@ body.is-dark-theme .v105-sec-card {
 }
 .v128-micro-act.del { border-color: rgba(239, 68, 68, 0.42) !important; background: rgba(239, 68, 68, 0.10) !important; color: var(--danger) !important; }
 .v128-pdf-bacts.v128-pdf-bacts-5 { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+
+
+/* ============================================================================
+   v129.0 — BOXED OUTLINED STATS FRAME + 3-TAB CASE DRAWER + EXACT HAZIRI MAAFI
+   ============================================================================ */
+
+/* Fix subtle top-matra clipping on Home Official Website Card */
+.v123-web-title { line-height: 1.48 !important; padding-top: 1px !important; }
+.v123-web-sub   { line-height: 1.42 !important; }
+
+/* 1. OUTLINED BOX FRAME AROUND STATISTICS WORKSPACE (`#home-view-stats`) */
+.v129-stats-outer-box {
+  border: 2px solid var(--primary) !important;
+  border-radius: 22px !important;
+  padding: 10px !important;
+  background: linear-gradient(180deg, var(--primary-soft) 0%, var(--surface-soft) 100%) !important;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14) !important;
+  margin-bottom: 14px !important;
+}
+.v129-stats-top-ribbon {
+  position: sticky !important;
+  top: 6px !important;
+  z-index: 25 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  padding: 8px 11px !important;
+  margin-bottom: 9px !important;
+  border-radius: 14px !important;
+  background: var(--primary-grad) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 18px var(--fx-glow, rgba(37, 99, 235, 0.30)) !important;
+}
+.v129-str-left {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  font-size: 0.77rem !important;
+  font-weight: 900 !important;
+  min-width: 0 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.v129-str-dot {
+  width: 8px !important; height: 8px !important; border-radius: 50% !important;
+  background: #4ADE80 !important; box-shadow: 0 0 8px #4ADE80 !important; flex-shrink: 0 !important;
+}
+.v129-str-back {
+  border: 1.2px solid rgba(255, 255, 255, 0.55) !important;
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: #FFFFFF !important;
+  border-radius: 99px !important;
+  padding: 4px 10px !important;
+  font-family: inherit !important;
+  font-size: 0.71rem !important;
+  font-weight: 900 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+.v129-stats-inner-card {
+  margin-bottom: 0 !important;
+  border-radius: 16px !important;
+}
+.v129-stats-bottom-nav {
+  margin-top: 10px !important;
+  padding: 10px 11px !important;
+  border-radius: 15px !important;
+  background: var(--surface-solid) !important;
+  border: 1.4px solid var(--primary) !important;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.10) !important;
+}
+.v129-sbn-label {
+  font-size: 0.72rem !important;
+  font-weight: 900 !important;
+  color: var(--primary) !important;
+  margin-bottom: 7px !important;
+  text-align: center !important;
+}
+.v129-sbn-btns {
+  display: grid !important;
+  grid-template-columns: 1.25fr 1.2fr 0.65fr !important;
+  gap: 6px !important;
+}
+.v129-sbn-btn {
+  min-height: 38px !important;
+  padding: 6px 6px !important;
+  border-radius: 11px !important;
+  font-family: inherit !important;
+  font-size: 0.74rem !important;
+  font-weight: 900 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  border: 1.2px solid var(--border-strong) !important;
+}
+.v129-sbn-btn.primary { background: var(--primary-grad) !important; color: #FFFFFF !important; border-color: transparent !important; }
+.v129-sbn-btn.outline { background: var(--primary-soft) !important; color: var(--primary) !important; border-color: var(--primary) !important; }
+.v129-sbn-btn.soft    { background: var(--surface-soft) !important; color: var(--text-strong) !important; }
+
+/* 2. ULTRA-SIMPLE 3-TAB OPEN CASE FILE DRAWER (`v129-cw-shell`) */
+.v129-cw-allbtn {
+  border: 1.2px solid rgba(255, 255, 255, 0.55) !important;
+  background: rgba(255, 255, 255, 0.16) !important;
+  color: #FFFFFF !important;
+  border-radius: 9px !important;
+  padding: 5px 8px !important;
+  font-family: inherit !important;
+  font-size: 0.70rem !important;
+  font-weight: 900 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+}
+.v129-cw-tabs {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 5px !important;
+  padding: 8px 10px 4px !important;
+  background: var(--surface-soft) !important;
+  border-bottom: 1.2px solid var(--border) !important;
+}
+.v129-cw-tab {
+  min-height: 36px !important;
+  padding: 5px 4px !important;
+  border-radius: 10px !important;
+  border: 1.2px solid var(--border-strong) !important;
+  background: var(--surface-solid) !important;
+  color: var(--text-strong) !important;
+  font-family: inherit !important;
+  font-size: 0.73rem !important;
+  font-weight: 900 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.v129-cw-tab.active {
+  background: var(--primary-grad) !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+  box-shadow: 0 4px 12px var(--fx-glow, rgba(37, 99, 235, 0.28)) !important;
+}
+.v129-cw-pane { display: none !important; }
+.v129-cw-pane.active { display: block !important; }
+.v129-conv-acc {
+  margin: 0 0 8px !important;
+  padding: 8px 10px !important;
+  border-radius: 12px !important;
+  background: rgba(16, 185, 129, 0.09) !important;
+  border: 1.2px solid rgba(16, 185, 129, 0.34) !important;
+}
+.v129-conv-acc summary {
+  cursor: pointer !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-size: 0.75rem !important;
+  font-weight: 900 !important;
+  color: var(--text-strong) !important;
+  list-style: none !important;
+}
+.v129-conv-acc summary::-webkit-details-marker { display: none; }
+.v129-conv-acc summary span { color: var(--primary) !important; font-size: 0.70rem !important; flex-shrink: 0 !important; }
+
+/* 3. EXACT WESTERN UP HAZIRI MAAFI STUDIO (VOICE + PER-ACCUSED + 1-LINE COURT + RHS SECTION/PS) */
+.v129-hm-rmode-bar {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+  padding: 4px !important;
+  border-radius: 12px !important;
+  background: var(--surface-solid) !important;
+  border: 1.2px solid var(--border-strong) !important;
+  margin-bottom: 8px !important;
+}
+.v129-hm-rmbtn {
+  min-height: 36px !important;
+  padding: 5px 6px !important;
+  border-radius: 9px !important;
+  border: none !important;
+  background: transparent !important;
+  color: var(--muted) !important;
+  font-family: inherit !important;
+  font-size: 0.73rem !important;
+  font-weight: 900 !important;
+  cursor: pointer !important;
+}
+.v129-hm-rmbtn.active {
+  background: var(--primary-grad) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 3px 10px var(--fx-glow, rgba(37, 99, 235, 0.28)) !important;
+}
+.v129-voice-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+.v129-mic-btn {
+  min-height: 40px !important;
+  padding: 0 12px !important;
+  border-radius: 12px !important;
+  border: 1.3px solid var(--primary) !important;
+  background: var(--primary-soft) !important;
+  color: var(--primary) !important;
+  font-family: inherit !important;
+  font-size: 0.78rem !important;
+  font-weight: 900 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+.v129-mic-btn.listening {
+  background: #EF4444 !important;
+  border-color: #EF4444 !important;
+  color: #FFFFFF !important;
+  animation: v123DlPulse 1.1s ease-in-out infinite !important;
+}
+.v129-hm-per-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+.v129-hm-per-card {
+  padding: 9px 10px !important;
+  border-radius: 12px !important;
+  background: var(--surface-solid) !important;
+  border: 1.2px solid var(--border-strong) !important;
+}
+.v129-hm-per-name {
+  font-size: 0.79rem !important;
+  font-weight: 900 !important;
+  color: var(--primary) !important;
+  margin-bottom: 5px !important;
+}
+
+/* EXACT WESTERN UP COURT SHEET LIVE PREVIEW STYLING */
+.v129-hm-sheet {
+  background: #FFFFFF !important;
+  color: #000000 !important;
+  border-radius: 14px !important;
+  padding: 12px !important;
+  border: 1.4px solid var(--border-strong) !important;
+  font-family: 'Noto Sans Devanagari', 'Mangal', sans-serif !important;
+  font-size: 0.84rem !important;
+  line-height: 1.62 !important;
+}
+.v129-hm-frame {
+  border: 1.4px solid #000000 !important;
+  padding: 14px 14px 24px !important;
+  position: relative !important;
+  background: #FFFFFF !important;
+  color: #000000 !important;
+}
+.v129-hm-court-1line {
+  text-align: center !important;
+  font-weight: 900 !important;
+  font-size: clamp(0.74rem, 3.1vw, 0.98rem) !important;
+  line-height: 1.38 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  margin-bottom: 6px !important;
+  color: #000000 !important;
+}
+.v129-hm-caseno-line {
+  text-align: center !important;
+  font-size: 0.84rem !important;
+  font-weight: 700 !important;
+  margin-bottom: 10px !important;
+  color: #000000 !important;
+}
+.v129-hm-parties-row {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-weight: 800 !important;
+  font-size: 0.86rem !important;
+  margin: 6px 4px 10px !important;
+  color: #000000 !important;
+}
+.v129-hm-rhs-meta {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  text-align: right !important;
+  margin: 4px 0 12px !important;
+  gap: 3px !important;
+  color: #000000 !important;
+}
+.v129-hm-rhs-line {
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  max-width: 82% !important;
+  color: #000000 !important;
+}
+.v129-hm-app-title {
+  text-align: center !important;
+  font-weight: 800 !important;
+  font-size: 0.88rem !important;
+  text-decoration: underline !important;
+  text-underline-offset: 4px !important;
+  margin: 12px 0 10px !important;
+  color: #000000 !important;
+}
+.v129-hm-mahoday {
+  font-weight: 700 !important;
+  margin-bottom: 5px !important;
+  color: #000000 !important;
+}

@@ -69,7 +69,7 @@ window.addEventListener('beforeinstallprompt', function(e) {
   }
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=128" />
+<link rel="stylesheet" href="style.css?v=129" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -91,7 +91,7 @@ window.addEventListener('beforeinstallprompt', function(e) {
     <div class="v108-sp-comet-inner"></div>
     <div class="v102-ring-pulse"></div>
     <div class="v102-medallion v108-medallion">
-      <img id="splashMedallionImg" src="icon-192.png?v=128" alt="ASR Smart Junior" onerror="this.style.display='none'" />
+      <img id="splashMedallionImg" src="icon-192.png?v=129" alt="ASR Smart Junior" onerror="this.style.display='none'" />
       <span class="v104-medallion-sheen" aria-hidden="true"></span>
     </div>
   </div>
@@ -294,7 +294,7 @@ window.addEventListener('beforeinstallprompt', function(e) {
     <div class="v107-logo-orbit-wrap" onclick="openTab('home', document.getElementById('navBtnHome'))">
       <span class="v107-orbit-comet" aria-hidden="true"></span>
       <span class="v107-orbit-dash" aria-hidden="true"></span>
-      <img id="headerBrandLogoImg" src="icon-192.png?v=128" alt="ASR Smart Junior" onerror="this.style.display='none'" />
+      <img id="headerBrandLogoImg" src="icon-192.png?v=129" alt="ASR Smart Junior" onerror="this.style.display='none'" />
     </div>
     <div class="v107-head-right-stack">
       <div class="v116-brand-top-row">
@@ -713,8 +713,15 @@ window.addEventListener('beforeinstallprompt', function(e) {
     </div><!-- END #home-view-dashboard -->
 
     <!-- UNIFIED 4-SECTION PERMANENT STATISTICS (प्रमुख अधिवक्ता | सहयोगी चैंबर | स्वतंत्र अधिवक्ता | सभी क्लाइंट्स) -->
-    <div id="home-view-stats" style="display:none;">
-      <div class="card">
+    <div id="home-view-stats" class="v129-stats-outer-box" style="display:none;">
+      <div class="v129-stats-top-ribbon no-print">
+        <div class="v129-str-left">
+          <span class="v129-str-dot"></span>
+          <span>📊 स्टैटिस्टिक्स व चैंबर लॉग (सक्रिय बॉक्स)</span>
+        </div>
+        <button type="button" class="v129-str-back" onclick="switchHomeSubView('dashboard')">← कमांड डेस्क</button>
+      </div>
+      <div class="card v129-stats-inner-card">
         <div class="card-head">
           <div>
             <h2 style="margin-bottom:2px;"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg> Statistics <button type="button" class="help-tip-btn" onclick="event.stopPropagation(); showFeatureHelp('stats_4sec')" title="यह क्या है?">!</button></h2>
@@ -802,6 +809,14 @@ window.addEventListener('beforeinstallprompt', function(e) {
             </div>
             <div class="stats-col-scroll" id="statsColClient"></div>
           </div>
+        </div>
+      </div>
+      <div class="v129-stats-bottom-nav no-print">
+        <div class="v129-sbn-label">📊 स्टैटिस्टिक्स व लॉग यहीं समाप्त — तुरंत आगे जाएँ:</div>
+        <div class="v129-sbn-btns">
+          <button type="button" class="v129-sbn-btn primary" onclick="switchHomeSubView('dashboard')">🏠 कमांड डेस्क</button>
+          <button type="button" class="v129-sbn-btn outline" onclick="openTab('cases', document.querySelector('nav button[data-tab=cases]'))">⚖️ सक्रिय मुकदमे</button>
+          <button type="button" class="v129-sbn-btn soft" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ ऊपर</button>
         </div>
       </div>
     </div>
@@ -2047,7 +2062,7 @@ window.addEventListener('beforeinstallprompt', function(e) {
       </div>
       <div id="assocSelfDetailsBox"></div>
       <div class="adv-photo-uploader-box" style="margin-top:9px;">
-        <img id="assocProfilePhotoPreview" class="adv-photo-preview-img" src="icon-192.png?v=128" alt="Advocate Photo" />
+        <img id="assocProfilePhotoPreview" class="adv-photo-preview-img" src="icon-192.png?v=129" alt="Advocate Photo" />
         <div style="min-width:0; flex:1;">
           <div style="font-size:0.81rem; font-weight:900; color:var(--text-strong);">📸 अपनी प्रोफ़ाइल फ़ोटो लगाएँ</div>
           <div style="font-size:0.70rem; color:var(--muted); margin:2px 0 7px;">गैलरी से चुनें या सीधे कैमरे से खींचें</div>
@@ -2103,7 +2118,7 @@ window.addEventListener('beforeinstallprompt', function(e) {
     <div class="card principal-only" id="principalProfileCard">
       <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.8-1.6 2-2.2 3-2.2s2.2.6 3 2.2"/><path d="M14 9.5h4.5"/><path d="M14 13.5h3.5"/></svg> चैंबर प्रोफ़ाइल, फ़ोटो, UPI QR व अलार्म</h2></div>
       <div class="adv-photo-uploader-box" style="margin-bottom:12px;">
-        <img id="advProfilePhotoPreview" class="adv-photo-preview-img" src="adv-photo.jpg" alt="Advocate Photo" onerror="this.src='icon-192.png?v=128'" />
+        <img id="advProfilePhotoPreview" class="adv-photo-preview-img" src="adv-photo.jpg" alt="Advocate Photo" onerror="this.src='icon-192.png?v=129'" />
         <div style="min-width:0; flex:1;">
           <div style="font-size:0.84rem; font-weight:900; color:var(--text-strong);">📸 अधिवक्ता प्रोफ़ाइल फ़ोटो (पोर्टल व विज़िटिंग कार्ड)</div>
           <div style="font-size:0.71rem; color:var(--muted); margin:2px 0 7px;">अपनी फ़ोटो गैलरी से चुनें या कैमरे से खींचें — आपके क्लाइंट पोर्टल व कार्ड पर स्वतः दिखेगी।</div>
@@ -2117,7 +2132,7 @@ window.addEventListener('beforeinstallprompt', function(e) {
         <input type="file" id="advPhotoCameraInput" accept="image/*" capture="user" style="display:none;" onchange="handleAdvocatePhotoSelected(event)" />
       </div>
       <div class="adv-photo-uploader-box" style="margin-bottom:12px;">
-        <img id="advLogoPreviewImg" class="adv-photo-preview-img" src="icon-192.png?v=128" alt="Chamber Logo" />
+        <img id="advLogoPreviewImg" class="adv-photo-preview-img" src="icon-192.png?v=129" alt="Chamber Logo" />
         <div style="min-width:0; flex:1;">
           <div style="font-size:0.84rem; font-weight:900; color:var(--text-strong);">🏛️ अपना चैंबर लोगो लगाएँ (हेडर, स्प्लैश व क्लाइंट पोर्टल)</div>
           <div style="font-size:0.71rem; color:var(--muted); margin:2px 0 7px;">स्वतंत्र अधिवक्ता यहाँ अपना लोगो लगाएँ — आपके ऐप के होम पेज, जूनियर्स व क्लाइंट पोर्टल पर आपका अपना लोगो दिखेगा।</div>
@@ -2335,7 +2350,7 @@ window.addEventListener('beforeinstallprompt', function(e) {
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v128.0 Legal Chambers Pro</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v129.0 Legal Chambers Pro</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -2750,7 +2765,7 @@ window.addEventListener('beforeinstallprompt', function(e) {
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v128</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v129</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -5675,7 +5690,7 @@ window.addEventListener('beforeinstallprompt', function(e) {
     <div id="luh-pane-updates" class="master-owner-only" style="display:none;">
       <div class="calc-step-box is-valid">
         <div class="calc-step-hdr">
-          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v128.0 Legal Chambers Pro</b></span>
+          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v129.0 Legal Chambers Pro</b></span>
           <span class="pill-tag saved" id="luhSyncBadge">सिंक तैयार</span>
         </div>
         <div style="font-size:0.80rem; color:var(--muted); margin-bottom:9px; line-height:1.5;">
@@ -5706,90 +5721,124 @@ window.addEventListener('beforeinstallprompt', function(e) {
 
 <!-- ==================== v60 MODAL 1: EXACT CRIMINAL-ONLY HAZIRI MAAFI PDF STUDIO (MATCHES HAJRI MAAFI.DOC) ==================== -->
 <div class="modal-bg no-print" id="criminalHaziriMaafiModal">
-  <div class="modal-box" style="max-width:680px; max-height:95vh;">
-    <div class="card-head" style="margin-bottom:6px;">
-      <div>
-        <h2 style="margin-bottom:2px;">📝 फ़ौजदारी हाजिरी माफी (धारा 317 CrPC / 355 BNSS) — PDF स्टूडियो</h2>
-        <div style="font-size:0.75rem; color:var(--muted); font-weight:700;">केवल फ़ौजदारी मुकदमों हेतु • जिस मुलजिम पर क्लिक करेंगे उसका नाम सीधे तैयार फ़ॉर्मेट में भरकर PDF बनेगी</div>
-      </div>
-      <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('criminalHaziriMaafiModal')">✕ बंद करें</button>
-    </div>
-
-    <div class="seg-bar" style="margin-bottom:9px;">
-      <button type="button" class="seg-btn active" id="hmTabExempBtn" onclick="setCriminalAppMode('haziri')">📝 हाजिरी माफी (317 CrPC / 355 BNSS)</button>
-      <button type="button" class="seg-btn" id="hmTabAdjBtn" onclick="setCriminalAppMode('sthagan')">⏸ स्थगन प्रार्थना पत्र (Adjournment — दोनों पक्ष)</button>
-    </div>
-    <div class="law-cite-rail">
-      <button type="button" class="law-cite-pill" onclick="showFeatureHelp('hm_317_355_law')"><span class="ex-dot">!</span> धारा 317 CrPC / 355 BNSS व स्थगन (309/346) नियम</button>
-    </div>
-
-    <div class="calc-step-box is-valid">
-      <div id="hmMulzimSelectWrap">
-      <div class="calc-step-hdr">
-        <span class="calc-step-num" id="hmPartySelectLbl">1. किस मुलजिम (अभियुक्त) की हाजिरी माफी बनानी है? (क्लिक करें)</span>
-        <button type="button" class="btn btn-soft btn-sm" style="min-height:26px; padding:2px 8px; font-size:0.72rem;" onclick="toggleAllHmMulzims()">सब चुनें</button>
-      </div>
-      <div class="mulzim-pills-rail" id="hmMulzimPillsBox"></div>
-      <div style="display:flex; gap:6px; align-items:center; margin-bottom:8px;">
-        <input type="text" id="hmAddMulzimInput" placeholder="अन्य मुलजिम का नाम जोड़ें (जैसे: राहुल, सोनू)" style="margin:0; flex:1; padding:7px 10px; font-size:0.82rem;" onkeydown="if(event.key==='Enter') addExtraHmMulzim()" />
-        <button type="button" class="btn btn-outline btn-sm" style="min-height:34px; padding:0 10px; flex-shrink:0;" onclick="addExtraHmMulzim()">+ जोड़ें</button>
-      </div>
-      </div>
-
-      <div class="row" style="margin-bottom:6px;">
-        <div>
-          <label>मुकदमा किस स्तर पर नियत है? (वास्ते ... नियत है) *</label>
-          <input type="text" id="hmStageInput" value="साक्ष्य" placeholder="जैसे: साक्ष्य / जिरह / आरोप / बहस" oninput="renderCriminalHaziriMaafiPreview()" style="margin:0;" />
-          <div class="chips" style="margin:5px 0 0;">
-            <button type="button" class="chip" onclick="setHmField('hmStageInput','साक्ष्य')">साक्ष्य</button>
-            <button type="button" class="chip" onclick="setHmField('hmStageInput','जिरह')">जिरह</button>
-            <button type="button" class="chip" onclick="setHmField('hmStageInput','आरोप')">आरोप</button>
-            <button type="button" class="chip" onclick="setHmField('hmStageInput','बयान 313/351')">बयान 313/351</button>
-            <button type="button" class="chip" onclick="setHmField('hmStageInput','बहस')">बहस</button>
-            <button type="button" class="chip" onclick="setHmField('hmStageInput','पेशी')">पेशी</button>
-          </div>
+  <div class="modal-box v122-exec-modal" style="max-width:680px;">
+    <div class="v122-modal-hdr">
+      <div class="v122-modal-title-grp">
+        <span class="v122-modal-ico" style="background:linear-gradient(135deg,#1E3A8A,#2563EB);">📝</span>
+        <div style="min-width:0;">
+          <h2>हाजिरी माफी व स्थगन — 1-क्लिक कोर्ट प्रिंट</h2>
+          <div class="v122-modal-sub">पश्चिम उ.प्र. मानक कोर्ट फ़ॉर्मेट • बोलकर कारण भरें • तुरंत प्रिंट</div>
         </div>
-        <div>
-          <label>अनुपस्थिति का कारण (अंडरलाइन होगा) *</label>
-          <input type="text" id="hmReasonInput" value="शहर से बाहर" placeholder="जैसे: शहर से बाहर / अस्वस्थ" oninput="renderCriminalHaziriMaafiPreview()" style="margin:0;" />
-          <div class="chips" id="hmReasonChipsBox" style="margin:5px 0 0;">
-            <button type="button" class="chip" onclick="setHmField('hmReasonInput','शहर से बाहर')">शहर से बाहर</button>
-            <button type="button" class="chip" onclick="setHmField('hmReasonInput','अस्वस्थ')">अस्वस्थ</button>
-            <button type="button" class="chip" onclick="setHmField('hmReasonInput','अति आवश्यक पारिवारिक कार्यवश')">आवश्यक कार्य</button>
-            <button type="button" class="chip" onclick="setHmField('hmReasonInput','अधिवक्ता अन्य न्यायालय में व्यस्त')">अधिवक्ता व्यस्त</button>
-            <button type="button" class="chip" onclick="setHmField('hmReasonInput','गवाह अचानक अस्वस्थ व शहर से बाहर')">गवाह अनुपस्थित</button>
-            <button type="button" class="chip" onclick="setHmField('hmReasonInput','अभिलेख / दस्तावेज़ तैयारी हेतु समय आवश्यक')">तैयारी हेतु समय</button>
-          </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+        <button type="button" class="btn btn-primary btn-sm" style="min-height:34px; padding:4px 10px; font-size:0.75rem; font-weight:900;" onclick="printExactHaziriMaafiPDF()">🖨 तुरंत प्रिंट</button>
+        <button type="button" class="v122-close-x" onclick="closeModal('criminalHaziriMaafiModal')" aria-label="बंद करें">✕</button>
+      </div>
+    </div>
+
+    <div class="v122-modal-scroll">
+      <!-- MODE BAR: HAZIRI MAAFI vs STHAGAN -->
+      <div class="seg-bar" style="margin-bottom:0;">
+        <button type="button" class="seg-btn active" id="hmTabExempBtn" onclick="setCriminalAppMode('haziri')">📝 हाजिरी माफी (317/355)</button>
+        <button type="button" class="seg-btn" id="hmTabAdjBtn" onclick="setCriminalAppMode('sthagan')">⏸ स्थगन (309/346)</button>
+      </div>
+
+      <!-- STEP 1: ACCUSED SELECTION (CLICK TO INCLUDE IN HAZIRI MAAFI) -->
+      <div class="v122-sec-card" id="hmMulzimSelectWrap">
+        <div class="v122-sec-hdr">
+          <span class="v122-sec-title" id="hmPartySelectLbl">1. किन मुलजिमों की हाजिरी माफी बनानी है? (क्लिक करें)</span>
+          <button type="button" class="v122-inline-link" onclick="toggleAllHmMulzims()">✔ सब चुनें</button>
+        </div>
+        <div class="mulzim-pills-rail" id="hmMulzimPillsBox" style="margin-bottom:7px;"></div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <input type="text" id="hmAddMulzimInput" class="v122-inp" placeholder="अन्य मुलजिम का नाम जोड़ें (जैसे: राहुल, सोनू)" style="margin:0; flex:1; min-height:36px; font-size:0.80rem;" onkeydown="if(event.key==='Enter') addExtraHmMulzim()" />
+          <button type="button" class="btn btn-outline btn-sm" style="min-height:36px; padding:0 11px; flex-shrink:0;" onclick="addExtraHmMulzim()">+ जोड़ें</button>
         </div>
       </div>
 
-      <div class="row" style="margin-top:6px;">
-        <div><label>न्यायालय का नाम (हेडिंग)</label><input type="text" id="hmCourtInput" oninput="renderCriminalHaziriMaafiPreview()" style="margin:0;" /></div>
-        <div><label>वाद संख्या व सन् (जैसे: 1987 / 2024)</label><div style="display:flex; gap:5px;"><input type="text" id="hmCaseNumInput" placeholder="वाद सं." oninput="renderCriminalHaziriMaafiPreview()" style="margin:0; flex:1;" /><input type="text" id="hmCaseYearInput" placeholder="सन्" oninput="renderCriminalHaziriMaafiPreview()" style="margin:0; width:82px;" /></div></div>
+      <!-- STEP 2: REASON MODE (COMBINED FORMALITY vs PER-ACCUSED INDIVIDUAL REASONS + VOICE INPUT!) -->
+      <div class="v122-sec-card">
+        <div class="v122-sec-hdr">
+          <span class="v122-sec-title">2. अनुपस्थिति का कारण (बोलकर या 1-टैप से भरें)</span>
+        </div>
+
+        <div class="v129-hm-rmode-bar" id="hmReasonModeBar">
+          <button type="button" class="v129-hm-rmbtn active" id="hmReasonModeCombinedBtn" onclick="setHmReasonMode('combined')">🤝 एक सम्मिलित कारण (सभी का)</button>
+          <button type="button" class="v129-hm-rmbtn" id="hmReasonModeIndividualBtn" onclick="setHmReasonMode('individual')">👥 अलग-अलग कारण (हर मुलजिम)</button>
+        </div>
+
+        <!-- COMBINED REASON PANE -->
+        <div id="hmCombinedReasonPane">
+          <div class="v129-voice-row">
+            <input type="text" id="hmReasonInput" class="v122-inp" value="आवश्यक कार्यवश शहर से बाहर गए" placeholder="कारण लिखें या 🎤 दबाकर बोलें..." oninput="renderCriminalHaziriMaafiPreview()" style="margin:0; flex:1;" />
+            <button type="button" class="v129-mic-btn" id="hmCombinedMicBtn" onclick="startHmVoiceReason('hmReasonInput', this)" title="बोलकर कारण भरें (Hindi)">🎤 बोलें</button>
+          </div>
+          <div class="v122-chip-wrap" id="hmReasonChipsBox" style="margin-top:6px;">
+            <button type="button" class="v122-mini-chip" onclick="setHmField('hmReasonInput','आवश्यक कार्यवश शहर से बाहर गए')">🚗 शहर से बाहर</button>
+            <button type="button" class="v122-mini-chip" onclick="setHmField('hmReasonInput','अचानक अस्वस्थ / बीमार')">🤒 बीमार / अस्वस्थ</button>
+            <button type="button" class="v122-mini-chip" onclick="setHmField('hmReasonInput','अन्य प्रकरण में जिला कारागार में निरुद्ध')">🔒 अन्य केस में जेल</button>
+            <button type="button" class="v122-mini-chip" onclick="setHmField('hmReasonInput','अति आवश्यक पारिवारिक कार्य में व्यस्त')">🏠 पारिवारिक कार्य</button>
+            <button type="button" class="v122-mini-chip" onclick="setHmField('hmReasonInput','अधिवक्ता अन्य न्यायालय में व्यस्त')">⚖️ अधिवक्ता व्यस्त</button>
+            <button type="button" class="v122-mini-chip" onclick="setHmField('hmReasonInput','गवाह अचानक अस्वस्थ व शहर से बाहर')">👤 गवाह अनुपस्थित</button>
+          </div>
+        </div>
+
+        <!-- PER-ACCUSED INDIVIDUAL REASONS PANE -->
+        <div id="hmIndividualReasonPane" style="display:none;">
+          <div style="font-size:0.71rem; font-weight:700; color:var(--muted); margin-bottom:6px;">प्रत्येक चुने गए मुलजिम का अलग कारण चुनें या 🎤 दबाकर बोलें:</div>
+          <div id="hmPerAccusedReasonsBox" class="v129-hm-per-list"></div>
+        </div>
+
+        <!-- STAGE QUICK STRIP -->
+        <div style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--border);">
+          <label class="v122-lbl">आज की तिथि किस स्तर पर नियत है? (वास्ते ... नियत है)</label>
+          <input type="text" id="hmStageInput" class="v122-inp" value="साक्ष्य" placeholder="साक्ष्य / जिरह / आरोप / बहस" oninput="renderCriminalHaziriMaafiPreview()" style="margin-bottom:5px;" />
+          <div class="v122-chip-wrap">
+            <button type="button" class="v122-mini-chip" onclick="setHmField('hmStageInput','साक्ष्य')">साक्ष्य</button>
+            <button type="button" class="v122-mini-chip" onclick="setHmField('hmStageInput','जिरह')">जिरह</button>
+            <button type="button" class="v122-mini-chip" onclick="setHmField('hmStageInput','आरोप')">आरोप</button>
+            <button type="button" class="v122-mini-chip" onclick="setHmField('hmStageInput','बयान 313/351')">बयान 313/351</button>
+            <button type="button" class="v122-mini-chip" onclick="setHmField('hmStageInput','बहस')">बहस</button>
+            <button type="button" class="v122-mini-chip" onclick="setHmField('hmStageInput','पेशी')">पेशी</button>
+          </div>
+        </div>
       </div>
-      <div class="row" style="margin-top:6px;">
-        <div><label>वादी / सरकार (बाएँ)</label><input type="text" id="hmComplainantInput" value="सरकार" oninput="renderCriminalHaziriMaafiPreview()" style="margin:0;" /></div>
-        <div><label>अंतर्गत धारा</label><input type="text" id="hmSectionInput" oninput="renderCriminalHaziriMaafiPreview()" style="margin:0;" /></div>
-        <div><label>थाना</label><input type="text" id="hmPsInput" oninput="renderCriminalHaziriMaafiPreview()" style="margin:0;" /></div>
-      </div>
-      <div class="row" style="margin-top:6px; align-items:center;">
-        <div><label>दिनांक</label><input type="date" id="hmDateInput" oninput="renderCriminalHaziriMaafiPreview()" style="margin:0;" /></div>
-        <div style="flex:1.5; padding-top:14px;">
-          <label class="privacy-toggle-row" style="margin:0; padding:6px 9px; font-size:0.75rem;">
+
+      <!-- STEP 3: COLLAPSIBLE COURT/CASE METADATA (AUTO-FILLED FROM CASE!) -->
+      <details class="v122-opt-acc">
+        <summary>🏛 कोर्ट, वाद संख्या, धारा व थाना विवरण (स्वतः भरा है — बदलने हेतु खोलें) <span>▾</span></summary>
+        <div class="v122-opt-body">
+          <label class="v122-lbl">न्यायालय का नाम (1 लाइन में छपेगा)</label>
+          <input type="text" id="hmCourtInput" class="v122-inp" oninput="renderCriminalHaziriMaafiPreview()" />
+          <div class="v122-grid-2" style="margin-bottom:7px;">
+            <div><label class="v122-lbl">वाद संख्या</label><input type="text" id="hmCaseNumInput" class="v122-inp" style="margin:0;" oninput="renderCriminalHaziriMaafiPreview()" /></div>
+            <div><label class="v122-lbl">सन् (Year)</label><input type="text" id="hmCaseYearInput" class="v122-inp" style="margin:0;" oninput="renderCriminalHaziriMaafiPreview()" /></div>
+          </div>
+          <div class="v122-grid-2" style="margin-bottom:7px;">
+            <div><label class="v122-lbl">वादी / सरकार</label><input type="text" id="hmComplainantInput" class="v122-inp" value="सरकार" style="margin:0;" oninput="renderCriminalHaziriMaafiPreview()" /></div>
+            <div><label class="v122-lbl">थाना</label><input type="text" id="hmPsInput" class="v122-inp" style="margin:0;" oninput="renderCriminalHaziriMaafiPreview()" /></div>
+          </div>
+          <div class="v122-grid-2" style="margin-bottom:7px;">
+            <div><label class="v122-lbl">अंतर्गत धारा</label><input type="text" id="hmSectionInput" class="v122-inp" style="margin:0;" oninput="renderCriminalHaziriMaafiPreview()" /></div>
+            <div><label class="v122-lbl">दिनांक</label><input type="date" id="hmDateInput" class="v122-inp" style="margin:0;" oninput="renderCriminalHaziriMaafiPreview()" /></div>
+          </div>
+          <label class="privacy-toggle-row" style="margin:0; padding:6px 9px; font-size:0.74rem;">
             <input type="checkbox" id="hmShowTicketBox" checked onchange="renderCriminalHaziriMaafiPreview()" />
             <span>ऊपर "Sir, Tickets are not available, kindly consider." बॉक्स दिखाएँ</span>
           </label>
         </div>
-      </div>
+      </details>
+
+      <!-- LIVE A4 COURT FORMAT PREVIEW -->
+      <div class="hm-preview-stage v129-hm-preview-wrap" id="hmLivePreviewStage"></div>
     </div>
 
-    <!-- EXACT LIVE PREVIEW MATCHING ATTACHED HAJRI MAAFI.DOC -->
-    <div class="hm-preview-stage" id="hmLivePreviewStage"></div>
-
-    <div class="row" style="margin-top:10px; gap:6px;">
-      <button type="button" class="btn btn-primary btn-sm" onclick="printExactHaziriMaafiPDF()">🖨 सटीक PDF डाउनलोड / प्रिंट करें</button>
-      <button type="button" class="btn btn-outline btn-sm" onclick="copyHaziriMaafiText()">📋 टेक्स्ट कॉपी</button>
-      <button type="button" class="btn btn-wa btn-sm" onclick="shareHaziriMaafiWA()">📲 WhatsApp (टाइपिस्ट)</button>
+    <div class="v122-modal-foot">
+      <div style="display:grid; grid-template-columns:1.4fr 0.85fr 0.95fr; gap:6px;">
+        <button type="button" class="btn btn-primary btn-sm" style="min-height:44px; font-weight:900; font-size:0.84rem;" onclick="printExactHaziriMaafiPDF()">🖨 1-क्लिक प्रिंट / PDF</button>
+        <button type="button" class="btn btn-outline btn-sm" style="min-height:44px; font-weight:800;" onclick="copyHaziriMaafiText()">📋 कॉपी</button>
+        <button type="button" class="btn btn-wa btn-sm" style="min-height:44px; font-weight:800;" onclick="shareHaziriMaafiWA()">📲 WhatsApp</button>
+      </div>
     </div>
   </div>
 </div>
@@ -6149,7 +6198,7 @@ window.addEventListener('beforeinstallprompt', function(e) {
     <div class="card-head" style="margin-bottom:8px;">
       <div>
         <h2 style="font-size:1.04rem; margin-bottom:2px;">⚡ ऑनलाइन लाइव अपडेट केंद्र (1-Click Sync)</h2>
-        <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">वर्तमान इंजन: <b style="color:var(--primary);">v128.0 Legal Chambers Pro</b> • 100% डेटा सुरक्षित</div>
+        <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">वर्तमान इंजन: <b style="color:var(--primary);">v129.0 Legal Chambers Pro</b> • 100% डेटा सुरक्षित</div>
       </div>
       <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('onlineMasterUpdateModal')">✕</button>
     </div>
@@ -6168,7 +6217,7 @@ window.addEventListener('beforeinstallprompt', function(e) {
   </div>
 </div>
 
-<script src="app.js?v=128"></script>
+<script src="app.js?v=129"></script>
 
 <!-- ==================== v122 UNIVERSAL EXECUTIVE CASE PICKER MODAL (REPLACES ALL UGLY NATIVE DROPDOWNS!) ==================== -->
 <div class="modal-bg no-print" id="execCasePickerModal" style="z-index:99985;" onclick="if(event.target===this) closeModal('execCasePickerModal')">
@@ -6207,7 +6256,7 @@ window.addEventListener('beforeinstallprompt', function(e) {
     <div class="v123-inst-pop-hero">
       <button type="button" class="v122-close-x v123-inst-pop-x" onclick="dismissInstantDownloadPopup()" aria-label="बंद करें">✕</button>
       <div class="v123-inst-seal-ring">
-        <img src="icon-192.png?v=128" alt="ASR Smart Junior" onerror="this.style.display='none'" />
+        <img src="icon-192.png?v=129" alt="ASR Smart Junior" onerror="this.style.display='none'" />
       </div>
       <div class="v123-inst-pop-badge">⚡ 1-टैप आधिकारिक मोबाइल ऐप</div>
       <h2 class="v123-inst-pop-title" id="instPopFirmTitle">ASR Smart Junior</h2>
