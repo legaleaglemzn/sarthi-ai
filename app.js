@@ -1912,7 +1912,7 @@ function confirmExitApp() {
 }
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 131;
+const RUNNING_APP_VERSION = 132;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -3495,7 +3495,7 @@ async function rebuildClientShareLink() {
     const selIds = getSelectedPortfolioCaseIds(t);
     if (pf && pf.gistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=131&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      url = `${base}client.html?v=132&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portal (${selIds.length} मुकदमे एक जगह):</b> क्लाइंट को एक ही लिंक में अपने सभी <b>${selIds.length} चुने हुए मुकदमे</b> (तारीख, धारा, थाना, अपराध सं. व फीस सहित) लाइव दिखेंगे।</div>`;
     } else {
       const items = [];
@@ -3505,19 +3505,19 @@ async function rebuildClientShareLink() {
       }
       const snap = encodeBase64Utf8(JSON.stringify({ isPortfolio: true, pin: t.clientPin || '', isIndependent: isIndependentChamber(),
     firm: getActiveFirmEn(), advName: settings.vcAdvName, advRole: settings.vcRole, advPhone: settings.vcPhone, advAddr: settings.vcAddr, upi: (settings.vcUpi || '').trim(), cases: items }));
-      url = `${base}client.html?v=131#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=132#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-violet" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Link (${selIds.length} मुकदमे):</b> ${isCloudConfigured() ? 'लाइव पोर्टल सेव हो रहा है...' : 'ऑटो-अपडेट हेतु Settings → Admin Vault में Cloud Sync चालू करें।'}</div>`;
     }
   } else {
     const pCnt = getCasePartiesList(t).length;
     if (t.clientGistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=131&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      url = `${base}client.html?v=132&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>` + _multiHintHtml;
     } else {
       const payload = await buildClientCaseItem(t);
       const snap = encodeBase64Utf8(JSON.stringify(payload));
-      url = `${base}client.html?v=131#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=132#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-blue" style="padding:10px 13px; font-size:0.84rem;"><b>${isCloudConfigured() ? 'Live लिंक तैयार हो रहा है...' : 'Instant Mode Active (Single Case)'}</b></div>`;
     }
   }
@@ -3678,7 +3678,7 @@ function renderPortfolioManagerList() {
     const validCases = pf.caseIds.map(id => tasks.find(x => x.id === Number(id))).filter(Boolean);
     if (!validCases.length) return '';
     const firstId = validCases[0].id;
-    const liveUrl = pf.gistId ? `${base}client.html?v=131&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
+    const liveUrl = pf.gistId ? `${base}client.html?v=132&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
     return `<div class="item-card today" style="padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
         <b>${escapeHtml(pf.label || validCases[0].person || validCases[0].title)}</b>
@@ -5909,10 +5909,15 @@ function open2PMAlarmInGoogleCal() { const tm = settings.pendingAlertTime || '14
 function addTaskToGoogleCal(id) { const t = tasks.find(x => x.id === id); if (!t) return; openGoogleCalendarDirect(t.title, t.date, t.time || '10:00', t.repeat, `${t.court ? 'Court: ' + t.court + ' | ' : ''}${t.person ? 'Client: ' + t.person : ''}`); }
 
 // ==================== 11. NAVIGATION, OMNI BAR & SMART SHEET ====================
+function syncAsrModalOpenBodyLock() {
+  const anyOpen = Boolean(document.querySelector('.modal-bg.open, .income-hold-overlay.open, .ds8k-overlay.open'));
+  document.body.classList.toggle('asr-modal-open', anyOpen);
+}
 function openModal(id) {
   const el = document.getElementById(id); if (!el) return;
   if (!el.classList.contains('open')) _modalScrollStack.push({ id, scrollY: Math.round(window.scrollY || 0) });
   el.classList.add('open');
+  syncAsrModalOpenBodyLock();
   const _mbox = el.querySelector('.modal-box'); if (_mbox) _mbox.scrollTop = 0;
   pushBackGuard();
 }
@@ -5920,6 +5925,7 @@ function closeModal(id) {
   const el = document.getElementById(id); if (!el) return;
   if (id === 'addTaskModal' || id === 'editTaskModal' || id === 'nextDateModal') clearActiveModalDraft();
   el.classList.remove('open');
+  syncAsrModalOpenBodyLock();
   let savedY = null;
   for (let i = _modalScrollStack.length - 1; i >= 0; i--) {
     if (_modalScrollStack[i].id === id) { savedY = _modalScrollStack.splice(i, 1)[0].scrollY; break; }
@@ -11563,6 +11569,7 @@ function importBackup(ev) {
 // ==================== 20. INITIALIZATION (MOVED TO ZERO-CRASH BOTTOM bootAsrSmartJunior v42) ====================
 
 function updateTelemetryStrip() {
+  if (document.hidden || document.body.classList.contains('asr-modal-open')) return;
   const clk = document.getElementById('liveChamberClock');
   if (clk) {
     const now = new Date();
@@ -12651,11 +12658,11 @@ function buildAssociateFilteredPayload(assoc) {
       if (!p.view_files_notes) { delete clone.witnesses; clone.voiceNoteCount = 0; }
       if (p.act_share_portal && t.type === 'court') {
         if (t.clientGistId && t.channelId && t.encKey) {
-          clone.clientShareUrl = `${base}client.html?v=131&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+          clone.clientShareUrl = `${base}client.html?v=132&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
         }
         if (p.act_manage_portfolio && t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
           const pf = clientPortfolios[t.portfolioKey];
-          clone.portfolioShareUrl = `${base}client.html?v=131&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+          clone.portfolioShareUrl = `${base}client.html?v=132&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
         }
       }
       if (!p.view_messages && !p.act_send_notice && !p.act_share_portal) {
@@ -16075,10 +16082,10 @@ function getLivePortalLinkForCase(t, autoOpenParchi = false) {
   const pFlag = autoOpenParchi ? '&parchi=1' : '';
   if (t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
     const pf = clientPortfolios[t.portfolioKey];
-    return `${base}client.html?v=131&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
+    return `${base}client.html?v=132&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
   }
   if (t.clientGistId && t.channelId && t.encKey) {
-    return `${base}client.html?v=131&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
+    return `${base}client.html?v=132&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
   }
   if (t.clientShareUrl) return t.clientShareUrl;
   return '';
@@ -16130,7 +16137,7 @@ function buildPeshiParchiWaTextForClient(t, clientName = '') {
     if (typeof buildVerifiedPortalLinkForCaseSync === 'function') portalLink = buildVerifiedPortalLinkForCaseSync(t) || '';
     else if (t.clientGistId && t.channelId && t.encKey) {
       const base = location.origin + location.pathname.replace(/[^/]*$/, '');
-      portalLink = `${base}client.html?v=131&g=${encodeURIComponent(t.clientGistId)}&c=${encodeURIComponent(t.channelId)}&parchi=1#k=${encodeURIComponent(t.encKey)}`;
+      portalLink = `${base}client.html?v=132&g=${encodeURIComponent(t.clientGistId)}&c=${encodeURIComponent(t.channelId)}&parchi=1#k=${encodeURIComponent(t.encKey)}`;
     }
   } catch (e) {}
 
@@ -16212,24 +16219,30 @@ async function renderPeshiParchiTabsAndPreview() {
     }
   }
 
-  // 3. SINGLE featherweight 900x1200 canvas render (ZERO 70MB background 8K allocation!)
+  // 3. ULTRA-LIGHT OFFSCREEN RENDER -> STATIC <img> PREVIEW (ZERO GPU CANVAS BLINKING!)
   const liveCv = document.getElementById('ppLiveCanvas');
+  const liveImg = document.getElementById('ppLiveImg');
   if (liveCv) {
     const t0 = performance.now();
     try {
       await Promise.race([
         ensureParchiFontsLoaded(resolveParchiFontKey(settings.parchiFont, settings.parchiTheme)),
-        new Promise(r => setTimeout(r, 140))
+        new Promise(r => setTimeout(r, 120))
       ]);
     } catch (e) {}
     if (mySeq !== _ppRenderSeq) return;
-    renderPeshiParchiOnCanvas(liveCv, t, activeClient ? activeClient.name : '', 900, 1200);
+    renderPeshiParchiOnCanvas(liveCv, t, activeClient ? activeClient.name : '', 750, 1000);
+    if (liveImg) {
+      try {
+        // Lightweight JPEG preview (~75KB) painted as a pure static <img> — 100% immune to Android GPU canvas blink!
+        liveImg.src = liveCv.toDataURL('image/jpeg', 0.90);
+      } catch (e) {}
+    }
     const ms = Math.max(1, Math.round(performance.now() - t0));
     const chip = document.getElementById('ppRenderChip');
-    if (chip) chip.textContent = `⚡ ${ms}ms • Crisp HD`;
+    if (chip) chip.textContent = `⚡ ${ms}ms`;
     window._cachedParchiBlobKey = `${t.id}_${activeClient ? activeClient.name : ''}`;
     window._cachedParchiBlob = null;
-    // Fast, tiny (~160KB) blob directly from already-rendered 900x1200 canvas (zero extra GPU canvas!)
     if (liveCv.toBlob) {
       liveCv.toBlob(b => { if (b && mySeq === _ppRenderSeq) window._cachedParchiBlob = b; }, 'image/png');
     }
@@ -29577,6 +29590,7 @@ function initV80ChhuiMuiTouchBloom() {
   ];
 
   const spawnBloom = (x, y) => {
+    if (document.body.classList.contains('asr-modal-open')) return;
     const now = Date.now();
     if (now - lastBloomMs < 130) return;
     lastBloomMs = now;
@@ -30613,7 +30627,7 @@ function returnToMasterChamberFromAccidentalAssoc() {
   try { localStorage.removeItem('asr_v27_assoc_session_vault'); } catch (e) {}
   try { dbDelete('reminders_sync', 'assoc_vault'); } catch (e) {}
   try { document.cookie = 'asr_assoc_cp=; max-age=0; path=/'; } catch (e) {}
-  location.replace(getBaseSiteUrl() + 'index.html?v=131');
+  location.replace(getBaseSiteUrl() + 'index.html?v=132');
 }
 
 async function runOneTapMasterAutoRecovery(isSilent = false) {
