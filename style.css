@@ -18195,3 +18195,65 @@ nav button {
   overflow-x: hidden !important;
   box-sizing: border-box !important;
 }
+
+
+/* ============================================================================
+   v134.0 — FILE MANAGER PRE-MADE PDF IMPORT BUTTONS & IMPORTED PDF CARDS
+   ============================================================================ */
+.v127-ec-btn.import {
+  background: var(--primary-grad) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 12px var(--fx-glow, rgba(37, 99, 235, 0.28)) !important;
+}
+.v134-ec-view-full {
+  width: 100% !important;
+  margin-top: 7px !important;
+  min-height: 38px !important;
+}
+.v134-ec-top-actions {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 7px !important;
+  margin-bottom: 4px !important;
+}
+.v134-ec-imp-btn {
+  width: 100% !important;
+  min-height: 44px !important;
+  font-size: 0.84rem !important;
+  font-weight: 900 !important;
+  border-radius: 12px !important;
+}
+.v134-ec-imp-progress {
+  padding: 8px 11px !important;
+  border-radius: 11px !important;
+  background: var(--primary-soft) !important;
+  border: 1.2px solid var(--primary) !important;
+  color: var(--primary) !important;
+  font-size: 0.78rem !important;
+  font-weight: 900 !important;
+  text-align: center !important;
+}
+.v128-pdf-bundle-card.is-imported {
+  border-color: var(--primary) !important;
+  box-shadow: 0 4px 12px var(--fx-glow, rgba(37, 99, 235, 0.14)) !important;
+}
+.v134-pdf-src-tag {
+  display: inline-block !important;
+  font-size: 0.62rem !important;
+  font-weight: 900 !important;
+  padding: 1px 6px !important;
+  border-radius: 99px !important;
+  vertical-align: middle !important;
+  margin-left: 4px !important;
+}
+.v134-pdf-src-tag.imp {
+  background: var(--primary-soft) !important;
+  color: var(--primary) !important;
+}
+.v134-pdf-src-tag.scan {
+  background: rgba(16, 185, 129, 0.16) !important;
+  color: #047857 !important;
+}
+body.is-dark-theme .v134-pdf-src-tag.scan {
+  color: #6EE7B7 !important;
+}

@@ -1912,7 +1912,7 @@ function confirmExitApp() {
 }
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 133;
+const RUNNING_APP_VERSION = 134;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -3495,7 +3495,7 @@ async function rebuildClientShareLink() {
     const selIds = getSelectedPortfolioCaseIds(t);
     if (pf && pf.gistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=133&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      url = `${base}client.html?v=134&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portal (${selIds.length} मुकदमे एक जगह):</b> क्लाइंट को एक ही लिंक में अपने सभी <b>${selIds.length} चुने हुए मुकदमे</b> (तारीख, धारा, थाना, अपराध सं. व फीस सहित) लाइव दिखेंगे।</div>`;
     } else {
       const items = [];
@@ -3505,19 +3505,19 @@ async function rebuildClientShareLink() {
       }
       const snap = encodeBase64Utf8(JSON.stringify({ isPortfolio: true, pin: t.clientPin || '', isIndependent: isIndependentChamber(),
     firm: getActiveFirmEn(), advName: settings.vcAdvName, advRole: settings.vcRole, advPhone: settings.vcPhone, advAddr: settings.vcAddr, upi: (settings.vcUpi || '').trim(), cases: items }));
-      url = `${base}client.html?v=133#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=134#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-violet" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Link (${selIds.length} मुकदमे):</b> ${isCloudConfigured() ? 'लाइव पोर्टल सेव हो रहा है...' : 'ऑटो-अपडेट हेतु Settings → Admin Vault में Cloud Sync चालू करें।'}</div>`;
     }
   } else {
     const pCnt = getCasePartiesList(t).length;
     if (t.clientGistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=133&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      url = `${base}client.html?v=134&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>` + _multiHintHtml;
     } else {
       const payload = await buildClientCaseItem(t);
       const snap = encodeBase64Utf8(JSON.stringify(payload));
-      url = `${base}client.html?v=133#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=134#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-blue" style="padding:10px 13px; font-size:0.84rem;"><b>${isCloudConfigured() ? 'Live लिंक तैयार हो रहा है...' : 'Instant Mode Active (Single Case)'}</b></div>`;
     }
   }
@@ -3678,7 +3678,7 @@ function renderPortfolioManagerList() {
     const validCases = pf.caseIds.map(id => tasks.find(x => x.id === Number(id))).filter(Boolean);
     if (!validCases.length) return '';
     const firstId = validCases[0].id;
-    const liveUrl = pf.gistId ? `${base}client.html?v=133&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
+    const liveUrl = pf.gistId ? `${base}client.html?v=134&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
     return `<div class="item-card today" style="padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
         <b>${escapeHtml(pf.label || validCases[0].person || validCases[0].title)}</b>
@@ -7307,7 +7307,7 @@ function buildCaseCompleteDrawerHtml(t, idPrefix = 'd', viewKind = 'table') {
   const ecCount = Number(t.extraCopiesCount || 0);
   const ecPdfCnt = Number(t.extraPdfCount || 0);
   const ecPillTxt = ecPdfCnt > 0
-    ? `✔ ${ecPdfCnt} PDF • ${ecCount} पेज`
+    ? (ecCount > 0 ? `✔ ${ecPdfCnt} PDF • ${ecCount} पेज` : `✔ ${ecPdfCnt} PDF सुरक्षित`)
     : (ecCount > 0 ? `✔ ${ecCount} पेज सुरक्षित` : '0 कॉपी');
   const extraCopiesHeroHtml = (t.type === 'court')
     ? `<div class="v127-ec-hero-card">
@@ -7315,16 +7315,17 @@ function buildCaseCompleteDrawerHtml(t, idPrefix = 'd', viewKind = 'table') {
           <div class="v127-ec-hero-left">
             <span class="v127-ec-badge-ico">📑</span>
             <div style="min-width:0;">
-              <div class="v127-ec-hero-title">अतिरिक्त कॉपीज़ व ऑटो-PDF <span class="v127-ec-sec-tag">207 CrPC / 230 BNSS</span></div>
-              <div class="v127-ec-hero-sub">अधूरी नक़लें 1–100+ पेज लगातार स्कैन करें → ऑटो क्रॉप + असली स्याही सुरक्षित + ऑटो PDF यहीं सेव व पढ़ें</div>
+              <div class="v127-ec-hero-title">अतिरिक्त कॉपीज़ व PDF वॉल्ट <span class="v127-ec-sec-tag">207 CrPC / 230 BNSS</span></div>
+              <div class="v127-ec-hero-sub">फ़ाइल मैनेजर से बनी-बनाई PDF / फ़ोटो जोड़ें या 1–100+ पेज स्मार्ट स्कैन कर यहीं स्थायी सेव व पढ़ें</div>
             </div>
           </div>
           <span class="v127-ec-cnt-pill ${(ecCount > 0 || ecPdfCnt > 0) ? 'has-items' : ''}" id="ecCountPill_${t.id}">${ecPillTxt}</span>
         </div>
         <div class="v127-ec-hero-btns">
-          <button type="button" class="v127-ec-btn scan" onclick="openDocScanner8kModal(${t.id})">📸 स्मार्ट स्कैन (ऑटो-PDF)</button>
-          <button type="button" class="v127-ec-btn view" onclick="openExtraCopiesModal(${t.id})">📂 PDF व कॉपीज़ खोलें</button>
+          <button type="button" class="v127-ec-btn import" onclick="ec_triggerFileImport(${t.id})">📁 बनी PDF / फ़ाइल जोड़ें</button>
+          <button type="button" class="v127-ec-btn scan" onclick="openDocScanner8kModal(${t.id})">📸 स्मार्ट स्कैन</button>
         </div>
+        <button type="button" class="v127-ec-btn view v134-ec-view-full" onclick="openExtraCopiesModal(${t.id})">📂 सुरक्षित PDF व कॉपीज़ खोलें (${ecPdfCnt > 0 ? `${ecPdfCnt} PDF` : `${ecCount} पेज`})</button>
       </div>`
     : '';
 
@@ -12740,11 +12741,11 @@ function buildAssociateFilteredPayload(assoc) {
       if (!p.view_files_notes) { delete clone.witnesses; clone.voiceNoteCount = 0; }
       if (p.act_share_portal && t.type === 'court') {
         if (t.clientGistId && t.channelId && t.encKey) {
-          clone.clientShareUrl = `${base}client.html?v=133&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+          clone.clientShareUrl = `${base}client.html?v=134&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
         }
         if (p.act_manage_portfolio && t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
           const pf = clientPortfolios[t.portfolioKey];
-          clone.portfolioShareUrl = `${base}client.html?v=133&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+          clone.portfolioShareUrl = `${base}client.html?v=134&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
         }
       }
       if (!p.view_messages && !p.act_send_notice && !p.act_share_portal) {
@@ -16164,10 +16165,10 @@ function getLivePortalLinkForCase(t, autoOpenParchi = false) {
   const pFlag = autoOpenParchi ? '&parchi=1' : '';
   if (t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
     const pf = clientPortfolios[t.portfolioKey];
-    return `${base}client.html?v=133&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
+    return `${base}client.html?v=134&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
   }
   if (t.clientGistId && t.channelId && t.encKey) {
-    return `${base}client.html?v=133&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
+    return `${base}client.html?v=134&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
   }
   if (t.clientShareUrl) return t.clientShareUrl;
   return '';
@@ -16219,7 +16220,7 @@ function buildPeshiParchiWaTextForClient(t, clientName = '') {
     if (typeof buildVerifiedPortalLinkForCaseSync === 'function') portalLink = buildVerifiedPortalLinkForCaseSync(t) || '';
     else if (t.clientGistId && t.channelId && t.encKey) {
       const base = location.origin + location.pathname.replace(/[^/]*$/, '');
-      portalLink = `${base}client.html?v=133&g=${encodeURIComponent(t.clientGistId)}&c=${encodeURIComponent(t.channelId)}&parchi=1#k=${encodeURIComponent(t.encKey)}`;
+      portalLink = `${base}client.html?v=134&g=${encodeURIComponent(t.clientGistId)}&c=${encodeURIComponent(t.channelId)}&parchi=1#k=${encodeURIComponent(t.encKey)}`;
     }
   } catch (e) {}
 
@@ -30724,7 +30725,7 @@ function returnToMasterChamberFromAccidentalAssoc() {
   try { localStorage.removeItem('asr_v27_assoc_session_vault'); } catch (e) {}
   try { dbDelete('reminders_sync', 'assoc_vault'); } catch (e) {}
   try { document.cookie = 'asr_assoc_cp=; max-age=0; path=/'; } catch (e) {}
-  location.replace(getBaseSiteUrl() + 'index.html?v=133');
+  location.replace(getBaseSiteUrl() + 'index.html?v=134');
 }
 
 async function runOneTapMasterAutoRecovery(isSilent = false) {
@@ -34387,7 +34388,7 @@ async function syncCaseExtraCopiesCount(caseId) {
   const pill = document.getElementById('ecCountPill_' + Number(caseId));
   if (pill) {
     pill.textContent = bundles.length > 0
-      ? `✔ ${bundles.length} PDF • ${totalPages} पेज`
+      ? (totalPages > 0 ? `✔ ${bundles.length} PDF • ${totalPages} पेज` : `✔ ${bundles.length} PDF सुरक्षित`)
       : (totalPages > 0 ? `✔ ${totalPages} पेज सुरक्षित` : '0 कॉपी');
     pill.classList.toggle('has-items', totalPages > 0 || bundles.length > 0);
   }
@@ -34436,13 +34437,19 @@ async function renderExtraCopiesModalList() {
           ${_activeEcBundles.map((b, idx) => {
             const mb = b.byteSize >= 1048576 ? (b.byteSize / 1048576).toFixed(2) + ' MB' : Math.max(1, Math.round((b.byteSize || 0) / 1024)) + ' KB';
             const dt = b.savedAt ? niceDate(b.savedAt.slice(0, 10)) : '';
-            return `<div class="v128-pdf-bundle-card">
+            const isImp = (b.sourceType === 'imported_pdf');
+            const pgLabel = Number(b.pageCount || 0) > 0 ? `${Number(b.pageCount)} पेज` : 'PDF फ़ाइल';
+            const srcBadge = isImp ? '<span class="v134-pdf-src-tag imp">📁 फ़ाइल PDF</span>' : '<span class="v134-pdf-src-tag scan">📸 स्कैन PDF</span>';
+            const fifthBtn = isImp
+              ? `<button type="button" class="v128-pb-btn" onclick="ec_openPdfExternalById('${escapeHtml(b.id)}')">🔗 खोलें</button>`
+              : `<button type="button" class="v128-pb-btn" onclick="ds8k_launchFromExtraCopiesModal('${escapeHtml(b.id)}')">➕ पेज</button>`;
+            return `<div class="v128-pdf-bundle-card ${isImp ? 'is-imported' : ''}">
               <div class="v128-pdf-btop" onclick="ec_openPdfBundleReader('${escapeHtml(b.id)}')">
-                <div class="v128-pdf-cover">${b.coverThumb ? `<img src="${b.coverThumb}" alt="PDF" />` : '<span>📄</span>'}</div>
+                <div class="v128-pdf-cover">${b.coverThumb ? `<img src="${b.coverThumb}" alt="PDF" />` : '<span style="font-size:1.55rem;">📄</span>'}</div>
                 <div style="min-width:0; flex:1;">
-                  <div class="v128-pdf-btitle">${escapeHtml(b.title || 'स्कैन PDF')}</div>
-                  <div class="v128-pdf-bmeta">📄 <b>${Number(b.pageCount || 0)} पेज</b> • ${mb}${dt ? ' • ' + escapeHtml(dt) : ''}</div>
-                  <div class="v128-pdf-bhint">👆 टैप करें — सभी ${Number(b.pageCount || 0)} पेज यहीं ऐप में पढ़ें</div>
+                  <div class="v128-pdf-btitle">${escapeHtml(b.title || 'सुरक्षित PDF')} ${srcBadge}</div>
+                  <div class="v128-pdf-bmeta">📄 <b>${pgLabel}</b> • ${mb}${dt ? ' • ' + escapeHtml(dt) : ''}</div>
+                  <div class="v128-pdf-bhint">👆 टैप करें — सीधे यहीं ऐप में ज़ूम कर पढ़ें</div>
                 </div>
                 <button type="button" class="v127-ec-del-mini" style="position:static; flex-shrink:0;" onclick="event.stopPropagation(); ec_deletePdfBundle('${escapeHtml(b.id)}')" title="PDF हटाएँ">✕</button>
               </div>
@@ -34451,7 +34458,7 @@ async function renderExtraCopiesModalList() {
                 <button type="button" class="v128-pb-btn" onclick="ec_renamePdfBundle('${escapeHtml(b.id)}')">✏️ नाम</button>
                 <button type="button" class="v128-pb-btn" onclick="ec_downloadPdfBundleById('${escapeHtml(b.id)}')">📥 PDF</button>
                 <button type="button" class="v128-pb-btn wa" onclick="ec_sharePdfBundleById('${escapeHtml(b.id)}')">📤 WA</button>
-                <button type="button" class="v128-pb-btn" onclick="ds8k_launchFromExtraCopiesModal('${escapeHtml(b.id)}')">➕ पेज</button>
+                ${fifthBtn}
               </div>
             </div>`;
           }).join('')}
@@ -34465,7 +34472,7 @@ async function renderExtraCopiesModalList() {
     grid.innerHTML = `<div class="v127-ec-empty-box">
       <div style="font-size:2rem; margin-bottom:6px;">📑</div>
       <b>इस मुकदमे में अभी कोई अतिरिक्त कॉपी या PDF सेव नहीं है।</b>
-      <div style="font-size:0.75rem; color:var(--muted); margin-top:4px;">207 CrPC / 230 BNSS की 1 से 100+ अधूरी नक़लें ऊपर <b>"📸 नया मल्टी-पेज PDF स्कैन करें"</b> दबाकर लगातार स्कैन करें — अपने-आप 1 PDF बनकर यहीं सेव हो जाएगी!</div>
+      <div style="font-size:0.75rem; color:var(--muted); margin-top:4px;">ऊपर <b>"📁 फ़ाइल मैनेजर से बनी PDF / फ़ोटो जोड़ें"</b> दबाकर अपने फोन में पहले से बनी PDF तुरंत सुरक्षित करें, या <b>"📸 नया 8K स्कैन करें"</b> से लगातार पेज स्कैन करें!</div>
     </div>`;
     return;
   }
@@ -34500,32 +34507,152 @@ function ds8k_launchFromExtraCopiesModal(appendBundleId = null) {
   openDocScanner8kModal(cid, appendBundleId);
 }
 
+let _ecPdfJsDoc = null;
+let _ecPdfJsRenderedUpTo = 0;
+
 async function ec_openPdfBundleReader(bundleId) {
   const bundle = await ecDbGetOne('pdf_bundles', bundleId);
-  if (!bundle) { showToast('PDF बंडल नहीं मिला।'); return; }
+  if (!bundle) { showToast('PDF फ़ाइल नहीं मिली।'); return; }
   hapticTap(9);
   _activeReaderBundle = bundle;
   _activeReaderZoom = 100;
+  _ecPdfJsDoc = null;
+  _ecPdfJsRenderedUpTo = 0;
+
+  const isImp = (bundle.sourceType === 'imported_pdf');
   const ti = document.getElementById('ecReaderTitle');
   const mt = document.getElementById('ecReaderMeta');
   const wrap = document.getElementById('ecReaderPagesWrap');
-  if (ti) ti.textContent = `📄 ${bundle.title || 'स्कैन PDF'}`;
+  const thirdBtn = document.getElementById('ecReaderThirdBtn');
+  if (ti) ti.textContent = `📄 ${bundle.title || 'सुरक्षित PDF'}`;
+  if (thirdBtn) {
+    thirdBtn.textContent = isImp ? '🔗 बाहर खोलें' : '➕ पेज जोड़ें';
+  }
+
   const allCopies = await ecDbGetAllByCase('copies', bundle.caseId);
   const bPages = allCopies.filter(c => c.bundleId === bundle.id);
-  if (mt) mt.textContent = `${bPages.length || bundle.pageCount || 0} पेज • ${bundle.savedAt ? niceDate(bundle.savedAt.slice(0, 10)) : ''}`;
 
-  if (wrap) {
-    if (bPages.length) {
+  // Case 1: Scanned multi-page bundle with stored crisp page images
+  if (bPages.length) {
+    if (mt) mt.textContent = `${bPages.length} पेज • ${bundle.savedAt ? niceDate(bundle.savedAt.slice(0, 10)) : ''}`;
+    if (wrap) {
       wrap.innerHTML = bPages.map((pg, i) => `
         <div class="v128-rd-page-card">
           <div class="v128-rd-pg-hdr"><span>पेज ${i + 1} / ${bPages.length}</span><button type="button" class="v128-rd-del" onclick="ec_deletePageFromBundle('${escapeHtml(bundle.id)}','${escapeHtml(pg.id)}')">🗑 हटाएँ</button></div>
           <img class="v128-rd-img" src="${pg.dataUrl}" alt="Page ${i + 1}" loading="lazy" />
         </div>`).join('');
-    } else {
-      wrap.innerHTML = `<div style="color:#FFF; text-align:center; padding:30px;">इस PDF को देखने के लिए नीचे "📄 PDF डाउनलोड" दबाएँ।</div>`;
     }
+    openModal('ecPdfReaderModal');
+    return;
+  }
+
+  // Case 2: Imported pre-made .PDF file (binary Blob in IndexedDB) -> Render cleanly in-app via PDF.js!
+  const mb = bundle.byteSize >= 1048576 ? (bundle.byteSize / 1048576).toFixed(2) + ' MB' : Math.max(1, Math.round((bundle.byteSize || 0) / 1024)) + ' KB';
+  if (mt) mt.textContent = `${bundle.pageCount ? bundle.pageCount + ' पेज • ' : ''}${mb} • ${bundle.savedAt ? niceDate(bundle.savedAt.slice(0, 10)) : ''}`;
+  if (wrap) {
+    wrap.innerHTML = `<div style="color:#E2E8F0; text-align:center; padding:32px 16px; font-weight:800;">⏳ PDF पेज लोड हो रहे हैं...</div>`;
   }
   openModal('ecPdfReaderModal');
+
+  if (!bundle.pdfBlob) {
+    if (wrap) wrap.innerHTML = `<div style="color:#FCA5A5; text-align:center; padding:26px;">PDF डेटा उपलब्ध नहीं मिला।</div>`;
+    return;
+  }
+
+  try {
+    const pdfjs = await loadPdfJsLib();
+    const buf = await bundle.pdfBlob.arrayBuffer();
+    const pdfDoc = await pdfjs.getDocument({ data: buf }).promise;
+    _ecPdfJsDoc = pdfDoc;
+    _ecPdfJsRenderedUpTo = 0;
+
+    // Backfill exact pageCount into IndexedDB if it was saved offline before!
+    if (!bundle.pageCount || bundle.pageCount !== pdfDoc.numPages) {
+      bundle.pageCount = pdfDoc.numPages;
+      ecDbPut('pdf_bundles', bundle).then(() => syncCaseExtraCopiesCount(bundle.caseId)).catch(() => {});
+    }
+    if (mt) mt.textContent = `${pdfDoc.numPages} पेज • ${mb} • ${bundle.savedAt ? niceDate(bundle.savedAt.slice(0, 10)) : ''}`;
+    if (wrap) wrap.innerHTML = '';
+    await ec_renderNextImportedPdfPages(12);
+  } catch (err) {
+    // Offline fallback when PDF.js CDN isn't cached yet -> Direct native viewer + download!
+    if (wrap) {
+      wrap.innerHTML = `<div style="color:#F8FAFC; text-align:center; padding:26px 16px; background:#111827; border-radius:14px; border:1px solid rgba(255,255,255,0.18);">
+        <div style="font-size:2.4rem; margin-bottom:8px;">📄</div>
+        <div style="font-size:0.95rem; font-weight:900; margin-bottom:6px;">${escapeHtml(bundle.title || 'PDF फ़ाइल')}</div>
+        <div style="font-size:0.78rem; color:#94A3B8; margin-bottom:14px;">ऑफ़लाइन मोड में यह PDF सुरक्षित है (${mb})। इसे सीधे अपने फोन के PDF रीडर में खोलें या डाउनलोड करें:</div>
+        <div style="display:flex; flex-direction:column; gap:8px; max-width:280px; margin:0 auto;">
+          <button type="button" class="btn btn-primary btn-sm" style="min-height:42px;" onclick="ec_openPdfExternalById('${escapeHtml(bundle.id)}')">🔗 फोन के PDF व्यूअर में खोलें</button>
+          <button type="button" class="btn btn-wa btn-sm" style="min-height:40px;" onclick="ec_downloadActiveBundlePdf()">📥 PDF डाउनलोड करें</button>
+        </div>
+      </div>`;
+    }
+  }
+}
+
+async function ec_renderNextImportedPdfPages(batchCount = 12) {
+  const wrap = document.getElementById('ecReaderPagesWrap');
+  if (!wrap || !_ecPdfJsDoc) return;
+  document.getElementById('ecPdfLoadMoreBtn')?.remove();
+  const total = _ecPdfJsDoc.numPages;
+  const startP = _ecPdfJsRenderedUpTo + 1;
+  const endP = Math.min(total, _ecPdfJsRenderedUpTo + batchCount);
+
+  for (let p = startP; p <= endP; p++) {
+    try {
+      const page = await _ecPdfJsDoc.getPage(p);
+      const vp0 = page.getViewport({ scale: 1 });
+      const targetScale = Math.min(1.85, Math.max(1.15, 1080 / (vp0.width || 600)));
+      const vp = page.getViewport({ scale: targetScale });
+      const cv = document.createElement('canvas');
+      cv.width = Math.round(vp.width);
+      cv.height = Math.round(vp.height);
+      await page.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+      const dataUrl = cv.toDataURL('image/jpeg', 0.86);
+      cv.width = 1; cv.height = 1;
+
+      const card = document.createElement('div');
+      card.className = 'v128-rd-page-card';
+      card.innerHTML = `<div class="v128-rd-pg-hdr"><span>पेज ${p} / ${total}</span><span style="opacity:0.75;">📁 मूल PDF</span></div><img class="v128-rd-img" src="${dataUrl}" alt="Page ${p}" style="width:${_activeReaderZoom}%;" />`;
+      wrap.appendChild(card);
+      _ecPdfJsRenderedUpTo = p;
+    } catch (e) {}
+  }
+
+  if (_ecPdfJsRenderedUpTo < total) {
+    const rem = total - _ecPdfJsRenderedUpTo;
+    const btn = document.createElement('button');
+    btn.id = 'ecPdfLoadMoreBtn';
+    btn.type = 'button';
+    btn.className = 'btn btn-primary btn-full';
+    btn.style.cssText = 'min-height:44px; font-weight:900; margin-top:4px;';
+    btn.textContent = `⬇ अगले ${Math.min(12, rem)} पेज लोड करें (शेष: ${rem} पेज)`;
+    btn.onclick = () => ec_renderNextImportedPdfPages(12);
+    wrap.appendChild(btn);
+  }
+}
+
+function ec_readerThirdBtnAction() {
+  if (!_activeReaderBundle) return;
+  if (_activeReaderBundle.sourceType === 'imported_pdf') {
+    ec_openPdfExternalById(_activeReaderBundle.id);
+  } else {
+    ec_appendMorePagesToActiveBundle();
+  }
+}
+
+async function ec_openPdfExternalById(bundleId) {
+  const b = await ecDbGetOne('pdf_bundles', bundleId);
+  if (!b || !b.pdfBlob) { showToast('PDF फ़ाइल नहीं मिली।'); return; }
+  const u = URL.createObjectURL(b.pdfBlob);
+  const w = window.open(u, '_blank', 'noopener');
+  if (!w) {
+    const a = document.createElement('a');
+    a.href = u;
+    a.download = `${String(b.title || 'Document').replace(/[^a-zA-Z0-9\u0900-\u097F_-]+/g, '_').slice(0, 40)}.pdf`;
+    a.click();
+  }
+  setTimeout(() => URL.revokeObjectURL(u), 60000);
 }
 
 function ec_readerZoom(delta) {
@@ -36249,3 +36376,168 @@ function copyCaseQuickBrief(caseId) {
   });
   wakeAnimations();
 })();
+
+// ============================================================================
+// 62. v134.0 — DIRECT FILE MANAGER PRE-MADE PDF & IMAGE VAULT IMPORT ENGINE
+//     (ZERO LOCALSTORAGE BLOAT • UNLIMITED BINARY INDEXEDDB STORAGE • AUTO THUMBNAIL)
+// ============================================================================
+let _ecPendingImportCaseId = null;
+
+function ec_triggerFileImport(explicitCaseId = null) {
+  const cid = Number(explicitCaseId || _activeEcCaseId || 0);
+  if (!cid) {
+    showToast('पहले कोई मुकदमा चुनें।');
+    return;
+  }
+  hapticTap(10);
+  _ecPendingImportCaseId = cid;
+  _activeEcCaseId = cid;
+  const inp = document.getElementById('ecImportFilesInput');
+  if (!inp) { showToast('फ़ाइल पिकर उपलब्ध नहीं है।'); return; }
+  inp.value = '';
+  inp.click();
+}
+
+async function ec_extractPdfMetaAndCover(pdfBlob) {
+  let pageCount = 0, coverThumb = '';
+  try {
+    const pdfjs = await Promise.race([
+      loadPdfJsLib(),
+      new Promise((_, rej) => setTimeout(() => rej(new Error('offline')), 3500))
+    ]);
+    const buf = await pdfBlob.arrayBuffer();
+    const pdfDoc = await pdfjs.getDocument({ data: buf }).promise;
+    pageCount = pdfDoc.numPages || 0;
+    if (pageCount > 0) {
+      const p1 = await pdfDoc.getPage(1);
+      const vp0 = p1.getViewport({ scale: 1 });
+      const sc = Math.min(0.65, 220 / (vp0.width || 600));
+      const vp = p1.getViewport({ scale: sc });
+      const cv = document.createElement('canvas');
+      cv.width = Math.max(40, Math.round(vp.width));
+      cv.height = Math.max(40, Math.round(vp.height));
+      await p1.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+      coverThumb = cv.toDataURL('image/jpeg', 0.72);
+      cv.width = 1; cv.height = 1;
+    }
+  } catch (e) {}
+  return { pageCount, coverThumb };
+}
+
+function ec_readImageFileCompressed(file, maxDim = 1800) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    const objUrl = URL.createObjectURL(file);
+    img.onload = () => {
+      let w = img.naturalWidth || img.width || 1000;
+      let h = img.naturalHeight || img.height || 1400;
+      if (Math.max(w, h) > maxDim) {
+        const s = maxDim / Math.max(w, h);
+        w = Math.round(w * s);
+        h = Math.round(h * s);
+      }
+      const cv = document.createElement('canvas');
+      cv.width = w; cv.height = h;
+      cv.getContext('2d').drawImage(img, 0, 0, w, h);
+      const dataUrl = cv.toDataURL('image/jpeg', 0.85);
+      cv.width = 1; cv.height = 1;
+      URL.revokeObjectURL(objUrl);
+      resolve({ dataUrl, w, h, byteSize: Math.round((dataUrl.length * 3) / 4) });
+    };
+    img.onerror = () => { URL.revokeObjectURL(objUrl); resolve(null); };
+    img.src = objUrl;
+  });
+}
+
+async function ec_handleImportedFiles(ev) {
+  const files = ev && ev.target && ev.target.files ? Array.from(ev.target.files) : [];
+  if (ev && ev.target) ev.target.value = '';
+  if (!files.length) return;
+
+  const cid = Number(_ecPendingImportCaseId || _activeEcCaseId || 0);
+  const tObj = tasks.find(x => x && Number(x.id) === cid);
+  if (!cid || !tObj) { showToast('चुना गया मुकदमा नहीं मिला।'); return; }
+
+  // Ensure Extra Copies Vault modal is open so user sees live progress & result immediately!
+  const modalEl = document.getElementById('extraCopiesModal');
+  if (modalEl && !modalEl.classList.contains('open')) {
+    _activeEcCaseId = cid;
+    const sub = document.getElementById('ecModalCaseSub');
+    if (sub) sub.textContent = `⚖️ ${tObj.title}${tObj.court ? ' • ' + tObj.court : ''}`;
+    openModal('extraCopiesModal');
+  }
+
+  const prog = document.getElementById('ecImportProgressBar');
+  if (prog) { prog.style.display = 'block'; prog.textContent = `⏳ ${files.length} फ़ाइल सुरक्षित की जा रही है...`; }
+
+  let pdfAdded = 0, imgAdded = 0;
+  const baseMs = Date.now();
+
+  for (let i = 0; i < files.length; i++) {
+    const f = files[i];
+    const fname = String(f.name || `Document_${i + 1}`);
+    const cleanTitle = fname.replace(/\.[^.]+$/, '').trim() || `दस्तावेज़_${i + 1}`;
+    const isPdf = (f.type && f.type.toLowerCase().includes('pdf')) || /\.pdf$/i.test(fname);
+    const isImg = (f.type && f.type.toLowerCase().startsWith('image/')) || /\.(jpe?g|png|webp|bmp|heic)$/i.test(fname);
+
+    if (prog) prog.textContent = `⏳ (${i + 1}/${files.length}) "${cleanTitle.slice(0, 26)}" सुरक्षित हो रही है...`;
+
+    if (isPdf) {
+      try {
+        const pdfBlob = new Blob([await f.arrayBuffer()], { type: 'application/pdf' });
+        const meta = await ec_extractPdfMetaAndCover(pdfBlob);
+        const rec = {
+          id: 'imppdf_' + cid + '_' + (baseMs + i) + '_' + Math.random().toString(36).slice(2, 5),
+          caseId: cid,
+          sourceType: 'imported_pdf',
+          title: cleanTitle,
+          originalFileName: fname,
+          pageCount: meta.pageCount,
+          pdfBlob,
+          byteSize: pdfBlob.size,
+          coverThumb: meta.coverThumb,
+          createdMs: baseMs + i,
+          savedAt: new Date().toISOString()
+        };
+        const ok = await ecDbPut('pdf_bundles', rec);
+        if (ok) pdfAdded++;
+      } catch (e) {}
+    } else if (isImg) {
+      try {
+        const imgObj = await ec_readImageFileCompressed(f, 1800);
+        if (imgObj && imgObj.dataUrl) {
+          const rec = {
+            id: 'ec_' + cid + '_' + (baseMs + i) + '_' + Math.random().toString(36).slice(2, 5),
+            caseId: cid,
+            tag: cleanTitle,
+            dataUrl: imgObj.dataUrl,
+            w: imgObj.w,
+            h: imgObj.h,
+            byteSize: imgObj.byteSize,
+            createdMs: baseMs + i,
+            savedAt: new Date().toISOString()
+          };
+          const ok = await ecDbPut('copies', rec);
+          if (ok) imgAdded++;
+        }
+      } catch (e) {}
+    }
+  }
+
+  if (prog) prog.style.display = 'none';
+  await syncCaseExtraCopiesCount(cid);
+  await renderExtraCopiesModalList();
+  renderDashboard(); renderDiary();
+
+  const parts = [];
+  if (pdfAdded > 0) parts.push(`${pdfAdded} PDF`);
+  if (imgAdded > 0) parts.push(`${imgAdded} फ़ोटो`);
+  if (parts.length) {
+    if (typeof recordPrincipalAudit === 'function' && !isSharedAssociateMode()) {
+      recordPrincipalAudit('case', `📁 फ़ाइल मैनेजर से अतिरिक्त कॉपी जोड़ी: ${parts.join(' + ')} (${tObj.title})`, cid, tObj.title);
+    }
+    showToast(`✔ ${parts.join(' व ')} "${tObj.title}" के वॉल्ट में स्थायी सुरक्षित हो गई!`, true);
+  } else {
+    showToast('⚠ कृपया वैध PDF (.pdf) या फ़ोटो (.jpg/.png) फ़ाइल चुनें।');
+  }
+}
