@@ -16,7 +16,7 @@ window.addEventListener('beforeinstallprompt', function(e) {
 </script>
 <link id="clientManifestLink" rel="manifest" href="client-manifest.json" />
 <link rel="icon" type="image/png" href="adv-logo.png" />
-<link rel="apple-touch-icon" href="icon-192.png?v=82" />
+<link rel="apple-touch-icon" href="icon-192.png?v=135" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Karma:wght@500;600;700&family=Lora:wght@500;600;700&family=Martel:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
@@ -2739,7 +2739,7 @@ function isStandaloneMode() {
   return Boolean(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true);
 }
 
-const RUNNING_PORTAL_VERSION = 134;
+const RUNNING_PORTAL_VERSION = 135;
 let _cSwReloaded = false;
 async function checkForSilentAppUpdate(isResume = false) {
   if (_cSwReloaded || !navigator.onLine) return;
@@ -4157,6 +4157,7 @@ function selectPortfolioCase(idx) {
 }
 
 function updateLiveCountdown() {
+  if (document.hidden) return;
   const c = getActiveCase(); if (!c) return;
   const dEl = document.getElementById('cdDays'), hEl = document.getElementById('cdHours'), mEl = document.getElementById('cdMins'), sEl = document.getElementById('cdSecs'), oNum = document.getElementById('orbitDaysNum');
   if (!dEl) return;
@@ -4936,7 +4937,7 @@ function downloadClientSlipPng() {
         const uStr = cloudParams.user ? `&u=${encodeURIComponent(cloudParams.user)}` : '';
         const cStr = cloudParams.channelId ? `&c=${encodeURIComponent(cloudParams.channelId)}` : '';
         const kStr = cloudParams.encKey ? `#k=${encodeURIComponent(cloudParams.encKey)}` : '';
-        history.replaceState({}, '', `client.html?v=134&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
+        history.replaceState({}, '', `client.html?v=135&${paramKey}=${encodeURIComponent(cloudParams.gistId)}${uStr}${cStr}${kStr}`);
       } catch (e) {}
       await fetchLiveCloudCase(false);
       connectRealTimePushStream();

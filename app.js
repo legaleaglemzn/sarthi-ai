@@ -85,11 +85,29 @@ let _gdDirtySinceLastSync = false;
 
 let _asrSalesDemoActive = false;
 function isSalesDemoModeActive() { return Boolean(_asrSalesDemoActive); }
+let _lastQuotaWarnMs = 0;
 function storeSet(k, val) {
   if (_asrSalesDemoActive && _CRITICAL_VAULT_KEYS.has(k)) return;
   const safeKey = getScopedStoreKey(k);
   memFallback[safeKey] = val;
-  try { localStorage.setItem(safeKey, JSON.stringify(val)); } catch (e) {}
+  const str = JSON.stringify(val);
+  try {
+    localStorage.setItem(safeKey, str);
+  } catch (e) {
+    // v135 SELF-HEALING QUOTA RECOVERY: Auto-prune bulky non-critical caches & retry immediately!
+    try {
+      const chK = getScopedStoreKey('sarthi_v3_chat');
+      const ntK = getScopedStoreKey('asr_v10_notified');
+      if (safeKey !== chK) localStorage.removeItem(chK);
+      if (safeKey !== ntK) localStorage.removeItem(ntK);
+      localStorage.setItem(safeKey, str);
+    } catch (e2) {
+      if (Date.now() - _lastQuotaWarnMs > 15000) {
+        _lastQuotaWarnMs = Date.now();
+        try { showToast('⚠️ ब्राउज़र स्टोरेज लगभग भर गया — डेटा सेफ़्टी वॉल्ट (IndexedDB) में सुरक्षित है, कृपया JSON बैकअप ले लें।'); } catch (e3) {}
+      }
+    }
+  }
   if (_CRITICAL_VAULT_KEYS.has(k) && (!assocSession || assocSession.mode === 'independent')) {
     _gdDirtySinceLastSync = true;
     clearTimeout(_safeVaultMirrorTm);
@@ -1912,7 +1930,7 @@ function confirmExitApp() {
 }
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 134;
+const RUNNING_APP_VERSION = 135;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -3495,7 +3513,7 @@ async function rebuildClientShareLink() {
     const selIds = getSelectedPortfolioCaseIds(t);
     if (pf && pf.gistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=134&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      url = `${base}client.html?v=135&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portal (${selIds.length} मुकदमे एक जगह):</b> क्लाइंट को एक ही लिंक में अपने सभी <b>${selIds.length} चुने हुए मुकदमे</b> (तारीख, धारा, थाना, अपराध सं. व फीस सहित) लाइव दिखेंगे।</div>`;
     } else {
       const items = [];
@@ -3505,19 +3523,19 @@ async function rebuildClientShareLink() {
       }
       const snap = encodeBase64Utf8(JSON.stringify({ isPortfolio: true, pin: t.clientPin || '', isIndependent: isIndependentChamber(),
     firm: getActiveFirmEn(), advName: settings.vcAdvName, advRole: settings.vcRole, advPhone: settings.vcPhone, advAddr: settings.vcAddr, upi: (settings.vcUpi || '').trim(), cases: items }));
-      url = `${base}client.html?v=134#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=135#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-violet" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Link (${selIds.length} मुकदमे):</b> ${isCloudConfigured() ? 'लाइव पोर्टल सेव हो रहा है...' : 'ऑटो-अपडेट हेतु Settings → Admin Vault में Cloud Sync चालू करें।'}</div>`;
     }
   } else {
     const pCnt = getCasePartiesList(t).length;
     if (t.clientGistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=134&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      url = `${base}client.html?v=135&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>` + _multiHintHtml;
     } else {
       const payload = await buildClientCaseItem(t);
       const snap = encodeBase64Utf8(JSON.stringify(payload));
-      url = `${base}client.html?v=134#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=135#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-blue" style="padding:10px 13px; font-size:0.84rem;"><b>${isCloudConfigured() ? 'Live लिंक तैयार हो रहा है...' : 'Instant Mode Active (Single Case)'}</b></div>`;
     }
   }
@@ -3678,7 +3696,7 @@ function renderPortfolioManagerList() {
     const validCases = pf.caseIds.map(id => tasks.find(x => x.id === Number(id))).filter(Boolean);
     if (!validCases.length) return '';
     const firstId = validCases[0].id;
-    const liveUrl = pf.gistId ? `${base}client.html?v=134&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
+    const liveUrl = pf.gistId ? `${base}client.html?v=135&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
     return `<div class="item-card today" style="padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
         <b>${escapeHtml(pf.label || validCases[0].person || validCases[0].title)}</b>
@@ -4575,7 +4593,12 @@ function permDeleteTrashItem(trashId) {
   if (!confirm('इसे स्थायी रूप से हटा दें? फिर वापस नहीं आएगा।')) return;
   const _pt = trashBin.find(x => x.trashId === trashId);
   trashBin = trashBin.filter(x => x.trashId !== trashId);
-  if (_pt) recordPrincipalAudit('case', `Trash से स्थायी डिलीट किया: ${_pt.label}`, null, _pt.label);
+  if (_pt) {
+    if (_pt.kind === 'task' && _pt.data && _pt.data.id && typeof ecDbDeleteAllForCase === 'function') {
+      ecDbDeleteAllForCase(_pt.data.id).catch(() => {});
+    }
+    recordPrincipalAudit('case', `Trash से स्थायी डिलीट किया: ${_pt.label}`, null, _pt.label);
+  }
   storeSet('asr_v25_trash', trashBin);
   updateTrashBadge(); renderTrashModal(); autoSyncToCloud();
 }
@@ -4583,6 +4606,9 @@ function permDeleteTrashItem(trashId) {
 function emptyTrashBin() {
   if (!requirePerm('act_delete_case')) return;
   if (!trashBin.length || !confirm('पूरा रिसाइकल बिन स्थायी रूप से खाली कर दें?')) return;
+  if (typeof ecDbDeleteAllForCase === 'function') {
+    trashBin.forEach(item => { if (item && item.kind === 'task' && item.data && item.data.id) ecDbDeleteAllForCase(item.data.id).catch(() => {}); });
+  }
   trashBin = []; storeSet('asr_v25_trash', trashBin);
   updateTrashBadge(); renderTrashModal(); autoSyncToCloud();
   showToast('Recycle Bin emptied.');
@@ -5053,6 +5079,7 @@ function markAllStatsSeenNow(onlyRole = '') {
   mp.initialized = true;
   saveStatsSeenMap(mp);
   _statsSessionBaseline = { ...mp };
+  Object.keys(_v133StatsColSigs).forEach(k => { delete _v133StatsColSigs[k]; });
   renderHomeStatsTab();
   updateHomeStatsUnreadDot();
   showToast(onlyRole ? '✔ इस सेक्शन की सभी नई स्टैटिस्टिक्स देखी हुई मार्क हो गईं!' : '✔ सभी नई स्टैटिस्टिक्स देखी हुई मार्क हो गईं! अब केवल अगली नई गतिविधियाँ ऊपर दिखेंगी।');
@@ -5267,7 +5294,7 @@ function exportPermanentStatsCSV() {
     rows.push([escCsv(fmtStatsDateTimeExact(e.at)), escCsv(roleLbl), escCsv(e.actorName), escCsv(e.caseTitle), escCsv(vd.badge), escCsv(vd.score), escCsv(dur), escCsv(e.meta ? (e.meta.tapCount || 0) : 0), escCsv(e.meta ? (e.meta.maxScrollPx || 0) : 0), escCsv(tlStr), escCsv(e.summary), escCsv(e.blocked ? 'BLOCKED' : 'RECORDED')].join(','));
   });
   const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `ASR_Deep_Statistics_${todayStr(0)}.csv`; a.click();
+  const _u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = _u; a.download = `ASR_Deep_Statistics_${todayStr(0)}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(_u), 4000);
   showToast(`✔ ${evs.length} विस्तृत Statistics रिकॉर्ड CSV में डाउनलोड हो गए!`);
 }
 
@@ -5627,7 +5654,9 @@ function renderSingleStatsColumn(containerId, list, emptyMsg, roleType) {
   const limit = _v133StatsColLimits[roleType] || 35;
   const sliced = shown.slice(0, limit);
   const selSig = [...selectedStatsIds].join(',');
-  const curSig = `${statsQuickFilter}|${limit}|${shown.length}|${sliced.map(e => e.id + ':' + (e.meta ? (e.meta.durationSec || 0) : 0)).slice(0, 20).join(',')}|${selSig}|${document.body.classList.contains('is-dark-theme')}`;
+  const seenBaseSig = getEffectiveSeenBaseline(roleType);
+  const assocFltSig = roleType === 'associate' ? statsSharedAssocFilter : (roleType === 'independent' ? statsIndepAssocFilter : '');
+  const curSig = `${statsQuickFilter}|${seenBaseSig}|${assocFltSig}|${limit}|${shown.length}|${sliced.map(e => e.id + ':' + (e.meta ? (e.meta.durationSec || 0) : 0)).slice(0, 20).join(',')}|${selSig}|${document.body.classList.contains('is-dark-theme')}`;
   if (_v133StatsColSigs[containerId] === curSig && el.innerHTML) return;
   _v133StatsColSigs[containerId] = curSig;
 
@@ -6005,6 +6034,11 @@ function openModal(id) {
 function closeModal(id) {
   const el = document.getElementById(id); if (!el) return;
   if (id === 'addTaskModal' || id === 'editTaskModal' || id === 'nextDateModal') clearActiveModalDraft();
+  if (id === 'ecPdfReaderModal') {
+    try { if (typeof _ecPdfJsDoc !== 'undefined' && _ecPdfJsDoc && _ecPdfJsDoc.destroy) _ecPdfJsDoc.destroy(); } catch (e) {}
+    if (typeof _ecPdfJsDoc !== 'undefined') _ecPdfJsDoc = null;
+    const rw = document.getElementById('ecReaderPagesWrap'); if (rw) rw.innerHTML = '';
+  }
   el.classList.remove('open');
   syncAsrModalOpenBodyLock();
   let savedY = null;
@@ -6067,8 +6101,10 @@ function openTab(name, btn, fromBack = false, preserveFocus = false) {
 
 function jumpToAccounts(sub) {
   openTab('accounts', document.querySelectorAll('nav button')[2]);
-  const map = { fees: 'segFeesBtn', expenses: 'segExpBtn', income: 'segIncBtn', statement: 'segStmtBtn' };
-  switchAccountSub(sub, document.getElementById(map[sub] || 'segFeesBtn'));
+  if (sub === 'fees') { openChamberCashDetailModal('fee'); return; }
+  if (sub === 'expenses') { openChamberCashDetailModal('expense_rec'); return; }
+  if (sub === 'income') { openChamberCashDetailModal('income'); return; }
+  if (sub === 'statement') { openChamberCashDetailModal('all'); return; }
 }
 
 let _lastChatSendMs = 0;
@@ -6088,7 +6124,7 @@ async function forceRefreshAppCache() {
       await Promise.all(regs.map(r => r.unregister()));
     }
   } catch (e) {}
-  setTimeout(() => { location.replace(location.pathname + '?v=114&r=' + Date.now()); }, 250);
+  setTimeout(() => { location.replace(location.pathname + '?v=135&r=' + Date.now()); }, 250);
 }
 
 // SELF-HEALING CHAT SHEET UPGRADER (v51 — ZERO DOUBLE-FIRE, 100% VISIBLE USER QUESTIONS + DIRECT MIC!)
@@ -8927,8 +8963,9 @@ function pickExpType(label, btn) { document.querySelectorAll('#expPresetChips .c
 
 function addExpenseEntry() {
   if (!requirePerm('act_manage_expense')) return;
+  const _expSel = document.getElementById('expClientSelect'); if (!_expSel) return;
   if (!acquireMoneyLock()) return;
-  const selVal = document.getElementById('expClientSelect').value; let client = '', miscDetail = '', linkedCaseId = null;
+  const selVal = _expSel.value; let client = '', miscDetail = '', linkedCaseId = null;
   if (selVal === '__MISC__') { miscDetail = document.getElementById('expMiscDesc').value.trim(); if (!miscDetail) { showToast('Miscellaneous कार्य का नाम लिखें।'); return; } client = 'Miscellaneous'; }
   else if (selVal === '__NEW__') { client = document.getElementById('expClientNew').value.trim(); if (!client) { showToast('नए क्लाइंट का नाम लिखें।'); return; } }
   else if (selVal && selVal.startsWith('CASEID:')) { const mc = tasks.find(x => x.id === Number(selVal.slice(7))); client = mc ? mc.title : selVal; if (mc) linkedCaseId = mc.id; }
@@ -12507,13 +12544,13 @@ async function buildAssociateInviteUrlAsync(assoc) {
     const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
     const rParam = assoc.latestSha ? `&r=${encodeURIComponent(assoc.latestSha)}` : '';
     return {
-      url: `${base}?v=114&a=${encodeURIComponent(assoc.gistId)}${uParam}${rParam}&c=${encodeURIComponent(assoc.channelId)}#k=${encodeURIComponent(assoc.encKey)}`,
+      url: `${base}?v=135&a=${encodeURIComponent(assoc.gistId)}${uParam}${rParam}&c=${encodeURIComponent(assoc.channelId)}#k=${encodeURIComponent(assoc.encKey)}`,
       kind: 'cloud'
     };
   }
   const tinyM = packTinyAssocMeta(assoc);
   return {
-    url: `${base}?v=114&i=1&c=${encodeURIComponent(assoc.channelId)}#k=${encodeURIComponent(assoc.encKey)}&m=${tinyM}`,
+    url: `${base}?v=135&i=1&c=${encodeURIComponent(assoc.channelId)}#k=${encodeURIComponent(assoc.encKey)}&m=${tinyM}`,
     kind: 'instant'
   };
 }
@@ -12741,11 +12778,11 @@ function buildAssociateFilteredPayload(assoc) {
       if (!p.view_files_notes) { delete clone.witnesses; clone.voiceNoteCount = 0; }
       if (p.act_share_portal && t.type === 'court') {
         if (t.clientGistId && t.channelId && t.encKey) {
-          clone.clientShareUrl = `${base}client.html?v=134&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+          clone.clientShareUrl = `${base}client.html?v=135&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
         }
         if (p.act_manage_portfolio && t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
           const pf = clientPortfolios[t.portfolioKey];
-          clone.portfolioShareUrl = `${base}client.html?v=134&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+          clone.portfolioShareUrl = `${base}client.html?v=135&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
         }
       }
       if (!p.view_messages && !p.act_send_notice && !p.act_share_portal) {
@@ -16165,10 +16202,10 @@ function getLivePortalLinkForCase(t, autoOpenParchi = false) {
   const pFlag = autoOpenParchi ? '&parchi=1' : '';
   if (t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
     const pf = clientPortfolios[t.portfolioKey];
-    return `${base}client.html?v=134&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
+    return `${base}client.html?v=135&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
   }
   if (t.clientGistId && t.channelId && t.encKey) {
-    return `${base}client.html?v=134&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
+    return `${base}client.html?v=135&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
   }
   if (t.clientShareUrl) return t.clientShareUrl;
   return '';
@@ -16220,7 +16257,7 @@ function buildPeshiParchiWaTextForClient(t, clientName = '') {
     if (typeof buildVerifiedPortalLinkForCaseSync === 'function') portalLink = buildVerifiedPortalLinkForCaseSync(t) || '';
     else if (t.clientGistId && t.channelId && t.encKey) {
       const base = location.origin + location.pathname.replace(/[^/]*$/, '');
-      portalLink = `${base}client.html?v=134&g=${encodeURIComponent(t.clientGistId)}&c=${encodeURIComponent(t.channelId)}&parchi=1#k=${encodeURIComponent(t.encKey)}`;
+      portalLink = `${base}client.html?v=135&g=${encodeURIComponent(t.clientGistId)}&c=${encodeURIComponent(t.channelId)}&parchi=1#k=${encodeURIComponent(t.encKey)}`;
     }
   } catch (e) {}
 
@@ -17537,7 +17574,7 @@ function exportCaPeriodCSV() {
   lines.push(['TOTAL', escCsv(b.label), '', '', '', s.totalIncome, s.outflow].join(','));
   lines.push(['NET_CASH', 'Total Income - Total Outflow', '', '', '', s.netCash, ''].join(','));
   const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `ASR_CA_Accounts_${_caPeriod}_${todayStr(0)}.csv`; a.click();
+  const _u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = _u; a.download = `ASR_CA_Accounts_${_caPeriod}_${todayStr(0)}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(_u), 4000);
   showToast(`✔ ${rows.length} CA अकाउंट्स रिकॉर्ड CSV में डाउनलोड हो गए!`);
 }
 
@@ -17648,7 +17685,7 @@ function exportChamberCashCSV() {
     rows.push([escCsv(formatEntryDateDayTime(r.date, r.recordedAt, r.id)), escCsv(r.badge), escCsv(r.title), escCsv(r.detail), escCsv(r.mode), r.isIncome ? r.amount : 0, r.bucket === 'out' ? r.amount : 0].join(','));
   });
   const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `ASR_Chamber_Cash_Ledger_${todayStr(0)}.csv`; a.click();
+  const _u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = _u; a.download = `ASR_Chamber_Cash_Ledger_${todayStr(0)}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(_u), 4000);
   showToast(`✔ ${all.length} वित्तीय रिकॉर्ड CSV में डाउनलोड हो गए!`);
 }
 
@@ -17720,20 +17757,21 @@ function quickJumpTo(dest) {
   hapticTap(10);
   closeModal('quickJumpModal');
   const navBtns = document.querySelectorAll('nav button');
-  const goHomeAndScroll = (elId) => {
+  const goHomeAndScroll = (elId, wsTab = 'cases') => {
     openTab('home', navBtns[0]);
     switchHomeSubView('dashboard');
+    if (typeof switchHomeWorkspaceTab === 'function') switchHomeWorkspaceTab(wsTab);
     const el = document.getElementById(elId);
     if (el) {
       if (el.style.display === 'none') el.style.display = '';
-      setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+      setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 110);
     }
   };
-  if (dest === 'home_cases') goHomeAndScroll('todayCauseListCard');
+  if (dest === 'home_cases') goHomeAndScroll('todayCauseListCard', 'cases');
   else if (dest === 'cases') openTab('cases', navBtns[1]);
   else if (dest === 'add_case') openAddTaskModal('court');
   else if (dest === 'bulk_ocr') openBulkModal();
-  else if (dest === 'inc_scanner') goHomeAndScroll('incompleteFileScannerCard');
+  else if (dest === 'inc_scanner') goHomeAndScroll('incompleteFileScannerCard', 'health');
   else if (dest === 'cash_detail') openChamberCashDetailModal('all');
   else if (dest === 'exp_rec_detail') openChamberCashDetailModal('expense_rec');
   else if (dest === 'daily_closing') openEveningIncomeHoldModal(true);
@@ -17744,11 +17782,11 @@ function quickJumpTo(dest) {
   else if (dest === 'ca_fy') { openTab('accounts', navBtns[2]); setCaPeriod('fy'); }
   else if (dest === 'bare_acts') { openTab('library', navBtns[3]); switchLibrarySub('acts', document.querySelector('#tab-library .seg-btn:nth-child(1)')); }
   else if (dest === 'ipc_bns') { openTab('library', navBtns[3]); switchLibrarySub('sections', document.querySelector('#tab-library .seg-btn:nth-child(2)')); }
-  else if (dest === 'cal_2027') { openTab('library', navBtns[3]); switchLibrarySub('cal2027', document.querySelector('#tab-library .seg-btn:nth-child(3)')); }
+  else if (dest === 'cal_2027') { openTab('library', navBtns[3]); switchLibrarySub('cal2027', document.querySelector('#tab-library .seg-btn:nth-child(4)')); }
   else if (dest === 'court_draft') openCourtDraftModal(null);
   else if (dest === 'stats_4sec') { openTab('home', navBtns[0]); switchHomeSubView('stats'); }
-  else if (dest === 'leads') goHomeAndScroll('visitorLeadCard');
-  else if (dest === 'victory') goHomeAndScroll('victoryCounterCard');
+  else if (dest === 'leads') goHomeAndScroll('visitorLeadCard', 'health');
+  else if (dest === 'victory') goHomeAndScroll('victoryCounterCard', 'health');
   else if (dest === 'drive_backup') {
     openTab('settings', navBtns[4]);
     setTimeout(() => document.getElementById('googleDriveSafetyCard')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
@@ -24245,7 +24283,7 @@ function exportCustomPeriodReportCSV() {
   const r = _lastCustomReportObj;
   const csv = `Period From,Period To,Fees Received,Kharcha Received,Other Income,Total Income,Office Expense,Net Cash,New Cases\n"${r.f}","${r.t}",${r.feeIn},${r.kharchaIn},${r.cbIn},${r.totalIn},${r.totalOut},${r.net},${r.newCasesCnt}\n`;
   const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Chamber_Report_${r.f}_to_${r.t}.csv`; a.click();
+  const _u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = _u; a.download = `Chamber_Report_${r.f}_to_${r.t}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(_u), 4000);
   showToast('⬇ Excel/CSV रिपोर्ट डाउनलोड हो गई!');
 }
 
@@ -30725,7 +30763,7 @@ function returnToMasterChamberFromAccidentalAssoc() {
   try { localStorage.removeItem('asr_v27_assoc_session_vault'); } catch (e) {}
   try { dbDelete('reminders_sync', 'assoc_vault'); } catch (e) {}
   try { document.cookie = 'asr_assoc_cp=; max-age=0; path=/'; } catch (e) {}
-  location.replace(getBaseSiteUrl() + 'index.html?v=134');
+  location.replace(getBaseSiteUrl() + 'index.html?v=135');
 }
 
 async function runOneTapMasterAutoRecovery(isSilent = false) {
@@ -31438,11 +31476,11 @@ function renderAdvocatePhotoPreviews() {
   const isMaster = !isAssociateMode();
   const pImg = document.getElementById('advProfilePhotoPreview');
   if (pImg) {
-    pImg.src = custom || (isMaster ? 'adv-photo.jpg' : 'icon-192.png?v=114');
+    pImg.src = custom || (isMaster ? 'adv-photo.jpg' : 'icon-192.png?v=135');
   }
   const aImg = document.getElementById('assocProfilePhotoPreview');
   if (aImg) {
-    aImg.src = custom || 'icon-192.png?v=114';
+    aImg.src = custom || 'icon-192.png?v=135';
   }
 }
 
@@ -31565,7 +31603,7 @@ function makeMonogramSvgDataUrl(labelText) {
 function applyActiveChamberLogoEverywhere() {
   const customLogo = getActiveChamberLogoDataUrl();
   const isIndep = isIndependentChamber();
-  const fallbackSrc = isIndep ? makeMonogramSvgDataUrl(getActiveFirmEn()) : 'icon-192.png?v=114';
+  const fallbackSrc = isIndep ? makeMonogramSvgDataUrl(getActiveFirmEn()) : 'icon-192.png?v=135';
   const finalSrc = customLogo || fallbackSrc;
 
   const hImg = document.getElementById('headerBrandLogoImg');
@@ -34784,7 +34822,14 @@ async function ec_shareLightboxItem() {
 }
 
 async function ec_exportAllAsA4Pdf() {
-  if (!_activeEcList.length) { showToast('पहले कम से कम 1 पेज स्कैन करें।'); return; }
+  if (!_activeEcList.length) {
+    if (_activeEcBundles && _activeEcBundles.length) {
+      await ec_downloadPdfBundleById(_activeEcBundles[0].id);
+      return;
+    }
+    showToast('पहले कम से कम 1 पेज स्कैन करें या फ़ाइल मैनेजर से PDF जोड़ें।');
+    return;
+  }
   const t = tasks.find(x => x && Number(x.id) === Number(_activeEcCaseId));
   const safeName = String((t && t.title) || 'Case').replace(/[^a-zA-Z0-9\u0900-\u097F_-]+/g, '_').slice(0, 32);
   const blob = await ds8k_compilePdfBlobAsync(_activeEcList.map(x => ({ url: x.dataUrl, w: x.w || 1200, h: x.h || 1600 })));
@@ -34792,6 +34837,19 @@ async function ec_exportAllAsA4Pdf() {
   const a = document.createElement('a'); a.download = `AllCopies_${safeName}_${_activeEcList.length}Pages.pdf`; a.href = u; a.click();
   setTimeout(() => URL.revokeObjectURL(u), 5000);
   showToast(`✔ सभी ${_activeEcList.length} पेजों की PDF डाउनलोड हो गई!`, true);
+}
+
+async function ecDbDeleteAllForCase(caseId) {
+  const cid = Number(caseId || 0);
+  if (!cid) return;
+  try {
+    const [copies, bundles] = await Promise.all([
+      ecDbGetAllByCase('copies', cid),
+      ecDbGetAllByCase('pdf_bundles', cid)
+    ]);
+    for (const c of copies) await ecDbDelete('copies', c.id);
+    for (const b of bundles) await ecDbDelete('pdf_bundles', b.id);
+  } catch (e) {}
 }
 
 // ============================================================================

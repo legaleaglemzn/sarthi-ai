@@ -1,10 +1,10 @@
-const APP_VERSION = 134;
-const CACHE_NAME = 'asr-smart-junior-v134';
+const APP_VERSION = 135;
+const CACHE_NAME = 'asr-smart-junior-v135';
 const ASSETS = [
   './',
   './index.html',
-  './style.css?v=134',
-  './app.js?v=134',
+  './style.css?v=135',
+  './app.js?v=135',
   './manifest.json',
   './client.html',
   './client-manifest.json',
@@ -277,7 +277,11 @@ self.addEventListener('fetch', (e) => {
     fetch(e.request, { cache: isCoreAsset ? 'no-store' : 'default' }).then((res) => {
       if (res && res.status === 200) {
         const copy = res.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(e.request, copy));
+        // v135 CACHE HYGIENE: Store canonical clean paths for HTML pages so unique ?g=/?p=/?a=/?r= URLs never bloat CacheStorage!
+        const cacheKey = url.pathname.endsWith('/client.html')
+          ? './client.html'
+          : ((e.request.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html')) ? './index.html' : e.request);
+        caches.open(CACHE_NAME).then((cache) => cache.put(cacheKey, copy));
       }
       return res;
     }).catch(async () => {
