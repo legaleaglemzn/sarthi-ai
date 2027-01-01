@@ -1,10 +1,10 @@
-const APP_VERSION = 135;
-const CACHE_NAME = 'asr-smart-junior-v135';
+const APP_VERSION = 136;
+const CACHE_NAME = 'asr-smart-junior-v136';
 const ASSETS = [
   './',
   './index.html',
-  './style.css?v=135',
-  './app.js?v=135',
+  './style.css?v=136',
+  './app.js?v=136',
   './manifest.json',
   './client.html',
   './client-manifest.json',
@@ -159,6 +159,30 @@ async function checkAndScheduleReminders() {
     if (pendingCount > 0) {
       await markNotified('pend_' + today + '_' + pendMins);
       await showTrayNotification(`${fmtTime12(swSettings.pendingAlertTime || '14:00')} Pending Court Dates`, `${pendingCount} मुकदमे की अगली तारीख भरना बाकी है।`, null, 'pend_' + today);
+    }
+  }
+
+  // v136 ARMED CARRY-FORWARD REMINDERS IN SERVICE WORKER (EVEN WHEN APP IS MINIMIZED!)
+  const tmrwSw = fmtDate(new Date(now.getTime() + 86400000));
+  for (const t of swTasks) {
+    if (!t || t.type !== 'court' || t.status !== 'pending' || t.disposed || !Array.isArray(t.carryForwardReminders)) continue;
+    for (const r of t.carryForwardReminders) {
+      if (!r || r.status !== 'armed' || !r.armedForDate) continue;
+      if (r.armedForDate === today) {
+        const [rh, rm] = String(r.alertTime || '08:30').split(':').map(Number);
+        const rMins = (Number.isFinite(rh) ? rh : 8) * 60 + (Number.isFinite(rm) ? rm : 30);
+        const cKey = `cfr_day_${t.id}_${r.id}_${today}`;
+        if (nowMins >= rMins && nowMins <= rMins + 360 && !swNotifiedKeys.has(cKey)) {
+          await markNotified(cKey);
+          await showTrayNotification(`${r.priority === 'urgent' ? '🚨 वारंट / विशेष जाँच' : '🔔 आज की पेशी रिमाइंडर'}: ${t.title}`, `${r.note} (${r.eventTag})`, t.id, cKey);
+        }
+      } else if (r.armedForDate === tmrwSw) {
+        const eKey = `cfr_eve_${t.id}_${r.id}_${today}`;
+        if (nowMins >= 18 * 60 + 30 && nowMins <= 22 * 60 && !swNotifiedKeys.has(eKey)) {
+          await markNotified(eKey);
+          await showTrayNotification(`🌙 कल की पेशी पूर्व-चेतावनी: ${t.title}`, `कल जाँचें: ${r.note}`, t.id, eKey);
+        }
+      }
     }
   }
 

@@ -17,8 +17,8 @@ window.addEventListener('beforeinstallprompt', function(e) {
 </script>
 <link id="mainAppManifestLink" rel="manifest" href="manifest.json" />
 <!-- Real HTTPS manifest.json kept active so Chrome Android native PWA Install works 100% in Associate & Independent Chamber Modes! -->
-<link rel="icon" type="image/png" href="icon-192.png?v=135" />
-<link rel="apple-touch-icon" href="icon-192.png?v=135" />
+<link rel="icon" type="image/png" href="icon-192.png?v=136" />
+<link rel="apple-touch-icon" href="icon-192.png?v=136" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Karma:wght@500;600;700&family=Lora:wght@500;600;700&family=Martel:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
@@ -69,7 +69,7 @@ window.addEventListener('beforeinstallprompt', function(e) {
   }
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=135" />
+<link rel="stylesheet" href="style.css?v=136" />
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <title>ASR Smart Junior — Creation Of Rajvardhan And Associates</title>
 </head>
@@ -91,7 +91,7 @@ window.addEventListener('beforeinstallprompt', function(e) {
     <div class="v108-sp-comet-inner"></div>
     <div class="v102-ring-pulse"></div>
     <div class="v102-medallion v108-medallion">
-      <img id="splashMedallionImg" src="icon-192.png?v=135" alt="ASR Smart Junior" onerror="this.style.display='none'" />
+      <img id="splashMedallionImg" src="icon-192.png?v=136" alt="ASR Smart Junior" onerror="this.style.display='none'" />
       <span class="v104-medallion-sheen" aria-hidden="true"></span>
     </div>
   </div>
@@ -294,7 +294,7 @@ window.addEventListener('beforeinstallprompt', function(e) {
     <div class="v107-logo-orbit-wrap" onclick="openTab('home', document.getElementById('navBtnHome'))">
       <span class="v107-orbit-comet" aria-hidden="true"></span>
       <span class="v107-orbit-dash" aria-hidden="true"></span>
-      <img id="headerBrandLogoImg" src="icon-192.png?v=135" alt="ASR Smart Junior" onerror="this.style.display='none'" />
+      <img id="headerBrandLogoImg" src="icon-192.png?v=136" alt="ASR Smart Junior" onerror="this.style.display='none'" />
     </div>
     <div class="v107-head-right-stack">
       <div class="v116-brand-top-row">
@@ -487,7 +487,8 @@ window.addEventListener('beforeinstallprompt', function(e) {
             <button type="button" class="btn btn-outline btn-sm" onclick="openPocketCourtSheetModal()">🖨 कोर्ट शीट</button>
             <button type="button" class="btn btn-soft btn-sm" onclick="shareTodayListWhatsApp()">📤 शेयर</button>
           </div>
-          <div class="v116-cause-row2">
+          <div class="v116-cause-row2 v136-cause-row2-3">
+            <button type="button" class="btn btn-outline btn-sm v136-bdt-launch" data-perm="act_update_date" onclick="openBatchDayTagModal(homeCaseScope === 'bydate' ? (_homeLookupDate || todayStr(0)) : todayStr(0))">🏷️ बैच टैग</button>
             <button type="button" class="btn btn-wa btn-sm" data-perm="act_manage_expense" onclick="openQuickCaseKharchaModal(null)">🧾 खर्चा प्राप्त</button>
             <button type="button" class="btn btn-primary btn-sm" data-perm="act_add_case" onclick="openAddTaskModal('court')">➕ नया केस</button>
           </div>
@@ -518,6 +519,7 @@ window.addEventListener('beforeinstallprompt', function(e) {
     <!-- DYNAMIC ACTION ALERTS (ONLY RENDERED WHEN ACTUALLY PENDING — ZERO NOISE!) -->
     <div id="clientActionBanner"></div>
     <div id="clientInboxBanner"></div>
+    <div id="carryForwardAlertBanner" data-perm="view_cases"></div>
     <div id="pendingDemandBox" data-perm="view_cases"></div>
     <div id="feePromiseBanner"></div>
     <div id="twoDayQueueBox" data-perm="view_cases"></div>
@@ -838,6 +840,7 @@ window.addEventListener('beforeinstallprompt', function(e) {
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <button class="btn btn-accent btn-sm" data-perm="act_manage_portfolio" onclick="openPortfolioManagerModal()">Multi-Case</button>
           <button class="btn btn-outline btn-sm" data-perm="act_add_case" onclick="openBulkModal()">Bulk OCR</button>
+          <button class="btn btn-outline btn-sm v136-bdt-launch" data-perm="act_update_date" onclick="openBatchDayTagModal(diaryFilter === 'bydate' ? (_diaryLookupDate || todayStr(0)) : todayStr(0))">🏷️ बैच टैग</button>
           <button class="btn btn-wa btn-sm" data-perm="act_manage_expense" onclick="openQuickCaseKharchaModal(null)">🧾 + खर्चा प्राप्त</button>
           <button class="btn btn-primary btn-sm" data-perm="act_add_case" onclick="openAddTaskModal('court')"><svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg> Add Case</button>
         </div>
@@ -2062,7 +2065,7 @@ window.addEventListener('beforeinstallprompt', function(e) {
       </div>
       <div id="assocSelfDetailsBox"></div>
       <div class="adv-photo-uploader-box" style="margin-top:9px;">
-        <img id="assocProfilePhotoPreview" class="adv-photo-preview-img" src="icon-192.png?v=135" alt="Advocate Photo" />
+        <img id="assocProfilePhotoPreview" class="adv-photo-preview-img" src="icon-192.png?v=136" alt="Advocate Photo" />
         <div style="min-width:0; flex:1;">
           <div style="font-size:0.81rem; font-weight:900; color:var(--text-strong);">📸 अपनी प्रोफ़ाइल फ़ोटो लगाएँ</div>
           <div style="font-size:0.70rem; color:var(--muted); margin:2px 0 7px;">गैलरी से चुनें या सीधे कैमरे से खींचें</div>
@@ -2118,7 +2121,7 @@ window.addEventListener('beforeinstallprompt', function(e) {
     <div class="card principal-only" id="principalProfileCard">
       <div class="card-head"><h2><svg class="ico-svg" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.8-1.6 2-2.2 3-2.2s2.2.6 3 2.2"/><path d="M14 9.5h4.5"/><path d="M14 13.5h3.5"/></svg> चैंबर प्रोफ़ाइल, फ़ोटो, UPI QR व अलार्म</h2></div>
       <div class="adv-photo-uploader-box" style="margin-bottom:12px;">
-        <img id="advProfilePhotoPreview" class="adv-photo-preview-img" src="adv-photo.jpg" alt="Advocate Photo" onerror="this.src='icon-192.png?v=135'" />
+        <img id="advProfilePhotoPreview" class="adv-photo-preview-img" src="adv-photo.jpg" alt="Advocate Photo" onerror="this.src='icon-192.png?v=136'" />
         <div style="min-width:0; flex:1;">
           <div style="font-size:0.84rem; font-weight:900; color:var(--text-strong);">📸 अधिवक्ता प्रोफ़ाइल फ़ोटो (पोर्टल व विज़िटिंग कार्ड)</div>
           <div style="font-size:0.71rem; color:var(--muted); margin:2px 0 7px;">अपनी फ़ोटो गैलरी से चुनें या कैमरे से खींचें — आपके क्लाइंट पोर्टल व कार्ड पर स्वतः दिखेगी।</div>
@@ -2132,7 +2135,7 @@ window.addEventListener('beforeinstallprompt', function(e) {
         <input type="file" id="advPhotoCameraInput" accept="image/*" capture="user" style="display:none;" onchange="handleAdvocatePhotoSelected(event)" />
       </div>
       <div class="adv-photo-uploader-box" style="margin-bottom:12px;">
-        <img id="advLogoPreviewImg" class="adv-photo-preview-img" src="icon-192.png?v=135" alt="Chamber Logo" />
+        <img id="advLogoPreviewImg" class="adv-photo-preview-img" src="icon-192.png?v=136" alt="Chamber Logo" />
         <div style="min-width:0; flex:1;">
           <div style="font-size:0.84rem; font-weight:900; color:var(--text-strong);">🏛️ अपना चैंबर लोगो लगाएँ (हेडर, स्प्लैश व क्लाइंट पोर्टल)</div>
           <div style="font-size:0.71rem; color:var(--muted); margin:2px 0 7px;">स्वतंत्र अधिवक्ता यहाँ अपना लोगो लगाएँ — आपके ऐप के होम पेज, जूनियर्स व क्लाइंट पोर्टल पर आपका अपना लोगो दिखेगा।</div>
@@ -2350,7 +2353,7 @@ window.addEventListener('beforeinstallprompt', function(e) {
         <span><b>स्मार्ट टाइपिंग असिस्ट:</b> कॉमा (,) व फुल स्टॉप (.) पर ऑटो-स्पेस + हर नया शब्द अपने आप कैपिटल अक्षर से शुरू हो</span>
       </label>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v135.0 Legal Chambers Pro</b></span>
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">App Engine: <b style="color:var(--primary);">v136.0 Legal Chambers Pro</b></span>
         <button type="button" class="btn btn-soft btn-sm" style="min-height:32px; font-size:0.76rem;" onclick="forceRefreshAppCache()">🔄 कैश क्लियर / ताज़ा अपडेट लोड करें</button>
       </div>
     </div>
@@ -2765,7 +2768,7 @@ window.addEventListener('beforeinstallprompt', function(e) {
   <div class="chat-sheet">
     <div class="chat-sheet-head">
       <div>
-        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v135</span></div>
+        <div style="font-weight:800; font-size:1.06rem;">ASR Smart Junior <span class="v35-ver-pill">v136</span></div>
         <div style="font-size:0.74rem; color:var(--primary); font-weight:700;">Creation Of Rajvardhan And Associates</div>
       </div>
       <div style="display:flex; gap:6px;">
@@ -3118,6 +3121,7 @@ window.addEventListener('beforeinstallprompt', function(e) {
       <input type="date" id="modalCustomDate" onchange="onNextDateManualChange()" />
       <button type="button" class="btn btn-soft btn-sm" style="flex-shrink:0; min-height:42px; padding:0 11px;" onclick="toggleInlineNextDateVisualCal()">📅 कैलेंडर छिपाएँ/दिखाएँ</button>
     </div>
+    <div id="modalCarryForwardBanner" style="display:none; margin-bottom:8px;"></div>
     <div id="modalPrevStatusBox" class="alert-box alert-blue" style="padding:8px 11px; font-size:0.80rem; margin-bottom:9px;"></div>
     <label>Quick Next Working Days:</label>
     <div class="chips" id="modal7Workdays"></div>
@@ -5707,7 +5711,7 @@ window.addEventListener('beforeinstallprompt', function(e) {
     <div id="luh-pane-updates" class="master-owner-only" style="display:none;">
       <div class="calc-step-box is-valid">
         <div class="calc-step-hdr">
-          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v135.0 Legal Chambers Pro</b></span>
+          <span class="calc-step-num">⚡ वर्तमान ऐप वर्ज़न: <b style="color:var(--primary);">v136.0 Legal Chambers Pro</b></span>
           <span class="pill-tag saved" id="luhSyncBadge">सिंक तैयार</span>
         </div>
         <div style="font-size:0.80rem; color:var(--muted); margin-bottom:9px; line-height:1.5;">
@@ -6215,7 +6219,7 @@ window.addEventListener('beforeinstallprompt', function(e) {
     <div class="card-head" style="margin-bottom:8px;">
       <div>
         <h2 style="font-size:1.04rem; margin-bottom:2px;">⚡ ऑनलाइन लाइव अपडेट केंद्र (1-Click Sync)</h2>
-        <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">वर्तमान इंजन: <b style="color:var(--primary);">v135.0 Legal Chambers Pro</b> • 100% डेटा सुरक्षित</div>
+        <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">वर्तमान इंजन: <b style="color:var(--primary);">v136.0 Legal Chambers Pro</b> • 100% डेटा सुरक्षित</div>
       </div>
       <button type="button" class="btn btn-soft btn-sm" onclick="closeModal('onlineMasterUpdateModal')">✕</button>
     </div>
@@ -6234,7 +6238,7 @@ window.addEventListener('beforeinstallprompt', function(e) {
   </div>
 </div>
 
-<script src="app.js?v=135"></script>
+<script src="app.js?v=136"></script>
 
 <!-- ==================== v122 UNIVERSAL EXECUTIVE CASE PICKER MODAL (REPLACES ALL UGLY NATIVE DROPDOWNS!) ==================== -->
 <div class="modal-bg no-print" id="execCasePickerModal" style="z-index:99985;" onclick="if(event.target===this) closeModal('execCasePickerModal')">
@@ -6273,7 +6277,7 @@ window.addEventListener('beforeinstallprompt', function(e) {
     <div class="v123-inst-pop-hero">
       <button type="button" class="v122-close-x v123-inst-pop-x" onclick="dismissInstantDownloadPopup()" aria-label="बंद करें">✕</button>
       <div class="v123-inst-seal-ring">
-        <img src="icon-192.png?v=135" alt="ASR Smart Junior" onerror="this.style.display='none'" />
+        <img src="icon-192.png?v=136" alt="ASR Smart Junior" onerror="this.style.display='none'" />
       </div>
       <div class="v123-inst-pop-badge">⚡ 1-टैप आधिकारिक मोबाइल ऐप</div>
       <h2 class="v123-inst-pop-title" id="instPopFirmTitle">ASR Smart Junior</h2>
@@ -6735,6 +6739,118 @@ window.addEventListener('beforeinstallprompt', function(e) {
       <button type="button" class="btn btn-primary btn-sm" onclick="ec_shareLightboxItem()">📤 शेयर / WA</button>
       <button type="button" class="btn btn-outline btn-sm" style="color:#FFF; border-color:rgba(255,255,255,0.35);" onclick="ec_downloadLightboxItem()">📥 डाउनलोड JPG</button>
       <button type="button" class="btn btn-soft btn-sm" style="color:#FCA5A5;" onclick="ec_deleteLightboxItem()">🗑 हटाएँ</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== v136 BATCH DAY TAG & AUTO CARRY-FORWARD NEXT-DATE REMINDER MODAL ==================== -->
+<div class="modal-bg center no-print" id="batchDayTagModal" style="z-index:99993;" onclick="if(event.target===this) closeModal('batchDayTagModal')">
+  <div class="modal-box v122-exec-modal" style="max-width:600px;">
+    <div class="v122-modal-hdr">
+      <div class="v122-modal-title-grp">
+        <span class="v122-modal-ico" style="background:linear-gradient(135deg,#D97706,#B45309);">🏷️</span>
+        <div style="min-width:0;">
+          <h2>बैच तारीख़ टैग व ऑटो-रिमाइंडर</h2>
+          <div class="v122-modal-sub">एक तारीख़ के सभी केसों पर कॉमन स्थिति + अगली तारीख़ पर स्वतः रिमाइंडर सेट करें</div>
+        </div>
+      </div>
+      <button type="button" class="v122-close-x" onclick="closeModal('batchDayTagModal')" aria-label="बंद करें">✕</button>
+    </div>
+
+    <div class="v122-modal-scroll">
+      <div class="v122-sec-card">
+        <div class="v122-sec-hdr">
+          <span class="v122-sec-title">1. तारीख़ और न्यायालय चुनें</span>
+          <span class="v128-ref-hint-pill" id="bdtDateCountPill">0 मुकदमे</span>
+        </div>
+        <div class="v136-bdt-date-row">
+          <button type="button" class="v122-mini-chip" id="bdtQuickTodayBtn" onclick="setBdtTargetDate(todayStr(0))">आज</button>
+          <button type="button" class="v122-mini-chip" id="bdtQuickYestBtn" onclick="setBdtTargetDate(todayStr(-1))">कल (बीता)</button>
+          <button type="button" class="v122-mini-chip" id="bdtQuickDay2Btn" onclick="setBdtTargetDate(todayStr(-2))">परसों</button>
+          <input type="date" id="bdtDateInput" class="v122-inp" style="margin:0; flex:1; min-width:130px; min-height:36px;" onchange="setBdtTargetDate(this.value)" />
+        </div>
+        <div id="bdtCourtFilterRail" class="v122-chip-wrap" style="margin-top:7px;"></div>
+      </div>
+
+      <div class="v122-sec-card">
+        <div class="v122-sec-hdr">
+          <span class="v122-sec-title">2. मुकदमे चुनें (<span id="bdtSelCountTxt">0</span> चयनित)</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="v122-inline-link" onclick="bdtToggleSelectAll(true)">✔ सब चुनें</button>
+            <button type="button" class="v122-inline-link" style="color:var(--muted);" onclick="bdtToggleSelectAll(false)">हटाएँ</button>
+          </div>
+        </div>
+        <div id="bdtCasesChecklist" class="v136-bdt-case-list"></div>
+      </div>
+
+      <div class="v122-sec-card">
+        <div class="v122-sec-hdr">
+          <span class="v122-sec-title">3. इस तारीख़ पर क्या हुआ? (कॉमन टैग चुनें)</span>
+        </div>
+        <div class="v136-bdt-tag-grid" id="bdtTagPillsGrid">
+          <button type="button" class="v136-tag-pill active" data-btag="न्यायाधीश अवकाश पर" onclick="selectBdtEventTag('न्यायाधीश अवकाश पर')"><span>⚖️</span><span>न्यायाधीश अवकाश पर</span></button>
+          <button type="button" class="v136-tag-pill" data-btag="बार हड़ताल / शोक प्रस्ताव" onclick="selectBdtEventTag('बार हड़ताल / शोक प्रस्ताव')"><span>✊</span><span>हड़ताल / शोक प्रस्ताव</span></button>
+          <button type="button" class="v136-tag-pill" data-btag="अधिवक्ता अनुपस्थित रहे" onclick="selectBdtEventTag('अधिवक्ता अनुपस्थित रहे')"><span>🏠</span><span>हम नहीं आए थे</span></button>
+          <button type="button" class="v136-tag-pill" data-btag="सामान्य तिथि लगी" onclick="selectBdtEventTag('सामान्य तिथि लगी')"><span>⏳</span><span>सामान्य तिथि</span></button>
+          <button type="button" class="v136-tag-pill" data-btag="पत्रावली पेश नहीं / अवकाश" onclick="selectBdtEventTag('पत्रावली पेश नहीं / अवकाश')"><span>📁</span><span>फ़ाइल पेश नहीं हुई</span></button>
+          <button type="button" class="v136-tag-pill" data-btag="अन्य विशेष कारण" onclick="selectBdtEventTag('अन्य विशेष कारण')"><span>📝</span><span>अन्य कारण लिखें</span></button>
+        </div>
+        <label class="v122-lbl" style="margin-top:8px;">संक्षिप्त विवरण / टिप्पणी (इतिहास में दर्ज होगा):</label>
+        <input type="text" id="bdtCommonNoteInput" class="v122-inp" placeholder="जैसे: न्यायाधीश महोदय अवकाश पर रहे / मैं घर पर रहा..." style="margin-bottom:4px;" />
+      </div>
+
+      <div class="v122-sec-card v136-cfr-setup-card">
+        <div class="v122-sec-hdr" style="margin-bottom:6px;">
+          <span class="v122-sec-title" style="color:#B45309;">4. 🔔 अगली तारीख़ पर ऑटो-रिमाइंडर (Carry-Forward)</span>
+          <label class="v136-cfr-toggle-lbl">
+            <input type="checkbox" id="bdtArmReminderChk" checked onchange="toggleBdtReminderFields()" />
+            <span>सक्रिय</span>
+          </label>
+        </div>
+
+        <div id="bdtReminderFieldsWrap">
+          <div class="v136-cfr-explainer">
+            ✨ <b>आज अगली तारीख़ पता न हो तब भी चिंता नहीं:</b> आज ही यहाँ तय कर दें — कल-परसों जब भी आप अगली तारीख़ भरेंगे, यह रिमाइंडर <b>स्वतः उस नई तारीख़ पर लॉक</b> होकर सुबह अलर्ट देगा!
+          </div>
+          <div class="v122-chip-wrap" style="margin-bottom:7px;">
+            <button type="button" class="v122-mini-chip" onclick="setBdtRemPreset('⚠️ जाँचें: पिछली तारीख़ पर वारंट (NBW/BW) या एकपक्षीय आदेश तो नहीं हुआ!','urgent')">⚠️ वारंट (NBW) जाँचें</button>
+            <button type="button" class="v122-mini-chip" onclick="setBdtRemPreset('📜 पिछली तारीख़ का आदेश पत्रक (Order Sheet) ज़रूर जाँचें','normal')">📜 आदेश पत्रक जाँचें</button>
+            <button type="button" class="v122-mini-chip" onclick="setBdtRemPreset('📝 हाजिरी माफी / वारंट रिकॉल अर्ज़ी तैयार रखें','urgent')">📝 रिकॉल / हाजिरी माफी</button>
+            <button type="button" class="v122-mini-chip" onclick="setBdtRemPreset('⚖️ पिछली तारीख़ का छूटा कार्य / गवाह जिरह पूर्ण कराएँ','normal')">⚖️ छूटा कार्य पूर्ण करें</button>
+          </div>
+          <label class="v122-lbl">अगली तारीख़ पर क्या याद दिलाना है? *</label>
+          <input type="text" id="bdtReminderNoteInput" class="v122-inp" value="📜 पिछली तारीख़ का आदेश पत्रक (Order Sheet) ज़रूर जाँचें" placeholder="जैसे: जाँचें इनके वारंट तो नहीं हो गए थे..." style="margin-bottom:7px;" />
+          <div class="v122-grid-2">
+            <div>
+              <label class="v122-lbl">प्राथमिकता (Alert Level)</label>
+              <select id="bdtRemPrioritySel" class="v122-sel" style="margin:0;">
+                <option value="urgent">🔴 अति आवश्यक (वारंट / डिफ़ॉल्ट जाँच)</option>
+                <option value="normal" selected>🟡 सामान्य जाँच (ऑर्डर शीट / कार्य)</option>
+              </select>
+            </div>
+            <div>
+              <label class="v122-lbl">अलर्ट समय (अगली तारीख़ को)</label>
+              <input type="time" id="bdtRemTimeInput" class="v122-inp" value="08:30" style="margin:0;" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <details class="v122-opt-acc" id="bdtOptCommonDateAcc">
+        <summary>📅 वैकल्पिक: यदि सभी चुने केसों में एक ही अगली तारीख़ लगी है (खाली छोड़ें यदि बाद में भरेंगे) <span>▾</span></summary>
+        <div class="v122-opt-body">
+          <div class="v122-date-wrap">
+            <input type="date" id="bdtCommonNextDateInput" class="v122-inp" style="margin:0; flex:1;" oninput="checkDateHolidayBanner('bdtCommonNextDateInput','bdtCommonNextHolWarn')" />
+            <button type="button" class="v122-cal-btn" onclick="openVisualCourtDatePicker('bdtCommonNextDateInput','bdtCommonNextHolWarn')" title="कोर्ट कैलेंडर">📅</button>
+          </div>
+          <div id="bdtCommonNextHolWarn" style="margin-top:5px;"></div>
+          <div style="font-size:0.71rem; color:var(--muted); margin-top:4px; font-weight:700;">💡 यदि आप आज घर पर हैं और तारीख़ कल-परसों भरेंगे, तो इसे <b>खाली ही रहने दें</b> — रिमाइंडर "अगली तारीख़ प्रतीक्षित" मोड में सुरक्षित रहेगा और तारीख़ भरते ही स्वतः चालू हो जाएगा।</div>
+        </div>
+      </details>
+    </div>
+
+    <div class="v122-modal-foot">
+      <button type="button" class="btn btn-primary btn-full v122-save-cta" id="bdtApplyBtn" onclick="applyBatchDayTagAndReminders()">✔ चयनित मुकदमों पर टैग व ऑटो-रिमाइंडर लागू करें</button>
     </div>
   </div>
 </div>

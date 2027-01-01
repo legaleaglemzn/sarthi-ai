@@ -1930,7 +1930,7 @@ function confirmExitApp() {
 }
 
 // ==================== 7. DUAL-LAYER PHONE NOTIFICATION & TEMPLE BELL ENGINE ====================
-const RUNNING_APP_VERSION = 135;
+const RUNNING_APP_VERSION = 136;
 let _swRefreshing = false;
 async function checkForSilentAdvAppUpdate(isResume = false) {
   if (_swRefreshing || !navigator.onLine) return;
@@ -2393,6 +2393,47 @@ function scheduleExactPageTimers() {
         if (!fresh || fresh.status !== 'pending') return;
         fireSystemNotification('ASR Smart Junior Reminder', subtitle, t.id, key);
       }, diffMs));
+    }
+  }
+  // v136 AUTO-ARMED CARRY-FORWARD HEARING REMINDERS (MORNING OF HEARING + EVE BEFORE!)
+  const tmrwIso = todayStr(1);
+  for (const t of (tasks || [])) {
+    if (!t || t.type !== 'court' || t.status !== 'pending' || t.disposed || !Array.isArray(t.carryForwardReminders)) continue;
+    for (const r of t.carryForwardReminders) {
+      if (!r || r.status !== 'armed' || !r.armedForDate) continue;
+      if (r.armedForDate === today) {
+        const [rh, rm] = String(r.alertTime || '08:30').split(':').map(Number);
+        const tgt = new Date(now.getFullYear(), now.getMonth(), now.getDate(), Number.isFinite(rh) ? rh : 8, Number.isFinite(rm) ? rm : 30, 0, 0);
+        const dMs = tgt.getTime() - nowMs;
+        const cKey = `cfr_day_${t.id}_${r.id}_${today}`;
+        if (!notifiedHistory[cKey]) {
+          const title = `${r.priority === 'urgent' ? '🚨 अति आवश्यक कोर्ट जाँच' : '🔔 आज की पेशी रिमाइंडर'}: ${t.title}`;
+          const body = `${r.note} (${r.eventTag} — ${niceDate(r.sourceDate)})`;
+          if (dMs <= 1500 && dMs >= -12 * 60 * 60 * 1000) {
+            fireSystemNotification(title, body, t.id, cKey);
+          } else if (dMs > 1500 && dMs <= 14 * 60 * 60 * 1000) {
+            pageTimers.push(setTimeout(() => {
+              if (!notifiedHistory[cKey]) fireSystemNotification(title, body, t.id, cKey);
+            }, dMs));
+          }
+        }
+      }
+      if (r.armedForDate === tmrwIso) {
+        const tgtEve = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 18, 30, 0, 0);
+        const dEve = tgtEve.getTime() - nowMs;
+        const eKey = `cfr_eve_${t.id}_${r.id}_${today}`;
+        if (!notifiedHistory[eKey]) {
+          const title = `🌙 कल की पेशी पूर्व-चेतावनी: ${t.title}`;
+          const body = `कल ${niceDate(tmrwIso)} को जाँचें: ${r.note}`;
+          if (dEve <= 1500 && dEve >= -4 * 60 * 60 * 1000) {
+            fireSystemNotification(title, body, t.id, eKey);
+          } else if (dEve > 1500 && dEve <= 14 * 60 * 60 * 1000) {
+            pageTimers.push(setTimeout(() => {
+              if (!notifiedHistory[eKey]) fireSystemNotification(title, body, t.id, eKey);
+            }, dEve));
+          }
+        }
+      }
     }
   }
 }
@@ -3513,7 +3554,7 @@ async function rebuildClientShareLink() {
     const selIds = getSelectedPortfolioCaseIds(t);
     if (pf && pf.gistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=135&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+      url = `${base}client.html?v=136&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Live Portal (${selIds.length} मुकदमे एक जगह):</b> क्लाइंट को एक ही लिंक में अपने सभी <b>${selIds.length} चुने हुए मुकदमे</b> (तारीख, धारा, थाना, अपराध सं. व फीस सहित) लाइव दिखेंगे।</div>`;
     } else {
       const items = [];
@@ -3523,19 +3564,19 @@ async function rebuildClientShareLink() {
       }
       const snap = encodeBase64Utf8(JSON.stringify({ isPortfolio: true, pin: t.clientPin || '', isIndependent: isIndependentChamber(),
     firm: getActiveFirmEn(), advName: settings.vcAdvName, advRole: settings.vcRole, advPhone: settings.vcPhone, advAddr: settings.vcAddr, upi: (settings.vcUpi || '').trim(), cases: items }));
-      url = `${base}client.html?v=135#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=136#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-violet" style="padding:10px 13px; font-size:0.84rem;"><b>Multi-Case Link (${selIds.length} मुकदमे):</b> ${isCloudConfigured() ? 'लाइव पोर्टल सेव हो रहा है...' : 'ऑटो-अपडेट हेतु Settings → Admin Vault में Cloud Sync चालू करें।'}</div>`;
     }
   } else {
     const pCnt = getCasePartiesList(t).length;
     if (t.clientGistId) {
       const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
-      url = `${base}client.html?v=135&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+      url = `${base}client.html?v=136&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
       ban.innerHTML = `<div class="alert-box alert-green" style="padding:10px 13px; font-size:0.84rem;"><b>Single Case Live Portal Active:</b> यह लिंक (${escapeHtml(t.title)}) क्लाइंट व सभी ${pCnt > 1 ? pCnt + ' मुलजिमों / पक्षकारों' : '15–20+ मुलजिमों'} के लिए लाइव सक्रिय है।</div>` + _multiHintHtml;
     } else {
       const payload = await buildClientCaseItem(t);
       const snap = encodeBase64Utf8(JSON.stringify(payload));
-      url = `${base}client.html?v=135#snap=${encodeURIComponent(snap)}`;
+      url = `${base}client.html?v=136#snap=${encodeURIComponent(snap)}`;
       ban.innerHTML = `<div class="alert-box alert-blue" style="padding:10px 13px; font-size:0.84rem;"><b>${isCloudConfigured() ? 'Live लिंक तैयार हो रहा है...' : 'Instant Mode Active (Single Case)'}</b></div>`;
     }
   }
@@ -3696,7 +3737,7 @@ function renderPortfolioManagerList() {
     const validCases = pf.caseIds.map(id => tasks.find(x => x.id === Number(id))).filter(Boolean);
     if (!validCases.length) return '';
     const firstId = validCases[0].id;
-    const liveUrl = pf.gistId ? `${base}client.html?v=135&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
+    const liveUrl = pf.gistId ? `${base}client.html?v=136&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}` : '';
     return `<div class="item-card today" style="padding:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
         <b>${escapeHtml(pf.label || validCases[0].person || validCases[0].title)}</b>
@@ -6124,7 +6165,7 @@ async function forceRefreshAppCache() {
       await Promise.all(regs.map(r => r.unregister()));
     }
   } catch (e) {}
-  setTimeout(() => { location.replace(location.pathname + '?v=135&r=' + Date.now()); }, 250);
+  setTimeout(() => { location.replace(location.pathname + '?v=136&r=' + Date.now()); }, 250);
 }
 
 // SELF-HEALING CHAT SHEET UPGRADER (v51 — ZERO DOUBLE-FIRE, 100% VISIBLE USER QUESTIONS + DIRECT MIC!)
@@ -7024,6 +7065,7 @@ function setTodaySortMode(mode) {
   todaySortMode = mode === 'court' ? 'court' : 'time';
   storeSet('asr_v25_today_sort', todaySortMode);
   if (typeof renderTopRemindersDesk === 'function') renderTopRemindersDesk();
+  if (typeof renderHomeCarryForwardAlertBanner === 'function') renderHomeCarryForwardAlertBanner();
   renderTodayCauseList();
 }
 
@@ -7420,6 +7462,9 @@ function buildCaseCompleteDrawerHtml(t, idPrefix = 'd', viewKind = 'table') {
   }
   if (t.type === 'court') {
     grpRecords.push(`<button type="button" class="v127-cw-mini" onclick="copyCaseQuickBrief(${t.id})">📋 ब्रीफ़ कॉपी</button>`);
+    if (hasPerm('act_update_date')) {
+      grpRecords.push(`<button type="button" class="v127-cw-mini" onclick="openSingleCaseCarryForwardPrompt(${t.id})">🔔 ऑटो-चेक</button>`);
+    }
   }
 
   // GROUP 5: केस सेटिंग व प्रबंधन (Clean 3-Col Grid + Separate Safe Delete Row)
@@ -7485,6 +7530,7 @@ function buildCaseCompleteDrawerHtml(t, idPrefix = 'd', viewKind = 'table') {
     <div class="cw-body v129-cw-body">
       <!-- PANE 1: मुख्य काम (INSTANTLY VISIBLE ON SCREEN 1!) -->
       <div class="v129-cw-pane ${curTab === 'actions' ? 'active' : ''}" data-cwp="actions">
+        ${typeof buildCaseCarryForwardDrawerCardHtml === 'function' ? buildCaseCarryForwardDrawerCardHtml(t) : ''}
         ${statusPills.length ? `<div class="cw-status-grid" style="margin-bottom:8px;">${statusPills.join('')}${buildCasePromiseBadgeHtml(t.id)}</div>` : buildCasePromiseBadgeHtml(t.id)}
         ${holBadge}
 
@@ -7929,6 +7975,10 @@ function saveEditTask() {
   t.title = document.getElementById('edTitle').value.trim() || t.title; t.date = newEdDate; t.time = document.getElementById('edTime').value || t.time;
   if (oldDate && newEdDate && oldDate !== newEdDate) {
     applySmartDateHistoryUpdate(t, oldDate, newEdDate, document.getElementById('edStage').value.trim() || t.stage || '', (document.getElementById('edOrderSummary')?.value || '').trim());
+    if (typeof armPendingCarryForwardRemindersForCase === 'function') {
+      const _edArmed = armPendingCarryForwardRemindersForCase(t, newEdDate);
+      if (_edArmed.length) setTimeout(() => showToast(`🔔 ऑटो-रिमाइंडर (${niceDate(newEdDate)}) सक्रिय: ${_edArmed[0].note.slice(0, 52)}`, true), 500);
+    }
   }
   t.court = document.getElementById('edCourt').value.trim(); t.caseNo = document.getElementById('edCaseNo').value.trim(); t.section = document.getElementById('edSection').value.trim();
   t.partySide = document.getElementById('edPartySide')?.value || 'defence'; t.referralSource = (document.getElementById('edReferral')?.value || 'स्वयं (Independent)').trim(); t.referralPerson = (t.referralSource === 'स्वयं (Independent)') ? '' : (document.getElementById('edReferralPerson')?.value || '').trim(); t.fileRack = (document.getElementById('edFileRack')?.value || '').trim(); t.policeStation = document.getElementById('edPoliceStation').value.trim(); t.crimeNo = document.getElementById('edCrimeNo').value.trim();
@@ -8004,12 +8054,14 @@ function confirmNextDate() {
   applySmartDateHistoryUpdate(t, prevDate, nd, newStage, ordSum);
   if (ordSum) t.lastOrderSummary = ordSum;
   t.date = nd; t.stage = newStage; if (sec) t.section = sec; if (ps) t.policeStation = ps; if (cr) t.crimeNo = cr; t.status = 'pending'; t.updatedAt = new Date().toISOString();
+  const _armedCfList = (typeof armPendingCarryForwardRemindersForCase === 'function') ? armPendingCarryForwardRemindersForCase(t, nd) : [];
   storeSet('sarthi_v3_tasks', tasks);
   if (isSharedAssociateMode()) saveSharedAssociateLocalCacheNow();
   clearActiveModalDraft();
   closeModal('nextDateModal');
   renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview();
   syncRemindersToSW();
+  if (_armedCfList.length) setTimeout(() => showToast(`🔔 ऑटो-रिमाइंडर सक्रिय (${niceDate(nd)}): ${_armedCfList[0].note.slice(0, 58)}`, true), 650);
   if (isSharedAssociateMode()) { sendAssociateActionToPrincipal('act_update_date', 'update_date', { caseId: t.id, date: nd, stage: newStage, section: sec, policeStation: ps, crimeNo: cr, orderSummary: ordSum }, `${t.title}: ${ordSum || 'अगली तारीख'} → ${niceDate(nd)} (${newStage})`); }
   else { recordPrincipalAudit('case', `कार्यवाही व तारीख अपडेट: ${t.title} → ${niceDate(nd)} | स्टेज: ${prevStage ? prevStage + ' → ' : ''}${newStage}${ordSum ? ' | आज: ' + ordSum : ''}`, t.id, t.title); broadcastChamberDeltaToAssociates('upsert_task', t, `${t.title} → ${niceDate(nd)}`); autoSyncToCloud(t.id, null, { type: 'date_update', caseTitle: t.title, date: nd, stage: t.stage || '', at: new Date().toISOString() }); }
   const qkAmt = parseMoneyAmount(document.getElementById('modalQuickKhAmt')?.value);
@@ -12544,13 +12596,13 @@ async function buildAssociateInviteUrlAsync(assoc) {
     const uParam = settings.ghUsername ? `&u=${encodeURIComponent(settings.ghUsername)}` : '';
     const rParam = assoc.latestSha ? `&r=${encodeURIComponent(assoc.latestSha)}` : '';
     return {
-      url: `${base}?v=135&a=${encodeURIComponent(assoc.gistId)}${uParam}${rParam}&c=${encodeURIComponent(assoc.channelId)}#k=${encodeURIComponent(assoc.encKey)}`,
+      url: `${base}?v=136&a=${encodeURIComponent(assoc.gistId)}${uParam}${rParam}&c=${encodeURIComponent(assoc.channelId)}#k=${encodeURIComponent(assoc.encKey)}`,
       kind: 'cloud'
     };
   }
   const tinyM = packTinyAssocMeta(assoc);
   return {
-    url: `${base}?v=135&i=1&c=${encodeURIComponent(assoc.channelId)}#k=${encodeURIComponent(assoc.encKey)}&m=${tinyM}`,
+    url: `${base}?v=136&i=1&c=${encodeURIComponent(assoc.channelId)}#k=${encodeURIComponent(assoc.encKey)}&m=${tinyM}`,
     kind: 'instant'
   };
 }
@@ -12778,11 +12830,11 @@ function buildAssociateFilteredPayload(assoc) {
       if (!p.view_files_notes) { delete clone.witnesses; clone.voiceNoteCount = 0; }
       if (p.act_share_portal && t.type === 'court') {
         if (t.clientGistId && t.channelId && t.encKey) {
-          clone.clientShareUrl = `${base}client.html?v=135&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
+          clone.clientShareUrl = `${base}client.html?v=136&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}#k=${encodeURIComponent(t.encKey)}`;
         }
         if (p.act_manage_portfolio && t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
           const pf = clientPortfolios[t.portfolioKey];
-          clone.portfolioShareUrl = `${base}client.html?v=135&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
+          clone.portfolioShareUrl = `${base}client.html?v=136&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}#k=${encodeURIComponent(pf.encKey)}`;
         }
       }
       if (!p.view_messages && !p.act_send_notice && !p.act_share_portal) {
@@ -16202,10 +16254,10 @@ function getLivePortalLinkForCase(t, autoOpenParchi = false) {
   const pFlag = autoOpenParchi ? '&parchi=1' : '';
   if (t.portfolioKey && clientPortfolios[t.portfolioKey] && clientPortfolios[t.portfolioKey].gistId) {
     const pf = clientPortfolios[t.portfolioKey];
-    return `${base}client.html?v=135&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
+    return `${base}client.html?v=136&p=${encodeURIComponent(pf.gistId)}${uParam}&c=${encodeURIComponent(pf.channelId)}${pFlag}#k=${encodeURIComponent(pf.encKey)}`;
   }
   if (t.clientGistId && t.channelId && t.encKey) {
-    return `${base}client.html?v=135&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
+    return `${base}client.html?v=136&g=${encodeURIComponent(t.clientGistId)}${uParam}&c=${encodeURIComponent(t.channelId)}${pFlag}#k=${encodeURIComponent(t.encKey)}`;
   }
   if (t.clientShareUrl) return t.clientShareUrl;
   return '';
@@ -16257,7 +16309,7 @@ function buildPeshiParchiWaTextForClient(t, clientName = '') {
     if (typeof buildVerifiedPortalLinkForCaseSync === 'function') portalLink = buildVerifiedPortalLinkForCaseSync(t) || '';
     else if (t.clientGistId && t.channelId && t.encKey) {
       const base = location.origin + location.pathname.replace(/[^/]*$/, '');
-      portalLink = `${base}client.html?v=135&g=${encodeURIComponent(t.clientGistId)}&c=${encodeURIComponent(t.channelId)}&parchi=1#k=${encodeURIComponent(t.encKey)}`;
+      portalLink = `${base}client.html?v=136&g=${encodeURIComponent(t.clientGistId)}&c=${encodeURIComponent(t.channelId)}&parchi=1#k=${encodeURIComponent(t.encKey)}`;
     }
   } catch (e) {}
 
@@ -19019,6 +19071,7 @@ function saveEihProceedingUpdate() {
       c.history.push({ id: 'h_' + Date.now() + '_p', isProceeding: true, date: c.date, prevDate: c.date, stage: prevStage || finalStage, todayWork: `अगली तिथि ${niceDate(nextDt)} नियत`, nextDate: nextDt, updatedAt: new Date().toISOString() });
     }
     c.date = nextDt; c.status = 'pending';
+    if (typeof armPendingCarryForwardRemindersForCase === 'function') armPendingCarryForwardRemindersForCase(c, nextDt);
   }
 
   storeSet('sarthi_v3_tasks', tasks);
@@ -19594,7 +19647,7 @@ function saveCaseProceedingEntry() {
     if (latest.todayWork || latest.orderSummary) t.lastOrderSummary = latest.todayWork || latest.orderSummary;
     t.lastProceedingDate = latest.date || dt;
   }
-  if (nextDt) { t.date = nextDt; t.status = 'pending'; }
+  if (nextDt) { t.date = nextDt; t.status = 'pending'; if (typeof armPendingCarryForwardRemindersForCase === 'function') armPendingCarryForwardRemindersForCase(t, nextDt); }
 
   storeSet('sarthi_v3_tasks', tasks);
   resetCpmForm();
@@ -28274,7 +28327,8 @@ function buildCaseFrontSubAndActionsHtml(t, q = '') {
   const prevChips = prevTwo.length
     ? `<span class="cf-prev-date-chip">⏮ पिछली: ${prevTwo.map(p => niceDate(p.date).replace(/^[A-Za-z]+,\s*/, '')).join(' • ')}</span>`
     : '';
-  const subLine = `<div class="case-front-subline">${sideChip}${clientChip}${prevChips}</div>`;
+  const cfRowBadge = (typeof buildCaseCarryForwardFaceBadgeHtml === 'function') ? buildCaseCarryForwardFaceBadgeHtml(t) : '';
+  const subLine = `<div class="case-front-subline">${sideChip}${clientChip}${prevChips}${cfRowBadge}</div>`;
 
   const btns = [];
   if (!isArc && !isDisp && t.repeat === 'once' && hasPerm('act_update_date')) {
@@ -28473,6 +28527,7 @@ function toggleInlineNextDateVisualCal() {
 
 function onNextDateManualChange() {
   const val = document.getElementById('modalCustomDate')?.value || '';
+  if (typeof renderNextDateModalCarryForwardBanner === 'function') renderNextDateModalCarryForwardBanner(t);
   checkDateHolidayBanner('modalCustomDate', 'modalHolidayWarn');
   if (val && /^\d{4}-\d{2}-\d{2}$/.test(val)) initInlineNextDateVisualCal(val);
 }
@@ -28748,6 +28803,12 @@ function openTomorrowPrepModal() {
       const prevTxt = nh.previousEntry
         ? `पिछली तारीख़ (${niceDate(nh.previousEntry.date)}): ${escapeHtml(nh.previousEntry.todayWork || nh.previousEntry.orderSummary || nh.previousEntry.stage || '-')}`
         : 'कोई पूर्व कार्यवाही दर्ज नहीं';
+      const cfForNext = (typeof getActiveCarryForwardRemindersForCase === 'function')
+        ? getActiveCarryForwardRemindersForCase(c).filter(r => r.status === 'armed' && (!r.armedForDate || r.armedForDate <= nextIso))
+        : [];
+      const cfPrepHtml = cfForNext.length
+        ? `<div class="v136-tm-cfr-alert">🔔 <b>कल की पेशी पर ज़रूरी जाँच:</b> ${cfForNext.map(r => escapeHtml(r.note)).join(' • ')}</div>`
+        : '';
       const rsvpTxt = c.attendanceRsvp
         ? (c.attendanceRsvp.status === 'absent' ? '<span class="rsvp-pill absent">✖ हाजिरी माफी मांगी</span>' : '<span class="rsvp-pill coming">✔ मुवक्किल आ रहे हैं</span>')
         : '<span class="pill-tag">RSVP अज्ञात</span>';
@@ -28758,7 +28819,7 @@ function openTomorrowPrepModal() {
           ${rsvpTxt}
         </div>
         <div style="font-size:0.76rem; color:var(--muted); margin-top:3px; font-weight:700;">🏛 ${escapeHtml(c.court || '-')} • ⚖️ ${escapeHtml(c.stage || 'पेशी')}${c.section ? ' • u/s ' + escapeHtml(c.section) : ''}${wits ? ` • लंबित गवाह: ${wits}` : ''}</div>
-        <div style="font-size:0.75rem; color:var(--primary); margin-top:4px; font-weight:700;">📜 ${prevTxt}</div>
+        <div style="font-size:0.75rem; color:var(--primary); margin-top:4px; font-weight:700;">📜 ${prevTxt}</div>${cfPrepHtml}
         <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:7px;">
           ${hasPeshiParchiPerm() ? `<button type="button" class="btn btn-wa btn-sm" style="min-height:28px; padding:2px 9px; font-size:0.72rem;" onclick="openPeshiParchiModal(${c.id})">🎫 पर्ची</button>` : ''}
           <button type="button" class="btn btn-soft btn-sm" style="min-height:28px; padding:2px 9px; font-size:0.72rem;" onclick="closeModal('tomorrowPrepModal'); focusSingleCaseInDiary(${c.id})">खोलें</button>
@@ -30763,7 +30824,7 @@ function returnToMasterChamberFromAccidentalAssoc() {
   try { localStorage.removeItem('asr_v27_assoc_session_vault'); } catch (e) {}
   try { dbDelete('reminders_sync', 'assoc_vault'); } catch (e) {}
   try { document.cookie = 'asr_assoc_cp=; max-age=0; path=/'; } catch (e) {}
-  location.replace(getBaseSiteUrl() + 'index.html?v=135');
+  location.replace(getBaseSiteUrl() + 'index.html?v=136');
 }
 
 async function runOneTapMasterAutoRecovery(isSilent = false) {
@@ -31476,11 +31537,11 @@ function renderAdvocatePhotoPreviews() {
   const isMaster = !isAssociateMode();
   const pImg = document.getElementById('advProfilePhotoPreview');
   if (pImg) {
-    pImg.src = custom || (isMaster ? 'adv-photo.jpg' : 'icon-192.png?v=135');
+    pImg.src = custom || (isMaster ? 'adv-photo.jpg' : 'icon-192.png?v=136');
   }
   const aImg = document.getElementById('assocProfilePhotoPreview');
   if (aImg) {
-    aImg.src = custom || 'icon-192.png?v=135';
+    aImg.src = custom || 'icon-192.png?v=136';
   }
 }
 
@@ -31603,7 +31664,7 @@ function makeMonogramSvgDataUrl(labelText) {
 function applyActiveChamberLogoEverywhere() {
   const customLogo = getActiveChamberLogoDataUrl();
   const isIndep = isIndependentChamber();
-  const fallbackSrc = isIndep ? makeMonogramSvgDataUrl(getActiveFirmEn()) : 'icon-192.png?v=135';
+  const fallbackSrc = isIndep ? makeMonogramSvgDataUrl(getActiveFirmEn()) : 'icon-192.png?v=136';
   const finalSrc = customLogo || fallbackSrc;
 
   const hImg = document.getElementById('headerBrandLogoImg');
@@ -36598,4 +36659,516 @@ async function ec_handleImportedFiles(ev) {
   } else {
     showToast('⚠ कृपया वैध PDF (.pdf) या फ़ोटो (.jpg/.png) फ़ाइल चुनें।');
   }
+}
+
+// ============================================================================
+// 63. v136.0 — BATCH DAY TAG & DEFERRED AUTO-ATTACH NEXT-DATE REMINDER ENGINE
+// ============================================================================
+let _bdtTargetDate = '';
+let _bdtCourtFilter = 'all';
+let _bdtSelectedIds = new Set();
+let _bdtSelectedTag = 'न्यायाधीश अवकाश पर';
+
+const V136_TAG_DEFAULTS = {
+  'न्यायाधीश अवकाश पर': {
+    note: 'माननीय न्यायाधीश महोदय अवकाश पर रहे — सामान्य तिथि नियत',
+    rem: '📜 पिछली तारीख़ (न्यायाधीश अवकाश) का आदेश पत्रक व नई स्थिति जाँचें',
+    priority: 'normal'
+  },
+  'बार हड़ताल / शोक प्रस्ताव': {
+    note: 'बार एसोसिएशन हड़ताल / शोक प्रस्ताव के कारण न्यायिक कार्य स्थगित रहा',
+    rem: '📜 पिछली तारीख़ (हड़ताल/शोक प्रस्ताव) पर पारित आदेश व अगली कार्यवाही जाँचें',
+    priority: 'normal'
+  },
+  'अधिवक्ता अनुपस्थित रहे': {
+    note: 'अपरिहार्य कारणवश अधिवक्ता न्यायालय में उपस्थित नहीं हो सके',
+    rem: '⚠️ जाँचें: पिछली तारीख़ पर अनुपस्थिति के कारण वारंट (NBW/BW) या एकपक्षीय आदेश तो नहीं हुआ!',
+    priority: 'urgent'
+  },
+  'सामान्य तिथि लगी': {
+    note: 'न्यायालय द्वारा सामान्य अग्रिम तिथि नियत की गई',
+    rem: '⚖️ अगली नियत तिथि पर निर्धारित कार्यवाही पूर्ण कराएँ',
+    priority: 'normal'
+  },
+  'पत्रावली पेश नहीं / अवकाश': {
+    note: 'पत्रावली पेश नहीं हुई / न्यायालय कार्य बाधित रहा',
+    rem: '📁 जाँचें: पत्रावली पेश हो गई है और सही स्तर पर लगी है',
+    priority: 'normal'
+  },
+  'अन्य विशेष कारण': {
+    note: '',
+    rem: '🔔 पिछली तारीख़ के संदर्भ में अगली पेशी पर आवश्यक जाँच करें',
+    priority: 'normal'
+  }
+};
+
+function getCasesListedOnExactDateForBatch(isoDate) {
+  if (!isoDate) return [];
+  return (tasks || []).filter(t => {
+    if (!t || t.type !== 'court' || t.disposed || t.status === 'disposed') return false;
+    if (t.date === isoDate) return true;
+    if (Array.isArray(t.history) && t.history.some(h => h && h.date === isoDate)) return true;
+    return false;
+  }).sort((a, b) => String(a.court || '').localeCompare(String(b.court || '')) || String(a.title || '').localeCompare(String(b.title || '')));
+}
+
+function getActiveCarryForwardRemindersForCase(t) {
+  if (!t || !Array.isArray(t.carryForwardReminders)) return [];
+  return t.carryForwardReminders.filter(r => r && r.status !== 'done');
+}
+
+function openBatchDayTagModal(presetDate = null) {
+  if (!requirePerm('act_update_date')) return;
+  hapticTap(10);
+  _bdtTargetDate = (presetDate && /^\d{4}-\d{2}-\d{2}$/.test(presetDate)) ? presetDate : todayStr(0);
+  _bdtCourtFilter = 'all';
+  _bdtSelectedIds = new Set();
+
+  const dInp = document.getElementById('bdtDateInput');
+  if (dInp) dInp.value = _bdtTargetDate;
+  const cnInp = document.getElementById('bdtCommonNextDateInput');
+  if (cnInp) cnInp.value = '';
+  const cnWarn = document.getElementById('bdtCommonNextHolWarn');
+  if (cnWarn) cnWarn.innerHTML = '';
+  const optAcc = document.getElementById('bdtOptCommonDateAcc');
+  if (optAcc) optAcc.open = false;
+
+  const armChk = document.getElementById('bdtArmReminderChk');
+  if (armChk) armChk.checked = true;
+  toggleBdtReminderFields();
+
+  getCasesListedOnExactDateForBatch(_bdtTargetDate).forEach(c => _bdtSelectedIds.add(Number(c.id)));
+  selectBdtEventTag(_bdtSelectedTag || 'न्यायाधीश अवकाश पर', true);
+  renderBdtCourtFiltersAndList();
+  openModal('batchDayTagModal');
+}
+
+function setBdtTargetDate(iso) {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return;
+  hapticTap(7);
+  _bdtTargetDate = iso;
+  _bdtCourtFilter = 'all';
+  const dInp = document.getElementById('bdtDateInput');
+  if (dInp) dInp.value = iso;
+  _bdtSelectedIds = new Set();
+  getCasesListedOnExactDateForBatch(iso).forEach(c => _bdtSelectedIds.add(Number(c.id)));
+  renderBdtCourtFiltersAndList();
+}
+
+function setBdtCourtFilter(courtVal) {
+  hapticTap(6);
+  _bdtCourtFilter = courtVal || 'all';
+  const allOnDay = getCasesListedOnExactDateForBatch(_bdtTargetDate);
+  const visible = _bdtCourtFilter === 'all' ? allOnDay : allOnDay.filter(c => (c.court || 'अन्य न्यायालय').trim() === _bdtCourtFilter);
+  _bdtSelectedIds = new Set(visible.map(c => Number(c.id)));
+  renderBdtCourtFiltersAndList();
+}
+
+function renderBdtCourtFiltersAndList() {
+  const allOnDay = getCasesListedOnExactDateForBatch(_bdtTargetDate);
+  const cntPill = document.getElementById('bdtDateCountPill');
+  if (cntPill) cntPill.textContent = `${niceDate(_bdtTargetDate)} • ${allOnDay.length} केस`;
+
+  document.getElementById('bdtQuickTodayBtn')?.classList.toggle('is-active', _bdtTargetDate === todayStr(0));
+  document.getElementById('bdtQuickYestBtn')?.classList.toggle('is-active', _bdtTargetDate === todayStr(-1));
+  document.getElementById('bdtQuickDay2Btn')?.classList.toggle('is-active', _bdtTargetDate === todayStr(-2));
+
+  const rail = document.getElementById('bdtCourtFilterRail');
+  const courtCounts = {};
+  allOnDay.forEach(c => {
+    const cn = (c.court || 'अन्य न्यायालय').trim();
+    courtCounts[cn] = (courtCounts[cn] || 0) + 1;
+  });
+  const courtEntries = Object.entries(courtCounts).sort((a, b) => b[1] - a[1]);
+  if (rail) {
+    if (courtEntries.length > 1) {
+      rail.innerHTML = `<button type="button" class="v122-mini-chip ${_bdtCourtFilter === 'all' ? 'is-active' : ''}" onclick="setBdtCourtFilter('all')">सभी कोर्ट (${allOnDay.length})</button>`
+        + courtEntries.map(([cn, cnt]) => `<button type="button" class="v122-mini-chip ${_bdtCourtFilter === cn ? 'is-active' : ''}" onclick="setBdtCourtFilter('${escapeHtml(cn).replace(/'/g, '')}')">🏛 ${escapeHtml(cn.slice(0, 22))} (${cnt})</button>`).join('');
+    } else {
+      rail.innerHTML = '';
+    }
+  }
+
+  const visible = _bdtCourtFilter === 'all' ? allOnDay : allOnDay.filter(c => (c.court || 'अन्य न्यायालय').trim() === _bdtCourtFilter);
+  const box = document.getElementById('bdtCasesChecklist');
+  if (!box) return;
+
+  if (!visible.length) {
+    box.innerHTML = `<div class="v122-mz-empty">📅 <b>${niceDate(_bdtTargetDate)}</b> को कोई सक्रिय मुकदमा दर्ज नहीं है। ऊपर से कल या कोई अन्य तारीख़ चुनें।</div>`;
+    updateBdtSelectedCount();
+    return;
+  }
+
+  box.innerHTML = visible.map((c, idx) => {
+    const isChk = _bdtSelectedIds.has(Number(c.id));
+    const activeCfs = getActiveCarryForwardRemindersForCase(c);
+    const exTag = activeCfs.length ? `<span class="v136-bdt-ex-pill">🔔 ${escapeHtml(activeCfs[0].eventTag)}</span>` : '';
+    return `<label class="v136-bdt-case-row ${isChk ? 'checked' : ''}">
+      <input type="checkbox" ${isChk ? 'checked' : ''} onchange="bdtToggleSingleCase(${c.id}, this.checked)" />
+      <div style="min-width:0; flex:1;">
+        <div class="v136-bdt-ctitle">${idx + 1}. ${escapeHtml(c.title)} ${exTag}</div>
+        <div class="v136-bdt-cmeta">🏛 ${escapeHtml(c.court || '-')}${c.caseNo ? ' • वाद ' + escapeHtml(c.caseNo) : ''}${c.date !== _bdtTargetDate ? ` • अगली तिथि: <b>${niceDate(c.date)}</b>` : ' • <span style="color:var(--danger);">अगली तिथि भरना बाकी</span>'}</div>
+      </div>
+    </label>`;
+  }).join('');
+  updateBdtSelectedCount();
+}
+
+function bdtToggleSingleCase(cid, checked) {
+  hapticTap(5);
+  if (checked) _bdtSelectedIds.add(Number(cid));
+  else _bdtSelectedIds.delete(Number(cid));
+  updateBdtSelectedCount();
+  renderBdtCourtFiltersAndList();
+}
+
+function bdtToggleSelectAll(selectAll) {
+  hapticTap(7);
+  const allOnDay = getCasesListedOnExactDateForBatch(_bdtTargetDate);
+  const visible = _bdtCourtFilter === 'all' ? allOnDay : allOnDay.filter(c => (c.court || 'अन्य न्यायालय').trim() === _bdtCourtFilter);
+  if (selectAll) visible.forEach(c => _bdtSelectedIds.add(Number(c.id)));
+  else visible.forEach(c => _bdtSelectedIds.delete(Number(c.id)));
+  renderBdtCourtFiltersAndList();
+}
+
+function updateBdtSelectedCount() {
+  const el = document.getElementById('bdtSelCountTxt');
+  const btn = document.getElementById('bdtApplyBtn');
+  const n = _bdtSelectedIds.size;
+  if (el) el.textContent = String(n);
+  if (btn) btn.textContent = n > 0 ? `✔ चुने गए ${n} मुकदमों पर टैग व ऑटो-रिमाइंडर लागू करें` : 'पहले कम से कम 1 मुकदमा चुनें';
+}
+
+function selectBdtEventTag(tagName, silent = false) {
+  if (!silent) hapticTap(7);
+  _bdtSelectedTag = tagName || 'न्यायाधीश अवकाश पर';
+  document.querySelectorAll('#bdtTagPillsGrid .v136-tag-pill').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-btag') === _bdtSelectedTag);
+  });
+  const def = V136_TAG_DEFAULTS[_bdtSelectedTag] || V136_TAG_DEFAULTS['अन्य विशेष कारण'];
+  const nInp = document.getElementById('bdtCommonNoteInput');
+  if (nInp) nInp.value = def.note;
+  const rInp = document.getElementById('bdtReminderNoteInput');
+  if (rInp) rInp.value = def.rem;
+  const pSel = document.getElementById('bdtRemPrioritySel');
+  if (pSel) pSel.value = def.priority || 'normal';
+}
+
+function setBdtRemPreset(txt, priority = 'urgent') {
+  hapticTap(6);
+  setValSafe('bdtReminderNoteInput', txt);
+  setValSafe('bdtRemPrioritySel', priority);
+}
+
+function toggleBdtReminderFields() {
+  const on = Boolean(document.getElementById('bdtArmReminderChk')?.checked);
+  const w = document.getElementById('bdtReminderFieldsWrap');
+  if (w) w.style.display = on ? 'block' : 'none';
+}
+
+function applyBatchDayTagAndReminders() {
+  if (!requirePerm('act_update_date')) return;
+  const selIds = [..._bdtSelectedIds];
+  if (!selIds.length) { showToast('कृपया कम से कम 1 मुकदमा चुनें।'); return; }
+
+  const tag = _bdtSelectedTag || 'न्यायाधीश अवकाश पर';
+  const noteText = (document.getElementById('bdtCommonNoteInput')?.value || '').trim() || tag;
+  const wantRem = Boolean(document.getElementById('bdtArmReminderChk')?.checked);
+  const remNote = (document.getElementById('bdtReminderNoteInput')?.value || '').trim() || `${tag} — अगली तारीख़ पर स्थिति जाँचें`;
+  const remPriority = document.getElementById('bdtRemPrioritySel')?.value || 'normal';
+  const remTime = document.getElementById('bdtRemTimeInput')?.value || '08:30';
+  const commonNextDate = (document.getElementById('bdtCommonNextDateInput')?.value || '').trim();
+
+  hapticTap(15);
+  let taggedCnt = 0, armedNowCnt = 0, awaitingCnt = 0;
+  const nowIso = new Date().toISOString();
+
+  selIds.forEach((cid, idx) => {
+    const t = tasks.find(x => x && Number(x.id) === Number(cid));
+    if (!t) return;
+    ensureCaseSecurityKeys(t);
+
+    const histLine = `[${tag}] ${noteText}`;
+    t.history = Array.isArray(t.history) ? t.history : [];
+    const exHIdx = t.history.findIndex(h => h && h.date === _bdtTargetDate);
+    const hObj = {
+      id: 'bdt_' + Date.now() + '_' + idx,
+      isProceeding: true,
+      date: _bdtTargetDate,
+      stage: t.stage || 'पेशी',
+      todayWork: histLine,
+      orderSummary: histLine,
+      dayTag: tag,
+      nextDate: commonNextDate || (t.date > _bdtTargetDate ? t.date : ''),
+      updatedAt: nowIso
+    };
+    if (exHIdx !== -1) t.history[exHIdx] = { ...t.history[exHIdx], ...hObj };
+    else t.history.push(hObj);
+
+    t.lastOrderSummary = histLine;
+    t.lastDayTag = { date: _bdtTargetDate, tag, note: noteText };
+    t.updatedAt = nowIso;
+
+    if (wantRem) {
+      t.carryForwardReminders = Array.isArray(t.carryForwardReminders) ? t.carryForwardReminders : [];
+      t.carryForwardReminders = t.carryForwardReminders.filter(r => !(r && r.sourceDate === _bdtTargetDate && r.status !== 'done'));
+
+      const targetFutureDate = commonNextDate || ((t.date && t.date > _bdtTargetDate) ? t.date : '');
+      const isArmedNow = Boolean(targetFutureDate);
+      t.carryForwardReminders.unshift({
+        id: 'cfr_' + Date.now() + '_' + idx + '_' + Math.random().toString(36).slice(2, 5),
+        sourceDate: _bdtTargetDate,
+        eventTag: tag,
+        note: remNote,
+        priority: remPriority,
+        alertTime: remTime,
+        status: isArmedNow ? 'armed' : 'awaiting_next_date',
+        armedForDate: isArmedNow ? targetFutureDate : '',
+        createdAt: nowIso,
+        armedAt: isArmedNow ? nowIso : ''
+      });
+      if (isArmedNow) armedNowCnt++;
+      else awaitingCnt++;
+    }
+
+    if (commonNextDate) {
+      applySmartDateHistoryUpdate(t, _bdtTargetDate, commonNextDate, t.stage || 'नियत पेशी', histLine);
+      t.date = commonNextDate;
+      t.status = 'pending';
+    }
+    taggedCnt++;
+  });
+
+  storeSet('sarthi_v3_tasks', tasks);
+  closeModal('batchDayTagModal');
+  renderDashboard(); renderDemandAndQueues(); renderDiary(); render7DayCourtPreview();
+  syncRemindersToSW();
+
+  if (!isSharedAssociateMode()) {
+    recordPrincipalAudit('case', `🏷️ बैच तारीख़ टैग (${niceDate(_bdtTargetDate)}): ${taggedCnt} मुकदमों पर "${tag}"${wantRem ? ` + ऑटो-रिमाइंडर (${remNote.slice(0, 50)})` : ''}`, null, `${taggedCnt} केस`);
+  }
+  autoSyncToCloud();
+
+  let msg = `✔ ${taggedCnt} मुकदमों पर "${tag}" दर्ज!`;
+  if (awaitingCnt > 0 && armedNowCnt > 0) msg += ` (${armedNowCnt} सक्रिय, ${awaitingCnt} अगली तारीख़ भरते ही स्वतः सक्रिय होंगे)`;
+  else if (awaitingCnt > 0) msg += ` 🔔 जैसे ही अगली तारीख़ भरेंगे, रिमाइंडर स्वतः सेट हो जाएगा!`;
+  else if (armedNowCnt > 0) msg += ` 🔔 अगली तारीख़ के लिए अलर्ट सक्रिय!`;
+  showToast(msg, true);
+}
+
+function armPendingCarryForwardRemindersForCase(t, newNextDate) {
+  if (!t || !newNextDate || !Array.isArray(t.carryForwardReminders)) return [];
+  const armedNow = [];
+  const nowIso = new Date().toISOString();
+  t.carryForwardReminders.forEach(r => {
+    if (!r || r.status === 'done') return;
+    if (r.status === 'awaiting_next_date' && (!r.sourceDate || newNextDate > r.sourceDate)) {
+      r.status = 'armed';
+      r.armedForDate = newNextDate;
+      r.armedAt = nowIso;
+      armedNow.push(r);
+    } else if (r.status === 'armed' && r.armedForDate && r.armedForDate < todayStr(0) && newNextDate > r.armedForDate) {
+      r.armedForDate = newNextDate;
+      r.armedAt = nowIso;
+      armedNow.push(r);
+    }
+  });
+  return armedNow;
+}
+
+function renderNextDateModalCarryForwardBanner(t) {
+  const box = document.getElementById('modalCarryForwardBanner');
+  if (!box) return;
+  const active = getActiveCarryForwardRemindersForCase(t);
+  if (!active.length) {
+    box.style.display = 'none';
+    box.innerHTML = '';
+    return;
+  }
+  const r = active[0];
+  const isUrg = r.priority === 'urgent';
+  box.style.display = 'block';
+  box.innerHTML = `<div class="v136-ndm-cfr-box ${isUrg ? 'is-urgent' : ''}">
+    <div style="font-weight:900; font-size:0.80rem; margin-bottom:2px;">
+      ${isUrg ? '🚨 पिछली तारीख़ का अति-आवश्यक ऑटो-रिमाइंडर प्रतीक्षारत' : '🔔 पिछली तारीख़ का ऑटो-रिमाइंडर प्रतीक्षारत'} (${escapeHtml(r.eventTag)} • ${niceDate(r.sourceDate)})
+    </div>
+    <div style="font-size:0.78rem; font-weight:700; line-height:1.4;">${escapeHtml(r.note)}</div>
+    <div style="font-size:0.71rem; opacity:0.88; margin-top:3px;">✨ आप जैसे ही नीचे नई तारीख़ सेव करेंगे, यह रिमाइंडर <b>स्वतः उस नई तारीख़ (${r.alertTime || '08:30'} AM)</b> पर लॉक हो जाएगा!</div>
+  </div>`;
+}
+
+function buildCaseCarryForwardFaceBadgeHtml(t) {
+  const active = getActiveCarryForwardRemindersForCase(t);
+  if (!active.length) return '';
+  const r = active[0];
+  const isUrg = r.priority === 'urgent';
+  if (r.status === 'awaiting_next_date') {
+    return `<span class="v136-cf-face-pill awaiting ${isUrg ? 'urgent' : ''}" title="${escapeHtml(r.note)}">⏳ ${escapeHtml(r.eventTag)} • ऑटो-रिमाइंडर तैयार</span>`;
+  }
+  return `<span class="v136-cf-face-pill armed ${isUrg ? 'urgent' : ''}" title="${escapeHtml(r.note)}">🔔 ${escapeHtml(r.note.slice(0, 34))}${r.note.length > 34 ? '…' : ''} (${niceDate(r.armedForDate).replace(/^[A-Za-z]+,\s*/, '')})</span>`;
+}
+
+function buildCaseCarryForwardDrawerCardHtml(t) {
+  const active = getActiveCarryForwardRemindersForCase(t);
+  if (!active.length) return '';
+  return active.map(r => {
+    const isUrg = r.priority === 'urgent';
+    const isArmed = (r.status === 'armed' && r.armedForDate);
+    return `<div class="v136-cw-cfr-card ${isUrg ? 'is-urgent' : ''}">
+      <div class="v136-cwc-top">
+        <span class="v136-cwc-badge">${isArmed ? `🔔 सक्रिय अलर्ट: ${niceDate(r.armedForDate)}` : '⏳ अगली तारीख़ पर ऑटो-सेट होगा'}</span>
+        <span class="v136-cwc-src">${escapeHtml(r.eventTag)} (${niceDate(r.sourceDate)})</span>
+      </div>
+      <div class="v136-cwc-note">${escapeHtml(r.note)}</div>
+      <div class="v136-cwc-acts">
+        <button type="button" class="v136-cwc-btn done" onclick="markCarryForwardReminderDone(${t.id}, '${escapeHtml(r.id)}')">✔ जाँच पूर्ण</button>
+        <button type="button" class="v136-cwc-btn" onclick="editCarryForwardReminder(${t.id}, '${escapeHtml(r.id)}')">✏️ एडिट</button>
+        <button type="button" class="v136-cwc-btn del" onclick="deleteCarryForwardReminder(${t.id}, '${escapeHtml(r.id)}')">🗑 हटाएँ</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderHomeCarryForwardAlertBanner() {
+  const box = document.getElementById('carryForwardAlertBanner');
+  if (!box) return;
+  if (!hasPerm('view_cases')) { box.innerHTML = ''; return; }
+  const t0 = todayStr(0), t1 = todayStr(1);
+  const dueArmed = [];
+  const awaitingList = [];
+
+  (tasks || []).forEach(t => {
+    if (!t || t.type !== 'court' || t.status !== 'pending' || t.disposed) return;
+    getActiveCarryForwardRemindersForCase(t).forEach(r => {
+      if (r.status === 'armed' && r.armedForDate && r.armedForDate <= t1) {
+        dueArmed.push({ t, r });
+      } else if (r.status === 'awaiting_next_date') {
+        awaitingList.push({ t, r });
+      }
+    });
+  });
+
+  if (!dueArmed.length && !awaitingList.length) {
+    box.innerHTML = '';
+    return;
+  }
+
+  let html = '';
+  if (dueArmed.length) {
+    dueArmed.sort((a, b) => (a.r.armedForDate || '').localeCompare(b.r.armedForDate || ''));
+    html += `<div class="v136-home-cfr-banner is-armed">
+      <div class="v136-hcb-hdr">
+        <b>🚨 पिछली तारीख़ के ऑटो-रिमाइंडर (आज / कल जाँचें — ${dueArmed.length})</b>
+      </div>
+      ${dueArmed.map(({ t, r }) => {
+        const dayTag = r.armedForDate === t0 ? '🔴 आज पेशी' : (r.armedForDate === t1 ? '🟠 कल पेशी' : `🔴 लंबित (${niceDate(r.armedForDate)})`);
+        return `<div class="v136-hcb-row">
+          <div style="min-width:0; flex:1; cursor:pointer;" onclick="focusSingleCaseInDiary(${t.id})">
+            <div style="font-weight:900; font-size:0.83rem; color:var(--text-strong);">${escapeHtml(t.title)} <span class="v136-hcb-day">${dayTag}</span></div>
+            <div style="font-size:0.76rem; font-weight:800; color:var(--danger); margin-top:2px;">${escapeHtml(r.note)}</div>
+            <div style="font-size:0.69rem; color:var(--muted);">स्रोत: ${escapeHtml(r.eventTag)} (${niceDate(r.sourceDate)})</div>
+          </div>
+          <div style="display:flex; gap:4px; flex-shrink:0;">
+            <button type="button" class="btn btn-primary btn-sm" style="min-height:30px; padding:3px 8px; font-size:0.71rem;" onclick="markCarryForwardReminderDone(${t.id},'${escapeHtml(r.id)}')">✔ पूर्ण</button>
+            <button type="button" class="v128-micro-act" onclick="editCarryForwardReminder(${t.id},'${escapeHtml(r.id)}')" title="एडिट">✏️</button>
+            <button type="button" class="v128-micro-act del" onclick="deleteCarryForwardReminder(${t.id},'${escapeHtml(r.id)}')" title="हटाएँ">🗑</button>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>`;
+  }
+
+  if (awaitingList.length) {
+    html += `<div class="v136-home-cfr-banner is-awaiting">
+      <div class="v136-hcb-hdr">
+        <b>⏳ अगली तारीख़ की प्रतीक्षा में ऑटो-रिमाइंडर (${awaitingList.length} मुकदमे)</b>
+        <small style="font-size:0.70rem; color:var(--muted);">तारीख़ भरते ही स्वतः सक्रिय होंगे</small>
+      </div>
+      ${awaitingList.slice(0, 5).map(({ t, r }) => `<div class="v136-hcb-row">
+        <div style="min-width:0; flex:1; cursor:pointer;" onclick="focusSingleCaseInDiary(${t.id})">
+          <div style="font-weight:900; font-size:0.80rem; color:var(--text-strong);">${escapeHtml(t.title)}</div>
+          <div style="font-size:0.73rem; font-weight:700; color:var(--text);">${escapeHtml(r.eventTag)} • ${escapeHtml(r.note)}</div>
+        </div>
+        <div style="display:flex; gap:4px; flex-shrink:0;">
+          <button type="button" class="btn btn-primary btn-sm" style="min-height:28px; padding:2px 8px; font-size:0.70rem;" onclick="openNextDateModal(${t.id})">📅 तारीख़ भरें</button>
+          <button type="button" class="v128-micro-act del" onclick="deleteCarryForwardReminder(${t.id},'${escapeHtml(r.id)}')" title="हटाएँ">🗑</button>
+        </div>
+      </div>`).join('')}
+    </div>`;
+  }
+
+  box.innerHTML = html;
+}
+
+async function openSingleCaseCarryForwardPrompt(caseId) {
+  if (!requirePerm('act_update_date')) return;
+  const t = tasks.find(x => x && Number(x.id) === Number(caseId));
+  if (!t) return;
+  const note = await openAsrInAppPrompt({
+    title: `🔔 अगली तारीख़ पर ऑटो-रिमाइंडर जोड़ें (${t.title})`,
+    subtitle: 'यदि अभी तारीख़ नहीं भरी है तो नई तारीख़ चढ़ाते ही अपने-आप सेट हो जाएगा; यदि भविष्य की तारीख़ दर्ज है तो तुरंत उस दिन के लिए सक्रिय होगा:',
+    placeholder: 'जैसे: जाँचें पिछली तारीख़ पर वारंट (NBW) तो नहीं हुआ!',
+    defaultValue: '⚠️ जाँचें: पिछली तारीख़ पर वारंट (NBW/BW) या एकपक्षीय आदेश तो नहीं हुआ!'
+  });
+  if (!note || !note.trim()) return;
+  hapticTap(12);
+  t.carryForwardReminders = Array.isArray(t.carryForwardReminders) ? t.carryForwardReminders : [];
+  const todayIso = todayStr(0);
+  const hasFuture = Boolean(t.date && t.date > todayIso);
+  const nowIso = new Date().toISOString();
+  t.carryForwardReminders.unshift({
+    id: 'cfr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+    sourceDate: todayIso,
+    eventTag: 'विशेष जाँच रिमाइंडर',
+    note: note.trim(),
+    priority: /वारंट|nbw|bw|dismiss|खारिज|एकपक्षीय/i.test(note) ? 'urgent' : 'normal',
+    alertTime: '08:30',
+    status: hasFuture ? 'armed' : 'awaiting_next_date',
+    armedForDate: hasFuture ? t.date : '',
+    createdAt: nowIso,
+    armedAt: hasFuture ? nowIso : ''
+  });
+  storeSet('sarthi_v3_tasks', tasks);
+  renderDashboard(); renderDiary(); syncRemindersToSW(); autoSyncToCloud(t.id);
+  showToast(hasFuture ? `🔔 ${niceDate(t.date)} के लिए ऑटो-रिमाइंडर सक्रिय हो गया!` : '⏳ अगली तारीख़ भरते ही यह रिमाइंडर स्वतः सेट हो जाएगा!', true);
+}
+
+function markCarryForwardReminderDone(caseId, remId) {
+  const t = tasks.find(x => x && Number(x.id) === Number(caseId));
+  if (!t || !Array.isArray(t.carryForwardReminders)) return;
+  const r = t.carryForwardReminders.find(x => x && x.id === remId);
+  if (!r) return;
+  hapticTap(12);
+  r.status = 'done';
+  r.doneAt = new Date().toISOString();
+  storeSet('sarthi_v3_tasks', tasks);
+  renderDashboard(); renderDiary(); syncRemindersToSW(); autoSyncToCloud(t.id);
+  showToast('✔ जाँच पूर्ण मार्क कर दी गई!', true);
+}
+
+async function editCarryForwardReminder(caseId, remId) {
+  const t = tasks.find(x => x && Number(x.id) === Number(caseId));
+  if (!t || !Array.isArray(t.carryForwardReminders)) return;
+  const r = t.carryForwardReminders.find(x => x && x.id === remId);
+  if (!r) return;
+  const nv = await openAsrInAppPrompt({
+    title: '✏️ ऑटो-रिमाइंडर संदेश एडिट करें',
+    subtitle: `${t.title} (${r.eventTag})`,
+    defaultValue: r.note || ''
+  });
+  if (!nv || !nv.trim()) return;
+  r.note = nv.trim();
+  storeSet('sarthi_v3_tasks', tasks);
+  renderDashboard(); renderDiary(); syncRemindersToSW(); autoSyncToCloud(t.id);
+  showToast('✔ रिमाइंडर अपडेट हो गया!');
+}
+
+function deleteCarryForwardReminder(caseId, remId) {
+  const t = tasks.find(x => x && Number(x.id) === Number(caseId));
+  if (!t || !Array.isArray(t.carryForwardReminders)) return;
+  hapticTap(10);
+  t.carryForwardReminders = t.carryForwardReminders.filter(x => x && x.id !== remId);
+  storeSet('sarthi_v3_tasks', tasks);
+  renderDashboard(); renderDiary(); syncRemindersToSW(); autoSyncToCloud(t.id);
+  showToast('रिमाइंडर हटा दिया गया।');
 }
